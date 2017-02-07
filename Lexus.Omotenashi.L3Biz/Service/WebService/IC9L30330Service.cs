@@ -111,25 +111,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// AppleWatch向け店内顧客情報取得
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="ck">共通キークラス</param>
         /// <param name="tAreaCd">店内エリアコード</param>
         /// <returns>顧客情報リスト</returns>
-        public List<IC9L30330Model> GetCustomerInfoAppleWatch(string kaisyaCd, string tenpoCd, string tAreaCd)
+        public List<IC9L30330Model> GetCustomerInfoAppleWatch(CommonKey ck, string tAreaCd)
         {
-            var ck = new CommonKey()
-            {
-                KaisyaCd = kaisyaCd,
-                TenpoCd = tenpoCd
-            };
             Log.Trace(ck.StopWatchStart("GetCustomerInfoAppleWatch", tAreaCd));
 
             // 店内顧客情報取得
-            Log.Trace(ck.StopWatchProgress("GetCustomerInfo"));
-            List<IC9L30330_DTO> dtoList = DbContext.IC9L30330.GetCustomerInfo(kaisyaCd, tenpoCd, tAreaCd);
+            Log.Trace(ck.StopWatchProgress("SelectSQL-GetCustomerInfo"));
+            List<IC9L30330_DTO> dtoList = DbContext.IC9L30330.GetCustomerInfo(ck.KaisyaCd, ck.TenpoCd, tAreaCd);
 
+            // データをモデルクラスに詰め替える
             var modelList = new List<IC9L30330Model>();
-
             DbUtil.SetDTOListValueFromDTOList<IC9L30330Model, IC9L30330_DTO>(modelList, dtoList);
 
             Log.Trace(ck.StopWatchEnd());
@@ -139,13 +133,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
+        /// <param name="ck">共通キークラス</param>
         /// <param name="retCode">終了コード</param>
         /// <param name="msg">メッセージ</param>
         /// <param name="list">駐車場空き情報</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L30330ResponseXmlData CreateResponseXml(string retCode, string msg, List<IC9L30330Model> list, DateTime rcvDate)
+        public IC9L30330ResponseXmlData CreateResponseXml(CommonKey ck, string retCode, string msg, List<IC9L30330Model> list, DateTime rcvDate)
         {
+            Log.Trace(ck.StopWatchStart("GetCustomerInfoAppleWatch", retCode));
+
             // Responseクラス生成
             var createResponse = new IC9L30330ResponseXmlData();
 
@@ -169,10 +166,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // AreaListクラス生成
             createRespDetail.AreaList = new List<IC9L30330ResponseXmlData.AreaList>();
 
+            // データが存在する場合、中身のデータを抽出する
             if (list != null)
             {
                 foreach (IC9L30330Model item in list)
                 {
+                    // データが存在しない場合、処理を中断する
                     if (item == null)
                     {
                         break;
@@ -194,17 +193,20 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     });
 
                     // テーブル情報
-                    var tableList = new List<IC9L30330ResponseXmlData.TableList>();
-                    tableList.Add(new IC9L30330ResponseXmlData.TableList()
+                    var tableInfo = new IC9L30330ResponseXmlData.TableList()
                     {
                         TableNo = item.cdTableNo,
                         CustomerInfo = customerInfo
-                    });
+                    };
 
-                    // 最初のデータとデータ重複が無い場合、エリア情報を新規追加する
+                    // 入力データとデータ重複が無い場合、エリア情報を新規追加する
                     if (count == 0 ||
                         createRespDetail.AreaList[count - 1].AreaCode != item.cdPArea)
                     {
+                        // 新規テーブルリスト
+                        var tableList = new List<IC9L30330ResponseXmlData.TableList>();
+                        tableList.Add(tableInfo);
+
                         // エリア情報
                         createRespDetail.AreaList.Add(new IC9L30330ResponseXmlData.AreaList()
                         {
@@ -216,7 +218,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     // エリア情報が既に存在する場合、テーブル情報を追加する
                     else
                     {
-                        createRespDetail.AreaList[count - 1].TableList.Add(tableList[0]);
+                        createRespDetail.AreaList[count - 1].TableList.Add(tableInfo);
                     }
                 }
             }
@@ -226,6 +228,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             createResponse.Detail = createRespDetail;
 
             //生成したResponseオブジェクトを返却
+            Log.Trace(ck.StopWatchEnd());
             return createResponse;
         }
         #endregion

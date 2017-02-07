@@ -346,6 +346,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             List<IC9L30330Model> customerInfoList = null;   // 店内顧客情報
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
+            var ck = new CommonKey();                       // 共通キークラス
 
             try
             {
@@ -361,9 +362,12 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30330Service.CheckXmlData(xmlData);
 
+                // 共通キークラスにデータ挿入
+                ck.KaisyaCd = xmlData.Detail.CdKaisya;
+                ck.TenpoCd = xmlData.Detail.CdTenpo;
+
                 // 店内顧客情報の取得
-                customerInfoList = l3ServiceContext.IC9L30330Service.GetCustomerInfoAppleWatch(
-                    xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode);
+                customerInfoList = l3ServiceContext.IC9L30330Service.GetCustomerInfoAppleWatch(ck, xmlData.Detail.AreaCode);
 
             }
             catch (WebServiceException wex)     // 引数エラー
@@ -386,7 +390,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             }
 
             // ResponseXML生成
-            resData = l3ServiceContext.IC9L30330Service.CreateResponseXml(resultCode, message, customerInfoList, rcvTime);
+            resData = l3ServiceContext.IC9L30330Service.CreateResponseXml(ck, resultCode, message, customerInfoList, rcvTime);
 
 
             // エビデンス出力

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Interface.WebService
 {
@@ -17,20 +18,20 @@ namespace Lexus.Omotenashi.L3Biz.Interface.WebService
         /// <summary>
         /// AppleWatch向け店内顧客情報取得
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="ck">共通キークラス</param>
         /// <param name="tAreaCd">店内エリアコード</param>
         /// <returns>顧客情報リスト</returns>
-        List<IC9L30330Model> GetCustomerInfoAppleWatch(string kaisyaCd, string tenpoCd, string tAreaCd);
+        List<IC9L30330Model> GetCustomerInfoAppleWatch(CommonKey ck, string tAreaCd);
 
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
+        /// <param name="ck">共通キークラス</param>
         /// <param name="retCode">終了コード</param>
         /// <param name="msg">メッセージ</param>
         /// <param name="list">顧客情報リスト</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        IC9L30330ResponseXmlData CreateResponseXml(string retCode, string msg, List<IC9L30330Model> list, DateTime rcvDate);
+        IC9L30330ResponseXmlData CreateResponseXml(CommonKey ck, string retCode, string msg, List<IC9L30330Model> list, DateTime rcvDate);
     }
 }
