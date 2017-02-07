@@ -248,11 +248,24 @@
                                     <select class="visitPurposeSel">
                                         @if (item.CdUmokuteki == "99")
                                         {
-                                            <!-- Watchでその他が選択された場合 -->
-                                            <option value="00" selected></option>
-                                            foreach (var rmItem in Model.RaitenMokutekiList)
+                                            if (string.IsNullOrWhiteSpace(item.MjUmokuteki))
                                             {
-                                                <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                <!-- Watchでその他が選択された場合 -->
+                                                <option value="00" selected></option>
+                                                foreach (var rmItem in Model.RaitenMokutekiList)
+                                                {
+                                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <!-- 受付詳細でその他が選択された場合 -->
+                                                <option value="00"></option>
+                                                foreach (var rmItem in Model.RaitenMokutekiList)
+                                                {
+                                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                }
+                                                <option value="@item.CdUmokuteki" selected>@item.MjUmokuteki</option>
                                             }
                                         }
                                         else
@@ -344,6 +357,11 @@
                                                     <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
                                                 }
                                             }
+
+                                            @if (selCdMokuteki == "99")
+	                                        {
+                                                <option value="@item.CdUmokuteki" selected>@item.MjUmokuteki</option>
+	                                        }
                                         </select>
                                     }
                                 }
