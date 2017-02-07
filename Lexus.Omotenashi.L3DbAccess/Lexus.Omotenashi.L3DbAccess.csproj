@@ -58,6 +58,7 @@
     <Compile Include="DTO\SC9L30303_DTO.cs" />
     <Compile Include="DTO\SC9L30304_DTO.cs" />
     <Compile Include="DTO\SC9L30305_DTO.cs" />
+    <Compile Include="DTO\SC9L30321_DTO.cs" />
     <Compile Include="DTO\SC9L30313_DTO.cs" />
     <Compile Include="DTO\SC9L30328_DTO.cs" />
     <Compile Include="DTO\Transaction\PrinterQueueT_DTO.cs" />

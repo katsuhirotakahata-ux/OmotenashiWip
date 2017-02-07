@@ -625,12 +625,23 @@ self.refresh = function() {
     else if (self.area.category == '03') {
         self.visitors.sort(function(a, b) {
             var aa = L3Common.toDateFromCSStr(a.entryDate).getTime();
-            if (a.uketukeStatus == '30' && a.kbOutsideDate == '2') {
-                aa = L3Common.toDateFromCSStr(a.outsideDate).getTime();
-            }
             var bb = L3Common.toDateFromCSStr(b.entryDate).getTime();
-            if (b.uketukeStatus == '30' && b.kbOutsideDate == '2') {
-                bb = L3Common.toDateFromCSStr(b.outsideDate).getTime();
+            if (a.uketukeStatus == '30' && a.kbOutsideDate == '2' &&
+                b.uketukeStatus == '30' && b.kbOutsideDate == '2') 
+            {
+                if (!L3Common.isNullOrEmpty(a.outsideDate) && L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    return -1;
+                }
+                else if (L3Common.isNullOrEmpty(a.outsideDate) && !L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    return 1;
+                }
+                else if (!L3Common.isNullOrEmpty(a.outsideDate) && !L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    aa = L3Common.toDateFromCSStr(a.outsideDate).getTime();
+                    bb = L3Common.toDateFromCSStr(b.outsideDate).getTime();
+                }
             }
             return aa - bb;
         });

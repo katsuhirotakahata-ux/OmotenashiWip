@@ -85,17 +85,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         private string GetLayoutId()
         {
-            var cookie = Request.Cookies.Get(LAYOUT_ID);
-            if (cookie != null)
-            {
-                return cookie.Value;
-            }
-            else
-            {
-                var layoutId = Context.SC9L30302.GetLayoutId(CommonKey, UserInfo.CdSyain); // レイアウトIDをDBから取得
-                Response.Cookies.Add(new System.Web.HttpCookie(LAYOUT_ID, layoutId));
-                return layoutId;
-            }
+            var layoutId = Context.SC9L30302.GetLayoutId(CommonKey, UserInfo.CdSyain); // レイアウトIDをDBから取得
+            return layoutId;
         }
 
         //
@@ -122,6 +113,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.ErrMsg5 = Message[Msg.MSG30302006] ?? "自動リロードに失敗しました。ページを再読み込みします。"; // 自動再読み込み失敗時のエラーメッセージ
 
             Model = new SC9L30302Model();
+            Model.StaffActions = Context.L3Visitor.GetStaffActions(FUNC_ID, CommonKey);
 
             ViewBag.CdKaisya = CommonKey.KaisyaCd;
             ViewBag.CdTenpo = CommonKey.TenpoCd;
@@ -682,7 +674,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public async Task<ActionResult> GetCompanionImage(string rttId, string cstmrId)
         {
-            var func = new Func<ActionResult>(() =>
+            return await Task.Run(() =>
             {
                 decimal id;
                 decimal cstmr;
@@ -693,10 +685,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
                 else
                     return Json(new string[] {});
-            });
-            return await Task.Run(() =>
-            {
-                return Wrapper(func);
             });
         }
 

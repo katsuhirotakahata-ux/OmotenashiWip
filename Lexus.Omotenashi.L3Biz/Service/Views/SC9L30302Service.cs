@@ -534,12 +534,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
+            IEnumerable<SettingMasterModel> smm = ck.SettingMaster.Where(row => row.SettingCode == L3Constant.CD_SETTING.ENABLE_CAMERA);
 
             foreach (var area in areaData.AsEnumerable())
             {
                 // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
-                if (smm == null || smm.SettingValue.Trim() != "1")
+                if (!smm.Any() || smm.First().SettingValue.Trim() != "1")
                     dict[area["CD_TAREA"].ToString()].cameraCd = string.Empty;
             }
 
@@ -568,9 +568,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var dict = CreateDict(areaData);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
-            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            //SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
-            
             // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
             var query = ck.SettingMaster.Where(row => row.SettingCode == L3Constant.CD_SETTING.ENABLE_CAMERA);
             if (!query.Any() ||
@@ -657,53 +654,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
-        public int GetDelayAlertTime(CommonKey ck)
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
-
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.DELAY_ALERT_TIME);
-
-            if (model != null)
-            {
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-                return Int32.Parse(model.SettingValue.Trim());
-            }
-            else
-            {
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-                return 5;
-            }
-        }
-
-        public int GetAutoRefreshInterval(CommonKey ck)
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
-
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
-
-            if (model != null)
-            {
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-                return Int32.Parse(model.SettingValue.Trim());
-            }
-            else
-            {
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-                return 10;
-            }
-        }
-
-        /// <summary>
         /// 退店登録API呼び出し
         /// </summary>
         /// <param name="ck"></param>
@@ -770,11 +720,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), now.Date, DbContext.TransactionHolder.Transaction) + 1;
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-GetMaxSeqNoStaffSchedule"));
             dto.DtScheduleStart = now;
-            dto.DtScheduleEnd = now;
+            dto.DtScheduleEnd = null;
             dto.DtSakusei = now;
             dto.DtKosin = now;
 
-            DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            DbContext.Visitor.InsertStaffSchedule(ck.KaisyaCd, ck.TenpoCd, dto);
+            //DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
 
 
             return ReturnCode.SUCCESS;
