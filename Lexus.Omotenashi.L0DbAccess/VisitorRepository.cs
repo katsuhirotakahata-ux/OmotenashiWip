@@ -240,18 +240,58 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 外出のエリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public string GetOutTAreaCode(string kaisyaCd, string tenpoCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 外出エリアコード(AC9L30312) ");
+            sb.AppendLine("    SELECT L301M.CD_TAREA                        ");
+            sb.AppendLine("      FROM TVWL301M L301M                        ");
+            sb.AppendLine("  WHERE                                          ");
+            sb.AppendLine("        L301M.CD_KAISYA = :CD_KAISYA             ");
+            sb.AppendLine("    AND L301M.CD_TENPO  = :CD_TENPO              ");
+            sb.AppendLine("    AND L301M.KB_TAREA  = :KB_TAREA              ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":KB_TAREA", L3Constant.DB.KB_TAREA.TENPO_OUT);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return null;
+
+                    return dt.Rows[0][0].ToString();
+                }
+            }
+        }
+
+
+        /// <summary>
         /// 来店目的コードを取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public string GetMokutekiCode(string kaisyaCd, string tenpoCd, decimal rttCd)
+        public VisitorRaitenInfoDTO GetRaitenInfo(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("--来店目的名コードを取得(AC9L30312) ");
             sb.AppendLine("SELECT                              ");
-            sb.AppendLine("  L225T.CD_UMOKUTEKI                ");
+            sb.AppendLine("   L225T.CD_UKEST                   ");
+            sb.AppendLine(" , L225T.KB_UMATIGAISYUTU           ");
+            sb.AppendLine(" , L225T.CD_UMOKUTEKI               ");
             sb.AppendLine("FROM                                ");
             sb.AppendLine("  TVWL225T L225T                    ");
             sb.AppendLine("WHERE                               ");
@@ -270,10 +310,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     Fill(dt, cmd);
 
-                    if (dt.Rows[0][0] == DBNull.Value)
-                        return null;
-
-                    return dt.Rows[0][0].ToString();
+                    VisitorRaitenInfoDTO data = new VisitorRaitenInfoDTO();
+                    CommonUtil.SetDTOValueFromDataTable(data, dt);
+                    return data;
                 }
             }
         }

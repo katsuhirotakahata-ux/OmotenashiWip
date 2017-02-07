@@ -31,6 +31,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 {
     public class SC9L30321Repository : L3BaseRepository, ISC9L30321Repository
     {
+        public class StaffSchedule {
+            public string Destination { get; set; }
+            public string ReturnTime { get; set; }
+            public string Status { get; set; }
+
+            public StaffSchedule()
+            {
+                Destination = string.Empty;
+                ReturnTime = string.Empty;
+                Status = string.Empty;
+            }
+        }
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -39,9 +52,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         {
         }
 
-        public SC9L30321_DTO.StaffSchedule GetStaffSchedule(string cdKaisya, string cdTenpo, string cdSyain, int seqNo)
+        public int RegistStaffSchedule(string cdKaisya, string cdTenpo, string cdSyain, string dst, string category, DateTime startDate, DateTime endDate)
         {
-            var result = new SC9L30321_DTO.StaffSchedule();
+            return 0;
+        }
+
+        public StaffSchedule GetStaffSchedule(string cdKaisya, string cdTenpo, string cdSyain, int seqNo)
+        {
+            StaffSchedule result = new StaffSchedule();
 
             DataTable dt = new DataTable();
             DateTime today = DateTime.Now.Date;
@@ -85,7 +103,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 Fill(dt, cmd);
             }
 
-            CommonUtil.SetDTOValueFromDataTable(result, dt);
+            if (dt.Rows.Count > 0)
+            {
+                var wrapper = new Func<DataRow, string, object, object>((row, colName, def) =>
+                {
+                    if (row[colName] == DBNull.Value)
+                    {
+                        return def;
+                    }
+                    else
+                    {
+                        return row[colName];
+                    }
+                });
+                DateTime? returnTime = (DateTime?)wrapper(dt.Rows[0], StaffScheduleT_DTO.DT_SCHEDULE_END, null);
+                if (returnTime.HasValue)
+                {
+                    result.ReturnTime = returnTime.Value.ToString("HH:mm");
+                }
+                else
+                {
+                    result.ReturnTime = string.Empty;
+                }
+                result.Destination = wrapper(dt.Rows[0], StaffScheduleT_DTO.MJ_SCHEDULE, string.Empty).ToString();
+                result.Status = wrapper(dt.Rows[0], StaffScheduleT_DTO.KB_SCHEDULE, string.Empty).ToString();
+            }
 
             return result;
         }

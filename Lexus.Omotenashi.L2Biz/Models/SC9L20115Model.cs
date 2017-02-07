@@ -90,5 +90,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 来店目的未選択時のエラーメッセージ
         /// </summary>
         public string MSG20115009 { get; set; }
+
+        /// <summary>
+        /// 戻り予定時間の表示間隔
+        /// </summary>
+        public string ModoriTimeInterval { get; set; }
     }
 }

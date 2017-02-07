@@ -362,7 +362,7 @@
   text-align: left;
 }
 .chip-sc {
-  height: 88px;
+  height: 44px;
   font-size: 22px;
 }
 
@@ -375,7 +375,8 @@
   height: 134px;
 }
 .chip-service {
-  font-size: 16px;
+  height: 44px;
+  font-size: 22px;
 }
 
 .chip-icons {

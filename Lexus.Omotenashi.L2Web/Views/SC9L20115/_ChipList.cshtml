@@ -520,7 +520,23 @@
 
 <script type="text/javascript">
     $(function () {
-        Common.setTimebox($(".hkYoteiTime"), 15, { my: "left top", at: "right top", collision: "fit" });
+        var date = new Date();
+        var nowDate = ('00' + (date.getMonth() + 1)).slice(-2) + "/" + ('00' + (date.getDate())).slice(-2);
+        $(".hkYoteiTime").each(function (i, elem) {
+            var dateInput = $(elem).parents(".visPurposeArea").find(".hkYoteiDateActive");
+            if (dateInput.length > 0)
+            {
+                var inputData = dateInput.val();
+                if (inputData == nowDate) {
+                    // 選択されて日付が本日の場合、戻り時間の表示を現在時刻以降にする
+                    OC9L00221.setTimebox($(elem), $("#ModoriTimeInterval").val(), true);
+                }
+                else {
+                    // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
+                    OC9L00221.setTimebox($(elem), $("#ModoriTimeInterval").val(), false);
+                }
+            }
+        });
     });
 
     function carPicReload(e, p) {
@@ -544,9 +560,5 @@
         showWeek: false,
         showMonth: false,
         dateFormat: 'mm/dd'
-    });
-
-    $('.hkYoteiTime').on('keydown', function (e) {
-        this.value = this.value.replace(/[^0-9\:]+/, '')
     });
 </script>

@@ -14,45 +14,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
     {
         public class WorkCategory
         {
-            /// <summary>
-            /// 名称
-            /// </summary>
             public string Display { get; set; }
-            /// <summary>
-            /// 区分値
-            /// </summary>
             public string Code { get; set; }
-            /// <summary>
-            /// 色
-            /// </summary>
-            public string Color { get; set; }
-            /// <summary>
-            /// 詳細項目1有効フラグ
-            /// </summary>
-            public string Detail1 { get; set; }
-            /// <summary>
-            /// 詳細項目2有効フラグ
-            /// </summary>
-            public string Detail2 { get; set; }
-            /// <summary>
-            /// 並び順
-            /// </summary>
-            public int Order { get; set; }
 
-            /// <summary>
-            /// コンストラクタ
-            /// </summary>
-            /// <param name="display"></param>
-            /// <param name="code"></param>
-            /// <param name="color"></param>
-            public WorkCategory(string display, string code, string color, string detail1, string detail2, int order)
+            public WorkCategory(string display, string code)
             {
-                Display = display.Trim();
-                Code = code.Trim();
-                Color = color.Trim();
-                Detail1 = detail1;
-                Detail2 = detail2;
-                Order = order;
+                Display = display;
+                Code = code;
             }
         }
 
@@ -80,6 +48,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 戻り時間
         /// </summary>
         public string ReturnTime { get; set; }
+
+        /// <summary>
+        /// 戻り時間の入力間隔
+        /// </summary>
+        public int ReturnTimeInterval { get; set; }
 
         /// <summary>
         /// 出退勤状況リスト

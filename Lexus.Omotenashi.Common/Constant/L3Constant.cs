@@ -84,6 +84,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// SCスタッフの役職区分コード
             /// </summary>
             public const string SC_STAFF_KB = "0007";
+            
+            /// <summary>
+            /// SCスタッフ在店設定画面戻り時間間隔
+            /// </summary>
+            public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
         }
 
 
@@ -152,6 +157,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string RECEPTION_COMPLETE = "30";
             }
 
+            /// <summary>
+            /// 受付時待ち外出区分
+            /// </summary>
+            public static class KB_UMATIGAISYUTU
+            {
+                /// <summary>
+                /// 待ち
+                /// </summary>
+                public static readonly string WAIT = "1";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public static readonly string OUT = "2";
+            }
         }
 
         public static class DB {
@@ -413,11 +433,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string SERVING = "5";
 
-                /// <summary>
-                /// スケジュール区分 6：店頭当番
-                /// </summary>
-                public const string STOREDUTY = "6";
-
             }
             #endregion
 
@@ -626,20 +641,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// チップ区分 2:別行動
                 /// </summary>
                 public const string CHILD = "2";
-            }
-            #endregion
-
-            #region 使用区分
-            public static class KB_USED
-            {
-                /// <summary>
-                /// 使用しない
-                /// </summary>
-                public const string NOT_USE = "0";
-                /// <summary>
-                /// 使用する
-                /// </summary>
-                public const string USED = "1";
             }
             #endregion
         }

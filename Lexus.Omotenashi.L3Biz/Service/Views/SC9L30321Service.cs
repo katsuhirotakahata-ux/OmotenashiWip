@@ -62,7 +62,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var dto = DbContext.SC9L30321.GetStaffSchedule(ck.KaisyaCd, ck.TenpoCd, cdSyain, seqNo);
 
             result.Destination = dto.Destination.Trim();
-            result.ReturnTime = dto.ReturnTime;
+            DateTime retTime = new DateTime();
+            result.ReturnTime = ( DateTime.TryParse( dto.ReturnTime, out retTime) == true ? retTime.ToString("hh:mm"): "") ;
             result.Status = dto.Status;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -103,7 +104,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.DtScheduleStart = DateTime.Parse(startDate);
             if (String.IsNullOrEmpty(endDate))
             {
-                dto.DtScheduleEnd = null;
+                dto.DtScheduleEnd = DateTime.MinValue;
             }
             else
             {
@@ -112,8 +113,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.DtSakusei = now;
             dto.DtKosin = now;
 
-            DbContext.Visitor.InsertStaffSchedule(ck.KaisyaCd, ck.TenpoCd, dto);
-            //DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId, cdSyain));
             return ReturnCode.SUCCESS;

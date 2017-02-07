@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -70,8 +71,22 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00212", this.Context);
 
-            return l0Context.OC9L00212.Load(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode,
+            OC9L00212Model person = l0Context.OC9L00212.Load(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode,
                 RaitenMokutekiName, MatiGaisyutuKbn, ModoriDate, ModoriTime);
+
+            SettingMasterModel setModoriTime = l0Context.SettingMaster.GetSettingMaster(KaisyaCode, TenpoCode, "L02", "0007");
+
+            if (setModoriTime == null || string.IsNullOrWhiteSpace(setModoriTime.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0007]", MethodBase.GetCurrentMethod().Name));
+                person.ModoriTimeInterval = "5";
+            }
+            else
+            {
+                person.ModoriTimeInterval = setModoriTime.SettingValue.Trim();
+            }
+
+            return person;
         }
 
         /// <summary>
