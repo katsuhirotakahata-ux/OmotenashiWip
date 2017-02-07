@@ -35,6 +35,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
         private ISC9L00402Service _SC9L00402Service;
         private INotifyVisitService _NotifyVisitService;
+        private ISendNotifyUpdateCustomerInfoService _sendNotifyUpdateCustomerInfo;
         private IECareService _ECareService;
         #endregion
 
@@ -212,6 +213,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IOC9L00215Service OC9L00215Service
         {
             get { return _OC9L00215Service ?? (_OC9L00215Service = new OC9L00215Service(this)); }
+        }
+
+        /// <summary>
+        /// 顧客情報更新通知を送信する
+        /// </summary>
+        public ISendNotifyUpdateCustomerInfoService SendNotifyUpdateCustomerInfoService
+        {
+            get { return _sendNotifyUpdateCustomerInfo ?? (_sendNotifyUpdateCustomerInfo = new SendNotifyUpdateCustomerInfoService(this)); }
         }
 
         /// <summary>

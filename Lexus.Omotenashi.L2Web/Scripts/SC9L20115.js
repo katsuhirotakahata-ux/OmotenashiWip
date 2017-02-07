@@ -591,6 +591,25 @@ $(function () {
         });
     });
 
+    // 戻り日付変更
+    $(document).on("change", ".hkYoteiDateActive", function () {
+        var inputData = $(this).val();
+        var date = new Date();
+        var nowDate = ('00' + (date.getMonth() + 1)).slice(-2) + "/" + ('00' + (date.getDate())).slice(-2);
+
+        var timeInput = $(this).parents(".visPurposeArea").find(".hkYoteiTime");
+        if (inputData == nowDate)
+        {
+            // 選択されて日付が本日の場合、戻り時間の表示を現在時刻以降にする
+            OC9L00221.setTimebox(timeInput, $("#ModoriTimeInterval").val(), true);
+        }
+        else
+        {
+            // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
+            OC9L00221.setTimebox(timeInput, $("#ModoriTimeInterval").val(), false);
+        }
+    });
+
     /////////////////////////////////////////////////////////////////////////
     // 顔認証エリア
     /////////////////////////////////////////////////////////////////////////

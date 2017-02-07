@@ -1,4 +1,8 @@
-﻿.ui-timepicker-wrapper {
+﻿.ui-timepicker-input {
+  ime-mode: disabled;
+}
+
+.ui-timepicker-wrapper {
 	overflow-y: auto;
   font-size: 20px;
 	height: 200px;
