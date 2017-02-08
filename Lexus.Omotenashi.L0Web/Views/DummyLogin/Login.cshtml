@@ -180,7 +180,7 @@
     </div>
     <!-- End Header -->
 
-    @using (Html.BeginForm("Login", "DummyLogin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    @using (Html.BeginForm("Login", "DummyLogin", FormMethod.Post, new { enctype = "multipart/form-data", id = "LoginFrom" }))
     {
         <div id="loginArea">
             <div id="loginInputArea" >
