@@ -67,37 +67,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             data.Staff = new CustomerDetailsPersonStaffModel(dto);
                         }
                     }
-
-                    // 家族情報取得
-                    if (!string.IsNullOrWhiteSpace(holder.CdDcstmr))
-                    {
-                        var dto = this.DbContext.CustomerDetails.GetCustomerBirthday(cdKaisya, holder.CdDcstmr);
-                        var birthday = FormatBirthday(dto);
-                        if (birthday != null)
-                        {
-                            var anniversary = new CustomerDetailsPersonAnniversaryModel();
-                            anniversary.Name = data.Holder.KjOkyakuM;
-                            anniversary.Relation = "本人";
-                            anniversary.Event = "誕生日";
-                            anniversary.Date = birthday;
-                            data.Anniversaries.Add(anniversary);
-                        }
-
-                        var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cdKaisya, holder.CdDcstmr, (birthday == null));
-                        foreach (var family in list)
-                        {
-                            var familyBirthday = FormatBirthday(family);
-                            if (familyBirthday != null)
-                            {
-                                var anniversary = new CustomerDetailsPersonAnniversaryModel();
-                                anniversary.Name = family.KjSeimei;
-                                anniversary.Relation = family.MjZokugara;
-                                anniversary.Event = "誕生日";
-                                anniversary.Date = familyBirthday;
-                                data.Anniversaries.Add(anniversary);
-                            }
-                        }
-                    }
                 }
 
                 if (cdVcl.HasValue && cdVcl != 0)
@@ -127,10 +96,73 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
-            var staffList = this.DbContext.CustomerDetails.GetStaffPairList(cdKaisya, cdTenpo);
-            foreach (var staffDto in staffList)
+            if (cdCstmr == null || cdCstmr == 0 || string.IsNullOrEmpty(data.Holder.CdDcstmr))
             {
-                data.StaffList.Add(new CustomerDetailsPersonStaffModel(staffDto));
+                var staffList = this.DbContext.CustomerDetails.GetStaffPairList(cdKaisya, cdTenpo);
+                foreach (var staffDto in staffList)
+                {
+                    data.StaffList.Add(new CustomerDetailsPersonStaffModel(staffDto));
+                }
+            }
+
+            return data;
+        }
+
+        /// <summary>
+        /// お客様情報の他タブ情報を読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        /// <returns></returns>
+        public CustomerDetailsPersonModel LoadCustomerDetailsPersonOtherTab(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr)
+        {
+            var data = new CustomerDetailsPersonModel();
+            data.CdKaisya = cdKaisya;
+            data.Holder.CdKaisya = cdKaisya;
+            data.User.CdKaisya = cdKaisya;
+            data.Holder.CdStaffTen = cdTenpo;
+            data.User.CdStaffTen = cdTenpo;
+            data.CdVcl = cdVcl.HasValue ? cdVcl.Value : 0;
+
+            if (cdCstmr.HasValue && cdCstmr != 0)
+            {
+                // 名義人情報取得
+                var holder = this.DbContext.CustomerDetails.GetCustomer(cdCstmr.Value);
+                if (holder != null)
+                {
+                    // 家族情報取得
+                    if (!string.IsNullOrWhiteSpace(holder.CdDcstmr))
+                    {
+                        var dto = this.DbContext.CustomerDetails.GetCustomerBirthday(cdKaisya, holder.CdDcstmr);
+                        var birthday = FormatBirthday(dto);
+                        if (birthday != null)
+                        {
+                            var anniversary = new CustomerDetailsPersonAnniversaryModel();
+                            anniversary.Name = holder.KjOkyakum;
+                            anniversary.Relation = "本人";
+                            anniversary.Event = "誕生日";
+                            anniversary.Date = birthday;
+                            data.Anniversaries.Add(anniversary);
+                        }
+
+                        var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cdKaisya, holder.CdDcstmr, (birthday == null));
+                        foreach (var family in list)
+                        {
+                            var familyBirthday = FormatBirthday(family);
+                            if (familyBirthday != null)
+                            {
+                                var anniversary = new CustomerDetailsPersonAnniversaryModel();
+                                anniversary.Name = family.KjSeimei;
+                                anniversary.Relation = family.MjZokugara;
+                                anniversary.Event = "誕生日";
+                                anniversary.Date = familyBirthday;
+                                data.Anniversaries.Add(anniversary);
+                            }
+                        }
+                    }
+                }
             }
 
             return data;
