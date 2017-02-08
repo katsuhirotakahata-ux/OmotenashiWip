@@ -63,6 +63,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
         // データ取得先区分定義
         const string strKbSyutokuKikan = "1";
 
+        // J客来店目的無し時
+        const string strMokutekiJkyaku = "J予定";
+
         // 目的未入力時
         const string strMokutekiNone = "目的入力なし";
 
@@ -540,13 +543,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // ICJ目的名称
                 if (dto.CDACTITEM == "0")
                 {
-                    update.MjMokua = dto.KJKMNM ?? dto.KJ_STDKMNM ?? string.Empty;
-                    update.MjMokup = dto.KJKMNM ?? dto.KJ_STDKMNM ?? string.Empty;
+                    update.MjMokua = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
+                    update.MjMokup = dto.KJKMNM ?? dto.KJ_STDKMNM ?? strMokutekiJkyaku;
                 }
                 else
                 {
-                    update.MjMokua = dto.KJKIKKAKE ?? string.Empty;
-                    update.MjMokup = dto.KJKIKKAKE ?? string.Empty;
+                    update.MjMokua = dto.KJKIKKAKE ?? strMokutekiJkyaku;
+                    update.MjMokup = dto.KJKIKKAKE ?? strMokutekiJkyaku;
                 }
             }
             else if (dto.CDSRCSYS == 3)
