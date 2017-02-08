@@ -119,8 +119,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
             param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
 
-            param[FROMAREA] = customerDTO.TAreaCd;                  // 移動前エリアコード
-            param[FROMTABLE] = customerDTO.TableNo;                 // 移動前テーブルNo
+            if (isCreate)
+            {
+                param[FROMAREA] = null;                             // 移動前エリアコード
+                param[FROMTABLE] = null;                            // 移動前テーブルNo
+            }
+            else
+            {
+                param[FROMAREA] = customerDTO.TAreaCd;              // 移動前エリアコード
+                param[FROMTABLE] = customerDTO.TableNo;             // 移動前テーブルNo
+            }
 
             ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param); // 顧客情報更新通知
 
