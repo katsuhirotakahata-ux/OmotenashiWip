@@ -109,6 +109,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("UKETUKE_ST")]
         public string UketukeStatus { get; set; }
+        
+        /// <summary>
+        /// 車両ステータス
+        /// </summary>
+        [Column("VEHICLE_ST")]
+        public string VehicleStatus { get; set; }
 
         /// <summary>
         /// 来店通知来店目的

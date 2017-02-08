@@ -668,7 +668,8 @@
                 prev: data.areaCd,
                 next: self.areaCd,
                 tsiji: (self.app.areas[data.areaCd].category == '02' || self.app.areas[data.areaCd].category == '03') &&
-                       (self.app.areas[self.areaCd].category != '02' && self.app.areas[self.areaCd].category != '03')
+                       (self.app.areas[self.areaCd].category != '02' && self.app.areas[self.areaCd].category != '03'),
+            　　idVehicle: data.idVehicle
             };
     
             if (!L3Common.isNullOrEmpty(result)) {

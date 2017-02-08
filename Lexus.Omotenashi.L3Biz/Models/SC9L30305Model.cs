@@ -65,6 +65,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.KnSiyomei = visitor.KnSiyomei;
                     data.FgNew = visitor.FgNew;
                     data.DtUketsike = visitor.DtUketsike;
+                    data.uketukeStatus = visitor.UketukeStatus;
+                    data.vehicleStatus = visitor.VehicleStatus != null ? visitor.VehicleStatus : "00";
                     var date = visitor.DdUmodori;
                     var time = visitor.TmUmodori;
                     DateTime dateTime = DateTime.MaxValue;
@@ -78,7 +80,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     }
                     data.MJSyasyu = Util.GetShortenVehicleModelName(visitor.MjSyasyu);
                     data.NoNoseiri = visitor.NoNoseiri;
-                    data.CdUmokuteki = visitor.CdUmokuteki;
+                    data.CdUmokuteki = visitor.CdUmokuteki != null ? visitor.CdUmokuteki : "10";
                     if (!string.IsNullOrEmpty(visitor.MjUmokuteki) && visitor.UketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                     {
                         data.MjMokuteki = visitor.MjUmokuteki;
@@ -207,6 +209,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 整理ナンバー
         /// </summary>
         public string NoNoseiri { get; set; }
+
+        /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        public string uketukeStatus { get; set; }
+
+        /// <summary>
+        /// 車両ステータス
+        /// </summary>
+        public string vehicleStatus { get; set; }
 
         /// <summary>
         /// 来店目的コード

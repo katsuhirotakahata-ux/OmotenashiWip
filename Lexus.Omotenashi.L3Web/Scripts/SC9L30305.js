@@ -187,6 +187,10 @@ var app = {
              */
             ErrMsg: '',
 
+            /**
+             * 作業遅延時間
+             */
+            DelayAlertTime: 0
         },
 
 
@@ -279,6 +283,16 @@ var app = {
              * @type {string}
              */
             this.companion = '';
+            /**
+             * 車両ステータス
+             * @type {decimal}
+             */
+            this.vehicleStatus = '';
+            /**
+             * 整理番号
+             * @type {string}
+             */
+            this.uketukeStatus = '';
             /**
              * 来店目的コード
              * @type {string}
@@ -434,6 +448,8 @@ var app = {
                             visitor.scName = customer.KjTanscmei;
                             visitor.isTaiten = true;
                             visitor.hkDate = customer.HkDate;
+                            visitor.uketukeStatus = customer.uketukeStatus;
+                            visitor.vehicleStatus = customer.vehicleStatus;
 
                             visitor.facePix = customer.MjSkaoimg;
 
@@ -588,6 +604,7 @@ var log = new L3Log(L30305Const.FUNC_ID, L30305Model.Setting.PushUser);
 $(function () {
     app.ev = riot.observable();
     app.pathPrefix = L30305Model.Setting.PathPrefix;
+    app.delayAlertTime = L30305Model.Setting.DelayAlertTime;    // 設定値マスタから作業直前基準値を取得
     app.faceCameraImagePrefix = L30305Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
     riot.mixin(L30305Const.MIXIN, app);
 

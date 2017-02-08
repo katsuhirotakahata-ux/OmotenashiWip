@@ -335,9 +335,9 @@
         self.updateAlertStatus();
         
     　　// 退店済
-        if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
-           return 'L30302-status-complete';
-        }
+        //if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
+        //  return 'L30302-status-complete';
+        //}
         
         // 受付未完了は待ちとする
         if ( self.visitor.uketukeStatus != '30'){
@@ -365,7 +365,7 @@
             // 作業完了
             if (self.visitor.vehicleStatus == '31'){
                 return 'L30302-status-complete';
-            }
+            } 
                 
             if (self.isIncomplete) {
                 // 遅延
@@ -376,6 +376,13 @@
                 return 'L30302-status-warning';
             }
             else {
+                // 作業中であれば
+                if( self.visitor.vehicleStatus == '21' || 
+                    self.visitor.vehicleStatus == '22' || 
+                    self.visitor.vehicleStatus == '23') {
+                  return 'L30302-status-normal';
+                }
+            
                 // 正常
                 return 'L30302-status-wait';
             }
@@ -401,8 +408,7 @@
 
         // 空以外 or サービスと洗車以外は通常表示
         if ( L3Common.isNullOrEmpty(targetDate) || 
-            (self.visitor.purposeCode != '10' && self.visitor.purposeCode != '20' ) || 
-            (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten)) {
+            (self.visitor.purposeCode != '10' && self.visitor.purposeCode != '20' )) {
             
             // 引き渡し予定時間が空の場合は通常表示
             self.isDelayWarning = false;

@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Configuration;
 using System.Diagnostics;
+using System.Linq;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -72,6 +74,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // エラーメッセージ
             ViewBag.ErrMsg = Message[Msg.MSG30305001];
+
+            var l0Context = new L0ServiceContext(FUNC_ID, Context);
+            ck.SettingMaster = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03);
+            ViewBag.DelayAlertTime = ck.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.DELAY_ALERT_TIME).SettingValue;
 
             try
             {
