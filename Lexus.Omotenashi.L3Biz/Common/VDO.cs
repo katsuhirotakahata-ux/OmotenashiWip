@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Diagnostics;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
@@ -33,6 +33,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// 端末ID
         /// </summary>
+        [Obsolete]
         public string TanmatuID { get; set; }
 
         /// <summary>

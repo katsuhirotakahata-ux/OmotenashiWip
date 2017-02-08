@@ -121,7 +121,7 @@
         onclick="{onClick}"
         style="width: {opts.width};">
         <div class="L30402-row" style="align-items: flex-end; justify-content: space-between;">
-            <span class="L30402-font-normal L30402-atom">{carModel}</span>
+            <span class="L30402-font-normal L30402-atom L30402-text-omit">{carModel}</span>
             <span class="L30402-font-normal L30402-atom">{carColor}</span>
             <span class="L30402-font-large L30402-atom">{carNo}</span>
         </div>
