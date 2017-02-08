@@ -367,6 +367,7 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\button_blue.png" />
     <Content Include="Image\Common\FaceCancel.png" />
     <Content Include="Image\Common\Answering.png" />
     <Content Include="Image\Common\arrow_left.png" />
