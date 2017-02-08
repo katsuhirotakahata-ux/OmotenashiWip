@@ -88,8 +88,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttId">来店通知ID</param>
         /// <param name="cstmrId">顧客ID</param>
+        /// <param name="isCreate">チップ新規作成フラグ</param>
         /// <returns></returns>
-        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId)
+        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, bool isCreate = false)
         {
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -99,13 +100,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo tenpoCd)");
 
             // 顧客情報の取得（客リストの基準）
-            var customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, cstmrId);
+            var customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, 1);
 
             if (customerDTO.CustomerID == null)
             {   // 客リストにデータが存在しない場合
 
                 // 顧客情報の取得（来店通知の名義人基準）
-                customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, cstmrId);
+                customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, 1);
             }
 
             var param = new Dictionary<string, string>();
@@ -117,6 +118,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[AREA] = customerDTO.TAreaCd;                      // 店内エリアコード
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
             param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
+
+            if (isCreate)
+            {
+                param[FROMAREA] = null;                             // 移動前エリアコード
+                param[FROMTABLE] = null;                            // 移動前テーブルNo
+            }
+            else
+            {
+                param[FROMAREA] = customerDTO.TAreaCd;              // 移動前エリアコード
+                param[FROMTABLE] = customerDTO.TableNo;             // 移動前テーブルNo
+            }
+
             ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param); // 顧客情報更新通知
 
             return SUCCESS;
@@ -132,7 +145,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="fromArea"></param>
         /// <param name="toArea"></param>
         /// <returns></returns>
-        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string fromArea, string toArea, string tableNo)
+        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string fromArea, string tableNo)
         {
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -143,9 +156,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 移動元エリア
             if (string.IsNullOrEmpty(fromArea))
                 throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo fromArea)");
-            // 移動先エリア
-            if (string.IsNullOrEmpty(toArea))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo toArea)");
             // テーブルNoはnullの場合がありえる
 
             // 顧客情報の取得（客リストの基準）
@@ -171,6 +181,56 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[FROMAREA] = fromArea;                             // 移動前エリアコード
             param[FROMTABLE] = tableNo;                             // 移動前テーブルNo
             
+            // 顧客情報更新通知
+            ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param);
+
+            return SUCCESS;
+        }
+
+        /// <summary>
+        /// 顧客情報更新通知(チップコピー時)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="chipKb"></param>
+        /// <returns></returns>
+        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb)
+        {
+            // 会社コード
+            if (string.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo kaisyaCd)");
+            // 店舗コード
+            if (string.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo tenpoCd)");
+            // チップ区分
+            if (string.IsNullOrEmpty(chipKb))
+                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo chipKb)");
+
+            var ucm = GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo);
+
+            var customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, ucm.CustomerId);
+            if (customerDTO.CustomerID == null)
+            {   // 客リストにデータが存在しない場合
+
+                // 顧客情報の取得（来店通知の名義人基準）
+                customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, ucm.CustomerId);
+            }
+
+            var param = new Dictionary<string, string>();
+            param[RTT] = rttId.ToString();                          // 来店通知ID
+            param[CUSTOMER] = customerDTO.CustomerID.ToString();    // 顧客ID
+            param[TABLE] = customerDTO.TableNo;                     // テーブルNo
+            param[OKYAKUSEI] = customerDTO.OkyakuSei;               // お客様姓(カナ)
+            param[OKYAKUMEI] = customerDTO.OkyakuMei;               // お客様名(カナ)
+            param[AREA] = customerDTO.TAreaCd;                      // 店内エリアコード
+            param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
+            param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
+
+            param[FROMAREA] = customerDTO.TAreaCd;                  // 移動前エリアコード
+            param[FROMTABLE] = customerDTO.TableNo;                 // 移動前テーブルNo
+
             // 顧客情報更新通知
             ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param);
 
