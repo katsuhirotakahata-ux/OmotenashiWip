@@ -163,7 +163,19 @@ OC9L00212.setReadOnly = function (readOnly) {
 OC9L00212.setModel = function (data) {
     $(".popupChip.bookChip2").html(data);
 
-    Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
+    var date = new Date();
+    var nowDate = ('00' + (date.getMonth() + 1)).slice(-2) + "/" + ('00' + (date.getDate())).slice(-2);
+    var inputData = $("#modoriDate").val();
+    if (inputData == nowDate) {
+        // 選択されて日付が本日の場合、戻り時間の表示を現在時刻以降にする
+        OC9L00221.setTimebox($("#modoriTime"), $("#ModoriTimeInterval").val(), true);
+    }
+    else {
+        // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
+        OC9L00221.setTimebox($("#modoriTime"), $("#ModoriTimeInterval").val(), false);
+    }
+
+    //Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
 
     $('#modoriDate').datepicker({
         showWeek: false,
@@ -195,6 +207,20 @@ OC9L00212.setModel = function (data) {
         $("#sntagymeMj").val($("#sntagymeMj").val() + "\n");
     }
 
+    // 戻り日付変更
+    $(document).on("change", "#modoriDate", function () {
+        var inputData = $(this).val();
+        var date = new Date();
+        var nowDate = ('00' + (date.getMonth() + 1)).slice(-2) + "/" + ('00' + (date.getDate())).slice(-2);
+        if (inputData == nowDate) {
+            // 選択されて日付が本日の場合、戻り時間の表示を現在時刻以降にする
+            OC9L00221.setTimebox($("#modoriTime"), $("#ModoriTimeInterval").val(), true);
+        }
+        else {
+            // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
+            OC9L00221.setTimebox($("#modoriTime"), $("#ModoriTimeInterval").val(), false);
+        }
+    });
 }
 
 /**

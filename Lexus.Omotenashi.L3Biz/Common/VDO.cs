@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Diagnostics;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
@@ -14,7 +15,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
     /// </summary>
     public class CommonKey
     {
-        
         /// <summary>
         /// ユニークキー
         /// </summary>
@@ -58,6 +58,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
                 {
                     // ストップウォッチの初期化
                     _swTime = Stopwatch.StartNew();
+                    swTime.Reset();
                 }
                 return _swTime;
             }
@@ -66,7 +67,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public CommonKey() 
+        public CommonKey()
         {
             this.KaisyaCd = "";
             this.TenpoCd = "";
@@ -74,7 +75,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
             this.SettingMaster = new List<SettingMasterModel>();
 
             // 処理キーを生成する
-            Random cRandom = new System.Random((int)DateTime.Now.Ticks);
+            Random cRandom = new System.Random();
             uKey = cRandom.Next(99999999);
         }
 

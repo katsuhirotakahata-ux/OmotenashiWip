@@ -35,5 +35,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ご用命入力補助
         /// </summary>
         public List<SettingMasterDTO> InputAssistanceList { get; set; }
+
+        /// <summary>
+        /// 戻り予定時間の表示間隔
+        /// </summary>
+        public string ModoriTimeInterval { get; set; }
     }
 }

@@ -324,6 +324,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
             var rd = new RegistDeliveredCar();
+            ck.KaisyaCd = "01";
+            ck.TenpoCd = "77 ";
+
+            var rttCd = 750;
+            var cstmrCd = 5081;
 
             switch (pattern)
             {

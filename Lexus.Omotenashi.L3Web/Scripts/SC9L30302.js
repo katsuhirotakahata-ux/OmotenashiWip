@@ -663,8 +663,8 @@ var closePopUpTeicyaJisseki;
                 + '&staffName=' + name;
             L3Common.openPopup({
                 id: L30302.POPUP,
-                size: [275, 960],
-                posi: [37.5, 25],
+                size: [415, 960],
+                posi: [34.5, 25],
                 src: url,
                 zidx: 999
             });
@@ -692,7 +692,7 @@ var closePopUpTeicyaJisseki;
          * @param {string} area - 移動先店内エリアCD
          * @return {Deferred}
          */
-        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji, aIdVehicle) {
+        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji, aTableNo, aIdVehicle) {
             // お客様位置登録API実行
             var p = self.post(L30302Model.Setting.Action.MoveVisitor,
                 {
@@ -701,6 +701,7 @@ var closePopUpTeicyaJisseki;
                     next: aNext,
                     chipNo: aChipNo,
                     tsiji: aTsiji,
+                    tableNo: aTableNo,
                     idVehicle: aIdVehicle
                 });
             return p;
@@ -810,12 +811,11 @@ var closePopUpTeicyaJisseki;
 
                 app.areas[areaCd].count = response.count;
                 app.areas[areaCd].max = response.max;
-                app.areas[areaCd].kbManseki = response.kbManseki;
 
                 self._syncList(
                     response.visitors,
                     app.areas[areaCd].visitors,
-                    function(a, b) {
+                    function (a, b) {
                         return a.id == b.id && a.chipNo == b.chipNo
                     });
 
@@ -849,7 +849,7 @@ var closePopUpTeicyaJisseki;
         /**
          * 全エリアデータ取得・更新
          */
-        self.updateAllArea = function() {
+        self.updateAllArea = function () {
             var p = self._get(L30302Model.Setting.Action.GetAllAreaData);
             p.done(function (response) {
                 if (response instanceof Array) {
@@ -890,7 +890,6 @@ var closePopUpTeicyaJisseki;
                 }
             });
             return p;
-
         };
 
         /**
@@ -1438,14 +1437,16 @@ $(function () {
                     break;
                 case 4030:                                                   // 人エリア移動通知：VISITOR_TENPO_POSITION
                     // 移動元・移動先の2エリアを更新
+                    var areas = [];
                     var prev = L30302.NOTIFY_ID.props.movePrevTenpoArea;
                     if (prev in elm.para) {
-                        updateArea(elm.para[prev]);
+                        areas.push(elm.para[prev]);
                     }
                     var next = L30302.NOTIFY_ID.props.moveNextTenpoArea;
                     if (next in elm.para) {
-                        updateArea(elm.para[next]);
+                        areas.push(elm.para[next]);
                     }
+                    updateAreas(areas);
                     break;
                 case 4040:                                                   // 作業完了通知：VISITOR_TENPO_POSITION
                     updateChipsWorkStatus(elm.para);
@@ -1600,7 +1601,7 @@ $(function () {
             return;
 
         // お客様位置登録API実行
-        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.idVehicle);
+        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo, data.idVehicle);
         m.done(function (returnCode) {
             if (returnCode == 0) {
             }
@@ -1749,7 +1750,7 @@ $(function () {
                     }
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.idVehicle);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo, data.idVehicle);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                         }
@@ -1766,7 +1767,7 @@ $(function () {
                     gPushQueue.StopMonitor();
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.idVehicle);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo, data.idVehicle);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                             var mp = biz.mergeChip(data.id, data.chipNo, data.next);

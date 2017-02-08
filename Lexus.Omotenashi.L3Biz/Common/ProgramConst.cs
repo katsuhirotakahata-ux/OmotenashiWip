@@ -82,6 +82,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
             public static readonly int TenpoCode = 3;
 
             /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            public static readonly int TenpoAreaCode = 2;
+
+            /// <summary>
             /// 来店通知ID
             /// </summary>
             public static readonly int NotifyVisitCode = 10;

@@ -5,12 +5,12 @@
         display: block;
     }
     .L30305-area {
-      border-style: solid;
-      border-width: 2px;
-      border-color: rgba(255, 255, 255, 0.3);
-      background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+        border-style: solid;
+        border-width: 2px;
+        border-color: rgba(255, 255, 255, 0.3);
+        background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+        background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+        background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
         border-radius: 5px;
         float: left;
         height: 100%;
@@ -21,9 +21,9 @@
     }
 
     .L30305-title-area {
-      background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
         border-radius: 5px;
         color: white;
         float: none;
@@ -40,17 +40,17 @@
     }
 
     .L30305-visitor-scroll {
+        align-items: flex-start;
+        display: flex;
+        flex-wrap: wrap;
         height: 890px;
         overflow-y: scroll;
         width: 1620px;
+        transform: translateZ(0);
     }
 
     .L30305-visitor {
-        float: left;
-        margin-top: 5px;
-    }
-
-    .L30305-parentvisitor{
+        flex: 0 0 auto;
         margin: 5px;
         width: 310px;
     }
@@ -105,9 +105,7 @@
         <div class="L30305-visitor-parent">
             <div id="L30305-visitor-scroll" class="L30305-visitor-scroll">
                 <div class="L30305-visitor" each="{visitors}">
-                    <div class="L30305-parentvisitor">
-                        <chip rttId="{id}" chipno="{chipNo}" idVehicle="{idVehicle}" areaCd="TAITEN" />
-                    </div>
+                    <chip rttId="{id}" chipno="{chipNo}" areaCd="TAITEN" />
                 </div>
             </div>
         </div>

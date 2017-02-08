@@ -58,13 +58,44 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public List<SC9L00402Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
         {
-            List<SC9L00402Detail> dto = new List<SC9L00402Detail>();
+            List<SC9L00402Detail> allInOne = new List<SC9L00402Detail>();
 
-            DataTable AllInOne = this.DbContext.SC9L00402.GetCarAndCostomerInfoList(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
+            //ai21を検索する	
+            DataTable ai21Dt = this.DbContext.SC9L00402.GetCarAndCostomerInfoListForAi21(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, null);
+            CommonUtil.SetDTOListValueFromDataTable(allInOne, ai21Dt);
 
-            CommonUtil.SetDTOListValueFromDataTable(dto, AllInOne);
+            List<SC9L00402Detail> icj = new List<SC9L00402Detail>();
+            //i-CROP-Jを検索する	
+            DataTable icjDt = this.DbContext.SC9L00402.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, null);
+            CommonUtil.SetDTOListValueFromDataTable(icj, icjDt);
+            foreach (var item in icj)
+            {
+                if (!allInOne.Exists(
+                    t => t.KjRikusim == item.KjRikusim
+                    && t.CdNogyotai == item.CdNogyotai
+                    && t.KbNosyasyu == item.KbNosyasyu
+                    && t.NoNoseiri == item.NoNoseiri))
+                {
+                    allInOne.Add(item);
+                }
+            }
 
-            return dto;
+            var omtns = new List<SC9L00402Detail>();
+            DataTable omtnsDt = this.DbContext.SC9L00402.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
+            CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
+            foreach (var item in omtns)
+            {
+                if (!allInOne.Exists(
+                    t => t.KjRikusim == item.KjRikusim
+                    && t.CdNogyotai == item.CdNogyotai
+                    && t.KbNosyasyu == item.KbNosyasyu
+                    && t.NoNoseiri == item.NoNoseiri))
+                {
+                    allInOne.Add(item);
+                }
+            }
+
+            return allInOne;
         }
 
         /// <summary>

@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -35,6 +36,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #region 人管理データ取得API群
 
+        #region エリア情報一覧取得サービス
         /// <summary>
         /// エリア情報一覧取得サービス
         /// </summary>
@@ -110,7 +112,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             return resData;
         }
+        #endregion
 
+        #region エリア内顧客情報一覧取得
         /// <summary>
         /// エリア内顧客情報一覧取得
         /// </summary>
@@ -237,7 +241,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
             //return result;
             #endregion
         }
+        #endregion
 
+        #region 顧客詳細情報取得
         /// <summary>
         /// 顧客詳細情報取得
         /// </summary>
@@ -315,6 +321,83 @@ namespace Lexus.Omotenashi.L3Web.WebService
             Log.Trace("顧客詳細情報取得 終了");
             return resData;
         }
+        #endregion
+
+        #region 近辺エリア顧客情報一覧取得IF
+        /// <summary>
+        /// 近辺エリア顧客情報一覧取得
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30330ResponseXmlData IC9L30330(string paraXml)
+        {
+            Log.Trace("近辺エリア顧客情報一覧取得 開始");
+
+            const string FUNC_ID = "IC9L30330";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30330RequestXmlData xmlData = null;         // RequestXML
+            IC9L30330ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30330Model> customerInfoList = null;   // 店内顧客情報
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+            var ck = new CommonKey();                       // 共通キークラス
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                // 文字列を読み込む
+                xmlData = ReadXml<IC9L30330RequestXmlData>(paraXml);
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30330Service.CheckXmlData(xmlData);
+
+                // 共通キークラスにデータ挿入
+                ck.KaisyaCd = xmlData.Detail.CdKaisya;
+                ck.TenpoCd = xmlData.Detail.CdTenpo;
+
+                // 店内顧客情報の取得
+                customerInfoList = l3ServiceContext.IC9L30330Service.GetCustomerInfoAppleWatch(ck, xmlData.Detail.AreaCode);
+
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30330Service.CreateResponseXml(ck, resultCode, message, customerInfoList, rcvTime);
+
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, WriteXml<IC9L30330ResponseXmlData>(resData));
+
+            Log.Trace("近辺エリア顧客情報一覧取得 終了");
+            return resData;
+        }
+        #endregion
+
+        #endregion
 
         #endregion
 
@@ -602,8 +685,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 return writer.ToString();
             }
         }
-
-        #endregion
 
         #endregion
 

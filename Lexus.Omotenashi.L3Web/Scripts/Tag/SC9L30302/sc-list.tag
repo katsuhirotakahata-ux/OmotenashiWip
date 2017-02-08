@@ -31,7 +31,6 @@
         box-shadow:0px 2px 6px 1px #0f0f0f;
         box-sizing: border-box;
         color: white;
-        cursor:default;
         display: block;
         float: none;
         font-size: 20px;
@@ -39,6 +38,8 @@
         padding: 8px;
         text-align: center;
         vertical-align: middle;
+        cursor:default;
+        
     }
     .L30302-sc-title-text {
        margin: 0;
@@ -150,7 +151,7 @@
     };
     self.app.ev.on('UpdateSchedule', self.onUpdateSchedule);
 
-    self.one('unmount', function() {
+    self.on('unmount', function() {
         self.app.ev.off('UpdateSchedule', self.onUpdateSchedule);
 
         delete self._onDragEnter;

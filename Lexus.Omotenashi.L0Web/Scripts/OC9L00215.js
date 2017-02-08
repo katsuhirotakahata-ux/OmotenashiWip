@@ -172,13 +172,11 @@ OC9L00215.GetSameTenpoAreaChipCnt = function () {
                             if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
                                 OC9L00215.CallbackIsMargeChip(false);
                             }
-                            $('#OC9L00215-confirm-dialog').dialog('close');
                         },
                         'はい': function () {
                             if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
                                 OC9L00215.CallbackIsMargeChip(true);
                             }
-                            $('#OC9L00215-confirm-dialog').dialog('close');
                         }
                     }
                 });

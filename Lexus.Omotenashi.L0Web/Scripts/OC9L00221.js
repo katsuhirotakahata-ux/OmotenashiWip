@@ -28,36 +28,43 @@ OC9L00221.setTimebox = function(element, interval, after) {
     minTime = ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
   }
 
-  element.timepicker({
-    'step': interval,
-    'minTime': minTime,
-    'maxTime': '23:59',
-    'timeFormat': 'H:i'
-  });
+  if (element.hasClass('ui-timepicker-input')) {
+    // timepicker のオプション変更
+    element.timepicker('option', 'step', interval);
+    element.timepicker('option', 'minTime', minTime);
+  } else {
+    // timepicker の初期化
+    element.timepicker({
+      'step': interval,
+      'minTime': minTime,
+      'maxTime': '23:59',
+      'timeFormat': 'H:i'
+    });
 
-  // 日本語入力中は制御しない
-  element.on('compositionstart', function() {
-    OC9L00221.convertTimeMode = false;
-  });
+    // 日本語入力中は制御しない
+    element.on('compositionstart', function() {
+      OC9L00221.convertTimeMode = false;
+    });
 
-  // 日本語入力確定で入力変換を行う
-  element.on('compositionend', function() {
-    OC9L00221.convertTimeMode = true;
-    OC9L00221.convertTime(this);
-  });
-
-  // 日本語入力中でない文字入力で入力変換を行う
-  element.on('keyup', function() {
-    if (OC9L00221.convertTimeMode) {
+    // 日本語入力確定で入力変換を行う
+    element.on('compositionend', function() {
+      OC9L00221.convertTimeMode = true;
       OC9L00221.convertTime(this);
-    }
-  });
+    });
 
-  // フォーカス喪失時に時刻を確定する
-  element.on('blur', function() {
-    OC9L00221.convertTime(this);
-    OC9L00221.commitTime(this);
-  });
+    // 日本語入力中でない文字入力で入力変換を行う
+    element.on('keyup', function() {
+      if (OC9L00221.convertTimeMode) {
+        OC9L00221.convertTime(this);
+      }
+    });
+
+    // フォーカス喪失時に時刻を確定する
+    element.on('blur', function() {
+      OC9L00221.convertTime(this);
+      OC9L00221.commitTime(this);
+    });
+  }
 };
 
 /**
