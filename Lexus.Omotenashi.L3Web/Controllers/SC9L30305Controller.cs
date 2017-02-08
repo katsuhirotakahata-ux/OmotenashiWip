@@ -175,6 +175,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 }
 
+                // 顧客情報更新通知
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(ck.KaisyaCd, ck.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId));
+
                 // コミット
                 this.Context.Success();
                 

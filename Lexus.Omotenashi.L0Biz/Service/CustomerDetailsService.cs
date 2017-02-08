@@ -429,6 +429,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string NYUSYUKKO_NOSYA = "22";
 
         /// <summary>
+        /// 予約時間入力表示間隔のデフォルト値
+        /// </summary>
+        private const int RESERVATION_TIME_INTERVAL_DEFAULT = 15;
+
+        /// <summary>
+        /// 予約時間入力表示間隔の設定値マスタ業務ブロックコード
+        /// </summary>
+        private const string RESERVATION_TIME_INTERVAL_BLOCK_CD = "L01";
+
+        /// <summary>
+        /// 予約時間入力表示間隔の設定値マスタ設定値コード
+        /// </summary>
+        private const string RESERVATION_TIME_INTERVAL_SETTING_CD = "0002";
+
+        /// <summary>
         /// 予約情報を読み込みます。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -501,6 +516,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 reserve.DtYoyaku = DateTime.Now.ToString("yyyyMMdd");
                 reserve.Checked = true;
                 data.ReserveList.Add(reserve);
+            }
+
+            // 予約時間入力表示間隔を設定
+            data.TimeInterval = RESERVATION_TIME_INTERVAL_DEFAULT;
+            var sm = ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo,
+                RESERVATION_TIME_INTERVAL_BLOCK_CD, RESERVATION_TIME_INTERVAL_SETTING_CD);
+            if (sm != null)
+            {
+                int interval;
+                if (int.TryParse(sm.SettingValue, out interval))
+                {
+                    data.TimeInterval = interval;
+                }
             }
 
             return data;

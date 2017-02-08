@@ -47,8 +47,31 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     _ck = new CommonKey();
                     _ck.KaisyaCd = UserInfo.CdKaisya;
                     _ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
+                    _ck.SettingMaster = SettingMaster.ToList();
                 }
                 return _ck;
+            }
+        }
+
+        private const string SETTING_MASTER_KEY = "L3SettingMaster";
+        /// <summary>
+        /// 設定値マスタキャッシュ
+        /// </summary>
+        private IEnumerable<SettingMasterModel> SettingMaster
+        {
+            get
+            {
+                if (Session[SETTING_MASTER_KEY] == null)
+                {
+                    var l0Context = new L0ServiceContext(FUNC_ID, Context);
+                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserInfo.CdSyain, FUNC_ID + "-GetSettingMaster"));
+                    var settingMaster = l0Context.SettingMaster.GetSettingMaster(_ck.KaisyaCd, _ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03).ToList();
+                    // SCスタッフ区分はL0にあるため別に取得し登録
+                    settingMaster.Add(
+                         l0Context.SettingMaster.GetSettingMaster(_ck.KaisyaCd, _ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L00, "0007"));
+                    Session.Add(SETTING_MASTER_KEY, settingMaster);
+                }
+                return (IEnumerable<SettingMasterModel>)Session[SETTING_MASTER_KEY];
             }
         }
 
@@ -106,13 +129,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdKaisya = CommonKey.KaisyaCd;
             ViewBag.CdTenpo = CommonKey.TenpoCd;
 
-            var l0Context = new L0ServiceContext(FUNC_ID, Context);
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserInfo.CdSyain, FUNC_ID + "-GetSettingMaster"));
-            CommonKey.SettingMaster = l0Context.SettingMaster.GetSettingMaster(_ck.KaisyaCd, _ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03);
-            Session.Add(FUNC_ID + "-SettingMaster", CommonKey.SettingMaster);
-
-            ViewBag.DelayAlertTime = CommonKey.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.DELAY_ALERT_TIME).SettingValue;
-            ViewBag.AutoRefreshInterval = CommonKey.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL).SettingValue;
+            ViewBag.DelayAlertTime = SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.DELAY_ALERT_TIME).SettingValue;
+            ViewBag.AutoRefreshInterval = SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL).SettingValue;
             try
             {
                 ViewBag.FaceCameraImagePathBase =
@@ -128,6 +146,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
             return View(Model);
+        }
+
+        [HttpGet]
+        public ActionResult GetInitialData()
+        {
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
+            try
+            {
+                var ret = GetAreaLayoutRaw();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -315,7 +361,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="tsiji"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tsiji, decimal? idVehicle)
+        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tableNo, string tsiji, decimal? idVehicle)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -326,6 +372,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.TAreaCd = next;
                 va.TSijiFlag = Boolean.Parse(tsiji);
                 var ret = Context.SC9L30302.MoveVisitor(CommonKey, va, prev, idVehicle);
+
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                var cstmrId = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo)).CustomerId;
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, next, tableNo);
 
                 return Json(ret);
             });
@@ -385,6 +435,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
 
                 var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo, veDelivery, nousya);
+
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId));
                 
                 return Json(ret);
             });
@@ -804,9 +857,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// トランザクション処理ラッパー
         /// </summary>
         /// <param name="action"></param>
+        /// <param name="notify"></param>
         /// <returns></returns>
         private ActionResult Wrapper(Func<ActionResult> action, string param = "")
         {
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, action.Method.Name));
 
             try
             {
@@ -820,6 +875,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Success();
 
                 Log.Trace(ck.StopWatchEnd());
+
                 return ret;
             }
             catch (ArgumentException ex)

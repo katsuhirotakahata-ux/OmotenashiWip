@@ -599,7 +599,8 @@
             cstmr: self.visitor.cstmrId,
             idVehicle: self.visitor.idVehicle,
             nousya: false,
-            kbRchip: self.visitor.chipType
+            kbRchip: self.visitor.chipType,
+            tableNo: self.visitor.tableNo
         }
         // IEだと"text/plain"を指定すると例外が発生する
         //e.dataTransfer.setData("text/plain", JSON.stringify(data));

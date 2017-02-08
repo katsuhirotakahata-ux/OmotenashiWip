@@ -130,6 +130,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 固定駐車エリアコード
             /// </summary>
             public const string FIXED_PARKING_AREA_CODE = "0012";
+
+            /// <summary>
+            /// SCスタッフ在店設定画面戻り時間間隔
+            /// </summary>
+            public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
         }
 
 
@@ -228,6 +233,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 徒歩
                 /// </summary>
                 public static readonly string WALK = "1";
+            }
+
+            /// 受付時待ち外出区分
+            /// </summary>
+            public static class KB_UMATIGAISYUTU
+            {
+                /// <summary>
+                /// 待ち
+                /// </summary>
+                public static readonly string WAIT = "1";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public static readonly string OUT = "2";
             }
         }
 
@@ -504,7 +524,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// スケジュール区分 6：店頭当番
                 /// </summary>
                 public const string STOREDUTY = "6";
-
             }
             #endregion
 

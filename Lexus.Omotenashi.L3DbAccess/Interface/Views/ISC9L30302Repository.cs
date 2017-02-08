@@ -85,7 +85,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        DataTable GetStaffData(string kaisyaCd, string tenpoCd);
+        DataTable GetStaffData(string kaisyaCd, string tenpoCd, string scCode);
         /// <summary>
         /// 満席フラグ設定
         /// </summary>

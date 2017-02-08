@@ -24,5 +24,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_SAKUSEI")]
         public DateTime? sakuseiDt { get; set; }
     }
+
+    public class VisitorRaitenInfoDTO
+    {
+        [Column("CD_UKEST")]
+        public string cdUketukeStatus { get; set; }
+
+        [Column("KB_UMATIGAISYUTU")]
+        public string kbMatiGaisyutu { get; set; }
+
+        [Column("CD_UMOKUTEKI")]
+        public string cdUmokuteki { get; set; }
+    }
+
 }
 

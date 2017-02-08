@@ -88,7 +88,6 @@
     <script>
     var self = this;
     self.app = riot.mixin('App');
-
     self.id = opts.sc;
     self.name = self.app.staffs[self.id].name;
     self.category = self.app.staffs[self.id].category;
@@ -190,12 +189,14 @@
     };
 
     self.on('unmount', function() {
-        delete self._onDragStart;
-        delete self._onDragEnter;
-        delete self._onDragEnd;
-        delete self._onClick;
-        delete self.backColor;
-        delete self.status;
+       delete self._onDragStart;
+       delete self._onDragEnter;
+       delete self._onDragEnd;
+       delete self._onClick;
+       delete self.backColor;
+       delete self.status;
     });
+
+    self.update();
     </script>
 </sc-chip>

@@ -34,17 +34,11 @@
       z-index: 0;
       }
       .L30302-title-color-green {
-          background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-          background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-          background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
           background-image: -moz-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
           background-image: -webkit-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
           background-image: -ms-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
       }
       .L30302-title-color-black {
-          background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-          background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-          background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
           background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
           background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
           background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
@@ -137,9 +131,6 @@
       border-width: 1px;
       border-color: rgb(0, 0, 0);
       border-radius: 3px;
-      background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
       background-image: -moz-linear-gradient( 90deg, rgba(128,128,128,0.5) 0%, rgba(255,255,255,0.5) 100%);
       background-image: -webkit-linear-gradient( 90deg, rgba(128,128,128,0.5) 0%, rgba(255,255,255,0.3) 100%);
       background-image: -ms-linear-gradient( 90deg, rgba(128,128,128,0.5) 0%, rgba(255,255,255,0.5) 100%);
@@ -685,8 +676,39 @@
     };
 
     // 来店と外出エリアはサーバーの並び替えを正とする
-    if ((self.area.category != '02') && (self.area.category != '03')){
-       self.visitors.sort(self._comp);
+    if (self.area.category == '02') {
+        self.visitors.sort(function(a, b) {
+            var aDate = L3Common.toDateFromCSStr(a.entryDate);
+            var bDate = L3Common.toDateFromCSStr(b.entryDate);
+            return aDate.getTime() - bDate.getTime();
+        });
+    }
+    else if (self.area.category == '03') {
+        self.visitors.sort(function(a, b) {
+            var aa = L3Common.toDateFromCSStr(a.entryDate).getTime();
+            var bb = L3Common.toDateFromCSStr(b.entryDate).getTime();
+            if (a.uketukeStatus == '30' && a.kbOutsideDate == '2' &&
+                b.uketukeStatus == '30' && b.kbOutsideDate == '2') 
+            {
+                if (!L3Common.isNullOrEmpty(a.outsideDate) && L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    return -1;
+                }
+                else if (L3Common.isNullOrEmpty(a.outsideDate) && !L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    return 1;
+                }
+                else if (!L3Common.isNullOrEmpty(a.outsideDate) && !L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    aa = L3Common.toDateFromCSStr(a.outsideDate).getTime();
+                    bb = L3Common.toDateFromCSStr(b.outsideDate).getTime();
+                }
+            }
+            return aa - bb;
+        });
+    }
+    else {
+        self.visitors.sort(self._comp);
     }
     // 行単位にデータを整理(呈茶指示フラグが変更される可能性がある為毎回実行する)
     self.rows = self.initScrollIndex(self.visitors);

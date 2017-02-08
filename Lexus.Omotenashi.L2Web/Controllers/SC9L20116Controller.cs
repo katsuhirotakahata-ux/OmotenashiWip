@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // パラメータ．処理タイプが「0：受付登録」の場合
                     // 来店目的情報を更新する
-                    this.Context.SC9L20116Service.UpdateNotifyVisitInfo(notifyVisitId, DateTime.Now, L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete, UserInfo.CdSyain);
+                    //this.Context.SC9L20116Service.UpdateNotifyVisitInfo(notifyVisitId, DateTime.Now, L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete, UserInfo.CdSyain);
 
                     //AC9L30312_来店者情報登録APIの呼び出し
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
@@ -320,13 +320,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 // SC9L20128 来店通知(AS、警備用）へのPush通知
-                if (displayType == "0")
-                {
-                    // パラメータ．処理タイプが「0：受付登録」の場合のみ実施
-                    pushParams = new Dictionary<string, string>();
-                    pushParams.Add("TUTI", notifyVisitId.ToString());
-                    l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2080", pushParams);
-                }
+                //if (displayType == "0")
+                //{
+                //    // パラメータ．処理タイプが「0：受付登録」の場合のみ実施
+                //    pushParams = new Dictionary<string, string>();
+                //    pushParams.Add("TUTI", notifyVisitId.ToString());
+                //    l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2080", pushParams);
+                //}
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             }

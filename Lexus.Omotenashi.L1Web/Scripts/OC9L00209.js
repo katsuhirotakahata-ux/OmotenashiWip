@@ -39,6 +39,11 @@ OC9L00209.yoyakuId = 0;
 OC9L00209.rttCd = 0;
 
 /**
+ * 予約時間入力表示間隔
+ */
+OC9L00209.timeInterval = 15;
+
+/**
  * データが更新されたか管理するフラグ
  */
 OC9L00209.changed = false;
@@ -165,6 +170,7 @@ OC9L00209.setReadOnly = function(readOnly) {
  */
 OC9L00209.setReservation = function(data) {
   OC9L00209.reservation = data;
+  OC9L00209.timeInterval = data.timeInterval;
   OC9L00209.createSelectOptions(data.mokutekiList);
   OC9L00209.setReservationItem(0);
   OC9L00209.changed = false;
@@ -293,6 +299,7 @@ OC9L00209.setReservationItem = function(index) {
       }
     }
     OC9L00209.setCustmerYoyakuDate(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
+    OC9L00209.setYoyakuTimebox(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
 
     if (OC9L00209.reservation.reserveList.length > 1) {
       $('.OC9L00209-buttons').show();
@@ -589,6 +596,7 @@ OC9L00209.changedMokuteki = function() {
  */
 OC9L00209.changeYoyakuDate = function() {
   OC9L00209.setCustmerYoyakuDate($('#OC9L00209-yoyaku-date-input').val());
+  OC9L00209.setYoyakuTimebox($('#OC9L00209-yoyaku-date-input').val());
 };
 
 /**
@@ -604,6 +612,17 @@ OC9L00209.setCustmerYoyakuDate = function(yoyaku) {
     typeof OC9L00207.setYoyakuDate == 'function') {
     OC9L00207.setYoyakuDate(yoyaku);
   }
+};
+
+/**
+ * 予約時刻入力のテキストボックスを設定します。
+ * @param {string} yoyaku - 予約日
+ */
+OC9L00209.setYoyakuTimebox = function(yoyaku) {
+  var yd = new Date(yoyaku);
+  var cd = new Date();
+  var after = (yd.getFullYear() == cd.getFullYear() && yd.getMonth() == cd.getMonth() && yd.getDate() == cd.getDate());
+  OC9L00221.setTimebox($('#OC9L00209-yoyaku-time-input'), OC9L00209.timeInterval, after);
 };
 
 /**
@@ -863,7 +882,7 @@ $(function() {
   /**
    * 時刻入力の制御
    */
-  Common.setTimebox($('#OC9L00209-yoyaku-time-input'));
+  OC9L00221.setTimebox($('#OC9L00209-yoyaku-time-input'), 15, false);
 });
 
 /**

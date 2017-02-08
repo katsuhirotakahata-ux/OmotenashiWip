@@ -208,6 +208,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00216.css">
       <Link>Content\OC9L00216.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00221.css">
+      <Link>Content\OC9L00221.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
     </Content>
@@ -333,6 +336,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00216.js">
       <Link>Scripts\OC9L00216.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
+      <Link>Scripts\OC9L00221.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
@@ -532,7 +538,9 @@
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\common-area.tag">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
     <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
