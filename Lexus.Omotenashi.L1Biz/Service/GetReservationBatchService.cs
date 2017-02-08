@@ -389,12 +389,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.KjHantenpo = dto.KJTENTANMS ?? string.Empty;
 
             // 担当ＳＣ
+            update.CdTntsc = dto.CDSTAFF ?? string.Empty;
             int surnameLength = 0;
-            update.CdTntsc = string.Empty;
             update.KjTanto = string.Empty;
             if (!string.IsNullOrEmpty(dto.KJSYAINMEI))
             {
-                update.CdTntsc = dto.CDSTAFF;
                 surnameLength = dto.KJSYAINMEI.IndexOf("　");
                 if (surnameLength > 0)
                 {

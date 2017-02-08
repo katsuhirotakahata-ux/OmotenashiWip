@@ -399,12 +399,12 @@ namespace Lexus.Omotenashi.L1DbAccess
 
         private void GetCustomerAndCarInfo(string CD_Kaisya, IEnumerable<GetReservationBatchDTO> reservations)
         {
-            foreach (var rsv in reservations.Where(a=>!string.IsNullOrEmpty(a.CDOKYAKU)))
+            foreach (var rsv in reservations.Where(a => !string.IsNullOrEmpty(a.CDOKYAKU)))
             {
                 BatchCustomerDTO customer = null;
                 BatchCarInfoDTO carinfo = null;
 
-                customer = GetCustomerFromAi21(CD_Kaisya, rsv.CDOKYAKU);
+                customer = GetCustomerFromAi21(CD_Kaisya, rsv.CDOKYAKU, rsv.CDTENPO);
                 if (customer == null)
                 {
                     customer = GetCustomerFromIcj(CD_Kaisya, rsv.CDOKYAKU);
@@ -432,7 +432,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
         }
 
-        private BatchCustomerDTO GetCustomerFromAi21(string CD_Kaisya, string CD_Okyaku)
+        private BatchCustomerDTO GetCustomerFromAi21(string CD_Kaisya, string CD_Okyaku, string CD_TENPO)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT");
@@ -450,6 +450,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",C2.NO_KEITAI");                 //顧客付加DB.携帯電話番号
             sb.AppendLine(",C2.DD_SEINEN");                 //顧客付加DB.生年月日
 
+            //TANTOBUN='5'を取込
             sb.AppendLine(",C4.CD_STAFFTEN");               //顧客担当DB.スタッフ店舗コード
             sb.AppendLine(",C4.CD_STAFF");                  //顧客担当DB.スタッフコード
             sb.AppendLine(",SYND.KJ_SYAINMEI");             //顧客担当社員名
@@ -468,14 +469,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" FROM TBAZ000M@ai21j C1");
             sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j C2 ON C2.CD_KAISYA=C1.CD_KAISYA AND C2.CD_OKYAKU=C1.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBAZ015M@ai21j C3 ON C3.CD_KAISYA=C1.CD_KAISYA AND C3.CD_OKYAKU=C1.CD_OKYAKU");
-            sb.AppendLine(" LEFT JOIN TBAZ006M@ai21j C4 ON C4.CD_KAISYA = C1.CD_KAISYA AND C4.CD_OKYAKU = C1.CD_OKYAKU AND (C4.KB_TANTOBUN='1' OR C4.KB_TANTOBUN IS NULL)");
+            sb.AppendLine(" LEFT JOIN TBAZ006M@ai21j C4 ON C4.CD_KAISYA = C1.CD_KAISYA AND C4.CD_OKYAKU = C1.CD_OKYAKU AND C4.KB_TANTOBUN='5'");
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=C4.CD_KAISYA AND SYND.CD_SYAIN=C4.CD_STAFF");
 
             sb.AppendLine(" WHERE ");
             sb.AppendLine("   C1.CD_KAISYA = :CD_Kaisya");
             sb.AppendLine(" AND C1.CD_OKYAKU = :CD_Okyaku");
             sb.AppendLine(" AND C1.KB_KYAMASYO != '1'");
-            sb.AppendLine(" AND (C4.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ006M@ai21j X WHERE X.CD_KAISYA=C1.CD_KAISYA AND X.CD_OKYAKU=C1.CD_OKYAKU AND (x.KB_TANTOBUN='1' OR x.KB_TANTOBUN IS NULL)) or C4.DT_KOSIN IS NULL)");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
@@ -497,17 +497,66 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 return null;
             }
-            var val = new BatchCustomerDTO();
-            CommonUtil.SetDTOValueFromDataTable(val, dt);
+            var dtoCust = new BatchCustomerDTO();
+            CommonUtil.SetDTOValueFromDataTable(dtoCust, dt);
 
             //家族誕生日の追加
-            val.FMLBTHS = GetCustomerFamilyBirthday(CD_Kaisya, CD_Okyaku);
+            dtoCust.FMLBTHS = GetCustomerFamilyBirthday(CD_Kaisya, CD_Okyaku);
+
+            //担当SCの設定
+            if (string.IsNullOrEmpty(dtoCust.CD_STAFF))
+            {
+                var lstTanto = GetSmbKokyakuTanto(CD_Kaisya, CD_TENPO, CD_Okyaku);
+                if (lstTanto != null)
+                {
+                    dtoCust.CD_STAFF = lstTanto.CD_STAFF;
+                    dtoCust.CD_STAFFTEN = lstTanto.CD_STAFFTEN;
+                    dtoCust.KJ_SYAINMEI = lstTanto.KJ_SYAINMEI;
+                }
+            }
 
             //システム由来を1(ai21)に設定
-            val.CD_SRCSYS = 1;
+            dtoCust.CD_SRCSYS = 1;
 
-            return val;
+            return dtoCust;
         }
+
+        private BatchTBAZ006MDTO GetSmbKokyakuTanto(string CD_KAISYA, string CD_TENPO, string CD_Okyaku)
+        {
+            string sql =
+                " SELECT t1.CD_KAISYA, t1.CD_OKYAKU, t1.KB_TANTOBUN, t1.CD_STAFFTEN, t1.CD_STAFF, SYND.KJ_SYAINMEI"
+              + " FROM TBAZ006M@ai21j t1 "
+              + " LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=t1.CD_KAISYA AND SYND.CD_SYAIN=t1.CD_STAFF"
+              + " WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "  AND t1.CD_OKYAKU = :CD_OKYAKU "
+              + "  AND t1.KB_TANTOBUN != '5' ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", CD_KAISYA);
+            command.Add(":CD_OKYAKU", CD_Okyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            var list = new List<BatchTBAZ006MDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            //自店舗、担当区分順リスト
+            var lstPrim = list.Where(a => a.CD_STAFFTEN == CD_TENPO).OrderBy(b => b.KB_TANTOBUN);
+            if (lstPrim.Any())
+            {
+                return lstPrim.First();
+            }
+            //他店舗、担当区分順リスト
+            var lstSecd = list.Where(a => a.CD_STAFFTEN != CD_TENPO).OrderBy(b => b.KB_TANTOBUN).OrderBy(b=>b.CD_STAFFTEN);
+            if (lstSecd.Any())
+            {
+                return lstSecd.First();
+            }
+
+            return null;
+        }
+
         private BatchCustomerDTO GetCustomerFromIcj(string CD_Kaisya, string CD_Okyaku)
         {
             StringBuilder sb = new StringBuilder();
