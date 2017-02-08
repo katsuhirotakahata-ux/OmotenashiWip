@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -27,16 +28,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cstmrId"></param>
         /// <param name="from"></param>
         /// <param name="to"></param>
+        /// <param name="tableNo"></param>
         /// <returns></returns>
-        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string from, string to);
+        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string from, string to, string tableNo);
 
         /// <summary>
-        /// 顧客ID取得
+        /// 顧客情報取得
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
         /// <returns></returns>
-        decimal GetCustomerId(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
+        UpdateCustomerModel GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
     }
 }

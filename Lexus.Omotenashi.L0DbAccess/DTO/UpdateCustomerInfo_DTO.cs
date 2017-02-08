@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
-        public string CustomerID { get; set; }
+        public decimal? CustomerID { get; set; }
 
         /// <summary>
         /// 店内エリアコード
@@ -52,24 +52,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string SiyosyaMei { get; set; }
 
         /// <summary>
-        /// 担当SC名
-        /// </summary>
-        [Column("KJ_TANSCMEI")]
-        public string TantoSCMei { get; set; }
-
-        /// <summary>
-        /// 担当SCペア名
-        /// </summary>
-        [Column("KJ_TANSCPMEI")]
-        public string TantoSCPMei { get; set; }
-
-        /// <summary>
-        /// 受付時来店目的コード
-        /// </summary>
-        [Column("CD_UMOKUTEKI")]
-        public string Mokuteki { get; set; }
-
-        /// <summary>
         /// 顔画像
         /// </summary>
         [Column("MJ_SKAOIMG")]
@@ -80,30 +62,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("FG_RYUUI")]
         public string RyuiFlag { get; set; }
-
-        /// <summary>
-        /// 留意事項
-        /// </summary>
-        [Column("MJ_RYUUI")]
-        public string Ryui { get; set; }
-
-        /// <summary>
-        /// 呈茶日時（最新）
-        /// </summary>
-        [Column("DT_TJISSEKI")]
-        public DateTime? TJisseki { get; set; }
-
-        /// <summary>
-        /// 呈茶メモ
-        /// </summary>
-        [Column("MJ_RTMEMO")]
-        public string RTMemo { get; set; }
-
-        /// <summary>
-        /// 商談メモ
-        /// </summary>
-        [Column("SYODAN_MEMO")]
-        public string SDMemo { get; set; }
 
         /// <summary>
         /// 車両ID

@@ -84,6 +84,7 @@
     <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
+    <Compile Include="Models\UpdateCustomerModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\SC9L00402SelectItems.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
