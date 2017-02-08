@@ -375,7 +375,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var cstmrId = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo)).CustomerId;
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, next, tableNo);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, tableNo);
 
                 return Json(ret);
             });
@@ -434,11 +434,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     nousya = false;
                 }
 
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                var from = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo));
+
                 var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo, veDelivery, nousya);
 
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId));
-                
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId),
+                    from.TAreaCd, from.TableNo);
+
                 return Json(ret);
             });
             return Wrapper(func, param);
@@ -673,6 +676,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (Int32.TryParse(rttId, out id) && Int32.TryParse(chipNo, out no))
                 {
                     var ret = Context.SC9L30302.MergeChip(CommonKey, id, new Decimal(no), areaCd);
+
+                    var l0context = new L0ServiceContext(FUNC_ID, Context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(rttId), false);
+
                     return Json(ret);
                 }
                 else

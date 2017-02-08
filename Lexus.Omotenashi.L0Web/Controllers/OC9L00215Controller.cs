@@ -196,7 +196,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 foreach (var info in visitorMemo)
                 {
                     // 顧客情報更新通知
-                    Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, info.cstmrId);
+                    Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId);
                 }
             }
             catch (Exception ex)

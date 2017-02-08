@@ -130,7 +130,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
 
         /// <summary>
-        /// 退店登録
+        /// 退店キャンセル
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 顧客情報更新通知
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(ck.KaisyaCd, ck.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId));
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(ck.KaisyaCd, ck.TenpoCd, decimal.Parse(id), true);
 
                 // コミット
                 this.Context.Success();

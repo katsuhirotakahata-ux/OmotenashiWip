@@ -16,8 +16,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <param name="cstmrId"></param>
+        /// <param name="isCreate">チップ新規作成フラグ</param>
         /// <returns></returns>
-        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId);
+        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, bool isCreate = false);
 
         /// <summary>
         /// apple watch向け顧客情報更新通知(店内エリア移動時)
@@ -27,10 +28,20 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttId"></param>
         /// <param name="cstmrId"></param>
         /// <param name="from"></param>
-        /// <param name="to"></param>
         /// <param name="tableNo"></param>
         /// <returns></returns>
-        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string from, string to, string tableNo);
+        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string fromArea, string fromTableNo);
+
+        /// <summary>
+        /// apple watch向け顧客情報更新通知(コピーチップ作成時)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="chipKb"></param>
+        /// <returns></returns>
+        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb);
 
         /// <summary>
         /// 顧客情報取得

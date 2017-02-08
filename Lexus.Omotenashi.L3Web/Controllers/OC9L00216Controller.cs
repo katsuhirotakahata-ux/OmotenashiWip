@@ -132,7 +132,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 foreach (var info in aData.CustomerInfoArray)
                 {
                     // 顧客情報更新通知
-                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd, info.CstmrCd);
+                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd);
                 }
             }
             catch (Exception ex)
