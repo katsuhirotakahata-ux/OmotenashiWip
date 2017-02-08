@@ -195,8 +195,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 if (wrtData.IsAreaChange)
                 {
-                    var cstmrId = l0Context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo).CustomerId;
-                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, cstmrId);
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId);
                 }
 
             }

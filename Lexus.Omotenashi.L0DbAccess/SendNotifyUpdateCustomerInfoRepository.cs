@@ -42,8 +42,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine("    SELECT ");
                 sql.AppendLine("        L310T.CD_CSTMR, ");
-                sql.AppendLine("        L310T.CD_TAREA, ");
-                sql.AppendLine("        L310T.CD_TABLENO, ");
+                sql.AppendLine("        CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TAREA ELSE '' END CD_TAREA, ");
+                sql.AppendLine("        CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TABLENO ELSE '' END CD_TABLENO, ");
                 sql.AppendLine("        CASE L225T.FG_NEW WHEN '1'  THEN '新規お客様' ELSE L225T.KN_OKYAKUSE  END KN_OKYAKUSE, ");
                 sql.AppendLine("        CASE L225T.FG_NEW WHEN '1'  THEN NULL         ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME, ");
                 sql.AppendLine("        CASE L225T.FG_NEW WHEN '1'  THEN NULL         ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI, ");
@@ -114,8 +114,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("-- 顧客情報取得(AC9L30331)");
                 sql.AppendLine("SELECT  ");
                 sql.AppendLine("	  L310T.CD_CSTMR,");
-                sql.AppendLine("      L310T.CD_TAREA, ");
-                sql.AppendLine("      L310T.CD_TABLENO, ");
+                sql.AppendLine("      CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TAREA ELSE '' END CD_TAREA, ");
+                sql.AppendLine("      CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TABLENO ELSE '' END CD_TABLENO, ");
                 sql.AppendLine("      CASE L225T.FG_NEW WHEN '1'  THEN '新規お客様' ELSE L225T.KN_OKYAKUSE  END KN_OKYAKUSE, ");
                 sql.AppendLine("      CASE L225T.FG_NEW WHEN '1'  THEN NULL 	    ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME, ");
                 sql.AppendLine("      CASE L225T.FG_NEW WHEN '1'  THEN NULL         ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI, ");
@@ -183,7 +183,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine("-- 顧客ID取得(AC9L30XXX)");
+                sql.AppendLine("-- 顧客ID取得(AC9L30331)");
                 sql.AppendLine("SELECT                          ");
                 sql.AppendLine("  L310T.CD_TAREA,               ");
                 sql.AppendLine("  L310T.CD_TABLENO,             ");
