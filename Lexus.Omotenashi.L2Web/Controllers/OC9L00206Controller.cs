@@ -89,6 +89,33 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// お客様情報の他タブ情報を読み込みます。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        [HttpPost]
+        public ActionResult LoadOtherTab(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}", kaisyaCd, vclCd, cstmrCd));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
+            var person = l0Context.CustomerDetailsService.LoadCustomerDetailsPersonOtherTab(kaisyaCd, tenpoCd, vclCd, cstmrCd);
+            if (!string.IsNullOrEmpty(person.KaoImgPath))
+            {
+                person.KaoImgPath = Url.Content(person.KaoImgPath);
+            }
+            var content = Content(JsonConvert.SerializeObject(person), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+
+        /// <summary>
         /// お客様情報を保存します。
         /// </summary>
         /// <returns>正常終了時は"OK"</returns>
