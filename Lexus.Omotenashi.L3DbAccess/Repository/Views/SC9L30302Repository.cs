@@ -1033,6 +1033,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT L225T.CD_VCL
                            , L225T.DD_UMODORI
                            , L225T.TM_UMODORI
+                           , L225T.FG_TOHO
                            , L306T.DT_DELIVERY
                         FROM TVWL225T L225T
                    LEFT JOIN TVWL306T L306T

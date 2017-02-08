@@ -166,7 +166,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// ステータス初期登録
         /// </summary>
-        public ActionResult AC9L30312(string kaisya, string tenpo, decimal vcl, decimal rtt, decimal cstmr, string parea)
+        public ActionResult AC9L30312(string kaisya, string tenpo, decimal? vcl, decimal rtt, decimal cstmr, string parea)
         {
             //this.Model = this.UserInfo;
             Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, kaisya, tenpo));

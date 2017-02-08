@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="arg">受付情報データクラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal vehicleId, string pAreaCd)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd)
         {
             Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
@@ -119,26 +119,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
             }
 
-            // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
-            int result = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vehicleId);
+            if (vehicleId != null) 
+            {
 
-            // レコードが存在しない場合は、レコードを作成する
-            if (result == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
-            {
-                // 車両ステータステーブル登録
-                DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vehicleId, pAreaCd);
-            }
-            // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLである場合、内容を初期値に更新する
-            else if (result == L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY)
-            {
-                // 車両ステータステーブルを初期値で更新
-                DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vehicleId, pAreaCd);
-            }
-            // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLでない場合、来店通知IDを更新する
-            else
-            {
-                // 車両ステータステーブルの来店通知IDを更新
-                DbContext.VisitorRepository.UpdateVehicleCdRtt(kaisyaCd, rttCd, vehicleId);
+                decimal vclid = (decimal)vehicleId;
+
+                // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
+                int result = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vclid);
+
+                // レコードが存在しない場合は、レコードを作成する
+                if (result == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
+                {
+                    // 車両ステータステーブル登録
+                    DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vclid, pAreaCd);
+                }
+                // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLである場合、内容を初期値に更新する
+                else if (result == L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY)
+                {
+                    // 車両ステータステーブルを初期値で更新
+                    DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vclid, pAreaCd);
+                }
+                // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLでない場合、来店通知IDを更新する
+                else
+                {
+                    // 車両ステータステーブルの来店通知IDを更新
+                    DbContext.VisitorRepository.UpdateVehicleCdRtt(kaisyaCd, rttCd, vclid);
+                }
             }
 
             Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

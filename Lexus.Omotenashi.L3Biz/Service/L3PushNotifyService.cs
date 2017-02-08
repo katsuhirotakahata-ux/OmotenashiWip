@@ -876,17 +876,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns></returns>
         public PushResult SendNotifyVehicleDelivery(string funcId, CommonKey ck, decimal vclId)
         {
-            var ret = new PushResult();
-
             // 納車通知
-            var pushId = PushNotify.ID.VEHICLE_DELIVERY;
-            var param = new Dictionary<string, string>();
-            param[PushNotify.VCL_ID] = vclId.ToString();
-            PushResult wPush = SendNotify(pushId, funcId, ck, param);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            return SendNotify(pushId, funcId, ck, param);
+            return SendNotifyCommon(PushNotify.ID.VEHICLE_DELIVERY, funcId, ck, null, vclId);
         }
 
         #endregion

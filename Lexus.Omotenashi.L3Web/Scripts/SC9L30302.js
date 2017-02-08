@@ -1555,7 +1555,7 @@ $(function () {
                             function () { // いいえ
                                 registOutside(data);
                             },
-                            false
+                            true
                         )
                     }
                     else

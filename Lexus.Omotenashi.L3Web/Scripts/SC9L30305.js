@@ -498,7 +498,7 @@ var app = {
                                 function () { // いいえ
                                     L30305Biz._TaitenCancel(data);
                                 },
-                                false
+                                true
                             )
                         }
                         else {

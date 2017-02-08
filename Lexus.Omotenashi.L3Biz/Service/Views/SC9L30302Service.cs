@@ -1031,7 +1031,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             SC9L30302_vehicleDeliveryInfo_DTO dto = this.DbContext.SC9L30302.GetVehicleNousyaStatus(ck.KaisyaCd, rtt, (decimal)vcl);
 
             // 対象車両がなし、納車済
-            if (dto.cdVcl == null || dto.dtDelivery != null){
+            if (dto.cdVcl == null || dto.dtDelivery != null || dto.fgToho == L3Constant.DB_L2.FG_TOHO.WALK){
                 return (int)TaitenNousya.None;
             }
 

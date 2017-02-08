@@ -485,7 +485,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" WHERE                                       ");
             sb.AppendLine("       CD_KAISYA = :CD_KAISYA                ");
             sb.AppendLine("   AND CD_VCL    = :CD_VCL                   ");
-            sb.AppendLine("   AND DD_DELIVERY IS NULL                   ");
+            sb.AppendLine("   AND DT_DELIVERY IS NULL                   ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
@@ -534,14 +534,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_PAREA,                                     ");
             sb.AppendLine("     KB_KAISOST,                                   ");
             sb.AppendLine("     CD_STTSWORK,                                  ");
-            sb.AppendLine("     DD_DELIVERY,                                  ");
+            sb.AppendLine("     DT_DELIVERY,                                  ");
             sb.AppendLine("     DT_KSIJI,                                     ");
             sb.AppendLine("     CD_ORGPAREA,                                  ");
             sb.AppendLine("     CD_DSTPAREA,                                  ");
             sb.AppendLine("     CD_KASYAIN,                                   ");
-            sb.AppendLine("     DD_LASTWASH,                                  ");
-            sb.AppendLine("     KB_SMBRENKEI,                                 ");
-            sb.AppendLine("     DD_SERVCEND,                                  ");
+            sb.AppendLine("     DT_LASTWASH,                                  ");
+            sb.AppendLine("     KB_SMBLINK,                                 ");
+            sb.AppendLine("     DT_SERVCEND,                                  ");
             sb.AppendLine("     DT_SAKUSEI,                                   ");
             sb.AppendLine("     DT_KOSIN,                                     ");
             sb.AppendLine("     CD_SKSISYA,                                   ");
@@ -610,14 +610,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_PAREA    = :CD_PAREA,                         ");
             sb.AppendLine("   KB_KAISOST  = :KB_KAISOST,                       ");
             sb.AppendLine("   CD_STTSWORK = :CD_STTSWORK,                      ");
-            sb.AppendLine("   DD_DELIVERY = NULL,                              ");
+            sb.AppendLine("   DT_DELIVERY = NULL,                              ");
             sb.AppendLine("   DT_KSIJI    = NULL,                              ");
             sb.AppendLine("   CD_KASYAIN  = NULL,                              ");
             sb.AppendLine("   CD_ORGPAREA = NULL,                              ");
             sb.AppendLine("   CD_DSTPAREA = NULL,                              ");
-            sb.AppendLine("   DD_LASTWASH = NULL,                              ");
-            sb.AppendLine("   KB_SMBRENKEI= 0,                                 ");
-            sb.AppendLine("   DD_SERVCEND = NULL,                              ");
+            sb.AppendLine("   DT_LASTWASH = NULL,                              ");
+            sb.AppendLine("   KB_SMBLINK  = 0,                                 ");
+            sb.AppendLine("   DT_SERVCEND = NULL,                              ");
             sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
             sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
             sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");

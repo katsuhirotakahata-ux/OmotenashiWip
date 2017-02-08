@@ -19,13 +19,19 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30302
         /// </summary>
         [Column("CD_VCL")]
         public decimal? cdVcl { get; set; }
+        
+        /// <summary>
+        /// 徒歩フラグ
+        /// </summary>
+        [Column("FG_TOHO")]
+        public string fgToho { get; set; }
 
         /// <summary>
         /// 車両の納車日
         /// </summary>
         [Column("DT_DELIVERY")]
         public DateTime? dtDelivery { get; set; }
-
+        
         /// <summary>
         /// 来店受付時の戻り日付
         /// </summary>

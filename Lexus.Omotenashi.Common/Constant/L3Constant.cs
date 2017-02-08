@@ -214,6 +214,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string RECEPTION_COMPLETE = "30";
             }
 
+            /// <summary>
+            /// 受付ステータス
+            /// </summary>
+            public static class FG_TOHO
+            {
+                /// <summary>
+                /// 車
+                /// </summary>
+                public static readonly string VEHICLE = "0";
+
+                /// <summary>
+                /// 徒歩
+                /// </summary>
+                public static readonly string WALK = "1";
+            }
         }
 
         public static class DB {

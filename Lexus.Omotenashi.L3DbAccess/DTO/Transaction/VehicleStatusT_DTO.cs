@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string KB_KAISOST = "KB_KAISOST";
 
         /// <summary>カラム名：納車日</summary>
-        public const string DD_DELIVERY = "DD_DELIVERY";
+        public const string DT_DELIVERY = "DT_DELIVERY";
 
         /// <summary>カラム名：回送指示日時</summary>
         public const string DT_KSIJI = "DT_KSIJI";
@@ -112,8 +112,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 納車日
         /// </summary>
-        [Column(DD_DELIVERY)]
-        public string DdDelivery { get; set; }
+        [Column(DT_DELIVERY)]
+        public string DtDelivery { get; set; }
 
         /// <summary>
         /// 回送指示日時

@@ -166,10 +166,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     ret = Context.vehicleDelivery.Set(ck, veDelivery);
                     if (ret != ReturnCode.SUCCESS)
                         throw new ApplicationException(string.Format("Set Vehicle Delivery Err " + param));
+
                 }
 
                 // コミット
                 this.Context.Success();
+                
+                if (nousyaCancel == true && vehicleId != 0)
+                {
+                    Context.L3PushNotify.SendNotifyVehicleDelivery(FUNC_ID, ck, (decimal)vehicleId);
+                }
             }
             catch (ArgumentException ex)
             {
