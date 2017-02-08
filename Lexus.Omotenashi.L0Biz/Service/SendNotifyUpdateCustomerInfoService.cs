@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 
@@ -108,14 +109,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             var param = new Dictionary<string, string>();
-            param[RTT] = rttId.ToString();                // 来店通知ID
-            param[CUSTOMER] = customerDTO.CustomerID;     // 顧客ID
-            param[TABLE] = customerDTO.TableNo;           // テーブルNo
-            param[OKYAKUSEI] = customerDTO.OkyakuSei;     // お客様姓(カナ)
-            param[OKYAKUMEI] = customerDTO.OkyakuMei;     // お客様名(カナ)
-            param[AREA] = customerDTO.TAreaCd;            // 店内エリアコード
-            param[RYUI] = customerDTO.RyuiFlag;           // 留意事項フラグ
-            param[IMAGEURL] = customerDTO.KaoImag;        // 顔画像パス
+            param[RTT] = rttId.ToString();                          // 来店通知ID
+            param[CUSTOMER] = customerDTO.CustomerID.ToString();    // 顧客ID
+            param[TABLE] = customerDTO.TableNo;                     // テーブルNo
+            param[OKYAKUSEI] = customerDTO.OkyakuSei;               // お客様姓(カナ)
+            param[OKYAKUMEI] = customerDTO.OkyakuMei;               // お客様名(カナ)
+            param[AREA] = customerDTO.TAreaCd;                      // 店内エリアコード
+            param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
+            param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
             ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param); // 顧客情報更新通知
 
             return SUCCESS;
@@ -158,17 +159,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             var param = new Dictionary<string, string>();
-            param[RTT] = rttId.ToString();                // 来店通知ID
-            param[CUSTOMER] = customerDTO.CustomerID;     // 顧客ID
-            param[TABLE] = customerDTO.TableNo;           // テーブルNo
-            param[OKYAKUSEI] = customerDTO.OkyakuSei;     // お客様姓(カナ)
-            param[OKYAKUMEI] = customerDTO.OkyakuMei;     // お客様名(カナ)
-            param[AREA] = customerDTO.TAreaCd;            // 店内エリアコード
-            param[RYUI] = customerDTO.RyuiFlag;           // 留意事項フラグ
-            param[IMAGEURL] = customerDTO.KaoImag;        // 顔画像パス
+            param[RTT] = rttId.ToString();                          // 来店通知ID
+            param[CUSTOMER] = customerDTO.CustomerID.ToString();    // 顧客ID
+            param[TABLE] = customerDTO.TableNo;                     // テーブルNo
+            param[OKYAKUSEI] = customerDTO.OkyakuSei;               // お客様姓(カナ)
+            param[OKYAKUMEI] = customerDTO.OkyakuMei;               // お客様名(カナ)
+            param[AREA] = customerDTO.TAreaCd;                      // 店内エリアコード
+            param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
+            param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
 
-            param[FROMAREA] = fromArea;                   // 移動前エリアコード
-            param[FROMTABLE] = tableNo;                   // 移動前テーブルNo
+            param[FROMAREA] = fromArea;                             // 移動前エリアコード
+            param[FROMTABLE] = tableNo;                             // 移動前テーブルNo
             
             // 顧客情報更新通知
             ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param);
@@ -184,9 +185,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public decimal GetCustomerId(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
+        public UpdateCustomerModel GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
         {
-            return DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerId(kaisyaCd, tenpoCd, rttId, chipNo);
+            var result = new UpdateCustomerModel();
+            var dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo);
+            result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
+            result.TableNo = dto.TableNo;
+            result.TAreaCd = dto.TAreaCd;
+            return result;
         }
     }
 }

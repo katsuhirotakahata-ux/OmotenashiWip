@@ -128,7 +128,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // PUSH通知
                 SendNotify4020(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
-
+                foreach (var info in aData.CustomerInfoArray)
+                {
+                    // 顧客情報更新通知
+                    Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd, info.CstmrCd);
+                }
             }
             catch (Exception ex)
             {

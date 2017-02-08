@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
-        public string CustomerID { get; set; }
+        public decimal? CustomerID { get; set; }
 
         /// <summary>
         /// 店内エリアコード

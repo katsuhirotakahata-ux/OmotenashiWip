@@ -125,7 +125,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      L225T.CD_UMOKUTEKI CD_UMOKUTEKI,  ");
                 sql.AppendLine("      L225T.FG_RYUUI FG_RYUUI,  ");
                 sql.AppendLine("      NULL MJ_SKAOIMG ,  ");
-                sql.AppendLine("      L301T.DT_TJISSEKI DT_TJISSEKI,  ");
                 sql.AppendLine("      L010T.MJ_RTMEMO MJ_RTMEMO,  ");
                 sql.AppendLine("      L225T.MJ_MEM SYODAN_MEMO, ");
                 sql.AppendLine("	  L225T.CD_CSTMR AS VCL_CUSTOMR,");
@@ -176,7 +175,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public decimal GetCustomerId(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
+        public UpdateCustomerInfo_DTO GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
         {
             using (DbCommand command = this.Connection.CreateCommand())
             using (DataTable dt = new DataTable())
@@ -186,6 +185,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine("-- 顧客ID取得(AC9L30XXX)");
                 sql.AppendLine("SELECT                          ");
+                sql.AppendLine("  L310T.CD_TAREA,               ");
+                sql.AppendLine("  L310T.CD_TABLENO,             ");
                 sql.AppendLine("  L310T.CD_CSTMR                ");
                 sql.AppendLine("FROM                            ");
                 sql.AppendLine("  TVWL310T L310T                ");
@@ -203,14 +204,9 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 Fill(dt, command);
 
-                if (dt.Rows.Count > 0)
-                {
-                    return (decimal)dt.Rows[0][0];
-                }
-                else
-                {
-                    return 0;
-                }
+                var result = new UpdateCustomerInfo_DTO();
+                CommonUtil.SetDTOValueFromDataTable(result, dt);
+                return result;
             }
         }
     }
