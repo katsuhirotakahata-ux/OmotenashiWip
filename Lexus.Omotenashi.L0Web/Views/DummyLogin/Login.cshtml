@@ -73,6 +73,7 @@
 	        font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
 	        font-size:25px;
 	        color: #dee1e3;
+            overflow:hidden;
         }
 
         .header{
@@ -115,8 +116,8 @@
 
         #loginInputArea
         {
-            width: 500px; 
-            height:250px; 
+            width: 310px; 
+            height: 250px; 
             margin: auto; 
             position: absolute;
             top: 0px;
@@ -125,13 +126,14 @@
             left: 0px;
         }
         .loginLbl {
-            width:150px; 
+            width:100px; 
             height:30px; 
+            font-size: 20px;
         }
         .loginText {
-            width:300px; 
+            width:180px; 
             height:35px; 
-            font-size: 25px;
+            font-size: 20px;
             border-style: solid;
             border-width: 1px;
             border-color: rgb(0, 0, 0);
@@ -146,13 +148,13 @@
             text-align: center; 
             color: #ffffff;
             margin-top: 50px;
-            font-size: 25px;
+            font-size: 20px;
             background-image: url("../Image/button_blue.png");
             background-size: 102% 102%;
             background-repeat: no-repeat;
             border: 0;
             border-radius: 10px;
-            margin-left: 140px;
+            margin-left: 55px;
             cursor: pointer;
         }
         .loginMsg {
@@ -178,7 +180,7 @@
         <div class="log">
             <img id="Logo" class="logImg" src="@Url.Content("~/Image/lexus_e-crb_logo.png")" alt="">
         </div>
-        <div class="title">Login</div>
+        <div class="title"></div>
     </div>
     <!-- End Header -->
 
@@ -190,11 +192,11 @@
                 <table>
                     <tr>
                         <td><div class="loginLbl">ID</div></td>
-                        <td><input class="loginText" type="text" name="loginId" placeholder="IDを入力" value="@Model.Id" /></td>
+                        <td><input class="loginText" type="text" name="loginId" placeholder="ID" value="@Model.Id" /></td>
                     </tr>
                     <tr>
-                        <td><div class="loginLbl">パスワード</div></td>
-                        <td><input class="loginText" type="password" placeholder="パスワードを入力" name="password" /></td>
+                        <td><div class="loginLbl">ﾊﾟｽﾜｰﾄﾞ</div></td>
+                        <td><input class="loginText" type="password" placeholder="Password" name="password" /></td>
                     </tr>
                 </table>
                 <input class="loginBtn" type="submit" value="ログイン" />
