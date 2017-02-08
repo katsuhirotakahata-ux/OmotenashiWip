@@ -422,6 +422,14 @@ var closePopUpTeicyaJisseki;
              */
             this.isTaiten = false;
             /**
+             * 遅延警告
+             */
+            this.isDelayWarning = false;
+            /**
+             * 遅延
+             */
+            this.isIncomplete = false;
+            /**
              * 同伴者画像リスト;
              * @type{Array.<string>}
              */
@@ -1115,6 +1123,53 @@ var closePopUpTeicyaJisseki;
                 });
             return deferred;
         };
+
+        /**
+         * TODO警告状態更新
+         * @param {string} areaKb - エリア区分
+         * @param {Visitor} visitor - チップ情報
+         */
+        self.updateAlertStatus = function(areaKb, visitor) {
+            var updateFlag = false;
+            var lastStatusDelay = visitor.isDelayWarning;
+            var lastStatusIncomp = visitor.isIncomplete;
+            var targetDate = visitor.hkDate;
+            if (app.isTakaoka && visitor.statusCode == '20' && areaKb == '03') {
+                // 高岳での洗車・外出の場合は戻り時間を納期として利用する
+                targetDate = visitor.outsideDate;
+            }
+    
+            if (L3Common.isNullOrEmpty(targetDate)) {
+                // 引き渡し予定時間が空の場合は通常表示
+                updateFlag = (visitor.isDelayWarning != false ||
+                              visitor.isIncomplete != false);
+            }
+            else {
+                var now = new Date();
+                var deadline = L3Common.toDateFromCSStr(targetDate);
+
+                if (now.getTime() >= deadline.getTime()) {
+                    // 遅延
+                    updateFlag = visitor.isIncomplete == false;
+                }
+                else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
+                    // 警告
+                    updateFlag = visitor.isDelayWarning == false;
+                }
+                else {
+                    // 正常
+                    updateFlag = (visitor.isDelayWarning != false ||
+                                  visitor.isIncomplete != false);
+                }
+            }
+            // 状態が変更されたらチップを更新
+            if (updateFlag) {
+                app.ev.trigger('UpdateChip', {
+                    rttId: visitor.id,
+                    chipNo: visitor.chipNo
+                });
+            }
+        };
     };
 })();
 
@@ -1405,6 +1460,18 @@ $(function () {
         riot.mixin(L30302.MIXIN, app);
         riot.mount('*');
         biz.getSchedule();
+        
+        // 警告状態監視タイマー
+        var monitorAlertStatus = function() {
+            for (var key in app.areas) {
+                if (!app.areas[key].isLoading) {
+                    $.each(app.areas[key].visitors, function(index, elm, array) {
+                        biz.updateAlertStatus(app.areas[key].category, elm);
+                    });
+                }
+            }
+        };
+        setInterval(monitorAlertStatus, 1000);
     });
 
     /**

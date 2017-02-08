@@ -346,11 +346,11 @@
             }
         }
         else {
-            if (self.isIncomplete) {
+            if (self.visitor.isIncomplete) {
                 // 遅延
                 return 'L30302-status-delay';
             }
-            else if (self.isDelayWarning) {
+            else if (self.visitor.isDelayWarning) {
                 // 警告
                 return 'L30302-status-warning';
             }
@@ -373,8 +373,8 @@
 
         if (L3Common.isNullOrEmpty(targetDate)) {
             // 引き渡し予定時間が空の場合は通常表示
-            self.isDelayWarning = false;
-            self.isIncomplete = false;
+            self.visitor.isDelayWarning = false;
+            self.visitor.isIncomplete = false;
             self.visitor.isAlert = false;
             return;
         }
@@ -384,20 +384,20 @@
 
         if (now.getTime() >= deadline.getTime()) {
             // 遅延
-            self.isDelayWarning = false;
-            self.isIncomplete = true;
+            self.visitor.isDelayWarning = false;
+            self.visitor.isIncomplete = true;
             self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
         }
         else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
             // 警告
-            self.isDelayWarning = true;
-            self.isIncomplete = false;
+            self.visitor.isDelayWarning = true;
+            self.visitor.isIncomplete = false;
             self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
         }
         else {
             // 正常
-            self.isDelayWarning = false;
-            self.isIncomplete = false;
+            self.visitor.isDelayWarning = false;
+            self.visitor.isIncomplete = false;
             self.visitor.isAlert = false;
         }
         deadline = null;
@@ -442,18 +442,18 @@
                self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
             }
         }
-      else {
-        // 外出エリア以外は引渡し時間
-        if (self.visitor.uketukeStatus == '30') {
-          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
-            self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
-          }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
-            self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
-          }
-        } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
-          self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
+        else {
+            // 外出エリア以外は引渡し時間
+            if (self.visitor.uketukeStatus == '30') {
+                if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
+                    self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
+                }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+                    self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
+                }
+            } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+                self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
+            }
         }
-      }
 
         if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
            self.rowFontSize = 'L30302-name-display-normal'
@@ -473,17 +473,6 @@
         // 作業ステータス設定
         if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
             self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
-                window.clearInterval(self.statusColorTimer);
-            }
-            self.statusColorTimer = window.setInterval(function() {
-                var newStatus = self.getStatusColor(self.visitor.purposeCode);
-                if (newStatus != self.statusColor) {
-                    self.statusColor = newStatus;
-                    self.update();
-                }
-                newStatus = null;
-            }, 1000);
         }
         else {
             self.statusColor = 'L30302-status-complete';
@@ -535,16 +524,6 @@
      * @type {number}
      */
     self.teaServingTimer = undefined;
-    /**
-     * 遅延警告フラグ
-     * @type {bool}
-     */
-    self.isDelayWarning = false;
-    /**
-     * 遅延フラグ
-     * @type {bool}
-     */
-    self.isIncomplete = false;
     /**
      * チップ背景色クラス名
      * @type {string}
@@ -712,24 +691,19 @@
     self.onUpdateChip = function(arg) {
         if (self.id == arg.rttId && self.no == arg.chipNo) {
             self.refresh();
-       }
+        }
     };
     self.app.ev.on('UpdateChip', self.onUpdateChip);
 
     self.on('unmount', function() {
         self.app.ev.off('UpdateChip', self.onUpdateChip);
-        if (self.statusColorTimer != null)
-            window.clearInterval(self.statusColorTimer);
 
         self.id = null;
         self.no = null;
         self.areaCd = null;
         self.statusColor = null;
         self.visitor = null;
-        self.statusColorTimer = null;
         self.teaServingTimer = null;
-        self.isDelayWarning = null;
-        self.isIncomplete = null;
         self.chipColor = null;
         self.inTime = null;
         self.outTime = null;
@@ -746,7 +720,6 @@
         delete self._onStatusClick;
         delete self.onLoadImg;
 
-        delete self.statusColorTimer;
         delete self.app;
     });
 
