@@ -228,8 +228,7 @@
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
                     <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
-                        style="width: 100%; height: 100%;" draggable="false"
-                        onload="{onLoadImg}"/>
+                        style="width: 100%; height: 100%;" draggable="false" />
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
                 <p style="margin: 5px;">{visitor.scName}</p>
@@ -437,96 +436,24 @@
     };
 
     /**
-      * OUTの表示時間を変換する
-      */
-      self.cnvOutDispTime = function(tDate){
-          var cnvDate = L3Common.toDateFromCSStr(tDate);
-          var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-          var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
-
-          cnvData = null;
-          if (dispTime != today ){
-              dispTime = null;
-              today = null;
-              return L3Common.formatDate(cnvDate, 'MM/dd');
-          } else {
-              dispTime = null;
-              today = null;
-              return L3Common.formatDate(cnvDate, 'hh:mm');
-          }
-      };
-      /**
-     * 更新
+     * OUTの表示時間を変換する
+     * @param {string} tDate - 対象日付文字列
      */
-    self.refresh = function() {
-        self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
-        self.visitor = self.app.getVisitorInfo(self.id, self.no);
-        self.isLoading = self.visitor.isLoading;
+    self.cnvOutDispTime = function(tDate){
+        var cnvDate = L3Common.toDateFromCSStr(tDate);
+        var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+        var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
 
-        // 受付時間
-        self.inTime = L3Common.formatDate(
-            L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
-
-        // 退店予定時間
-        self.outTime = '--:--';
-        // 外出エリアは戻り時間
-        if (self.areaKb == '03') {
-            if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
-               self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
-            }
+        cnvData = null;
+        if (dispTime != today ){
+            dispTime = null;
+            today = null;
+            return L3Common.formatDate(cnvDate, 'MM/dd');
+        } else {
+            dispTime = null;
+            today = null;
+            return L3Common.formatDate(cnvDate, 'hh:mm');
         }
-      else {
-        // 外出エリア以外は引渡し時間
-        if (self.visitor.uketukeStatus == '30') {
-          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
-            self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
-          }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
-            self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
-          }
-        } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
-          self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
-        }
-      }
-
-        if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
-           self.rowFontSize = 'L30302-name-display-normal'
-        }
-        else {
-           self.rowFontSize = 'L30302-name-display-small'
-        }
-
-        // チップ背景色
-        if (self.visitor.chipType == '1') {
-            self.chipColor = 'L3-Chip-Color-Normal';
-        }
-        else if (self.visitor.chipType == '2') {
-            self.chipColor = 'L3-Chip-Color-Child';
-        }
-
-        // 作業ステータス設定
-        if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
-            self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
-                window.clearInterval(self.statusColorTimer);
-            }
-            self.statusColorTimer = window.setInterval(function() {
-                var newStatus = self.getStatusColor(self.visitor.purposeCode);
-                if (newStatus != self.statusColor) {
-                    self.statusColor = newStatus;
-                    self.update();
-                }
-                newStatus = null;
-            }, 1000);
-        }
-        else {
-            self.statusColor = 'L30302-status-complete';
-        }
-
-        if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
-           self.visitor.purpose = ' ';
-        }
-
-        self.update();
     };
 
     ///
@@ -611,6 +538,34 @@
     }
     else {
         self.chipColor = 'L3-Chip-Color-Normal';
+    }
+    // 受付時間
+    if (!L3Common.isNullOrEmpty(self.visitor.entryDate)) {
+        self.inTime = L3Common.formatDate(
+                L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
+    }
+    else {
+        self.inTime = '--:--';
+    }
+    // 退店予定時間
+    self.outTime = '--:--';
+    // 外出エリアは戻り時間
+    if (self.areaKb == '03') {
+        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
+           self.outTime = self.cnvOutDispTime(self.visitor.outsideDate);
+        }
+    }
+    else {
+        // 外出エリア以外は引渡し時間
+        if (self.visitor.uketukeStatus == '30') {
+            if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
+                self.outTime = self.cnvOutDispTime(self.visitor.outsideDate);
+            }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+                self.outTime = self.cnvOutDispTime(self.visitor.hkDate);
+            }
+        } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+            self.outTime = self.cnvOutDispTime(self.visitor.hkDate);
+        }
     }
 
     /// イベントハンドラ
@@ -752,48 +707,7 @@
         self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
         self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
-        // 受付時間
-        if (!L3Common.isNullOrEmpty(self.visitor.entryDate)) {
-            self.inTime = L3Common.formatDate(
-                L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
-        }
-        else {
-            self.inTime = '--:--';
-        }
-
-        // 退店予定時間
-        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
-        
-            var cnvDate = L3Common.toDateFromCSStr(self.visitor.outsideDate);
-            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
-            
-            if (dispTime > today){
-              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
-            } else {
-              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
-            }
-            cnvData = null;
-            dispTime = null;
-            today = null;
-        } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
-        
-            var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
-            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
-            
-            if (dispTime > today){
-              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
-            } else {
-              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
-            }
-            cnvData = null;
-            dispTime = null;
-            today = null;
-        } else {
-            self.outTime = '--:--';
-        }
-
+        // フォントサイズ
         if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
            self.rowFontSize = 'L30302-name-display-normal'
         }
@@ -818,10 +732,6 @@
         }
         else {
             self.statusColor = 'L30302-status-complete';
-        }
-
-        if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
-           self.visitor.purpose = ' ';
         }
     });
 
@@ -862,7 +772,6 @@
         delete self._onDrop;
         delete self._onclick;
         delete self._onStatusClick;
-        delete self.onLoadImg;
 
         delete self.statusColorTimer;
     });
@@ -870,5 +779,11 @@
     ///
 
     self.updateAlertStatus();
+    if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
+        self.statusColor = self.getStatusColor(self.visitor.purposeCode);
+    }
+    else {
+        self.statusColor = 'L30302-status-complete';
+    }
     </script>
 </chip>
