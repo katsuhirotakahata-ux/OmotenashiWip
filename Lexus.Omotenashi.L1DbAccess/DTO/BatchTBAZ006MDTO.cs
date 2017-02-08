@@ -23,7 +23,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("CD_OKYAKU")]
         public string CD_OKYAKU { get; set; }
 
-
         ///<summary>
         /// 担当区分	
         ///</summary>

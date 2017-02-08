@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             //顧客担当DB変更による洗替
             LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
-            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
             if (tantoList.Any())
             {
                 foreach (var dto in tantoList)
@@ -162,8 +162,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 //当日メカ変更による洗替
                 LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
-                var tbsa012gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
-                var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+                var tbsa012gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
                 var mergedMekaList = tbsa012gList.Union(tbsa011gList).ToList();
                 if (mergedMekaList.Any())
                 {
