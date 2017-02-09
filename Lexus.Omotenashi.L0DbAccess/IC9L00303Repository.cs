@@ -35,23 +35,28 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>Beacon設定</returns>
         public List<IC9L00303DTO> GetBeaconSettingList(string kaisyaCd, string tenpoCd)
         {
-            string sql = "SELECT TVWL018M.CD_UUID "
-                       + "     , TVWL018M.CD_MAJOR "
-                       + "     , TVWL018M.CD_MINOR "
+            string sql = "SELECT TRIM(TVWL018M.CD_UUID) AS CD_UUID "
+                       + "     , TVWL018M.NU_BEACOMA "
+                       + "     , TVWL018M.NU_BEACOMI "
                        + "     , TVWL018M.MJ_RSSI "
-                       + "     , TVWL315M.CD_TAREA "
-                       + "     , TVWL315M.CD_TABLENO "
+                       + "     , TRIM(TVWL301M.CD_TAREA) AS CD_TAREA "
+                       + "     , TRIM(TVWL302M.CD_TABLENO) AS CD_TABLENO "
                        + "  FROM TVWL018M "
-                       + "  LEFT JOIN TVWL315M "
-                       + "    ON TVWL018M.CD_KAISYA = TVWL315M.CD_KAISYA "
-                       + "   AND TVWL018M.CD_TENPO = TVWL315M.CD_TENPO "
-                       + "   AND TVWL018M.CD_UUID = TVWL315M.CD_UUID "
-                       + "   AND TVWL018M.CD_MAJOR = TVWL315M.NU_BEACOMA "
-                       + "   AND TVWL018M.CD_MINOR = TVWL315M.NU_BEACOMI "
+                       + "  LEFT JOIN TVWL301M "
+                       + "    ON TVWL018M.CD_KAISYA = TVWL301M.CD_KAISYA "
+                       + "   AND TVWL018M.CD_TENPO = TVWL301M.CD_TENPO "
+                       + "   AND TVWL018M.NU_BEACOMA = TVWL301M.NU_BEACOMA "
+                       + "  LEFT JOIN TVWL302M "
+                       + "    ON TVWL018M.CD_KAISYA = TVWL302M.CD_KAISYA "
+                       + "   AND TVWL018M.CD_TENPO = TVWL302M.CD_TENPO "
+                       + "   AND TVWL301M.CD_TAREA = TVWL302M.CD_TAREA "
+                       + "   AND TVWL018M.NU_BEACOMI = TVWL302M.NU_BEACOMI "
                        + " WHERE TVWL018M.CD_KAISYA = :CD_KAISYA "
                        + "   AND TVWL018M.CD_TENPO = :CD_TENPO "
-                       + " ORDER BY TVWL315M.CD_TAREA "
-                       + "     , TVWL315M.CD_TABLENO ";
+                       + "   AND TVWL302M.CD_TABLENO IS NOT NULL "
+                       + " ORDER BY TVWL301M.CD_TAREA "
+                       + "     , TVWL302M.CD_TABLENO "
+                       + "     , TVWL018M.CD_UUID ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;

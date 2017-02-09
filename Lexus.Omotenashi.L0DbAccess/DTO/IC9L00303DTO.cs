@@ -18,14 +18,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// Beacon信号メジャーID
         /// </summary>
-        [Column("CD_MAJOR")]
-        public int CdMajor { get; set; }
+        [Column("NU_BEACOMA")]
+        public int NuBeacoma { get; set; }
 
         /// <summary>
         /// Beacon信号マイナーID
         /// </summary>
-        [Column("CD_MINOR")]
-        public int CdMinor { get; set; }
+        [Column("NU_BEACOMI")]
+        public int NuBeacomi { get; set; }
 
         /// <summary>
         /// RSSI閾値
