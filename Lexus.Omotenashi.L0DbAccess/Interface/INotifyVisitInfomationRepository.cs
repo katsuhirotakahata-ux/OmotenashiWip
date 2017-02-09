@@ -117,5 +117,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="FgRyuui">留意事項有無フラグ</param>
         /// <returns>処理結果コード</returns>
         int UpdateRyuuiInfo(string CdKaisya, string CdTenpo, decimal CdCstmr, string FgRyuui);
+
+        /// <summary>
+        /// 来店通知テーブルの「作業終了年月日」「作業終了時間」を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdSgyoed, string TmSgyoed);
+
     }
 }
