@@ -287,7 +287,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // パラメータ．処理タイプが「1：受付修正」の場合
                     //AC9L30312_来店者情報登録APIの呼び出し
-                    l0ServiceContent.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+                    var rnt = l0ServiceContent.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+                    if (rnt == 0)
+                    {
+                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                        l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, false);
+                    }
                 }
 
                 // トランザクション終了[コミット]
