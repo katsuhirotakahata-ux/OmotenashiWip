@@ -285,20 +285,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("HHmm");
                     break;
 
-                // 納引
+                // 引取納車
                 case strNobiki:
                     update.DtYoyaku = dto.HDATE;
                     update.TmYotei = dto.HTIME;
-                    update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
-                    update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
+                    update.DdHkyotei = dto.NDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.NTIME;
                     break;
 
                 // 納車
                 case strNousya:
                     update.DtYoyaku = dto.DDYOTEI;
                     update.TmYotei = dto.TMYOTEI;
-                    update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
-                    update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
+                    update.DdHkyotei = dto.NDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.NTIME;
                     break;
 
                 // 引取
@@ -577,7 +577,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 switch (dto.KBNOUSYA)
                 {
-                    // 納引 
+                    // 引取納車 
                     case strNobiki:
                         // 納車日時を設定
                         update.DtYoyaku = dto.NDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
