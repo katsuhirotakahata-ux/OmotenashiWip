@@ -373,6 +373,39 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+        /// <summary>
+        /// 来店通知テーブルの「作業終了年月日」「作業終了時間」を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateWorkEndDateTime(decimal NotifyVisitID, string DdSgyoed, string TmSgyoed)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            // 作業終了年月日
+            if (string.IsNullOrEmpty(DdSgyoed))
+            {
+                throw new ArgumentException("Invalid value of argument [DdSgyoed]");
+            }
+            // 作業終了時間
+            if (string.IsNullOrEmpty(TmSgyoed))
+            {
+                throw new ArgumentException("Invalid value of argument [TmSgyoed]");
+            }
+
+            // 対象の来店通知を検索する、取得した来店通知を更新する
+            this.DbContext.NotifyVisitInfomation.UpdateWorkEndDateTimeInfo(NotifyVisitID, DdSgyoed, TmSgyoed);
+
+            return ResultCode.Success;
+        }
+
         #endregion
 
         #region 非公開メソッド
