@@ -68,6 +68,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="KaisyaCode">会社コード</param>
         /// <param name="TenpoCode">店舗コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="DisplayType">表示タイプ 0：来店者情報、1：関係者情報、2：編集不可</param>
         /// <returns>来店者情報</returns>
         public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal? RaitenTutiId, decimal? CustomerId, string ChipNo, string TAreaCd, decimal? SyaryoId, string DisplayType)
         {
@@ -76,12 +77,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
             OC9L00213Model person;
-            if (DisplayType=="1")
+            if (DisplayType == "1")
             {
+                //関係者情報
                 person = l0Context.OC9L00213.Load((decimal)SyaryoId, (decimal)CustomerId);
+            }
+            else if (DisplayType == "2")
+            {
+                //編集不可
+                person = new OC9L00213Model();
             }
             else
             {
+                //来店者情報
                 person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, (decimal)RaitenTutiId);
             }
 

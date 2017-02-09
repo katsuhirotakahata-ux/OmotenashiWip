@@ -40,8 +40,6 @@
 @Html.HiddenFor(model => vmodel.SihosyaKanaSei)
 @Html.HiddenFor(model => vmodel.SihosyaKanaMei)
 @Html.HiddenFor(model => vmodel.SihosyaKanjiMei)
-@Html.HiddenFor(model => vmodel.BefRaitenCastIdList)
-@Html.HiddenFor(model => vmodel.RaitenTutiId)
 @Html.HiddenFor(model => vmodel.DisplayType)
 
 <div class="popupChipHeader">来店者情報</div>
@@ -85,11 +83,11 @@
             <div class="faceListRightArrow"></div>
          </div>
         <div class="facebtn">
-            @if (vmodel.DisplayType != "1")
+            @if (vmodel.DisplayType != "1" && vmodel.DisplayType != "2")
             {
                 <ul class="faceAdd"></ul>
             }
-            @if (!string.IsNullOrEmpty(vmodel.ChipNo) && vmodel.DisplayType != "1")
+            @if (!string.IsNullOrEmpty(vmodel.ChipNo) && vmodel.DisplayType != "1" && vmodel.DisplayType != "2")
             {
                <ul class="faceSplit"></ul>
             }
@@ -333,7 +331,7 @@
 
             <ul class="inputRow">
                 <li class="visitorImg">
-                    <img class="faceImg" src="@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")" />
+                    <img class="faceImg" src="@Url.Content(WebUtil.PathPrefix + "/Image/no_image.png")" />
                 </li>
             </ul>
             
