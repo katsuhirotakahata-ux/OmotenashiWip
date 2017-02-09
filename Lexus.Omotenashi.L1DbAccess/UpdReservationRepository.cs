@@ -295,8 +295,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_TODOID", dto.CdTodoid ?? string.Empty);
                         command.Add(":CD_TNTSC", dto.CdTntsc ?? string.Empty);
                         command.Add(":NO_TEL", dto.NoTel ?? string.Empty);
-                        command.Add(":DD_HKYOTEI", dto.DdHkyotei ?? "99999999");
-                        command.Add(":TM_HKYOTEI", dto.TmHkyotei ?? "0000");
+                        command.Add(":DD_HKYOTEI", dto.DdHkyotei ?? string.Empty);
+                        command.Add(":TM_HKYOTEI", dto.TmHkyotei ?? string.Empty);
                         command.Add(":KB_EXTBIRTH", dto.KbExtbirth ?? "0");
                         command.Add(":KB_EXTECARE", dto.KbExtecare ?? "0");
                         command.Add(":KB_EXTVIP", dto.KbExtvip ?? "0");

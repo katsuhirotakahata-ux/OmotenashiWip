@@ -580,8 +580,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 納引 
                     case strNobiki:
                         // 納車日時を設定
-                        update.DtYoyaku = dto.NDATE;
-                        update.TmYotei = dto.NTIME;
+                        update.DtYoyaku = dto.NDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
+                        update.TmYotei = dto.NTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
                         update.DdHkyotei = dto.NDATE;
                         update.TmHkyotei = dto.NTIME;
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
@@ -592,8 +592,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 納車
                     case strNousya:
                         // 納車日時を設定、活動は「納車」を設定
-                        update.DtYoyaku = dto.NDATE;
-                        update.TmYotei = dto.NTIME;
+                        update.DtYoyaku = dto.NDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
+                        update.TmYotei = dto.NTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
                         update.DdHkyotei = dto.NDATE;
                         update.TmHkyotei = dto.NTIME;
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
@@ -616,8 +616,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 預り
                     case strAzukari:
                         // 出庫日時を設定、活動は「引渡」を設定
-                        update.DtYoyaku = dto.WDATE;
-                        update.TmYotei = dto.WTIME;
+                        update.DtYoyaku = dto.WDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
+                        update.TmYotei = dto.WTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
                         update.DdHkyotei = dto.WDATE;
                         update.TmHkyotei = dto.WTIME;
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
