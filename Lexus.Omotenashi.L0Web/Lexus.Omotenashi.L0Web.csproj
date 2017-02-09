@@ -160,6 +160,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Image\button_blue.png" />
     <Content Include="Image\calendarDayButton.png" />
     <Content Include="Image\calendarDayButton2.png" />
     <Content Include="Image\calendarDayButton3.png" />

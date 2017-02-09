@@ -833,6 +833,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
                 notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
                 notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+
+                // 受付時その他ご用命
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.MjSntagyme = info.PlanInfoList[0].MjSntagyme;
+                }
+
                 //notifyEntity.FgSraiten = info.FgSraiten;
                 //notifyEntity.DtZraiten = info.DtZraiten;
                 notifyEntity.DtSakusei = DateTime.Now;
