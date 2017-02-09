@@ -204,6 +204,13 @@ var closePopUpTeicyaJisseki;
                 Staff: ''
             },
 
+            Master: {
+                /**
+                 * スタッフ行動マスタ
+                 */
+                StaffAction: []
+            },
+
             /**
              * 会社コード
              */
@@ -227,6 +234,13 @@ var closePopUpTeicyaJisseki;
              * エラーメッセージ
              */
             ErrMsg: []
+        },
+
+        StaffAction: function (name, code, color, order) {
+            this.name = name;
+            this.code = code;
+            this.color = color;
+            this.order = parseInt(order);
         },
 
         /**
@@ -645,7 +659,7 @@ var closePopUpTeicyaJisseki;
          * @param {string} area - 移動先店内エリアCD
          * @return {Deferred}
          */
-        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji) {
+        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji, aTableNo) {
             // お客様位置登録API実行
             var p = self.post(L30302Model.Setting.Action.MoveVisitor,
                 {
@@ -653,6 +667,7 @@ var closePopUpTeicyaJisseki;
                     prev: aPrev,
                     next: aNext,
                     chipNo: aChipNo,
+                    tableNo: aTableNo,
                     tsiji: aTsiji
                 });
             return p;
@@ -684,6 +699,40 @@ var closePopUpTeicyaJisseki;
                     scId: scId
                 });
             return p;
+        };
+
+        /**
+         * 配列の内容を同期
+         * @param {Array.<Object>} src - 同期元配列
+         * @param {Array.<Object>} dst - 同期先配列
+         * @param {string} eql - 要素の引き当てを行なう関数
+         */
+        self._syncList = function (src, dst, eql) {
+            for (var i = 0; i < src.length; i++) {
+                var c = dst.find(function (elm, index, array) {
+                    return eql(elm, src[i]);
+                });
+                if (c == null) {
+                    // 存在しないものを追加
+                    dst.push(src[i]);
+                }
+                else {
+                    // 存在するものは上書き
+                    for (var key in src[i]) {
+                        c[key] = src[i][key];
+                    }
+                }
+            }
+
+            for (var i = 0; i < dst.length; i++) {
+                var c = src.find(function (elm, index, array) {
+                    return eql(elm, dst[i]);
+                });
+                // 削除を反映
+                if (c == null) {
+                    dst.splice(i, 1);
+                }
+            }
         };
 
         /** お客様チップ更新
@@ -726,7 +775,16 @@ var closePopUpTeicyaJisseki;
                 if (response === '9300')
                     return;
 
-                app.areas[areaCd] = response;
+                app.areas[areaCd].count = response.count;
+                app.areas[areaCd].max = response.max;
+
+                self._syncList(
+                    response.visitors,
+                    app.areas[areaCd].visitors,
+                    function (a, b) {
+                        return a.id == b.id && a.chipNo == b.chipNo
+                    });
+
                 $.each(app.areas[areaCd].visitors, function (i, v) {
                     var rttId = v.id;
                     var chipNo = v.chipNo;
@@ -757,13 +815,20 @@ var closePopUpTeicyaJisseki;
         /**
          * 全エリアデータ取得・更新
          */
-        self.updateAllArea = function() {
+        self.updateAllArea = function () {
             var p = self._get(L30302Model.Setting.Action.GetAllAreaData);
             p.done(function (response) {
                 if (response instanceof Array) {
                     $.each(response, function (i, elm) {
-                        app.areas[elm.areaCd].visitors = elm.visitors;
                         var area = app.areas[elm.areaCd];
+
+                        self._syncList(
+                            elm.visitors,
+                            area.visitors,
+                            function (a, b) {
+                                return a.id == b.id && a.chipNo == b.chipNo
+                            });
+
                         area.isLoading = false;
                         $.each(area.visitors, function (i, v) {
                             var rttId = v.id;
@@ -784,16 +849,13 @@ var closePopUpTeicyaJisseki;
                                                 chipNo: chipNo
                                             });
                                     }
-                                    chip = null;
                                 }
                             });
                         });
-                        area = null;
                     });
                 }
             });
             return p;
-
         };
 
         /**
@@ -1295,14 +1357,16 @@ $(function () {
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
                     // 移動元・移動先の2エリアを更新
+                    var areas = [];
                     var prev = L30302.NOTIFY_ID.props.movePrevTenpoArea;
                     if (prev in elm.para) {
-                        updateArea(elm.para[prev]);
+                        areas.push(elm.para[prev]);
                     }
                     var next = L30302.NOTIFY_ID.props.moveNextTenpoArea;
                     if (next in elm.para) {
-                        updateArea(elm.para[next]);
+                        areas.push(elm.para[next]);
                     }
+                    updateAreas(areas);
                     break;
                 default:
                     // 全体更新
@@ -1397,7 +1461,7 @@ $(function () {
             return;
 
         // お客様位置登録API実行
-        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
         m.done(function (returnCode) {
             if (returnCode == 0) {
             }
@@ -1546,7 +1610,7 @@ $(function () {
                     }
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                         }
@@ -1563,7 +1627,7 @@ $(function () {
                     gPushQueue.StopMonitor();
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                             var mp = biz.mergeChip(data.id, data.chipNo, data.next);

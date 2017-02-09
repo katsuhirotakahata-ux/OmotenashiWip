@@ -592,7 +592,8 @@
             rttId: self.id,
             chipNo: self.visitor.chipNo,
             chipType: self.visitor.chipType,
-            cstmr: self.visitor.cstmrId
+            cstmr: self.visitor.cstmrId,
+            tableNo: self.visitor.tableNo
         }
         // IEだと"text/plain"を指定すると例外が発生する
         //e.dataTransfer.setData("text/plain", JSON.stringify(data));

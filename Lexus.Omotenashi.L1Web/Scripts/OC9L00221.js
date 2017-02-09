@@ -15,8 +15,9 @@ OC9L00221 = function() {
  * @param {object} element 対象のjQueryのオブジェクト。例 $("#id1")。
  * @param {number} interval 一覧に表示する分単位（既定は15分）
  * @param {boolean} after 現在時刻以降のみをリストに表示する場合は true を指定
+ * @param {string} appendTo リスト要素の追加先。例 '#id2'。未指定時は 'body'
  */
-OC9L00221.setTimebox = function(element, interval, after) {
+OC9L00221.setTimebox = function(element, interval, after, appendTo) {
   if (!interval || interval < 1) {
     interval = 15;
   }
@@ -28,36 +29,48 @@ OC9L00221.setTimebox = function(element, interval, after) {
     minTime = ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
   }
 
-  element.timepicker({
-    'step': interval,
-    'minTime': minTime,
-    'maxTime': '23:59',
-    'timeFormat': 'H:i'
-  });
+  if (!appendTo) {
+    appendTo = 'body';
+  }
 
-  // 日本語入力中は制御しない
-  element.on('compositionstart', function() {
-    OC9L00221.convertTimeMode = false;
-  });
+  if (element.hasClass('ui-timepicker-input')) {
+    // timepicker のオプション変更
+    element.timepicker('option', 'step', interval);
+    element.timepicker('option', 'minTime', minTime);
+  } else {
+    // timepicker の初期化
+    element.timepicker({
+      'step': interval,
+      'minTime': minTime,
+      'maxTime': '23:59',
+      'timeFormat': 'H:i',
+      'appendTo': appendTo
+    });
 
-  // 日本語入力確定で入力変換を行う
-  element.on('compositionend', function() {
-    OC9L00221.convertTimeMode = true;
-    OC9L00221.convertTime(this);
-  });
+    // 日本語入力中は制御しない
+    element.on('compositionstart', function() {
+      OC9L00221.convertTimeMode = false;
+    });
 
-  // 日本語入力中でない文字入力で入力変換を行う
-  element.on('keyup', function() {
-    if (OC9L00221.convertTimeMode) {
+    // 日本語入力確定で入力変換を行う
+    element.on('compositionend', function() {
+      OC9L00221.convertTimeMode = true;
       OC9L00221.convertTime(this);
-    }
-  });
+    });
 
-  // フォーカス喪失時に時刻を確定する
-  element.on('blur', function() {
-    OC9L00221.convertTime(this);
-    OC9L00221.commitTime(this);
-  });
+    // 日本語入力中でない文字入力で入力変換を行う
+    element.on('keyup', function() {
+      if (OC9L00221.convertTimeMode) {
+        OC9L00221.convertTime(this);
+      }
+    });
+
+    // フォーカス喪失時に時刻を確定する
+    element.on('blur', function() {
+      OC9L00221.convertTime(this);
+      OC9L00221.commitTime(this);
+    });
+  }
 };
 
 /**

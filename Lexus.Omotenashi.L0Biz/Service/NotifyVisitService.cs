@@ -325,7 +325,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_RAITEN_4200))
             {
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
-                this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
+                var rtn = this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
+
+                if (rtn == 0)
+                {
+                    //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                    this.ServiceContext.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdRtt, true);
 
                 // パラメータ配列
                 Dictionary<string, string> SC9L30302_Param = new Dictionary<string, string>();
@@ -334,6 +339,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SC9L30302_Param.Add("rttCd", notifyEntity.CdRtt.ToString());
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200, SC9L30302_Param);
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
+                }
             }
 
             //管理モニター（受付PC）へ来店通知する（手動追加）

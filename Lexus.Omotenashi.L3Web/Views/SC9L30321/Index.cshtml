@@ -28,6 +28,14 @@
 
         // エラーメッセージ
         L30321Model.errMsg[0] = '@ViewBag.errMsg0';
+
+        L30321Model.StaffActions = new Array();
+        @foreach (var a in Model.WorkCategoryList)
+        {
+            <text>
+        L30321Model.StaffActions.push(new L30321Model.StaffAction('@a.Display', '@a.Code', '@a.Color', '@a.Detail1', '@a.Detail2'));
+            </text>
+        }
     </script>
 }
 

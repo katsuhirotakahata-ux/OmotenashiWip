@@ -84,32 +84,6 @@
     self.list = [];
     self.isLoading = true;
 
-    self.refresh = function() {
-        self.list = [];
-        for(var key in self.app.staffs) {
-            self.list.push(self.app.staffs[key]);
-        }
-        self.list = [].concat(
-            self.list.filter(function (item) {
-                return item.category == '1';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '5';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '2';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '3';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '4';
-            }));
-        self.update();
-    }
-
-     self.refresh();
-
     /**
      * ドラッグエンターイベント
      */
@@ -135,12 +109,45 @@
         }
     };
 
+    self.createFind = function(c) {
+        return function(elm, idx, array) {
+            return elm.code == c;
+        };
+    };
+
+    self.on('update', function() {
+        for(var key in self.app.staffs) {
+            var index = -1;
+            var n = self.list.find(function (elm, idx, array) {
+                if (elm.id == key) {
+                    index = idx;
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            });
+            if (n == null) {
+                self.list.push(self.app.staffs[key]);
+            }
+            else {
+                self.list[index] = self.app.staffs[key];
+            }
+
+            self.list = self.list.sort(function (a, b) {
+                var i = L30302Model.Setting.Master.StaffAction.find(self.createFind(a.category));
+                var j = L30302Model.Setting.Master.StaffAction.find(self.createFind(b.category));
+                return i.order - j.order;
+            });
+        }
+    });
+
     /**
      * スタッフスケジュール更新
      */
     self.onUpdateSchedule = function (loading) {
         self.isLoading = loading;
-        self.refresh();
+        self.update();
     };
     self.app.ev.on('UpdateSchedule', self.onUpdateSchedule);
 

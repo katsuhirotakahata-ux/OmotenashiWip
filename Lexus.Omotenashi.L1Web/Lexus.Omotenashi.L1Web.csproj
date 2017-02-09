@@ -285,6 +285,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00211.js">
       <Link>Scripts\OC9L00211.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
+      <Link>Scripts\OC9L00221.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
@@ -405,7 +408,6 @@
     <Content Include="Scripts\knockout-2.2.0.debug.js" />
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
-    <Content Include="Scripts\OC9L00221.js" />
     <Content Include="Scripts\SC9L10101.js" />
     <Content Include="Scripts\SC9L10103.js" />
     <Content Include="Scripts\_references.js" />

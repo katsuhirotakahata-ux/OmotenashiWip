@@ -84,6 +84,7 @@
     <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
+    <Compile Include="Models\UpdateCustomerModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\SC9L00402SelectItems.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -111,6 +112,7 @@
     <Compile Include="Service\Interface\IOC9L00216Service.cs" />
     <Compile Include="Service\Interface\IReservationsCustomerService.cs" />
     <Compile Include="Service\Interface\ISC9L00402Service.cs" />
+    <Compile Include="Service\Interface\ISendNotifyUpdateCustomerInfoService.cs" />
     <Compile Include="Service\Interface\ITeicyaService.cs" />
     <Compile Include="Service\Interface\ITenpoAreaService.cs" />
     <Compile Include="Service\Interface\IVisitorChipService.cs" />
@@ -128,6 +130,7 @@
     <Compile Include="Service\OC9L00216Service.cs" />
     <Compile Include="Service\ReservationsCustomerService.cs" />
     <Compile Include="Service\SC9L00402Service.cs" />
+    <Compile Include="Service\SendNotifyUpdateCustomerInfoService.cs" />
     <Compile Include="Service\TeicyaService.cs" />
     <Compile Include="Service\TenpoAreaService.cs" />
     <Compile Include="Service\VisitorChipService.cs" />
