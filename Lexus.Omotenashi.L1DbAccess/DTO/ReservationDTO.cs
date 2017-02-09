@@ -292,6 +292,18 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MjSntagyme { get; set; }
 
         /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DD_SGYOED { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TM_SGYOED { get; set; }
+
+        /// <summary>
         /// ステータス
         /// </summary>
         [Column("CD_STATUS")]
