@@ -557,7 +557,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 受付完了処理
                 resultCode = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain);
+                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain, ddModori, tmModori);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
