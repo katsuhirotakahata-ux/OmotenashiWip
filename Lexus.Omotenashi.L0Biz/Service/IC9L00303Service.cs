@@ -67,6 +67,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             public static readonly int TenpoCode = 3;
         }
         #endregion
+
         #region メソッド
         /// <summary>
         /// Beacon設定を取得
@@ -96,13 +97,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
-        /// <param name="retCode">終了コード</param>
-        /// <param name="msg">メッセージ</param>
-        /// <param name="IC9L30327Model">顧客情報</param>
+        /// <param name="creCommon">Common値</param>
+        /// <param name="IC9L00303Model">iBeacon設定情報</param>
         /// <param name="rcvDate">受信日時</param>
-        /// <param name="IC9L30327RequestXmlData">リクエストXML</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L00303ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L00303Model beaconSettingModel, DateTime rcvDate)
+        public IC9L00303ResponseXmlData CreateResponseXml(IC9L00303ResponseXmlData.DetailCommon creCommon, IC9L00303Model IC9L00303Model, DateTime rcvDate)
         {
             // Responseクラス生成
             IC9L00303ResponseXmlData createResponse = new IC9L00303ResponseXmlData();
@@ -118,29 +117,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             IC9L00303ResponseXmlData.RootDetail createRespDetail = new IC9L00303ResponseXmlData.RootDetail();
 
             // Common値の設定
-            createRespDetail.Common = new IC9L00303ResponseXmlData.DetailCommon()
-            {
-                ResultCode = retCode,
-                Message = msg
-            };
+            createRespDetail.Common = creCommon;
 
 
             // BeaconSettingModelList値の設定
             createRespDetail.BeaconSettingModelList = new List<IC9L00303ResponseXmlData.BeaconSettingModelList>();
-            foreach (IC9L00303DTO beaconSetting in beaconSettingModel.beaconSettingList)
+            if (IC9L00303Model != null)
             {
-                createRespDetail.BeaconSettingModelList.Add(new IC9L00303ResponseXmlData.BeaconSettingModelList()
+                foreach (IC9L00303DTO beaconSetting in IC9L00303Model.beaconSettingList)
                 {
-                    beaconNumber = beaconSettingModel.beaconNumber,
-                    CdUuid = beaconSetting.CdUuid,
-                    CdMajor = beaconSetting.CdMajor,
-                    CdMinor = beaconSetting.CdMinor,
-                    MjRssi = beaconSetting.MjRssi,
-                    CdTarea = beaconSetting.CdTarea,
-                    CdTableno = beaconSetting.CdTableno,
-                });
+                    createRespDetail.BeaconSettingModelList.Add(new IC9L00303ResponseXmlData.BeaconSettingModelList()
+                    {
+                        beaconNumber = IC9L00303Model.beaconNumber,
+                        CdUuid = beaconSetting.CdUuid,
+                        CdMajor = beaconSetting.NuBeacoma,
+                        CdMinor = beaconSetting.NuBeacomi,
+                        MjRssi = beaconSetting.MjRssi,
+                        CdTarea = beaconSetting.CdTarea,
+                        CdTableno = beaconSetting.CdTableno,
+                    });
+                }
             }
-
             //Header,Detailにセットした値をResponseに反映
             createResponse.Head = createRespHead;
             createResponse.Detail = createRespDetail;
