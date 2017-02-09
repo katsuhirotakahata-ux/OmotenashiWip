@@ -97,10 +97,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             person.TAreaCd = TAreaCd;
             person.DisplayType = DisplayType;
             person.MSG00213001 = l0Context.GetMessage.GetMessage(Msg.MSG00213001, KaisyaCode, TenpoCode);
-            person.RaitenTutiId = RaitenTutiId;
+            person.RaitenTutiId = (decimal)RaitenTutiId;
 
             // 変更前の来店客リストを取得
-            List<decimal> befRaitenCastIdList = l0Context.OC9L00213.GetRaitenKyakuList(RaitenTutiId);
+            List<decimal> befRaitenCastIdList = l0Context.OC9L00213.GetRaitenKyakuList((decimal)RaitenTutiId);
             person.BefRaitenCastIdList = string.Join(",", befRaitenCastIdList.ToArray());
             return person;
         }

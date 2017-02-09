@@ -19,6 +19,9 @@ SC9L20115 = {
         // Cookieのキー名称(表示対象ゲートカメラ)
         KEY_GATE_CAMERA: "EXCLUDED_GATE_CAMERA_LIST",
 
+        // Cookieのキー名称(表示対象顔カメラ)
+        KEY_FACE_CAMERA: "EXCLUDED_FACE_CAMERA_LIST",
+
         // ローディングアイコン種別：画面全体
         LOAD_TYPE_ALL: "1",
 
@@ -41,6 +44,8 @@ SC9L20115 = {
         FACECHIP_DELETE: "",
         // ゲートカメラ情報取得
         GET_GATECAMERAINFO: "",
+        // 来店通知チップ非通知解除
+        GET_FACECAMERAINFO: "",
         // 来店通知チップ非通知解除
         HITUTICANCEL_VISITCHIP: "",
         // 受付完了
@@ -132,6 +137,13 @@ $(function () {
         if ($('#GateCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#GateCameraSetting').hide();
+            $('#overlay').hide();
+        }
+
+        // 顔カメラ設定画面
+        if ($('#FaceCameraSetting').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#FaceCameraSetting').hide();
             $('#overlay').hide();
         }
 
@@ -288,13 +300,40 @@ $(function () {
         }
     });
 
+    //顔カメラ設定ボタン押下
+    $("#FaceCameraSettingBtn").on("click", function () {
+        if ($('#FaceCameraSetting').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#FaceCameraSetting').hide();
+            $('#overlay').hide();
+        }
+        else {
+            // 顔カメラ情報取得
+            var gkList = GetDispFaceCameraInfo();
+
+            // アンドン情報取得        
+            var postParam = {
+                cameraList: gkList
+            };
+
+            L2Common.executePost(
+                SC9L20115.ACTIONS.GET_FACECAMERAINFO,
+                postParam
+            ).done(function (data) {
+                $("#FaceCameraSetting").html(data);
+                $("#FaceCameraSetting").show();
+                $('#overlay').show();
+            });
+        }
+    });
+
     // 登録ボタン押下(カメラ設定)
     $(document).on("click", "#CameraRegistBtn", function () {
 
         var cameraList = "";
 
         var isfast = true;
-        $(".settingChkBox").each(function (i, elem) {
+        $("#GateCameraSetting .settingChkBox").each(function (i, elem) {
             if (!$(elem).is(":checked")) {
                 var per = $(elem).parents('.settingChip').find(".CdGcamera").val();
 
@@ -317,6 +356,36 @@ $(function () {
 
         // 来店エリア更新
         ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    });
+
+    /////////////////////////////////////////////////////////////////////////
+    $(document).on("click", "#FaceCameraRegistBtn", function () {
+
+        var cameraList = "";
+
+        var isfast = true;
+        $("#FaceCameraSetting .settingChkBox").each(function (i, elem) {
+            if (!$(elem).is(":checked")) {
+                var per = $(elem).parents('.settingChip').find(".CdGcamera").val();
+
+                if (isfast) {
+                    cameraList = cameraList + per;
+                    isfast = false;
+                }
+                else {
+                    cameraList = cameraList + ',' + per;
+                }
+            }
+        });
+
+        // cookieへ保持
+        $.cookie(SC9L20115.CONST.KEY_FACE_CAMERA, cameraList, { expires: 3000 });
+
+        $("#FaceCameraSetting").hide();
+        $('#overlay').hide();
+
+        // 顔認証更新
+        ReloadFaceArea(false);
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -953,7 +1022,8 @@ function ReloadFaceArea(isDispLoading) {
 
     // 顔情報エリア情報取得        
     var postParam = {
-        timeType: $("#raitenKbn").val()
+        timeType: $("#raitenKbn").val(),
+        cameraList: GetDispFaceCameraInfo()
     };
 
     L2Common.executePost(
@@ -990,6 +1060,18 @@ function ReloadAll()
 function GetDispGateCameraInfo() {
 
     var camera = $.cookie(SC9L20115.CONST.KEY_GATE_CAMERA);
+
+    if (camera == null || camera == "") {
+        return [];
+    }
+
+    return camera.split(",");
+}
+
+// cookieに保持している表示対象の顔カメラ情報を取得する
+function GetDispFaceCameraInfo() {
+
+    var camera = $.cookie(SC9L20115.CONST.KEY_FACE_CAMERA);
 
     if (camera == null || camera == "") {
         return [];
@@ -1302,4 +1384,26 @@ function CommonColsePopUp(iframe) {
     setTimeout(function () {
         iframe.remove();
     }, 1000);
+}
+
+//来店通知チップの顧客検索ボタン押下
+function ShowSC9L00402Popup() {
+
+    $('#divLoadingIcon').show();
+
+    SC9L00402.Show("1",
+        function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+        },
+        function (cstId, vclId) {
+            $('#overlay').hide();
+            // 来店エリア更新
+            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+        },
+        function () {
+            $('#overlay').hide();
+            // 来店エリア更新
+            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+        });
 }

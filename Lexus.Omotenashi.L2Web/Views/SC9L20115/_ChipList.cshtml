@@ -175,11 +175,18 @@
                             }
                         }
                     }
-                    
-                    @if (L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
+
+                    @if (L2Constant.TVWL225TConst.FG_TOHO.WalkIn.Equals(item.FgToho))
                     {
                         <li>
-@*                            <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
+                            <div class="regNum">【徒歩来店】</div>
+                        </li>
+                        <li></li>
+                    }
+                    else
+                    {
+                        <li>
+                          @*<div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
                             <div class="regNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>*@
                             <div class="regNum">
                                 <div class="regnumRikusim @Model.GetReadingFailureClass(@item.KjRikusim)">@item.KjRikusim</div>
@@ -192,11 +199,6 @@
                             <div class="vclName Ellipsis">@item.MjSyasyu</div>
                             <div class="vclColor Ellipsis">@item.MjColor</div>
                         </li>
-                    }
-                    else
-                    {
-                        <li><div class="regNum">【徒歩来店】</div></li>
-                        <li></li>
                     }
                 </ul>
                 <ul class="visResvInfoArea">
