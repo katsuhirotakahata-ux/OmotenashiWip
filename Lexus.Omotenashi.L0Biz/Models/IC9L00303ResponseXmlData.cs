@@ -153,7 +153,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// Messageタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
             private string outMessage;
 
             #endregion
@@ -178,7 +178,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
             public string Message
             {
                 get { return outMessage; }
