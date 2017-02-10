@@ -252,36 +252,36 @@
                                             if (string.IsNullOrWhiteSpace(item.MjUmokuteki))
                                             {
                                                 <!-- Watchでその他が選択された場合 -->
-                                                <option value="00" selected></option>
+                                                <option value="00" data-kbmokuteki="0" selected></option>
                                                 foreach (var rmItem in Model.RaitenMokutekiList)
                                                 {
-                                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                    <option value="@rmItem.CdMokuteki" data-kbmokuteki="@rmItem.KbMokuteki">@rmItem.MjMokuteki</option>
                                                 }
                                             }
                                             else
                                             {
                                                 <!-- 受付詳細でその他が選択された場合 -->
-                                                <option value="00"></option>
+                                                <option value="00" data-kbmokuteki="0"></option>
                                                 foreach (var rmItem in Model.RaitenMokutekiList)
                                                 {
-                                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                    <option value="@rmItem.CdMokuteki" data-kbmokuteki="@rmItem.KbMokuteki">@rmItem.MjMokuteki</option>
                                                 }
-                                                <option value="@item.CdUmokuteki" selected>@item.MjUmokuteki</option>
+                                                <option value="@item.CdUmokuteki" data-kbmokuteki="4" selected>@item.MjUmokuteki</option>
                                             }
                                         }
                                         else
                                         {
                                             <!-- Watchでその他以外が選択された場合 -->
-                                            <option value="00"></option>
+                                            <option value="00" data-kbmokuteki="0"></option>
                                             foreach (var rmItem in Model.RaitenMokutekiList)
                                             {
                                                 if (rmItem.CdMokuteki == item.CdUmokuteki)
                                                 {
-                                                    <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                                    <option value="@rmItem.CdMokuteki" data-kbmokuteki="@rmItem.KbMokuteki" selected>@rmItem.MjMokuteki</option>
                                                 }
                                                 else
                                                 {
-                                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                    <option value="@rmItem.CdMokuteki" data-kbmokuteki="@rmItem.KbMokuteki">@rmItem.MjMokuteki</option>
                                                 }
                                             }
                                         }
@@ -346,22 +346,22 @@
                                         }
                                     
                                         <select class="visitPurposeSel">
-                                            <option value="00"></option>
+                                            <option value="00" data-kbmokuteki="0"></option>
                                             @foreach (var rmItem in Model.RaitenMokutekiList)
                                             {
                                                 if (rmItem.CdMokuteki == selCdMokuteki)
                                                 {
-                                                    <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                                    <option value="@rmItem.CdMokuteki" data-kbmokuteki="@rmItem.KbMokuteki" selected>@rmItem.MjMokuteki</option>
                                                 }
                                                 else
                                                 {
-                                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                    <option value="@rmItem.CdMokuteki" data-kbmokuteki="@rmItem.KbMokuteki">@rmItem.MjMokuteki</option>
                                                 }
                                             }
 
                                             @if (selCdMokuteki == "99")
 	                                        {
-                                                <option value="@item.CdUmokuteki" selected>@item.MjUmokuteki</option>
+                                                <option value="@item.CdUmokuteki" data-kbmokuteki="4" selected>@item.MjUmokuteki</option>
 	                                        }
                                         </select>
                                     }

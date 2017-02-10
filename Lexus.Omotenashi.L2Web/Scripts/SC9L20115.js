@@ -56,7 +56,9 @@ SC9L20115 = {
         // 顔画像ドラッグ＆ドロップ
         FACECHIP_NON_NOTIFY_SETTING: "",
         // 洗車待ち時間
-        RELOAD_CAR_WASH_WAIT_TIME: ""
+        RELOAD_CAR_WASH_WAIT_TIME: "",
+        // 戻り時間
+        GET_MODORI_TIME: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -949,19 +951,28 @@ function ReloadCarWaitTime() {
 
 // 戻り予定時間の取得
 function GetModoriTime(targetChip) {
-
     // 予約有の場合は処理しない
     if ($(targetChip).find("#YoyokuFlg").val() == "1") {
         return;
     }
 
-    var matiazuKbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
-    var mokutekiCode = $(targetChip).find(".visitPurposeSel").val();
-    if (matiazuKbn != "1") {
-        return;
-    }
-    if ((mokutekiCode == "20") || (mokutekiCode == "21")) {
-        $(targetChip).find(".hkYoteiTime").val($('#hdnCarWashTime').val());
+    var matiazukbn = $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki");
+    if (matiazukbn == "2") {
+        var postParam = {
+            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+            KokyakuId: $(targetChip).find("#KokyakuId").val(),
+            SyaryoId: $(targetChip).find("#SyaryoId").val()
+        };
+
+        L2Common.executePost(
+            SC9L20115.ACTIONS.GET_MODORI_TIME,
+            postParam
+        ).done(function (data) {
+            if (data.ResultCode == "0")
+            {
+                $(targetChip).find(".hkYoteiTime").val(data.ModoriTime);
+            }
+        });
     }
 }
 

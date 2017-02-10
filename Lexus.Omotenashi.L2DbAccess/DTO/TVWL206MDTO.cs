@@ -37,6 +37,12 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string MjMokuteki { get; set; }
 
         /// <summary>
+        /// —ˆ“X–Ú“I•ª—Ş
+        /// </summary>
+        [Column("KB_MOKUTEKI")]
+        public string KbMokuteki { get; set; }
+
+        /// <summary>
         /// –Ú“I“o˜^ƒvƒƒOƒ‰ƒ€ID
         /// </summary>
         [Column("CD_PGM")]
