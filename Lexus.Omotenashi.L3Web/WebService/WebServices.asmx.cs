@@ -469,24 +469,22 @@ namespace Lexus.Omotenashi.L3Web.WebService
             }
 
             // ResponseXML生成
-            // resData = l3ServiceContext.IC9L30326Service.CreateResponseXml(resultCode, message, tAreaList, rcvTime);
+            resData = l3ServiceContext.IC9L30907Service.CreateResponseXml(resultCode, message, tCarWashList, tWipeUpList, rcvTime);
 
             using (StringWriter writer = new StringWriter())
             {
-                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30326ResponseXmlData));
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30907ResponseXmlData));
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
                 //Log.Trace(writer.ToString());
             }
 
-            Log.Trace("エリア情報一覧取得 終了");
+            Log.Trace("洗車拭上リスト取得 終了");
 
             return resData;             
         }
         #endregion
-
-
 
         #endregion
 
