@@ -25,8 +25,11 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
         /// <param name="uketukeId">受付ユーザーID</param>
+        /// <param name="workEndDate">作業終了年月日</param>
+        /// <param name="workEndTime">作業終了時間</param>
         string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
-            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId);
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string workEndDate, string workEndTime);
 
         /// <summary>
         /// 来店通知の受付ステータスチェック

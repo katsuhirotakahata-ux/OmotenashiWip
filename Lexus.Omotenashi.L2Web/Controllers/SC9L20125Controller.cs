@@ -146,7 +146,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20125Service.UpdateRaitenTuti(visData.CdRtt, uketukeStatus);
 
                     // AC9L30323_お客様チップAPIの呼び出し
-                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", visData.CdRtt, visData.CdCstmr);
+                    var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", visData.CdRtt, visData.CdCstmr);
+                    if (rnt == 0)
+                    {
+                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, visData.CdRtt, false);
+                    }
                 }
 
                 // 非通知車両情報を削除

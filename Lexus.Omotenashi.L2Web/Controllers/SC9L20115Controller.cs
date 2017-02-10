@@ -557,7 +557,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 受付完了処理
                 resultCode = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain);
+                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain, ddModori, tmModori);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
@@ -567,15 +567,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // AC9L30312_来店者情報登録APIの呼び出し
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
                     decimal mainCstId = this.Context.ReceptionService.GetRaitenKyakuMeinKyakuId(RaitenTutiId);
+                    var rnt = 0;
                     if (mainCstId == 0)
                     {
                         // 取得できない場合は、名義人の顧客IDを指定
-                        l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
+                        rnt = l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
                     }
                     else
                     {
                         // 取得できる場合は、メインとなる顧客の顧客IDを指定
-                        l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
+                        rnt = l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
+                    }
+
+                    if (rnt == 0)
+                    {
+                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                        l0SvcCon.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
                     }
 
                     // トランザクション終了[コミット]

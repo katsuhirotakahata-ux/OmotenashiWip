@@ -65,5 +65,15 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// 受付ユーザーID
         /// </summary>
         public string UketukeId { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        public string WorkEndDate { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        public string WorkEndTime { get; set; }
     }
 }

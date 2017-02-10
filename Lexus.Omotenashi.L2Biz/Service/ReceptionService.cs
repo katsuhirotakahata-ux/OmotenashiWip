@@ -71,12 +71,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
         /// <param name="uketukeId">受付ユーザーID</param>
+        /// <param name="workEndDate">作業終了年月日</param>
+        /// <param name="workEndTime">作業終了時間</param>
         /// <returns>
         /// 正常終了："0"
         /// 排他エラー時："7000"
         /// </returns>
         public string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
-            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId)
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string workEndDate, string workEndTime)
         {
             // 排他チェック
             string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
@@ -100,7 +103,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 MatiazukariKbn = matiazukariKbn,
                 ModoriDate = modoriDate,
                 ModoriTime = modoriTime,
-                UketukeId = uketukeId
+                UketukeId = uketukeId,
+                WorkEndDate = workEndDate,
+                WorkEndTime = workEndTime
             };
 
             // 受付完了処理

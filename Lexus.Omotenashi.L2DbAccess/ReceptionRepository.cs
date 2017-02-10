@@ -233,16 +233,32 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , MJ_UMOKUTEKI = :MJ_MOKUTEKI ");
                 sql.AppendLine("      , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
 
+                // 受付時戻り予定日
                 if (!string.IsNullOrEmpty(dto.ModoriDate))
                 {
                     sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
                     command.Add(":DD_MODORI", dto.ModoriDate);
                 }
 
+                // 受付時戻り予定時間
                 if (!string.IsNullOrEmpty(dto.ModoriTime))
                 {
-                    sql.AppendLine("      , TM_UMODORI = :TM_MODORI "); 
+                    sql.AppendLine("      , TM_UMODORI = :TM_MODORI ");
                     command.Add(":TM_MODORI", dto.ModoriTime);
+                }
+
+                // 作業終了年月日
+                if (!string.IsNullOrEmpty(dto.WorkEndDate))
+                {
+                    sql.AppendLine("      , DD_SGYOED = :DD_SGYOED ");
+                    command.Add(":DD_SGYOED", dto.ModoriDate);
+                }
+
+                // 作業終了時間
+                if (!string.IsNullOrEmpty(dto.WorkEndTime))
+                {
+                    sql.AppendLine("      , TM_SGYOED = :TM_SGYOED ");
+                    command.Add(":TM_SGYOED", dto.ModoriTime);
                 }
 
                 sql.AppendLine("      , DT_KOSIN = SYSDATE "); 
