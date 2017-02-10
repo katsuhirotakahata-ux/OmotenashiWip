@@ -107,52 +107,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //レコード件数分モデルに格納する
             foreach (ReservationDTO dto in reservarionList)
             {
-                ReservationModel reservationModel = new ReservationModel
-                {
-                    CdYoyaku = dto.CdYoyaku,
-                    CdKaisya = dto.CdKaisya,
-                    CdTenpo = dto.CdTenpo,
-                    CdOkyaku = dto.CdOkyaku,
-                    DtYoyaku = dto.DtYoyaku,
-                    TmYotei = dto.TmYotei,
-                    KnOkyakuse = dto.KnOkyakuse,
-                    KnOkyakume = dto.KnOkyakume,
-                    KjOkyakum1 = dto.KjOkyakum1,
-                    KjOkyakum2 = dto.KjOkyakum2,
-                    KjRikusim = dto.KjRikusim,
-                    KbNosyasyu = dto.KbNosyasyu,
-                    CdNogyotai = dto.CdNogyotai,
-                    NoNoseiri = dto.NoNoseiri,
-                    MjSyamei = dto.MjSyamei,
-                    KjColor = dto.KjColor,
-                    CdColor = dto.CdColor,
-                    KjSyaryopoint = dto.KjSyaryopoint,
-                    CdMokuteki = dto.CdMokuteki,
-                    MjMokua = dto.MjMokua,
-                    MjMokup = dto.MjMokup,
-                    CdNyushukko = dto.CdNyushukko,
-                    MjDaisyame = dto.MjDaisyame,
-                    KjHantenpo = dto.KjHantenpo,
-                    KjTanto = dto.KjTanto,
-                    KjMeka = dto.KjMeka,
-                    DdSyknmanr = dto.DdSyknmanr,
-                    DdSyodotor = dto.DdSyodotor,
-                    NuSokoukm = dto.NuSokoukm,
-                    MjMem = dto.MjMem,
-                    MjSiyosya = dto.MjSiyosya,
-                    CdStatus = dto.CdStatus,
-                    CdVcl = dto.CdVcl,
-                    CdCstmr = dto.CdCstmr,
-                    CdTodoid = dto.CdTodoid,
-                    CdTntsc = dto.CdTntsc,
-                    NoTel = dto.NoTel,
-                    DdHkyotei = dto.DdHkyotei,
-                    TmHkyotei = dto.TmHkyotei,
-                    KbExtbirth = dto.KbExtbirth,
-                    KbExtecare = dto.KbExtecare,
-                    KbExtvip = dto.KbExtvip,
-                    MjSntagyme = dto.MjSntagyme,
-                };
+                ReservationModel reservationModel = new ReservationModel(dto);
                 list.Add(reservationModel);
             }
             return list;
@@ -211,52 +166,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //レコード件数分モデルに格納する
             foreach (ReservationDTO dto in reservarionList)
             {
-                ReservationModel reservationModel = new ReservationModel
-                {
-                    CdYoyaku = dto.CdYoyaku,
-                    CdKaisya = dto.CdKaisya,
-                    CdTenpo = dto.CdTenpo,
-                    CdOkyaku = dto.CdOkyaku,
-                    DtYoyaku = dto.DtYoyaku,
-                    TmYotei = dto.TmYotei,
-                    KnOkyakuse = dto.KnOkyakuse,
-                    KnOkyakume = dto.KnOkyakume,
-                    KjOkyakum1 = dto.KjOkyakum1,
-                    KjOkyakum2 = dto.KjOkyakum2,
-                    KjRikusim = dto.KjRikusim,
-                    KbNosyasyu = dto.KbNosyasyu,
-                    CdNogyotai = dto.CdNogyotai,
-                    NoNoseiri = dto.NoNoseiri,
-                    MjSyamei = dto.MjSyamei,
-                    KjColor = dto.KjColor,
-                    CdColor = dto.CdColor,
-                    KjSyaryopoint = dto.KjSyaryopoint,
-                    CdMokuteki = dto.CdMokuteki,
-                    MjMokua = dto.MjMokua,
-                    MjMokup = dto.MjMokup,
-                    CdNyushukko = dto.CdNyushukko,
-                    MjDaisyame = dto.MjDaisyame,
-                    KjHantenpo = dto.KjHantenpo,
-                    KjTanto = dto.KjTanto,
-                    KjMeka = dto.KjMeka,
-                    DdSyknmanr = dto.DdSyknmanr,
-                    DdSyodotor = dto.DdSyodotor,
-                    NuSokoukm = dto.NuSokoukm,
-                    MjMem = dto.MjMem,
-                    MjSiyosya = dto.MjSiyosya,
-                    CdStatus = dto.CdStatus,
-                    CdVcl = dto.CdVcl,
-                    CdCstmr = dto.CdCstmr,
-                    CdTodoid = dto.CdTodoid,
-                    CdTntsc = dto.CdTntsc,
-                    NoTel = dto.NoTel,
-                    DdHkyotei = dto.DdHkyotei,
-                    TmHkyotei = dto.TmHkyotei,
-                    KbExtbirth = dto.KbExtbirth,
-                    KbExtecare = dto.KbExtecare,
-                    KbExtvip = dto.KbExtvip,
-                    MjSntagyme = dto.MjSntagyme,
-                };
+                ReservationModel reservationModel = new ReservationModel(dto);
                 list.Add(reservationModel);
             }
             return list;

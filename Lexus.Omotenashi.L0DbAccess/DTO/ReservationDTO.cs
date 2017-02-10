@@ -262,6 +262,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string NoTel { get; set; }
 
         /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoed { get; set; }
+
+        /// <summary>
         /// 誕生日フラグ
         /// </summary>
         [Column("KB_EXTBIRTH")]
