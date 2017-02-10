@@ -250,7 +250,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 来店目的情報を更新する
         /// </summary>
         /// <returns>true/false</returns>
-        public void UpdateNotifyVisitInfo(decimal notifyVisitId, decimal cstmrCd, decimal vclCd, string cameraCd, string displayType)
+        public void UpdateNotifyVisitInfo(decimal notifyVisitId, decimal cstmrCd, string cameraCd, string displayType)
         {
             var watch = Stopwatch.StartNew();
             try
@@ -324,7 +324,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // パラメータ．処理タイプが「1：受付修正」の場合
                     //SC9L30302 お客様行先管理へのPush通知
-                    pushParams.Add("vclCd", vclCd.ToString());
                     l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4240", pushParams);
                 }
 
