@@ -101,9 +101,74 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>家族の誕生日</returns>
         public List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku, bool includeCustomer)
         {
+            // ai21 から取得
+            var list = GetCustomerFamilyBirthdayFromAi(cdKaisya, cdOkyaku, includeCustomer);
+            if (list.Count > 0)
+            {
+                return list;
+            }
+
+            // i-Crop-J から取得
+            list = GetCustomerFamilyBirthdayFromICropJ(cdKaisya, cdOkyaku, includeCustomer);
+            if (list.Count > 0)
+            {
+                return list;
+            }
+
+            // NOA から取得予定
+
+            return list;
+        }
+
+        /// <summary>
+        /// 家族DBから家族の誕生日を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdOkyaku">お客様コード</param>
+        /// <param name="includeCustomer">顧客本人を含めるか否か</param>
+        /// <returns>家族の誕生日</returns>
+        private List<FamilyBirthdayDTO> GetCustomerFamilyBirthdayFromAi(string cdKaisya, string cdOkyaku, bool includeCustomer)
+        {
             string sql =
                 "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNNAI MJ_ZOKUGARA "
               + "FROM TBAZ016M@ai21j t1 "
+              + "LEFT JOIN TBV0231M@ai21j t2 "
+              + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
+              + "  AND t2.MJ_BLOCKID = '02' "
+              + "  AND t2.MJ_KUBUNID = '0031' "
+              + "  AND t2.CD_KUBUN = t1.CD_ZOKUGARA "
+              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
+            if (!includeCustomer)
+            {
+                sql = sql + "  AND t1.CD_ZOKUGARA <> '" + ZOKUGARA_HONNIN + "' ";
+            }
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_OKYAKU", cdOkyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<FamilyBirthdayDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// J家族DBから家族の誕生日を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdOkyaku">お客様コード</param>
+        /// <param name="includeCustomer">顧客本人を含めるか否か</param>
+        /// <returns>家族の誕生日</returns>
+        private List<FamilyBirthdayDTO> GetCustomerFamilyBirthdayFromICropJ(string cdKaisya, string cdOkyaku, bool includeCustomer)
+        {
+            string sql =
+                "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNNAI MJ_ZOKUGARA "
+              + "FROM TBTEC10G@ai21j t1 "
               + "LEFT JOIN TBV0231M@ai21j t2 "
               + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.MJ_BLOCKID = '02' "
@@ -247,18 +312,26 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "LEFT JOIN TVWL224V t2 "
               + "   ON t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.CD_SYAIN = t1.CD_PEASYAIN "
+              + "JOIN TVWL003M t3 "
+              + "   ON t3.CD_KAISYA = t1.CD_KAISYA "
+              + "  AND t3.CD_TENPO = t1.CD_TENPO "
+              + "  AND t3.MJ_SETVALUE = t1.CD_YAKUSYOKU "
               + "WHERE t1.CD_KAISYA = :CD_KAISYA "
-              + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) ";
+              + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) "
+              + "  AND t3.CD_GMBLOCK = :CD_GMBLOCK "
+              + "  AND t3.CD_SETTING = :CD_SETTING ";
             if (!string.IsNullOrEmpty(cdTenpo))
             {
                 sql = sql
                   + "AND t1.CD_TENPO = :CD_TENPO ";
             }
-            sql = sql + "ORDER BY t1.CD_SYAIN ";
+            sql = sql + "ORDER BY t1.NO_DISPODR, t1.CD_SYAIN ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_GMBLOCK", "L00");
+            command.Add(":CD_SETTING", "0007");
             if (!string.IsNullOrEmpty(cdTenpo))
             {
                 command.Add(":CD_TENPO", cdTenpo.PadRight(3));

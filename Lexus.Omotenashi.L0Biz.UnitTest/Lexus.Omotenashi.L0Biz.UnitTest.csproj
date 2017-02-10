@@ -36,6 +36,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.XML" />
   </ItemGroup>
   <Choose>
@@ -58,6 +59,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\GeneralNotificationServiceUnitTest.cs" />
     <Compile Include="Service\GetReservationListServiceUnitTest.cs" />
+    <Compile Include="Service\IC9L00303ServiceUnitTest.cs" />
     <Compile Include="Service\Interface\IGeneralNotificationServiceUnitTest.cs" />
     <Compile Include="Service\Interface\IGetReservationListServiceUnitTest.cs" />
     <Compile Include="Service\Interface\ILoginServiceUnitTest.cs" />
@@ -77,6 +79,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
       <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
       <Name>Lexus.Omotenashi.L0DbAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0Web\Lexus.Omotenashi.L0Web.csproj">
+      <Project>{767bf114-ceb2-4eec-94d6-37dec5359d2a}</Project>
+      <Name>Lexus.Omotenashi.L0Web</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
