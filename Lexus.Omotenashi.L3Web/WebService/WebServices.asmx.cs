@@ -405,6 +405,92 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #region 洗車拭上関連API群
 
+        #region 洗車拭上実績登録サービス
+        /// <summary>
+        /// 洗車拭上実績登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30909ResponseXmlData IC9L30909(string paraXml)
+        {
+            Log.Trace("洗車拭上実績登録 開始");
+            const string FUNC_ID = "IC9L30909";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30909RequestXmlData xmlData = null;         // RequestXML
+            IC9L30909ResponseXmlData resData = null;        // ResponseXML
+
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30909RequestXmlData));
+                    xmlData = (IC9L30909RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30909Service.CheckXmlData(xmlData);
+
+                // 洗車拭上実績登録
+                int result = l3ServiceContext.IC9L30909Service.UpdateCarWashWipeUp(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdVehicle, xmlData.Detail.CdNotifyVisit, xmlData.Detail.CdStatus);
+
+                // 通知送信
+                if (result > 0) { 
+                    CommonKey cmnKey = new CommonKey();
+                    cmnKey.KaisyaCd = xmlData.Detail.CdKaisya;
+                    cmnKey.TenpoCd = xmlData.Detail.CdTenpo;
+                    L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
+                    Log.Trace("通知送信 開始");
+                    l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus);
+                    Log.Trace("通知送信 終了");
+                }
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30909Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30909ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+            Log.Trace("洗車拭上実績登録 終了");
+            return resData;    
+        }
+
+        #endregion
+
         #region 洗車拭上リスト取得サービス
         /// <summary>
         /// 洗車拭上リストサービス
