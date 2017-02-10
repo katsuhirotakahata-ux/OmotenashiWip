@@ -207,7 +207,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// DisplayOrderタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "DisplayOrder", IsNullable = false)]
-            private int outDisplayOrder;
+            private string outDisplayOrder;
             #endregion
 
             #region プロパティ
@@ -235,7 +235,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// DisplayOrderタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "DisplayOrder", IsNullable = false)]
-            public int DisplayOrder
+            public string DisplayOrder
             {
                 get { return outDisplayOrder; }
                 set { outDisplayOrder = value; }

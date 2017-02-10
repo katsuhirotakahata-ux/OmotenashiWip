@@ -25,6 +25,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 表示順
         /// </summary>
         [Column("NO_DISPODR")]
-        public int NoDispodr { get; set; }
+        public string NoDispodr { get; set; }
     }
 }

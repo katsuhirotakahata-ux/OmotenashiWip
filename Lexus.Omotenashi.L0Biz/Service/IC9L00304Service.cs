@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     ProcessCode = dto.CdProcess,
                     ProcessName = dto.MjProcess,
-                    DisplayOrder = dto.NoDispodr
+                    DisplayOrder = dto.NoDispodr ?? string.Empty
                 });
             }
 
