@@ -64,6 +64,7 @@
         SC9L20115.ACTIONS.SEARCH_RAITENCHIP = '@Url.Action("SearchRaitenChip")';
         SC9L20115.ACTIONS.UPDATE_FACEDRAG = '@Url.Action("UpdateFaceDrag")';
         SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING = '@Url.Action("FaceChipNonNotifySetting")';
+        SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
@@ -72,6 +73,8 @@
 }
     @Html.HiddenFor(model => model.MSG20115009)
     @Html.HiddenFor(model => model.ModoriTimeInterval)
+    
+    <input id="hdnCarWashTime" type="hidden" />
 
     <!-- Loading -->
     <div id="divLoadingIcon">
@@ -106,17 +109,15 @@
                     <div class="MngChipTitle">追加</div>
                 </div>
 
-@* 
-                <div id="MngBtnCarWash" class="MngChip">
-                    <div class="MngChipTitle">洗車待ち時間</div>
-                    <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt">90</div>
-                    <div class="MngChipTitle CarWashTxt2">min</div>
-                </div>
-*@
-
                 <div id="MngBtnNofSet" class="MngChip">
                     <div class="MngChipTitle">非通知設定</div>
                 </div>
+ 
+                <div id="MngBtnCarWash" class="MngChip">
+                    <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle">洗車待ち(分)</div>
+                    <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt"></div>
+                </div>
+
             </div>
             <!-- End ContorlerArea -->
 

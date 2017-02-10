@@ -1004,17 +1004,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 洗車待ち時間取得処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
             string waitTime = "";
+            string waitTimeMin = "";
+            var watch = Stopwatch.StartNew();
             try
             {
-                Log.Info(" 洗車待ち時間取得処理 開始");
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // TODO:浅野 仮実装
-                waitTime = DateTime.Now.Minute.ToString();
+                // TODO:浅野 NTPS洗車待ち時間取得API提供待ち
+                DateTime carWait = DateTime.Now.AddMinutes(60);
+
+                // 
+                waitTime = carWait.ToString("HH:mm");
+
+                // 差分を分へ
+                TimeSpan min = carWait - DateTime.Now;
+                waitTimeMin = min.TotalMinutes.ToString();
             }
             catch (Exception e)
             {
@@ -1023,8 +1032,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
 
-            Log.Info(" 洗車待ち時間取得処理 終了");
-            return Content(waitTime);
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return Json(new { WaitTime = waitTime, WaitTimeMin = waitTimeMin });
         }
 
         #endregion
