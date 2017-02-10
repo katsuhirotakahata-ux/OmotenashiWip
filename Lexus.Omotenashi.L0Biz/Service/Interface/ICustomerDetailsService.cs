@@ -7,6 +7,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     {
         CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd, DateTime? date = null);
 
+        CustomerDetailsPersonModel LoadCustomerDetailsPersonOtherTab(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr);
+
         void CommitCustomerDetailsPerson(CustomerDetailsPersonModel person);
 
         CustomerDetailsCarModel LoadCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
