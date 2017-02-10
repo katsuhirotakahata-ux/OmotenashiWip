@@ -62,7 +62,7 @@
     <Compile Include="Interface\WebService\IIC9L30327Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30330Service.cs" />
-    <Compile Include="Interface\WebService\IIC9L30337Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
     <Compile Include="Models\IC9L30326AreaInfoData.cs" />
@@ -78,10 +78,10 @@
     <Compile Include="Models\IC9L30330Model.cs" />
     <Compile Include="Models\IC9L30330RequestXmlData.cs" />
     <Compile Include="Models\IC9L30330ResponseXmlData.cs" />
-    <Compile Include="Models\IC9L30337CarWashInfoData.cs" />
-    <Compile Include="Models\IC9L30337RequestXmlData.cs" />
-    <Compile Include="Models\IC9L30337ResponseXmlData.cs" />
-    <Compile Include="Models\IC9L30337WipeUpInfoData.cs" />
+    <Compile Include="Models\IC9L30907CarWashInfoData.cs" />
+    <Compile Include="Models\IC9L30907RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30907ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30907WipeUpInfoData.cs" />
     <Compile Include="Models\SC9L30302Model.cs" />
     <Compile Include="Models\SC9L30303Model.cs" />
     <Compile Include="Models\SC9L30304Model.cs" />
@@ -107,7 +107,7 @@
     <Compile Include="Service\WebService\IC9L30327Service.cs" />
     <Compile Include="Service\WebService\IC9L30329Service.cs" />
     <Compile Include="Service\WebService\IC9L30330Service.cs" />
-    <Compile Include="Service\WebService\IC9L30337Service.cs" />
+    <Compile Include="Service\WebService\IC9L30907Service.cs" />
     <Compile Include="Service\WebService\IC9L30909Service.cs" />
   </ItemGroup>
   <ItemGroup>

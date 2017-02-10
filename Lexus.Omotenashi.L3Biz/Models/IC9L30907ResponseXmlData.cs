@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 namespace Lexus.Omotenashi.L3Biz.Models
 {
     /// <summary>
-    /// IC9L30337_洗車拭上リスト取得IFの応答用XMLのIFクラス
+    /// IC9L30907_洗車拭上リスト取得IFの応答用XMLのIFクラス
     /// </summary>
     /// <remarks>洗車拭上リスト取得IFのXML情報を格納するクラス</remarks>
-    [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9L30337Response.xsd")]
-    public class IC9L30337ResponseXmlData
+    [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9L30907Response.xsd")]
+    public class IC9L30907ResponseXmlData
     {
         /// <summary>
         /// Headタグの定義

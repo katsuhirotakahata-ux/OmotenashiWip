@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
-    public class IC9L30337CarWashInfoData
+    public class IC9L30907CarWashInfoData
     {
 
     }
