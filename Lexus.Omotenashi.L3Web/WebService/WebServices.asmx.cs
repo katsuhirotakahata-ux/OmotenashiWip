@@ -413,16 +413,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
         /// <returns></returns>
         [WebMethod]
         [ValidateInput(false)]
-        public IC9L30337ResponseXmlData IC9L30337(string paraXml)
+        public IC9L30907ResponseXmlData IC9L30907(string paraXml)
         {
-            Log.Trace("エリア情報一覧取得 開始");
+            Log.Trace("洗車拭上リスト取得 開始");
 
-            const string FUNC_ID = "IC9L30326";
+            const string FUNC_ID = "IC9L30907";
             DateTime rcvTime = DateTime.Now;                // 受信時間
-            IC9L30337RequestXmlData xmlData = null;         // RequestXML
-            IC9L30337ResponseXmlData resData = null;        // ResponseXML
-            List<IC9L30337CarWashInfoData> tCarWashList = null;// 洗車情報
-            List<IC9L30337WipeUpInfoData> tWapeUpList = null; // 拭き上げ情報
+            IC9L30907RequestXmlData xmlData = null;         // RequestXML
+            IC9L30907ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30907CarWashInfoData> tCarWashList = null;// 洗車情報
+            List<IC9L30907WipeUpInfoData> tWipeUpList = null; // 拭き上げ情報
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
@@ -437,15 +437,17 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 using (StringReader reader = new StringReader(paraXml))
                 {
-                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30337RequestXmlData));
-                    xmlData = (IC9L30337RequestXmlData)inXml.Deserialize(reader);
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30907RequestXmlData));
+                    xmlData = (IC9L30907RequestXmlData)inXml.Deserialize(reader);
                 }
 
                 // リクエストデータの項目チェックを実施
-                // l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
+                l3ServiceContext.IC9L30907Service.CheckXmlData(xmlData);
 
-                // エリア一覧情報の取得
-                // tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+                // 洗車情報
+                tCarWashList = l3ServiceContext.IC9L30907Service.GetTCarWashInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+                // 拭き上げ情報
+                tWipeUpList = l3ServiceContext.IC9L30907Service.GetTWipeUpInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
             }
             catch (WebServiceException wex)     // 引数エラー
             {
