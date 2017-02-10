@@ -403,6 +403,91 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #endregion
 
+        #region 洗車拭上関連API群
+
+        #region 洗車拭上リスト取得サービス
+        /// <summary>
+        /// 洗車拭上リストサービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30337ResponseXmlData IC9L30337(string paraXml)
+        {
+            Log.Trace("エリア情報一覧取得 開始");
+
+            const string FUNC_ID = "IC9L30326";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30337RequestXmlData xmlData = null;         // RequestXML
+            IC9L30337ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30326AreaInfoData> tAreaList = null;   // エリア情報
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30337RequestXmlData));
+                    xmlData = (IC9L30337RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                // l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
+
+                // エリア一覧情報の取得
+                // tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            // resData = l3ServiceContext.IC9L30326Service.CreateResponseXml(resultCode, message, tAreaList, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30326ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+
+            Log.Trace("エリア情報一覧取得 終了");
+
+            return resData;             
+        }
+        #endregion
+
+
+
+        #endregion
+
+
         #region Private Method
 
         #region XML Controller
