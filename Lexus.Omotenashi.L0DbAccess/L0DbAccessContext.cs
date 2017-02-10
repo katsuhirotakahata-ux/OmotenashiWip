@@ -37,6 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private INotifyVisitRepository _NotifyVisitRepository;
         private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
         private IIC9L00303Repository _IC9L00303Repository;
+        private IIC9L00304Repository _IC9L00304Repository;
         #endregion
 
         #region コンストラクタ
@@ -151,6 +152,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IIC9L00303Repository IC9L00303Repository
         {
             get { return _IC9L00303Repository ?? (_IC9L00303Repository = new IC9L00303Repository(this)); }
+        }
+        public IIC9L00304Repository IC9L00304Repository
+        {
+            get { return _IC9L00304Repository ?? (_IC9L00304Repository = new IC9L00304Repository(this)); }
         }
         #endregion
     }
