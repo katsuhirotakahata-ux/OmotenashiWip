@@ -110,6 +110,24 @@ OC9L00206.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd) {
     success: function(data) {
       OC9L00206.setPerson(data);
       dfd.resolve();
+
+      $.ajax({
+        type: 'POST',
+        url: OC9L00206.controllerPath + '/LoadOtherTab',
+        data: {
+          'kaisyaCd': kaisyaCd,
+          'tenpoCd': tenpoCd,
+          'vclCd': vclCd,
+          'cstmrCd': cstmrCd
+        },
+        success: function(data) {
+          OC9L00206.setOtherTab(data);
+        },
+        error: function(XMLHttpRequest, textStatus, errorThrown) {
+          console.error(XMLHttpRequest);
+          dfd.reject('お客様情報の読み込みに失敗: ' + OC9L00206.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        }
+      });
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
@@ -136,6 +154,24 @@ OC9L00206.setData = function(data, kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd) {
   OC9L00206.rttCd = rttCd;
 
   OC9L00206.setPerson(data);
+
+  $.ajax({
+    type: 'POST',
+    url: OC9L00206.controllerPath + '/LoadOtherTab',
+    data: {
+      'kaisyaCd': kaisyaCd,
+      'tenpoCd': tenpoCd,
+      'vclCd': vclCd,
+      'cstmrCd': cstmrCd
+    },
+    success: function(data) {
+      OC9L00206.setOtherTab(data);
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      dfd.reject('お客様情報の読み込みに失敗: ' + OC9L00206.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
 };
 
 /**
@@ -145,11 +181,13 @@ OC9L00206.setData = function(data, kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd) {
 OC9L00206.commit = function() {
   var dfd = new jQuery.Deferred();
   var data = OC9L00206.getPerson();
-  if ((data.holder.meiKana || data.holder.name) && !data.holder.seiKana) {
+  if ((data.holder.meiKana || data.holder.name) && !data.holder.seiKana &&
+    $('#OC9L00206-holder-sei-kana-input').is(':visible')) {
     dfd.reject('お客様名のカナ姓を入力してください。');
     return dfd.promise();
   }
-  if ((data.user.meiKana || data.user.name) && !data.user.seiKana) {
+  if ((data.user.meiKana || data.user.name) && !data.user.seiKana &&
+    $('#OC9L00206-user-sei-kana-input').is(':visible')) {
     dfd.reject('使用者のカナ姓を入力してください。');
     return dfd.promise();
   }
@@ -360,15 +398,9 @@ OC9L00206.setPerson = function(data) {
     $('.OC9L00206-yobi').hide();
   }
 
-  // 家族情報を設定
+  // 家族情報をクリア
   $('#OC9L00206-tb2').removeClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   $('#OC9L00206-family-list').find('tr:gt(0)').remove();
-  if (data.anniversaries.length > 0) {
-    $('#OC9L00206-tb2').addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
-  }
-  for (var i = 0; i < data.anniversaries.length; i++) {
-    OC9L00206.addFamily(data.anniversaries[i]);
-  }
   OC9L00206.updateBirthdayMark();
 
   if (data.holder.cstmrCd != 0) {
@@ -381,6 +413,23 @@ OC9L00206.setPerson = function(data) {
     OC9L00206.changed = true;
   }
   OC9L00206.adjustTabSize();
+};
+
+/**
+ * お客様情報の他タブ情報を画面に設定します。
+ * @param {Object} data - お客様情報
+ */
+OC9L00206.setOtherTab = function(data) {
+  // 家族情報を設定
+  $('#OC9L00206-tb2').removeClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
+  $('#OC9L00206-family-list').find('tr:gt(0)').remove();
+  if (data.anniversaries.length > 0) {
+    $('#OC9L00206-tb2').addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
+  }
+  for (var i = 0; i < data.anniversaries.length; i++) {
+    OC9L00206.addFamily(data.anniversaries[i]);
+  }
+  OC9L00206.updateBirthdayMark();
 };
 
 /**

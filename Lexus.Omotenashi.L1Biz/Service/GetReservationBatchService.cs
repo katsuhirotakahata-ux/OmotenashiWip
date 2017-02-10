@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             //顧客担当DB変更による洗替
             LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
-            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
             if (tantoList.Any())
             {
                 foreach (var dto in tantoList)
@@ -162,8 +162,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 //当日メカ変更による洗替
                 LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
-                var tbsa012gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
-                var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+                var tbsa012gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+                var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
                 var mergedMekaList = tbsa012gList.Union(tbsa011gList).ToList();
                 if (mergedMekaList.Any())
                 {
@@ -285,20 +285,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("HHmm");
                     break;
 
-                // 納引
+                // 引取納車
                 case strNobiki:
                     update.DtYoyaku = dto.HDATE;
                     update.TmYotei = dto.HTIME;
-                    update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
-                    update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
+                    update.DdHkyotei = dto.NDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.NTIME;
                     break;
 
                 // 納車
                 case strNousya:
                     update.DtYoyaku = dto.DDYOTEI;
                     update.TmYotei = dto.TMYOTEI;
-                    update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
-                    update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
+                    update.DdHkyotei = dto.NDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.NTIME;
                     break;
 
                 // 引取
@@ -577,11 +577,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 switch (dto.KBNOUSYA)
                 {
-                    // 納引 
+                    // 引取納車 
                     case strNobiki:
                         // 納車日時を設定
-                        update.DtYoyaku = dto.NDATE;
-                        update.TmYotei = dto.NTIME;
+                        update.DtYoyaku = dto.NDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
+                        update.TmYotei = dto.NTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
                         update.DdHkyotei = dto.NDATE;
                         update.TmHkyotei = dto.NTIME;
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
@@ -592,8 +592,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 納車
                     case strNousya:
                         // 納車日時を設定、活動は「納車」を設定
-                        update.DtYoyaku = dto.NDATE;
-                        update.TmYotei = dto.NTIME;
+                        update.DtYoyaku = dto.NDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
+                        update.TmYotei = dto.NTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
                         update.DdHkyotei = dto.NDATE;
                         update.TmHkyotei = dto.NTIME;
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
@@ -616,8 +616,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 預り
                     case strAzukari:
                         // 出庫日時を設定、活動は「引渡」を設定
-                        update.DtYoyaku = dto.WDATE;
-                        update.TmYotei = dto.WTIME;
+                        update.DtYoyaku = dto.WDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
+                        update.TmYotei = dto.WTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
                         update.DdHkyotei = dto.WDATE;
                         update.TmHkyotei = dto.WTIME;
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;

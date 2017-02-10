@@ -745,7 +745,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     try
                     {
                         // AC9L30323_お客様チップAPIの呼び出し
-                        l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
+                        var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
+                        if (rnt == 0)
+                        {
+                            //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                            l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
+                        }
                     }
                     catch (Exception e)
                     {
@@ -822,7 +827,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
 
                     // AC9L30323_お客様チップAPIの呼び出し
-                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", RaitenTutiId, KokyakuId);
+                    var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", RaitenTutiId, KokyakuId);
+
+                    if (rnt == 0)
+                    {
+                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
+                    }
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -893,8 +904,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
 
                     // AC9L30323_お客様チップAPIの呼び出し
-                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", RaitenTutiId, KokyakuId);
+                    var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", RaitenTutiId, KokyakuId);
 
+                    if (rnt == 0)
+                    {
+                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
+                    }
+                    
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
