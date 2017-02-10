@@ -241,7 +241,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="cameraCode">更新した来店チップのカメラコード</param>
         /// <param name="TutiIdList">通知IDリスト</param>
-        public void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList)
+        public void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList, decimal vclCd = 0)
         {
             // 通知IDの指定無しの場合
             if (!TutiIdList.Any())
@@ -263,7 +263,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             break;
                         case "SC9L30302":
                             // SC9L30302 お客様行先管理への通知処理
-                            SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
+                            SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId, vclCd);
                             break;
                         case "SC9L30805":
                             // AppleWatch(洗車リスト)への通知処理
@@ -599,7 +599,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tutiId">通知ID</param>
         /// <param name="raitenTutiId">来店通知ID</param>
-        private void SendPushToSC9L30302(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId)
+        private void SendPushToSC9L30302(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId, decimal vclCd)
         {
             // パラメータ作成
             Dictionary<string, string> param = new Dictionary<string, string>();
@@ -612,6 +612,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 来店通知ID
             param.Add("rttCd", raitenTutiId.ToString());
+
+            // 車両ID
+            param.Add("vclCd", vclCd.ToString());
 
             // Push通知
             SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
