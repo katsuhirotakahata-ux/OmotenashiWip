@@ -219,7 +219,8 @@ OC9L00213.setModel = function (data) {
         var data = {
             KaisyaCode: OC9L00213.KaisyaCode,
             TenpoCode: OC9L00213.TenpoCode,
-            JogaiKaoTutiId: kaoTutiIdList
+            JogaiKaoTutiId: kaoTutiIdList,
+            cameraCdList: GetDispFaceCameraInfo()
         };
 
         $.ajax({
@@ -560,4 +561,21 @@ function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
     if (XMLHttpRequest.statusText) {
         return XMLHttpRequest.statusText;
     }
+}
+
+// cookieに保持している表示対象の顔カメラ情報を取得する
+function GetDispFaceCameraInfo() {
+
+    var camera = getCookie("EXCLUDED_FACE_CAMERA_LIST");
+
+    if (camera == null || camera == "") {
+        return [];
+    }
+
+    return camera.split(",");
+}
+function getCookie(name) {
+    var value = "; " + window.parent.document.cookie;
+    var parts = value.split("; " + name + "=");
+    if (parts.length == 2) return parts.pop().split(";").shift();
 }

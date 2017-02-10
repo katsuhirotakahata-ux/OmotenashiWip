@@ -225,7 +225,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="KaisyaCode">会社コード</param>
         /// <param name="TenpoCode">店舗コード</param>
         /// <returns></returns>
-        public ActionResult GetFaceAddList(string KaisyaCode, string TenpoCode, string[] JogaiKaoTutiId)
+        public ActionResult GetFaceAddList(string KaisyaCode, string TenpoCode, string[] JogaiKaoTutiId, string[] cameraCdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -242,7 +242,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
-                this.Model = l0Context.OC9L00213.GetNotPeggingFaceInfoList(KaisyaCode, TenpoCode, JogaiKaoTutiId);
+                this.Model = l0Context.OC9L00213.GetNotPeggingFaceInfoList(KaisyaCode, TenpoCode, JogaiKaoTutiId, cameraCdList);
             }
             catch (Exception e)
             {

@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.visitorList.Add(visitor);
             }
 
-            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, null);
+            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, null, null);
             model.nopeggingList = new List<OC9L00213VisitorModel>();
 
             foreach (OC9L00213DTO dto in nplist)
@@ -127,19 +127,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
         /// <returns></returns>
-        public OC9L00213Model GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId, string groupCd = null)
+        public OC9L00213Model GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId, string[] cameraCdList, string groupCd = null)
         {
             OC9L00213Model model = new OC9L00213Model();
 
             // 顔画像パス構築
             string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
 
-            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, JogaiKaoTutiId);
+            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, JogaiKaoTutiId, cameraCdList);
             model.nopeggingList = new List<OC9L00213VisitorModel>();
 
-            if (groupCd!=null)
+            if (groupCd != null)
             {
-                nplist = nplist.Where(t => t.GroupCd == groupCd).ToList();
+                nplist = nplist.Where(t => t.GroupCd == groupCd).Take(5).ToList();
             }
             foreach (OC9L00213DTO dto in nplist)
             {

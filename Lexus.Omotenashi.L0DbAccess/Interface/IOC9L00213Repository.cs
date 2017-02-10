@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId);
+        List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId, string[] cameraCdList);
 
         /// <summary>
         /// 来店客リスト作成

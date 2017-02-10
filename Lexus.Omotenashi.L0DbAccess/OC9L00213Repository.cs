@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        public List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId)
+        public List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId, string[] cameraCdList)
         {
             List<OC9L00213DTO> list = new List<OC9L00213DTO>();
             DataTable dt = new DataTable();
@@ -153,6 +153,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.MJ_LKAOIMG ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_GROUP ");
+                sql.AppendLine("      , T1.CD_KCAMERA ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
@@ -165,6 +166,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.MJ_LKAOIMG ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_GROUP ");
+                sql.AppendLine("      , T1.CD_KCAMERA ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL010T T2 ");
                 sql.AppendLine("     ON T1.CD_KAOTOROKU = T2.CD_KAOTOROKU ");
@@ -188,6 +190,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     sql.Append("   AND T5.CD_KAOTUTI NOT IN (");
                     sql.Append(string.Join(",", JogaiKaoTutiId));
+                    sql.AppendLine(")");
+                }
+                if (cameraCdList != null && cameraCdList.Count() >= 0)
+                {
+                    sql.Append("   AND T5.CD_KCAMERA NOT IN (");
+                    sql.Append(string.Join(",", cameraCdList));
                     sql.AppendLine(")");
                 }
 
