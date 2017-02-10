@@ -421,7 +421,8 @@ namespace Lexus.Omotenashi.L3Web.WebService
             DateTime rcvTime = DateTime.Now;                // 受信時間
             IC9L30337RequestXmlData xmlData = null;         // RequestXML
             IC9L30337ResponseXmlData resData = null;        // ResponseXML
-            List<IC9L30326AreaInfoData> tAreaList = null;   // エリア情報
+            List<IC9L30337CarWashInfoData> tCarWashList = null;// 洗車情報
+            List<IC9L30337WipeUpInfoData> tWapeUpList = null; // 拭き上げ情報
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 

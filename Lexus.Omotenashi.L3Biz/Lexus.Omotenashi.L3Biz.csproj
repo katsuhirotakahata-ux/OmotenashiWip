@@ -77,8 +77,10 @@
     <Compile Include="Models\IC9L30330Model.cs" />
     <Compile Include="Models\IC9L30330RequestXmlData.cs" />
     <Compile Include="Models\IC9L30330ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30337CarWashInfoData.cs" />
     <Compile Include="Models\IC9L30337RequestXmlData.cs" />
     <Compile Include="Models\IC9L30337ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30337WipeUpInfoData.cs" />
     <Compile Include="Models\SC9L30302Model.cs" />
     <Compile Include="Models\SC9L30303Model.cs" />
     <Compile Include="Models\SC9L30304Model.cs" />
