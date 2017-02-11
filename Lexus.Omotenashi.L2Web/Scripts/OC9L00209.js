@@ -240,6 +240,12 @@ OC9L00209.MOKUTEKI_CD_OTHER = '99';
 OC9L00209.LYOYAKU_OMOTENASHI = '1';
 
 /**
+ * 来店予定のステータスコード
+ * @const {string}
+ */
+OC9L00209.STATUS_YOTEI = '01';
+
+/**
  * 予約の無い来店で来店目的を入力するために作成した予約情報（来店予約リストDBには登録しない）
  * @const {string}
  */
@@ -276,7 +282,7 @@ OC9L00209.setReservationItem = function(index) {
     OC9L00209.selectedReserve = reserve;
     if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
       OC9L00209.setMokutekiOnly(reserve);
-    } else if (reserve.yoyakuId == 0 || reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI) {
+    } else if (reserve.yoyakuId == 0 || (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI && reserve.status == OC9L00209.STATUS_YOTEI)) {
       switch (reserve.mokutekiCd) {
         case OC9L00209.MOKUTEKI_CD_CARWASH:
         case OC9L00209.MOKUTEKI_CD_CLEANING:
