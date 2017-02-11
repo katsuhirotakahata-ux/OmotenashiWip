@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 予約情報取得
                 Log.Trace(string.Format("GetCarWashReservation Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
-                CarWashReservationDTO carWashInfoDTO = DbContext.VisitorRepository.GetCarWashReservation(kaisyaCd, vclid);
+                CarWashReservationDTO carWashInfoDTO = DbContext.VisitorRepository.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, vclid);
 
                 // 来店目的が、洗車(20)、洗車(内装清掃)(21)の場合と、来店目的が、サービス(10)、サービス飛込(40)かつ予約が無いの場合
                 if ((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||

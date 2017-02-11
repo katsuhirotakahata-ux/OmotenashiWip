@@ -175,8 +175,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 車両の予約情報取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
         /// <param name="vehicleId"></param>
         /// <returns></returns>
-        CarWashReservationDTO GetCarWashReservation(string kaisyaCd, decimal vehicleId);
+        CarWashReservationDTO GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId);
     }
 }
