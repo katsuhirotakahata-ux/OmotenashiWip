@@ -255,7 +255,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaoTutiId">顔通知ID</param>
         /// <param name="GroupId">グループID</param>
         /// <returns>取得結果</returns>
-        public DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal GroupId)
+        public DataTable GetRaitenKyakuList(decimal? raitenTutiId, decimal GroupId)
         {
             DataTable dt = new DataTable();
 
@@ -282,7 +282,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  TVWL226T T2");
                 sql.AppendLine("WHERE");
                 sql.AppendLine("      T1.CD_KAOTUTI = T2.CD_KAOTUTI");
-                sql.AppendLine("  AND T1.CD_RTT = :CD_RTT");
+                if (raitenTutiId != null)
+                {
+                    sql.AppendLine("  AND T1.CD_RTT = :CD_RTT");
+                }
                 sql.AppendLine("  AND T2.CD_GROUP = :CD_GROUP");
                 sql.AppendLine("  AND T2.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
                 sql.AppendLine("ORDER BY");
@@ -292,7 +295,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_RTT", raitenTutiId);
+                if (raitenTutiId != null)
+                {
+                    command.Add(":CD_RTT", raitenTutiId);
+                }
                 command.Add(":CD_GROUP", GroupId);
                 command.Add(":DT_KAOTUTI1", DateTime.Today);
                 command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
