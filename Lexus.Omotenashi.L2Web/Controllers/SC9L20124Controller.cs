@@ -134,16 +134,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     return Content(ret);
                 }
 
+                var rnt = 0;
                 try
                 {
                     //「AC9L30323_お客様チップ」APIを呼び出す
-                    var rnt = l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", rttCd, CstmrCd);
-                    if (rnt == 0)
-                    {
-                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                        l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, false);
-                    }
-
+                    rnt = l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", rttCd, CstmrCd);
                 }
                 catch (Exception e)
                 {
@@ -154,6 +149,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
+
+                if (rnt == 0)
+                {
+                    //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                    l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, false);
+                }
 
                 // Push通知
                 this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraCode.TrimEnd(), rttCd);
