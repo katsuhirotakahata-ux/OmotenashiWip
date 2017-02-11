@@ -123,6 +123,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outCdTenpo; }
                 set { outCdTenpo = value; }
             }
+
+            /// <summary>
+            /// CdSyainタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdSyain", IsNullable = false)]
+            private String outCdSyain;
+
+            /// <summary>
+            /// CdSyainタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdSyain", IsNullable = false)]
+            public String CdSyain
+            {
+                get { return outCdSyain; }
+                set { outCdSyain = value; }
+            }
         }
     }
 }

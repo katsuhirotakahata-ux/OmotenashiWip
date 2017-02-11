@@ -14,16 +14,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="syainCd">社員コード</param>
         /// <returns>エリア情報</returns>
-        List<IC9L30907CarWashInfoData> GetTCarWashInfo(string kaisyaCd, string tenpoCd);
+        List<IC9L30907CarWashInfoData> GetTCarWashInfo(string kaisyaCd, string tenpoCd, string syainCd);
 
         /// <summary>
         /// 拭き上げ情報一覧取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="syainCd">社員コード</param>
         /// <returns>エリア情報</returns>
-        List<IC9L30907WipeUpInfoData> GetTWipeUpInfo(string kaisyaCd, string tenpoCd);
+        List<IC9L30907WipeUpInfoData> GetTWipeUpInfo(string kaisyaCd, string tenpoCd, string syainCd);
 
         /// <summary>
         /// ResponseXMLの生成

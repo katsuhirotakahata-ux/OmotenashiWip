@@ -445,9 +445,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext.IC9L30907Service.CheckXmlData(xmlData);
 
                 // 洗車情報
-                tCarWashList = l3ServiceContext.IC9L30907Service.GetTCarWashInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+                tCarWashList = l3ServiceContext.IC9L30907Service.GetTCarWashInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdSyain);
                 // 拭き上げ情報
-                tWipeUpList = l3ServiceContext.IC9L30907Service.GetTWipeUpInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+                tWipeUpList = l3ServiceContext.IC9L30907Service.GetTWipeUpInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdSyain);
             }
             catch (WebServiceException wex)     // 引数エラー
             {

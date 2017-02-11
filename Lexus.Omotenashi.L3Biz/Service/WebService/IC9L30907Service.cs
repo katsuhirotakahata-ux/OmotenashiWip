@@ -65,6 +65,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// 店舗コード
             /// </summary>
             public static readonly string TenpoCode = "003";
+
+            /// <summary>
+            /// 社員コード
+            /// </summary>
+            public static readonly string SyainCode = "004";
         }
 
         /// <summary>
@@ -86,6 +91,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// 店舗コード
             /// </summary>
             public static readonly int TenpoCode = 3;
+
+            /// <summary>
+            /// 社員コード
+            /// </summary>
+            public static readonly int SyainCode = 6;
         }
         #endregion
         
@@ -95,8 +105,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="syainCd">社員コード</param>
         /// <returns>洗車情報</returns>
-        public List<IC9L30907CarWashInfoData> GetTCarWashInfo(string kaisyaCd, string tenpoCd)
+        public List<IC9L30907CarWashInfoData> GetTCarWashInfo(string kaisyaCd, string tenpoCd, string syainCd)
         {
             // 洗車情報一覧を取得する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCarWashInfo"));
@@ -119,8 +130,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="syainCd">社員コード</param>
         /// <returns>拭き上げ情報</returns>
-        public List<IC9L30907WipeUpInfoData> GetTWipeUpInfo(string kaisyaCd, string tenpoCd)
+        public List<IC9L30907WipeUpInfoData> GetTWipeUpInfo(string kaisyaCd, string tenpoCd, string syainCd)
         {
             List<IC9L30907WipeUpInfoData> tWipeUpInfo = new List<IC9L30907WipeUpInfoData>();
 
@@ -258,6 +270,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 店舗コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
         
+            // 社員コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdSyain, ItemID.SyainCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.SyainCode, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion
