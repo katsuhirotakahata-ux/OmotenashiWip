@@ -143,7 +143,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         public int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd, string syainCd)
         {
-            // エリア情報一覧を取得する
+            // 洗車拭上実績登録する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateCarWashWipeUp"));
             int result = DbContext.IC9L30909.UpdateCarWashWipeUp(kaisyaCd, tenpoCd, vehicleCd, notifyVisitCd, statusCd, syainCd);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateCarWashWipeUp"));

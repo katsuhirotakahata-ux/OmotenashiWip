@@ -145,14 +145,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // エリア情報一覧を取得する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateYoyakuCarWashWipeUp"));
-            string DtWashCompletion = "";
+            string washCompletionDt = "";
             int result = DbContext.IC9L30910.UpdateYoyakuCarWashWipeUp(kaisyaCd, tenpoCd, vehicleCd, notifyVisitCd, washWishedDt, washReservationKb);
             if (result > 0) {
-                DtWashCompletion = "";
+                washCompletionDt = "";
             }
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateYoyakuCarWashWipeUp"));
 
-            return DtWashCompletion;
+            return washCompletionDt;
         }
 
         /// <summary>
