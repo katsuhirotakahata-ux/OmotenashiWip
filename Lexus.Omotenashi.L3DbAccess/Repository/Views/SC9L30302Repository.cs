@@ -281,62 +281,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             });
         }
 
-        public class VisitorInfoDTO
-        {
-            #region TVWL310T
-            /// <summary>来店通知ID</summary>
-            [Column("CD_RTT")]
-            public int CD_RTT { get; set; }
-            /// <summary>テーブルNo</summary>
-            [Column("CD_TABLENO")]
-            public int CD_TABLENO { get; set; }
-            /// <summary>顧客ID</summary>
-            [Column("CD_CSTMR")]
-            public int CD_CSTMR { get; set; }
-            /// <summary>チップNo</summary>
-            [Column("NO_RCHIP")]
-            public int NO_RCHIP { get; set; }
-            /// <summary>チップ区分</summary>
-            [Column("KB_RCHIP")]
-            public string KB_RCHIP { get; set; }
-            /// <summary>呈茶指示</summary>
-            [Column("KB_TSIJI")]
-            public string KB_TSIJI { get; set; }
-            /// <summary>削除区分</summary>
-            [Column("KB_DELETE")]
-            public string KB_DELETE { get; set; }
-            #endregion
-            #region TVWL301T
-            /// <summary>呈茶不要区分</summary>
-            [Column("KB_THUYO")]
-            public string KB_THUYO { get; set; }
-            #endregion
-            #region TVWL225T
-            [Column("DT_UKETSIKE")]
-            public DateTime DT_UKETSIKE { get; set; }
-            [Column("NO_NOSEIRI")]
-            public int NO_NOSEIRI { get; set; }
-            [Column("KN_MEIGISEI")]
-            public string KN_MEIGISEI { get; set; }
-            [Column("KN_MEIGIMEI")]
-            public string KN_MEIGIMEI { get; set; }
-            [Column("MJ_SYASYU")]
-            public string MJ_SYASYU { get; set; }
-            [Column("MJ_UCOLOR")]
-            public string MJ_COLOR { get; set; }
-            [Column("CD_UMOKUTEKI")]
-            public string CD_MOKUTEKI { get; set; }
-            [Column("MJ_UMOKUTEKI")]
-            public string MJ_MOKUTEKI { get; set; }
-            [Column("TM_UMODORI")]
-            public string TM_MODORI { get; set; }
-            #endregion
-            #region TVWL010T
-            [Column("MJ_SKAOIMG")]
-            public string MJ_SKAOIMG { get; set; }
-            #endregion
-        }
-
         /// <summary>
         /// 来店者情報取得
         /// </summary>
@@ -345,9 +289,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, IEnumerable<ChipKey> chipKeys)
+        public IEnumerable<SC9L30302_DTO> GetVisitorInfo(string kaisyaCd, string tenpoCd, IEnumerable<ChipKey> chipKeys)
         {
             using (var cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
@@ -407,6 +352,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L224V.CD_SYAIN,
                         L224V.KJ_SYAINMEI,
 
+                        L306T.CD_STTSWORK,
+
                         -- 暫定ステータス取得処理
                         L307T.CD_KAISYA,
                         L307T.CD_TENPO,
@@ -461,7 +408,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       LEFT JOIN
                         TVWL225T L225T
                       ON
-                        L310T.CD_RTT = L225T.CD_RTT
+                            L310T.CD_RTT    = L225T.CD_RTT
+                        AND L310T.CD_KAISYA = L225T.CD_KAISYA
+                        AND L310T.CD_TENPO  = L225T.CD_TENPO
                       LEFT JOIN
                         TVWL224V L224V
                       ON
@@ -478,16 +427,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       LEFT JOIN
                         TVWL101T L101T
                       ON
-                        L225T.CD_YOYAKU = L101T.CD_YOYAKU";
+                        L225T.CD_YOYAKU = L101T.CD_YOYAKU
+                      LEFT JOIN
+                        TVWL306T L306T
+                      ON
+                            L225T.CD_KAISYA = L306T.CD_KAISYA
+                        AND L225T.CD_VCL    = L306T.CD_VCL";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
                 cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
 
-                var dt = new DataTable();
                 Fill(dt, cmd);
-                return dt;
+                var dto = new List<SC9L30302_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+                return dto;
             }
         }
 
@@ -983,6 +938,68 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         return null;
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public bool HasFreeWash(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- 洗車予約有無確認
+                      SELECT
+                        L315T.NO_WASH
+                      FROM
+                        TVWL225T L225T
+                      LEFT JOIN
+                        TVWL306T L306T
+                      ON
+                            L306T.CD_KAISYA = L225T.CD_KAISYA
+                        AND L306T.CD_TENPO  = L225T.CD_TENPO
+                        AND L306T.CD_RTT    = L225T.CD_RTT
+                        AND L306T.CD_VCL    = L225T.CD_VCL
+                      LEFT JOIN
+                        TVWL315T L315T
+                      ON
+                            L315T.CD_KAISYA   = L306T.CD_KAISYA
+                        AND L315T.CD_TENPO    = L306T.CD_TENPO
+                        AND L315T.DD_WASHPLAN = L306T.DD_WASHPLAN
+                        AND L315T.NO_WASH     = L306T.NO_WASH
+                      WHERE
+                            L225T.CD_KAISYA = :kaisya
+                        AND L225T.CD_TENPO  = :tenpo
+                        AND L225T.CD_RTT    = :rtt";
+                cmd.Add(":kaisya", kaisyaCd);
+                cmd.Add(":tenpo", tenpoCd);
+                cmd.Add(":rtt", rttId);
+
+                //Fill(dt, cmd);
+
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public int CancelWash(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                return 0;
             }
         }
     }

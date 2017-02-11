@@ -111,5 +111,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="syainCd"></param>
         string GetLayoutId(CommonKey ck, string syainCd);
+
+        /// <summary>
+        /// 無料洗車予約の有無を確認する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        bool HasFreeWash(CommonKey ck, decimal rttId);
+
+        /// <summary>
+        /// 洗車予約キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int CancelWash(CommonKey ck, decimal rttId);
     }
 }

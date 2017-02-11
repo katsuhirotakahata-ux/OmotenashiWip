@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
@@ -77,7 +78,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, IEnumerable<ChipKey> keys);
+        IEnumerable<SC9L30302_DTO> GetVisitorInfo(string kaisyaCd, string tenpoCd, IEnumerable<ChipKey> keys);
         /// <summary>
         /// スタッフ情報取得
         /// </summary>
@@ -165,5 +166,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="rttId"></param>
         /// <returns></returns>
         string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        bool HasFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int CancelWash(string kaisyaCd, string tenpoCd, decimal rttId);
     }
 }

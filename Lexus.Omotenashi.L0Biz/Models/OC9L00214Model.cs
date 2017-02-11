@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -39,6 +40,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             this.answerSC = para.kjSyainmei;
             this.DaisyaName = para.MjDaisyaName;
             this.DaisyaAddNumber = para.kjDaisyaRikuun + " " + para.kbDaisyaSyasyu + " " + para.cdDaisyaGyotai + " " + para.noDaisyaNo;
+            this.workStatus = ConvUtil.GetWorkStatusText(para.CdUmokuteki, para.CdStatusWork);
         }
 
         /// <summary>

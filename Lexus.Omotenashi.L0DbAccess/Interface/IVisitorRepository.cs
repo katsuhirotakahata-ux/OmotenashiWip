@@ -116,5 +116,67 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cstmrd"></param>
         /// <returns></returns>
         int CountCustomer(string kaisyaCd, string tenpoCd, decimal cstmrd);
+
+        /// <summary>
+        /// 初期ステータス登録　駐車エリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int IsPAreaCd(string kaisyaCd, decimal vehicleId);
+
+        /// <summary>
+        /// 初期ステータス登録　車両情報登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        int CreateVehicle(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, CarWashReservationDTO carWashDTO);
+
+        /// <summary>
+        /// 初期ステータス登録　車両情報更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        int UpdateVehicleData(string kaisyaCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, CarWashReservationDTO carWashDTO);
+
+        /// <summary>
+        /// 初期ステータス登録　車両ステータスの来店通知ID更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int UpdateVehicleCdRtt(string kaisyaCd, decimal rttCd, decimal vehicleId);
+
+        /// <summary>
+        /// 車両作業実績の作業実績Noの最大値を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int CountMaxVehicleWorkJisseki(string kaisyaCd, decimal vehicleId);
+
+        /// <summary>
+        /// 車両作業実績の初回登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, CarWashReservationDTO carWashDTO);
+
+        /// <summary>
+        /// 車両の予約情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        CarWashReservationDTO GetCarWashReservation(string kaisyaCd, decimal vehicleId);
     }
 }

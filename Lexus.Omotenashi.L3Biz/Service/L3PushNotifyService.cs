@@ -131,6 +131,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_TENPO_POSITION = 4030,
             /// <summary>
+            /// 通知ID:4040  作業状況更新通知
+            /// </summary>
+            WORK_STATUS_UPDATE = 4040,
+            /// <summary>
             /// 通知ID:4130  満席登録/取消:お客様行先管理 ⇒ お客様行先管理
             /// </summary>
             TENPO_AREA_FULL_VISITOR = 4130,
@@ -163,23 +167,29 @@ namespace Lexus.Omotenashi.L3Biz.Common
             VISITOR_TODO = 4070,
             #endregion
 
-            
             #region お客様詳細画面
             /// <summary>
             /// 通知ID:4250  顧客詳細変更通知
             /// </summary>
             VISTOR_INFO_CHANGE_VISITOR_DETAL = 4250,
             /// <summary>
-            /// 通知ID:4030  人エリア移動通知
-            /// </summary>
-            VISTOR_AREA_VISITOR_DETAL = 4030,
-            /// <summary>
             /// 通知ID:2150  来店表示通知
             /// </summary>
             RAITEN_VISITOR_DETAL = 2150,
             #endregion
 
+            #region 洗車ステータス対応
+            /// <summary>
+            /// 通知ID:3110　洗車待ち時間更新通知
+            /// </summary>
+            WASH_WAIT_TIME_UPDATE = 3110,
 
+            /// <summary>
+            /// 通知ID:3111　洗車ステータス更新
+            /// </summary>
+            WASH_STATUS_UPDATE = 3111,
+            #endregion
+            
             #region 洗車拭上通知
             /// <summary>
             /// 通知ID:3320  洗車移動開始通知
@@ -353,6 +363,13 @@ namespace Lexus.Omotenashi.L3Biz.Common
         public const string GATE_CAMERA_CD = "cameraCd";
         #endregion
     }
+    public static class PushNotifyEx
+    {
+        public static int ToInt32(this PushNotify.ID notify)
+        {
+            return (int)notify;
+        }
+    }
 }
 
 namespace Lexus.Omotenashi.L3Biz.Service.Api
@@ -461,7 +478,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 return new PushResult(PushNotify.PARA_ERR);
             }
 
-            // 駐車エリア管理へ通知送信
+            // お客様行先管理へ通知送信
             Dictionary<string, string> param = GetCommonParameter(cmnKey);
             param[PushNotify.TAREA_CD] = cdTArea;
             return SendNotify(PushNotify.ID.TENPO_AREA_FULL_VISITOR, funcId, cmnKey, param);
@@ -645,7 +662,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (befTArea != aftTArea)
             {
 
-                pushId = PushNotify.ID.VISTOR_AREA_VISITOR_DETAL;
+                pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
 
                 // 送信パラメータ追加
                 Dictionary<string, string> para = GetCommonParameter(cmnKey);
@@ -717,6 +734,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 ret.SetErrId(pushId);
 
             return ret;
+        }
+        /// <summary>
+        /// 作業状況通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, decimal rttId)
+        {
+            Dictionary<string, string> param = GetCommonParameter(ck);
+            param[PushNotify.RTT_CD] = rttId.ToString();
+            return SendNotify(PushNotify.ID.WORK_STATUS_UPDATE, funcId, ck, param);
         }
 
         /// <summary>

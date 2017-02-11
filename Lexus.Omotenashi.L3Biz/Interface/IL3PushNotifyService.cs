@@ -106,5 +106,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="statusCd"></param>
         /// <returns></returns>
         PushResult SendNotifyCarWashWipeUp(string funcId, CommonKey ck, string statusCd);
+        /// <summary>
+        /// 作業状況通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cmnKey"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, decimal rttId);
     }
 }

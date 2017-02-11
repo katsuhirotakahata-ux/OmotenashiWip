@@ -26,6 +26,27 @@ namespace Lexus.Omotenashi.Common.Constant
         #region API定数
         public static class API_CONST
         {
+            /// <summary>
+            /// 駐車エリアコード有無区分
+            /// </summary>
+            public static class KB_ISPAREA
+            {
+                /// <summary>
+                /// 0:レコード無し
+                /// </summary>
+                public const int NO_RECORD = 0;
+
+                /// <summary>
+                /// 1:レコード有り、駐車エリアコード無し
+                /// </summary>
+                public const int RECORD_ONLY = 1;
+
+                /// <summary>
+                /// 2:レコード有り、駐車エリアコード有り
+                /// </summary>
+                public const int RECORD = 2;
+
+            }
         }
         #endregion
 
@@ -126,22 +147,32 @@ namespace Lexus.Omotenashi.Common.Constant
             public static class CD_MOKUTEKI
             {
                 /// <summary>
-                /// 来店目的CD 1:サービス
+                /// 来店目的CD 10:サービス
                 /// </summary>
                 public const string SERVICE = "10";
 
                 /// <summary>
-                /// 来店目的CD 2:洗車
+                /// 来店目的CD 20:洗車
                 /// </summary>
                 public const string WASH = "20";
 
                 /// <summary>
-                /// 来店目的CD 3:商談
+                /// 来店目的CD 21:洗車(内装清掃)
+                /// </summary>
+                public const string CLEANING = "21";
+
+                /// <summary>
+                /// 来店目的CD 30:商談
                 /// </summary>
                 public const string NEGOTIATION = "30";
 
                 /// <summary>
-                /// 来店目的CD 9:その他
+                /// 来店目的CD 40:サービス飛込
+                /// </summary>
+                public const string SERVICE_INTERRUPT = "40";
+
+                /// <summary>
+                /// 来店目的CD 99:その他
                 /// </summary>
                 public const string OTHER = "99";
             }
@@ -464,30 +495,56 @@ namespace Lexus.Omotenashi.Common.Constant
             /// </summary>
             public static class CD_STTSWORK
             {
+                #region 整備
                 /// <summary>
-                /// 作業ステータスCD 01：待ち
+                /// 作業ステータスCD 10：整備待ち
                 /// </summary>
-                public const string WAIT = "01";
+                public const string MAINTENANCE_WAIT = "10";
 
                 /// <summary>
-                /// 作業ステータスCD 02：洗車中
+                /// 作業ステータスCD 11：整備中
                 /// </summary>
-                public const string WASH = "02";
+                public const string MAINTENANCE_IN = "11";
 
                 /// <summary>
-                /// 作業ステータスCD 03：拭上中
+                /// 作業ステータスCD 12：整備完了
                 /// </summary>
-                public const string WIPE = "03";
+                public const string MAINTENANCE_COMPLETE = "12";
+                #endregion
+
+                #region 洗車
+                /// <summary>
+                /// 作業ステータスCD 20：洗車待ち
+                /// </summary>
+                public const string WASH_WAIT = "20";
 
                 /// <summary>
-                /// 作業ステータスCD 04：整備中
+                /// 作業ステータスCD 21 : 洗車中
                 /// </summary>
-                public const string MAINTENANCE = "04";
+                public const string WASH_IN = "21";
 
                 /// <summary>
-                /// 作業ステータスCD 10：完了
+                /// 作業ステータスCD 22 : 洗車完了
                 /// </summary>
-                public const string COMPLETE = "10";
+                public const string WASH_COMPLETE = "22";
+                #endregion
+
+                #region 拭上
+                /// <summary>
+                /// 作業ステータスCD 30 : 拭き上げ待ち
+                /// </summary>
+                public const string WIPE_WAIT = "30";
+
+                /// <summary>
+                /// 作業ステータスCD 31 : 拭き上げ中
+                /// </summary>
+                public const string WIPE_IN = "31";
+
+                /// <summary>
+                /// 作業ステータスCD 32 : 拭き上げ完了
+                /// </summary>
+                public const string WIPE_COMPLETE = "32";
+                #endregion
             }
             #endregion
 
@@ -661,6 +718,165 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string USED = "1";
             }
             #endregion
+
+            #region SMB連携区分
+            /// <summary>
+            /// SMB連携区分
+            /// </summary>
+            public static class KB_SMBLINK
+            {
+                /// <summary>
+                /// SMBとの連携状態　0：連携無し
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// SMBとの連携状態　1：連携有り
+                /// </summary>
+                public const string EXIST = "1";
+            }
+            #endregion
+        }
+
+        public static class DB_SMB
+        {
+            /// <summary>
+            /// ＳＭＢ削除フラグ（論理削除フラグ）
+            /// </summary>
+            public static class DELETE_FLG
+            {
+                /// <summary>
+                /// ＳＭＢ削除フラグ 0:削除無
+                /// </summary>
+                public const string NOT_DELETE = "0";
+
+                /// <summary>
+                /// ＳＭＢ削除フラグ 1:削除有
+                /// </summary>
+                public const string DELETE = "1";
+            }
+
+            /// <summary>
+            /// 実績区分
+            /// </summary>
+            public static class KBN_JISSEKI
+            {
+                /// <summary>
+                /// 引取
+                /// </summary>
+                public const string HIKITORI = "0";
+
+                /// <summary>
+                /// 作業
+                /// </summary>
+                public const string SAGYO = "1";
+
+                /// <summary>
+                /// 洗車
+                /// </summary>
+                public const string SENSYA = "2";
+
+                /// <summary>
+                /// 納車
+                /// </summary>
+                public const string NOUSYA = "3";
+
+                /// <summary>
+                /// エンジニア洗車
+                /// </summary>
+                public const string ENG_SENSYA = "4";
+
+                /// <summary>
+                /// 予定
+                /// </summary>
+                public const string YOTEI = "9";
+            }
+
+            /// <summary>
+            /// 実績ステータス
+            /// </summary>
+            public static class CD_JISEKIST
+            {
+                /// <summary>
+                /// 新規
+                /// </summary>
+                public const string SHINKI = "XX";
+
+                /// <summary>
+                /// 未入庫
+                /// </summary>
+                public const string MINYUUKO = "00";
+
+                /// <summary>
+                /// 未入庫（未来店）
+                /// </summary>
+                public const string MINYUUKO_MIRAITEN = "01";
+
+                /// <summary>
+                /// 仮置き
+                /// </summary>
+                public const string KARIOKI = "02";
+
+                /// <summary>
+                /// 移管
+                /// </summary>
+                public const string IKAN = "03";
+
+                /// <summary>
+                /// 外注
+                /// </summary>
+                public const string GAICHU = "04";
+
+                /// <summary>
+                /// 引取中
+                /// </summary>
+                public const string HIKITORICHU = "05";
+
+                /// <summary>
+                /// 作業待ち
+                /// </summary>
+                public const string SAGYOMACHI = "06";
+
+                /// <summary>
+                /// 作業中
+                /// </summary>
+                public const string SAGYOCHU = "07";
+
+                /// <summary>
+                /// 中断
+                /// </summary>
+                public const string CHUDAN = "08";
+
+                /// <summary>
+                /// 洗車待ち
+                /// </summary>
+                public const string SENSYAMACHI = "09";
+
+                /// <summary>
+                /// 洗車中
+                /// </summary>
+                public const string SENSYACHU = "10";
+
+                /// <summary>
+                /// 精算待ち
+                /// </summary>
+                public const string SEISANMACHI = "11";
+
+                /// <summary>
+                /// 納車待ち
+                /// </summary>
+                public const string NOUSYAMACHI = "12";
+
+                /// <summary>
+                /// 納車中
+                /// </summary>
+                public const string NOUSYACHU = "13";
+
+                /// <summary>
+                /// 完了
+                /// </summary>
+                public const string KANRYO = "14";
+            }
         }
 
         #endregion

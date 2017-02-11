@@ -1,0 +1,83 @@
+﻿//using Lexus.Omotenashi.L3Biz.Service;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Text;
+using System.Data;
+using System.Data.Common;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.Common.Util;
+
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+
+namespace Lexus.Omotenashi.L3Batch
+{
+    class GetWorkStatusBatch
+    {
+        static void Main(string[] args)
+        {
+            //バッチ開始メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch MC9L30501", DateTime.Now);
+
+            //バッチ処理開始時間をログ出力
+            Log.Info(string.Format("GetWorkStatusBatchStart. "));
+
+            //サービスコンテキスト生成
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
+            //configから設定値を取得
+            string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
+            string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
+            string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
+
+            //設定値をログ出力
+            Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
+                , kaisyaCode, tenpoCode, strCurrentDate));
+
+            //設定値をコンソール出力
+            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
+                , kaisyaCode, tenpoCode, strCurrentDate);
+
+            try
+            {
+                // トランザクション
+                cont.Start();
+
+                CommonKey commonKey = new CommonKey() {
+                    KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
+                };
+
+                // SMB作業実績登録
+                cont.VehicleWorkStatus.SetWorkStatus(commonKey);
+                
+                // 
+                decimal rttId = 335;
+
+                // コミット
+                cont.Success();
+
+                // 作業状況通知
+                cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttId);
+
+            }
+            catch(Exception e)
+            {
+                // ロールバック
+                cont.Abort();
+
+                e.Message.ToString();
+            }
+
+            //バッチ処理終了メッセージ、コンソール出力
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30501", DateTime.Now);
+
+            //バッチ処理終了時間をログ出力
+            Log.Info(string.Format("GetWorkStatusBatchEnd. "));
+        }
+    }
+}

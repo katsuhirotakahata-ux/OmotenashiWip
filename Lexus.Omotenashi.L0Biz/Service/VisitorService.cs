@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="arg">受付情報データクラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd)
         {
             Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
@@ -63,6 +63,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
+
+            if (String.IsNullOrEmpty(pAreaCd))
+                throw new ArgumentException("Argment Err (pAreaCd)");
 
             //初期店内エリアCDを取得
             string tareaCd = null;
@@ -126,6 +129,66 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 sevInfo.instructKbn = L3Constant.DB.KB_TSIJI.DOING;
 
                 ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
+            }
+
+            if (vehicleId != null)
+            {
+
+                decimal vclid = (decimal)vehicleId;
+
+                // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
+                int result = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vclid);
+
+                // 受付時来店目的コードごとの車両の作業ステータスの初期値を設定
+                string initWorkStatusCd = GetInitWorkStatus(raitenInfo.cdUmokuteki);
+
+                // 予約情報取得
+                Log.Trace(string.Format("GetCarWashReservation Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
+                CarWashReservationDTO carWashInfoDTO = DbContext.VisitorRepository.GetCarWashReservation(kaisyaCd, vclid);
+
+                // 来店目的が、洗車(20)、洗車(内装清掃)(21)の場合と、来店目的が、サービス(10)、サービス飛込(40)かつ予約が無いの場合
+                if ((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
+                     raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.CLEANING) ||
+                    ((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE ||
+                     raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT) &&
+                     carWashInfoDTO.cdYoyaku == null))
+                {
+                    // 受付洗車予約登録APIを実行
+                    ret = ServiceContext.CarWashReservationService.SetTodayReservation(kaisyaCd, tenpoCd, vclid, DateTime.Now); // TODO:予約APIは側だけ
+                }
+
+                // 車両作業実績の作業実績Noの最大値を取得
+                Log.Trace(string.Format("CountMaxVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
+                int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, vclid) + 1;
+                carWashInfoDTO.noWorkact = nextNoWorkAct;
+
+                // 車両作業実績テーブルにレコード追加
+                Log.Trace(string.Format("InsertVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}, nextNoWorkAct:{2}, carWashDTO:{3}"
+                    , kaisyaCd, vclid, nextNoWorkAct, carWashInfoDTO));
+                DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, tenpoCd, rttCd, vclid, carWashInfoDTO);
+
+                if (initWorkStatusCd != null)
+                {
+                    // レコードが存在しない場合は、レコードを作成する
+                    if (result == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
+                    {
+                        // 車両ステータステーブル登録
+                        DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vclid, pAreaCd, initWorkStatusCd, carWashInfoDTO);
+                    }
+                    // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLである場合、内容を初期値に更新する
+                    else if (result == L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY)
+                    {
+                        // 車両ステータステーブルを初期値で更新
+                        DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vclid, pAreaCd, initWorkStatusCd, carWashInfoDTO);
+                    }
+                    // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLでない場合、来店通知IDを更新する
+                    else
+                    {
+                        // 車両ステータステーブルの来店通知IDを更新
+                        DbContext.VisitorRepository.UpdateVehicleCdRtt(kaisyaCd, rttCd, vclid);
+                    }
+
+                }
             }
             Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
@@ -417,6 +480,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return (int)ErrCode.OK;
         }
+
+        /// <summary>
+        /// 車両の作業ステータスの初期値一覧
+        /// </summary>
+        private static Dictionary<string, string> _workStatusCd = null;
+        private static Dictionary<string, string> WorkStatusCd
+        {
+            get
+            {
+                if (_workStatusCd == null)
+                {
+                    _workStatusCd = new Dictionary<string, string>();
+                    // 10: サービス
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
+                    // 20: 洗車
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WASH_WAIT);
+                    // 40: サービス飛込
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
+                    // 21: 洗車(内装清掃)
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WASH_WAIT);
+                }
+                return _workStatusCd;
+            }
+        }
+
+        /// <summary>
+        /// 車両の作業ステータスの初期値取得
+        /// </summary>
+        /// <param name="purposeCode"></param>
+        /// <returns></returns>
+        private static string GetInitWorkStatus(string purposeCode){
+            if (WorkStatusCd.ContainsKey(purposeCode))
+            {
+                return WorkStatusCd[purposeCode];
+            }
+            else
+            {
+                return "";
+            }
+        }
+
         #endregion
 
         #region "ログ出力"

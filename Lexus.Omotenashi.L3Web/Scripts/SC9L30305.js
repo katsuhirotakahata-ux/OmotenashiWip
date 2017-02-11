@@ -402,11 +402,17 @@ var app = {
             //初期データ取得
             L3Common.get(L30305Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
                 function (response) {
-                    app.areas[L30305Const.AREA_NAME].visitors = []
-                    L30305Model.Data = {};
+                    //app.areas[L30305Const.AREA_NAME].visitors = []
+                    //L30305Model.Data = {};
                     if (!L3Common.isNullOrEmpty(response.TaitenCustomer)) {
                         response.TaitenCustomer.forEach(function (customer) {
-                            var visitor = new L30305Model.Visitor();
+                            var visitor = app.areas[L30305Const.AREA_NAME].visitors.find(function(elm) {
+                                return elm.id == customer.CdRtt && elm.chipNo == customer.NoRchip;
+                            });
+                            if (L3Common.isNullOrEmpty(visitor)) {
+                                visitor = new L30305Model.Visitor();
+                                app.areas[L30305Const.AREA_NAME].visitors.push(visitor);
+                            }
                             visitor.id = customer.CdRtt;
                             visitor.chipNo = customer.NoRchip;
                             visitor.chipType = customer.KbRchip;
@@ -427,6 +433,7 @@ var app = {
                             visitor.scName = customer.KjTanscmei;
                             visitor.isTaiten = true;
                             visitor.hkDate = customer.HkDate;
+                            visitor.statusCode = customer.CdStatusWork;
 
                             visitor.facePix = customer.MjSkaoimg;
 
@@ -434,13 +441,21 @@ var app = {
                             visitor.notesFlag = customer.KbRyuui;
                             visitor.todo = customer.CdTodoId;
                             visitor.birthdayFlag = customer.FgTanjyobi;
+                            visitor.taitenDate = customer.DdTaiten;
 
                             for (var i = 0; i < customer.MjSkaoimgs.length; i++) {
                                 visitor.companionImages[i] = customer.MjSkaoimgs[i];
                             }
-                            app.areas[L30305Const.AREA_NAME].visitors.push(visitor);
-                        })
-
+                        });
+                        for(var i = 0; i < app.areas[L30305Const.AREA_NAME].visitors.length; i++) {
+                            var v = response.TaitenCustomer.find(function(elm) {
+                                return app.areas[L30305Const.AREA_NAME].visitors[i].id == elm.CdRtt &&
+                                       app.areas[L30305Const.AREA_NAME].visitors[i].chipNo == elm.NoRchip;
+                            });
+                            if (L3Common.isNullOrEmpty(v)) {
+                                app.areas[L30305Const.AREA_NAME].visitors.splice(i, 1);
+                            }
+                        }
                     }
                     app.ev.trigger(L30305Const.EVENT.GET_CLOSEDDATA, null)
 
@@ -556,7 +571,7 @@ $(function () {
         pushData.forEach(function (elm) {
             if (!L3Common.isNullOrEmpty(L30305Model.NofityNo[elm.id])) {
                 //該当する処理IDで且つ画面操作中でなければデータ再取得および再描画を実施
-                if (!this._isDragging && elm.id == L30305Const.RECEIVE_NOTIFY.VISITOR_TENPO_OUT_TAITEN) {
+                if (!this._isDragging) {
                     L30305Biz.GetData(false);
                 }
             }

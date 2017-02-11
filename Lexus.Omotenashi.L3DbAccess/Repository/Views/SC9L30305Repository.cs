@@ -59,6 +59,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L310T.NO_RCHIP,
                     L310T.KB_RCHIP,
                     L310T.CD_CSTMR,
+                    L310T.CD_TABLENO,
+                    L310T.DD_TAITEN,
                     L225T.KB_ONAJI,
                     L225T.KN_OKYAKUSE,
                     L225T.KN_OKYAKUME,
@@ -74,14 +76,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L225T.MJ_RTMOKUTEKI,
                     L225T.CD_UMOKUTEKI,
                     L225T.MJ_UMOKUTEKI,
-                    L310T.CD_TABLENO,
                     L225T.KJ_TANSCMEI,
                     L225T.FG_TOKUBETU,
                     L225T.FG_RYUUI,
                     L225T.CD_TODOID,
                     L225T.FG_TANJYOBI,
                     L101T.DD_HKYOTEI,
-                    L101T.TM_HKYOTEI
+                    L101T.TM_HKYOTEI,
+                    L306T.CD_STTSWORK
                   FROM
                     TVWL310T L310T
                   LEFT JOIN TVWL225T L225T
@@ -90,6 +92,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L310T.CD_RTT    = L225T.CD_RTT
                   LEFT JOIN TVWL101T L101T
                          ON L101T.CD_YOYAKU = L225T.CD_YOYAKU
+                  LEFT JOIN TVWL306T L306T
+                         ON L306T.CD_KAISYA = L310T.CD_KAISYA
+                        AND L306T.CD_VCL    = L225T.CD_VCL
                   WHERE
                         L310T.CD_KAISYA = :CD_KAISYA
                     AND L310T.CD_TENPO  = :CD_TENPO

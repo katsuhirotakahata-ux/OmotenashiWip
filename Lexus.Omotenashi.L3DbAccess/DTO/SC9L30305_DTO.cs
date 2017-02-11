@@ -169,6 +169,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
+
+        /// <summary>
+        /// 作業状況
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string CdStatusWork { get; set; }
+
+        /// <summary>
+        /// 退店日時
+        /// </summary>
+        [Column("DD_TAITEN")]
+        public DateTime? DdTaiten { get; set; }
     }
 
     /// <summary>

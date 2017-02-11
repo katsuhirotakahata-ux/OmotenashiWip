@@ -422,6 +422,14 @@ var closePopUpTeicyaJisseki;
              */
             this.isTaiten = false;
             /**
+             * 遅延警告
+             */
+            this.isDelayWarning = false;
+            /**
+             * 遅延
+             */
+            this.isIncomplete = false;
+            /**
              * 同伴者画像リスト;
              * @type{Array.<string>}
              */
@@ -737,28 +745,37 @@ var closePopUpTeicyaJisseki;
 
         /** お客様チップ更新
          * @param {number} rttId - 来店通知ID
+         * @param {number} aChipNo - チップNo
          * @return {Deferred}
          */
         self.updateVisitorChip = function (rttId, aChipNo) {
+            var d = new $.Deferred();
             var p = self.post(L30302Model.Setting.Action.GetVisitorInfo,
                 {
                     rttCd: rttId,
                     chipNo: aChipNo
                 });
-            p.done(function (visitor) {
-                var q = biz.post(L30302Model.Setting.Action.GetCompanionImage,
-                    {
-                        rttId: visitor.id,
-                        cstmrId: visitor.cstmrId
+            p.done(function (visitors) {
+                $.each(visitors, function(i) {
+                    var visitor = visitors[i];
+                    // 取得データを取り込み
+                    var v = self.findChip(rttId, aChipNo);
+                    for (var key in visitor) {
+                        v[key] = visitor[key];
+                    }
+                    // 同伴者画像リストを取得
+                    var q = biz.post(L30302Model.Setting.Action.GetCompanionImage,
+                        {
+                            rttId: visitor.id,
+                            cstmrId: visitor.cstmrId
+                        });
+                    q.done(function (response) {
+                        v.companionImages = response;
+                        d.resolve();
                     });
-                q.done(function (response) {
-                    visitor.companionImages = response;
-                    visitor.teaServing = '1';
-                    var areaCd = self.findChipArea(rttId);
-                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
                 });
             });
-            return p;
+            return d;
         };
 
         /**
@@ -777,6 +794,7 @@ var closePopUpTeicyaJisseki;
 
                 app.areas[areaCd].count = response.count;
                 app.areas[areaCd].max = response.max;
+                app.areas[areaCd].kbManseki = response.kbManseki;
 
                 self._syncList(
                     response.visitors,
@@ -804,7 +822,6 @@ var closePopUpTeicyaJisseki;
                                         chipNo: chipNo
                                     });
                             }
-                            chip = null;
                         }
                     });
                 });
@@ -1115,6 +1132,97 @@ var closePopUpTeicyaJisseki;
                 });
             return deferred;
         };
+
+        /**
+         * 無料洗車予約有無確認
+         */
+        self.hasFreeWash = function(rttId) {
+            var d = new $.Deferred();
+            var p = self.post(L30302Model.Setting.Action.HasFreeWash,
+                {
+                    rttId: rttId
+                });
+            p.done(function(ret) {
+                if (ret == true) {
+                    L3Common.openDialog('洗車キャンセル確認', '洗車予約が存在します、キャンセルしますか？',
+                        function () {
+                            // 予約キャンセル実行
+                            var q = self.post(L30302Model.Setting.Action.CancelWash,
+                                {
+                                    rttId: rttId
+                                });
+                            q.done(function() {
+                                d.resolve();
+                            });
+                        },
+                        function () {
+                            d.reject();
+                        });
+                }
+                else
+                    d.resolve();
+            });
+            return d;
+        };
+
+        /**
+         * TODO警告状態更新
+         * @param {string} areaKb - エリア区分
+         * @param {Visitor} visitor - チップ情報
+         */
+        self.updateAlertStatus = function(areaKb, visitor) {
+            var updateFlag = false;
+
+            // 警告状態判定
+            if (L3Common.isNullOrEmpty(visitor.outsideDate)) {
+                // 引き渡し予定時間が空の場合は通常表示
+                updateFlag = (visitor.isDelayWarning != false ||
+                              visitor.isIncomplete != false);
+            }
+            else {
+                var now = new Date();
+                var deadline = L3Common.toDateFromCSStr(visitor.outsideDate);
+
+                if (now.getTime() >= deadline.getTime()) {
+                    // 遅延
+                    updateFlag = visitor.isIncomplete == false;
+                }
+                else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
+                    // 警告
+                    updateFlag = visitor.isDelayWarning == false;
+                }
+                else {
+                    // 正常
+                    updateFlag = (visitor.isDelayWarning != false ||
+                                  visitor.isIncomplete != false);
+                }
+            }
+
+            // 明滅状態判定
+            if (L3Common.isNullOrEmpty(visitor.hkDate)) {
+                updateFlag = visitor.isAlert != false;
+            }
+            else {
+                var now = new Date();
+                var deadline = L3Common.toDateFromCSStr(visitor.hkDate);
+
+                if (now.getTime() >= deadline.getTime()) {
+                    // 明滅
+                    updateFlag = visitor.isAlert == false;
+                }
+                else {
+                    updateFlag = visitor.isAlert == true;
+                }
+            }
+
+            // 状態が変更されたらチップを更新
+            if (updateFlag) {
+                app.ev.trigger('UpdateChip', {
+                    rttId: visitor.id,
+                    chipNo: visitor.chipNo
+                });
+            }
+        };
     };
 })();
 
@@ -1326,7 +1434,6 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.BEFORE_COMPLETE_TASK:             // 作業完了直前通知
                 case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_USER:              // 使用者変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_PERSON:            // 本人変更通知
-                //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:          // 作業状況通知
                 case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:                  // 顔写真紐づけ通知
                 case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:             // 引渡時間変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_TABLE:              // テーブルNo変更通知
@@ -1353,7 +1460,6 @@ $(function () {
                             }
                         }
                     }
-
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
                     // 移動元・移動先の2エリアを更新
@@ -1367,6 +1473,11 @@ $(function () {
                         areas.push(elm.para[next]);
                     }
                     updateAreas(areas);
+                    break;
+                case L30302.NOTIFY_ID.ids.WORK_STATUS_UPDATE:       // 作業状況通知
+                case L30302.NOTIFY_ID.ids.WASH_WAIT_TIME_UPDATE:    // 洗車待ち時間更新
+                case L30302.NOTIFY_ID.ids.WASH_STATUS_UPDATE:       // 洗車ステータス更新
+                    updateChip(parseInt(elm.para.rttCd));
                     break;
                 default:
                     // 全体更新
@@ -1405,22 +1516,63 @@ $(function () {
         riot.mixin(L30302.MIXIN, app);
         riot.mount('*');
         biz.getSchedule();
+        
+        // 警告状態監視タイマー
+        var monitorAlertStatus = function() {
+            for (var key in app.areas) {
+                if (!app.areas[key].isLoading) {
+                    $.each(app.areas[key].visitors, function(index, elm, array) {
+                        biz.updateAlertStatus(app.areas[key].category, elm);
+                    });
+                }
+            }
+        };
+        setInterval(monitorAlertStatus, 1000);
     });
 
     /**
      * お客様チップ表示更新
      */
     var updateChip = function (rttId, chipNo) {
-        var p = biz.updateVisitorChip(rttId, chipNo);
-        p.done(function (response) {
-            var area = biz.findChipArea(rttId, chipNo);
-            var index = app.areas[area].visitors.findIndex(function (elm, index, array) {
-                return elm.id == rttId && elm.chipNo == chipNo;
+        // チップNo指定が無い場合は全対象
+        if (L3Common.isNullOrEmpty(chipNo)) {
+            var nums = [];
+            for (var key in app.areas) {
+                var v = app.areas[key].visitors.filter(function(elm, index, arr) {
+                    return elm.id == rttId;
+                });
+                if (!L3Common.isNullOrEmpty(v) && v.length > 0) {
+                    for (var i = 0; i < v.length; i++) {
+                        nums.push(v[i].chipNo);
+                    }
+                }
+            }
+            $.each(nums, function (i) {
+                var cn = nums[i];
+                var area = biz.findChipArea(rttId, cn);
+                var p = biz.updateVisitorChip(rttId, cn);
+                p.done(function (response) {
+                    var index = app.areas[area].visitors.findIndex(function (elm, index, array) {
+                        return elm.id == rttId && elm.chipNo == cn;
+                    });
+                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: rttId, chipNo: cn });
+                });
             });
-            app.areas[area].visitors[index] = response;
-            app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: rttId, chipNo: chipNo });
-        });
-        return p;
+
+        }
+        else {
+            // チップNo指定が有る場合は単一
+            var p = biz.updateVisitorChip(rttId, chipNo);
+            p.done(function (response) {
+                var areaCd = biz.findChipArea(rttId, chipNo);
+                if (!L3Common.isNullOrEmpty(areaCd)) {
+                    var index = app.areas[areaCd].visitors.findIndex(function (elm, index, array) {
+                        return elm.id == rttId && elm.chipNo == chipNo;
+                    });
+                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: rttId, chipNo: chipNo });
+                }
+            });
+        }
     };
 
     ///////////////////
@@ -1432,23 +1584,26 @@ $(function () {
      * @event {RegistOutside}
      */
     app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
-        var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr);
-        p.done(function (returnCode) {
-            if (returnCode == 0) {
-            }
-            else {
-                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[0], data.rttId);
+        var q = biz.hasFreeWash(data.rttId);
+        q.done(function (ret) {
+            var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr);
+            p.done(function (returnCode) {
+                if (returnCode == 0) {
+                }
+                else {
+                    biz.log.error(returnCode, L30302Model.Setting.ErrMsg[0], data.rttId);
+                }
+            });
+            p.fail(function (jqXHR, textStatus, errorThrown) {
+                biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
+            });
+    
+            // メインチップ退店時にはスタッフ紐づけを解除する
+            var chip = biz.findChip(data.rttId, data.chipNo);
+            if (chip.chipType == '1') {
+                var promise = biz.unbindStaff(data.rttId, chip.scId);
             }
         });
-        p.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
-        });
-
-        // メインチップ退店時にはスタッフ紐づけを解除する
-        var chip = biz.findChip(data.rttId, data.chipNo);
-        if (chip.chipType == '1') {
-            var promise = biz.unbindStaff(data.rttId, chip.scId);
-        }
     });
 
     /**
