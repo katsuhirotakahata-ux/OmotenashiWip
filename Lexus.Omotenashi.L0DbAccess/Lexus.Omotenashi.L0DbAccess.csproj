@@ -40,6 +40,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="CarWashReservationRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
@@ -81,6 +82,7 @@
     <Compile Include="GetMessageRepository.cs" />
     <Compile Include="GetReservationListRepository.cs" />
     <Compile Include="GetSettingMasterRepository.cs" />
+    <Compile Include="Interface\IVehicleWashRepository.cs" />
     <Compile Include="IC9L00303Repository.cs" />
     <Compile Include="IC9L00304Repository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />

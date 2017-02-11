@@ -41,6 +41,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IIC9L00304Service _IC9L00304Service;
         private ICarWashReservationService _CarWashReservationService;
         private ICarWashScheduleService _CarWashScheduleService;
+        private IVehicleWashService _VehicleWash = null;
+
         #endregion
 
         public L0ServiceContext(string programId)
@@ -265,6 +267,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _CarWashScheduleService ?? (_CarWashScheduleService = new CarWashScheduleService(this)); }
         }
+
+        /// <summary>
+        /// 洗車計画および洗車待ち時間の算出をする
+        /// </summary>
+        public IVehicleWashService VehicleWash
+        {
+            get { return _VehicleWash ?? (_VehicleWash = new VehicleWashService(this)); }
+        }
+
         #endregion
     }
 }
