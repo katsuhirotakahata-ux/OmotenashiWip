@@ -198,6 +198,12 @@ OC9L00209.MOKUTEKI_CD_SERVICE = '10';
 OC9L00209.MOKUTEKI_CD_CARWASH = '20';
 
 /**
+ * 室内清掃の来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_CLEANING = '21';
+
+/**
  * 商談の来店目的コード
  * @const {string}
  */
@@ -273,6 +279,7 @@ OC9L00209.setReservationItem = function(index) {
     } else if (reserve.yoyakuId == 0 || reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI) {
       switch (reserve.mokutekiCd) {
         case OC9L00209.MOKUTEKI_CD_CARWASH:
+        case OC9L00209.MOKUTEKI_CD_CLEANING:
           OC9L00209.setReservationLCarWash(reserve);
           break;
         case OC9L00209.MOKUTEKI_CD_BUSINESS:
@@ -288,6 +295,7 @@ OC9L00209.setReservationItem = function(index) {
           OC9L00209.setReservationSMB(reserve);
           break;
         case OC9L00209.MOKUTEKI_CD_CARWASH:
+        case OC9L00209.MOKUTEKI_CD_CLEANING:
           OC9L00209.setReservationSMB(reserve);
           break;
         case OC9L00209.MOKUTEKI_CD_BUSINESS:
@@ -358,7 +366,8 @@ OC9L00209.setMokutekiOnly = function(reserve) {
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
 
-  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH) {
+  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH ||
+    reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CLEANING) {
     $('#OC9L00209-memo-row').hide();
   } else {
     $('#OC9L00209-memo-row').show();
@@ -564,6 +573,7 @@ OC9L00209.changedMokuteki = function() {
   var mokuteki = $('#OC9L00209-mokuteki-select').val();
   switch (mokuteki) {
     case OC9L00209.MOKUTEKI_CD_CARWASH:
+    case OC9L00209.MOKUTEKI_CD_CLEANING:
       $('#OC9L00209-nyusyukko-select').show();
       $('#OC9L00209-nyusyukko-input').hide();
       $('#OC9L00209-memo-row').hide();
@@ -683,7 +693,8 @@ OC9L00209.updateReservationItem = function() {
     if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI) {
       reserve.yoyakuDate = OC9L00209.toYYYYMMDD($('#OC9L00209-yoyaku-date-input').val());
       reserve.yoyakuTime = OC9L00209.toHHMM($('#OC9L00209-yoyaku-time-input').val());
-      if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH) {
+      if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH ||
+        reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CLEANING) {
         reserve.nyusyukkoCd = $('#OC9L00209-nyusyukko-select').val();
       } else {
         reserve.nyusyukkoCd = '';

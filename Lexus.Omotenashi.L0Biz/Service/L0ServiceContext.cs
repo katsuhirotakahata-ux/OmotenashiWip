@@ -38,6 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISendNotifyUpdateCustomerInfoService _sendNotifyUpdateCustomerInfo;
         private IECareService _ECareService;
         private IIC9L00303Service _IC9L00303Service;
+        private IIC9L00304Service _IC9L00304Service;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -238,6 +239,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IIC9L00303Service IC9L00303Service
         {
             get { return _IC9L00303Service ?? (_IC9L00303Service = new IC9L00303Service((L0ServiceContext)this)); }
+        }
+
+        /// <summary>
+        /// 工程情報取得サービスを取得する
+        /// </summary>
+        public IIC9L00304Service IC9L00304Service
+        {
+            get { return _IC9L00304Service ?? (_IC9L00304Service = new IC9L00304Service((L0ServiceContext)this)); }
         }
         #endregion
     }

@@ -60,6 +60,7 @@
     <Compile Include="Service\GeneralNotificationServiceUnitTest.cs" />
     <Compile Include="Service\GetReservationListServiceUnitTest.cs" />
     <Compile Include="Service\IC9L00303ServiceUnitTest.cs" />
+    <Compile Include="Service\IC9L00304ServiceUnitTest.cs" />
     <Compile Include="Service\Interface\IGeneralNotificationServiceUnitTest.cs" />
     <Compile Include="Service\Interface\IGetReservationListServiceUnitTest.cs" />
     <Compile Include="Service\Interface\ILoginServiceUnitTest.cs" />

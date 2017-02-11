@@ -145,7 +145,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
             if (tantoList.Any())
             {
-                foreach (var dto in tantoList)
+                //おもてなし顧客ID=nullは担当者更新の対象外とする
+                foreach (var dto in tantoList.Where(a=>!string.IsNullOrEmpty(a.CdCstmr)))
                 {
                     //おもてなし顧客マスタの担当者を更新
                     RefreshTVWL010T(dto);
@@ -564,6 +565,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (string.IsNullOrEmpty(update.MjMokup))
             {
                 update.MjMokup = dto.MJKATEGRME ?? strMokutekiNone;
+            }
+
+            update.DD_SGYOED = string.Empty;
+            update.TM_SGYOED = string.Empty;
+            if (dto.DT_SIYOED.HasValue)
+            {
+                update.DD_SGYOED = dto.DT_SIYOED.Value.ToString("yyyyMMdd");
+                update.TM_SGYOED = dto.DT_SIYOED.Value.ToString("HHmm");
             }
 
             // おもてなし「来店予定リストＤＢ」更新呼び出し
