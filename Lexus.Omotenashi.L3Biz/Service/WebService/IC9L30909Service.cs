@@ -15,7 +15,6 @@ using Lexus.Omotenashi.L3Biz;           // DbUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30326;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -82,6 +81,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// ステータスコード
             /// </summary>
             public static readonly string StatusCode = "006";
+
+            /// <summary>
+            /// 社員コード
+            /// </summary>
+            public static readonly string SyainCode = "007";
         }
 
         /// <summary>
@@ -107,17 +111,22 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// <summary>
             /// 車両ID
             /// </summary>
-            public static readonly int VehicleCode = 4;
+            public static readonly int VehicleCode = 10;
 
             /// <summary>
             /// 来店通知ID
             /// </summary>
-            public static readonly int NotifyVisitCode = 5;
+            public static readonly int NotifyVisitCode = 10;
 
             /// <summary>
             /// ステータスコード
             /// </summary>
-            public static readonly int StatusCode = 6;
+            public static readonly int StatusCode = 2;
+
+            /// <summary>
+            /// 社員コード
+            /// </summary>
+            public static readonly int SyainCode = 6;
         }
         #endregion
 
@@ -130,13 +139,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="vehicleCd">車両ID</param>
         /// <param name="notifyVisitCd">来店通知ID</param>
         /// <param name="statusCd">ステータスコード</param>
-        /// <returns>エリア情報</returns>
-        public int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd)
+        /// <param name="syainCd">社員コード</param>
+        /// <returns></returns>
+        public int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd, string syainCd)
         {
             // エリア情報一覧を取得する
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-InsertCarWashWipeUp"));
-            int result = DbContext.IC9L30909.UpdateCarWashWipeUp(kaisyaCd, tenpoCd, vehicleCd, notifyVisitCd, statusCd);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-InsertCarWashWipeUp"));
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateCarWashWipeUp"));
+            int result = DbContext.IC9L30909.UpdateCarWashWipeUp(kaisyaCd, tenpoCd, vehicleCd, notifyVisitCd, statusCd, syainCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateCarWashWipeUp"));
 
             return result;
         }
@@ -206,13 +216,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
             // 車両ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdVehicle, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.VehicleCode, WebServiceUtil.ValueType.NUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdVehicle, ItemID.VehicleCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.VehicleCode, WebServiceUtil.ValueType.NUMERIC);
 
             // 来店通知ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.NotifyVisitCode, WebServiceUtil.ValueType.NUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.NotifyVisitCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.NotifyVisitCode, WebServiceUtil.ValueType.NUMERIC);
 
             // ステータスコード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdStatus, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.StatusCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdStatus, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.StatusCode, WebServiceUtil.ValueType.OTHER);
+
+            // 社員コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdSyain, ItemID.SyainCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.SyainCode, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion

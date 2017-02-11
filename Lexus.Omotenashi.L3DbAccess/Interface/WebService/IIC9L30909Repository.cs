@@ -9,7 +9,7 @@ using System.Data.Common;
 namespace Lexus.Omotenashi.L3DbAccess.Interface
 {
     /// <summary>
-    /// IC9L30909_エリア情報一覧取得IFのデータアクセスInterface
+    /// IC9L30909_洗車拭上実績登録IFのデータアクセスInterface
     /// </summary>
     public interface IIC9L30909Repository
     {
@@ -20,7 +20,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="vehicleCd">車両ID</param>
         /// <param name="notifyVisitCd">来店通知ID</param>
         /// <param name="statusCd">ステータスコード</param>
-        /// <returns>エリア情報</returns>
-        int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd);
+        /// <param name="syainCd">社員コード</param>
+        /// <returns></returns>
+        int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd, string syainCd);
     }
 }

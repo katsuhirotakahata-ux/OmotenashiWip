@@ -52,8 +52,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="vehicleCd">車両ID</param>
         /// <param name="notifyVisitCd">来店通知ID</param>
         /// <param name="statusCd">ステータスコード</param>
+        /// <param name="syainCd">社員コード</param>
         /// <returns>エリア情報</returns>
-        public int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd)
+        public int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd, string syainCd)
         {
             int result = 0;
             return result;

@@ -4,7 +4,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
+using Lexus.Omotenashi.L3Biz.Models;
 
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
@@ -19,8 +19,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="vehicleCd">車両ID</param>
         /// <param name="notifyVisitCd">来店通知ID</param>
         /// <param name="statusCd">ステータスコード</param>
-        /// <returns>エリア情報</returns>
-        int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd);
+        /// <param name="syainCd">社員コード</param>
+        /// <returns></returns>
+        int UpdateCarWashWipeUp(string kaisyaCd, string tenpoCd, string vehicleCd, string notifyVisitCd, string statusCd, string syainCd);
 
 
         /// <summary>

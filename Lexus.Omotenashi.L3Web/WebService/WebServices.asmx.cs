@@ -524,7 +524,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext.IC9L30909Service.CheckXmlData(xmlData);
 
                 // 洗車拭上実績登録
-                int result = l3ServiceContext.IC9L30909Service.UpdateCarWashWipeUp(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdVehicle, xmlData.Detail.CdNotifyVisit, xmlData.Detail.CdStatus);
+                int result = l3ServiceContext.IC9L30909Service.UpdateCarWashWipeUp(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdVehicle, xmlData.Detail.CdNotifyVisit, xmlData.Detail.CdStatus, xmlData.Detail.CdSyain);
 
                 // 通知送信
                 if (result > 0)
