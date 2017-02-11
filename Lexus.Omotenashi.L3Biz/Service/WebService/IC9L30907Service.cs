@@ -15,7 +15,7 @@ using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.L3Biz;           // DbUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
-using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30907;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -98,11 +98,20 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>洗車情報</returns>
         public List<IC9L30907CarWashInfoData> GetTCarWashInfo(string kaisyaCd, string tenpoCd)
         {
-            List<IC9L30907CarWashInfoData> tCarWashInfo = new List<IC9L30907CarWashInfoData>();
+            // 洗車情報一覧を取得する
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCarWashInfo"));
+            List<IC9L30907CarWashInfoDataDTO> dto = DbContext.IC9L30907.GetCarWashInfo(kaisyaCd, tenpoCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCarWashInfo"));
+            if (dto.Count < 1)
+            {
+                return null;
+            }
 
-            // TODO:取得メソッドの追加
+            // 変換
+            List<IC9L30907CarWashInfoData> list = new List<IC9L30907CarWashInfoData>();
+            DbUtil.SetDTOListValueFromDTOList<IC9L30907CarWashInfoData, IC9L30907CarWashInfoDataDTO>(list, dto);
 
-            return tCarWashInfo;
+            return list;
         }
 
         /// <summary>
@@ -115,10 +124,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             List<IC9L30907WipeUpInfoData> tWipeUpInfo = new List<IC9L30907WipeUpInfoData>();
 
-            // TODO:取得メソッドの追加
-            
-            return tWipeUpInfo;
-        
+            // 洗車情報一覧を取得する
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetWipeUpInfo"));
+            List<IC9L30907WipeUpInfoDataDTO> dto = DbContext.IC9L30907.GetWipeUpInfo(kaisyaCd, tenpoCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetWipeUpInfo"));
+            if (dto.Count < 1)
+            {
+                return null;
+            }
+
+            // 変換
+            List<IC9L30907WipeUpInfoData> list = new List<IC9L30907WipeUpInfoData>();
+            DbUtil.SetDTOListValueFromDTOList<IC9L30907WipeUpInfoData, IC9L30907WipeUpInfoDataDTO>(list, dto);
+
+            return list;
+
         }
 
         /// <summary>
