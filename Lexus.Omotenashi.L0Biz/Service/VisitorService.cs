@@ -44,14 +44,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
 
-        /// <summary>
-        /// 受付後、人・車管理で必要な情報を作成する
-        /// </summary>
-        /// <param name="commonKey">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="txn">トランザクション</param>
-        /// <returns>終了コード</returns>
-        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
@@ -64,8 +57,98 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            if (String.IsNullOrEmpty(pAreaCd))
-                throw new ArgumentException("Argment Err (pAreaCd)");
+            //初期店内エリアCDを取得
+            string tareaCd = null;
+            VisitorRaitenInfoDTO raitenInfo = GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
+
+            // 受付完了時のみエリア移動を実施する
+            if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
+            {
+                // 外出優先
+                if (raitenInfo.kbMatiGaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                {
+                    tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
+                }
+                // 外出以外は目的毎
+                else
+                {
+                    switch (raitenInfo.cdUmokuteki)
+                    {
+                        case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
+                            tareaCd = GetTAreaCode(kaisyaCd, tenpoCd, rttCd);
+                            break;
+                        case L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION:
+                            var dto = DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.INIT_POS_NEGO);
+                            if (dto != null)
+                                tareaCd = dto.SettingValue;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+
+            if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
+            {
+                //お客様チップ登録APIを呼び出す
+                var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
+                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd);
+            }
+            else
+            {
+                //既存のメインチップを更新
+                UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, tareaCd);
+            }
+
+            //同伴者ステータステーブルに未登録の顧客IDを取得
+            var setCstmr = GetCustomersList(rttCd);
+
+            if (setCstmr.Count != 0)
+            {
+                for (int i = 0; i < setCstmr.Count; i++)
+                {
+                    //未登録の顧客IDを同伴者テーブルに追加
+                    CreateCustomer(kaisyaCd, tenpoCd, setCstmr[i].cstmrCd);
+                }
+            }
+
+            //初期店内エリアCDが取得できた場合呈茶指示登録APIを呼び出す
+            if (tareaCd != null)
+            {
+                ServingInstructInfo sevInfo = new ServingInstructInfo();
+                sevInfo.rttCd = rttCd;
+                sevInfo.chipNo = 1;
+                sevInfo.instructKbn = L3Constant.DB.KB_TSIJI.DOING;
+
+                ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
+            }
+            Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
+
+        #region Valentine専用初期ステータス登録
+        /// <summary>
+        /// 受付後、人・車管理で必要な情報を作成する(Valentine専用)
+        /// </summary>
+        /// <param name="commonKey">共通キークラス</param>
+        /// <param name="arg">受付情報データクラス</param>
+        /// <param name="txn">トランザクション</param>
+        /// <returns>終了コード</returns>
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null)
+        {
+            Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+                                   , kaisyaCd, tenpoCd, rttCd, cstmrCd));
+            var watch = Stopwatch.StartNew();
+            var ret = (int)ErrCode.OK;
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+            //if (String.IsNullOrEmpty(pAreaCd))
+            //    throw new ArgumentException("Argment Err (pAreaCd)");
 
             //初期店内エリアCDを取得
             string tareaCd = null;
@@ -178,13 +261,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (result == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
                     {
                         // 車両ステータステーブル登録
-                        DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vclid, pAreaCd, initWorkStatusCd, vehicleWashInfoDTO);
+                        DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vclid, "", initWorkStatusCd, vehicleWashInfoDTO);
                     }
                     // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLである場合、内容を初期値に更新する
                     else if (result == L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY)
                     {
                         // 車両ステータステーブルを初期値で更新
-                        DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vclid, pAreaCd, initWorkStatusCd, vehicleWashInfoDTO);
+                        DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vclid, "", initWorkStatusCd, vehicleWashInfoDTO);
                     }
                     // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLでない場合、来店通知IDを更新する
                     else
@@ -199,6 +282,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
 
         }
+        #endregion
 
         /// <summary>
         /// 来店者単位でデータを削除する

@@ -417,11 +417,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             Log.Trace(CommonKey.StopWatchStart("HasFreeWash"));
 
-            var ret = Context.SC9L30302.HasFreeWash(CommonKey, decimal.Parse(rttId));
+            var ret = Context.SC9L30302.GetFreeWash(CommonKey, decimal.Parse(rttId));
 
             Log.Trace(CommonKey.StopWatchEnd());
 
-            return Json(ret ?? -1);
+            return ret == null ? Json(-1) : Json(ret);
         }
 
         /// <summary>
@@ -430,12 +430,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="noWash"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CancelWash(string noWash)
+        public ActionResult CancelWash(string cdVcl, string washPlan, string noWash)
         {
             Log.Trace(CommonKey.StopWatchStart("CancelWash"));
             var func = new Func<ActionResult>(() =>
             {
-                var ret = Context.SC9L30302.CancelWash(CommonKey, Int32.Parse(noWash));
+                var ret = Context.SC9L30302.CancelWash(CommonKey, decimal.Parse(cdVcl), washPlan, Int32.Parse(noWash));
                 return Json(ret);
             });
             var ar = Wrapper(func);

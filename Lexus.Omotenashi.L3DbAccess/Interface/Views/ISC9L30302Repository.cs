@@ -85,7 +85,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        DataTable GetStaffData(string kaisyaCd, string tenpoCd, string scCode);
+        IEnumerable<SC9L30302Repository.Staff_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scCode);
         /// <summary>
         /// 満席フラグ設定
         /// </summary>
@@ -96,21 +96,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <returns></returns>
         int SetMansekiFlag(string kaisyaCd, string tenpoCd, string areaCd, string kbManseki);
         /// <summary>
-        /// テーブルNo情報取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="areaCd"></param>
-        /// <returns></returns>
-        DataTable GetTableNums(string kaisyaCd, string tenpoCd, string areaCd);
-        /// <summary>
         /// 同伴者顔写真取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId);
+        IEnumerable<SC9L30302Repository.Image_DTO> GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId);
         /// <summary>
         /// 留意事項取得
         /// </summary>
@@ -174,7 +166,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        decimal? HasFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
+        SC9L30302Repository.WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
 
         /// <summary>
         /// 

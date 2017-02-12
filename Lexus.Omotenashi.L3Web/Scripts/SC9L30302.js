@@ -1147,12 +1147,14 @@ var closePopUpTeicyaJisseki;
                     d.resolve();
                 }
                 else {
-                    L3Common.openDialog('洗車キャンセル確認', '洗車予約が存在します、キャンセルしますか？',
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
                             // 予約キャンセル実行
                             var q = self.post(L30302Model.Setting.Action.CancelWash,
                                 {
-                                    noWash: ret
+                                    cdVcl: ret.CdVcl,
+                                    washPlan: ret.DdWashPlan,
+                                    noWash: ret.NoWash
                                 });
                             q.done(function() {
                                 d.resolve();

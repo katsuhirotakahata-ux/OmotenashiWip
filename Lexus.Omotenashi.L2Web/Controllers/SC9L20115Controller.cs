@@ -588,14 +588,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     if (mainCstId == 0)
                     {
                         // 取得できない場合は、名義人の顧客IDを指定
-                        // TODO:車両ID、駐車エリアコード追加未対応なのでコメントアウト
-                        //rnt = l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
+                        rnt = l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
                     }
                     else
                     {
                         // 取得できる場合は、メインとなる顧客の顧客IDを指定
-						// TODO:車両ID、駐車エリアコード追加未対応なのでコメントアウト
-                        //l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
+						l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
                     }
 
                     if (rnt == 0)
