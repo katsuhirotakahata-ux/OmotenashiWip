@@ -272,7 +272,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     //AC9L30312_来店者情報登録APIの呼び出し
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
-                    decimal mainCstId = this.Context.ReceptionService.GetRaitenKyakuMeinKyakuId(notifyVisitId);
+                    decimal mainCstId = l0ServiceContent.ReceptionService.GetRaitenKyakuMeinKyakuId(notifyVisitId);
                     if (mainCstId == 0)
                     {
                         // 取得できない場合は、名義人の顧客IDを指定

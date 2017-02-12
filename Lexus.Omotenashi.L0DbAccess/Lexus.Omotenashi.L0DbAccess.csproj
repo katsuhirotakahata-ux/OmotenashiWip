@@ -40,9 +40,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTO\VehicleWashDTO.cs" />
+    <Compile Include="DTO\ReceptionCompletionDTO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interface\IReceptionRepository.cs" />
+    <Compile Include="ReceptionRepository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
-    <Compile Include="CarWashReservationRepository.cs" />
+    <Compile Include="VehicleWashReservationRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
     <Compile Include="DTO\CustomerDetailsCarDTO.cs" />
     <Compile Include="DTO\CautionDTO.cs" />
@@ -86,7 +92,7 @@
     <Compile Include="IC9L00303Repository.cs" />
     <Compile Include="IC9L00304Repository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
-    <Compile Include="Interface\ICarWashReservationRepository.cs" />
+    <Compile Include="Interface\IVehicleWashReservationRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IFaceAuthenticationRepository.cs" />

@@ -7,10 +7,10 @@ using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L2DbAccess.DTO;
-using Lexus.Omotenashi.L2DbAccess.Interface;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.Interface;
 
-namespace Lexus.Omotenashi.L2DbAccess
+namespace Lexus.Omotenashi.L0DbAccess
 {
     /// <summary>
     /// 受付共通処理データアクセス

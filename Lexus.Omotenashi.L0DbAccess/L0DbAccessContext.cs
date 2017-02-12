@@ -38,8 +38,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
         private IIC9L00303Repository _IC9L00303Repository;
         private IIC9L00304Repository _IC9L00304Repository;
-        private ICarWashReservationRepository _carWashReservationRepository;
+        private IVehicleWashReservationRepository _VehicleWashReservationRepository;
         private IVehicleWashRepository _VehicleWash;
+        private IReceptionRepository _ReceptionRepository;
         #endregion
 
         #region コンストラクタ
@@ -159,13 +160,17 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _IC9L00304Repository ?? (_IC9L00304Repository = new IC9L00304Repository(this)); }
         }
-        public ICarWashReservationRepository CarWashReservationRepository
+        public IVehicleWashReservationRepository VehicleWashReservationRepository
         {
-            get { return _carWashReservationRepository ?? (_carWashReservationRepository = new CarWashReservationRepository(this)); }
+            get { return _VehicleWashReservationRepository ?? (_VehicleWashReservationRepository = new VehicleWashReservationRepository(this)); }
         }
         public IVehicleWashRepository VehicleWash
         {
             get { return _VehicleWash ?? (_VehicleWash = new VehicleWashRepository(this)); }
+        }
+        public IReceptionRepository ReceptionRepository
+        {
+            get { return _ReceptionRepository ?? (_ReceptionRepository = new ReceptionRepository(this)); }
         }
         #endregion
     }

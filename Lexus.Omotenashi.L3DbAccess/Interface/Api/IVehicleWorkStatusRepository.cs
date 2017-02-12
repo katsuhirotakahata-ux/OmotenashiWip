@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        MC9L30501ChangedFinishDateDTO GetChangedFinish(string kaisyaCd, string tenpoCd);
+        List<MC9L30501ChangedFinishDateDTO> GetChangedFinish(string kaisyaCd, string tenpoCd);
 
 
         /// <summary>
@@ -39,13 +39,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd);
 
         /// <summary>
+        /// 引渡予定日時更新（おもてなし）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="updateList"></param>
+        /// <returns></returns>
+        void UpdeteHikiwatashiDate(string kaisyaCd, string tenpoCd, List<string> updateList);
+
+        /// <summary>
         /// 作業状況更新（おもてなし）
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="updateList"></param>
         /// <returns></returns>
-        List<MC9L30501WorkStatusDTO> UpdeteWorkStatus(string kaisyaCd, string tenpoCd, List<string> updateList);
+        void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, List<string> updateList);
+
         #endregion
     }
 }

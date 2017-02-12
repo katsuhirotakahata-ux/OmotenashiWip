@@ -1,4 +1,9 @@
-﻿using Lexus.Omotenashi.L0Biz.Models;
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Service;
+
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -7,5 +12,76 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     /// </summary>
     public interface IVehicleWashService
     {
+        /// <summary>
+        /// 洗車待ち時間取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
+        int GetWashWaitTime(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 無料洗車予約 + 待ち時間取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// サービス洗車予約(SMB予約用)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="WashCompTime"></param>
+        /// <returns></returns>
+        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime WashCompTime);
+
+        /// <summary>
+        /// サービス洗車予約(おもてなし用)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="div"> 1:受付予約 2:来店予約</param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <param name="WashCompTime"></param>
+        /// <returns></returns>
+        WashWaitInfo SetReservWash(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime WashCompTime);
+
+        /// <summary>
+        /// 予約キャンセル(洗車予約データより)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        int SetReservWashCancel(string cdKaisya, string cdTenpo, string washPlan, int washNo);
+
+        /// <summary>
+        /// 予約キャンセル(予約ID or 来店通知ID)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="div">0:両方、1:予約IDで削除、2:来店通知IDで削除</param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal? cdYoyaku, decimal? rttId);
+
+        /// <summary>
+        /// 洗車待ち車両リスト
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
+        List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain);
     }
 }

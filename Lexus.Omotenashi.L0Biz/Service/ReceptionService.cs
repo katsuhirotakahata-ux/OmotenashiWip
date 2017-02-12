@@ -7,18 +7,19 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L2Biz.Models;
-using Lexus.Omotenashi.L2Biz.Service;
-using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2DbAccess;
-using Lexus.Omotenashi.L2DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
-namespace Lexus.Omotenashi.L2Biz.Service
+namespace Lexus.Omotenashi.L0Biz.Service
 {
     /// <summary>
     /// 受付共通処理サービス
     /// </summary>
-    public class ReceptionService : BaseService<L2ServiceContext, L2DbAccessContext>, IReceptionService
+    public class ReceptionService : BaseService<L0ServiceContext, L0DbAccessContext>, IReceptionService
     {
         #region コンストラクタ
         
@@ -26,7 +27,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// コンストラクタ
         /// </summary>
         /// <param name="serviceContext"></param>
-        public ReceptionService(L2ServiceContext serviceContext)
+        public ReceptionService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
         }
@@ -215,6 +216,39 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             return L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+        }
+
+        /// <summary>
+        /// 洗車予約の取得処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId) 
+        {
+
+
+
+
+            return new WashWaitInfo();
+        }
+
+        /// <summary>
+        /// 洗車予約のキャンセル処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="div"></param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int CarWashReservationCancel(string cdKaisya, string cdTenpo, string div, decimal raitenTutiId) 
+        { 
+
+
+
+        
+            return 0;
         }
         #endregion
     }

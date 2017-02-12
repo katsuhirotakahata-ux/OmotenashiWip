@@ -736,6 +736,41 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string EXIST = "1";
             }
             #endregion
+
+            #region 予約区分
+            public static class KB_RESERV
+            {
+                /// <summary>
+                /// 01:無料洗車
+                /// </summary>
+                public const string FREE = "01";
+
+                /// <summary>
+                /// 02:予約区分
+                /// </summary>
+                public const string RESERV = "02";
+            }
+            #endregion
+
+            #region 拭き上げステータス
+            public static class CD_WIPESTAT
+            {
+                /// <summary>
+                /// 01:待ち
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 10:作業中
+                /// </summary>
+                public const string WORKING = "10";
+
+                /// <summary>
+                /// 30:完了
+                /// </summary>
+                public const string COMPLETE = "30";
+            }
+            #endregion
         }
 
         public static class DB_SMB
@@ -810,7 +845,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 未入庫（未来店）
                 /// </summary>
-                public const string MINYUUKO_MIRAITEN = "01";
+                public const string MIRAITEN = "01";
 
                 /// <summary>
                 /// 仮置き

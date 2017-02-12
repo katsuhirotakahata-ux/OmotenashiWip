@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 
-namespace Lexus.Omotenashi.L2Biz.Service.Interface
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     /// <summary>
     /// 受付共通処理サービスのインターフェース
@@ -70,5 +72,24 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
         string GetUndoUketukeStatus(decimal raitenTutiId);
+
+        /// <summary>
+        /// 洗車予約の取得処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId);
+
+        /// <summary>
+        /// 洗車予約のキャンセル処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="div"></param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        int CarWashReservationCancel(string cdKaisya, string cdTenpo, string div, decimal raitenTutiId);
     }
 }

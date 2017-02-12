@@ -420,7 +420,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // データ抽出
                 var time = DateTime.Now;
-                ret = l0Context.CarWashReservationService.SetTodayReservation("01", "77 ", 13090201, time);
+                ret = l0Context.VehicleWashReservationService.SetTodayReservation("01", "77 ", 13090201, time);
             }
             catch (ArgumentException ex)
             {
@@ -452,7 +452,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // データ抽出
                 var time = DateTime.Now;
-                ret = l0Context.CarWashReservationService.SetYesterdayReservation("01", "77 ", 13090301, time);
+                ret = l0Context.VehicleWashReservationService.SetYesterdayReservation("01", "77 ", 13090301, time);
             }
             catch (ArgumentException ex)
             {
@@ -483,7 +483,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // データ抽出
-                ret = l0Context.CarWashScheduleService.GetCarWashWaitSchedule("01", "77 ", 13090501);
+                ret = l0Context.VehicleWashScheduleService.GetCarWashWaitSchedule("01", "77 ", 13090501);
             }
             catch (ArgumentException ex)
             {
@@ -514,7 +514,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // データ抽出
-                ret = l0Context.CarWashScheduleService.GetCarWashOutSchedule("01", "77 ", 13090601);
+                ret = l0Context.VehicleWashScheduleService.GetCarWashOutSchedule("01", "77 ", 13090601);
             }
             catch (ArgumentException ex)
             {
