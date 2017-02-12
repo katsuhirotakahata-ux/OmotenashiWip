@@ -250,6 +250,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             // SC9L30302 お客様行先管理への通知処理
                             SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
                             break;
+                        case "SC9L30805":
+                            // AppleWatch(洗車リスト)への通知処理
+                            SendPushToAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
+                            break;
                         case "AppleWatch":
                             // AppleWatchへの通知処理
                             SendPushToAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);

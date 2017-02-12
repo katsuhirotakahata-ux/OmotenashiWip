@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 {"SC9L20115","2140"},
                 {"SC9L30302","2030"},
-                {"AppleWatch","3300"},
+                {"SC9L30805","3300"},
                 {"AppleWatch","2080"}
             };
 

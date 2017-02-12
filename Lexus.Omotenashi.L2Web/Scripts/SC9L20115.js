@@ -983,13 +983,13 @@ function GetModoriTime(targetChip) {
 
     if (mokutekiCd == "2" && matiazukbn == "1")
     {
-        $(targetChip).find(".hkYoteiDate").attr('readonly', true);
-        $(targetChip).find(".hkYoteiTime").attr('readonly', true);
+        $(targetChip).find(".hkYoteiDate").prop('disabled', true);
+        $(targetChip).find(".hkYoteiTime").prop('disabled', true);
     }
     else
     {
-        $(targetChip).find(".hkYoteiDate").attr('readonly', false);
-        $(targetChip).find(".hkYoteiTime").attr('readonly', false);
+        $(targetChip).find(".hkYoteiDate").prop('disabled', false);
+        $(targetChip).find(".hkYoteiTime").prop('disabled', false);
     }
 
     if (mokutekiCd == "2") {
