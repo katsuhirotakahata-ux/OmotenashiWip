@@ -956,8 +956,19 @@ function GetModoriTime(targetChip) {
         return;
     }
 
-    var matiazukbn = $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki");
-    if (matiazukbn == "2") {
+    var mokutekiCd = $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki");
+    var matiazukbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
+
+    if (mokutekiCd == "2" && matiazukbn == "1")
+    {
+        $(targetChip).find(".hkYoteiTime").attr('readonly', true);
+    }
+    else
+    {
+        $(targetChip).find(".hkYoteiTime").attr('readonly', false);
+    }
+
+    if (mokutekiCd == "2") {
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
             KokyakuId: $(targetChip).find("#KokyakuId").val(),
