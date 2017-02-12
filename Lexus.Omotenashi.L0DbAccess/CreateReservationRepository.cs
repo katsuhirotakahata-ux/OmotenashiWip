@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":TM_YOTEI", yoteiTm);
                 command.Add(":CD_MOKUTEKI", mokutekiCd);
-                command.Add(":CD_NYUSYUKKO", nyusyukkoCd ?? string.Empty);
+                command.Add(":CD_NYUSYUKKO", nyusyukkoCd);
                 command.Add(":CD_VCL", vclCd);
                 command.Add(":CD_CSTMR", cstmrCd);
                 command.Add(":KB_EXTECARE", extecareKb);
@@ -217,9 +217,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                            + "AND DT_YOYAKU = :DT_YOYAKU "
                            + "AND TM_YOTEI = :TM_YOTEI "
                            + "AND CD_MOKUTEKI = :CD_MOKUTEKI "
-                           + "AND CD_NYUSYUKKO = :CD_NYUSYUKKO "
                            + "AND CD_VCL = :CD_VCL "
                            + "AND CD_CSTMR = :CD_CSTMR ";
+                if (nyusyukkoCd.Length != 0)
+                {
+                    sql += "AND CD_NYUSYUKKO = :CD_NYUSYUKKO ";
+                }
+                else
+                {
+                    sql += "AND CD_NYUSYUKKO IS NULL ";
+                }
 
                 command.CommandText = sql;
 
@@ -229,9 +236,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":TM_YOTEI", yoteiTm);
                 command.Add(":CD_MOKUTEKI", mokutekiCd);
-                command.Add(":CD_NYUSYUKKO", nyusyukkoCd);
                 command.Add(":CD_VCL", vclCd);
                 command.Add(":CD_CSTMR", cstmrCd);
+                if (nyusyukkoCd.Length != 0)
+                {
+                    command.Add(":CD_NYUSYUKKO", nyusyukkoCd);
+                }
 
                 // 実行
                 count = Convert.ToInt32(this.ExecuteScalar(command));

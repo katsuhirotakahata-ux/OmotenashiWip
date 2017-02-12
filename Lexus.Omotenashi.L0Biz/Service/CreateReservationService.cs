@@ -111,6 +111,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>終了コード</returns>
         public int CreateReservation(string kaisyaCd, string tenpoCd, string yoyakuDt, string yoteiTm, string mokutekiCd, string nyusyukkoCd, decimal vclCd, decimal cstmrCd)
         {
+            // 入出庫区分がnullの場合、空文字に置き換える
+            if (nyusyukkoCd == null)
+            {
+                nyusyukkoCd = string.Empty;
+            }
+
             try
             {
                 // 入力チェック
@@ -185,7 +191,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             try
             {
                 WebServiceUtil.CheckItemValue(kaisyaCd, KAISYA_CD_CODE, WebServiceUtil.ItemType.MANDATORY, KAISYA_CD_SIZE, WebServiceUtil.ValueType.OTHER);
+                if (kaisyaCd.Length != KAISYA_CD_SIZE)
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Length + KAISYA_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
+                }
                 WebServiceUtil.CheckItemValue(tenpoCd, TENPO_CD_CODE, WebServiceUtil.ItemType.MANDATORY, TENPO_CD_SIZE, WebServiceUtil.ValueType.OTHER);
+                if (tenpoCd.Length != TENPO_CD_SIZE)
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Length + TENPO_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
+                }
                 WebServiceUtil.CheckItemValue(yoyakuDt, YOYAKU_DT_CODE, WebServiceUtil.ItemType.MANDATORY, YOYAKU_DT_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
                 try
                 {
@@ -205,7 +219,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     throw new WebServiceException(WebServiceUtil.ErrorType.Length + YOTEI_TM_CODE, WebServiceUtil.ErrorTypeMessage.Length);
                 }
                 WebServiceUtil.CheckItemValue(mokutekiCd, MOKUTEKI_CD_CODE, WebServiceUtil.ItemType.MANDATORY, MOKUTEKI_CD_SIZE, WebServiceUtil.ValueType.OTHER);
+                if (mokutekiCd.Length != MOKUTEKI_CD_SIZE)
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Length + MOKUTEKI_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
+                }
                 WebServiceUtil.CheckItemValue(nyusyukkoCd, NYUSYUKKO_CD_CODE, WebServiceUtil.ItemType.OPTIONAL, NYUSYUKKO_CD_SIZE, WebServiceUtil.ValueType.OTHER);
+                if (nyusyukkoCd.Length > 0 && nyusyukkoCd.Length < NYUSYUKKO_CD_SIZE)
+                {
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Length + NYUSYUKKO_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
+                }
                 WebServiceUtil.CheckItemValue(vclCd.ToString(), VCL_CD_CODE, WebServiceUtil.ItemType.MANDATORY, VCL_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
                 WebServiceUtil.CheckItemValue(cstmrCd.ToString(), CSTMR_CD_CODE, WebServiceUtil.ItemType.MANDATORY, CSTMR_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
             }
