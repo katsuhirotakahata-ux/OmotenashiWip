@@ -1048,14 +1048,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // TODO:バレンタイン対応  NTPS洗車待ち時間取得API提供待ち
-                DateTime carWait = DateTime.Now.AddMinutes(120);
-
-                waitTime = carWait.ToString("HH:mm");
+                // 洗車待ち時間取得API
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.Context);
+                int carWaitTime = l0SvcCon.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 // 差分を分へ
-                TimeSpan min = carWait - DateTime.Now;
-                waitTimeMin = min.TotalMinutes.ToString();
+                waitTimeMin = carWaitTime.ToString();
             }
             catch (Exception e)
             {
