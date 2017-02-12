@@ -267,6 +267,14 @@ OC9L00212.maxLengthCheck = function (str, maxLen) {
 }
 
 /**
+ * 来店目的変更イベント
+ * @param {string} kbMokuteki - 来店目的分類
+ */
+OC9L00212.changeMokuteki = function (kbMokuteki) {
+
+}
+
+/**
  * 一週間を示すミリ秒
  * @const {number}
  */

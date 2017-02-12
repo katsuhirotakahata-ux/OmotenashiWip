@@ -1113,8 +1113,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // トランザクション開始
                     this.Context.Start();
 
-                    // 来店通知テーブルの作業完了予定を更新する
-                    l0SvcCon.NotifyVisitInfomationService.UpdateWorkEndDateTime(RaitenTutiId, carWait.ToString("yyyyMMdd"), carWait.ToString("HHmm"));
+                    //// 来店通知テーブルの作業完了予定を更新する
+                    //l0SvcCon.NotifyVisitInfomationService.UpdateWorkEndDateTime(RaitenTutiId, carWait.ToString("yyyyMMdd"), carWait.ToString("HHmm"));
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
