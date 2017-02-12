@@ -11,6 +11,11 @@ SC9L10103 = function() {
 SC9L10103.controllerPath = 'SC9L10103';
 
 /**
+ * 予約ID
+ */
+SC9L10103.yoyakuId = 0;
+
+/**
  * 車両ID
  */
 SC9L10103.vclCd = 0;
@@ -31,6 +36,7 @@ SC9L10103.cstmrCd = 0;
  * @param {string} yoyakuDate - 予約日
  */
 SC9L10103.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, yoyakuDate) {
+  SC9L10103.yoyakuId = yoyakuId;
   SC9L10103.vclCd = vclCd;
   SC9L10103.cstmrCd = cstmrCd;
 
@@ -66,6 +72,7 @@ SC9L10103.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, y
  * @param {string} yoyakuDate - 予約日
  */
 SC9L10103.loadAll = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, yoyakuDate) {
+  SC9L10103.yoyakuId = yoyakuId;
   SC9L10103.vclCd = vclCd;
   SC9L10103.cstmrCd = cstmrCd;
 
@@ -179,6 +186,16 @@ $(function() {
       alert(SC9L10103.checkDate());
     } else {
       SC9L10103.commit();
+    }
+  });
+
+  /**
+   * 削除ボタン
+   */
+  $('.common-details-delete').click(function() {
+    if ((typeof window.parent.SC9L10101) == 'function' &&
+      (typeof window.parent.SC9L10101.deleteReservation) == 'function') {
+      window.parent.SC9L10101.deleteReservation(SC9L10103.yoyakuId, true);
     }
   });
 

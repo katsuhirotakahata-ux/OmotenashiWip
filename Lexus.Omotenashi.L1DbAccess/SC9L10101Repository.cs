@@ -94,6 +94,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE TVWL014T.CD_TODOID = TVWL101T.CD_TODOID)");
                 sql.AppendLine("    AS KB_TODO");
                 sql.AppendLine("     , TVWL101T.KB_EXTBIRTH");
+                sql.AppendLine("     , TVWL101T.KB_LYOYAKU");
                 sql.AppendLine("     , TVWL101T.CD_STATUS");
                 sql.AppendLine("     , TVWL101T.DD_SYKNMANR");
                 sql.AppendLine("     , TVWL101T.DD_SYODOTOR");
@@ -467,6 +468,67 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_CSTMR", cstmrCd);
+
+                // 実行
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// ToDoリストを削除する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>削除した件数</returns>
+        public int DeleteTVWL014T(string yoyakuCd)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("DELETE");
+                sql.AppendLine("  FROM TVWL014T");
+                sql.AppendLine(" WHERE CD_TODOID = (");
+                sql.AppendLine("       SELECT CD_TODOID");
+                sql.AppendLine("         FROM TVWL101T");
+                sql.AppendLine("        WHERE CD_YOYAKU = :CD_YOYAKU)");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", yoyakuCd);
+
+                // 実行
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店予定リストを削除する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>削除した件数</returns>
+        public int DeleteTVWL101T(string yoyakuCd)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("DELETE");
+                sql.AppendLine("  FROM TVWL101T");
+                sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
+                sql.AppendLine("   AND CD_STATUS = '01'");
+                sql.AppendLine("   AND KB_LYOYAKU = '1'");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", yoyakuCd);
 
                 // 実行
                 ret = this.ExecuteNonQuery(command);

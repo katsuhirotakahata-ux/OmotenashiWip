@@ -322,7 +322,7 @@
   border-style: solid;
   border-right-width: 2px;
   border-color: rgba(255, 255, 255, 0.302);
-  width: 481px;
+  width: 440px;
   height: 134px;
   float: left;
   padding-left: 10px;
@@ -433,6 +433,14 @@
   color: #aaa;
   padding-top: 20px;
   cursor: default;
+}
+.del-button {
+  background-image: url("../Image/ChipIcon01.png");
+  background-size: 100% 100%;
+  float:left;
+  width:31px;
+  height:31px;
+  margin-left:10px;
 }
 
 .chip-parameter {
