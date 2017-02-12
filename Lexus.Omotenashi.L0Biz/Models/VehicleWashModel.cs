@@ -43,6 +43,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     public class WashWaitInfo
     {
         /// <summary>
+        /// 登録結果
+        /// </summary>
+        public int Result { get; set; }
+
+        /// <summary>
         /// 洗車計画日
         /// </summary>
         public string WashDate { get; set; }
