@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 予約キャンセル(洗車予約データより)
         /// </summary>
-        public int SetReservWashCancel(string cdKaisya, string cdTenpo, string washPlan, int washNo)
+        public int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -90,13 +90,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(washPlan))
                 throw new ArgumentException("Argment Err (washPlan)");
 
-            return SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_PLAN, washPlan, washNo , null, null);
+            return SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
         }
 
         /// <summary>
         /// 予約キャンセル(予約ID or 来店通知ID)
         /// </summary>
-        public int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal? cdYoyaku, decimal? rttId)
+        public int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -108,7 +108,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(div))
                 throw new ArgumentException("Argment Err (div)");
 
-
             int cnt = 0;
             switch (div)
             {
@@ -118,7 +117,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (cdYoyaku != null)
                         throw new ArgumentException("Argment Err (cdYoyaku)");
 
-                    cnt = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RECEPT, null, null, cdYoyaku, null);
+                    cnt = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RECEPT, cdVcl, null, null, cdYoyaku, null);
                     break;
                 case CANCEL_RAITEN:
 
@@ -126,7 +125,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (rttId != null)
                         throw new ArgumentException("Argment Err (rttId)");
 
-                    cnt = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, null, null, null, rttId);
+                    cnt = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null, rttId);
                     break;
             }
 
@@ -136,7 +135,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 予約キャンセルをする
         /// </summary>
-        private int SetReservWashCancel(string cdKaisya, string cdTenpo,string div, string washPlan, int? washNo, decimal? cdYoyaku, decimal? rttId)
+        private int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, string washPlan, int? washNo, decimal? cdYoyaku, decimal? rttId)
         {
             int cnt = 0;
 
@@ -179,7 +178,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         { 
             return new List<WashWaitVehicleInfo>();
         }
+
+　　　　/// <summary>
+        /// 拭き上げ待ちリスト取得
+        /// </summary>
+        public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain) 
+        { 
+            return new List<WashWaitVehicleInfo>();
+        }
+
         #endregion
+
+        #region 洗車計画
+
+
+        #endregion
+
 
         #endregion
     }
