@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
+using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
@@ -597,32 +598,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var wrapper = new Func<DataRow, string, object, object>((row, colName, def) =>
-            {
-                if (row[colName] == DBNull.Value)
-                {
-                    return def;
-                }
-                else
-                {
-                    return row[colName];
-                }
-            });
-
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetStaffData"));
             var staffs = DbContext.SC9L30302.GetStaffData(ck.KaisyaCd, ck.TenpoCd, ck.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.SC_STAFF_KB).SettingValue);
 
-            foreach (DataRow s in staffs.Rows)
+            foreach (var s in staffs)
             {
-                var endDate = (DateTime)wrapper(s, StaffScheduleT_DTO.DT_SCHEDULE_END, DateTime.MinValue);
+                var endDate = s.DtScheEnd ?? DateTime.MinValue;
                 var endStr = endDate == DateTime.MinValue ? string.Empty : endDate.ToString("HH:mm");
 
                 yield return new Staff()
                 {
-                    id = wrapper(s, StaffScheduleT_DTO.CD_SYAIN, "").ToString(),
-                    name = wrapper(s, "KJ_SYAINMEI", "").ToString(),
-                    category = wrapper(s, StaffScheduleT_DTO.KB_SCHEDULE, "1").ToString().Trim(),
-                    detail = wrapper(s, StaffScheduleT_DTO.MJ_SCHEDULE, "").ToString(),
+                    id = s.CdSyain ?? string.Empty,
+                    name = s.KjSyainMei ?? string.Empty,
+                    category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim(),
+                    detail = s.MjSchedule ?? string.Empty,
                     end = endStr
                 };
             }
@@ -917,13 +906,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, rttId, cstmrId)
                 .AsEnumerable()
                 .Distinct()
-                .OrderBy(row => row["KB_ZOKUGARA"])
+                .OrderBy(row => row.KbZokugara)
                 .Select(r =>
                 {
-                    if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
-                        return null;
+                    if (r.MjSKaoImg != null)
+                        return r.MjSKaoImg.Replace("\\", "/");
                     else
-                        return r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
+                        return null;
                 })
                 .ToList();
         }
@@ -949,10 +938,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public decimal? HasFreeWash(CommonKey ck, decimal rttId)
+        public SC9L30302Model.WashReserv GetFreeWash(CommonKey ck, decimal rttId)
         {
-            var ret = DbContext.SC9L30302.HasFreeWash(ck.KaisyaCd, ck.TenpoCd, rttId);
-            return ret;
+            var dto = DbContext.SC9L30302.GetFreeWash(ck.KaisyaCd, ck.TenpoCd, rttId);
+            if (dto != null)
+            {
+                var model = new SC9L30302Model.WashReserv();
+                model.CdVcl = dto.CdVcl;
+                model.DdWashPlan = dto.DdWashPlan;
+                model.NoWash = dto.NoWash;
+                return model;
+            }
+            else
+            {
+                return null;
+            }
         }
 
         /// <summary>
@@ -961,9 +961,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="noWash"></param>
         /// <returns></returns>
-        public int CancelWash(CommonKey ck, int noWash)
+        public int CancelWash(CommonKey ck, decimal cdVcl, string washPlan, int noWash)
         {
-            var ret = DbContext.SC9L30302.CancelWash(ck.KaisyaCd, ck.TenpoCd, noWash);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var ret = l0context.VehicleWash.SetReservWashCancel(ck.KaisyaCd, ck.TenpoCd, cdVcl, washPlan, noWash);
             return ret;
         }
 
@@ -1123,10 +1124,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     dict[tarea].cameraCd = row.CdCamera;
                 }
 
-                if (row.NoDispArea != null)
-                {
-                    dict[tarea].dispAreaNo.Add(row.NoDispArea);
-                }
+                dict[tarea].dispAreaNo.Add(row.NoDispArea);
             }
 
             // 表示区画設定を画面側で利用しやすい形に整形

@@ -752,6 +752,26 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 洗車ステータス
+            public static class CD_WASHSTAT
+            {
+                /// <summary>
+                /// 01:待ち
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 02:作業中
+                /// </summary>
+                public const string WORKING = "02";
+
+                /// <summary>
+                /// 30:完了
+                /// </summary>
+                public const string COMPLETE = "30";
+            }
+            #endregion
+
             #region 拭き上げステータス
             public static class CD_WIPESTAT
             {
