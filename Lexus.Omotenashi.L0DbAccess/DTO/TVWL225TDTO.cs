@@ -395,5 +395,29 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// メモ
+        /// </summary>
+        [Column("MJ_MEM")]
+        public string MjMem { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoed { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column("NO_WASH")]
+        public int? NoWash { get; set; }
     }
 }
