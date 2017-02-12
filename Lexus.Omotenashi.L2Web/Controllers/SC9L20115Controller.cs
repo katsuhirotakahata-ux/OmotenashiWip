@@ -810,6 +810,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 無料洗車予約の解除処理
                     l0Context.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 
+                    // 受付情報のクリア処理
+                    l0Context.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
                     // トランザクション終了[コミット]
                     this.Context.Success();
 

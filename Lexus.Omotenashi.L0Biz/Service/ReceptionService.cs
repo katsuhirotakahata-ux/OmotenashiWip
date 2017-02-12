@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Data;
+using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
@@ -248,7 +250,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 washWaitInfo = new WashWaitInfo()
                 {
-                    WashNo = 0,
+                    WashNo = (int)raitenTutiDto.NoWash,
                     WashEndTime = dtWorkEnd
                 };
 
@@ -301,6 +303,42 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("CarWashReservationCancel End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
+
+        /// <summary>
+        /// 来店通知情報削除・非通知時の受付情報のクリア処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int VisitChipDelOrHttClearReceptionInfo(string cdKaisya, string cdTenpo, decimal raitenTutiId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("ClearReceptionInfo Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}", cdKaisya, cdTenpo, raitenTutiId));
+            int ret = 0;
+
+            // 来店通知テーブルを取得
+            TVWL225TDTO raitenTutiDto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+
+            // 予約有無
+            if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(raitenTutiDto.FgYotei))
+            {
+                // 予約無しの場合で、来店目的が洗車の場合
+                DataTable dt = this.DbContext.ReceptionRepository.GetKbRaitenMokuteki(cdKaisya, cdTenpo, raitenTutiId);
+                string kbMokuteki = dt.Rows[0]["KB_MOKUTEKI"].ToString();
+
+                if (L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(kbMokuteki))
+                {
+                    // 「待ち預り区分」「戻り予定日時」「戻り予定時間」をクリアする
+                    ret = this.DbContext.ReceptionRepository.ClearReceptionInfo(raitenTutiId);
+                }
+            }
+
+            Log.Trace(string.Format("ClearReceptionInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
+        
+        
         #endregion
     }
 }

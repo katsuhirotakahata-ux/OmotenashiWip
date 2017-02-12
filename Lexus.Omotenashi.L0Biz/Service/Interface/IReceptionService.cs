@@ -90,5 +90,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
         int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId);
+        
+        /// <summary>
+        /// 来店通知情報削除・非通知時の受付情報のクリア処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        int VisitChipDelOrHttClearReceptionInfo(string cdKaisya, string cdTenpo, decimal raitenTutiId);
     }
 }
