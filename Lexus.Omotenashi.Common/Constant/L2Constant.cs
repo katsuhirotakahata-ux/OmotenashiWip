@@ -19,6 +19,32 @@ namespace Lexus.Omotenashi.Common.Constant
         public static class TVWL221MConst
         {
             /// <summary>
+            /// 来店目的分類
+            /// </summary>
+            public static class KB_MOKUTEKI
+            {
+                /// <summary>
+                /// サービス
+                /// </summary>
+                public static readonly string Service = "1";
+
+                /// <summary>
+                /// 洗車
+                /// </summary>
+                public static readonly string CarWash = "2";
+
+                /// <summary>
+                /// 商談
+                /// </summary>
+                public static readonly string Negotiation = "3";
+
+                /// <summary>
+                /// その他
+                /// </summary>
+                public static readonly string Other = "4";
+            }
+
+            /// <summary>
             /// リスト使用フラグ
             /// </summary>
             public static class MJ_RSIYO

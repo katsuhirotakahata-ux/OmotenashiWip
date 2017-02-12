@@ -401,7 +401,9 @@ $(function () {
             RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
             MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
-            ModoriTime: $(targetChip).find(".hkYoteiTime").val()
+            ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
+            RaitenMokutekiKbn: $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki"),
+            YoteiFlg: $(targetChip).find("#YoyokuFlg").val()
         };
 
         L2Common.executePost(
@@ -471,8 +473,19 @@ $(function () {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
-        // パラメータ作成
         var targetChip = $(this).parents(".visitChip");
+
+        // 洗車の場合
+        if ($(targetChip).find("#NoWash").val() != "") {
+            myRet = confirm($("#MSG20115011").val());
+            if (myRet == false) {
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+                isOperation = false;
+                return;
+            }
+        }
+
+        // パラメータ作成
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
             CameraCode: $(targetChip).find("#GCameraCode").val(),
@@ -505,8 +518,17 @@ $(function () {
     // 非通知ボタン押下
     $(document).on("click", ".stop", function () {
 
-        // パラメータ作成
         var targetChip = $(this).parents(".visitChip");
+
+        // 洗車の場合
+        if ($(targetChip).find("#NoWash").val() != "") {
+            myRet = confirm($("#MSG20115011").val());
+            if (myRet == false) {
+                return;
+            }
+        }
+
+        // パラメータ作成
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
 
         var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="' + SC9L20115.SC9L20124ControllerPath + '/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
@@ -981,6 +1003,7 @@ function GetModoriTime(targetChip) {
         ).done(function (data) {
             if (data.ResultCode == "0")
             {
+                $(targetChip).find("#NoWash").val(data.WashNo);
                 $(targetChip).find(".hkYoteiTime").val(data.ModoriTime);
             }
         });

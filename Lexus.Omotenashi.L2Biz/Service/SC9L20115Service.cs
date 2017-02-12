@@ -368,34 +368,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return ResultCode.Success;
         }
-
-        /// <summary>
-        /// 来店通知テーブルより洗車予約IDを取得する
-        /// </summary>
-        /// <param name="RaitenTutiId">来店通知ID</param>
-        /// <returns>洗車予約ID</returns>
-        public decimal GetCarWashIdFromRaitenTutiInfo(decimal RaitenTutiId) 
-        {
-            // TODO: バレンタイン対応 来店通知DBの設計待ち
-            DataTable dt = this.DbContext.SC9L20115Repository.GetRaitenTutiInfo(RaitenTutiId);
-
-
-            return 0;
-        }
-
-        /// <summary>
-        /// 洗車予約テーブルより戻り時間を取得する
-        /// </summary>
-        /// <param name="RaitenTutiId">洗車予約ID</param>
-        /// <returns>戻り予定時間</returns>
-        public string GetModoriTimeFromCarWashInfo(decimal CarWashId)
-        {
-            // TODO: バレンタイン対応 洗車予約DBの設計待ち
-            DataTable dt = this.DbContext.SC9L20115Repository.GetCarWashInfo(CarWashId);
-
-            DateTime carWait = DateTime.Now.AddMinutes(30);
-            return carWait.ToString("HH:mm");
-        }
         
         #endregion
 

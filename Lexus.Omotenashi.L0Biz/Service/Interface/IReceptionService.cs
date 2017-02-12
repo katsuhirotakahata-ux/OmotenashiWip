@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns>作業完了日時</returns>
-        DateTime GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId);
+        WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId);
 
         /// <summary>
         /// 洗車予約のキャンセル処理
