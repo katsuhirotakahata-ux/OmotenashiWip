@@ -5,6 +5,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
@@ -131,27 +132,27 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.CommandText = sql.ToString();
 
                     // パラメータ構築
-                    cmd.Add(":CD_KAISYA", data.CD_KAISYA);
-                    cmd.Add(":CD_TENPO", data.CD_TENPO);
-                    cmd.Add(":DD_WASHPLAN", data.DD_WASHPLAN);
-                    cmd.Add(":NO_WASH", data.NO_WASH);
-                    cmd.Add(":CD_VCL", data.CD_VCL);
-                    cmd.Add(":KB_RESERV", data.KB_RESERV);
-                    cmd.Add(":KB_LINK", data.KB_LINK);
-                    cmd.Add(":KB_SCSUPPORT", data.KB_SCSUPPORT);
-                    cmd.Add(":DT_WORKCOMP", data.DT_WORKCOMP);
-                    cmd.Add(":KB_DELETE", data.KB_DELETE);
-                    if (data.CD_YOYAKU != null)
+                    cmd.Add(":CD_KAISYA", data.CdKaisya);
+                    cmd.Add(":CD_TENPO", data.CdTenpo);
+                    cmd.Add(":DD_WASHPLAN", data.DdWashPlan);
+                    cmd.Add(":NO_WASH", data.NoWash);
+                    cmd.Add(":CD_VCL", data.CdVcl);
+                    cmd.Add(":KB_RESERV", data.KbReserv);
+                    cmd.Add(":KB_LINK", data.KbLink);
+                    cmd.Add(":KB_SCSUPPORT", data.KbScSupport);
+                    cmd.Add(":DT_WORKCOMP", data.DtWorkComp);
+                    cmd.Add(":KB_DELETE", data.KbDelete);
+                    if (data.CdYoyaku != null)
                     {
-                        cmd.Add(":CD_YOYAKU", data.CD_YOYAKU);
+                        cmd.Add(":CD_YOYAKU", data.CdYoyaku);
                     }
                     else
                     {
                         cmd.Add(":CD_YOYAKU", DBNull.Value);
                     }
-                    if (data.CD_RTT != null)
+                    if (data.CdRtt != null)
                     {
-                        cmd.Add(":CD_RTT", data.CD_RTT);
+                        cmd.Add(":CD_RTT", data.CdRtt);
                     }
                     else
                     {
@@ -288,6 +289,45 @@ namespace Lexus.Omotenashi.L0DbAccess
             int count = this.ExecuteNonQuery(cmd);
             return count;
         }
+
+#if DEBUG
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
+        public IEnumerable<TVWL315T_DTO> GetVehicleWash(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("SELECT                            ");
+            sb.AppendLine("  L315T.CD_VCL                    ");
+            sb.AppendLine("  L315T.CD_RTT                    ");
+            sb.AppendLine("FROM                              ");
+            sb.AppendLine("  TVWL315T L315T                  ");
+            sb.AppendLine("WHERE                             ");
+            sb.AppendLine("      L315T.CD_KAISYA = :cdKaisya ");
+            sb.AppendLine("  AND L315T.CD_TENPO  = :cdTenpo  ");
+            sb.AppendLine("  AND L315T.KB_DELETE = :noDel    ");
+            
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":cdKaisya", cdKaisya);
+                cmd.Add(":cdTenpo", cdTenpo);
+                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+
+                Fill(dt, cmd);
+                var dto = new List<TVWL315T_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
+#else
+#endif
 
         #endregion
 

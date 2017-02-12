@@ -1,6 +1,6 @@
 ﻿using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -16,10 +16,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
     public class VehicleWashService : BaseService<L0ServiceContext, L0DbAccessContext>, IVehicleWashService
     {
         #region 変数
-        private const string FUNC_ID = "AC9L30914";
         #endregion
 
         #region 定数
+        private const string FUNC_ID = "AC9L30914";
         private const string CANCEL_PLAN = "1";          // 計画から削除
         private const string CANCEL_RAITEN = "2";        // 来店から削除
         private const string CANCEL_RECEPT = "3";        // 受付から削除
@@ -62,11 +62,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 #if DEBUG
             // stub
-            return new WashWaitInfo() {
+            var dto = new TVWL315T_DTO();
+            dto.CdKaisya = cdKaisya;
+            dto.CdTenpo = cdTenpo;
+            dto.KbReserv = L3Constant.DB.KB_RESERV.FREE;
+            var cnt = DbContext.VehicleWash.SetReserv(dto);
+            return new WashWaitInfo()
+            {
                 Result = 0,
                 WaitTime = 90,
                 WashDate = DateTime.Now.ToString("yyyyMMdd"),
-                WashNo = 1,
+                WashNo = dto.NoWash,
                 WashStartTime = DateTime.Now,
                 WashEndTime = DateTime.Now.AddMinutes(10)
             };
@@ -78,9 +84,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// サービス洗車予約(SMB予約用)
         /// </summary>
+        /// <returns>0:成功 -1:失敗</returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, DateTime WashCompTime) 
         {
 #if DEBUG
+            // stub
+            var dto = new TVWL315T_DTO();
+            dto.CdKaisya = cdKaisya;
+            dto.CdTenpo = cdTenpo;
+            dto.CdVcl = cdVcl;
+            dto.CdYoyaku = cdYoyaku;
+            dto.DdWashPlan = WashCompTime.ToString("yyyyMMdd");
+            var cnt = DbContext.VehicleWash.SetReserv(dto);
             return 0;
 #else
             return 0;
@@ -97,10 +112,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return new WashWaitInfo()
             {
                 Result = 0,
+                WashNo = 1,
                 WaitTime = 90,
-                WashDate = DateTime.Now.ToString("yyyyMMdd"),
-                WashStartTime = DateTime.Now,
-                WashEndTime = DateTime.Now.AddMinutes(10)
+                WashDate = WashCompTime.ToString("yyyyMMdd"),
+                WashStartTime = WashCompTime.AddMinutes(-10),
+                WashEndTime = WashCompTime
             };
 #else
             return new WashWaitInfo();
@@ -212,8 +228,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 #if DEBUG
             // stub
-            return Enumerable.Range(0, 10)
-                   .Select(i => new WashWaitVehicleInfo() { cdVcl = i, model = string.Empty, color = "青", rttId = i, custmrMei = "名前", custmrSei = "姓" }).ToList();
+            var ret = DbContext.VehicleWash.GetVehicleWash(cdKaisya, cdTenpo, cdSyain);
+            return ret.Select(row => new WashWaitVehicleInfo()
+            {
+                cdVcl = row.CdVcl,
+                InteriorOnly = "0",
+                addNumber = "0000",
+                ryui = string.Empty,
+                model = string.Empty,
+                color = "青",
+                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
+                custmrMei = "名前",
+                custmrSei = "姓"
+            }).ToList();
 #else
             return new List<WashWaitVehicleInfo>();
 #endif
@@ -226,8 +253,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 #if DEBUG
             // stub
-            return Enumerable.Range(0, 10)
-                   .Select(i => new WashWaitVehicleInfo() { cdVcl = i, model = string.Empty, color = "青", rttId = i, custmrMei = "名前", custmrSei = "姓" }).ToList();
+            var ret = DbContext.VehicleWash.GetVehicleWash(cdKaisya, cdTenpo, cdSyain);
+            return ret.Select(row => new WashWaitVehicleInfo()
+            {
+                cdVcl = row.CdVcl,
+                InteriorOnly = "0",
+                addNumber = "0000",
+                ryui = string.Empty,
+                model = string.Empty,
+                color = "青",
+                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
+                custmrMei = "名前",
+                custmrSei = "姓"
+            }).ToList();
 #else
             return new List<WashWaitVehicleInfo>();
 #endif
@@ -236,6 +274,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 洗車拭上実績登録
         /// </summary>
+        /// <returns>0</returns>
         public int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
         {
             int cnt = 0;

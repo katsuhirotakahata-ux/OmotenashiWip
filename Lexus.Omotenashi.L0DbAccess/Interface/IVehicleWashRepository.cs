@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L0DbAccess;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
@@ -39,5 +40,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain, string statusFlg);
 
+#if DEBUG
+        /// <summary>
+        /// データ取得ダミー
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
+        IEnumerable<TVWL315T_DTO> GetVehicleWash(string cdKaisya, string cdTenpo, string cdSyain);
+#else
+#endif
     }
 }
