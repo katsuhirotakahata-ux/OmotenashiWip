@@ -38,6 +38,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <returns></returns>
         List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime lastUpdateDt);
 
+#if false
         /// <summary>
         /// 作業状況更新（おもてなし）
         /// </summary>
@@ -46,6 +47,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="updateList"></param>
         /// <returns></returns>
         void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, List<string> updateList);
+#endif
 
         /// <summary>
         /// 作業状況更新（おもてなし）

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Collections.Generic;
+using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -71,6 +72,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         // SMBの最新更新日
         private DateTime m_DtLastUpdateSMB;
 
+        // 来店通知IDリスト（更新有）
+        private List<string> m_UpdateCdRttList;
+
+
         public enum LogDiv
         {
             SQL_START = 0,
@@ -89,6 +94,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public VehicleWorkStatusSerive(L3ServiceContext context)
             : base(context)
         {
+            m_UpdateCdRttList = new List<string>();
         }
         #endregion
 
@@ -137,6 +143,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     // NSKさんAPI使用
                     context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), info.DdHikiwatashi, info.TmHikiwatashi, null, null);
 
+                    m_UpdateCdRttList.Add(info.CdRtt);
                     // 例外
                     // FormatException,OverflowException
                 }
@@ -161,6 +168,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 {
                     // NSKさんAPI使用
                     context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), null, null, info.DdWorkEnd, info.TmWorkEnd);
+
+                    m_UpdateCdRttList.Add(info.CdRtt);
 
                     // 例外
                     // FormatException,OverflowException
@@ -193,6 +202,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                         // 作業実績テーブルへの更新を行う
                         DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
+
+                        m_UpdateCdRttList.Add(info.CdRtt);
                     }
                 }
             }
@@ -303,7 +314,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 this.UpdateWorkStatus(ck);
 
                 // 最新更新日時を更新する
-                //this.UpdateLastUpdateDate(ck);
+                this.UpdateLastUpdateDate(ck);
             }
 
             // ログを出力する
@@ -312,6 +323,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return ReturnCode.SUCCESS;
         }
 
+
+        /// <summary>
+        /// 作業状況登録メイン関数
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="registOutside">退店登録クラス</param>
+        /// <returns>終了コード</returns>
+        public List<string> GetUpdateCdRttList()
+        {
+            List<string> l = new List<string>(m_UpdateCdRttList);
+            l.Sort();
+            string[] data_fix = l.Distinct().ToArray();
+
+            m_UpdateCdRttList.Clear();
+            m_UpdateCdRttList.AddRange(data_fix);
+
+            return m_UpdateCdRttList;
+        }
         #endregion
 
         #region "ログ出力"

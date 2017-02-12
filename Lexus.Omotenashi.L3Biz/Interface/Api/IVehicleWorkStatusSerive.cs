@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L3DbAccess.DTO;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -11,5 +12,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <returns></returns>
         int SetWorkStatus(CommonKey commonKey);
 
+        List<string> GetUpdateCdRttList();
     }
 }

@@ -55,14 +55,14 @@ namespace Lexus.Omotenashi.L3Batch
                 // SMB作業実績登録
                 cont.VehicleWorkStatus.SetWorkStatus(commonKey);
                 
-                // 
-                decimal rttId = 335;
-
                 // コミット
                 cont.Success();
 
+                // 更新された通知IDを取得する
+                List<string> rttIdList = cont.VehicleWorkStatus.GetUpdateCdRttList();
+
                 // 作業状況通知
-                cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttId);
+                cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttIdList);
 
             }
             catch(Exception e)

@@ -260,6 +260,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
         }
 
+#if false
         /// <summary>
         /// 作業実績更新
         /// </summary>
@@ -354,7 +355,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 return;
             }
         }
-
+#endif
 
         /// <summary>
         /// 作業実績更新

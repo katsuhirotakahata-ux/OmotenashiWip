@@ -742,10 +742,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, decimal rttId)
+        public PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, List<string> rttIdList)
         {
             Dictionary<string, string> param = GetCommonParameter(ck);
-            param[PushNotify.RTT_CD] = rttId.ToString();
+
+            for (int i = 0; i < rttIdList.Count ; i++) 
+            {
+                param[PushNotify.RTT_CD + (i+1).ToString()] = rttIdList[i].ToString();
+            }
             return SendNotify(PushNotify.ID.WORK_STATUS_UPDATE, funcId, ck, param);
         }
 
