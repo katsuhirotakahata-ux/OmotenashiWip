@@ -58,6 +58,11 @@ OC9L00212.ModoriDate = "";
 OC9L00212.ModoriTime = "";
 
 /**
+ * 戻り時間
+ */
+OC9L00212.ACTIONS.GET_MODORI_TIME = "";
+
+/**
  * 受付情報を読み込みます。
  * @param {string} KaisyaCode - 会社コード
  * @param {string} TenpoCode - 会社コード
@@ -186,6 +191,9 @@ OC9L00212.setModel = function (data) {
     $(".matiazukariKb").click(function () {
         $(".matiazukariKb").removeClass("activebtn");
         $(this).addClass("activebtn");
+        var mokutekiCd = $("#mokutekiCd").val();
+        // 戻り時間の更新
+        GetModoriTime(mokutekiCd);
     });
 
     $("#InputAssistance li").click(function () {
@@ -271,7 +279,56 @@ OC9L00212.maxLengthCheck = function (str, maxLen) {
  * @param {string} kbMokuteki - 来店目的分類
  */
 OC9L00212.changeMokuteki = function (kbMokuteki) {
+    // 戻り時間の設定
+    GetModoriTime(kbMokuteki);
+}
 
+/**
+ * 戻り予定時間の取得
+ * @param {string} kbMokuteki - 来店目的分類
+ */
+function GetModoriTime(kbMokuteki) {
+    if ($('.popupChip.bookChip2').find('#YoyokuFlg').val() == "1") {
+        return;
+    }
+
+    // 来店目的分類
+    var mokutekiCd = kbMokuteki;
+    // 待ち預かり区分
+    var matiazukbn = $('.popupChip.bookChip2').find(".activebtn").data("data-kbn");
+
+    // 「2:洗車」＆「1:待ち」
+    if (mokutekiCd == "2" && matiazukbn == "1") {
+        // 読み取り専用
+        $('.popupChip.bookChip2').find("#modoriDate").attr('readonly', true);
+        $('.popupChip.bookChip2').find("#modoriTime").attr('readonly', true);
+    }
+    else {
+        // 読み取り専用解除
+        $('.popupChip.bookChip2').find("#modoriDate").attr('readonly', false);
+        $('.popupChip.bookChip2').find("#modoriTime").attr('readonly', false);
+    }
+
+    // 「2:洗車」
+    if (mokutekiCd == "2") {
+        var postParam = {
+            RaitenTutiId: $('.popupChip.bookChip2').find("#RaitenTutiId").val(),
+            KokyakuId: $('.popupChip.bookChip2').find("#KokyakuId").val(),
+            SyaryoId: $('.popupChip.bookChip2').find("#SyaryoId").val()
+        };
+
+        // 通知
+        $.post(
+            OC9L00212.ACTIONS.GET_MODORI_TIME,
+            postParam
+        ).done(function (data) {
+            if (data.ResultCode == "0") {
+                $('.popupChip.bookChip2').find("#NoWash").val(data.WashNo);
+                $('.popupChip.bookChip2').find("#modoriDate").val(data.ModoriDate);
+                $('.popupChip.bookChip2').find("#modoriTime").val(data.ModoriTime);
+            }
+        });
+    }
 }
 
 /**
