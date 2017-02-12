@@ -63,6 +63,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdRtt { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
+
+        /// <summary>
         /// おもてなし作業ｽﾃｰﾀｽ
         /// </summary>
         [Column("CD_STTSWORK")]
