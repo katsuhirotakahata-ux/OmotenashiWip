@@ -99,6 +99,7 @@
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
     <Compile Include="Service\VehicleWashScheduleService.cs" />
+    <Compile Include="Service\CreateReservationService.cs" />
     <Compile Include="Service\CustomerDetailsService.cs" />
     <Compile Include="Service\ECareService.cs" />
     <Compile Include="Service\FaceAuthenticationService.cs" />
@@ -111,6 +112,7 @@
     <Compile Include="Service\IC9L00304Service.cs" />
     <Compile Include="Service\Interface\IVehicleWashReservationService.cs" />
     <Compile Include="Service\Interface\IVehicleWashScheduleService.cs" />
+    <Compile Include="Service\Interface\ICreateReservationService.cs" />
     <Compile Include="Service\Interface\ICustomerDetailsService.cs" />
     <Compile Include="Service\Interface\IECareService.cs" />
     <Compile Include="Service\Interface\IFaceAuthenticationService.cs" />
