@@ -128,5 +128,19 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>更新結果</returns>
         int FaceChipNonNotifySetting(decimal KaoTutiId);
+
+        /// <summary>
+        /// 来店通知テーブルを取得する
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>来店通知テーブル</returns>
+        DataTable GetRaitenTutiInfo(decimal RaitenTutiId);
+
+        /// <summary>
+        /// 洗車予約テーブルを取得する
+        /// </summary>
+        /// <param name="CarWashId">来店通知ID</param>
+        /// <returns>洗車予約テーブル</returns>
+        DataTable GetCarWashInfo(decimal CarWashId);
     }
 }

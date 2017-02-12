@@ -72,6 +72,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             };
 
             /// <summary>
+            /// 来店通知チップの洗車予約取得受付完了処理
+            /// </summary>
+            public static readonly Dictionary<string, string> RitenChipCarWash = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2320"}
+            };
+
+            /// <summary>
             /// 顔画像紐づけ処理
             /// </summary>
             public static readonly Dictionary<string, string> FacePictureAssign = new Dictionary<string, string>()
@@ -114,6 +122,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             };
         }
 
+        /// <summary>
+        /// 洗車待ち時間デフォルト丸め単位
+        /// </summary>
+        private const decimal CAR_WASH_DEFAULT_MARUME = 15;
         #endregion
 
         #region 公開関数
@@ -557,7 +569,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 受付完了処理
                 resultCode = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain, ddModori, tmModori);
+                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain, string.Empty, string.Empty);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
@@ -1023,17 +1035,53 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 洗車待ち時間取得処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
             string waitTime = "";
+            string waitTimeMin = "";
+            var watch = Stopwatch.StartNew();
             try
             {
-                Log.Info(" 洗車待ち時間取得処理 開始");
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // TODO:浅野 仮実装
-                waitTime = DateTime.Now.Minute.ToString();
+                // TODO:バレンタイン対応  NTPS洗車待ち時間取得API提供待ち
+                DateTime carWait = DateTime.Now.AddMinutes(40);
+
+                waitTime = carWait.ToString("HH:mm");
+
+                // 差分を分へ
+                TimeSpan min = carWait - DateTime.Now;
+                decimal waitTimeVal = (decimal)min.TotalMinutes;
+
+                // 洗車待ち時間丸め単位を取得
+                decimal marume = 0;
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                SettingMasterModel set = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0008");
+                if (set == null || string.IsNullOrWhiteSpace(set.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0008]", MethodBase.GetCurrentMethod().Name));
+                    marume = CAR_WASH_DEFAULT_MARUME;
+                }
+                else
+                {
+                    if (!decimal.TryParse(set.SettingValue.Trim(), out marume))
+                    {
+                        marume = CAR_WASH_DEFAULT_MARUME;
+                    }
+                }
+
+                if (marume == 0)
+                {
+                    // 丸め単位が0の場合は、そのまま
+                    waitTimeMin = waitTimeVal.ToString();
+                }
+                else
+                {
+                    waitTimeVal = Math.Ceiling(waitTimeVal / marume) * marume;
+                    waitTimeMin = waitTimeVal.ToString();
+                }
             }
             catch (Exception e)
             {
@@ -1042,8 +1090,80 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
 
-            Log.Info(" 洗車待ち時間取得処理 終了");
-            return Content(waitTime);
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return Json(new { WaitTime = waitTime, WaitTimeMin = waitTimeMin });
+        }
+
+        /// <summary>
+        /// 洗車時の戻り予定時間を取得
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <param name="SyaryoId">車両ID</param>
+        /// <returns></returns>
+        public ActionResult GetModoriTimeAtCarWash(decimal RaitenTutiId, decimal KokyakuId, decimal SyaryoId)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string resultCode = "0";
+            string message = string.Empty;
+            string modoriTime = "";
+            var watch = Stopwatch.StartNew();
+
+            string param = string.Format("(param:RaitenTutiId=[{0}], KokyakuId=[{1}], SyaryoId=[{2}])", RaitenTutiId, KokyakuId, SyaryoId);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            
+            try
+            {
+                // 来店通知テーブルより洗車予約IDを取得
+                decimal carWashId = this.Context.SC9L20115Service.GetCarWashIdFromRaitenTutiInfo(RaitenTutiId);
+
+                if (carWashId != 0)
+                {
+                    // 既に洗車予約が作成されている場合
+                    // 洗車予約IDより洗車予約情報を取得し戻り時間を算出する
+                    modoriTime = this.Context.SC9L20115Service.GetModoriTimeFromCarWashInfo(carWashId);
+                }
+                else
+                {
+                    // 既に洗車予約が作成されていない場合
+                    // 洗車予約を作成する
+                    // TODO: バレンタイン対応  NTPS様洗車予約作成APIを呼ぶ
+                    DateTime carWait = DateTime.Now.AddMinutes(30);
+                    modoriTime = carWait.ToString("HH:mm");
+
+                    L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.Context);
+
+                    // トランザクション開始
+                    this.Context.Start();
+
+                    // 来店通知テーブルの作業完了予定を更新する
+                    l0SvcCon.NotifyVisitInfomationService.UpdateWorkEndDateTime(RaitenTutiId, carWait.ToString("yyyyMMdd"), carWait.ToString("HHmm"));
+
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
+
+                    // 管理ﾓﾆﾀｰへPushする
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, string.Empty, TitiId.RitenChipCarWash);
+                }
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                resultCode = "9999";
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return Json(new { ResultCode = resultCode, Message = message, ModoriTime = modoriTime });
         }
 
         #endregion
