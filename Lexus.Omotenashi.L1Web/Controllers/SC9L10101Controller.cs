@@ -105,6 +105,32 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         }
 
         [HttpPost]
+        public string DeleteReservation(string yoyakuCd)
+        {
+            string message = string.Empty;
+
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
+
+                this.Context.Start();
+                this.Context.SC9L10101Service.DeleteReservation(yoyakuCd);
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                message = ex.Message;
+            }
+
+            return message;
+        }
+
+        [HttpPost]
         public string GetLatestUpdateDate(string yoyakuDt)
         {
             return this.Context.SC9L10101Service.GetLatestUpdateDate(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, yoyakuDt);

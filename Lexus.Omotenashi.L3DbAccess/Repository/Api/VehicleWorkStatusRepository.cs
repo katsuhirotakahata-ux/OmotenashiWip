@@ -103,7 +103,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 List<MC9L30501ChangedHikiwatashiDateDTO> changedDateList = new List<MC9L30501ChangedHikiwatashiDateDTO>();
                 CommonUtil.SetDTOListValueFromDataTable(changedDateList, dt);
 
-
                 return changedDateList;
             }
         }
@@ -118,7 +117,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
-
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                         SELECT L306T.CD_RTT,
@@ -197,6 +195,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                       SELECT L306T.CD_RTT,
+                             L306T.CD_VCL,
                              L306T.CD_STTSWORK,
                              TBSA005G.CD_JISEKIST,
                              TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN
@@ -232,7 +231,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
                          AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
                          AND TBSA010G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                       GROUP BY L306T.CD_RTT, L306T.CD_STTSWORK, TBSA005G.CD_JISEKIST
+                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L306T.CD_STTSWORK, TBSA005G.CD_JISEKIST
                     ";
 
                 // パラメータ設定
@@ -348,8 +347,38 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":SAGYO", L3Constant.DB_SMB.KBN_JISSEKI.SAGYO);
                 cmd.Add(":UPDATE_TARGET", string.Join(",", updateList.ToArray()));
 
-//                cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
-//                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                return;
+            }
+        }
+
+
+        /// <summary>
+        /// 作業実績更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="workStatus"></param>
+        /// <returns></returns>
+        public void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, string vclCd, string workStatus)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
+                        UPDATE TVWL306T L306T
+                           SET L306T.CD_STTSWORK = :WORK_STATUS
+                         WHERE CD_KAISYA = :CD_KAISYA
+                           AND CD_VCL = :CD_VCL
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":WORK_STATUS", workStatus);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -359,62 +388,70 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
         }
 
-#if false
         /// <summary>
-        /// おもてなしDBに更新されたSMBの更新日時を最新更新日マスタへ反映します
+        /// 作業実績更新
         /// </summary>
-        /// <param name="dto">最新更新日マスタのモデル</param>
-        public void UpdLastestUpdate(LastestUpdateDTO dto)
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="workStatus"></param>
+        /// <returns></returns>
+        public void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki)
         {
-            try
+            using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                this.Connection.Open();
-                using (var tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        DbCommand command = this.Connection.CreateCommand();
-                        command.Transaction = tx;
-                        StringBuilder sb = new StringBuilder();
-                        DateTime strNow = DateTime.Now;
-                        // 最新更新日を更新する、
-                        sb.AppendLine("UPDATE TVWL102T");
-                        sb.AppendLine(" SET DT_LASTUPDATE_FROM = :DT_LASTUPDATE_FROM ");
-                        sb.AppendLine(",DT_KOSIN = :DT_KOSIN ");
-                        sb.AppendLine(",CD_KSNKINO = :CD_KSNKINO ");
-                        sb.AppendLine(" WHERE");
-                        sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
-                        sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
-                        sb.AppendLine(" AND CD_SRCSYS = :CD_SRCSYS");
-                        command.CommandText = sb.ToString();
+                cmd.CommandText =
+                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
+                        UPDATE 
+                        (
+                            SELECT 
+                                  L313T.CD_KAISYA M_CD_KAISYA,
+                                  L313T.CD_VCL M_CD_VCL,
+                                  L313T.DT_MAINTST M_DT_MAINTST,
+                                  L313T.DT_MAINTED M_DT_MAINTED,
+                                  L313T.CD_MAINTSTAT M_CD_MAINTSTAT,
+                                   CASE :WORK_JISEKI
+                                      WHEN '10' THEN NULL
+                                      WHEN '11' THEN SYSDATE
+                                      WHEN '12' THEN L313T.DT_MAINTST 
+                                      END  N_DT_MAINTST,
+                                   CASE :WORK_JISEKI 
+                                      WHEN '10' THEN NULL
+                                      WHEN '11' THEN NULL
+                                      WHEN '12' THEN SYSDATE
+                                      END N_DT_MAINTED ,
+                                   CASE :WORK_JISEKI
+                                      WHEN '10' THEN '01'
+                                      WHEN '11' THEN '10'
+                                      WHEN '12' THEN '30'
+                                      END N_CD_MAINTSTAT 
+                            FROM TVWL313T L313T
+                           INNER JOIN TVWL306T L306T
+                              ON L313T.CD_KAISYA = L306T.CD_KAISYA
+                             AND L313T.CD_VCL = L306T.CD_VCL
+                             AND L313T.NO_WORKACT = L306T.NO_WORKACT
+                             AND L313T.CD_KAISYA = :CD_KAISYA
+                             AND L313T.CD_VCL = :CD_VCL
+                        )
+                           SET M_DT_MAINTST = N_DT_MAINTST,
+                               M_DT_MAINTED = N_DT_MAINTED,
+                               M_CD_MAINTSTAT = N_CD_MAINTSTAT
+                          WHERE M_CD_KAISYA = :CD_KAISYA
+                            AND M_CD_VCL = :CD_VCL
+                       ";
 
-                        // パラメータ構築
-                        command.Add(":DT_LASTUPDATE_FROM", dto.DtLastUpdatefrom);
-                        command.Add(":DT_KOSIN", strNow);
-                        command.Add(":CD_KSNKINO", strProgramId);
-                        command.Add(":CD_KAISYA", dto.CdKaisya);
-                        command.Add(":CD_TENPO", dto.CdTenpo);
-                        command.Add(":CD_SRCSYS", dto.CdSrcsys);
-                        // SQL発行
-                        int ret = this.ExecuteNonQuery(command);
-                        tx.Commit();
-                    }
-                    catch (Exception ex)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("LastUpdateOracleErr. message{0}", ex.Message));
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":WORK_JISEKI", workJiseki);
+
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                return;
             }
         }
-#endif
+
         /// <summary>
         /// 他シス連携最新更新日時取得（おもてなし）
         /// </summary>
@@ -454,6 +491,44 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 CommonUtil.SetDTOValueFromDataTable(renkeiDTO, dt);
 
                 return renkeiDTO;
+            }
+        }
+
+        /// <summary>
+        /// 他シス連携最新更新日時取得（おもてなし）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdSrcSys"></param>
+        /// <returns></returns>
+        public void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime DtLastUpdate)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
+                        UPDATE TVWL316T 
+                             SET DT_LASTUPDATE = TO_DATE(:DT_LASTUPDATE, :FORMAT)
+                         WHERE CD_KAISYA = :CD_KAISYA
+                           AND CD_TENPO  = :CD_TENPO
+                           AND CD_SRCSYS = :CD_SRCSYS
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_SRCSYS", CdSrcSys);
+                cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
+                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
+
+
+                DtLastUpdate.ToString();
+
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                return;
             }
         }
 
@@ -523,46 +598,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 return renkeiDTO;
             }
         }
-
-
-        /// <summary>
-        /// 他シス連携最新更新日時取得（おもてなし）
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="CdSrcSys"></param>
-        /// <returns></returns>
-        public void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime DtLastUpdate)
-        {
-            using (DbCommand cmd = this.Connection.CreateCommand())
-            {
-                cmd.CommandText =
-                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
-                        UPDATE TVWL316T 
-                             SET DT_LASTUPDATE = TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                         WHERE CD_KAISYA = :CD_KAISYA
-                           AND CD_TENPO  = :CD_TENPO
-                           AND CD_SRCSYS = :CD_SRCSYS
-                    ";
-
-                // パラメータ設定
-                cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":CD_SRCSYS", CdSrcSys);
-                cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
-                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
-
-
-                DtLastUpdate.ToString();
-
-                // コマンド実行
-                var dt = new DataTable();
-                this.Fill(dt, cmd);
-
-                return ;
-            }
-        }
-
 
         #endregion
     }

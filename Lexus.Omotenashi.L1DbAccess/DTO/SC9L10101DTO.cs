@@ -220,6 +220,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KbExtbirth { get; set; }
 
         /// <summary>
+        /// L予約フラグ
+        /// </summary>
+        [Column("KB_LYOYAKU")]
+        public string KbLyoyaku { get; set; }
+
+        /// <summary>
         /// ステータスコード
         /// </summary>
         [Column("CD_STATUS")]

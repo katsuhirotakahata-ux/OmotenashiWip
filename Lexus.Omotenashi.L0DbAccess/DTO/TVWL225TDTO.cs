@@ -419,5 +419,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("NO_WASH")]
         public int? NoWash { get; set; }
+
+        /// <summary>
+        /// 洗車予約取得元区分
+        /// </summary>
+        [Column("KB_WASHMOTO")]
+        public string KbWashMoto { get; set; }
     }
 }
