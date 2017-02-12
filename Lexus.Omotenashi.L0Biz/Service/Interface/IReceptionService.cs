@@ -74,22 +74,21 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         string GetUndoUketukeStatus(decimal raitenTutiId);
 
         /// <summary>
-        /// 洗車予約の取得処理
+        /// 洗車予約取得
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
-        /// <returns></returns>
-        WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId);
+        /// <returns>作業完了日時</returns>
+        DateTime GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId);
 
         /// <summary>
         /// 洗車予約のキャンセル処理
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="div"></param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        int CarWashReservationCancel(string cdKaisya, string cdTenpo, string div, decimal raitenTutiId);
+        int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId);
     }
 }

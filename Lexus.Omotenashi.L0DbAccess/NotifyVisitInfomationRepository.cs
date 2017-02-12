@@ -654,10 +654,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 来店通知テーブルの「作業終了年月日」「作業終了時間」を更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
         /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdSgyoed, string TmSgyoed)
+        public int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdUmodori, string TmUmodori, string DdSgyoed, string TmSgyoed)
         {
             int ret = 0;
             try
@@ -690,7 +692,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("TVWL225T Update Error", ex);
+                //throw new ApplicationException("TVWL225T Update Error", ex);
             }
 
             return ret;
