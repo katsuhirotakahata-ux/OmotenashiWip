@@ -365,9 +365,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
             foreach (DataRow dr in dt.Rows)
             {
                 string kbMokuteki = dr["KB_MOKUTEKI"].ToString();
-                if (kbMokuteki == RaitenMokutekiSensha)
+                if (kbMokuteki != RaitenMokutekiSensha)
                 {
-                    // TODO: バレンタイン対応  NTPS様洗車予約キャンセルAPIを呼ぶ
+                    // 洗車以外の目的の場合、洗車予約をキャンセル
+                    l0ServiceContent.VehicleWash.SetReservWashCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "2", 0, xmlData.Detail.CdNotifyVisit);
                     break;
                 }
             }
