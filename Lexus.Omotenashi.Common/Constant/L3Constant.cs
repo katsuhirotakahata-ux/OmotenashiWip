@@ -810,7 +810,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 未入庫（未来店）
                 /// </summary>
-                public const string MINYUUKO_MIRAITEN = "01";
+                public const string MIRAITEN = "01";
 
                 /// <summary>
                 /// 仮置き
