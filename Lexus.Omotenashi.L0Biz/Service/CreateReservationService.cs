@@ -120,7 +120,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     return errorCheck;
                 }
 
-                // DBチェック
+                // DBチェック(顧客基本)
+                if (this.DbContext.CreateReservation.CheckClient(cstmrCd) < 1)
+                {
+                    // 顧客情報が存在しない
+                    return int.Parse(WebServiceUtil.ErrorType.Existence + CSTMR_CD_CODE.Substring(1, 2));
+                }
+
+                // DBチェック(来店予定リスト)
                 if (this.DbContext.CreateReservation.CheckReservation(kaisyaCd, tenpoCd, yoyakuDt, yoteiTm, mokutekiCd, nyusyukkoCd, vclCd, cstmrCd) != 0)
                 {
                     // 既にデータが存在する
@@ -180,11 +187,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 WebServiceUtil.CheckItemValue(kaisyaCd, KAISYA_CD_CODE, WebServiceUtil.ItemType.MANDATORY, KAISYA_CD_SIZE, WebServiceUtil.ValueType.OTHER);
                 WebServiceUtil.CheckItemValue(tenpoCd, TENPO_CD_CODE, WebServiceUtil.ItemType.MANDATORY, TENPO_CD_SIZE, WebServiceUtil.ValueType.OTHER);
                 WebServiceUtil.CheckItemValue(yoyakuDt, YOYAKU_DT_CODE, WebServiceUtil.ItemType.MANDATORY, YOYAKU_DT_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-                WebServiceUtil.CheckItemValue(yoteiTm, YOTEI_TM_CODE, WebServiceUtil.ItemType.MANDATORY, YOTEI_TM_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-                WebServiceUtil.CheckItemValue(mokutekiCd, MOKUTEKI_CD_CODE, WebServiceUtil.ItemType.MANDATORY, MOKUTEKI_CD_SIZE, WebServiceUtil.ValueType.OTHER);
-                WebServiceUtil.CheckItemValue(nyusyukkoCd, NYUSYUKKO_CD_CODE, WebServiceUtil.ItemType.OPTIONAL, NYUSYUKKO_CD_SIZE, WebServiceUtil.ValueType.OTHER);
-                WebServiceUtil.CheckItemValue(vclCd.ToString(), VCL_CD_CODE, WebServiceUtil.ItemType.MANDATORY, VCL_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-                WebServiceUtil.CheckItemValue(cstmrCd.ToString(), CSTMR_CD_CODE, WebServiceUtil.ItemType.MANDATORY, CSTMR_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
                 try
                 {
                     DateTime.Parse(yoyakuDt.Substring(0, 4) + "/" + yoyakuDt.Substring(4, 2) + "/" + yoyakuDt.Substring(6, 2));
@@ -197,10 +199,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     throw new WebServiceException(WebServiceUtil.ErrorType.Length + YOYAKU_DT_CODE, WebServiceUtil.ErrorTypeMessage.Length);
                 }
+                WebServiceUtil.CheckItemValue(yoteiTm, YOTEI_TM_CODE, WebServiceUtil.ItemType.MANDATORY, YOTEI_TM_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
                 if (yoteiTm.Length != YOTEI_TM_SIZE)
                 {
                     throw new WebServiceException(WebServiceUtil.ErrorType.Length + YOTEI_TM_CODE, WebServiceUtil.ErrorTypeMessage.Length);
                 }
+                WebServiceUtil.CheckItemValue(mokutekiCd, MOKUTEKI_CD_CODE, WebServiceUtil.ItemType.MANDATORY, MOKUTEKI_CD_SIZE, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.CheckItemValue(nyusyukkoCd, NYUSYUKKO_CD_CODE, WebServiceUtil.ItemType.OPTIONAL, NYUSYUKKO_CD_SIZE, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.CheckItemValue(vclCd.ToString(), VCL_CD_CODE, WebServiceUtil.ItemType.MANDATORY, VCL_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
+                WebServiceUtil.CheckItemValue(cstmrCd.ToString(), CSTMR_CD_CODE, WebServiceUtil.ItemType.MANDATORY, CSTMR_CD_SIZE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
             }
             catch(WebServiceException wse)
             {

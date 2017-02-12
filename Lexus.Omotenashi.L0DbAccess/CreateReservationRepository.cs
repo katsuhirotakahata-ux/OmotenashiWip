@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":TM_YOTEI", yoteiTm);
                 command.Add(":CD_MOKUTEKI", mokutekiCd);
-                command.Add(":CD_NYUSYUKKO", nyusyukkoCd);
+                command.Add(":CD_NYUSYUKKO", nyusyukkoCd ?? string.Empty);
                 command.Add(":CD_VCL", vclCd);
                 command.Add(":CD_CSTMR", cstmrCd);
                 command.Add(":KB_EXTECARE", extecareKb);
@@ -231,6 +231,32 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_MOKUTEKI", mokutekiCd);
                 command.Add(":CD_NYUSYUKKO", nyusyukkoCd);
                 command.Add(":CD_VCL", vclCd);
+                command.Add(":CD_CSTMR", cstmrCd);
+
+                // 実行
+                count = Convert.ToInt32(this.ExecuteScalar(command));
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// 顧客基本の確認
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>一致したデータの数</returns>
+        public int CheckClient(decimal cstmrCd)
+        {
+            int count = -1;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                string sql = "SELECT COUNT(*) "
+                           + "FROM TVWL010T "
+                           + "WHERE CD_CSTMR = :CD_CSTMR ";
+
+                command.CommandText = sql;
+
+                // パラメータ構築
                 command.Add(":CD_CSTMR", cstmrCd);
 
                 // 実行
