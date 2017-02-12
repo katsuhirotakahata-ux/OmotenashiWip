@@ -7,5 +7,29 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
+
+    public class TVWL315T_DTO {
+
+        public string CD_KAISYA { get; set;}
+        public string CD_TENPO { get; set;}
+        public string DD_WASHPLAN { get; set;}
+        public string NO_WASH { get; set;}
+        public decimal CD_VCL { get; set; }
+        public decimal? CD_YOYAKU { get; set; }
+        public decimal? CD_RTT { get; set;}
+        public string KB_RESERV { get; set;}
+        public string KB_LINK { get; set;}
+        public string KB_SCSUPPORT { get; set;}
+        public DateTime? DT_WORKCOMP { get; set; }
+        public string KB_DELETE { get; set;}
+        public DateTime? DT_SAKUSEI { get; set;}
+        public DateTime? DT_KOSIN { get; set; }
+        public string CD_SKSISYA { get; set;}
+        public string CD_KSNSYA { get; set;}
+        public string CD_SKSIKINO { get; set;}
+        public string CD_KSNKINO  { get; set;}
+
+    }
+
 }
 

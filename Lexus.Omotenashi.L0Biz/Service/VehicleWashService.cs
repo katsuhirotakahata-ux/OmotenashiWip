@@ -19,6 +19,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 定数
+
+
+        private const string CANCEL_PLAN = "1";          // 計画から削除
+        private const string CANCEL_RAITEN = "2";        // 来店から削除
+        private const string CANCEL_RECEPT = "3";        // 受付から削除
+
         #endregion
 
         #region コンストラクタ
@@ -44,7 +50,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 無料洗車予約 + 待ち時間取得
         /// </summary>
-        public WashWaitInfo SetReservWash(string cdKaisya, string cdTenpo)
+        public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo)
         {
             return new WashWaitInfo();
         }
@@ -70,7 +76,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public int SetReservWashCancel(string cdKaisya, string cdTenpo, string washPlan, int washNo)
         {
-            return 0;
+            return SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_PLAN, washPlan, washNo , null, null);
         }
 
         /// <summary>
@@ -79,6 +85,51 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal? cdYoyaku, decimal? rttId)
         {
             return 0;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="div"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        private int SetReservWashCancel(string cdKaisya, string cdTenpo,string div, string washPlan, int? washNo, decimal? cdYoyaku, decimal? rttId)
+        {
+            int cnt = 0;
+
+            VehicleWashRepository.ResevCancelDiv rCancelDiv = VehicleWashRepository.ResevCancelDiv.rttId;
+            switch (div)
+            {
+                case CANCEL_PLAN:
+                    rCancelDiv = VehicleWashRepository.ResevCancelDiv.WashNo;
+                    break;
+                case CANCEL_RECEPT:
+                    rCancelDiv = VehicleWashRepository.ResevCancelDiv.cdYoyaku;
+                    break;
+                case CANCEL_RAITEN:
+                    rCancelDiv = VehicleWashRepository.ResevCancelDiv.rttId;
+                    break;
+            }
+
+            // 予約をキャンセルする
+            cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, rCancelDiv, washPlan, washNo, cdYoyaku, rttId);
+            if (cnt == 0)
+            {
+                throw new ApplicationException("DB Update Err (AC9L30914 UpdateReservCancel " +
+                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
+                                                               " tenpoCd:" + cdTenpo +
+                                                               " rCancelDiv:" + rCancelDiv +
+                                                               " washPlan:" + ( washPlan != null ? washPlan : "null") +
+                                                               " washNo:" + ( washNo != null ? washNo.ToString() : "null") +
+                                                               " cdYoyaku:" + ( cdYoyaku != null ? cdYoyaku.ToString() : "null") +
+                                                               " rttId:" +  ( rttId != null ? rttId.ToString() : "null"));
+            }
+            return cnt;
         }
 
         /// <summary>
