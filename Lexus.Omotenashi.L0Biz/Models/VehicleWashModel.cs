@@ -115,6 +115,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime workStartTime { get; set; }
 
         /// <summary>
+        /// 作業終了時間 
+        /// </summary>
+        public DateTime workEndTime { get; set; }
+
+        /// <summary>
         /// 車種
         /// </summary>
         public string model { get; set; }

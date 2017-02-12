@@ -45,7 +45,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" --洗車番号採番(AC9L30914)         ");
-            sb.AppendLine(" SELECT MAX(1) AS NO_WASH          ");
+            sb.AppendLine(" SELECT MAX(NO_WASH) AS NO_WASH    ");
             sb.AppendLine("   FROM TVWL315T                   ");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA     ");
             sb.AppendLine("    AND CD_TENPO  = :CD_TENPO      ");
@@ -217,6 +217,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":KB_DELETE", "1");
             cmd.Add(":DT_KOSIN", DateTime.Now);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
