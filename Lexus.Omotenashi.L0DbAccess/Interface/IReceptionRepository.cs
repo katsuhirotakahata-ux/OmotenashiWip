@@ -54,14 +54,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         TVWL225TDTO GetRaitenTutiData(decimal raitenTutiId);
         
         /// <summary>
-        /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」)を更新する
+        /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」「洗車予約取得元区分」)を更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="NoWash">洗車No</param>
         /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果コード</returns>
-        int UpdateCarWashReservInfo(decimal NotifyVisitID, string NoWash, string DdSgyoed, string TmSgyoed);
+        int UpdateCarWashReservInfo(decimal NotifyVisitID, string NoWash, string DdSgyoed, string TmSgyoed, string KbWashMoto);
 
         /// <summary>
         /// 来店目的コードに紐付く来店目的分類を取得する

@@ -360,6 +360,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string FirstVisit = "0";
             }
+
+            /// <summary>
+            /// 洗車予約取得元区分
+            /// </summary>
+            public static class KB_WASHMOTO
+            {
+                /// <summary>
+                /// 管理モニター
+                /// </summary>
+                public static readonly string ReceptionBoard = "1";
+
+                /// <summary>
+                /// ウォッチ
+                /// </summary>
+                public static readonly string AppleWatch = "2";
+            }
         }
 
         #endregion

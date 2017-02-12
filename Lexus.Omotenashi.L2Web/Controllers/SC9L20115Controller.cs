@@ -607,7 +607,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         // 来店目的が洗車以外の場合、無料洗車をキャンセルする
                         if (!L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(RaitenMokutekiKbn)) 
                         {
-                            l0SvcCon.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                            l0SvcCon.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, string.Empty);
                         }
                         else
                         {
@@ -617,7 +617,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                                 if (ddModori == DateTime.Now.ToString("yyyyMMdd"))
                                 {
                                     // 戻り予定日が本日以外の場合
-                                    l0SvcCon.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                                    l0SvcCon.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, string.Empty);
                                 }
                                 else
                                 {
@@ -806,7 +806,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
 
                     // 無料洗車予約の解除処理
-                    l0Context.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                    l0Context.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, string.Empty);
 
                     // 受付情報のクリア処理
                     l0Context.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
@@ -1134,7 +1134,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Context.Start();
 
                 // 洗車予約取得
-                WashWaitInfo washInfo = l0SvcCon.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                WashWaitInfo washInfo = l0SvcCon.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                 washNo = washInfo.WashNo.ToString();
                 modoriTime = washInfo.WashEndTime.ToString("HH:mm");
 
