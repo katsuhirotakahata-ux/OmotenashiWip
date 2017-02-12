@@ -6,10 +6,10 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public class CarWashReservationRepository : BaseRepository, ICarWashReservationRepository
+    public class VehicleWashReservationRepository : BaseRepository, IVehicleWashReservationRepository
     {
         #region コンストラクタ
-        public CarWashReservationRepository(BaseDbAccessContext context)
+        public VehicleWashReservationRepository(BaseDbAccessContext context)
             : base(context)
         {
         }

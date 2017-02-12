@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                      carWashInfoDTO.cdYoyaku == null))
                 {
                     // 受付洗車予約登録APIを実行
-                    ret = ServiceContext.CarWashReservationService.SetTodayReservation(kaisyaCd, tenpoCd, vclid, DateTime.Now); // TODO:予約APIは側だけ
+                    ret = ServiceContext.VehicleWashReservationService.SetTodayReservation(kaisyaCd, tenpoCd, vclid, DateTime.Now); // TODO:予約APIは側だけ
                 }
 
                 // 車両作業実績の作業実績Noの最大値を取得

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface ICarWashScheduleService
+    public interface IVehicleWashScheduleService
     {
         /// <summary>
         /// 作業完了予定日時取得[洗車＆待ち](AC9L30905)
