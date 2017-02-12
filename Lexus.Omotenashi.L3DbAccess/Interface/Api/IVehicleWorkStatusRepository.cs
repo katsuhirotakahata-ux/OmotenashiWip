@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd, DateTime lastUpdateDt);
+        List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt);
 
 
         /// <summary>
@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime lastUpdateDt);
+        List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt);
 
 
         /// <summary>
@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime lastUpdateDt);
+        List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt);
 
 #if false
         /// <summary>
@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime DtLastUpdate);
+        MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate);
 
         /// <summary>
         /// SMB最新更新日時取得
@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime DtLastUpdate);
+        void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime? DtLastUpdate);
 
         #endregion
     }

@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd, DateTime DtLastUpdate)
+        public List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            AND L306T.CD_RTT = L225T.CD_RTT
                            AND L306T.CD_KAISYA = :CD_KAISYA
                            AND L306T.CD_TENPO  = :CD_TENPO
-                           AND L306T.DT_DELIVERY IS NOT NULL
+                           AND L306T.DT_DELIVERY IS NULL
                            AND L225T.CD_UMOKUTEKI = :SERVICE
                          INNER JOIN TVWL101T L101T
                             ON L225T.CD_YOYAKU = L101T.CD_YOYAKU
@@ -113,7 +113,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime DtLastUpdate)
+        public List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            AND L306T.CD_RTT = L225T.CD_RTT
                            AND L306T.CD_KAISYA = :CD_KAISYA
                            AND L306T.CD_TENPO  = :CD_TENPO
-                           AND L306T.DT_DELIVERY IS NOT NULL
+                           AND L306T.DT_DELIVERY IS NULL
                            AND L225T.CD_UMOKUTEKI = :SERVICE
                          INNER JOIN TVWL101T L101T
                             ON L225T.CD_YOYAKU = L101T.CD_YOYAKU
@@ -188,7 +188,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime DtLastUpdate)
+        public List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -206,7 +206,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          AND L306T.CD_RTT = L225T.CD_RTT
                          AND L306T.CD_KAISYA = :CD_KAISYA
                          AND L306T.CD_TENPO  = :CD_TENPO
-                         AND L306T.DT_DELIVERY IS NOT NULL
+                         AND L306T.DT_DELIVERY IS NULL
                          AND L225T.CD_UMOKUTEKI = :SERVICE
                        INNER JOIN TVWL101T L101T
                           ON L225T.CD_YOYAKU = L101T.CD_YOYAKU
@@ -216,7 +216,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                           ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                          AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
                          AND L101T.CD_TENPO = TBSA001G.CD_TENPO
-                         --AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE
+                         AND TBSA001G.MJ_SAKUJYO = :NOT_DELETE
                        INNER JOIN TBSA005G@ai21j TBSA005G
                           ON TBSA001G.NO_YOYAKUID = TBSA005G.NO_YOYAKUID
                          AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA
@@ -308,7 +308,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                                        AND L306T.CD_RTT = L225T.CD_RTT
                                                        AND L306T.CD_KAISYA = :CD_KAISYA
                                                        AND L306T.CD_TENPO = :CD_TENPO
-                                                       AND L306T.DT_DELIVERY IS NOT NULL
+                                                       AND L306T.DT_DELIVERY IS NULL
                                                        AND L306T.CD_RTT = (:UPDATE_TARGET)
                                                        AND L225T.CD_UMOKUTEKI = :SERVICE
                                                      INNER JOIN TVWL101T L101T
@@ -502,7 +502,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="tenpoCd"></param>
         /// <param name="CdSrcSys"></param>
         /// <returns></returns>
-        public void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime DtLastUpdate)
+        public void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime? DtLastUpdate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -540,7 +540,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="tenpoCd"></param>
         /// <param name="CdSrcSys"></param>
         /// <returns></returns>
-        public MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime DtLastUpdate)
+        public MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime? DtLastUpdate)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -554,7 +554,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            AND L306T.CD_RTT = L225T.CD_RTT
                            AND L306T.CD_KAISYA = :CD_KAISYA
                            AND L306T.CD_TENPO  = :CD_TENPO
-                           AND L306T.DT_DELIVERY IS NOT NULL
+                           AND L306T.DT_DELIVERY IS NULL
                            AND L225T.CD_UMOKUTEKI = :SERVICE
                          INNER JOIN TVWL101T L101T
                             ON L225T.CD_YOYAKU = L101T.CD_YOYAKU

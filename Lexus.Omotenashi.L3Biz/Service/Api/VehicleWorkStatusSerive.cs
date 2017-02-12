@@ -67,10 +67,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private readonly string FUNC_ID = "MC9L30501";
 
         // おもてなしで保持している最新更新日
-        private DateTime m_DtLastUpdate;
+        private DateTime? m_DtLastUpdate;
 
         // SMBの最新更新日
-        private DateTime m_DtLastUpdateSMB;
+        private DateTime? m_DtLastUpdateSMB;
 
         // 来店通知IDリスト（更新有）
         private List<string> m_UpdateCdRttList;

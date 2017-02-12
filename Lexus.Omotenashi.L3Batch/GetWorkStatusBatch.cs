@@ -65,12 +65,12 @@ namespace Lexus.Omotenashi.L3Batch
                 cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttIdList);
 
             }
-            catch(Exception e)
+            catch(Exception ex)
             {
                 // ロールバック
                 cont.Abort();
-
-                e.Message.ToString();
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
             }
 
             //バッチ処理終了メッセージ、コンソール出力
