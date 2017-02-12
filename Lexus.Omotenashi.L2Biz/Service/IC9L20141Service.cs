@@ -368,7 +368,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 if (kbMokuteki != RaitenMokutekiSensha)
                 {
                     // 洗車以外の目的の場合、洗車予約をキャンセル
-                    l0ServiceContent.VehicleWash.SetReservWashCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "2", 0, xmlData.Detail.CdNotifyVisit);
+                    l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit));
                     break;
                 }
             }
