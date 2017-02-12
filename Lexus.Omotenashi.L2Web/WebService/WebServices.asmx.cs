@@ -1599,6 +1599,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20141Service.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
 
+                    //来店目的分類を確認し洗車以外の場合、洗車予約をキャンセル
+                    l2ServiceContext.IC9L20141Service.CheckCarWashCancel(xmlData);
+
                     // トランザクション終了[コミット]
                     l2ServiceContext.Success();
 
@@ -1609,6 +1612,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     //来店表示（管理モニター）への通知
                     parameters.Add("CAMERACODE", dto.CdGcamera.Trim());
                     l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2210", parameters);
+                    
+                    l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2320", null);
+                    
                     //来店通知（AS,警備用）への通知
                     parameters = new Dictionary<string, string>();
                     parameters.Add("TUTI", dto.CdRtt.ToString());                    
