@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        DataTable GetAllAreas(string kaisyaCd, string tenpoCd, string layoutId = "0");
+        IEnumerable<SC9L30302Repository.Area_DTO> GetAllAreas(string kaisyaCd, string tenpoCd, string layoutId = "0");
         /// <summary>
         /// エリア単位情報取得
         /// </summary>
@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        DataTable GetAreaData(string kaisyaCd, string tenpoCd, string layoutId = "0", string areaCd = null);
+        IEnumerable<SC9L30302Repository.Area_DTO> GetAreaData(string kaisyaCd, string tenpoCd, string layoutId = "0", string areaCd = null);
         /// <summary>
         /// 来店者情報取得
         /// </summary>
@@ -174,7 +174,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        bool HasFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
+        decimal? HasFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
 
         /// <summary>
         /// 
@@ -183,6 +183,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        int CancelWash(string kaisyaCd, string tenpoCd, decimal rttId);
+        int CancelWash(string kaisyaCd, string tenpoCd, int noWash);
     }
 }

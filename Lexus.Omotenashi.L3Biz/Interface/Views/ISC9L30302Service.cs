@@ -118,14 +118,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        bool HasFreeWash(CommonKey ck, decimal rttId);
+        decimal? HasFreeWash(CommonKey ck, decimal rttId);
 
         /// <summary>
         /// 洗車予約キャンセル
         /// </summary>
         /// <param name="ck"></param>
-        /// <param name="rttId"></param>
+        /// <param name="noWash"></param>
         /// <returns></returns>
-        int CancelWash(CommonKey ck, decimal rttId);
+        int CancelWash(CommonKey ck, int noWash);
     }
 }
