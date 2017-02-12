@@ -122,10 +122,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 来店通知テーブルの「作業終了年月日」「作業終了時間」を更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
         /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果コード</returns>
-        int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdSgyoed, string TmSgyoed);
+        int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdUmodori , string TmUmodori, string DdSgyoed, string TmSgyoed);
 
     }
 }
