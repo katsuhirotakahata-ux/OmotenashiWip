@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
+{
+    /// <summary>
+    /// 受付共通処理サービスのインターフェース
+    /// </summary>
+    public interface IReceptionService
+    {
+        /// <summary>
+        /// 受付完了処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="syaryoId">車両ID</param>
+        /// <param name="useKokyakuId">顧客ID(使用者)</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <param name="uketukeId">受付ユーザーID</param>
+        /// <param name="workEndDate">作業終了年月日</param>
+        /// <param name="workEndTime">作業終了時間</param>
+        string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string workEndDate, string workEndTime);
+
+        /// <summary>
+        /// 来店通知の受付ステータスチェック
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="statusList">チェック対象の受付ステータスリスト</param>
+        /// <returns>
+        /// 引数[raitenTutiId]に該当する来店通知の受付ステータスが引数[statusList]と一致する場合True
+        /// 上記外の場合はFalse
+        /// </returns>
+        bool ReceptionStatusCheck(decimal raitenTutiId, string[] statusList);
+
+        /// <summary>
+        /// 受付情報の仮登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <returns></returns>
+        string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
+            , string matiazukariKbn, string modoriDate, string modoriTime);
+
+        /// <summary>
+        /// 来店客リストよりメインとなる顧客IDを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>メイン顧客の顧客ID</returns>
+        decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId);
+
+        /// <summary>
+        /// 戻り先の受付ｽﾃｰﾀｽを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        string GetUndoUketukeStatus(decimal raitenTutiId);
+    }
+}

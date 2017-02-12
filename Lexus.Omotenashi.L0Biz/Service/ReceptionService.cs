@@ -1,0 +1,221 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    /// <summary>
+    /// 受付共通処理サービス
+    /// </summary>
+    public class ReceptionService : BaseService<L0ServiceContext, L0DbAccessContext>, IReceptionService
+    {
+        #region コンストラクタ
+        
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
+        public ReceptionService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+
+        #endregion
+
+        #region 公開定数
+        
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 正常終了
+            /// </summary>
+            public static readonly string Success = "0";
+
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            public static readonly string ExclusiveError = "7000";
+
+        }
+
+        #endregion
+
+
+        #region 公開関数
+        /// <summary>
+        /// 受付完了処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raihoId">来訪リストID</param>
+        /// <param name="syaryoId">車両ID</param>
+        /// <param name="useKokyakuId">顧客ID(使用者)</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <param name="uketukeId">受付ユーザーID</param>
+        /// <param name="workEndDate">作業終了年月日</param>
+        /// <param name="workEndTime">作業終了時間</param>
+        /// <returns>
+        /// 正常終了："0"
+        /// 排他エラー時："7000"
+        /// </returns>
+        public string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string workEndDate, string workEndTime)
+        {
+            // 排他チェック
+            string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                    , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                    , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+            if (!ReceptionStatusCheck(raitenTutiId, uketukeStaus))
+            {
+                return ResultCode.ExclusiveError;
+            }
+
+            ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
+            {
+                KaisyaCd = kaisyaCd,
+                TenpoCd = tenpoCd,
+                RaitenTutiId = raitenTutiId,
+                SyaryoId = syaryoId,
+                UseKokyakuId = useKokyakuId,
+                RaitenMokutekiCd = raitenMokutekiCd,
+                RaitenMokutekiName = raitenMokutekiName,
+                MatiazukariKbn = matiazukariKbn,
+                ModoriDate = modoriDate,
+                ModoriTime = modoriTime,
+                UketukeId = uketukeId,
+                WorkEndDate = workEndDate,
+                WorkEndTime = workEndTime
+            };
+
+            // 受付完了処理
+            this.DbContext.ReceptionRepository.ReceptionCompletion(dto);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知の受付ステータスチェック
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="statusList">チェック対象の受付ステータスリスト</param>
+        /// <returns>
+        /// 引数[raitenTutiId]に該当する来店通知の受付ステータスが引数[statusList]と一致する場合True
+        /// 上記外の場合はFalse
+        /// </returns>
+        public bool ReceptionStatusCheck(decimal raitenTutiId, string[] statusList)
+        {
+            if(statusList == null || statusList.Length == 0)
+            {
+                return true;
+            }
+
+            return this.DbContext.ReceptionRepository.ReceptionStatusCheck(raitenTutiId, statusList);
+        }
+
+        /// <summary>
+        /// 受付情報の仮登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <returns></returns>
+        public string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
+            , string matiazukariKbn, string modoriDate, string modoriTime)
+        {
+            // 排他チェック
+            string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                    , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                    , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+            if (!ReceptionStatusCheck(raitenTutiId, uketukeStaus))
+            {
+                return ResultCode.ExclusiveError;
+            }
+
+            ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
+            {
+                KaisyaCd = kaisyaCd,
+                TenpoCd = tenpoCd,
+                RaitenTutiId = raitenTutiId,
+                RaitenMokutekiCd = raitenMokutekiCd,
+                RaitenMokutekiName = raitenMokutekiName,
+                MatiazukariKbn = matiazukariKbn,
+                ModoriDate = modoriDate,
+                ModoriTime = modoriTime
+            };
+
+            // 受付完了処理
+            this.DbContext.ReceptionRepository.ReceptionTemporarilyRegister(dto);
+
+            return ResultCode.Success;
+        }
+
+
+        /// <summary>
+        /// 来店客リストよりメインとなる顧客IDを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>メイン顧客の顧客ID</returns>
+        public decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId)
+        {
+            return this.DbContext.ReceptionRepository.GetRaitenKyakuMeinKyakuId(raitenTutiId);
+        }
+
+        /// <summary>
+        /// 戻り先の受付ｽﾃｰﾀｽを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        public string GetUndoUketukeStatus(decimal raitenTutiId)
+        {
+            TVWL225TDTO dto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+
+            // 「お出迎えスタッフコード」「受付時来店目的コード」が共に設定されている場合、受付ｽﾃｰﾀｽ「20：ウォッチ受付済」を返却
+            if (!string.IsNullOrWhiteSpace(dto.CdWelst) && !string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete;
+            }
+
+            //「お出迎えスタッフコード」のみ設定されている場合、受付ｽﾃｰﾀｽ「10：お出迎え中」を返却
+            if (!string.IsNullOrWhiteSpace(dto.CdWelst) && string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.Welcome;
+            }
+
+            //「受付時来店目的コード」のみ設定されている場合、受付ｽﾃｰﾀｽ「00：未処理」を返却
+            if (string.IsNullOrWhiteSpace(dto.CdWelst) && !string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+            }
+
+            return L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+        }
+        #endregion
+    }
+}
