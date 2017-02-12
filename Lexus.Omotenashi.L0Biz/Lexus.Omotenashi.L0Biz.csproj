@@ -71,6 +71,8 @@
     <Compile Include="Models\IC9L00303Model.cs" />
     <Compile Include="Models\IC9L00303RequestXmlData.cs" />
     <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L00304RequestXmlData.cs" />
+    <Compile Include="Models\IC9L00304ResponseXmlData.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\NotifyVisitModel.cs" />
@@ -99,6 +101,7 @@
     <Compile Include="Service\GetReservationListService.cs" />
     <Compile Include="Service\GetSettingMasterService.cs" />
     <Compile Include="Service\IC9L00303Service.cs" />
+    <Compile Include="Service\IC9L00304Service.cs" />
     <Compile Include="Service\Interface\ICustomerDetailsService.cs" />
     <Compile Include="Service\Interface\IECareService.cs" />
     <Compile Include="Service\Interface\IFaceAuthenticationService.cs" />
@@ -107,6 +110,7 @@
     <Compile Include="Service\Interface\IGetReservationListService.cs" />
     <Compile Include="Service\Interface\IGetSettingMasterService.cs" />
     <Compile Include="Service\Interface\IIC9L00303Service.cs" />
+    <Compile Include="Service\Interface\IIC9L00304Service.cs" />
     <Compile Include="Service\Interface\ILoginService.cs" />
     <Compile Include="Service\Interface\INotifyVisitInfomationService.cs" />
     <Compile Include="Service\Interface\INotifyVisitService.cs" />

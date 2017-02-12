@@ -179,6 +179,50 @@ namespace Lexus.Omotenashi.L3Biz.Common
             RAITEN_VISITOR_DETAL = 2150,
             #endregion
 
+
+            #region 洗車拭上通知
+            /// <summary>
+            /// 通知ID:3320  洗車移動開始通知
+            /// </summary>
+            VISTOR_CARWASH_MOVE_START = 3320,
+            /// <summary>
+            /// 通知ID:3330  洗車移動キャンセル通知
+            /// </summary>
+            VISTOR_CARWASH_MOVE_CANCEL = 3330,
+            /// <summary>
+            /// 通知ID:3340  洗車作業開始通知
+            /// </summary>
+            VISTOR_CARWASH_START = 3340,
+            /// <summary>
+            /// 通知ID:3350  洗車作業キャンセル通知
+            /// </summary>
+            VISTOR_CARWASH_CANCEL = 3350,
+            /// <summary>
+            /// 通知ID:3360  洗車完了通知
+            /// </summary>
+            VISTOR_CARWASH_END = 3360,
+            /// <summary>
+            /// 通知ID:3420  拭上移動開始通知
+            /// </summary>
+            VISTOR_WIPEUP_MOVE_START = 3420,
+            /// <summary>
+            /// 通知ID:3430  拭上移動キャンセル通知
+            /// </summary>
+            VISTOR_WIPEUP_MOVE_CANCEL = 3430,
+            /// <summary>
+            /// 通知ID:3440  拭上作業開始通知
+            /// </summary>
+            VISTOR_WIPEUP_START = 3440,
+            /// <summary>
+            /// 通知ID:3450  拭上作業キャンセル通知
+            /// </summary>
+            VISTOR_WIPEUP_CANCEL = 3450,
+            /// <summary>
+            /// 通知ID:3460  拭上完了通知
+            /// </summary>
+            VISTOR_WIPEUP_END = 3460,
+            #endregion
+
         }
         #endregion
 
@@ -617,6 +661,63 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return ret;
         }
         #endregion
+
+
+        /// <summary>
+        /// 洗車拭上通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="statusCd"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyCarWashWipeUp(string funcId, CommonKey ck, string statusCd)
+        {
+            PushNotify.ID pushId;
+            PushResult wPush;
+            PushResult ret = new PushResult();
+
+            switch (statusCd)
+            {
+                case "01":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_MOVE_START;
+                    break;
+                case "02":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_MOVE_CANCEL;
+                    break;
+                case "03":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_START;
+                    break;
+                case "04":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_CANCEL;
+                    break;
+                case "05":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_END;
+                    break;
+                case "11":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_MOVE_START;
+                    break;
+                case "12":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_MOVE_CANCEL;
+                    break;
+                case "13":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_START;
+                    break;
+                case "14":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_CANCEL;
+                    break;
+                case "15":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_END;
+                    break;
+                default:
+                    pushId = 0;
+                    break;
+            }
+            wPush = SendNotifyCommon(pushId, funcId, ck);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return ret;
+        }
 
         /// <summary>
         /// 共通通知処理

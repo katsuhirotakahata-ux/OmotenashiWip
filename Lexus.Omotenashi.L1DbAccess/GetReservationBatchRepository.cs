@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",NVL(R.DD_YOTEI,TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'YYYYMMDD')) DD_YOTEI");  //来店予定DB.来店予定日
             sb.AppendLine(",NVL(R.TM_YOTEI,TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'HH24MI')) TM_YOTEI");    //来店予定DB.来店予定時間
             sb.AppendLine(",SR.DT_SIYOST");                                                 //ストール予約明細ＤＢ.使用開始日時
-            sb.AppendLine(",SR.DT_SIYOED");                                                 //ストール予約明細ＤＢ.使用終了日時
+            //sb.AppendLine(",SR.DT_SIYOED");                                                 //ストール予約明細ＤＢ.使用終了日時
             sb.AppendLine(",R.CD_KATUMOKU");                                                //来店予定DB.活動目的コード
             sb.AppendLine(",S.KB_NOUSYA");                                                  //ストール予約DB.納車区分
             sb.AppendLine(",CM.MJ_KUBUNNAI MJ_NOUSYA");                                     //コード区分DB.納車名称
@@ -183,10 +183,76 @@ namespace Lexus.Omotenashi.L1DbAccess
             var list = new List<GetReservationBatchDTO>();
             CommonUtil.SetDTOListValueFromDataTable<GetReservationBatchDTO>(list, dt);
 
-            //システム由来を１(SMB)に設定
-            list.ForEach(a => a.CDSRCSYS = 1);
+            foreach (var itm in list)
+            {
+                //ストール明細.工程区分=1の使用終了日時を取得する
+                var stallMeisai = GetTBSA005G(itm.CdKaisya, itm.CDTENPO, itm.NOYOYAKUID, "1");
+                if (stallMeisai != null)
+                {
+                    itm.DT_SIYOED = stallMeisai.DT_SIYOED;
+                }
+
+                //システム由来を１(SMB)に設定する
+                itm.CDSRCSYS = 1;
+            }
 
             return list;
+        }
+
+        /// <summary>
+        /// ストール予約明細DB TBSA005G を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="noYoyakuid">予約ID</param>
+        /// <param name="kbKoutei">工程区分</param>
+        /// <returns></returns>
+        private BatchTBSA005GDTO GetTBSA005G(string cdKaisya, string cdTenpo, string noYoyakuid, string kbKoutei)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" SELECT");
+            sb.AppendLine(" CD_KAISYA");            //会社コード
+            sb.AppendLine(",CD_TENPO");             //店舗コード
+            sb.AppendLine(",NO_YOYAKUID");          //予約ＩＤ
+            sb.AppendLine(",CD_YOYKMSAI");          //予約明細ＩＤ
+            sb.AppendLine(",NO_MSAIEDMX");          //明細枝番最大番号
+            sb.AppendLine(",NO_SYOHIN");            //ＳＭＢ商品番号
+            sb.AppendLine(",CD_TEITENSB");          //定点整備コード
+            sb.AppendLine(",NO_STALL");             //ストール番号
+            sb.AppendLine(",KB_DUO");               //ＤＵＯ区分
+            sb.AppendLine(",MJ_GYME");              //ご用命
+            sb.AppendLine(",KB_KOUTEI");            //工程区分
+            sb.AppendLine(",NO_SAGYJUN");           //作業順
+            sb.AppendLine(",DT_SIYOST");            //使用開始日時
+            sb.AppendLine(",DT_SIYOED");            //使用終了日時
+            sb.AppendLine(",TM_SIYOTIME");          //使用所要時間
+            sb.AppendLine(",KB_NYUUKO");	        //入庫区分
+            sb.AppendLine(",DT_KOSIN");	            //更新日時
+
+            sb.AppendLine(" FROM TBSA005G@ai21j S ");
+            //Key=6インデックスでの検索
+            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya");
+            sb.AppendLine("   AND MJ_SAKUJYO = '0'");
+            sb.AppendLine("   AND S.KB_KOUTEI=:KB_KOUTEI");
+            sb.AppendLine("   AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine("   AND S.NO_YOYAKUID=:NO_YOYAKUID");
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_Kaisya", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":NO_YOYAKUID", noYoyakuid);
+            command.Add(":KB_KOUTEI", kbKoutei);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            var list = new List<BatchTBSA005GDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<BatchTBSA005GDTO>(list, dt);
+
+            if (list.Any())
+            {
+                return list.OrderByDescending(a=>a.DT_KOSIN).First();
+            }
+            return null;
         }
 
         /// <summary>

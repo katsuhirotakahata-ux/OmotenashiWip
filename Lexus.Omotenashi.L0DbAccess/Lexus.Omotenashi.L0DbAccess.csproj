@@ -47,6 +47,7 @@
     <Compile Include="DTO\ECareDTO.cs" />
     <Compile Include="DTO\FamilyBirthdayDTO.cs" />
     <Compile Include="DTO\IC9L00303DTO.cs" />
+    <Compile Include="DTO\IC9L00304DTO.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\MokutekiDTO.cs" />
@@ -80,6 +81,7 @@
     <Compile Include="GetReservationListRepository.cs" />
     <Compile Include="GetSettingMasterRepository.cs" />
     <Compile Include="IC9L00303Repository.cs" />
+    <Compile Include="IC9L00304Repository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
@@ -89,6 +91,7 @@
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
     <Compile Include="Interface\IIC9L00303Repository.cs" />
+    <Compile Include="Interface\IIC9L00304Repository.cs" />
     <Compile Include="Interface\INotifyVisitInfomationRepository.cs" />
     <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\IOC9L00212Repository.cs" />
