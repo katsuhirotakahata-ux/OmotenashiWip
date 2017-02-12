@@ -105,19 +105,5 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>更新結果</returns>
         string FaceChipNonNotifySetting(decimal KaoTutiId);
-
-        /// <summary>
-        /// 来店通知テーブルより洗車予約IDを取得する
-        /// </summary>
-        /// <param name="RaitenTutiId">来店通知ID</param>
-        /// <returns>洗車予約ID</returns>
-        decimal GetCarWashIdFromRaitenTutiInfo(decimal RaitenTutiId);
-
-        /// <summary>
-        /// 洗車予約テーブルより戻り時間を取得する
-        /// </summary>
-        /// <param name="RaitenTutiId">洗車予約ID</param>
-        /// <returns>戻り予定時間</returns>
-        string GetModoriTimeFromCarWashInfo(decimal CarWashId);
     }
 }

@@ -366,6 +366,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("KJ_HTTRMEI")]
         public string KjHttrmei { get; set; }
 
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column("NO_WASH")]
+        public string NoWash { get; set; }
+
         #endregion
     }
 }
