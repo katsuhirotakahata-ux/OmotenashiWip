@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vehicleId"></param>
         /// <param name="pAreaCd"></param>
         /// <returns></returns>
-        int CreateVehicle(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, CarWashReservationDTO carWashDTO);
+        int CreateVehicle(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, VehicleWashReservationDTO carWashDTO);
 
         /// <summary>
         /// 初期ステータス登録　車両情報更新
@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vehicleId"></param>
         /// <param name="pAreaCd"></param>
         /// <returns></returns>
-        int UpdateVehicleData(string kaisyaCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, CarWashReservationDTO carWashDTO);
+        int UpdateVehicleData(string kaisyaCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, VehicleWashReservationDTO carWashDTO);
 
         /// <summary>
         /// 初期ステータス登録　車両ステータスの来店通知ID更新
@@ -169,7 +169,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="vehicleId"></param>
         /// <returns></returns>
-        int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, CarWashReservationDTO carWashDTO);
+        int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, VehicleWashReservationDTO carWashDTO);
 
         /// <summary>
         /// 車両の予約情報取得
@@ -179,6 +179,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="vehicleId"></param>
         /// <returns></returns>
-        CarWashReservationDTO GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId);
+        VehicleWashReservationDTO GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId);
     }
 }
