@@ -23,6 +23,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string CANCEL_RAITEN = "2";        // 来店から削除
         private const string CANCEL_RECEPT = "3";        // 受付から削除
 
+        // 整備
+        private const string SEIBI_MACHI = "10";        // 整備待ち
+        private const string SEIBI_NAKA = "11";        // 整備中
+        private const string SEIBI_KANRYO = "12";        // 整備完了
+        // 洗車
+        private const string WASH_MACHI = "20";        // 洗車待ち
+        private const string WASH_NAKA = "21";        // 洗車中
+        private const string WASH_KANRYO = "22";        // 洗車完了
+        // 拭上
+        private const string WIPE_MACHI = "30";        // 拭上待ち
+        private const string WIPE_NAKA = "31";        // 拭上中
+        private const string WIPE_KANRYO = "32";        // 拭上完了
+
         #endregion
 
         #region コンストラクタ
@@ -186,6 +199,49 @@ namespace Lexus.Omotenashi.L0Biz.Service
         { 
             return new List<WashWaitVehicleInfo>();
         }
+
+        /// <summary>
+        /// 洗車拭上実績登録
+        /// </summary>
+        public int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
+        {
+            int cnt = 0;
+            string statusFlg = "";
+
+            switch (cdStatus)
+            {
+                case SEIBI_MACHI:
+                case SEIBI_NAKA:
+                case SEIBI_KANRYO:
+                    statusFlg = "1";
+                    break;
+                case WASH_MACHI:
+                case WASH_NAKA:
+                case WASH_KANRYO:
+                    statusFlg = "2";
+                    break;
+                case WIPE_MACHI:
+                case WIPE_NAKA:
+                case WIPE_KANRYO:
+                    statusFlg = "3";
+                    break;
+            }
+            cnt = this.DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain, statusFlg);
+            if (cnt == 0)
+            {
+                throw new ApplicationException("DB Update Err (AC9L30909 UpdateCarWashWipeUp " +
+                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
+                                                               " tenpoCd:" + cdTenpo +
+                                                               " cdVcl:" + cdVcl +
+                                                               " rttId:" + rttId +
+                                                               " cdStatus:" + cdStatus +
+                                                               " cdSyain:" + cdSyain +
+                                                               " statusFlg:" + statusFlg);
+            }
+
+            return cnt;
+        }
+
 
         #endregion
 

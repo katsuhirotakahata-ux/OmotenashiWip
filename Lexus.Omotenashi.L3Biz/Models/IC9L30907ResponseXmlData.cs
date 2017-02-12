@@ -294,6 +294,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
             private string outTmKaishi;
 
             /// <summary>
+            /// TmKanryoタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TmKanryo", IsNullable = true)]
+            private string outTmKanryo;
+
+            /// <summary>
             /// Syasyuタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -431,6 +438,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outTmKaishi; }
                 set { outTmKaishi = value; }
+            }
+
+            /// <summary>
+            /// TmKanryoタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TmKanryo", IsNullable = true)]
+            public string TmKanryo
+            {
+                get { return outTmKanryo; }
+                set { outTmKanryo = value; }
             }
 
             /// <summary>
@@ -589,6 +609,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
             private string outTmKaishi;
 
             /// <summary>
+            /// TmKanryoタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TmKanryo", IsNullable = true)]
+            private string outTmKanryo;
+
+            /// <summary>
             /// Syasyuタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -719,6 +746,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outTmKaishi; }
                 set { outTmKaishi = value; }
+            }
+
+            /// <summary>
+            /// TmKanryoタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TmKanryo", IsNullable = true)]
+            public string TmKanryo
+            {
+                get { return outTmKanryo; }
+                set { outTmKanryo = value; }
             }
 
             /// <summary>

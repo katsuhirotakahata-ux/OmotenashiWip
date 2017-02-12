@@ -61,6 +61,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string DT_SAGYOKAISI { get; set; } // TODO:取得元不明
 
         /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        [Column("DT_SAGYOKANRYO")]
+        public string DT_SAGYOKANRYO { get; set; } // TODO:取得元不明
+
+        /// <summary>
         /// 車名
         /// </summary>
         [Column("MJ_SYAMEI")]
