@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+﻿using System;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
@@ -16,8 +17,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 変更後引渡予定日
         /// </summary>
-        [Column("DT_HIKIWATASHI")]
-        public string DtHikiwatashi { get; set; }
+        [Column("DD_HIKIWATASHI")]
+        public string DdHikiwatashi { get; set; }
 
         /// <summary>
         /// 変更後引渡予定時間
@@ -29,7 +30,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 作業完了予定日時変更
     /// </summary>
-    public class MC9L30501ChangedFinishDateDTO
+    public class MC9L30501ChangedWorkEndDateDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -40,14 +41,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 変更後作業完了予定日
         /// </summary>
-        [Column("DT_HIKIWATASHI")]
-        public string DtHikiwatashi { get; set; }
+        [Column("DD_WORK_END")]
+        public string DdWorkEnd { get; set; }
 
         /// <summary>
         /// 変更後変更後作業完了予定時間
         /// </summary>
-        [Column("TM_HIKIWATASHI")]
-        public string TmHikiwatashi { get; set; }
+        [Column("TM_WORK_END")]
+        public string TmWorkEnd { get; set; }
     }
 
     /// <summary>
@@ -79,4 +80,31 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("DT_CHUDAN")]
         public string DtChudan { get; set; }
     }
+
+    /// <summary>
+    /// 他シス連携日時テーブル
+    /// </summary>
+    public class MC9L30501RenkeiDTO
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("DT_LASTUPDATE")]
+        public DateTime? DtLastUpdate { get; set; }
+
+    }
+
+    /// <summary>
+    /// SMB最新更新日時
+    /// </summary>
+    public class MC9L30501SMBRenkeiDTO
+    {
+        /// <summary>
+        /// 最新更新日
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime? DtLastUpdateSMB { get; set; }
+
+    }
+
 }

@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd);
+        List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd, DateTime lastUpdateDt);
 
 
         /// <summary>
@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501ChangedFinishDateDTO> GetChangedFinish(string kaisyaCd, string tenpoCd);
+        List<MC9L30501ChangedWorkEndDateDTO> GetChangedWorkEnd(string kaisyaCd, string tenpoCd, DateTime lastUpdateDt);
 
 
         /// <summary>
@@ -36,16 +36,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd);
-
-        /// <summary>
-        /// 引渡予定日時更新（おもてなし）
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="updateList"></param>
-        /// <returns></returns>
-        void UpdeteHikiwatashiDate(string kaisyaCd, string tenpoCd, List<string> updateList);
+        List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime lastUpdateDt);
 
         /// <summary>
         /// 作業状況更新（おもてなし）
@@ -55,6 +46,33 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="updateList"></param>
         /// <returns></returns>
         void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, List<string> updateList);
+
+
+        /// <summary>
+        /// 他シス連携最新更新日時取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdSrcSys"></param>
+        /// <returns></returns>
+        MC9L30501RenkeiDTO GetLastestUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys);
+
+        /// <summary>
+        /// SMB最新更新日時取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime DtLastUpdate);
+
+
+        /// <summary>
+        /// SMB最新更新日時取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        void UpdateLastUpdate(string kaisyaCd, string tenpoCd, int CdSrcSys, DateTime DtLastUpdate);
 
         #endregion
     }

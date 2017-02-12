@@ -928,6 +928,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 来店日の日付フォーマット(SQL)
             /// </summary>
             public const string DD_RAITEN_SQL = "YYYY-MM-DD";
+
+            /// <summary>
+            /// 更新日時の日付フォーマット(コード)
+            /// </summary>
+            public const string DD_KOSIN = "yyyy-mm-dd hh24:mi:ss";
         }
 
 
