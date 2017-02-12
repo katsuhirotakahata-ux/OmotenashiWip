@@ -116,7 +116,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
         }
         
-
         /// <summary>
         /// 引渡予定日時更新処理
         /// </summary>
@@ -142,14 +141,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     // FormatException,OverflowException
                 }
             }
-
-
         }
 
         /// <summary>
         /// 作業完了予定日時更新処理
         /// </summary>
-        private void UpdateChangedFinish(CommonKey ck)
+        private void UpdateChangedWorkEnd(CommonKey ck)
         {
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
@@ -180,6 +177,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // ストール予約明細変更分を取得する
             List<MC9L30501WorkStatusDTO> workStatusDTOList = DbContext.VehicleWorkStatus.GetWorkStatusList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
             List<string> updateList = new List<string>();
+            string workStatus = string.Empty;
 
             // 変更件数が0件の場合
             if (workStatusDTOList != null)
@@ -187,30 +185,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 変更件数だけ作業実績の変更有無をチェックし、更新対象リストを作成する
                 foreach (MC9L30501WorkStatusDTO info in workStatusDTOList)
                 {
-                    // API使用で１件ずつにする？ →する　∵作業実績テーブルへの更新も必要なため
-                    if (this.CheckChangedWorkStatus(info) == true)
-                    {
-                        // 更新処理を行う
-                        //updateList.Add(info.CdRtt);
+                    // おもてなしのｽﾃｰﾀｽとSMBのｽﾃｰﾀｽに差異有無判定を行う
+                    if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
+                    {   // 差異が有る場合
+                        // 車両ステータステーブルへの更新処理を行う
+                        DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
+
+                        // 作業実績テーブルへの更新を行う
+                        DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
                     }
                 }
             }
-
-#if false
-            if (0 < updateList.Count)   // 更新対象が存在する場合
-            {
-                DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, updateList);
-            }
-#endif
         }
-
 
         /// <summary>
         /// 作業実績変更ﾁｪｯｸ
         /// </summary>
         /// <param name="checkDTO"></param>
         /// <return> true：変更有 false：変更無 </return>
-        private bool CheckChangedWorkStatus(MC9L30501WorkStatusDTO checkDTO)
+        private bool CheckChangedWorkStatus(MC9L30501WorkStatusDTO checkDTO, ref string workStatus)
         {
             bool checkResult = false;
 
@@ -223,26 +216,35 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 case L3Constant.DB_SMB.CD_JISEKIST.IKAN:        // 移管
                 case L3Constant.DB_SMB.CD_JISEKIST.GAICHU:      // 外注
                 case L3Constant.DB_SMB.CD_JISEKIST.HIKITORICHU: // 引取中
+
+                    // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
                     checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
+                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:  // 作業待ち
                     if (checkDTO.DtChudan != null)
                     {   // 中断の実績有りの場合
+
                         // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
                         checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
+                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
                     }
                     else
                     {   // 中断の実績無しの場合
+
                         // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
                         checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
+                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
                     }
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SAGYOCHU:    // 作業中
                 case L3Constant.DB_SMB.CD_JISEKIST.CHUDAN:      // 中断中
+
                     // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
                     checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
+                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SENSYAMACHI: // 洗車待ち
@@ -251,8 +253,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 case L3Constant.DB_SMB.CD_JISEKIST.NOUSYAMACHI: // 納車待ち
                 case L3Constant.DB_SMB.CD_JISEKIST.NOUSYACHU:   // 納車中
                 case L3Constant.DB_SMB.CD_JISEKIST.KANRYO:      // 完了
+
                     // おもてなしのｽﾃｰﾀｽが整備完了以外の場合、変更有とする
                     checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE ? true : false;
+                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
                     break;
 
                 default:
@@ -293,7 +297,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 this.UpdateHikiwatashiDate(ck);
 
                 // 作業完了予定日時更新処理
-                this.UpdateChangedFinish(ck);
+                this.UpdateChangedWorkEnd(ck);
 
                 // 作業実績更新処理
                 this.UpdateWorkStatus(ck);

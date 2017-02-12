@@ -47,6 +47,25 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <returns></returns>
         void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, List<string> updateList);
 
+        /// <summary>
+        /// 作業状況更新（おもてなし）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="workStatus"></param>
+        /// <returns></returns>
+        void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, string vclCd, string workStatus);
+
+        /// <summary>
+        /// 作業実績更新（おもてなし）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="workJiseki"></param>
+        /// <returns></returns>
+        void UpdeteWorkJiSeki(string kaisyaCd, string tenpoCd, string vclCd, string workJiseki);
 
         /// <summary>
         /// 他シス連携最新更新日時取得
@@ -64,7 +83,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
         MC9L30501SMBRenkeiDTO GetLastestUpdateSMB(string kaisyaCd, string tenpoCd, DateTime DtLastUpdate);
-
 
         /// <summary>
         /// SMB最新更新日時取得

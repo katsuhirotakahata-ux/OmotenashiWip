@@ -42,5 +42,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 予約年月日
         /// </summary>
         public string DtYoyaku { get; set; }
+
+        /// <summary>
+        /// 削除ボタン表示フラグ
+        /// </summary>
+        public decimal KbDelete { get; set; }
     }
 }

@@ -28,16 +28,30 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>登録結果</returns>
         public int SetCarWashReservation(string kaisyaCd, string tenpoCd, decimal vclCd, DateTime reservedDate)
         {
+#if DEBUG
+            return 1;
+#else
             var sb = new StringBuilder();
+            sb.AppendLine("INSERT                             ");
+            sb.AppendLine("  TVWL315T L315T                   ");
+            sb.AppendLine("SET                                ");
+            sb.AppendLine("WHERE                              ");
+            sb.AppendLine("      L315T.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("  AND L315T.CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("  AND L315T.CD_VCL    = :CD_VCL    ");
 
-            DbCommand cmd = Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
 
-            cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":DD_WASHPLAN", reservedDate.ToString("yyyyMMdd"));
 
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-
-            //return ExecuteNonQuery(cmd);
-            return 0;
+                return ExecuteNonQuery(cmd);
+            }
+#endif
         }
         #endregion
 

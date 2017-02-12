@@ -31,6 +31,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             this.Model.CdTodoId = GetId("CdTodoId");
             this.Model.CdYoyaku = GetId("CdYoyaku");
             this.Model.DtYoyaku = Request["DtYoyaku"];
+            this.Model.KbDelete = GetId("KbDelete");
             return View(this.Model);
         }
 

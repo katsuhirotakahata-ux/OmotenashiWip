@@ -435,6 +435,28 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
+        /// 来店予定リストを削除する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>
+        public int DeleteReservation(string yoyakuCd)
+        {
+            // ToDoリストを削除
+            this.DbContext.SC9L10101Repository.DeleteTVWL014T(yoyakuCd);
+
+            // 来店予定リストを削除
+            int del101tCount = this.DbContext.SC9L10101Repository.DeleteTVWL101T(yoyakuCd);
+            // 削除出来なかった場合はエラーを返します
+            if (del101tCount == 0)
+            {
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
+            }
+
+
+            return 0;
+        }
+
+        /// <summary>
         /// 最新更新日時を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

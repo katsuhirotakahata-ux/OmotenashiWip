@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Collections.Generic;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
@@ -22,20 +23,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string CANCEL_PLAN = "1";          // 計画から削除
         private const string CANCEL_RAITEN = "2";        // 来店から削除
         private const string CANCEL_RECEPT = "3";        // 受付から削除
-
-        // 整備
-        private const string SEIBI_MACHI = "10";        // 整備待ち
-        private const string SEIBI_NAKA = "11";        // 整備中
-        private const string SEIBI_KANRYO = "12";        // 整備完了
-        // 洗車
-        private const string WASH_MACHI = "20";        // 洗車待ち
-        private const string WASH_NAKA = "21";        // 洗車中
-        private const string WASH_KANRYO = "22";        // 洗車完了
-        // 拭上
-        private const string WIPE_MACHI = "30";        // 拭上待ち
-        private const string WIPE_NAKA = "31";        // 拭上中
-        private const string WIPE_KANRYO = "32";        // 拭上完了
-
         #endregion
 
         #region コンストラクタ
@@ -55,9 +42,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 洗車待ち時間取得
         /// </summary>
+        /// <returns>洗車待ち時間(分)</returns>
         public int GetWashWaitTime(string cdKaisya, string cdTenpo)
         {
+#if DEBUG
+            // stub
+            return 90;
+#else
             return 0;
+#endif
         }
         #endregion
 
@@ -67,7 +60,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo)
         {
+#if DEBUG
+            // stub
+            return new WashWaitInfo() {
+                Result = 0,
+                WaitTime = 90,
+                WashDate = DateTime.Now.ToString("yyyyMMdd"),
+                WashNo = 1,
+                WashStartTime = DateTime.Now,
+                WashEndTime = DateTime.Now.AddMinutes(10)
+            };
+#else
             return new WashWaitInfo();
+#endif
         }
 
         /// <summary>
@@ -75,7 +80,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, DateTime WashCompTime) 
         {
+#if DEBUG
             return 0;
+#else
+            return 0;
+#endif
         }
 
         /// <summary>
@@ -83,7 +92,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public WashWaitInfo SetReservWash(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime WashCompTime) 
         {
+#if DEBUG
+            // stub
+            return new WashWaitInfo()
+            {
+                Result = 0,
+                WaitTime = 90,
+                WashDate = DateTime.Now.ToString("yyyyMMdd"),
+                WashStartTime = DateTime.Now,
+                WashEndTime = DateTime.Now.AddMinutes(10)
+            };
+#else
             return new WashWaitInfo();
+#endif
         }
         #endregion
 
@@ -188,16 +209,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 洗車待ちリスト取得
         /// </summary>
         public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain) 
-        { 
+        {
+#if DEBUG
+            // stub
+            return Enumerable.Range(0, 10)
+                   .Select(i => new WashWaitVehicleInfo() { cdVcl = i, model = string.Empty, color = "青", rttId = i, custmrMei = "名前", custmrSei = "姓" }).ToList();
+#else
             return new List<WashWaitVehicleInfo>();
+#endif
         }
 
 　　　　/// <summary>
         /// 拭き上げ待ちリスト取得
         /// </summary>
-        public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain) 
-        { 
+        public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+#if DEBUG
+            // stub
+            return Enumerable.Range(0, 10)
+                   .Select(i => new WashWaitVehicleInfo() { cdVcl = i, model = string.Empty, color = "青", rttId = i, custmrMei = "名前", custmrSei = "姓" }).ToList();
+#else
             return new List<WashWaitVehicleInfo>();
+#endif
         }
 
         /// <summary>
@@ -210,19 +243,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             switch (cdStatus)
             {
-                case SEIBI_MACHI:
-                case SEIBI_NAKA:
-                case SEIBI_KANRYO:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
                     statusFlg = "1";
                     break;
-                case WASH_MACHI:
-                case WASH_NAKA:
-                case WASH_KANRYO:
+                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WASH_IN:
+                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
                     statusFlg = "2";
                     break;
-                case WIPE_MACHI:
-                case WIPE_NAKA:
-                case WIPE_KANRYO:
+                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
+                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
                     statusFlg = "3";
                     break;
             }
