@@ -93,5 +93,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain);
 
+        /// <summary>
+        /// 洗車拭上実績登録
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdStatus"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
+        int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
+
+
     }
 }

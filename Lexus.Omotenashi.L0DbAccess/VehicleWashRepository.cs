@@ -226,6 +226,69 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
+        /// <summary>
+        /// 洗車拭上実績を登録する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="cdStatus">ステータスコード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <param name="statusFlg">ステータスフラグ</param>
+        /// <returns></returns>
+        public int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain, string statusFlg)
+        {
+            StringBuilder sb = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+            sb.AppendLine(" -- 洗車拭上実績を登録する(AC9L30909) --");
+            sb.AppendLine(" UPDATE TVWL313T");
+            sb.AppendLine("   SET");
+            switch (statusFlg)
+            {
+                case "1":
+                    sb.AppendLine("    CD_MAINTSTAT   = :CD_STATUS,");
+                    break;
+                case "2":
+                    sb.AppendLine("    CD_WASHSTAT   = :CD_STATUS,");
+                    break;
+                case "3":
+                    sb.AppendLine("    CD_WIPESTAT   = :CD_STATUS,");
+                    break;
+            }
+            sb.AppendLine("    DT_KOSIN = SYSDATE,");
+            sb.AppendLine("    CD_KSNSYA = 'AC9L30909',");
+            sb.AppendLine("    CD_KSNKINO = 'AC9L30909'");
+
+            sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_VCL      = :CD_VCL");
+            sb.AppendLine("   AND CD_TENPO    = :CD_TENPO");
+            sb.AppendLine("   AND CD_RTT      = :CD_RTT");
+            switch (statusFlg)
+            {
+                case "2":
+                    sb.AppendLine("   AND (CD_WASHSYAIN IS NULL OR CD_WASHSYAIN = :CD_SYAIN)");
+                    break;
+                case "3":
+                    sb.AppendLine("   AND (CD_WIPESYAIN IS NULL OR CD_WIPESYAIN = :CD_SYAIN)");
+                    break;
+            }
+
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", cdKaisya);
+            cmd.Add(":CD_VCL", cdVcl);
+            cmd.Add(":CD_TENPO", cdTenpo);
+            cmd.Add(":CD_RTT", rttId);
+            cmd.Add(":CD_STATUS", cdStatus);
+            if (statusFlg == "2" || statusFlg == "3")
+            {
+                cmd.Add(":CD_SYAIN", cdSyain);
+            }
+
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
+
         #endregion
 
     }

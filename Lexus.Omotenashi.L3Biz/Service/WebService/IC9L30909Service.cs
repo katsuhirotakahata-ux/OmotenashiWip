@@ -145,7 +145,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // 洗車拭上実績登録する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateCarWashWipeUp"));
-            int result = DbContext.IC9L30909.UpdateCarWashWipeUp(kaisyaCd, tenpoCd, vehicleCd, notifyVisitCd, statusCd, syainCd);
+
+            L0ServiceContext l0ServiceContext = new L0ServiceContext("IC9L30909");
+            int result = l0ServiceContext.VehicleWash.SetResultWash(kaisyaCd, tenpoCd, decimal.Parse(vehicleCd), decimal.Parse(notifyVisitCd), statusCd, syainCd);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateCarWashWipeUp"));
 
             return result;

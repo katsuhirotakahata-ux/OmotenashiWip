@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L3Biz;           // DbUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30907;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -111,7 +112,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // 洗車情報一覧を取得する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCarWashInfo"));
-            List<IC9L30907CarWashInfoDataDTO> dto = DbContext.IC9L30907.GetCarWashInfo(kaisyaCd, tenpoCd);
+
+            L0ServiceContext l0ServiceContext = new L0ServiceContext("IC9L30907");
+            List<WashWaitVehicleInfo> dto = l0ServiceContext.VehicleWash.GetVehicleWashList(kaisyaCd, tenpoCd, syainCd);
+
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCarWashInfo"));
             if (dto.Count < 1)
             {
@@ -120,7 +124,24 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 変換
             List<IC9L30907CarWashInfoData> list = new List<IC9L30907CarWashInfoData>();
-            DbUtil.SetDTOListValueFromDTOList<IC9L30907CarWashInfoData, IC9L30907CarWashInfoDataDTO>(list, dto);
+            foreach(var item in dto){
+                IC9L30907CarWashInfoData newItem = new IC9L30907CarWashInfoData();
+                newItem.CD_VCL = item.cdVcl.ToString();
+                newItem.CD_RTT = item.rttId.ToString();
+                newItem.CD_STATUS = "";
+                newItem.KN_OKYAKUSE = item.custmrSei;
+                newItem.KN_OKYAKUME = item.custmrMei;
+                newItem.KN_SIYOSEI = item.userSei;
+                newItem.KN_SIYOMEI = item.userMei;
+                newItem.DT_SAGYOKAISI = item.workStartTime.ToString("HHmm");
+                newItem.DT_SAGYOKANRYO = item.workEndTime.ToString("HHmm");
+                newItem.MJ_SYAMEI = item.model;
+                newItem.MJ_COLOR = item.color;
+                newItem.NO_NOSEIRI = item.addNumber;
+                newItem.MJ_RYUUI = item.ryui;
+                newItem.FG_SITSUSEISO = item.InteriorOnly;
+                list.Add(newItem);
+            }
 
             return list;
         }
@@ -136,9 +157,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             List<IC9L30907WipeUpInfoData> tWipeUpInfo = new List<IC9L30907WipeUpInfoData>();
 
-            // 洗車情報一覧を取得する
+            // 拭き上げ情報一覧取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetWipeUpInfo"));
-            List<IC9L30907WipeUpInfoDataDTO> dto = DbContext.IC9L30907.GetWipeUpInfo(kaisyaCd, tenpoCd);
+
+            L0ServiceContext l0ServiceContext = new L0ServiceContext("IC9L30907");
+            List<WashWaitVehicleInfo> dto = l0ServiceContext.VehicleWash.GetVehicleWipeList(kaisyaCd, tenpoCd, syainCd);
+
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetWipeUpInfo"));
             if (dto.Count < 1)
             {
@@ -147,7 +171,24 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 変換
             List<IC9L30907WipeUpInfoData> list = new List<IC9L30907WipeUpInfoData>();
-            DbUtil.SetDTOListValueFromDTOList<IC9L30907WipeUpInfoData, IC9L30907WipeUpInfoDataDTO>(list, dto);
+            foreach (var item in dto)
+            {
+                IC9L30907WipeUpInfoData newItem = new IC9L30907WipeUpInfoData();
+                newItem.CD_VCL = item.cdVcl.ToString();
+                newItem.CD_RTT = item.rttId.ToString();
+                newItem.CD_STATUS = "";
+                newItem.KN_OKYAKUSE = item.custmrSei;
+                newItem.KN_OKYAKUME = item.custmrMei;
+                newItem.KN_SIYOSEI = item.userSei;
+                newItem.KN_SIYOMEI = item.userMei;
+                newItem.DT_SAGYOKAISI = item.workStartTime.ToString("HHmm");
+                newItem.DT_SAGYOKANRYO = item.workEndTime.ToString("HHmm");
+                newItem.MJ_SYAMEI = item.model;
+                newItem.MJ_COLOR = item.color;
+                newItem.NO_NOSEIRI = item.addNumber;
+                newItem.MJ_RYUUI = item.ryui;
+                list.Add(newItem);
+            }
 
             return list;
 
@@ -201,6 +242,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         Siyousei = info.KN_SIYOSEI,
                         Siyoumei = info.KN_SIYOMEI,
                         TmKaishi = info.DT_SAGYOKAISI,
+                        TmKanryo = info.DT_SAGYOKANRYO,
                         Syasyu = info.MJ_SYAMEI,
                         Iro = info.MJ_COLOR,
                         Syaban = info.KJ_RIKUSIM + " " + info.KB_NOSYASYU  + " " + info.CD_NOGYOTAID  + " " + info.NO_NOSEIRI,
@@ -229,6 +271,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         Siyousei = info.KN_SIYOSEI,
                         Siyoumei = info.KN_SIYOMEI,
                         TmKaishi = info.DT_SAGYOKAISI,
+                        TmKanryo = info.DT_SAGYOKANRYO,
                         Syasyu = info.MJ_SYAMEI,
                         Iro = info.MJ_COLOR,
                         Syaban = info.KJ_RIKUSIM + " " + info.KB_NOSYASYU + " " + info.CD_NOGYOTAID + " " + info.NO_NOSEIRI,
