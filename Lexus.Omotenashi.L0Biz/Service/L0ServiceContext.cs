@@ -42,6 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVehicleWashReservationService _VehicleWashReservationService;
         private IVehicleWashScheduleService _VehicleWashScheduleService;
         private IVehicleWashService _VehicleWash = null;
+        private IReceptionService _ReceptionService;
 
         #endregion
 
@@ -276,6 +277,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _VehicleWash ?? (_VehicleWash = new VehicleWashService(this)); }
         }
 
+        /// <summary>
+        /// 受付共通
+        /// </summary>
+        public IReceptionService ReceptionService
+        {
+            get { return _ReceptionService ?? (_ReceptionService = new ReceptionService(this)); }
+        }
         #endregion
     }
 }

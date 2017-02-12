@@ -7,18 +7,18 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L2Biz.Models;
-using Lexus.Omotenashi.L2Biz.Service;
-using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2DbAccess;
-using Lexus.Omotenashi.L2DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
-namespace Lexus.Omotenashi.L2Biz.Service
+namespace Lexus.Omotenashi.L0Biz.Service
 {
     /// <summary>
     /// 受付共通処理サービス
     /// </summary>
-    public class ReceptionService : BaseService<L2ServiceContext, L2DbAccessContext>, IReceptionService
+    public class ReceptionService : BaseService<L0ServiceContext, L0DbAccessContext>, IReceptionService
     {
         #region コンストラクタ
         
@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// コンストラクタ
         /// </summary>
         /// <param name="serviceContext"></param>
-        public ReceptionService(L2ServiceContext serviceContext)
+        public ReceptionService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
         }

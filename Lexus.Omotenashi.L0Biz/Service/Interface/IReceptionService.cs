@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Lexus.Omotenashi.L2Biz.Service.Interface
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     /// <summary>
     /// 受付共通処理サービスのインターフェース
