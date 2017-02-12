@@ -159,8 +159,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                         cmd.Add(":CD_RTT", DBNull.Value);
                     }
 
-
-
                     cmd.Add(":CD_SKSISYA", this.UserId);
                     cmd.Add(":CD_KSNSYA", this.UserId);
                     cmd.Add(":CD_SKSIKINO", this.ProgramId);
@@ -331,5 +329,139 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #endregion
 
+
+        #region 洗車計画
+
+        /// <summary>
+        /// 1時間あたりに処理できる台数のマスタを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        public List<WashHourMasterDTO> GetOneHourParameter(string kaisyaCd, string tenpoCd, string targetDate)
+        {
+            DbCommand cmd = this.Connection.CreateCommand();
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("-- 1時間あたりに処理できる台数のマスタを取得(AC9L30914) --");
+            sb.AppendLine("SELECT DD_WASHPLAN  ");
+            sb.AppendLine("     , TM_WASHHOUR ");
+            sb.AppendLine("     , NO_HOURSPEC ");
+            sb.AppendLine("  FROM TVWL314M ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA  ");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("   AND DD_WASHPLAN IN (:ALL , :TARGET_DATE) ");
+            sb.AppendLine("  ORDER BY CD_KAISYA , CD_TENPO , DD_WASHPLAN , TM_WASHHOUR ");
+
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":ALL", '*');
+            cmd.Add(":TARGET_DATE", targetDate);
+
+            List<WashHourMasterDTO> Common = new List<WashHourMasterDTO>();
+            List<WashHourMasterDTO> target = new List<WashHourMasterDTO>();
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            CommonUtil.SetDTOListValueFromDataTable<WashHourMasterDTO>(Common, dt.Select("DD_WASHPLAN = '*'"));
+            CommonUtil.SetDTOListValueFromDataTable<WashHourMasterDTO>(target, dt.Select("DD_WASHPLAN = '" + targetDate + "'"));
+
+            if (target.Count > 0)
+            {
+                // 対象日のパラメータを返す
+                return target;
+            }
+            else 
+            {
+                // 共通のパラメータを返す
+                return Common;
+            }
+        }
+
+        /// <summary>
+        /// 洗車計画対象のデータを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        public List<WashInfoDTO> GetWashVehicleList(string kaisyaCd, string tenpoCd, string targetDate)
+        {
+            DbCommand cmd = this.Connection.CreateCommand();
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("-- 洗車計画対象のデータを取得(AC9L30914) --");
+            sb.AppendLine("SELECT L315T.DD_WASHPLAN ");
+            sb.AppendLine("     , L315T.NO_WASH     ");
+            sb.AppendLine("     , L315T.CD_VCL      ");
+            sb.AppendLine("     , L315T.CD_YOYAKU   ");
+            sb.AppendLine("     , L315T.CD_RTT      ");
+            sb.AppendLine("     , L315T.KB_RESERV   ");
+            sb.AppendLine("     , L315T.DT_WORKCOMP ");
+            sb.AppendLine("  FROM TVWL315T L315T    ");
+            sb.AppendLine("  LEFT JOIN TVWL306T L306T ");
+            sb.AppendLine("         ON L315T.CD_KAISYA = L306T.CD_KAISYA     ");
+            sb.AppendLine("        AND L315T.CD_TENPO  = L306T.CD_TENPO      ");
+            sb.AppendLine("        AND L315T.CD_VCL    = L306T.CD_VCL        ");
+            sb.AppendLine("  LEFT JOIN TVWL313T L313T                        ");
+            sb.AppendLine("         ON L306T.CD_KAISYA   = L313T.CD_KAISYA   ");
+            sb.AppendLine("        AND L306T.CD_TENPO    = L313T.CD_TENPO    ");
+            sb.AppendLine("        AND L306T.CD_VCL      = L313T.CD_VCL      ");
+            sb.AppendLine("        AND L306T.DD_WASHPLAN = L313T.DD_WASHPLAN ");
+            sb.AppendLine("        AND L306T.NO_WASH     = L313T.NO_WASH     ");
+
+            cmd.CommandText = sb.ToString();
+            List<WashInfoDTO> list = new List<WashInfoDTO>();
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            CommonUtil.SetDTOListValueFromDataTable<WashInfoDTO>(list, dt);
+
+            return list;
+        }
+
+
+        /// <summary>
+        /// 洗車計画対象のデータを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        public List<SystemSettingDTO> GetSettingMaster(string kaisyaCd, string tenpoCd)
+        {
+            DbCommand cmd = this.Connection.CreateCommand();
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("-- 設定値マスタのデータ取得(AC9L30914) --");
+            sb.AppendLine(" SELECT CD_GMBLOCK  ");
+            sb.AppendLine("      , CD_SETTING  ");
+            sb.AppendLine("      , MJ_SETTING  ");
+            sb.AppendLine("      , MJ_SETVALUE  ");
+            sb.AppendLine("   FROM TVWL003M   ");
+            sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA  ");
+            sb.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("    AND (   (CD_GMBLOCK = :CD_GMBLOCK_L03 AND CD_SETTING = :WASH_START) ");
+            sb.AppendLine("         OR (CD_GMBLOCK = :CD_GMBLOCK_L03 AND CD_SETTING = :WASH_END))  ");
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_GMBLOCK_L03", "L03");
+            cmd.Add(":WASH_START", L3Constant.CD_SETTING.WASH_START);
+            cmd.Add(":WASH_END", L3Constant.CD_SETTING.WASH_END);
+
+            cmd.CommandText = sb.ToString();
+            List<SystemSettingDTO> list = new List<SystemSettingDTO>();
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            CommonUtil.SetDTOListValueFromDataTable<SystemSettingDTO>(list, dt);
+
+            return list;
+        }
+
+        #endregion
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 
@@ -51,5 +52,30 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         IEnumerable<TVWL315T_DTO> GetVehicleWash(string cdKaisya, string cdTenpo, string cdSyain);
 #else
 #endif
+        /// <summary>
+        /// 1時間あたりの洗車可能台数を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        List<WashHourMasterDTO> GetOneHourParameter(string kaisyaCd, string tenpoCd, string targetDate);
+
+        /// <summary>
+        /// 当日計画分の洗車リストを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <returns></returns>
+        List<WashInfoDTO> GetWashVehicleList(string kaisyaCd, string tenpoCd, string targetDate);
+
+        /// <summary>
+        /// 固定の設定値マスタを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        List<SystemSettingDTO> GetSettingMaster(string kaisyaCd, string tenpoCd);
     }
 }

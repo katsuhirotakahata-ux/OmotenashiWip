@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
 {
@@ -20,6 +21,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 店舗コード
         /// </summary>
         public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal cdVcl { get; set; }
 
         /// <summary>
         /// 予約ID
@@ -68,10 +74,45 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime WashStartTime { get; set; }
 
         /// <summary>
-        /// 洗車開始終了時間
+        /// 洗車終了予定時間
         /// </summary>
         public DateTime WashEndTime { get; set; }
 
+    }
+
+    public class WashWaitList 
+    {
+        /// <summary>
+        /// 無料洗車登録情報枠
+        /// </summary>
+        public WashWaitInfo nextTime { get; set; }
+
+        /// <summary>
+        /// 洗車待ちリスト
+        /// </summary>
+        public List<WashInfoDTO> data { get; set; }
+    }
+
+    public class WashInfo
+    {
+        public string DD_WASHPLAN { get; set; }
+        public int NO_WASH { get; set; }
+        public decimal CD_VCL { get; set; }
+        public decimal? CD_YOYAKU { get; set; }
+        public decimal? CD_RTT { get; set; }
+        public string KB_RESERV { get; set; }
+        public DateTime DT_WORKCOMP { get; set; }
+
+        public void SetConvertDTOtoModel(WashInfoDTO data)
+        {
+            this.DD_WASHPLAN = data.DD_WASHPLAN;
+            this.NO_WASH = data.NO_WASH;
+            this.CD_VCL = data.CD_VCL;
+            this.CD_YOYAKU = data.CD_YOYAKU;
+            this.CD_RTT = data.CD_RTT;
+            this.KB_RESERV = data.KB_RESERV;
+            this.DT_WORKCOMP = data.DT_WORKCOMP;
+        }
     }
 
     /// <summary>
@@ -143,5 +184,148 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 室内清掃のみフラグ
         /// </summary>
         public string InteriorOnly { get; set; }
+
+        /// <summary>
+        /// 整備フラグ
+        /// </summary>
+        public string MainteFlg { get; set; }
     }
+
+    /// <summary>
+    /// 洗車計画時間情報
+    /// </summary>
+    public class TimeTable
+    {
+        /// <summary>
+        /// 時間帯の情報
+        /// </summary>
+        public WashHourMasterDTO param { get; set; }
+
+        /// <summary>
+        /// 時間割
+        /// </summary>
+        public List<TimeSchedule> schedule { get; set; }
+        
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TimeTable() 
+        {
+            schedule = new List<TimeSchedule>();
+        }
+
+        /// <summary>
+        /// 時間枠が全て埋まっているか確認
+        /// </summary>
+        /// <returns></returns>
+        public bool IsBinFull() 
+        {
+            bool ret = true;
+            for (int i = 0; i < schedule.Count; i++) 
+            {
+                // 指定時枠に埋まっているか確認する
+                if (schedule[i].data.Count == 0) 
+                {
+                    ret = false;
+                    break;
+                }
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 残り時間枠を取得する
+        /// </summary>
+        /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
+        /// <returns></returns>
+        public int GetRemainTime(DateTime TargetTime) 
+        {
+            int time = 0;
+
+            // この時間帯がいっぱいか確認する
+            if (this.IsBinFull() == true) 
+            {
+                return 60;
+            }
+
+            int stIndex = 0;
+            // ターゲット開始枠を探す
+            for (int i = 0; i < schedule.Count; i++) 
+            {
+                if (schedule[i].StartTime <= TargetTime && TargetTime < schedule[i].StartTime) 
+                {
+                    stIndex = i;
+                    break;
+                }
+            }
+
+            // その時間帯での残りの時間を算出する
+            for (int j = stIndex; j < schedule.Count; j++)
+            {
+                if (schedule[j].data.Count > 0)
+                {
+                    // 枠が開いていないので加算
+                    time = param.GetSpecTime();
+                }
+                else
+                {
+                    // 枠が空いているので抜ける
+                    break;
+                }
+            } 
+            
+            return time;
+        }
+
+        /// <summary>
+        /// 現在時刻からの空きがあるかを確認する
+        /// </summary>
+        /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
+        /// <returns></returns>
+        public DateTime? GetEmptyFrame()
+        {
+            DateTime? ret = null;
+
+            for (int i = 0; i < this.schedule.Count; i++) 
+            {
+                // 終了時間より後の時
+                if (this.schedule[i].EndTime < DateTime.Now && this.schedule[i].data.Count == 0)
+                {
+                    ret = this.schedule[i].EndTime;
+                }
+            }
+            return ret;
+        }
+    }
+
+    /// <summary>
+    /// 洗車計画時間の時間割
+    /// </summary>
+    public class TimeSchedule
+    {
+        /// <summary>
+        /// 開始時間
+        /// </summary>
+        public DateTime StartTime { get; set; }
+
+        /// <summary>
+        /// 終了時間
+        /// </summary>
+        public DateTime EndTime { get; set; }
+
+        /// <summary>
+        /// 指定時間に割り当てた洗車計画
+        /// </summary>
+        public List<WashInfoDTO> data { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TimeSchedule() 
+        {
+            this.data = new List<WashInfoDTO>();
+        }
+    }
+
 }

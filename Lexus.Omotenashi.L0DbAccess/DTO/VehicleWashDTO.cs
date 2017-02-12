@@ -14,19 +14,19 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 会社コード
         /// </summary>
         [Column("CD_KAISYA")]
-        public string CdKaisya { get; set;}
+        public string CdKaisya { get; set; }
 
         /// <summary>
         /// 店舗コード
         /// </summary>
         [Column("CD_TENPO")]
-        public string CdTenpo { get; set;}
+        public string CdTenpo { get; set; }
 
         /// <summary>
         /// 洗車計画日
         /// </summary>
         [Column("DD_WASHPLAN")]
-        public string DdWashPlan { get; set;}
+        public string DdWashPlan { get; set; }
 
         /// <summary>
         /// 洗車No
@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdKsnKino { get; set; }
     }
 
-    public class TVWL314M_DTO 
+    public class TVWL314M_DTO
     {
         [Column("CD_KAISYA")]
         public string CD_KAISYA { get; set; }
@@ -122,5 +122,126 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CD_KSNKINO { get; set; }
     }
 
+    public class WashHourMasterDTO 
+    {
+        [Column("DD_WASHPLAN")]
+        public string DD_WASHPLAN { get; set; }
+        [Column("TM_WASHHOUR")]
+        public int TM_WASHHOUR { get; set; }
+        [Column("NO_HOURSPEC")]
+        public int NO_HOURSPEC { get; set; }
+
+        /// <summary>
+        /// 1時間当たりの能力値を取得する
+        /// </summary>
+        /// <returns></returns>
+        public int GetSpecTime() 
+        { 
+            if (NO_HOURSPEC == 0)
+            {
+                return 60;
+            }
+            else
+            {
+                return 60 / this.NO_HOURSPEC;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 洗車並び替え情報
+    /// </summary>
+    public class WashInfoDTO
+    {
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        [Column("DD_WASHPLAN")]
+        public string DD_WASHPLAN { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column("NO_WASH")]
+        public int NO_WASH { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal CD_VCL { get; set; }
+        
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("CD_YOYAKU")]
+        public decimal? CD_YOYAKU { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal? CD_RTT { get; set; }
+
+        /// <summary>
+        /// 予約区分
+        /// </summary>
+        [Column("KB_RESERV")]
+        public string KB_RESERV { get; set; }
+
+        /// <summary>
+        /// 作業開始予定時間
+        /// </summary>
+        public DateTime DT_WORKSTART { get; set; }
+
+        /// <summary>
+        /// 作業終了予定時間
+        /// </summary>
+        [Column("DT_WORKCOMP")]
+        public DateTime DT_WORKCOMP { get; set; }
+
+        /// <summary>
+        /// 削除区分
+        /// </summary>
+        public bool delete { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public WashInfoDTO() 
+        {
+            delete = false;
+        }
+    }
+
+    /// <summary>
+    /// 設定値マスタ
+    /// </summary>
+    public class SystemSettingDTO
+    {
+        /// <summary>
+        /// 業務ブロック
+        /// </summary>
+        [Column("CD_GMBLOCK")]
+        public string CD_GMBLOCK { get; set; }
+
+        /// <summary>
+        /// 設定コード
+        /// </summary>
+        [Column("CD_SETTING")]
+        public string CD_SETTING { get; set; }
+
+        /// <summary>
+        /// 設定名称
+        /// </summary>
+        [Column("MJ_SETTING")]
+        public string MJ_SETTING { get; set; }
+
+        /// <summary>
+        /// 設定値
+        /// </summary>
+        [Column("MJ_SETVALUE")]
+        public string MJ_SETVALUE { get; set; }
+    }
 }
 
