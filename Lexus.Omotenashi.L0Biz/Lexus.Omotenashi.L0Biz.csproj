@@ -95,8 +95,8 @@
     <Compile Include="Models\VehicleWashModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
-    <Compile Include="Service\CarWashReservationService.cs" />
-    <Compile Include="Service\CarWashScheduleService.cs" />
+    <Compile Include="Service\VehicleWashReservationService.cs" />
+    <Compile Include="Service\VehicleWashScheduleService.cs" />
     <Compile Include="Service\CustomerDetailsService.cs" />
     <Compile Include="Service\ECareService.cs" />
     <Compile Include="Service\FaceAuthenticationService.cs" />
@@ -107,8 +107,8 @@
     <Compile Include="Service\Interface\IVehicleWashService.cs" />
     <Compile Include="Service\IC9L00303Service.cs" />
     <Compile Include="Service\IC9L00304Service.cs" />
-    <Compile Include="Service\Interface\ICarWashReservationService.cs" />
-    <Compile Include="Service\Interface\ICarWashScheduleService.cs" />
+    <Compile Include="Service\Interface\IVehicleWashReservationService.cs" />
+    <Compile Include="Service\Interface\IVehicleWashScheduleService.cs" />
     <Compile Include="Service\Interface\ICustomerDetailsService.cs" />
     <Compile Include="Service\Interface\IECareService.cs" />
     <Compile Include="Service\Interface\IFaceAuthenticationService.cs" />

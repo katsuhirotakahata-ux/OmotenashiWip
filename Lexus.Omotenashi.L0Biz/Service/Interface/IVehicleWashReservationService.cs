@@ -1,7 +1,7 @@
 ﻿using System;
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface ICarWashReservationService
+    public interface IVehicleWashReservationService
     {
         /// <summary>
         /// 受付洗車予約登録(AC9L30902)

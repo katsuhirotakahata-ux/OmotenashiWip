@@ -2,7 +2,7 @@
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
-    public interface ICarWashReservationRepository
+    public interface IVehicleWashReservationRepository
     {
         /// <summary>
         /// 洗車予約登録関数(AC9L30904)

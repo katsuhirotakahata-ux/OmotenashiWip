@@ -7,10 +7,10 @@ using Lexus.Omotenashi.L0DbAccess;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public class CarWashReservationService : BaseService<L0ServiceContext, L0DbAccessContext>, ICarWashReservationService
+    public class VehicleWashScheduleService : BaseService<L0ServiceContext, L0DbAccessContext>, IVehicleWashScheduleService
     {
         #region コンストラクタ
-        public CarWashReservationService(L0ServiceContext serviceContext)
+        public VehicleWashScheduleService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
         }
@@ -31,16 +31,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
 
-        #region 受付洗車予約登録(AC9L30902)
+        #region 作業完了予定日時取得[洗車＆待ち](AC9L30905)
         /// <summary>
-        /// 受付洗車予約登録(AC9L30902)
+        /// 作業完了予定日時取得[洗車＆待ち](AC9L30905)
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="vclCd">車両ID</param>
-        /// <param name="reservedDate">予約日時</param>
-        /// <returns>登録結果</returns>
-        public int SetTodayReservation(string kaisyaCd, string tenpoCd, decimal vclCd, DateTime reservedDate)
+        /// <returns>作業完了予定日時</returns>
+        public DateTime GetCarWashWaitSchedule(string kaisyaCd, string tenpoCd, decimal vclCd)
         {
             Log.Trace(string.Format("SetTodayReservation Begin. kaisyaCd:{0}, tenpoCd:{1}"
                 , kaisyaCd, tenpoCd));
@@ -54,25 +53,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (tenpoCd)" + tenpoCd);
 
             /* 処理はここ */
-            int ret = SetCarWashReservation(kaisyaCd, tenpoCd, vclCd, reservedDate);
+            var time = DateTime.Now;
 
             Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return ret;
+            return time;
         }
         #endregion
 
-        #region 前日洗車予約登録(AC9L30903)
+        #region 作業完了予定日時取得[洗車＆外出](AC9L30906)
         /// <summary>
-        /// 前日洗車予約登録(AC9L30903)
+        /// 作業完了予定日時取得[洗車＆外出](AC9L30906)
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="vclCd">車両ID</param>
-        /// <param name="reservedDate">予約日時</param>
-        /// <returns>登録結果</returns>
-        public int SetYesterdayReservation(string kaisyaCd, string tenpoCd, decimal vclCd, DateTime reservedDate)
+        /// <returns>作業完了予定日時</returns>
+        public DateTime GetCarWashOutSchedule(string kaisyaCd, string tenpoCd, decimal vclCd)
         {
-            Log.Trace(string.Format("SetYesterdayReservation Begin. kaisyaCd:{0}, tenpoCd:{1}"
+            Log.Trace(string.Format("SetTodayReservation Begin. kaisyaCd:{0}, tenpoCd:{1}"
                 , kaisyaCd, tenpoCd));
             var watch = Stopwatch.StartNew();
 
@@ -84,40 +82,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (tenpoCd)" + tenpoCd);
 
             /* 処理はここ */
-            int ret = SetCarWashReservation(kaisyaCd, tenpoCd, vclCd, reservedDate);
+            var time = DateTime.Now;
 
             Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return ret;
-        }
-        #endregion
-
-        #region 洗車予約登録関数(AC9L30904)
-        /// <summary>
-        /// 洗車予約登録関数(AC9L30904)
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="vclCd">車両ID</param>
-        /// <param name="reservedDate">予約日時</param>
-        /// <returns>登録結果</returns>
-        public int SetCarWashReservation(string kaisyaCd, string tenpoCd, decimal vclCd, DateTime reservedDate)
-        {
-            Log.Trace(string.Format("SetYesterdayReservation Begin. kaisyaCd:{0}, tenpoCd:{1}"
-                , kaisyaCd, tenpoCd));
-            var watch = Stopwatch.StartNew();
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(kaisyaCd))
-                throw new ArgumentException("Argment Err (kaisyaCd)" + kaisyaCd);
-
-            if (String.IsNullOrEmpty(tenpoCd))
-                throw new ArgumentException("Argment Err (tenpoCd)" + tenpoCd);
-
-            /* 処理はここ */
-            int ret = DbContext.CarWashReservationRepository.SetCarWashReservation(kaisyaCd, tenpoCd, vclCd, reservedDate);
-
-            Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return ret;
+            return time;
         }
         #endregion
 
