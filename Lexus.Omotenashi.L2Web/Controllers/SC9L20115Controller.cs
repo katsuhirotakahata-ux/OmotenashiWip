@@ -69,6 +69,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 {"SC9L20115","2140"},
                 {"SC9L30302","2030"},
+                {"AppleWatch","3300"},
                 {"AppleWatch","2080"}
             };
 
@@ -1121,6 +1122,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             string message = string.Empty;
             string washNo = "";
             string modoriTime = "";
+            string modoriDate = "";
             var watch = Stopwatch.StartNew();
 
             string param = string.Format("(param:RaitenTutiId=[{0}], KokyakuId=[{1}], SyaryoId=[{2}])", RaitenTutiId, KokyakuId, SyaryoId);
@@ -1136,6 +1138,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // 洗車予約取得
                 WashWaitInfo washInfo = l0SvcCon.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                 washNo = washInfo.WashNo.ToString();
+                modoriDate = washInfo.WashEndTime.ToString("MM/dd");
                 modoriTime = washInfo.WashEndTime.ToString("HH:mm");
 
                 // トランザクション終了[コミット]
@@ -1156,7 +1159,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
-            return Json(new { ResultCode = resultCode, Message = message, ModoriTime = modoriTime, WashNo = washNo });
+            return Json(new { ResultCode = resultCode, Message = message, ModoriDate = modoriDate, ModoriTime = modoriTime, WashNo = washNo });
         }
 
         #endregion
