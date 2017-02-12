@@ -280,7 +280,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", cdTenpo);
             cmd.Add(":CD_RTT", rttId);
             cmd.Add(":CD_STATUS", cdStatus);
-            cmd.Add(":CD_SYAIN", cdSyain);
+            if (statusFlg == "2" || statusFlg == "3")
+            {
+                cmd.Add(":CD_SYAIN", cdSyain);
+            }
 
             int count = this.ExecuteNonQuery(cmd);
             return count;
