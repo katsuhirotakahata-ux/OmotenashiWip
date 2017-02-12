@@ -280,6 +280,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("SELECT CD_KAISYA");
                 sql.AppendLine("     , CD_TENPO");
                 sql.AppendLine("     , CD_MOKUTEKI");
+                sql.AppendLine("     , KB_MOKUTEKI");
                 sql.AppendLine("     , MJ_MOKUTEKI");
                 sql.AppendLine("  FROM TVWL221M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
@@ -737,6 +738,65 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店通知テーブルを取得する
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>来店通知テーブル</returns>
+        public DataTable GetRaitenTutiInfo(decimal RaitenTutiId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT * ");
+                sql.AppendLine("  FROM TVWL225T");
+                sql.AppendLine(" WHERE CD_RTT = :CD_RTT");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", RaitenTutiId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 洗車予約テーブルを取得する
+        /// </summary>
+        /// <param name="CarWashId">来店通知ID</param>
+        /// <returns>洗車予約テーブル</returns>
+        public DataTable GetCarWashInfo(decimal CarWashId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // TODO:バレンタイン対応 洗車予約テーブル設計待ち
+
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT * ");
+                sql.AppendLine("  FROM TVWL225T");
+                sql.AppendLine(" WHERE CD_RTT = :CD_RTT");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", CarWashId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+        
         #endregion
 
         #region 非公開関数

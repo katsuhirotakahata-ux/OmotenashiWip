@@ -37,5 +37,14 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="yoyakuId">予約ID</param>
         /// <returns>予約情報</returns>
         DataTable GetYoyakuInfo(decimal yoyakuId);
+        
+        /// <summary>
+        /// 来店目的コードに紐付く来店目的分類を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdRaitenMokuteki">来店目的コード</param>
+        /// <returns>来店目的情報</returns>
+        DataTable GetKbRaitenMokuteki(string kaisyaCd, string tenpoCd, string cdRaitenMokuteki);
     }
 }

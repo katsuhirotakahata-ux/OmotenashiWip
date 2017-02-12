@@ -46,6 +46,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #endregion
 
+        #region 非公開定数
+
+        /// <summary>
+        /// 来店目的分類：洗車
+        /// </summary>
+        private const string RaitenMokutekiSensha = "2";
+
+        #endregion
+        
         #region 公開定数
 
         /// <summary>
@@ -342,6 +351,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
             return dto;
+        }
+        
+        /// <summary>
+        /// 来店目的分類を確認し洗車以外の場合、洗車予約をキャンセル
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        /// <returns></returns>
+        public void CheckCarWashCancel(IC9L20141RequestXmlData xmlData)
+        {
+            DataTable dt = this.DbContext.IC9L20141Repository.GetKbRaitenMokuteki(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdRaitenMokuteki);
+
+            foreach (DataRow dr in dt.Rows)
+            {
+                string kbMokuteki = dr["KB_MOKUTEKI"].ToString();
+                if (kbMokuteki == RaitenMokutekiSensha)
+                {
+                    // TODO: バレンタイン対応  NTPS様洗車予約キャンセルAPIを呼ぶ
+                    break;
+                }
+            }
+
         }
         #endregion
 
