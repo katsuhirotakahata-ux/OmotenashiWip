@@ -80,7 +80,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         private string GetLayoutId()
         {
+            Log.Trace(CommonKey.StopWatchStart("GetLayoutId"));
             var layoutId = Context.SC9L30302.GetLayoutId(CommonKey, UserInfo.CdSyain); // レイアウトIDをDBから取得
+            Log.Trace(CommonKey.StopWatchEnd());
             return layoutId;
         }
 
@@ -410,25 +412,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="rttId"></param>
         /// <returns></returns>
+        [HttpPost]
         public ActionResult HasFreeWash(string rttId)
         {
+            Log.Trace(CommonKey.StopWatchStart("HasFreeWash"));
+
             var ret = Context.SC9L30302.HasFreeWash(CommonKey, decimal.Parse(rttId));
-            return Json(ret);
+
+            Log.Trace(CommonKey.StopWatchEnd());
+
+            return Json(ret ?? -1);
         }
 
         /// <summary>
         /// 洗車予約キャンセル
         /// </summary>
-        /// <param name="rttId"></param>
+        /// <param name="noWash"></param>
         /// <returns></returns>
-        public ActionResult CancelWash(string rttId)
+        [HttpPost]
+        public ActionResult CancelWash(string noWash)
         {
+            Log.Trace(CommonKey.StopWatchStart("CancelWash"));
             var func = new Func<ActionResult>(() =>
             {
-                var ret = Context.SC9L30302.CancelWash(CommonKey, decimal.Parse(rttId));
+                var ret = Context.SC9L30302.CancelWash(CommonKey, Int32.Parse(noWash));
                 return Json(ret);
             });
             var ar = Wrapper(func);
+            Log.Trace(CommonKey.StopWatchEnd());
             return ar;
         }
 
@@ -441,6 +452,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult BindStaff(string rttId, string scId)
         {
+            Log.Trace(CommonKey.StopWatchStart("BindStaff"));
             var func = new Func<ActionResult>(() =>
             {
                 var rttCd = Decimal.Parse(rttId);
@@ -448,7 +460,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 return Json(ret);
             });
-            return Wrapper(func);
+            var ar = Wrapper(func);
+            Log.Trace(CommonKey.StopWatchEnd());
+            return ar;
         }
 
         /// <summary>
@@ -460,6 +474,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult UnbindStaff(string rttId, string scId)
         {
+            Log.Trace(CommonKey.StopWatchStart("UnBindStaff"));
             var func = new Func<ActionResult>(() =>
             {
                 var rttCd = Decimal.Parse(rttId);
@@ -467,7 +482,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 return Json(ret);
             });
-            return Wrapper(func);
+            var ar = Wrapper(func);
+            Log.Trace(CommonKey.StopWatchEnd());
+            return ar;
         }
 
         /// <summary>
