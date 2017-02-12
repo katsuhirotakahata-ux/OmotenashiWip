@@ -516,7 +516,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
                 if (!smm.Any() || smm.First().SettingValue.Trim() != "1")
-                    dict[area["CD_TAREA"].ToString()].cameraCd = string.Empty;
+                    dict[area.CdTArea].cameraCd = string.Empty;
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -949,21 +949,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public bool HasFreeWash(CommonKey ck, decimal rttId)
+        public decimal? HasFreeWash(CommonKey ck, decimal rttId)
         {
             var ret = DbContext.SC9L30302.HasFreeWash(ck.KaisyaCd, ck.TenpoCd, rttId);
-            return true;
+            return ret;
         }
 
         /// <summary>
         /// 洗車予約キャンセル
         /// </summary>
         /// <param name="ck"></param>
-        /// <param name="rttId"></param>
+        /// <param name="noWash"></param>
         /// <returns></returns>
-        public int CancelWash(CommonKey ck, decimal rttId)
+        public int CancelWash(CommonKey ck, int noWash)
         {
-            var ret = DbContext.SC9L30302.CancelWash(ck.KaisyaCd, ck.TenpoCd, rttId);
+            var ret = DbContext.SC9L30302.CancelWash(ck.KaisyaCd, ck.TenpoCd, noWash);
             return ret;
         }
 
@@ -1103,35 +1103,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="areaInfo"></param>
         /// <returns></returns>
-        private IDictionary<string, Area> CreateDict(DataTable areaInfo)
+        private IDictionary<string, Area> CreateDict(IEnumerable<SC9L30302Repository.Area_DTO> areaInfo)
         {
             IDictionary<string, Area> dict = new ConcurrentDictionary<string, Area>();
-            foreach (DataRow row in areaInfo.Rows)
+            foreach (var row in areaInfo)
             {
-                var tarea = row[TenpoAreaM_DTO.CD_TAREA].ToString();
+                var tarea = row.CdTArea;
                 if (!dict.ContainsKey(tarea))
                 {
                     dict[tarea] = new Area()
                     {
                         areaCd = tarea,
-                        name = row[TenpoAreaM_DTO.MJ_TANAME].ToString(),
-                        category = row[TenpoAreaM_DTO.KB_TAREA].ToString(),
-                        kbManseki = row[TenpoAreaM_DTO.KB_MANSEKI].ToString(),
-                        seatAvailableCategory = row[TenpoAreaM_DTO.KB_DISPCAPA].ToString(),
+                        name = row.MjTAName,
+                        category = row.KbTArea,
+                        kbManseki = row.KbManseki,
+                        seatAvailableCategory = row.KbDispCapa,
                         visitors = new List<Visitor>()
                     };
-                    dict[tarea].cameraCd = row[WebCameraM_DTO.CD_CAMERA].ToString();
-                    if (row[VisitorDispAreaM_DTO.NO_DISPAREA] != DBNull.Value)
-                    {
-                        dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
-                    }
+                    dict[tarea].cameraCd = row.CdCamera;
                 }
-                else
+
+                if (row.NoDispArea != null)
                 {
-                    if (row[VisitorDispAreaM_DTO.NO_DISPAREA] != DBNull.Value)
-                    {
-                        dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
-                    }
+                    dict[tarea].dispAreaNo.Add(row.NoDispArea);
                 }
             }
 

@@ -402,11 +402,9 @@ var app = {
             //初期データ取得
             L3Common.get(L30305Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
                 function (response) {
-                    //app.areas[L30305Const.AREA_NAME].visitors = []
-                    //L30305Model.Data = {};
                     if (!L3Common.isNullOrEmpty(response.TaitenCustomer)) {
                         response.TaitenCustomer.forEach(function (customer) {
-                            var visitor = app.areas[L30305Const.AREA_NAME].visitors.find(function(elm) {
+                            var visitor = app.areas[L30305Const.AREA_NAME].visitors.find(function (elm) {
                                 return elm.id == customer.CdRtt && elm.chipNo == customer.NoRchip;
                             });
                             if (L3Common.isNullOrEmpty(visitor)) {
@@ -447,8 +445,8 @@ var app = {
                                 visitor.companionImages[i] = customer.MjSkaoimgs[i];
                             }
                         });
-                        for(var i = 0; i < app.areas[L30305Const.AREA_NAME].visitors.length; i++) {
-                            var v = response.TaitenCustomer.find(function(elm) {
+                        for (var i = 0; i < app.areas[L30305Const.AREA_NAME].visitors.length; i++) {
+                            var v = response.TaitenCustomer.find(function (elm) {
                                 return app.areas[L30305Const.AREA_NAME].visitors[i].id == elm.CdRtt &&
                                        app.areas[L30305Const.AREA_NAME].visitors[i].chipNo == elm.NoRchip;
                             });
@@ -457,6 +455,11 @@ var app = {
                             }
                         }
                     }
+                    else {
+                        // 退店客リストが空の場合はリストを空にする
+                        app.areas[L30305Const.AREA_NAME].visitors.splice(0, app.areas[L30305Const.AREA_NAME].visitors.length);
+                    }
+
                     app.ev.trigger(L30305Const.EVENT.GET_CLOSEDDATA, null)
 
                     if (flgMount) {
@@ -537,11 +540,7 @@ var app = {
                 zidx: 999
             });
         }
-
     }
-
-
-
 })();
 
 
@@ -563,19 +562,15 @@ $(function () {
             return L30305Const.FUNC_ID + '@' + L30305Model.Setting.CdKaisya + L30305Model.Setting.CdTenpo;
         };
     }
-    gPushQueue.pushIntervalTimer = 2000;
+    gPushQueue.pushIntervalTimer = 1000;
 
 
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
-        pushData.forEach(function (elm) {
-            if (!L3Common.isNullOrEmpty(L30305Model.NofityNo[elm.id])) {
-                //該当する処理IDで且つ画面操作中でなければデータ再取得および再描画を実施
-                if (!this._isDragging) {
-                    L30305Biz.GetData(false);
-                }
-            }
-        });
+        //該当する処理IDで且つ画面操作中でなければデータ再取得および再描画を実施
+        if (!this._isDragging) {
+            L30305Biz.GetData(false);
+        }
     });
 
 
