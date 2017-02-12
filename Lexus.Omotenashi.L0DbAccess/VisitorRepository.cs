@@ -561,7 +561,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="pAreaCd"></param>
         /// <returns></returns>
         public int CreateVehicle(string kaisyaCd, string tenpoCd, decimal rttCd, 
-            decimal vehicleId, string pAreaCd, string workStatusCd, CarWashReservationDTO carWashDTO)
+            decimal vehicleId, string pAreaCd, string workStatusCd, VehicleWashReservationDTO carWashDTO)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- 初期ステータス登録　車両ステータス追加(AC9L30312) ");
@@ -645,7 +645,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="vehicleId"></param>
         /// <param name="pAreaCd"></param>
         /// <returns></returns>
-        public int UpdateVehicleData(string kaisyaCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, CarWashReservationDTO carWashDTO)
+        public int UpdateVehicleData(string kaisyaCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, VehicleWashReservationDTO carWashDTO)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- 初期ステータス登録　車両ステータス更新(AC9L30312) ");
@@ -768,7 +768,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd"></param>
         /// <param name="vehicleId"></param>
         /// <returns></returns>
-        public int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, CarWashReservationDTO carWashDTO)
+        public int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, VehicleWashReservationDTO carWashDTO)
         {
             var sb = new StringBuilder();
 
@@ -852,24 +852,24 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="vehicleId"></param>
         /// <returns></returns>
-        public CarWashReservationDTO GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId)
+        public VehicleWashReservationDTO GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId)
         {
             var sb = new StringBuilder();
 
             sb.AppendLine(" -- 初期ステータス登録(車両の予約情報取得)(AC9L30312) ");
-            sb.AppendLine(" SELECT                                            ");
-            sb.AppendLine("   L225T.CD_YOYAKU,                                ");
-            sb.AppendLine("   L315T.DD_WASHPLAN,                              ");
-            sb.AppendLine("   L315T.NO_WASH                                   ");
-            sb.AppendLine(" FROM                                              ");
-            sb.AppendLine("   TVWL225T L225T                                  ");
-            sb.AppendLine(" LEFT JOIN TVWL315T L315T                          ");
-            sb.AppendLine("        ON L315T.CD_KAISYA = :CD_KAISYA            ");
-            sb.AppendLine("       AND L315T.CD_TENPO  = :CD_TENPO             ");
-            sb.AppendLine("       AND L315T.CD_VCL    = :CD_VCL               ");
-            sb.AppendLine("       AND L225T.CD_YOYAKU = L315T.CD_YOYAKU       ");
-            sb.AppendLine(" WHERE                                             ");
-            sb.AppendLine("       L225T.CD_RTT = :CD_RTT                      ");
+            sb.AppendLine("SELECT                                             ");
+            sb.AppendLine("  L315T.CD_YOYAKU,                                 ");
+            sb.AppendLine("  L315T.DD_WASHPLAN,                               ");
+            sb.AppendLine("  L315T.NO_WASH                                    ");
+            sb.AppendLine("FROM                                               ");
+            sb.AppendLine("  TVWL315T L315T                                   ");
+            sb.AppendLine("LEFT JOIN TVWL225T L225T                           ");
+            sb.AppendLine("       ON L225T.CD_RTT    = :CD_RTT                ");
+            sb.AppendLine("      AND L315T.CD_YOYAKU = L225T.CD_YOYAKU        ");
+            sb.AppendLine("WHERE                                              ");
+            sb.AppendLine("      L315T.CD_KAISYA = :CD_KAISYA                 ");
+            sb.AppendLine("  AND L315T.CD_TENPO  = :CD_TENPO                  ");
+            sb.AppendLine("  AND L315T.CD_VCL    = :CD_VCL                    ");
 
             DbCommand cmd = Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -882,7 +882,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             var dt = new DataTable();
             Fill(dt, cmd);
 
-            var dto = new CarWashReservationDTO();
+            var dto = new VehicleWashReservationDTO();
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
             return dto;

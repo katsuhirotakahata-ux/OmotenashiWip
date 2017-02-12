@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 洗車予約情報DTO
     /// </summary>
-    public class CarWashReservationDTO
+    public class VehicleWashReservationDTO
     {
         /// <summary>
         /// 作業実績Ｎｏ
