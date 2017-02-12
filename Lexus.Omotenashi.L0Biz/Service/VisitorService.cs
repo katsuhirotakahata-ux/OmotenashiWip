@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="arg">受付情報データクラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null)
         {
             Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
@@ -146,6 +146,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
+
+            //if (String.IsNullOrEmpty(pAreaCd))
+            //    throw new ArgumentException("Argment Err (pAreaCd)");
 
             //初期店内エリアCDを取得
             string tareaCd = null;
