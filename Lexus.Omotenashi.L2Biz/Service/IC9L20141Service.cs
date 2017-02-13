@@ -49,6 +49,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #region 非公開定数
 
         /// <summary>
+        /// 来店目的分類：サービス
+        /// </summary>
+        private const string RaitenMokutekiService = "1";
+
+        /// <summary>
         /// 来店目的分類：洗車
         /// </summary>
         private const string RaitenMokutekiSensha = "2";
@@ -365,9 +370,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             foreach (DataRow dr in dt.Rows)
             {
                 string kbMokuteki = dr["KB_MOKUTEKI"].ToString();
-                if (kbMokuteki != RaitenMokutekiSensha)
+                if ((kbMokuteki != RaitenMokutekiSensha) && (kbMokuteki != RaitenMokutekiService))
                 {
-                    // 洗車以外の目的の場合、洗車予約をキャンセル
+                    // 来店目的が洗車でもサービスでもない場合、洗車予約をキャンセル
                     l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty);
                     break;
                 }

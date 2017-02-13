@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId);
 
         /// <summary>
-        /// 来店目的分類を確認し洗車以外の場合、洗車予約をキャンセル
+        /// 来店目的分類を確認し、洗車でもサービスでもない場合、洗車予約をキャンセル
         /// </summary>
         /// <param name="xmlData">Xmlデータ</param>
         /// <returns></returns>

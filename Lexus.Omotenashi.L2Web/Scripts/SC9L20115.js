@@ -973,6 +973,7 @@ function ReloadCarWaitTime() {
 
 // 戻り予定時間の取得
 function GetModoriTime(targetChip) {
+
     // 予約有の場合は処理しない
     if ($(targetChip).find("#YoyokuFlg").val() == "1") {
         return;
@@ -981,18 +982,20 @@ function GetModoriTime(targetChip) {
     var mokutekiCd = $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki");
     var matiazukbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
 
-    if (mokutekiCd == "2" && matiazukbn == "1")
+    // 来店目的分類が"1"サービス 又は "2"洗車の場合
+    if (mokutekiCd == "1" || mokutekiCd == "2")
     {
-        $(targetChip).find(".hkYoteiDate").prop('disabled', true);
-        $(targetChip).find(".hkYoteiTime").prop('disabled', true);
-    }
-    else
-    {
-        $(targetChip).find(".hkYoteiDate").prop('disabled', false);
-        $(targetChip).find(".hkYoteiTime").prop('disabled', false);
-    }
+        // 待ち/外出区分により「戻り予定日」「戻り予定時間」の活性・非活性を切り替える
+        if (matiazukbn == "1") {
+            $(targetChip).find(".hkYoteiDate").prop('disabled', true);
+            $(targetChip).find(".hkYoteiTime").prop('disabled', true);
+        }
+        else {
+            $(targetChip).find(".hkYoteiDate").prop('disabled', false);
+            $(targetChip).find(".hkYoteiTime").prop('disabled', false);
+        }
 
-    if (mokutekiCd == "2") {
+        // 戻り予定日時を取得する
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
             KokyakuId: $(targetChip).find("#KokyakuId").val(),
@@ -1010,6 +1013,11 @@ function GetModoriTime(targetChip) {
                 $(targetChip).find(".hkYoteiTime").val(data.ModoriTime);
             }
         });
+    }
+    else
+    {
+        $(targetChip).find(".hkYoteiDate").prop('disabled', false);
+        $(targetChip).find(".hkYoteiTime").prop('disabled', false);
     }
 }
 

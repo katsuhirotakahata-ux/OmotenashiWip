@@ -287,7 +287,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdRaitenMokuteki">来店目的コード</param>
         /// <returns>来店目的情報</returns>
-        public DataTable GetKbRaitenMokuteki(string kaisyaCd, string tenpoCd, decimal cdRaitenMokuteki)
+        public DataTable GetKbRaitenMokuteki(string kaisyaCd, string tenpoCd, string cdRaitenMokuteki)
         {
             DataTable dt = new DataTable();
 

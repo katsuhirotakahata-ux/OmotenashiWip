@@ -1599,7 +1599,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20141Service.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
 
-                    //来店目的分類を確認し洗車以外の場合、洗車予約をキャンセル
+                    //来店目的分類を確認し、洗車でもサービスでもない場合、洗車予約をキャンセル
                     l2ServiceContext.IC9L20141Service.CheckCarWashCancel(xmlData);
 
                     // トランザクション終了[コミット]
