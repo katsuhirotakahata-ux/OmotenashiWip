@@ -258,7 +258,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 洗車予約が未取得の場合洗車予約を作成する
-            washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo);
+            washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
 
             // 取得した値で来店通知テーブルの洗車予約情報を更新
             this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiId, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), KbWashMoto);
