@@ -437,10 +437,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                  r.DT_WORKSTART) == true)
                     {
                         // 時間枠に登録
+                        r.DT_WORKSTART = s.StartTime;
+                        r.DT_WORKCOMP = s.EndTime;
                         if (s.data.Count > 1)
-                        {
                             r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                        }
+                        else
+                            r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NONE;
                         r.delete = true;
                         s.data.Add(r);
                         s.data.Add(r);
@@ -463,7 +465,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (free.Any())
                 {
                     var elm = free.First();
+                    elm.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                     elm.DT_WORKSTART = s.StartTime;
+                    elm.DT_WORKCOMP = s.EndTime;
                     s.data.Add(elm);
                     washList.data.Add(elm);
                     free.RemoveAt(0);
@@ -475,7 +479,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             while (free.Any())
             {
                 // 最終枠に詰め込む
-                washList.TimeTable.Last().schedule.Last().data.Add(free.First());
+                var elm = free.First();
+                var s = washList.TimeTable.Last().schedule.Last();
+                elm.DT_WORKSTART = s.StartTime;
+                elm.DT_WORKCOMP = s.EndTime;
+                s.data.Add(elm);
                 free.RemoveAt(0);
             }
 
