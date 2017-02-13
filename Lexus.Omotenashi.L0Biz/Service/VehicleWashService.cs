@@ -65,12 +65,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>洗車待ち時間(分)</returns>
         public int GetWashWaitTime(string cdKaisya, string cdTenpo)
         {
-#if DEBUG
-            // stub
-            return 90;
-#else
-            return 0;
-#endif
+            // 洗車日
+            var washDate = DateTime.Now.ToString("yyyyMMdd");
+
+            // 洗車待ちリスト取得
+            var washInfoList = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, string.Empty);
+
+            // 洗車計画
+            var washPlan = CreateWashPlan(cdKaisya, cdTenpo, washDate, WashListType.WashWaitTime, washInfoList);
+
+            // 待ち時間
+            int min = 0;
+
+            // 現在時刻
+            var now = DateTime.Now;
+
+            // 洗車計画内のタイムテーブル
+            foreach (var data in washPlan.TimeTable)
+            {
+                // 時間割
+                foreach (var t in data.schedule)
+                {
+                    var endTime = t.EndTime; // 終了時刻
+                    if (endTime >= now)
+                    {
+                        var scheduleCount = t.data.Count; // スケジュール件数
+
+                        // タイムテーブル内に洗車スケジュールが存在しない場合
+                        if (scheduleCount == 0)
+                        {
+                            min = (t.StartTime - now).Minutes;
+                            return min;
+                        }
+                    }
+                }
+            }
+
+            return min;
         }
         #endregion
 

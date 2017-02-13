@@ -289,6 +289,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // パラメータ．処理タイプが「1：受付修正」の場合
                     //AC9L30312_来店者情報登録APIの呼び出し
                     rnt = l0ServiceContent.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+
+                    // 洗車予約の確定処理
+                    l0ServiceContent.ReceptionService.CarWashReservComplete(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
                 }
 
                 // トランザクション終了[コミット]

@@ -764,6 +764,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     notifyEntity.CdYoyaku = info.PlanInfoList[0].CdYoyaku;
                 }
 
+                // 「作業完了日」「作業完了予定時間」
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.DdSgyoed = info.PlanInfoList[0].DdSgyoed;
+                    notifyEntity.TmSgyoed = info.PlanInfoList[0].TmSgyoed;
+                }
+
                 //複数予約フラグ
                 if (info.PlanInfoList != null && info.PlanInfoList.Count > 1)
                 {

@@ -24,6 +24,7 @@ using System.IO;
 using System.Reflection;
 using System.Diagnostics;
 using System.Linq;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -471,7 +472,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     NoTel = item.NoTel,
                                     DdHkyotei = item.DdHkyotei,
                                     TmHkyotei = item.TmHkyotei,
-                                    MjSntagyme = item.MjSntagyme
+                                    MjSntagyme = item.MjSntagyme,
+                                    DdSgyoed = item.DdSgyoed,
+                                    TmSgyoed = item.TmSgyoed
                                 });
                             }
 
@@ -488,7 +491,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 cnt = -1;
                             }
 
-                            if (cnt != -1) 
+                            if (cnt != -1)
                             {
                                 if (cnt > 0)
                                 {
@@ -627,7 +630,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         //}
                                         //else
                                         //{
-                                            carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
+                                        carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
                                         //}
                                     }
                                     else
@@ -725,7 +728,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 {
                                     l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
                                 }
-                                else {
+                                else
+                                {
                                     l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
                                 }
 
@@ -757,7 +761,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 }
                                 else
                                 {
-                                    cnt = - 1;
+                                    cnt = -1;
                                 }
 
                                 if (cnt != -1)
@@ -1213,6 +1217,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // Message
             string message = string.Empty;
 
+            // 作業終了時間
+            string tmSagyoed = string.Empty;
+
             try
             {
                 // エビデンス出力
@@ -1223,6 +1230,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 // トランザクション開始
                 l2ServiceContext.Start();
+
+                l0ServiceContext = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, l2ServiceContext);
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
@@ -1253,12 +1262,22 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
+                             if (dto.CdYoyaku == 0){
+                                 // 来店予約がない場合、洗車予約取得処理実行
+                                 WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
+                                     xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
+
+                                 tmSagyoed = washInfo.WashEndTime.ToString("HHmm");
+
+                             }
+
                             // お出迎え対応スタッフ情報の更新
                             resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
                         }
                     }
                     else
                     {
+
                         //リクエストXML.キャンセルフラグ＝1の場合
                         if (dto.CdUkest != CONST_UKETSUKECODE_10 || xmlData.WelcomeStaffCode != dto.CdWelst)
                         {
@@ -1267,6 +1286,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
+
+                            if (dto.CdYoyaku == 0)
+                            {
+                                // 来店予約がない場合、洗車予約キャンセル処理を実施
+                                l0ServiceContext.ReceptionService.CarWashReservationCancel(
+                                    xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
+                            }
+
+                            // お出迎え対応スタッフ情報の更新
                             resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
                         }
                     }
@@ -1286,6 +1314,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         parameters.Add("TUTI", dto.CdRtt.ToString());
                         parameters.Add("FGCANCEL", xmlData.FgCancel);
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2200", parameters);
+
+                        // 洗車待ち目安への通知
+                        l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2320", null);
                     }
                 }
             }
@@ -1316,7 +1347,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             finally
             {
                 // ResponseXML生成
-                resData = l2ServiceContext.IC9L20134Service.CreateResponseXml(resultCode, message, rcvTime);
+                resData = l2ServiceContext.IC9L20134Service.CreateResponseXml(resultCode, message, tmSagyoed, rcvTime);
 
                 using (StringWriter writer = new StringWriter())
                 {
@@ -1617,7 +1648,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     
                     //来店通知（AS,警備用）への通知
                     parameters = new Dictionary<string, string>();
-                    parameters.Add("TUTI", dto.CdRtt.ToString());                    
+                    parameters.Add("TUTI", dto.CdRtt.ToString());
                     l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", parameters);
                 }
                 catch (WebServiceException wex)

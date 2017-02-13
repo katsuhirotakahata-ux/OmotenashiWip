@@ -395,6 +395,36 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// ƒƒ‚
+        /// </summary>
+        [Column("MJ_MEM")]
+        public string MjMem { get; set; }
+
+        /// <summary>
+        /// ì‹ÆI—¹”NŒ“ú
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// ì‹ÆI—¹ŠÔ
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoed { get; set; }
+
+        /// <summary>
+        /// ôÔNo
+        /// </summary>
+        [Column("NO_WASH")]
+        public decimal? NoWash { get; set; }
+
+        /// <summary>
+        /// ôÔ—\–ñæ“¾Œ³‹æ•ª
+        /// </summary>
+        [Column("KB_WASHMOTO")]
+        public string KbWashMoto { get; set; }
     }
 }
 
