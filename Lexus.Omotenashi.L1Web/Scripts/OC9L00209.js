@@ -605,6 +605,12 @@ OC9L00209.changedMokuteki = function() {
     OC9L00209.selectedReserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
     $('#OC9L00209-nyusyukko-select').hide();
   }
+
+  // 来店受付詳細画面での来店目的変更
+  if (typeof OC9L00212 == 'function' &&
+    typeof OC9L00212.changeMokuteki == 'function') {
+    OC9L00212.changeMokuteki(OC9L00209.getMokutekiBunrui(mokuteki));
+  }
 };
 
 /**
@@ -736,6 +742,20 @@ OC9L00209.isMokuteki = function (data) {
     }
   }
   return true;
+};
+
+/**
+ * 目的コードに対応した目的分類を取得します。
+ * @param {string} mokutekiCd - 目的コード
+ * @return {string} 目的分類
+ */
+OC9L00209.getMokutekiBunrui = function(mokutekiCd) {
+  for (var i = 0; i < OC9L00209.reservation.mokutekiList.length; i++) {
+    if (OC9L00209.reservation.mokutekiList[i].mokutekiCd == mokutekiCd) {
+      return OC9L00209.reservation.mokutekiList[i].mokutekiBunrui;
+    }
+  }
+  return '';
 };
 
 /**
