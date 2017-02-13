@@ -77,5 +77,30 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
         List<SystemSettingDTO> GetSettingMaster(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 車両ステータスの洗車計画を登録/削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="div">1:登録、2:削除</param>
+        /// <param name="cdVcl"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="no_wash"></param>
+        /// <returns></returns>
+        int UpdateReservCancelVehicleStatus(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, string washPlan, int? no_wash);
+
+        /// <summary>
+        /// 車両作業実績の洗車計画を登録/削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="div">1:登録、2:削除</param>
+        /// <param name="cdVcl"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="no_wash"></param>
+        /// <returns></returns>
+        int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash);
+
     }
 }
