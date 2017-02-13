@@ -837,6 +837,26 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string COMPLETE = "30";
             }
             #endregion
+
+            #region 予約作成工程
+            public static class CD_YOYAKU_MAKE
+            {
+                /// <summary>
+                /// 0:SMB
+                /// </summary>
+                public const string SMB = "0";
+
+                /// <summary>
+                /// 1:予約
+                /// </summary>
+                public const string RESERV = "1";
+
+                /// <summary>
+                /// 2:受付
+                /// </summary>
+                public const string RECEPTION = "2";
+            }
+            #endregion
         }
 
         public static class DB_SMB

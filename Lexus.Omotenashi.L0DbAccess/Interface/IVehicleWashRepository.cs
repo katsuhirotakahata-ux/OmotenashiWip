@@ -136,6 +136,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd);
 
         /// <summary>
+        /// 拭上待ち車両と対象の拭上作業員が作業中の車両情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        List<WashInfoDTO> GetWipeInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd);
+
+        /// <summary>
         /// 指定された洗車車両の個人情報取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
