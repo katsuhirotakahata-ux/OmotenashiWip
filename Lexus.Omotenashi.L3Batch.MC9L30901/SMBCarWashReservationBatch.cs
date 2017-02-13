@@ -53,7 +53,9 @@ namespace Lexus.Omotenashi.L3Batch
                 cont.SMBCarWashReservation.SMBCarWashReserv(commonKey.KaisyaCd, commonKey.TenpoCd);
                 
                 // コミット
-                cont.Success();
+                //cont.Success();
+                // ロールバック
+                cont.Abort();
 
                 // 更新された通知IDを取得する
                 List<string> rttIdList = cont.SMBCarWashReservation.GetUpdateCdRttList();
