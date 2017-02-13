@@ -4,15 +4,46 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
     /// <summary>
-    /// サンプルDTO
+    /// MC9L30901DTO
     /// </summary>
-    public class MC9L30901SampleDTO
+    public class MC9L30901DTO
     {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 車両コード
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("CD_YOYAKU")]
+        public string CdYoyaku { get; set; }
+
         /// <summary>
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
         public string CdRtt { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時間(洗車の完了予定時間)
+        /// </summary>
+        [Column("DT_WORKCOMP")]
+        public DateTime DtWorkcomp { get; set; }
+
     }
 
 
