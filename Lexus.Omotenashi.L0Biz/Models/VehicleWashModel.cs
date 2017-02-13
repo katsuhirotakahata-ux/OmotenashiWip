@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     /// <summary>
     /// 予約登録情報
     /// </summary>
-    public class VehicleWashReservationInfo
+    public class VehicleWashReservInfo
     {
         /// <summary>
         /// 会社コード
@@ -239,9 +239,14 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public bool IsBinFull() 
         {
             bool ret = true;
+
+            // 予約枠がない
+            if (this.MaxSetCnt == 0) 
+                return ret;
+
+            // 指定時枠に埋まっているか確認する
             for (int i = 0; i < schedule.Count; i++) 
             {
-                // 指定時枠に埋まっているか確認する
                 if (schedule[i].data.Count == 0) 
                 {
                     ret = false;

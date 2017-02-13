@@ -146,7 +146,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 無料の予約を登録する
         /// </summary>
-        private WashWaitInfo SetFreeReservWash(VehicleWashReservationInfo Data, WashWaitInfo washData)
+        private WashWaitInfo SetFreeReservWash(VehicleWashReservInfo Data, WashWaitInfo washData)
         {
             // 洗車予約を登録する
             TVWL315T_DTO dto = new TVWL315T_DTO();
@@ -186,7 +186,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 固定の予約を登録する
         /// </summary>
-        private WashWaitInfo SetFixedReservWash(VehicleWashReservationInfo Data, WashWaitInfo washData, WashInfoDTO wData)
+        private WashWaitInfo SetFixedReservWash(VehicleWashReservInfo Data, WashWaitInfo washData, WashInfoDTO wData)
         {
             // 洗車予約を登録する
             TVWL315T_DTO dto = new TVWL315T_DTO();
@@ -510,7 +510,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private WashWaitInfo GetFreeWashFrame(List<TimeTable> timeSchedule,
                                               WashListType mode,
-                                              VehicleWashReservationInfo reservData = null)
+                                              VehicleWashReservInfo reservData = null)
         {
             WashWaitInfo rData = new WashWaitInfo();
             DateTime now = DateTime.Now;
@@ -574,7 +574,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
-                                               VehicleWashReservationInfo reservData)
+                                               VehicleWashReservInfo reservData)
         {
             WashWaitInfo rData = new WashWaitInfo();
             DateTime now = DateTime.Now;

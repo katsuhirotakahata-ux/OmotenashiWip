@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 KB_RESERV = "01",
                 NO_WASH = 1
             });
-            VehicleWashReservationInfo reserv = new VehicleWashReservationInfo()
+            VehicleWashReservInfo reserv = new VehicleWashReservInfo()
                 {
                     cdKaisya = cdKaisya,
                     cdTenpo = cdTenpo,
@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             List<TimeTable> timeSchedule =
                 accessor.Invoke("CreateTimeSchedule", cdKaisya, cdTenpo, targetDate) as List<TimeTable>;
             VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
-            VehicleWashReservationInfo reservData = new VehicleWashReservationInfo()
+            VehicleWashReservInfo reservData = new VehicleWashReservInfo()
                 {
                     cdKaisya = cdKaisya,
                     cdTenpo = cdTenpo,
