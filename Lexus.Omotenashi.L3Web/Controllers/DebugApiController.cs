@@ -624,6 +624,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return View(this.Model);
         }
 
+        /// <summary>
+        /// お客様チップ作成
+        /// </summary>
+        public ActionResult test()
+        {
+            this.Model = this.UserInfo;
+
+            try
+            {
+
+                this.Context.Start();
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
+
+                a.VehicleWash.SetFreeReservWash("01", "77 ", 10, 10);
+
+                this.Context.Success();
+            }
+            catch (Exception e) 
+            {
+                this.Context.Abort();
+            }
+
+            return View(this.Model);
+        }
 
         /// <summary>
         /// お客様チップ作成

@@ -351,7 +351,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             // ターゲット開始枠を探す
             for (int i = 0; i < schedule.Count; i++) 
             {
-                if (schedule[i].StartTime <= TargetTime && TargetTime < schedule[i].StartTime) 
+                if (schedule[i].StartTime <= TargetTime && TargetTime < schedule[i].EndTime) 
                 {
                     stIndex = i;
                     break;
@@ -388,9 +388,10 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             for (int i = 0; i < this.schedule.Count; i++) 
             {
                 // 終了時間より後の時
-                if (this.schedule[i].EndTime < DateTime.Now && this.schedule[i].data.Count == 0)
+                if (this.schedule[i].EndTime > DateTime.Now && this.schedule[i].data.Count == 0)
                 {
                     ret = i;
+                    break;
                 }
             }
             return ret;
