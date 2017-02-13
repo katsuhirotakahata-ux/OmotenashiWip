@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(washPlan))
                 throw new ArgumentException("Argment Err (washPlan)");
 
-            return SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
+            return SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
         }
 
         /// <summary>
@@ -237,7 +237,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (cdYoyaku == null)
                         throw new ArgumentException("Argment Err (cdYoyaku)");
 
-                    cnt = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RECEPT, cdVcl, null, null, cdYoyaku, null);
+                    cnt = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_RECEPT, cdVcl, null, null, cdYoyaku, null);
                     break;
                 case CANCEL_RAITEN:
 
@@ -245,7 +245,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (rttId == null)
                         throw new ArgumentException("Argment Err (rttId)");
 
-                    cnt = SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null, rttId);
+                    cnt = SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, null, null, null, rttId);
                     break;
             }
 
@@ -255,61 +255,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 予約キャンセルをする
         /// </summary>
-        private int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, string washPlan, int? washNo, decimal? cdYoyaku, decimal? rttId)
+        private int SetReservWashCancelCommon(string cdKaisya, string cdTenpo, string div, decimal cdVcl, string washPlan, int? washNo, decimal? cdYoyaku, decimal? rttId)
         {
+            int result = 0;
             int cnt = 0;
 
             // 作業実績Noの取得
             int? workActNo = this.DbContext.VehicleWash.GetNowWorkActNo(cdKaisya, cdVcl);
             if (workActNo == null)
-            {
                 throw new ApplicationException(string.Format("DB UpDate Error (GetNowWorkActNo:Get work No Error) param:cdkaisya:{0}, cdVcl:{1}", cdKaisya, cdVcl));
-            }
 
             // 車両作業実績テーブルの洗車No、計画日をNULL更新する
             cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, washPlan, washNo);
-
-            if (cnt == 0)
-            {
-                throw new ApplicationException("DB Update Err (AC9L30914 UpdateReservCancelWorkActual " +
-                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
-                                                               " tenpoCd:" + cdTenpo +
-                                                               " div:" + div +
-                                                               " cdVcl:" + cdVcl +
-                                                               " workActNo:" + workActNo +
-                                                               " washPlan:" + (washPlan != null ? washPlan : "null") +
-                                                               " washNo:" + (washNo != null ? washNo.ToString() : "null"));
-            }
-
+            if (cnt == 0) result = 1;
 
             // 車両ステータステーブルの洗車No、計画日をNULL更新する
             cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, rttId, washPlan, washNo);
-            if (cnt == 0)
-            {
-                throw new ApplicationException("DB Update Err (AC9L30914 UpdateReservCancelVehicleStatus " +
-                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
-                                                               " tenpoCd:" + cdTenpo +
-                                                               " div:" + div +
-                                                               " rttId:" + (rttId != null ? rttId.ToString() : "null") +
-                                                               " washPlan:" + (washPlan != null ? washPlan : "null") +
-                                                               " washNo:" + (washNo != null ? washNo.ToString() : "null"));
-            }
-
+            if (cnt == 0) result = 2;
 
             // 予約をキャンセルする
             cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, div, washPlan, washNo, cdYoyaku, rttId);
-            if (cnt == 0)
+            if (cnt == 0) result = 3;
+
+            // 登録エラー
+            if (result != 0) 
             {
-                throw new ApplicationException("DB Update Err (AC9L30914 UpdateReservCancel " +
-                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
-                                                               " tenpoCd:" + cdTenpo +
-                                                               " div:" + div +
-                                                               " washPlan:" + (washPlan != null ? washPlan : "null") +
-                                                               " washNo:" + (washNo != null ? washNo.ToString() : "null") +
-                                                               " cdYoyaku:" + (cdYoyaku != null ? cdYoyaku.ToString() : "null") +
-                                                               " rttId:" + (rttId != null ? rttId.ToString() : "null"));
+                throw new ApplicationException(
+                    string.Format("DB Update Err (AC9L30914 SetReservWashCancel kaisyaCd:{0} tenpoCd:{1} div:{2} cdVcl:{3} workActNo:{4} washPlan:{5} washNo:{6} cdYoyaku:{7} rttId:{8}",
+                                                                                cdKaisya, cdTenpo, div, cdVcl, workActNo, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
             }
-            return cnt;
+
+            return result;
         }
         #endregion
 
@@ -861,7 +837,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return nIdx;
         }
 
-
         /// <summary>
         /// タイムスケジュールを作成する
         /// </summary>
@@ -932,5 +907,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
+        #region 共通処理
+        /// <summary>
+        /// log出力用にデータを変換する
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        private string GetLogString(object val) 
+        {
+            return (val == null ? val.ToString() : "null");
+        }
+        #endregion
     }
 }
