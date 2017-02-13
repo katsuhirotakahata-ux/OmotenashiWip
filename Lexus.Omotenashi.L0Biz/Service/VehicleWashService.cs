@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 custmrSei = "姓"
             }).ToList();
 #else
-            return new List<WashWaitVehicleInfo>();
+            return CreateWashPlan(cdKaisya, cdTenpo);
 #endif
         }
 
@@ -430,7 +430,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo"></param>
         /// <param name="targetDate"></param>
         /// <param name="mode"></param>
-        /// <param name="targetList"></param>
+        /// <param name="targetList">挿入データ</param>
         /// <param name="reserv"></param>
         /// <returns></returns>
         private WashWaitList CreateWashPlan(string cdKaisya, string cdTenpo, string targetDate,
@@ -456,32 +456,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 無料枠取得
-            List<WashInfoDTO> free = targetList.Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.FREE).OrderBy(o => o.DT_WORKCOMP).ToList();
+            List<WashInfoDTO> free = targetList
+                .Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.FREE)
+                .OrderBy(o => o.DT_WORKCOMP)
+                .ToList();
 
             // 予約枠取得
-            List<WashInfoDTO> reserv = targetList.Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.RESERV).OrderBy(o => o.DT_WORKCOMP)
-            // 開始時間を算出
-            //for (int i = 0; i < reserv.Count; i++)
-            //{
-            //    reserv[i] = SetWarkStartTime(timeSchedule, reserv[i]);
-            //}
-            .Select(r => SetWorkStartTime(timeSchedule, r)).ToList();
+            List<WashInfoDTO> reserv = targetList
+                .Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.RESERV)
+                .OrderBy(o => o.DT_WORKCOMP)
+                // 開始時間を算出
+                .AsParallel().AsOrdered()
+                .Select(r => SetWorkStartTime(timeSchedule, r)).ToList();
 
             // 全スケジュールを組み直す
             foreach (TimeTable timeTable in timeSchedule)
             {
 
                 // 詳細の時間
-                //for (int j = 0; j < timeSchedule[i].schedule.Count; j++)
-                foreach (TimeSchedule schedule in timeTable.schedule)
+                foreach(TimeSchedule schedule in timeTable.schedule)
                 {
                     // 予約枠から確認する
                     foreach (WashInfoDTO r in reserv.Where(r => r.delete == false))
                     {
-                        // 予約登録済み
-                        //if (reserv[k].delete == true) 
-                        //    continue;
-
                         // 枠の終了時間 < 予約の開始時間となったらやめる
                         if (schedule.EndTime < r.DT_WORKSTART)
                             continue;
@@ -757,6 +754,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 1時間当たりの洗車時時間を取得する
             List<WashHourMasterDTO> master = this.DbContext.VehicleWash.GetOneHourParameter(cdKaisya, cdTenpo, targetDate);
 
+            DateTime now = DateTime.Now;
+            int year = now.Year;
+            int month = now.Month;
+            int day = now.Day;
+
             // タイムスケジュール
             List<TimeTable> data = new List<TimeTable>();
 
@@ -766,7 +768,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // タイム
                 TimeTable work = new TimeTable();
                 work.param = new WashHourMasterDTO();
-                work.param.DD_WASHPLAN = DateTime.Now.ToString("yyyyMMdd");
+                work.param.DD_WASHPLAN = now.ToString("yyyyMMdd");
                 work.param.TM_WASHHOUR = i;
                 work.param.NO_HOURSPEC = 0;
                 work.MaxSetCnt = 0;           // スケジュールに登録可能な台数
@@ -782,39 +784,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         break;
                     }
                 }
-
-                /* 枠がないところ全時間とする */
+                 /* 枠がないところ全時間とする */
                 if (work.param.NO_HOURSPEC == 0)
                 {
                     TimeSchedule sc = new TimeSchedule();
-                    int hour = int.Parse(work.param.DD_WASHPLAN.Substring(0, 4));
-                    int month = int.Parse(work.param.DD_WASHPLAN.Substring(4, 2));
-                    int day = int.Parse(work.param.DD_WASHPLAN.Substring(6, 2));
-                    sc.StartTime = new DateTime(hour, month, day, work.param.TM_WASHHOUR, 0, 0);
-                    sc.EndTime = new DateTime(hour, month, day, work.param.TM_WASHHOUR, 59, 59, 999);
+                    sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 0, 0);
+                    sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 59, 59, 999);
                     // スケジュールを登録する
                     work.schedule.Add(sc);
                 }
                 else 
-                { 
-                int OneHourTime = work.param.GetSpecTime();
+                {               
+                    int OneHourTime = work.param.GetSpecTime();
                     // 時間当たりの枠を作成擦る
                     for (int j = 0; j < work.param.NO_HOURSPEC; j++) 
                     {
                         TimeSchedule sc = new TimeSchedule();
 
-                        int hour = int.Parse(work.param.DD_WASHPLAN.Substring(0, 4));
-                        int month = int.Parse(work.param.DD_WASHPLAN.Substring(4, 2));
-                        int day = int.Parse(work.param.DD_WASHPLAN.Substring(6, 2));
-
-                        sc.StartTime = new DateTime(hour, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
+                        sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
                         if (j == OneHourTime)
                         {
-                            sc.EndTime = new DateTime(hour, month, day, work.param.TM_WASHHOUR, 59, 59, 999);
+                            sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 59, 59, 999);
                         }
                         else 
                         {
-                            sc.EndTime = new DateTime(hour, month, day, work.param.TM_WASHHOUR, (OneHourTime * j + 1), 59);
+                            sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, (OneHourTime * j + 1), 59);
                         }
 
                         // スケジュールを登録する

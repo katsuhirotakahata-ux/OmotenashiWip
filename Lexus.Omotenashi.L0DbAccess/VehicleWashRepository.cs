@@ -335,7 +335,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             var sb = new StringBuilder();
             sb.AppendLine("SELECT                                  ");
-            sb.AppendLine("  L306T.CD_RTT                          ");
+            sb.AppendLine("  L306T.CD_RTT,                         ");
             sb.AppendLine("  L306T.CD_VCL                          ");
             sb.AppendLine("FROM                                    ");
             sb.AppendLine("  TVWL306T L306T                        ");
@@ -383,19 +383,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine("-- 1時間あたりに処理できる台数のマスタを取得(AC9L30914) --");
-            sb.AppendLine("SELECT DD_WASHPLAN  ");
+            sb.AppendLine("SELECT TRIM(DD_WASHPLAN) AS DD_WASHPLAN ");
             sb.AppendLine("     , TM_WASHHOUR ");
             sb.AppendLine("     , NO_HOURSPEC ");
             sb.AppendLine("  FROM TVWL314M ");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA  ");
             sb.AppendLine("   AND CD_TENPO  = :CD_TENPO ");
-            sb.AppendLine("   AND DD_WASHPLAN IN (:ANYONE , :TARGET_DATE) ");
+            sb.AppendLine("   AND TRIM(DD_WASHPLAN) IN (:ANYONE , :TARGET_DATE) ");
             sb.AppendLine("  ORDER BY CD_KAISYA , CD_TENPO , DD_WASHPLAN , TM_WASHHOUR ");
 
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":ANYONE", '*');
+            cmd.Add(":ANYONE", "*");
             cmd.Add(":TARGET_DATE", targetDate);
 
             List<WashHourMasterDTO> Common = new List<WashHourMasterDTO>();
