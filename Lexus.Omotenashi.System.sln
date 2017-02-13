@@ -43,6 +43,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L1Batch.BC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L3Batch.MC9L30501", "Lexus.Omotenashi.L3Batch.MC9L30501\Lexus.Omotenashi.L3Batch.MC9L30501.csproj", "{BED0F263-FA35-4E77-808F-21B8F9F3BA9D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L3Batch.MC9L30901", "Lexus.Omotenashi.L3Batch.MC9L30901\Lexus.Omotenashi.L3Batch.MC9L30901.csproj", "{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -183,6 +185,14 @@ Global
 		{BED0F263-FA35-4E77-808F-21B8F9F3BA9D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{BED0F263-FA35-4E77-808F-21B8F9F3BA9D}.Release|x64.ActiveCfg = Release|x64
 		{BED0F263-FA35-4E77-808F-21B8F9F3BA9D}.Release|x64.Build.0 = Release|x64
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Debug|x64.ActiveCfg = Debug|x64
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Debug|x64.Build.0 = Debug|x64
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Release|x64.ActiveCfg = Release|x64
+		{019B2CBC-5374-4A71-8C12-A291D1ECCDF1}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

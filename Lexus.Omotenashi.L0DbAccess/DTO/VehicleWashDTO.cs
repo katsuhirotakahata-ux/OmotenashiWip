@@ -7,6 +7,93 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
+    public class TVWL313T_DTO
+    {
+        /// <summary>会社コード</summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>車両ID</summary>
+        [Column("CD_VCL")]
+        public decimal CdVcl { get; set; }
+
+        /// <summary>店舗コード</summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>予約ID</summary>
+        [Column("CD_YOYAKU")]
+        public decimal? CdYoyaku { get; set; }
+
+        /// <summary>来店通知ID</summary>
+        [Column("CD_RTT")]
+        public decimal? CdRtt { get; set; }
+
+        /// <summary>整備開始実績日時</summary>
+        [Column("DT_MAINTST")]
+        public DateTime? DtMaintStart { get; set; }
+
+        /// <summary>整備終了実績日時</summary>
+        [Column("DT_MAINTED")]
+        public DateTime? DtMaintEnd { get; set; }
+
+        /// <summary>整備ステータス</summary>
+        [Column("CD_MAINTSTAT")]
+        public string CdMaintStatus { get; set; }
+
+        /// <summary>洗車計画日</summary>
+        [Column("DD_WASHPLAN")]
+        public string DdWashPlan { get; set; }
+
+        /// <summary>洗車No</summary>
+        [Column("NO_WASH")]
+        public int NoWash { get; set; }
+
+        /// <summary>洗車開始実績日時</summary>
+        [Column("DT_WASHST")]
+        public DateTime? DtWashStart { get; set; }
+
+        /// <summary>洗車終了実績日時</summary>
+        [Column("DT_WASHED")]
+        public DateTime? DtWashEnd { get; set; }
+
+        /// <summary>洗車ステータス</summary>
+        [Column("CD_WASHSTAT")]
+        public string CdWashStatus { get; set; }
+
+        /// <summary>洗車作業社員コード</summary>
+        [Column("CD_WASHSYAIN")]
+        public string CdWashSyain { get; set; }
+
+        /// <summary>拭上開始実績日時</summary>
+        [Column("DT_WIPEST")]
+        public DateTime? DtWipeStart { get; set; }
+
+        /// <summary>拭上終了実績日時</summary>
+        [Column("DT_WIPEED")]
+        public DateTime? DtWipeEnd { get; set; }
+
+        /// <summary>拭上ステータス</summary>
+        [Column("CD_WIPESTAT")]
+        public string CdWipeStatus { get; set; }
+
+        /// <summary>拭上作業社員コード</summary>
+        [Column("CD_WIPESYAIN")]
+        public string CdWipeSyain { get; set; }
+
+        [Column("DT_SAKUSEI")]
+        public DateTime? DtSakusei { get; set; }
+        [Column("DT_KOSIN")]
+        public DateTime? DtKosin { get; set; }
+        [Column("CD_SKSISYA")]
+        public string CdSksiSya { get; set; }
+        [Column("CD_KSNSYA")]
+        public string CdKsnSya { get; set; }
+        [Column("CD_SKSIKINO")]
+        public string CdSksiKino { get; set; }
+        [Column("CD_KSNKINO")]
+        public string CdKsnKino { get; set; }
+    }
 
     public class TVWL315T_DTO
     {
@@ -135,7 +222,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 1時間当たりの能力値を取得する
         /// </summary>
         /// <returns></returns>
-        public int GetSpecTime() 
+        public int GetSpecTime()
         { 
             if (NO_HOURSPEC == 0)
             {
@@ -199,6 +286,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_WORKCOMP")]
         public DateTime DT_WORKCOMP { get; set; }
+
+        /// <summary>
+        /// SC応援区分
+        /// </summary>
+        public string KB_SCSUPPORT { get; set; }
 
         /// <summary>
         /// 削除区分

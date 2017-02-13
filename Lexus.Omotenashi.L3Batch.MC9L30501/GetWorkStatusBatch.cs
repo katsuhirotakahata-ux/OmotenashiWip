@@ -33,15 +33,12 @@ namespace Lexus.Omotenashi.L3Batch
             //configから設定値を取得
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
             string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
-            string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
 
             //設定値をログ出力
-            Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
-                , kaisyaCode, tenpoCode, strCurrentDate));
+            Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}", kaisyaCode, tenpoCode));
 
             //設定値をコンソール出力
-            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
-                , kaisyaCode, tenpoCode, strCurrentDate);
+            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}" , kaisyaCode, tenpoCode);
 
             try
             {
@@ -61,9 +58,12 @@ namespace Lexus.Omotenashi.L3Batch
                 // 更新された通知IDを取得する
                 List<string> rttIdList = cont.VehicleWorkStatus.GetUpdateCdRttList();
 
-                // 作業状況通知
-                cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttIdList);
-
+                // 通知対象有無判定を行う
+                if (0 < rttIdList.Count)
+                {   // 通知対象が有る場合
+                    // 作業状況通知
+                    cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttIdList);
+                }
             }
             catch(Exception ex)
             {
