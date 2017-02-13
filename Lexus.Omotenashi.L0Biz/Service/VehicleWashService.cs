@@ -499,6 +499,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             washList.data = washList.data.OrderBy(o => o.DT_WORKSTART).ToList();
 
             sb.Clear();
+            serializer = new XmlSerializer(typeof(WashWaitList));
             serializer.Serialize(sw, washList);
             Log.Trace(">>> WashWaitList");
             Log.Trace(sb.ToString());
