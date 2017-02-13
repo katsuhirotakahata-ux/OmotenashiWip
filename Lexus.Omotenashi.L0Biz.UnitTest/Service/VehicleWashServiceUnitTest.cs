@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             // 予定無し
             VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
             List<WashInfoDTO> targetList = new List<WashInfoDTO>();
-            DateTime baseDate = DateTime.Now.AddMinutes(-DateTime.Now.Minute);
+            DateTime baseDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, DateTime.Now.Hour, 0, 0);
             foreach (var i in Enumerable.Range(0, 10))
             {
                 targetList.Add(new WashInfoDTO()
@@ -61,8 +61,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     CD_YOYAKU = 0,
                     DD_WASHPLAN = targetDate,
                     delete = false,
-                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
                     DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
+                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i).AddSeconds(-1),
                     KB_RESERV = "01",
                     NO_WASH = 1
                 });
@@ -76,8 +76,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     CD_YOYAKU = 0,
                     DD_WASHPLAN = targetDate,
                     delete = false,
-                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
                     DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
+                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i).AddSeconds(-1),
                     KB_RESERV = "02",
                     NO_WASH = 1
                 });
