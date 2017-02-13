@@ -39,11 +39,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
 
         /// <summary>整備ステータス</summary>
         [Column("CD_MAINTSTAT")]
-        public string CdMaintStatus { get; set;}
+        public string CdMaintStatus { get; set; }
 
         /// <summary>洗車計画日</summary>
         [Column("DD_WASHPLAN")]
-        public string DdWashPlan { get; set;}
+        public string DdWashPlan { get; set; }
 
         /// <summary>洗車No</summary>
         [Column("NO_WASH")]
@@ -52,14 +52,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>洗車開始実績日時</summary>
         [Column("DT_WASHST")]
         public DateTime? DtWashStart { get; set; }
-        
+
         /// <summary>洗車終了実績日時</summary>
         [Column("DT_WASHED")]
         public DateTime? DtWashEnd { get; set; }
 
         /// <summary>洗車ステータス</summary>
         [Column("CD_WASHSTAT")]
-        public string CdWashStatus { get; set;}
+        public string CdWashStatus { get; set; }
 
         /// <summary>洗車作業社員コード</summary>
         [Column("CD_WASHSYAIN")]
@@ -286,6 +286,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_WORKCOMP")]
         public DateTime DT_WORKCOMP { get; set; }
+
+        /// <summary>
+        /// SC応援区分
+        /// </summary>
+        public string KB_SCSUPPORT { get; set; }
 
         /// <summary>
         /// 削除区分

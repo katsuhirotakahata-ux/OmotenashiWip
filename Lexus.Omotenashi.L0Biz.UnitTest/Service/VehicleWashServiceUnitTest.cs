@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     [TestClass]
     public class VehicleWashServiceUnitTest
     {
-        public class VehicleWashTestRepository : BaseRepository, IVehicleWashRepository
+        public class VehicleWashTestRepository : BaseRepository //,  IVehicleWashRepository
         {
             public VehicleWashTestRepository()
                 : base(null)
@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             IVehicleWashRepository _vehicleWash = null;
             IVehicleWashRepository VehicleWash
             {
-                get { return _vehicleWash ?? (_vehicleWash = new VehicleWashTestRepository()); }
+                get { return _vehicleWash; }// ?? (_vehicleWash = new VehicleWashTestRepository()); }
             }
 
             public MockDbContext()

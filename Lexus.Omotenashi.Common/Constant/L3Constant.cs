@@ -779,7 +779,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// SMBとの連携状態　02:おもてなし
                 /// </summary>
-                public const string EXIST = "02";
+                public const string NECESSARY = "02";
             }
             #endregion
 

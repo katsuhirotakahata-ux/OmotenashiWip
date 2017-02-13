@@ -75,6 +75,41 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 現在の作業実績番号を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        public int? GetNowWorkActNo(string kaisyaCd, decimal cdVcl)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --現在の作業実績番号を取得する(AC9L30914)  ");
+            sb.AppendLine(" SELECT NO_WORKACT                          ");
+            sb.AppendLine("   FROM TVWL306T                            ");
+            sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA              ");
+            sb.AppendLine("    AND CD_VCL    = :CD_VCL                 ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", cdVcl);
+
+                using (DataTable dt = new DataTable())
+                {
+                    this.Fill(dt, cmd);
+                    if (dt.Rows[0][0] == DBNull.Value)
+                    {
+                        return null;
+                    }
+                    else
+                    {
+                        return int.Parse(dt.Rows[0][0].ToString());
+                    }
+                }
+            }
+        }
+        /// <summary>
         /// 洗車予約を登録する
         /// </summary>
         /// <returns></returns>
@@ -312,7 +347,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("WHERE                                   ");
             sb.AppendLine("      L306T.CD_KAISYA = :cdKaisya       ");
             sb.AppendLine("  AND L306T.CD_TENPO  = :cdTenpo        ");
-            
+
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -475,7 +510,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="washPlan"></param>
         /// <param name="no_wash"></param>
         /// <returns></returns>
-        public int UpdateReservCancelVehicleStatus(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, string washPlan, int? no_wash)
+        public int UpdateReservCancelVehicleStatus(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, decimal? rttId,  string washPlan, int? no_wash)
         {
             StringBuilder sb = new StringBuilder();
             DbCommand cmd = this.Connection.CreateCommand();
@@ -488,6 +523,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      , CD_KSNKINO = :CD_KSNKINO   ");
             sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA    ");
             sb.AppendLine("    AND CD_VCL     = :CD_VCL       ");
+            if ( rttId != null )
+            {
+                sb.AppendLine("    AND CD_RTT     = :CD_RTT       ");
+                cmd.Add(":CD_RTT", rttId);
+            }
 
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);

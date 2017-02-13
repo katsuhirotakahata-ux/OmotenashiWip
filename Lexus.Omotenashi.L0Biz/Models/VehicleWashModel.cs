@@ -33,6 +33,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public decimal? yoyakuId { get; set; }
 
         /// <summary>
+        /// 連携区分
+        /// </summary>
+        public string kbLink { get; set; }
+
+        /// <summary>
         /// 来店通知ID
         /// </summary>
         public decimal? rttId { get; set; }
@@ -200,6 +205,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 時間帯の情報
         /// </summary>
         public WashHourMasterDTO param { get; set; }
+
+        /// <summary>
+        /// 時間帯の登録可能数
+        /// </summary>
+        public int MaxSetCnt { get; set; }
 
         /// <summary>
         /// 時間割
