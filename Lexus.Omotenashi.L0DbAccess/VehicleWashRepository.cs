@@ -143,6 +143,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , KB_SCSUPPORT ");
                     sql.AppendLine("      , DT_WORKCOMP  ");
                     sql.AppendLine("      , KB_DELETE    ");
+                    sql.AppendLine("      , DD_SGYOED    ");
+                    sql.AppendLine("      , TM_SGYOED   ");
                     sql.AppendLine("      , DT_SAKUSEI   ");
                     sql.AppendLine("      , DT_KOSIN     ");
                     sql.AppendLine("      , CD_SKSISYA   ");
@@ -163,6 +165,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :KB_SCSUPPORT ");
                     sql.AppendLine("      , :DT_WORKCOMP  ");
                     sql.AppendLine("      , :KB_DELETE    ");
+                    sql.AppendLine("      , :DD_SGYOED    ");
+                    sql.AppendLine("      , :TM_SGYOED    ");
                     sql.AppendLine("      , SYSDATE       ");
                     sql.AppendLine("      , SYSDATE       ");
                     sql.AppendLine("      , :CD_SKSISYA   ");
@@ -183,6 +187,23 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":KB_SCSUPPORT", data.KbScSupport);
                     cmd.Add(":DT_WORKCOMP", data.DtWorkComp);
                     cmd.Add(":KB_DELETE", data.KbDelete);
+                    if (data.ddSeibiComp != null)
+                    {
+                        cmd.Add(":DD_SGYOED", data.ddSeibiComp);
+                    }
+                    else 
+                    {
+                        cmd.Add(":DD_SGYOED", DBNull.Value);
+                    }
+                    if (data.tmSeibiComp != null)
+                    {
+                        cmd.Add(":TM_SGYOED", data.tmSeibiComp);
+                    }
+                    else 
+                    {
+                        cmd.Add(":TM_SGYOED", DBNull.Value);
+                    }
+
                     if (data.CdYoyaku != null)
                     {
                         cmd.Add(":CD_YOYAKU", data.CdYoyaku);

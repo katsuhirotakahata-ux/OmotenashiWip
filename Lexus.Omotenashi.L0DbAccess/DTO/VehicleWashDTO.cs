@@ -169,6 +169,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("KB_DELETE")]
         public string KbDelete { get; set; }
 
+        /// <summary>
+        /// 整備完了予定日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string ddSeibiComp { get; set; }
+
+        /// <summary>
+        /// 整備完了予定時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSeibiComp { get; set; }
+
         [Column("DT_SAKUSEI")]
         public DateTime? DtSakusei { get; set; }
         [Column("DT_KOSIN")]

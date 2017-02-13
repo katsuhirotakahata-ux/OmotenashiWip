@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// サービス洗車予約(SMB予約用)
         /// </summary>
         /// <returns></returns>
-        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string hkDate, string hkTime)
+        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string ddSeibiComp, string tmSeibiComp)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
 
             // 予約登録
-            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, RESERV_SMB, vehicleWashReservInfoData);
+            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, RESERV_SMB, vehicleWashReservInfoData, ddSeibiComp, tmSeibiComp);
 
             return washWaitInfodata.Result;
         }
@@ -643,8 +643,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
                 　　　　　　　　　　　　　　　string div,
-                                               VehicleWashReservInfo reservData
-                                               )
+                                               VehicleWashReservInfo reservData,
+                                               string ddSeibiComp = null,
+                                               string tmSeibiComp = null)
         {
             WashWaitInfo rData = new WashWaitInfo();
             DateTime now = DateTime.Now;
@@ -668,6 +669,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.WashStartTime = wData.DT_WORKSTART;
             setData.WashEndTime = wData.DT_WORKCOMP;
             setData.kbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE;
+            setData.ddSeibiComp = ddSeibiComp;
+            setData.tmSeibiComp = tmSeibiComp;
 
             // 作業開始時間の時刻を取得
             int hour = int.Parse(wData.DT_WORKSTART.ToString("HH"));
@@ -728,6 +731,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.CdYoyaku = setData.yoyakuId;    //
             dto.CdRtt = setData.rttId;          // 
             dto.KbReserv = L3Constant.DB.KB_RESERV.RESERV;
+            dto.ddSeibiComp = setData.ddSeibiComp;
+            dto.tmSeibiComp = setData.tmSeibiComp;
 
             switch (div) 
             {

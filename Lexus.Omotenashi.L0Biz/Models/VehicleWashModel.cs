@@ -151,7 +151,15 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime WashEndTime { get; set; }
 
 
+        /// <summary>
+        /// 整備完了予定日
+        /// </summary>
+        public string ddSeibiComp { get; set; }
 
+        /// <summary>
+        /// 整備完了予定時間
+        /// </summary>
+        public string tmSeibiComp { get; set; }
 
         /// <summary>
         /// SC応援区分
