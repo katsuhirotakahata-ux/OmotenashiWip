@@ -191,6 +191,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             int ret =
                 (int)accessor.Invoke("SetFixedReservWash", setData, div);
+
+            accessor.Invoke("SetReservWashCancel", cdKaisya, cdTenpo, "0", 1, null, null);
         }
     }
 }

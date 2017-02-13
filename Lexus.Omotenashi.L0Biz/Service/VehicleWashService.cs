@@ -445,8 +445,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                  r.DT_WORKSTART) == true)
                     {
                         // 時間枠に登録
-                        r.DT_WORKSTART = s.StartTime;
-                        r.DT_WORKCOMP = s.EndTime;
                         if (s.data.Count > 1)
                             r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                         else
@@ -475,7 +473,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     var elm = free.First();
                     elm.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                     elm.DT_WORKSTART = s.StartTime;
-                    elm.DT_WORKCOMP = s.EndTime;
                     s.data.Add(elm);
                     washList.data.Add(elm);
                     free.RemoveAt(0);
