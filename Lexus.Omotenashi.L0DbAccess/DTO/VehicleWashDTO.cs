@@ -298,12 +298,119 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public bool delete { get; set; }
 
         /// <summary>
+        /// 洗車車両の顧客情報
+        /// </summary>
+        public WashCustomerInfo washcustomerInfo { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO() 
         {
             delete = false;
         }
+    }
+
+    /// <summary>
+    /// 洗車車両の顧客情報DTO
+    /// </summary>
+    public class WashCustomerInfo
+    {
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal cdVcl { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal cdRtt { get; set; }
+
+        /// <summary>
+        /// 作業ステータスコード
+        /// </summary>
+        [Column("CD_WASHSTAT")]
+        public string cdWashStat { get; set; }
+
+        /// <summary>
+        /// お客様姓
+        /// </summary>
+        [Column("KN_OKYAKUSE")]
+        public string knOkyakuse { get; set; }
+
+        /// <summary>
+        /// お客様名
+        /// </summary>
+        [Column("KN_OKYAKUME")]
+        public string knOkyakume { get; set; }
+
+        /// <summary>
+        /// 使用者姓
+        /// </summary>
+        [Column("KN_SIYOSEI")]
+        public string knSiyosei { get; set; }
+
+        /// <summary>
+        /// 使用者名
+        /// </summary>
+        [Column("KN_SIYOMEI")]
+        public string knSiyomei { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        public string dtWorkStat { get; set; }
+
+        /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        [Column("DT_WORKCOMP")]
+        public string dtWorkcomp { get; set; }
+
+
+        /// <summary>
+        /// 車種
+        /// </summary>
+        [Column("MJ_SYASYU")]
+        public string mjSyasyu { get; set; }
+
+        /// <summary>
+        /// 車色
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string mjColor { get; set; }
+
+        /// <summary>
+        /// 車番
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string noNoseiri { get; set; }
+
+        /// <summary>
+        /// 留意事項
+        /// </summary>
+        [Column("FG_RYUUI")]
+        public string fgRyuui { get; set; }
+
+        /// <summary>
+        /// 受付時その他ご用命
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string mjSntagyme { get; set; }
+
+        /// <summary>
+        /// 室内清掃のみフラグ
+        /// </summary>
+        [Column("FG_SEISO")]
+        public string fgSeiso { get; set; }
+
+        /// <summary>
+        /// サービス判断フラグ
+        /// </summary>
+        [Column("FG_SERVICE")]
+        public string fgService { get; set; }
     }
 
     /// <summary>
