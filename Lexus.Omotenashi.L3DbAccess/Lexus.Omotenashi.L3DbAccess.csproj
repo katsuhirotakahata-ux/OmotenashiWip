@@ -93,7 +93,6 @@
     <Compile Include="Interface\WebService\IIC9L30330Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30907Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Repository.cs" />
-    <Compile Include="Interface\WebService\IIC9L30910Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -116,7 +115,6 @@
     <Compile Include="Repository\WebService\IC9L30330Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30907Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30909Repository.cs" />
-    <Compile Include="Repository\WebService\IC9L30910Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

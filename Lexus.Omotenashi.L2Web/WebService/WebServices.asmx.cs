@@ -471,7 +471,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     NoTel = item.NoTel,
                                     DdHkyotei = item.DdHkyotei,
                                     TmHkyotei = item.TmHkyotei,
-                                    MjSntagyme = item.MjSntagyme
+                                    MjSntagyme = item.MjSntagyme,
+                                    DdSgyoed = item.DdSgyoed,
+                                    TmSgyoed = item.TmSgyoed
                                 });
                             }
 
