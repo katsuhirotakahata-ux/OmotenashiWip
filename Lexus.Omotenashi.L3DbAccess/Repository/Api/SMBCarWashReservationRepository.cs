@@ -115,7 +115,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   SELECT
                      T101.CD_KAISYA,
                      T101.CD_TENPO,
-                     TO_CHAR(SYSDATE, 'YYYYMMDD') DD_WASHPLAN,
                      T101.CD_VCL,
                      T101.CD_YOYAKU,
                      T101.CD_RTT,
