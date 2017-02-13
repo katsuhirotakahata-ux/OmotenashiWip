@@ -127,6 +127,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="targetDate">洗車予定日</param>
         /// <param name="washNo">洗車No</param>
         /// <returns>洗車車両の顧客情報</returns>
-        WashCustomerInfo GetWashCustomerInfoList(string kaisyaCd, string tenpoCd, string targetDate, decimal washNo);
+        WashCustomerInfo GetWashVehicleCustomerInfo(string kaisyaCd, string tenpoCd, string targetDate, decimal washNo);
     }
 }

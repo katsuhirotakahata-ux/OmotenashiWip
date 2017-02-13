@@ -378,16 +378,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             var sb = new StringBuilder();
             sb.AppendLine(" -- 洗車計画日に該当する洗車待ちの車両リスト取得(AC9L30XXX) ");
             sb.AppendLine(" SELECT ");
-            sb.AppendLine("   L315T.DD_WASHPLAN,  --洗車計画日 ");
-            sb.AppendLine("   L315T.NO_WASH,      --洗車No ");
-            sb.AppendLine("   L315T.CD_VCL,       --車両ID ");
-            sb.AppendLine("   L315T.CD_YOYAKU,    --予約ID ");
-            sb.AppendLine("   L315T.CD_RTT,       --来店通知ID ");
-            sb.AppendLine("   L315T.KB_RESERV,    --予約区分 ");
-            sb.AppendLine("   L315T.DT_WORKCOMP   --作業完了予定時間 ");
+            sb.AppendLine("   L315T.DD_WASHPLAN,  -- 洗車計画日 ");
+            sb.AppendLine("   L315T.NO_WASH,      -- 洗車No ");
+            sb.AppendLine("   L315T.CD_VCL,       -- 車両ID ");
+            sb.AppendLine("   L315T.CD_YOYAKU,    -- 予約ID ");
+            sb.AppendLine("   L315T.CD_RTT,       -- 来店通知ID ");
+            sb.AppendLine("   L315T.KB_RESERV,    -- 予約区分 ");
+            sb.AppendLine("   L315T.DT_WORKCOMP   -- 作業完了予定時間 ");
             sb.AppendLine(" FROM ");
             sb.AppendLine("   TVWL315T L315T ");
-            sb.AppendLine(" LEFT  JOIN TVWL306T L306T  -- 車両ステータ ");
+            sb.AppendLine(" LEFT  JOIN TVWL306T L306T  -- 車両ステータス ");
             sb.AppendLine("        ON L315T.CD_KAISYA    = L306T.CD_KAISYA ");
             sb.AppendLine("       AND L315T.CD_TENPO     = L306T.CD_TENPO ");
             sb.AppendLine("       AND L315T.CD_VCL       = L306T.CD_VCL ");
@@ -435,7 +435,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="targetDate">洗車予定日</param>
         /// <param name="washNo">洗車No</param>
         /// <returns>洗車車両の顧客情報</returns>
-        public WashCustomerInfo GetWashCustomerInfoList(string kaisyaCd, string tenpoCd, string targetDate, decimal washNo)
+        public WashCustomerInfo GetWashVehicleCustomerInfo(string kaisyaCd, string tenpoCd, string targetDate, decimal washNo)
         {
             var sb = new StringBuilder();
 
