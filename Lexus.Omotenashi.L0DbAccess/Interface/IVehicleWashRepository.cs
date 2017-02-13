@@ -30,6 +30,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int SetReserv(TVWL315T_DTO data);
 
         /// <summary>
+        /// 予約を更新する
+        /// </summary>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        int UpdateReserv(TVWL315T_DTO dto);
+
+        /// <summary>
         /// 予約をキャンセルする
         /// </summary>
         /// <param name="data"></param>
@@ -137,5 +144,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="washNo">洗車No</param>
         /// <returns>洗車車両の顧客情報</returns>
         WashCustomerInfo GetWashVehicleCustomerInfo(string kaisyaCd, string tenpoCd, string targetDate, decimal washNo);
+
+        /// <summary>
+        /// 洗車予約が既にあるか確認する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int GetWashVehicleIsPlan(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
+
     }
 }
