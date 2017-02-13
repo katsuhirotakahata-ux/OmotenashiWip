@@ -104,9 +104,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// サービス洗車予約(SMB予約用)
         /// </summary>
-        /// <returns>0:成功 -1:失敗</returns>
+        /// <returns></returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, DateTime WashCompTime)
         {
+            // 洗車リストを取得する
+            List<WashInfoDTO> carWashList = this.DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, WashCompTime.ToString("yyyyMMdd"));
+
+            // 予約のリストを作成する
+            // 現在作成中
+
 #if DEBUG
             // stub
             var dto = new TVWL315T_DTO();

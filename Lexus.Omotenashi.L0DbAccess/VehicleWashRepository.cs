@@ -323,6 +323,53 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
+        /// <summary>
+        /// 洗車計画リストを取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="ddWashPlan">洗車計画日</param>
+        /// <returns></returns>
+        public List<WashInfoDTO> SelectCarWashList(string cdKaisya, string cdTenpo, string ddWashPlan)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" SELECT L315T.DD_WASHPLAN,   ");
+            sb.AppendLine("        L315T.NO_WASH,   ");
+            sb.AppendLine("        L315T.CD_VCL,   ");
+            sb.AppendLine("        L315T.CD_YOYAKU,   ");
+            sb.AppendLine("        L315T.CD_RTT,   ");
+            sb.AppendLine("        L315T.KB_RESERV,   ");
+            sb.AppendLine("        L315T.DT_WORKCOMP   ");
+            sb.AppendLine("   FROM TVWL315T L315T   ");
+            sb.AppendLine("  INNER JOIN TVWL306T L306T   ");
+            sb.AppendLine("     ON L315T.CD_KAISYA = L306T.CD_KAISYA   ");
+            sb.AppendLine("    AND L315T.CD_VCL = L306T.CD_VCL   ");
+            sb.AppendLine("    AND L315T.DD_WASHPLAN = L306T.DD_WASHPLAN   ");
+            sb.AppendLine("    AND L315T.NO_WASH = L306T.NO_WASH   ");
+            sb.AppendLine("    AND L315T.DD_WASHPLAN = '20170212'   ");
+            sb.AppendLine("  INNER JOIN TVWL313T L313T   ");
+            sb.AppendLine("     ON L306T.CD_KAISYA = L313T.CD_KAISYA   ");
+            sb.AppendLine("    AND L306T.CD_VCL = L313T.CD_VCL   ");
+            sb.AppendLine("    AND L313T.DT_WASHED IS NULL   ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":DD_WASHPLAN", ddWashPlan);
+
+                using (DataTable dt = new DataTable())
+                {
+                    this.Fill(dt, cmd);
+                    var dto = new List<WashInfoDTO>();
+                    CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+                    return dto;
+                }
+            }
+        }
+
 #if DEBUG
         /// <summary>
         /// 

@@ -49,6 +49,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain, string statusFlg);
 
+        /// <summary>
+        /// 洗車計画対象リスト
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="DdWashPlan">洗車計画日</param>
+        /// <returns></returns>
+        List<WashInfoDTO> SelectCarWashList(string cdKaisya, string cdTenpo, string DdWashPlan);
+
 #if DEBUG
         /// <summary>
         /// データ取得ダミー
