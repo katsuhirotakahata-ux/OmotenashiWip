@@ -298,21 +298,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain)
         {
-            var list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"), cdSyain);
-            return list.Select(row => new WashWaitVehicleInfo()
+
+            string targetDate = DateTime.Now.ToString("yyyyMMdd");
+            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain);
+
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, targetDate, WashListType.WashAppleWatch, list);
+
+            return data.data.Select(row => new WashWaitVehicleInfo()
             {
-                addNumber = row.washcustomerInfo.noNoseiri,
+                addNumber = row.cstmrInfo.noNoseiri,
                 cdVcl = row.CD_VCL,
-                color = row.washcustomerInfo.mjColor,
-                custmrMei = row.washcustomerInfo.knOkyakume,
-                custmrSei = row.washcustomerInfo.knOkyakuse,
-                InteriorOnly = row.washcustomerInfo.fgSeiso,
-                MainteFlg = row.washcustomerInfo.fgService,
-                model = row.washcustomerInfo.mjSyasyu,
+                color = row.cstmrInfo.mjColor,
+                custmrMei = row.cstmrInfo.knOkyakume,
+                custmrSei = row.cstmrInfo.knOkyakuse,
+                InteriorOnly = row.cstmrInfo.fgSeiso,
+                MainteFlg = row.cstmrInfo.fgService,
+                model = row.cstmrInfo.mjSyasyu,
                 rttId = row.CD_RTT.HasValue ? row.CD_RTT.Value : 1m,
-                ryui = row.washcustomerInfo.fgRyuui,
-                userMei = row.washcustomerInfo.knSiyomei,
-                userSei = row.washcustomerInfo.knSiyosei,
+                ryui = row.cstmrInfo.fgRyuui,
+                userMei = row.cstmrInfo.knSiyomei,
+                userSei = row.cstmrInfo.knSiyosei,
                 workEndTime = row.DT_WORKCOMP,
                 workStartTime = row.DT_WORKSTART
             }).ToList();
@@ -326,18 +332,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var ret = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"), cdSyain);
             return ret.Select(row => new WashWaitVehicleInfo()
             {
-                addNumber = row.washcustomerInfo.noNoseiri,
+                addNumber = row.cstmrInfo.noNoseiri,
                 cdVcl = row.CD_VCL,
-                color = row.washcustomerInfo.mjColor,
-                custmrMei = row.washcustomerInfo.knOkyakume,
-                custmrSei = row.washcustomerInfo.knOkyakuse,
-                InteriorOnly = row.washcustomerInfo.fgSeiso,
-                MainteFlg = row.washcustomerInfo.fgService,
-                model = row.washcustomerInfo.mjSyasyu,
+                color = row.cstmrInfo.mjColor,
+                custmrMei = row.cstmrInfo.knOkyakume,
+                custmrSei = row.cstmrInfo.knOkyakuse,
+                InteriorOnly = row.cstmrInfo.fgSeiso,
+                MainteFlg = row.cstmrInfo.fgService,
+                model = row.cstmrInfo.mjSyasyu,
                 rttId = row.CD_RTT.HasValue ? row.CD_RTT.Value : 1m,
-                ryui = row.washcustomerInfo.fgRyuui,
-                userMei = row.washcustomerInfo.knSiyomei,
-                userSei = row.washcustomerInfo.knSiyosei,
+                ryui = row.cstmrInfo.fgRyuui,
+                userMei = row.cstmrInfo.knSiyomei,
+                userSei = row.cstmrInfo.knSiyosei,
                 workEndTime = row.DT_WORKCOMP,
                 workStartTime = row.DT_WORKSTART
             }).ToList();
@@ -409,11 +415,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sb = new StringBuilder();
             var sw = new StringWriter(sb);
             serializer.Serialize(sw, targetList);
-            Log.Trace(string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"",cdKaisya, cdTenpo, targetDate, mode));
+            Log.Trace(string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode));
             Log.Trace(">>> targetList");
             Log.Trace(sb.ToString());
             Log.Trace("<<< targetList");
-            
+
             // Returnパラメータ作成
             WashWaitList washList = new WashWaitList();
 
@@ -636,7 +642,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
-                　　　　　　　　　　　　　　　  string div,
+                　　　　　　　　　　　　　　　string div,
                                                VehicleWashReservInfo reservData
                                                )
         {

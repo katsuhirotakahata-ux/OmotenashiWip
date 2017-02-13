@@ -301,7 +301,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 洗車車両の顧客情報
         /// </summary>
-        public WashCustomerInfo washcustomerInfo { get; set; }
+        public WashCustomerInfo cstmrInfo { get; set; }
 
         /// <summary>
         /// コンストラクタ

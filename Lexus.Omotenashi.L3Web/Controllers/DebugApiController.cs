@@ -723,8 +723,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
                 L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
 
-                a.VehicleWash.SetReservWashSMB("01", "77 ", 10, 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0));
+                //a.VehicleWash.SetReservWashSMB("01", "77 ", 10, 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0));
                 //a.VehicleWash.SetReservWash("01", "77 ", "2", 10, 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0));
+                var ss = a.VehicleWash.GetVehicleWashList("01", "77 ", "031214");
 
                 this.Context.Success();
             }
