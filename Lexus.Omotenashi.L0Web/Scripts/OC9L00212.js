@@ -58,11 +58,6 @@ OC9L00212.ModoriDate = "";
 OC9L00212.ModoriTime = "";
 
 /**
- * 戻り時間
- */
-OC9L00212.ACTIONS_GET_MODORI_TIME = "";
-
-/**
  * 受付情報を読み込みます。
  * @param {string} KaisyaCode - 会社コード
  * @param {string} TenpoCode - 会社コード
@@ -320,7 +315,7 @@ function GetModoriTime(kbMokuteki) {
 
         // 通知
         $.post(
-            OC9L00212.ACTIONS_GET_MODORI_TIME,
+            OC9L00212.controllerPath + '/GetModoriTimeAtCarWash',
             postParam
         ).done(function (data) {
             if (data.ResultCode == "0") {
