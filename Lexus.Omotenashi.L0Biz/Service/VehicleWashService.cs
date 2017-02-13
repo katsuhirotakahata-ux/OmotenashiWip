@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 無料洗車予約 + 待ち時間取得
         /// </summary>
-        public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo)
+        public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
         {
 #if DEBUG
             // stub
