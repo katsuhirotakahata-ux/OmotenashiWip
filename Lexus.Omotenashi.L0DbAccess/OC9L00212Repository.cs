@@ -146,8 +146,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
                sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
                sql.AppendLine("  , MJ_SNTAGYME = :MJ_SNTAGYME");
-               sql.AppendLine("  , DD_SGYOED = :DD_SGYOED");
-               sql.AppendLine("  , TM_SGYOED = :TM_SGYOED");
                sql.AppendLine("  , DT_KOSIN = SYSDATE");
                sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -165,8 +163,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
                command.Add(":DD_UMODORI", modoriDd);
                command.Add(":TM_UMODORI", modoriTm ?? "");
-               command.Add(":DD_SGYOED", modoriDd);
-               command.Add(":TM_SGYOED", modoriTm ?? "");
                command.Add(":MJ_SNTAGYME", sntagymeMj ?? "");
                command.Add(":CD_KSNSYA", this.UserId);
                command.Add(":CD_KSNKINO", this.ProgramId);
