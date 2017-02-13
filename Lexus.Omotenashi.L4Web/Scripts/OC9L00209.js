@@ -39,6 +39,16 @@ OC9L00209.yoyakuId = 0;
 OC9L00209.rttCd = 0;
 
 /**
+ * 画面表示中の来店目的コード（受付画面から参照する）
+ */
+OC9L00209.cdMokuteki = '';
+
+/**
+ * 画面表示中の来店目的分類（受付画面から参照する）
+ */
+OC9L00209.kbMokuteki = '';
+
+/**
  * 予約時間入力表示間隔
  */
 OC9L00209.timeInterval = 15;
@@ -140,6 +150,7 @@ OC9L00209.commit = function() {
           dfd.resolve();
         } else if (msg.substr(0, 3) == 'OK:') {
           OC9L00209.reservation.reserveList[0].yoyakuId = msg.slice(3);
+          OC9L00209.reservation.reserveList[0].newRowFlag = '';
           dfd.resolve();
         } else {
           console.error(msg);
@@ -280,9 +291,11 @@ OC9L00209.setReservationItem = function(index) {
   if (index >= 0 && index < OC9L00209.reservation.reserveList.length) {
     var reserve = OC9L00209.reservation.reserveList[index];
     OC9L00209.selectedReserve = reserve;
+    OC9L00209.cdMokuteki = reserve.mokutekiCd;
+    OC9L00209.kbMokuteki = OC9L00209.getMokutekiBunrui(reserve.mokutekiCd);
     if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
       OC9L00209.setMokutekiOnly(reserve);
-    } else if (reserve.yoyakuId == 0 || (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI && reserve.status == OC9L00209.STATUS_YOTEI)) {
+    } else if (reserve.yoyakuId == 0 || reserve.newRowFlag == '1' || (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI && reserve.status == OC9L00209.STATUS_YOTEI)) {
       switch (reserve.mokutekiCd) {
         case OC9L00209.MOKUTEKI_CD_CARWASH:
         case OC9L00209.MOKUTEKI_CD_CLEANING:
@@ -605,6 +618,9 @@ OC9L00209.changedMokuteki = function() {
     OC9L00209.selectedReserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
     $('#OC9L00209-nyusyukko-select').hide();
   }
+
+  OC9L00209.cdMokuteki = mokuteki;
+  OC9L00209.kbMokuteki = OC9L00209.getMokutekiBunrui(mokuteki);
 
   // 来店受付詳細画面での来店目的変更
   if (typeof OC9L00212 == 'function' &&
