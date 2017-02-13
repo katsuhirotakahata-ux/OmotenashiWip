@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+# Visual Studio Express 2012 for Web
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.Common", "Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj", "{9E8C32D3-0E9C-4389-A15B-DE7909175FFD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Biz", "Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj", "{3D0E5475-E01C-4F9D-82EE-2AE26665C19D}"
@@ -41,7 +41,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L2Batch", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L1Batch.BC9L10106", "Lexus.Omotenashi.L1Batch.BC9L0106\Lexus.Omotenashi.L1Batch.BC9L10106.csproj", "{250C592D-E042-4867-81A9-A57756E6C52F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L3Batch", "Lexus.Omotenashi.L3Batch\Lexus.Omotenashi.L3Batch.csproj", "{BED0F263-FA35-4E77-808F-21B8F9F3BA9D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L3Batch.MC9L30501", "Lexus.Omotenashi.L3Batch.MC9L30501\Lexus.Omotenashi.L3Batch.MC9L30501.csproj", "{BED0F263-FA35-4E77-808F-21B8F9F3BA9D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
