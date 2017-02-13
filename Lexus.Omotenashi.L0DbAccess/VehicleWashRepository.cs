@@ -161,8 +161,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_SKSISYA   ");
                     sql.AppendLine("      , :CD_KSNSYA    ");
                     sql.AppendLine("      , :CD_SKSIKINO  ");
-                    sql.AppendLine("      , :CD_KSNKINO   ");
-                    sql.AppendLine("      , :KB_SYUTOKU ) ");
+                    sql.AppendLine("      , :CD_KSNKINO ) ");
 
                     cmd.CommandText = sql.ToString();
 
@@ -307,7 +306,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":KB_DELETE", "1");
-            cmd.Add(":DT_KOSIN", DateTime.Now);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
@@ -402,9 +400,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND L315T.CD_VCL = L306T.CD_VCL   ");
             sb.AppendLine("    AND L315T.DD_WASHPLAN = L306T.DD_WASHPLAN   ");
             sb.AppendLine("    AND L315T.NO_WASH = L306T.NO_WASH   ");
-            sb.AppendLine("    AND L315T.DD_WASHPLAN = :DD_WASHPLAN   ");
-            sb.AppendLine("    AND L315T.CD_KAISYA = :CD_KAISYA   ");
-            sb.AppendLine("    AND L315T.CD_TENPO = :CD_TENPO   ");
+            sb.AppendLine("    AND L315T.DD_WASHPLAN = '20170212'   ");
             sb.AppendLine("  INNER JOIN TVWL313T L313T   ");
             sb.AppendLine("     ON L306T.CD_KAISYA = L313T.CD_KAISYA   ");
             sb.AppendLine("    AND L306T.CD_VCL = L313T.CD_VCL   ");
@@ -814,6 +810,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA ");
             sb.AppendLine("    AND CD_TENPO   = :CD_TENPO ");
             sb.AppendLine("    AND CD_VCL     = :CD_VCL ");
+            sb.AppendLine("    AND KB_DELETE  = '0' ");
             if (cdYoyaku != null)
             {
                 sb.AppendLine("    AND CD_YOYAKU  = :CD_YOYAKU ");
@@ -867,6 +864,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_VCL", cdVcl);
+            cmd.Add(":CD_KSNSYA", UserId);
+            cmd.Add(":CD_KSNKINO", ProgramId);
 
             switch (div) 
             { 
@@ -882,9 +881,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     return 0;
             }
 
-            cmd.Add(":DT_KOSIN", DateTime.Now);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
 
             int count = this.ExecuteNonQuery(cmd);
             return count;
@@ -933,8 +929,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 default:   // パラメータエラー
                     return 0;
             }
-
-            cmd.Add(":DT_KOSIN", DateTime.Now);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
