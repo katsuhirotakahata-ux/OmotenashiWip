@@ -581,6 +581,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.CD_VCL, t101.CD_CSTMR, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
               + "  t101.DD_HKYOTEI, t101.TM_HKYOTEI, "
+              + "  t101.DD_SGYOED, t101.TM_SGYOED, "
               + "  t101.KB_LYOYAKU "
               + "FROM TVWL101T t101 "
               + "WHERE t101.CD_YOYAKU = :CD_YOYAKU ";
@@ -617,6 +618,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.CD_RTT, t101.CD_TODOID, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
               + "  t101.DD_HKYOTEI, t101.TM_HKYOTEI, "
+              + "  t101.DD_SGYOED, t101.TM_SGYOED, "
               + "  t101.KB_LYOYAKU "
               + "FROM TVWL225T t225 "
               + "JOIN TVWL101T t101 "
