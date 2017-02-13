@@ -194,8 +194,8 @@ $(function() {
    */
   $('.common-details-delete').click(function() {
     if ((typeof window.parent.SC9L10101) == 'function' &&
-      (typeof window.parent.SC9L10101.deleteReservation) == 'function') {
-      window.parent.SC9L10101.deleteReservation(SC9L10103.yoyakuId, true);
+      (typeof window.parent.SC9L10101.dispDeleteReservation) == 'function') {
+      window.parent.SC9L10101.dispDeleteReservation(SC9L10103.yoyakuId, true);
     }
   });
 

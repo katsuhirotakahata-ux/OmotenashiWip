@@ -382,12 +382,15 @@
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendar.png" />
+    <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
     <Content Include="Image\graphHeader.png" />
     <Content Include="Image\input.png" />
     <Content Include="Image\kensaku.png" />
     <Content Include="Image\new.png" />
+    <Content Include="Image\pop.png" />
+    <Content Include="Image\pop_button.png" />
     <Content Include="Image\pullDown.png" />
     <Content Include="Image\scheduleBox.png" />
     <Content Include="Image\scheduleNumber.png" />

@@ -217,8 +217,18 @@ SC9L10101.setReservationList = function(data) {
 
   // 削除ボタンを押した時の処理
   $('.del-button').click(function () {
-    SC9L10101.deleteReservation($(this).parent().attr('id'), false);
+    SC9L10101.dispDeleteReservation($(this).parent().attr('id'), false);
     return false;
+  });
+
+  // 削除画面のキャンセルボタンを押した時の処理
+  $('.del-close').on('click', function () {
+    // 削除画面
+    if ($('#del-pop').is(':visible')) {
+      $('#overlay').hide();
+      // 表示中の場合は閉じる
+      $('#del-pop').hide();
+    }
   });
 }
 
@@ -541,6 +551,13 @@ $(function() {
         // 表示中の場合は閉じる
         SC9L00402.Hide();
       }
+
+      // 削除画面
+      if ($('#del-pop').is(':visible')) {
+        $('#overlay').hide();
+        // 表示中の場合は閉じる
+        $('#del-pop').hide();
+      }
     });
 });
 // ひらがなをカタカナに変換
@@ -753,38 +770,50 @@ SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd) {
 }
 
 /**
+ * 削除画面を表示します
+ * @param {string} yoyakuCd - 予約ID
+ * @param {Boolean} close - 詳細画面を閉じる処理
+ */
+SC9L10101.dispDeleteReservation = function(yoyakuCd, close) {
+  $('#overlay').show();
+  $('#del-pop').show();
+  $('#del-cancel').focus();
+  $('#del-ok').unbind('click');
+  $('#del-ok').on('click', function() {
+    SC9L10101.deleteReservation(yoyakuCd, close);
+    $('#overlay').hide();
+    $('#del-pop').hide();
+  });
+}
+/**
  * 来店予定リストを削除します
  * @param {string} yoyakuCd - 予約ID
  * @param {Boolean} close - 詳細画面を閉じる処理
  */
 SC9L10101.deleteReservation = function (yoyakuCd, close) {
-  var del = confirm('予約を削除しますか？');
-  // OKが選択されたら削除を行う
-  if (del) {
-    $.ajax({
-      type: 'POST',
-      url: SC9L10101.controllerPath + '/DeleteReservation',
-      data: {
-        'yoyakuCd': yoyakuCd,
-      },
-      success: function (data) {
-        if (data) {
-          console.error(data);
-          alert('予約の削除に失敗しました');
-        } else if (close) {
-          // 詳細画面を閉じる
-          SC9L10101.registDetailsDialog();
-        } else {
-          // 画面の再読み込みを行う
-          SC9L10101.load($('#SC9L10101-datepicker').val());
-        }
-      },
-      error: function (XMLHttpRequest, textStatus, errorThrown) {
-        console.error(XMLHttpRequest);
-        alert('来店予定リストの削除に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+  $.ajax({
+    type: 'POST',
+    url: SC9L10101.controllerPath + '/DeleteReservation',
+    data: {
+      'yoyakuCd': yoyakuCd,
+    },
+    success: function (data) {
+      if (data) {
+        console.error(data);
+        alert('予約の削除に失敗しました');
+      } else if (close) {
+        // 詳細画面を閉じる
+        SC9L10101.registDetailsDialog();
+      } else {
+        // 画面の再読み込みを行う
+        SC9L10101.load($('#SC9L10101-datepicker').val());
       }
-    });
-  }
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      alert('来店予定リストの削除に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
 }
 
 /**
