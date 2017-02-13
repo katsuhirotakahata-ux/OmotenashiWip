@@ -353,7 +353,65 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("ClearReceptionInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
-        
+
+        /// <summary>
+        /// 受付情報変更時の洗車予約確定処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int CarWashReservComplete(string cdKaisya, string cdTenpo, decimal raitenTutiId)
+        {
+            Log.Trace(string.Format("CarWashReservComplete Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}", cdKaisya, cdTenpo, raitenTutiId));
+
+            int ret = 0;
+            var watch = Stopwatch.StartNew();
+
+            // 来店通知テーブルを取得
+            TVWL225TDTO raitenTutiDto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+            
+            // 予約有無
+            if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(raitenTutiDto.FgYotei))
+            {
+                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return ret;
+            }
+
+            // 来店目的区分を取得
+            DataTable dt = this.DbContext.ReceptionRepository.GetKbRaitenMokuteki(cdKaisya, cdTenpo, raitenTutiDto.CdUmokuteki);
+
+            if (dt.Rows.Count == 0)
+            {
+                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return ret;
+            }
+
+            string kbMokuteki = dt.Rows[0]["KB_MOKUTEKI"].ToString();
+            if (!L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(kbMokuteki) && !L2Constant.TVWL221MConst.KB_MOKUTEKI.Service.Equals(kbMokuteki))
+            {
+                // 来店目的が洗車/サービス以外の場合
+                // 無料洗車をキャンセルする
+                this.CarWashReservationCancel(cdKaisya, cdTenpo, raitenTutiId, string.Empty);
+            }
+            else
+            {
+                // 来店目的が洗車/サービスの場合
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu))
+                {
+                    DateTime mDate;
+                    DateTime mTime;
+                    DateTime.TryParseExact(raitenTutiDto.DdUmodori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                    DateTime.TryParseExact(raitenTutiDto.TmUmodori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+
+                    DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+                    this.ServiceContext.VehicleWash.SetReservWash(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiDto.CdRtt, WashCompTime);
+                }
+            }
+
+            Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
         #endregion
     }
 }
