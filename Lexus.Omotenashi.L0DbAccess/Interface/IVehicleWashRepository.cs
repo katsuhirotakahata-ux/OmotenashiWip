@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
-        int UpdateReservCancel(string kaisyaCd, string tenpoCd, VehicleWashRepository.ResevCancelDiv div, string washPlan, int? no_wash, decimal? cdYoyaku, decimal? rttId);
+        int UpdateReservCancel(string kaisyaCd, string tenpoCd, string div, string washPlan, int? no_wash, decimal? cdYoyaku, decimal? rttId);
 
         /// <summary>
         /// 洗車拭上実績を登録する

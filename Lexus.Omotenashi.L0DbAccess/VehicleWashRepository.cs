@@ -279,7 +279,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tsiji"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        public int UpdateReservCancel(string kaisyaCd, string tenpoCd, ResevCancelDiv div, string washPlan ,int? no_wash, decimal? cdYoyaku, decimal? rttId)
+        public int UpdateReservCancel(string kaisyaCd, string tenpoCd, string div, string washPlan ,int? no_wash, decimal? cdYoyaku, decimal? rttId)
         {
             StringBuilder sb = new StringBuilder();
             DbCommand cmd = this.Connection.CreateCommand();
@@ -292,18 +292,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA ");
             sb.AppendLine("   AND CD_TENPO    = :CD_TENPO");
             switch (div)
-            { 
-                case ResevCancelDiv.WashNo:
+            {
+                case "0":
                     sb.AppendLine("   AND DD_WASHPLAN = :DD_WASHPLAN");
                     sb.AppendLine("   AND NO_WASH     = :NO_WASH");
                     cmd.Add(":DD_WASHPLAN", washPlan);
                     cmd.Add(":NO_WASH", no_wash);
                     break;
-                case ResevCancelDiv.cdYoyaku:
+                case "1":
                     sb.AppendLine("   AND CD_YOYAKU   = :CD_YOYAKU");
                     cmd.Add(":CD_YOYAKU", cdYoyaku);
                     break;
-                case ResevCancelDiv.rttId:
+                case "2":
                     sb.AppendLine("   AND CD_RTT      = :CD_RTT");
                     cmd.Add(":CD_RTT", rttId);
                     break;
