@@ -290,6 +290,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// SC応援区分
         /// </summary>
+        [Column("KB_SCSUPPORT")]
         public string KB_SCSUPPORT { get; set; }
 
         /// <summary>

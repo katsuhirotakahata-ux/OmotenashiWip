@@ -359,12 +359,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             }
 
             // その時間帯での残りの時間を算出する
-            for (int j = stIndex; j < schedule.Count; j++)
+            for (int j = 0; j < schedule.Count; j++)
             {
                 if (schedule[j].data.Count > 0)
                 {
                     // 枠が開いていないので加算
-                    time = param.GetSpecTime();
+                    time += param.GetSpecTime();
                 }
                 else
                 {
