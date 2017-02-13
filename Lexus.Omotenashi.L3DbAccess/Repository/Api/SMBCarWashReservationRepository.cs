@@ -36,11 +36,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         }
 
         /// <summary>
-        /// サンプル関数
+        /// SMB予約削除処理
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        public List<MC9L30901DTO> Func(string kaisyaCd, string tenpoCd)
+        public void DeleteRemoveReserv(string kaisyaCd, string tenpoCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -59,6 +59,39 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 // コマンド実行
                 var dt = new DataTable();
                 this.Fill(dt, cmd);
+            }
+        }
+
+
+        /// <summary>
+        /// おもてなし洗車予約追加/更新対象
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        public List<MC9L30901DTO> SelectCarWashResev(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- おもてなし洗車予約追加/更新対象
+                         SELECT L101T.CD_KAISYA,                      
+                                L101T.CD_TENPO,                          
+                                L101T.CD_VCL,                           
+                                L101T.CD_YOYAKU,                        
+                                L101T.CD_RTT,                           
+                                L101T.DD_SGYOED
+                           FROM TVWL101T L101T
+                          WHERE L101T.CD_KAISYA = :CD_KAISYA
+                            AND L101T.CD_TENPO = :CD_TENPO
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
 
                 if (dt.Rows.Count == 0)
                 {
@@ -66,14 +99,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
 
                 // データの領域確保
-                List<MC9L30901DTO> sampleDTOList = new List<MC9L30901DTO>();
-                CommonUtil.SetDTOListValueFromDataTable(sampleDTOList, dt);
+                List<MC9L30901DTO> carWashResevList = new List<MC9L30901DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(carWashResevList, dt);
 
-                return sampleDTOList;
+                return carWashResevList;
+
             }
         }
-
-
 #if false
         /// <summary>
         /// 洗車予約キャンセル

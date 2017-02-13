@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Interface.Api;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -43,6 +44,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #endregion
 
         #region 変数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private readonly string FUNC_ID = "MC9L30901";
+
 
         /// <summary>
         /// 更新有り来店通知IDリスト
@@ -125,15 +132,35 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #region メソッド
 
         /// <summary>
-        /// サンプル関数
+        /// SMB洗車予約更新メイン関数
         /// </summary>
-        public int Func(string kaisyaCd, string tenpoCd) 
+        public void SMBCarWashReserv(string kaisyaCd, string tenpoCd) 
         {
-            // SMBの最新更新日時を取得する
-            List<MC9L30901DTO> L30901DTO = DbContext.SMBCarWashReservation.Func(kaisyaCd, tenpoCd);
-            return 0;
-        }
+            // 来店予定TBLと洗車リストTBLを比較し、予約取消されたデータを削除する
+            DbContext.SMBCarWashReservation.DeleteRemoveReserv(kaisyaCd, tenpoCd);
 
+            // 来店予定TBLと洗車リストTBLを比較し、追加・更新されたデータを更新する
+            List<MC9L30901DTO> carWashReserv = DbContext.SMBCarWashReservation.SelectCarWashResev(kaisyaCd, tenpoCd);
+
+            // 変更対象件数が0件の場合
+            if (carWashReserv != null)
+            {
+                // SMBの予約テーブルに追加する
+                var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+                // 更新件数分洗車予約作成処理を行う
+                foreach (MC9L30901DTO info in carWashReserv)
+                {
+                    // 洗車予約作成を行う
+                    context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt, info.DtWorkcomp);
+
+                    // 更新された洗車予約リストに追加する
+                    m_UpdateRttList.Add(info.CdRtt.ToString());
+                }
+            }
+            
+            return ;
+        }
 
         /// <summary>
         /// 更新有り来店通知IDリスト 取得関数

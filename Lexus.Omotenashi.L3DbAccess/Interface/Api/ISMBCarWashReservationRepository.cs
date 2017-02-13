@@ -9,7 +9,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Api
 {
     public interface ISMBCarWashReservationRepository
     {
-        List<MC9L30901DTO> Func(string kaisyaCd, string tenpoCd);
+        void DeleteRemoveReserv(string kaisyaCd, string tenpoCd);
+
+        List<MC9L30901DTO> SelectCarWashResev(string kaisyaCd, string tenpoCd);
 
 #if false
         int CancelCarWashReservation(string kaisyaCd, string tenpoCd, string washPlanDd, string washNo);

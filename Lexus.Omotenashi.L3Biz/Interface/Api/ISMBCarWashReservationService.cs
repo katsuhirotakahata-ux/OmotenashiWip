@@ -8,7 +8,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
 {
     public interface ISMBCarWashReservationService
     {
-        int Func(string kaisyaCd, string tenpoCd);
+        void SMBCarWashReserv(string kaisyaCd, string tenpoCd);
 
         List<string> GetUpdateCdRttList();
 #if false

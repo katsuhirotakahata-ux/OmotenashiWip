@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L3Batch
                 };
 
                 // SMB洗車予約登録
-                cont.SMBCarWashReservation.Func(commonKey.KaisyaCd, commonKey.TenpoCd);
+                cont.SMBCarWashReservation.SMBCarWashReserv(commonKey.KaisyaCd, commonKey.TenpoCd);
                 
                 // コミット
                 cont.Success();
@@ -62,7 +62,6 @@ namespace Lexus.Omotenashi.L3Batch
                 if (0 < rttIdList.Count)
                 {   // 通知対象が有る場合
                     // 作業状況通知を行う
-                    // ※通知IDが決まり次第対応する。現状は「WORK_STATUS_UPDATE」で送信している※
                     cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey, rttIdList);
                 }
             }

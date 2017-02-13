@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdVcl"></param>
         /// <param name="WashCompTime"></param>
         /// <returns></returns>
-        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime WashCompTime);
+        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime);
 
         /// <summary>
         /// サービス洗車予約(おもてなし用)
