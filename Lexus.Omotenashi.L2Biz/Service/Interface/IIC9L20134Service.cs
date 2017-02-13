@@ -46,8 +46,9 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// </summary>
         /// <param name="retCode">終了コード</param>
         /// <param name="msg">メッセージ</param>
+        /// <param name="tmSagyoed">作業終了時間</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate);
+        IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, string tmSagyoed, DateTime rcvDate);
     }
 }

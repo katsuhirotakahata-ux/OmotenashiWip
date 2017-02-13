@@ -237,7 +237,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                if (string.IsNullOrWhiteSpace(NoWash))
+                if (!string.IsNullOrWhiteSpace(NoWash))
                 {
                     command.Add(":NO_WASH", NoWash);
                 }
@@ -245,7 +245,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     command.Add(":NO_WASH", DBNull.Value);
                 }
-                if (string.IsNullOrWhiteSpace(DdSgyoed))
+                if (!string.IsNullOrWhiteSpace(DdSgyoed))
                 {
                     command.Add(":DD_SGYOED", DdSgyoed);
                 }
@@ -253,7 +253,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     command.Add(":DD_SGYOED", DBNull.Value);
                 }
-                if (string.IsNullOrWhiteSpace(TmSgyoed))
+                if (!string.IsNullOrWhiteSpace(TmSgyoed))
                 {
                     command.Add(":TM_SGYOED", TmSgyoed);
                 }
@@ -262,7 +262,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":TM_SGYOED", DBNull.Value);
                 }
 
-                if (string.IsNullOrWhiteSpace(KbWashMoto))
+                if (!string.IsNullOrWhiteSpace(KbWashMoto))
                 {
                     command.Add(":KB_WASHMOTO", KbWashMoto);
                 }

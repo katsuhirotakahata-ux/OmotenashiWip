@@ -140,9 +140,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="retCode">終了コード</param>
         /// <param name="msg">メッセージ</param>
+        /// <param name="tmSagyoed">作業終了時間</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate)
+        public IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, string tmSagyoed, DateTime rcvDate)
         {
             // Responseクラス生成
             IC9L20134ResponseXmlData createResponse = new IC9L20134ResponseXmlData();
@@ -158,7 +159,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             IC9L20134ResponseXmlData.RootDetail createRespDetail = new IC9L20134ResponseXmlData.RootDetail()
             {
                 ResultCode = retCode,
-                Message = msg
+                Message = msg,
+                TmSagyoEd = tmSagyoed
             };
 
             //Header,Detailにセットした値をResponseに反映
