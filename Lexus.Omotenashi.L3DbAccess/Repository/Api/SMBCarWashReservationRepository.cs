@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        public List<MC9L30901SampleDTO> Func(string kaisyaCd, string tenpoCd)
+        public List<MC9L30901DTO> Func(string kaisyaCd, string tenpoCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
 
                 // データの領域確保
-                List<MC9L30901SampleDTO> sampleDTOList = new List<MC9L30901SampleDTO>();
+                List<MC9L30901DTO> sampleDTOList = new List<MC9L30901DTO>();
                 CommonUtil.SetDTOListValueFromDataTable(sampleDTOList, dt);
 
                 return sampleDTOList;

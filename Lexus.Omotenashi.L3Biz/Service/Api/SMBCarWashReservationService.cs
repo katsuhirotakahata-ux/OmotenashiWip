@@ -130,7 +130,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public int Func(string kaisyaCd, string tenpoCd) 
         {
             // SMBの最新更新日時を取得する
-            List<MC9L30901SampleDTO> sampleDTO = DbContext.SMBCarWashReservation.Func(kaisyaCd, tenpoCd);
+            List<MC9L30901DTO> L30901DTO = DbContext.SMBCarWashReservation.Func(kaisyaCd, tenpoCd);
             return 0;
         }
 

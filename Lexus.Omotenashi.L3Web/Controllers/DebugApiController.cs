@@ -197,6 +197,45 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        #region SMB洗車予約
+        /// <summary>
+        /// SMB洗車予約
+        /// </summary>
+        public ActionResult SetReservWashSMB(string kaisya, string tenpo)
+        {
+            //this.Model = this.UserInfo;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, kaisya, tenpo));
+
+            L0ServiceContext l0Service = new L0ServiceContext("AC9L30312", this.Context);
+
+            try
+            {
+                this.Context.Start();
+
+                // ステータス初期登録
+                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl, parea);
+                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl);
+                DateTime dt = new DateTime(2017, 2, 12);
+                //var ret = l0Service.VehicleWash.SetReservWashSMB(kaisya, "77 ", 13031213, 13031213, dt);
+                var ret = l0Service.VehicleWash.SetReservWash(kaisya, "77 ", "2", 13031213, 13031213 ,13031213, dt);
+
+                //public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, DateTime WashCompTime)
+
+                this.Context.Success();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, kaisya, tenpo));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+        }
+        #endregion
+
         #region エリア空き情報取得
         ///// <summary>
         ///// エリア空き情報取得API
@@ -537,6 +576,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        #region 洗車待ちリスト取得テストメソッド
+        /// <summary>
+        /// 洗車待ちリスト取得テストメソッド
+        /// </summary>
+        public ActionResult AC9L30XXX()
+        {
+            L0ServiceContext l0Service = new L0ServiceContext("AC9L30XXX", this.Context);
+
+            try
+            {
+                var ret = l0Service.VehicleWash.GetWashWaitTime("01", "77 ");
+
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+        }
+        #endregion
+
 
         /// <summary>
         /// 退店登録
@@ -648,6 +709,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             return View(this.Model);
         }
+
+        /// <summary>
+        /// お客様チップ作成
+        /// </summary>
+        public ActionResult test2()
+        {
+            this.Model = this.UserInfo;
+
+            try
+            {
+
+                this.Context.Start();
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
+
+                a.VehicleWash.SetReservWashSMB("01", "77 ", 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0));
+
+                this.Context.Success();
+            }
+            catch (Exception e)
+            {
+                this.Context.Abort();
+            }
+
+            return View(this.Model);
+        }
+
 
         /// <summary>
         /// お客様チップ作成
