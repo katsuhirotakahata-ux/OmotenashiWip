@@ -354,8 +354,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":cdKaisya", cdKaisya);
                 cmd.Add(":cdTenpo", cdTenpo);
-                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
-
+                
                 Fill(dt, cmd);
                 var dto = new List<TVWL313T_DTO>();
                 CommonUtil.SetDTOListValueFromDataTable(dto, dt);

@@ -51,18 +51,37 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             // 予定無し
             VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
             List<WashInfoDTO> targetList = new List<WashInfoDTO>();
-            targetList.Add(new WashInfoDTO()
+            DateTime baseDate = DateTime.Now.AddMinutes(-DateTime.Now.Minute);
+            foreach (var i in Enumerable.Range(0, 10))
             {
-                CD_RTT = 0,
-                CD_VCL = 0,
-                CD_YOYAKU = 0,
-                DD_WASHPLAN = targetDate,
-                delete = false,
-                DT_WORKCOMP = DateTime.Now,
-                DT_WORKSTART = DateTime.Now.AddMinutes(-10),
-                KB_RESERV = "01",
-                NO_WASH = 1
-            });
+                targetList.Add(new WashInfoDTO()
+                {
+                    CD_RTT = 0,
+                    CD_VCL = 0,
+                    CD_YOYAKU = 0,
+                    DD_WASHPLAN = targetDate,
+                    delete = false,
+                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
+                    DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
+                    KB_RESERV = "01",
+                    NO_WASH = 1
+                });
+            }
+            foreach (var i in Enumerable.Range(11, 10))
+            {
+                targetList.Add(new WashInfoDTO()
+                {
+                    CD_RTT = 0,
+                    CD_VCL = 0,
+                    CD_YOYAKU = 0,
+                    DD_WASHPLAN = targetDate,
+                    delete = false,
+                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
+                    DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
+                    KB_RESERV = "02",
+                    NO_WASH = 1
+                });
+            }
             VehicleWashReservInfo reserv = new VehicleWashReservInfo()
                 {
                     cdKaisya = cdKaisya,
