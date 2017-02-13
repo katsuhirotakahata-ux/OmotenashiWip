@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
@@ -176,7 +177,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Context.Start();
 
                 // 洗車予約取得
-                WashWaitInfo washInfo = this.Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                WashWaitInfo washInfo = this.Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                 washNo = washInfo.WashNo.ToString();
                 modoriDate = washInfo.WashEndTime.ToString("MM/dd");
                 modoriTime = washInfo.WashEndTime.ToString("HH:mm");

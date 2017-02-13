@@ -60,7 +60,7 @@ OC9L00212.ModoriTime = "";
 /**
  * 戻り時間
  */
-OC9L00212.ACTIONS.GET_MODORI_TIME = "";
+OC9L00212.ACTIONS_GET_MODORI_TIME = "";
 
 /**
  * 受付情報を読み込みます。
@@ -319,7 +319,7 @@ function GetModoriTime(kbMokuteki) {
 
         // 通知
         $.post(
-            OC9L00212.ACTIONS.GET_MODORI_TIME,
+            OC9L00212.ACTIONS_GET_MODORI_TIME,
             postParam
         ).done(function (data) {
             if (data.ResultCode == "0") {
