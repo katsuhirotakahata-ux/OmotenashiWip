@@ -576,6 +576,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        #region 洗車待ちリスト取得テストメソッド
+        /// <summary>
+        /// 洗車待ちリスト取得テストメソッド
+        /// </summary>
+        public ActionResult AC9L30XXX()
+        {
+            L0ServiceContext l0Service = new L0ServiceContext("AC9L30XXX", this.Context);
+
+            try
+            {
+                var ret = l0Service.VehicleWash.GetWashWaitTime("01", "77 ");
+
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+        }
+        #endregion
+
 
         /// <summary>
         /// 退店登録

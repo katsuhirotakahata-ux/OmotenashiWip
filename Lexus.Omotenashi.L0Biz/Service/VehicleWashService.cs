@@ -68,40 +68,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車日
             var washDate = DateTime.Now.ToString("yyyyMMdd");
 
-            // 洗車待ちリスト取得
-            var washInfoList = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, string.Empty);
+            // 洗車リストを取得する
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, string.Empty);
 
-            // 洗車計画
-            var washPlan = CreateWashPlan(cdKaisya, cdTenpo, washDate, WashListType.WashWaitTime, washInfoList);
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, washDate, WashListType.WashWaitTime, list);
 
-            // 待ち時間
-            int min = 0;
+            // 洗車計画を作成する
+            WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTime, data.TimeTable, null);
 
-            // 現在時刻
-            var now = DateTime.Now;
-
-            // 洗車計画内のタイムテーブル
-            foreach (var data in washPlan.TimeTable)
-            {
-                // 時間割
-                foreach (var t in data.schedule)
-                {
-                    var endTime = t.EndTime; // 終了時刻
-                    if (endTime >= now)
-                    {
-                        var scheduleCount = t.data.Count; // スケジュール件数
-
-                        // タイムテーブル内に洗車スケジュールが存在しない場合
-                        if (scheduleCount == 0)
-                        {
-                            min = (t.StartTime - now).Minutes;
-                            return min;
-                        }
-                    }
-                }
-            }
-
-            return min;
+            return ret.WaitTime;
         }
         #endregion
 
@@ -111,8 +87,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rttId)
         {
+            // 洗車日
+            var washDate = DateTime.Now.ToString("yyyyMMdd");
+
             // 洗車リストを取得する
-            List<WashInfoDTO> list = new List<WashInfoDTO>();
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, string.Empty);
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"), WashListType.WashWaitTimeAndGetFreeFrame, list);
