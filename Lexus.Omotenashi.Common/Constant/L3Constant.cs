@@ -767,19 +767,19 @@ namespace Lexus.Omotenashi.Common.Constant
 
             #region SC応援区分
             /// <summary>
-            /// SMB連携区分
+            /// SC応援区分
             /// </summary>
             public static class KB_SCSUPPORT
             {
                 /// <summary>
-                /// SMBとの連携状態　01:SMB
+                /// SC応援区分　0:なし
                 /// </summary>
-                public const string NONE = "01";
+                public const string NONE = "0 ";
 
                 /// <summary>
-                /// SMBとの連携状態　02:おもてなし
+                /// SC応援区分　1:あり
                 /// </summary>
-                public const string NECESSARY = "02";
+                public const string NECESSARY = "1 ";
             }
             #endregion
 
@@ -809,7 +809,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 02:作業中
                 /// </summary>
-                public const string WORKING = "02";
+                public const string WORKING = "10";
 
                 /// <summary>
                 /// 30:完了
