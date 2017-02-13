@@ -137,6 +137,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '14'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '23'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '24')");
+                sql.AppendLine("   AND (TVWL101T.KB_DELETE IS NULL");
+                sql.AppendLine("    OR TVWL101T.KB_DELETE = '0')");
                 sql.AppendLine(" ORDER BY TVWL101T.TM_YOTEI");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUSE");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUME");
@@ -519,8 +521,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("DELETE");
-                sql.AppendLine("  FROM TVWL101T");
+                sql.AppendLine("UPDATE TVWL101T");
+                sql.AppendLine("   SET KB_DELETE = '1'");
+                sql.AppendLine("     , DT_KOSIN = SYSDATE");
+                sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA");
+                sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO");
                 sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
                 sql.AppendLine("   AND CD_STATUS = '01'");
                 sql.AppendLine("   AND KB_LYOYAKU = '1'");
@@ -528,6 +533,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_YOYAKU", yoyakuCd);
 
                 // 実行

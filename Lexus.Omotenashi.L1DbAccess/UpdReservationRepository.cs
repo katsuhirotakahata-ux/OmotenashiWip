@@ -155,6 +155,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.MJ_SNTAGYME = SMB.MJ_SNTAGYME,");
                         sb.AppendLine("  TVWL101T.DD_SGYOED= SMB.DD_SGYOED,");
                         sb.AppendLine("  TVWL101T.TM_SGYOED= SMB.TM_SGYOED,");
+                        sb.AppendLine("  TVWL101T.KB_DELETE= '0',");
                         sb.AppendLine("  TVWL101T.DT_KOSIN = SMB.DT_KOSIN,");
                         sb.AppendLine("  TVWL101T.CD_KSNKINO = SMB.CD_KSNKINO");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
@@ -206,6 +207,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" MJ_SNTAGYME,");
                         sb.AppendLine(" DD_SGYOED,");
                         sb.AppendLine(" TM_SGYOED,");
+                        sb.AppendLine(" KB_DELETE,");
                         sb.AppendLine(" DT_SAKUSEI,");
                         sb.AppendLine(" DT_KOSIN,");
                         sb.AppendLine(" CD_SKSIKINO,");
@@ -258,6 +260,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.MJ_SNTAGYME,");
                         sb.AppendLine(" SMB.DD_SGYOED,");
                         sb.AppendLine(" SMB.TM_SGYOED,");
+                        sb.AppendLine(" '0',");
                         sb.AppendLine(" SMB.DT_SAKUSEI,");
                         sb.AppendLine(" SMB.DT_KOSIN,");
                         sb.AppendLine(" SMB.CD_SKSIKINO,");
@@ -541,7 +544,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
-        /// 来店予定DBから削除
+        /// 来店予定DBから論理削除(削除フラグに"1"をセット)
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
@@ -569,7 +572,8 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                         // 
                         // 
-                        sb.AppendLine("  DELETE FROM TVWL101T");
+                        sb.AppendLine("  UPDATE TVWL101T");
+                        sb.AppendLine("  SET TVWL101T.KB_DELETE = '1' ");
                         sb.AppendLine("  WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
                         sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO ");
                         sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause +  ")");
