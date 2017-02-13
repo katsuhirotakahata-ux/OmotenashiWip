@@ -44,6 +44,17 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("DT_WORKCOMP")]
         public DateTime DtWorkcomp { get; set; }
 
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoEd { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoEd { get; set; }
     }
 
 

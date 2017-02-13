@@ -152,7 +152,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 foreach (MC9L30901DTO info in carWashReserv)
                 {
                     // 洗車予約作成を行う
-                    context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt, info.DtWorkcomp);
+                    context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt, info.DtWorkcomp, info.DdSgyoEd, info.TmSgyoEd);
 
                     // 更新された洗車予約リストに追加する
                     m_UpdateRttList.Add(info.CdRtt.ToString());
