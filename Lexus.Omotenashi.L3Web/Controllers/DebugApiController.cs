@@ -713,6 +713,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// お客様チップ作成
         /// </summary>
+        public ActionResult test2()
+        {
+            this.Model = this.UserInfo;
+
+            try
+            {
+
+                this.Context.Start();
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
+
+                a.VehicleWash.SetReservWashSMB("01", "77 ", 10, 10, new DateTime(2017, 2, 13, 20, 0, 0, 0));
+
+                this.Context.Success();
+            }
+            catch (Exception e)
+            {
+                this.Context.Abort();
+            }
+
+            return View(this.Model);
+        }
+
+
+        /// <summary>
+        /// お客様チップ作成
+        /// </summary>
         public ActionResult SetVisitorChipCreate(string cdKaisya, string cdTenpo, string cdRtt, decimal NoChip, string cdCstmr, string cdOpa, string stringType)
         {
             this.Model = this.UserInfo;

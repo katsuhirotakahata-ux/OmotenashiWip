@@ -692,7 +692,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 作業開始時間を取得
             WashInfoDTO wData = new WashInfoDTO();
-            wData.DT_WORKCOMP = rData.WashEndTime;
+            wData.DT_WORKCOMP = reservData.WashCompleteTime;
             wData = SetWorkStartTime(timeSchedule, wData);
 
             SetReservWashInfo setData = new SetReservWashInfo();
@@ -702,7 +702,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             setData.yoyakuId = reservData.yoyakuId;
             setData.rttId = reservData.rttId;
             setData.WashDate = reservData.WashCompleteTime.ToString("yyyyMMdd");
-            setData.WashNo = GetNextWashNo(reservData.cdKaisya, reservData.cdTenpo, wData.DD_WASHPLAN);
+            setData.WashNo = GetNextWashNo(reservData.cdKaisya, reservData.cdTenpo, setData.WashDate);
             setData.WashStartTime = wData.DT_WORKSTART;
             setData.WashEndTime = wData.DT_WORKCOMP;
             setData.kbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE;
@@ -848,7 +848,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else if (starthour < hour)
                         {
                             // 作業完了時間の前の時間帯の処理時間を完了時間から引く
-                            data.DT_WORKSTART = data.DT_WORKCOMP.AddMinutes(timeSchedule[idx].param.GetSpecTime());
+                            data.DT_WORKSTART = data.DT_WORKCOMP.AddMinutes(-(timeSchedule[idx].param.GetSpecTime()));
                         }
                         else if (starthour > hour)
                         {
