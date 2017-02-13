@@ -938,9 +938,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.CD_CSTMR");
             sb.AppendLine(",S.DT_KOSIN");
 
-            //sb.AppendLine(",KTD.CD_STAFFTEN CD_STAFFTEN_NEW");                                  //顧客担当DB.スタッフ店舗コード
-            //sb.AppendLine(",KTD.CD_STAFF CD_STAFF_NEW");                                        //顧客担当DB.スタッフコード
-            //sb.AppendLine(",SYND.KJ_SYAINMEI KJ_SYAINMEI_NEW");                                 //社員DB.社員名
             sb.AppendLine(",KTD.DT_KOSIN DT_KOSIN_SMB");                                        //
 
             sb.AppendLine(" FROM TVWL101T S ");
@@ -948,6 +945,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=KTD.CD_KAISYA AND SYND.CD_SYAIN=KTD.CD_STAFF");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL)");
             sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
             sb.AppendLine(" AND KTD.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
 
@@ -1009,6 +1007,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND2 ON SYND2.CD_KAISYA=EP.CD_KAISYA AND SYND2.CD_SYAIN=EP.CD_SYAIN");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL)");
             sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
             sb.AppendLine(" AND EP.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
 
@@ -1059,6 +1058,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" AND (S.KB_DELETE = '0' OR S.KB_DELETE IS NULL)");
             sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
             sb.AppendLine(" AND SSW.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
 

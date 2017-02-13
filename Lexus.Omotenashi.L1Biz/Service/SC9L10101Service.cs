@@ -95,6 +95,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
             model.serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
             model.KbService = this.DbContext.SC9L10101Repository.GetServiceKb(kaisyaCd, tenpoCd);
+            model.DtKosin = this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyskuDt);
 
             foreach (SC9L10101DTO dto in model.reservationList)
             {
@@ -130,12 +131,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 車名を短縮する処理
                 dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
-
-                // データ更新日時をセットする
-                if (model.DtKosin < dto.DtKosin)
-                {
-                    model.DtKosin = dto.DtKosin;
-                }
             }
             return model;
         }

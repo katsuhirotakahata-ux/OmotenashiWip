@@ -119,6 +119,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
             private string outMessage;
 
             /// <summary>
+            /// TmSagyoEdタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TmSagyoEd", IsNullable = false)]
+            private string outTmSagyoEd;
+
+            /// <summary>
             /// ResultCodeタグ用のプロパティ
             /// </summary>
             /// <value></value>
@@ -142,6 +149,19 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outMessage; }
                 set { outMessage = value; }
+            }
+
+            /// <summary>
+            /// TmSagyoEdタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TmSagyoEd", IsNullable = false)]
+            public string TmSagyoEd
+            {
+                get { return outTmSagyoEd; }
+                set { outTmSagyoEd = value; }
             }
         }
     }
