@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text;
+using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -402,6 +405,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private WashWaitList CreateWashPlan(string cdKaisya, string cdTenpo, string targetDate,
                                             WashListType mode, List<WashInfoDTO> targetList)
         {
+            var serializer = new XmlSerializer(typeof(List<WashInfoDTO>));
+            var sb = new StringBuilder();
+            var sw = new StringWriter(sb);
+            serializer.Serialize(sw, targetList);
+            Log.Trace(string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"",cdKaisya, cdTenpo, targetDate, mode));
+            Log.Trace(">>> targetList");
+            Log.Trace(sb.ToString());
+            Log.Trace("<<< targetList");
+            
             // Returnパラメータ作成
             WashWaitList washList = new WashWaitList();
 
@@ -485,6 +497,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 作業開始時間順に並べ替える
             washList.data = washList.data.OrderBy(o => o.DT_WORKSTART).ToList();
+
+            sb.Clear();
+            serializer.Serialize(sw, washList);
+            Log.Trace(">>> WashWaitList");
+            Log.Trace(sb.ToString());
+            Log.Trace("<<< WashWaitList");
 
             return washList;
         }
@@ -620,17 +638,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
-                　　　　　　　　　　　　　　　string div,
+                　　　　　　　　　　　　　　　  string div,
                                                VehicleWashReservInfo reservData
                                                )
         {
             WashWaitInfo rData = new WashWaitInfo();
             DateTime now = DateTime.Now;
             rData.Result = (int)ReservErr.OK;
+            rData.WashEndTime = reservData.WashCompleteTime;
 
             // 作業開始時間を取得
             WashInfoDTO wData = new WashInfoDTO();
-            wData.DT_WORKCOMP = reservData.WashCompleteTime;
+            wData.DT_WORKCOMP = rData.WashEndTime;
+            wData.DD_WASHPLAN = now.ToString("yyyyMMdd");
             wData = SetWorkStartTime(timeSchedule, wData);
 
             SetReservWashInfo setData = new SetReservWashInfo();
@@ -830,11 +850,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 現在の番号を取得
             int nIdx = this.DbContext.VehicleWash.GetMaxWashNoAssign(kaisyaCd, tenpoCd, ddWashPlan);
-            if (nIdx != 1)
-            {
-                nIdx += 1;
-            }
-            return nIdx;
+            return nIdx + 1;
         }
 
         /// <summary>
