@@ -735,6 +735,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return ret;
         }
+
         /// <summary>
         /// 作業状況通知
         /// </summary>
@@ -752,6 +753,61 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
             return SendNotify(PushNotify.ID.WORK_STATUS_UPDATE, funcId, ck, param);
         }
+
+        /// <summary>
+        /// ＳＭＢ洗車予約通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck, List<string> rttIdList)
+        {
+            Dictionary<string, string> param = GetCommonParameter(ck);
+
+            for (int i = 0; i < rttIdList.Count; i++)
+            {
+                param[PushNotify.RTT_CD + (i + 1).ToString()] = rttIdList[i].ToString();
+            }
+
+#if false      // 下記はウォッチ通知用(SendNotifyVisitorTenpoOut　参考)
+            // 全ての人が退店したら、通知を送信する必要がある
+            // メインチップもしくは、最後のコピーチップ
+            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, noChip, cstmrId);
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
+            var param = GetCommonParameter(cmnKey);
+            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            param["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
+            param["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
+            param["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
+            param["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
+            param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
+            param["MOKUTEKI"] = dto.Purpose;            // 目的
+            param["SYASYU"] = dto.CarName;              // 車名
+            param["IRO"] = dto.Color;                   // 車色
+            param["SYABAN"] = dto.Number;               // 整理番号
+            // 写真URL
+            if (!string.IsNullOrEmpty(dto.ImageUrl))
+                param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
+            // 留意事項
+            if (!string.IsNullOrEmpty(dto.Note))
+                param["RYUI"] = dto.Note;
+                wPush = SendNotify(pushId, funcId, cmnKey, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 来店受付管理画面へ通知送信
+            pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
+            wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return ret;
+#endif
+
+            return SendNotify(PushNotify.ID.WORK_STATUS_UPDATE, funcId, ck, param);
+        }
+
 
         /// <summary>
         /// 共通通知処理

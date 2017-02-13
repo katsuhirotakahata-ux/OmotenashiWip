@@ -17,7 +17,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Batch
 {
-    class GetWashReservationBatch
+    class SMBCarWashReservationBatch
     {
         static void Main(string[] args)
         {
@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L3Batch
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch MC9L30901", DateTime.Now);
 
             //バッチ処理開始時間をログ出力
-            Log.Info(string.Format("GetWashReservationBatchStart. "));
+            Log.Info(string.Format("SMBCarWashReservationBatchStart. "));
 
             //サービスコンテキスト生成
             L3ServiceContext cont = new L3ServiceContext("MC9L30901");
@@ -49,22 +49,22 @@ namespace Lexus.Omotenashi.L3Batch
                     KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
                 };
 
-                // SMB作業実績登録
-                cont.VehicleWorkStatus.SetWorkStatus(commonKey);
+                // SMB洗車予約登録
+                cont.SMBCarWashReservation.Func(commonKey.KaisyaCd, commonKey.TenpoCd);
                 
                 // コミット
                 cont.Success();
 
                 // 更新された通知IDを取得する
-                List<string> rttIdList = cont.VehicleWorkStatus.GetUpdateCdRttList();
+                List<string> rttIdList = cont.SMBCarWashReservation.GetUpdateCdRttList();
 
                 // 通知対象有無判定を行う
                 if (0 < rttIdList.Count)
                 {   // 通知対象が有る場合
                     // 作業状況通知を行う
-                    cont.L3PushNotify.SendNotifyVehicleWorkStatus(cont.UserId, commonKey, rttIdList);
+                    // ※通知IDが決まり次第対応する。現状は「WORK_STATUS_UPDATE」で送信している※
+                    cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey, rttIdList);
                 }
-
             }
             catch(Exception ex)
             {
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3Batch
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30901", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("GetWashReservationBatchEnd. "));
+            Log.Info(string.Format("SMBCarWashReservationBatchEnd. "));
         }
     }
 }
