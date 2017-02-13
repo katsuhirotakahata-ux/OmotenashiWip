@@ -36,5 +36,14 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="welcomeStaffCode">お出迎えスタッフコード</param>
         /// <returns>来店通知情報</returns>
         DataTable GetOutaichuRaitenTutiData(string welcomeStaffCode);
+
+        /// <summary>
+        /// 来店通知テーブルの無料洗車予約情報を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateCarWashInfo(decimal NotifyVisitID, string KbMatiGaisyutu, string DdSgyoed, string TmSgyoed);
     }
 }

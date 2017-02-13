@@ -1269,6 +1269,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                  tmSagyoed = washInfo.WashEndTime.ToString("HHmm");
 
+                                 l2ServiceContext.IC9L20134Service.UpdateCarWashInfo(dto.CdRtt, washInfo, false);
                              }
 
                             // お出迎え対応スタッフ情報の更新
@@ -1286,12 +1287,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-
                             if (dto.CdYoyaku == 0)
                             {
                                 // 来店予約がない場合、洗車予約キャンセル処理を実施
                                 l0ServiceContext.ReceptionService.CarWashReservationCancel(
                                     xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
+
+                                l2ServiceContext.IC9L20134Service.UpdateCarWashInfo(dto.CdRtt, null, true);
                             }
 
                             // お出迎え対応スタッフ情報の更新
