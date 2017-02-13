@@ -616,17 +616,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             // 来店目的が「洗車」かつ「外出」の場合
                             if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(RaitenMokutekiKbn))
                             {
-                                if (ddModori == DateTime.Now.ToString("yyyyMMdd"))
-                                {
-                                    // 戻り予定日が本日以外の場合
-                                    l0SvcCon.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, string.Empty);
-                                }
-                                else
-                                {
-                                    // 戻り予定日が本日の場合
-                                    DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
-                                    l0SvcCon.VehicleWash.SetReservWash(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", SyaryoId, null, RaitenTutiId, WashCompTime);
-                                }
+                                // 戻り予定日が本日の場合
+                                DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+                                l0SvcCon.VehicleWash.SetReservWash(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", SyaryoId, null, RaitenTutiId, WashCompTime);
                             }
                         }
                     }
