@@ -261,7 +261,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // リクエストの件数だけ結果をセットする
                 foreach (IC9L30907WipeUpInfoData info in tWipeUpInfoData)
                 {
-                    createRespDetail.CarWashList.CarWashInfo.Add(new IC9L30907ResponseXmlData.CarWashInfo()
+                    createRespDetail.WipeUpList.WipeUpInfo.Add(new IC9L30907ResponseXmlData.WipeUpInfo()
                     {
                         CdVehicle = info.CD_VCL,
                         CdNotifyVisit = info.CD_RTT,

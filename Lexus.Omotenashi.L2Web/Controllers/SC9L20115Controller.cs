@@ -191,6 +191,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 this.Model.MSG20115009 = Message[Msg.MSG20115009];
                 this.Model.MSG20115011 = Message[Msg.MSG20115011];
+                this.Model.MSG20115012 = Message[Msg.MSG20115012];
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 

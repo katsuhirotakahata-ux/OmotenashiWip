@@ -97,6 +97,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string MSG20115011 { get; set; }
 
         /// <summary>
+        /// 待ち/外出未選択時のエラーメッセージです
+        /// </summary>
+        public string MSG20115012 { get; set; }
+
+        /// <summary>
         /// 戻り予定時間の表示間隔
         /// </summary>
         public string ModoriTimeInterval { get; set; }

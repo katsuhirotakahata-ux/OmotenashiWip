@@ -53,6 +53,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiName">来店目的名称</param>
+        /// <param name="MatiGaisyutuKbn">待ち外出区分</param>
+        /// <param name="ModoriDate">戻り予定日</param>
+        /// <param name="ModoriTime">戻り予定時間</param>
         /// <returns></returns>
         public OC9L00212Model Load(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd,
             string mokutekiName, string MatiGaisyutuKbn, string ModoriDate, string ModoriTime)
@@ -145,6 +149,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 来店予定有フラグ
             model.fgYotei = dto.fgYotei;
+
+            // 顧客ID
+            model.cstmrCd = dto.cstmrCd;
+            // 車両ID
+            model.vclCd = dto.vclCd;
 
             return model;
         }

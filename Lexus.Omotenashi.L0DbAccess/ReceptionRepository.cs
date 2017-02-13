@@ -128,7 +128,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
                 command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
-                command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn);
+                command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn ?? string.Empty);
                 command.Add(":DD_MODORI", dto.ModoriDate);
                 command.Add(":TM_MODORI", dto.ModoriTime);
                 command.Add(":CD_KSNSYA", this.UserId);

@@ -527,8 +527,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="mokutekiCd">来店目的コード</param>
         /// <param name="mokutekiMj">来店目的名称</param>
         /// <param name="todoId">TODOID</param>
+        /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果</returns>
-        public int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj, string todoId)
+        public int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj, string todoId, string ddSgyoed, string tmSgyoed)
         {
             int ret = 0;
             try
@@ -548,6 +550,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("  , DD_SGYOED = :DD_SGYOED");
+                    sql.AppendLine("  , TM_SGYOED = :TM_SGYOED");
                     sql.AppendLine("WHERE");
                     sql.AppendLine("  CD_RTT = :CD_RTT");
 
@@ -570,6 +574,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":DD_SGYOED", ddSgyoed ?? "");
+                    command.Add(":TM_SGYOED", tmSgyoed ?? "");
 
                     ret = this.ExecuteNonQuery(command);
                 }

@@ -380,10 +380,19 @@ $(function () {
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
         var targetChip = $(this).parents(".visitChip");
+
+        // 来店目的の選択チェック
         var mokutekiCd = $(targetChip).find(".visitPurposeSel").val();
         if (mokutekiCd == "00")
         {
             alert($("#MSG20115009").val());
+            return;
+        }
+
+        // 待ち・外出区分の選択チェック
+        var matiazuAct = $(targetChip).find(".mokutekiTub.active");
+        if (matiazuAct.length == 0) {
+            alert($("#MSG20115012").val());
             return;
         }
 
