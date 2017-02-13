@@ -85,8 +85,88 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
 
     }
 
+    /// <summary>
+    /// 洗車待ち情報登録
+    /// </summary>
+    public class SetReservWashInfo
+    {
+        /// <summary>
+        /// 登録結果
+        /// </summary>
+        public int Result { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal cdVcl { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal? yoyakuId { get; set; }
+
+        /// <summary>
+        /// 連携区分
+        /// </summary>
+        public string kbLink { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal? rttId { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        public string WashDate { get; set; }
+
+        /// <summary>
+        /// 洗車番号
+        /// </summary>
+        public int WashNo { get; set; }
+
+        /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public int WaitTime { get; set; }
+
+        /// <summary>
+        /// 洗車開始予定時間
+        /// </summary>
+        public DateTime WashStartTime { get; set; }
+
+        /// <summary>
+        /// 洗車終了予定時間
+        /// </summary>
+        public DateTime WashEndTime { get; set; }
+
+
+
+
+        /// <summary>
+        /// SC応援区分
+        /// </summary>
+        public string kbScSuport { get; set; }
+    }
+
+
     public class WashWaitList 
     {
+        /// <summary>
+        /// タイムテーブル
+        /// </summary>
+        public List<TimeTable> TimeTable { get; set; }
+
         /// <summary>
         /// 洗車待ちリスト
         /// </summary>
@@ -301,16 +381,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
         /// <returns></returns>
-        public DateTime? GetEmptyFrame()
+        public int? GetEmptyFrame()
         {
-            DateTime? ret = null;
+            int? ret = null;
 
             for (int i = 0; i < this.schedule.Count; i++) 
             {
                 // 終了時間より後の時
                 if (this.schedule[i].EndTime < DateTime.Now && this.schedule[i].data.Count == 0)
                 {
-                    ret = this.schedule[i].EndTime;
+                    ret = i;
                 }
             }
             return ret;

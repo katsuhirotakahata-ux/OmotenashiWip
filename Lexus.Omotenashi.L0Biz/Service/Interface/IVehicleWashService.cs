@@ -26,8 +26,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdVcl"></param>
         /// <returns></returns>
-        WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo);
+        WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl);
 
         /// <summary>
         /// サービス洗車予約(SMB予約用)
