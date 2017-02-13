@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// サービス洗車予約(SMB予約用)
         /// </summary>
         /// <returns></returns>
-        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime)
+        public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string hkDate, string hkTime)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
