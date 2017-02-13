@@ -163,6 +163,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, DateTime WashCompTime)
         {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argment Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argment Err (cdTenpo)");
+
             // 洗車完了予定日時を文字列変換する
             string washCompTimeStr = WashCompTime.ToString("yyyyMMdd");
 
@@ -170,23 +177,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<WashInfoDTO> carWashList = this.DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
             WashWaitList washWaitList = this.CreateWashPlan(cdKaisya, cdTenpo, washCompTimeStr, WashListType.WashReserv, carWashList);
 
-            // タイムテーブルを取得する
-            List<TimeTable> timeSchedule = washWaitList.TimeTable;
-
             // 予約登録情報を設定する
-            VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
+            VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo() 
             {
                 cdKaisya = cdKaisya,
                 cdTenpo = cdTenpo,
                 cdVcl = cdVcl,
                 yoyakuId = cdYoyaku,
-                kbLink = "0",
+                kbLink = L3Constant.DB.KB_LINK.SMB,
                 rttId = null,
                 WashCompleteTime = WashCompTime
             };
 
             // 予約登録
-            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(timeSchedule, WashListType.WashReserv, L3Constant.DB.CD_YOYAKU_MAKE.SMB, vehicleWashReservInfoData);
+            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, L3Constant.DB.CD_YOYAKU_MAKE.SMB, vehicleWashReservInfoData);
 
             return washWaitInfodata.Result;
         }
@@ -196,20 +200,39 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public WashWaitInfo SetReservWash(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime WashCompTime)
         {
-#if DEBUG
-            // stub
-            return new WashWaitInfo()
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argment Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argment Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(div))
+                throw new ArgumentException("Argment Err (div)");
+
+            // 洗車完了予定日時を文字列変換する
+            string washCompTimeStr = WashCompTime.ToString("yyyyMMdd");
+
+            // 洗車リストを取得する
+            List<WashInfoDTO> carWashList = this.DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
+            WashWaitList washWaitList = this.CreateWashPlan(cdKaisya, cdTenpo, washCompTimeStr, WashListType.WashReserv, carWashList);
+
+            // 予約登録情報を設定する
+            VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
             {
-                Result = 0,
-                WashNo = 1,
-                WaitTime = 90,
-                WashDate = WashCompTime.ToString("yyyyMMdd"),
-                WashStartTime = WashCompTime.AddMinutes(-10),
-                WashEndTime = WashCompTime
+                cdKaisya = cdKaisya,
+                cdTenpo = cdTenpo,
+                cdVcl = cdVcl,
+                yoyakuId = cdYoyaku,
+                kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                rttId = rttId,
+                WashCompleteTime = WashCompTime
             };
-#else
-            return new WashWaitInfo();
-#endif
+
+            // 予約登録
+            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, div, vehicleWashReservInfoData);
+
+            return washWaitInfodata;
         }
         
 
