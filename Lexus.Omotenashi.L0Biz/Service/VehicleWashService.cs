@@ -305,7 +305,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 車両作業実績テーブルの洗車No、計画日をNULL更新する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, washPlan, (int)washNo);
+            cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, washPlan, washNo);
 
             if (cnt == 0)
             {
@@ -321,7 +321,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
 
             // 車両ステータステーブルの洗車No、計画日をNULL更新する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, rttId, washPlan, (int)washNo);
+            cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, rttId, washPlan, washNo);
             if (cnt == 0)
             {
                 throw new ApplicationException("DB Update Err (AC9L30914 UpdateReservCancelVehicleStatus " +
@@ -788,7 +788,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
 
             // 洗車予約を確認する
-            if (this.DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 0)
+            if (this.DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
             {
                 // 洗車予約をキャンセルする
                 SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, canceldiv, dto.CdVcl, dto.CdYoyaku, dto.CdRtt);
