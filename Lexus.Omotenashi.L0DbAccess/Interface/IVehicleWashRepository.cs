@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="cdSyain"></param>
         /// <returns></returns>
-        IEnumerable<TVWL315T_DTO> GetVehicleWash(string cdKaisya, string cdTenpo, string cdSyain);
+        IEnumerable<TVWL313T_DTO> GetVehicleWash(string cdKaisya, string cdTenpo, string cdSyain);
 #else
 #endif
         /// <summary>

@@ -386,7 +386,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<TimeTable> timeSchedule = CreateTimeSchedule(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"));
 
             // 洗車待ちがない
-            if (targetList.Count == 0)
+            if (!targetList.Any())
             {
                 // 現在時間で無料枠を取得
                 if (mode == WashListType.WashWaitTimeAndGetFreeFrame) 
@@ -398,55 +398,56 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 無料枠取得
-            List<WashInfoDTO> free = (List<WashInfoDTO>)targetList.Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.FREE).OrderBy(o => o.DT_WORKCOMP);
+            List<WashInfoDTO> free = targetList.Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.FREE).OrderBy(o => o.DT_WORKCOMP).ToList();
 
             // 予約枠取得
-            List<WashInfoDTO> reserv = (List<WashInfoDTO>)targetList.Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.RESERV).OrderBy(o => o.DT_WORKCOMP);
-
+            List<WashInfoDTO> reserv = targetList.Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.RESERV).OrderBy(o => o.DT_WORKCOMP)
             // 開始時間を算出
-            for (int i = 0; i < reserv.Count; i++)
-            {
-                reserv[i] = SetWarkStartTime(timeSchedule, reserv[i]);
-            }
+            //for (int i = 0; i < reserv.Count; i++)
+            //{
+            //    reserv[i] = SetWarkStartTime(timeSchedule, reserv[i]);
+            //}
+            .Select(r => SetWorkStartTime(timeSchedule, r)).ToList();
 
             // 全スケジュールを組み直す
-            for (int i = 0; i < timeSchedule.Count; i++)
+            foreach (TimeTable timeTable in timeSchedule)
             {
                 // 詳細の時間
-                for (int j = 0; j < timeSchedule[i].schedule.Count; j++)
+                //for (int j = 0; j < timeSchedule[i].schedule.Count; j++)
+                foreach(TimeSchedule schedule in timeTable.schedule)
                 {
                     // 予約枠から確認する
-                    for (int k = 0; k < reserv.Count; k++)
+                    foreach (WashInfoDTO r in reserv.Where(r => r.delete == false))
                     {
                         // 予約登録済み
-                        if (reserv[k].delete == true) 
-                            continue;
+                        //if (reserv[k].delete == true) 
+                        //    continue;
 
                         // 枠の終了時間 < 予約の開始時間となったらやめる
-                        if (timeSchedule[i].schedule[j].EndTime < free[k].DT_WORKSTART)
+                        if (schedule.EndTime < r.DT_WORKSTART)
                             continue;
                         
                         // 作業開始時間が枠に入っているかチェックする
-                        if (IsInTime(timeSchedule[i].schedule[j].StartTime,
-                                     timeSchedule[i].schedule[j].EndTime,
-                                     free[k].DT_WORKSTART) == true) 
+                        if (IsInTime(schedule.StartTime,
+                                     schedule.EndTime,
+                                     r.DT_WORKSTART) == true) 
                         {
                             // 時間枠に登録
-                            timeSchedule[i].schedule[j].data.Add(reserv[k]);
-                            reserv[k].delete = true;
-                            washList.data.Add(reserv[k]);
+                            schedule.data.Add(r);
+                            r.delete = true;
+                            washList.data.Add(r);
                         }
                     }
 
                     // 予約枠の時間がない
-                    if (timeSchedule[i].schedule[j].data.Count == 0)
+                    if (!schedule.data.Any())
                     {
                         // 無料枠が残っている
-                        if (free.Count > 0 && timeSchedule[i].schedule[j].StartTime < DateTime.Now)
+                        if (free.Any() && schedule.StartTime < DateTime.Now)
                         {
                             // 時間枠に登録
-                            free[0].DT_WORKSTART = timeSchedule[i].schedule[j].StartTime;
-                            timeSchedule[i].schedule[j].data.Add(free[0]);
+                            free[0].DT_WORKSTART = schedule.StartTime;
+                            schedule.data.Add(free[0]);
                             washList.data.Add(free[0]);
                             // 先頭要素を削除する
                             free.RemoveAt(0);
@@ -463,7 +464,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 作業開始時間順に並べ替える
-            washList.data = (List<WashInfoDTO>)washList.data.OrderBy(o => o.DT_WORKSTART);
+            washList.data = washList.data.OrderBy(o => o.DT_WORKSTART).ToList();
 
             return washList;
         }
@@ -513,13 +514,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 rData.WaitTime += rTime;
 
                 // 空がある、但し最初の時は可変なので注意
-                if (rTime != 60 && freeTime != null) 
+                if (rTime != 60 && freeTime.HasValue) 
                 {
                     rData.Result = (int)ReservErr.OK;
                     rData.WashDate = DateTime.Now.ToString("yyyyMMdd");
                     rData.WashNo = 0;
                     rData.WaitTime += timeSchedule[i].param.GetSpecTime();
-                    rData.WashEndTime = (DateTime)freeTime;
+                    rData.WashEndTime = freeTime.Value;
 
                     if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
                     {
@@ -538,7 +539,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="timeSchedule"></param>
         /// <param name="reserv"></param>
-        private WashInfoDTO SetWarkStartTime(List<TimeTable> timeSchedule, WashInfoDTO data) 
+        private WashInfoDTO SetWorkStartTime(List<TimeTable> timeSchedule, WashInfoDTO data) 
         {
             for (int j = 0; j < timeSchedule.Count; j++) 
             {
@@ -654,6 +655,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // スケジュールを登録する
                     work.schedule.Add(sc);
                 }
+                data.Add(work);
             }
 
             return data;
