@@ -238,6 +238,44 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
             }
 
+
+            // 作業実績Noの取得
+            int? workActNo = this.DbContext.VehicleWash.GetNowWorkActNo(cdKaisya, cdVcl);
+            if (workActNo == null)
+            {
+                throw new ApplicationException(string.Format("DB UpDate Error (GetNowWorkActNo:Get work No Error) param:cdkaisya:{0}, cdVcl:{1}", cdKaisya, cdVcl));
+            }
+
+            // 車両作業実績テーブルの洗車No、計画日をNULL更新する
+            cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, washPlan, (int)washNo);
+
+            if (cnt == 0)
+            {
+                throw new ApplicationException("DB Update Err (AC9L30914 UpdateReservCancelWorkActual " +
+                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
+                                                               " tenpoCd:" + cdTenpo +
+                                                               " div:" + div +
+                                                               " cdVcl:" + cdVcl +
+                                                               " workActNo:" + workActNo +
+                                                               " washPlan:" + (washPlan != null ? washPlan : "null") +
+                                                               " washNo:" + (washNo != null ? washNo.ToString() : "null"));
+            }
+
+
+            // 車両ステータステーブルの洗車No、計画日をNULL更新する
+            cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, rttId, washPlan, (int)washNo);
+            if (cnt == 0)
+            {
+                throw new ApplicationException("DB Update Err (AC9L30914 UpdateReservCancelVehicleStatus " +
+                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
+                                                               " tenpoCd:" + cdTenpo +
+                                                               " div:" + div +
+                                                               " rttId:" + (rttId != null ? rttId.ToString() : "null") +
+                                                               " washPlan:" + (washPlan != null ? washPlan : "null") +
+                                                               " washNo:" + (washNo != null ? washNo.ToString() : "null"));
+            }    
+
+
             // 予約をキャンセルする
             cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, rCancelDiv, washPlan, washNo, cdYoyaku, rttId);
             if (cnt == 0)
