@@ -471,7 +471,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="washPlan"></param>
         /// <param name="no_wash"></param>
         /// <returns></returns>
-        public int UpdateReservCancel(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, string washPlan, int? no_wash)
+        public int UpdateReservCancelVehicleStatus(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, string washPlan, int? no_wash)
         {
             StringBuilder sb = new StringBuilder();
             DbCommand cmd = this.Connection.CreateCommand();
@@ -521,7 +521,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="washPlan"></param>
         /// <param name="no_wash"></param>
         /// <returns></returns>
-        public int UpdateReservCancel(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash)
+        public int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash)
         {
             StringBuilder sb = new StringBuilder();
             DbCommand cmd = this.Connection.CreateCommand();

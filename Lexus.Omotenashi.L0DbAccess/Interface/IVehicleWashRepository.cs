@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="washPlan"></param>
         /// <param name="no_wash"></param>
         /// <returns></returns>
-        int UpdateReservCancel(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, string washPlan, int? no_wash);
+        int UpdateReservCancelVehicleStatus(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, string washPlan, int? no_wash);
 
         /// <summary>
         /// 車両作業実績の洗車計画を登録/削除する
@@ -100,7 +100,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="washPlan"></param>
         /// <param name="no_wash"></param>
         /// <returns></returns>
-        int UpdateReservCancel(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash);
+        int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash);
 
     }
 }
