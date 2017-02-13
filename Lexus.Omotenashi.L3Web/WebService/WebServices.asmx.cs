@@ -540,7 +540,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 else {
                     resultCode = WebServiceUtil.ErrorType.Existence + "01";
                     message = "";
-                    Log.Error("データ存在ない");
                 }
             }
             catch (WebServiceException wex)     // 引数エラー
