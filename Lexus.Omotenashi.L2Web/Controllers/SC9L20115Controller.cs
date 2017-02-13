@@ -604,24 +604,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         l0SvcCon.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
                     }
 
-                    if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(YoteiFlg))
-                    {
-                        // 来店目的が洗車以外の場合、無料洗車をキャンセルする
-                        if (!L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(RaitenMokutekiKbn)) 
-                        {
-                            l0SvcCon.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, string.Empty);
-                        }
-                        else
-                        {
-                            // 来店目的が「洗車」かつ「外出」の場合
-                            if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(RaitenMokutekiKbn))
-                            {
-                                // 戻り予定日が本日の場合
-                                DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
-                                l0SvcCon.VehicleWash.SetReservWash(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", SyaryoId, null, RaitenTutiId, WashCompTime);
-                            }
-                        }
-                    }
+                    // 洗車予約の確定処理
+                    l0SvcCon.ReceptionService.CarWashReservComplete(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
