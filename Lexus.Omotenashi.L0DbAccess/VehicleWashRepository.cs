@@ -402,7 +402,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND L315T.CD_VCL = L306T.CD_VCL   ");
             sb.AppendLine("    AND L315T.DD_WASHPLAN = L306T.DD_WASHPLAN   ");
             sb.AppendLine("    AND L315T.NO_WASH = L306T.NO_WASH   ");
-            sb.AppendLine("    AND L315T.DD_WASHPLAN = '20170212'   ");
+            sb.AppendLine("    AND L315T.DD_WASHPLAN = :DD_WASHPLAN   ");
+            sb.AppendLine("    AND L315T.CD_KAISYA = :CD_KAISYA   ");
+            sb.AppendLine("    AND L315T.CD_TENPO = :CD_TENPO   ");
             sb.AppendLine("  INNER JOIN TVWL313T L313T   ");
             sb.AppendLine("     ON L306T.CD_KAISYA = L313T.CD_KAISYA   ");
             sb.AppendLine("    AND L306T.CD_VCL = L313T.CD_VCL   ");

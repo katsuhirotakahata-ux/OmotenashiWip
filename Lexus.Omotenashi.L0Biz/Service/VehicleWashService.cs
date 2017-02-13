@@ -107,25 +107,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, DateTime WashCompTime)
         {
+            // 洗車完了予定日時を文字列変換する
+            string washCompTimeStr = WashCompTime.ToString("yyyyMMdd");
+
             // 洗車リストを取得する
-            List<WashInfoDTO> carWashList = this.DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, WashCompTime.ToString("yyyyMMdd"));
+            List<WashInfoDTO> carWashList = this.DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
+            WashWaitList washWaitList = this.CreateWashPlan(cdKaisya, cdTenpo, washCompTimeStr, WashListType.WashReserv, carWashList);
 
-            // 予約のリストを作成する
-            // 現在作成中
+            // タイムテーブルを取得する
+            List<TimeTable> timeSchedule = washWaitList.TimeTable;
 
-#if DEBUG
-            // stub
-            var dto = new TVWL315T_DTO();
-            dto.CdKaisya = cdKaisya;
-            dto.CdTenpo = cdTenpo;
-            dto.CdVcl = cdVcl;
-            dto.CdYoyaku = cdYoyaku;
-            dto.DdWashPlan = WashCompTime.ToString("yyyyMMdd");
-            var cnt = DbContext.VehicleWash.SetReserv(dto);
-            return 0;
-#else
-            return 0;
-#endif
+            // 予約登録情報を設定する
+            VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo() 
+            {
+                cdKaisya = cdKaisya,
+                cdTenpo = cdTenpo,
+                cdVcl = cdVcl,
+                yoyakuId = cdYoyaku,
+                kbLink = "0",
+                rttId = null,
+                WashCompleteTime = WashCompTime
+            };
+
+            // 予約登録
+            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(timeSchedule, WashListType.WashReserv, L3Constant.DB.CD_YOYAKU_MAKE.SMB, vehicleWashReservInfoData);
+
+            return washWaitInfodata.Result;
         }
 
         /// <summary>
