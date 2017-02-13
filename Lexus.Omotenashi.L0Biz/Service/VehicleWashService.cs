@@ -450,10 +450,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
             // 無料枠を詰め込む
-            var schedules = washList.TimeTable.Where(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour)   // 現在時間以降
-                .Select(t => t.schedule)                                                        // 枠を抽出
+            var schedules = washList.TimeTable
+                // 現在時間以降
+                .Where(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour)
+                // 枠を抽出
+                .Select(t => t.schedule)
                 .Aggregate(new List<TimeSchedule>(), new Func<List<TimeSchedule>, List<TimeSchedule>, List<TimeSchedule>>((acm, elm) => acm.Concat(elm).ToList()))
-                .Where(s => s.data.Count == 0);                                                 // 空きのみ
+                // 空きのみ
+                .Where(s => s.data.Count == 0);
             foreach (var s in schedules)
             {
                 if (free.Any())
@@ -611,13 +615,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private WashWaitInfo GetFixedWashFrame(List<TimeTable> timeSchedule,
                                                WashListType mode,
-                　　　　　　　　　　　　　　　string div,
+                                               string div,
                                                VehicleWashReservInfo reservData
                                                )
         {
             WashWaitInfo rData = new WashWaitInfo();
             DateTime now = DateTime.Now;
             rData.Result = (int)ReservErr.OK;
+            rData.WashEndTime = reservData.WashCompleteTime;
 
             // 作業開始時間を取得
             WashInfoDTO wData = new WashInfoDTO();
