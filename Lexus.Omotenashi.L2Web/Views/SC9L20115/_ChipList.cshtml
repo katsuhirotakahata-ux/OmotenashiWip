@@ -557,6 +557,17 @@
                 }
             }
         });
+
+        $(".visitChip").each(function (i, elem) {
+            if ($(elem).find("#YoyokuFlg").val() != "1") {
+                var mokutekiKbn = $(elem).find(".visitPurposeSel option:selected").data("kbmokuteki");
+                var matiazukbn = $(elem).find(".mokutekiTub.active").data("matiazukbn");
+                if ((mokutekiKbn == "1" || mokutekiKbn == "2") && matiazukbn == "1") {
+                    $(elem).find(".hkYoteiDate").prop('disabled', true);
+                    $(elem).find(".hkYoteiTime").prop('disabled', true);
+                }
+            }
+        });
     });
 
     function carPicReload(e, p) {
