@@ -191,9 +191,10 @@ OC9L00212.setModel = function (data) {
     $(".matiazukariKb").click(function () {
         $(".matiazukariKb").removeClass("activebtn");
         $(this).addClass("activebtn");
-        var mokutekiCd = $("#mokutekiCd").val();
+        // TODO:OC9L00209から来店目的分類を取得
+        // var mokutekiKb = $("#mokutekiKb").val();
         // 戻り時間の更新
-        GetModoriTime(mokutekiCd);
+        GetModoriTime(mokutekiKb);
     });
 
     $("#InputAssistance li").click(function () {

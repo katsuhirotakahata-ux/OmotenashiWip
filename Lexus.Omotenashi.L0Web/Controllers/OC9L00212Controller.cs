@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// 機能ID
         /// </summary>
-        private const string FUNC_ID = "SC9L20115";
+        private const string FUNC_ID = "OC9L00212";
 
         /// <summary>
         /// 通知ID：洗車待ち目安表示 
