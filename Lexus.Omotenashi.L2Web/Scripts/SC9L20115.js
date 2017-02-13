@@ -988,6 +988,11 @@ function GetModoriTime(targetChip) {
         return;
     }
 
+    var matiazuAct = $(targetChip).find(".mokutekiTub.active");
+    if (matiazuAct.length == 0) {
+        return;
+    }
+
     var mokutekiCd = $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki");
     var matiazukbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
 
