@@ -262,7 +262,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             cnt = this.DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain, statusFlg);
             if (cnt == 0)
             {
-                throw new ApplicationException("DB Update Err (AC9L30909 UpdateCarWashWipeUp " +
+                Log.Error("データ存在ない (IC9L30909 UpdateCarWashWipeUp " +
                                                                "パラメータ:" + "kaisyaCd:" + cdKaisya +
                                                                " tenpoCd:" + cdTenpo +
                                                                " cdVcl:" + cdVcl +
