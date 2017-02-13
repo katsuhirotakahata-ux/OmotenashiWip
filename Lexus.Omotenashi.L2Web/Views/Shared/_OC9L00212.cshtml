@@ -6,6 +6,9 @@
         vmodel = new OC9L00212Model();
     }
 }
+<script>
+    OC9L00212.ACTIONS.GET_MODORI_TIME = '@Url.Action("GetModoriTimeAtCarWash")';
+</script> 
 <ul class="inputRow bookinfodetail" >
     @if (vmodel.matiazukariKb == "1")
     {
@@ -36,3 +39,7 @@
 </ul>
 @Html.Hidden("mokutekiCd", vmodel.mokutekiCd)
 @Html.Hidden("ModoriTimeInterval", vmodel.ModoriTimeInterval)
+@Html.Hidden("YoyokuFlg", vmodel.fgYotei)
+@Html.Hidden("RaitenTutiId", vmodel.rttCd)
+@Html.Hidden("KokyakuId", vmodel.cstmrCd)
+@Html.Hidden("SyaryoId", vmodel.vclCd)

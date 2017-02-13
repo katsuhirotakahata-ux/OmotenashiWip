@@ -1147,12 +1147,14 @@ var closePopUpTeicyaJisseki;
                     d.resolve();
                 }
                 else {
-                    L3Common.openDialog('洗車キャンセル確認', '洗車予約が存在します、キャンセルしますか？',
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
                             // 予約キャンセル実行
                             var q = self.post(L30302Model.Setting.Action.CancelWash,
                                 {
-                                    noWash: ret
+                                    cdVcl: ret.CdVcl,
+                                    washPlan: ret.DdWashPlan,
+                                    noWash: ret.NoWash
                                 });
                             q.done(function() {
                                 d.resolve();
@@ -1475,10 +1477,16 @@ $(function () {
                     }
                     updateAreas(areas);
                     break;
-                case L30302.NOTIFY_ID.ids.WORK_STATUS_UPDATE:       // 作業状況通知
                 case L30302.NOTIFY_ID.ids.WASH_WAIT_TIME_UPDATE:    // 洗車待ち時間更新
                 case L30302.NOTIFY_ID.ids.WASH_STATUS_UPDATE:       // 洗車ステータス更新
                     updateChip(parseInt(elm.para.rttCd));
+                    break;
+                case L30302.NOTIFY_ID.ids.WORK_STATUS_UPDATE:       // 作業状況通知
+                    var i = 1;
+                    while ('rttCd' + i in elm.para) {
+                        updateChip(parseInt(elm.para['rttCd' + i]));
+                        i++;
+                    }
                     break;
                 default:
                     // 全体更新

@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Collections.Generic;
+using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -64,21 +66,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private readonly string FUNC_ID = "MC9L30501";
 
-        /// <summary>
-        /// 退店区分
-        /// </summary>
-        public static class KB_TAITEN
-        {
-            /// <summary>
-            /// 取消
-            /// </summary>
-            public const string CANCEL = "0";
+        // おもてなしで保持している最新更新日
+        private DateTime? m_DtLastUpdate;
 
-            /// <summary>
-            /// 登録
-            /// </summary>
-            public const string REGISTER = "1";
-        }
+        // SMBの最新更新日
+        private DateTime? m_DtLastUpdateSMB;
+
+        // 来店通知IDリスト（更新有）
+        private List<string> m_UpdateCdRttList;
+
 
         public enum LogDiv
         {
@@ -98,47 +94,85 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public VehicleWorkStatusSerive(L3ServiceContext context)
             : base(context)
         {
+            m_UpdateCdRttList = new List<string>();
         }
         #endregion
 
         #region メソッド
 
         /// <summary>
+        /// 最新更新日時取得処理
+        /// </summary>
+        private void GetLastUpdateDate(CommonKey ck) 
+        {
+            // おもてなしシステムで保持している最新更新日時を取得する
+            MC9L30501RenkeiDTO renkeiDTO = DbContext.VehicleWorkStatus.GetLastestUpdate(ck.KaisyaCd, ck.TenpoCd, 1);
+            if (renkeiDTO != null && renkeiDTO.DtLastUpdate != null) 
+            {
+                // 最新更新日時を設定する
+                m_DtLastUpdate = (DateTime)renkeiDTO.DtLastUpdate;
+            }
+
+            // SMBの最新更新日時を取得する
+            MC9L30501SMBRenkeiDTO renkeiSMBDTO = DbContext.VehicleWorkStatus.GetLastestUpdateSMB(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
+            if (renkeiSMBDTO != null && renkeiSMBDTO.DtLastUpdateSMB != null)
+            {
+                // 最新更新日時を設定する
+                m_DtLastUpdateSMB = (DateTime)renkeiSMBDTO.DtLastUpdateSMB;
+            }
+        }
+        
+        /// <summary>
         /// 引渡予定日時更新処理
         /// </summary>
         private void UpdateHikiwatashiDate(CommonKey ck)
         {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            List<string> updateList = new List<string>();
+
             // 引渡完了時間の変更対象を取得する
-            List<MC9L30501ChangedHikiwatashiDateDTO> changedHikiwatashiDateDtoList = DbContext.VehicleWorkStatus.GetChangedHikiwatashi(ck.KaisyaCd, ck.TenpoCd);
+            List<MC9L30501ChangedHikiwatashiDateDTO> changedHikiwatashiDateDtoList = DbContext.VehicleWorkStatus.GetChangedHikiwatashi(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
 
             // 変更対象件数が0件の場合
             if (changedHikiwatashiDateDtoList != null)
             {
-                //DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, changedHikiwatashiDateDtoList);
+                // リクエストの件数だけ結果をセットする
+                foreach (MC9L30501ChangedHikiwatashiDateDTO info in changedHikiwatashiDateDtoList)
+                {
+                    // NSKさんAPI使用
+                    context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), info.DdHikiwatashi, info.TmHikiwatashi, null, null);
+
+                    m_UpdateCdRttList.Add(info.CdRtt);
+                    // 例外
+                    // FormatException,OverflowException
+                }
             }
         }
-
 
         /// <summary>
         /// 作業完了予定日時更新処理
         /// </summary>
-        private void UpdateChangedFinish(CommonKey ck)
+        private void UpdateChangedWorkEnd(CommonKey ck)
         {
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
             // 作業完了予定日時の変更対象を取得する
-            List<MC9L30501ChangedFinishDateDTO> changedFinishDateDtoList = DbContext.VehicleWorkStatus.GetChangedFinish(ck.KaisyaCd, ck.TenpoCd);
+            List<MC9L30501ChangedWorkEndDateDTO> changedWorkEndDateDtoList = DbContext.VehicleWorkStatus.GetChangedWorkEnd(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
 
             // 変更対象件数が0件の場合
-            if (changedFinishDateDtoList == null)
+            if (changedWorkEndDateDtoList != null)
             {
                 // リクエストの件数だけ結果をセットする
-                foreach (MC9L30501ChangedFinishDateDTO info in changedFinishDateDtoList)
+                foreach (MC9L30501ChangedWorkEndDateDTO info in changedWorkEndDateDtoList)
                 {
-#if false
-                    if (this.CheckChangedWorkStatus(info) == true)
-                    {
-                        updateList.Add(info.CdRtt);
-                    }
-#endif
+                    // NSKさんAPI使用
+                    context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), null, null, info.DdWorkEnd, info.TmWorkEnd);
+
+                    m_UpdateCdRttList.Add(info.CdRtt);
+
+                    // 例外
+                    // FormatException,OverflowException
                 }
             }
         }
@@ -149,36 +183,38 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private void UpdateWorkStatus(CommonKey ck)
         {
-            // 作業実績の変更対象を取得する
-            List<MC9L30501WorkStatusDTO> workStatusDTOList = DbContext.VehicleWorkStatus.GetWorkStatusList(ck.KaisyaCd, ck.TenpoCd);
+            // ストール予約明細変更分を取得する
+            List<MC9L30501WorkStatusDTO> workStatusDTOList = DbContext.VehicleWorkStatus.GetWorkStatusList(ck.KaisyaCd, ck.TenpoCd, m_DtLastUpdate);
             List<string> updateList = new List<string>();
+            string workStatus = string.Empty;
 
-            // 変更対象件数が0件の場合
+            // 変更件数が0件の場合
             if (workStatusDTOList != null)
             {
-                // リクエストの件数だけ結果をセットする
+                // 変更件数だけ作業実績の変更有無をチェックし、更新対象リストを作成する
                 foreach (MC9L30501WorkStatusDTO info in workStatusDTOList)
                 {
-                    if (this.CheckChangedWorkStatus(info) == true)
-                    {
-                        updateList.Add(info.CdRtt);
+                    // おもてなしのｽﾃｰﾀｽとSMBのｽﾃｰﾀｽに差異有無判定を行う
+                    if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
+                    {   // 差異が有る場合
+                        // 車両ステータステーブルへの更新処理を行う
+                        DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
+
+                        // 作業実績テーブルへの更新を行う
+                        DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
+
+                        m_UpdateCdRttList.Add(info.CdRtt);
                     }
                 }
             }
-
-            if (0 < updateList.Count)   // 更新対象が存在する場合
-            {
-                DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, updateList);
-            }
         }
-
 
         /// <summary>
         /// 作業実績変更ﾁｪｯｸ
         /// </summary>
         /// <param name="checkDTO"></param>
         /// <return> true：変更有 false：変更無 </return>
-        private bool CheckChangedWorkStatus(MC9L30501WorkStatusDTO checkDTO)
+        private bool CheckChangedWorkStatus(MC9L30501WorkStatusDTO checkDTO, ref string workStatus)
         {
             bool checkResult = false;
 
@@ -191,26 +227,35 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 case L3Constant.DB_SMB.CD_JISEKIST.IKAN:        // 移管
                 case L3Constant.DB_SMB.CD_JISEKIST.GAICHU:      // 外注
                 case L3Constant.DB_SMB.CD_JISEKIST.HIKITORICHU: // 引取中
+
+                    // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
                     checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
+                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:  // 作業待ち
                     if (checkDTO.DtChudan != null)
                     {   // 中断の実績有りの場合
+
                         // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
                         checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
+                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
                     }
                     else
                     {   // 中断の実績無しの場合
+
                         // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
                         checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
+                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
                     }
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SAGYOCHU:    // 作業中
                 case L3Constant.DB_SMB.CD_JISEKIST.CHUDAN:      // 中断中
+
                     // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
                     checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
+                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SENSYAMACHI: // 洗車待ち
@@ -219,8 +264,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 case L3Constant.DB_SMB.CD_JISEKIST.NOUSYAMACHI: // 納車待ち
                 case L3Constant.DB_SMB.CD_JISEKIST.NOUSYACHU:   // 納車中
                 case L3Constant.DB_SMB.CD_JISEKIST.KANRYO:      // 完了
+
                     // おもてなしのｽﾃｰﾀｽが整備完了以外の場合、変更有とする
                     checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE ? true : false;
+                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
                     break;
 
                 default:
@@ -230,7 +277,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
-        /// 作業状況登録
+        /// 最新更新日時更新処理
+        /// </summary>
+        private void UpdateLastUpdateDate(CommonKey ck)
+        {
+            // ストール予約明細変更分を取得する
+            DbContext.VehicleWorkStatus.UpdateLastUpdate(ck.KaisyaCd, ck.TenpoCd, 1, m_DtLastUpdateSMB);
+        }
+
+        /// <summary>
+        /// 作業状況登録メイン関数
         /// </summary>
         /// <param name="ck">共通キークラス</param>
         /// <param name="registOutside">退店登録クラス</param>
@@ -241,25 +297,50 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             Log.Trace(string.Format("Set Begin. kaisyaCd:{0}, tenpoCd:{1}", ck.KaisyaCd, ck.TenpoCd));
 
-            //前回処理日時を取得する
+            // 最新更新日時日時・SMBの最新更新日時を取得する
+            this.GetLastUpdateDate(ck);
 
+            // SMBの更新日時に変更が有無判定
+            if (m_DtLastUpdate < m_DtLastUpdateSMB)
+            {   // SMBの更新日時に変更が有る場合
 
-            // 引渡予定日時更新処理
-            this.UpdateHikiwatashiDate(ck);
+                // 引渡予定日時更新処理
+                this.UpdateHikiwatashiDate(ck);
 
-            // 作業完了予定日時更新処理
-            this.UpdateChangedFinish(ck);
+                // 作業完了予定日時更新処理
+                this.UpdateChangedWorkEnd(ck);
 
-            // 作業実績更新処理
-            this.UpdateWorkStatus(ck);
+                // 作業実績更新処理
+                this.UpdateWorkStatus(ck);
 
-            // 更新があった場合に、前回処理日時を更新する
+                // 最新更新日時を更新する
+                this.UpdateLastUpdateDate(ck);
+            }
 
+            // ログを出力する
             Log.Trace(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return ReturnCode.SUCCESS;
         }
 
+
+        /// <summary>
+        /// 作業状況登録メイン関数
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="registOutside">退店登録クラス</param>
+        /// <returns>終了コード</returns>
+        public List<string> GetUpdateCdRttList()
+        {
+            List<string> l = new List<string>(m_UpdateCdRttList);
+            l.Sort();
+            string[] data_fix = l.Distinct().ToArray();
+
+            m_UpdateCdRttList.Clear();
+            m_UpdateCdRttList.AddRange(data_fix);
+
+            return m_UpdateCdRttList;
+        }
         #endregion
 
         #region "ログ出力"

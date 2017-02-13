@@ -207,6 +207,155 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dto;
         }
+
+        /// <summary>
+        /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」「洗車予約取得元区分」)を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="NoWash">洗車No</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateCarWashReservInfo(decimal NotifyVisitID, string NoWash, string DdSgyoed, string TmSgyoed, string KbWashMoto)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL225T T1 ");
+                sql.AppendLine("    SET T1.NO_WASH = :NO_WASH ");
+                sql.AppendLine("      , T1.DD_SGYOED = :DD_SGYOED ");
+                sql.AppendLine("      , T1.TM_SGYOED = :TM_SGYOED ");
+                sql.AppendLine("      , T1.KB_WASHMOTO = :KB_WASHMOTO ");
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                if (string.IsNullOrWhiteSpace(NoWash))
+                {
+                    command.Add(":NO_WASH", NoWash);
+                }
+                else
+                {
+                    command.Add(":NO_WASH", DBNull.Value);
+                }
+                if (string.IsNullOrWhiteSpace(DdSgyoed))
+                {
+                    command.Add(":DD_SGYOED", DdSgyoed);
+                }
+                else
+                {
+                    command.Add(":DD_SGYOED", DBNull.Value);
+                }
+                if (string.IsNullOrWhiteSpace(TmSgyoed))
+                {
+                    command.Add(":TM_SGYOED", TmSgyoed);
+                }
+                else
+                {
+                    command.Add(":TM_SGYOED", DBNull.Value);
+                }
+
+                if (string.IsNullOrWhiteSpace(KbWashMoto))
+                {
+                    command.Add(":KB_WASHMOTO", KbWashMoto);
+                }
+                else
+                {
+                    command.Add(":KB_WASHMOTO", DBNull.Value);
+                }
+
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", NotifyVisitID);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+        
+        /// <summary>
+        /// 来店目的コードに紐付く来店目的分類を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdRaitenMokuteki">来店目的コード</param>
+        /// <returns>来店目的情報</returns>
+        public DataTable GetKbRaitenMokuteki(string kaisyaCd, string tenpoCd, decimal cdRaitenMokuteki)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_KAISYA");
+                sb.AppendLine("  , CD_TENPO");
+                sb.AppendLine("  , CD_MOKUTEKI");
+                sb.AppendLine("  , KB_MOKUTEKI");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL221M");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine("  AND CD_MOKUTEKI = :CD_MOKUTEKI");
+                command.CommandText = sb.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_MOKUTEKI", cdRaitenMokuteki);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの受付情報(「待ち外出区分」「戻り予定日時」「戻り予定時間」)を初期化する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>処理結果コード</returns>
+        public int ClearReceptionInfo(decimal NotifyVisitID)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL225T T1 ");
+                sql.AppendLine("    SET T1.KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
+                sql.AppendLine("      , T1.DD_UMODORI = :DD_UMODORI ");
+                sql.AppendLine("      , T1.TM_UMODORI = :TM_UMODORI ");
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":KB_UMATIGAISYUTU", DBNull.Value);
+                command.Add(":DD_UMODORI", DBNull.Value);
+                command.Add(":TM_UMODORI", DBNull.Value);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", NotifyVisitID);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
         
         #endregion
 

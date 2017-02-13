@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.L3Biz.Service.Api;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -113,6 +114,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cmnKey"></param>
         /// <param name="rtt"></param>
         /// <returns></returns>
-        PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, decimal rttId);
+        PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, List<string> rttIdList);
     }
 }

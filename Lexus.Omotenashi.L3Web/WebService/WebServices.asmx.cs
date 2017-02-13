@@ -537,6 +537,11 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus);
                     Log.Trace("通知送信 終了");
                 }
+                else {
+                    resultCode = WebServiceUtil.ErrorType.Existence + "01";
+                    message = "";
+                    Log.Error("データ存在ない");
+                }
             }
             catch (WebServiceException wex)     // 引数エラー
             {

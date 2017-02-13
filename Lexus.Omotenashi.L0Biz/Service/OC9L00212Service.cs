@@ -143,6 +143,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var list = this.DbContext.OC9L00212.GetInputAssistanceList(kaisyaCd, tenpoCd);
             model.InputAssistanceList = list;
 
+            // 来店予定有フラグ
+            model.fgYotei = dto.fgYotei;
+
             return model;
         }
 

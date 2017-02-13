@@ -110,6 +110,16 @@ namespace Lexus.Omotenashi.Common.Constant
             /// SCスタッフ在店設定画面戻り時間間隔
             /// </summary>
             public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
+
+            /// <summary>
+            /// 洗車開始時間
+            /// </summary>
+            public const string WASH_START = "0014";
+
+            /// <summary>
+            /// 洗車終了時間
+            /// </summary>
+            public const string WASH_END = "0015";
         }
 
 
@@ -737,6 +747,42 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 連携区分
+            /// <summary>
+            /// SMB連携区分
+            /// </summary>
+            public static class KB_LINK
+            {
+                /// <summary>
+                /// SMBとの連携状態　01:SMB
+                /// </summary>
+                public const string SMB = "01";
+
+                /// <summary>
+                /// SMBとの連携状態　02:おもてなし
+                /// </summary>
+                public const string OMOTENASHI = "02";
+            }
+            #endregion
+
+            #region SC応援区分
+            /// <summary>
+            /// SMB連携区分
+            /// </summary>
+            public static class KB_SCSUPPORT
+            {
+                /// <summary>
+                /// SMBとの連携状態　01:SMB
+                /// </summary>
+                public const string NONE = "01";
+
+                /// <summary>
+                /// SMBとの連携状態　02:おもてなし
+                /// </summary>
+                public const string EXIST = "02";
+            }
+            #endregion
+
             #region 予約区分
             public static class KB_RESERV
             {
@@ -749,6 +795,26 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 02:予約区分
                 /// </summary>
                 public const string RESERV = "02";
+            }
+            #endregion
+
+            #region 洗車ステータス
+            public static class CD_WASHSTAT
+            {
+                /// <summary>
+                /// 01:待ち
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 02:作業中
+                /// </summary>
+                public const string WORKING = "02";
+
+                /// <summary>
+                /// 30:完了
+                /// </summary>
+                public const string COMPLETE = "30";
             }
             #endregion
 
@@ -928,6 +994,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 来店日の日付フォーマット(SQL)
             /// </summary>
             public const string DD_RAITEN_SQL = "YYYY-MM-DD";
+
+            /// <summary>
+            /// 更新日時の日付フォーマット(コード)
+            /// </summary>
+            public const string DD_KOSIN = "yyyy-mm-dd hh24:mi:ss";
         }
 
 
