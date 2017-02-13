@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdRaitenMokuteki">来店目的コード</param>
         /// <returns>来店目的情報</returns>
-        DataTable GetKbRaitenMokuteki(string kaisyaCd, string tenpoCd, decimal cdRaitenMokuteki);
+        DataTable GetKbRaitenMokuteki(string kaisyaCd, string tenpoCd, string cdRaitenMokuteki);
 
         /// <summary>
         /// 来店通知テーブルの受付情報(「待ち外出区分」「戻り予定日時」「戻り予定時間」)を初期化する

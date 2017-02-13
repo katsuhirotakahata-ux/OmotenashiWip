@@ -247,14 +247,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 DateTime dtWorkEnd;
                 DateTime.TryParseExact(workEnd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None, out dtWorkEnd);
 
-                Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
                 washWaitInfo = new WashWaitInfo()
                 {
                     WashNo = (int)raitenTutiDto.NoWash,
                     WashEndTime = dtWorkEnd
                 };
 
+                Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return washWaitInfo;
             }
 
@@ -326,9 +325,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int VisitChipDelOrHttClearReceptionInfo(string cdKaisya, string cdTenpo, decimal raitenTutiId)
         {
-            var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("ClearReceptionInfo Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}", cdKaisya, cdTenpo, raitenTutiId));
+            
             int ret = 0;
+            var watch = Stopwatch.StartNew();
 
             // 来店通知テーブルを取得
             TVWL225TDTO raitenTutiDto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
@@ -337,20 +337,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(raitenTutiDto.FgYotei))
             {
                 // 予約無しの場合で、来店目的が洗車の場合
-                DataTable dt = this.DbContext.ReceptionRepository.GetKbRaitenMokuteki(cdKaisya, cdTenpo, raitenTutiId);
-                string kbMokuteki = dt.Rows[0]["KB_MOKUTEKI"].ToString();
+                DataTable dt = this.DbContext.ReceptionRepository.GetKbRaitenMokuteki(cdKaisya, cdTenpo, raitenTutiDto.CdUmokuteki);
 
-                if (L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(kbMokuteki))
+                if (dt.Rows.Count > 0)
                 {
-                    // 「待ち預り区分」「戻り予定日時」「戻り予定時間」をクリアする
-                    ret = this.DbContext.ReceptionRepository.ClearReceptionInfo(raitenTutiId);
+                    string kbMokuteki = dt.Rows[0]["KB_MOKUTEKI"].ToString();
+                    if (L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(kbMokuteki))
+                    {
+                        // 「待ち預り区分」「戻り予定日時」「戻り予定時間」をクリアする
+                        ret = this.DbContext.ReceptionRepository.ClearReceptionInfo(raitenTutiId);
+                    }
                 }
             }
 
             Log.Trace(string.Format("ClearReceptionInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
-        
         
         #endregion
     }
