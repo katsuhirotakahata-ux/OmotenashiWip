@@ -670,8 +670,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine("UPDATE TVWL225T");
                     sql.AppendLine("SET");
-                    sql.AppendLine("  DD_SGYOED = :DD_SGYOED");
-                    sql.AppendLine("  , TM_SGYOED = :TM_SGYOED");
+                    sql.AppendLine("    DD_UMODORI = NVL(:DD_UMODORI,DD_UMODORI)");
+                    sql.AppendLine("  , TM_UMODORI = NVL(:TM_UMODORI,TM_UMODORI)");
+                    sql.AppendLine("  , DD_SGYOED = NVL(:DD_SGYOED,DD_SGYOED)");
+                    sql.AppendLine("  , TM_SGYOED = NVL(:TM_SGYOED,TM_SGYOED)");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -682,8 +684,10 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
-                    command.Add(":DD_SGYOED", DdSgyoed);
-                    command.Add(":TM_SGYOED", TmSgyoed);
+                    command.Add(":DD_UMODORI", DdUmodori == null ? DBNull.Value : (object)DdUmodori);
+                    command.Add(":DD_UMODORI", TmUmodori == null ? DBNull.Value : (object)TmUmodori);
+                    command.Add(":DD_SGYOED", DdSgyoed == null ? DBNull.Value : (object)DdSgyoed);
+                    command.Add(":TM_SGYOED", TmSgyoed == null ? DBNull.Value : (object)TmSgyoed);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 
@@ -692,7 +696,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             catch (Exception ex)
             {
-                //throw new ApplicationException("TVWL225T Update Error", ex);
+                throw new ApplicationException("TVWL225T Update Error", ex);
             }
 
             return ret;

@@ -110,6 +110,16 @@ namespace Lexus.Omotenashi.Common.Constant
             /// SCスタッフ在店設定画面戻り時間間隔
             /// </summary>
             public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
+
+            /// <summary>
+            /// 洗車開始時間
+            /// </summary>
+            public const string WASH_START = "0014";
+
+            /// <summary>
+            /// 洗車終了時間
+            /// </summary>
+            public const string WASH_END = "0015";
         }
 
 
@@ -734,6 +744,42 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// SMBとの連携状態　1：連携有り
                 /// </summary>
                 public const string EXIST = "1";
+            }
+            #endregion
+
+            #region 連携区分
+            /// <summary>
+            /// SMB連携区分
+            /// </summary>
+            public static class KB_LINK
+            {
+                /// <summary>
+                /// SMBとの連携状態　01:SMB
+                /// </summary>
+                public const string SMB = "01";
+
+                /// <summary>
+                /// SMBとの連携状態　02:おもてなし
+                /// </summary>
+                public const string OMOTENASHI = "02";
+            }
+            #endregion
+
+            #region SC応援区分
+            /// <summary>
+            /// SMB連携区分
+            /// </summary>
+            public static class KB_SCSUPPORT
+            {
+                /// <summary>
+                /// SMBとの連携状態　01:SMB
+                /// </summary>
+                public const string NONE = "01";
+
+                /// <summary>
+                /// SMBとの連携状態　02:おもてなし
+                /// </summary>
+                public const string EXIST = "02";
             }
             #endregion
 
