@@ -179,8 +179,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // ステータス初期登録
                 //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl, parea);
-                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl);
-                var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr);
+                var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl);
+                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr);
 
                 this.Context.Success();
 
