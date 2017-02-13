@@ -88,11 +88,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     public class WashWaitList 
     {
         /// <summary>
-        /// 無料洗車登録情報枠
-        /// </summary>
-        public WashWaitInfo nextTime { get; set; }
-
-        /// <summary>
         /// 洗車待ちリスト
         /// </summary>
         public List<WashInfoDTO> data { get; set; }

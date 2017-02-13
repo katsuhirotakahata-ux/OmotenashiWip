@@ -510,7 +510,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<MokutekiDTO> GetMokutekiList(string cdKaisya, string cdTenpo)
         {
             string sql =
-                "SELECT CD_MOKUTEKI, MJ_MOKUTEKI "
+                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI "
               + "FROM TVWL221M "
               + "WHERE CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO "

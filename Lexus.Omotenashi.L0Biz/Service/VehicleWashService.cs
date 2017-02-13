@@ -453,49 +453,49 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 .Where(o => o.KB_RESERV == L3Constant.DB.KB_RESERV.RESERV)
                 .OrderBy(o => o.DT_WORKCOMP)
                 // 開始時間を算出
-                .AsParallel().AsOrdered()
                 .Select(r => SetWorkStartTime(timeSchedule, r)).ToList();
 
-            // 全スケジュールを組み直す
-            foreach (TimeTable timeTable in timeSchedule)
+            // 予約枠から詰め込む
+            foreach (var r in reserv)
             {
-                // 詳細の時間
-                foreach (TimeSchedule schedule in timeTable.schedule)
+                // 対象時の枠を走査
+                foreach (var s in timeSchedule[r.DT_WORKSTART.Hour].schedule)
                 {
-                    // 予約枠から確認する
-                    foreach (WashInfoDTO r in reserv.Where(r => r.delete == false))
+                    // 作業開始時間が枠に入っているかチェックする
+                    if (IsInTime(s.StartTime,
+                                 s.EndTime,
+                                 r.DT_WORKSTART) == true)
                     {
-                        // 枠の終了時間 < 予約の開始時間となったらやめる
-                        if (schedule.EndTime < r.DT_WORKSTART)
-                            continue;
-
-                        // 作業開始時間が枠に入っているかチェックする
-                        if (IsInTime(schedule.StartTime,
-                                     schedule.EndTime,
-                                     r.DT_WORKSTART) == true)
-                        {
-                            // 時間枠に登録
-                            schedule.data.Add(r);
-                            r.delete = true;
-                            washList.data.Add(r);
-                        }
-                    }
-
-                    // 予約枠の時間がない
-                    if (!schedule.data.Any())
-                    {
-                        // 無料枠が残っている
-                        if (free.Any() && schedule.StartTime < DateTime.Now)
-                        {
-                            // 時間枠に登録
-                            free[0].DT_WORKSTART = schedule.StartTime;
-                            schedule.data.Add(free[0]);
-                            washList.data.Add(free[0]);
-                            // 先頭要素を削除する
-                            free.RemoveAt(0);
-                        }
+                        // 時間枠に登録
+                        s.data.Add(r);
+                        r.delete = true;
+                        washList.data.Add(r);
                     }
                 }
+            }
+            // 無料枠を詰め込む
+            var schedules = timeSchedule.Where(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour)   // 現在時間以降
+                .Select(t => t.schedule)                                                        // 枠を抽出
+                .Aggregate(new List<TimeSchedule>(), new Func<List<TimeSchedule>, List<TimeSchedule>, List<TimeSchedule>>((acm, elm) => acm.Concat(elm).ToList()))
+                .Where(s => s.data.Count == 0);                                                 // 空きのみ
+            foreach (var s in schedules)
+            {
+                if (free.Any())
+                {
+                    var elm = free.First();
+                    elm.DT_WORKSTART = s.StartTime;
+                    s.data.Add(elm);
+                    washList.data.Add(elm);
+                    free.RemoveAt(0);
+                }
+                else
+                    break;
+            }
+            // 詰め込みきれなかった場合(登録時に除かれるはずなので本来ありえない)
+            while (free.Any())
+            {
+                // 最終枠に詰め込む
+                timeSchedule.Last().schedule.Last().data.Add(free.First());
             }
 
             // 作業開始時間順に並べ替える
@@ -650,7 +650,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 開始の時間
                     int starthour = int.Parse(startTime.ToString("HH"));
 
-                    // 開始時間が前時間の時
+                    // 開始時と終了時が異なる時
                     if (starthour != hour)
                     {
                         int idx = j - 1;

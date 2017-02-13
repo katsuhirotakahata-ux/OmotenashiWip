@@ -1067,6 +1067,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L225T.CD_KAISYA    = :kaisya
                         AND L225T.CD_TENPO     = :tenpo
                         AND L225T.CD_RTT       = :rtt
+                        AND L315T.DD_WASHPLAN  = :today
                         AND L315T.KB_RESERV    = :free  -- 無料洗車予約のみを対象
                         AND L315T.KB_DELETE    = :noDel
                         AND L313T.CD_WASHSTAT  = :wait";
@@ -1076,6 +1077,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Add(":free", L3Constant.DB.KB_RESERV.FREE);
                 cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":wait", L3Constant.DB.CD_WASHSTAT.WAIT);
+                cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));
 
                 Fill(dt, cmd);
                 if (dt.Rows.Count > 0)

@@ -436,6 +436,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 新規作成した予約情報
+        /// </summary>
+        private const string NEW_ROW_FLAG = "1";
+
+        /// <summary>
         /// おもてなしで作成した予約情報
         /// </summary>
         private const string LYOYAKU_OMOTENASHI = "1";
@@ -542,6 +547,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 新規予約入力
                 var reserve = new CustomerDetailsReservationModel();
+                reserve.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+                reserve.KbNewRow = NEW_ROW_FLAG;
                 reserve.KbLYoyaku = LYOYAKU_OMOTENASHI;
                 reserve.CdKaisya = cdKaisya;
                 reserve.CdTenpo = cdTenpo;
@@ -576,7 +583,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 if (reserve.KbLYoyaku == LYOYAKU_OMOTENASHI)
                 {
-                    if (reserve.CdYoyaku == 0)
+                    if (reserve.CdYoyaku == 0 || reserve.KbNewRow == NEW_ROW_FLAG)
                     {
                         CreateReservation(reserve);
                     }
@@ -636,7 +643,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 reserve.CdUserCstmr = 0;
             }
-            reserve.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+            if (reserve.CdYoyaku == 0)
+            {
+                reserve.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+            }
             ReservationDTO dto = reserve.GetReservationDTO();
 
             // 誕生日フラグの設定
