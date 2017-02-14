@@ -482,6 +482,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                " statusFlg:" + statusFlg);
             }
 
+            this.DbContext.VehicleWash.UpdateCarStatusWork(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus);
+
             return cnt;
         }
 
