@@ -741,7 +741,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// お客様チップ作成
         /// </summary>
-        public ActionResult SetVisitorChipCreate(string cdKaisya, string cdTenpo, string cdRtt, decimal NoChip, string cdCstmr, string cdOpa, string stringType)
+        public ActionResult SetVisitorChipCreate()
         {
             this.Model = this.UserInfo;
 
@@ -750,27 +750,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
                 L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
 
-                int rtt, cstmr;
-                decimal? chip = NoChip;
-                int.TryParse(cdRtt, out rtt);
-                int.TryParse(cdCstmr, out cstmr);
-
-                switch (stringType)
-                {
-                    case "1":
-                        cdKaisya = IsString(cdKaisya, false);
-                        cdTenpo = IsString(cdTenpo, false);
-                        cdOpa = IsString(cdOpa, false);
-                        break;
-                    case "2":
-                        cdKaisya = IsString(cdKaisya);
-                        cdTenpo = IsString(cdTenpo);
-                        cdOpa = IsString(cdOpa);
-                        break;
-                }
 
                 // コピーチップ作成
-                a.VisitorChipService.SetVisitorChip(cdKaisya, cdTenpo, cdOpa, rtt, cstmr);
+                a.VisitorChipService.SetVisitorChip("01", "77 ", "0", 246, 270);
                 this.Context.Success();
             }
             catch (Exception ex)
