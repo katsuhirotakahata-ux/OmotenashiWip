@@ -415,14 +415,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private WashWaitList CreateWashPlan(string cdKaisya, string cdTenpo, string targetDate,
                                             WashListType mode, List<WashInfoDTO> targetList)
         {
-            var serializer = new XmlSerializer(typeof(List<WashInfoDTO>));
-            var sb = new StringBuilder();
-            var sw = new StringWriter(sb);
-            serializer.Serialize(sw, targetList);
-            string header = string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode);
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, 
-                                                     DateTime.Now, true,
-                                                     header + sb.ToString());
+            StringBuilder start = crtStartLog(cdKaisya, cdTenpo, targetDate, mode, targetList);
 
             // Returnパラメータ作成
             WashWaitList washList = new WashWaitList();
@@ -507,14 +500,84 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 作業開始時間順に並べ替える
             washList.data = washList.data.OrderBy(o => o.DT_WORKSTART).ToList();
 
-            sb.Clear();
-            serializer = new XmlSerializer(typeof(WashWaitList));
-            serializer.Serialize(sw, washList);
-
-            header = string.Format("ResultWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode);
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, false, header + sb.ToString());
+            StringBuilder end = crtEndLog(washList);
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, start.ToString() + end.ToString());
 
             return washList;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private StringBuilder crtStartLog(string cdKaisya, string cdTenpo, string targetDate, WashListType mode, List<WashInfoDTO> targetList) 
+        {
+            StringBuilder ret = new StringBuilder();
+
+            ret.AppendLine(string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode));
+
+            ret.AppendLine("");
+            ret.AppendLine(string.Format("【targetList】"));
+            for (int i = 0; i < targetList.Count; i++) 
+            {
+                ret.AppendLine(string.Format("rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, start:{7}, end:{8}"
+                                               , targetList[i].CD_RTT  , targetList[i].CD_VCL , targetList[i].CD_YOYAKU 
+                                               , targetList[i].DD_WASHPLAN , targetList[i].NO_WASH
+                                               , targetList[i].KB_SCSUPPORT , targetList[i].KB_RESERV
+                                               , targetList[i].DT_WORKSTART , targetList[i].DT_WORKCOMP
+                                               ));
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private StringBuilder crtEndLog(WashWaitList targetList)
+        {
+            StringBuilder ret = new StringBuilder();
+
+            ret.AppendLine("");
+            ret.AppendLine(string.Format("【timeSchedule】"));
+            for (int i = 0; i < targetList.TimeTable.Count; i++)
+            {
+                ret.AppendLine(string.Format("DD_WASHPLAN:{0}", targetList.TimeTable[i].param.DD_WASHPLAN));
+                ret.AppendLine(string.Format("NO_HOURSPEC:{0}", targetList.TimeTable[i].param.NO_HOURSPEC));
+                ret.AppendLine(string.Format("TM_WASHHOUR:{0}", targetList.TimeTable[i].param.TM_WASHHOUR));
+                ret.AppendLine(string.Format("GetSpecTime:{0}", targetList.TimeTable[i].param.GetSpecTime()));
+                for (int j = 0; j < targetList.TimeTable[i].schedule.Count; j++) 
+                {
+                    TimeSchedule tWork = targetList.TimeTable[i].schedule[j];
+                    ret.AppendLine(string.Format("StartTime  :{0}", tWork.StartTime));
+                    ret.AppendLine(string.Format("EndTime    :{0}", tWork.EndTime));
+
+                    for (int k = 0; k < tWork.data.Count; k++) 
+                    {
+                        WashInfoDTO work = tWork.data[k];
+                        ret.AppendLine(string.Format("rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, start:{7}, end:{8}"
+                                                       , work.CD_RTT, work.CD_VCL, work.CD_YOYAKU
+                                                       , work.DD_WASHPLAN, work.NO_WASH
+                                                       , work.KB_SCSUPPORT, work.KB_RESERV
+                                                       , work.DT_WORKSTART, work.DT_WORKCOMP
+                                                       ));
+                    }
+                }
+            }
+
+            ret.AppendLine("");
+            ret.AppendLine(string.Format("【resultList】"));
+            for (int i = 0; i < targetList.data.Count; i++)
+            {
+                WashInfoDTO work = targetList.data[i];
+                ret.AppendLine(string.Format("rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, start:{7}, end:{8}"
+                                               , work.CD_RTT, work.CD_VCL, work.CD_YOYAKU
+                                               , work.DD_WASHPLAN, work.NO_WASH
+                                               , work.KB_SCSUPPORT, work.KB_RESERV
+                                               , work.DT_WORKSTART, work.DT_WORKCOMP
+                                               ));
+            }
+            return ret;
         }
 
         /// <summary>
