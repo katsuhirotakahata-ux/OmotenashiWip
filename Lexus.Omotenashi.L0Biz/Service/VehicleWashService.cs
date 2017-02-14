@@ -320,7 +320,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 MainteFlg = row.cstmrInfo.fgService,
                 model = row.cstmrInfo.mjSyasyu,
                 rttId = row.CD_RTT.HasValue ? row.CD_RTT.Value : 1m,
-                ryui = row.cstmrInfo.mjRyuui,
+                ryui = row.cstmrInfo.fgRyuui,
                 userMei = row.cstmrInfo.knSiyomei,
                 userSei = row.cstmrInfo.knSiyosei,
                 workEndTime = row.DT_WORKCOMP,
@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 MainteFlg = row.cstmrInfo.fgService,
                 model = row.cstmrInfo.mjSyasyu,
                 rttId = row.CD_RTT.HasValue ? row.CD_RTT.Value : 1m,
-                ryui = row.cstmrInfo.mjRyuui,
+                ryui = row.cstmrInfo.fgRyuui,
                 userMei = row.cstmrInfo.knSiyomei,
                 userSei = row.cstmrInfo.knSiyosei,
                 workEndTime = row.DT_WORKCOMP,
@@ -519,7 +519,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ret.AppendLine(string.Format("【targetList】"));
             for (int i = 0; i < targetList.Count; i++)
                 ret.AppendLine(getWashInfoLog(targetList[i]));
-            
+
             return ret;
         }
 
@@ -544,7 +544,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     TimeSchedule tWork = targetList.TimeTable[i].schedule[j];
                     ret.AppendLine(string.Format("No" + (j + 1) + ":StartTime :{0}    EndTime :{1}", tWork.StartTime, tWork.EndTime));
 
-                    for (int k = 0; k < tWork.data.Count; k++) 
+                    for (int k = 0; k < tWork.data.Count; k++)
                         ret.AppendLine(getWashInfoLog(tWork.data[k]));
                 }
             }
@@ -552,23 +552,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ret.AppendLine("");
             ret.AppendLine(string.Format("【resultList】"));
             for (int i = 0; i < targetList.data.Count; i++)
-                ret.AppendLine(getWashInfoLog( targetList.data[i]));
-            
+                ret.AppendLine(getWashInfoLog(targetList.data[i]));
+
             return ret;
         }
 
         private string getWashInfoLog(WashInfoDTO work) 
         {
             return string.Format("rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, start:{7}, end:{8}"
-                                             , work.CD_RTT
-                                             , work.CD_VCL
-                                             , work.CD_YOYAKU
-                                             , work.DD_WASHPLAN
-                                             , work.NO_WASH
-                                             , work.KB_SCSUPPORT
-                                             , work.KB_RESERV
-                                             , work.DT_WORKSTART
-                                             , work.DT_WORKCOMP);
+                                     , work.CD_RTT
+                                     , work.CD_VCL
+                                     , work.CD_YOYAKU
+                                     , work.DD_WASHPLAN
+                                     , work.NO_WASH
+                                     , work.KB_SCSUPPORT
+                                     , work.KB_RESERV
+                                     , work.DT_WORKSTART
+                                     , work.DT_WORKCOMP);
         }
 
         /// <summary>
@@ -980,9 +980,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
                         sc.EndTime = sc.StartTime.AddMinutes(OneHourTime);
-                        if (sc.EndTime > new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0))
+                        if (work.param.TM_WASHHOUR == 23)
                         {
-                            sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0);
+                            sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 59, 59,0);
+                        }
+                        else 
+                        {
+                            if (sc.EndTime > new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0))
+                            {
+                                sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0);
+                            }
                         }
                         // スケジュールを登録する
                         work.schedule.Add(sc);

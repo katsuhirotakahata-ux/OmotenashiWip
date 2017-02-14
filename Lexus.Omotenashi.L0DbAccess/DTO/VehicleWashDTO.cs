@@ -405,7 +405,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 留意事項
         /// </summary>
         [Column("MJ_RYUUI")]
-        public string mjRyuui { get; set; }
+        public string fgRyuui { get; set; }
 
         /// <summary>
         /// 受付時その他ご用命

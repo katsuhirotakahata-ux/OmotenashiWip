@@ -607,7 +607,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.mjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
                     wCstmr.mjColor = dt.Rows[i]["MJ_COLOR"].ToString();
                     wCstmr.noNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
-                    wCstmr.mjRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
+                    wCstmr.fgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
                     wCstmr.mjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
 
                     if (dt.Rows[i]["DD_SGYOED"] != DBNull.Value) 
