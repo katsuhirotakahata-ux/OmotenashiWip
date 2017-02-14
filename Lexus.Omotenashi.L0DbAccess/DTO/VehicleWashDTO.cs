@@ -320,6 +320,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         public WashInfoDTO() 
         {
+            cstmrInfo = new WashCustomerInfo();
             delete = false;
         }
     }
