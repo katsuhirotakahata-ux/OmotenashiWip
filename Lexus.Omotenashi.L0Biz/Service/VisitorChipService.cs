@@ -242,13 +242,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 case OPERATION.CREATE:  //作成
                     if(!GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd)){ //存在確認
                         SetChipCre_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                        // 車両の初期ステータスを登録する
+                        SetVehicleInitStatus(kaisyaCd, tenpoCd, RttCd);
                     }
                     if (!GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd)){ //存在確認
                         SetChipCre_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
                     }
-                    // 車両の初期ステータスを登録する
-                    SetVehicleInitStatus(kaisyaCd, tenpoCd, RttCd);
-
                     break;
                 case OPERATION.DELETE:  //削除
                     var KbDelete = "2";
