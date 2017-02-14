@@ -83,7 +83,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, washDate, WashListType.WashWaitTime, list);
 
             // 洗車計画を作成する
-            WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTime, data.TimeTable, null);
+            var reserv = new VehicleWashReservInfo();
+            reserv.cdKaisya = cdKaisya;
+            reserv.cdTenpo = cdTenpo;
+            WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTime, data.TimeTable, reserv);
 
             return ret.WaitTime;
         }
