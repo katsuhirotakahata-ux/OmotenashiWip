@@ -408,8 +408,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain)
         {
-            var ret = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"), cdSyain);
-            return ret.Select(row => new WashWaitVehicleInfo()
+            string targetDate = DateTime.Now.ToString("yyyyMMdd");
+            List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain);
+            // 洗車計画作成
+            WashWaitList ret = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
+            // 出力
+            return list.Select(row => new WashWaitVehicleInfo()
             {
                 addNumber = row.cstmrInfo.noNoseiri,
                 cdVcl = row.CD_VCL,
@@ -1046,7 +1050,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<TimeTable> data = new List<TimeTable>();
 
             // タイムスケジュール作成
-            for (int i = 0; i < 24; i++)
+            foreach (int i in Enumerable.Range(0, 24))
             {
                 // タイム
                 TimeTable work = new TimeTable();
