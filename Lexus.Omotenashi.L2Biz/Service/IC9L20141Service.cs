@@ -301,6 +301,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.TmModori, WebServiceUtil.ErrorTypeMessage.Type);
             }
 
+            // 排他チェック
+            // 来店通知情報を取得
+            TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+            if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
+            {
+                throw new WebServiceException("5001", "排他チェックエラー");
+            }
+
             var ret = 0;
             try
             {
@@ -310,8 +318,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 来店目的コード、来店目的名称が指定されていない場合
                 if (string.IsNullOrWhiteSpace(cdMokuteki) && string.IsNullOrWhiteSpace(mjMokuteki))
                 {
-                    // 来店通知情報を取得
-                    TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
                     if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(dto.FgYotei))
                     {
                         // 予約有の場合は、予約から来店目的コード、来店目的名称を取得

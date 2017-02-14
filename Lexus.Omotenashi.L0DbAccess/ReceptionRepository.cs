@@ -400,14 +400,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 if (!string.IsNullOrEmpty(dto.WorkEndDate))
                 {
                     sql.AppendLine("      , DD_SGYOED = :DD_SGYOED ");
-                    command.Add(":DD_SGYOED", dto.ModoriDate);
+                    command.Add(":DD_SGYOED", dto.WorkEndDate);
                 }
 
                 // 作業終了時間
                 if (!string.IsNullOrEmpty(dto.WorkEndTime))
                 {
                     sql.AppendLine("      , TM_SGYOED = :TM_SGYOED ");
-                    command.Add(":TM_SGYOED", dto.ModoriTime);
+                    command.Add(":TM_SGYOED", dto.WorkEndTime);
                 }
 
                 sql.AppendLine("      , DT_KOSIN = SYSDATE "); 
