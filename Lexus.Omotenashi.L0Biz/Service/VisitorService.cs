@@ -225,24 +225,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 受付時来店目的コードごとの車両の作業ステータスの初期値を設定
                 string initWorkStatusCd = GetInitWorkStatus(raitenInfo.cdUmokuteki);
 
-                if (false)
+                // 受付ステータスが、「受付完了」の場合
+                if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                 {
-                    // 受付ステータスが、「受付完了」の場合
-                    if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
-                    {
-                        // 洗車情報を取得
-                        var dto = DbContext.VisitorRepository.GetVehileWashInfo(rttCd);
+                    // 洗車情報を取得
+                    var dto = DbContext.VisitorRepository.GetVehileWashInfo(rttCd);
 
-                        // 車両ステータス更新
-                        DbContext.VisitorRepository.SetVehicleStatusWashInfo(kaisyaCd, vclid, dto);
+                    // 車両ステータス更新
+                    DbContext.VisitorRepository.SetVehicleStatusWashInfo(kaisyaCd, vclid, dto);
 
-                        // 車両作業実績更新
-                        DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto);
+                    // 車両作業実績更新
+                    DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto);
 
-                        // 洗車リスト更新
-                        DbContext.VisitorRepository.SetReservID(kaisyaCd, vclid, dto);
-                    }
-
+                    // 洗車リスト更新
+                    DbContext.VisitorRepository.SetReservID(kaisyaCd, vclid, dto);
                 }
             }
             Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

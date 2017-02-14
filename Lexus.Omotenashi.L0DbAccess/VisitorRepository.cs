@@ -1053,7 +1053,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        ON L306T.CD_RTT = L315T.CD_RTT            ");
             sb.AppendLine(" WHERE                                            ");
             sb.AppendLine("       L225T.CD_RTT = :CD_RTT                     ");
-            sb.AppendLine(" ORDER BY L315T.NO_WASH DESC                      ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
