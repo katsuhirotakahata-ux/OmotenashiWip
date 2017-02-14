@@ -162,7 +162,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public void SMBCarWashReserv(string kaisyaCd, string tenpoCd) 
         {
             // 来店予定TBLと洗車リストTBLを比較し、予約取消されたデータを削除する
-            DbContext.SMBCarWashReservation.DeleteRemoveReserv(kaisyaCd, tenpoCd);
+            List<MC9L30901DTO> delCarWashReserv = DbContext.SMBCarWashReservation.SelectRemoveReserv(kaisyaCd, tenpoCd);
+            if (delCarWashReserv  != null)
+            {
+                DbContext.SMBCarWashReservation.DeleteRemoveReserv(kaisyaCd, tenpoCd);
+            }
 
             // 来店予定TBLと洗車リストTBLを比較し、追加・更新されたデータを更新する
             List<MC9L30901DTO> carWashReserv = DbContext.SMBCarWashReservation.SelectCarWashResev(kaisyaCd, tenpoCd);
