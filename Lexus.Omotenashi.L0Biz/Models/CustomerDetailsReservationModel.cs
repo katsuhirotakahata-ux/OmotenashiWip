@@ -67,6 +67,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
             
             KbLYoyaku = dto.KbLyoyaku;
             Checked = (ukestCd != CD_UKEST_DONE || CdRtt != 0);
+            OriginalDtYoyaku = dto.DtYoyaku;
+            OriginalTmYotei = dto.TmYotei;
+            OriginalCdMokuteki = dto.CdMokuteki;
         }
 
         /// <summary>

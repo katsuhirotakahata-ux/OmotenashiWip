@@ -131,6 +131,33 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region メソッド
 
+        private DateTime GetWashCompDate(string dtYoyaku, string ddSagyoEnd, string tmSagyoEnd) 
+        {
+
+#if false
+            dtYoyaku = "20161225";
+            ddSagyoEnd = "20161225";
+            tmSagyoEnd = "1225";
+#endif
+            DateTime washCompDt = new DateTime();
+            DateTime yoyakuDt = DateTime.Parse(dtYoyaku.Insert(4, "/").Insert(7, "/"));
+            DateTime sagyoEndDd = DateTime.Parse(ddSagyoEnd.Insert(4, "/").Insert(7, "/"));
+
+            // 当日・日跨ぎ判定
+            if (yoyakuDt < sagyoEndDd)
+            {   // 日跨ぎ作業の場合
+                washCompDt = DateTime.Parse(ddSagyoEnd.Insert(4, "/").Insert(7, "/") + " " + tmSagyoEnd.Insert(2, ":")).AddHours(-1);
+
+            }
+            else 
+            {   // 当日作業の場合
+                // 作業完了予定日時を洗車完了予定日時に設定する
+                washCompDt = DateTime.Parse(ddSagyoEnd.Insert(4, "/").Insert(7, "/") + " " + tmSagyoEnd.Insert(2, ":"));
+            }
+            
+            return washCompDt;        
+        }
+
         /// <summary>
         /// SMB洗車予約更新メイン関数
         /// </summary>
@@ -147,12 +174,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 // SMBの予約テーブルに追加する
                 var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                DateTime dtWashComp = new DateTime();
 
                 // 更新件数分洗車予約作成処理を行う
                 foreach (MC9L30901DTO info in carWashReserv)
                 {
+                    // 洗車完了予定日時取得
+                    dtWashComp = this.GetWashCompDate(info.DtYoyaku, info.DdSgyoEd, info.TmSgyoEd);
+
                     // 洗車予約作成を行う
-                    context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt, info.DtWorkcomp, info.DdSgyoEd, info.TmSgyoEd);
+                    context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt, dtWashComp, info.DdSgyoEd, info.TmSgyoEd);
 
                     // 更新された洗車予約リストに追加する
                     m_UpdateRttList.Add(info.CdRtt.ToString());
