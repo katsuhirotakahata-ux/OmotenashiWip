@@ -334,7 +334,15 @@
     self.getStatusColor = function(pCode, sCode) {
         self.updateAlertStatus();
 
-        if (self.visitor.isIncomplete) {
+        if (sCode == '32') {
+            // 拭上完了
+            return 'L30302-status-complete';
+        }
+        else if (pCode == '10' && sCode == '12') {
+            // 整備完了
+            return 'L30302-status-complete';
+        }
+        else if (self.visitor.isIncomplete) {
             // 遅延
             return 'L30302-status-delay';
         }

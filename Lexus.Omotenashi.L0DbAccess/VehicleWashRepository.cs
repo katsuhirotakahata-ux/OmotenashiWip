@@ -434,6 +434,41 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
+        /// <summary>
+        /// 車両ステータスを登録する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdStatus"></param>
+        /// <returns></returns>
+        public int UpdateCarStatusWork(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus)
+        {
+            StringBuilder sb = new StringBuilder();
+            DbCommand cmd = this.Connection.CreateCommand();
+            sb.AppendLine(" -- 車両ステータスを登録する(IC9L30909) --");
+            sb.AppendLine(" UPDATE TVWL306T");
+            sb.AppendLine("   SET");
+            sb.AppendLine("    CD_STTSWORK   = :CD_STATUS,");
+            sb.AppendLine("    DT_KOSIN = SYSDATE,");
+            sb.AppendLine("    CD_KSNSYA = 'IC9L30909',");
+            sb.AppendLine("    CD_KSNKINO = 'IC9L30909'");
+            sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_VCL      = :CD_VCL");
+            sb.AppendLine("   AND CD_TENPO    = :CD_TENPO");
+            sb.AppendLine("   AND CD_RTT      = :CD_RTT");
+
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", cdKaisya);
+            cmd.Add(":CD_VCL", cdVcl);
+            cmd.Add(":CD_TENPO", cdTenpo);
+            cmd.Add(":CD_RTT", rttId);
+            cmd.Add(":CD_STATUS", cdStatus);
+
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
 
        /// <summary>
        /// 洗車計画リストを取得する
