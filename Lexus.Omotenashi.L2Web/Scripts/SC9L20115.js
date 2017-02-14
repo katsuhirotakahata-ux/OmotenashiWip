@@ -89,26 +89,26 @@ $(function () {
         ReloadCarWaitTime();
 
         // 通知ID毎の各エリアのリロード有無を設定
-        tutiSetting['2100'] = "0,0,1,0,0,0,0";
-        tutiSetting['2110'] = "0,0,1,0,0,0,0";
-        tutiSetting['2120'] = "0,1,1,0,0,1,0";
-        tutiSetting['2130'] = "0,0,1,0,0,1,0";
-        tutiSetting['2140'] = "1,0,1,1,0,0,0";
-        tutiSetting['2150'] = "0,1,1,1,1,1,0";
-        tutiSetting['2160'] = "0,1,0,0,0,0,0";
-        tutiSetting['2170'] = "0,0,1,0,0,1,0";
-        tutiSetting['2180'] = "1,1,1,1,1,0,0";
-        tutiSetting['2190'] = "0,1,1,0,0,1,0";
-        tutiSetting['2200'] = "0,0,1,0,0,0,0";
-        tutiSetting['2210'] = "0,0,1,0,0,0,0";
-        tutiSetting['2220'] = "0,1,0,0,0,0,0";
-        tutiSetting['2230'] = "0,0,1,1,0,0,0";
-        tutiSetting['2240'] = "0,0,0,1,1,0,0";
-        tutiSetting['2250'] = "0,0,0,1,1,0,0";
-        tutiSetting['2260'] = "0,0,1,0,0,1,0";
-        tutiSetting['2270'] = "0,1,0,0,0,0,0";
-        tutiSetting['2280'] = "0,1,0,0,0,0,0";
-        tutiSetting['2290'] = "0,1,0,0,0,0,0";
+        tutiSetting['2100'] = "0,0,1,0,0,0,1";
+        tutiSetting['2110'] = "0,0,1,0,0,0,1";
+        tutiSetting['2120'] = "0,1,1,0,0,1,1";
+        tutiSetting['2130'] = "0,0,1,0,0,1,1";
+        tutiSetting['2140'] = "1,0,1,1,0,0,1";
+        tutiSetting['2150'] = "0,1,1,1,1,1,1";
+        tutiSetting['2160'] = "0,1,0,0,0,0,1";
+        tutiSetting['2170'] = "0,0,1,0,0,1,1";
+        tutiSetting['2180'] = "1,1,1,1,1,0,1";
+        tutiSetting['2190'] = "0,1,1,0,0,1,1";
+        tutiSetting['2200'] = "0,0,1,0,0,0,1";
+        tutiSetting['2210'] = "0,0,1,0,0,0,1";
+        tutiSetting['2220'] = "0,1,0,0,0,0,1";
+        tutiSetting['2230'] = "0,0,1,1,0,0,1";
+        tutiSetting['2240'] = "0,0,0,1,1,0,1";
+        tutiSetting['2250'] = "0,0,0,1,1,0,1";
+        tutiSetting['2260'] = "0,0,1,0,0,1,1";
+        tutiSetting['2270'] = "0,1,0,0,0,0,1";
+        tutiSetting['2280'] = "0,1,0,0,0,0,1";
+        tutiSetting['2290'] = "0,1,0,0,0,0,1";
         tutiSetting['2320'] = "0,0,0,0,0,0,1";
     }
 
@@ -1013,7 +1013,10 @@ function GetModoriTime(targetChip) {
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
             KokyakuId: $(targetChip).find("#KokyakuId").val(),
-            SyaryoId: $(targetChip).find("#SyaryoId").val()
+            SyaryoId: $(targetChip).find("#SyaryoId").val(),
+            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
+            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn")
         };
 
         L2Common.executePost(
