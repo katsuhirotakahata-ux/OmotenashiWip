@@ -520,7 +520,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    L315T.KB_RESERV,    -- 予約区分  ");
             sb.AppendLine("    L315T.DT_WORKCOMP,   -- 作業完了予定時間  ");
             sb.AppendLine("     ");
-            sb.AppendLine("    L306T.CD_STTSWORK,      -- 作業ステータス ");
+            sb.AppendLine("    L313T.CD_WASHSTAT,      -- 作業ステータス ");
             sb.AppendLine("    L225T.KN_OKYAKUSE,      -- お客様姓  ");
             sb.AppendLine("    L225T.KN_OKYAKUME,      -- お客様名  ");
             sb.AppendLine("    L225T.KN_SIYOSEI,       -- 使用者姓  ");
@@ -601,7 +601,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     WashCustomerInfo wCstmr = new WashCustomerInfo();
                     wCstmr.cdVcl = work.CD_VCL;
                     wCstmr.cdRtt = (decimal)work.CD_RTT;
-                    wCstmr.cdWashStat = dt.Rows[i]["CD_STTSWORK"].ToString();
+                    wCstmr.cdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
                     wCstmr.knOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
                     wCstmr.knOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
                     wCstmr.knSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
