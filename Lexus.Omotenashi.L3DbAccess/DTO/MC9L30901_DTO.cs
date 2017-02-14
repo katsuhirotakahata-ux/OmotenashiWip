@@ -24,19 +24,19 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 車両コード
         /// </summary>
         [Column("CD_VCL")]
-        public string CdVcl { get; set; }
+        public decimal CdVcl { get; set; }
 
         /// <summary>
         /// 予約ID
         /// </summary>
         [Column("CD_YOYAKU")]
-        public string CdYoyaku { get; set; }
+        public decimal CdYoyaku { get; set; }
 
         /// <summary>
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
-        public string CdRtt { get; set; }
+        public decimal? CdRtt { get; set; }
 
         /// <summary>
         /// 作業完了予定時間(洗車の完了予定時間)
@@ -44,6 +44,17 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("DT_WORKCOMP")]
         public DateTime DtWorkcomp { get; set; }
 
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoEd { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoEd { get; set; }
     }
 
 

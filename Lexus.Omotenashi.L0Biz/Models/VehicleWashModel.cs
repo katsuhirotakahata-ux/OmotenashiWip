@@ -151,7 +151,15 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public DateTime WashEndTime { get; set; }
 
 
+        /// <summary>
+        /// 整備完了予定日
+        /// </summary>
+        public string ddSeibiComp { get; set; }
 
+        /// <summary>
+        /// 整備完了予定時間
+        /// </summary>
+        public string tmSeibiComp { get; set; }
 
         /// <summary>
         /// SC応援区分
@@ -359,12 +367,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             }
 
             // その時間帯での残りの時間を算出する
-            for (int j = stIndex; j < schedule.Count; j++)
+            for (int j = 0; j < schedule.Count; j++)
             {
                 if (schedule[j].data.Count > 0)
                 {
                     // 枠が開いていないので加算
-                    time = param.GetSpecTime();
+                    time += param.GetSpecTime();
                 }
                 else
                 {

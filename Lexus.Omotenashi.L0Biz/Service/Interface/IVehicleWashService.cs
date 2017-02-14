@@ -27,14 +27,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo);
-
-        /// <summary>
-        /// 無料洗車予約 + 待ち時間取得
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <returns></returns>
         WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl);
 
         /// <summary>
@@ -46,7 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdVcl"></param>
         /// <param name="WashCompTime"></param>
         /// <returns></returns>
-        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime WashCompTime);
+        int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, decimal? rttId, DateTime WashCompTime, string hkDate, string hkTime);
 
         /// <summary>
         /// サービス洗車予約(おもてなし用)

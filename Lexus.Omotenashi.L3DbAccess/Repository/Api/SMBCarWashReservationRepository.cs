@@ -36,20 +36,109 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         }
 
         /// <summary>
-        /// サンプル関数
+        /// SMB予約削除処理
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        public List<MC9L30901DTO> Func(string kaisyaCd, string tenpoCd)
+        public void DeleteRemoveReserv(string kaisyaCd, string tenpoCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
-                        SELECT L306T.CD_RTT
-                          FROM TVWL306T L306T 
-                         WHERE L306T.CD_KAISYA = :CD_KAISYA
-                           AND L306T.CD_TENPO = :CD_TENPO
+                    @"-- SMB予約削除処理
+                       UPDATE tvwl315T tvwl315T_MASTER
+                          SET KB_DELETE   = (
+                                               SELECT '1'
+                                                 FROM
+                                                      (
+                                                          select
+                                                          t315.cd_kaisya,
+                                                          t315.cd_tenpo,
+                                                          t315.DD_WASHPLAN,
+                                                          t315.NO_WASH,
+                                                          t315.cd_VCL,
+                                                          t315.cd_yoyaku,
+                                                          t315.cd_RTT,
+                                                          t315.DT_WORKCOMP,
+                                                          t315.KB_DELETE M_KB_DELETE
+                                                          From tvwl315T t315
+                                                          left join tvwl101T t101 on t101.CD_RTT = t315.CD_RTT
+                                                          and t101.CD_kaisya = :CD_KAISYA
+                                                          and t101.cd_tenpo = :CD_TENPO
+                                                          and length(trim(t101.CD_SMBYOYAKU)) > 0
+                                                          and KB_LYOYAKU is null
+                                                          and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
+                                                          and t101.KB_DELETE = '1'
+                                                          where
+                                                          t315.CD_kaisya = :CD_KAISYA
+                                                          and t315.cd_tenpo = :CD_TENPO
+                                                          and t315.kb_delete = '0'
+                                                          and t315.kb_link = '01'
+                                                          and t315.kb_reserv = '02'
+                                                          and t315.DD_WASHPLAN >= to_char(sysdate, 'YYYYMMDD')
+                                                      )
+                                                WHERE CD_KAISYA   = tvwl315T_MASTER.CD_KAISYA
+                                                   AND CD_TENPO    = tvwl315T_MASTER.CD_TENPO
+                                                  AND DD_WASHPLAN = tvwl315T_MASTER.DD_WASHPLAN
+                                                  AND NO_WASH     = tvwl315T_MASTER.NO_WASH
+                                            )
+                           WHERE tvwl315T_MASTER.CD_kaisya = :CD_KAISYA
+                              and tvwl315T_MASTER.cd_tenpo = :CD_TENPO
+                              and tvwl315T_MASTER.kb_delete = '0'
+                              and tvwl315T_MASTER.kb_link = '01'
+                              and tvwl315T_MASTER.kb_reserv = '02'
+                              and tvwl315T_MASTER.DD_WASHPLAN >= to_char(sysdate, 'YYYYMMDD')
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+            }
+        }
+
+
+        /// <summary>
+        /// おもてなし洗車予約追加/更新対象
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        public List<MC9L30901DTO> SelectCarWashResev(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+
+
+                    @"-- おもてなし洗車予約追加/更新対象
+                     SELECT
+                        T101.CD_KAISYA,
+                        T101.CD_TENPO,
+                        T101.CD_VCL,
+                        T101.CD_YOYAKU,
+                        T101.CD_RTT,
+                        TO_DATE(CONCAT(DD_HKYOTEI, TM_HKYOTEI), 'YYYYMMDDHH24MISS') DT_WORKCOMP,
+                        T101.DD_SGYOED,
+                        T101.TM_SGYOED
+                      FROM TVWL101T T101
+                      LEFT JOIN TVWL315T T315 ON T101.CD_RTT = T315.CD_RTT
+                        AND T315.CD_KAISYA = :CD_KAISYA
+                        AND T315.CD_TENPO = :CD_TENPO
+                        AND T315.KB_DELETE = '0'
+                        AND T315.KB_LINK = '01'
+                        AND T315.KB_RESERV = '02'
+                        AND T315.DT_WORKCOMP <> T101.DD_HKYOTEI
+                      WHERE
+                        T101.CD_KAISYA    = :CD_KAISYA
+                        AND T101.CD_TENPO = :CD_TENPO
+                        AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
+                        AND T101.KB_LYOYAKU IS NULL
+                        AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
+                      ORDER BY T101.DD_HKYOTEI
+
                     ";
 
                 // パラメータ設定
@@ -66,14 +155,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 }
 
                 // データの領域確保
-                List<MC9L30901DTO> sampleDTOList = new List<MC9L30901DTO>();
-                CommonUtil.SetDTOListValueFromDataTable(sampleDTOList, dt);
+                List<MC9L30901DTO> carWashResevList = new List<MC9L30901DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(carWashResevList, dt);
 
-                return sampleDTOList;
+                return carWashResevList;
+
             }
         }
-
-
 #if false
         /// <summary>
         /// 洗車予約キャンセル

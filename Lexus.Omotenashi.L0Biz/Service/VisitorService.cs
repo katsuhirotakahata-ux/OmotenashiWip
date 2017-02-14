@@ -233,14 +233,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // 来店目的が、洗車(20)、洗車(内装清掃)(21)の場合、
                     // 来店目的が、サービス(10)、サービス飛込(40)かつ予約IDが無いの場合
-                    if ((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
+                    if (((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
                          raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.CLEANING) ||
                         ((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE ||
                          raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT) &&
-                         vehicleWashInfoDTO.cdYoyaku == null))
+                         vehicleWashInfoDTO.cdYoyaku == null)) &&
+                        raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                     {
-                        // 受付洗車予約登録APIを実行
-                        ret = ServiceContext.VehicleWashReservationService.SetTodayReservation(kaisyaCd, tenpoCd, vclid, DateTime.Now); // TODO:予約APIは側だけ
+                        // 無料洗車予約 + 待ち時間取得API実行
+                        ServiceContext.VehicleWash.SetFreeReservWash(kaisyaCd, tenpoCd, rttCd, vclid);
 
                         // 予約情報再取得
                         Log.Trace(string.Format("GetCarWashReservation 2nd Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));

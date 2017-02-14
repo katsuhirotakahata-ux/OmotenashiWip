@@ -169,6 +169,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("KB_DELETE")]
         public string KbDelete { get; set; }
 
+        /// <summary>
+        /// 整備完了予定日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string ddSeibiComp { get; set; }
+
+        /// <summary>
+        /// 整備完了予定時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSeibiComp { get; set; }
+
         [Column("DT_SAKUSEI")]
         public DateTime? DtSakusei { get; set; }
         [Column("DT_KOSIN")]
@@ -290,6 +302,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// SC応援区分
         /// </summary>
+        [Column("KB_SCSUPPORT")]
         public string KB_SCSUPPORT { get; set; }
 
         /// <summary>
@@ -300,7 +313,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 洗車車両の顧客情報
         /// </summary>
-        public WashCustomerInfo washcustomerInfo { get; set; }
+        public WashCustomerInfo cstmrInfo { get; set; }
 
         /// <summary>
         /// コンストラクタ
