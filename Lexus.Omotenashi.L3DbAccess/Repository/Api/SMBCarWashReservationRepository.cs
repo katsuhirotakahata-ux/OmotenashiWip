@@ -111,8 +111,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
-
-
+                    
                     @"-- おもてなし洗車予約追加/更新対象
                     -- 追加分
                      SELECT
@@ -141,6 +140,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND T101.KB_LYOYAKU IS NULL
                         AND T315.CD_YOYAKU IS NULL
                         AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
+　　　　　　　　　　　　AND T101.CD_NYUSYUKKO IN (10, 21, 22, 23, 24)
                     UNION
                     -- 更新分
                      SELECT
@@ -167,6 +167,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_LYOYAKU IS NULL
                         AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
+　　　　　　　　　　　　AND T101.CD_NYUSYUKKO IN (10, 21, 22, 23, 24)
                     ";
 
                 // パラメータ設定
