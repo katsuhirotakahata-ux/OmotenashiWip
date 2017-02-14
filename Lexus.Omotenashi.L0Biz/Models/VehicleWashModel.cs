@@ -285,6 +285,17 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 整備フラグ
         /// </summary>
         public string MainteFlg { get; set; }
+
+        /// <summary>
+        /// その他ご用命
+        /// </summary>
+        public string Sntagyme { get; set; }
+
+        /// <summary>
+        /// サービス判断フラグ
+        /// </summary>
+        public string FgService { get; set; }
+
     }
 
     /// <summary>
