@@ -451,12 +451,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                  r.DT_WORKSTART) == true)
                     {
                         // 時間枠に登録
-                        if (s.data.Count > 1)
+                        if (s.data.Count > 0)
                             r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                         else
                             r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NONE;
                         r.delete = true;
-                        s.data.Add(r);
                         s.data.Add(r);
                         r.delete = true;
                         washList.data.Add(r);
