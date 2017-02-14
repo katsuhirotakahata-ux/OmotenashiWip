@@ -367,13 +367,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             DataTable dt = this.DbContext.IC9L20141Repository.GetKbRaitenMokuteki(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdRaitenMokuteki);
 
+            L0ServiceContext l0SvcCon = new L0ServiceContext("IC9L20141", this.ServiceContext);
+
             foreach (DataRow dr in dt.Rows)
             {
                 string kbMokuteki = dr["KB_MOKUTEKI"].ToString();
                 if ((kbMokuteki != RaitenMokutekiSensha) && (kbMokuteki != RaitenMokutekiService))
                 {
                     // 来店目的が洗車でもサービスでもない場合、洗車予約をキャンセル
-                    l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty);
+                    l0SvcCon.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty);
                     break;
                 }
             }
