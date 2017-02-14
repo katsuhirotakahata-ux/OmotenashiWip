@@ -206,7 +206,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo"></param>
         /// <param name="cdYoyaku"></param>
         /// <returns></returns>
-        public WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, decimal cdYoyaku)
+        public WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -230,7 +230,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 cdVcl = cdVcl,
                 yoyakuId = cdYoyaku,
                 kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
-                rttId = rttId,
+                rttId = null,
                 WashCompleteTime = washWaitList.TimeTable
                     .First(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour && !t.IsBinFull())
                     .schedule.First(s => s.data.Count == 0).EndTime
