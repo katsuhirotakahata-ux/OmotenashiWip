@@ -225,7 +225,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 受付時来店目的コードごとの車両の作業ステータスの初期値を設定
                 string initWorkStatusCd = GetInitWorkStatus(raitenInfo.cdUmokuteki);
 
-                if (initWorkStatusCd != null)
+                if (false)
                 {
                     // 予約情報取得
                     Log.Trace(string.Format("GetCarWashReservation Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
@@ -605,7 +605,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private static string GetInitWorkStatus(string purposeCode)
         {
-            if (WorkStatusCd.ContainsKey(purposeCode))
+            if (purposeCode != null && WorkStatusCd.ContainsKey(purposeCode))
             {
                 return WorkStatusCd[purposeCode];
             }
