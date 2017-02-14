@@ -197,45 +197,29 @@ namespace Lexus.Omotenashi.L3Biz.Common
             
             #region 洗車拭上通知
             /// <summary>
-            /// 通知ID:3320  洗車移動開始通知
+            /// 通知ID:3350  洗車待ち
             /// </summary>
-            VISTOR_CARWASH_MOVE_START = 3320,
+            VISTOR_CARWASH_WAIT = 3350,
             /// <summary>
-            /// 通知ID:3330  洗車移動キャンセル通知
-            /// </summary>
-            VISTOR_CARWASH_MOVE_CANCEL = 3330,
-            /// <summary>
-            /// 通知ID:3340  洗車作業開始通知
+            /// 通知ID:3340  洗車中
             /// </summary>
             VISTOR_CARWASH_START = 3340,
             /// <summary>
-            /// 通知ID:3350  洗車作業キャンセル通知
+            /// 通知ID:3360  洗車完了
             /// </summary>
-            VISTOR_CARWASH_CANCEL = 3350,
+            VISTOR_CARWASH_COMPLETE = 3360,
             /// <summary>
-            /// 通知ID:3360  洗車完了通知
+            /// 通知ID:3450  吹上待ち
             /// </summary>
-            VISTOR_CARWASH_END = 3360,
+            VISTOR_WIPEUP_WAIT = 3450,
             /// <summary>
-            /// 通知ID:3420  拭上移動開始通知
-            /// </summary>
-            VISTOR_WIPEUP_MOVE_START = 3420,
-            /// <summary>
-            /// 通知ID:3430  拭上移動キャンセル通知
-            /// </summary>
-            VISTOR_WIPEUP_MOVE_CANCEL = 3430,
-            /// <summary>
-            /// 通知ID:3440  拭上作業開始通知
+            /// 通知ID:3440  吹上中
             /// </summary>
             VISTOR_WIPEUP_START = 3440,
             /// <summary>
-            /// 通知ID:3450  拭上作業キャンセル通知
+            /// 通知ID:3460  吹上完了
             /// </summary>
-            VISTOR_WIPEUP_CANCEL = 3450,
-            /// <summary>
-            /// 通知ID:3460  拭上完了通知
-            /// </summary>
-            VISTOR_WIPEUP_END = 3460,
+            VISTOR_WIPEUP_COMPLETE = 3460,
             #endregion
 
         }
@@ -700,35 +684,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             switch (statusCd)
             {
-                case "01":
-                    pushId = PushNotify.ID.VISTOR_CARWASH_MOVE_START;
+                case "20":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_WAIT;
                     break;
-                case "02":
-                    pushId = PushNotify.ID.VISTOR_CARWASH_MOVE_CANCEL;
-                    break;
-                case "03":
+                case "21":
                     pushId = PushNotify.ID.VISTOR_CARWASH_START;
                     break;
-                case "04":
-                    pushId = PushNotify.ID.VISTOR_CARWASH_CANCEL;
+                case "22":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_COMPLETE;
                     break;
-                case "05":
-                    pushId = PushNotify.ID.VISTOR_CARWASH_END;
+                case "30":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_WAIT;
                     break;
-                case "11":
-                    pushId = PushNotify.ID.VISTOR_WIPEUP_MOVE_START;
-                    break;
-                case "12":
-                    pushId = PushNotify.ID.VISTOR_WIPEUP_MOVE_CANCEL;
-                    break;
-                case "13":
+                case "31":
                     pushId = PushNotify.ID.VISTOR_WIPEUP_START;
                     break;
-                case "14":
-                    pushId = PushNotify.ID.VISTOR_WIPEUP_CANCEL;
-                    break;
-                case "15":
-                    pushId = PushNotify.ID.VISTOR_WIPEUP_END;
+                case "32":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_COMPLETE;
                     break;
                 default:
                     pushId = 0;
