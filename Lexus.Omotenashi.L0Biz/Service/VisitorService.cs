@@ -231,14 +231,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 洗車情報を取得
                     var dto = DbContext.VisitorRepository.GetVehileWashInfo(rttCd);
 
-                    // 車両ステータス更新
-                    DbContext.VisitorRepository.SetVehicleStatusWashInfo(kaisyaCd, vclid, dto);
+                    var dto2 = this.DbContext.VisitorRepository.GetWashPlanInfo(rttCd, dto.cdYoyaku);
+                    dto2.rtid = rttCd;
+                    dto2.cdYoyaku = dto.cdYoyaku;
 
-                    // 車両作業実績更新
-                    DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto);
+                    if (dto2.ddWashplan != null) 
+                    {
+                        // 車両ステータス更新
+                        DbContext.VisitorRepository.SetVehicleStatusWashInfo(kaisyaCd, vclid, dto2);
 
-                    // 洗車リスト更新
-                    DbContext.VisitorRepository.SetReservID(kaisyaCd, vclid, dto);
+                            // 車両作業実績更新
+                            DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto2, this.DbContext.VisitorRepository.GetWorkActNo(kaisyaCd, vclid));
+                       
+                        // 洗車リスト更新
+                        DbContext.VisitorRepository.SetReservID(kaisyaCd, vclid, dto2);
+                    }
                 }
             }
             Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

@@ -226,6 +226,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         VehicleWashReserDTO GetVehileWashInfo(decimal rttCd);
 
         /// <summary>
+        /// 来店通知IDまたは予約IDから洗車計画を取得する
+        /// </summary>
+        /// <param name="rttCd"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        VehicleWashReserDTO GetWashPlanInfo(decimal rttCd, decimal? cdYoyaku);
+
+
+        /// <summary>
+        /// 作業実績番号を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        int GetWorkActNo(string cdKaisya, decimal cdVcl);
+
+        /// <summary>
         /// 車両ステータス内の洗車情報を更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -250,7 +267,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vclCd"></param>
         /// <param name="dto"></param>
         /// <returns></returns>
-        int SetVehicleWorkResultInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto);
+        int SetVehicleWorkResultInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto, int workactno);
 
     }
 }

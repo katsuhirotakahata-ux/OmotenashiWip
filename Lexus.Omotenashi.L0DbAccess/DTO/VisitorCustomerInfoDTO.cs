@@ -88,7 +88,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 予約ID
         /// </summary>
         [Column("CD_YOYAKU")]
-        public string cdYoyaku { get; set; }
+        public decimal? cdYoyaku { get; set; }
+
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal rtid { get; set; }
     }
 }
 
