@@ -312,6 +312,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      , CD_KSNKINO = :CD_KSNKINO   ");
             sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA ");
             sb.AppendLine("   AND CD_TENPO    = :CD_TENPO");
+            sb.AppendLine("   AND KB_DELETE   = :KB_DELETE_NONE");
             switch (div)
             {
                 case "0":
@@ -334,6 +335,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":KB_DELETE", "1");
+            cmd.Add(":KB_DELETE_NONE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
@@ -423,19 +425,16 @@ namespace Lexus.Omotenashi.L0DbAccess
            sb.AppendLine("        L315T.KB_RESERV,   ");
            sb.AppendLine("        L315T.DT_WORKCOMP   ");
            sb.AppendLine("   FROM TVWL315T L315T   ");
-           sb.AppendLine("  INNER JOIN TVWL306T L306T   ");
-           sb.AppendLine("     ON L315T.CD_KAISYA = L306T.CD_KAISYA   ");
-           sb.AppendLine("    AND L315T.CD_VCL = L306T.CD_VCL   ");
-           sb.AppendLine("    AND L315T.DD_WASHPLAN = L306T.DD_WASHPLAN   ");
-           sb.AppendLine("    AND L315T.NO_WASH = L306T.NO_WASH   ");
-           sb.AppendLine("    AND L315T.DD_WASHPLAN = :DD_WASHPLAN   ");
-           sb.AppendLine("  INNER JOIN TVWL313T L313T   ");
-           sb.AppendLine("     ON L306T.CD_KAISYA = L313T.CD_KAISYA   ");
-           sb.AppendLine("    AND L306T.CD_VCL = L313T.CD_VCL   ");
-           sb.AppendLine("    AND L313T.DT_WASHED IS NULL   ");
-           sb.AppendLine("  WHERE L315T.CD_KAISYA = :CD_KAISYA       ");
-           sb.AppendLine("    AND L315T.CD_TENPO  = :CD_TENPO       ");
-           sb.AppendLine("    AND L315T.KB_DELETE = :KB_DELETE       ");
+           sb.AppendLine("   LEFT JOIN TVWL313T L313T   ");
+           sb.AppendLine("     ON L315T.CD_KAISYA    = L313T.CD_KAISYA   ");
+           sb.AppendLine("    AND L315T.CD_VCL       = L313T.CD_VCL   ");
+           sb.AppendLine("    AND L315T.DD_WASHPLAN  = L313T.DD_WASHPLAN      ");
+           sb.AppendLine("    AND L315T.NO_WASH      = L313T.NO_WASH     ");
+           sb.AppendLine("  WHERE L315T.CD_KAISYA    = :CD_KAISYA       ");
+           sb.AppendLine("    AND L315T.CD_TENPO     = :CD_TENPO       ");
+           sb.AppendLine("    AND L315T.DD_WASHPLAN  = :DD_WASHPLAN       ");
+           sb.AppendLine("    AND L315T.KB_DELETE    = :KB_DELETE       ");
+           sb.AppendLine("    AND (L313T.CD_WASHSTAT = :CD_WASHSTAT OR L313T.CD_WASHSTAT IS NULL)  ");
 
            using (DbCommand cmd = Connection.CreateCommand())
            {
@@ -443,6 +442,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                cmd.Add(":CD_KAISYA", cdKaisya);
                cmd.Add(":CD_TENPO", cdTenpo);
                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+               cmd.Add(":CD_WASHSTAT", L3Constant.DB.CD_WASHSTAT.WAIT);
                cmd.Add(":DD_WASHPLAN", ddWashPlan);
 
                using (DataTable dt = new DataTable())
