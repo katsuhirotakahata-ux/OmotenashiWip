@@ -38,6 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.WIPE_COMPLETE), "完了");
                     #endregion
                     #region 洗車
+                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_STTSWORK.MAINTENANCE_WAIT), "洗車待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_STTSWORK.WASH_WAIT), "洗車待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_STTSWORK.WASH_IN), "洗車中");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.WASH, CD_STTSWORK.WASH_COMPLETE), "拭上待ち");
@@ -54,6 +55,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE_INTERRUPT, CD_STTSWORK.WIPE_COMPLETE), "完了");
                     #endregion
                     #region 洗車(内装清掃)
+                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.CLEANING, CD_STTSWORK.MAINTENANCE_WAIT), "清掃待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.CLEANING, CD_STTSWORK.WASH_WAIT), "清掃待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.CLEANING, CD_STTSWORK.WASH_IN), "清掃待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.CLEANING, CD_STTSWORK.WASH_COMPLETE), "清掃待ち");
