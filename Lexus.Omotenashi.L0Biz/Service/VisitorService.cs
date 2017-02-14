@@ -227,67 +227,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (false)
                 {
-                    // 予約情報取得
-                    Log.Trace(string.Format("GetCarWashReservation Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
-                    VehicleWashReservationDTO vehicleWashInfoDTO = DbContext.VisitorRepository.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, vclid);
-
-                    // 車両作業実績の作業実績Noの最大値を取得
-                    Log.Trace(string.Format("CountMaxVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
-                    int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, vclid) + 1;
-                    vehicleWashInfoDTO.noWorkact = nextNoWorkAct;
-
-                    // 車両作業実績テーブルにレコード追加
-                    Log.Trace(string.Format("InsertVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}, nextNoWorkAct:{2}, carWashDTO:{3}"
-                        , kaisyaCd, vclid, nextNoWorkAct, vehicleWashInfoDTO));
-                    DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, tenpoCd, rttCd, vclid, vehicleWashInfoDTO);
-
+                    // 受付ステータスが、「受付完了」の場合
                     if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                     {
-                        // 予約情報再取得
-                        Log.Trace(string.Format("GetCurrentCarWashReservation Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
-                        vehicleWashInfoDTO = DbContext.VisitorRepository.GetCurrentCarWashReservation(kaisyaCd, vclid);
+                        // 洗車情報を取得
+                        var dto = DbContext.VisitorRepository.GetVehileWashInfo(rttCd);
 
                         // 車両ステータス更新
-                        DbContext.VisitorRepository.UpdateVehicleStatusWashInfo(kaisyaCd, vclid, vehicleWashInfoDTO);
+                        DbContext.VisitorRepository.SetVehicleStatusWashInfo(kaisyaCd, vclid, dto);
 
                         // 車両作業実績更新
-                        DbContext.VisitorRepository.UpdateVehicleWorkJissekiWashInfo(kaisyaCd, vclid, vehicleWashInfoDTO.cdYoyaku, vehicleWashInfoDTO.noWorkact, vehicleWashInfoDTO);
-                    }
+                        DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto);
 
-                    // 来店目的が、洗車(20)、洗車(内装清掃)(21)の場合、
-                    // 来店目的が、サービス(10)、サービス飛込(40)かつ予約IDが無いの場合
-                    if (((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
-                         raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.CLEANING) ||
-                        ((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE ||
-                         raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT) &&
-                         vehicleWashInfoDTO.cdYoyaku == null)) &&
-                        raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
-                    {
-                        // 無料洗車予約 + 待ち時間取得API実行
-                        ServiceContext.VehicleWash.SetFreeReservWash(kaisyaCd, tenpoCd, rttCd, vclid);
-
-                        // 予約情報再取得
-                        Log.Trace(string.Format("GetCarWashReservation 2nd Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
-                        vehicleWashInfoDTO = DbContext.VisitorRepository.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, vclid);
-                    }
-
-                    // レコードが存在しない場合は、レコードを作成する
-                    if (result == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
-                    {
-                        // 車両ステータステーブル登録
-                        DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vclid, "", initWorkStatusCd, vehicleWashInfoDTO);
-                    }
-                    // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLである場合、内容を初期値に更新する
-                    else if (result == L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY)
-                    {
-                        // 車両ステータステーブルを初期値で更新
-                        DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vclid, "", initWorkStatusCd, vehicleWashInfoDTO);
-                    }
-                    // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLでない場合、来店通知IDを更新する
-                    else
-                    {
-                        // 車両ステータステーブルの来店通知IDを更新
-                        DbContext.VisitorRepository.UpdateVehicleCdRtt(kaisyaCd, rttCd, vclid);
+                        // 洗車リスト更新
+                        DbContext.VisitorRepository.SetReservID(kaisyaCd, vclid, dto);
                     }
 
                 }
