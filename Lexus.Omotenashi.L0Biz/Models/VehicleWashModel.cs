@@ -399,6 +399,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         {
             this.data = new List<WashInfoDTO>();
         }
+
+        public bool IsInTime(DateTime target)
+        {
+            return StartTime <= target && target < EndTime;
+        }
     }
 
 }
