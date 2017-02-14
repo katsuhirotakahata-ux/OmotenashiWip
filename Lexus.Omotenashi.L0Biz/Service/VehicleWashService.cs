@@ -455,7 +455,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NONE;
                         r.delete = true;
                         s.data.Add(r);
-                        r.delete = true;
                         washList.data.Add(r);
                     }
                 }
