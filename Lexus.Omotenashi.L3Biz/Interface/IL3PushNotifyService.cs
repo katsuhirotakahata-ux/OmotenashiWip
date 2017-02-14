@@ -124,6 +124,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cmnKey"></param>
         /// <param name="rtt"></param>
         /// <returns></returns>
-        PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck, List<string> rttIdList);
+        PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck);
     }
 }

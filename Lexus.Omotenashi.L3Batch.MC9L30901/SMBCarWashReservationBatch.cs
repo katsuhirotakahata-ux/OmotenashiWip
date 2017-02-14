@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L3Batch
                 if (0 < rttIdList.Count)
                 {   // 通知対象が有る場合
                     // 作業状況通知を行う
-                    cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey, rttIdList);
+                    cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey);
                 }
             }
             catch(Exception ex)
