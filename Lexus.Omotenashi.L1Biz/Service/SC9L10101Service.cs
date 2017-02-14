@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
@@ -74,6 +75,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// その他の来店目的分類コード
         /// </summary>
         private const string MokutekiSonota = "4";
+
+        /// <summary>
+        /// 洗車の来店目的コード
+        /// </summary>
+        private const string CdMokutekiSensya = "20";
 
         /// <summary>
         /// 初期表示用の画面表示情報を取得
@@ -434,10 +440,25 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         /// <returns></returns>
-        public int DeleteReservation(string yoyakuCd)
+        public int DeleteReservation(string kaisyaCd, string tenpoCd, string yoyakuCd)
         {
+            // 現在の予約情報を取得
+            SC9L10101DTO dto = this.DbContext.SC9L10101Repository.GetReservationList(yoyakuCd);
+            
             // ToDoリストを削除
             this.DbContext.SC9L10101Repository.DeleteTVWL014T(yoyakuCd);
+
+            // 洗車予約キャンセル
+            if (dto.CdMokuteki == CdMokutekiSensya)
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+                int reservWash = l0Context.VehicleWash.SetReservWashCancel(kaisyaCd, tenpoCd, "1", decimal.Parse(dto.CdVcl), decimal.Parse(yoyakuCd), null);
+                // 洗車予約キャンセルAPIが正常終了しなかった場合はエラーを返します
+                if (reservWash != 0)
+                {
+                    throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0}, reservWash:{1})", yoyakuCd, reservWash));
+                }
+            }
 
             // 来店予定リストを削除
             int del101tCount = this.DbContext.SC9L10101Repository.DeleteTVWL101T(yoyakuCd);

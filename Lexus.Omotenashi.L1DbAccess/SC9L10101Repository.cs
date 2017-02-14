@@ -162,6 +162,39 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
+        /// 予約IDで来店予定リストを取得
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>来店予定リスト</returns>
+        public SC9L10101DTO GetReservationList(string yoyakuCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_MOKUTEKI");
+                sql.AppendLine("     , CD_VCL");
+                sql.AppendLine("  FROM TVWL101T");
+                sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", yoyakuCd);
+
+                // 実行
+                this.Fill(dt, command);
+
+            }
+
+            SC9L10101DTO dto = new SC9L10101DTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
         /// ステータスフィルター情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
