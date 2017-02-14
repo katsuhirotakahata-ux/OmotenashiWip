@@ -1134,13 +1134,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 待ち外出区分取得(AC9L30914) --");
             sb.AppendLine(" SELECT                           ");
-            sb.AppendLine("   KB_UMATIGAISYUTU               ");
+            sb.AppendLine("   L225T.KB_UMATIGAISYUTU         ");
             sb.AppendLine(" FROM                             ");
-            sb.AppendLine("   TVWL225T                       ");
+            sb.AppendLine("   TVWL225T L225T                 ");
             sb.AppendLine(" WHERE                            ");
-            sb.AppendLine("        CD_KAISYA = :kaisya       ");
-            sb.AppendLine("   AND CD_TENPO   = :tenpo        ");
-            sb.AppendLine("   AND CD_RTT     = :rtt          ");
+            sb.AppendLine("       L225T.CD_KAISYA = :kaisya  ");
+            sb.AppendLine("   AND L225T.CD_TENPO  = :tenpo   ");
+            sb.AppendLine("   AND L225T.CD_RTT    = :rtt     ");
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -1153,7 +1153,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 if (dt.Rows.Count > 0)
                 {
-                    return (string)dt.Rows[0][0];
+                    return dt.Rows[0][0] == DBNull.Value ? null : (string)dt.Rows[0][0];
                 }
                 else
                 {
