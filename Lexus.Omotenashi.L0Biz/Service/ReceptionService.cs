@@ -398,7 +398,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DateTime.TryParseExact(raitenTutiDto.TmUmodori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
                     DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
-                    this.ServiceContext.VehicleWash.SetReservWash(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiDto.CdRtt, WashCompTime);
+                    WashWaitInfo washWaitInfo = this.ServiceContext.VehicleWash.SetReservWash(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiDto.CdRtt, WashCompTime);
+                    
+                    // 取得した値で来店通知テーブルの洗車予約情報を更新
+                    this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiId, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                 }
             }
 
