@@ -237,7 +237,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             decimal cdVcl = 1;
             decimal cdYoyaku = 1;
 
-            var ret = (WashInfoDTO)accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku);
+            var ret = (WashInfoDTO)accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, DateTime.Now);
         }
     }
 }
