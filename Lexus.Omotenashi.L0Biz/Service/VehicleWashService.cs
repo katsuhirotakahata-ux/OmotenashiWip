@@ -973,6 +973,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // 開始時間を算出
                     DateTime startTime = data.DT_WORKCOMP.AddMinutes(-timeSchedule[j].param.GetSpecTime());
+                    data.DT_WORKSTART = startTime;
 
                     // 開始の時間
                     int starthour = int.Parse(startTime.ToString("HH"));
