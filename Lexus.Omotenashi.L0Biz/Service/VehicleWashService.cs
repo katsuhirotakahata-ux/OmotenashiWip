@@ -542,7 +542,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 for (int j = 0; j < targetList.TimeTable[i].schedule.Count; j++) 
                 {
                     TimeSchedule tWork = targetList.TimeTable[i].schedule[j];
-                    ret.AppendLine(string.Format("No" + (i + 1) + ":StartTime :{0}    EndTime :{1}", tWork.StartTime, tWork.EndTime));
+                    ret.AppendLine(string.Format("No" + (j + 1) + ":StartTime :{0}    EndTime :{1}", tWork.StartTime, tWork.EndTime));
 
                     for (int k = 0; k < tWork.data.Count; k++) 
                         ret.AppendLine(getWashInfoLog(tWork.data[k]));
@@ -980,7 +980,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
                         sc.EndTime = sc.StartTime.AddMinutes(OneHourTime);
-
+                        if (sc.EndTime > new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0))
+                        {
+                            sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0);
+                        }
                         // スケジュールを登録する
                         work.schedule.Add(sc);
                     }
