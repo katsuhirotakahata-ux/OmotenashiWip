@@ -177,6 +177,13 @@ OC9L00212.setModel = function (data) {
 
     //Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
 
+    // OC9L00209から来店目的分類を取得
+    var kbMokuteki = OC9L00209.kbMokuteki;
+    // 待ち外出区分
+    var kbMatiGaisyutu = $('.popupChip.bookChip2').find(".activebtn").data("kbn");
+    // 戻り予定時間の入力無効化／無効化解除
+    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu);
+
     $('#modoriDate').datepicker({
         showWeek: false,
         showMonth: false,
@@ -288,25 +295,13 @@ function GetModoriTime(kbMokuteki) {
         return;
     }
 
-    // 来店目的分類
-    var mokutekiCd = kbMokuteki;
-    // 待ち預かり区分
-    var matiazukbn = $('.popupChip.bookChip2').find(".activebtn").data("kbn");
-
-    // 「1:サービス」「2:洗車」＆「1:待ち」
-    if ((mokutekiCd == "1" || mokutekiCd == "2") && matiazukbn == "1") {
-        // 読み取り専用
-        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', true);
-        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', true);
-    }
-    else {
-        // 読み取り専用解除
-        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', false);
-        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', false);
-    }
+    // 待ち外出区分
+    var kbMatiGaisyutu = $('.popupChip.bookChip2').find(".activebtn").data("kbn");
+    // 戻り予定時間の入力無効化／無効化解除
+    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu);
 
     // 「1:サービス」「2:洗車」
-    if (mokutekiCd == "1" || mokutekiCd == "2") {
+    if (kbMokuteki == "1" || kbMokuteki == "2") {
         var postParam = {
             RaitenTutiId: $('.popupChip.bookChip2').find("#RaitenTutiId").val(),
             KokyakuId: $('.popupChip.bookChip2').find("#KokyakuId").val(),
@@ -324,6 +319,25 @@ function GetModoriTime(kbMokuteki) {
                 $('.popupChip.bookChip2').find("#modoriTime").val(data.ModoriTime);
             }
         });
+    }
+}
+
+/**
+ * 戻り予定時間の入力無効化／無効化解除
+ * @param {string} kbMokuteki - 来店目的分類
+ * @param {string} kbMatiGaisyutu - 待ち外出区分
+ */
+function SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu) {
+    // 「1:サービス」「2:洗車」＆「1:待ち」
+    if ((kbMokuteki == "1" || kbMokuteki == "2") && kbMatiGaisyutu == "1") {
+        // 読み取り専用
+        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', true);
+        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', true);
+    }
+    else {
+        // 読み取り専用解除
+        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', false);
+        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', false);
     }
 }
 
