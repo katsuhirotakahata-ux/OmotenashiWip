@@ -379,7 +379,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sb.AppendLine("    CD_MAINTSTAT   = :CD_STATUS,");
                     if (!string.IsNullOrEmpty(DT_TIME))
                     {
-                        sb.AppendLine("    DT_MAIN" + DT_TIME + " = SYSDATE,");
+                        sb.AppendLine("    DT_MAINT" + DT_TIME + " = SYSDATE,");
                     }
                     break;
                 case "2":
@@ -408,7 +408,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_VCL      = :CD_VCL");
             sb.AppendLine("   AND CD_TENPO    = :CD_TENPO");
             sb.AppendLine("   AND CD_RTT      = :CD_RTT");
-            sb.AppendLine("   AND NO_WORKACT  = (SELECT NO_WORKACT FROM TVWL306T WHERE CD_KAISYA = :CD_KAISYA AND AND CD_VCL = :CD_VCL)");
+            sb.AppendLine("   AND NO_WORKACT  = (SELECT NO_WORKACT FROM TVWL306T WHERE CD_KAISYA = :CD_KAISYA AND CD_VCL = :CD_VCL)");
             switch (statusFlg)
             {
                 case "2":
