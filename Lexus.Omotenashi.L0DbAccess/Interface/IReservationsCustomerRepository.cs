@@ -9,6 +9,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface IReservationsCustomerRepository
     {
         /// <summary>
+        /// 来店通知と関連付けられている予約件数を取得する
+        /// </summary>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>関連付けられている予約件数</returns>
+        decimal GetConnectedCount(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd);
+
+        /// <summary>
         /// 来店完了時にステータスを来店中に更新する
         /// </summary>
         /// <param name="dtYoyaku">予約年月日</param>
