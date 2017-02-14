@@ -1013,7 +1013,10 @@ function GetModoriTime(targetChip) {
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
             KokyakuId: $(targetChip).find("#KokyakuId").val(),
-            SyaryoId: $(targetChip).find("#SyaryoId").val()
+            SyaryoId: $(targetChip).find("#SyaryoId").val(),
+            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
+            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn")
         };
 
         L2Common.executePost(
