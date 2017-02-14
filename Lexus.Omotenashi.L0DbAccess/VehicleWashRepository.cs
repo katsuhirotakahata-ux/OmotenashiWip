@@ -723,8 +723,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND L315T.CD_TENPO     = :CD_TENPO ");
             sb.AppendLine("   AND L315T.DD_WASHPLAN  = :DD_WASHPLAN ");
             sb.AppendLine("   AND L315T.KB_DELETE    = :KB_DELETE    -- 0:使用 ");
-            sb.AppendLine("   AND ((L315T.KB_SCSUPPORT     = :KB_SCSUPPORT      -- SC応援枠(1：あり) ");
-            sb.AppendLine("         AND L313T.CD_WIPESTAT  = :CD_WIPESTAT_WAIT) -- 洗車ステータス(待ち:01) ");
+            sb.AppendLine("   AND (( L313T.CD_WIPESTAT  = :CD_WIPESTAT_WAIT) -- 洗車ステータス(待ち:01) ");
             sb.AppendLine("       OR ");
             sb.AppendLine("        (L313T.CD_WIPESTAT      = :CD_WIPESTAT_WORK -- 洗車ステータス(作業中:10) ");
             sb.AppendLine("         AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN))   -- 洗車社員コード ");
@@ -737,7 +736,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":DD_WASHPLAN", targetDate);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.Add(":KB_SCSUPPORT", L3Constant.DB.KB_SCSUPPORT.NECESSARY);
                 cmd.Add(":CD_WIPESTAT_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
                 cmd.Add(":CD_WIPESTAT_WORK", L3Constant.DB.CD_WIPESTAT.WORKING);
                 cmd.Add(":CD_WIPESYAIN", syainCd);
