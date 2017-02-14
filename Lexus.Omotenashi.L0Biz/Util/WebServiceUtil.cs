@@ -497,7 +497,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <summary>
         /// 洗車計画のエビデンス出力
         /// </summary>
-        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, string content)
+        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
         {
             // 出力フォルダ
             string folderPath =
@@ -510,7 +510,18 @@ namespace Lexus.Omotenashi.L0Biz.Util
             }
 
             // ファイル名
-            string fileName = folderPath + "\\WashPlan_" + rcvDate.ToString("yyyyMMddHHmmssss") + ".txt";
+            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMddHHmmss");
+
+            if (fileType)
+            {
+                // 受信データ出力
+                fileName = fileName + "_WashPlan.txt";
+            }
+            else
+            {
+                // 受信データ出力
+                fileName = fileName + "_WashResult.txt";
+            }
 
             using (StreamWriter evidence = new StreamWriter(fileName))
             {
