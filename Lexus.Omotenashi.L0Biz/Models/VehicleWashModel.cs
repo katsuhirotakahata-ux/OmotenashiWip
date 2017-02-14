@@ -296,6 +296,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         public string FgService { get; set; }
 
+        /// <summary>
+        /// 作業ステータス
+        /// </summary>
+        public string CdStatus { get; set; }
+
     }
 
     /// <summary>
