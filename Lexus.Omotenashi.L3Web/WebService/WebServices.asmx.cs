@@ -538,7 +538,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     Log.Trace("通知送信 終了");
                 }
                 else {
-                    resultCode = WebServiceUtil.ErrorType.Existence + "01";
+                    resultCode =  "5001";
                     message = "";
                 }
             }
