@@ -510,7 +510,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
             }
 
             // ファイル名
-            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMddHHmmss");
+            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMddHHmmssss");
 
             if (fileType)
             {
