@@ -266,16 +266,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 作業実績Noの取得
             int? workActNo = this.DbContext.VehicleWash.GetNowWorkActNo(cdKaisya, cdVcl);
-            if (workActNo == null)
-                throw new ApplicationException(string.Format("DB UpDate Error (GetNowWorkActNo:Get work No Error) param:cdkaisya:{0}, cdVcl:{1}", cdKaisya, cdVcl));
+            if (workActNo != null)
+            {
+                // 車両作業実績テーブルの洗車No、計画日をNULL更新する
+                cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, washPlan, washNo);
+                if (cnt == 0) result = 1;
 
-            // 車両作業実績テーブルの洗車No、計画日をNULL更新する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, washPlan, washNo);
-            if (cnt == 0) result = 1;
-
-            // 車両ステータステーブルの洗車No、計画日をNULL更新する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, rttId, washPlan, washNo);
-            if (cnt == 0) result = 2;
+                // 車両ステータステーブルの洗車No、計画日をNULL更新する
+                cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, rttId, washPlan, washNo);
+                if (cnt == 0) result = 2;
+            }
 
             // 予約をキャンセルする
             cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, div, washPlan, washNo, cdYoyaku, rttId);
@@ -455,7 +455,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NONE;
                         r.delete = true;
                         s.data.Add(r);
-                        r.delete = true;
                         washList.data.Add(r);
                     }
                 }

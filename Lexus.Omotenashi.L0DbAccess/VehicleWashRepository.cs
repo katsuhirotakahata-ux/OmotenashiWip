@@ -985,6 +985,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
 
+            int cnt = 0;
+            if (dt.Rows.Count > 0) 
+            {
+                if (dt.Rows[0][0] == DBNull.Value)
+                {
+                    return 0;
+                }
+                else
+                {
+                    return int.Parse(dt.Rows[0][0].ToString());
+                }
+            }
+
             return dt.Rows.Count;
         }
 
