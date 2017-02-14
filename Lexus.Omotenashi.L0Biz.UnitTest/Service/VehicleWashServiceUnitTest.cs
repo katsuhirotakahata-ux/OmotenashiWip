@@ -17,8 +17,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     public class VehicleWashServiceUnitTest
     {
         // 引数
-        private string cdKaisya = "01";
-        private string cdTenpo = "77 ";
+        private string cdKaisya = "02";
+        private string cdTenpo = "108";
 
         [TestMethod]
         public void CreateTimeScheduleTest()

@@ -15,69 +15,142 @@ using Microsoft.VisualBasic;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
+    /// <summary>
+    /// 各他システムからの来店予定情報をおもてなし予約情報に取込
+    /// </summary>
     public class GetReservationBatchService : BaseService<L1ServiceContext, L1DbAccessContext>, IGetReservationBatchService
     {
         #region 定数定義
-        // プログラムID定数
+        /// <summary>
+        /// プログラムID定数
+        /// </summary>
         const string strProgramId = "BC9L10104";
 
-        // 納車区分定数定義
+        /// <summary>
+        ///  納車区分定数定義 : 待ち
+        /// </summary>
         const string strMati = "0";
+        /// <summary>
+        ///  納車区分定数定義 : 納車引取
+        /// </summary>
         const string strNobiki = "1";
+        /// <summary>
+        ///  納車区分定数定義 : 納車
+        /// </summary>
         const string strNousya = "2";
+        /// <summary>
+        ///  納車区分定数定義 : 引取
+        /// </summary>
         const string strHikitori = "3";
+        /// <summary>
+        ///  納車区分定数定義 : 預り
+        /// </summary>
         const string strAzukari = "4";
 
-        // 入庫、引渡定数定義
+        /// <summary>
+        ///  入庫、引渡定数定義 : 入庫
+        /// </summary>
         const string strNyuko = "1";
+        /// <summary>
+        ///  入庫、引渡定数定義 : 引渡
+        /// </summary>
         const string strHikiwatasi = "2";
 
-        // 来店目的コード編集用定数（10:サービス、20:洗車、99:その他）
+        /// <summary>
+        /// 来店目的表示：洗車
+        /// </summary>
         const string strCarwash = "洗車";
+        /// <summary>
+        ///  来店目的コード編集用定数 : 10=サービス
+        /// </summary>
         const string strRaitenService = "10";
+        /// <summary>
+        ///  来店目的コード編集用定数 : 20=洗車
+        /// </summary>
         const string strRaitenCarwash = "20";
+        /// <summary>
+        ///  来店目的コード編集用定数 : 99=その他
+        /// </summary>
         const string strRaitenOther = "99";
 
-        // 店舗コードの項目長定義
+        /// <summary>
+        ///  店舗コードの項目長=3
+        /// </summary>
         const int tenpoItemLength = 3;
 
-        // SMB予約IDの項目長定義
+        /// <summary>
+        ///  SMB予約IDの項目長=10
+        /// </summary>
         const int raitenIdItemLength = 10;
 
-        // 顧客分類編集用定義
+        /// <summary>
+        ///  顧客分類編集用定義 : 新車
+        /// </summary>
         const string strKubunSinsya = "1";
+        /// <summary>
+        ///  顧客分類編集用定義 : CPO
+        /// </summary>
         const string strKubunCPO = "2";
+        /// <summary>
+        ///  顧客新旧区分：新
+        /// </summary>
         const string strSinsya = "新";
+        /// <summary>
+        ///  顧客新旧区分：ＣＰＯ
+        /// </summary>
         const string strCPO = "ＣＰＯ";
 
-        // 通知用来店目的編集用定義
+        /// <summary>
+        /// 通知用来店目的の項目長=2
+        /// </summary>
         const int svkategrLength = 2;
 
-        // 予約新規作成用予約ID定義
+        /// <summary>
+        /// 予約新規作成用予約ID定義
+        /// </summary>
         const string strNewRaitenId = "9";
+        /// <summary>
+        /// 予約新規作成用予約IDの項目長=9
+        /// </summary>
         const int newraitenIdItemLength = 9;
 
-        // ステータス編集用定義
+        /// <summary>
+        ///  ステータス編集用定義
+        /// </summary>
         const string strStatusRaitenyotei = "01";
 
-        // データ取得先区分定義
+        /// <summary>
+        /// データ取得先区分定義
+        /// </summary>
         const string strKbSyutokuKikan = "1";
 
-        // J客来店目的無し時
+        /// <summary>
+        ///  J客来店目的無し時
+        /// </summary>
         const string strMokutekiJkyaku = "J予定";
 
-        // 目的未入力時
+        /// <summary>
+        ///  目的未入力時
+        /// </summary>
         const string strMokutekiNone = "目的入力なし";
 
         #endregion
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
         public GetReservationBatchService(L1ServiceContext serviceContext)
             : base(serviceContext)
         {
         }
+
         /// <summary>
-        /// 他システムＤＢを抽出し、項目編集後「来店予定リストＤＢ」にマージします
+        ///  他システムＤＢを抽出し、項目編集後「来店予定リストＤＢ」にマージします
         /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <param name="strCurrentDate">処理日</param>
         public void GetReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
         {
             string noaConnection = string.Empty; //temporarily
@@ -140,15 +213,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Console.WriteLine("GetReservationBatch. write count:{0} ", writeTargetList.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", writeTargetList.Count));
 
-            //顧客担当DB変更による洗替
+            // 顧客担当DB変更による洗替
             LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
             var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
             if (tantoList.Any())
             {
-                //おもてなし顧客ID=nullは担当者更新の対象外とする
+                // おもてなし顧客ID=nullは担当者更新の対象外とする
                 foreach (var dto in tantoList.Where(a=>!string.IsNullOrEmpty(a.CdCstmr)))
                 {
-                    //おもてなし顧客マスタの担当者を更新
+                    // おもてなし顧客マスタの担当者を更新
                     RefreshTVWL010T(dto);
 
                     this.DbContext.Updreservation.UpdateReservationTBAZ006M(dto);
@@ -161,7 +234,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             if (displayServiceShain)
             {
-                //当日メカ変更による洗替
+                // 当日メカ変更による洗替
                 LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
                 var tbsa012gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
                 var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
@@ -172,7 +245,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     foreach (var rec in mekaDic)
                     {
                         var list = mekaDic[rec.Key];
-                        var item = list.OrderBy(a => a.NO_PRIO).FirstOrDefault();   //エンジニア計画DBを優先(スタッフストール割当ＤＢは後)
+                        // エンジニア計画DBを優先(スタッフストール割当ＤＢは後)
+                        var item = list.OrderBy(a => a.NO_PRIO).FirstOrDefault(); 
                         this.DbContext.Updreservation.UpdateReservationMeka(item);
                     }
                     Console.WriteLine("  meka modified. count:{0} ", mekaDic.Count());
@@ -182,7 +256,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
 
-            //最新更新日を保存
+            // 最新更新日を保存
             for (int i = 1; i <= 3; i++)
             {
                 // S更新日時を採取
@@ -201,10 +275,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
                     DateTime? thisTime = ParseAsDateTime(sysMaxDt);
 
-                    //前回更新日時が今回更新日時と同じ場合
+                    // 前回更新日時が今回更新日時と同じ場合
                     if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
                     {
-                        //今回更新日時を1秒インクリメントする
+                        // 今回更新日時を1秒インクリメントする
                         thisTime = thisTime.Value.AddSeconds(1);
                         sysMaxDt = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
                     }
@@ -220,6 +294,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
         }
 
+        /// <summary>
+        /// 最終更新日マスタの更新
+        /// </summary>
+        /// <param name="sysLatest">最新更新日マスタの更新日時</param>
+        /// <param name="maxDate">SMB予約の更新日時</param>
+        /// <param name="title"></param>
         private void UpdateTheLatestDate(LastestUpdateDTO sysLatest, string maxDate, string title)
         {
             // SMB予約の更新日時を採取
@@ -281,7 +361,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 case strMati:
                     update.DtYoyaku = dto.DDYOTEI;
                     update.TmYotei = dto.TMYOTEI;
-                    //i-Crop-J の出庫予定年月日(DTSYUKOYT)がDateTime.MinValueの場合、DBではNULLにするため、ここでは空文字をセットする
+                    // i-Crop-J の出庫予定年月日(DTSYUKOYT)がDateTime.MinValueの場合、DBではNULLにするため、ここでは空文字をセットする
                     update.DdHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT == DateTime.MinValue ? string.Empty: dto.DTSYUKOYT.ToString("HHmm");
                     break;
@@ -409,7 +489,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 担当サービス
             // エンジニア単位
             update.StallKjSyainmei = string.Empty;
-            //担当SCの表示は店ごとに異なるため設定値マスタに従う
+            // 担当SCの表示は店ごとに異なるため設定値マスタに従う
             if (displayServiceShain)
             {
                 if (!string.IsNullOrEmpty(dto.STALLKJSYAINMEI))
@@ -554,7 +634,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             else if (dto.CDSRCSYS == 3)
             {
-                // NOA目的名称
+                // TODO NOA目的名称を入れる
             }
 
             // 目的名称が空の場合、カテゴリ名称を入れる
@@ -646,19 +726,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         private bool IsBirthdayRecent(GetReservationBatchDTO dto)
         {
-            //来店予定日が未設定の場合は判定不可のためfalse
+            // 来店予定日が未設定の場合は判定不可のためfalse
             if (string.IsNullOrEmpty(dto.DDYOTEI) || dto.DDYOTEI.Length < 8)
             {
                 return false;
             }
-
-            //本人の誕生日を判定
+            // 本人の誕生日を判定
             if (dto.DDSEINEN != null && InRegion(dto.DDSEINEN, dto.DDYOTEI))
             {
                 return true;
             }
-
-            //家族の誕生日を判定
+            // 家族の誕生日を判定
             if (dto.FMLBTHS == null)
             {
                 return false;
@@ -670,7 +748,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     return true;
                 }
             }
-
             return false;
         }
 
@@ -682,32 +759,28 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         private bool InRegion(string dts, string yoteibi)
         {
-            //誕生日が未設定の場合は判定不可のためfalse
+            // 誕生日が未設定の場合は判定不可のためfalse
             if (string.IsNullOrEmpty(dts) || dts.Length < 8)
             {
                 return false;
             }
-
             int beforeDays = -7;
             int afterDays = 7;
-
-            //現在日時をDatetime変換
+            // 現在日時をDatetime変換
             string formattedToday = string.Format("{0}/{1}/{2}", yoteibi.Substring(0, 4), yoteibi.Substring(4, 2), yoteibi.Substring(6, 2));
             DateTime dtToday;
             if (!DateTime.TryParse(formattedToday, out dtToday))
             {
                 return false;
             }
-
-            //対象の生年月日を現在年で生成
+            // 対象の生年月日を現在年で生成
             string formatted = string.Format("{0}/{1}/{2}", dtToday.Year.ToString(), dts.Substring(4, 2), dts.Substring(6, 2));
             DateTime dtBirthday;
             if (!DateTime.TryParse(formatted, out dtBirthday))
             {
                 return false;
             }
-
-            //年またぎ調整
+            // 年またぎ調整
             if (dtToday.Month == 1 && dtBirthday.Month == 12)
             {
                 dtBirthday = dtBirthday.AddYears(-1);
@@ -716,10 +789,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 dtBirthday = dtBirthday.AddYears(1);
             }
-
             DateTime begind = dtToday.AddDays(beforeDays);
             DateTime endd = dtToday.AddDays(afterDays);
-
             if (dtBirthday >= begind && dtBirthday <= endd)
             {
                 return true;
@@ -818,14 +889,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 return;
             }
-
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
                 CdCstmr = dto.CDCSTMR ?? 0,
                 CdDcstmr = dto.CDOKYAKU,
                 CdKaisya = dto.CdKaisya,
 
-                //顧客名短縮
+                // 顧客名短縮
                 KnOkyakuse = ChangeUtility.ChangecompanyName(dto.KNOKYAKUSE),
                 KnOkyakume = ChangeUtility.ChangecompanyName(dto.KNOKYAKUME),
                 KjOkyakum = ChangeUtility.ChangecompanyName(dto.KJOKYAKUM1) + ChangeUtility.ChangecompanyName(dto.KJOKYAKUM2),
@@ -843,7 +913,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // 顧客予備区分10件のDictionaryを取得する
             var dicYobi = dto.GetDicKbkyayobiVal();
-
             if (yobiList.Count > 0)
             {
                 var yobi = yobiList[0];
@@ -861,7 +930,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
             }
-
             if (yobiList.Count > 1)
             {
                 var yobi = yobiList[1];
@@ -879,7 +947,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
             }
-
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
             dto.CDCSTMR = kokyakuModel.CdCstmr;
@@ -1001,7 +1068,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var custDto = l0db.CustomerDetails.GetCustomer(decimal.Parse(dto.CdCstmr));
             if (custDto == null)
             {
-                //おもてなし顧客マスタに既存でなかったら更新しない
+                // おもてなし顧客マスタに既存でなかったら更新しない
                 return;
             }
             var custModel = new CustomerDetailsPersonInfoModel(custDto);
