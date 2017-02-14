@@ -368,9 +368,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     break;
                 case "2":
                     sb.AppendLine("    CD_WASHSTAT   = :CD_STATUS,");
+                    sb.AppendLine("    CD_WASHSYAIN   = :CD_SYAIN,");
                     break;
                 case "3":
                     sb.AppendLine("    CD_WIPESTAT   = :CD_STATUS,");
+                    sb.AppendLine("    CD_WIPESYAIN   = :CD_SYAIN,");
                     break;
             }
             sb.AppendLine("    DT_KOSIN = SYSDATE,");
