@@ -110,6 +110,12 @@ $(function () {
         tutiSetting['2280'] = "0,1,0,0,0,0,1";
         tutiSetting['2290'] = "0,1,0,0,0,0,1";
         tutiSetting['2320'] = "0,0,0,0,0,0,1";
+
+        var GetCarWashWaitTime = function () {
+            ReloadCarWaitTime();
+        }
+
+        setInterval(GetCarWashWaitTime, 60000);
     }
 
     /////////////////////////////////////////////////////////////////////////
