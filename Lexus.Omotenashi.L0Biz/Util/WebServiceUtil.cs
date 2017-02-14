@@ -494,6 +494,31 @@ namespace Lexus.Omotenashi.L0Biz.Util
             }
         }
 
+        /// <summary>
+        /// 洗車計画のエビデンス出力
+        /// </summary>
+        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, string content)
+        {
+            // 出力フォルダ
+            string folderPath =
+                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + appId;
+
+            // フォルダがない場合は作成する
+            if (!Directory.Exists(folderPath))
+            {
+                Directory.CreateDirectory(@folderPath);
+            }
+
+            // ファイル名
+            string fileName = folderPath + "\\WashPlan_" + rcvDate.ToString("yyyyMMddHHmmssss") + ".txt";
+
+            using (StreamWriter evidence = new StreamWriter(fileName))
+            {
+                evidence.Write(content);
+            }
+        }
+
+
         #endregion
 
         #endregion

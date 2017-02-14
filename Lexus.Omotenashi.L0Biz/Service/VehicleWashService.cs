@@ -7,6 +7,7 @@ using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -415,10 +416,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sb = new StringBuilder();
             var sw = new StringWriter(sb);
             serializer.Serialize(sw, targetList);
-            Log.Trace(string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode));
-            Log.Trace(">>> targetList");
-            Log.Trace(sb.ToString());
-            Log.Trace("<<< targetList");
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode) + sb.ToString());
 
             // Returnパラメータ作成
             WashWaitList washList = new WashWaitList();
@@ -504,9 +502,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sb.Clear();
             serializer = new XmlSerializer(typeof(WashWaitList));
             serializer.Serialize(sw, washList);
-            Log.Trace(">>> WashWaitList");
-            Log.Trace(sb.ToString());
-            Log.Trace("<<< WashWaitList");
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, sb.ToString());
 
             return washList;
         }
