@@ -495,6 +495,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 elm.DT_WORKSTART = s.StartTime;
                 elm.DT_WORKCOMP = s.EndTime;
                 s.data.Add(elm);
+                washList.data.Add(elm);
                 free.RemoveAt(0);
             }
 
