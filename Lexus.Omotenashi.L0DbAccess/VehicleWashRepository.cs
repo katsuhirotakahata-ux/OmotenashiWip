@@ -764,8 +764,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CASE WHEN L225T.CD_UMOKUTEKI = '10' OR         -- 10:サービス   ");
             sb.AppendLine("             L225T.CD_UMOKUTEKI = '40'  -- 40:サービス飛込   ");
             sb.AppendLine("     THEN '1' ELSE '' END FG_SERVICE -- サービス判断フラグ   ");
-
-
             sb.AppendLine(" FROM ");
             sb.AppendLine("   TVWL315T L315T ");
             sb.AppendLine(" LEFT  JOIN TVWL306T L306T  -- 車両ステータス ");
@@ -789,6 +787,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND L315T.CD_TENPO     = :CD_TENPO ");
             sb.AppendLine("   AND L315T.DD_WASHPLAN  = :DD_WASHPLAN ");
             sb.AppendLine("   AND L315T.KB_DELETE    = :KB_DELETE    -- 0:使用 ");
+            sb.AppendLine("   AND L313T.CD_WASHSTAT  = :CD_WASHSTAT_COMP    -- 0:洗車完了 ");
             sb.AppendLine("   AND (( L313T.CD_WIPESTAT  = :CD_WIPESTAT_WAIT) -- 洗車ステータス(待ち:01) ");
             sb.AppendLine("       OR ");
             sb.AppendLine("        (L313T.CD_WIPESTAT      = :CD_WIPESTAT_WORK -- 洗車ステータス(作業中:10) ");
@@ -801,8 +800,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":DD_WASHPLAN", targetDate);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.Add(":CD_WIPESTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
-                cmd.Add(":CD_WIPESTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
+                cmd.Add(":CD_WASHSTAT_COMP", L3Constant.DB.CD_WASHSTAT.COMPLETE);
+                cmd.Add(":CD_WIPESTAT_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
+                cmd.Add(":CD_WIPESTAT_WORK", L3Constant.DB.CD_WIPESTAT.WORKING);
                 cmd.Add(":CD_WIPESYAIN", syainCd);
                 cmd.Add(":KYOTSU", "5");
 
@@ -830,7 +830,10 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     WashCustomerInfo wCstmr = new WashCustomerInfo();
                     wCstmr.cdVcl = work.CD_VCL;
-                    wCstmr.cdRtt = (decimal)work.CD_RTT;
+                    if (work.CD_RTT != null) 
+                    {
+                        wCstmr.cdRtt = (decimal)work.CD_RTT;
+                    }
                     wCstmr.cdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
                     wCstmr.knOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
                     wCstmr.knOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
