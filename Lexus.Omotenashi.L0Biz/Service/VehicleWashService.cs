@@ -113,6 +113,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             reserv.cdTenpo = cdTenpo;
             reserv.cdVcl = cdVcl;
             reserv.rttId = rttId;
+            reserv.WashCompleteTime = DateTime.Now;
 
             // 洗車計画を作成する
             WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTimeAndGetFreeFrame, data.TimeTable, reserv);
@@ -174,6 +175,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(div))
                 throw new ArgumentException("Argment Err (div)");
 
+            if (rttId.HasValue) {
+                if (DbContext.VehicleWash.GetMatiGaishutsu(cdKaisya, cdTenpo, rttId.Value) == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                {
+                    WashCompTime.AddHours(-1);
+                }
+            }
+
             // 洗車完了予定日時を文字列変換する
             string washCompTimeStr = WashCompTime.ToString("yyyyMMdd");
 
@@ -194,7 +202,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
 
             // 予約登録
-            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, div, vehicleWashReservInfoData);
+            WashWaitInfo washWaitInfodata = this.GetFreeWashFrame(WashListType.WashReserv, washWaitList.TimeTable, vehicleWashReservInfoData);
 
             return washWaitInfodata;
         }
@@ -407,10 +415,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 userMei = row.cstmrInfo.knSiyomei,
                 userSei = row.cstmrInfo.knSiyosei,
                 workEndTime = row.DT_WORKCOMP,
-                workStartTime = row.DT_WORKSTART,
-                FgService = row.cstmrInfo.fgService,
-                Sntagyme = row.cstmrInfo.mjSntagyme,
-                CdStatus = row.cstmrInfo.cdWashStat
+                workStartTime = row.DT_WORKSTART
             }).ToList();
         }
 

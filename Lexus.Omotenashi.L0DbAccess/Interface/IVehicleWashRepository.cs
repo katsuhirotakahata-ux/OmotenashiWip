@@ -175,5 +175,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="syainCd"></param>
         /// <returns></returns>
         List<WashInfoDTO> GetWashInfoListAW(string kaisyaCd, string tenpoCd, string targetDate, string syainCd);
+
+        /// <summary>
+        /// 待ち外出区分取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        string GetMatiGaishutsu(string cdKaisya, string cdTenpo, decimal rttId);
     }
 }

@@ -40,6 +40,68 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        public List<MC9L30901DTO> SelectRemoveReserv(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- SMB予約削除処理
+                        select
+                            t315.cd_kaisya,
+                            t315.cd_tenpo,
+                            t315.DD_WASHPLAN,
+                            t315.NO_WASH,
+                            t315.cd_VCL,
+                            t315.cd_yoyaku,
+                            t315.cd_RTT,
+                            t315.DT_WORKCOMP
+                        From 
+                            tvwl315T t315
+                        left join 
+                            tvwl101T t101 
+                        on 
+                            t101.CD_YOYAKU = t315.CD_YOYAKU
+                        and t101.CD_kaisya = :CD_KAISYA
+                        and t101.cd_tenpo = :CD_TENPO
+                        and length(trim(t101.CD_SMBYOYAKU)) > 0
+                        and t101.KB_DELETE = '0'
+                        and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
+                        where t315.CD_kaisya = :CD_KAISYA
+                        and t315.cd_tenpo = :CD_TENPO
+                        and t315.kb_delete = '0'
+                        and t315.kb_link = '01'
+                        and t315.kb_reserv = '02'
+                        and t315.DD_WASHPLAN >= to_char(sysdate, 'YYYYMMDD')
+                        AND t101.CD_YOYAKU IS NULL
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+
+                // コマンド実行
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                if (dt.Rows.Count == 0)
+                {
+                    return null;
+                }
+
+                // データの領域確保
+                List<MC9L30901DTO> carWashResevList = new List<MC9L30901DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(carWashResevList, dt);
+
+                return carWashResevList;
+            }
+        }
+
+
+        /// <summary>
+        /// SMB予約削除処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         public void DeleteRemoveReserv(string kaisyaCd, string tenpoCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
@@ -69,7 +131,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                                           and t101.CD_kaisya = :CD_KAISYA
                                                           and t101.cd_tenpo = :CD_TENPO
                                                           and length(trim(t101.CD_SMBYOYAKU)) > 0
-                                                          and t101.KB_LYOYAKU <> '1'
+                                                          --and t101.KB_LYOYAKU <> '1'
                                                           and t101.KB_DELETE = '0'
                                                           and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
                                                           where t315.CD_kaisya = :CD_KAISYA
