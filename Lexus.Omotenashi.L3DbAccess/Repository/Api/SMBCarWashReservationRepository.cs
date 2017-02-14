@@ -114,6 +114,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
 
                     @"-- おもてなし洗車予約追加/更新対象
+                    -- 追加分
                      SELECT
                         T101.CD_KAISYA,
                         T101.CD_TENPO,
@@ -124,21 +125,44 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.DD_SGYOED,
                         T101.TM_SGYOED
                       FROM TVWL101T T101
-                      LEFT JOIN TVWL315T T315 ON T101.CD_RTT = T315.CD_RTT
+                      LEFT JOIN TVWL315T T315 
+                         ON T101.CD_YOYAKU = T315.CD_YOYAKU
                         AND T315.CD_KAISYA = :CD_KAISYA
                         AND T315.CD_TENPO = :CD_TENPO
+                        AND T101.KB_DELETE = '0'
                         AND T315.KB_DELETE = '0'
                         AND T315.KB_LINK = '01'
                         AND T315.KB_RESERV = '02'
-                        AND T315.DT_WORKCOMP <> T101.DD_HKYOTEI
-                      WHERE
-                        T101.CD_KAISYA    = :CD_KAISYA
+                      WHERE T101.CD_KAISYA    = :CD_KAISYA
                         AND T101.CD_TENPO = :CD_TENPO
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_LYOYAKU IS NULL
+                        AND T315.CD_YOYAKU IS NULL
                         AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
-                      ORDER BY T101.DD_HKYOTEI
-
+                    UNION
+                    -- 更新分
+                     SELECT
+                        T101.CD_KAISYA,
+                        T101.CD_TENPO,
+                        T101.CD_VCL,
+                        T101.CD_YOYAKU,
+                        T101.CD_RTT,
+                        TO_DATE(CONCAT(DD_HKYOTEI, TM_HKYOTEI), 'YYYYMMDDHH24MISS') DT_WORKCOMP,
+                        T101.DD_SGYOED,
+                        T101.TM_SGYOED
+                      FROM TVWL101T T101
+                      INNER JOIN TVWL315T T315 
+                         ON T101.CD_YOYAKU = T315.CD_YOYAKU
+                        AND T315.CD_KAISYA = :CD_KAISYA
+                        AND T315.CD_TENPO = :CD_TENPO
+                        AND T315.KB_DELETE = '0'
+                        AND T101.KB_DELETE = '0'
+                        AND T315.KB_LINK = '01'
+                        AND T315.KB_RESERV = '02'
+                        AND (T315.DD_SGYOED <> T101.DD_SGYOED OR T315.TM_SGYOED <> T101.TM_SGYOED)
+                        AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
+                        AND T101.KB_LYOYAKU IS NULL
+                        AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
                     ";
 
                 // パラメータ設定
