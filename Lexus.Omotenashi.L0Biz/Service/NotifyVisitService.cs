@@ -200,6 +200,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return retResultCode;
             }
 
+            // AC9L30312_来店者情報登録APIの呼び出し
+            this.ServiceContext.VisitorService.SetInitStatus(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdRtt, notifyEntity.CdCstmr, notifyEntity.CdVcl);
+
             var customerEntity = info.CustomerInfo;
             var vehicleEntity = info.VehicleInfo;
 
