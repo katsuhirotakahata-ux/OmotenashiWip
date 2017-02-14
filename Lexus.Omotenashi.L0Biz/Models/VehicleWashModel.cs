@@ -319,7 +319,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 時間枠が全て埋まっているか確認
         /// </summary>
         /// <returns></returns>
-        public bool IsBinFull
+        public bool IsFull
         {
             get {
                 return schedule.All(s => s.data.Count > 0);
@@ -331,43 +331,23 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
         /// <returns></returns>
-        public int GetRemainTime(DateTime TargetTime) 
+        public int GetUseTime
         {
-            int time = 0;
-
-            // この時間帯がいっぱいか確認する
-            if (this.IsBinFull == true)
+            get
             {
-                return 60;
-            }
-
-            int stIndex = 0;
-            // ターゲット開始枠を探す
-            for (int i = 0; i < schedule.Count; i++)
-            {
-                if (schedule[i].StartTime <= TargetTime && TargetTime < schedule[i].EndTime)
+                // この時間帯がいっぱいか確認する
+                if (this.IsFull == true)
                 {
-                    stIndex = i;
-                    break;
+                    return 60;
                 }
-            }
-
-            // その時間帯での残りの時間を算出する
-            for (int j = 0; j < schedule.Count; j++)
-            {
-                if (schedule[j].data.Count > 0)
-                {
-                    // 枠が開いていないので加算
-                    time += param.GetSpecTime();
+                else if (schedule.All(s => s.data.Count == 0)) {
+                    return 0;
                 }
                 else
                 {
-                    // 枠が空いているので抜ける
-                    break;
+                    return schedule.Where(s => s.data.Count > 0).Select(s => param.GetSpecTime()).Sum();
                 }
             }
-
-            return time;
         }
 
         /// <summary>

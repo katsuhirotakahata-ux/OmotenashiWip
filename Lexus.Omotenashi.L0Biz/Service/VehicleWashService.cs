@@ -225,11 +225,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, targetDate, WashListType.WashWaitTime, list);
 
             // 予約登録情報を設定する
-            if (washWaitList.TimeTable.Exists(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsBinFull))
+            if (washWaitList.TimeTable.Exists(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsFull))
             {
                 // 空き枠取得
                 var blankFrame = washWaitList.TimeTable
-                        .First(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsBinFull)
+                        .First(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsFull)
                         .schedule.First(s => s.data.Count == 0);
 
                 VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
@@ -250,7 +250,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else
             {
                 // 空き枠が存在しない
-                return null;
+                return new WashWaitInfo() { Result = (int)ReservErr.FreeReservErr };
             }
         }
 
@@ -654,43 +654,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WashWaitInfo result = new WashWaitInfo();
             result.Result = (int)ReservErr.OK;
             DateTime targetDate = reserv.WashCompleteTime;
+            int hour = targetDate.Hour;    // 対象時を取得
+
+            // 対象時までの待ち時間を積算
+            result.WaitTime = timeSchedule
+                .Where(t => t.param.TM_WASHHOUR < hour)
+                .Select(t => t.GetUseTime).Sum();
 
             // 予約情報から探す
-            for (int i = 0; i < timeSchedule.Count; i++)
+            foreach (TimeTable t in timeSchedule.Where(t => t.param.TM_WASHHOUR >= hour))
             {
-                int hour = targetDate.Hour;    // 現在時間を取得
-                int rTime = 0;
-                int? freeTime = null;
-                if (timeSchedule[i].param.TM_WASHHOUR == hour)
-                {
-                    // 時間枠の消費時間を取得
-                    rTime = timeSchedule[i].GetRemainTime(targetDate);
-                    // 空があるかを取得
-                    freeTime = timeSchedule[i].GetEmptyFrame();
-                }
-                else if (timeSchedule[i].param.TM_WASHHOUR > hour)
-                {
-                    // 時間枠の消費時間を取得
-                    DateTime target = new DateTime(targetDate.Year, targetDate.Month, targetDate.Day, timeSchedule[i].param.TM_WASHHOUR, 0, 0);
-                    rTime = timeSchedule[i].GetRemainTime(target);
-                    // 空があるかを取得
-                    freeTime = timeSchedule[i].GetEmptyFrame();
-                }
-                else
-                {
-                    continue;
-                }
-                result.WaitTime += rTime;
+                result.WaitTime += t.GetUseTime;
 
                 // 空がある、但し最初の時は可変なので注意
-                if (rTime != 60 && freeTime.HasValue)
+                if (!t.IsFull)
                 {
+                    var blank = t.schedule.First(s => s.data.Count == 0);
+
                     result.Result = (int)ReservErr.OK;
                     result.WashDate = targetDate.ToString("yyyyMMdd");
                     result.WashNo = GetNextWashNo(reserv.cdKaisya, reserv.cdTenpo, result.WashDate);
-                    result.WaitTime += timeSchedule[i].param.GetSpecTime();
-                    result.WashStartTime = timeSchedule[i].schedule[(int)freeTime].StartTime;
-                    result.WashEndTime = timeSchedule[i].schedule[(int)freeTime].EndTime;
+                    result.WaitTime += t.param.GetSpecTime();
+                    result.WashStartTime = blank.StartTime;
+                    result.WashEndTime = blank.EndTime;
 
                     if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
                     {
@@ -704,7 +690,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         sData.WashEndTime = result.WashEndTime;
                         sData.WashDate = result.WashDate;
                         sData.WashNo = result.WashNo;
-                        
+
                         // 無料枠の取得
                         int res = SetFreeReservWash(sData);
                         if (res != 0)
@@ -809,24 +795,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int hour = int.Parse(wData.DT_WORKSTART.ToString("HH"));
 
             // 予約情報から探す
-            for (int i = 0; i < timeSchedule.Count; i++)
+            foreach (TimeTable t in timeSchedule.Where(t => t.param.TM_WASHHOUR == hour))
             {
                 // 洗車計画日から同一時間帯を探す
-                if (hour == timeSchedule[i].param.TM_WASHHOUR)
+                if (hour == t.param.TM_WASHHOUR)
                 {
                     // スケジュールがない時は強制に登録する
-                    if (timeSchedule[i].schedule.Count == 0)
+                    if (t.schedule.Count == 0)
                     {
                         setData.kbScSuport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                         break;
                     }
 
                     // 時間帯で探す
-                    for (int j = 0; j < timeSchedule[i].schedule.Count; j++)
+                    foreach (TimeSchedule s in t.schedule)
                     {
                         // 指定の時間帯にあるかつデータが含まれているか確認する
-                        TimeSchedule nTime = timeSchedule[i].schedule[j];
-                        if (IsInTime(nTime.StartTime, nTime.EndTime, wData.DT_WORKSTART) == true && nTime.data.Count > 0)
+                        if (IsInTime(s.StartTime, s.EndTime, wData.DT_WORKSTART) == true && s.data.Count > 0)
                         {
                             setData.kbScSuport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                             break;
@@ -977,14 +962,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private bool IsInTime(DateTime startTime, DateTime endTime, DateTime targetTime)
         {
-            if (startTime <= targetTime && targetTime < endTime)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            return startTime <= targetTime && targetTime < endTime;
         }
 
         /// <summary>

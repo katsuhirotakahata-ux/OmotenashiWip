@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     WashCompleteTime = DateTime.Now,
                     yoyakuId = 0
                 };
-            var ret = accessor.Invoke("CreateWashPlan", cdKaisya, cdTenpo, targetDate, mode, targetList) as WashWaitList;
+            var ret = accessor.Invoke("CreateWashPlan", cdKaisya, cdTenpo, DateTime.Now, mode, targetList) as WashWaitList;
 
             Assert.AreNotEqual(null, ret.data);
         }
