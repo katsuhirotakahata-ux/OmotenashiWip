@@ -441,21 +441,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var r in reserv)
             {
                 // 対象時の枠を走査
-                foreach (var s in washList.TimeTable[r.DT_WORKCOMP.Hour].schedule)
+                if (washList.TimeTable.Exists(t => t.param.TM_WASHHOUR == r.DT_WORKCOMP.Hour))
                 {
-                    // 作業開始時間が枠に入っているかチェックする
-                    if (IsInTime(s.StartTime,
-                                 s.EndTime,
-                                 r.DT_WORKSTART) == true)
+                    foreach (var s in washList.TimeTable.Single(t => t.param.TM_WASHHOUR == r.DT_WORKCOMP.Hour).schedule)
                     {
-                        // 時間枠に登録
-                        if (s.data.Count > 0)
-                            r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                        else
-                            r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NONE;
-                        r.delete = true;
-                        s.data.Add(r);
-                        washList.data.Add(r);
+                        // 作業開始時間が枠に入っているかチェックする
+                        if (IsInTime(s.StartTime,
+                                     s.EndTime,
+                                     r.DT_WORKSTART) == true)
+                        {
+                            // 時間枠に登録
+                            if (s.data.Count > 0)
+                                r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
+                            else
+                                r.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NONE;
+                            r.delete = true;
+                            s.data.Add(r);
+                            washList.data.Add(r);
+                        }
                     }
                 }
             }
@@ -548,7 +551,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     result.Result = (int)ReservErr.OK;
                     result.WashDate = DateTime.Now.ToString("yyyyMMdd");
-                    result.WashNo = 0;
+                    result.WashNo = GetNextWashNo(reserv.cdKaisya, reserv.cdTenpo, result.WashDate);
                     result.WaitTime += timeSchedule[i].param.GetSpecTime();
                     result.WashStartTime = timeSchedule[i].schedule[(int)freeTime].StartTime;
                     result.WashEndTime = timeSchedule[i].schedule[(int)freeTime].EndTime;
@@ -564,7 +567,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         sData.rttId = reserv.rttId;
                         sData.WashEndTime = result.WashEndTime;
                         sData.WashDate = result.WashDate;
-                        sData.WashNo = GetNextWashNo(sData.cdKaisya, sData.cdTenpo, sData.WashDate);
+                        sData.WashNo = result.WashNo;
                         
                         // 無料枠の取得
                         int res = SetFreeReservWash(sData);

@@ -341,7 +341,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         }
 
         /// <summary>
-        /// 残り時間枠を取得する
+        /// 割当済み時間数(分)を取得する
         /// </summary>
         /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
         /// <returns></returns>
@@ -350,16 +350,16 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             int time = 0;
 
             // この時間帯がいっぱいか確認する
-            if (this.IsBinFull() == true) 
+            if (this.IsBinFull() == true)
             {
                 return 60;
             }
 
             int stIndex = 0;
             // ターゲット開始枠を探す
-            for (int i = 0; i < schedule.Count; i++) 
+            for (int i = 0; i < schedule.Count; i++)
             {
-                if (schedule[i].StartTime <= TargetTime && TargetTime < schedule[i].EndTime) 
+                if (schedule[i].StartTime <= TargetTime && TargetTime < schedule[i].EndTime)
                 {
                     stIndex = i;
                     break;
@@ -379,8 +379,8 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
                     // 枠が空いているので抜ける
                     break;
                 }
-            } 
-            
+            }
+
             return time;
         }
 
@@ -388,7 +388,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 現在時刻からの空きがあるかを確認する
         /// </summary>
         /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
-        /// <returns></returns>
+        /// <returns>時間内枠インデックス</returns>
         public int? GetEmptyFrame()
         {
             int? ret = null;
