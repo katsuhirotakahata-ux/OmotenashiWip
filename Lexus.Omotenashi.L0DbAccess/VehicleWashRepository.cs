@@ -386,10 +386,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             switch (statusFlg)
             {
                 case "2":
-                    sb.AppendLine("   AND (CD_WASHSYAIN IS NULL OR CD_WASHSYAIN = :CD_SYAIN)");
+                    sb.AppendLine("   AND (CD_WASHSYAIN IS NULL OR Trim(CD_WASHSYAIN) = :CD_SYAIN)");
                     break;
                 case "3":
-                    sb.AppendLine("   AND (CD_WIPESYAIN IS NULL OR CD_WIPESYAIN = :CD_SYAIN)");
+                    sb.AppendLine("   AND (CD_WIPESYAIN IS NULL OR Trim(CD_WIPESYAIN) = :CD_SYAIN)");
                     break;
             }
 
