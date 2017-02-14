@@ -528,7 +528,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    L225T.MJ_SYASYU,        -- 車種  ");
             sb.AppendLine("    L225T.MJ_COLOR,         -- 車色  ");
             sb.AppendLine("    L225T.NO_NOSEIRI,       -- 車番  ");
-            sb.AppendLine("    L225T.FG_RYUUI,         -- 留意事項  ");
+            sb.AppendLine("    L012T.MJ_RYUUI,         -- 留意事項  ");
             sb.AppendLine("    L225T.MJ_SNTAGYME,      -- 受付時その他ご用命 ");
             sb.AppendLine("    CASE WHEN L225T.CD_UMOKUTEKI = '21'          -- 21:洗車(車内清掃)  ");
             sb.AppendLine("      THEN '1' ELSE '' END FG_SEISO,  -- 室内清掃のみフラグ  ");
@@ -543,6 +543,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        AND L315T.CD_VCL       = L306T.CD_VCL  ");
             sb.AppendLine("  LEFT JOIN  TVWL225T L225T -- 来店通知  ");
             sb.AppendLine("         ON L306T.CD_RTT     = L225T.CD_RTT ");
+            sb.AppendLine("  LEFT JOIN TVWL012T L012T       ");
+            sb.AppendLine("         ON L225T.CD_KAISYA  = L012T.CD_KAISYA    ");
+            sb.AppendLine("        AND L225T.CD_TENPO   = L012T.CD_TENPO    ");
+            sb.AppendLine("        AND L225T.CD_CSTMR   = L012T.CD_CSTMR    ");
+            sb.AppendLine("        AND L225T.CD_VCL     = L012T.CD_VCL    ");
+            sb.AppendLine("        AND L012T.CD_KOTEI   = '5'    ");
             sb.AppendLine("  LEFT JOIN TVWL313T L313T  -- 車両作業実績  ");
             sb.AppendLine("         ON L306T.CD_KAISYA   = L313T.CD_KAISYA  ");
             sb.AppendLine("        AND L306T.CD_VCL      = L313T.CD_VCL  ");
@@ -601,7 +607,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.mjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
                     wCstmr.mjColor = dt.Rows[i]["MJ_COLOR"].ToString();
                     wCstmr.noNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
-                    wCstmr.fgRyuui = dt.Rows[i]["FG_RYUUI"].ToString();
+                    wCstmr.mjRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
                     wCstmr.mjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
 
                     if (dt.Rows[i]["DD_SGYOED"] != DBNull.Value) 
