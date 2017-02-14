@@ -174,10 +174,15 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_MOKUTEKI");
-                sql.AppendLine("     , CD_VCL");
+                sql.AppendLine("SELECT TVWL101T.CD_MOKUTEKI");
+                sql.AppendLine("     , TVWL221M.KB_MOKUTEKI");
+                sql.AppendLine("     , TVWL101T.CD_VCL");
                 sql.AppendLine("  FROM TVWL101T");
-                sql.AppendLine(" WHERE CD_YOYAKU = :CD_YOYAKU");
+                sql.AppendLine("  LEFT JOIN TVWL221M");
+                sql.AppendLine("    ON TVWL101T.CD_KAISYA = TVWL221M.CD_KAISYA");
+                sql.AppendLine("   AND TVWL101T.CD_TENPO = TVWL221M.CD_TENPO");
+                sql.AppendLine("   AND TVWL101T.CD_MOKUTEKI = TVWL221M.CD_MOKUTEKI");
+                sql.AppendLine(" WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU");
 
                 command.CommandText = sql.ToString();
 
