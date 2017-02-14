@@ -1029,6 +1029,91 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
             return dto;
         }
+
+        /// <summary>
+        /// 洗車予約情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vclCd"></param>
+        /// <returns></returns>
+        public VehicleWashReserDTO GetVehileWashInfo(string kaisyaCd, string tenpoCd, string rttCd, decimal vclCd)
+        {
+            return new VehicleWashReserDTO();
+        }
+
+        /// <summary>
+        /// 車両ステータス内の洗車情報を更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public int SetVehicleStatusWashInfo(string kaisyaCd, decimal vclCd, VehicleWashReserDTO dto)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 洗車リスト内の予約IDを更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public int SetReservID(string kaisyaCd, string tenpoCd, VehicleWashReserDTO dto)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 車両作業実績内の洗車情報を更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        public int SetVehicleWorkResultInfo(string kaisyaCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+
+        }
         #endregion
     }
 }
