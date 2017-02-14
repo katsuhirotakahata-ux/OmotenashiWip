@@ -516,6 +516,9 @@ $(function () {
             // 顔画像エリア更新
             ReloadFaceArea(false);
 
+            // 洗車待ち時間更新
+            ReloadCarWaitTime();
+
         }).fail(function (data) {
             ShowMessage(data.Message);
         }).always(function (data) {
@@ -938,6 +941,9 @@ function ReloadAll()
 
     // アンドンエリアの更新
     ReloadAndonArea();
+
+    // 洗車待ち時間更新
+    ReloadCarWaitTime();
 }
 
 // cookieに保持している表示対象のゲートカメラ情報を取得する
