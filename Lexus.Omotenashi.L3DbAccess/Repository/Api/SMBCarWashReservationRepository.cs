@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                                           and length(trim(t101.CD_SMBYOYAKU)) > 0
                                                           and t101.KB_LYOYAKU is null
                                                           and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
-                                                          and t101.KB_DELETE = '1'
+                                                          and t101.KB_DELETE = '0'
                                                           where
                                                           t315.CD_kaisya = :CD_KAISYA
                                                           and t315.cd_tenpo = :CD_TENPO
@@ -131,7 +131,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          ON T101.CD_YOYAKU = T315.CD_YOYAKU
                         AND T315.CD_KAISYA = :CD_KAISYA
                         AND T315.CD_TENPO = :CD_TENPO
-                        AND T315.KB_DELETE = '0'
                         AND T315.KB_LINK = '01'
                         AND T315.KB_RESERV = '02'
                       WHERE T101.CD_KAISYA    = :CD_KAISYA
