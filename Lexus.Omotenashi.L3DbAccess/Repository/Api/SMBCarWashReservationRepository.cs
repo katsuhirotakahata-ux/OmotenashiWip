@@ -123,7 +123,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_RTT,
                         TO_DATE(CONCAT(DD_HKYOTEI, TM_HKYOTEI), 'YYYYMMDDHH24MISS') DT_WORKCOMP,
                         T101.DD_SGYOED,
-                        T101.TM_SGYOED
+                        T101.TM_SGYOED,
+                        T101.DT_YOYAKU,
+                        T101.TM_YOTEI
                       FROM TVWL101T T101
                       LEFT JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU = T315.CD_YOYAKU
@@ -149,7 +151,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.CD_RTT,
                         TO_DATE(CONCAT(DD_HKYOTEI, TM_HKYOTEI), 'YYYYMMDDHH24MISS') DT_WORKCOMP,
                         T101.DD_SGYOED,
-                        T101.TM_SGYOED
+                        T101.TM_SGYOED,
+                        T101.DT_YOYAKU,
+                        T101.TM_YOTEI
                       FROM TVWL101T T101
                       INNER JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU = T315.CD_YOYAKU

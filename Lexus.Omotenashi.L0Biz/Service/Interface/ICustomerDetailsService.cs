@@ -23,6 +23,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
         void CommitCustomerDetailsReservation(CustomerDetailsReservationListModel reservation);
 
+        void ReserveCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd, string yoyakuDate, string yoyakuTime);
+
+        void CancelCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd);
+
         CustomerDetailsTodoListModel LoadCustomerDetailsTodoList(string cdKaisya, string cdTenpo, decimal? cdTodoId);
 
         void CommitCustomerDetailsTodoList(CustomerDetailsTodoListModel todoList);

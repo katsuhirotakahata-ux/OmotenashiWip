@@ -74,6 +74,11 @@ OC9L00209.selectedIndex = 0;
 OC9L00209.selectedReserve = null;
 
 /**
+ * 洗車予約を行っているかどうかのフラグ
+ */
+OC9L00209.carWashReserveExists = false;
+
+/**
  * 予約情報を読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -149,8 +154,12 @@ OC9L00209.commit = function() {
         if (msg == 'OK') {
           dfd.resolve();
         } else if (msg.substr(0, 3) == 'OK:') {
-          OC9L00209.reservation.reserveList[0].yoyakuId = msg.slice(3);
-          OC9L00209.reservation.reserveList[0].newRowFlag = '';
+          var reserve = OC9L00209.reservation.reserveList[0];
+          reserve.yoyakuId = msg.slice(3);
+          reserve.newRowFlag = '';
+          reserve.originalMokutekiCd = reserve.mokutekiCd;
+          reserve.originalYoyakuDate = reserve.yoyakuDate;
+          reserve.originalYoyakuTime = reserve.yoyakuTime;
           dfd.resolve();
         } else {
           console.error(msg);
@@ -160,6 +169,87 @@ OC9L00209.commit = function() {
       error: function(XMLHttpRequest, textStatus, errorThrown) {
         console.error(XMLHttpRequest);
         dfd.reject('予約情報の保存に失敗: ' + OC9L00209.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      }
+    });
+  } else {
+    dfd.resolve();
+  }
+  return dfd.promise();
+};
+
+/**
+ * 予約情報の変更をキャンセルします。
+ * @return {Object} jQuery.Deferred の promise オブジェクト
+ */
+OC9L00209.cancel = function() {
+  var dfd = new jQuery.Deferred();
+  if (OC9L00209.rttCd || OC9L00209.reservation.reserveList.length != 1) {
+    // 来店受付画面では洗車予約を制御しない
+    dfd.resolve();
+    return dfd.promise();
+  }
+  OC9L00209.getReservation();
+  var reserve = OC9L00209.reservation.reserveList[0];
+  if (reserve.status != OC9L00209.STATUS_YOTEI) {
+    // 来店予定以外では洗車予約を制御しない
+    dfd.resolve();
+    return dfd.promise();
+  }
+
+  if (OC9L00209.isCarWarshReserve(reserve.originalMokutekiCd, reserve.originalYoyakuTime) &&
+    (!OC9L00209.isCarWarshMokuteki(reserve.mokutekiCd) ||
+    reserve.originalYoyakuDate != reserve.yoyakuDate ||
+    reserve.originalYoyakuTime != reserve.yoyakuTime)) {
+    // 洗車枠を予約
+    $.ajax({
+      type: 'POST',
+      url: OC9L00209.controllerPath + '/ReserveCarWash',
+      data: {
+        'kaisyaCd': reserve.kaisyaCd,
+        'tenpoCd': reserve.tenpoCd,
+        'yoyakuId': reserve.yoyakuId,
+        'vclCd': reserve.vclCd,
+        'yoyakuDate': reserve.originalYoyakuDate,
+        'yoyakuTime': reserve.originalYoyakuTime,
+      },
+      success: function(msg) {
+        if (msg == 'OK') {
+          OC9L00209.carWashReserveExists = true;
+          dfd.resolve();
+        } else {
+          console.error(msg);
+          dfd.reject('洗車の予約に失敗: ' + msg);
+        }
+      },
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        dfd.reject('洗車の予約に失敗: ' + OC9L00209.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      }
+    });
+  } else if (OC9L00209.carWashReserveExists &&
+    !OC9L00209.isCarWarshReserve(reserve.originalMokutekiCd, reserve.originalYoyakuTime)) {
+    // 洗車予約をキャンセル
+    $.ajax({
+      type: 'POST',
+      url: OC9L00209.controllerPath + '/CancelCarWash',
+      data: {
+        'kaisyaCd': reserve.kaisyaCd,
+        'tenpoCd': reserve.tenpoCd,
+        'yoyakuId': reserve.yoyakuId,
+        'vclCd': reserve.vclCd,
+      },
+      success: function(msg) {
+        if (msg == 'OK') {
+          OC9L00209.carWashReserveExists = false;
+          dfd.resolve();
+        } else {
+          console.error(msg);
+          dfd.reject('洗車予約のキャンセルに失敗: ' + msg);
+        }
+      },
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        dfd.reject('洗車予約のキャンセルに失敗: ' + OC9L00209.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
       }
     });
   } else {
@@ -245,6 +335,12 @@ OC9L00209.MOKUTEKI_CD_LOUNGE = '43';
 OC9L00209.MOKUTEKI_CD_OTHER = '99';
 
 /**
+ * 洗車の来店分類コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_BUNRUI_CARWASH = '2';
+
+/**
  * おもてなしで作成した予約情報
  * @const {string}
  */
@@ -293,9 +389,10 @@ OC9L00209.setReservationItem = function(index) {
     OC9L00209.selectedReserve = reserve;
     OC9L00209.cdMokuteki = reserve.mokutekiCd;
     OC9L00209.kbMokuteki = OC9L00209.getMokutekiBunrui(reserve.mokutekiCd);
+    OC9L00209.carWashReserveExists = OC9L00209.isCarWarshMokuteki(reserve.mokutekiCd);
     if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
       OC9L00209.setMokutekiOnly(reserve);
-    } else if (reserve.yoyakuId == 0 || reserve.newRowFlag == '1' || (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI && reserve.status == OC9L00209.STATUS_YOTEI)) {
+    } else if (reserve.yoyakuId == 0 || reserve.newRowFlag == '1' || reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI) {
       switch (reserve.mokutekiCd) {
         case OC9L00209.MOKUTEKI_CD_CARWASH:
         case OC9L00209.MOKUTEKI_CD_CLEANING:
@@ -359,6 +456,7 @@ OC9L00209.clearReservation = function() {
 
   $('#OC9L00209-yoyaku-row').hide();
   $('#OC9L00209-mokuteki-row').hide();
+  $('#OC9L00209-workend-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
   $('#OC9L00209-memo-row').hide();
@@ -382,6 +480,7 @@ OC9L00209.setMokutekiOnly = function(reserve) {
   }
 
   $('#OC9L00209-yoyaku-row').hide();
+  $('#OC9L00209-workend-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
 
@@ -413,6 +512,14 @@ OC9L00209.setReservationSMB = function(reserve) {
   $('#OC9L00209-nyusyukko').show();
   $('#OC9L00209-nyusyukko-select').hide();
   $('#OC9L00209-nyusyukko-input').hide();
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
+  }
 
   $('#OC9L00209-delivery-row').show();
   $('#OC9L00209-delivery-date').text(OC9L00209.toMMsDD(reserve.deliveryDate));
@@ -447,6 +554,7 @@ OC9L00209.setReservationBusiness = function(reserve) {
   $('#OC9L00209-nyusyukko-select').hide();
   $('#OC9L00209-nyusyukko-input').hide();
 
+  $('#OC9L00209-workend-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
   $('#OC9L00209-memo-row').hide();
@@ -474,6 +582,14 @@ OC9L00209.setReservationOther = function(reserve) {
   $('#OC9L00209-nyusyukko-select').hide();
   $('#OC9L00209-nyusyukko-input').hide();
 
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
+  }
+
   if (reserve.deliveryDate || reserve.deliveryTime) {
     $('#OC9L00209-delivery-row').show();
     $('#OC9L00209-delivery-date').text(OC9L00209.toMMsDD(reserve.deliveryDate));
@@ -497,23 +613,50 @@ OC9L00209.setReservationOther = function(reserve) {
  * @param {Object} reserve - 予約情報
  */
 OC9L00209.setReservationLCarWash = function(reserve) {
+  // 予約日時
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
-  $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
   $('.OC9L00209-yoyaku-date-input').val(OC9L00209.toMMsDD(reserve.yoyakuDate));
-  $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
-  $('#OC9L00209-yoyaku-time').hide();
   $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
-  $('#OC9L00209-yoyaku-time-input').show();
+  if (reserve.status == OC9L00209.STATUS_YOTEI && !OC9L00209.rttCd) {
+    $('#OC9L00209-yoyaku-date').hide();
+    $('.OC9L00209-yoyaku-date-input').show();
+    $('#OC9L00209-yoyaku-time').hide();
+    $('#OC9L00209-yoyaku-time-input').show();
+  } else {
+    $('#OC9L00209-yoyaku-date').show();
+    $('.OC9L00209-yoyaku-date-input').hide();
+    $('#OC9L00209-yoyaku-time').show();
+    $('#OC9L00209-yoyaku-time-input').hide();
+  }
 
-  $('#OC9L00209-mokuteki').hide();
-  $('#OC9L00209-mokuteki-select').show();
+  // 来店目的
+  $('#OC9L00209-mokuteki').text(reserve.mokutekiNamePc || '');
   $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
-  $('#OC9L00209-nyusyukko').hide();
-  $('#OC9L00209-nyusyukko-input').hide();
-  $('#OC9L00209-nyusyukko-select').show();
+  $('#OC9L00209-nyusyukko').text(reserve.nyusyukkoName || '');
   $('#OC9L00209-nyusyukko-select').val(reserve.nyusyukkoCd);
+  if (reserve.status == OC9L00209.STATUS_YOTEI && OC9L00209.reservation.reserveList.length == 1) {
+    $('#OC9L00209-mokuteki').hide();
+    $('#OC9L00209-mokuteki-select').show();
+    $('#OC9L00209-nyusyukko').hide();
+    $('#OC9L00209-nyusyukko-input').hide();
+    $('#OC9L00209-nyusyukko-select').show();
+  } else {
+    $('#OC9L00209-mokuteki').show();
+    $('#OC9L00209-mokuteki-select').hide();
+    $('#OC9L00209-nyusyukko').show();
+    $('#OC9L00209-nyusyukko-select').hide();
+    $('#OC9L00209-nyusyukko-input').hide();
+  }
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
+  }
 
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
@@ -525,22 +668,44 @@ OC9L00209.setReservationLCarWash = function(reserve) {
  * @param {Object} reserve - 予約情報
  */
 OC9L00209.setReservationLBusiness = function(reserve) {
+  // 予約日時
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
-  $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
   $('.OC9L00209-yoyaku-date-input').val(OC9L00209.toMMsDD(reserve.yoyakuDate));
-  $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
-  $('#OC9L00209-yoyaku-time').hide();
   $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
-  $('#OC9L00209-yoyaku-time-input').show();
+  if (reserve.status == OC9L00209.STATUS_YOTEI && !OC9L00209.rttCd) {
+    $('#OC9L00209-yoyaku-date').hide();
+    $('.OC9L00209-yoyaku-date-input').show();
+    $('#OC9L00209-yoyaku-time').hide();
+    $('#OC9L00209-yoyaku-time-input').show();
+  } else {
+    $('#OC9L00209-yoyaku-date').show();
+    $('.OC9L00209-yoyaku-date-input').hide();
+    $('#OC9L00209-yoyaku-time').show();
+    $('#OC9L00209-yoyaku-time-input').hide();
+  }
 
-  $('#OC9L00209-mokuteki').hide();
-  $('#OC9L00209-mokuteki-select').show();
+  $('#OC9L00209-mokuteki').text(reserve.mokutekiNamePc || '');
   $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
   $('#OC9L00209-nyusyukko').hide();
   $('#OC9L00209-nyusyukko-input').hide();
   $('#OC9L00209-nyusyukko-select').hide();
+  if (reserve.status == OC9L00209.STATUS_YOTEI && OC9L00209.reservation.reserveList.length == 1) {
+    $('#OC9L00209-mokuteki').hide();
+    $('#OC9L00209-mokuteki-select').show();
+  } else {
+    $('#OC9L00209-mokuteki').show();
+    $('#OC9L00209-mokuteki-select').hide();
+  }
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
+  }
 
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
@@ -556,26 +721,58 @@ OC9L00209.setReservationLBusiness = function(reserve) {
  * @param {Object} reserve - 予約情報
  */
 OC9L00209.setReservationLOther = function(reserve) {
+  // 予約日時
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
-  $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
   $('.OC9L00209-yoyaku-date-input').val(OC9L00209.toMMsDD(reserve.yoyakuDate));
-  $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
-  $('#OC9L00209-yoyaku-time').hide();
   $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
-  $('#OC9L00209-yoyaku-time-input').show();
-
-  $('#OC9L00209-mokuteki').hide();
-  $('#OC9L00209-mokuteki-select').show();
-  $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
-  $('#OC9L00209-nyusyukko').hide();
-  $('#OC9L00209-nyusyukko-select').hide();
-  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
-    $('#OC9L00209-nyusyukko-input').val(reserve.mokutekiNamePc || '');
-    $('#OC9L00209-nyusyukko-input').show();
+  if (reserve.status == OC9L00209.STATUS_YOTEI && !OC9L00209.rttCd) {
+    $('#OC9L00209-yoyaku-date').hide();
+    $('.OC9L00209-yoyaku-date-input').show();
+    $('#OC9L00209-yoyaku-time').hide();
+    $('#OC9L00209-yoyaku-time-input').show();
   } else {
+    $('#OC9L00209-yoyaku-date').show();
+    $('.OC9L00209-yoyaku-date-input').hide();
+    $('#OC9L00209-yoyaku-time').show();
+    $('#OC9L00209-yoyaku-time-input').hide();
+  }
+
+  $('#OC9L00209-mokuteki').text(reserve.mokutekiNamePc || '');
+  $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
+  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
+    $('#OC9L00209-nyusyukko').text(reserve.mokutekiNamePc || '');
+    $('#OC9L00209-nyusyukko-input').val(reserve.mokutekiNamePc || '');
+  } else {
+    $('#OC9L00209-nyusyukko').hide();
     $('#OC9L00209-nyusyukko-input').hide();
+    $('#OC9L00209-nyusyukko-select').hide();
+  }
+  if (reserve.status == OC9L00209.STATUS_YOTEI && OC9L00209.reservation.reserveList.length == 1) {
+    $('#OC9L00209-mokuteki').hide();
+    $('#OC9L00209-mokuteki-select').show();
+    if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
+      $('#OC9L00209-nyusyukko').hide();
+      $('#OC9L00209-nyusyukko-input').show();
+      $('#OC9L00209-nyusyukko-select').hide();
+    }
+  } else {
+    $('#OC9L00209-mokuteki').show();
+    $('#OC9L00209-mokuteki-select').hide();
+    if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
+      $('#OC9L00209-nyusyukko').show();
+      $('#OC9L00209-nyusyukko-input').hide();
+      $('#OC9L00209-nyusyukko-select').hide();
+    }
+  }
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
   }
 
   $('#OC9L00209-delivery-row').hide();
@@ -731,7 +928,84 @@ OC9L00209.updateReservationItem = function() {
   }
 };
 
-/** 
+/**
+ * 洗車予約を変更します。
+ */
+OC9L00209.changeCarWashReserve = function() {
+  if (OC9L00209.rttCd || OC9L00209.reservation.reserveList.length != 1) {
+    // 来店受付画面では洗車予約を制御しない
+    return;
+  }
+  OC9L00209.getReservation();
+  var reserve = OC9L00209.reservation.reserveList[0];
+  if (reserve.status != OC9L00209.STATUS_YOTEI) {
+    // 来店予定以外では洗車予約を制御しない
+    return;
+  }
+
+  if (OC9L00209.isCarWarshMokuteki(reserve.mokutekiCd) &&
+    OC9L00209.isTimeValue(reserve.yoyakuTime)) {
+    // 洗車枠を予約
+    OC9L00209.showLoading();
+    $.ajax({
+      type: 'POST',
+      url: OC9L00209.controllerPath + '/ReserveCarWash',
+      data: {
+        'kaisyaCd': reserve.kaisyaCd,
+        'tenpoCd': reserve.tenpoCd,
+        'yoyakuId': reserve.yoyakuId,
+        'vclCd': reserve.vclCd,
+        'yoyakuDate': reserve.yoyakuDate,
+        'yoyakuTime': reserve.yoyakuTime,
+      },
+      success: function(msg) {
+        if (msg == 'OK') {
+          OC9L00209.carWashReserveExists = true;
+          OC9L00209.hideLoading();
+        } else {
+          console.error(msg);
+          alert('洗車の予約に失敗: ' + msg);
+          OC9L00209.hideLoading();
+        }
+      },
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        alert('洗車の予約に失敗: ' + OC9L00209.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        OC9L00209.hideLoading();
+      }
+    });
+  } else if (OC9L00209.carWashReserveExists) {
+    // 洗車予約をキャンセル
+    OC9L00209.showLoading();
+    $.ajax({
+      type: 'POST',
+      url: OC9L00209.controllerPath + '/CancelCarWash',
+      data: {
+        'kaisyaCd': reserve.kaisyaCd,
+        'tenpoCd': reserve.tenpoCd,
+        'yoyakuId': reserve.yoyakuId,
+        'vclCd': reserve.vclCd,
+      },
+      success: function(msg) {
+        if (msg == 'OK') {
+          OC9L00209.carWashReserveExists = false;
+          OC9L00209.hideLoading();
+        } else {
+          console.error(msg);
+          alert('洗車予約のキャンセルに失敗: ' + msg);
+          OC9L00209.hideLoading();
+        }
+      },
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        alert('洗車予約のキャンセルに失敗: ' + OC9L00209.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        OC9L00209.hideLoading();
+      }
+    });
+  }
+};
+
+/**
  * 予約情報がチェックされているか判定します。
  * @param {object} data - 予約情報
  * @return {boolean} 1件でもチェックされていればture。
@@ -746,12 +1020,12 @@ OC9L00209.isChecked = function(data) {
   return false;
 };
 
-/** 
+/**
  * 来店目的が入力されているか判定します。
  * @param {object} data - 予約情報
  * @return {boolean} 1件でも未入力があればfalse。
  */
-OC9L00209.isMokuteki = function (data) {
+OC9L00209.isMokuteki = function(data) {
   for (var i = 0; i < data.reserveList.length; i++) {
     if (!data.reserveList[i].mokutekiNamePc) {
       return false;
@@ -786,6 +1060,47 @@ OC9L00209.getMokutekiName = function(mokutekiCd) {
     }
   }
   return '';
+};
+
+/**
+ * 洗車予約を行うか判定します。
+ * @param {string} mokutekiCd - 目的コード
+ * @param {string} yoyakuTime - 予約時刻
+ * @return {boolean} 洗車予約を行う場合は true。それ以外の場合は false。
+ */
+OC9L00209.isCarWarshReserve = function(mokutekiCd, yoyakuTime) {
+  if (OC9L00209.isCarWarshMokuteki(mokutekiCd) &&
+    OC9L00209.isTimeValue(yoyakuTime)) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+/**
+ * 洗車の目的コードか判定します。
+ * @param {string} mokutekiCd - 目的コード
+ * @return {boolean} 洗車の場合は true。それ以外の場合は false。
+ */
+OC9L00209.isCarWarshMokuteki = function(mokutekiCd) {
+  if (OC9L00209.getMokutekiBunrui(mokutekiCd) == OC9L00209.MOKUTEKI_BUNRUI_CARWASH) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+/**
+ * 時刻が入力されているか判定します。
+ * @param {string} time - 時刻
+ * @return {boolean} 時刻に 0000 以外が入力されている場合は true。
+ */
+OC9L00209.isTimeValue = function(time) {
+  if (time && time != '0000') {
+    return true;
+  } else {
+    return false;
+  }
 };
 
 /**
@@ -864,12 +1179,33 @@ OC9L00209.toHHMM = function(hhcmm) {
   }
 };
 
+/**
+ * ローディングアイコン表示
+ */
+OC9L00209.showLoading = function() {
+  if (typeof SC9L10103 == 'function' &&
+    typeof SC9L10103.showLoading == 'function') {
+    SC9L10103.showLoading();
+  }
+};
+
+/**
+ * ローディングアイコン非表示
+ */
+OC9L00209.hideLoading = function() {
+  if (typeof SC9L10103 == 'function' &&
+    typeof SC9L10103.hideLoading == 'function') {
+    SC9L10103.hideLoading();
+  }
+};
+
 $(function() {
   /**
    * 目的の変更に応じて画面を更新
    */
   $('#OC9L00209-mokuteki-select').change(function() {
     OC9L00209.changedMokuteki();
+    OC9L00209.changeCarWashReserve();
     OC9L00209.changeValue();
   });
 
@@ -878,6 +1214,7 @@ $(function() {
    */
   $('#OC9L00209-yoyaku-date-input').change(function() {
     OC9L00209.changeYoyakuDate();
+    OC9L00209.changeCarWashReserve();
     OC9L00209.changeValue();
   });
 
@@ -892,6 +1229,7 @@ $(function() {
    * 予約時刻を変更
    */
   $('#OC9L00209-yoyaku-time-input').change(function() {
+    OC9L00209.changeCarWashReserve();
     OC9L00209.changeValue();
   });
 

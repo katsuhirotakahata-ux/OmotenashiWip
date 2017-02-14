@@ -150,6 +150,21 @@ SC9L10103.CLOSE_MODE_CANCEL = 2;
  * @param {string} mode - 登録とキャンセルのどちらで閉じたかを示すフラグ
  */
 SC9L10103.close = function(mode) {
+  if (mode == SC9L10103.CLOSE_MODE_CANCEL) {
+    // 順にキャンセル
+    SC9L10103.showLoading();
+    OC9L00209.cancel()
+    .done(function() {
+      // 全データのキャンセルが完了
+      SC9L10103.hideLoading();
+    })
+    .fail(function(msg) {
+      // エラーが発生
+      alert(msg);
+      SC9L10103.hideLoading();
+    });
+  }
+
   $('#common-details').fadeOut('fast');
   if ((typeof window.parent.SC9L10101) == 'function') {
     if (mode == SC9L10103.CLOSE_MODE_REGIST &&

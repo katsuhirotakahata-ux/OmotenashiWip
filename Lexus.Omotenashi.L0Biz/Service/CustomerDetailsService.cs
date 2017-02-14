@@ -8,6 +8,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Configuration;
 using System.Collections.Generic;
 using System.Text;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -611,6 +612,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         ServiceContext.ReservationsCustomer.VisitCancel(reserve.CdYoyaku);
                     }
+
+                    if (IsCarWashReserve(reservation.MokutekiList, reserve.OriginalCdMokuteki, reserve.OriginalTmYotei) &&
+                        !IsCarWashReserve(reservation.MokutekiList, reserve.CdMokuteki, reserve.TmYotei))
+                    {
+                        CancelCarWash(reserve.CdKaisya, reserve.CdTenpo, reserve.CdYoyaku, reserve.CdVcl);
+                    }
                 }
 
                 if (list.Count > 0)
@@ -740,10 +747,94 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 予約情報を更新します。
         /// </summary>
         /// <param name="reserve"></param>
-        public void UpdateReservation(CustomerDetailsReservationModel reserve)
+        private void UpdateReservation(CustomerDetailsReservationModel reserve)
         {
             ReservationDTO dto = reserve.GetReservationDTO();
             DbContext.CustomerDetails.UpdateReservation(dto);
+        }
+
+        /// <summary>
+        /// 洗車予約を行うか判定します。
+        /// </summary>
+        /// <param name="mokutekiList"></param>
+        /// <param name="mokutekiCd"></param>
+        /// <param name="yoyakuTime"></param>
+        /// <returns></returns>
+        private bool IsCarWashReserve(List<CustomerDetailsReservationMokutekiModel> mokutekiList, string mokutekiCd, string yoyakuTime)
+        {
+            if (string.IsNullOrEmpty(yoyakuTime) || yoyakuTime == "0000")
+            {
+                return false;
+            }
+
+            foreach (var mokuteki in mokutekiList)
+            {
+                if (mokuteki.CdMokuteki == mokutekiCd)
+                {
+                    return (mokuteki.KbMokuteki == "2");
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 洗車を予約します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyakuId"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="yoyakuDate"></param>
+        /// <param name="yoyakuTime"></param>
+        public void ReserveCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd, string yoyakuDate, string yoyakuTime)
+        {
+            string s = string.Format("{0}/{1}/{2} {3}:{4}",  
+                yoyakuDate.Substring(0, 4), yoyakuDate.Substring(4, 2), yoyakuDate.Substring(6, 2),
+                yoyakuTime.Substring(0, 2), yoyakuTime.Substring(2, 2));
+            DateTime dt = DateTime.Parse(s);
+            var info = ServiceContext.VehicleWash.SetReservWash(kaisyaCd, tenpoCd, "1", vclCd, yoyakuId, null, dt);
+            if (info.Result != 0)
+            {
+                // 洗車予約に失敗
+                string msg = string.Format("VehicleWash.SetReservWash result: {0}", info.Result);
+                Log.Error(msg);
+                //throw new InvalidOperationException(msg);
+            }
+        }
+
+        /// <summary>
+        /// 洗車予約をキャンセルします。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyakuId"></param>
+        /// <param name="vclCd"></param>
+        public void CancelCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd)
+        {
+            try
+            {
+                int count = ServiceContext.VehicleWash.SetReservWashCancel(kaisyaCd, tenpoCd, "1", vclCd, yoyakuId, null);
+                if (count != 1)
+                {
+                    // 洗車予約のキャンセルに失敗
+                    string msg = string.Format("VehicleWash.SetReservWashCancel count: {0}", count);
+                    Log.Error(msg);
+                }
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(ex.Message);
+                if (ex.Message.IndexOf("DB Update Err (AC9L30914 SetReservWashCancel") != -1)
+                {
+                    // 現状ではキャンセル件数が 0 件でエラーが投げられるので、
+                    // 無視する
+                }
+                else
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>

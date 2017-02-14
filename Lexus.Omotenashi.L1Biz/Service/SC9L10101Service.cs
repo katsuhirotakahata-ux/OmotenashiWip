@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
@@ -434,10 +435,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         /// <returns></returns>
-        public int DeleteReservation(string yoyakuCd)
+        public int DeleteReservation(string kaisyaCd, string tenpoCd, string yoyakuCd)
         {
+            // 現在の予約情報を取得
+            SC9L10101DTO dto = this.DbContext.SC9L10101Repository.GetReservationList(yoyakuCd);
+            
             // ToDoリストを削除
             this.DbContext.SC9L10101Repository.DeleteTVWL014T(yoyakuCd);
+
+            // 洗車予約キャンセル
+            if (dto.KbMokuteki == MokutekiSensya)
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+                l0Context.VehicleWash.SetReservWashCancel(kaisyaCd, tenpoCd, "1", decimal.Parse(dto.CdVcl), decimal.Parse(yoyakuCd), null);
+            }
 
             // 来店予定リストを削除
             int del101tCount = this.DbContext.SC9L10101Repository.DeleteTVWL101T(yoyakuCd);

@@ -96,5 +96,69 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return ex.Message;
             }
         }
+
+        /// <summary>
+        /// 洗車枠を予約します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyakuId"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="yoyakuDate"></param>
+        /// <param name="yoyakuTime"></param>
+        /// <returns></returns>
+        public object ReserveCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd, string yoyakuDate, string yoyakuTime)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}", kaisyaCd, tenpoCd, yoyakuId));
+
+                this.Context.Start();
+                this.Context.CustomerDetailsService.ReserveCarWash(kaisyaCd, tenpoCd, yoyakuId, vclCd, yoyakuDate, yoyakuTime);
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                return ex.Message;
+            }
+        }
+
+        /// <summary>
+        /// 洗車予約をキャンセルします。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyakuId"></param>
+        /// <param name="vclCd"></param>
+        /// <returns></returns>
+        public object CancelCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}", kaisyaCd, tenpoCd, yoyakuId));
+
+                this.Context.Start();
+                this.Context.CustomerDetailsService.CancelCarWash(kaisyaCd, tenpoCd, yoyakuId, vclCd);
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                return ex.Message;
+            }
+        }
     }
 }
