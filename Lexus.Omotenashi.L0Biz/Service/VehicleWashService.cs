@@ -419,7 +419,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sb = new StringBuilder();
             var sw = new StringWriter(sb);
             serializer.Serialize(sw, targetList);
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode) + sb.ToString());
+            string header = string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode);
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, 
+                                                     DateTime.Now, true,
+                                                     header + sb.ToString());
 
             // Returnパラメータ作成
             WashWaitList washList = new WashWaitList();
@@ -507,7 +510,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sb.Clear();
             serializer = new XmlSerializer(typeof(WashWaitList));
             serializer.Serialize(sw, washList);
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, sb.ToString());
+
+            header = string.Format("ResultWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode);
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, false, header + sb.ToString());
 
             return washList;
         }
