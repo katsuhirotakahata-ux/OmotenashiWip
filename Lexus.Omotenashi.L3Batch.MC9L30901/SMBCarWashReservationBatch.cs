@@ -54,8 +54,6 @@ namespace Lexus.Omotenashi.L3Batch
                 
                 // コミット
                 cont.Success();
-                // ロールバック
-                //cont.Abort();
 
                 // 更新された通知IDを取得する
                 List<string> rttIdList = cont.SMBCarWashReservation.GetUpdateCdRttList();

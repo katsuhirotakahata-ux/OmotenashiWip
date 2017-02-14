@@ -62,11 +62,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                                           t315.DT_WORKCOMP,
                                                           t315.KB_DELETE M_KB_DELETE
                                                           From tvwl315T t315
-                                                          left join tvwl101T t101 on t101.CD_RTT = t315.CD_RTT
+                                                          left join tvwl101T t101 on t101.CD_YOYAKU = t315.CD_YOYAKU
                                                           and t101.CD_kaisya = :CD_KAISYA
                                                           and t101.cd_tenpo = :CD_TENPO
                                                           and length(trim(t101.CD_SMBYOYAKU)) > 0
-                                                          and KB_LYOYAKU is null
+                                                          and t101.KB_LYOYAKU is null
                                                           and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
                                                           and t101.KB_DELETE = '1'
                                                           where
@@ -76,6 +76,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                                           and t315.kb_link = '01'
                                                           and t315.kb_reserv = '02'
                                                           and t315.DD_WASHPLAN >= to_char(sysdate, 'YYYYMMDD')
+                                                          AND t101.CD_YOYAKU IS NULL
                                                       )
                                                 WHERE CD_KAISYA   = tvwl315T_MASTER.CD_KAISYA
                                                    AND CD_TENPO    = tvwl315T_MASTER.CD_TENPO
@@ -130,7 +131,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          ON T101.CD_YOYAKU = T315.CD_YOYAKU
                         AND T315.CD_KAISYA = :CD_KAISYA
                         AND T315.CD_TENPO = :CD_TENPO
-                        AND T101.KB_DELETE = '0'
                         AND T315.KB_DELETE = '0'
                         AND T315.KB_LINK = '01'
                         AND T315.KB_RESERV = '02'
