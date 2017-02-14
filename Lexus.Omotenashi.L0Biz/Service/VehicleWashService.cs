@@ -1043,7 +1043,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     TimeSchedule sc = new TimeSchedule();
                     sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 0, 0);
-                    sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 59, 59, 999);
+                    sc.EndTime = sc.StartTime.AddHours(1);
                     // スケジュールを登録する
                     work.schedule.Add(sc);
                 }
@@ -1058,17 +1058,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
                         sc.EndTime = sc.StartTime.AddMinutes(OneHourTime);
-                        if (work.param.TM_WASHHOUR == 23)
-                        {
-                            sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 59, 59,0);
-                        }
-                        else 
-                        {
-                            if (sc.EndTime > new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0))
-                            {
-                                sc.EndTime = new DateTime(year, month, day, work.param.TM_WASHHOUR + 1, 0, 0);
-                            }
-                        }
+
+                        if (j == work.param.NO_HOURSPEC)
+                            sc.EndTime = sc.StartTime.AddHours(1);
+
                         // スケジュールを登録する
                         work.schedule.Add(sc);
                     }
