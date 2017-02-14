@@ -250,7 +250,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vclCd"></param>
         /// <param name="dto"></param>
         /// <returns></returns>
-        int SetVehicleWorkResultInfo(string kaisyaCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto);
+        int SetVehicleWorkResultInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto);
 
     }
 }

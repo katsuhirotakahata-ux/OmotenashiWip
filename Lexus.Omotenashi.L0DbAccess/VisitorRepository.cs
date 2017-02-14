@@ -1079,42 +1079,26 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int SetVehicleStatusWashInfo(string kaisyaCd, decimal vclCd, VehicleWashReserDTO dto)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("");
+            sb.AppendLine(" -- 初期ステータス登録(車両の予約情報取得)(AC9L30312)  ");
+            sb.AppendLine(" UPDATE                                             ");
+            sb.AppendLine("   TVWL306T                                         ");
+            sb.AppendLine(" SET                                                ");
+            sb.AppendLine("   NO_WASH     = :NO_WASH,                          ");
+            sb.AppendLine("   DD_WASHPLAN = :DD_WASHPLAN,                      ");
+            sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
+            sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
+            sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
+            sb.AppendLine(" WHERE                                              ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                       ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                          ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
-                sb.AppendLine(" -- 初期ステータス登録(車両の予約情報取得)(AC9L30312)               ");
-                sb.AppendLine("   UPDATE TVWL306T TVWL306T_M                                       ");
-                sb.AppendLine("      SET (TVWL306T_M.DD_WASHPLAN,                                  ");
-                sb.AppendLine("           TVWL306T_M.NO_WASH,                                      ");
-                sb.AppendLine("           TVWL306T_M.DT_KOSIN,                                     ");
-                sb.AppendLine("           TVWL306T_M.CD_KSNSYA,                                    ");
-                sb.AppendLine("           TVWL306T_M.CD_KSNKINO)                                   ");
-                sb.AppendLine("        = (                                                         ");
-                sb.AppendLine("           SELECT NO_WASH, NO_WASH,SYSDATE,:USER_ID,:PROGRAM_ID     ");
-                sb.AppendLine("             FROM                                                   ");
-                sb.AppendLine("                (                                                   ");
-                sb.AppendLine("                  SELECT L306T.CD_KAISYA CD_KAISYA,                 ");
-                sb.AppendLine("                         L306T.CD_VCL CD_VCL,                       ");
-                sb.AppendLine("                         L315T.DD_WASHPLAN DD_WASHPLAN,             ");
-                sb.AppendLine("                         L315T.NO_WASH NO_WASH                      ");
-                sb.AppendLine("                    FROM TVWL315T L315T                             ");
-                sb.AppendLine("                   INNER JOIN TVWL306T L306T                        ");
-                sb.AppendLine("                      ON L315T.CD_KAISYA = L306T.CD_KAISYA          ");
-                sb.AppendLine("                     AND L315T.CD_TENPO = L306T.CD_TENPO            ");
-                sb.AppendLine("                     AND L315T.CD_VCL = L306T.CD_VCL                ");
-                sb.AppendLine("                   WHERE L306T.CD_KAISYA = :CD_KAISYA               ");
-                sb.AppendLine("                     AND L306T.CD_VCL = :CD_VCL                     ");
-                sb.AppendLine("                )                                                   ");
-                sb.AppendLine("            WHERE CD_KAISYA = TVWL306T_M.CD_KAISYA                  ");
-                sb.AppendLine("              AND CD_VCL = TVWL306T_M.CD_VCL                        ");
-                sb.AppendLine("          )                                                         ");
-                sb.AppendLine("    WHERE TVWL306T_M.CD_KAISYA = :CD_KAISYA                         ");
-                sb.AppendLine("          AND TVWL306T_M.CD_VCL = :CD_VCL                           ");
-
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":NO_WASH", dto.noWash);
+                cmd.Add(":DD_WASHPLAN", dto.ddWashplan);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
 
@@ -1133,18 +1117,17 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             var sb = new StringBuilder();
             sb.AppendLine("UPDATE");
-            sb.AppendLine("  TVWL313T L313T");
+            sb.AppendLine("  TVWL315T");
             sb.AppendLine("SET");
             sb.AppendLine("    CD_YOYAKU    = :CD_YOYAKU");
-            sb.AppendLine("  , DD_WASHPLAN  = :DD_WASHPLAN");
-            sb.AppendLine("  , NO_WASH      = :NO_WASH");
             sb.AppendLine("  , DT_KOSIN     = :now");
             sb.AppendLine("  , CD_KSNSYA    = :USER_ID");
             sb.AppendLine("  , CD_KSNKINO   = :PROGRAM_ID");
             sb.AppendLine("WHERE");
-            sb.AppendLine("    L313T.CD_KAISYA  = :CD_KAISYA");
-            sb.AppendLine("AND L313T.CD_VCL     = :CD_VCL");
-            sb.AppendLine("AND L313T.NO_WORKACT = (SELECT NO_WORKACT FROM TVWL306T WHERE CD_KAISYA = :CD_KAISYA AND CD_VCL = :CD_VCL)");
+            sb.AppendLine("    CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine("AND CD_VCL     = :CD_VCL");
+            sb.AppendLine("AND DD_WASHPLAN = :DD_WASHPLAN");
+            sb.AppendLine("AND NO_WASH     = :NO_WASH");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
@@ -1152,6 +1135,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_YOYAKU", dto.cdYoyaku);
                 cmd.Add(":DD_WASHPLAN", dto.ddWashplan);
                 cmd.Add(":NO_WASH", dto.noWash);
+                cmd.Add(":DD_WASHPLAN", dto.ddWashplan);
+
                 cmd.Add(":now", DateTime.Now);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
@@ -1166,23 +1151,35 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 車両作業実績内の洗車情報を更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="vclCd"></param>
         /// <param name="dto"></param>
         /// <returns></returns>
-        public int SetVehicleWorkResultInfo(string kaisyaCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto)
+        public int SetVehicleWorkResultInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("");
+            sb.AppendLine("UPDATE TVWL313T                                    ");
+            sb.AppendLine("   SET TVWL313T.CD_YOYAKU = :CD_YOYAKU             ");
+            sb.AppendLine("     , TVWL313T.DT_KOSIN     = :now                ");
+            sb.AppendLine("     , TVWL313T.CD_KSNSYA    = :USER_ID            ");
+            sb.AppendLine("     , TVWL313T.CD_KSNKINO   = :PROGRAM_ID         ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA                      ");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO                        ");
+            sb.AppendLine("   AND DD_WASHPLAN = :DD_WASHPLAN                  ");
+            sb.AppendLine("   AND NO_WASH = :NO_WASH                          ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_YOYAKU", dto.cdYoyaku);
+                cmd.Add(":now", DateTime.Now);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
-
+                cmd.Add(":DD_WASHPLAN", dto.ddWashplan);
+                cmd.Add(":NO_WASH", dto.noWash);
                 return ExecuteNonQuery(cmd);
             }
 
