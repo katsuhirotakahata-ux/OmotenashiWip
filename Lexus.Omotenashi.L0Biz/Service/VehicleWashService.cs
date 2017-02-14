@@ -175,6 +175,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(div))
                 throw new ArgumentException("Argment Err (div)");
 
+            if (rttId.HasValue) {
+                if (DbContext.VehicleWash.GetMatiGaishutsu(cdKaisya, cdTenpo, rttId.Value) == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                {
+                    WashCompTime.AddHours(-1);
+                }
+            }
+
             // 洗車完了予定日時を文字列変換する
             string washCompTimeStr = WashCompTime.ToString("yyyyMMdd");
 
