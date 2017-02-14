@@ -282,7 +282,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             DateTime uDate = DateTime.Parse(dt.Rows[0]["DT_KENTI"].ToString());
-            string wDate = dt.Rows[0]["DD_SGYOED"].ToString();
+            string wDate = dt.Rows[0]["DD_SGYOED"] != DBNull.Value ? dt.Rows[0]["DD_SGYOED"].ToString() : uDate.ToString("yyyyMMdd");
 
             if (int.Parse(uDate.ToString("yyyyMMdd")) < int.Parse(wDate))
             {

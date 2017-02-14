@@ -679,7 +679,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_VCL", vehicleId);
                 cmd.Add(":CD_RTT", rttCd);
                 cmd.Add(":CD_PAREA", pAreaCd);
-                cmd.Add(":CD_STTSWORK", workStatusCd);
+                cmd.Add(":CD_STTSWORK", workStatusCd.Equals("") == true ? L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT : workStatusCd);
                 cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
                 cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
                 cmd.Add(":NO_WORKACT", carWashDTO.noWorkact);

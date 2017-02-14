@@ -605,7 +605,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private static string GetInitWorkStatus(string purposeCode)
         {
-            if (WorkStatusCd.ContainsKey(purposeCode))
+            if (purposeCode != null && WorkStatusCd.ContainsKey(purposeCode))
             {
                 return WorkStatusCd[purposeCode];
             }
