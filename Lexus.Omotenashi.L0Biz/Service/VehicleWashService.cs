@@ -204,9 +204,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
         /// <param name="cdYoyaku"></param>
+        /// <param name="targetDate">対象日時</param>
         /// <returns>null:予約枠が取得できなかった場合</returns>
-        public WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku)
+        public WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime targetDate)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
@@ -216,18 +218,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (cdTenpo)");
 
             // 洗車完了予定日時を文字列変換する
-            string washDate = DateTime.Now.ToString("yyyyMMdd");
+            string washDate = targetDate.ToString("yyyyMMdd");
 
             // 洗車リストを取得する
             List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, washDate);
             WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, washDate, WashListType.WashWaitTime, list);
 
             // 予約登録情報を設定する
-            if (washWaitList.TimeTable.Exists(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour && !t.IsBinFull))
+            if (washWaitList.TimeTable.Exists(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsBinFull))
             {
                 // 空き枠取得
                 var blankFrame = washWaitList.TimeTable
-                        .First(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour && !t.IsBinFull)
+                        .First(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsBinFull)
                         .schedule.First(s => s.data.Count == 0);
 
                 VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
