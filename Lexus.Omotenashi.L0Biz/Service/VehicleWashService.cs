@@ -447,9 +447,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var r in reserv)
             {
                 // 対象時の枠を走査
-                if (washList.TimeTable.Exists(t => t.param.TM_WASHHOUR == r.DT_WORKCOMP.Hour))
+                if (washList.TimeTable.Exists(t => t.param.TM_WASHHOUR == r.DT_WORKSTART.Hour))
                 {
-                    foreach (var s in washList.TimeTable.Single(t => t.param.TM_WASHHOUR == r.DT_WORKCOMP.Hour).schedule)
+                    foreach (var s in washList.TimeTable.Single(t => t.param.TM_WASHHOUR == r.DT_WORKSTART.Hour).schedule)
                     {
                         // 作業開始時間が枠に入っているかチェックする
                         if (IsInTime(s.StartTime,
