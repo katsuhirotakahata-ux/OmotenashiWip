@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業ステータスコード
         /// </summary>
         [Column("CD_STATUS")]
-        public string CD_STATUS { get; set; }  // TODO:取得元不明
+        public string CD_STATUS { get; set; }  // TODO:NSK前川 現在未使用
 
         /// <summary>
         /// お客様姓
@@ -58,13 +58,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業開始時間
         /// </summary>
         [Column("DT_SAGYOKAISI")]
-        public string DT_SAGYOKAISI { get; set; } // TODO:取得元不明
+        public string DT_SAGYOKAISI { get; set; }
 
         /// <summary>
         /// 作業完了時間
         /// </summary>
         [Column("DT_SAGYOKANRYO")]
-        public string DT_SAGYOKANRYO { get; set; } // TODO:取得元不明
+        public string DT_SAGYOKANRYO { get; set; }
 
         /// <summary>
         /// 車名
@@ -107,5 +107,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("MJ_RYUUI")]
         public string MJ_RYUUI { get; set; }
+
+        /// <summary>
+        /// 受付時その他ご用命
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string MJ_SNTAGYME { get; set; }
+
+        /// <summary>
+        /// サービス判断フラグ
+        /// </summary>
+        [Column("FG_SERVICE")]
+        public string FG_SERVICE { get; set; }
     }
 }
