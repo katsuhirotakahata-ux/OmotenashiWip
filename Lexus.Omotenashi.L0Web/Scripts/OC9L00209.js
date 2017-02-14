@@ -456,6 +456,7 @@ OC9L00209.clearReservation = function() {
 
   $('#OC9L00209-yoyaku-row').hide();
   $('#OC9L00209-mokuteki-row').hide();
+  $('#OC9L00209-workend-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
   $('#OC9L00209-memo-row').hide();
@@ -479,6 +480,7 @@ OC9L00209.setMokutekiOnly = function(reserve) {
   }
 
   $('#OC9L00209-yoyaku-row').hide();
+  $('#OC9L00209-workend-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
 
@@ -510,6 +512,14 @@ OC9L00209.setReservationSMB = function(reserve) {
   $('#OC9L00209-nyusyukko').show();
   $('#OC9L00209-nyusyukko-select').hide();
   $('#OC9L00209-nyusyukko-input').hide();
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
+  }
 
   $('#OC9L00209-delivery-row').show();
   $('#OC9L00209-delivery-date').text(OC9L00209.toMMsDD(reserve.deliveryDate));
@@ -544,6 +554,7 @@ OC9L00209.setReservationBusiness = function(reserve) {
   $('#OC9L00209-nyusyukko-select').hide();
   $('#OC9L00209-nyusyukko-input').hide();
 
+  $('#OC9L00209-workend-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
   $('#OC9L00209-memo-row').hide();
@@ -570,6 +581,14 @@ OC9L00209.setReservationOther = function(reserve) {
   $('#OC9L00209-nyusyukko').show();
   $('#OC9L00209-nyusyukko-select').hide();
   $('#OC9L00209-nyusyukko-input').hide();
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
+  }
 
   if (reserve.deliveryDate || reserve.deliveryTime) {
     $('#OC9L00209-delivery-row').show();
@@ -631,6 +650,14 @@ OC9L00209.setReservationLCarWash = function(reserve) {
     $('#OC9L00209-nyusyukko-input').hide();
   }
 
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
+  }
+
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
   $('#OC9L00209-memo-row').hide();
@@ -670,6 +697,14 @@ OC9L00209.setReservationLBusiness = function(reserve) {
   } else {
     $('#OC9L00209-mokuteki').show();
     $('#OC9L00209-mokuteki-select').hide();
+  }
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
   }
 
   $('#OC9L00209-delivery-row').hide();
@@ -730,6 +765,14 @@ OC9L00209.setReservationLOther = function(reserve) {
       $('#OC9L00209-nyusyukko-input').hide();
       $('#OC9L00209-nyusyukko-select').hide();
     }
+  }
+
+  if (reserve.workEndDate || reserve.workEndTime) {
+    $('#OC9L00209-workend-row').show();
+    $('#OC9L00209-workend-date').text(OC9L00209.toMMsDD(reserve.workEndDate));
+    $('#OC9L00209-workend-time').text(OC9L00209.toHHcMM(reserve.workEndTime));
+  } else {
+    $('#OC9L00209-workend-row').hide();
   }
 
   $('#OC9L00209-delivery-row').hide();
