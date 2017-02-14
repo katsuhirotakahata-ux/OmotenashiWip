@@ -234,8 +234,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
-            var cdVcl = 1;
-            var cdYoyaku = 1;
+            decimal cdVcl = 1;
+            decimal cdYoyaku = 1;
 
             var ret = (WashInfoDTO)accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku);
         }

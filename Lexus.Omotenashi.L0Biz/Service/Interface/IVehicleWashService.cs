@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdYoyaku">予約ID</param>
-        /// <returns></returns>
+        /// <returns>null:予約枠が取得できなかった場合</returns>
         WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku);
 
         /// <summary>

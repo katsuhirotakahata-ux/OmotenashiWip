@@ -319,25 +319,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 時間枠が全て埋まっているか確認
         /// </summary>
         /// <returns></returns>
-        public bool IsBinFull() 
+        public bool IsBinFull
         {
-            bool ret = true;
-
-            // 予約枠がない
-            if (this.MaxSetCnt == 0) 
-                return ret;
-
-            // 指定時枠に埋まっているか確認する
-            for (int i = 0; i < schedule.Count; i++) 
-            {
-                if (schedule[i].data.Count == 0) 
-                {
-                    ret = false;
-                    break;
-                }
+            get {
+                return schedule.All(s => s.data.Count > 0);
             }
-
-            return ret;
         }
 
         /// <summary>
@@ -350,7 +336,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             int time = 0;
 
             // この時間帯がいっぱいか確認する
-            if (this.IsBinFull() == true)
+            if (this.IsBinFull == true)
             {
                 return 60;
             }

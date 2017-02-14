@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <param name="cdYoyaku"></param>
-        /// <returns></returns>
+        /// <returns>null:予約枠が取得できなかった場合</returns>
         public WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku)
         {
             // 必須項目チェック
@@ -220,26 +220,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 洗車リストを取得する
             List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, washDate);
-            WashWaitList washWaitList = this.CreateWashPlan(cdKaisya, cdTenpo, washDate, WashListType.WashWaitTime, list);
+            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, washDate, WashListType.WashWaitTime, list);
 
             // 予約登録情報を設定する
-            VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
+            if (washWaitList.TimeTable.Exists(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour && !t.IsBinFull))
             {
-                cdKaisya = cdKaisya,
-                cdTenpo = cdTenpo,
-                cdVcl = cdVcl,
-                yoyakuId = cdYoyaku,
-                kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
-                rttId = null,
-                WashCompleteTime = washWaitList.TimeTable
-                    .First(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour && !t.IsBinFull())
-                    .schedule.First(s => s.data.Count == 0).EndTime
-            };
+                // 空き枠取得
+                var blankFrame = washWaitList.TimeTable
+                        .First(t => t.param.TM_WASHHOUR >= DateTime.Now.Hour && !t.IsBinFull)
+                        .schedule.First(s => s.data.Count == 0);
 
-            // 予約登録
-            WashWaitInfo washWaitInfodata = this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, "1", vehicleWashReservInfoData);
+                VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
+                {
+                    cdKaisya = cdKaisya,
+                    cdTenpo = cdTenpo,
+                    cdVcl = cdVcl,
+                    yoyakuId = cdYoyaku,
+                    kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                    rttId = null,
+                    WashCompleteTime = blankFrame.EndTime
+                };
 
-            return washWaitInfodata;
+                // 予約登録
+                WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, "1", vehicleWashReservInfoData);
+                return washWaitInfodata;
+            }
+            else
+            {
+                // 空き枠が存在しない
+                return null;
+            }
         }
 
         #endregion
@@ -808,6 +818,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 有料枠のデータを登録する
             //rData = SetFixedReservWash(reservData, rData, wData);
             int cnt = SetFixedReservWash(setData, div);
+
+            // 登録結果格納
+            rData.WashNo = setData.WashNo;
+            rData.WashStartTime = setData.WashStartTime;
+            rData.WaitTime = setData.WaitTime;
+            rData.WashDate = setData.WashDate;
 
             return rData;
         }
