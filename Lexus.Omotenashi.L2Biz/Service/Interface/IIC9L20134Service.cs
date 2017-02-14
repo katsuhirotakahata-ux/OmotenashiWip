@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 
@@ -50,5 +52,14 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
         IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, string tmSagyoed, DateTime rcvDate);
+
+        /// <summary>
+        /// 来店通知テーブルの無料洗車予約情報を更新する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <param name="waitInfo">洗車情報</param>
+        /// <param name="isCancel">キャンセルか否か</param>
+        /// <returns></returns>
+        void UpdateCarWashInfo(decimal notifyVisitId, WashWaitInfo waitInfo, bool isCancel);
     }
 }

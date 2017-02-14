@@ -248,6 +248,7 @@ andon */
   top: 85px;
   width: 145px;
   height: 112px;
+  cursor: default;
 }
 
 #MngBtnNofSet{
