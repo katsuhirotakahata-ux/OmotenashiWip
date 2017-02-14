@@ -555,6 +555,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string WIPE_COMPLETE = "32";
                 #endregion
+
             }
             #endregion
 
