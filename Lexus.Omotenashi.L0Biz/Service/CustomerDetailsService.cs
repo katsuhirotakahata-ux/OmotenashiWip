@@ -824,7 +824,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             catch (ApplicationException ex)
             {
-                if (ex.Message.IndexOf("DB Update Err (AC9L30914 UpdateReservCancel") != -1)
+                Log.Error(ex.Message);
+                if (ex.Message.IndexOf("DB Update Err (AC9L30914 SetReservWashCancel") != -1)
                 {
                     // 現状ではキャンセル件数が 0 件でエラーが投げられるので、
                     // 無視する
