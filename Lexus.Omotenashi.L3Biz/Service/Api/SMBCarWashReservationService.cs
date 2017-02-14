@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region メソッド
 
-        private DateTime GetWashCompDate(string dtYoyaku, string ddSagyoEnd, string tmSagyoEnd) 
+        private DateTime GetWashCompDate(string CdNyusyuko, string ddSgyoEd, string tmSgyoEd, string ddHyotei, string TmHkyoi) 
         {
 
 #if false
@@ -140,19 +140,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             tmSagyoEnd = "1225";
 #endif
             DateTime washCompDt = new DateTime();
-            DateTime yoyakuDt = DateTime.Parse(dtYoyaku.Insert(4, "/").Insert(7, "/"));
-            DateTime sagyoEndDd = DateTime.Parse(ddSagyoEnd.Insert(4, "/").Insert(7, "/"));
 
-            // 当日・日跨ぎ判定
-            if (yoyakuDt < sagyoEndDd)
-            {   // 日跨ぎ作業の場合
-                washCompDt = DateTime.Parse(ddSagyoEnd.Insert(4, "/").Insert(7, "/") + " " + tmSagyoEnd.Insert(2, ":")).AddHours(-1);
+            // 待ち判定
+            if (CdNyusyuko == "10")
+            {   // 待ちの場合
+                washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":")).AddMinutes(-15);
 
             }
             else 
             {   // 当日作業の場合
                 // 作業完了予定日時を洗車完了予定日時に設定する
-                washCompDt = DateTime.Parse(ddSagyoEnd.Insert(4, "/").Insert(7, "/") + " " + tmSagyoEnd.Insert(2, ":"));
+                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddHours(-1);
             }
             
             return washCompDt;        
@@ -180,7 +178,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 foreach (MC9L30901DTO info in carWashReserv)
                 {
                     // 洗車完了予定日時取得
-                    dtWashComp = this.GetWashCompDate(info.DtYoyaku, info.DdSgyoEd, info.TmSgyoEd);
+                    dtWashComp = this.GetWashCompDate(info.CdNyusyuko, info.DdSgyoEd, info.TmSgyoEd, info.DdHyotei, info.TmHkyoi);
 
                     // 洗車予約作成を行う
                     context.VehicleWash.SetReservWashSMB(info.CdKaisya, info.CdTenpo, info.CdYoyaku, info.CdVcl, info.CdRtt, dtWashComp, info.DdSgyoEd, info.TmSgyoEd);

@@ -67,6 +67,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("TM_YOTEI")]
         public string TmYotei { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyuko { get; set; }
+
+        /// <summary>
+        /// 引渡予定年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHyotei { get; set; }
+        
+        /// <summary>
+        /// 引渡予定時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmHkyoi { get; set; }
     }
 
 

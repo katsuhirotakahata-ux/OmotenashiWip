@@ -52,25 +52,27 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                                  FROM
                                                       (
                                                           select
-                                                          t315.cd_kaisya,
-                                                          t315.cd_tenpo,
-                                                          t315.DD_WASHPLAN,
-                                                          t315.NO_WASH,
-                                                          t315.cd_VCL,
-                                                          t315.cd_yoyaku,
-                                                          t315.cd_RTT,
-                                                          t315.DT_WORKCOMP,
-                                                          t315.KB_DELETE M_KB_DELETE
-                                                          From tvwl315T t315
-                                                          left join tvwl101T t101 on t101.CD_YOYAKU = t315.CD_YOYAKU
+                                                              t315.cd_kaisya,
+                                                              t315.cd_tenpo,
+                                                              t315.DD_WASHPLAN,
+                                                              t315.NO_WASH,
+                                                              t315.cd_VCL,
+                                                              t315.cd_yoyaku,
+                                                              t315.cd_RTT,
+                                                              t315.DT_WORKCOMP
+                                                          From 
+                                                              tvwl315T t315
+                                                          left join 
+                                                              tvwl101T t101 
+                                                          on 
+                                                              t101.CD_YOYAKU = t315.CD_YOYAKU
                                                           and t101.CD_kaisya = :CD_KAISYA
                                                           and t101.cd_tenpo = :CD_TENPO
                                                           and length(trim(t101.CD_SMBYOYAKU)) > 0
-                                                          and t101.KB_LYOYAKU is null
-                                                          and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
+                                                          and t101.KB_LYOYAKU <> '1'
                                                           and t101.KB_DELETE = '0'
-                                                          where
-                                                          t315.CD_kaisya = :CD_KAISYA
+                                                          and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
+                                                          where t315.CD_kaisya = :CD_KAISYA
                                                           and t315.cd_tenpo = :CD_TENPO
                                                           and t315.kb_delete = '0'
                                                           and t315.kb_link = '01'
@@ -112,7 +114,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    
+
                     @"-- おもてなし洗車予約追加/更新対象
                     -- 追加分
                      SELECT
@@ -125,21 +127,26 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.DD_SGYOED,
                         T101.TM_SGYOED,
                         T101.DT_YOYAKU,
-                        T101.TM_YOTEI
+                        T101.TM_YOTEI,
+                        T101.CD_NYUSYUKKO,
+                        T101.DD_HKYOTEI,
+                        T101.TM_HKYOTEI
                       FROM TVWL101T T101
                       LEFT JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU = T315.CD_YOYAKU
                         AND T315.CD_KAISYA = :CD_KAISYA
                         AND T315.CD_TENPO = :CD_TENPO
-                        AND T315.KB_LINK = '01'
-                        AND T315.KB_RESERV = '02'
+                        AND T315.KB_DELETE = '0'
+                        --AND T315.KB_LINK = '01'
+                        --AND T315.KB_RESERV = '02'
                       WHERE T101.CD_KAISYA    = :CD_KAISYA
                         AND T101.CD_TENPO = :CD_TENPO
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
                         AND T101.KB_LYOYAKU IS NULL
-                        AND T315.CD_YOYAKU IS NULL
                         AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
-　　　　　　　　　　　　AND T101.CD_NYUSYUKKO IN (10, 21, 22, 23, 24)
+                        AND T101.CD_NYUSYUKKO IN (10, 21, 22, 23, 24)
+                        AND T101.KB_DELETE = '0'
+                        AND T315.CD_YOYAKU IS NULL
                     UNION
                     -- 更新分
                      SELECT
@@ -152,21 +159,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         T101.DD_SGYOED,
                         T101.TM_SGYOED,
                         T101.DT_YOYAKU,
-                        T101.TM_YOTEI
+                        T101.TM_YOTEI,
+                        T101.CD_NYUSYUKKO,
+                        T101.DD_HKYOTEI,
+                        T101.TM_HKYOTEI
                       FROM TVWL101T T101
                       INNER JOIN TVWL315T T315 
                          ON T101.CD_YOYAKU = T315.CD_YOYAKU
                         AND T315.CD_KAISYA = :CD_KAISYA
                         AND T315.CD_TENPO = :CD_TENPO
-                        AND T315.KB_DELETE = '0'
-                        AND T101.KB_DELETE = '0'
-                        AND T315.KB_LINK = '01'
-                        AND T315.KB_RESERV = '02'
-                        AND (T315.DD_SGYOED <> T101.DD_SGYOED OR T315.TM_SGYOED <> T101.TM_SGYOED)
+                        AND T101.CD_NYUSYUKKO IN (10, 21, 22, 23, 24)
                         AND LENGTH(TRIM(T101.CD_SMBYOYAKU)) > 0
+                        AND T101.KB_DELETE = '0'
+                        AND T315.KB_DELETE = '0'
+                        --AND T315.KB_LINK = '01'
+                        --AND T315.KB_RESERV = '02'
+                        AND (T315.DD_SGYOED <> T101.DD_SGYOED OR T315.TM_SGYOED <> T101.TM_SGYOED)
                         AND T101.KB_LYOYAKU IS NULL
                         AND T101.DD_HKYOTEI >= TO_CHAR(SYSDATE, 'YYYYMMDD')
-　　　　　　　　　　　　AND T101.CD_NYUSYUKKO IN (10, 21, 22, 23, 24)
                     ";
 
                 // パラメータ設定
