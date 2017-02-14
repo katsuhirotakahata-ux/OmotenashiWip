@@ -361,20 +361,45 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" -- 洗車拭上実績を登録する(AC9L30909) --");
             sb.AppendLine(" UPDATE TVWL313T");
             sb.AppendLine("   SET");
+            string DT_TIME = string.Empty;
+            switch (cdStatus)
+            {
+                case "01":
+                    break;
+                case "10":
+                    DT_TIME = "ST";
+                    break;
+                case "30":
+                    DT_TIME = "ED";
+                    break;
+            }
             switch (statusFlg)
             {
                 case "1":
                     sb.AppendLine("    CD_MAINTSTAT   = :CD_STATUS,");
+                    if (!string.IsNullOrEmpty(DT_TIME))
+                    {
+                        sb.AppendLine("    DT_MAIN" + DT_TIME + " = SYSDATE,");
+                    }
                     break;
                 case "2":
                     sb.AppendLine("    CD_WASHSTAT   = :CD_STATUS,");
                     sb.AppendLine("    CD_WASHSYAIN   = :CD_SYAIN,");
+                    if (!string.IsNullOrEmpty(DT_TIME))
+                    {
+                        sb.AppendLine("    DT_WASH" + DT_TIME + " = SYSDATE,");
+                    }
                     break;
                 case "3":
                     sb.AppendLine("    CD_WIPESTAT   = :CD_STATUS,");
                     sb.AppendLine("    CD_WIPESYAIN   = :CD_SYAIN,");
+                    if (!string.IsNullOrEmpty(DT_TIME))
+                    {
+                        sb.AppendLine("    DT_WIPE" + DT_TIME + " = SYSDATE,");
+                    }
                     break;
             }
+
             sb.AppendLine("    DT_KOSIN = SYSDATE,");
             sb.AppendLine("    CD_KSNSYA = 'AC9L30909',");
             sb.AppendLine("    CD_KSNKINO = 'AC9L30909'");
@@ -383,6 +408,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_VCL      = :CD_VCL");
             sb.AppendLine("   AND CD_TENPO    = :CD_TENPO");
             sb.AppendLine("   AND CD_RTT      = :CD_RTT");
+            sb.AppendLine("   AND NO_WORKACT  = (SELECT NO_WORKACT FROM TVWL306T WHERE CD_KAISYA = :CD_KAISYA AND AND CD_VCL = :CD_VCL)");
             switch (statusFlg)
             {
                 case "2":
