@@ -62,8 +62,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     CD_YOYAKU = 0,
                     DD_WASHPLAN = targetDate,
                     delete = false,
-                    DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
-                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i).AddSeconds(-1),
+                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
                     KB_RESERV = L3Constant.DB.KB_RESERV.FREE,
                     NO_WASH = 1
                 });
@@ -77,8 +76,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     CD_YOYAKU = 0,
                     DD_WASHPLAN = targetDate,
                     delete = false,
-                    DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
-                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i).AddSeconds(-1),
+                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
                     KB_RESERV = L3Constant.DB.KB_RESERV.RESERV,
                     NO_WASH = 1
                 });
@@ -237,7 +235,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             decimal cdVcl = 1;
             decimal cdYoyaku = 1;
 
-            var ret = (WashInfoDTO)accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, DateTime.Now);
+            var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, DateTime.Now) as WashWaitInfo;
         }
     }
 }

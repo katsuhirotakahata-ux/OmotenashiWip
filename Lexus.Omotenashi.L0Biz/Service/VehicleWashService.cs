@@ -503,9 +503,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     foreach (var s in washList.TimeTable.Single(t => t.param.TM_WASHHOUR == r.DT_WORKSTART.Hour).schedule)
                     {
                         // 作業開始時間が枠に入っているかチェックする
-                        if (IsInTime(s.StartTime,
-                                     s.EndTime,
-                                     r.DT_WORKSTART) == true)
+                        if (s.IsInTime(r.DT_WORKSTART))
                         {
                             // 時間枠に登録
                             if (s.data.Count > 0)
@@ -524,8 +522,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 現在時間以降
                 .Where(t => t.param.TM_WASHHOUR >= targetDate.Hour)
                 // 枠を抽出
-                .Select(t => t.schedule)
-                .Aggregate(new List<TimeSchedule>(), new Func<List<TimeSchedule>, List<TimeSchedule>, List<TimeSchedule>>((acm, elm) => acm.Concat(elm).ToList()))
+                .SelectMany(t => t.schedule)
                 // 空きのみ
                 .Where(s => s.data.Count == 0);
             foreach (var s in schedules)
@@ -549,7 +546,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var elm = free.First();
                 var s = washList.TimeTable.Last().schedule.Last();
                 elm.DT_WORKSTART = s.StartTime;
-                elm.DT_WORKCOMP = s.EndTime;
                 s.data.Add(elm);
                 washList.data.Add(elm);
                 free.RemoveAt(0);
@@ -811,7 +807,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     foreach (TimeSchedule s in t.schedule)
                     {
                         // 指定の時間帯にあるかつデータが含まれているか確認する
-                        if (IsInTime(s.StartTime, s.EndTime, wData.DT_WORKSTART) == true && s.data.Count > 0)
+                        if (s.IsInTime(wData.DT_WORKSTART) && s.data.Count > 0)
                         {
                             setData.kbScSuport = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
                             break;
