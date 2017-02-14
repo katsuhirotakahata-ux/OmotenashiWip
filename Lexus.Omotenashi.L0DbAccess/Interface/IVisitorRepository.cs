@@ -241,7 +241,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vclCd"></param>
         /// <param name="dto"></param>
         /// <returns></returns>
-        int SetReservID(string kaisyaCd, string tenpoCd, VehicleWashReserDTO dto);
+        int SetReservID(string kaisyaCd, decimal rttCd, decimal vclCd, VehicleWashReserDTO dto);
 
         /// <summary>
         /// 車両作業実績内の洗車情報を更新
