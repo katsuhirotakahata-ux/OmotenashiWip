@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
 
         /// <summary>
-        /// AreaListタグ用クラス
+        /// CarWashInfoタグ用クラス
         /// </summary>
         /// <remarks></remarks>
         public class CarWashList
@@ -329,11 +329,25 @@ namespace Lexus.Omotenashi.L3Biz.Models
             private string outRyui;
 
             /// <summary>
+            /// Sntagymeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Sntagyme", IsNullable = true)]
+            private string outSntagyme;
+
+            /// <summary>
             /// FgSeisoタグの定義
             /// </summary>
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgSeiso", IsNullable = true)]
             private string outFgSeiso;
+
+            /// <summary>
+            /// FgServiceタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgService", IsNullable = true)]
+            private string outFgService;
 
             /// <summary>
             /// CdVehicleタグ用のプロパティ
@@ -402,7 +416,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// Capacityタグ用のプロパティ
+            /// Siyouseiタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
@@ -506,6 +520,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// Sntagymeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Sntagyme", IsNullable = true)]
+            public string Sntagyme
+            {
+                get { return outSntagyme; }
+                set { outSntagyme = value; }
+            }
+
+            /// <summary>
             /// FgSeisoタグ用のプロパティ
             /// </summary>
             /// <value></value>
@@ -516,6 +543,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outFgSeiso; }
                 set { outFgSeiso = value; }
+            }
+
+            /// <summary>
+            /// FgServiceタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgService", IsNullable = true)]
+            public string FgService
+            {
+                get { return outFgService; }
+                set { outFgService = value; }
             }
         }
 
@@ -644,6 +684,20 @@ namespace Lexus.Omotenashi.L3Biz.Models
             private string outRyui;
 
             /// <summary>
+            /// Sntagymeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Sntagyme", IsNullable = true)]
+            private string outSntagyme;
+
+            /// <summary>
+            /// FgServiceタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgService", IsNullable = true)]
+            private string outFgService;
+
+            /// <summary>
             /// CdVehicleタグ用のプロパティ
             /// </summary>
             /// <value></value>
@@ -811,6 +865,32 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outRyui; }
                 set { outRyui = value; }
+            }
+
+            /// <summary>
+            /// Sntagymeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Sntagyme", IsNullable = true)]
+            public string Sntagyme
+            {
+                get { return outSntagyme; }
+                set { outSntagyme = value; }
+            }
+
+            /// <summary>
+            /// FgServiceタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgService", IsNullable = true)]
+            public string FgService
+            {
+                get { return outFgService; }
+                set { outFgService = value; }
             }
         }
     }

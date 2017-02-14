@@ -139,7 +139,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 newItem.MJ_COLOR = item.color;
                 newItem.NO_NOSEIRI = item.addNumber;
                 newItem.MJ_RYUUI = item.ryui;
+                newItem.MJ_SNTAGYME = item.Sntagyme;    // 受付時その他ご用命
                 newItem.FG_SITSUSEISO = item.InteriorOnly;
+                newItem.FG_SERVICE = item.FgService;    // サービス判断フラグ
                 list.Add(newItem);
             }
 
@@ -187,6 +189,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 newItem.MJ_COLOR = item.color;
                 newItem.NO_NOSEIRI = item.addNumber;
                 newItem.MJ_RYUUI = item.ryui;
+                newItem.MJ_SNTAGYME = item.Sntagyme;    // 受付時その他ご用命
+                newItem.FG_SERVICE = item.FgService;    // サービス判断フラグ
                 list.Add(newItem);
             }
 
@@ -245,9 +249,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         TmKanryo = info.DT_SAGYOKANRYO,
                         Syasyu = info.MJ_SYAMEI,
                         Iro = info.MJ_COLOR,
-                        Syaban = info.KJ_RIKUSIM + " " + info.KB_NOSYASYU  + " " + info.CD_NOGYOTAID  + " " + info.NO_NOSEIRI,
+                        Syaban = info.NO_NOSEIRI,
                         Ryui = info.MJ_RYUUI,
+                        Sntagyme = info.MJ_SNTAGYME,
                         FgSeiso = info.FG_SITSUSEISO,
+                        FgService = info.FG_SERVICE,
                     });
                 }
             }
@@ -274,8 +280,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         TmKanryo = info.DT_SAGYOKANRYO,
                         Syasyu = info.MJ_SYAMEI,
                         Iro = info.MJ_COLOR,
-                        Syaban = info.KJ_RIKUSIM + " " + info.KB_NOSYASYU + " " + info.CD_NOGYOTAID + " " + info.NO_NOSEIRI,
+                        Syaban = info.NO_NOSEIRI,
                         Ryui = info.MJ_RYUUI,
+                        Sntagyme = info.MJ_SNTAGYME,
+                        FgService = info.FG_SERVICE,
                     });
                 }
             }
