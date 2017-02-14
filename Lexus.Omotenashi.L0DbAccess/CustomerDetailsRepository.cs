@@ -626,6 +626,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " AND t101.CD_CSTMR = t225.CD_CSTMR "
               + " AND (t101.CD_RTT IS NULL OR t101.CD_RTT = t225.CD_RTT) "
               + " AND t101.DT_YOYAKU = :DT_YOYAKU "
+              + " AND (t101.KB_DELETE IS NULL OR t101.KB_DELETE = '0') "
               + "WHERE t225.CD_RTT = :CD_RTT "
               + "ORDER BY t101.TM_YOTEI ";
 
