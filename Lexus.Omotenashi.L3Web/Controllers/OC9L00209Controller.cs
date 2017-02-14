@@ -120,12 +120,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 this.Context.Start();
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00209", this.Context);
-                l0Context.CustomerDetailsService.ReserveCarWash(kaisyaCd, tenpoCd, yoyakuId, vclCd, yoyakuDate, yoyakuTime);
+                string endTime = l0Context.CustomerDetailsService.ReserveCarWash(kaisyaCd, tenpoCd, yoyakuId, vclCd, yoyakuDate, yoyakuTime);
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return "OK:" + endTime;
             }
             catch (Exception ex)
             {

@@ -793,13 +793,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="vclCd"></param>
         /// <param name="yoyakuDate"></param>
         /// <param name="yoyakuTime"></param>
-        public void ReserveCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd, string yoyakuDate, string yoyakuTime)
+        public string ReserveCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd, string yoyakuDate, string yoyakuTime)
         {
-            string s = string.Format("{0}/{1}/{2} {3}:{4}",  
+            string s = string.Format("{0}/{1}/{2} {3}:{4}",
                 yoyakuDate.Substring(0, 4), yoyakuDate.Substring(4, 2), yoyakuDate.Substring(6, 2),
                 yoyakuTime.Substring(0, 2), yoyakuTime.Substring(2, 2));
             DateTime dt = DateTime.Parse(s);
-            var info = ServiceContext.VehicleWash.SetReservWash(kaisyaCd, tenpoCd, "1", vclCd, yoyakuId, null, dt);
+            var info = ServiceContext.VehicleWash.SetReservDetail(kaisyaCd, tenpoCd, vclCd, yoyakuId, dt);
             if (info.Result != 0)
             {
                 // 洗車予約に失敗
@@ -807,6 +807,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Error(msg);
                 //throw new InvalidOperationException(msg);
             }
+            string date = info.WashEndTime.ToString("yyyyMMdd");
+            string time = info.WashEndTime.ToString("HHmm");
+            DbContext.CustomerDetails.UpdateReservationWorkEnd(yoyakuId, date, time);
+            return date + time;
         }
 
         /// <summary>
@@ -827,6 +831,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     string msg = string.Format("VehicleWash.SetReservWashCancel count: {0}", count);
                     Log.Error(msg);
                 }
+                DbContext.CustomerDetails.UpdateReservationWorkEnd(yoyakuId, string.Empty, string.Empty);
             }
             catch (ApplicationException ex)
             {

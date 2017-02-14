@@ -151,18 +151,7 @@ SC9L10103.CLOSE_MODE_CANCEL = 2;
  */
 SC9L10103.close = function(mode) {
   if (mode == SC9L10103.CLOSE_MODE_CANCEL) {
-    // 順にキャンセル
-    SC9L10103.showLoading();
-    OC9L00209.cancel()
-    .done(function() {
-      // 全データのキャンセルが完了
-      SC9L10103.hideLoading();
-    })
-    .fail(function(msg) {
-      // エラーが発生
-      alert(msg);
-      SC9L10103.hideLoading();
-    });
+    SC9L10103.cancel();
   }
 
   $('#common-details').fadeOut('fast');
@@ -176,6 +165,24 @@ SC9L10103.close = function(mode) {
       window.parent.SC9L10101.cancelDetailsDialog(SC9L10103.vclCd, SC9L10103.cstmrCd);
     }
   }
+};
+
+/**
+ * キャンセル処理
+ */
+SC9L10103.cancel = function() {
+  // 順にキャンセル
+  SC9L10103.showLoading();
+  OC9L00209.cancel()
+  .done(function() {
+    // 全データのキャンセルが完了
+    SC9L10103.hideLoading();
+  })
+  .fail(function(msg) {
+    // エラーが発生
+    alert(msg);
+    SC9L10103.hideLoading();
+  });
 };
 
 /**
@@ -242,4 +249,4 @@ SC9L10103.checkDate = function() {
     yoyakuDate + yoyakuTime < date + time) {
     return '過去の日時は登録できません。';
   }
-}
+};

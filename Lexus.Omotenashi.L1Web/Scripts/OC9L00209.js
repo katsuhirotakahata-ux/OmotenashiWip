@@ -213,7 +213,7 @@ OC9L00209.cancel = function() {
         'yoyakuTime': reserve.originalYoyakuTime,
       },
       success: function(msg) {
-        if (msg == 'OK') {
+        if (msg.substr(0, 3) == 'OK:') {
           OC9L00209.carWashReserveExists = true;
           dfd.resolve();
         } else {
@@ -658,7 +658,14 @@ OC9L00209.setReservationLCarWash = function(reserve) {
     $('#OC9L00209-workend-row').hide();
   }
 
-  $('#OC9L00209-delivery-row').hide();
+  if (reserve.deliveryDate || reserve.deliveryTime) {
+    $('#OC9L00209-delivery-row').show();
+    $('#OC9L00209-delivery-date').text(OC9L00209.toMMsDD(reserve.deliveryDate));
+    $('#OC9L00209-delivery-time').text(OC9L00209.toHHcMM(reserve.deliveryTime));
+  } else {
+    $('#OC9L00209-delivery-row').hide();
+  }
+
   $('#OC9L00209-daisya-row').hide();
   $('#OC9L00209-memo-row').hide();
 };
@@ -741,30 +748,21 @@ OC9L00209.setReservationLOther = function(reserve) {
 
   $('#OC9L00209-mokuteki').text(reserve.mokutekiNamePc || '');
   $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
+  $('#OC9L00209-nyusyukko').hide();
+  $('#OC9L00209-nyusyukko-input').hide();
+  $('#OC9L00209-nyusyukko-select').hide();
   if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
-    $('#OC9L00209-nyusyukko').text(reserve.mokutekiNamePc || '');
     $('#OC9L00209-nyusyukko-input').val(reserve.mokutekiNamePc || '');
-  } else {
-    $('#OC9L00209-nyusyukko').hide();
-    $('#OC9L00209-nyusyukko-input').hide();
-    $('#OC9L00209-nyusyukko-select').hide();
   }
   if (reserve.status == OC9L00209.STATUS_YOTEI && OC9L00209.reservation.reserveList.length == 1) {
     $('#OC9L00209-mokuteki').hide();
     $('#OC9L00209-mokuteki-select').show();
     if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
-      $('#OC9L00209-nyusyukko').hide();
       $('#OC9L00209-nyusyukko-input').show();
-      $('#OC9L00209-nyusyukko-select').hide();
     }
   } else {
     $('#OC9L00209-mokuteki').show();
     $('#OC9L00209-mokuteki-select').hide();
-    if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
-      $('#OC9L00209-nyusyukko').show();
-      $('#OC9L00209-nyusyukko-input').hide();
-      $('#OC9L00209-nyusyukko-select').hide();
-    }
   }
 
   if (reserve.workEndDate || reserve.workEndTime) {
@@ -959,8 +957,16 @@ OC9L00209.changeCarWashReserve = function() {
         'yoyakuTime': reserve.yoyakuTime,
       },
       success: function(msg) {
-        if (msg == 'OK') {
+        if (msg.substr(0, 3) == 'OK:') {
+          var endDate = msg.substr(3, 8);
+          var endTime = msg.substr(11, 4);
+          var res = OC9L00209.reservation.reserveList[0];
+          res.deliveryDate = endDate;
+          res.deliveryTime = endTime;
+          res.workEndDate = endDate;
+          res.workEndTime = endTime;
           OC9L00209.carWashReserveExists = true;
+          OC9L00209.setReservationItem(0);
           OC9L00209.hideLoading();
         } else {
           console.error(msg);
@@ -988,7 +994,13 @@ OC9L00209.changeCarWashReserve = function() {
       },
       success: function(msg) {
         if (msg == 'OK') {
+          var res = OC9L00209.reservation.reserveList[0];
+          res.deliveryDate = '';
+          res.deliveryTime = '';
+          res.workEndDate = '';
+          res.workEndTime = '';
           OC9L00209.carWashReserveExists = false;
+          OC9L00209.setReservationItem(0);
           OC9L00209.hideLoading();
         } else {
           console.error(msg);

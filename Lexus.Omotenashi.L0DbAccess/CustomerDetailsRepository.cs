@@ -1006,6 +1006,33 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 予約の作業終了日時を更新します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="date">作業終了日付</param>
+        /// <param name="time">作業終了時刻</param>
+        public void UpdateReservationWorkEnd(decimal cdYoyaku, string date, string time)
+        {
+            string sql =
+                "UPDATE TVWL101T SET "
+              + "DD_HKYOTEI = :DD_HKYOTEI, "
+              + "TM_HKYOTEI = :TM_HKYOTEI, "
+              + "DD_SGYOED = :DD_SGYOED, "
+              + "TM_SGYOED = :TM_SGYOED "
+              + "WHERE CD_YOYAKU = :CD_YOYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DD_HKYOTEI", date);
+            command.Add(":TM_HKYOTEI", time);
+            command.Add(":DD_SGYOED", date);
+            command.Add(":TM_SGYOED", time);
+            command.Add(":CD_YOYAKU", cdYoyaku);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
         /// ToDoリストを取得します。
         /// </summary>
         /// <param name="cdTodoId">ToDoリストID</param>

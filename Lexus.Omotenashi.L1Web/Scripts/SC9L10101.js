@@ -802,6 +802,8 @@ SC9L10101.deleteReservation = function (yoyakuCd, close) {
         console.error(data);
         alert('予約の削除に失敗しました');
       } else if (close) {
+        // 詳細画面のキャンセル処理を行う
+        document.getElementById(SC9L10101.detailsDialogId).contentWindow.SC9L10103.cancel();
         // 詳細画面を閉じる
         SC9L10101.registDetailsDialog();
       } else {
