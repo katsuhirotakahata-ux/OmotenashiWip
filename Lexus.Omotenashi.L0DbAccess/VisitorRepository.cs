@@ -1037,9 +1037,36 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="vclCd"></param>
         /// <returns></returns>
-        public VehicleWashReserDTO GetVehileWashInfo(string kaisyaCd, string tenpoCd, string rttCd, decimal vclCd)
+        public VehicleWashReserDTO GetVehileWashInfo(decimal rttCd)
         {
-            return new VehicleWashReserDTO();
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録(洗車予約情報を取得)(AC9L30312)");
+            sb.AppendLine(" SELECT                                           ");
+            sb.AppendLine("   L225T.CD_YOYAKU,    -- 予約ID                  ");
+            sb.AppendLine("   L315T.DD_WASHPLAN,  -- 洗車計画日               ");
+            sb.AppendLine("   L315T.NO_WASH       -- 洗車No                  ");
+            sb.AppendLine(" FROM                                             ");
+            sb.AppendLine("   TVWL225T L225T                                 ");
+            sb.AppendLine(" LEFT JOIN TVWL306T L306T                         ");
+            sb.AppendLine("        ON L225T.CD_RTT = L306T.CD_RTT            ");
+            sb.AppendLine(" LEFT JOIN TVWL315T L315T                         ");
+            sb.AppendLine("        ON L306T.CD_RTT = L315T.CD_RTT            ");
+            sb.AppendLine(" WHERE                                            ");
+            sb.AppendLine("       L225T.CD_RTT = :CD_RTT                     ");
+            sb.AppendLine(" ORDER BY L315T.NO_WASH DESC                      ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_RTT", rttCd);
+                var dt = new DataTable();
+                Fill(dt, cmd);
+
+                var dto = new VehicleWashReserDTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                return dto;
+            }
         }
 
         /// <summary>

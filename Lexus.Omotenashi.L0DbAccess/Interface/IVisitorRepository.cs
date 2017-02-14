@@ -223,7 +223,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="vclCd"></param>
         /// <returns></returns>
-        VehicleWashReserDTO GetVehileWashInfo(string kaisyaCd, string tenpoCd, string rttCd, decimal vclCd);
+        VehicleWashReserDTO GetVehileWashInfo(decimal rttCd);
 
         /// <summary>
         /// 車両ステータス内の洗車情報を更新
