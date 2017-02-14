@@ -16,14 +16,16 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     [TestClass]
     public class VehicleWashServiceUnitTest
     {
+        // 引数
+        private string cdKaisya = "01";
+        private string cdTenpo = "77 ";
+
         [TestMethod]
         public void CreateTimeScheduleTest()
         {
             var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
-            var cdKaisya = "01";
-            string cdTenpo = "77 ";
             string targetDate = DateTime.Now.ToString("yyyyMMdd");
 
             // L0DbContextクラスでないと駄目
@@ -42,8 +44,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var accessor = new PrivateObject(l0context.VehicleWash);
 
             // 引数
-            var cdKaisya = "01";
-            string cdTenpo = "77 ";
             string targetDate = DateTime.Now.ToString("yyyyMMdd");
 
             // L0DbContextクラスでないと駄目
@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     delete = false,
                     DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
                     DT_WORKCOMP = baseDate.AddMinutes(-20 * i).AddSeconds(-1),
-                    KB_RESERV = "01",
+                    KB_RESERV = L3Constant.DB.KB_RESERV.FREE,
                     NO_WASH = 1
                 });
             }
@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     delete = false,
                     DT_WORKSTART = baseDate.AddMinutes(-20 - 20 * i),
                     DT_WORKCOMP = baseDate.AddMinutes(-20 * i).AddSeconds(-1),
-                    KB_RESERV = "02",
+                    KB_RESERV = L3Constant.DB.KB_RESERV.RESERV,
                     NO_WASH = 1
                 });
             }
@@ -94,7 +94,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 };
             var ret = accessor.Invoke("CreateWashPlan", cdKaisya, cdTenpo, targetDate, mode, targetList) as WashWaitList;
 
-            Assert.AreEqual(null, ret.data);
+            Assert.AreNotEqual(null, ret.data);
         }
 
         [TestMethod]
@@ -104,8 +104,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
-            var cdKaisya = "01";
-            string cdTenpo = "77 ";
             string targetDate = DateTime.Now.ToString("yyyyMMdd");
 
             // L0DbContextクラスでないと駄目
@@ -135,14 +133,12 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
-            var cdKaisya = "01";
-            string cdTenpo = "77 ";
             string targetDate = DateTime.Now.ToString("yyyyMMdd");
             
             // 引数
             List<TimeTable> timeSchedule =
                 accessor.Invoke("CreateTimeSchedule", cdKaisya, cdTenpo, targetDate) as List<TimeTable>;
-            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
+            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashReserv;
             string div = "0";
             VehicleWashReservInfo reservData = new VehicleWashReservInfo()
                 {
@@ -166,18 +162,18 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
+            decimal cdVcl = 1;
+
             // 引数
-            string cdKaisya = "01";
-            string cdTenpo = "77 ";
             string targetDate = DateTime.Now.ToString("yyyyMMdd");
             int washNo = (int)accessor.Invoke("GetNextWashNo", cdKaisya, cdTenpo, targetDate);
             SetReservWashInfo setData = new SetReservWashInfo()
                 {
-                    cdKaisya = "01",
-                    cdTenpo = "77 ",
-                    cdVcl = 1,
-                    kbLink = "0",
-                    kbScSuport = "0",
+                    cdKaisya = cdKaisya,
+                    cdTenpo = cdTenpo,
+                    cdVcl = cdVcl,
+                    kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                    kbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE,
                     Result = 0,
                     rttId = null,
                     WaitTime = 90,
@@ -187,10 +183,48 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                     WashStartTime = DateTime.Now.AddMinutes(-20),
                     yoyakuId = null
                 };
-            string div = "0";
+            string div = "1";
 
             int ret =
                 (int)accessor.Invoke("SetFixedReservWash", setData, div);
+
+            ret = (int)accessor.Invoke("SetReservWashCancel", cdKaisya, cdTenpo, cdVcl, targetDate, washNo);
+        }
+
+        [TestMethod]
+        public void GetWashWaitTimeTest()
+        {
+            var l0context = new L0ServiceContext("MOCK");
+            var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
+            var accessor = new PrivateObject(l0context.VehicleWash);
+
+            int ret =
+                (int)accessor.Invoke("GetWashWaitTime", cdKaisya, cdTenpo);
+            Assert.AreNotEqual(0, ret);
+        }
+
+        [TestMethod]
+        public void SetWorkStartTimeTest()
+        {
+            var l0context = new L0ServiceContext("MOCK");
+            var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
+            var accessor = new PrivateObject(l0context.VehicleWash);
+
+            string targetDate = DateTime.Now.ToString("yyyyMMdd");
+            var tt = accessor.Invoke("CreateTimeSchedule", cdKaisya, cdTenpo, targetDate) as List<TimeTable>;
+
+            var dto = new WashInfoDTO()
+                {
+                    CD_RTT = 1,
+                    CD_VCL = 1,
+                    CD_YOYAKU = 1,
+                    cstmrInfo = new WashCustomerInfo(),
+                    DD_WASHPLAN = targetDate,
+                    delete = false,
+                    DT_WORKCOMP = DateTime.Now,
+                    KB_RESERV = L3Constant.DB.KB_RESERV.FREE
+                };
+            var ret = (WashInfoDTO)accessor.Invoke("SetWorkStartTime", tt, dto);
         }
     }
 }

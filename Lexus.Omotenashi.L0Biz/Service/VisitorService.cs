@@ -231,6 +231,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Trace(string.Format("GetCarWashReservation Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
                     VehicleWashReservationDTO vehicleWashInfoDTO = DbContext.VisitorRepository.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, vclid);
 
+                    // 車両作業実績の作業実績Noの最大値を取得
+                    Log.Trace(string.Format("CountMaxVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
+                    int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, vclid) + 1;
+                    vehicleWashInfoDTO.noWorkact = nextNoWorkAct;
+
+                    // 車両作業実績テーブルにレコード追加
+                    Log.Trace(string.Format("InsertVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}, nextNoWorkAct:{2}, carWashDTO:{3}"
+                        , kaisyaCd, vclid, nextNoWorkAct, vehicleWashInfoDTO));
+                    DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, tenpoCd, rttCd, vclid, vehicleWashInfoDTO);
+
+                    if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
+                    {
+                        // 予約情報再取得
+                        Log.Trace(string.Format("GetCurrentCarWashReservation Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
+                        vehicleWashInfoDTO = DbContext.VisitorRepository.GetCurrentCarWashReservation(kaisyaCd, vclid);
+
+                        // 車両ステータス更新
+                        DbContext.VisitorRepository.UpdateVehicleStatusWashInfo(kaisyaCd, vclid, vehicleWashInfoDTO);
+
+                        // 車両作業実績更新
+                        DbContext.VisitorRepository.UpdateVehicleWorkJissekiWashInfo(kaisyaCd, vclid, vehicleWashInfoDTO.cdYoyaku, vehicleWashInfoDTO.noWorkact, vehicleWashInfoDTO);
+                    }
+
                     // 来店目的が、洗車(20)、洗車(内装清掃)(21)の場合、
                     // 来店目的が、サービス(10)、サービス飛込(40)かつ予約IDが無いの場合
                     if (((raitenInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
@@ -247,16 +270,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Log.Trace(string.Format("GetCarWashReservation 2nd Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
                         vehicleWashInfoDTO = DbContext.VisitorRepository.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, vclid);
                     }
-
-                    // 車両作業実績の作業実績Noの最大値を取得
-                    Log.Trace(string.Format("CountMaxVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}", kaisyaCd, vclid));
-                    int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, vclid) + 1;
-                    vehicleWashInfoDTO.noWorkact = nextNoWorkAct;
-
-                    // 車両作業実績テーブルにレコード追加
-                    Log.Trace(string.Format("InsertVehicleWorkJisseki Begin. kaisyaCd:{0}, vclCd:{1}, nextNoWorkAct:{2}, carWashDTO:{3}"
-                        , kaisyaCd, vclid, nextNoWorkAct, vehicleWashInfoDTO));
-                    DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, tenpoCd, rttCd, vclid, vehicleWashInfoDTO);
 
                     // レコードが存在しない場合は、レコードを作成する
                     if (result == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)

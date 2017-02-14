@@ -467,6 +467,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string NYUSYUKKO_NOSYA = "22";
 
         /// <summary>
+        /// 来店予定のステータス
+        /// </summary>
+        private const string STATUS_RAITEN_YOTEI = "01";
+
+        /// <summary>
         /// 予約時間入力表示間隔のデフォルト値
         /// </summary>
         private const int RESERVATION_TIME_INTERVAL_DEFAULT = 15;
@@ -554,6 +559,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 reserve.CdKaisya = cdKaisya;
                 reserve.CdTenpo = cdTenpo;
                 reserve.DtYoyaku = DateTime.Now.ToString("yyyyMMdd");
+                reserve.CdStatus = STATUS_RAITEN_YOTEI;
                 reserve.Checked = true;
                 data.ReserveList.Add(reserve);
             }
