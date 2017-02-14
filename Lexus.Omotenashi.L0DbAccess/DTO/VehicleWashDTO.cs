@@ -242,7 +242,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             }
             else
             {
-                return 60 / this.NO_HOURSPEC;
+                return (int)Math.Ceiling((60.0 / this.NO_HOURSPEC));
             }
         }
     }
