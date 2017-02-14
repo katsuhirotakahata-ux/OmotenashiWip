@@ -590,12 +590,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     if (mainCstId == 0)
                     {
                         // 取得できない場合は、名義人の顧客IDを指定
-                        rnt = l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
+                        rnt = l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId, SyaryoId);
                     }
                     else
                     {
                         // 取得できる場合は、メインとなる顧客の顧客IDを指定
-						l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
+                        l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId);
                     }
 
                     if (rnt == 0)

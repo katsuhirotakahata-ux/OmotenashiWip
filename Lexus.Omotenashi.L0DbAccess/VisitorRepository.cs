@@ -1209,6 +1209,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     , TVWL313T.CD_KSNKINO   = :PROGRAM_ID         ");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA                      ");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO                        ");
+            sb.AppendLine("   AND CD_VCL = :CD_VCL                        ");
             sb.AppendLine("   AND NO_WORKACT = :NO_WORKACT                        ");
 
             using (DbCommand cmd = Connection.CreateCommand())
@@ -1224,6 +1225,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_VCL", vclCd);
                 cmd.Add(":NO_WORKACT", workactno);
                 cmd.Add(":DD_WASHPLAN", dto.ddWashplan);
                 cmd.Add(":NO_WASH", dto.noWash);
