@@ -175,12 +175,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(div))
                 throw new ArgumentException("Argment Err (div)");
 
-            if (rttId.HasValue) {
-                if (DbContext.VehicleWash.GetMatiGaishutsu(cdKaisya, cdTenpo, rttId.Value) == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
-                {
-                    WashCompTime.AddHours(-1);
-                }
+            bool outFlag = false;
+            if (rttId.HasValue && DbContext.VehicleWash.GetMatiGaishutsu(cdKaisya, cdTenpo, rttId.Value) == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+            {
+                outFlag = true;
             }
+
+            if (outFlag) 
+                WashCompTime.AddHours(-1);
+
 
             // 洗車完了予定日時を文字列変換する
             string washCompTimeStr = WashCompTime.ToString("yyyyMMdd");
@@ -202,9 +205,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
 
             // 予約登録
-            WashWaitInfo washWaitInfodata = this.GetFreeWashFrame(WashListType.WashReserv, washWaitList.TimeTable, vehicleWashReservInfoData);
-
-            return washWaitInfodata;
+            if (outFlag)
+            {
+                // 外出時は固定枠
+                return this.GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, RESERV_RAITEN, vehicleWashReservInfoData);
+            }
+            else
+            {
+                return this.GetFreeWashFrame(WashListType.WashReserv, washWaitList.TimeTable, vehicleWashReservInfoData);
+            }
         }
 
         /// <summary>
@@ -692,39 +701,50 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 予約情報から探す
             foreach (TimeTable t in timeSchedule.Where(t => t.param.TM_WASHHOUR >= hour))
             {
-                result.WaitTime += t.GetUseTime;
-
                 // 空がある、但し最初の時は可変なので注意
                 if (!t.IsFull)
                 {
-                    var blank = t.schedule.First(s => s.data.Count == 0);
-
-                    result.Result = (int)ReservErr.OK;
-                    result.WashDate = targetDate.ToString("yyyyMMdd");
-                    result.WashNo = GetNextWashNo(reserv.cdKaisya, reserv.cdTenpo, result.WashDate);
-                    result.WaitTime += t.param.GetSpecTime();
-                    result.WashStartTime = blank.StartTime;
-                    result.WashEndTime = blank.EndTime;
-
-                    if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
+                    result.WaitTime += t.schedule.Where(s => s.data.Count != 0 || s.IsInTime(DateTime.Now))
+                        .Select(s => t.param.GetSpecTime())
+                        .Sum();
+                    var query = t.schedule.SkipWhile(s => s.data.Count != 0 || s.IsInTime(DateTime.Now));
+                    if (query.Any())
                     {
-                        // 予約情報を登録
-                        SetReservWashInfo sData = new SetReservWashInfo();
-                        sData.cdKaisya = reserv.cdKaisya;
-                        sData.cdTenpo = reserv.cdTenpo;
-                        sData.cdVcl = reserv.cdVcl;
-                        sData.yoyakuId = reserv.yoyakuId;
-                        sData.rttId = reserv.rttId;
-                        sData.WashEndTime = result.WashEndTime;
-                        sData.WashDate = result.WashDate;
-                        sData.WashNo = result.WashNo;
+                        var blank = query.First();
+                        result.Result = (int)ReservErr.OK;
+                        result.WashDate = targetDate.ToString("yyyyMMdd");
+                        result.WashNo = GetNextWashNo(reserv.cdKaisya, reserv.cdTenpo, result.WashDate);
+                        result.WaitTime += t.param.GetSpecTime();
+                        result.WashStartTime = blank.StartTime;
+                        result.WashEndTime = blank.EndTime;
 
-                        // 無料枠の取得
-                        int res = SetFreeReservWash(sData);
-                        if (res != 0)
-                            result.Result = (int)ReservErr.FreeReservErr;
+                        if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
+                        {
+                            // 予約情報を登録
+                            SetReservWashInfo sData = new SetReservWashInfo();
+                            sData.cdKaisya = reserv.cdKaisya;
+                            sData.cdTenpo = reserv.cdTenpo;
+                            sData.cdVcl = reserv.cdVcl;
+                            sData.yoyakuId = reserv.yoyakuId;
+                            sData.rttId = reserv.rttId;
+                            sData.WashStartTime = result.WashStartTime;
+                            sData.WashEndTime = result.WashEndTime;
+                            sData.WashDate = result.WashDate;
+                            sData.WashNo = result.WashNo;
+
+                            // 無料枠の取得
+                            int res = SetFreeReservWash(sData);
+                            if (res != 0)
+                                result.Result = (int)ReservErr.FreeReservErr;
+                        }
+                        break;
                     }
-                    break;
+                    else
+                    {
+                        // 時単位の末尾などの場合は次の時に移動
+                        result.WaitTime += t.GetUseTime;
+                        continue;
+                    }
                 }
             }
             return result;
