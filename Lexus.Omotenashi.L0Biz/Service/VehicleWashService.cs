@@ -551,7 +551,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     result.WashNo = 0;
                     result.WaitTime += timeSchedule[i].param.GetSpecTime();
                     result.WashStartTime = timeSchedule[i].schedule[(int)freeTime].StartTime;
-                    result.WashEndTime = timeSchedule[i].schedule[(int)freeTime].StartTime;
+                    result.WashEndTime = timeSchedule[i].schedule[(int)freeTime].EndTime;
 
                     if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
                     {
