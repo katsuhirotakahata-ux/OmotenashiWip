@@ -12,9 +12,17 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
+    // TODO サマリーを記載する
+    /// <summary>
+    /// 
+    /// </summary>
     class GetReservationBatchRepository : BaseRepository, IGetReservationBatchRepository
     {
         #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
         public GetReservationBatchRepository(BaseDbAccessContext context)
             : base(context)
         {
@@ -22,7 +30,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
 
         #region 定数
-        //一回の検索で取得する件数
+        /// <summary>
+        /// 一回の検索で取得する件数
+        /// </summary>
         const int pickCount = 1000;
         #endregion
 
@@ -463,41 +473,54 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         #endregion
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="CD_Kaisya"></param>
+        /// <param name="reservations"></param>
         private void GetCustomerAndCarInfo(string CD_Kaisya, IEnumerable<GetReservationBatchDTO> reservations)
         {
             foreach (var rsv in reservations.Where(a => !string.IsNullOrEmpty(a.CDOKYAKU)))
             {
                 BatchCustomerDTO customer = null;
                 BatchCarInfoDTO carinfo = null;
-
                 customer = GetCustomerFromAi21(CD_Kaisya, rsv.CDOKYAKU, rsv.CDTENPO);
                 if (customer == null)
                 {
                     customer = GetCustomerFromIcj(CD_Kaisya, rsv.CDOKYAKU);
                     if (customer == null)
                     {
-                        //TODO: from Noa
+                        // TODO NOAから顧客情報を取得する
                     }
                     else
                     {
-                        //ICJ車両取得
+                        // ICJ車両取得
                         carinfo = GetCarInfoFromIcj(rsv);
                     }
                 }
                 else
                 {
-                    //ai車両取得
+                    // ai車両取得
                     carinfo = GetCarInfoFromAi21(rsv);
                 }
 
-                //来店予定情報に顧客情報を埋め込み
+                // 来店予定情報に顧客情報を埋め込み
                 FillCustomerData(rsv, customer);
 
-                //来店予定情報に車両情報を埋め込み
+                // 来店予定情報に車両情報を埋め込み
                 FillCarInfoData(rsv, carinfo);
             }
         }
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="CD_Kaisya"></param>
+        /// <param name="CD_Okyaku"></param>
+        /// <param name="CD_TENPO"></param>
+        /// <returns></returns>
         private BatchCustomerDTO GetCustomerFromAi21(string CD_Kaisya, string CD_Okyaku, string CD_TENPO)
         {
             StringBuilder sb = new StringBuilder();
@@ -587,6 +610,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             return dtoCust;
         }
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="CD_KAISYA"></param>
+        /// <param name="CD_TENPO"></param>
+        /// <param name="CD_Okyaku"></param>
+        /// <returns></returns>
         private BatchTBAZ006MDTO GetSmbKokyakuTanto(string CD_KAISYA, string CD_TENPO, string CD_Okyaku)
         {
             string sql =
@@ -629,6 +660,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             return null;
         }
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="CD_Kaisya"></param>
+        /// <param name="CD_Okyaku"></param>
+        /// <returns></returns>
         private BatchCustomerDTO GetCustomerFromIcj(string CD_Kaisya, string CD_Okyaku)
         {
             StringBuilder sb = new StringBuilder();
@@ -704,6 +742,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             return dto;
         }
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="reservation"></param>
+        /// <param name="customer"></param>
         private void FillCustomerData(GetReservationBatchDTO reservation, BatchCustomerDTO customer)
         {
             if (customer != null)
@@ -733,6 +777,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
         }
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
         private BatchCarInfoDTO GetCarInfoFromAi21(GetReservationBatchDTO dto)
         {
             StringBuilder sb = new StringBuilder();
@@ -804,6 +854,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             return val;
         }
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
         private BatchCarInfoDTO GetCarInfoFromIcj(GetReservationBatchDTO dto)
         {
             StringBuilder sb = new StringBuilder();
@@ -880,6 +936,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             return val;
         }
 
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="reservation"></param>
+        /// <param name="carinfo"></param>
         private void FillCarInfoData(GetReservationBatchDTO reservation, BatchCarInfoDTO carinfo)
         {
             if (carinfo != null)
@@ -905,6 +967,16 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         #region NOA取得メソッド
+        // TODO サマリーを記載する
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cD_Kaisya"></param>
+        /// <param name="cD_Tenpo"></param>
+        /// <param name="dD_CurrentDate"></param>
+        /// <param name="dD_LastupdateFrom"></param>
+        /// <param name="dD_LastupdateTo"></param>
+        /// <returns></returns>
         private List<GetReservationBatchDTO> getReservationBatchFromNoa(string cD_Kaisya, string cD_Tenpo, string dD_CurrentDate, string dD_LastupdateFrom, string dD_LastupdateTo)
         {
             //システム由来を3(NOA)に設定

@@ -14,42 +14,42 @@ using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L1Batch
 {
+    // TODO サマリーを記載する
+    /// <summary>
+    /// 
+    /// </summary>
     class GetReservationBatch
     {
+        /// <summary>
+        /// メイン関数
+        /// </summary>
+        /// <param name="args">引数</param>
         static void Main(string[] args)
         {
-            //バッチ開始メッセージ、コンソール出力
+            // バッチ開始メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch BC9L10104", DateTime.Now);
-
-            //バッチ処理開始時間をログ出力
+            // バッチ処理開始時間をログ出力
             Log.Info(string.Format("GetReservationBatchStart. "));
-
-            //サービスコンテキスト生成
+            // サービスコンテキスト生成
             L1ServiceContext cont = new L1ServiceContext("BC9L10104");
-
-            //configから設定値を取得
+            // configから設定値を取得
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
             string[] tenpoCodes = ConfigurationManager.AppSettings["TenpoCode"].Split(',');
             string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
-
-            //設定値をログ出力
+            // 設定値をログ出力
             Log.Info(string.Format("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
                 , kaisyaCode, string.Join(",",tenpoCodes), strCurrentDate));
-
-            //設定値をコンソール出力
+            // 設定値をコンソール出力
             Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}, CurrentDate:{2}"
                 , kaisyaCode, string.Join(",", tenpoCodes), strCurrentDate);
-
             foreach (string tenpoCode in tenpoCodes)
             {
-                //他システムDB抽出 呼び出し
+                // 他システムDB抽出 呼び出し
                 cont.GetReservationBatch.GetReservationBatch(kaisyaCode, tenpoCode, strCurrentDate);
             }
-
-            //バッチ処理終了メッセージ、コンソール出力
+            // バッチ処理終了メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch BC9L10104", DateTime.Now);
-
-            //バッチ処理終了時間をログ出力
+            // バッチ処理終了時間をログ出力
             Log.Info(string.Format("GetReservationBatchEnd. "));
         }
     }
