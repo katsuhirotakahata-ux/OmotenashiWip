@@ -492,6 +492,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 開始時間を算出
                 .Select(r => SetWorkStartTime(washList.TimeTable, r)).ToList();
 
+            StringBuilder Progress = crtProgressLog(reserv);
+
             // 予約枠から詰め込む
             foreach (var r in reserv)
             {
@@ -557,7 +559,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             washList.data = washList.data.OrderBy(o => o.DT_WORKSTART).ToList();
 
             StringBuilder end = crtEndLog(washList);
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, start.ToString() + end.ToString());
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, start.ToString() + Progress.ToString() + end.ToString());
 
             return washList;
         }
@@ -573,6 +575,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ret.AppendLine(string.Format("CreateWashPlan: cdKaisya=\"{0}\", cdTenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode));
             ret.AppendLine("");
             ret.AppendLine(string.Format("【targetList】"));
+            for (int i = 0; i < targetList.Count; i++)
+                ret.AppendLine(getWashInfoLog(targetList[i]));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private StringBuilder crtProgressLog(List<WashInfoDTO> targetList)
+        {
+            StringBuilder ret = new StringBuilder();
+
+            ret.AppendLine("");
+            ret.AppendLine(string.Format("【progress】"));
             for (int i = 0; i < targetList.Count; i++)
                 ret.AppendLine(getWashInfoLog(targetList[i]));
 
