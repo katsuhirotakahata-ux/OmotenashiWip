@@ -887,6 +887,148 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
             return dto;
         }
+
+        /// <summary>
+        /// 車両ステータスの作業実績Noの更新
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="vehicleId">車両ID</param>
+        /// <param name="nextNoWorkAct">作業実績No</param>
+        /// <returns></returns>
+        public int UpdateNextVehicleWorkJisseki(string kaisyaCd, decimal vehicleId, int nextNoWorkAct)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録(車両ステータスの作業実績Noの更新)");
+            sb.AppendLine(" UPDATE                                              ");
+            sb.AppendLine("   TVWL306T                                          ");
+            sb.AppendLine(" SET                                                 ");
+            sb.AppendLine("   NO_WORKACT  = :NO_WORKACT                         ");
+            sb.AppendLine(" WHERE                                               ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                        ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                           ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":NO_WORKACT", nextNoWorkAct);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 洗車リストの情報を車両ステータスに反映
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="vehicleId">車両ID</param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        public int UpdateVehicleStatusWashInfo(string kaisyaCd, decimal vehicleId, VehicleWashReservationDTO vehicleWashInfoDTO)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録(洗車リストの情報を車両ステータスに反映)");
+            sb.AppendLine(" UPDATE                                                   ");
+            sb.AppendLine("   TVWL306T                                               ");
+            sb.AppendLine(" SET                                                      ");
+            sb.AppendLine("   NO_WASH     = :NO_WASH,                                ");
+            sb.AppendLine("   DD_WASHPLAN = :DD_WASHPLAN,                            ");
+            sb.AppendLine("   NO_WORKACT  = :NO_WORKACT,                            ");
+            sb.AppendLine("   DT_KOSIN    =  SYSTIMESTAMP,                           ");
+            sb.AppendLine("   CD_KSNSYA   = :USER_ID,                                ");
+            sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                              ");
+            sb.AppendLine(" WHERE                                                    ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                             ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                                ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":NO_WASH", vehicleWashInfoDTO.noWash);
+                cmd.Add(":DD_WASHPLAN", vehicleWashInfoDTO.ddWashplan ?? "");
+                cmd.Add(":NO_WORKACT", vehicleWashInfoDTO.noWorkact);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+
+        }
+
+        /// <summary>
+        /// 洗車リストの情報を車両作業実績に反映
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="vehicleId">車両ID</param>
+        /// <param name="yoyakuCd"></param>
+        /// <returns></returns>
+        public int UpdateVehicleWorkJissekiWashInfo(string kaisyaCd, decimal vehicleId, string yoyakuCd, int workActNo, VehicleWashReservationDTO vehicleWashInfoDTO)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録(洗車リストの情報を車両作業実績に反映)");
+            sb.AppendLine(" UPDATE                                                 ");
+            sb.AppendLine("   TVWL313T                                             ");
+            sb.AppendLine(" SET                                                    ");
+            sb.AppendLine("   CD_YOYAKU     =  :CD_YOYAKU,                         ");
+            sb.AppendLine("   DT_KOSIN      = SYSTIMESTAMP,                        ");
+            sb.AppendLine("   CD_KSNSYA     = :USER_ID,                            ");
+            sb.AppendLine("   CD_KSNKINO    = :PROGRAM_ID                          ");
+            sb.AppendLine(" WHERE                                                  ");
+            sb.AppendLine("       CD_KAISYA  = :CD_KAISYA                          ");
+            sb.AppendLine("   AND CD_VCL     = :CD_VCL                             ");
+            sb.AppendLine("   AND NO_WORKACT = :NO_WORKACT                         ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":CD_YOYAKU", vehicleWashInfoDTO.cdYoyaku ?? "");
+                cmd.Add(":NO_WORKACT", vehicleWashInfoDTO.noWorkact);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+
+        }
+
+        public VehicleWashReservationDTO GetCurrentCarWashReservation(string kaisyaCd, decimal vehicleId)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine(" -- 初期ステータス登録(車両の予約情報取得)(AC9L30312) ");
+            sb.AppendLine(" SELECT                              ");
+            sb.AppendLine("   L313T.NO_WORKACT,                 ");
+            sb.AppendLine("   L313T.NO_WASH,                    ");
+            sb.AppendLine("   L313T.DD_WASHPLAN,                ");
+            sb.AppendLine("   L313T.CD_YOYAKU                   ");
+            sb.AppendLine(" FROM                                ");
+            sb.AppendLine("   TVWL313T L313T                    ");
+            sb.AppendLine(" WHERE                               ");
+            sb.AppendLine("       L313T.CD_KAISYA = :CD_KAISYA  ");
+            sb.AppendLine("   AND L313T.CD_VCL    = :CD_VCL     ");
+            sb.AppendLine(" ORDER BY                            ");
+            sb.AppendLine("   L313T.NO_WORKACT DESC             ");
+            DbCommand cmd = Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_VCL", vehicleId);
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+
+            var dto = new VehicleWashReservationDTO();
+
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
         #endregion
     }
 }
