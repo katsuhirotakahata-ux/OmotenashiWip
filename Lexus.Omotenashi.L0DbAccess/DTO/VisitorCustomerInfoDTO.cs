@@ -66,5 +66,29 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_YOYAKU")]
         public string cdYoyaku { get; set; }
     }
+
+    /// <summary>
+    /// 洗車予約情報DTO
+    /// </summary>
+    public class VehicleWashReserDTO
+    {
+        /// <summary>
+        /// 計画日
+        /// </summary>
+        [Column("DD_WASHPLAN")]
+        public string ddWashplan { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column("NO_WASH")]
+        public int noWash { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("CD_YOYAKU")]
+        public string cdYoyaku { get; set; }
+    }
 }
 
