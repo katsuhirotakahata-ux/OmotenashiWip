@@ -14,9 +14,8 @@ using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L1Batch
 {
-    // TODO サマリーを記載する
     /// <summary>
-    /// 
+    /// 各他システムからおもてなし予約情報を作成するバッチ
     /// </summary>
     class GetReservationBatch
     {

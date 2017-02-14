@@ -12,9 +12,8 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
-    // TODO サマリーを記載する
     /// <summary>
-    /// 
+    /// おもてなし予約情報の元となる情報を各他システムから取得する
     /// </summary>
     class GetReservationBatchRepository : BaseRepository, IGetReservationBatchRepository
     {
@@ -473,12 +472,12 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         #endregion
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// 顧客情報・車両情報を取得する 
+        /// ai21, icjの順で顧客情報を検索し、見つかったシステムの車両情報を取得する
         /// </summary>
-        /// <param name="CD_Kaisya"></param>
-        /// <param name="reservations"></param>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="reservations">来店予定DTO</param>
         private void GetCustomerAndCarInfo(string CD_Kaisya, IEnumerable<GetReservationBatchDTO> reservations)
         {
             foreach (var rsv in reservations.Where(a => !string.IsNullOrEmpty(a.CDOKYAKU)))
@@ -513,14 +512,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
         }
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// ai21から顧客情報を取得する
         /// </summary>
-        /// <param name="CD_Kaisya"></param>
-        /// <param name="CD_Okyaku"></param>
-        /// <param name="CD_TENPO"></param>
-        /// <returns></returns>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Okyaku">お客様コード</param>
+        /// <param name="CD_TENPO">店舗コード</param>
+        /// <returns>顧客情報DTO</returns>
         private BatchCustomerDTO GetCustomerFromAi21(string CD_Kaisya, string CD_Okyaku, string CD_TENPO)
         {
             StringBuilder sb = new StringBuilder();
@@ -610,14 +608,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             return dtoCust;
         }
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// 顧客担当DBから担当SC情報を取得する
         /// </summary>
-        /// <param name="CD_KAISYA"></param>
-        /// <param name="CD_TENPO"></param>
-        /// <param name="CD_Okyaku"></param>
-        /// <returns></returns>
+        /// <param name="CD_KAISYA">会社コード</param>
+        /// <param name="CD_TENPO">店舗コード</param>
+        /// <param name="CD_Okyaku">お客様コード</param>
+        /// <returns>顧客担当DTO</returns>
         private BatchTBAZ006MDTO GetSmbKokyakuTanto(string CD_KAISYA, string CD_TENPO, string CD_Okyaku)
         {
             string sql =
@@ -660,13 +657,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             return null;
         }
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// i-CROP-jから顧客情報を取得する
         /// </summary>
-        /// <param name="CD_Kaisya"></param>
-        /// <param name="CD_Okyaku"></param>
-        /// <returns></returns>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Okyaku">お客様コード</param>
+        /// <returns>顧客情報DTO</returns>
         private BatchCustomerDTO GetCustomerFromIcj(string CD_Kaisya, string CD_Okyaku)
         {
             StringBuilder sb = new StringBuilder();
@@ -742,12 +738,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             return dto;
         }
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// 取得した顧客情報を予約情報DTOへ移送する
         /// </summary>
-        /// <param name="reservation"></param>
-        /// <param name="customer"></param>
+        /// <param name="reservation">予約情報DTO</param>
+        /// <param name="customer">顧客情報DTO</param>
         private void FillCustomerData(GetReservationBatchDTO reservation, BatchCustomerDTO customer)
         {
             if (customer != null)
@@ -777,12 +772,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
         }
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// ai21から車両情報を取得する
         /// </summary>
-        /// <param name="dto"></param>
-        /// <returns></returns>
+        /// <param name="dto">予約情報DTO</param>
+        /// <returns>車両情報DTO</returns>
         private BatchCarInfoDTO GetCarInfoFromAi21(GetReservationBatchDTO dto)
         {
             StringBuilder sb = new StringBuilder();
@@ -854,12 +848,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             return val;
         }
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// i-CROP-jから車両情報を取得する
         /// </summary>
-        /// <param name="dto"></param>
-        /// <returns></returns>
+        /// <param name="dto">予約情報DTO</param>
+        /// <returns>車両情報DTO</returns>
         private BatchCarInfoDTO GetCarInfoFromIcj(GetReservationBatchDTO dto)
         {
             StringBuilder sb = new StringBuilder();
@@ -936,11 +929,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             return val;
         }
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// 取得した車両情報を予約情報DTOへ移送する
         /// </summary>
-        /// <param name="reservation"></param>
+        /// <param name="reservation">予約情報DTO</param>
         /// <param name="carinfo"></param>
         private void FillCarInfoData(GetReservationBatchDTO reservation, BatchCarInfoDTO carinfo)
         {
@@ -967,17 +959,19 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         #region NOA取得メソッド
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// NOA予約情報を抽出し、NOA予約テーブルをリストで返します。
+        /// 抽出条件：対象の会社コード、店舗コードと一致するものかつ
+        /// 　　　　　活動予定テーブルの更新日時が最新更新日マスタの最新更新日自から最新更新日至のものかつ
+        /// 　　　　　活動予定テーブルの活動予定日が処理当日以降のもの
         /// </summary>
-        /// <param name="cD_Kaisya"></param>
-        /// <param name="cD_Tenpo"></param>
-        /// <param name="dD_CurrentDate"></param>
-        /// <param name="dD_LastupdateFrom"></param>
-        /// <param name="dD_LastupdateTo"></param>
-        /// <returns></returns>
-        private List<GetReservationBatchDTO> getReservationBatchFromNoa(string cD_Kaisya, string cD_Tenpo, string dD_CurrentDate, string dD_LastupdateFrom, string dD_LastupdateTo)
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_CurrentDate">処理当日</param>
+        /// <param name="DD_LastupdateFrom">最新更新日自</param>
+        /// <param name="DD_LastupdateTo">最新更新日至</param>
+        /// <returns>検索したNOAデータのリスト</returns>
+        private List<GetReservationBatchDTO> getReservationBatchFromNoa(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             //システム由来を3(NOA)に設定
             //list.ForEach(a => a.CDSRCSYS = 3);

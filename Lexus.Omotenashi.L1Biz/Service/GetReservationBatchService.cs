@@ -15,9 +15,8 @@ using Microsoft.VisualBasic;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
-    // TODO サマリーを記載する
     /// <summary>
-    /// 
+    /// 各他システムからの来店予定情報をおもてなし予約情報に取込
     /// </summary>
     public class GetReservationBatchService : BaseService<L1ServiceContext, L1DbAccessContext>, IGetReservationBatchService
     {
@@ -57,9 +56,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         const string strHikiwatasi = "2";
 
-        // TODO サマリーを記載する
         /// <summary>
-        /// 
+        /// 来店目的表示：洗車
         /// </summary>
         const string strCarwash = "洗車";
         /// <summary>
@@ -93,14 +91,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
         ///  顧客分類編集用定義 : CPO
         /// </summary>
         const string strKubunCPO = "2";
-        // TODO サマリーを記載する
         /// <summary>
-        ///  
+        ///  顧客新旧区分：新
         /// </summary>
         const string strSinsya = "新";
-        // TODO サマリーを記載する
         /// <summary>
-        ///  
+        ///  顧客新旧区分：ＣＰＯ
         /// </summary>
         const string strCPO = "ＣＰＯ";
 
@@ -148,13 +144,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             : base(serviceContext)
         {
         }
-        // TODO サマリーを記載する
+
         /// <summary>
         ///  他システムＤＢを抽出し、項目編集後「来店予定リストＤＢ」にマージします
         /// </summary>
-        /// <param name="strKaisya"></param>
-        /// <param name="strTenpo"></param>
-        /// <param name="strCurrentDate"></param>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <param name="strCurrentDate">処理日</param>
         public void GetReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
         {
             string noaConnection = string.Empty; //temporarily
