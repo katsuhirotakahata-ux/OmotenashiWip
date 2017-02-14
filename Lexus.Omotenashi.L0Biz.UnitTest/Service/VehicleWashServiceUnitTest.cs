@@ -17,8 +17,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     public class VehicleWashServiceUnitTest
     {
         // 引数
-        private string cdKaisya = "02";
-        private string cdTenpo = "108";
+        private string cdKaisya = "01";
+        private string cdTenpo = "77 ";
 
         [TestMethod]
         public void CreateTimeScheduleTest()
@@ -236,6 +236,20 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             decimal cdYoyaku = 1;
 
             var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, DateTime.Now) as WashWaitInfo;
+        }
+
+        [TestMethod]
+        public void  SetReservWashTest()
+        {
+            var l0context = new L0ServiceContext("MOCK");
+            var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
+            var accessor = new PrivateObject(l0context.VehicleWash);
+            string div = "1";
+            decimal cdVcl = 30;
+            decimal? cdYoyaku = 1;
+            decimal? rttId = 137;
+
+            var ret = (WashWaitInfo)accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, DateTime.Now);
         }
     }
 }

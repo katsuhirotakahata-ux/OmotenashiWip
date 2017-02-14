@@ -707,14 +707,30 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L315T.CD_YOYAKU,    -- 予約ID ");
             sb.AppendLine("   L315T.CD_RTT,       -- 来店通知ID ");
             sb.AppendLine("   L315T.KB_RESERV,    -- 予約区分 ");
-            sb.AppendLine("   L315T.DT_WORKCOMP   -- 作業完了予定時間 ");
+            sb.AppendLine("   L315T.DT_WORKCOMP,  -- 作業完了予定時間 ");
+            sb.AppendLine("   L225T.MJ_SNTAGYME,  -- 受付時その他ご用命 ");
+            sb.AppendLine("   CASE WHEN L012T.MJ_RYUUI IS NOT NULL AND L012T.MJ_RYUUI IS NOT NULL THEN CONCAT(L012T.MJ_RYUUI,CONCAT(',',L012T.MJ_RYUUI))");
+            sb.AppendLine("        WHEN L012T.MJ_RYUUI IS NOT NULL THEN L012T.MJ_RYUUI");
+            sb.AppendLine("        ELSE L012T.MJ_RYUUI");
+            sb.AppendLine("        END MJ_RYUUI,   ");
+            sb.AppendLine("   CASE WHEN L225T.CD_UMOKUTEKI = '10' OR         -- 10:サービス  ");
+            sb.AppendLine("             L225T.CD_UMOKUTEKI = '40'  -- 40:サービス飛込  ");
+            sb.AppendLine("        THEN '1' ELSE '' END FG_SERVICE -- サービス判断フラグ  ");
             sb.AppendLine(" FROM ");
             sb.AppendLine("   TVWL315T L315T ");
             sb.AppendLine(" LEFT  JOIN TVWL306T L306T  -- 車両ステータス ");
-            sb.AppendLine("        ON L315T.CD_KAISYA    = L306T.CD_KAISYA ");
-            sb.AppendLine("       AND L315T.CD_TENPO     = L306T.CD_TENPO ");
-            sb.AppendLine("       AND L315T.CD_VCL       = L306T.CD_VCL ");
-            sb.AppendLine(" LEFT JOIN TVWL313T L313T  -- 車両作業実績 ");
+            sb.AppendLine("         ON L315T.CD_KAISYA    = L306T.CD_KAISYA ");
+            sb.AppendLine("        AND L315T.CD_TENPO     = L306T.CD_TENPO ");
+            sb.AppendLine("        AND L315T.CD_VCL       = L306T.CD_VCL ");
+            sb.AppendLine("  LEFT JOIN TVWL225T L225T   -- 来店通知 ");
+            sb.AppendLine("         ON L306T.CD_KAISYA     = L225T.CD_KAISYA ");
+            sb.AppendLine("        AND L306T.CD_TENPO      = L225T.CD_TENPO ");
+            sb.AppendLine("        AND L306T.CD_RTT        = L225T.CD_RTT ");
+            sb.AppendLine("  LEFT JOIN TVWL012T L012T   -- おもてなし_留意事項 ");
+            sb.AppendLine("         ON L225T.CD_CSTMR      = L012T.CD_CSTMR ");
+            sb.AppendLine("        AND L225T.CD_KAISYA     = L012T.CD_KAISYA ");
+            sb.AppendLine("        AND L012T.CD_KOTEI      = :KYOTSU ");
+            sb.AppendLine("  LEFT JOIN TVWL313T L313T  -- 車両作業実績 ");
             sb.AppendLine("         ON L306T.CD_KAISYA   = L313T.CD_KAISYA ");
             sb.AppendLine("        AND L306T.CD_VCL      = L313T.CD_VCL ");
             sb.AppendLine("        AND L306T.NO_WORKACT  = L313T.NO_WORKACT ");
@@ -727,7 +743,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       OR ");
             sb.AppendLine("        (L313T.CD_WIPESTAT      = :CD_WIPESTAT_WORK -- 洗車ステータス(作業中:10) ");
             sb.AppendLine("         AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN))   -- 洗車社員コード ");
-
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -739,6 +754,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_WIPESTAT_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
                 cmd.Add(":CD_WIPESTAT_WORK", L3Constant.DB.CD_WIPESTAT.WORKING);
                 cmd.Add(":CD_WIPESYAIN", syainCd);
+                cmd.Add(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU);
 
                 Fill(dt, cmd);
                 var dtoList = new List<WashInfoDTO>();
@@ -1110,5 +1126,38 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         #endregion
+
+        public string GetMatiGaishutsu(string cdKaisya, string cdTenpo, decimal rttId)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 待ち外出区分取得(AC9L30914) --");
+            sb.AppendLine(" SELECT                           ");
+            sb.AppendLine("   L225T.KB_UMATIGAISYUTU         ");
+            sb.AppendLine(" FROM                             ");
+            sb.AppendLine("   TVWL225T L225T                 ");
+            sb.AppendLine(" WHERE                            ");
+            sb.AppendLine("       L225T.CD_KAISYA = :kaisya  ");
+            sb.AppendLine("   AND L225T.CD_TENPO  = :tenpo   ");
+            sb.AppendLine("   AND L225T.CD_RTT    = :rtt     ");
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":rtt", rttId);
+
+                Fill(dt, cmd);
+
+                if (dt.Rows.Count > 0)
+                {
+                    return dt.Rows[0][0] == DBNull.Value ? null : (string)dt.Rows[0][0];
+                }
+                else
+                {
+                    return null;
+                }
+            }
+        }
     }
 }
