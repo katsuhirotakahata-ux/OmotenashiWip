@@ -144,14 +144,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 待ち判定
             if (CdNyusyuko == "10")
             {   // 待ちの場合
-                //washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":")).AddMinutes(-15);
                 washCompDt = DateTime.Parse(ddSgyoEd.Insert(4, "/").Insert(7, "/") + " " + tmSgyoEd.Insert(2, ":"));
             }
             else 
             {   // 当日作業の場合
                 // 作業完了予定日時を洗車完了予定日時に設定する
-                //washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddHours(-1);
-                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-45);
+                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-60);
             }
             
             return washCompDt;        
