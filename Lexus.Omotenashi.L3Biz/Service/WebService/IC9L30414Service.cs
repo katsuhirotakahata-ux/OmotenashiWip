@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 ResultCode = retCode,
                 Message = msg,
-                DispKbn = string.Empty, // TODO:バレンタイン対応時点では空で返す。
+                DispKbn = "1", // TODO:バレンタイン対応時点では"1"固定で返す。
                 WaitTime = carWashWaitTime.ToString()
             };
 
