@@ -1,0 +1,149 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00402Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>顧客車両情報検索</title>
+	<meta name="Author" content="" charset="utf-8"/>
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00402.css">
+	
+	<!-- Script -->
+	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="~/Scripts/Common.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00402.js"></script>
+	
+</head>
+<body>
+	@Html.HiddenFor(model => model.displayMode)
+    @Html.HiddenFor(model => model.flgToho)
+    @Html.HiddenFor(model => model.MSG20123013)
+    @Html.HiddenFor(model => model.MSG20123014)
+    
+    <!-- Loading -->
+    <div id="SC9L00402_Loading" class="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- MainArea -->
+    <div class="popupMain">
+        <div class="closebtn">ⓧ</div>
+        <div class="popupHeader">顧客車両情報検索</div>
+        <!-- ContentsArea -->
+        <div class="popupContentsArea">
+            <div class="popupInputArea">
+                @if (!string.IsNullOrEmpty(Model.displayMode))
+                {
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle"></div>
+                        </li>
+                        <li>
+                            <div class="popupButton">徒歩</div>
+                        </li>
+                        <li>
+                            <label for="visitPurposeSel">来店入口</label>
+                            <select id="visitPurposeSel" class="visitPurposeSel" size="1">
+                                @if (Model.ItemList!=null)
+                                {
+                                    foreach (var item in Model.ItemList)
+                                    {
+                                        <option value="@item.CdGcamera">@item.MjGcameranm</option>
+                                    }
+                                }
+                            </select>
+                        </li>
+                    </ul>
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle">ナンバー</div>
+                        </li>
+                        <li>
+                            <input id="rikusimKj" class="regnumTxt" type="text" value="">
+                            <input id="noSyasyuKb" class="regnumTxt" maxlength="3" type="text" value="">
+                            <input id="noGyotaiCd" class="regnumTxt" maxlength="1" type="text" value="">
+                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                        </li>
+                    </ul>
+                }
+                else
+                {
+                    <ul class="inputRow">
+                    </ul>
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle">ナンバー</div>
+                        </li>
+                        <li>
+                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                        </li>
+                    </ul>
+                }
+               
+               <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">カナ氏名</div>
+                  </li>
+                  <li>
+                      <input id="KnOkyakuse" class="cstinfoTxt2" maxlength="30" type="text" value="">
+                      <input id="KnOkyakume" class="cstinfoTxt2" maxlength="30" type="text" value="">
+                  </li>
+                </ul>
+                <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">漢字氏名</div>
+                  </li>
+                  <li>
+                      <input id="KjOkyakum" class="cstinfoTxt" maxlength="120" type="text" value="" />
+                  </li>
+                </ul>
+                <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">TEL</div>
+                  </li>
+                  <li>
+                      <input id="NoTel" class="cstinfoTxt" maxlength="20" type="text" value="" />
+                  </li>
+               </ul>
+               <ul class="searchResultRow">
+                   <li>
+                       <div class="searchResultHeader">                       
+                           <table class="resultTblHead">
+                              <tr>
+                                 <th>ナンバー</th>
+                                 <th>車種(色)</th>
+                                 <th>お名前</th>
+                                 <th>TEL</th>
+                                 <th>担当店舗</th>
+                                 <th>担当SC</th>
+                                 <th>当日予約</th>
+                              </tr>
+                           </table>
+                       </div>
+                   </li>
+                   <li>
+                       <div class="searchResultDetail">
+                           @Html.Partial("_Detail", Model)
+                       </div>
+                   </li>
+               </ul>
+               <div id="searchCstVcl" class="popupButton2">検索</div>
+               <div id="createVcl" class="popupButton2">新規</div>
+            </div>
+        </div>
+        <!-- End ContentsArea -->
+    </div>
+	<!-- End MainArea -->
+</body>
+</html>
+
+<script type="text/javascript">
+    $(function () {
+        // 半角カナの入力制御
+        Common.setKanabox($('.cstinfoTxt2'), 30);
+    });
+</script>
