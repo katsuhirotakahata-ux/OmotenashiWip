@@ -110,6 +110,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string mjColor { get; set; }
 
         /// <summary>
+        /// 登録ＮＯ整理番号
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string noNoseiri { get; set; }
+
+        /// <summary>
         /// 車両ステータス
         /// </summary>
         [Column("CD_STTSWORK")]

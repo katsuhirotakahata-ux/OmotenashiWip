@@ -213,7 +213,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Tanto = customerInfo.TantoSCMei != null ? customerInfo.TantoSCMei : "",
                     Pair = customerInfo.TantoSCPMei != null ? customerInfo.TantoSCPMei : "",
                     Image = customerInfo.KaoImag != null ? System.IO.Path.Combine(strFacePath, customerInfo.KaoImag.Replace(@"\", "/")) : "",
-                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : ""
+                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : "",
+                    Mokuteki = customerInfo.Mokuteki ?? ""
                 };
 
                 // 活動目的の設定
@@ -237,7 +238,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
                     ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
                     WorkSituation = customerInfo.cdSttswork != null ? ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttswork) : "",
-                    DeliveryDate = dateTime != null ? dateTime.ToString("yyyy/MM/dd HH:mm:ss") : ""
+                    DeliveryDate = dateTime != null ? dateTime.ToString("yyyy/MM/dd HH:mm:ss") : "",
+                    CarNumber = customerInfo.noNoseiri ?? "",
                 };
 
                 // Results値の設定

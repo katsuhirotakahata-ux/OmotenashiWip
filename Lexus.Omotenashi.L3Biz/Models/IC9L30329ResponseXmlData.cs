@@ -1409,6 +1409,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// CarNumberタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarNumber", IsNullable = false)]
+            private string outCarNumber;
+
+            /// <summary>
+            /// CarNumberタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarNumber", IsNullable = false)]
+            public string CarNumber
+            {
+                get { return outCarNumber; }
+                set { outCarNumber = value; }
+            }
+
+            /// <summary>
             /// CarColorタグの定義
             /// </summary>
             /// <remarks></remarks>

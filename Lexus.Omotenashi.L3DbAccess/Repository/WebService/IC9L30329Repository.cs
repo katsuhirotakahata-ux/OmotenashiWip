@@ -85,6 +85,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L225T.CD_VCL   AS CD_VCL,");
                 sql.AppendLine("    L225T.MJ_SYASYU,");
                 sql.AppendLine("    L225T.MJ_COLOR,");
+                sql.AppendLine("    L225T.NO_NOSEIRI,");
                 sql.AppendLine("    CASE WHEN L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR");
                 sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
                 sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
@@ -202,6 +203,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L225T.CD_VCL   AS CD_VCL,");
                 sql.AppendLine("    L225T.MJ_SYASYU,");
                 sql.AppendLine("    L225T.MJ_COLOR,");
+                sql.AppendLine("    L225T.NO_NOSEIRI,");
                 sql.AppendLine("    CASE WHEN L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR");
                 sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
                 sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
