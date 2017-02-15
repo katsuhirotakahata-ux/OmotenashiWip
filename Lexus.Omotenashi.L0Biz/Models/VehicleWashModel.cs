@@ -335,11 +335,13 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 時間枠が全て埋まっているか確認
         /// </summary>
         /// <returns></returns>
-        public bool IsFull
+        public bool IsFull(int min)
         {
-            get {
-                return schedule.All(s => s.data.Count > 0);
-            }
+            var query = schedule.Where(s => min <= s.StartTime.Minute);
+            if (query.Any())
+                return query.All(s => s.data.Count > 0);
+            else
+                return true;
         }
 
         /// <summary>
@@ -347,22 +349,20 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// </summary>
         /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
         /// <returns></returns>
-        public int GetUseTime
+        public int GetUseTime(int min)
         {
-            get
+            // この時間帯がいっぱいか確認する
+            if (this.IsFull(min) == true)
             {
-                // この時間帯がいっぱいか確認する
-                if (this.IsFull == true)
-                {
-                    return 60;
-                }
-                else if (schedule.All(s => s.data.Count == 0)) {
-                    return 0;
-                }
-                else
-                {
-                    return schedule.Where(s => s.data.Count > 0).Select(s => param.GetSpecTime()).Sum();
-                }
+                return 60;
+            }
+            else if (schedule.All(s => s.data.Count == 0))
+            {
+                return 0;
+            }
+            else
+            {
+                return schedule.Where(s => s.data.Count > 0).Select(s => param.GetSpecTime()).Sum();
             }
         }
 

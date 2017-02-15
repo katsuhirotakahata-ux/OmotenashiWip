@@ -244,11 +244,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, targetDate, WashListType.WashWaitTime, list);
 
             // 予約登録情報を設定する
-            if (washWaitList.TimeTable.Exists(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsFull))
+            var isAfterTarget = new Func<TimeTable, bool>(t => (t.param.TM_WASHHOUR > targetDate.Hour && !t.IsFull(0)) ||
+                                                                t.param.TM_WASHHOUR == targetDate.Hour && !t.IsFull(targetDate.Minute));
+            if (washWaitList.TimeTable.FirstOrDefault(isAfterTarget) != null)
             {
                 // 空き枠取得
                 var blankFrame = washWaitList.TimeTable
-                        .First(t => t.param.TM_WASHHOUR >= targetDate.Hour && !t.IsFull)
+                        .First(isAfterTarget)
                         .schedule.First(s => s.data.Count == 0);
 
                 VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
@@ -733,12 +735,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (TimeTable t in timeSchedule.Where(t => t.param.TM_WASHHOUR >= hour))
             {
                 // 空がある、但し最初の時は可変なので注意
-                if (!t.IsFull)
+                int startMin = 0;
+                if (t.param.TM_WASHHOUR == hour)
+                    startMin = targetDate.Minute;
+                if (!t.IsFull(startMin))
                 {
-                    result.WaitTime += t.schedule.Where(s => s.data.Count != 0 || s.IsInTime(targetDate))
+                    // 空きが無い開始済みの枠の時間を取得
+                    result.WaitTime += t.schedule.Where(s => s.data.Count != 0 && s.StartTime < targetDate)
                         .Select(s => t.param.GetSpecTime())
                         .Sum();
-                    var query = t.schedule.SkipWhile(s => s.data.Count != 0 || s.IsInTime(targetDate));
+                    // 空いているが開始済みの枠の時間を加算
+                    result.WaitTime += t.schedule.Exists(s => s.data.Count == 0 && s.IsInTime(targetDate)) ? t.param.GetSpecTime() : 0;
+                    // 開始前の空き枠があれば取得
+                    var query = t.schedule.Where(s => s.data.Count == 0 && s.StartTime > targetDate);
                     if (query.Any())
                     {
                         var blank = query.First();
