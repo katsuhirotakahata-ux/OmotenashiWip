@@ -598,6 +598,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         UpdateReservation(reserve);
                     }
+                    if (IsCarWashReserve(reservation.MokutekiList, reserve.CdMokuteki, reserve.TmYotei))
+                    {
+                        DbContext.CustomerDetails.UpdateReservationWorkEnd(
+                            reserve.CdYoyaku, reserve.DdSgyoed ?? string.Empty, reserve.TmSgyoed ?? string.Empty);
+                    }
                 }
             }
 
