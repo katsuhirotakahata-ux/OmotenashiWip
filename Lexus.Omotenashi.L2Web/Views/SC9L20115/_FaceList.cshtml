@@ -74,11 +74,14 @@
                 isOperation = true;
                 // ﾄﾞﾗｯｸﾞ対象を半透明へ
                 $(this).css({ opacity: 0.3 });
+                $(this).parent().css('z-index', '502');
+                $(ui.helper).css('z-index', '999999');
             },
             stop: function (event, ui) {
                 isOperation = false;
                 // ﾄﾞﾗｯｸﾞ対象を半透明から解除
                 $(this).css({ opacity: 1 });
+                $(this).parent().css('z-index', '499');
             }
         });
 
@@ -116,16 +119,18 @@
                     helper: "clone",
                     containment: "document",
                     delay: 100,
-                    zIndex:502,
                     start: function (event, ui) {
                         isOperation = true;
                         // ﾄﾞﾗｯｸﾞ対象を半透明へ
                         $(this).css({ opacity: 0.3 });
+                        $(this).parent().css('z-index', '502');
+                        $(ui.helper).css('z-index', '999999');
                     },
                     stop: function (event, ui) {
                         isOperation = false;
                         // ﾄﾞﾗｯｸﾞ対象を半透明から解除
                         $(this).css({ opacity: 1 });
+                        $(this).parent().css('z-index', '499');
                     }
                 });
             }).fail(function (data) {
