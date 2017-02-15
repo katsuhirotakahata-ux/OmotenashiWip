@@ -439,7 +439,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 userMei = row.cstmrInfo.knSiyomei,
                 userSei = row.cstmrInfo.knSiyosei,
                 workEndTime = row.DT_WORKCOMP,
-                workStartTime = row.DT_WORKSTART
+                workStartTime = row.DT_WORKSTART,
+                FgService = row.cstmrInfo.fgService,
+                Sntagyme = row.cstmrInfo.mjSntagyme,
+                CdStatus = row.cstmrInfo.cdWashStat
             }).ToList();
         }
 
