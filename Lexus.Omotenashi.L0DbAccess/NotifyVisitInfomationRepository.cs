@@ -691,7 +691,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
                     command.Add(":DD_UMODORI", DdUmodori == null ? DBNull.Value : (object)DdUmodori);
-                    command.Add(":DD_UMODORI", TmUmodori == null ? DBNull.Value : (object)TmUmodori);
+                    command.Add(":TM_UMODORI", TmUmodori == null ? DBNull.Value : (object)TmUmodori);
                     command.Add(":DD_SGYOED", DdSgyoed == null ? DBNull.Value : (object)DdSgyoed);
                     command.Add(":TM_SGYOED", TmSgyoed == null ? DBNull.Value : (object)TmSgyoed);
                     command.Add(":CD_KSNSYA", this.UserId);
