@@ -110,11 +110,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
-                        sb.AppendLine("  and TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU ");
                         sb.AppendLine("  and TVWL101T.CD_SMBYOYAKU = SMB.CD_SMBYOYAKU) ");
                         sb.AppendLine("  WHEN MATCHED THEN");
                         sb.AppendLine("  UPDATE SET");
                         sb.AppendLine("  TVWL101T.CD_OKYAKU = SMB.CD_OKYAKU,");
+                        sb.AppendLine("  TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU,");
                         sb.AppendLine("  TVWL101T.TM_YOTEI = SMB.TM_YOTEI,");
                         sb.AppendLine("  TVWL101T.KN_OKYAKUSE = SMB.KN_OKYAKUSE,");
                         sb.AppendLine("  TVWL101T.KN_OKYAKUME = SMB.KN_OKYAKUME,");
