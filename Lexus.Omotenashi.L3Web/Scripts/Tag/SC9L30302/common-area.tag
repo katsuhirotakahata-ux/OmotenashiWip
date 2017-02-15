@@ -563,7 +563,9 @@ self._comp = function (a, b) {
     else if (a.teaServing < b.teaServing) {
         return 1;
     }
-    else if (a.teaServing == '1' && b.teaServing == '1') {
+    else if (a.teaServing == '1' && b.teaServing == '1' &&
+             !L3Common.isNullOrEmpty(a.nextTeicyaDate) &&
+             !L3Common.isNullOrEmpty(b.nextTeicyaDate)) {
         var aDate = L3Common.toDateFromCSStr(a.nextTeicyaDate);
         var bDate = L3Common.toDateFromCSStr(b.nextTeicyaDate);
         if (aDate.getTime() < bDate.getTime()) {
