@@ -1082,6 +1082,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   TVWL315T L315T                                 ");
                 sb.AppendLine(" WHERE                                            ");
                 sb.AppendLine("       L315T.CD_RTT = :CD_RTT                     ");
+                sb.AppendLine("   AND L315T.KB_DELETE = '0'                     ");
                 if (cdYoyaku != null && cdYoyaku != 0) 
                 {
                     sb.AppendLine("   OR  L315T.CD_YOYAKU = :CD_YOYAKU           ");
@@ -1158,9 +1159,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNKINO   = :PROGRAM_ID");
             sb.AppendLine("WHERE");
             sb.AppendLine("    CD_KAISYA  = :CD_KAISYA");
-            sb.AppendLine("AND CD_VCL     = :CD_VCL");
-            sb.AppendLine("AND DD_WASHPLAN = :DD_WASHPLAN");
-            sb.AppendLine("AND NO_WASH     = :NO_WASH");
+            sb.AppendLine(" AND CD_VCL     = :CD_VCL");
+            sb.AppendLine(" AND DD_WASHPLAN = :DD_WASHPLAN");
+            sb.AppendLine(" AND NO_WASH     = :NO_WASH");
+            sb.AppendLine(" AND KB_DELETE   = '0' ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
