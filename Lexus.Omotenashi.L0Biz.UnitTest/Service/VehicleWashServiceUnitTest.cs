@@ -20,10 +20,11 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         private string cdKaisya = "01";
         private string cdTenpo = "77 ";
 
+        private L0ServiceContext l0context = new L0ServiceContext("MOCK");
+
         [TestMethod]
         public void CreateTimeScheduleTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
             string targetDate = DateTime.Now.ToString("yyyyMMdd");
@@ -39,7 +40,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void CreateWashPlanTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
@@ -98,7 +98,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void GetFreeWashFrameTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
@@ -127,7 +126,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void GetFixedWashFrameTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
@@ -156,7 +154,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void SetFixedReservWashTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
@@ -192,7 +189,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void GetWashWaitTimeTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
@@ -204,7 +200,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void SetWorkStartTimeTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
@@ -228,7 +223,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void SetReservDetailTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
@@ -241,7 +235,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void  SetReservWashTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
             string div = "1";
@@ -255,7 +248,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         [TestMethod]
         public void GetVehicleWipeListTest()
         {
-            var l0context = new L0ServiceContext("MOCK");
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 

@@ -88,6 +88,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var reserv = new VehicleWashReservInfo();
             reserv.cdKaisya = cdKaisya;
             reserv.cdTenpo = cdTenpo;
+            reserv.WashCompleteTime = DateTime.Now;
             WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTime, data.TimeTable, reserv);
 
             return ret.WaitTime;
@@ -549,7 +550,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 開始時間を算出
                 .Select(r => SetWorkStartTime(washList.TimeTable, r)).ToList();
 
-            StringBuilder Progress = crtProgressLog(reserv);
+            StringBuilder Progress1 = crtProgressLog(free);
+            StringBuilder Progress2 = crtProgressLog(reserv);
 
             // 予約枠から詰め込む
             foreach (var r in reserv)
@@ -579,17 +581,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 現在時間以降
                 .Where(t => t.param.TM_WASHHOUR >= targetDate.Hour)
                 // 枠を抽出
-                .SelectMany(t => t.schedule)
-                // 空きのみ
-                .Where(s => s.data.Count == 0);
+                .Select(t =>
+                {
+                    return t.schedule
+                        // 空きのみ
+                        .Where(s => s.data.Count == 0)
+                        .Select(s => new { Schedule = s, ReqTime = t.param.GetSpecTime() });
+                })
+                .SelectMany(t => t);
             foreach (var s in schedules)
             {
                 if (free.Any())
                 {
                     var elm = free.First();
                     elm.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                    elm.DT_WORKSTART = s.StartTime;
-                    s.data.Add(elm);
+                    elm.DT_WORKSTART = elm.DT_WORKCOMP.AddMinutes(-s.ReqTime);
+                    s.Schedule.data.Add(elm);
                     washList.data.Add(elm);
                     free.RemoveAt(0);
                 }
@@ -602,7 +609,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 最終枠に詰め込む
                 var elm = free.First();
                 var s = washList.TimeTable.Last().schedule.Last();
-                elm.DT_WORKSTART = s.StartTime;
+                elm.DT_WORKSTART = s.EndTime.AddMinutes(-washList.TimeTable.Last().param.GetSpecTime());
                 s.data.Add(elm);
                 washList.data.Add(elm);
                 free.RemoveAt(0);
@@ -612,7 +619,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             washList.data = washList.data.OrderBy(o => o.DT_WORKSTART).ToList();
 
             StringBuilder end = crtEndLog(washList);
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, start.ToString() + Progress.ToString() + end.ToString());
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, start.ToString() + Progress1.ToString() + Progress2.ToString() + end.ToString());
 
             return washList;
         }
@@ -755,7 +762,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else
                     {
                         // 時単位の末尾などの場合は次の時に移動
-                        result.WaitTime += t.GetUseTime;
+                        result.WaitTime += t.param.GetSpecTime();
                         continue;
                     }
                 }
