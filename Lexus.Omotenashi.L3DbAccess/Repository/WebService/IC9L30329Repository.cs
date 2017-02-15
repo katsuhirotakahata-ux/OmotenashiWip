@@ -69,6 +69,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME,");
                 sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI,");
                 sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOMEI   END KN_SIYOMEI,");
+                sql.AppendLine("    L225T.TM_SGYOED,");
                 sql.AppendLine("    L225T.KJ_TANSCMEI KJ_TANSCMEI,");
                 sql.AppendLine("    L225T.KJ_TANSCPMEI KJ_TANSCPMEI,");
                 sql.AppendLine("    L225T.CD_UMOKUTEKI CD_UMOKUTEKI,");
@@ -187,6 +188,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME,");
                 sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI,");
                 sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOMEI   END KN_SIYOMEI,");
+                sql.AppendLine("    L225T.TM_SGYOED,");
                 sql.AppendLine("    L225T.KJ_TANSCMEI KJ_TANSCMEI,");
                 sql.AppendLine("    L225T.KJ_TANSCPMEI KJ_TANSCPMEI,");
                 sql.AppendLine("    L225T.CD_UMOKUTEKI CD_UMOKUTEKI,");

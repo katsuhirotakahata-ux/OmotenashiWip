@@ -129,6 +129,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string cdPArea { get; set; }
 
         /// <summary>
+        /// 登録ＮＯ整理番号
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string noNoseiri { get; set; }
+
+        /// <summary>
         /// 引渡日
         /// </summary>
         [Column("RECV_DATE")]
@@ -139,6 +145,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// </summary>
         [Column("RECV_TIME")]
         public string recvTime { get; set; }
+
+        /// <summary>
+        /// 作業終了日時
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSgyoend { get; set; }
 
         /// <summary>
         /// 呈茶実績

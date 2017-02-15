@@ -140,6 +140,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string recvTime { get; set; }
 
         /// <summary>
+        /// 作業終了日時
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSgyoend { get; set; }
+
+        /// <summary>
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoData> DrinkInfoDataList { get; set; }

@@ -1429,6 +1429,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// WorkCompletionTimeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkCompletionTime", IsNullable = false)]
+            private string outWorkCompletionTime;
+
+            /// <summary>
+            /// WorkCompletionTimeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkCompletionTime", IsNullable = false)]
+            public string WorkCompletionTime
+            {
+                get { return outWorkCompletionTime; }
+                set { outWorkCompletionTime = value; }
+            }
+
+            /// <summary>
             /// CarColorタグの定義
             /// </summary>
             /// <remarks></remarks>
