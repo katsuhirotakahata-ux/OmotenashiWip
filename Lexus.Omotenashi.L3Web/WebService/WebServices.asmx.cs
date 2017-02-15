@@ -578,6 +578,92 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #endregion
 
+        #region 洗車待ち時間取得API
+        
+        /// <summary>
+        /// 洗車待ち時間取得IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30414ResponseXmlData IC9L30414(string paraXml)
+        {
+            Log.Trace("洗車待ち時間取得IF 開始");
+
+            const string FUNC_ID = "IC9L30414";
+
+            // RequestXML
+            IC9L30414RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L30414ResponseXmlData resData = null;
+
+            // 終了コード
+            string resultCode = WebServiceUtil.Succeed;
+
+            // Message
+            string message = string.Empty;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 洗車待ち時間
+            int carWashWaitTime = 0;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L30414RequestXmlData(reqXml);
+
+                // 洗車待ち時間の取得
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                carWashWaitTime = l0SvcCon.VehicleWash.GetWashWaitTime(xmlData.KaisyaCode, xmlData.TenpoCode);
+            }
+            catch (WebServiceException wex)
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+            }
+            catch (XmlException xmlEx)
+            {
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+                Log.Error(message);
+            }
+            catch (Exception ex)
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = ex.Message;
+                Log.Error(message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                L3ServiceContext l3SvcCon = new L3ServiceContext(FUNC_ID);
+                resData = l3SvcCon.IC9L30414Service.CreateResponseXml(resultCode, message, carWashWaitTime, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30414ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                }
+            }
+
+            Log.Trace("洗車待ち時間取得IF 開始");
+            return resData;
+        }
+
+        #endregion
+
         #region Private Method
 
         #region XML Controller
