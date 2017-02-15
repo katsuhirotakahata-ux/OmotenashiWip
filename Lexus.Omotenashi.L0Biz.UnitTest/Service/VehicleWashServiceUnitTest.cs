@@ -228,8 +228,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             decimal cdVcl = 1;
             decimal cdYoyaku = 1;
+            DateTime target = new DateTime(2017, 2, 15, 20, 30, 0);
 
-            var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, DateTime.Now) as WashWaitInfo;
+            var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
         }
 
         [TestMethod]
@@ -252,6 +253,15 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var accessor = new PrivateObject(l0context.VehicleWash);
 
             var ret = (List<WashWaitVehicleInfo>)accessor.Invoke("GetVehicleWipeList", cdKaisya, cdTenpo, "234567");
+        }
+
+        [TestMethod]
+        public void GetVehicleWashListTest()
+        {
+            var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
+            var accessor = new PrivateObject(l0context.VehicleWash);
+
+            var ret = (List<WashWaitVehicleInfo>)accessor.Invoke("GetVehicleWashList", cdKaisya, cdTenpo, "1");
         }
     }
 }

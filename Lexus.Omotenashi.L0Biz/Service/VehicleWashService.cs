@@ -250,23 +250,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 空き枠取得
                 var blankFrame = washWaitList.TimeTable
-                        .First(isAfterTarget)
-                        .schedule.First(s => s.data.Count == 0);
+                        .Where(isAfterTarget)
+                        .First()
+                        .schedule.Where(s => s.data.Count == 0 && s.StartTime > targetDate);
 
-                VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
+                if (blankFrame.Any())
                 {
-                    cdKaisya = cdKaisya,
-                    cdTenpo = cdTenpo,
-                    cdVcl = cdVcl,
-                    yoyakuId = cdYoyaku,
-                    kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
-                    rttId = null,
-                    WashCompleteTime = blankFrame.EndTime
-                };
+                    VehicleWashReservInfo vehicleWashReservInfoData = new VehicleWashReservInfo()
+                    {
+                        cdKaisya = cdKaisya,
+                        cdTenpo = cdTenpo,
+                        cdVcl = cdVcl,
+                        yoyakuId = cdYoyaku,
+                        kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                        rttId = null,
+                        WashCompleteTime = blankFrame.First().EndTime
+                    };
 
-                // 予約登録
-                WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, "1", vehicleWashReservInfoData);
-                return washWaitInfodata;
+                    // 予約登録
+                    WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, "1", vehicleWashReservInfoData);
+                    return washWaitInfodata;
+                }
+                else
+                {
+                    return new WashWaitInfo() { Result = (int)ReservErr.FreeReservErr };
+                }
             }
             else
             {
