@@ -120,6 +120,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 最新更新日時を設定する
                 m_DtLastUpdateSMB = (DateTime)renkeiSMBDTO.DtLastUpdateSMB;
             }
+
+            // ログを出力する
+            Log.Trace(string.Format("GetLastUpdateDate End. m_DtLastUpdateSMB{0}, m_DtLastUpdateSMB{1}"
+                                      , m_DtLastUpdate.ToString(), m_DtLastUpdateSMB.ToString()));
+
         }
         
         /// <summary>
@@ -144,9 +149,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     context.NotifyVisitInfomationService.UpdateWorkEndDateTime(decimal.Parse(info.CdRtt), info.DdHikiwatashi, info.TmHikiwatashi, null, null);
 
                     m_UpdateCdRttList.Add(info.CdRtt);
-                    // 例外
-                    // FormatException,OverflowException
+
+                    // 更新対象を出力する
+                    Log.Trace(string.Format("UpdateHikiwatashiDate End. info.CdRtt:{0}", info.CdRtt.ToString()));
                 }
+
+                // 更新件数を出力する
+                Log.Trace(string.Format("UpdateHikiwatashiDate End. m_UpdateCdRttList.Count:{0}", m_UpdateCdRttList.Count().ToString()));
             }
         }
 
@@ -171,9 +180,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                     m_UpdateCdRttList.Add(info.CdRtt);
 
-                    // 例外
-                    // FormatException,OverflowException
+                    // 更新対象を出力する
+                    Log.Trace(string.Format("UpdateChangedWorkEnd End. info.CdRtt:{0}", info.CdRtt.ToString()));
                 }
+
+                // 更新件数を出力する
+                Log.Trace(string.Format("UpdateChangedWorkEnd End. m_UpdateCdRttList.Count:{0}", m_UpdateCdRttList.Count().ToString()));
+
             }
         }
 
@@ -204,8 +217,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
 
                         m_UpdateCdRttList.Add(info.CdRtt);
+
+                        // 更新対象を出力する
+                        Log.Trace(string.Format("UpdateWorkStatus End. info.CdRtt:{0}", info.CdRtt.ToString()));
                     }
                 }
+
+                // 更新件数を出力する
+                Log.Trace(string.Format("UpdateWorkStatus End. m_UpdateCdRttList.Count:{0}", m_UpdateCdRttList.Count().ToString()));
+
             }
         }
 
@@ -273,6 +293,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 default:
                     break;
             }
+
+            // チェック結果を出力する
+            Log.Trace(string.Format("CheckChangedWorkStatus End. checkResult:{0}, workStatus:{1}", checkResult.ToString() , workStatus));
+
             return checkResult;
         }
 
@@ -295,8 +319,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             var watch = Stopwatch.StartNew();
 
-            Log.Trace(string.Format("Set Begin. kaisyaCd:{0}, tenpoCd:{1}", ck.KaisyaCd, ck.TenpoCd));
-
             // 最新更新日時日時・SMBの最新更新日時を取得する
             this.GetLastUpdateDate(ck);
 
@@ -316,9 +338,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 最新更新日時を更新する
                 this.UpdateLastUpdateDate(ck);
             }
-
-            // ログを出力する
-            Log.Trace(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return ReturnCode.SUCCESS;
         }

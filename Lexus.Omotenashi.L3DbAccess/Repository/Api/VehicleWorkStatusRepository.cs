@@ -371,7 +371,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                         UPDATE TVWL306T L306T
-                           SET L306T.CD_STTSWORK = :WORK_STATUS
+                           SET L306T.CD_STTSWORK = :WORK_STATUS,
+                               L306T.DT_KOSIN = SYSDATE,
+                               L306T.CD_KSNSYA = :CD_KSNSYA,
+                               L306T.CD_KSNKINO = :CD_KSNKINO
                          WHERE CD_KAISYA = :CD_KAISYA
                            AND CD_VCL = :CD_VCL
                     ";
@@ -380,6 +383,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vclCd);
                 cmd.Add(":WORK_STATUS", workStatus);
+                cmd.Add(":CD_KSNSYA", this.UserId);
+                cmd.Add(":CD_KSNKINO", this.ProgramId);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -424,7 +429,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                       WHEN '10' THEN '01'
                                       WHEN '11' THEN '10'
                                       WHEN '12' THEN '30'
-                                      END N_CD_MAINTSTAT 
+                                      END N_CD_MAINTSTAT ,
+                                  L313T.DT_KOSIN M_DT_KOSIN,
+                                  L313T.CD_KSNSYA M_CD_KSNSYA,
+                                  L313T.CD_KSNKINO M_CD_KSNKINO
+
                             FROM TVWL313T L313T
                            INNER JOIN TVWL306T L306T
                               ON L313T.CD_KAISYA = L306T.CD_KAISYA
@@ -435,7 +444,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         )
                            SET M_DT_MAINTST = N_DT_MAINTST,
                                M_DT_MAINTED = N_DT_MAINTED,
-                               M_CD_MAINTSTAT = N_CD_MAINTSTAT
+                               M_CD_MAINTSTAT = N_CD_MAINTSTAT,
+                               M_DT_KOSIN = SYSDATE,
+                               M_CD_KSNSYA = :CD_KSNSYA,
+                               M_CD_KSNKINO = :CD_KSNKINO
+
                           WHERE M_CD_KAISYA = :CD_KAISYA
                             AND M_CD_VCL = :CD_VCL
                        ";
@@ -444,6 +457,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vclCd);
                 cmd.Add(":WORK_JISEKI", workJiseki);
+                cmd.Add(":CD_KSNSYA", this.UserId);
+                cmd.Add(":CD_KSNKINO", this.ProgramId);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -509,7 +524,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.CommandText =
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                         UPDATE TVWL316T 
-                             SET DT_LASTUPDATE = TO_DATE(:DT_LASTUPDATE, :FORMAT)
+                             SET DT_LASTUPDATE = TO_DATE(:DT_LASTUPDATE, :FORMAT),
+                                 DT_KOSIN = SYSDATE,
+                                 CD_KSNSYA = :CD_KSNSYA,
+                                 CD_KSNKINO = :CD_KSNKINO
                          WHERE CD_KAISYA = :CD_KAISYA
                            AND CD_TENPO  = :CD_TENPO
                            AND CD_SRCSYS = :CD_SRCSYS
@@ -521,6 +539,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_SRCSYS", CdSrcSys);
                 cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
                 cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
+                cmd.Add(":CD_KSNSYA", this.UserId);
+                cmd.Add(":CD_KSNKINO", this.ProgramId);
 
 
                 DtLastUpdate.ToString();
