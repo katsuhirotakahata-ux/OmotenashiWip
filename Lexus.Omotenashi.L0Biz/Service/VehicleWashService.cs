@@ -701,11 +701,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             DateTime targetDate = reserv.WashCompleteTime;
             int hour = targetDate.Hour;    // 対象時を取得
 
-            // 対象時までの待ち時間を積算
-            result.WaitTime = timeSchedule
-                .Where(t => t.param.TM_WASHHOUR < hour)
-                .Select(t => t.GetUseTime).Sum();
-
             // 予約情報から探す
             foreach (TimeTable t in timeSchedule.Where(t => t.param.TM_WASHHOUR >= hour))
             {
