@@ -637,6 +637,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addId(PushNotify.ID.FACE_PHOTO_BIND);
                 // 顧客詳細変更通知
                 addId(PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL);
+                /// 通知ID:3350  洗車待ち
+                addId(PushNotify.ID.VISTOR_CARWASH_WAIT);
+                /// 通知ID:3340  洗車中
+                addId(PushNotify.ID.VISTOR_CARWASH_START);
+                /// 通知ID:3360  洗車完了
+                addId(PushNotify.ID.VISTOR_CARWASH_COMPLETE);
+                /// 通知ID:3450  吹上待ち
+                addId(PushNotify.ID.VISTOR_WIPEUP_WAIT);
+                /// 通知ID:3440  吹上中
+                addId(PushNotify.ID.VISTOR_WIPEUP_START);
+                /// 通知ID:3460  吹上完了
+                addId(PushNotify.ID.VISTOR_WIPEUP_COMPLETE);
 
                 var addProp = new Action<string>(name =>
                 {

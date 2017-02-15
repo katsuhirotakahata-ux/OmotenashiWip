@@ -1481,6 +1481,14 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.WASH_STATUS_UPDATE:       // 洗車ステータス更新
                     updateChip(parseInt(elm.para.rttCd));
                     break;
+                case L30302.NOTIFY_ID.ids.VISTOR_CARWASH_WAIT:
+                case L30302.NOTIFY_ID.ids.VISTOR_CARWASH_START:
+                case L30302.NOTIFY_ID.ids.VISTOR_CARWASH_COMPLETE:
+                case L30302.NOTIFY_ID.ids.VISTOR_WIPEUP_WAIT:
+                case L30302.NOTIFY_ID.ids.VISTOR_WIPEUP_START:
+                case L30302.NOTIFY_ID.ids.VISTOR_WIPEUP_COMPLETE:
+                    updateChip(parseInt(elm.para.TUTI));
+                    break;
                 case L30302.NOTIFY_ID.ids.WORK_STATUS_UPDATE:       // 作業状況通知
                     var i = 1;
                     while ('rttCd' + i in elm.para) {

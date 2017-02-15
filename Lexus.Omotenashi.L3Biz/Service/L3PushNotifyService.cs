@@ -209,15 +209,15 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISTOR_CARWASH_COMPLETE = 3360,
             /// <summary>
-            /// 通知ID:3450  吹上待ち
+            /// 通知ID:3450  拭上待ち
             /// </summary>
             VISTOR_WIPEUP_WAIT = 3450,
             /// <summary>
-            /// 通知ID:3440  吹上中
+            /// 通知ID:3440  拭上中
             /// </summary>
             VISTOR_WIPEUP_START = 3440,
             /// <summary>
-            /// 通知ID:3460  吹上完了
+            /// 通知ID:3460  拭上完了
             /// </summary>
             VISTOR_WIPEUP_COMPLETE = 3460,
             #endregion
