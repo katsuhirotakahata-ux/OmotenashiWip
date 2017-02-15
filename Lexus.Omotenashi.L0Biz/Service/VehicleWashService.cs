@@ -1109,8 +1109,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
                         sc.EndTime = sc.StartTime.AddMinutes(OneHourTime);
 
-                        if (j == work.param.NO_HOURSPEC)
-                            sc.EndTime = sc.StartTime.AddHours(1);
+
+                        if ((j + 1) == work.param.NO_HOURSPEC) 
+                        {
+                            DateTime now = new DateTime(year, month, day, work.param.TM_WASHHOUR, 0, 0);
+                            sc.EndTime = now.AddHours(1);
+                        }
 
                         // スケジュールを登録する
                         work.schedule.Add(sc);
