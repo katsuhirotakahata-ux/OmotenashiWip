@@ -390,8 +390,16 @@
                                 }
                                 else
                                 {
-                                    <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="1">待ち</div>
-                                    <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
+                                    if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(item.FgYotei))
+                                    {
+                                        <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="1">待ち</div>
+                                        <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
+                                    }
+                                    else
+                                    {
+                                        <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
+                                        <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
+                                    }
                                 }
 
                                 // 戻り予定日

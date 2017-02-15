@@ -160,7 +160,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                command.Add(":CD_KAISYA", kaisyaCd);
                command.Add(":CD_TENPO", tenpoCd);
                command.Add(":CD_RTT", rttCd);
-               command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
+               command.Add(":KB_UMATIGAISYUTU", matiazukariKb ?? "");
                command.Add(":DD_UMODORI", modoriDd);
                command.Add(":TM_UMODORI", modoriTm ?? "");
                command.Add(":MJ_SNTAGYME", sntagymeMj ?? "");
