@@ -624,6 +624,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND (     L313T.CD_WASHSTAT      = :CD_WASHSTAT_WAIT  ");
             sb.AppendLine("         OR ( L313T.CD_WASHSTAT     = :CD_WASHSTAT_WORK AND L313T.CD_WASHSYAIN = :CD_WASHSYAIN) )   -- 0:使用 ");
             sb.AppendLine("    AND L315T.CD_RTT IS NOT NULL  ");
+            sb.AppendLine("    AND L225T.CD_UKEST     = :CD_UKEST -- 30:受付完了 ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -636,6 +637,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":CD_WASHSTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
                 cmd.Add(":CD_WASHSYAIN", syainCd);
+                cmd.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
 
                 Fill(dt, cmd);
                 var dtoList = new List<WashInfoDTO>();
@@ -739,6 +741,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        OR ");
             sb.AppendLine("        (L313T.CD_WASHSTAT      = :CD_WASHSTAT_WORK -- 洗車ステータス(作業中:10) ");
             sb.AppendLine("         AND L313T.CD_WASHSYAIN = :CD_WASHSYAIN))   -- 洗車社員コード ");
+            sb.AppendLine("    AND L225T.CD_UKEST     = :CD_UKEST -- 30:受付完了 ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -751,6 +754,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":CD_WASHSTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
                 cmd.Add(":CD_WASHSYAIN", syainCd);
+                cmd.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
 
                 Fill(dt, cmd);
                 var dtoList = new List<WashInfoDTO>();

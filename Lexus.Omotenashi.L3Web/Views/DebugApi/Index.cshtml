@@ -14,6 +14,16 @@
 
         $(function () {
 
+            $("#IC9L30907").on('click', function () { // 洗車拭上リスト取得IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    syain: ["CdSyain", $('#IC9L30907_syain').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30907', obj);
+            });
             $("#AC9L30601_1").on('click', function () {  // 回送指示
                 var obj = { valueType: $('#valueType').val(), aKaisya: $('#kaisya').val(), aTenpo: $('#tenpo').val(), vcl: $('#AC9L30601_1_vcl').val(), aRtt: $('#AC9L30601_1_rtt').val(), aSiji: $('#AC9L30601_1_siji').val(), aOrg: $('#AC9L30601_1_org').val(), aDst: $('#AC9L30601_1_dst').val() }
                 post('DebugApi/AC9L30601_1', obj);
@@ -175,6 +185,12 @@
                 </select></div>
         </div>
         
+        <div class="tr"><!-- 洗車拭上リスト取得IF -->
+            <div class="mTitle">洗車拭上リスト取得IF</div><div id="IC9L30907" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">社員コード</div><div><input type="text" class="mItemValue" id="IC9L30907_syain" style="width:120px;" value="" /></div>
+            <div style="width:1280px"></div>
+        </div>
+
         <div class="tr"><!-- 洗車拭上実績登録IF -->
             <div class="mTitle">洗車拭上実績登録IF</div><div id="IC9L30909" class="mbtn"><div></div>送信</div>
             <div class="mItemTitle">車両ID</div><div><input type="text" class="mItemValue" id="IC9L30909_vcl" style="width:120px;" value="" /></div>
