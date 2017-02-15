@@ -503,6 +503,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             IC9L30909ResponseXmlData resData = null;        // ResponseXML
 
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            const string EXCLUSIVE_ERROR = "001";           // 排他制御によるステータス更新失敗エラーコード
             string message = string.Empty;                  // Message
 
             try
@@ -538,7 +539,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     Log.Trace("通知送信 終了");
                 }
                 else {
-                    resultCode =  "5001";
+                    resultCode = EXCLUSIVE_ERROR;
                     message = "";
                 }
             }

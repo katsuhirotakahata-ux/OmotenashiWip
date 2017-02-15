@@ -89,6 +89,19 @@
                 var obj = { paraXml: xmlData };
                 post('webService/WebServices.asmx/IC9L30329', obj);
             });
+            $("#IC9L30909").on('click', function () { // 洗車拭上実績登録IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    rtt: ["CdNotifyVisit", $('#IC9L30909_rtt').val()],
+                    vcl: ["CdVehicle", $('#IC9L30909_vcl').val()],
+                    stts: ["CdStatus", $('#IC9L30909_stts').val()],
+                    syain: ["CdSyain", $('#IC9L30909_syain').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30909', obj);
+            });
 
             function post(controller, data) {
 
@@ -162,6 +175,15 @@
                 </select></div>
         </div>
         
+        <div class="tr"><!-- 洗車拭上実績登録IF -->
+            <div class="mTitle">洗車拭上実績登録IF</div><div id="IC9L30909" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ID</div><div><input type="text" class="mItemValue" id="IC9L30909_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ID</div><div><input type="text" class="mItemValue" id="IC9L30909_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">ステータスコード</div><div><input type="text" class="mItemValue" id="IC9L30909_stts" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">社員コード</div><div><input type="text" class="mItemValue" id="IC9L30909_syain" style="width:120px;" value="" /></div>
+            <div style="width:520px"></div>
+        </div>
+
         <div class="tr"> <!-- 回送指示 -->
             <div class="mTitle">回送指示/取消   </div><div id="AC9L30601_1" class="mbtn"><div></div>送信</div>
             <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_1_vcl" style="width:120px;" value="" /></div>
