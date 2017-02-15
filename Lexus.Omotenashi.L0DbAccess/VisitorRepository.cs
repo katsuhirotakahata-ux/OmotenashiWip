@@ -1162,7 +1162,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND CD_VCL     = :CD_VCL");
             sb.AppendLine(" AND DD_WASHPLAN = :DD_WASHPLAN");
             sb.AppendLine(" AND NO_WASH     = :NO_WASH");
-            sb.AppendLine(" AND KB_DELETE   = '0' ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
