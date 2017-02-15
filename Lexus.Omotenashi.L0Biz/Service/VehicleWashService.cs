@@ -607,6 +607,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return washList;
         }
 
+        #region ログ出力
         /// <summary>
         /// 
         /// </summary>
@@ -687,6 +688,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                      , work.DT_WORKSTART
                                      , work.DT_WORKCOMP);
         }
+        #endregion
 
         /// <summary>
         /// 洗車空き時間＋空の洗車枠を取得
@@ -710,10 +712,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 空がある、但し最初の時は可変なので注意
                 if (!t.IsFull)
                 {
-                    result.WaitTime += t.schedule.Where(s => s.data.Count != 0 || s.IsInTime(DateTime.Now))
+                    result.WaitTime += t.schedule.Where(s => s.data.Count != 0 || s.IsInTime(targetDate))
                         .Select(s => t.param.GetSpecTime())
                         .Sum();
-                    var query = t.schedule.SkipWhile(s => s.data.Count != 0 || s.IsInTime(DateTime.Now));
+                    var query = t.schedule.SkipWhile(s => s.data.Count != 0 || s.IsInTime(targetDate));
                     if (query.Any())
                     {
                         var blank = query.First();

@@ -251,5 +251,15 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             var ret = (WashWaitInfo)accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, DateTime.Now);
         }
+
+        [TestMethod]
+        public void GetVehicleWipeListTest()
+        {
+            var l0context = new L0ServiceContext("MOCK");
+            var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
+            var accessor = new PrivateObject(l0context.VehicleWash);
+
+            var ret = (List<WashWaitVehicleInfo>)accessor.Invoke("GetVehicleWipeList", cdKaisya, cdTenpo, "234567");
+        }
     }
 }
