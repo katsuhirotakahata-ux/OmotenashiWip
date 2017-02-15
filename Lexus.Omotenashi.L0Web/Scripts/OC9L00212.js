@@ -181,8 +181,11 @@ OC9L00212.setModel = function (data) {
     var kbMokuteki = OC9L00209.kbMokuteki;
     // 待ち外出区分
     var kbMatiGaisyutu = $('.popupChip.bookChip2').find(".activebtn").data("kbn");
+
+    var fgYotei = $('.popupChip.bookChip2').find('#YoyokuFlg').val();
+
     // 戻り予定時間の入力無効化／無効化解除
-    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu);
+    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu, fgYotei);
 
     $('#modoriDate').datepicker({
         showWeek: false,
@@ -297,8 +300,9 @@ function GetModoriTime(kbMokuteki) {
 
     // 待ち外出区分
     var kbMatiGaisyutu = $('.popupChip.bookChip2').find(".activebtn").data("kbn");
+    var fgYotei = $('.popupChip.bookChip2').find('#YoyokuFlg').val();
     // 戻り予定時間の入力無効化／無効化解除
-    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu);
+    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu, fgYotei);
 
     // 「1:サービス」「2:洗車」
     if (kbMokuteki == "1" || kbMokuteki == "2") {
@@ -327,7 +331,14 @@ function GetModoriTime(kbMokuteki) {
  * @param {string} kbMokuteki - 来店目的分類
  * @param {string} kbMatiGaisyutu - 待ち外出区分
  */
-function SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu) {
+function SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu, yoyakuFlg) {
+
+    if (yoyakuFlg == "1") {
+        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', false);
+        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', false);
+        return;
+    }
+
     // 「1:サービス」「2:洗車」＆「1:待ち」
     if ((kbMokuteki == "1" || kbMokuteki == "2") && kbMatiGaisyutu == "1") {
         // 読み取り専用
