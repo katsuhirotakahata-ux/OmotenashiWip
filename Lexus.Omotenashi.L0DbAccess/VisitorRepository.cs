@@ -1081,13 +1081,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" FROM                                             ");
                 sb.AppendLine("   TVWL315T L315T                                 ");
                 sb.AppendLine(" WHERE                                            ");
-                sb.AppendLine("       L315T.CD_RTT = :CD_RTT                     ");
-                sb.AppendLine("   AND L315T.KB_DELETE = '0'                     ");
-                if (cdYoyaku != null && cdYoyaku != 0) 
+                sb.AppendLine("      ( L315T.CD_RTT = :CD_RTT                     ");
+                if (cdYoyaku != null && cdYoyaku != 0)
                 {
-                    sb.AppendLine("   OR  L315T.CD_YOYAKU = :CD_YOYAKU           ");
+                    sb.AppendLine("   OR  L315T.CD_YOYAKU = :CD_YOYAKU )          ");
                     cmd.Add(":CD_YOYAKU", cdYoyaku);
                 }
+                else 
+                {
+                    sb.AppendLine("   )          ");
+                }
+                sb.AppendLine("   AND L315T.KB_DELETE = '0'                     ");
 
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_RTT", rttCd);
