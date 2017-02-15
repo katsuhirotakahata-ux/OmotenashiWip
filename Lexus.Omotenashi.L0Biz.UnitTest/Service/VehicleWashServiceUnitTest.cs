@@ -114,7 +114,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 {
                     cdKaisya = cdKaisya,
                     cdTenpo = cdTenpo,
-                    cdVcl = 1,
+                    cdVcl = 6,
                     rttId = 0,
                     WashCompleteTime = DateTime.Now,
                     yoyakuId = 0
@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 };
 
             WashWaitInfo ret =
-                accessor.Invoke("GetFixedWashFrame", timeSchedule, mode, div, reservData) as WashWaitInfo;            
+                accessor.Invoke("GetFixedWashFrame", mode, timeSchedule, div, reservData) as WashWaitInfo;            
         }
 
         [TestMethod]

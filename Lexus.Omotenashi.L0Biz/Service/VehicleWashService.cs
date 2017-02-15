@@ -590,7 +590,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     return t.schedule
                         // 空きのみ
-                        .Where(s => s.data.Count == 0)
+                        .Where(s => s.data.Count == 0 && s.StartTime > targetDate)
                         .Select(s => new { Schedule = s, ReqTime = t.param.GetSpecTime() });
                 })
                 .SelectMany(t => t);
