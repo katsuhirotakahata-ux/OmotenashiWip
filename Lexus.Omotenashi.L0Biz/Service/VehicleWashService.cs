@@ -598,7 +598,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     var elm = free.First();
                     elm.KB_SCSUPPORT = L3Constant.DB.KB_SCSUPPORT.NECESSARY;
-                    elm.DT_WORKSTART = elm.DT_WORKCOMP.AddMinutes(-s.ReqTime);
+                    if (elm.DT_WORKSTART < s.Schedule.StartTime)
+                    {
+                        elm.DT_WORKSTART = s.Schedule.StartTime;
+                        elm.DT_WORKCOMP = s.Schedule.EndTime;
+                    }
+                    else
+                    {
+                        elm.DT_WORKSTART = elm.DT_WORKCOMP.AddMinutes(-s.ReqTime);
+                    }
                     s.Schedule.data.Add(elm);
                     washList.data.Add(elm);
                     free.RemoveAt(0);
