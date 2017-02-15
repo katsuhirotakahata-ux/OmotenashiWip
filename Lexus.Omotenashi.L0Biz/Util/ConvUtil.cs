@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 {
                     _msgDict = new Dictionary<Tuple<string, string>, string>();
                     #region サービス
-                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_WAIT), "待ち");
+                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_WAIT), "整備待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_IN), "整備中");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_COMPLETE), "洗車待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.WASH_WAIT), "洗車待ち");
