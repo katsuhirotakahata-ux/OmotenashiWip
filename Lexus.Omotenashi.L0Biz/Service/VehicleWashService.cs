@@ -38,7 +38,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public enum WashListType
         {
-            WashAppleWatch = 0,             // AppleWatchのリスト取得
+            WashAppleWatch = 0,             // AppleWatchの洗車リスト取得
+            WipeAppleWatch,                 // AppleWatchの拭き上げリスト取得
             WashReserv,                     // 予約の洗車枠を取得情報
             WashWaitTime,                   // 洗車待ち時間取得
             WashWaitTimeAndGetFreeFrame     // 洗車待ち時間取得 ＋ 無料の洗車枠取得
@@ -410,8 +411,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             string targetDate = DateTime.Now.ToString("yyyyMMdd");
             List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain);
-            // 洗車計画作成
-            WashWaitList ret = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
+            
+            // 洗車計画作成 (タイムスケジュールだけほしいので。。。)
+            WashWaitList ret = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WipeAppleWatch, new List<WashInfoDTO>());
+
+            // 開始時間算出
+            for (int i = 0; i < list.Count; i++) 
+                list[i] = SetWorkStartTime(ret.TimeTable, list[i]);
+
+            // log出力
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list).ToString());
+
             // 出力
             return list.Select(row => new WashWaitVehicleInfo()
             {

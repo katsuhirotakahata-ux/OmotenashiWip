@@ -97,15 +97,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<WashHourMasterDTO> GetOneHourParameter(string kaisyaCd, string tenpoCd, string targetDate);
 
         /// <summary>
-        /// 当日計画分の洗車リストを取得する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="targetDate"></param>
-        /// <returns></returns>
-        List<WashInfoDTO> GetWashVehicleList(string kaisyaCd, string tenpoCd, string targetDate);
-
-        /// <summary>
         /// 固定の設定値マスタを取得する
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -155,16 +146,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="syainCd"></param>
         /// <returns></returns>
         List<WashInfoDTO> GetWipeInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd);
-
-        /// <summary>
-        /// 指定された洗車車両の個人情報取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="targetDate">洗車予定日</param>
-        /// <param name="washNo">洗車No</param>
-        /// <returns>洗車車両の顧客情報</returns>
-        WashCustomerInfo GetWashVehicleCustomerInfo(string kaisyaCd, string tenpoCd, string targetDate, decimal washNo);
 
         /// <summary>
         /// 洗車予約が既にあるか確認する

@@ -289,6 +289,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KB_RESERV { get; set; }
 
         /// <summary>
+        /// 実作業開始時間
+        /// </summary>
+        public DateTime DT_RWORKSTART { get; set; }
+
+        /// <summary>
         /// 作業開始予定時間
         /// </summary>
         public DateTime DT_WORKSTART { get; set; }
