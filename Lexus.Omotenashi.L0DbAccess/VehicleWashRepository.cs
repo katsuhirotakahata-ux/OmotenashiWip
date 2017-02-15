@@ -827,7 +827,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       OR ");
             sb.AppendLine("        (L313T.CD_WIPESTAT      = :CD_WIPESTAT_WORK -- 洗車ステータス(作業中:10) ");
             sb.AppendLine("         AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN))   -- 洗車社員コード ");
-            sb.AppendLine("  ORDER BY L313T.DT_WASHED ASC ");
+            sb.AppendLine("  ORDER BY L315T.DT_WORKCOMP ASC ");
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
