@@ -458,8 +458,7 @@
         }
         else {
             var deadline = L3Common.toDateFromCSStr(self.visitor.hkDate);
-
-            if (now.getTime() >= deadline.getTime()) {
+            if (now.getTime() >= deadline.getTime() && self.visitor.isConfirmComplete != '1') {
                 self.visitor.isAlert = true;
             }
             else {
@@ -745,7 +744,7 @@
         e.preventUpdate = true;
 
         var todo = '0';
-        if (self.isIncomplete) {
+        if (self.visitor.isIncomplete) {
            todo = '1';
         }
         self.app.ev.trigger('SetTodoStatus',
