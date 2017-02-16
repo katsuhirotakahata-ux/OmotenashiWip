@@ -109,14 +109,16 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             // 引数
             List<TimeTable> timeSchedule =
                 accessor.Invoke("CreateTimeSchedule", cdKaisya, cdTenpo, targetDate) as List<TimeTable>;
-            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
+            //timeSchedule[10].schedule.Last().data.Add(new WashInfoDTO());
+            //timeSchedule[11].schedule.First().data.Add(new WashInfoDTO());
+            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTime;
             VehicleWashReservInfo reservData = new VehicleWashReservInfo()
                 {
                     cdKaisya = cdKaisya,
                     cdTenpo = cdTenpo,
                     cdVcl = 6,
                     rttId = 0,
-                    WashCompleteTime = DateTime.Now,
+                    WashCompleteTime = new DateTime(2017, 2, 16, 12, 00, 00),
                     yoyakuId = 0
                 };
 
