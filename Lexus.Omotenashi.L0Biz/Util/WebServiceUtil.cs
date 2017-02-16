@@ -499,34 +499,37 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// </summary>
         public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
         {
-            // 出力フォルダ
-            string folderPath =
-                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + appId;
 
-            // フォルダがない場合は作成する
-            if (!Directory.Exists(folderPath))
-            {
-                Directory.CreateDirectory(@folderPath);
-            }
+            //return;
 
-            // ファイル名
-            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMddHHmmssss");
+            //// 出力フォルダ
+            //string folderPath =
+            //    ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + appId;
 
-            if (fileType)
-            {
-                // 受信データ出力
-                fileName = fileName + "_WashPlan.txt";
-            }
-            else
-            {
-                // 受信データ出力
-                fileName = fileName + "_WashResult.txt";
-            }
+            //// フォルダがない場合は作成する
+            //if (!Directory.Exists(folderPath))
+            //{
+            //    Directory.CreateDirectory(@folderPath);
+            //}
 
-            using (StreamWriter evidence = new StreamWriter(fileName))
-            {
-                evidence.Write(content);
-            }
+            //// ファイル名
+            //string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMddHHmmssss");
+
+            //if (fileType)
+            //{
+            //    // 受信データ出力
+            //    fileName = fileName + "_WashPlan.txt";
+            //}
+            //else
+            //{
+            //    // 受信データ出力
+            //    fileName = fileName + "_WashResult.txt";
+            //}
+
+            //using (StreamWriter evidence = new StreamWriter(fileName))
+            //{
+            //    evidence.Write(content);
+            //}
         }
 
 
