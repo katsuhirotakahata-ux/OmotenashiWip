@@ -92,13 +92,11 @@
     </style>
 
     <div class="L30305-shadow L30305-area" >
-        <div class="L30305-title-area" style="background-color: {backColor};">
+        <div class="L30305-title-area">
             退店客リスト
         </div>
         <!--上スクロールボタン-->
-        <div class="L30305-scroll-up"
-             disable="{!isScroll}"
-             onclick="{_onClickUp}">
+        <div class="L30305-scroll-up" disable="{!isScroll}" onclick="{_onClickUp}">
             <img class="L30305-scroll-image L30305-scroll-image-up" if="{isScroll}" src="image/UpArrow1.png"/>
         </div>
 
@@ -111,9 +109,7 @@
         </div>
 
         <!--下スクロール-->
-        <div class="L30305-scroll-down"
-             disable="{!isScroll}"
-             onclick="{_onClickDown}">
+        <div class="L30305-scroll-down" disable="{!isScroll}" onclick="{_onClickDown}">
             <img class="L30305-scroll-image L30305-scroll-image-down" if="{isScroll}" src="image/UpArrow1.png"/>
         </div>
     </div>
@@ -121,18 +117,19 @@
     <script>
     var self = this;
     self.app = riot.mixin('App');
-    self.horizontalchips = 5;
 
     /**
      * 内部処理関数
      */
 
     // 更新処理
-    var refresh = function() {
-        self.areaCd = opts.category;
-        self.visitors = self.app.areas['TAITEN'].visitors;
-        self.update();
-    }
+    self.on('update', function() {
+        self.visitors = self.app.areas['TAITEN'].visitors.sort(function(a, b) {
+            var aDate = L3Common.toDateFromCSStr(a.taitenDate);
+            var bDate = L3Common.toDateFromCSStr(b.taitenDate);
+            return bDate.getTime() - aDate.getTime();
+        });
+    });
 
     /**
      * 表示可能チップ数よりも要素が多い場合のみスクロールボタンを表示
@@ -140,87 +137,41 @@
      */
     self.getScroll = function() {
         return self.displayChipNum < self.visitors.length;
-    }
-
-    /**
-     * スクロール時の最終インデックスを取得
-     * @return {number}
-     */
-    self.getLastIndex = function() {
-        var ret = self.visitors.length - self.displayChipNum;
-        if (self.visitors.length % self.horizontalchips != 0) {
-            ret += (self.horizontalchips - (self.visitors.length % self.horizontalchips));
-        }
-        return ret;
-    }
-
-    /**
-     * 表示対象チップの開始インデックスを取得
-     * @return {Array.<Visitor>}
-     */
-    self.getDisplayChip = function() {
-        // 表示するチップを抽出
-        return self.visitors.slice(self.start, self.start + self.displayChipNum);
-    }
-
+    };
 
     // プロパティ設定
-    self.areaCd = opts.category
-    self.title = opts.title                                 // タイトル
-    self.backColor = opts.color                             // 色
     self.visitors = self.app.areas['TAITEN'].visitors
 
     // エリア内に表示するチップの数
     self.displayChipNum = 30;
     self.isScroll = self.getScroll();
 
-    self.start = 0;
-    self.lastIndex = self.getLastIndex();
-
     // 1回のスクロールで移動する量
     self.scrollAmount = 80;
 
-
-    self.app.ev.on('UpdateArea', function(data) {
-        refresh()
-    });
-
-    self.app.ev.on('UpdateAll', function(data) {
-        refresh()
-    })
-
-    self.app.ev.on('GetClosedData', function(data) {
-        refresh()
-    })
-
+    self.onGetClosedData = function(data) {
+        self.update();
+    };
+    self.app.ev.on('GetClosedData', self.onGetClosedData);
 
     //------------------------
     // イベント
     //------------------------
 
     /**
-     * scrollUp
+     * scroll
      */
-    self._scrollUp = function() {
+    self._scroll = function(amount) {
         var cur = $('#L30305-visitor-scroll').scrollTop();
-        $('#L30305-visitor-scroll').scrollTop(cur - self.scrollAmount);
-    }
-
-    /**
-     * scrollDown
-     */
-    self._scrollDown = function() {
-        var cur = $('#L30305-visitor-scroll').scrollTop();
-        $('#L30305-visitor-scroll').scrollTop(cur + self.scrollAmount);
-    }
-
+        $('#L30305-visitor-scroll').scrollTop(cur + amount);
+    };
 
     /**
      * 上スクロールボタンクリック
      */
     self._onClickUp = function(e) {
         e.preventUpdate = true;
-        self._scrollUp();
+        self._scroll(-self.scrollAmount);
     }
 
     /**
@@ -228,7 +179,11 @@
      */
     self._onClickDown = function(e) {
         e.preventUpdate = true;
-        self._scrollDown();
+        self._scroll(self.scrollAmount);
     };
+
+    self.on('unmount', function() {
+        self.app.ev.off('GetClosedData', self.onGetClosedData);
+    });
     </script>
 </taiten-list>

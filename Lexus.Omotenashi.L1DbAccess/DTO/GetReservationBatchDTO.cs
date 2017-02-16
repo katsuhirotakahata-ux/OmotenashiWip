@@ -596,6 +596,20 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KJ_KIKKAKE")]
         public string KJKIKKAKE { get; set; }
 
+
+        /// <summary>
+        /// 使用開始日時
+        /// </summary>
+        [Column("DT_SIYOST")]
+        public DateTime? DT_SIYOST { get; set; }
+
+        /// <summary>
+        /// 使用終了日時
+        /// </summary>
+        [Column("DT_SIYOED")]
+        public DateTime? DT_SIYOED { get; set; }
+
+
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {
             var dic = new Dictionary<string, string>();

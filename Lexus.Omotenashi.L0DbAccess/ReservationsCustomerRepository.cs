@@ -21,6 +21,38 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #region メソッド
         /// <summary>
+        /// 来店通知と関連付けられている予約件数を取得する
+        /// </summary>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>関連付けられている予約件数</returns>
+        public decimal GetConnectedCount(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd)
+        {
+            string sql =
+                "SELECT COUNT(CD_YOYAKU) "
+              + "FROM TVWL101T "
+              + "WHERE DT_YOYAKU = :DT_YOYAKU "
+              + "  AND CD_VCL = :CD_VCL "
+              + "  AND CD_CSTMR = :CD_CSTMR "
+              + "  AND CD_RTT = :CD_RTT "
+              + "  AND (KB_DELETE IS NULL OR KB_DELETE = '0') ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DT_YOYAKU", yoyakuDt);
+            command.Add(":CD_VCL", vclCd);
+            command.Add(":CD_CSTMR", cstmrCd);
+            command.Add(":CD_RTT", rttCd);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt.Rows[0].Field<decimal>(0);
+        }
+
+        /// <summary>
         /// 来店完了時にステータスを来店中に更新する
         /// </summary>
         /// <param name="yoyakuDt">予約年月日</param>
@@ -44,6 +76,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     OR CD_RTT = :CD_RTT2) ");
             sql.AppendLine("    AND (CD_STATUS = '01' ");
             sql.AppendLine("     OR CD_STATUS IS NULL) ");
+            sql.AppendLine("    AND (KB_DELETE IS NULL ");
+            sql.AppendLine("     OR KB_DELETE = '0') ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
@@ -76,6 +110,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
             sql.AppendLine("    AND (CD_STATUS = '01' ");
             sql.AppendLine("     OR CD_STATUS IS NULL) ");
+            sql.AppendLine("    AND (KB_DELETE IS NULL ");
+            sql.AppendLine("     OR KB_DELETE = '0') ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();

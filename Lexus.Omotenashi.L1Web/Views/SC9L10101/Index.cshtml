@@ -9,7 +9,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?201702142000")"></script>
 
   <script>
     $(function() {
@@ -39,6 +39,15 @@
 <!-- Overlay -->
 <div id="overlay"></div>
 <!-- End Overlay -->
+
+<div id="del-pop">
+    <div id="del-close" class="del-close"></div>
+    <div class="pop-message">予約を削除しますか？</div>
+    <div class="pop-button-frame">
+        <button id="del-cancel" class="pop-button del-close">キャンセル</button>
+        <button id="del-ok" class="pop-button">OK</button>
+    </div>
+</div>
 
 <div id="mainArea" class="main">
     <div id="menu">

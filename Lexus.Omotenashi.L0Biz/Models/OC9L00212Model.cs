@@ -40,5 +40,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 戻り予定時間の表示間隔
         /// </summary>
         public string ModoriTimeInterval { get; set; }
+
+        /// <summary>
+        /// 来店予定有フラグ
+        /// </summary>
+        public string fgYotei { get; set; }
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public string cstmrCd { get; set; }
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public string vclCd { get; set; }
     }
 }

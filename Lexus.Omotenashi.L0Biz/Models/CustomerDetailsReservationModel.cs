@@ -62,8 +62,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
             }
             DdHkYotei = dto.DdHkyotei;
             TmHkYotei = dto.TmHkyotei;
+            DdSgyoed = dto.DdSgyoed;
+            TmSgyoed = dto.TmSgyoed;
+            
             KbLYoyaku = dto.KbLyoyaku;
             Checked = (ukestCd != CD_UKEST_DONE || CdRtt != 0);
+            OriginalDtYoyaku = dto.DtYoyaku;
+            OriginalTmYotei = dto.TmYotei;
+            OriginalCdMokuteki = dto.CdMokuteki;
         }
 
         /// <summary>
@@ -91,6 +97,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
             dto.CdCstmr = (CdCstmr == 0) ? string.Empty : CdCstmr.ToString();
             dto.CdRtt = (CdRtt == 0) ? string.Empty : CdRtt.ToString();
             dto.CdTodoid = (CdTodoId == 0) ? string.Empty : CdTodoId.ToString();
+            dto.DdSgyoed = DdSgyoed ?? string.Empty;
+            dto.TmSgyoed = TmSgyoed ?? string.Empty;
             return dto;
         }
 
@@ -108,6 +116,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
             model.TmYotei = string.IsNullOrEmpty(TmYotei) ? "0000" : TmYotei;
             model.MjMem = MjMem ?? string.Empty;
             model.CdTodoid = CdTodoId.ToString();
+            model.DdSgyoed = DdSgyoed ?? string.Empty;
+            model.TmSgyoed = TmSgyoed ?? string.Empty;
             return model;
         }
 
@@ -232,15 +242,51 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string TmHkYotei { get; set; }
 
         /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [JsonProperty(PropertyName = "workEndDate")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [JsonProperty(PropertyName = "workEndTime")]
+        public string TmSgyoed { get; set; }
+
+        /// <summary>
         /// L予約フラグ
         /// </summary>
         [JsonProperty(PropertyName = "lYoyakuFlag")]
         public string KbLYoyaku { get; set; }
 
         /// <summary>
+        /// 新規作成フラグ
+        /// </summary>
+        [JsonProperty(PropertyName = "newRowFlag")]
+        public string KbNewRow { get; set; }
+
+        /// <summary>
         /// チェック
         /// </summary>
         [JsonProperty(PropertyName = "checked")]
         public bool Checked { get; set; }
+
+        /// <summary>
+        /// 元の予約年月日
+        /// </summary>
+        [JsonProperty(PropertyName = "originalYoyakuDate")]
+        public string OriginalDtYoyaku { get; set; }
+
+        /// <summary>
+        /// 元の予約時刻
+        /// </summary>
+        [JsonProperty(PropertyName = "originalYoyakuTime")]
+        public string OriginalTmYotei { get; set; }
+
+        /// <summary>
+        /// 元の来店目的コード
+        /// </summary>
+        [JsonProperty(PropertyName = "originalMokutekiCd")]
+        public string OriginalCdMokuteki { get; set; }
     }
 }

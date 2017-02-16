@@ -322,7 +322,7 @@
   border-style: solid;
   border-right-width: 2px;
   border-color: rgba(255, 255, 255, 0.302);
-  width: 481px;
+  width: 440px;
   height: 134px;
   float: left;
   padding-left: 10px;
@@ -433,6 +433,14 @@
   color: #aaa;
   padding-top: 20px;
   cursor: default;
+}
+.del-button {
+  background-image: url("../Image/ChipIcon01.png");
+  background-size: 100% 100%;
+  float:left;
+  width:31px;
+  height:31px;
+  margin-left:10px;
 }
 
 .chip-parameter {
@@ -638,4 +646,53 @@
   position: absolute;
   top: 0;
   width: 1920px;
+}
+
+/* 削除画面スタイル */
+#del-pop {
+  background-image: url(../Image/pop.png);
+  width:501px;
+  height:362px;
+  top:350px;
+  left:710px;
+  position:absolute;
+  z-index:600;
+  display:none;
+}
+#del-close {
+  background-image: url("../Image/ChipIcon01.png");
+  background-size: 100% 100%;
+  width: 34px;
+  height: 34px;
+  margin-top: 7.5px;
+  margin-left: 459.5px;
+  cursor: pointer;
+}
+.pop-message {
+  text-align: center;
+  width: 100%;
+  height: 223px;
+  padding-top: 101px;
+  font-size: 35px;
+}
+.pop-button-frame {
+  text-align: center;
+  width: 100%;
+  padding: 10px 32px 10px 32px;
+}
+.pop-button {
+  background: none;
+  border: none;
+  background-image: url(../Image/pop_button.png);
+  width: 203px;
+  height: 46px;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+}
+#del-ok {
+  float: right;
+}
+#del-cancel {
+  float: left;
 }

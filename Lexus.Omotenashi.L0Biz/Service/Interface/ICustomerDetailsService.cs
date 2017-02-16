@@ -7,6 +7,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     {
         CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd, DateTime? date = null);
 
+        CustomerDetailsPersonModel LoadCustomerDetailsPersonOtherTab(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr);
+
         void CommitCustomerDetailsPerson(CustomerDetailsPersonModel person);
 
         CustomerDetailsCarModel LoadCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
@@ -20,6 +22,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         CustomerDetailsReservationListModel LoadCustomerDetailsReservation(string cdKaisya, string cdTenpo, decimal? cdYoyaku, decimal? cdRtt);
 
         void CommitCustomerDetailsReservation(CustomerDetailsReservationListModel reservation);
+
+        string ReserveCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd, string yoyakuDate, string yoyakuTime);
+
+        void CancelCarWash(string kaisyaCd, string tenpoCd, decimal yoyakuId, decimal vclCd);
 
         CustomerDetailsTodoListModel LoadCustomerDetailsTodoList(string cdKaisya, string cdTenpo, decimal? cdTodoId);
 

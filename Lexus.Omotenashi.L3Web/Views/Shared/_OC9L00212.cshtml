@@ -12,10 +12,14 @@
         <li class="matiazukariKb inputRowBox1 activebtn" data-kbn="1">待ち</li>
         <li class="matiazukariKb inputRowBox1" data-kbn="2">外出</li>
     }
-    else
+    else if(vmodel.matiazukariKb == "2")
     {
         <li class="matiazukariKb inputRowBox1" data-kbn="1">待ち</li>
         <li class="matiazukariKb inputRowBox1 activebtn" data-kbn="2">外出</li>
+    }
+    else {
+        <li class="matiazukariKb inputRowBox1" data-kbn="1">待ち</li>
+        <li class="matiazukariKb inputRowBox1" data-kbn="2">外出</li>
     }
     <li class="inputRowCol1">&nbsp</li>
     <li><input class="inputRowBox2" type="text" id="modoriDate" value="@vmodel.modoriDd" maxlength="5"/></li>
@@ -36,3 +40,7 @@
 </ul>
 @Html.Hidden("mokutekiCd", vmodel.mokutekiCd)
 @Html.Hidden("ModoriTimeInterval", vmodel.ModoriTimeInterval)
+@Html.Hidden("YoyokuFlg", vmodel.fgYotei)
+@Html.Hidden("RaitenTutiId", vmodel.rttCd)
+@Html.Hidden("KokyakuId", vmodel.cstmrCd)
+@Html.Hidden("SyaryoId", vmodel.vclCd)

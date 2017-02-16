@@ -12,6 +12,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     public interface IVisitorService
     {
         /// <summary>
+        /// 受付後、人・車管理で必要な情報を作成する(Valentine専用)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null);
+
+        /// <summary>
         /// 受付後、人・車管理で必要な情報を作成する
         /// </summary>
         /// <param name="kaisyaCd"></param>

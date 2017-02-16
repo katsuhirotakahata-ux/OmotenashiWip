@@ -177,6 +177,16 @@ OC9L00212.setModel = function (data) {
 
     //Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
 
+    // OC9L00209から来店目的分類を取得
+    var kbMokuteki = OC9L00209.kbMokuteki;
+    // 待ち外出区分
+    var kbMatiGaisyutu = $('.popupChip.bookChip2').find(".activebtn").data("kbn");
+
+    var fgYotei = $('.popupChip.bookChip2').find('#YoyokuFlg').val();
+
+    // 戻り予定時間の入力無効化／無効化解除
+    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu, fgYotei);
+
     $('#modoriDate').datepicker({
         showWeek: false,
         showMonth: false,
@@ -186,6 +196,10 @@ OC9L00212.setModel = function (data) {
     $(".matiazukariKb").click(function () {
         $(".matiazukariKb").removeClass("activebtn");
         $(this).addClass("activebtn");
+        // OC9L00209から来店目的分類を取得
+        var kbMokuteki = OC9L00209.kbMokuteki;
+        // 戻り時間の更新
+        GetModoriTime(kbMokuteki);
     });
 
     $("#InputAssistance li").click(function () {
@@ -263,6 +277,78 @@ OC9L00212.maxLengthCheck = function (str, maxLen) {
             str.value = str.value.substr(0, i);
             break;
         }
+    }
+}
+
+/**
+ * 来店目的変更イベント
+ * @param {string} kbMokuteki - 来店目的分類
+ */
+OC9L00212.changeMokuteki = function (kbMokuteki) {
+    // 戻り時間の設定
+    GetModoriTime(kbMokuteki);
+}
+
+/**
+ * 戻り予定時間の取得
+ * @param {string} kbMokuteki - 来店目的分類
+ */
+function GetModoriTime(kbMokuteki) {
+    if ($('.popupChip.bookChip2').find('#YoyokuFlg').val() == "1") {
+        return;
+    }
+
+    // 待ち外出区分
+    var kbMatiGaisyutu = $('.popupChip.bookChip2').find(".activebtn").data("kbn");
+    var fgYotei = $('.popupChip.bookChip2').find('#YoyokuFlg').val();
+    // 戻り予定時間の入力無効化／無効化解除
+    SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu, fgYotei);
+
+    // 「1:サービス」「2:洗車」
+    if (kbMokuteki == "1" || kbMokuteki == "2") {
+        var postParam = {
+            RaitenTutiId: $('.popupChip.bookChip2').find("#RaitenTutiId").val(),
+            KokyakuId: $('.popupChip.bookChip2').find("#KokyakuId").val(),
+            SyaryoId: $('.popupChip.bookChip2').find("#SyaryoId").val()
+        };
+
+        // 通知
+        $.post(
+            OC9L00212.controllerPath + '/GetModoriTimeAtCarWash',
+            postParam
+        ).done(function (data) {
+            if (data.ResultCode == "0") {
+                $('.popupChip.bookChip2').find("#NoWash").val(data.WashNo);
+                $('.popupChip.bookChip2').find("#modoriDate").val(data.ModoriDate);
+                $('.popupChip.bookChip2').find("#modoriTime").val(data.ModoriTime);
+            }
+        });
+    }
+}
+
+/**
+ * 戻り予定時間の入力無効化／無効化解除
+ * @param {string} kbMokuteki - 来店目的分類
+ * @param {string} kbMatiGaisyutu - 待ち外出区分
+ */
+function SetDiabledModoriTime(kbMokuteki, kbMatiGaisyutu, yoyakuFlg) {
+
+    if (yoyakuFlg == "1") {
+        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', false);
+        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', false);
+        return;
+    }
+
+    // 「1:サービス」「2:洗車」＆「1:待ち」
+    if ((kbMokuteki == "1" || kbMokuteki == "2") && kbMatiGaisyutu == "1") {
+        // 読み取り専用
+        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', true);
+        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', true);
+    }
+    else {
+        // 読み取り専用解除
+        $('.popupChip.bookChip2').find("#modoriDate").prop('disabled', false);
+        $('.popupChip.bookChip2').find("#modoriTime").prop('disabled', false);
     }
 }
 

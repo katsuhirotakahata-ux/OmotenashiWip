@@ -53,6 +53,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiName">来店目的名称</param>
+        /// <param name="MatiGaisyutuKbn">待ち外出区分</param>
+        /// <param name="ModoriDate">戻り予定日</param>
+        /// <param name="ModoriTime">戻り予定時間</param>
         /// <returns></returns>
         public OC9L00212Model Load(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd,
             string mokutekiName, string MatiGaisyutuKbn, string ModoriDate, string ModoriTime)
@@ -62,67 +66,77 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var model = new OC9L00212Model();
 
             //来店通知．受付ステータスが「00：未処理」「10：お出迎え中」「20：ウォッチ受付済」の場合	
-            if (dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Untreated
-             || dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Welcome
-             || dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete)
-            {
-                //    来店通知．来店予定有フラグが「１：有」の場合		
-                if (dto.fgYotei == L2Constant.TVWL225TConst.FG_YOTEI.On)
-                {
-                    //        来店予定リスト．来店目的コードが「10:サービス」「20:洗車」の場合	
-                    if (dto.mokutekiCd == CONST_MOKUTEKICD_10 || dto.mokutekiCd == CONST_MOKUTEKICD_20)
-                    {
-                        //【画面表示項目一覧】表示パターン①
-                        //待ち/預かり						パラメータ．待ち/外出区分
-                        model.matiazukariKb = MatiGaisyutuKbn;
-                        //戻り予定日						パラメータ．戻り予定日
-                        model.modoriDd = ModoriDate;
-                        //戻り予定時間						パラメータ．戻り予定時間
-                        model.modoriTm = ModoriTime;
-                        //その他ご用命						来店予定リスト．SMBその他ご用命
-                        model.sntagymeMj = dto.mjSntagyme;
-                    }
-                    else
-                    {
-                        //上記以外		
-                        //【画面表示項目一覧】表示パターン②	
-                        //待ち/預かり						パラメータ．待ち/外出区分
-                        model.matiazukariKb = MatiGaisyutuKbn;
-                        //戻り予定日						パラメータ．戻り予定日
-                        model.modoriDd = ModoriDate;
-                        //戻り予定時間						パラメータ．戻り予定時間
-                        model.modoriTm = ModoriTime;
-                        //その他ご用命						空欄
-                        model.sntagymeMj = string.Empty;
-                    }
-                }
-                else
-                {
-                    //上記以外		
-                    //【画面表示項目一覧】表示パターン②	
-                    //待ち/預かり						パラメータ．待ち/外出区分
-                    model.matiazukariKb = MatiGaisyutuKbn;
-                    //戻り予定日						パラメータ．戻り予定日
-                    model.modoriDd = ModoriDate;
-                    //戻り予定時間						パラメータ．戻り予定時間
-                    model.modoriTm = ModoriTime;
-                    //その他ご用命						空欄
-                    model.sntagymeMj = string.Empty;
-                }
-            }
-            else
-            {
-                //上記以外			
-                //【画面表示項目一覧】表示パターン③	
-                //待ち/預かり						来店通知．受付時待ち預かり区分
-                model.matiazukariKb = dto.matiazukariKb;
-                //戻り予定日						来店通知．受付時戻り予定日
-                model.modoriDd = dto.modoriDd;
-                //戻り予定時間						来店通知．受付時戻り予定時間
-                model.modoriTm = dto.modoriTm;
-                //その他ご用命						来店通知．受付時その他ご用命
-                model.sntagymeMj = dto.sntagymeMj;
-            }
+            //if (dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Untreated
+            // || dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Welcome
+            // || dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete)
+            //{
+            //    //    来店通知．来店予定有フラグが「１：有」の場合		
+            //    if (dto.fgYotei == L2Constant.TVWL225TConst.FG_YOTEI.On)
+            //    {
+            //        //        来店予定リスト．来店目的コードが「10:サービス」「20:洗車」の場合	
+            //        if (dto.mokutekiCd == CONST_MOKUTEKICD_10 || dto.mokutekiCd == CONST_MOKUTEKICD_20)
+            //        {
+            //            //【画面表示項目一覧】表示パターン①
+            //            //待ち/預かり						パラメータ．待ち/外出区分
+            //            model.matiazukariKb = MatiGaisyutuKbn;
+            //            //戻り予定日						パラメータ．戻り予定日
+            //            model.modoriDd = ModoriDate;
+            //            //戻り予定時間						パラメータ．戻り予定時間
+            //            model.modoriTm = ModoriTime;
+            //            //その他ご用命						来店予定リスト．SMBその他ご用命
+            //            model.sntagymeMj = dto.mjSntagyme;
+            //        }
+            //        else
+            //        {
+            //            //上記以外		
+            //            //【画面表示項目一覧】表示パターン②	
+            //            //待ち/預かり						パラメータ．待ち/外出区分
+            //            model.matiazukariKb = MatiGaisyutuKbn;
+            //            //戻り予定日						パラメータ．戻り予定日
+            //            model.modoriDd = ModoriDate;
+            //            //戻り予定時間						パラメータ．戻り予定時間
+            //            model.modoriTm = ModoriTime;
+            //            //その他ご用命						空欄
+            //            model.sntagymeMj = string.Empty;
+            //        }
+            //    }
+            //    else
+            //    {
+            //        //上記以外		
+            //        //【画面表示項目一覧】表示パターン②	
+            //        //待ち/預かり						パラメータ．待ち/外出区分
+            //        model.matiazukariKb = MatiGaisyutuKbn;
+            //        //戻り予定日						パラメータ．戻り予定日
+            //        model.modoriDd = ModoriDate;
+            //        //戻り予定時間						パラメータ．戻り予定時間
+            //        model.modoriTm = ModoriTime;
+            //        //その他ご用命						空欄
+            //        model.sntagymeMj = string.Empty;
+            //    }
+            //}
+            //else
+            //{
+            //    //上記以外			
+            //    //【画面表示項目一覧】表示パターン③	
+            //    //待ち/預かり						来店通知．受付時待ち預かり区分
+            //    model.matiazukariKb = dto.matiazukariKb;
+            //    //戻り予定日						来店通知．受付時戻り予定日
+            //    model.modoriDd = dto.modoriDd;
+            //    //戻り予定時間						来店通知．受付時戻り予定時間
+            //    model.modoriTm = dto.modoriTm;
+            //    //その他ご用命						来店通知．受付時その他ご用命
+            //    model.sntagymeMj = dto.sntagymeMj;
+            //}
+
+            //待ち/預かり						来店通知．受付時待ち預かり区分
+            model.matiazukariKb = dto.matiazukariKb;
+            //戻り予定日						来店通知．受付時戻り予定日
+            model.modoriDd = dto.modoriDd;
+            //戻り予定時間						来店通知．受付時戻り予定時間
+            model.modoriTm = dto.modoriTm;
+            //その他ご用命						来店通知．受付時その他ご用命
+            model.sntagymeMj = dto.sntagymeMj;
+
             model.kaisyaCd = kaisyaCd;
             model.tenpoCd = tenpoCd;
             model.rttCd = rttCd;
@@ -132,6 +146,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //ご用命入力補助マスタ データ取得
             var list = this.DbContext.OC9L00212.GetInputAssistanceList(kaisyaCd, tenpoCd);
             model.InputAssistanceList = list;
+
+            // 来店予定有フラグ
+            model.fgYotei = dto.fgYotei;
+
+            // 顧客ID
+            model.cstmrCd = dto.cstmrCd;
+            // 車両ID
+            model.vclCd = dto.vclCd;
 
             return model;
         }

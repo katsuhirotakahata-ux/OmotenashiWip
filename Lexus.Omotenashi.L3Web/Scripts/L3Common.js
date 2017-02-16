@@ -382,6 +382,43 @@ L3Common = {
      */
     toDateFromCSStr: function (str) {
         return new Date(parseInt(str.replace('/Date(', '').replace(')/',''), 10));
+    },
+
+    /**
+     * ダイアログ表示
+     * @param {string} title - タイトル
+     * @param {string} msg - メッセージ
+     * @param {function} yes - 「はい」ボタンの処理
+     * @param {function} no - 「いいえ」ボタンの処理
+     */
+    openDialog: function (title, msg, yesCallback, noCallback, closeDisp) {
+        var dlgId = 'L3-confirm-dialog'
+        $('html body').append("<div id='" + dlgId + "'><p>" + msg + "</p></div>");
+        var wrap = function(f) {
+            return function() {
+                f();
+                $(this).dialog('close');
+                $('#' + dlgId).remove();
+            };
+        };
+        var dlg = $('#' + dlgId).dialog({
+            dialogClass: 'L3-dialog-frame',
+            title: title,
+            resizable: false,
+            height: 'auto',
+            width: 480,
+            modal: true,
+            buttons: {
+                'いいえ': wrap(noCallback),
+                'はい': wrap(yesCallback)
+            },
+            open: function (event, ui) {
+
+                if (closeDisp != undefined && closeDisp == false) {
+                    $(".ui-dialog-titlebar-close").hide();
+                }
+            }
+        });
     }
 };
 

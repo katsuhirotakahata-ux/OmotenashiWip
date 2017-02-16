@@ -26,11 +26,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private readonly string FUNC_ID = "SC9L30302";
 
         /// <summary>
-        /// レイアウトIDのクッキー名
-        /// </summary>
-        protected readonly string LAYOUT_ID = "LOmotenashiLayoutId";
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30302Controller()
@@ -85,7 +80,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         private string GetLayoutId()
         {
+            Log.Trace(CommonKey.StopWatchStart("GetLayoutId"));
             var layoutId = Context.SC9L30302.GetLayoutId(CommonKey, UserInfo.CdSyain); // レイアウトIDをDBから取得
+            Log.Trace(CommonKey.StopWatchEnd());
             return layoutId;
         }
 
@@ -362,9 +359,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.TSijiFlag = Boolean.Parse(tsiji);
                 var ret = Context.SC9L30302.MoveVisitor(CommonKey, va, prev);
 
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-                var cstmrId = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo)).CustomerId;
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, tableNo);
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // 人エリア移動通知
+                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, CommonKey, va.RttCd, va.ChipNo, prev, va.TAreaCd);
+                    Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "Visitor Move prevTArea[" + prev + "] -> nextTArea[" + va.TAreaCd + "]"));
+                    Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, Context.UserId));
+
+                    // 顧客情報更新通知
+                    var l0context = new L0ServiceContext(FUNC_ID, Context);
+                    var cstmrId = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo)).CustomerId;
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, tableNo);
+                }
 
                 return Json(ret);
             });
@@ -402,6 +408,42 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 無料洗車予約が存在するか確認
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult HasFreeWash(string rttId)
+        {
+            Log.Trace(CommonKey.StopWatchStart("HasFreeWash"));
+
+            var ret = Context.SC9L30302.GetFreeWash(CommonKey, decimal.Parse(rttId));
+
+            Log.Trace(CommonKey.StopWatchEnd());
+
+            return ret == null ? Json(-1) : Json(ret);
+        }
+
+        /// <summary>
+        /// 洗車予約キャンセル
+        /// </summary>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult CancelWash(string cdVcl, string washPlan, string noWash)
+        {
+            Log.Trace(CommonKey.StopWatchStart("CancelWash"));
+            var func = new Func<ActionResult>(() =>
+            {
+                var ret = Context.SC9L30302.CancelWash(CommonKey, decimal.Parse(cdVcl), washPlan, Int32.Parse(noWash));
+                return Json(ret);
+            });
+            var ar = Wrapper(func);
+            Log.Trace(CommonKey.StopWatchEnd());
+            return ar;
+        }
+
+        /// <summary>
         /// スタッフ紐づけ
         /// </summary>
         /// <param name="rttId"></param>
@@ -410,6 +452,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult BindStaff(string rttId, string scId)
         {
+            Log.Trace(CommonKey.StopWatchStart("BindStaff"));
             var func = new Func<ActionResult>(() =>
             {
                 var rttCd = Decimal.Parse(rttId);
@@ -417,7 +460,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 return Json(ret);
             });
-            return Wrapper(func);
+            var ar = Wrapper(func);
+            Log.Trace(CommonKey.StopWatchEnd());
+            return ar;
         }
 
         /// <summary>
@@ -429,6 +474,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult UnbindStaff(string rttId, string scId)
         {
+            Log.Trace(CommonKey.StopWatchStart("UnBindStaff"));
             var func = new Func<ActionResult>(() =>
             {
                 var rttCd = Decimal.Parse(rttId);
@@ -436,7 +482,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 return Json(ret);
             });
-            return Wrapper(func);
+            var ar = Wrapper(func);
+            Log.Trace(CommonKey.StopWatchEnd());
+            return ar;
         }
 
         /// <summary>
@@ -550,8 +598,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addId(PushNotify.ID.VISITOR_SET_SC_VISITOR);
                 // 呈茶
                 addId(PushNotify.ID.TEICYA_VISITOR);
-                // 作業状況
-                //addId(PushNotify.ID.SAGYO_UPDATE_CUSTOMER);
+                // 作業状況更新通知
+                addId(PushNotify.ID.WORK_STATUS_UPDATE);
+                // 洗車待ち時間更新
+                addId(PushNotify.ID.WASH_WAIT_TIME_UPDATE);
+                // 洗車ステータス更新
+                addId(PushNotify.ID.WASH_STATUS_UPDATE);
                 // 引渡時間変更通知
                 addId(PushNotify.ID.DELIVERY_TIME_CHANGE);
                 // 納車
@@ -585,6 +637,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addId(PushNotify.ID.FACE_PHOTO_BIND);
                 // 顧客詳細変更通知
                 addId(PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL);
+                /// 通知ID:3350  洗車待ち
+                addId(PushNotify.ID.VISTOR_CARWASH_WAIT);
+                /// 通知ID:3340  洗車中
+                addId(PushNotify.ID.VISTOR_CARWASH_START);
+                /// 通知ID:3360  洗車完了
+                addId(PushNotify.ID.VISTOR_CARWASH_COMPLETE);
+                /// 通知ID:3450  吹上待ち
+                addId(PushNotify.ID.VISTOR_WIPEUP_WAIT);
+                /// 通知ID:3440  吹上中
+                addId(PushNotify.ID.VISTOR_WIPEUP_START);
+                /// 通知ID:3460  吹上完了
+                addId(PushNotify.ID.VISTOR_WIPEUP_COMPLETE);
 
                 var addProp = new Action<string>(name =>
                 {

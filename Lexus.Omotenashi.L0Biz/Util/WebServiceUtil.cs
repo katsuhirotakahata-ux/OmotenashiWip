@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -493,6 +494,42 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 evidence.Write(content);
             }
         }
+
+        /// <summary>
+        /// 洗車計画のエビデンス出力
+        /// </summary>
+        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
+        {
+            // 出力フォルダ
+            string folderPath =
+                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + appId;
+            
+            // web.configが定義されてないと出力しない
+            if (folderPath == null || folderPath.Equals(""))  
+                return;
+
+            // フォルダがない場合は作成する
+            if (!Directory.Exists(folderPath))
+                Directory.CreateDirectory(@folderPath);
+
+            // ファイル名
+            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMdd") + "_WashPlan.txt";
+            try
+            {
+                // ファイルに書き込む
+                using (StreamWriter evidence = new StreamWriter(fileName, true)) 
+                {
+                    evidence.WriteLine(string.Format("----{0} {1}------------------------------------------------------------------------------------------"
+                                    , "WashPlan Log Output Start", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.ffff")));
+                    evidence.WriteLine(content);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Write(ex.Message);
+            }
+        }
+
 
         #endregion
 

@@ -5,9 +5,9 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -44,13 +44,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
 
-        /// <summary>
-        /// 受付後、人・車管理で必要な情報を作成する
-        /// </summary>
-        /// <param name="commonKey">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="txn">トランザクション</param>
-        /// <returns>終了コード</returns>
         public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
@@ -63,6 +56,99 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
+
+            //初期店内エリアCDを取得
+            string tareaCd = null;
+            VisitorRaitenInfoDTO raitenInfo = GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
+
+            // 受付完了時のみエリア移動を実施する
+            if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
+            {
+                // 外出優先
+                if (raitenInfo.kbMatiGaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                {
+                    tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
+                }
+                // 外出以外は目的毎
+                else
+                {
+                    switch (raitenInfo.cdUmokuteki)
+                    {
+                        case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
+                            tareaCd = GetTAreaCode(kaisyaCd, tenpoCd, rttCd);
+                            break;
+                        case L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION:
+                            var dto = DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.INIT_POS_NEGO);
+                            if (dto != null)
+                                tareaCd = dto.SettingValue;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+
+            if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
+            {
+                //お客様チップ登録APIを呼び出す
+                var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
+                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd);
+            }
+            else
+            {
+                //既存のメインチップを更新
+                UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, tareaCd);
+            }
+
+            //同伴者ステータステーブルに未登録の顧客IDを取得
+            var setCstmr = GetCustomersList(rttCd);
+
+            if (setCstmr.Count != 0)
+            {
+                for (int i = 0; i < setCstmr.Count; i++)
+                {
+                    //未登録の顧客IDを同伴者テーブルに追加
+                    CreateCustomer(kaisyaCd, tenpoCd, setCstmr[i].cstmrCd);
+                }
+            }
+
+            //初期店内エリアCDが取得できた場合呈茶指示登録APIを呼び出す
+            if (tareaCd != null)
+            {
+                ServingInstructInfo sevInfo = new ServingInstructInfo();
+                sevInfo.rttCd = rttCd;
+                sevInfo.chipNo = 1;
+                sevInfo.instructKbn = L3Constant.DB.KB_TSIJI.DOING;
+
+                ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
+            }
+            Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
+
+        #region Valentine専用初期ステータス登録
+        /// <summary>
+        /// 受付後、人・車管理で必要な情報を作成する(Valentine専用)
+        /// </summary>
+        /// <param name="commonKey">共通キークラス</param>
+        /// <param name="arg">受付情報データクラス</param>
+        /// <param name="txn">トランザクション</param>
+        /// <returns>終了コード</returns>
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null)
+        {
+            Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+                                   , kaisyaCd, tenpoCd, rttCd, cstmrCd));
+            var watch = Stopwatch.StartNew();
+            var ret = (int)ErrCode.OK;
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+            //if (String.IsNullOrEmpty(pAreaCd))
+            //    throw new ArgumentException("Argment Err (pAreaCd)");
 
             //初期店内エリアCDを取得
             string tareaCd = null;
@@ -127,10 +213,46 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
             }
+
+            if (vehicleId != null)
+            {
+
+                decimal vclid = (decimal)vehicleId;
+
+                // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
+                int result = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vclid);
+
+                // 受付時来店目的コードごとの車両の作業ステータスの初期値を設定
+                string initWorkStatusCd = GetInitWorkStatus(raitenInfo.cdUmokuteki);
+
+                // 受付ステータスが、「受付完了」の場合
+                if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
+                {
+                    // 洗車情報を取得
+                    var dto = DbContext.VisitorRepository.GetVehileWashInfo(rttCd);
+
+                    var dto2 = this.DbContext.VisitorRepository.GetWashPlanInfo(rttCd, dto.cdYoyaku);
+                    dto2.rtid = rttCd;
+                    dto2.cdYoyaku = dto.cdYoyaku;
+
+                    if (dto2.ddWashplan != null) 
+                    {
+                        // 車両ステータス更新
+                        DbContext.VisitorRepository.SetVehicleStatusWashInfo(kaisyaCd, vclid, dto2);
+
+                            // 車両作業実績更新
+                            DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto2, this.DbContext.VisitorRepository.GetWorkActNo(kaisyaCd, vclid));
+                       
+                        // 洗車リスト更新
+                        DbContext.VisitorRepository.SetReservID(kaisyaCd, vclid, dto2);
+                    }
+                }
+            }
             Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
 
         }
+        #endregion
 
         /// <summary>
         /// 来店者単位でデータを削除する
@@ -301,21 +423,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 来店目的コードを取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <returns></returns>
-        public VisitorRaitenInfoDTO GetRaitenInfo(string kaisyaCd, string tenpoCd, decimal rttCd)
-        {
-            SqlTraceLog(LogDiv.SQL_START, "GetMokutekiCode");
-            VisitorRaitenInfoDTO ret = this.DbContext.VisitorRepository.GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
-
-            return ret;
-        }
-
-        /// <summary>
         /// 来店者削除 
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -417,6 +524,66 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return (int)ErrCode.OK;
         }
+        #endregion
+
+        #region 来店者登録(初期ステータス登録用プライベート関数)
+
+        /// <summary>
+        /// 来店目的コードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public VisitorRaitenInfoDTO GetRaitenInfo(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "GetMokutekiCode");
+            VisitorRaitenInfoDTO ret = this.DbContext.VisitorRepository.GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 車両の作業ステータスの初期値一覧
+        /// </summary>
+        private static Dictionary<string, string> _workStatusCd = null;
+        private static Dictionary<string, string> WorkStatusCd
+        {
+            get
+            {
+                if (_workStatusCd == null)
+                {
+                    _workStatusCd = new Dictionary<string, string>();
+                    // 10: サービス
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
+                    // 20: 洗車
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WASH_WAIT);
+                    // 40: サービス飛込
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
+                    // 21: 洗車(内装清掃)
+                    _workStatusCd.Add(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WASH_WAIT);
+                }
+                return _workStatusCd;
+            }
+        }
+
+        /// <summary>
+        /// 車両の作業ステータスの初期値取得
+        /// </summary>
+        /// <param name="purposeCode"></param>
+        /// <returns></returns>
+        private static string GetInitWorkStatus(string purposeCode)
+        {
+            if (purposeCode != null && WorkStatusCd.ContainsKey(purposeCode))
+            {
+                return WorkStatusCd[purposeCode];
+            }
+            else
+            {
+                return "";
+            }
+        }
+
         #endregion
 
         #region "ログ出力"

@@ -20,6 +20,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329;
+using System.Globalization;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -212,7 +213,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Tanto = customerInfo.TantoSCMei != null ? customerInfo.TantoSCMei : "",
                     Pair = customerInfo.TantoSCPMei != null ? customerInfo.TantoSCPMei : "",
                     Image = customerInfo.KaoImag != null ? System.IO.Path.Combine(strFacePath, customerInfo.KaoImag.Replace(@"\", "/")) : "",
-                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : ""
+                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : "",
                 };
 
                 // 活動目的の設定
@@ -223,6 +224,23 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 //if (customerInfo.TJisseki.HasValue) { createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = customerInfo.TJisseki.Value; }
                 if (customerInfo.TJisseki.HasValue) { createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = customerInfo.TJisseki.Value.ToString("yyyy/MM/dd HH:mm:ss"); }
                 createRespDetail.CustomerInfo.DrinkInfo.Memo = customerInfo.RTMemo;
+
+                // 引渡日時の導出
+                DateTime dateTime = DateTime.MaxValue;
+                DateTime.TryParseExact(customerInfo.recvDate + customerInfo.recvTime, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime);
+
+                // CarInfo値の設定
+                createRespDetail.CustomerInfo.CarInfo = new IC9L30329ResponseXmlData.CarInfo()
+                {
+                    CarId = customerInfo.cdVcl.ToString() != null ? customerInfo.cdVcl.ToString() : "",
+                    CarName = customerInfo.mjSyasyu != null ? Util.GetShortenVehicleModelName(customerInfo.mjSyasyu) : "",
+                    CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
+                    ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
+                    WorkSituation = customerInfo.cdSttswork != null ? ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttswork) : "",
+                    DeliveryDate = dateTime != null ? dateTime.ToString("yyyy/MM/dd HH:mm:ss") : "",
+                    CarNumber = customerInfo.noNoseiri ?? "",
+                    WorkCompletionTime = customerInfo.tmSgyoend ?? "",
+                };
 
                 // Results値の設定
                 createRespDetail.CustomerInfo.DrinkInfo.Results = new List<IC9L30329ResponseXmlData.Results>();

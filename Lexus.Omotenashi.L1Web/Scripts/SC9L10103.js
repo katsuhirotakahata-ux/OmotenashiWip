@@ -11,6 +11,11 @@ SC9L10103 = function() {
 SC9L10103.controllerPath = 'SC9L10103';
 
 /**
+ * 予約ID
+ */
+SC9L10103.yoyakuId = 0;
+
+/**
  * 車両ID
  */
 SC9L10103.vclCd = 0;
@@ -31,6 +36,7 @@ SC9L10103.cstmrCd = 0;
  * @param {string} yoyakuDate - 予約日
  */
 SC9L10103.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, yoyakuDate) {
+  SC9L10103.yoyakuId = yoyakuId;
   SC9L10103.vclCd = vclCd;
   SC9L10103.cstmrCd = cstmrCd;
 
@@ -66,6 +72,7 @@ SC9L10103.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, y
  * @param {string} yoyakuDate - 予約日
  */
 SC9L10103.loadAll = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, yoyakuDate) {
+  SC9L10103.yoyakuId = yoyakuId;
   SC9L10103.vclCd = vclCd;
   SC9L10103.cstmrCd = cstmrCd;
 
@@ -143,6 +150,10 @@ SC9L10103.CLOSE_MODE_CANCEL = 2;
  * @param {string} mode - 登録とキャンセルのどちらで閉じたかを示すフラグ
  */
 SC9L10103.close = function(mode) {
+  if (mode == SC9L10103.CLOSE_MODE_CANCEL) {
+    SC9L10103.cancel();
+  }
+
   $('#common-details').fadeOut('fast');
   if ((typeof window.parent.SC9L10101) == 'function') {
     if (mode == SC9L10103.CLOSE_MODE_REGIST &&
@@ -154,6 +165,24 @@ SC9L10103.close = function(mode) {
       window.parent.SC9L10101.cancelDetailsDialog(SC9L10103.vclCd, SC9L10103.cstmrCd);
     }
   }
+};
+
+/**
+ * キャンセル処理
+ */
+SC9L10103.cancel = function() {
+  // 順にキャンセル
+  SC9L10103.showLoading();
+  OC9L00209.cancel()
+  .done(function() {
+    // 全データのキャンセルが完了
+    SC9L10103.hideLoading();
+  })
+  .fail(function(msg) {
+    // エラーが発生
+    alert(msg);
+    SC9L10103.hideLoading();
+  });
 };
 
 /**
@@ -179,6 +208,16 @@ $(function() {
       alert(SC9L10103.checkDate());
     } else {
       SC9L10103.commit();
+    }
+  });
+
+  /**
+   * 削除ボタン
+   */
+  $('.common-details-delete').click(function() {
+    if ((typeof window.parent.SC9L10101) == 'function' &&
+      (typeof window.parent.SC9L10101.dispDeleteReservation) == 'function') {
+      window.parent.SC9L10101.dispDeleteReservation(SC9L10103.yoyakuId, true);
     }
   });
 
@@ -210,4 +249,4 @@ SC9L10103.checkDate = function() {
     yoyakuDate + yoyakuTime < date + time) {
     return '過去の日時は登録できません。';
   }
-}
+};

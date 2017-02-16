@@ -242,12 +242,13 @@ andon */
 }
 
 #MngBtnCarWash{
-  background-image: url("../Image/SC9L20115/waitTime.png");
+  background-image: url("../Image/SC9L20115/CarWashWaitTime.png");
   position: fixed;
-  left: 1576px;
-  top: 121px;
+  left: 1760px;
+  top: 85px;
   width: 145px;
-  height: 74px;
+  height: 112px;
+  cursor: default;
 }
 
 #MngBtnNofSet{
@@ -286,18 +287,32 @@ andon */
 
 .CarWashTxt{
     color: rgb(255, 255, 255);
-    font-size: 38px;
+    font-size: 50px;
     left:20px;
-    top:22px;    
+    top:22px;   
+    width: 145px;
+    height: 73px; 
+    line-height: 73px;
 }
 
 .CarWashTxt2{
     color: rgb(255, 255, 255);
-    font-size: 16px;    
-    left:20px;
-    top:56px;
+    font-size: 22px;    
+    left: 113px;
+    top:82px;
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
 }
 
+.CarWashTitle{
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    width: 145px;
+    height: 39px;
+    line-height: 39px;
+}
 
 /*=======================================================
 visitNotifyList */

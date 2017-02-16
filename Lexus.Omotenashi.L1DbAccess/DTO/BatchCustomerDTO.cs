@@ -120,61 +120,61 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         ///<summary>
         /// 顧客予備区分１ 	
         ///</summary>
-        [Column("KB_KYAYOBI1 ")]
+        [Column("KB_KYAYOBI1")]
         public string KB_KYAYOBI1 { get; set; }
 
         ///<summary>
         /// 顧客予備区分２ 	
         ///</summary>
-        [Column("KB_KYAYOBI2 ")]
+        [Column("KB_KYAYOBI2")]
         public string KB_KYAYOBI2 { get; set; }
 
         ///<summary>
         /// 顧客予備区分３ 	
         ///</summary>
-        [Column("KB_KYAYOBI3 ")]
+        [Column("KB_KYAYOBI3")]
         public string KB_KYAYOBI3 { get; set; }
 
         ///<summary>
         /// 顧客予備区分４ 	
         ///</summary>
-        [Column("KB_KYAYOBI4 ")]
+        [Column("KB_KYAYOBI4")]
         public string KB_KYAYOBI4 { get; set; }
 
         ///<summary>
         /// 顧客予備区分５ 	
         ///</summary>
-        [Column("KB_KYAYOBI5 ")]
+        [Column("KB_KYAYOBI5")]
         public string KB_KYAYOBI5 { get; set; }
 
         ///<summary>
         /// 顧客予備区分６ 	
         ///</summary>
-        [Column("KB_KYAYOBI6 ")]
+        [Column("KB_KYAYOBI6")]
         public string KB_KYAYOBI6 { get; set; }
 
         ///<summary>
         /// 顧客予備区分７ 	
         ///</summary>
-        [Column("KB_KYAYOBI7 ")]
+        [Column("KB_KYAYOBI7")]
         public string KB_KYAYOBI7 { get; set; }
 
         ///<summary>
         /// 顧客予備区分８ 	
         ///</summary>
-        [Column("KB_KYAYOBI8 ")]
+        [Column("KB_KYAYOBI8")]
         public string KB_KYAYOBI8 { get; set; }
 
         ///<summary>
         /// 顧客予備区分９ 	
         ///</summary>
-        [Column("KB_KYAYOBI9 ")]
+        [Column("KB_KYAYOBI9")]
         public string KB_KYAYOBI9 { get; set; }
 
         ///<summary>
         /// 顧客予備区分１０ 	
         ///</summary>
-        [Column("KB_KYAYOB10 ")]
+        [Column("KB_KYAYOB10")]
         public string KB_KYAYOB10 { get; set; }
 
 

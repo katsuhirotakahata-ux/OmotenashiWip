@@ -200,6 +200,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return retResultCode;
             }
 
+            // AC9L30312_来店者情報登録APIの呼び出し
+            this.ServiceContext.VisitorService.SetInitStatus(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdRtt, notifyEntity.CdCstmr, notifyEntity.CdVcl);
+
             var customerEntity = info.CustomerInfo;
             var vehicleEntity = info.VehicleInfo;
 
@@ -325,7 +328,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_RAITEN_4200))
             {
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
-                this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
+                var rtn = this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
+
+                if (rtn == 0)
+                {
+                    //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                    this.ServiceContext.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdRtt, true);
 
                 // パラメータ配列
                 Dictionary<string, string> SC9L30302_Param = new Dictionary<string, string>();
@@ -334,6 +342,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SC9L30302_Param.Add("rttCd", notifyEntity.CdRtt.ToString());
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200, SC9L30302_Param);
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
+                }
             }
 
             //管理モニター（受付PC）へ来店通知する（手動追加）
@@ -758,6 +767,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     notifyEntity.CdYoyaku = info.PlanInfoList[0].CdYoyaku;
                 }
 
+                // 「作業完了日」「作業完了予定時間」
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.DdSgyoed = info.PlanInfoList[0].DdSgyoed;
+                    notifyEntity.TmSgyoed = info.PlanInfoList[0].TmSgyoed;
+                }
+
                 //複数予約フラグ
                 if (info.PlanInfoList != null && info.PlanInfoList.Count > 1)
                 {
@@ -833,6 +849,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
                 notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
                 notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+
+                // 受付時その他ご用命
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.MjSntagyme = info.PlanInfoList[0].MjSntagyme;
+                }
+
                 //notifyEntity.FgSraiten = info.FgSraiten;
                 //notifyEntity.DtZraiten = info.DtZraiten;
                 notifyEntity.DtSakusei = DateTime.Now;

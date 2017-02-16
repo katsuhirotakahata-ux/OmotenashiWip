@@ -328,34 +328,93 @@
 
     /**
      * ステータスコードに対応するステータス背景色を取得
-     * @param {string} code - ステータス区分
+     * @param {string} pCode - 来店目的コード
+     * @param {string} sCode - 作業状況コード
      */
-    self.getStatusColor = function(code) {
-        if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
-           return 'L30302-status-complete';
-        }
+    self.getStatusColor = function(pCode, sCode) {
         self.updateAlertStatus();
 
-        if (code == '30') {
-            // 来店目的が商談の場合
-            if (self.app.areas[self.areaCd].category == '04') {
-                return 'L30302-status-normal';
-            }
-            else {
-                return 'L30302-status-wait';
-            }
+        if (sCode == '32') {
+            // 拭上完了
+            return 'L30302-status-complete';
+        }
+        else if (pCode == '10' && sCode == '12') {
+            // 整備完了
+            return 'L30302-status-complete';
+        }
+        else if (self.visitor.isIncomplete) {
+            // 遅延
+            return 'L30302-status-delay';
+        }
+        else if (self.visitor.isDelayWarning) {
+            // 警告
+            return 'L30302-status-warning';
         }
         else {
-            if (self.isIncomplete) {
-                // 遅延
-                return 'L30302-status-delay';
+            if (pCode == '10') {
+                switch(sCode) {
+                    case '10':  // 整備待ち
+                        return 'L30302-status-wait';
+                    case '11':  // 整備中
+                    case '20':  // 洗車待ち
+                    case '21':  // 洗車中
+                    case '22':  // 洗車完了
+                    case '30':  // 拭上待ち
+                    case '31':  // 拭上中
+                        return 'L30302-status-normal';
+                    case '12':  // 整備完了
+                    case '32':  // 拭上完了
+                        return 'L30302-status-complete';
+                    default:
+                        return 'L30302-status-wait';
+                }
             }
-            else if (self.isDelayWarning) {
-                // 警告
-                return 'L30302-status-warning';
+            else if (pCode == '20') {
+                switch(sCode) {
+                    case '20':  // 洗車待ち
+                        return 'L30302-status-wait';
+                    case '21':  // 洗車中
+                    case '22':  // 洗車完了
+                    case '30':  // 拭上待ち
+                    case '31':  // 拭上中
+                        return 'L30302-status-normal';
+                    case '32':  // 拭上完了
+                        return 'L30302-status-complete';
+                    default:
+                        return 'L30302-status-wait';
+                }
+            }
+            else if (pCode == '40') {
+                switch(sCode) {
+                    case '10':  // 整備待ち
+                        return 'L30302-status-wait';
+                    case '21':  // 洗車中
+                    case '22':  // 洗車完了
+                    case '30':  // 拭上待ち
+                    case '31':  // 拭上中
+                        return 'L30302-status-normal';
+                    case '32':  // 拭上完了
+                        return 'L30302-status-complete';
+                    default:
+                        return 'L30302-status-wait';
+                }
+            }
+            else if (pCode == '21') {
+                switch(sCode) {
+                    case '20':  // 洗車待ち
+                    case '21':  // 洗車中
+                    case '22':  // 洗車完了
+                    case '30':  // 拭上待ち
+                        return 'L30302-status-wait';
+                    case '31':  // 拭上中
+                        return 'L30302-status-normal';
+                    case '32':  // 拭上完了
+                        return 'L30302-status-complete';
+                    default:
+                        return 'L30302-status-wait';
+                }
             }
             else {
-                // 正常
                 return 'L30302-status-wait';
             }
         }
@@ -365,64 +424,69 @@
      * TODO警告状態更新
      */
     self.updateAlertStatus = function() {
-        var targetDate = self.visitor.hkDate;
-        if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
-            // 高岳での洗車・外出の場合は戻り時間を納期として利用する
-            targetDate = self.visitor.outsideDate;
-        }
-
-        if (L3Common.isNullOrEmpty(targetDate)) {
-            // 引き渡し予定時間が空の場合は通常表示
-            self.isDelayWarning = false;
-            self.isIncomplete = false;
-            self.visitor.isAlert = false;
-            return;
-        }
-
         var now = new Date();
-        var deadline = L3Common.toDateFromCSStr(targetDate);
 
-        if (now.getTime() >= deadline.getTime()) {
-            // 遅延
-            self.isDelayWarning = false;
-            self.isIncomplete = true;
-            self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
-        }
-        else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
-            // 警告
-            self.isDelayWarning = true;
-            self.isIncomplete = false;
-            self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
+        // 警告判定
+        if (L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
+            // 作業完了予定時間が空の場合は通常表示
+            self.visitor.isDelayWarning = false;
+            self.visitor.isIncomplete = false;
         }
         else {
-            // 正常
-            self.isDelayWarning = false;
-            self.isIncomplete = false;
+            var deadline = L3Common.toDateFromCSStr(self.visitor.outsideDate);
+
+            if (now.getTime() >= deadline.getTime()) {
+                // 遅延
+                self.visitor.isDelayWarning = false;
+                self.visitor.isIncomplete = true;
+            }
+            else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
+                // 警告
+                self.visitor.isDelayWarning = true;
+                self.visitor.isIncomplete = false;
+            }
+            else {
+                // 正常
+                self.visitor.isDelayWarning = false;
+                self.visitor.isIncomplete = false;
+            }
+        }
+
+        // 明滅判定
+        if (L3Common.isNullOrEmpty(self.visitor.hkDate)) {
             self.visitor.isAlert = false;
         }
-        deadline = null;
+        else {
+            var deadline = L3Common.toDateFromCSStr(self.visitor.hkDate);
+            if (now.getTime() >= deadline.getTime() && self.visitor.isConfirmComplete != '1') {
+                self.visitor.isAlert = true;
+            }
+            else {
+                self.visitor.isAlert = false;
+            }
+        }
     };
 
     /**
-      * OUTの表示時間を変換する
-      */
-      self.cnvOutDispTime = function(tDate){
-          var cnvDate = L3Common.toDateFromCSStr(tDate);
-          var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-          var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
+     * OUTの表示時間を変換する
+     */
+    self.cnvOutDispTime = function(tDate){
+        var cnvDate = L3Common.toDateFromCSStr(tDate);
+        var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+        var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
 
-          cnvData = null;
-          if (dispTime != today ){
-              dispTime = null;
-              today = null;
-              return L3Common.formatDate(cnvDate, 'MM/dd');
-          } else {
-              dispTime = null;
-              today = null;
-              return L3Common.formatDate(cnvDate, 'hh:mm');
-          }
-      };
-      /**
+        cnvData = null;
+        if (dispTime != today ){
+            dispTime = null;
+            today = null;
+            return L3Common.formatDate(cnvDate, 'MM/dd');
+        } else {
+            dispTime = null;
+            today = null;
+            return L3Common.formatDate(cnvDate, 'hh:mm');
+        }
+    };
+    /**
      * 更新
      */
     self.refresh = function() {
@@ -432,65 +496,59 @@
 
         // 受付時間
         self.inTime = L3Common.formatDate(
-            L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
+                L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
 
         // 退店予定時間
         self.outTime = '--:--';
         // 外出エリアは戻り時間
         if (self.areaKb == '03') {
             if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
-               self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
+                self.outTime = self.cnvOutDispTime(self.visitor.outsideDate);
             }
         }
-      else {
-        // 外出エリア以外は引渡し時間
-        if (self.visitor.uketukeStatus == '30') {
-          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
-            self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
-          }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
-            self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
-          }
-        } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
-          self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
+        else {
+            // 外出エリア以外は引渡し時間
+            if (self.visitor.uketukeStatus == '30') {
+                if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
+                    self.outTime = self.cnvOutDispTime(self.visitor.outsideDate);
+                }
+                else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+                    self.outTime = self.cnvOutDispTime(self.visitor.hkDate);
+                }
+            }
+            else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+                self.outTime = self.cnvOutDispTime(self.visitor.hkDate);
+            }
         }
-      }
 
         if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
-           self.rowFontSize = 'L30302-name-display-normal'
+            self.rowFontSize = 'L30302-name-display-normal'
         }
         else {
-           self.rowFontSize = 'L30302-name-display-small'
-        }
-
-        // チップ背景色
-        if (self.visitor.chipType == '1') {
-            self.chipColor = 'L3-Chip-Color-Normal';
-        }
-        else if (self.visitor.chipType == '2') {
-            self.chipColor = 'L3-Chip-Color-Child';
+            self.rowFontSize = 'L30302-name-display-small'
         }
 
         // 作業ステータス設定
-        if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
-            self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
-                window.clearInterval(self.statusColorTimer);
-            }
-            self.statusColorTimer = window.setInterval(function() {
-                var newStatus = self.getStatusColor(self.visitor.purposeCode);
-                if (newStatus != self.statusColor) {
-                    self.statusColor = newStatus;
-                    self.update();
+        if (!L3Common.isNullOrEmpty(self.visitor.statusCode) &&
+            !L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
+            if (self.visitor.purposeCode == '30') {
+                // 来店目的が商談の場合
+                if (self.visitor.isTaiten) {
+                    self.statusColor = 'L30302-status-complete';
                 }
-                newStatus = null;
-            }, 1000);
+                else if (self.app.areas[self.areaCd].category == '04') {
+                    self.statusColor = 'L30302-status-normal';
+                }
+                else {
+                    self.statusColor = 'L30302-status-wait';
+                }
+            }
+            else {
+                self.statusColor = self.getStatusColor(self.visitor.purposeCode, self.visitor.statusCode);
+            }
         }
         else {
-            self.statusColor = 'L30302-status-complete';
-        }
-
-        if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
-           self.visitor.purpose = ' ';
+            self.statusColor = 'L30302-status-wait';
         }
 
         self.update();
@@ -536,16 +594,6 @@
      */
     self.teaServingTimer = undefined;
     /**
-     * 遅延警告フラグ
-     * @type {bool}
-     */
-    self.isDelayWarning = false;
-    /**
-     * 遅延フラグ
-     * @type {bool}
-     */
-    self.isIncomplete = false;
-    /**
      * チップ背景色クラス名
      * @type {string}
      */
@@ -567,8 +615,17 @@
     self.id = opts.rttid;       // 来店通知ID
     self.no = opts.chipno;      // チップNo
     self.areaCd = opts.areacd;  // エリアコード
-    self.areaKb = self.app.areas[opts.areacd].category // エリア区分
+    self.areaKb = self.app.areas[opts.areacd].category; // エリア区分
+    self.area = self.app.areas[opts.areacd];
     self.visitor = self.app.getVisitorInfo(self.id, self.no);
+
+    // チップ背景色
+    if (self.visitor.chipType == '1') {
+        self.chipColor = 'L3-Chip-Color-Normal';
+    }
+    else if (self.visitor.chipType == '2') {
+        self.chipColor = 'L3-Chip-Color-Child';
+    }
 
     /// イベントハンドラ
 
@@ -687,7 +744,7 @@
         e.preventUpdate = true;
 
         var todo = '0';
-        if (self.isIncomplete) {
+        if (self.visitor.isIncomplete) {
            todo = '1';
         }
         self.app.ev.trigger('SetTodoStatus',
@@ -712,24 +769,19 @@
     self.onUpdateChip = function(arg) {
         if (self.id == arg.rttId && self.no == arg.chipNo) {
             self.refresh();
-       }
+        }
     };
     self.app.ev.on('UpdateChip', self.onUpdateChip);
 
     self.on('unmount', function() {
         self.app.ev.off('UpdateChip', self.onUpdateChip);
-        if (self.statusColorTimer != null)
-            window.clearInterval(self.statusColorTimer);
 
         self.id = null;
         self.no = null;
         self.areaCd = null;
         self.statusColor = null;
         self.visitor = null;
-        self.statusColorTimer = null;
         self.teaServingTimer = null;
-        self.isDelayWarning = null;
-        self.isIncomplete = null;
         self.chipColor = null;
         self.inTime = null;
         self.outTime = null;
@@ -746,7 +798,6 @@
         delete self._onStatusClick;
         delete self.onLoadImg;
 
-        delete self.statusColorTimer;
         delete self.app;
     });
 

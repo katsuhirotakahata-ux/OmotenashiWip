@@ -39,6 +39,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("CD_SMBYOYAKU")]
         public string CdSmbyoyaku { get; set; }
 
+        ///<summary>
+        /// お客コード	
+        ///</summary>
+        [Column("CD_OKYAKU")]
+        public string CdOkyaku { get; set; }
 
         /// <summary>
         /// 顧客ID

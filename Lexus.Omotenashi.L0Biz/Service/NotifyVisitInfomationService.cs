@@ -322,6 +322,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string mokutekiCd = string.Empty;
             string mokutekiMj = string.Empty;
             string todoId = string.Empty;
+            string ddSgyoed = string.Empty;
+            string tmSgyoed = string.Empty;
             bool isFirst = true;
             foreach (var item in sortYotei)
             {
@@ -331,6 +333,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     mokutekiCd = item.CdMokuteki;
                     mokutekiMj = item.MjMokup;
                     todoId = item.CdTodoid;
+                    ddSgyoed = item.DdSgyoed;
+                    tmSgyoed = item.TmSgyoed;
                     isFirst = false;
                 }
                 rtmokutekiMj = rtmokutekiMj + "/" + item.MjMokup;
@@ -339,7 +343,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             yoyakuFg = Yotei.Count > 1 ? "1" : "0";
 
             // テーブル更新
-            this.DbContext.NotifyVisitInfomation.UpdateYoteiInfo(NotifyVisitID, yoyakuCd, yoyakuFg, rtmokutekiMj, mokutekiCd, mokutekiMj, todoId);
+            this.DbContext.NotifyVisitInfomation.UpdateYoteiInfo(NotifyVisitID, yoyakuCd, yoyakuFg, rtmokutekiMj, mokutekiCd, mokutekiMj, todoId, ddSgyoed, tmSgyoed);
 
             return ResultCode.Success;
         }
@@ -369,6 +373,45 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 対象の来店通知を検索する、取得した来店通知を更新する
             this.DbContext.NotifyVisitInfomation.UpdateRyuuiInfo(CdKaisya, CdTenpo, CdCstmr, FgRyuui);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの「受付時戻り予定日」「受付時戻り予定時間」「作業終了年月日」「作業終了時間」を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateWorkEndDateTime(decimal NotifyVisitID, string DdUmodori, string TmUmodori, string DdSgyoed, string TmSgyoed)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            //// 作業終了年月日
+            //if (string.IsNullOrEmpty(DdSgyoed))
+            //{
+            //    throw new ArgumentException("Invalid value of argument [DdSgyoed]");
+            //}
+            //// 作業終了時間
+            //if (string.IsNullOrEmpty(TmSgyoed))
+            //{
+            //    throw new ArgumentException("Invalid value of argument [TmSgyoed]");
+            //}
+            if (DdUmodori == null && TmUmodori == null && DdSgyoed == null && TmSgyoed == null)
+            {
+                return ResultCode.Success;
+            }
+
+            // 対象の来店通知を検索する、取得した来店通知を更新する
+            this.DbContext.NotifyVisitInfomation.UpdateWorkEndDateTimeInfo(NotifyVisitID,DdUmodori , TmUmodori, DdSgyoed, TmSgyoed);
 
             return ResultCode.Success;
         }

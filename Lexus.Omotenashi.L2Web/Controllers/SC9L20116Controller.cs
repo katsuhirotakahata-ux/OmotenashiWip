@@ -263,6 +263,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                var rnt = 0;
                 if (displayType == "0")
                 {
                     // パラメータ．処理タイプが「0：受付登録」の場合
@@ -271,27 +272,40 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     //AC9L30312_来店者情報登録APIの呼び出し
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
-                    decimal mainCstId = this.Context.ReceptionService.GetRaitenKyakuMeinKyakuId(notifyVisitId);
+                    decimal mainCstId = l0ServiceContent.ReceptionService.GetRaitenKyakuMeinKyakuId(notifyVisitId);
                     if (mainCstId == 0)
                     {
                         // 取得できない場合は、名義人の顧客IDを指定
-                        l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
+                        rnt = l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
                     }
                     else
                     {
                         // 取得できる場合は、メインとなる顧客の顧客IDを指定
-                        l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, mainCstId);
+                        rnt = l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, mainCstId);
                     }
                 }
                 else
                 {
                     // パラメータ．処理タイプが「1：受付修正」の場合
                     //AC9L30312_来店者情報登録APIの呼び出し
-                    l0ServiceContent.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+                    rnt = l0ServiceContent.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+
+                    // 洗車予約の確定処理
+                    l0ServiceContent.ReceptionService.CarWashReservComplete(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
                 }
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
+
+                if (rnt == 0)
+                {
+                    //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                    l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, false);
+                }
+                else
+                {
+                    return;
+                }
 
                 Dictionary<string, string> pushParams = new Dictionary<string, string>();
 
