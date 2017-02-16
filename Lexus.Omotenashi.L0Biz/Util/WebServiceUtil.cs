@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -497,39 +498,36 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <summary>
         /// 洗車計画のエビデンス出力
         /// </summary>
-        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
+        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content, string funcid)
         {
+            // 出力フォルダ
+            string folderPath =
+                System.IO.Path.Combine(ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.WashPlanEvidenceLog.Path"], "AC9L30914");
+            
+            // web.configが定義されてないと出力しない
+            if (folderPath == null || folderPath.Equals(""))  
+                return;
 
-            //return;
+            // フォルダがない場合は作成する
+            if (!Directory.Exists(folderPath))
+                Directory.CreateDirectory(@folderPath);
 
-            //// 出力フォルダ
-            //string folderPath =
-            //    ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + appId;
-
-            //// フォルダがない場合は作成する
-            //if (!Directory.Exists(folderPath))
-            //{
-            //    Directory.CreateDirectory(@folderPath);
-            //}
-
-            //// ファイル名
-            //string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMddHHmmssss");
-
-            //if (fileType)
-            //{
-            //    // 受信データ出力
-            //    fileName = fileName + "_WashPlan.txt";
-            //}
-            //else
-            //{
-            //    // 受信データ出力
-            //    fileName = fileName + "_WashResult.txt";
-            //}
-
-            //using (StreamWriter evidence = new StreamWriter(fileName))
-            //{
-            //    evidence.Write(content);
-            //}
+            // ファイル名
+            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMdd") + "_" + funcid + "_WashPlan.txt";
+            try
+            {
+                // ファイルに書き込む
+                using (StreamWriter evidence = new StreamWriter(fileName, true)) 
+                {
+                    evidence.WriteLine(string.Format("----{0} {1}------------------------------------------------------------------------------------------"
+                                    , "WashPlan Log Output Start", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.ffff")));
+                    evidence.WriteLine(content);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Write(ex.Message);
+            }
         }
 
 
