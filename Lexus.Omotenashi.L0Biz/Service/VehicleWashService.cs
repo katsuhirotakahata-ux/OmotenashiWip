@@ -186,7 +186,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (outFlag) 
                 WashCompTime.AddHours(-1);
 
-
             // 洗車完了予定日時を文字列変換する
             string washCompTimeStr = WashCompTime.ToString("yyyyMMdd");
 
@@ -737,64 +736,59 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WashWaitInfo result = new WashWaitInfo();
             result.Result = (int)ReservErr.OK;
             DateTime targetDate = reserv.WashCompleteTime;
-            int hour = targetDate.Hour;    // 対象時を取得
+            TimeSchedule frame = null;
 
             // 予約情報から探す
-            foreach (TimeTable t in timeSchedule.Where(t => t.param.TM_WASHHOUR >= hour))
+            foreach (TimeTable t in timeSchedule)
             {
-                // 空がある、但し最初の時は可変なので注意
-                int startMin = 0;
-                if (t.param.TM_WASHHOUR == hour)
-                    startMin = targetDate.Minute;
-                if (!t.IsFull(startMin))
-                {
-                    // 空きが無い開始済みの枠の時間を取得
-                    result.WaitTime += t.schedule.Where(s => s.data.Count != 0 && s.StartTime < targetDate)
-                        .Select(s => t.param.GetSpecTime())
-                        .Sum();
-                    // 空いているが開始済みの枠の時間を加算
-                    result.WaitTime += t.schedule.Exists(s => s.data.Count == 0 && s.IsInTime(targetDate)) ? t.param.GetSpecTime() : 0;
-                    // 開始前の空き枠があれば取得
-                    var query = t.schedule.Where(s => s.data.Count == 0 && s.StartTime > targetDate);
-                    if (query.Any())
+                foreach (TimeSchedule s in t.schedule) {
+                    if (s.Used || s.IsInTime(targetDate))
                     {
-                        var blank = query.First();
-                        result.Result = (int)ReservErr.OK;
-                        result.WashDate = targetDate.ToString("yyyyMMdd");
-                        result.WashNo = GetNextWashNo(reserv.cdKaisya, reserv.cdTenpo, result.WashDate);
+                        // 現在時間枠もしくは
+                        // 割当済み枠の時間を加算
                         result.WaitTime += t.param.GetSpecTime();
-                        result.WashStartTime = blank.StartTime;
-                        result.WashEndTime = blank.EndTime;
-
-                        if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
-                        {
-                            // 予約情報を登録
-                            SetReservWashInfo sData = new SetReservWashInfo();
-                            sData.cdKaisya = reserv.cdKaisya;
-                            sData.cdTenpo = reserv.cdTenpo;
-                            sData.cdVcl = reserv.cdVcl;
-                            sData.yoyakuId = reserv.yoyakuId;
-                            sData.rttId = reserv.rttId;
-                            sData.WashStartTime = result.WashStartTime;
-                            sData.WashEndTime = result.WashEndTime;
-                            sData.WashDate = result.WashDate;
-                            sData.WashNo = result.WashNo;
-
-                            // 無料枠の取得
-                            int res = SetFreeReservWash(sData);
-                            if (res != 0)
-                                result.Result = (int)ReservErr.FreeReservErr;
-                        }
+                    }
+                    else if (s.StartTime > targetDate && !s.Used)
+                    {
+                        // 空き枠を取得しループを抜ける
+                        frame = s;
                         break;
                     }
-                    else
-                    {
-                        // 時単位の末尾などの場合は次の時に移動
-                        result.WaitTime += t.param.GetSpecTime();
-                        continue;
-                    }
+                }
+                if (frame != null)
+                    break;
+            }
+
+            if (frame != null)
+            {
+                result.Result = (int)ReservErr.OK;
+                result.WashDate = targetDate.ToString("yyyyMMdd");
+                result.WashNo = GetNextWashNo(reserv.cdKaisya, reserv.cdTenpo, result.WashDate);
+                result.WaitTime += frame.HourPerAmount;
+                result.WashStartTime = frame.StartTime;
+                result.WashEndTime = frame.EndTime;
+
+                if (mode == WashListType.WashWaitTimeAndGetFreeFrame)
+                {
+                    // 予約情報を登録
+                    SetReservWashInfo sData = new SetReservWashInfo();
+                    sData.cdKaisya = reserv.cdKaisya;
+                    sData.cdTenpo = reserv.cdTenpo;
+                    sData.cdVcl = reserv.cdVcl;
+                    sData.yoyakuId = reserv.yoyakuId;
+                    sData.rttId = reserv.rttId;
+                    sData.WashStartTime = result.WashStartTime;
+                    sData.WashEndTime = result.WashEndTime;
+                    sData.WashDate = result.WashDate;
+                    sData.WashNo = result.WashNo;
+
+                    // 無料枠の取得
+                    int res = SetFreeReservWash(sData);
+                    if (res != 0)
+                        result.Result = (int)ReservErr.FreeReservErr;
                 }
             }
+
             return result;
         }
 
@@ -1119,6 +1113,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     TimeSchedule sc = new TimeSchedule();
                     sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 0, 0);
                     sc.EndTime = sc.StartTime.AddHours(1);
+                    sc.HourPerAmount = work.param.GetSpecTime();
                     // スケジュールを登録する
                     work.schedule.Add(sc);
                 }
@@ -1126,13 +1121,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     // 1回の洗車に必要な時間
                     int OneHourTime = work.param.GetSpecTime();
-                    // 時間当たりの枠を作成擦る
+                    // 時間当たりの枠を作成する
                     for (int j = 0; j < work.param.NO_HOURSPEC; j++)
                     {
                         TimeSchedule sc = new TimeSchedule();
 
                         sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
                         sc.EndTime = sc.StartTime.AddMinutes(OneHourTime);
+                        sc.HourPerAmount = work.param.GetSpecTime();
 
 
                         if ((j + 1) == work.param.NO_HOURSPEC) 

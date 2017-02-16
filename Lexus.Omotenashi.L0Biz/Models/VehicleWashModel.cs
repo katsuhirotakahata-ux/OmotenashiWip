@@ -362,7 +362,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             }
             else
             {
-                return schedule.Where(s => s.data.Count > 0).Select(s => param.GetSpecTime()).Sum();
+                return schedule.Where(s => s.data.Count > 0 && s.StartTime.Minute > min).Select(s => param.GetSpecTime()).Sum();
             }
         }
 
@@ -385,6 +385,30 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
                 }
             }
             return ret;
+        }
+
+        /// <summary>
+        /// 全要素の所要時間
+        /// </summary>
+        /// <returns></returns>
+        public int CalcReqTime()
+        {
+            return CalcReqTime(schedule.First().StartTime);
+        }
+
+        /// <summary>
+        /// 基準時間から見た所要時間
+        /// </summary>
+        /// <param name="target">基準時間</param>
+        /// <returns></returns>
+        public int CalcReqTime(DateTime target)
+        {
+            // 基準時以降の枠を抽出
+            var after = schedule.Where(s => s.StartTime > target);
+            // 割当済みの枠を抽出
+            var uses = after.Where(s => s.Used).Count();
+            // 割当済みの枠数と1台当たりの必要時間から所要時間を算出
+            return uses * param.GetSpecTime();
         }
     }
 
@@ -409,6 +433,22 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public List<WashInfoDTO> data { get; set; }
 
         /// <summary>
+        /// 所属時間帯の1台にかかる洗車時間分数
+        /// </summary>
+        public int HourPerAmount { get; set; }
+
+        /// <summary>
+        /// 割当済みかのフラグ
+        /// </summary>
+        public bool Used
+        {
+            get
+            {
+                return data.Count > 0;
+            }
+        }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TimeSchedule() 
@@ -416,6 +456,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
             this.data = new List<WashInfoDTO>();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="target"></param>
+        /// <returns></returns>
         public bool IsInTime(DateTime target)
         {
             return StartTime <= target && target < EndTime;
