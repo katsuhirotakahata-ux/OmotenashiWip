@@ -431,6 +431,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
             }
 
+            // 洗車予約情報をキャンセルする
+            this.DbContext.NotifyVisitInfomation.UpdateWashReservationCancel(NotifyVisitID);
+
             return ResultCode.Success;
         }
 
