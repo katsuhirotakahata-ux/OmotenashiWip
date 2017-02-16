@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 
-namespace Lexus.Omotenashi.L2Biz.Service.Interface
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     /// <summary>
     /// 受付共通処理サービスのインターフェース
@@ -25,8 +27,11 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
         /// <param name="uketukeId">受付ユーザーID</param>
+        /// <param name="workEndDate">作業終了年月日</param>
+        /// <param name="workEndTime">作業終了時間</param>
         string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
-            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId);
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string workEndDate, string workEndTime);
 
         /// <summary>
         /// 来店通知の受付ステータスチェック
@@ -67,5 +72,43 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
         string GetUndoUketukeStatus(decimal raitenTutiId);
+
+        /// <summary>
+        /// 洗車予約の取得処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="KbWashMoto">洗車予約取得元区分</param>
+        /// <returns></returns>
+        WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto);
+
+        /// <summary>
+        /// 洗車予約のキャンセル処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="KbWashMoto">洗車予約取得元区分</param>
+        /// <returns>処理結果</returns>
+        int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto);
+        
+        /// <summary>
+        /// 来店通知情報削除・非通知時の受付情報のクリア処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        int VisitChipDelOrHttClearReceptionInfo(string cdKaisya, string cdTenpo, decimal raitenTutiId);
+
+        /// <summary>
+        /// 受付時洗車予約情報確定処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        int CarWashReservComplete(string cdKaisya, string cdTenpo, decimal raitenTutiId);
     }
 }

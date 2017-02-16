@@ -143,5 +143,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// データ取得先区分（0：おもてなし、1：基幹）
+        /// </summary>
+        [Column("KB_SYUTOKU")]
+        public string KbSyutoku { get; set; }
+
     }
 }

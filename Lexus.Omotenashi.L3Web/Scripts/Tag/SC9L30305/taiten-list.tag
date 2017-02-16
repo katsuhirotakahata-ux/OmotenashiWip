@@ -5,12 +5,12 @@
         display: block;
     }
     .L30305-area {
-      border-style: solid;
-      border-width: 2px;
-      border-color: rgba(255, 255, 255, 0.3);
-      background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+        border-style: solid;
+        border-width: 2px;
+        border-color: rgba(255, 255, 255, 0.3);
+        background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+        background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+        background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
         border-radius: 5px;
         float: left;
         height: 100%;
@@ -21,9 +21,9 @@
     }
 
     .L30305-title-area {
-      background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
         border-radius: 5px;
         color: white;
         float: none;
@@ -40,17 +40,17 @@
     }
 
     .L30305-visitor-scroll {
+        align-content: flex-start;
+        display: flex;
+        flex-wrap: wrap;
         height: 890px;
         overflow-y: scroll;
         width: 1620px;
+        transform: translateZ(0);
     }
 
     .L30305-visitor {
-        float: left;
-        margin-top: 5px;
-    }
-
-    .L30305-parentvisitor{
+        flex: 0 0 auto;
         margin: 5px;
         width: 310px;
     }
@@ -92,30 +92,24 @@
     </style>
 
     <div class="L30305-shadow L30305-area" >
-        <div class="L30305-title-area" style="background-color: {backColor};">
+        <div class="L30305-title-area">
             退店客リスト
         </div>
         <!--上スクロールボタン-->
-        <div class="L30305-scroll-up"
-             disable="{!isScroll}"
-             onclick="{_onClickUp}">
+        <div class="L30305-scroll-up" disable="{!isScroll}" onclick="{_onClickUp}">
             <img class="L30305-scroll-image L30305-scroll-image-up" if="{isScroll}" src="image/UpArrow1.png"/>
         </div>
 
         <div class="L30305-visitor-parent">
             <div id="L30305-visitor-scroll" class="L30305-visitor-scroll">
                 <div class="L30305-visitor" each="{visitors}">
-                    <div class="L30305-parentvisitor">
-                        <chip rttId="{id}" chipno="{chipNo}" areaCd="TAITEN" />
-                    </div>
+                    <chip rttId="{id}" chipno="{chipNo}" areaCd="TAITEN" />
                 </div>
             </div>
         </div>
 
         <!--下スクロール-->
-        <div class="L30305-scroll-down"
-             disable="{!isScroll}"
-             onclick="{_onClickDown}">
+        <div class="L30305-scroll-down" disable="{!isScroll}" onclick="{_onClickDown}">
             <img class="L30305-scroll-image L30305-scroll-image-down" if="{isScroll}" src="image/UpArrow1.png"/>
         </div>
     </div>
@@ -123,18 +117,19 @@
     <script>
     var self = this;
     self.app = riot.mixin('App');
-    self.horizontalchips = 5;
 
     /**
      * 内部処理関数
      */
 
     // 更新処理
-    var refresh = function() {
-        self.areaCd = opts.category;
-        self.visitors = self.app.areas['TAITEN'].visitors;
-        self.update();
-    }
+    self.on('update', function() {
+        self.visitors = self.app.areas['TAITEN'].visitors.sort(function(a, b) {
+            var aDate = L3Common.toDateFromCSStr(a.taitenDate);
+            var bDate = L3Common.toDateFromCSStr(b.taitenDate);
+            return bDate.getTime() - aDate.getTime();
+        });
+    });
 
     /**
      * 表示可能チップ数よりも要素が多い場合のみスクロールボタンを表示
@@ -142,87 +137,41 @@
      */
     self.getScroll = function() {
         return self.displayChipNum < self.visitors.length;
-    }
-
-    /**
-     * スクロール時の最終インデックスを取得
-     * @return {number}
-     */
-    self.getLastIndex = function() {
-        var ret = self.visitors.length - self.displayChipNum;
-        if (self.visitors.length % self.horizontalchips != 0) {
-            ret += (self.horizontalchips - (self.visitors.length % self.horizontalchips));
-        }
-        return ret;
-    }
-
-    /**
-     * 表示対象チップの開始インデックスを取得
-     * @return {Array.<Visitor>}
-     */
-    self.getDisplayChip = function() {
-        // 表示するチップを抽出
-        return self.visitors.slice(self.start, self.start + self.displayChipNum);
-    }
-
+    };
 
     // プロパティ設定
-    self.areaCd = opts.category
-    self.title = opts.title                                 // タイトル
-    self.backColor = opts.color                             // 色
     self.visitors = self.app.areas['TAITEN'].visitors
 
     // エリア内に表示するチップの数
     self.displayChipNum = 30;
     self.isScroll = self.getScroll();
 
-    self.start = 0;
-    self.lastIndex = self.getLastIndex();
-
     // 1回のスクロールで移動する量
     self.scrollAmount = 80;
 
-
-    self.app.ev.on('UpdateArea', function(data) {
-        refresh()
-    });
-
-    self.app.ev.on('UpdateAll', function(data) {
-        refresh()
-    })
-
-    self.app.ev.on('GetClosedData', function(data) {
-        refresh()
-    })
-
+    self.onGetClosedData = function(data) {
+        self.update();
+    };
+    self.app.ev.on('GetClosedData', self.onGetClosedData);
 
     //------------------------
     // イベント
     //------------------------
 
     /**
-     * scrollUp
+     * scroll
      */
-    self._scrollUp = function() {
+    self._scroll = function(amount) {
         var cur = $('#L30305-visitor-scroll').scrollTop();
-        $('#L30305-visitor-scroll').scrollTop(cur - self.scrollAmount);
-    }
-
-    /**
-     * scrollDown
-     */
-    self._scrollDown = function() {
-        var cur = $('#L30305-visitor-scroll').scrollTop();
-        $('#L30305-visitor-scroll').scrollTop(cur + self.scrollAmount);
-    }
-
+        $('#L30305-visitor-scroll').scrollTop(cur + amount);
+    };
 
     /**
      * 上スクロールボタンクリック
      */
     self._onClickUp = function(e) {
         e.preventUpdate = true;
-        self._scrollUp();
+        self._scroll(-self.scrollAmount);
     }
 
     /**
@@ -230,7 +179,11 @@
      */
     self._onClickDown = function(e) {
         e.preventUpdate = true;
-        self._scrollDown();
+        self._scroll(self.scrollAmount);
     };
+
+    self.on('unmount', function() {
+        self.app.ev.off('GetClosedData', self.onGetClosedData);
+    });
     </script>
 </taiten-list>

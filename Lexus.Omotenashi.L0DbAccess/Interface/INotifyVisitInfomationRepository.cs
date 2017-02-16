@@ -104,8 +104,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="mokutekiCd">来店目的コード</param>
         /// <param name="mokutekiMj">来店目的名称</param>
         /// <param name="todoId">TODOID</param>
+        /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果</returns>
-        int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj, string todoId);
+        int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj, string todoId, string ddSgyoed, string tmSgyoed);
 
         /// <summary>
         /// 来店通知テーブルの留意事項有無フラグを更新する
@@ -117,5 +119,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="FgRyuui">留意事項有無フラグ</param>
         /// <returns>処理結果コード</returns>
         int UpdateRyuuiInfo(string CdKaisya, string CdTenpo, decimal CdCstmr, string FgRyuui);
+
+        /// <summary>
+        /// 来店通知テーブルの「作業終了年月日」「作業終了時間」を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdUmodori , string TmUmodori, string DdSgyoed, string TmSgyoed);
+
     }
 }

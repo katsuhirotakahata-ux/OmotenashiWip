@@ -1,21 +1,24 @@
-#ui-datepicker-div {
-    background: -webkit-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
-    background: -moz-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
-    background: -o-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
-    background: -ms-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
-    background: linear-gradient(0deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
-	color: white;
-    width: 534px;
-    padding: 0px;
+.ui-datepicker {
+  cursor: default;
 }
-#ui-datepicker-div .ui-widget-header {
-    background: #0f0f0f url("/Image/calendarHeader.png") 50% 50%;
+#ui-datepicker-div {
+  background: -webkit-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
+  background: -moz-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
+  background: -o-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
+  background: -ms-linear-gradient(90deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
+  background: linear-gradient(0deg, rgba(95, 95, 95, 0.7) 54%, rgba(255, 255, 255, 1) 100%);
+  color: white;
+  width: 534px;
+  padding: 0px;
+}
+  #ui-datepicker-div .ui-widget-header {
+    background: #0f0f0f url("../Image/calendarHeader.png") 50% 50%;
     background-size: 100% 100%;
-	color: white;
+    color: white;
     height: 49px;
     border: none;
-}
-#ui-datepicker-div .ui-datepicker-calendar-box {
+  }
+  #ui-datepicker-div .ui-datepicker-calendar-box {
     border-color: black;
     border-style: solid;
     border-width: 1px;
@@ -27,142 +30,149 @@
     width: 484px;
     margin: 23px;
     padding: 8px;
-}
-#ui-datepicker-div .ui-datepicker-calendar {
+  }
+  #ui-datepicker-div .ui-datepicker-calendar {
     margin: 0px;
-}
-#ui-datepicker-div .ui-datepicker-calendar th {
+  }
+  #ui-datepicker-div .ui-datepicker-calendar th {
     height: 47px;
-}
+  }
 .ui-datepicker-calendar .ui-state-default {
-    border: none;
-    border-radius: 3px;
-    background: #0f0f0f url("/Image/calendarDayButton.png") 50% 50%;
-    background-size: 100% 100%;
-    color: white;
-    font-size: 20px;
-    font-weight: normal;
-    text-align: center;
-    height: 47px;
-    padding:13.5px;
+  border: none;
+  border-radius: 3px;
+  background: #0f0f0f url("../Image/calendarDayButton.png") 50% 50%;
+  background-size: 100% 100%;
+  color: white;
+  font-size: 20px;
+  font-weight: normal;
+  text-align: center;
+  height: 47px;
+  padding: 13.5px;
+  cursor: pointer;
 }
-.ui-datepicker-calendar .ui-state-highlight{
-	border: none;
-	background: none;
+.ui-datepicker-calendar .ui-state-highlight {
+  border: none;
+  background: none;
+  cursor: pointer;
 }
 .ui-datepicker-calendar .ui-state-active {
-	border: none;
-    border-radius: 3px;
-    background: rgba(5, 96, 173, 0.7) url("/Image/calendarDayButton2.png") 50% 50%;
-    background-size: 100% 100%;
-	font-weight: normal;
-	color: white;
+  border: none;
+  border-radius: 3px;
+  background: rgba(5, 96, 173, 0.7) url("../Image/calendarDayButton2.png") 50% 50%;
+  background-size: 100% 100%;
+  font-weight: normal;
+  color: white;
+  cursor: pointer;
 }
-.ui-datepicker-calendar .ui-state-default:hover,
-.ui-datepicker-calendar .ui-state-default:focus,
-.ui-datepicker-calendar .ui-state-highlight:hover,
-.ui-datepicker-calendar .ui-state-highlight:focus,
-.ui-datepicker-calendar .ui-state-active:hover,
-.ui-datepicker-calendar .ui-state-active:focus 
- {
-	border: none;
+  .ui-datepicker-calendar .ui-state-default:hover,
+  .ui-datepicker-calendar .ui-state-default:focus,
+  .ui-datepicker-calendar .ui-state-highlight:hover,
+  .ui-datepicker-calendar .ui-state-highlight:focus,
+  .ui-datepicker-calendar .ui-state-active:hover,
+  .ui-datepicker-calendar .ui-state-active:focus {
+    border: none;
     border-radius: 3px;
-    background: #278dd0 url("/Image/calendarDayButton3.png") 50% 50%;
+    background: #278dd0 url("../Image/calendarDayButton3.png") 50% 50%;
     background-size: 100% 100%;
-	font-weight: normal;
-	color: white;
-}
+    font-weight: normal;
+    color: white;
+  }
 .ui-datepicker-header .ui-icon-circle-triangle-w {
-	background: url("/Image/calendarNext.png") 50% 50%;
-    background-repeat: no-repeat;
+  background: url("../Image/calendarNext.png") 50% 50%;
+  background-repeat: no-repeat;
 }
 .ui-datepicker-header .ui-icon-circle-triangle-e {
-	background: url("/Image/calendarNext.png") 50% 50%;
-    background-repeat: no-repeat;
-    transform: scale(-1, 1);
+  background: url("../Image/calendarNext.png") 50% 50%;
+  background-repeat: no-repeat;
+  transform: scale(-1, 1);
 }
 .ui-datepicker-header .ui-datepicker-prev,
 .ui-datepicker-header .ui-datepicker-next {
+  border: none;
+  border-radius: 3px;
+  background: #0f0f0f url("../Image/calendarNextButton.png") 50% 50%;
+  background-size: 100% 100%;
+  width: 38px;
+  height: 38px;
+  margin-top: 4px;
+  margin-left: 21px;
+  margin-right: 23px;
+  cursor: pointer;
+}
+  .ui-datepicker-header .ui-datepicker-prev:hover,
+  .ui-datepicker-header .ui-datepicker-prev:focus,
+  .ui-datepicker-header .ui-datepicker-next:hover,
+  .ui-datepicker-header .ui-datepicker-next:focus {
     border: none;
     border-radius: 3px;
-	background: #0f0f0f url("/Image/calendarNextButton.png") 50% 50%;
+    background: #007cc5 url("../Image/calendarNextButton2.png") 50% 50%;
     background-size: 100% 100%;
-    width: 38px;
-    height: 38px;
-    margin-top: 4px;
-    margin-left: 21px;
-    margin-right: 23px;
+  }
+.ui-datepicker-week-col {
+  text-decoration: underline;
 }
-.ui-datepicker-header .ui-datepicker-prev:hover,
-.ui-datepicker-header .ui-datepicker-prev:focus,
-.ui-datepicker-header .ui-datepicker-next:hover,
-.ui-datepicker-header .ui-datepicker-next:focus {
+#ui-datepicker-div .ui-button-left {
+  width: 241px;
+  height: 47px;
+  margin-left: 23px;
+  margin-bottom: 23px;
+  border: none;
+  border-radius: 3px;
+  background: #0f0f0f url("../Image/calendarButton.png") 50% 50%;
+  background-size: 100% 100%;
+  color: white;
+  float: left;
+  cursor: pointer;
+}
+#ui-datepicker-div .ui-button-right {
+  width: 241px;
+  height: 47px;
+  margin-right: 23px;
+  margin-bottom: 23px;
+  border: none;
+  border-radius: 3px;
+  background: #0f0f0f url("../Image/calendarButton.png") 50% 50%;
+  background-size: 100% 100%;
+  color: white;
+  float: right;
+  cursor: pointer;
+}
+#ui-datepicker-div .ui-button-cancel {
+  width: 241px;
+  height: 47px;
+  margin-bottom: 23px;
+  border: none;
+  border-radius: 3px;
+  background: #0f0f0f url("../Image/calendarButton.png") 50% 50%;
+  background-size: 100% 100%;
+  color: white;
+  float: left;
+  margin-left: 146.5px;
+  cursor: pointer;
+}
+  #ui-datepicker-div .ui-button-left:hover,
+  #ui-datepicker-div .ui-button-left:focus,
+  #ui-datepicker-div .ui-button-right:hover,
+  #ui-datepicker-div .ui-button-right:focus,
+  #ui-datepicker-div .ui-button-cancel:hover,
+  #ui-datepicker-div .ui-button-cancel:focus {
     border: none;
     border-radius: 3px;
-	background: #007cc5 url("/Image/calendarNextButton2.png") 50% 50%;
+    background: #007cc5 url("../Image/calendarButton2.png") 50% 50%;
     background-size: 100% 100%;
-}
-.ui-datepicker-week-col{
-    text-decoration:underline;
-}
-#ui-datepicker-div .ui-button-left{
-    width: 241px;
-    height: 47px;
-    margin-left: 23px;
-    margin-bottom: 23px;
-    border: none;
-    border-radius: 3px;
-	background: #0f0f0f url("/Image/calendarButton.png") 50% 50%;
-    background-size: 100% 100%;
-    color:white;
-    float:left;
-}
-#ui-datepicker-div .ui-button-right{
-    width: 241px;
-    height: 47px;
-    margin-right:23px;
-    margin-bottom: 23px;
-    border: none;
-    border-radius: 3px;
-	background: #0f0f0f url("/Image/calendarButton.png") 50% 50%;
-    background-size: 100% 100%;
-    color:white;
-    float:right;
-}
-#ui-datepicker-div .ui-button-cancel{
-    width: 241px;
-    height: 47px;
-    margin-bottom: 23px;
-    border: none;
-    border-radius: 3px;
-	background: #0f0f0f url("/Image/calendarButton.png") 50% 50%;
-    background-size: 100% 100%;
-    color:white;
-    float:left;
-    margin-left:146.5px;
-}
-#ui-datepicker-div .ui-button-left:hover,
-#ui-datepicker-div .ui-button-left:focus,
-#ui-datepicker-div .ui-button-right:hover,
-#ui-datepicker-div .ui-button-right:focus,
-#ui-datepicker-div .ui-button-cancel:hover,
-#ui-datepicker-div .ui-button-cancel:focus {
-    border: none;
-    border-radius: 3px;
-	background: #007cc5 url("/Image/calendarButton2.png") 50% 50%;
-    background-size: 100% 100%;
-}
+  }
 .ui-datepicker-title select.ui-datepicker-year,
-.ui-datepicker-title select.ui-datepicker-month{
-	background: #0f0f0f url("/Image/calendarButton.png") 50% 50%;
-    background-size: 100% 100%;
-    color: white;
-    border: 1px solid rgb(169, 169, 169);
+.ui-datepicker-title select.ui-datepicker-month {
+  background: #0f0f0f url("../Image/calendarButton.png") 50% 50%;
+  background-size: 100% 100%;
+  color: white;
+  border: 1px solid rgb(169, 169, 169);
+  cursor: pointer;
 }
-.ui-datepicker-title select.ui-datepicker-year::-ms-expand,
-.ui-datepicker-title select.ui-datepicker-month::-ms-expand{
-	background: #0f0f0f url("/Image/calendarButton.png") 50% 50%;
+  .ui-datepicker-title select.ui-datepicker-year::-ms-expand,
+  .ui-datepicker-title select.ui-datepicker-month::-ms-expand {
+    background: #0f0f0f url("../Image/calendarButton.png") 50% 50%;
     background-size: 100% 100%;
     color: white;
     border: 0px;
-}
+  }

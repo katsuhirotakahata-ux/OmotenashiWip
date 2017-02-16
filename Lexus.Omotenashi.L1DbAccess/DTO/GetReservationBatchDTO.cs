@@ -54,8 +54,14 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 活動目的名
         /// </summary>
-        //[Column("KJ_KMNM")]
+        [Column("KJ_KMNM")]
         public string KJKMNM { get; set; }
+
+        /// <summary>
+        /// 標準活動目的名	
+        /// </summary>
+        [Column("KJ_STDKMNM")]
+        public string KJ_STDKMNM { get; set; }
 
         /// <summary>
         /// 納車区分
@@ -322,12 +328,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string HTIME { get; set; }
 
         /// <summary>
-        /// 回送者（引取）
-        /// </summary>
-        [Column("H_STAFF")]
-        public string HSTAFF { get; set; }
-
-        /// <summary>
         /// 納車予定日
         /// </summary>
         [Column("N_DATE")]
@@ -338,12 +338,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("N_TIME")]
         public string NTIME { get; set; }
-
-        /// <summary>
-        /// 回送者（納車）
-        /// </summary>
-        [Column("N_STAFF")]
-        public string NSTAFF { get; set; }
 
         /// <summary>
         /// 来店予定日
@@ -495,17 +489,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string NOFRAME { get; set; }
 
         /// <summary>
-        /// WNG発生日時
-        /// </summary>
-        [Column("DT_WNGHASEI")]
-        public string DTWNGHASEI { get; set; }
-
-        /// <summary>
         /// 顧客予備区分１
         /// </summary>
         [Column("KB_KYAYOBI1")]
         public string KBKYAYOBI1 { get; set; }
-
 
         /// <summary>
         /// 顧客予備区分２
@@ -608,6 +595,20 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KJ_KIKKAKE")]
         public string KJKIKKAKE { get; set; }
+
+
+        /// <summary>
+        /// 使用開始日時
+        /// </summary>
+        [Column("DT_SIYOST")]
+        public DateTime? DT_SIYOST { get; set; }
+
+        /// <summary>
+        /// 使用終了日時
+        /// </summary>
+        [Column("DT_SIYOED")]
+        public DateTime? DT_SIYOED { get; set; }
+
 
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {

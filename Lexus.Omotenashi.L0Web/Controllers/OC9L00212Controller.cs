@@ -5,14 +5,33 @@ using System.Web;
 using System.Web.Mvc;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
     public class OC9L00212Controller : BaseController<OC9L00212Model>
     {
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "OC9L00212";
+
+        /// <summary>
+        /// 通知ID：洗車待ち目安表示 
+        /// </summary>
+        private const string TUTI_ID_CARWASH = "2320";
+
+        #endregion
+
+        #region 公開関数
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -70,8 +89,22 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00212", this.Context);
 
-            return l0Context.OC9L00212.Load(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode,
+            OC9L00212Model person = l0Context.OC9L00212.Load(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode,
                 RaitenMokutekiName, MatiGaisyutuKbn, ModoriDate, ModoriTime);
+
+            SettingMasterModel setModoriTime = l0Context.SettingMaster.GetSettingMaster(KaisyaCode, TenpoCode, "L02", "0007");
+
+            if (setModoriTime == null || string.IsNullOrWhiteSpace(setModoriTime.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0007]", MethodBase.GetCurrentMethod().Name));
+                person.ModoriTimeInterval = "5";
+            }
+            else
+            {
+                person.ModoriTimeInterval = setModoriTime.SettingValue.Trim();
+            }
+
+            return person;
         }
 
         /// <summary>
@@ -112,5 +145,65 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return ex.Message;
             }
         }
+
+        /// <summary>
+        /// 洗車時の戻り予定時間を取得
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <param name="SyaryoId">車両ID</param>
+        /// <returns></returns>
+        public ActionResult GetModoriTimeAtCarWash(decimal RaitenTutiId, decimal KokyakuId, decimal SyaryoId)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string resultCode = "0";
+            string message = string.Empty;
+            string washNo = "";
+            string modoriDate = "";
+            string modoriTime = "";
+            var watch = Stopwatch.StartNew();
+
+            string param = string.Format("(param:RaitenTutiId=[{0}], KokyakuId=[{1}], SyaryoId=[{2}])", RaitenTutiId, KokyakuId, SyaryoId);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            try
+            {
+                // トランザクション開始
+                this.Context.Start();
+
+                // 洗車予約取得
+                WashWaitInfo washInfo = this.Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                washNo = washInfo.WashNo.ToString();
+                modoriDate = washInfo.WashEndTime.ToString("MM/dd");
+                modoriTime = washInfo.WashEndTime.ToString("HH:mm");
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
+
+                // 管理ﾓﾆﾀｰへPushする
+                // Push通知
+                this.Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, TUTI_ID_CARWASH);
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                resultCode = "9999";
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return Json(new { ResultCode = resultCode, Message = message, ModoriDate = modoriDate, ModoriTime = modoriTime, WashNo = washNo });
+        }
+
+        #endregion
+
     }
 }

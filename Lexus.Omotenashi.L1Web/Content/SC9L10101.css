@@ -1,146 +1,208 @@
 ﻿#menu {
-  width: 1790px;
-    height: 84px;
-    margin-top: 40px;
-  margin-left: 63px;
-    margin-bottom: 35px;
-    border-radius: 8px 8px;
+  width: 1900px;
+  height: 147px;
+  margin-top: 10px;
+  margin-left: 10px;
+  border-radius: 8px 8px;
 }
 
 .calendar-control {
-    width:110px;
-    float:left;
+  width: 150px;
+  height: 150px;
+  float: left;
 }
-.calendar-control input {
-    background:none;
-    border:none;
-    background-image: url("/Image/calendar.png");
-  width: 110px;
-  height: 84px;
-  font-size: 18px;
-  color: rgb(255, 255, 255);
-  text-align: center;
-}
+  .calendar-control input {
+    background: none;
+    background-image: url("../Image/calendar.png");
+    background-size: 100% 100%;
+    border: none;
+    width: 150px;
+    height: 150px;
+    font-size: 27.5px;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    cursor: pointer;
+  }
 
 .schedule-number-box {
-    margin-left: 30px;
-    width:494px;
-    height:84px;
-    float:left;
-    background-image: url("/Image/scheduleBox.png");
+  background-image: url("../Image/scheduleBox.png");
+  background-size: 100% 100%;
+  margin-left: 10px;
+  width: 600px;
+  height: 150px;
+  float: left;
 }
 .schedule-total {
-    margin-top:8px;
-    float:left;
-    width:126px;
-    height: 66px;
-    text-align:center;
+  margin-top: 8px;
+  float: left;
+  width: 141px;
+  height: 135px;
+  font-size: 25px;
+  text-align: center;
 }
 .schedule-number {
-    margin-top:8px;
-    margin-left: 1px;
-    float:left;
-    width:90px;
-    height: 66px;
-    text-align:center;
-    background-image: url("/Image/scheduleNumber.png");
+  background-image: url("../Image/scheduleNumber.png");
+  background-size: 100% 100%;
+  margin-top: 18px;
+  padding-top: 7px;
+  margin-left: 2px;
+  float: left;
+  width: 110px;
+  height: 125px;
+  font-size: 20px;
+  text-align: center;
 }
 .schedule-number-name {
-    margin-top: 5px;
-    font-size: 14px;
-    height: 14px;
-    text-align:center;
+  height: 30px;
+  text-align: center;
 }
 #yotei-num {
-    font-size: 42px;
-    height: 42px;
+  margin-top: 17px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
 }
 #sensya-num {
-    padding-top: 5px;
-    font-size: 37px;
-    height: 42px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
 }
 #sabis-num {
-    padding-top: 5px;
-    font-size: 37px;
-    height: 42px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
 }
 #syodan-num {
-    padding-top: 5px;
-    font-size: 37px;
-    height: 42px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
 }
 #sonota-num {
-    padding-top: 5px;
-    font-size: 37px;
-    height: 42px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+.schedule-threeDigit-numbar {
+  position: relative;
+  transform:scaleX(0.8);
+  left: -5px;
 }
 
 .filter-box {
-    padding-top: 16px;
-    width:504px;
-    margin-left:30px;
-    height:84px;
-    float:left;
+  padding-top: 49px;
+  width: 490px;
+  margin-left: 10px;
+  height: 150px;
+  float: left;
 }
 .filter,
-.sabFilter{
-    float:left;
-    background: none;
-    border: none;
-    background-image: url("/Image/pullDown.png");
-    background-size: 100%;
-  width: 246px;
-  height: 51px;
-  padding-left: 10px;
-    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    font-size:16px;
-}
-.filter::-ms-expand,
-.sabFilter::-ms-expand{
-	display: none;
-}
 .sabFilter {
-    float:left;
-    margin-left: 12px;
+  float: left;
+  background: none;
+  background-image: url("../Image/pullDown.png");
+  background-size: 100% 100%;
+  border: none;
+  width: 240px;
+  height: 44px;
+  margin-left: 9px;
+  padding: 2px 77px 2px 2px;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 22px;
+  cursor: pointer;
+}
+  .filter::-ms-expand,
+  .sabFilter::-ms-expand {
+    display: none;
+  }
+.sabFilter {
+  float: left;
+  margin-left: 1px;
 }
 #okyaku {
-    float:left;
-    margin-left: 12px;
-    background: none;
-    border: none;
-    background-image: url("/Image/input.png");
-    background-size: 100%;
-    width: 172px;
-    height:51px;
-  padding-left: 10px;
-    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    font-size:16px;
+  float: left;
+  margin-left: 1px;
+  background: none;
+  background-image: url("../Image/input.png");
+  border: none;
+  background-size: 100% 100%;
+  width: 168px;
+  height: 44px;
+  padding-left: 4px;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 22px;
 }
 #kensaku {
-    margin-top: 3px;
-    margin-left: 2px;
-    float:left;
-    padding: 0px;
-    background: none;
-    border: none;
-    background-image: url("/Image/kensaku.png");
-    background-size: 100%;
-    width: 72px;
-    height:47px;
+  margin-top: 2.5px;
+  margin-left: 2px;
+  float: left;
+  padding: 0px;
+  background: none;
+  background-image: url("../Image/kensaku.png");
+  border: none;
+  background-size: 100% 100%;
+  width: 70px;
+  height: 40.5px;
+  cursor: pointer;
 }
 
 .button-box {
-    margin-left: 30px;
-    width:592px;
-    height:90px;
-    float:left;
-    text-align:center;
+  margin-left: 10px;
+  width: 630px;
+  height: 150px;
+  float: left;
+  text-align: center;
 }
-.button {
-    width: 135px;
-    height: 80px;
-    margin-top:5px;
+.button-title {
+  font-size: 27px;
+  text-align: center;
+  width: 105px;
+}
+#smb-button {
+  float: left;
+  background-image: url("../Image/smb.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  padding-top: 25px;
+  cursor: pointer;
+}
+#newButton {
+  float: left;
+  background-image: url("../Image/new.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 10px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+#data-button {
+  float: left;
+  background-image: url("../Image/data.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 10px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+#graph-open {
+  float: left;
+  background-image: url("../Image/graph.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 10px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
 }
 
 #chip-list-border {
@@ -150,30 +212,31 @@
   background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
   background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
   background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  opacity: 0.6;
-  margin-left: 63px;
-  top: 228px;
-  width: 1790px;
-  height: 785px;
+  margin-top: 10px;
+  margin-left: 10px;
+  width: 1900px;
+  height: 832px;
 }
 #chip-list {
   background-color: rgb(30, 30, 30);
   position: absolute;
-  margin-left: 37px;
-  margin-top: 37px;
-  width: 1720px;
-  height: 715px;
-  overflow-y: scroll;
+  margin-left: 10px;
+  margin-top: 10px;
+  width: 1876px;
+  height: 808px;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .reservation-chip {
   border-style: solid;
   border-width: 3px;
   border-radius: 3px;
-  margin-left: 26px;
-  margin-top: 22px;
-  width: 1653px;
-  height: 124px;
-  padding-top: 14.5px;
+  margin-left: 10px;
+  margin-bottom: 2px;
+  width: 1850px;
+  height: 160px;
+  padding-top: 10px;
+  cursor: pointer;
 }
 .schedule-chip {
   border-color: rgb(0, 0, 0);
@@ -196,171 +259,188 @@
   background-image: -ms-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
   box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
+
 .chip-date {
   border-style: solid;
   border-right-width: 2px;
   border-color: rgba(255, 255, 255, 0.302);
-    float:left;
-    width:110px;
-    height:95px;
-    text-align: center;
+  float: left;
+  width: 134px;
+  height: 134px;
+  text-align: center;
 }
 .chip-time {
-  font-size: 21px;
   color: rgb(255, 255, 255);
-  line-height: 0.959;
-  margin-top: 37px;
+  font-size: 32px;
+  padding-top: 43px;
 }
 
 .chip-okyakusama {
   border-style: solid;
   border-right-width: 2px;
   border-color: rgba(255, 255, 255, 0.302);
-    float:left;
-    width: 500px;
-    height:95px;
-    padding-left: 20px;
+  float: left;
+  width: 600px;
+  height: 134px;
+  padding-left: 10px;
 }
 .chip-meiginin-name {
-  font-size: 25px;
-  height: 35px;
+  font-size: 32px;
 }
 .chip-siyosya-name {
-  font-size: 15px;
+  font-size: 22px;
 }
-.chip-okyakusama-name{
+.chip-okyakusama-name {
   color: rgb(255, 255, 255);
   text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
-    height:65px;
+  height: 91px;
 }
-
 .chip-okyakusama-numberPlate {
-    height:25px;
-    font-size:17px;
-    float:left;
-}
-
-.car-number {
-    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    font-size:25px;
-    font-weight:600;
-}
-
-.chip-car {
-    padding-top: 8px;
-    width:105px;
-    float:left;
+  height: 43px;
+  font-size: 22px;
+  float: left;
 }
 .chip-car-syamei {
-    padding-top: 8px;
-    width: 240px;
-    float:left;
+  padding-top: 16px;
+  width: 287px;
+  float: left;
 }
 .chip-car-number {
-    float:left;
-    padding-top:8px;
-    width:150px
+  float: left;
+  padding-top: 16px;
+  width: 188px;
+}
+.car-number {
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 38px;
+  width: 113px;
+  height: 43px;
+  font-weight: 600;
 }
 
 .chip-content {
   border-style: solid;
   border-right-width: 2px;
   border-color: rgba(255, 255, 255, 0.302);
-    width:372px;
-    height:95px;
-    float:left;
-    padding-left: 20px;
+  width: 440px;
+  height: 134px;
+  float: left;
+  padding-left: 10px;
+  overflow: hidden;
 }
 .chip-work {
-    font-size: 17px;
-    height:65px;
+  font-size: 22px;
+  height: 91px;
 }
-.chip-work div {
-    float:left;
-}
+  .chip-work div {
+    float: left;
+  }
 .chip-loaner {
-    height:30px;
-    font-size: 17px;
+  height: 43px;
+  font-size: 17px;
 }
 .chip-title {
-    margin-top:15px;
-    font-size:17px;
-    float:left;
-    height:85px;
+  margin-top: 15px;
+  font-size: 17px;
+  float: left;
+  height: 85px;
 }
 .chip-daisya {
-    margin-top:50px;
-    float:left;
-    height:85px;
+  margin-top: 50px;
+  float: left;
+  height: 85px;
 }
 .chip-responsible-title {
-    float:left;
-    width:115px;
-    height:95px;
-    padding-left: 20px;
+  float: left;
+  width: 142px;
+  height: 134px;
+  padding-left: 10px;
+}
+.chip-tenpo-name {
+  font-size: 22px;
+  height: 46px;
+  text-align: left;
+}
+.chip-sc {
+  height: 44px;
+  font-size: 22px;
 }
 
 .chip-responsible {
   border-style: solid;
   border-right-width: 2px;
   border-color: rgba(255, 255, 255, 0.302);
-    float:left;
-    width:240px;
-    height:95px;
-}
-.chip-tenpo-name {
-    font-size: 17px;
-    height:47.5px;
-    text-align:left;
-}
-.chip-sc {
-    height:28px;
-    font-size: 16px;
+  float: left;
+  width: 301px;
+  height: 134px;
 }
 .chip-service {
-    font-size: 16px;
-}
-.chip-service-title {
-    text-align:right;
-    float:left;
-    width:100px;
-}
-.chip-service-name {
-    text-align:left;
-    float:left;
-}
-.chip-notice {
-    margin-left: 20px;
-    float:left;
-    width:33px;
+  height: 44px;
+  font-size: 22px;
 }
 
+.chip-icons {
+  margin-left: 10px;
+  float: left;
+  width: 26px;
+  height: 134px;
+}
 .chip-consideration {
-  width: 29px;
-  height: 29px;
-  margin-bottom: 4px;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
 }
 .chip-vip {
-  width: 29px;
-  height: 29px;
-  margin-bottom: 4px;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
 }
 .chip-eCare {
-  width: 29px;
-  height: 29px;
-}
-.chip-other {
-    float:left;
-    width:45.5px;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
 }
 .chip-todo {
-  width: 45.5px;
-  height: 45.5px;
-  margin-bottom: 4px;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
 }
 .chip-anniversary {
-  width: 45.5px;
-  height: 45.5px;
+  width: 26px;
+  height: 26px;
+}
+
+.chip-button {
+  margin-left: 10px;
+  float: left;
+  width: 130px;
+  height: 134px;
+}
+.tying-button {
+  background: none;
+  /*background-image: url("../Image/button_blue.png");*/
+  background-image: url("../Image/button_gray.png");
+  background-size: 100% 100%;
+  border: none;
+  width: 130px;
+  height: 70px;
+  margin-top: 32px;
+  font-size: 22px;
+  text-align: center;
+  /*color: #fff;*/
+  /*cursor: pointer;*/
+
+  color: #aaa;
+  padding-top: 20px;
+  cursor: default;
+}
+.del-button {
+  background-image: url("../Image/ChipIcon01.png");
+  background-size: 100% 100%;
+  float:left;
+  width:31px;
+  height:31px;
+  margin-left:10px;
 }
 
 .chip-parameter {
@@ -384,7 +464,7 @@
   border-radius: 0;
 }
 .common-details-title {
-  background-image: url("/Image/graphHeader.png");
+  background-image: url("../Image/graphHeader.png");
   background-position-x: 50%;
   background-position-y: 50%;
   background-size: 100%;
@@ -402,6 +482,7 @@
 
 .graph-body {
   background: none;
+  cursor: default;
 }
 
 .graph-body-out {
@@ -470,8 +551,6 @@
 }
 
 .graph-cell {
-  /*border-left: solid 2px;
-  border-right: solid 2px;*/
   color: rgba(255, 255, 255, 0);
   margin: 3px;
   width: 9px;
@@ -569,2603 +648,51 @@
   width: 1920px;
 }
 
-
-.ポップアップ_33_来店グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 1032;
+/* 削除画面スタイル */
+#del-pop {
+  background-image: url(../Image/pop.png);
+  width:501px;
+  height:362px;
+  top:350px;
+  left:710px;
+  position:absolute;
+  z-index:600;
+  display:none;
 }
-.日時 {
-  font-size: 153.773px;
-  font-family: "LexusRodinPro";
-  color: rgb(255, 255, 255);
-  line-height: 0.095;
-  text-align: left;
-  text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
-  -moz-transform: matrix( 0.13656457945782,0,0,0.13656457945782,0,0);
-  -webkit-transform: matrix( 0.13656457945782,0,0,0.13656457945782,0,0);
-  -ms-transform: matrix( 0.13656457945782,0,0,0.13656457945782,0,0);
-  position: absolute;
-  left: -117.272px;
-  top: 299.01px;
-  z-index: 1031;
+#del-close {
+  background-image: url("../Image/ChipIcon01.png");
+  background-size: 100% 100%;
+  width: 34px;
+  height: 34px;
+  margin-top: 7.5px;
+  margin-left: 459.5px;
+  cursor: pointer;
 }
-.タイトル_来店グラフ {
-  font-size: 153.773px;
-  font-family: "LexusRodinPro";
-  color: rgb(255, 255, 255);
-  line-height: 0.095;
+.pop-message {
   text-align: center;
-  text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
-  -moz-transform: matrix( 0.13655343769561,0,0,0.13661133866641,0,0);
-  -webkit-transform: matrix( 0.13655343769561,0,0,0.13661133866641,0,0);
-  -ms-transform: matrix( 0.13655343769561,0,0,0.13661133866641,0,0);
-  position: absolute;
-  left: 521.313px;
-  top: 300.624px;
-  z-index: 1030;
-}
-.タイトル帯光 {
-  background-image: url("タイトル帯光.png");
-  opacity: 0.251;
-  position: absolute;
-  left: 468px;
-  top: 267px;
-  width: 126px;
-  height: 24px;
-  z-index: 1029;
-}
-.閉じる○ボタン {
-  background-color: rgb(255, 255, 255);
-  box-shadow: 0px 1px 1px 0px rgba(0, 98, 151, 0.004);
-  position: absolute;
-  left: 1413px;
-  top: 277px;
-  width: 27px;
-  height: 27px;
-  z-index: 1028;
-}
-.タイトル帯 {
-  background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-  background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-  background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-  position: absolute;
-  left: 468px;
-  top: 266px;
-  width: 982px;
-  height: 50px;
-  z-index: 1027;
-}
-.グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 1026;
-}
-.グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 1025;
-}
-.罫線_縦軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: -1px 0px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 541px;
-  top: 354px;
-  width: 2px;
-  height: 541px;
-  z-index: 1024;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 407px;
-  width: 742px;
-  height: 2px;
-  z-index: 1023;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 461px;
-  width: 742px;
-  height: 2px;
-  z-index: 1022;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 515px;
-  width: 742px;
-  height: 2px;
-  z-index: 1021;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 569px;
-  width: 742px;
-  height: 2px;
-  z-index: 1020;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 623px;
-  width: 742px;
-  height: 2px;
-  z-index: 1019;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 677px;
-  width: 742px;
-  height: 2px;
-  z-index: 1018;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 731px;
-  width: 742px;
-  height: 2px;
-  z-index: 1017;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 785px;
-  width: 742px;
-  height: 2px;
-  z-index: 1016;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 839px;
-  width: 742px;
-  height: 2px;
-  z-index: 1015;
-}
-.罫線_よこ軸 {
-  background-color: rgba(16, 24, 30, 0.4);
-  opacity: 0.149;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.004);
-  position: absolute;
-  left: 540px;
-  top: 893px;
-  width: 742px;
-  height: 2px;
-  z-index: 1014;
-}
-._9：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 1013;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 544.535px;
-  top: 918.181px;
-  z-index: 1012;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 546px;
-  top: 543px;
-  width: 12px;
-  height: 27px;
-  z-index: 1011;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 546px;
-  top: 570px;
-  width: 12px;
-  height: 27px;
-  z-index: 1010;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 546px;
-  top: 597px;
-  width: 12px;
-  height: 27px;
-  z-index: 1009;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 546px;
-  top: 624px;
-  width: 12px;
-  height: 27px;
-  z-index: 1008;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 546px;
-  top: 651px;
-  width: 12px;
-  height: 27px;
-  z-index: 1007;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 546px;
-  top: 678px;
-  width: 12px;
-  height: 27px;
-  z-index: 1006;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 546px;
-  top: 705px;
-  width: 12px;
-  height: 27px;
-  z-index: 1005;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 546px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 1004;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 562px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 1003;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 546px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 1002;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 562px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 1001;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 546px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 1000;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 562px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 999;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  position: absolute;
-  left: 546px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 998;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 562px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 997;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  position: absolute;
-  left: 546px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 996;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 562px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 995;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  position: absolute;
-  left: 546px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 994;
-}
-._9：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 992;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 576.535px;
-  top: 918.181px;
-  z-index: 991;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 594px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 990;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 594px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 989;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 578px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 988;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 594px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 987;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 578px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 986;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 594px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 985;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 578px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 984;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 594px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 983;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 578px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 982;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 594px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 981;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 578px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 980;
-}
-._10：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 978;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 606.155px;
-  top: 922.681px;
-  z-index: 977;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 610px;
-  top: 678px;
-  width: 12px;
-  height: 27px;
-  z-index: 976;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 626px;
-  top: 705px;
-  width: 12px;
-  height: 27px;
-  z-index: 975;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 610px;
-  top: 705px;
-  width: 12px;
-  height: 27px;
-  z-index: 974;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 626px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 973;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 610px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 972;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 626px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 971;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 610px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 970;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 626px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 969;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 610px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 968;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 626px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 967;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 610px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 966;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 626px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 965;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  position: absolute;
-  left: 610px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 964;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 626px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 963;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  position: absolute;
-  left: 610px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 962;
-}
-._10：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 960;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 638.155px;
-  top: 922.681px;
-  z-index: 959;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 658px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 958;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 642px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 957;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 658px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 956;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 642px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 955;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 658px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 954;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 642px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 953;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 658px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 952;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 642px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 951;
-}
-._11：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 949;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 670.155px;
-  top: 922.681px;
-  z-index: 948;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 674px;
-  top: 597px;
-  width: 12px;
-  height: 27px;
-  z-index: 947;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 674px;
-  top: 624px;
-  width: 12px;
-  height: 27px;
-  z-index: 946;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 674px;
-  top: 651px;
-  width: 12px;
-  height: 27px;
-  z-index: 945;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 674px;
-  top: 678px;
-  width: 12px;
-  height: 27px;
-  z-index: 944;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 674px;
-  top: 705px;
-  width: 12px;
-  height: 27px;
-  z-index: 943;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 674px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 942;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 674px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 941;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 674px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 940;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 690px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 939;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 674px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 938;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 690px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 937;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  position: absolute;
-  left: 674px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 936;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 690px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 935;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  position: absolute;
-  left: 674px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 934;
-}
-._11：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 932;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 702.155px;
-  top: 922.681px;
-  z-index: 931;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 722px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 930;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 722px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 929;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 706px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 928;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 722px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 927;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 706px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 926;
-}
-._12：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 924;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 734.155px;
-  top: 922.681px;
-  z-index: 923;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 738px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 922;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 754px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 921;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 738px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 920;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 754px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 919;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 738px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 918;
-}
-._12：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 916;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 766.155px;
-  top: 922.681px;
-  z-index: 915;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 770px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 914;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 786px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 913;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 770px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 912;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 786px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 911;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 770px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 910;
-}
-._13：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 908;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 798.155px;
-  top: 922.681px;
-  z-index: 907;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 516px;
-  width: 12px;
-  height: 27px;
-  z-index: 906;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 543px;
-  width: 12px;
-  height: 27px;
-  z-index: 905;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 570px;
-  width: 12px;
-  height: 27px;
-  z-index: 904;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 597px;
-  width: 12px;
-  height: 27px;
-  z-index: 903;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 624px;
-  width: 12px;
-  height: 27px;
-  z-index: 902;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 651px;
-  width: 12px;
-  height: 27px;
-  z-index: 901;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 678px;
-  width: 12px;
-  height: 27px;
-  z-index: 900;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 802px;
-  top: 705px;
-  width: 12px;
-  height: 27px;
-  z-index: 899;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 802px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 898;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 802px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 897;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 818px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 896;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 802px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 895;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 818px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 894;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  position: absolute;
-  left: 802px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 893;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 818px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 892;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  position: absolute;
-  left: 802px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 891;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  position: absolute;
-  left: 818px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 890;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  position: absolute;
-  left: 802px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 889;
-}
-._13：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 887;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 830.155px;
-  top: 922.681px;
-  z-index: 886;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 834px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 885;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 834px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 884;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 834px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 883;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 834px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 882;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 850px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 881;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 834px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 880;
-}
-._14：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 878;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 862.155px;
-  top: 922.681px;
-  z-index: 877;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 866px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 876;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 866px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 875;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 866px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 874;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 882px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 873;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  position: absolute;
-  left: 866px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 872;
-}
-._14：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 870;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 894.155px;
-  top: 922.681px;
-  z-index: 869;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 914px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 868;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 898px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 867;
-}
-._15：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 865;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 926.155px;
-  top: 922.681px;
-  z-index: 864;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 930px;
-  top: 678px;
-  width: 12px;
-  height: 27px;
-  z-index: 863;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 930px;
-  top: 705px;
-  width: 12px;
-  height: 27px;
-  z-index: 862;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 930px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 861;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 930px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 860;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 930px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 859;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 930px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 858;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 930px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 857;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 946px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 856;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  position: absolute;
-  left: 930px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 855;
-}
-._15：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 853;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 958.155px;
-  top: 922.681px;
-  z-index: 852;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 978px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 851;
-}
-._16：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 849;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 990.155px;
-  top: 922.681px;
-  z-index: 848;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 994px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 847;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 994px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 846;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 994px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 845;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 994px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 844;
-}
-._16：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 842;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1022.155px;
-  top: 922.681px;
-  z-index: 841;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 1026px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 840;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  position: absolute;
-  left: 1026px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 839;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  position: absolute;
-  left: 1026px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 838;
-}
-._17：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 836;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1054.154px;
-  top: 922.681px;
-  z-index: 835;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 1058px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 834;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 1074px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 833;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 1058px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 832;
-}
-._17：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 830;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1086.154px;
-  top: 922.681px;
-  z-index: 829;
-}
-._18：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 827;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1118.154px;
-  top: 922.681px;
-  z-index: 826;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 1122px;
-  top: 732px;
-  width: 12px;
-  height: 27px;
-  z-index: 825;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 1122px;
-  top: 759px;
-  width: 12px;
-  height: 27px;
-  z-index: 824;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 1122px;
-  top: 786px;
-  width: 12px;
-  height: 27px;
-  z-index: 823;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  position: absolute;
-  left: 1122px;
-  top: 813px;
-  width: 12px;
-  height: 27px;
-  z-index: 822;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  position: absolute;
-  left: 1122px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 821;
-}
-.棒9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 1138px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 820;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  position: absolute;
-  left: 1122px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 819;
-}
-._18：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 817;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1150.154px;
-  top: 922.681px;
-  z-index: 816;
-}
-._19：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 814;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1182.151px;
-  top: 922.681px;
-  z-index: 813;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 1186px;
-  top: 840px;
-  width: 12px;
-  height: 27px;
-  z-index: 812;
-}
-.棒2_9：00 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 1186px;
-  top: 867px;
-  width: 12px;
-  height: 27px;
-  z-index: 811;
-}
-._19：30グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 809;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1214.151px;
-  top: 922.681px;
-  z-index: 808;
-}
-._20：00グラフ {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 806;
-}
-._9：00 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: right;
-  -moz-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -webkit-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  -ms-transform: matrix( 0,-2.5083224501461,2.49300025176632,0,0,0);
-  position: absolute;
-  left: 1246.823px;
-  top: 923.681px;
-  z-index: 805;
-}
-.項目_その他 {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 803;
-}
-.項目 {
-  background-image: -moz-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(145,0,79) 0%, rgb(231,51,110) 100%);
-  position: absolute;
-  left: 1321px;
-  top: 850px;
-  width: 12px;
-  height: 17px;
-  z-index: 802;
-}
-.サービス {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 1352.844px;
-  top: 865.183px;
-  z-index: 801;
-}
-.項目_納車 {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 799;
-}
-.項目 {
-  background-image: -moz-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(138,128,0) 0%, rgb(253,208,0) 100%);
-  position: absolute;
-  left: 1321px;
-  top: 820px;
-  width: 12px;
-  height: 17px;
-  z-index: 798;
-}
-.サービス {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 1349.357px;
-  top: 835.234px;
-  z-index: 797;
-}
-.項目_商談 {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 795;
-}
-.項目 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,113,48) 0%, rgb(0,154,83) 100%);
-  position: absolute;
-  left: 1321px;
-  top: 790px;
-  width: 12px;
-  height: 17px;
-  z-index: 794;
-}
-.サービス {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 1348.762px;
-  top: 805.066px;
-  z-index: 793;
-}
-.項目_洗車 {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 791;
-}
-.項目 {
-  background-image: -moz-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(0,72,152) 0%, rgb(0,129,204) 100%);
-  position: absolute;
-  left: 1321px;
-  top: 760px;
-  width: 12px;
-  height: 17px;
-  z-index: 790;
-}
-.サービス {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 1349.45px;
-  top: 775.172px;
-  z-index: 789;
-}
-.項目_サービス {
-  position: absolute;
-  left: 0px;
-  top: 0px;
-  width: 1920px;
-  height: 1080px;
-  z-index: 787;
-}
-.項目 {
-  background-image: -moz-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -webkit-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  background-image: -ms-linear-gradient( 180deg, rgb(170,91,0) 0%, rgb(243,152,0) 100%);
-  position: absolute;
-  left: 1321px;
-  top: 730px;
-  width: 12px;
-  height: 17px;
-  z-index: 786;
-}
-.サービス {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 1357.747px;
-  top: 745.091px;
-  z-index: 785;
-}
-._0 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 513.5px;
-  top: 888.181px;
-  z-index: 783;
-}
-._2 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 514.102px;
-  top: 834.181px;
-  z-index: 782;
-}
-._4 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 513.768px;
-  top: 780.181px;
-  z-index: 781;
-}
-._6 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 513.5px;
-  top: 726.181px;
-  z-index: 780;
-}
-._8 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 513.5px;
-  top: 672.181px;
-  z-index: 779;
-}
-._10 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 517.616px;
-  top: 618.181px;
-  z-index: 778;
-}
-._12 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 518.054px;
-  top: 564.181px;
-  z-index: 777;
-}
-._14 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 517.768px;
-  top: 510.181px;
-  z-index: 776;
-}
-._16 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 517.616px;
-  top: 456.181px;
-  z-index: 775;
-}
-._18 {
-  font-size: 7px;
-  font-family: "HiraKakuPro";
-  color: rgb(255, 255, 255);
-  line-height: 2;
-  text-align: left;
-  -moz-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -webkit-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  -ms-transform: matrix( 2.5083224501461,0,0,2.49300025176632,0,0);
-  position: absolute;
-  left: 517.616px;
-  top: 402.181px;
-  z-index: 774;
-}
-.情報枠 {
-  border-style: solid;
-  border-width: 1px;
-  border-color: rgb(0, 0, 0);
-  border-radius: 3px;
-  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-  position: absolute;
-  left: 489px;
-  top: 336px;
-  width: 936px;
-  height: 638px;
-  z-index: 772;
-}
-.全体バック枠 {
-  border-style: solid;
-  border-width: 2px;
-  border-color: rgb(255, 255, 255);
-  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-  opacity: 0.451;
-  position: absolute;
-  left: 466px;
-  top: 277px;
-  width: 982px;
-  height: 720px;
-  z-index: 770;
+  width: 100%;
+  height: 223px;
+  padding-top: 101px;
+  font-size: 35px;
+}
+.pop-button-frame {
+  text-align: center;
+  width: 100%;
+  padding: 10px 32px 10px 32px;
+}
+.pop-button {
+  background: none;
+  border: none;
+  background-image: url(../Image/pop_button.png);
+  width: 203px;
+  height: 46px;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+}
+#del-ok {
+  float: right;
+}
+#del-cancel {
+  float: left;
 }

@@ -95,6 +95,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , FG_TANJYOBI");
             sb.AppendLine("  , FG_EKEA");
             sb.AppendLine("  , CD_UKEST");
+            sb.AppendLine("  , MJ_SNTAGYME");
             sb.AppendLine("  , FG_SRAITEN");
             sb.AppendLine("  , DT_ZRAITEN");
             sb.AppendLine("  , DT_SAKUSEI");
@@ -103,6 +104,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA");
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("  , DD_SGYOED");
+            sb.AppendLine("  , TM_SGYOED");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_RTT");
@@ -149,6 +152,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :FG_TANJYOBI");
             sb.AppendLine("  , :FG_EKEA");
             sb.AppendLine("  , :CD_UKEST");
+            sb.AppendLine("  , :MJ_SNTAGYME");
             sb.AppendLine("  , :FG_SRAITEN");
             sb.AppendLine("  , :DT_ZRAITEN");
             sb.AppendLine("  , SYSDATE");
@@ -157,6 +161,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_KSNSYA");
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
+            sb.AppendLine("  , :DD_SGYOED");
+            sb.AppendLine("  , :TM_SGYOED");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -206,8 +212,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":FG_TANJYOBI", ChangeNulltoDBNull(dto.FgTanjyobi));// 誕生日フラグ
             command.Add(":FG_EKEA", ChangeNulltoDBNull(dto.FgEkea));// eケア有無フラグ
             command.Add(":CD_UKEST", ChangeNulltoDBNull(dto.CdUkest));// 受付ステータス
+            command.Add(":MJ_SNTAGYME", ChangeNulltoDBNull(dto.MjSntagyme));// 受付時その他ご用命
             command.Add(":FG_SRAITEN", ChangeNulltoDBNull(dto.FgSraiten));// 再来店フラグ
             command.Add(":DT_ZRAITEN", ChangeNulltoDBNull(dto.DtZraiten));// 前回来店日時
+            command.Add(":DD_SGYOED", ChangeNulltoDBNull(dto.DdSgyoed));// 作業終了年月日
+            command.Add(":TM_SGYOED", ChangeNulltoDBNull(dto.TmSgyoed));// 作業終了時間
             command.Add(":CD_SKSISYA", this.ProgramId);// データ作成ユーザーID
             command.Add(":CD_KSNSYA", this.ProgramId);// データ更新ユーザーID
             command.Add(":CD_SKSIKINO", this.ProgramId);// データ作成アプリＩＤ
@@ -396,6 +405,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA");
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("  , KB_SYUTOKU");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_VCL");
@@ -420,6 +430,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_KSNSYA");
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
+            sb.AppendLine("  , :KB_SYUTOKU");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -452,6 +463,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));        // データ更新ユーザーID 
             command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));        // データ作成アプリＩＤ 
             command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));        // データ更新アプリＩＤ 
+            command.Add(":KB_SYUTOKU", ChangeNulltoDBNull(dto.KbSyutoku));        // データ取得先区分 
 
             return this.ExecuteNonQuery(command);
         }
@@ -782,51 +794,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_OKYAKU",  ChangeNulltoDBNull(CdDcstmr));
-
-            // 実行
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
-
-            if (dt.Rows.Count == 0)
-            {
-                return "0";
-            }
-            else
-            {
-                return "1";
-            }
-        }
-
-        /// <summary>
-        /// eケア有無フラグ
-        /// </summary>
-        /// <param name="CdVcl">車両ID</param>
-        /// <param name="CdCstmr">顧客ID</param>
-        /// <returns></returns>
-        public string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr) {
-            DbCommand command = this.Connection.CreateCommand();
-
-            // SQL構築
-            StringBuilder sb = new StringBuilder();
-
-            sb.AppendLine("    SELECT 1 ");
-            sb.AppendLine("      FROM ");
-            sb.AppendLine("           TVWL901T T1 ");
-            sb.AppendLine("          ,TVWL011T T2 ");
-            sb.AppendLine("     WHERE ");
-            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("       AND T1.MJ_FRAMEKAT = T2.MJ_FRAMEKAT ");
-            sb.AppendLine("       AND T1.NO_FRAME = T2.NO_FRAME ");
-            sb.AppendLine("       AND T2.CD_VCL = :CD_VCL ");
-            sb.AppendLine("       AND T2.CD_CSTMR = :CD_CSTMR ");
-            sb.AppendLine("       AND T1.DT_WNGHASEI >= ADD_MONTHS(SYSDATE,-6) ");
-
-            command.CommandText = sb.ToString();
-
-            // パラメータ構築
-            command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_VCL", CdVcl);
-            command.Add(":CD_CSTMR", CdCstmr);
 
             // 実行
             DataTable dt = new DataTable();

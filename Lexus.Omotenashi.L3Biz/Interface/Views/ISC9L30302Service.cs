@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
@@ -34,18 +35,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <returns></returns>
         IEnumerable<Area> GetAllAreaData(CommonKey ck, string layoutId);
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
-        int GetDelayAlertTime(CommonKey ck);
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
-        int GetAutoRefreshInterval(CommonKey ck);
         /// <summary>
         /// 退店登録
         /// </summary>
@@ -123,5 +112,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="syainCd"></param>
         string GetLayoutId(CommonKey ck, string syainCd);
+
+        /// <summary>
+        /// 無料洗車予約の有無を確認する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        SC9L30302Model.WashReserv GetFreeWash(CommonKey ck, decimal rttId);
+
+        /// <summary>
+        /// 洗車予約キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        int CancelWash(CommonKey ck, decimal cdVcl, string washPlan, int noWash);
     }
 }

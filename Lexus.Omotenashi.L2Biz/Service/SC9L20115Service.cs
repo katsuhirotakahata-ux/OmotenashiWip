@@ -210,7 +210,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>更新結果</returns>
         public int DeleteCancelVisitChip(decimal RaitenTutiId)
         {
-            string uketukeStatus = this.ServiceContext.ReceptionService.GetUndoUketukeStatus(RaitenTutiId);
+            L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
+
+            string uketukeStatus = l0SvcCon.ReceptionService.GetUndoUketukeStatus(RaitenTutiId);
 
             // 更新処理
             return this.DbContext.SC9L20115Repository.DeleteCancelVisitChip(RaitenTutiId, uketukeStatus);
@@ -247,6 +249,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         case "SC9L30302":
                             // SC9L30302 お客様行先管理への通知処理
                             SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
+                            break;
+                        case "SC9L30805":
+                            // AppleWatch(洗車リスト)への通知処理
+                            SendPushToAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
                             break;
                         case "AppleWatch":
                             // AppleWatchへの通知処理
@@ -340,7 +346,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>更新結果</returns>
         public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId)
         {
-            string uketukeStatus = this.ServiceContext.ReceptionService.GetUndoUketukeStatus(RaitenTutiId);
+            L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
+            string uketukeStatus = l0SvcCon.ReceptionService.GetUndoUketukeStatus(RaitenTutiId);
 
             // 更新処理
             return this.DbContext.SC9L20115Repository.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId, uketukeStatus);
@@ -365,6 +372,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return ResultCode.Success;
         }
+        
         #endregion
 
         #region 非公開関数

@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.Serialization;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -47,14 +49,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                var l0Context = new L0ServiceContext(FUNC_ID, Context);
+                ck.SettingMaster = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03);
+
+                string interval = ck.GetSettingMasterValue(L3Constant.CD_SETTING.SC_STAFF_RETURN_SET_INTERVAL);
+                if (interval == null) 
+                {
+                    interval = "15";
+                }
+                ViewBag.ReturnTimeInterval = int.Parse(interval);
+
                 Model = Context.SC9L30321.GetStaffSchedule(ck, staffId);
 
-                Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
-                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
-                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
-                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
-                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
-                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
+                Model.WorkCategoryList = Context.L3Visitor.GetStaffActions(FUNC_ID, ck).ToList();
 
                 Model.StaffId = staffId;
                 Model.StaffName = HttpContext.Request.Params["staffName"];
@@ -82,7 +89,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// マスタテーブル登録処理
+        /// スケジュール登録処理
         /// </summary>
         /// <param name="aData">登録データ</param>
         /// <returns>View</returns>

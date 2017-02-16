@@ -84,5 +84,19 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string UpdateRyuui(string CdKaisya, string CdTenpo, decimal CdCstmr, string FgRyuui);
+
+        /// <summary>
+        /// 来店通知テーブルの「受付時戻り予定日」「受付時戻り予定時間」「作業終了年月日」「作業終了時間」を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateWorkEndDateTime(decimal NotifyVisitID, string DdUmodori , string TmUmodori, string DdSgyoed, string TmSgyoed);
+
     }
 }

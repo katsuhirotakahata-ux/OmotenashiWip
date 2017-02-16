@@ -35,6 +35,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         private INotifyVisitInfomationRepository _NotifyVisitInfomationRepository;
         private ISC9L00402Repository _SC9L00402Repository;
         private INotifyVisitRepository _NotifyVisitRepository;
+        private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
+        private IIC9L00303Repository _IC9L00303Repository;
+        private IIC9L00304Repository _IC9L00304Repository;
+        private IVehicleWashReservationRepository _VehicleWashReservationRepository;
+        private IVehicleWashRepository _VehicleWash;
+        private IReceptionRepository _ReceptionRepository;
+        private ICreateReservationRepository _CreateReservation;
         #endregion
 
         #region コンストラクタ
@@ -141,6 +148,34 @@ namespace Lexus.Omotenashi.L0DbAccess
         public INotifyVisitRepository NotifyVisitRepository
         {
             get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(this)); }
+        }
+        public ISendNotifyUpdateCustomerInfoRepository SendNotifyUpdateCustomerInfoRepository
+        {
+            get { return _sendNotifyUpdateCustomerInfo ?? (_sendNotifyUpdateCustomerInfo = new SendNotifyUpdateCustomerInfoRepository(this)); }
+        }
+        public IIC9L00303Repository IC9L00303Repository
+        {
+            get { return _IC9L00303Repository ?? (_IC9L00303Repository = new IC9L00303Repository(this)); }
+        }
+        public IIC9L00304Repository IC9L00304Repository
+        {
+            get { return _IC9L00304Repository ?? (_IC9L00304Repository = new IC9L00304Repository(this)); }
+        }
+        public IVehicleWashReservationRepository VehicleWashReservationRepository
+        {
+            get { return _VehicleWashReservationRepository ?? (_VehicleWashReservationRepository = new VehicleWashReservationRepository(this)); }
+        }
+        public IVehicleWashRepository VehicleWash
+        {
+            get { return _VehicleWash ?? (_VehicleWash = new VehicleWashRepository(this)); }
+        }
+        public IReceptionRepository ReceptionRepository
+        {
+            get { return _ReceptionRepository ?? (_ReceptionRepository = new ReceptionRepository(this)); }
+        }
+        public ICreateReservationRepository CreateReservation
+        {
+            get { return _CreateReservation ?? (_CreateReservation = new CreateReservationRepository(this)); }
         }
         #endregion
     }

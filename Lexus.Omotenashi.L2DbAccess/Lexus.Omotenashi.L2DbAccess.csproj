@@ -45,7 +45,6 @@
     <Compile Include="DTO\RaitenTsuchiInfoDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs" />
     <Compile Include="DTO\TVWL010TDTO.cs" />
-    <Compile Include="DTO\TVWL011TDTO.cs" />
     <Compile Include="DTO\TVWL013TDTO.cs" />
     <Compile Include="DTO\TVWL101TDTO.cs" />
     <Compile Include="DTO\TVWL201MDTO.cs" />
@@ -76,7 +75,6 @@
     <Compile Include="Interface\IIC9L20130Repository.cs" />
     <Compile Include="Interface\IIC9L20132Repository.cs" />
     <Compile Include="Interface\IIC9L20134Repository.cs" />
-    <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\ISC9L20115Repository.cs" />
     <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="Interface\ISC9L20125Repository.cs" />
@@ -89,7 +87,6 @@
     <Compile Include="Interface\ISC9L20145Repository.cs" />
     <Compile Include="L2DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ReceptionRepository.cs" />
     <Compile Include="SC9L20115Repository.cs" />
     <Compile Include="SC9L20124Repository.cs" />
     <Compile Include="SC9L20125Repository.cs" />

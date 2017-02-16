@@ -102,6 +102,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
                         data.HkDate = dateTime;
                     }
 
+                    data.CdStatusWork = visitor.CdStatusWork;
+                    data.DdTaiten = visitor.DdTaiten;
+
                     List<string> imgList = new List<string>();
                     foreach (var vDTO in visitorImgDTO)
                     {
@@ -254,8 +257,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime? HkDate { get; set; }
 
         /// <summary>
+        /// 作業状況
+        /// </summary>
+        public string CdStatusWork { get; set; }
+
+        /// <summary>
         /// 同伴者顔写真リスト
         /// </summary>
         public string[] MjSkaoimgs { get; set; }
+
+        /// <summary>
+        /// 退店日時
+        /// </summary>
+        public DateTime? DdTaiten { get; set; }
     }
 }

@@ -10,17 +10,15 @@ input[type='button']:not(.faceChipNonNotifyBtn),.MngChip,.btn-waitoutsite {
 
 /*=======================================================
 base */
-.header {
-    z-index: 9000;
+body {
+    background: url('../Image/background1.png') no-repeat;
+    background-color:black;
 }
 
 #ContentsArea{
-    background: url('../Image/SC9L20115/background.png') no-repeat center;
     width: 1920px;
-    height: 1080px;
-    top:-60px;
+    height: 1020px;
 }
-
 
 #ReservationAndonArea{
     position: absolute;
@@ -54,18 +52,18 @@ base */
     background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
     background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
     position: fixed;
-    left: 443px;
+    left: 308px;
     top: 238px;
-    width: 1410px;
-    height: 798px;
+    width: 1600px;
+    height: 818px;
 }
 
 #FaceAuthenticationArea{
     position: fixed;
-    left: 63px;
+    left: 10px;
     top: 238px;
-    width: 345px;
-    height: 798px;
+    width: 290px;
+    height: 818px;
     border-style: solid;
     border-width: 2px;
     border-color: rgb(255, 255, 255);
@@ -99,12 +97,12 @@ andon */
 .visitNotifyAndon{
     background-image:url("../Image/SC9L20115/raitenCountBox.png"); 
     background-repeat: no-repeat;
-    background-size: 653px 101px;
-    position: fixed;
-  left: 65px;
-  top: 108px;
-  width: 648px;
-  height: 96px;
+    background-size: 100% 100%;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 760px;
+    height: 150px;
 }
 
 .andonHeader{
@@ -125,44 +123,44 @@ andon */
     height: 50px; 
     line-height: 50px;
     text-align: center;
-    width:185px;
+    width:213px;
 }
 
 .andonTitleSub{
-    width: 112px;
-    height: 33px; 
-    line-height: 33px;
+    width: 128px;
+    height: 30px; 
+    line-height: 30px;
     text-align: center;
-    margin-top: 14px;
-    margin-right:5px;
+    margin-top: 25px;
+    margin-right:7px;
 }
 
 .andonBody{
-    height: 50px; 
+    height: 100px; 
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     display: flex;
 }
 
 .andonBody li{
-    height: 50px; 
-    font-size: 40px;
+    height: 100px; 
+    font-size: 60px;
     font-weight: bold;
 }
 
 .andonVal{
-    height: 45px; 
-    line-height: 45px;
+    height: 100px; 
+    line-height: 100px;
     text-align: center;
 }
 
 .andonVal:not(.andonColLine){
-    width:185px;
+    width:213px;
 }
 
 .andonBody .andonColLine {
-    width:112px;
-    margin-right:5px;
+    width:128px;
+    margin-right:7px;
 }
 
 .andonValErr{
@@ -178,8 +176,8 @@ andon */
     font-size: 22px;
     border:none;
     position: fixed;
-    left: 757px;
-    top: 135px;
+    left: 789px;
+    top: 130px;
     width: 240px;
     height: 44px;
     background: url("../Image/SC9L20115/dropdown2.png") no-repeat;
@@ -199,8 +197,8 @@ andon */
     width: 231px;
     height: 41px;
     position: fixed;
-    left: 1017px;
-    top: 135px;
+    left: 1045px;
+    top: 130px;
 }
 
 .seachBtn {
@@ -211,8 +209,8 @@ andon */
     border-radius: 5px;
     color: rgb(255, 255, 255);
     position: fixed;
-    left: 1258px;
-    top: 134px;
+    left: 1285px;
+    top: 130px;
     width: 67px;
     height: 42px;
     font-size: 22px;
@@ -226,8 +224,8 @@ andon */
     border-radius: 5px;
     color: rgb(255, 255, 255);
     position: fixed;
-    left: 1334px;
-    top: 134px;
+    left: 1360px;
+    top: 130px;
     width: 67px;
     height: 42px;
     font-size: 22px;
@@ -235,44 +233,47 @@ andon */
 
 #MngBtnAdd{
   background-image: url("../Image/SC9L20115/add.png");
+  background-size:100% 100%;
   position: fixed;
-  left: 1442px;
-  top: 121px;
-  width: 125px;
-  height: 74px;
+  left: 1438px;
+  top: 110px;
+  width: 150px;
+  height: 88px;
 }
 
 #MngBtnCarWash{
-  background-image: url("../Image/SC9L20115/waitTime.png");
+  background-image: url("../Image/SC9L20115/CarWashWaitTime.png");
   position: fixed;
-  left: 1576px;
-  top: 121px;
+  left: 1760px;
+  top: 85px;
   width: 145px;
-  height: 74px;
+  height: 112px;
+  cursor: default;
 }
 
 #MngBtnNofSet{
   background-image: url("../Image/SC9L20115/noNotifySetting.png");
+  background-size:100% 100%;
   position: fixed;
-  left: 1732px;
-  top: 121px;
-  width: 125px;
-  height: 74px;
+  left: 1600px;
+  top: 110px;
+  width: 150px;
+  height: 88px;
 }
 
     #MngBtnNofSet .MngChipTitle {
         word-break:break-all;
-        line-height:25px;
+        line-height:32px;
         margin-top:12px;
     }
 
 .MngChipTitle{
     color: rgb(255, 255, 255);
-    line-height:74px;
+    line-height:88px;
     text-align: center;
     text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.004);
-    font-size: 22px;
-    width: 87px;
+    font-size: 27px;
+    width: 105px;
     height: inherit;
 }
 
@@ -286,36 +287,50 @@ andon */
 
 .CarWashTxt{
     color: rgb(255, 255, 255);
-    font-size: 38px;
+    font-size: 50px;
     left:20px;
-    top:22px;    
+    top:22px;   
+    width: 145px;
+    height: 73px; 
+    line-height: 73px;
 }
 
 .CarWashTxt2{
     color: rgb(255, 255, 255);
-    font-size: 16px;    
-    left:20px;
-    top:56px;
+    font-size: 22px;    
+    left: 113px;
+    top:82px;
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
 }
 
+.CarWashTitle{
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    width: 145px;
+    height: 39px;
+    line-height: 39px;
+}
 
 /*=======================================================
 visitNotifyList */
 
 .visitNotifyList{
-    position: fixed;
-    left: 480px;
-    top: 253px;
+    position: absolute;
+    left: 10px;
+    top: 14px;
     height: 71px;
 }
 
 .visitScroll{
     background-color: rgb(30, 30, 30);
     position: fixed;
-    left: 480px;
+    left: 320px;
     top: 313px;
-    width: 1340px;
-    height: 691px;
+    width: 1575px;
+    height: 728px;
     overflow-x: hidden;
     overflow-y: auto;
 }
@@ -385,7 +400,7 @@ visitNotifyList */
 
 .notificationSetting,.notificationSetting2{
     position: fixed;
-    left: 1774px;
+    left: 1848px;
     top: 254px;
     width: 47px;
     height: 47px;
@@ -415,9 +430,9 @@ visitNotifyList */
     background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    width: 1273px;
-    height: 146px;
-    margin: 16px auto 0px 25px;
+    width: 1550px;
+    height: 180px;
+    margin: 2px auto 0px 10px;
     float: left;
 }
 
@@ -443,8 +458,8 @@ visitNotifyList */
 }
 
 .visVclInfoArea{
-    width: 220px;
-    height: 140px;
+    width: 240px;
+    height: 170px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
@@ -456,9 +471,8 @@ visitNotifyList */
 }
 
 .visitTime{
-    height: 25px;
-    line-height: 25px;
-    font-size:15px
+    height: 40px;
+    line-height: 40px;
 }
 
 .visVclPic{
@@ -469,13 +483,12 @@ visitNotifyList */
 
 .picArea {
     position: absolute;
-    width: 192px; 
-    height: 110px;
+    width: 216px; 
+    height: 130px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     display: flex;
     justify-content: center;
-    left:5px
 }
 
 .picArea img {
@@ -484,8 +497,8 @@ visitNotifyList */
 }
 
 .feceSub {
-    width:96px; 
-    height:108px;
+    width:108px; 
+    height:130px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     display: flex;
@@ -507,63 +520,59 @@ visitNotifyList */
 
 .comebackAgain {
     position: absolute;
-    width: 192px;
-    height: 27px;
+    width: 216px;
+    height: 30px;
     line-height: 30px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     display: flex;
     background: url("../Image/SC9L20115/comebackAgain.png") no-repeat center;
+    background-size:100% 100%;
     justify-content: center;
-    font-size:13px
 }
 
 .comebackAgain > div {
-    margin-left:5px;
+    position:relative;
+    left:10px;
 }
 
 #answering, #hurryUp, #complete {
     position: absolute;
-    top : 94px;
-    line-height: 50px;
+    top : 134px;
+    width: 216px;
+    height: 36px;
+    line-height: 45px;
     text-indent: 2px;
-    font-size: 16px;
 }
 
 #answering{
     padding-left: 10px;
     padding-right: 32px;
     background: url("../Image/SC9L20115/answering.png") no-repeat center;
-    width: 192px;
-    height: 41px;
+    background-size:100% 100%;
 }
 
 #hurryUp {
-    top : 78px;
-    padding-left: 70px;
     background: url("../Image/SC9L20115/HurryUp.png") no-repeat center;
-    width: 192px;
-    height: 57px;
-    line-height: 75px;
+    background-size:100% 100%;
+    padding-left:60px;
 }
 
 #complete {
     padding-left: 10px;
     padding-right: 32px;
     background: url("../Image/SC9L20115/Complete.png") no-repeat center;
-    width: 192px;
-    height: 41px;
+    background-size:100% 100%;
 }
 
 .visCstInfoArea{
-    width: 250px;
-    height: 140px;
-    padding-left: 10px;
+    width: 300px;
+    height: 170px;
+    padding-left: 5px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
     flex-direction:         column;
-    font-size:18px
 }
 
 .visCstInfoArea li{
@@ -573,19 +582,18 @@ visitNotifyList */
 
 .cstKana{
     width: 300px;
-    height: 33px;
-    line-height: 33px;
-    font-size:27px;
+    height: 35px;
+    line-height: 35px;
 }
 
 .cstNameSel{
-    width: 250px;
-    height: 65px;
+    width: 300px;
+    height: 85px;
     overflow-y:auto;
 }
 .cstNameItem{
-    height: 30px;
-    line-height: 30px;
+    height: 40px;
+    line-height: 40px;
 }
 .cstNameItem input[type='radio']{
     width: 1em;
@@ -594,20 +602,20 @@ visitNotifyList */
 }
 .cstNameSama {
     width: 35px;
-    height: 60px;
-    line-height: 98px;
+    height: 85px;
+    line-height: 125px;
 }
 
 .cstName{
-    width: 250px;
-    height: 33px;
-    line-height: 33px;
+    width: 300px;
+    height: 50px;
+    line-height: 50px;
 }
 
 .cstNameS{
-    width: 250px;
-    height: 33px;
-    line-height: 33px;
+    width: 300px;
+    height: 50px;
+    line-height: 50px;
     display: -ms-flexbox;
 }
 
@@ -617,31 +625,31 @@ visitNotifyList */
 }
 
 .cstNameS > span:nth-of-type(2){
-    width: 140px;
+    width: 190px;
     font-size: 19px;
 }
 
 .cstKeisyo{
     width: 35px;
-    height: 35px;
-    line-height: 35px;
+    height: 50px;
+    line-height: 50px;
 }
 
 .regNum{
-    width: 180px;
-    height: 35px;
-    line-height: 35px;
+    width: 200px;
+    height: 50px;
+    line-height: 50px;
 }
 
 .regNumSeiri{
     width: 100px;
-    height: 35px;
-    line-height: 35px;
-    font-size: 30px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 38px;
 }
 
 .vclName{
-    width: 180px;
+    width: 200px;
     height: 35px;
     line-height: 35px;
 }
@@ -653,14 +661,13 @@ visitNotifyList */
 }
 
 .visCstInfoArea2{
-    width: 180px;
-    height: 140px;
+    width: 210px;
+    height: 170px;
     padding-left: 5px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
     flex-direction:         column;
-    font-size:18px
 }
 
 .visCstInfoArea2 li{
@@ -677,11 +684,18 @@ visitNotifyList */
     text-align: left;
 }
 
-.picScName,.picStuffName{
-    width: 107px;
+.picScName{
+    width: 210px;
     height: 55px;
     line-height: 55px;
 }
+
+.picStuffName{
+    width: 135px;
+    height: 55px;
+    line-height: 55px;
+}
+
 
 .storeName{
     width: 250px;
@@ -691,14 +705,13 @@ visitNotifyList */
 }
 
 .visResvInfoArea{
-    width: 200px;
-    height: 140px;
-    padding-left: 15px;
+    width: 320px;
+    height: 170px;
+    padding-left: 5px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
     flex-direction:         column;
-    font-size:18px;
 }
 
 .visResvInfoArea li{
@@ -712,18 +725,16 @@ visitNotifyList */
     width: 190px;
     height: 55px;
     line-height: 55px;
-    font-size: 15px;
 }
 
 .resvState{
     width: 120px;
     height: 55px;
     line-height: 55px;
-    font-size: 16px;
 }
 
 .loanerName {
-    width: 120px;
+    width: 300px;
     height: 55px;
     line-height: 55px;
 }
@@ -747,58 +758,57 @@ visitNotifyList */
 
 .visInfoIconArea{
     width: 40px;
-    height: 140px;
+    height: 190px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
     flex-direction:         column;
     -webkit-flex-wrap: wrap; /* Safari */
     flex-wrap:         wrap;
-    padding-left: 5px;
-    padding-top: 8px;
+    padding-left: 10px;
+    padding-top: 2px;
 }
 
 .visInfoIcon{
-    width: 21px;
-    height: 21px;
-    line-height: 21px;
-    text-align: center;
-    margin-bottom:5px;
-    border-radius: 5px;
+    width: 34px;
+    height: 34px;
 }
 
 .visPurposeArea{
-    width: 170px;
-    height: 140px;
+    width: 210px;
+    height: 170px;
     /*padding-left: 5px;*/
     padding-top: 10px;
     /*text-align:center;*/
 }
 .btn-waitoutsite{
-    width: 72px;
-    height: 30px;
-    line-height: 30px;
+    width: 95px;
+    height: 60px;
+    line-height: 60px;
     border-radius: 2px;
     background: url("../Image/SC9L20115/button_gray.png") no-repeat center;
+    background-size:100% 100%;
     float: left;
     text-align: center;
-    font-size: 18px; 
+    font-size: 21px; 
     color: rgb(255, 255, 255);
-    margin-right: 8px;
+    margin-right: 10px;
 }
 .btn-waitoutsite.active{
-    background: url("../Image/SC9L20115/button_black.png") no-repeat center;
+    background: url("../Image/SC9L20115/button_yellow.png") no-repeat center;
+    background-size:100% 100%;
 }
 
 .visitPurposeSel {
     border-radius: 4px;
     border:none;
-    width: 152px;
-    height: 34px;
-    margin-bottom:15px;
+    width: 200px;
+    height: 43px;
+    font-size: 22px;
+    margin-bottom:5px;
     background: url("../Image/SC9L20115/dropdown2.png") no-repeat;
     background-size:100% 100%;
-    padding:2px 48px 2px 2px;
+    padding:3px 62px 3px 2px;
 }
 
 .visitPurposeSel:disabled {
@@ -821,47 +831,45 @@ visitNotifyList */
     border-radius: 4px;
     opacity: 0.6;
     box-shadow: 0px 2px 0px 0px rgba(255, 255, 255, 0.6),inset 0px 2px 3px 0px rgba(0, 0, 0, 0.4);
-    width: 72px;
-    height: 30px;
-    margin-top: 10px;
+    width: 95px;
+    height: 43px;
+    margin-top: 5px;
+    line-height: 43px;
+    font-size: 30px;
     text-align:center;
 }
 
 .visBottonArea {
     width: 130px;
-    height: 140px;
-    padding-left: 10px;
+    height: 170px;
     padding-top: 10px;
     /*margin-left:20px;*/
 }
 
 .visBottonAreaStore {
-    width: 115px;
-    height: 140px;
-    padding-left: 0px;
-    padding-top: 10px;
+    width: 80px;
+    padding-top: 20px;
 }
 
 .visIconBottonArea {
-    width: 75px;
-    height: 140px;
-    padding-left: 5px;
+    width: 80px;
+    height: 170px;
+    padding-left: 10px;
     padding-top: 10px;
     /*margin-left:20px;*/
 }
 
 .visWaitingArea {
-    width: 90px;
-    height: 140px;
-    padding-left: 5px;
+    width: 140px;
+    height: 170px;
     padding-top: 10px;
     /*margin-left:20px;*/
 }
     .visWaitingArea > div {
-        width: 68px;
-        height: 27px;
-        line-height: 30px;
-        font-size: 14px;
+        width: 130px;
+        height: 35px;
+        line-height: 35px;
+        font-size: 22px;
         color: #fff;
         text-align: center;
     }
@@ -873,26 +881,23 @@ visitNotifyList */
         border-radius: 4px;
         opacity: 0.6;
         box-shadow: 0px 2px 0px 0px rgba(255, 255, 255, 0.6),inset 0px 2px 3px 0px rgba(0, 0, 0, 0.4);
-        width: 68px;
-        height: 30px;
+        width: 130px;
+        height: 42px;
         text-align: center;
-        font-size:11px;
+        font-size:22px;
     }
 
 .visDeleteArea {
-    width: 120px;
-    height: 140px;
+    width: 160px;
+    height: 170px;
     padding-left: 5px;
-    padding-top: 10px;
-    /*margin-left:20px;*/
+    line-height:170px;
 }
 
 .visDeleteArea input[type='button'] {
     font-size: 22px;
-    margin-bottom:10px;
-    width: 109px;
+    width: 100%;
     height: 75px;
-    margin-top: 20px;
     text-align: center;
     color: #ffffff;
     border-radius: 10px;
@@ -905,23 +910,24 @@ visitNotifyList */
 }
 
 .visResistArea{
-    width: 255px;
-    height: 140px;
+    width: 260px;
+    height: 170px;
     /*padding-left: 5px;*/
     padding-top: 10px;
 }
 
     .visResistArea > div {
         width: 240px;
-        height: 25px;
-        line-height: 30px;
-        font-size: 18px;
+        height: 35px;
+        line-height: 35px;
+        font-size: 22px;
         color: #fff;
     }
 
     .visResistArea .visitResistTxt {
         border-style: solid;
         border-width: 1px;
+        font-size: 22px;
         border-color: rgb(0, 0, 0);
         border-radius: 4px;
         opacity: 0.6;
@@ -934,20 +940,20 @@ visitNotifyList */
 
 .visBottonArea input[type='button'],.visIconBottonArea .visIconBotton {
     font-size: 22px;
-    height: 52px;
+    height: 70px;
     margin-bottom:10px;
-    width: 109px;
+    width: 100%;
     /*margin-right: 20px;*/
     text-align: center;
     color: #ffffff;
     border:0;
     border-radius: 10px;
     background-image:url("../Image/SC9L20115/button_blue.png"); 
+    background-size:102% 102%;
     background-repeat: no-repeat;
 }
 
     .visIconBottonArea .visIconBotton.delete {
-        width: 55px;
         border:0;
         border-radius: 10px;
         background-image:url("../Image/SC9L20115/delete.png"); 
@@ -955,7 +961,6 @@ visitNotifyList */
     }
 
     .visIconBottonArea .visIconBotton.stop {
-        width: 55px;
         border:0;
         border-radius: 10px;
         background-image:url("../Image/SC9L20115/hituchi.png"); 
@@ -969,40 +974,41 @@ visitNotifyList */
 /*=======================================================
 InformationIcon */
 .infoIcon{
-    font-size:12px
 }
 
 .infoIconInformation{
-    background-size: 100% 100%;
-    background: url("../Image/SC9L20115/infoicon.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoicon.png");
+    background-size: cover;
 }
 
 .infoIconVip{
-    background-size: 100% 100%;
-    background: url("../Image/SC9L20115/infoIconToku.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoIconToku.png");
+    background-size: cover;
 }
 
 .infoIconEcare{
-    background-size: 100% 100%;
-    background: url("../Image/SC9L20115/infoIconEcare.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoIconEcare.png");
+    background-size: cover;
 }
 
 .infoIconTodo{
-    background: url("../Images/Common/InfoIconTodo.png") no-repeat center;
+    background: url("../Images/SC9L20115/InfoIconTodo.png");
+    background-size: cover;
 }
 
 .infoIconTodoLarge{
-    background: url("../Image/SC9L20115/infoIconTodo.png") no-repeat center;
-    background-size: 100% 100%;
+    background: url("../Image/SC9L20115/infoIconTodo.png");
+    background-size: cover;
 }
 
 .infoIconBirthday{
-    background: url("../Images/Common/InfoIconBirthday.png") no-repeat center;
+    background: url("../Images/SC9L20115/InfoIconBirthday.png");
+    background-size: cover;
 }
 
 .infoIconBirthdayLarge{
-    background: url("../Image/SC9L20115/infoIconBirthday.png") no-repeat center;
-    background-size: 100% 100%;
+    background: url("../Image/SC9L20115/infoIconBirthday.png");
+    background-size: cover;
 }
 
 
@@ -1011,16 +1017,16 @@ andon */
 .faceAuthentication {
     background-color: rgb(30, 30, 30);
     position: fixed;
-    left: 100px;
+    left: 20px;
     top: 314px;
-    width: 275px;
-    height: 691px;
+    width: 270px;
+    height: 728px;
 }
 
 .raitenSel {
-    position: fixed;
-    left: 103px;
-    top: 258px;
+    position: absolute;
+    left: -1px;
+    top: -59px;
     width: 272px;
     height: 44px;
     font-size: 30px;
@@ -1033,7 +1039,7 @@ andon */
 }
 
 .faceList{
-    height: 610px;
+    height: 645px;
     overflow-x:hidden;
     -webkit-box-flex: 1;
     -ms-flex: 1;
@@ -1116,31 +1122,35 @@ andon */
 .faceChipNonNotifyBtn{
     background-image: url("../Image/SC9L20115/noNotifyBtn.png");
     background-size:102% 102%;
-    position: fixed;
-    left: 118px;
-    top: 945px;
-    width: 180px;
-    height: 44px;
-    border-style: solid;
+    position: absolute;
+    left: 3px;
+    top: 662px;
+    width: 200px;
+    height: 50px;
+    border-style: none;
     border-width: 1px;
     border-color: rgb(15, 15, 15);
-    border-radius: 5px;
+    font-size: 25px;
+    border-radius: 6px;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    margin:0 1px 1px 1px;
 }
 
 .faceChipNonNotifyListBtn{
     background-image: url("../Image/SC9L20115/noNotifySettingS.png");
     background-size:102% 102%;
-    position: fixed;
-    left: 298px;
-    top: 945px;
-    width: 51px;
-    height: 44px;
-    border-style: solid;
+    position: absolute;
+    left: 206px;
+    top: 662px;
+    width: 60px;
+    height: 50px;
+    border-style: none;
     border-width: 1px;
     border-color: rgb(15, 15, 15);
-    border-radius: 5px;
+    font-size: 25px;
+    border-radius: 6px;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    margin:0 1px 1px 1px;
 }
 
 .faceChip {
@@ -1154,18 +1164,19 @@ andon */
     background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    margin-left: 16px;
-    margin-top: 16px;
-    height: 106px;
+    margin-left: 2px;
+    margin-top: 3px;
+    height: auto;
     display: -ms-flexbox;
-    font-size: 18px;
+    font-size: 22px;
+    padding:4px;
     z-index:51;
 }
 
 .faceChipImg{
-    width: 106px;
-    min-width: 106px;
-    height: 106px;
+    width: 110px;
+    min-width: 110px;
+    height: 130px;
 }
 
 .faceChipDelImg{
@@ -1203,27 +1214,27 @@ andon */
 }
 
 .faceChipInfo{
-    width: 130px;
-    min-width: 130px;
-    height: 106px;
+    width: 126px;
+    min-width: 113px;
+    height: 130px;
 }
 
     .faceChip > div img {
-        margin-top:8px;
-        margin-left:18px;
-        width: 71px;
-        height: 85px;
+        margin-top:5px;
+        margin-left:5px;
+        width: 100px;
+        height: 120px;
     }
 
         .faceChip > div ul {
-            width: 130px;
-            height: 87px;
-            padding-top:16px;
+            width: 120px;
+            height: 130px;
+            padding-left:5px;
+            padding-top:25px;
             display: -webkit-flex;
             display: -ms-flexbox;
             -webkit-flex-direction: column;
             flex-direction: column;
-            font-size:20px;
             line-height:24px;
         }
 
@@ -1362,7 +1373,7 @@ settingpopup */
     background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    left: 1600px;
+    left: 1677px;
     top: 301px;
     width: 217px;
     /*height: 205px;*/
@@ -1470,17 +1481,15 @@ LoadingIcon */
 #visitListLoading {
     position:absolute;
     top:60px;
-    width:1340px;
-    height:700px;
+    width:1575px;
+    height:728px;
 }
 
 #faceListLoading {
     position:absolute;
-    width:275px;
-    height:692px;
+    width:270px;
+    height:728px;
 }
-
-
 
 .siyomei {
     display:none;
@@ -1488,13 +1497,13 @@ LoadingIcon */
 
 .faceChipOverlay {
     position: absolute;
-    width: 106px;
-    height: 106px;
+    width: 110px;
+    height: 130px;
     cursor:pointer;
 }
 
 .faceChipSimei, .faceChipZokugara {
-    width:106px;
+    width:110px;
 }
 
 .dropTargetVisitChip {
@@ -1542,7 +1551,6 @@ LoadingIcon */
  }
 
     .visIconBottonArea .visIconBotton.stopDisabled {
-        width: 55px;
         border:0;
         border-radius: 10px;
         background-image:url("../Image/SC9L20115/hituchiDisable.png"); 

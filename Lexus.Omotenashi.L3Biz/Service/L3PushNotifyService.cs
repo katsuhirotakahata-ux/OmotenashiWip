@@ -131,6 +131,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_TENPO_POSITION = 4030,
             /// <summary>
+            /// 通知ID:4040  作業状況更新通知
+            /// </summary>
+            WORK_STATUS_UPDATE = 4040,
+            /// <summary>
             /// 通知ID:4130  満席登録/取消:お客様行先管理 ⇒ お客様行先管理
             /// </summary>
             TENPO_AREA_FULL_VISITOR = 4130,
@@ -163,20 +167,59 @@ namespace Lexus.Omotenashi.L3Biz.Common
             VISITOR_TODO = 4070,
             #endregion
 
-            
             #region お客様詳細画面
             /// <summary>
             /// 通知ID:4250  顧客詳細変更通知
             /// </summary>
             VISTOR_INFO_CHANGE_VISITOR_DETAL = 4250,
             /// <summary>
-            /// 通知ID:4030  人エリア移動通知
-            /// </summary>
-            VISTOR_AREA_VISITOR_DETAL = 4030,
-            /// <summary>
             /// 通知ID:2150  来店表示通知
             /// </summary>
             RAITEN_VISITOR_DETAL = 2150,
+            #endregion
+
+            #region 洗車ステータス対応
+            /// <summary>
+            /// 通知ID:3110　洗車待ち時間更新通知
+            /// </summary>
+            WASH_WAIT_TIME_UPDATE = 3110,
+
+            /// <summary>
+            /// 通知ID:3111　洗車ステータス更新
+            /// </summary>
+            WASH_STATUS_UPDATE = 3111,
+
+            /// <summary>
+            /// 通知ID:3300  洗車予約登録完了
+            /// </summary>
+            WASH_RESERV_COMPLETE = 3300,
+            #endregion
+            
+            #region 洗車拭上通知
+            /// <summary>
+            /// 通知ID:3350  洗車待ち
+            /// </summary>
+            VISTOR_CARWASH_WAIT = 3350,
+            /// <summary>
+            /// 通知ID:3340  洗車中
+            /// </summary>
+            VISTOR_CARWASH_START = 3340,
+            /// <summary>
+            /// 通知ID:3360  洗車完了
+            /// </summary>
+            VISTOR_CARWASH_COMPLETE = 3360,
+            /// <summary>
+            /// 通知ID:3450  拭上待ち
+            /// </summary>
+            VISTOR_WIPEUP_WAIT = 3450,
+            /// <summary>
+            /// 通知ID:3440  拭上中
+            /// </summary>
+            VISTOR_WIPEUP_START = 3440,
+            /// <summary>
+            /// 通知ID:3460  拭上完了
+            /// </summary>
+            VISTOR_WIPEUP_COMPLETE = 3460,
             #endregion
 
         }
@@ -309,6 +352,13 @@ namespace Lexus.Omotenashi.L3Biz.Common
         public const string GATE_CAMERA_CD = "cameraCd";
         #endregion
     }
+    public static class PushNotifyEx
+    {
+        public static int ToInt32(this PushNotify.ID notify)
+        {
+            return (int)notify;
+        }
+    }
 }
 
 namespace Lexus.Omotenashi.L3Biz.Service.Api
@@ -417,7 +467,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 return new PushResult(PushNotify.PARA_ERR);
             }
 
-            // 駐車エリア管理へ通知送信
+            // お客様行先管理へ通知送信
             Dictionary<string, string> param = GetCommonParameter(cmnKey);
             param[PushNotify.TAREA_CD] = cdTArea;
             return SendNotify(PushNotify.ID.TENPO_AREA_FULL_VISITOR, funcId, cmnKey, param);
@@ -601,7 +651,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (befTArea != aftTArea)
             {
 
-                pushId = PushNotify.ID.VISTOR_AREA_VISITOR_DETAL;
+                pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
 
                 // 送信パラメータ追加
                 Dictionary<string, string> para = GetCommonParameter(cmnKey);
@@ -617,6 +667,83 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return ret;
         }
         #endregion
+
+
+        /// <summary>
+        /// 洗車拭上通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="statusCd"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyCarWashWipeUp(string funcId, CommonKey ck, string statusCd)
+        {
+            PushNotify.ID pushId;
+            PushResult wPush;
+            PushResult ret = new PushResult();
+
+            switch (statusCd)
+            {
+                case "20":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_WAIT;
+                    break;
+                case "21":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_START;
+                    break;
+                case "22":
+                    pushId = PushNotify.ID.VISTOR_CARWASH_COMPLETE;
+                    break;
+                case "30":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_WAIT;
+                    break;
+                case "31":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_START;
+                    break;
+                case "32":
+                    pushId = PushNotify.ID.VISTOR_WIPEUP_COMPLETE;
+                    break;
+                default:
+                    pushId = 0;
+                    break;
+            }
+            wPush = SendNotifyCommon(pushId, funcId, ck);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 作業状況通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, List<string> rttIdList)
+        {
+            Dictionary<string, string> param = GetCommonParameter(ck);
+
+            for (int i = 0; i < rttIdList.Count ; i++) 
+            {
+                param[PushNotify.RTT_CD + (i+1).ToString()] = rttIdList[i].ToString();
+            }
+            return SendNotify(PushNotify.ID.WORK_STATUS_UPDATE, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// ＳＭＢ洗車予約通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck)
+        {
+            // 洗車予約登録完了通知送信
+            return SendNotify(PushNotify.ID.WASH_RESERV_COMPLETE, funcId, ck, GetCommonParameter(ck));
+        }
+
 
         /// <summary>
         /// 共通通知処理

@@ -41,6 +41,8 @@
         L30302Model.Setting.Action.SetTodoStatus = '@Url.Action("SetTodoStatus")';
         L30302Model.Setting.Action.SendChipCopyNotify = '@Url.Action("SendChipCopyNotify")';
         L30302Model.Setting.Action.GetCompanionImage = '@Url.Action("GetCompanionImage")';
+        L30302Model.Setting.Action.HasFreeWash = '@Url.Action("HasFreeWash")';
+        L30302Model.Setting.Action.CancelWash = '@Url.Action("CancelWash")';
 
         L30302Model.Setting.Screen.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
         L30302Model.Setting.Screen.Outside = '@Url.Action("Index", "SC9L30305")';   // 退店客リスト
@@ -62,6 +64,12 @@
         L30302Model.Setting.ErrMsg[3] = '@ViewBag.ErrMsg3'; // SC社員紐づけ解除API失敗時のエラーメッセージ
         L30302Model.Setting.ErrMsg[4] = '@ViewBag.ErrMsg4'; // 満席状態登録API失敗時のエラーメッセージ
         L30302Model.Setting.ErrMsg[5] = '@ViewBag.ErrMsg5'; // 自動再読み込みエラー時のエラーメッセージ
+
+        @foreach(var a in Model.StaffActions) {
+            <text>
+        L30302Model.Setting.Master.StaffAction.push(new L30302Model.StaffAction('@a.Display', '@a.Code', '@a.Color', '@a.Order'));
+            </text>
+        }
     </script>
 }
 

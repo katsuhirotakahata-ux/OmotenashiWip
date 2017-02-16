@@ -20,7 +20,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 namespace Lexus.Omotenashi.L3Web.WebService
 {
     /// <summary>
-    /// 人管理データ取得API群
+    /// 人・車管理データ取得API群
     /// </summary>
     [WebService(Namespace = "http://tempuri.org/")]
     [WebServiceBinding(ConformsTo = WsiProfiles.BasicProfile1_1)]
@@ -37,6 +37,10 @@ namespace Lexus.Omotenashi.L3Web.WebService
         #endregion
 
         #region メソッド
+
+        #region 人管理データ取得API群
+
+        #region エリア情報一覧取得サービス
         /// <summary>
         /// エリア情報一覧取得サービス
         /// </summary>
@@ -112,7 +116,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             return resData;
         }
+        #endregion
 
+        #region エリア内顧客情報一覧取得
         /// <summary>
         /// エリア内顧客情報一覧取得
         /// </summary>
@@ -239,7 +245,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
             //return result;
 #endregion
         }
+        #endregion
 
+        #region 顧客詳細情報取得
         /// <summary>
         /// 顧客詳細情報取得
         /// </summary>
@@ -317,7 +325,383 @@ namespace Lexus.Omotenashi.L3Web.WebService
             Log.Trace("顧客詳細情報取得 終了");
             return resData;
         }
+        #endregion
 
+        #region 近辺エリア顧客情報一覧取得IF
+        /// <summary>
+        /// 近辺エリア顧客情報一覧取得
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30330ResponseXmlData IC9L30330(string paraXml)
+        {
+            Log.Trace("近辺エリア顧客情報一覧取得 開始");
+
+            const string FUNC_ID = "IC9L30330";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30330RequestXmlData xmlData = null;         // RequestXML
+            IC9L30330ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30330Model> customerInfoList = null;   // 店内顧客情報
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+            var ck = new CommonKey();                       // 共通キークラス
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                // 文字列を読み込む
+                xmlData = ReadXml<IC9L30330RequestXmlData>(paraXml);
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30330Service.CheckXmlData(xmlData);
+
+                // 共通キークラスにデータ挿入
+                ck.KaisyaCd = xmlData.Detail.CdKaisya;
+                ck.TenpoCd = xmlData.Detail.CdTenpo;
+
+                // 店内顧客情報の取得
+                customerInfoList = l3ServiceContext.IC9L30330Service.GetCustomerInfoAppleWatch(ck, xmlData.Detail.AreaCode);
+
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30330Service.CreateResponseXml(ck, resultCode, message, customerInfoList, rcvTime);
+
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, WriteXml<IC9L30330ResponseXmlData>(resData));
+
+            Log.Trace("近辺エリア顧客情報一覧取得 終了");
+            return resData;
+        }
+        #endregion
+
+        #endregion
+
+        #region 洗車拭上関連API群
+
+        #region 洗車拭上リスト取得サービス
+        /// <summary>
+        /// 洗車拭上リスト取得サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30907ResponseXmlData IC9L30907(string paraXml)
+        {
+            Log.Trace("洗車拭上リスト取得 開始");
+
+            const string FUNC_ID = "IC9L30907";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30907RequestXmlData xmlData = null;         // RequestXML
+            IC9L30907ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30907CarWashInfoData> tCarWashList = null;// 洗車情報
+            List<IC9L30907WipeUpInfoData> tWipeUpList = null; // 拭き上げ情報
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30907RequestXmlData));
+                    xmlData = (IC9L30907RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30907Service.CheckXmlData(xmlData);
+
+                // 洗車情報
+                tCarWashList = l3ServiceContext.IC9L30907Service.GetTCarWashInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdSyain);
+                // 拭き上げ情報
+                tWipeUpList = l3ServiceContext.IC9L30907Service.GetTWipeUpInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdSyain);
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30907Service.CreateResponseXml(resultCode, message, tCarWashList, tWipeUpList, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30907ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+
+            Log.Trace("洗車拭上リスト取得 終了");
+
+            return resData;             
+        }
+        #endregion
+
+        #region 洗車拭上実績登録サービス
+        /// <summary>
+        /// 洗車拭上実績登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30909ResponseXmlData IC9L30909(string paraXml)
+        {
+            Log.Trace("洗車拭上実績登録 開始");
+            const string FUNC_ID = "IC9L30909";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30909RequestXmlData xmlData = null;         // RequestXML
+            IC9L30909ResponseXmlData resData = null;        // ResponseXML
+
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            const string EXCLUSIVE_ERROR = "001";           // 排他制御によるステータス更新失敗エラーコード
+            string message = string.Empty;                  // Message
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30909RequestXmlData));
+                    xmlData = (IC9L30909RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30909Service.CheckXmlData(xmlData);
+
+                // 洗車拭上実績登録
+                int result = l3ServiceContext.IC9L30909Service.UpdateCarWashWipeUp(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdVehicle, xmlData.Detail.CdNotifyVisit, xmlData.Detail.CdStatus, xmlData.Detail.CdSyain);
+
+                // 通知送信
+                if (result > 0)
+                {
+                    CommonKey cmnKey = new CommonKey();
+                    cmnKey.KaisyaCd = xmlData.Detail.CdKaisya;
+                    cmnKey.TenpoCd = xmlData.Detail.CdTenpo;
+                    L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
+                    Log.Trace("通知送信 開始");
+                    l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus);
+                    Log.Trace("通知送信 終了");
+                }
+                else {
+                    resultCode = EXCLUSIVE_ERROR;
+                    message = "";
+                }
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30909Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30909ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+            Log.Trace("洗車拭上実績登録 終了");
+            return resData;
+        }
+        #endregion
+
+        #endregion
+
+        #region 洗車待ち時間取得API
+        
+        /// <summary>
+        /// 洗車待ち時間取得IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30414ResponseXmlData IC9L30414(string paraXml)
+        {
+            Log.Trace("洗車待ち時間取得IF 開始");
+
+            const string FUNC_ID = "IC9L30414";
+
+            // RequestXML
+            IC9L30414RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L30414ResponseXmlData resData = null;
+
+            // 終了コード
+            string resultCode = WebServiceUtil.Succeed;
+
+            // Message
+            string message = string.Empty;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 洗車待ち時間
+            int carWashWaitTime = 0;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L30414RequestXmlData(reqXml);
+
+                // 洗車待ち時間の取得
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                carWashWaitTime = l0SvcCon.VehicleWash.GetWashWaitTime(xmlData.KaisyaCode, xmlData.TenpoCode);
+            }
+            catch (WebServiceException wex)
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+            }
+            catch (XmlException xmlEx)
+            {
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+                Log.Error(message);
+            }
+            catch (Exception ex)
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = ex.Message;
+                Log.Error(message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                L3ServiceContext l3SvcCon = new L3ServiceContext(FUNC_ID);
+                resData = l3SvcCon.IC9L30414Service.CreateResponseXml(resultCode, message, carWashWaitTime, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30414ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                }
+            }
+
+            Log.Trace("洗車待ち時間取得IF 開始");
+            return resData;
+        }
+
+        #endregion
+
+        #region Private Method
+
+        #region XML Controller
+
+        /// <summary>
+        /// 文字列からXML形式へ読み込む
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="paraXml"></param>
+        private static T ReadXml<T>(string paraXml)
+        {
+            using (var reader = new StringReader(paraXml))
+            {
+                var inXml = new XmlSerializer(typeof(T));
+                T xmlData = (T)inXml.Deserialize(reader);
+                return xmlData;
+            }
+        }
+
+        /// <summary>
+        /// XML形式から文字列へ書き出す
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="xmlData"></param>
+        private static string WriteXml<T>(T xmlData)
+        {
+            using (var writer = new StringWriter())
+            {
+                var outXml = new XmlSerializer(typeof(T));
+                outXml.Serialize(writer, xmlData);
+                return writer.ToString();
+            }
+        }
+
+        #endregion
+
+        #endregion
         #endregion
     }
 }

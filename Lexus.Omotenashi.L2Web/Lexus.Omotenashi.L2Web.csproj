@@ -194,6 +194,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00213.css">
       <Link>Content\OC9L00213.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00221.css">
+      <Link>Content\OC9L00221.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
     </Content>
@@ -296,6 +299,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00213.js">
       <Link>Scripts\OC9L00213.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
+      <Link>Scripts\OC9L00221.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
@@ -361,6 +367,7 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\button_blue.png" />
     <Content Include="Image\Common\FaceCancel.png" />
     <Content Include="Image\Common\Answering.png" />
     <Content Include="Image\Common\arrow_left.png" />
@@ -394,7 +401,9 @@
     <Content Include="Image\SC9L20115\button_black.png" />
     <Content Include="Image\SC9L20115\button_blue.png" />
     <Content Include="Image\SC9L20115\button_gray.png" />
+    <Content Include="Image\SC9L20115\button_yellow.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
+    <Content Include="Image\SC9L20115\CarWashWaitTime.png" />
     <Content Include="Image\SC9L20115\closebtn.png" />
     <Content Include="Image\SC9L20115\comebackAgain.png" />
     <Content Include="Image\SC9L20115\complete.png" />

@@ -5,24 +5,27 @@
 
 @section header{
     <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css">
-    <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201702061000">
+    <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201702061000">
+    <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201702061000">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201702061000">
+    <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201702061000">
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201702061600")" />
+
     <!-- script -->
     <script>
         var PUSH_SERVER_IP = '@WebUtil.PushServer';
     </script>
-    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
-    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js"></script>
-    <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js"></script>
-    <script type="text/javascript" src="~/Scripts/jquery.cookie.js"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?20161130000008")"></script>
-    <script type="text/javascript" src="~/Scripts/L2Common.js?20161025000002"></script>
-    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?20161025000002"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161025000003"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js?20161130000008")"></script>
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js?201702061000"></script>
+    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js?201702061000"></script>
+    <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js?201702061000"></script>
+    <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201702061000"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201702061000")"></script>
+    <script type="text/javascript" src="~/Scripts/L2Common.js?201702061000"></script>
+    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201702061000"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201702142000"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js?201702061000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201702061600")"></script>
     
     <script>
         // プッシュID登録
@@ -61,6 +64,8 @@
         SC9L20115.ACTIONS.SEARCH_RAITENCHIP = '@Url.Action("SearchRaitenChip")';
         SC9L20115.ACTIONS.UPDATE_FACEDRAG = '@Url.Action("UpdateFaceDrag")';
         SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING = '@Url.Action("FaceChipNonNotifySetting")';
+        SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
+        SC9L20115.ACTIONS.GET_MODORI_TIME = '@Url.Action("GetModoriTimeAtCarWash")';
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
@@ -68,6 +73,11 @@
     </script>
 }
     @Html.HiddenFor(model => model.MSG20115009)
+    @Html.HiddenFor(model => model.ModoriTimeInterval)
+    @Html.HiddenFor(model => model.MSG20115011)
+    @Html.HiddenFor(model => model.MSG20115012)
+    
+    <input id="hdnCarWashTime" type="hidden" />
 
     <!-- Loading -->
     <div id="divLoadingIcon">
@@ -102,16 +112,14 @@
                     <div class="MngChipTitle">追加</div>
                 </div>
 
-@* 
-                <div id="MngBtnCarWash" class="MngChip">
-                    <div class="MngChipTitle">洗車待ち時間</div>
-                    <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt">90</div>
-                    <div class="MngChipTitle CarWashTxt2">min</div>
-                </div>
-*@
-
                 <div id="MngBtnNofSet" class="MngChip">
                     <div class="MngChipTitle">非通知設定</div>
+                </div>
+ 
+                <div id="MngBtnCarWash" class="MngChip">
+                    <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle">洗車待ち</div>
+                    <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt"></div>
+                    <div class="MngChipTitle CarWashTxt2">分</div>
                 </div>
             </div>
             <!-- End ContorlerArea -->

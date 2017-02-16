@@ -131,6 +131,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\DebugApiController.cs" />
     <Compile Include="Controllers\DebugWebServiceController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
@@ -198,6 +199,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00216.css">
       <Link>Content\OC9L00216.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00221.css">
+      <Link>Content\OC9L00221.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -325,6 +329,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00216.js">
       <Link>Scripts\OC9L00216.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
+      <Link>Scripts\OC9L00221.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
@@ -434,18 +441,15 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
-    <Content Include="Image\background.png" />
-    <Content Include="Image\cake2.png" />
     <Content Include="Image\camera2.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
     <Content Include="Image\Memo2.png" />
+    <Content Include="Image\SC9L30302\RedCircle1.png" />
     <Content Include="Image\SC9L30302\Taiten.png" />
     <Content Include="Image\SC9L30302\Teicya1.png" />
     <Content Include="Image\SC9L30305\back2.png" />
     <Content Include="Image\SC9L30305\walk1.png" />
-    <Content Include="Image\todo2.png" />
-    <Content Include="Image\toku2.png" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
@@ -527,6 +531,7 @@
     <Content Include="Web_goguchi_taka.config">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Views\DebugApi\Index.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

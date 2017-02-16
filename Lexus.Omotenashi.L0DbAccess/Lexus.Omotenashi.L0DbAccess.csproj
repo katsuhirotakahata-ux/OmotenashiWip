@@ -40,12 +40,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTO\VehicleWashDTO.cs" />
+    <Compile Include="DTO\ReceptionCompletionDTO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interface\IReceptionRepository.cs" />
+    <Compile Include="ReceptionRepository.cs" />
+    <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
+    <Compile Include="VehicleWashReservationRepository.cs" />
+    <Compile Include="CreateReservationRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
     <Compile Include="DTO\CustomerDetailsCarDTO.cs" />
     <Compile Include="DTO\CautionDTO.cs" />
     <Compile Include="DTO\ECareDTO.cs" />
     <Compile Include="DTO\FamilyBirthdayDTO.cs" />
+    <Compile Include="DTO\IC9L00303DTO.cs" />
+    <Compile Include="DTO\IC9L00304DTO.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\MokutekiDTO.cs" />
@@ -70,14 +81,20 @@
     </Compile>
     <Compile Include="DTO\TVWL226TDTO.cs" />
     <Compile Include="DTO\TVWL227TDTO.cs" />
+    <Compile Include="DTO\UpdateCustomerInfo_DTO.cs" />
     <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="FaceAuthenticationRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
-    <Compile Include="GetReservationRepository.cs" />
+    <Compile Include="GetReservationListRepository.cs" />
     <Compile Include="GetSettingMasterRepository.cs" />
+    <Compile Include="Interface\IVehicleWashRepository.cs" />
+    <Compile Include="IC9L00303Repository.cs" />
+    <Compile Include="IC9L00304Repository.cs" />
+    <Compile Include="Interface\ICreateReservationRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
+    <Compile Include="Interface\IVehicleWashReservationRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IFaceAuthenticationRepository.cs" />
@@ -85,6 +102,8 @@
     <Compile Include="Interface\IGetMessageRepository.cs" />
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
+    <Compile Include="Interface\IIC9L00303Repository.cs" />
+    <Compile Include="Interface\IIC9L00304Repository.cs" />
     <Compile Include="Interface\INotifyVisitInfomationRepository.cs" />
     <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\IOC9L00212Repository.cs" />
@@ -94,6 +113,7 @@
     <Compile Include="Interface\IOC9L00216Repository.cs" />
     <Compile Include="Interface\IReservationsCustomerRepository.cs" />
     <Compile Include="Interface\ISC9L00402Repository.cs" />
+    <Compile Include="Interface\ISendNotifyUpdateCustomerInfoRepository.cs" />
     <Compile Include="Interface\ITeicyaRepository.cs" />
     <Compile Include="Interface\ITenpoAreaRepository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
@@ -113,6 +133,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReservationsCustomerRepository.cs" />
     <Compile Include="SC9L00402Repository.cs" />
+    <Compile Include="SendNotifyUpdateCustomerInfoRepository.cs" />
     <Compile Include="TeicyaRepository.cs" />
     <Compile Include="TenpoAreaRepository.cs" />
     <Compile Include="VisitorChipRepository.cs" />

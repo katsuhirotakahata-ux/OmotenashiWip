@@ -199,13 +199,21 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T6.MJ_HTMEMO ");
                 sql.AppendLine("      , T6.DT_HTTR ");
                 sql.AppendLine("      , T6.KJ_HTTRMEI ");
+                sql.AppendLine("      , CASE WHEN T1.CD_UKEST = '40' THEN T1.DT_UKETSIKE ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = '50' THEN T6.DT_HTTR ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = '30' AND T8.FG_ALLTAITEN = '0' THEN T1.DT_UKETSIKE ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = '30' AND T8.FG_ALLTAITEN = '1' THEN T8.DD_TAITEN ");
+                sql.AppendLine("             ELSE T1.DT_KENTI ");
+                sql.AppendLine("        END AS DT_SORT ");
+                sql.AppendLine("      , T1.NO_WASH ");
                 sql.AppendLine("   FROM RAITEN T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL201M T2 ");
                 sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_GCAMERA = T2.CD_GCAMERA ");
                 sql.AppendLine("   LEFT JOIN TVWL224V T3 ");
-                sql.AppendLine("     ON T3.CD_SYAIN = T1.CD_UKESYA ");
+                sql.AppendLine("     ON T3.CD_KAISYA = T1.CD_KAISYA ");
+                sql.AppendLine("    AND T3.CD_SYAIN = T1.CD_UKESYA ");
                 sql.AppendLine("   LEFT JOIN TVWL101T T4 ");
                 sql.AppendLine("     ON T1.CD_YOYAKU = T4.CD_YOYAKU  ");
                 sql.AppendLine("   LEFT JOIN TVWL105M T5 ");
@@ -232,20 +240,18 @@ namespace Lexus.Omotenashi.L2DbAccess
                     case "2":
                         // 店内
                         sql.AppendLine("            WHERE T8.FG_ALLTAITEN = '0' ");
-                        sql.AppendLine("  ORDER BY T1.DT_UKETSIKE DESC ");
                         break;
 
                     case "3":
                         // 退店
                         sql.AppendLine("            WHERE T8.FG_ALLTAITEN = '1' ");
-                        sql.AppendLine("  ORDER BY T8.DD_TAITEN DESC ");
                         break;
 
                     default:
-                        sql.AppendLine("  ORDER BY T1.DT_KENTI  ");
-                        sql.AppendLine("         , T1.CD_RTT "); 
                         break;
                 }
+
+                sql.AppendLine("  ORDER BY DT_SORT DESC ");
 
                 command.CommandText = sql.ToString();
 
@@ -275,6 +281,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("SELECT CD_KAISYA");
                 sql.AppendLine("     , CD_TENPO");
                 sql.AppendLine("     , CD_MOKUTEKI");
+                sql.AppendLine("     , KB_MOKUTEKI");
                 sql.AppendLine("     , MJ_MOKUTEKI");
                 sql.AppendLine("  FROM TVWL221M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
@@ -732,6 +739,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+
         #endregion
 
         #region 非公開関数

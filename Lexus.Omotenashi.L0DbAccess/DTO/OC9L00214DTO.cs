@@ -13,6 +13,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     public class OC9L00214DTO
     {
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        [Column("CD_UMOKUTEKI")]
+        public string CdUmokuteki { get; set; }
+
+        /// <summary>
         /// 来店目的
         /// </summary>
         [Column("MJ_UMOKUTEKI")]
@@ -71,5 +77,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("TM_UMODORI")]
         public string tmModori { get; set; }
+
+        /// <summary>
+        /// 作業状況
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string CdStatusWork { get; set; }
     }
 }

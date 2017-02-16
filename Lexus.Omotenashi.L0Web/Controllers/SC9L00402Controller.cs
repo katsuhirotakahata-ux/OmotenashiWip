@@ -192,6 +192,28 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123005] + "\"" + "})";
                     }
                 }
+                else if (mode == "1" && flgToho == "1")
+                {
+                    rikusimKj = string.Empty;
+                    noSyasyuKb = string.Empty;
+                    noGyotaiCd = string.Empty;
+                    noSeiriNo = string.Empty;
+                }
+                else
+                {
+                    // 車番エンジン認識整理番号
+                    if (!string.IsNullOrEmpty(noSeiriNo))
+                    {
+                        Regex regex = new Regex(@"^[0-9０-９]+$");
+                        if (!regex.IsMatch(noSeiriNo))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123004] + "\"" + "})";
+                        }
+                        noSeiriNo = Microsoft.VisualBasic.Strings.StrConv(noSeiriNo,
+                            Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                    }
+                }
 
                 //カナ氏名（性）
                 if (!string.IsNullOrEmpty(KnOkyakuse))

@@ -90,5 +90,20 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 来店目的未選択時のエラーメッセージ
         /// </summary>
         public string MSG20115009 { get; set; }
+
+        /// <summary>
+        /// 洗車予約を行ったいる際に、削除・非通知に操作をした場合の確認メッセージ
+        /// </summary>
+        public string MSG20115011 { get; set; }
+
+        /// <summary>
+        /// 待ち/外出未選択時のエラーメッセージです
+        /// </summary>
+        public string MSG20115012 { get; set; }
+
+        /// <summary>
+        /// 戻り予定時間の表示間隔
+        /// </summary>
+        public string ModoriTimeInterval { get; set; }
     }
 }

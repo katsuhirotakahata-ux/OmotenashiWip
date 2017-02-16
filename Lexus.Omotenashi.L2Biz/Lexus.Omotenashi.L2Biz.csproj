@@ -93,7 +93,6 @@
     <Compile Include="Service\Interface\IIC9L20132Service.cs" />
     <Compile Include="Service\Interface\IIC9L20134Service.cs" />
     <Compile Include="Service\Interface\IIC9L20136Service.cs" />
-    <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\Interface\ISC9L20115Service.cs" />
     <Compile Include="Service\Interface\ISC9L20124Service.cs" />
     <Compile Include="Service\Interface\ISC9L20125Service.cs" />
@@ -104,7 +103,6 @@
     <Compile Include="Service\Interface\IIC9L20144Service.cs" />
     <Compile Include="Service\Interface\ISC9L20145Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
-    <Compile Include="Service\ReceptionService.cs" />
     <Compile Include="Service\SC9L20115Service.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
     <Compile Include="Service\SC9L20125Service.cs" />

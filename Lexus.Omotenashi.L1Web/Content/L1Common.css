@@ -1,28 +1,15 @@
 ﻿body {
   background-color: #000;
-  background-image: url("/Image/background1.png");
   background-repeat: no-repeat;
-}
-
-.header {
-  position: relative;
-  width: 1920px;
-  height: 71px;
-  background: #000000;
-  border-bottom-color:  #303030;
-  border-bottom-style: solid;
-  border-bottom-width: 25px;
-  box-shadow:  0px 5px 5px 0px rgba(35, 28, 26, 0.3);
-}
-.title {
-    font-family:  Nobel;
-    color:  rgb(255, 255, 255);
-    font-size:  24.01px;
-    font-weight:  400;
-    line-height:  14.352px;
-    text-align:  center;
-    text-shadow: none;
-    padding-top: 16px;
+  color: white;
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
 }
 
 .main {
@@ -30,4 +17,5 @@
   position: absolute;
   top: 71px;
   width: 1920px;
+  cursor: default;
 }

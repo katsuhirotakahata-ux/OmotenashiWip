@@ -39,6 +39,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTO\BatchCarinfoDTO.cs" />
+    <Compile Include="DTO\BatchTBSA005GDTO.cs" />
+    <Compile Include="DTO\BatchTBAZ006MDTO.cs" />
+    <Compile Include="DTO\BatchCustomerDTO.cs" />
     <Compile Include="DTO\CodeKubunDTO.cs" />
     <Compile Include="DTO\FilterDTO.cs" />
     <Compile Include="DTO\ReservationCheckMekaDTO.cs" />

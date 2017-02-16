@@ -8,6 +8,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -57,13 +58,44 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public List<SC9L00402Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
         {
-            List<SC9L00402Detail> dto = new List<SC9L00402Detail>();
+            List<SC9L00402Detail> allInOne = new List<SC9L00402Detail>();
 
-            DataTable AllInOne = this.DbContext.SC9L00402.GetCarAndCostomerInfoList(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
+            //ai21を検索する	
+            DataTable ai21Dt = this.DbContext.SC9L00402.GetCarAndCostomerInfoListForAi21(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, null);
+            CommonUtil.SetDTOListValueFromDataTable(allInOne, ai21Dt);
 
-            CommonUtil.SetDTOListValueFromDataTable(dto, AllInOne);
+            List<SC9L00402Detail> icj = new List<SC9L00402Detail>();
+            //i-CROP-Jを検索する	
+            DataTable icjDt = this.DbContext.SC9L00402.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, null);
+            CommonUtil.SetDTOListValueFromDataTable(icj, icjDt);
+            foreach (var item in icj)
+            {
+                if (!allInOne.Exists(
+                    t => t.KjRikusim == item.KjRikusim
+                    && t.CdNogyotai == item.CdNogyotai
+                    && t.KbNosyasyu == item.KbNosyasyu
+                    && t.NoNoseiri == item.NoNoseiri))
+                {
+                    allInOne.Add(item);
+                }
+            }
 
-            return dto;
+            var omtns = new List<SC9L00402Detail>();
+            DataTable omtnsDt = this.DbContext.SC9L00402.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
+            CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
+            foreach (var item in omtns)
+            {
+                if (!allInOne.Exists(
+                    t => t.KjRikusim == item.KjRikusim
+                    && t.CdNogyotai == item.CdNogyotai
+                    && t.KbNosyasyu == item.KbNosyasyu
+                    && t.NoNoseiri == item.NoNoseiri))
+                {
+                    allInOne.Add(item);
+                }
+            }
+
+            return allInOne;
         }
 
         /// <summary>
@@ -152,6 +184,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdNogyotai = keyNoGyotaiCd,
                 CdNogyotaid = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
+                KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns,
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
                 CdSksisya = userId,
@@ -195,7 +228,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjRikusim = rikusimKj,
                 KbNosyasyu = noSyasyuKb,
                 CdNogyotai = noGyotaiCd,
-                NoNoseiri = noSeiriNo,
+                NoNoseiri = keyNoSeiriNo,
                 CdGcamera = visitPurposeSel,
                 KbSyasyu = null,
                 MjVclpicnm = null,
@@ -344,6 +377,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.KjRikusim = rikusimKj;
                 carEntity.CdNogyotaid = noGyotaiCd;
                 carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
+                carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Kikan;
                 //車両情報を保持
                 carEntity.DtSakusei = DateTime.Now;
                 carEntity.DtKosin = DateTime.Now;
@@ -390,6 +424,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 carEntity.NoNoseiri = keyNoSeiriNo;
+                carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns;
 
                 carEntity.DtSakusei = DateTime.Now;
                 carEntity.DtKosin = DateTime.Now;
@@ -547,7 +582,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         NoTel = item.NoTel,
                         DdHkyotei = item.DdHkyotei,
                         TmHkyotei = item.TmHkyotei,
-                        MjSntagyme = item.MjSntagyme
+                        MjSntagyme = item.MjSntagyme,
+                        DdSgyoed = item.DdSgyoed,
+                        TmSgyoed = item.TmSgyoed
                     });
                 }
                 

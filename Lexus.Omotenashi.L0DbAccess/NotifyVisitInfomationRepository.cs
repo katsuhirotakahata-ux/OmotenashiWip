@@ -527,8 +527,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="mokutekiCd">来店目的コード</param>
         /// <param name="mokutekiMj">来店目的名称</param>
         /// <param name="todoId">TODOID</param>
+        /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果</returns>
-        public int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj, string todoId)
+        public int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj, string todoId, string ddSgyoed, string tmSgyoed)
         {
             int ret = 0;
             try
@@ -548,6 +550,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("  , DD_SGYOED = :DD_SGYOED");
+                    sql.AppendLine("  , TM_SGYOED = :TM_SGYOED");
                     sql.AppendLine("WHERE");
                     sql.AppendLine("  CD_RTT = :CD_RTT");
 
@@ -570,6 +574,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":DD_SGYOED", ddSgyoed ?? "");
+                    command.Add(":TM_SGYOED", tmSgyoed ?? "");
 
                     ret = this.ExecuteNonQuery(command);
                 }
@@ -636,6 +642,58 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":DT_KAOTUTI1", DateTime.Today);
                     command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
                     command.Add(":FG_RYUUI", FgRyuui ?? "");
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの「作業終了年月日」「作業終了時間」を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateWorkEndDateTimeInfo(decimal NotifyVisitID, string DdUmodori, string TmUmodori, string DdSgyoed, string TmSgyoed)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("    DD_UMODORI = NVL(:DD_UMODORI,DD_UMODORI)");
+                    sql.AppendLine("  , TM_UMODORI = NVL(:TM_UMODORI,TM_UMODORI)");
+                    sql.AppendLine("  , DD_SGYOED = NVL(:DD_SGYOED,DD_SGYOED)");
+                    sql.AppendLine("  , TM_SGYOED = NVL(:TM_SGYOED,TM_SGYOED)");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", NotifyVisitID);
+                    command.Add(":DD_UMODORI", DdUmodori == null ? DBNull.Value : (object)DdUmodori);
+                    command.Add(":TM_UMODORI", TmUmodori == null ? DBNull.Value : (object)TmUmodori);
+                    command.Add(":DD_SGYOED", DdSgyoed == null ? DBNull.Value : (object)DdSgyoed);
+                    command.Add(":TM_SGYOED", TmSgyoed == null ? DBNull.Value : (object)TmSgyoed);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 

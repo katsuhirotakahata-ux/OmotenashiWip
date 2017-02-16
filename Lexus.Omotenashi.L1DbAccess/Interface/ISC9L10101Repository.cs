@@ -18,6 +18,7 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="yoyskuDt">予約年月日</param>
         /// <returns>来店予定リスト</returns>
         List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt);
+        SC9L10101DTO GetReservationList(string yoyakuCd);
         List<FilterDTO> GetStatusFilter(string kaisyaCd, string tenpoCd);
         List<FilterDTO> GetMokutekiFilter(string kaisyaCd, string tenpoCd);
         List<FilterDTO> GetKatudoFilter(string kaisyaCd, string tenpoCd);
@@ -26,6 +27,8 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         int DeleteTVWL011T(string kaisyaCd, decimal vclCd, decimal cstmrCd);
         int DeleteTVWL013T(decimal vclCd, decimal cstmrCd);
         int DeleteTVWL010T(string kaisyaCd, decimal cstmrCd);
+        int DeleteTVWL014T(string yoyakuCd);
+        int DeleteTVWL101T(string yoyakuCd);
         string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt);
         string GetServiceKb(string kaisyaCd, string tenpoCd);
     }

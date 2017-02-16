@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using System.Data.OracleClient;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
@@ -50,15 +51,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public List<SC9L30305_Visitor_DTO> GetAllClosedCustomer(string kaisyaCd, string tenpoCd)
         {
-            var cmd = this.Connection.CreateCommand();
-
-            cmd.CommandText =
-                @"-- 退店客リスト画面(SC9L30305)
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- 退店客リスト画面(SC9L30305)
                   SELECT
                     L310T.CD_RTT,
                     L310T.NO_RCHIP,
                     L310T.KB_RCHIP,
                     L310T.CD_CSTMR,
+                    L310T.CD_TABLENO,
+                    L310T.DD_TAITEN,
                     L225T.KB_ONAJI,
                     L225T.KN_OKYAKUSE,
                     L225T.KN_OKYAKUME,
@@ -74,14 +78,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L225T.MJ_RTMOKUTEKI,
                     L225T.CD_UMOKUTEKI,
                     L225T.MJ_UMOKUTEKI,
-                    L310T.CD_TABLENO,
                     L225T.KJ_TANSCMEI,
                     L225T.FG_TOKUBETU,
                     L225T.FG_RYUUI,
                     L225T.CD_TODOID,
                     L225T.FG_TANJYOBI,
                     L101T.DD_HKYOTEI,
-                    L101T.TM_HKYOTEI
+                    L101T.TM_HKYOTEI,
+                    L306T.CD_STTSWORK
                   FROM
                     TVWL310T L310T
                   LEFT JOIN TVWL225T L225T
@@ -90,6 +94,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L310T.CD_RTT    = L225T.CD_RTT
                   LEFT JOIN TVWL101T L101T
                          ON L101T.CD_YOYAKU = L225T.CD_YOYAKU
+                  LEFT JOIN TVWL306T L306T
+                         ON L306T.CD_KAISYA = L310T.CD_KAISYA
+                        AND L306T.CD_VCL    = L225T.CD_VCL
                   WHERE
                         L310T.CD_KAISYA = :CD_KAISYA
                     AND L310T.CD_TENPO  = :CD_TENPO
@@ -98,17 +105,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     AND L310T.DD_TAITEN <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                   ORDER BY L310T.DD_TAITEN DESC";
 
-            cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
-            cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
-            cmd.Parameters.Add(new OracleParameter(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE));
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                this.Fill(dt, cmd);
 
-            List<SC9L30305_Visitor_DTO> list = new List<SC9L30305_Visitor_DTO>();
-            CommonUtil.SetDTOListValueFromDataTable<SC9L30305_Visitor_DTO>(list, dt);
-            
-            return list;
+                var list = new List<SC9L30305_Visitor_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable<SC9L30305_Visitor_DTO>(list, dt);
+
+                return list;
+            }
         }
 
         /// <summary>
@@ -119,10 +126,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns>取得結果</returns>
         public List<SC9L30305_VisitorImg_DTO> GetAllCustomerImgList(string kaisyaCd, string tenpoCd)
         {
-            var cmd = this.Connection.CreateCommand();
-
-            cmd.CommandText =
-                @"-- 退店客リスト画面(SC9L30305)
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- 退店客リスト画面(SC9L30305)
                   SELECT 
                     L310T.CD_RTT,
                     L227T.CD_CSTMR,
@@ -142,17 +150,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     AND L226T.MJ_SKAOIMG     IS NOT NULL
                   GROUP BY L310T.CD_RTT , L227T.CD_CSTMR ,L226T.MJ_SKAOIMG ";
 
-            cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
-            cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
-            cmd.Parameters.Add(new OracleParameter(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE));
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                this.Fill(dt, cmd);
 
-            List<SC9L30305_VisitorImg_DTO> list = new List<SC9L30305_VisitorImg_DTO>();
-            CommonUtil.SetDTOListValueFromDataTable<SC9L30305_VisitorImg_DTO>(list, dt);
+                var list = new List<SC9L30305_VisitorImg_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable<SC9L30305_VisitorImg_DTO>(list, dt);
 
-            return list;
+                return list;
+            }
         }
         #endregion
     }

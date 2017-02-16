@@ -30,11 +30,25 @@ var L30321Const;
      * 画面内定数.
      */
     L30321Model = {
+        StaffAction: function (name, code, color, detail1, detail2) {
+            this.name = name;
+            this.code = code;
+            this.color = color;
+            this.detail1 = detail1;
+            this.detail2 = detail2;
+        },
+
         /**
          * スタッフスケジュール登録アクションURL
          * @type {string}
          */
         RegistStaff: '',
+
+        /**
+         * 戻り時間の入力インターバル
+         * @type {string}
+         */
+        ReturnTimeInterval: 15,
 
         /**
          * 内部スケジュールデータ
@@ -48,6 +62,11 @@ var L30321Const;
             startDate: {},
             endDate: {}
         },
+
+        /**
+         * スタッフ行動リスト
+         */
+        StaffActions: [],
         
         errMsg: []
     },
@@ -158,13 +177,27 @@ var L30321Const;
  * 画面イベント処理.
  */
 $(function () {
+    /**
+     * 設定値に応じて入力項目を有効化する
+     */
     var setControlActivate = function () {
-        if (L30321Model.ScheduleData.category == '2') {
+        var a = L30321Model.StaffActions.find(function(elm, idx, array) {
+            return elm.code == L30321Model.ScheduleData.category;
+        });
+
+        // 行先
+        if (!L3Common.isNullOrEmpty(a) && a.Detail1 == '1') {
             $('#L30321-destination').removeAttr('disabled');
-            $('#L30321-back-time').removeAttr('disabled');
         }
         else {
             $('#L30321-destination').attr('disabled', true);
+        }
+
+        // 戻り時間
+        if (!L3Common.isNullOrEmpty(a) && a.Detail2 == '1') {
+            $('#L30321-back-time').removeAttr('disabled');
+        }
+        else {
             $('#L30321-back-time').attr('disabled', true);
         }
     };
@@ -187,12 +220,20 @@ $(function () {
     /* 出退勤状況 */
     $('#L30321-work-situation').on('change', function (e) {
         L30321Model.ScheduleData.category = $('#L30321-work-situation').val();
+        $('#L30321-back-time').val("");
+        $('#L30321-destination').val("");
         setControlActivate();
+    });
+
+    /* 戻り時間の初期化 */
+    OC9L00221.setTimebox($("#L30321-back-time"), L30321Model.ReturnTimeInterval, true);
+
+    /* 戻り時間選択 */
+    $('#L30321-work-situation').on('change', function (e) {
     });
 
     /* 戻り時間選択 */
     $('#L30321-back-time').on('change', function (e) {
-
     });
 
     L30321Model.ScheduleData.category = $('#L30321-work-situation').val();

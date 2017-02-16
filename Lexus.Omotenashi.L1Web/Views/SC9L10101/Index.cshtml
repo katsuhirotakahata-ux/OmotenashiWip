@@ -9,7 +9,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js?201702142000")"></script>
 
   <script>
     $(function() {
@@ -23,6 +23,11 @@
       SC9L10101.cakeImg = "@Url.Content(WebUtil.PathPrefix + "/Image/infoIconBirthday.png")";
     });
   </script>
+  <style>
+    body {
+      background-image: url(@Url.Content(WebUtil.PathPrefix + "/Image/background1.png"));
+    }
+  </style>
 }
 
 <!-- Loading -->
@@ -34,6 +39,15 @@
 <!-- Overlay -->
 <div id="overlay"></div>
 <!-- End Overlay -->
+
+<div id="del-pop">
+    <div id="del-close" class="del-close"></div>
+    <div class="pop-message">予約を削除しますか？</div>
+    <div class="pop-button-frame">
+        <button id="del-cancel" class="pop-button del-close">キャンセル</button>
+        <button id="del-ok" class="pop-button">OK</button>
+    </div>
+</div>
 
 <div id="mainArea" class="main">
     <div id="menu">
@@ -85,11 +99,18 @@
             </select>
         </div>
         <div class="button-box">
-            <img src="~/Image/smb.png" class="button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');"/>
-            <img src="~/Image/new.png" id="newButton" class="button"/>
-            <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()" style="display:none"/>
-            <img src="~/Image/data.png" class="button" onclick="csv()"/>
-            <img src="~/Image/graph.png" class="button" id="graph-open"/>
+            <div id="smb-button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');">
+                <div class="button-title">SMB</div>
+            </div>
+            <div id="newButton">
+                <div class="button-title">新規<br />予約</div>
+            </div>
+            <div id="data-button" onclick="csv()">
+                <div class="button-title">データ<br />出力</div>
+            </div>
+            <div id="graph-open">
+                <div class="button-title">グラフ<br />表示</div>
+            </div>
         </div>
     </div>
     <div id="chip-list-border">

@@ -101,6 +101,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_KSNSYA ");
                     sql.AppendLine("      , CD_SKSIKINO ");
                     sql.AppendLine("      , CD_KSNKINO ");
+                    sql.AppendLine("      , KB_SYUTOKU ");
                     sql.AppendLine(" ) ");
                     sql.AppendLine(" VALUES ( ");
                     sql.AppendLine("        :CD_VCL ");
@@ -124,7 +125,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_SKSISYA ");
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
-                    sql.AppendLine("      , :CD_KSNKINO )");
+                    sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("      , :KB_SYUTOKU )");
 
                     command.CommandText = sql.ToString();
 
@@ -158,6 +160,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_SKSIKINO", this.ProgramId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":KB_SYUTOKU", dto.KbSyutoku ?? string.Empty);
 
                     ret = this.ExecuteNonQuery(command);
                 }
@@ -202,6 +205,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , DT_KOSIN     = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA    ");
                     sql.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO   ");
+                    sql.AppendLine("      , KB_SYUTOKU   = :KB_SYUTOKU   ");
                     sql.AppendLine("  WHERE CD_VCL = :CD_VCL  ");
                     sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR "); 
 
@@ -240,6 +244,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_VCL", dto.CdVcl);
                     command.Add(":CD_CSTMR", dto.CdCstmr);
+                    command.Add(":KB_SYUTOKU", dto.KbSyutoku ?? string.Empty);
 
                     ret = this.ExecuteNonQuery(command);
                 }

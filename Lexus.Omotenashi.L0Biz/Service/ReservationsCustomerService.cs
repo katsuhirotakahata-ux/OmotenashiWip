@@ -32,9 +32,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 現在の日付を取得
             string yoyakuDt = DateTime.Now.ToString("yyyyMMdd");
 
-            // ステータスを更新
-            this.DbContext.ReservationsCustomer.UpdateVisit(yoyakuDt, vclCd, cstmrCd, rttCd);
-
+            // 来店通知と関連付く予約件数を取得
+            var cnt = DbContext.ReservationsCustomer.GetConnectedCount(yoyakuDt, vclCd, cstmrCd, rttCd);
+            if (cnt == 0)
+            {
+                // ステータスを更新
+                this.DbContext.ReservationsCustomer.UpdateVisit(yoyakuDt, vclCd, cstmrCd, rttCd);
+            }
         }
 
         /// <summary>

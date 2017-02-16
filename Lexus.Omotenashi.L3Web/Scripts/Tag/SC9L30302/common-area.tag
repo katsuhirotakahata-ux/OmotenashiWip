@@ -34,61 +34,55 @@
       z-index: 0;
       }
       .L30302-title-color-green {
-      background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -moz-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
-      background-image: -webkit-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
-      background-image: -ms-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
+          background-image: -moz-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
+          background-image: -webkit-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
+          background-image: -ms-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
       }
       .L30302-title-color-black {
-      background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+          background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+          background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+          background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
       }
       .L30302-back-gray {
-      border-style: solid;
-      border-width: 2px;
-      border-color: rgba(255, 255, 255, 0.3);
-      background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+          border-style: solid;
+          border-width: 2px;
+          border-color: rgba(255, 255, 255, 0.3);
+          background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+          background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
       }
       .L30302-back-black {
-      border-style: solid;
-      border-width: 2px;
-      border-color: rgba(255, 255, 255, 0.3);
-      background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
-      background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
+          border-style: solid;
+          border-width: 2px;
+          border-color: rgba(255, 255, 255, 0.3);
+          background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
+          background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
       }
       /* カメラアイコン */
       .L30302-camera {
-      <!--青のビデオアイコン-->
-      border-style: solid;
-      border-width: 1px;
-      border-color: rgb(0, 59, 79);
-      background-image: -moz-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
-      background-image: -ms-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
-      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 1),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.81);
-      <!--黒のビデオアイコン-->
-      <!--background: #235081;-->
-        border-radius: 5px;
-        color: white;
-        display: inline-block;
-        float: left;
-        font-size: 18px;
-        height: 30px;
-        left: 0;
-        margin: 0;
-        padding: 6px;
-        position: relative;
-        text-align: center;
-        z-index: 2;
+          <!--青のビデオアイコン-->
+          border-style: solid;
+          border-width: 1px;
+          border-color: rgb(0, 59, 79);
+          background-image: -moz-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
+          background-image: -ms-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
+          box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 1),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.81);
+          <!--黒のビデオアイコン-->
+          <!--background: #235081;-->
+          border-radius: 5px;
+          color: white;
+          display: inline-block;
+          float: left;
+          font-size: 18px;
+          height: 30px;
+          left: 0;
+          margin: 0;
+          padding: 6px;
+          position: relative;
+          text-align: center;
+          z-index: 2;
     }
     .L30302-camera-img {
         height: 100%;
@@ -137,9 +131,6 @@
       border-width: 1px;
       border-color: rgb(0, 0, 0);
       border-radius: 3px;
-      background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
       background-image: -moz-linear-gradient( 90deg, rgba(128,128,128,0.5) 0%, rgba(255,255,255,0.5) 100%);
       background-image: -webkit-linear-gradient( 90deg, rgba(128,128,128,0.5) 0%, rgba(255,255,255,0.3) 100%);
       background-image: -ms-linear-gradient( 90deg, rgba(128,128,128,0.5) 0%, rgba(255,255,255,0.5) 100%);
@@ -157,7 +148,7 @@
         position: relative;
         text-align: center;
         z-index: 2;
-      width:35px;
+      width:50px;
       height:30px;
     }
     /* 満席 */
@@ -241,7 +232,7 @@
             </div>
             <!-- バッジ -->
             <div show="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
-                <img style="height: 32px; width: 32px;" src="/Image/Info1.png"/>
+                <img style="height: 32px; width: 32px;" src="Image/Info1.png"/>
                 <div class="L3-Drop-Shadow L30302-icons">
                     <span>{alertCount}</span>
                 </div>
@@ -572,7 +563,9 @@ self._comp = function (a, b) {
     else if (a.teaServing < b.teaServing) {
         return 1;
     }
-    else if (a.teaServing == '1' && b.teaServing == '1') {
+    else if (a.teaServing == '1' && b.teaServing == '1' &&
+             !L3Common.isNullOrEmpty(a.nextTeicyaDate) &&
+             !L3Common.isNullOrEmpty(b.nextTeicyaDate)) {
         var aDate = L3Common.toDateFromCSStr(a.nextTeicyaDate);
         var bDate = L3Common.toDateFromCSStr(b.nextTeicyaDate);
         if (aDate.getTime() < bDate.getTime()) {
@@ -623,7 +616,41 @@ self.refresh = function() {
         }
     });
 
-    self.visitors.sort(self._comp);
+    // 来店と外出エリアはサーバーの並び替えを正とする
+    if (self.area.category == '02') {
+        self.visitors.sort(function(a, b) {
+            var aDate = L3Common.toDateFromCSStr(a.entryDate);
+            var bDate = L3Common.toDateFromCSStr(b.entryDate);
+            return aDate.getTime() - bDate.getTime();
+        });
+    }
+    else if (self.area.category == '03') {
+        self.visitors.sort(function(a, b) {
+            var aa = L3Common.toDateFromCSStr(a.entryDate).getTime();
+            var bb = L3Common.toDateFromCSStr(b.entryDate).getTime();
+            if (a.uketukeStatus == '30' && a.kbOutsideDate == '2' &&
+                b.uketukeStatus == '30' && b.kbOutsideDate == '2') 
+            {
+                if (!L3Common.isNullOrEmpty(a.outsideDate) && L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    return -1;
+                }
+                else if (L3Common.isNullOrEmpty(a.outsideDate) && !L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    return 1;
+                }
+                else if (!L3Common.isNullOrEmpty(a.outsideDate) && !L3Common.isNullOrEmpty(a.tousideDate))
+                {
+                    aa = L3Common.toDateFromCSStr(a.outsideDate).getTime();
+                    bb = L3Common.toDateFromCSStr(b.outsideDate).getTime();
+                }
+            }
+            return aa - bb;
+        });
+    }
+    else {
+        self.visitors.sort(self._comp);
+    }
     // 行単位にデータを整理(呈茶指示フラグが変更される可能性がある為毎回実行する)
     self.rows = self.initScrollIndex(self.visitors);
     // エリア内の警告数

@@ -35,6 +35,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
         private ISC9L00402Service _SC9L00402Service;
         private INotifyVisitService _NotifyVisitService;
+        private ISendNotifyUpdateCustomerInfoService _sendNotifyUpdateCustomerInfo;
+        private IECareService _ECareService;
+        private IIC9L00303Service _IC9L00303Service;
+        private IIC9L00304Service _IC9L00304Service;
+        private IVehicleWashReservationService _VehicleWashReservationService;
+        private IVehicleWashScheduleService _VehicleWashScheduleService;
+        private IVehicleWashService _VehicleWash = null;
+        private IReceptionService _ReceptionService;
+        private ICreateReservationService _CreateReservationService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -213,6 +222,77 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _OC9L00215Service ?? (_OC9L00215Service = new OC9L00215Service(this)); }
         }
 
+        /// <summary>
+        /// 顧客情報更新通知を送信する
+        /// </summary>
+        public ISendNotifyUpdateCustomerInfoService SendNotifyUpdateCustomerInfoService
+        {
+            get { return _sendNotifyUpdateCustomerInfo ?? (_sendNotifyUpdateCustomerInfo = new SendNotifyUpdateCustomerInfoService(this)); }
+        }
+
+        /// <summary>
+        /// eケア情報サービスを取得する
+        /// </summary>
+        public IECareService ECareService
+        {
+            get { return _ECareService ?? (_ECareService = new ECareService(this)); }
+        }
+
+        /// <summary>
+        /// iBeacon設定取得サービスを取得する
+        /// </summary>
+        public IIC9L00303Service IC9L00303Service
+        {
+            get { return _IC9L00303Service ?? (_IC9L00303Service = new IC9L00303Service((L0ServiceContext)this)); }
+        }
+
+        /// <summary>
+        /// 工程情報取得サービスを取得する
+        /// </summary>
+        public IIC9L00304Service IC9L00304Service
+        {
+            get { return _IC9L00304Service ?? (_IC9L00304Service = new IC9L00304Service((L0ServiceContext)this)); }
+        }
+
+        /// <summary>
+        /// 洗車予約を作成する
+        /// </summary>
+        public IVehicleWashReservationService VehicleWashReservationService
+        {
+            get { return _VehicleWashReservationService ?? (_VehicleWashReservationService = new VehicleWashReservationService(this)); }
+        }
+
+        /// <summary>
+        /// 洗車予約を作成する
+        /// </summary>
+        public IVehicleWashScheduleService VehicleWashScheduleService
+        {
+            get { return _VehicleWashScheduleService ?? (_VehicleWashScheduleService = new VehicleWashScheduleService(this)); }
+        }
+
+        /// <summary>
+        /// 洗車計画および洗車待ち時間の算出をする
+        /// </summary>
+        public IVehicleWashService VehicleWash
+        {
+            get { return _VehicleWash ?? (_VehicleWash = new VehicleWashService(this)); }
+        }
+
+        /// <summary>
+        /// 受付共通
+        /// </summary>
+        public IReceptionService ReceptionService
+        {
+            get { return _ReceptionService ?? (_ReceptionService = new ReceptionService(this)); }
+        }
+
+        /// <summary>
+        /// 来店予定を作成する
+        /// </summary>
+        public ICreateReservationService CreateReservationService
+        {
+            get { return _CreateReservationService ?? (_CreateReservationService = new CreateReservationService(this)); }
+        }
         #endregion
     }
 }

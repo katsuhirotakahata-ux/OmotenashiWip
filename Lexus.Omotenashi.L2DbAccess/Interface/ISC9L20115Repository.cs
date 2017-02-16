@@ -128,5 +128,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>更新結果</returns>
         int FaceChipNonNotifySetting(decimal KaoTutiId);
+
     }
 }
