@@ -708,6 +708,53 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 来店通知テーブルの洗車予約情報をキャンセルする
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateWashReservationCancel(decimal NotifyVisitID)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("    DD_UMODORI = NULL");
+                    sql.AppendLine("  , TM_UMODORI = NULL");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("  , DD_SGYOED = NULL");
+                    sql.AppendLine("  , TM_SGYOED = NULL");
+                    sql.AppendLine("  , NO_WASH = NULL");
+                    sql.AppendLine("  , KB_WASHMOTO = NULL");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+                    sql.AppendLine("  AND (NO_WASH IS NOT NULL AND NO_WASH <> 0)");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", NotifyVisitID);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }
