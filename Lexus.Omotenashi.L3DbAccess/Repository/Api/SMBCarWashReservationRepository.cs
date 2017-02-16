@@ -154,6 +154,42 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                               and tvwl315T_MASTER.kb_link = '01'
                               and tvwl315T_MASTER.kb_reserv = '02'
                               and tvwl315T_MASTER.DD_WASHPLAN >= to_char(sysdate, 'YYYYMMDD')
+                              and exists
+                                  (
+                                      select
+                                          t315.cd_kaisya,
+                                          t315.cd_tenpo,
+                                          t315.DD_WASHPLAN,
+                                          t315.NO_WASH,
+                                          t315.cd_VCL,
+                                          t315.cd_yoyaku,
+                                          t315.cd_RTT,
+                                          t315.DT_WORKCOMP
+                                      From 
+                                          tvwl315T t315
+                                      left join 
+                                          tvwl101T t101 
+                                      on 
+                                          t101.CD_YOYAKU = t315.CD_YOYAKU
+                                      and t101.CD_kaisya = :CD_KAISYA
+                                      and t101.cd_tenpo = :CD_TENPO
+                                      and length(trim(t101.CD_SMBYOYAKU)) > 0
+                                      and (t101.KB_LYOYAKU = '0' OR t101.KB_LYOYAKU IS NULL)
+                                      and (t101.KB_DELETE = '0' OR t101.KB_DELETE IS NULL)
+                                      and t101.DD_HKYOTEI >= to_char(sysdate, 'YYYYMMDD')
+                                      where t315.CD_kaisya = :CD_KAISYA
+                                      and t315.cd_tenpo = :CD_TENPO
+                                      and t315.kb_delete = '0'
+                                      and t315.kb_link = '01'
+                                      and t315.kb_reserv = '02'
+                                      and t315.DD_WASHPLAN >= to_char(sysdate, 'YYYYMMDD')
+                                      AND t101.CD_YOYAKU IS NULL
+                                      AND t315.CD_KAISYA   = tvwl315T_MASTER.CD_KAISYA
+                                      AND t315.CD_TENPO    = tvwl315T_MASTER.CD_TENPO
+                                      AND t315.DD_WASHPLAN = tvwl315T_MASTER.DD_WASHPLAN
+                                      AND t315.NO_WASH     = tvwl315T_MASTER.NO_WASH
+                                      )
+          
                     ";
 
                 // パラメータ設定
