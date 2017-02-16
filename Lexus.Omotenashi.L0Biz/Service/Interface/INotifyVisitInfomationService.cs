@@ -98,5 +98,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string UpdateWorkEndDateTime(decimal NotifyVisitID, string DdUmodori , string TmUmodori, string DdSgyoed, string TmSgyoed);
 
+        /// <summary>
+        /// 来店通知テーブルの洗車予約情報をキャンセルする
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string CancelWashReservation(decimal NotifyVisitID);
+
     }
 }
