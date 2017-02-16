@@ -498,11 +498,11 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <summary>
         /// 洗車計画のエビデンス出力
         /// </summary>
-        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content, string funcid)
+        public static void OutputWashPlanEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
         {
             // 出力フォルダ
             string folderPath =
-                System.IO.Path.Combine(ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.WashPlanEvidenceLog.Path"], "AC9L30914");
+                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + appId;
             
             // web.configが定義されてないと出力しない
             if (folderPath == null || folderPath.Equals(""))  
@@ -513,7 +513,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                 Directory.CreateDirectory(@folderPath);
 
             // ファイル名
-            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMdd") + "_" + funcid + "_WashPlan.txt";
+            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMdd") + "_WashPlan.txt";
             try
             {
                 // ファイルに書き込む

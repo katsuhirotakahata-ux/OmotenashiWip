@@ -431,7 +431,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 list[i] = SetWorkStartTime(ret.TimeTable, list[i]);
 
             // log出力
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list).ToString(), GetLogFileName(WashListType.WipeAppleWatch));
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list).ToString());
 
             // 出力
             return list.Select(row => new WashWaitVehicleInfo()
@@ -643,7 +643,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId,
                                                      DateTime.Now,
                                                      true,
-                                                     start.ToString() + Progress1.ToString() + Progress2.ToString() + end.ToString(), GetLogFileName(mode));
+                                                     start.ToString() + Progress1.ToString() + Progress2.ToString() + end.ToString());
 
             return washList;
         }
