@@ -60,6 +60,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_NOT_NOTIFY = 4220,
             /// <summary>
+            /// 通知ID:4230  非通知取り消し
+            /// </summary>
+            VISITOR_CANCEL_NOT_NOTIFY = 4230,
+            /// <summary>
             /// 通知ID:4210  使用者変更
             /// </summary>
             VISITOR_MODIFY_USER = 4210,
@@ -222,6 +226,52 @@ namespace Lexus.Omotenashi.L3Biz.Common
             VISTOR_WIPEUP_COMPLETE = 3460,
             #endregion
 
+            #region 車両
+            /// <summary>
+            /// 通知ID:3010  車両エリア更新
+            /// </summary>
+            VEHICLE_AREA_UPDATE = 3010,
+            /// <summary>
+            /// 通知ID:3040  回送通知(Watch)
+            /// </summary>
+            VEHICLE_KAISO_WATCH = 3040,
+            /// <summary>
+            /// 通知ID:3040  回送キャンセル通知(Watch)
+            /// </summary>
+            VEHICLE_KAISO_CANCEL_WATCH = 3060,
+            /// <summary>
+            /// 通知ID:3050  回送指示/指示キャンセル
+            /// </summary>
+            VEHICLE_KAISO_ORDER = 3050,
+            /// <summary>
+            /// 通知ID:3070　回送応対通知（対Watch）
+            /// </summary>
+            VEHICLE_KAISO_ORDER_WATCH = 3070,
+            /// <summary>
+            /// 通知ID:3080　回送応対キャンセル通知（対Watch）
+            /// </summary>
+            VEHICLE_KAISO_ORDER_CANCEL_WATCH = 3080,
+            /// <summary>
+            /// 通知ID:3090　回送完了通知（対Watch）
+            /// </summary>
+            VEHICLE_KAISO_ORDER_COMPLETE_WATCH = 3090,
+            /// <summary>
+            /// 通知ID:3100　回送完了通知
+            /// </summary>
+            VEHICLE_KAISO_ORDER_COMPLETE = 3100,
+            /// <summary>
+            /// 通知ID:3140  駐車不可台数設定
+            /// </summary>
+            VEHICLE_DISABLE_AMOUNT_SET = 3140,
+            /// <summary>
+            /// 通知ID:4040  作業状況更新
+            /// </summary>
+            VEHICLE_WORK_STATUS = 4040,
+            /// <summary>
+            /// 通知ID:4090  納車
+            /// </summary>
+            VEHICLE_DELIVERY = 4090
+            #endregion
         }
         #endregion
 
@@ -240,6 +290,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// 来店通知ID
         /// </summary>
         public const string RTT_CD = "rttCd";
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public const string ID_VEHICLE = "idVehicle";
 
         /// <summary>
         /// チップID
@@ -350,6 +405,16 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// ゲートカメラコードID
         /// </summary>
         public const string GATE_CAMERA_CD = "cameraCd";
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public const string VCL_ID = "vclId";
+
+        /// <summary>
+        /// 件数
+        /// </summary>
+        public const string COUNT = "count";
         #endregion
     }
     public static class PushNotifyEx
@@ -409,6 +474,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
         }
 
+        #region 人管理に関係するPush通知
         /// <summary>
         /// 応対SC紐づけ通知
         /// </summary>
@@ -476,7 +542,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 退店登録時のプッシュ通知送信
         /// </summary>
-        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
+        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, 
+                                                    decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
         {
             PushNotify.ID pushId;
             PushResult wPush;
@@ -592,7 +659,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="cdTareaPrev">移動元店内エリアコード</param>
         /// <param name="cdTareaNext">移動先店内エリアコード</param>
         /// <returns></returns>
-        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext)
+        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal? idVehicle, decimal chipNo, string cdTareaPrev, string cdTareaNext)
         {
             if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
                 return new PushResult(PushNotify.PARA_ERR);
@@ -604,6 +671,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.RTT_CD] = rttId.ToString();
             param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
             param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
+            param[PushNotify.ID_VEHICLE] = (idVehicle != null ? idVehicle.ToString() : 0.ToString());
 
             return SendNotify(pushId, funcId, ck, param);
         }
@@ -627,7 +695,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// お客様詳細画面の更新ボタン押下時
         /// </summary>
-        public PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea)
+        public PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea, decimal? idVehicle)
         {
             PushResult ret = new PushResult();
 
@@ -637,7 +705,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // 人管理画面へ通知送信
             PushNotify.ID pushId = PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL;
-            PushResult wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            PushResult wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt, idVehicle);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
@@ -712,6 +780,152 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return ret;
         }
+        #endregion
+
+        #region 車管理に関係するPush通知
+
+        /// <summary>
+        /// 車両エリア更新
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyVehiclePos(string funcId, CommonKey ck, decimal vclId)
+        {
+            var pushId = PushNotify.ID.VEHICLE_AREA_UPDATE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.VCL_ID] = vclId.ToString();
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// 回送応対通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoAnswerWatch(string funcId, CommonKey ck, decimal vclId, string syainCd)
+        {
+            var ret = new PushResult();
+
+            // 回送応対通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.VCL_ID] = vclId.ToString();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+            
+            // 回送応対通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_ORDER_WATCH;
+            param[PushNotify.SYAIN_CD] = syainCd;
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// 回送応対取消通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoCancelWatch(string funcId, CommonKey ck, decimal vclId)
+        {
+            var ret = new PushResult();
+
+            // 回送応対通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.VCL_ID] = vclId.ToString();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 回送応対キャンセル通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_ORDER_CANCEL_WATCH;
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// 回送応対完了通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId, string pAreaCd)
+        {
+            var ret = new PushResult();
+
+            // 回送応対通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER_COMPLETE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.VCL_ID] = vclId.ToString();
+            param[PushNotify.PAREA_CD] = pAreaCd;
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 回送完了通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_ORDER_COMPLETE_WATCH;
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// 駐車不可台数設定通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyParkingDisable(string funcId, CommonKey ck)
+        {
+            // 駐車不可台数設定
+            return SendNotifyCommon(PushNotify.ID.VEHICLE_DISABLE_AMOUNT_SET, funcId, ck);
+        }
+
+        /// <summary>
+        /// 回送指示通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoOrder(string funcId, CommonKey ck, decimal vclId)
+        {
+            var ret = new PushResult();
+
+            // 回送指示通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 回送指示通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_WATCH;
+            var data = DbContext.L3PushNotify.GetKaisoInfo(ck.KaisyaCd, ck.TenpoCd, vclId);
+            param = new Dictionary<string, string>();
+            param["KaisyaCD"] = ck.KaisyaCd;
+            param["TenpoCD"] = ck.TenpoCd;
+            param["VCLID"] = data.VclId.ToString();
+            param["RTTID"] = data.CdRtt.ToString();
+            param["JIKOKU"] = data.OrderDate.ToString("yyyy/MM/dd hh:mm:ss");
+            param["SEIRI"] = data.NoSeiri;
+            param["SYAMEI"] = data.VehicleName;
+            param["IRO"] = data.VehicleColor;
+            param["MOTO"] = data.PrevArea;
+            param["SAKI"] = data.DestArea;
+            param["RYUI"] = data.Note;
+            wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return ret;
+        }
 
         /// <summary>
         /// 作業状況通知
@@ -744,16 +958,78 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(PushNotify.ID.WASH_RESERV_COMPLETE, funcId, ck, GetCommonParameter(ck));
         }
 
+        /// 回送指示キャンセル通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoOrderCancel(string funcId, CommonKey ck, decimal vclId)
+        {
+            var ret = new PushResult();
+
+            // 回送指示通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 回送指示通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_CANCEL_WATCH;
+            var data = DbContext.L3PushNotify.GetKaisoInfo(ck.KaisyaCd, ck.TenpoCd, vclId);
+            param = new Dictionary<string, string>();
+            param["KaisyaCD"] = ck.KaisyaCd;
+            param["TenpoCD"] = ck.TenpoCd;
+            param["VCLID"] = data.VclId.ToString();
+            param["RTTID"] = data.CdRtt.ToString();
+            param["JIKOKU"] = data.OrderDate.ToString("yyyy/MM/dd hh:mm:ss");
+            param["SEIRI"] = data.NoSeiri;
+            param["SYAMEI"] = data.VehicleName;
+            param["IRO"] = data.VehicleColor;
+            param["MOTO"] = data.PrevArea;
+            param["SAKI"] = data.DestArea;
+            param["RYUI"] = data.Note;
+            wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 納車通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyVehicleDelivery(string funcId, CommonKey ck, decimal vclId)
+        {
+            // 納車通知
+            return SendNotifyCommon(PushNotify.ID.VEHICLE_DELIVERY, funcId, ck, null, vclId);
+        }
+
+        #endregion
 
         /// <summary>
         /// 共通通知処理
         /// </summary>
-        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null)
+        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null, decimal? idVehicle = null)
         {
             // 送信パラメータ追加
             Dictionary<string, string> param= GetCommonParameter(cmnKey);
-            if (rtt != null)
+
+            // 来店通知ID
+            if (rtt != null)    
+            {
                 param[PushNotify.RTT_CD] = rtt.ToString();
+            }
+
+            // 車両ID
+            if (idVehicle != null) 
+            {
+                param[PushNotify.ID_VEHICLE] = idVehicle.ToString();
+            }
 
             // プッシュ通知送信
             return SendNotify(pushId,funcId,  cmnKey, param);
@@ -793,14 +1069,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             try
             {
-                // 通知送信
-                var context = new L0ServiceContext(funcId);
-                context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
-
-                string strparam = "";
+                string strparam = string.Format("[Kaisya:{0}][Tenpo:{1}]", cmnKey.KaisyaCd, cmnKey.TenpoCd);
                 foreach (var key in param.Keys)
                     strparam += string.Format("[{0}:{1}]", key, param[key]);
-                Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, " Push Notify Send Complete (ID:" + ((int)pushId).ToString() + " param:" + strparam + ")"));
+
+
+                // 通知送信
+                var context = new L0ServiceContext(funcId);
+                Log.Info(cmnKey.StopWatchProgress(System.Reflection.MethodBase.GetCurrentMethod().Name,
+                                                  string.Format(" Push Notify Send Start (ID:{0} param:{1})", ((int)pushId).ToString(), strparam)));
+
+                context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
+
+                Log.Info(cmnKey.StopWatchProgress(System.Reflection.MethodBase.GetCurrentMethod().Name,
+                                                  string.Format(" Push Notify Send Complete (ID:{0} param:{1})", ((int)pushId).ToString(), strparam)));
+
             }
             catch (ArgumentException ex)
             {
@@ -819,6 +1102,5 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
             return ret;
         }
-
     }
 }

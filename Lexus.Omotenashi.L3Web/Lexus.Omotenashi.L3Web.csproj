@@ -79,15 +79,18 @@
     </Reference>
     <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System.Net.Http.WebRequest">
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.20710.0\lib\net40\System.Web.Http.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.20710.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <Private>True</Private>
@@ -148,12 +151,15 @@
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L30302Controller.cs" />
     <Compile Include="Controllers\SC9L30303Controller.cs" />
-    <Compile Include="Controllers\SC9L30305Controller.cs">
-      <SubType>Code</SubType>
-    </Compile>
+    <Compile Include="Controllers\SC9L30305Controller.cs" />
     <Compile Include="Controllers\SC9L30313Controller.cs" />
     <Compile Include="Controllers\SC9L30321Controller.cs" />
     <Compile Include="Controllers\SC9L30328Controller.cs" />
+    <Compile Include="Controllers\SC9L30402Controller.cs" />
+    <Compile Include="Controllers\SC9L30403Controller.cs" />
+    <Compile Include="Controllers\SC9L30405Controller.cs" />
+    <Compile Include="Controllers\SC9L30406Controller.cs" />
+    <Compile Include="Controllers\SC9L30604Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -343,6 +349,10 @@
     <Content Include="Content\SC9L30305.css" />
     <Content Include="Content\SC9L30313.css" />
     <Content Include="Content\SC9L30321.css" />
+    <Content Include="Content\SC9L30402.css" />
+    <Content Include="Content\SC9L30403.css" />
+    <Content Include="Content\SC9L30405.css" />
+    <Content Include="Content\SC9L30406.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -385,6 +395,7 @@
     <Content Include="Content\themes\base\theme.css" />
     <Content Include="Content\themes\base\tooltip.css" />
     <Content Include="Content\SC9L30328.css" />
+    <Content Include="Content\SC9L30604.css" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
@@ -441,6 +452,15 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="Image\check1.png" />
+    <Content Include="Image\SC9L30402\back.png" />
+    <Content Include="Image\SC9L30402\search.png" />
+    <Content Include="Image\SC9L30402\setting.png" />
+    <Content Include="Scripts\SC9L30405.js" />
+    <Content Include="Scripts\SC9L30406.js" />
+    <Content Include="Scripts\SC9L30604.js" />
+    <Content Include="Image\background.png" />
+    <Content Include="Image\cake2.png" />
     <Content Include="Image\camera2.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
@@ -493,6 +513,10 @@
     <Content Include="Scripts\SC9L30305.js" />
     <Content Include="Scripts\SC9L30313.js" />
     <Content Include="Scripts\SC9L30321.js" />
+    <Content Include="Scripts\SC9L30402.js" />
+    <Content Include="Scripts\SC9L30403.js" />
+    <Content Include="Scripts\Tag\SC9L30402\area-chip-list.tag" />
+    <None Include="Scripts\Tag\SC9L30402\car-chip-list.tag" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Scripts\SC9L30328.js" />
     <Content Include="Web.config">
@@ -512,7 +536,9 @@
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\common-area.tag">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
     <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
@@ -528,6 +554,23 @@
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30328\Index.cshtml" />
     <Content Include="Views\DebugWebService\Index.cshtml" />
+    <Content Include="Views\SC9L30403\index.cshtml" />
+    <Content Include="Views\SC9L30402\Index.cshtml" />
+    <Content Include="Scripts\Tag\SC9L30402\area-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30402\car-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30402\redirect-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30402\redirect-chip-list.tag" />
+    <Content Include="Web_goguchi.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\SC9L30405\index.cshtml" />
+    <Content Include="Views\SC9L30604\index.cshtml" />
+    <Content Include="Views\DebugApi\Index.cshtml" />
+    <Content Include="Views\SC9L30406\Index.cshtml" />
+    <Content Include="Scripts\Tag\SC9L30402\chip-list.tag" />
+    <None Include="Web_goguchi.Debug.config">
+      <DependentUpon>Web_goguchi.config</DependentUpon>
+    </None>
     <Content Include="Web_goguchi_taka.config">
       <SubType>Designer</SubType>
     </Content>

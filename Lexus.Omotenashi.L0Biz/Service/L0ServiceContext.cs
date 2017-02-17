@@ -35,6 +35,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
         private ISC9L00402Service _SC9L00402Service;
         private INotifyVisitService _NotifyVisitService;
+        private IParkingAreaService _parkingAreaService;
+        private IVehicleWashWaitTimeService _vehicleWashWaitTimeService;
+        private IVehiclePosiInfoService _vehiclePosiInfoService;
         private ISendNotifyUpdateCustomerInfoService _sendNotifyUpdateCustomerInfo;
         private IECareService _ECareService;
         private IIC9L00303Service _IC9L00303Service;
@@ -220,6 +223,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IOC9L00215Service OC9L00215Service
         {
             get { return _OC9L00215Service ?? (_OC9L00215Service = new OC9L00215Service(this)); }
+        }
+
+        /// <summary>
+        /// 車両のエリア空き情報取得サービスを取得する
+        /// </summary>
+        public IParkingAreaService ParkingAreaService
+        {
+            get { return _parkingAreaService ?? (_parkingAreaService = new ParkingAreaService(this)); }
+        }
+
+        /// <summary>
+        /// 洗車待ち時間取得サービスを取得する
+        /// </summary>
+        public IVehicleWashWaitTimeService VehicleWashWaitTimeService
+        {
+            get { return _vehicleWashWaitTimeService ?? (_vehicleWashWaitTimeService = new VehicleWashWaitTimeService(this)); }
+        }
+
+        /// <summary>
+        /// 車両位置情報取得サービスを取得する
+        /// </summary>
+        public IVehiclePosiInfoService VehiclePosiInfoService
+        {
+            get { return _vehiclePosiInfoService ?? (_vehiclePosiInfoService = new VehiclePosiInfoService(this)); }
         }
 
         /// <summary>

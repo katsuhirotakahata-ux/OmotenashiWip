@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30302;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
@@ -41,14 +42,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        int RegistOutside(CommonKey ck, RegistOutside ro);
+        int RegistOutside(CommonKey ck, RegistOutside ro, RegistDeliveredCar veDelivery, bool nousya);
         /// <summary>
         /// 店内お客様位置登録
         /// </summary>
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <returns></returns>
-        int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd);
+        int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd, decimal? vehicle);
         /// <summary>
         /// 担当SC紐づけ情報登録
         /// </summary>
@@ -128,5 +129,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="noWash"></param>
         /// <returns></returns>
         int CancelWash(CommonKey ck, decimal cdVcl, string washPlan, int noWash);
+
+        /// 車両のステータス
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rtt"></param>
+        /// <param name="vcl"></param>
+        /// <returns></returns>
+        int GetVehicleNousyaStatus(CommonKey ck, decimal rtt, decimal? vcl);
+
+        /// <summary>
+        /// 車両のステータス
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rtt"></param>
+        /// <param name="vcl"></param>
+        /// <returns></returns>
+        List<SC9L30302_VehicleStatus> GetVehicleStatus(CommonKey ck, List<SC9L30302_VehicleInfo> veInfo);
     }
 }

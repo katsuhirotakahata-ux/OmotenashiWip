@@ -82,7 +82,9 @@
 
          var text = e.dataTransfer.getData('text')
          var data = JSON.parse(text)
+         
          self.app.ev.trigger('RegistOutside', data)
      }
+     
     </script>
 </outside-button>

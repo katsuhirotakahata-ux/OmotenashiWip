@@ -300,24 +300,25 @@
 
      /// 内部処理
 
-     /**
-      * 再描画
-      */
-     self.refresh = function() {
-         self.visitor = self.app.getVisitorInfo(self.id, self.no);
+    /**
+     * 背景色
+     */
+    self.getChipColor = function() {
+        self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
-         if (self.visitor.chipType == '1') {
-             self.chipColor = 'L3-Chip-Color-Normal';
-         }
-         else if (self.visitor.chipType == '2') {
-             self.chipColor = 'L3-Chip-Color-Child';
-         }
-         else {
-             self.chipColor = 'L3-Chip-Color-Normal';
-         }
-
-         self.update();
-     };
+        if (L3Common.isNullOrEmpty(self.visitor)) {
+            return 'L3-Chip-Color-Normal';
+        }
+        else if (self.visitor.chipType == '1') {
+            return 'L3-Chip-Color-Normal';
+        }
+        else if (self.visitor.chipType == '2') {
+            return 'L3-Chip-Color-Child';
+        }
+        else {
+            return 'L3-Chip-Color-Normal';
+        }
+    };
 
      ///
 
@@ -325,7 +326,7 @@
      self.id = opts.rttid;       // 来店通知ID
      self.no = opts.chipno;      // チップNo
      self.areaCd = opts.areacd;  // エリアコード
-     self.refresh();
+     self.chipColor = self.getChipColor();
 
      /**
       * ドラッグ開始イベントハンドラ
@@ -344,7 +345,10 @@
              rttId: self.id,
              chipNo: self.visitor.chipNo,
              chipType: self.visitor.chipType,
-             cstmr: self.visitor.cstmrId
+             cstmr: self.visitor.cstmrId,
+             idVehicle: self.visitor.idVehicle,
+             nousya: false,
+             kbRchip: self.visitor.chipType
          }
          // IEだと"text/plain"を指定すると例外が発生する
          //e.dataTransfer.setData("text/plain", JSON.stringify(data));
@@ -423,19 +427,19 @@
          self.app.ev.trigger('TeicyaPopup', arg);
      }
 
-     self.onLoadImg = function(e) {
-         self.refresh();
-     }
-
     /**
      * チップ更新
      */
     self.onUpdateChip = function(arg) {
         if (self.id == arg.rttId && self.no == arg.chipNo)
-            self.refresh();
+            self.update();
     };
     self.app.ev.on('UpdateChip', self.onUpdateChip);
-
+    
+    self.one('mount', function() {
+        self.chipColor = self.getChipColor();
+    });
+    
     self.on('unmount', function() {
         self.app.ev.off('UpdateChip', self.onUpdateChip);
 
@@ -443,11 +447,7 @@
         delete self._onDragEnter;
         delete self._onDragEnd;
         delete self._onDrop;
-        delete self._onclick; 
-        delete self.onLoadImg;
-
-        delete self.refresh;
-        delete self.app;
+        delete self._onclick;
     });
     </script>
 </large-chip>

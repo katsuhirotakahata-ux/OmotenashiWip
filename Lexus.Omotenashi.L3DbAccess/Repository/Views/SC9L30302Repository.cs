@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
@@ -394,10 +395,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301T.KB_THUYO,
                         
                         L225T.CD_RTT,
+                        L225T.CD_VCL,                         -- 車両ID
                         L225T.DT_KENTI AS DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
-                        L225T.KB_ONAJI,     -- お客様名同一フラグ
+                        L225T.KB_ONAJI,                       -- お客様名同一フラグ
                         L225T.KN_OKYAKUSE,
                         L225T.KN_OKYAKUME,
                         L225T.KN_SIYOSEI,
@@ -445,6 +447,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L307T.KB_YOTEI,
                         L307T.KB_KANRYO,
                         
+                        -- 車両ステータス
+                        L306T.CD_STTSWORK AS VEHICLE_ST ,       -- 作業状況
+
+                        -- 顧客情報
                         L010T.CD_CSTMR,
                         L010T.KB_SEX,
                         --L010T.MJ_SKAOIMG,
@@ -495,6 +501,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L310T.CD_RTT    = L225T.CD_RTT
                         AND L310T.CD_KAISYA = L225T.CD_KAISYA
                         AND L310T.CD_TENPO  = L225T.CD_TENPO
+                      LEFT JOIN
+                        TVWL306T L306T
+                      ON
+                            L310T.CD_KAISYA = L306T.CD_KAISYA
+                        AND L310T.CD_TENPO  = L306T.CD_TENPO
+                        AND L310T.CD_RTT    = L306T.CD_RTT
+                        AND L225T.CD_VCL    = L306T.CD_VCL
                       LEFT JOIN
                         TVWL224V L224V
                       ON
@@ -1122,6 +1135,98 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 var ret = ExecuteNonQuery(cmd);
 
                 return ret;
+            }
+        }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public SC9L30302_vehicleDeliveryInfo_DTO GetVehicleNousyaStatus(string kaisyaCd, decimal rttId, decimal vclId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- SC9L30302 車両のステータスを取得する
+                      SELECT L225T.CD_VCL
+                           , L225T.DD_UMODORI
+                           , L225T.TM_UMODORI
+                           , L225T.FG_TOHO
+                           , L306T.DT_DELIVERY
+                        FROM TVWL225T L225T
+                   LEFT JOIN TVWL306T L306T
+                          ON L225T.CD_KAISYA = L306T.CD_KAISYA
+                         AND L225T.CD_VCL    = L306T.CD_VCL
+                         AND L225T.CD_RTT    = L306T.CD_RTT
+                       WHERE L225T.CD_KAISYA = :kaisyaCd
+                         AND L225T.CD_RTT    = :rttId
+                         AND L225T.CD_VCL    = :vclId";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":vclId", vclId));
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                SC9L30302_vehicleDeliveryInfo_DTO para = new SC9L30302_vehicleDeliveryInfo_DTO();
+                CommonUtil.SetDTOValueFromDataTable(para, dt);
+
+                return para;
+            }
+        }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public List<SC9L30302_VehicleStatus_DTO> GetVehicleStatus(string kaisyaCd, string tenpoCd, List<SC9L30302_VehicleInfo_DTO> vehicleInfo)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("-- SC9L30302 車両の作業ステータス取得");
+                sql.AppendLine(" SELECT CD_RTT");
+                sql.AppendLine("      , CD_VCL");
+                sql.AppendLine("      , CD_STTSWORK");
+                sql.AppendLine("   FROM TVWL306T");
+                sql.AppendLine("  WHERE CD_KAISYA = :kaisyaCd ");
+                sql.AppendLine("    AND CD_TENPO  = :tenpoCd ");
+                for (int i = 0; i < vehicleInfo.Count; i++)
+                {
+                    if (i == 0)
+                    {
+                        sql.AppendLine("  AND (");
+                    }
+                    if (i == 0)
+                        sql.AppendFormat("     (CD_VCL = {0} AND CD_RTT = {1})", vehicleInfo[i].idVehicle, vehicleInfo[i].rttid);
+                    else
+                        sql.AppendFormat("  OR (CD_VCL = {0} AND CD_RTT = {1})", vehicleInfo[i].idVehicle, vehicleInfo[i].rttid);
+
+                    if (i == vehicleInfo.Count - 1)
+                    {
+                        sql.AppendLine("      )");
+                    }
+
+                }
+                cmd.CommandText = sql.ToString();
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                List<SC9L30302_VehicleStatus_DTO> para = new List<SC9L30302_VehicleStatus_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable<SC9L30302_VehicleStatus_DTO>(para, dt);
+
+                return para;
             }
         }
     }

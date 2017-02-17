@@ -228,8 +228,7 @@
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
                     <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
-                        style="width: 100%; height: 100%;" draggable="false"
-                        onload="{onLoadImg}"/>
+                        style="width: 100%; height: 100%;" draggable="false" />
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
                 <p style="margin: 5px;">{visitor.scName}</p>
@@ -333,6 +332,23 @@
      */
     self.getStatusColor = function(pCode, sCode) {
         self.updateAlertStatus();
+        
+    　　// 退店済
+        //if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
+        //  return 'L30302-status-complete';
+        //}
+        
+        // 受付未完了は待ちとする
+        if ( self.visitor.uketukeStatus != '30'){
+             return 'L30302-status-wait';
+        }
+        
+        // サービス、商談、洗車以外は通常とする 未登録
+        if ( self.visitor.purposeCode != '10' && 
+             self.visitor.purposeCode != '20' && 
+             self.visitor.purposeCode != '30' ){
+             return 'L30302-status-wait';
+        }
 
         if (sCode == '32') {
             // 拭上完了
@@ -618,6 +634,44 @@
     self.areaKb = self.app.areas[opts.areacd].category; // エリア区分
     self.area = self.app.areas[opts.areacd];
     self.visitor = self.app.getVisitorInfo(self.id, self.no);
+    // チップ背景色
+    if (self.visitor.chipType == '1') {
+        self.chipColor = 'L3-Chip-Color-Normal';
+    }
+    else if (self.visitor.chipType == '2') {
+        self.chipColor = 'L3-Chip-Color-Child';
+    }
+    else {
+        self.chipColor = 'L3-Chip-Color-Normal';
+    }
+    // 受付時間
+    if (!L3Common.isNullOrEmpty(self.visitor.entryDate)) {
+        self.inTime = L3Common.formatDate(
+                L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
+    }
+    else {
+        self.inTime = '--:--';
+    }
+    // 退店予定時間
+    self.outTime = '--:--';
+    // 外出エリアは戻り時間
+    if (self.areaKb == '03') {
+        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
+           self.outTime = self.cnvOutDispTime(self.visitor.outsideDate);
+        }
+    }
+    else {
+        // 外出エリア以外は引渡し時間
+        if (self.visitor.uketukeStatus == '30') {
+            if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
+                self.outTime = self.cnvOutDispTime(self.visitor.outsideDate);
+            }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+                self.outTime = self.cnvOutDispTime(self.visitor.hkDate);
+            }
+        } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+            self.outTime = self.cnvOutDispTime(self.visitor.hkDate);
+        }
+    }
 
     // チップ背景色
     if (self.visitor.chipType == '1') {
@@ -650,6 +704,9 @@
             chipNo: self.visitor.chipNo,
             chipType: self.visitor.chipType,
             cstmr: self.visitor.cstmrId,
+            idVehicle: self.visitor.idVehicle,
+            nousya: false,
+            kbRchip: self.visitor.chipType,
             tableNo: self.visitor.tableNo
         }
         // IEだと"text/plain"を指定すると例外が発生する
@@ -749,19 +806,48 @@
         }
         self.app.ev.trigger('SetTodoStatus',
         {
-                rttId: self.id,
-                category: todo
+            rttId: self.id,
+            category: todo
         });
         e.preventDefault();
         e.stopPropagation();
         return false;
     }
 
-    self.onLoadImg = function(e) {
-        // 画像サイズが正常に設定されない問題を解決するため
-        // 画像読み込み後に表示を更新する
-        self.refresh();
-    }
+    /**
+     * 更新イベント
+     */
+    self.on('update', function() {
+        self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
+        self.visitor = self.app.getVisitorInfo(self.id, self.no);
+
+        // フォントサイズ
+        if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
+           self.rowFontSize = 'L30302-name-display-normal'
+        }
+        else {
+           self.rowFontSize = 'L30302-name-display-small'
+        }
+
+        // 作業ステータス設定
+        if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
+            self.statusColor = self.getStatusColor(self.visitor.purposeCode);
+            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
+                window.clearInterval(self.statusColorTimer);
+            }
+            self.statusColorTimer = window.setInterval(function() {
+                var newStatus = self.getStatusColor(self.visitor.purposeCode);
+                if (newStatus != self.statusColor) {
+                    self.statusColor = newStatus;
+                    self.update();
+                }
+                newStatus = null;
+            }, 1000);
+        }
+        else {
+            self.statusColor = 'L30302-status-complete';
+        }
+    });
 
     /**
      * チップ更新
@@ -788,7 +874,6 @@
 
         delete self.getStatusColor;
         delete self.updateAlertStatus;
-        delete self.refresh;
 
         delete self._onDragStart;
         delete self._onDragEnter
@@ -796,14 +881,16 @@
         delete self._onDrop;
         delete self._onclick;
         delete self._onStatusClick;
-        delete self.onLoadImg;
-
-        delete self.app;
     });
 
     ///
 
     self.updateAlertStatus();
-    self.refresh();
+    if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
+        self.statusColor = self.getStatusColor(self.visitor.purposeCode);
+    }
+    else {
+        self.statusColor = 'L30302-status-complete';
+    }
     </script>
 </chip>

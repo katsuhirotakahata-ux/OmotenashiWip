@@ -1,0 +1,54 @@
+﻿@*動作選択画面(SC9L30406)*@
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30406Model
+@using Lexus.Omotenashi.L3Biz.Common
+@{
+    ViewBag.Title = "動作選択";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30406.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/SC9L30406.js")"></script>
+    <script type="text/javascript">
+        L30406Model.Setting.Action.RegisterKaisoSiji = '@Url.Action("RegisterKaisoSiji")';
+        L30406Model.Setting.Action.RegisterMovingParea = '@Url.Action("RegisterMovingParea")';
+
+        // エラーメッセージ
+        L30406Model.Setting.ErrMessage[0] = '@ViewBag.errMsg1'; // 車両移動
+        L30406Model.Setting.ErrMessage[1] = '@ViewBag.errMsg2'; // 回送指示
+    </script>
+}
+
+<!-- Loading -->
+<div id="L30406-divLoadingIcon">
+    <img id="L30406-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
+
+<div class="L30406-Popup">
+
+    <div class="L30406-FieldFrame">
+        <div id="L30406-Vehicle" rttCd="@Model.CdRtt">
+            <div class="L30406-VehicleInfo">@Util.GetShortenVehicleModelName(Model.MjSyasyu) @Model.MjColor</div>
+            <div class="L30406-VehicleInfo">@Model.KjRikusim @Model.KbNosyasyu @Model.CdNogyotai @Model.NoNoseiri</div>
+            <div class="L30406-VehicleInfo">@Model.KnOkyakuse　@Model.KnOkyakume @(!Model.KbOnaji.Equals(Model.KbOnajiNotSame) ? " 様" : "")</div>
+            @if (Model.KbOnaji.Equals(Model.KbOnajiNotSame))
+            {
+                <div class="L30406-VehicleInfo">使用者：@Model.KnSiyosei　@Model.KnSiyomei 様</div>
+        }
+            <div class="L30406-VehicleInfo">移動元：@Model.PrevPAName</div>
+            <div class="L30406-VehicleInfo">移動先：@Model.NextPAName</div>
+        </div>
+
+        <div class="L30406-btnField">
+            <input id="L30406-btnMove" class="L3-btnShadow L30406-btnFrame" type="button" value="車両移動" />
+            <input id="L30406-btnKaiso" class="L3-btn@(Model.KbKaisost.Equals(Model.KbKaisostNone) ? "Shadow" : "-Disable") L30406-btnFrame" type="button" value="回送指示" @(Model.KbKaisost.Equals(Model.KbKaisostNone) ? "" : "disabled")/>
+        </div>
+
+    </div>
+
+</div>

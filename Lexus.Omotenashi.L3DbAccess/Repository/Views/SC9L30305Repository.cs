@@ -63,6 +63,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L310T.CD_CSTMR,
                     L310T.CD_TABLENO,
                     L310T.DD_TAITEN,
+                    L225T.CD_VCL,                         -- 車両ID
                     L225T.KB_ONAJI,
                     L225T.KN_OKYAKUSE,
                     L225T.KN_OKYAKUME,
@@ -162,6 +163,47 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 return list;
             }
         }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public SC9L30305_vehicleDeliveryInfo_DTO GetVehicleNousyaStatus(string kaisyaCd, decimal rttId, decimal vclId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- SC9L30302 車両のステータスを取得する
+                      SELECT L225T.CD_VCL
+                           , L225T.DD_UMODORI
+                           , L225T.TM_UMODORI
+                           , L306T.DT_DELIVERY
+                        FROM TVWL225T L225T
+                   LEFT JOIN TVWL306T L306T
+                          ON L225T.CD_KAISYA = L306T.CD_KAISYA
+                         AND L225T.CD_VCL    = L306T.CD_VCL
+                         AND L225T.CD_RTT    = L306T.CD_RTT
+                       WHERE L225T.CD_KAISYA = :kaisyaCd
+                         AND L225T.CD_RTT    = :rttId
+                         AND L225T.CD_VCL    = :vclId";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":vclId", vclId));
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                SC9L30305_vehicleDeliveryInfo_DTO para = new SC9L30305_vehicleDeliveryInfo_DTO();
+                CommonUtil.SetDTOValueFromDataTable(para, dt);
+
+                return para;
+            }
+        }
+
         #endregion
     }
 }

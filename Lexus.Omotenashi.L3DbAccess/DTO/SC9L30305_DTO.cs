@@ -15,6 +15,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal cdVehicle { get; set; }
+
+        /// <summary>
         /// チップNo
         /// </summary>
         [Column("NO_RCHIP")]
@@ -103,6 +109,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("UKETUKE_ST")]
         public string UketukeStatus { get; set; }
+        
+        /// <summary>
+        /// 車両ステータス
+        /// </summary>
+        [Column("VEHICLE_ST")]
+        public string VehicleStatus { get; set; }
 
         /// <summary>
         /// 来店通知来店目的
@@ -218,4 +230,36 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("MJ_SKAOIMG")]
         public string MjSkaoimg { get; set; }
     }
+
+    /// <summary>
+    /// お客様詳細画面用のDTO
+    /// </summary>
+    public class SC9L30305_vehicleDeliveryInfo_DTO
+    {
+        /// <summary>
+        /// 車両の納車日
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal? cdVcl { get; set; }
+
+        /// <summary>
+        /// 車両の納車日
+        /// </summary>
+        [Column("DT_DELIVERY")]
+        public DateTime? dtDelivery { get; set; }
+
+        /// <summary>
+        /// 来店受付時の戻り日付
+        /// </summary>
+        [Column("DD_UMODORI")]
+        public string ddUModori { get; set; }
+
+        /// <summary>
+        /// 来店受付時の戻り時間   
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string tmUModori { get; set; }
+
+    }
+
 }

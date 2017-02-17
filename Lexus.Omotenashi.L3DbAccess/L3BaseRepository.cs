@@ -23,6 +23,22 @@ namespace Lexus.Omotenashi.L3DbAccess
         }
         #endregion
 
+        /// <summary>
+        /// null判定付データ取得
+        /// </summary>
+        /// <param name="param"></param>
+        /// <returns></returns>
+        protected object GetNullOrValue(object param)
+        {
+            if (param == null)
+            {
+                return DBNull.Value;
+            }
+            else
+            {
+                return param;
+            }
+        }
 
         /// <summary>
         /// Insert（１件）

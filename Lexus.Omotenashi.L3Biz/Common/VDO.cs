@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Diagnostics;
 using System.Text;
@@ -14,7 +15,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
     /// </summary>
     public class CommonKey
     {
-
         /// <summary>
         /// ユニークキー
         /// </summary>
@@ -33,6 +33,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// 端末ID
         /// </summary>
+        [Obsolete]
         public string TanmatuID { get; set; }
 
         /// <summary>
@@ -45,10 +46,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         private string funcName { get; set; }
 
+        private Stopwatch _swTime = null;
         /// <summary>
         /// 処理時間計測用
         /// </summary>
-        private Stopwatch swTime { get; set; }
+        private Stopwatch swTime
+        {
+            get
+            {
+                if (_swTime == null)
+                {
+                    // ストップウォッチの初期化
+                    _swTime = Stopwatch.StartNew();
+                    swTime.Reset();
+                }
+                return _swTime;
+            }
+        }
 
         /// <summary>
         /// コンストラクタ
@@ -63,10 +77,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
             // 処理キーを生成する
             Random cRandom = new System.Random();
             uKey = cRandom.Next(99999999);
-
-            // ストップウォッチの初期化
-            swTime = Stopwatch.StartNew();
-            swTime.Reset();
         }
 
         #region "設定値マスタ取得"
@@ -75,17 +85,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="code"></param>
         /// <returns></returns>
-        public string GetSettingMasterValue(string code) 
+        public string GetSettingMasterValue(string code)
         {
             string ret = null;
-
-            for (int i = 0; i < this.SettingMaster.Count; i++) {
-                if (SettingMaster[i].SettingCode == code) {
+            for (int i = 0; i < this.SettingMaster.Count; i++)
+            {
+                if (SettingMaster[i].SettingCode == code)
+                {
                     ret = SettingMaster[i].SettingValue;
                     break;
                 }
             }
-
             return ret;
         }
         #endregion
@@ -94,9 +104,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// ストップウォッチの計測開始
         /// </summary>
-        public string StopWatchStart(string refrection, string arg = "")
-        {
-            swTime = Stopwatch.StartNew();
+        public string StopWatchStart(string refrection, string arg = "") {
+            swTime.Restart();
             funcName = refrection;
             return string.Format("{0},{1}, Begin. {2}", uKey, funcName, arg == "" ? "" : "arg:" + arg);
         }
@@ -104,12 +113,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// ストップウォッチの途中計測
         /// </summary>
-        public string StopWatchProgress(string refrection = "")
+        public string StopWatchProgress(string refrection = "", string msg = "")
         {
-            if (string.IsNullOrEmpty(refrection) == true)
+            if (string.IsNullOrEmpty(refrection) == true) 
                 refrection = funcName;
 
-            return string.Format("{0},{1}, Progress. elapsed:{2}", uKey, refrection, swTime.Elapsed.ToString("s'.'ffff"));
+            return string.Format("{0},{1}, Progress. elapsed:{2} ({3})", uKey, refrection, swTime.Elapsed.ToString("s'.'ffff"), msg);
         }
 
         /// <summary>

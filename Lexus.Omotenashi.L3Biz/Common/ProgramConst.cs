@@ -34,6 +34,33 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
         #endregion
 
+        public static class Vehicle
+        {
+            public static class StatusString
+            {
+                /// <summary>
+                /// 不明
+                /// </summary>
+                public static string NONE { get { return "　"; } }
+                /// <summary>
+                /// 納車
+                /// </summary>
+                public static string DELIVERY { get { return "納"; } }
+                /// <summary>
+                /// 外出中
+                /// </summary>
+                public static string OUTSIDE { get { return "外"; } }
+                /// <summary>
+                /// 待ち
+                /// </summary>
+                public static string WAIT { get { return "待"; } }
+                /// <summary>
+                /// 預かり
+                /// </summary>
+                public static string KEEP { get { return "預"; } }
+            }
+        }
+
         /// <summary>
         /// 入力XML共通の属性項目ごとのサイズ
         /// </summary>
@@ -79,6 +106,5 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             public static readonly int VehicleCode = 10;
         }
-
     }
 }

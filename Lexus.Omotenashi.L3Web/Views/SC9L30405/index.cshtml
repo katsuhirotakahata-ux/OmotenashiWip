@@ -1,0 +1,51 @@
+﻿@*車両検索結果一覧画面(SC9L30405)*@
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30405Model
+@using Lexus.Omotenashi.L3Biz.Common
+@{
+    ViewBag.Title = "車 両 検 索 結 果 一 覧";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30405.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/SC9L30405.js")"></script>
+    <script type="text/javascript"></script>
+}
+
+<div class="L30405-Popup">
+
+    <div class="L30405-ListHead">
+        <span class="L3-tbl-Head" id="L30405-NumberHead">ナンバー</span>
+        <span class="L3-tbl-Head" id="L30405-SyasyuHead">車種</span>
+        <span class="L3-tbl-Head" id="L30405-NameHead">お名前</span>
+    </div>
+
+    <div class="L30405-Scrollbar">
+        @if (Model != null &&
+            Model.VichleSearch != null)
+        {
+            <table class="L30405-Table">
+                @for (int i = 0; i < Model.VichleSearch.Length; i++)
+                {
+                    if (Model.VichleSearch[i] != null)
+                    {
+                        <tr id="L30405-tr-@i" cdparea="@Model.VichleSearch[i].CdPArea" cdvcl="@Model.VichleSearch[i].CdVcl">
+                            <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-NumberColumn">@Model.VichleSearch[i].KjRikusim @Model.VichleSearch[i].KbNosyasyu @Model.VichleSearch[i].CdNogyotai @Model.VichleSearch[i].NoNoseiri</td>
+                            <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-SyasyuColumn" color="@Model.VichleSearch[i].MjColor">@Util.GetShortenVehicleModelName(Model.VichleSearch[i].MjSyasyu)</td>
+                            <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-NameColumn">@Model.VichleSearch[i].KjOkyakum</td>
+                        </tr>
+                    }
+                }
+            </table>
+        }
+    </div>
+
+    <div class="L30405-Button">
+        <input class="L3-btnShadow" id="L30405-Close" type="button" value="閉じる" />
+    </div>
+</div>

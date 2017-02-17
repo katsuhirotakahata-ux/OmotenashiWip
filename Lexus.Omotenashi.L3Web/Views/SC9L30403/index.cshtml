@@ -1,0 +1,65 @@
+﻿@*駐車不可台数設定画面(SC9L30403)*@
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30403Model
+@{
+    ViewBag.Title = "駐車不可台数設定画面";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30403.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/SC9L30403.js")"></script>
+    <script type="text/javascript">
+        L30403Model.Setting.ErrMsg = '@ViewBag.ErrMsg';
+
+        L30403Model.Setting.Action.RegisterMasterTable = '@Url.Action("RegisterMasterTable")';
+    </script>
+}
+
+<!-- Loading -->
+<div id="L30403-divLoadingIcon">
+    <img id="L30403-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
+
+<div class="L30403-Popup">
+    <div class="L30403-List-Head">
+        <span>駐車場名称</span>
+        <span>駐車不可台数</span>
+    </div>
+
+    <div class="L30403-Scrollbar">
+        @if (Model != null &&
+         Model.PareaDisable != null)
+        {
+
+            <table class="L30403-Table">
+                @for (int i = 0; i < Model.PareaDisable.Length; i++)
+                {
+                    if (Model.PareaDisable[i] != null)
+                    {
+                    <tr id="L30403-Parea-@i" cd="@Model.PareaDisable[i].CdParea" max="@Model.PareaDisable[i].NuCapacity" initValue="@Model.PareaDisable[i].NuDisable">
+                        <td class="L30403-Table-Cd">@Model.PareaDisable[i].CdParea</td>
+                        <td class="L3-txt-Disable L30403-Table-Name">@Model.PareaDisable[i].MjPaname</td>
+                        <td class="L3-txt L30403-Table-Count" id="L30403-NuDisable-@i">@Model.PareaDisable[i].NuDisable</td>
+                        <td class="L30403-Table-Capa">@Model.PareaDisable[i].NuCapacity</td>
+                        <td class="L30403-Table-Btn">
+                            <input class="L3-btnShadow" id="L30403-Plus-@i" type="button" value="＋" /></td>
+                        <td class="L30403-Table-Btn">
+                            <input class="L3-btnShadow" id="L30403-Minus-@i" type="button" value="－" /></td>
+                    </tr>
+                    }
+                }
+            </table>
+
+        }
+    </div>
+
+    <div class="L30403-btns">
+        <input class="L3-btnShadow" id="L30403-Cancel" type="button" value="キャンセル" />
+        <input class="L3-btn-Disable" id="L30403-Regist" type="button" value="登　　　   　録" disabled />
+    </div>
+</div>

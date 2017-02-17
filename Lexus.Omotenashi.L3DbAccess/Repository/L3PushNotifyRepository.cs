@@ -209,5 +209,96 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return (decimal)dt.Rows[0][0];
             }
         }
+
+        /// <summary>
+        /// 回送通知情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public KaisoInfo_DTO GetKaisoInfo(string kaisyaCd, string tenpoCd, decimal vclId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"SELECT L011T.MJ_SYAMEI
+                           , L011T.MJ_COLOR
+                           , L011T.KJ_RIKUSIM
+                           , L011T.KB_NOSYASYU
+                           , L011T.CD_NOGYOTAID
+                           , L011T.NO_NOSEIRI
+                           , L306T.CD_VCL
+                           , L306T.CD_RTT
+                           , L306T.CD_ORGPAREA
+                           , L306T.KB_KAISOST
+                           , L306M_ORG.MJ_PANAMEP AS ORG_PA_NAME
+                           , L306T.CD_DSTPAREA
+                           , L306M_DST.MJ_PANAMEP AS DST_PA_NAME
+                           , L225T.DD_UMODORI
+                           , L225T.TM_UMODORI
+                           , TO_CHAR(L306T.DT_KSIJI, 'MM/DD HH24:MI') AS KAISO_SIJI
+                           , L306T.CD_KASYAIN
+                           , L224V.KJ_SYAINMEI
+                           , LISTAGG(L012T.MJ_RYUUI, ',') WITHIN GROUP (order by L012T.CD_KOTEI) as MJ_RYUUI
+                        FROM TVWL306T L306T
+                   LEFT JOIN TVWL225T L225T
+                          ON L225T.CD_RTT      = L306T.CD_RTT
+                   LEFT JOIN TVWL306M L306M_ORG
+                          ON L306T.CD_KAISYA   = L306M_ORG.CD_KAISYA
+                         AND L306T.CD_TENPO    = L306M_ORG.CD_TENPO
+                         AND L306T.CD_ORGPAREA = L306M_ORG.CD_PAREA
+                   LEFT JOIN TVWL306M L306M_DST
+                          ON L306T.CD_KAISYA   = L306M_DST.CD_KAISYA
+                         AND L306T.CD_TENPO    = L306M_DST.CD_TENPO
+                         AND L306T.CD_DSTPAREA = L306M_DST.CD_PAREA
+                   LEFT JOIN TVWL224V L224V
+                          ON L306T.CD_KAISYA   = L224V.CD_KAISYA
+                         AND L306T.CD_TENPO    = L224V.CD_TENPO
+                         AND L306T.CD_KASYAIN  = L224V.CD_SYAIN
+                   LEFT JOIN TVWL011T L011T
+                          ON L306T.CD_VCL      = L011T.CD_VCL
+                   LEFT JOIN TVWL012T L012T
+                          ON L012T.CD_VCL      = L011T.CD_VCL
+                         AND   ( L012T.CD_KOTEI = :common
+                              OR L012T.CD_KOTEI = :kaiso )
+                       WHERE L306T.CD_KAISYA   = :kaisyaCd
+                         AND L306T.CD_TENPO    = :tenpoCd
+                         AND L306T.CD_VCL      = :vclId
+                    GROUP BY L306T.CD_VCL
+                        , L011T.MJ_SYAMEI
+                        , L011T.MJ_COLOR
+                        , L011T.KJ_RIKUSIM
+                        , L011T.KB_NOSYASYU
+                        , L011T.CD_NOGYOTAID
+                        , L011T.NO_NOSEIRI
+                        , L306T.CD_VCL
+                        , L306T.CD_RTT
+                        , L306T.CD_ORGPAREA
+                        , L306T.KB_KAISOST
+                        , L306M_ORG.MJ_PANAMEP
+                        , L306T.CD_DSTPAREA
+                        , L306M_DST.MJ_PANAMEP
+                        , L225T.DD_UMODORI
+                        , L225T.TM_UMODORI
+                        , L306T.DT_KSIJI
+                        , L306T.CD_KASYAIN
+                        , L224V.KJ_SYAINMEI";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":vclId", vclId));
+                cmd.Parameters.Add(new OracleParameter(":common", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU));
+                cmd.Parameters.Add(new OracleParameter(":kaiso", L0Constant.TVWL012TConst.CD_KOTEI.KAISO));
+
+                var dt = new DataTable();
+                Fill(dt, cmd);
+
+                var dto = new KaisoInfo_DTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
     }
 }

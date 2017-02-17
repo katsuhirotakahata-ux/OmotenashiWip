@@ -1,5 +1,5 @@
-﻿using Lexus.Omotenashi.L3Biz.Service.Api;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTareaPrev"></param>
         /// <param name="cdTareaNext"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext);
+        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal? idVehicle, decimal chipNo, string cdTareaPrev, string cdTareaNext);
         /// <summary>
         /// TODO通知
         /// </summary>
@@ -97,7 +97,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="befTArea"></param>
         /// <param name="aftTArea"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea);
+        PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea, decimal? idVehicle);
         
         /// <summary>
         /// 洗車拭上通知
@@ -125,5 +125,71 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <returns></returns>
         PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck);
+
+        /// <summary>
+        /// 車両エリア更新
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId">車両ID</param>
+        /// <returns></returns>
+        PushResult SendNotifyVehiclePos(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送応対通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoAnswerWatch(string funcId, CommonKey ck, decimal vclId, string syainCd);
+        /// <summary>
+        /// 駐車不可台数設定通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyParkingDisable(string funcId, CommonKey ck);
+        /// <summary>
+        /// 回送指示通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoOrder(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送指示キャンセル通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoOrderCancel(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 納車通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVehicleDelivery(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送応対取消通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoCancelWatch(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送完了通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId, string pAreaCd);
     }
 }

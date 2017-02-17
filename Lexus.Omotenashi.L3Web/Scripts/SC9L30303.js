@@ -41,7 +41,7 @@ var L30303Const;
         Setting: {                       /* 設定           */
             cdKaisya: '',                /* 会社コード     */
             cdTenpo: '',                 /* 店舗コード     */
-            idVehicle: -1,               /* 車両ID         */
+            idVehicle: null,             /* 車両ID         */
             idCustomer: -1,              /* 顧客ID         */
             idCustomerChip: -1,          /* 顧客ID(チップ) */
             idRtt: -1,                   /* 来店通知ID     */
@@ -120,6 +120,9 @@ var L30303Const;
 
                     // コピーチップダイアログを表示するかのコールバック関数
                     OC9L00215.SetCallbackIsMargeChip(L30303.ConfirmCopyChip);
+
+                    // 車両管理画面への遷移コールバック関数
+                    OC9L00214.SetCallbackGotoVehicle(L30303.moveVehicle);
 
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -264,6 +267,10 @@ var L30303Const;
             if (parent.L30305 != null) {
                 setTimeout(function () { parent.L30305.closePopup(bool) }, 10);
             }
+
+            if (parent.L30402 != null) {
+                parent.L30402.closePopup(bool);
+            }
         },
 
         /*
@@ -281,6 +288,7 @@ var L30303Const;
                     'rttId': L30303Model.Setting.idRtt,
                     'befTArea': L30303Model.commitAreaInfo.befTArea,
                     'aftTArea': L30303Model.commitAreaInfo.aftTArea,
+                    'idVehicle': L30303Model.params.idVehicle
                 },
                 success: function (data) {
                     dfd.resolve();
@@ -291,6 +299,21 @@ var L30303Const;
                 }
             });
             return dfd.promise();
+        },
+
+        moveVehicle: function () {
+            var rttId = L30303Model.Setting.idRtt;
+            var chipNo = L30303Model.Setting.chipNo;
+            var vclId = L30303Model.Setting.idVehicle;
+            var path = location.pathname.split('/');
+            path.splice(-1, 1, 'SC9L30402');
+            var str = path.reduce(function (n, elm, index) {
+                return n + '/' + elm;
+            }, '');
+            var url = str + '?Detail=true&RttId=' + encodeURIComponent(rttId) + '&ChipNo=' + encodeURIComponent(chipNo)
+                + '&VclId=' + encodeURIComponent(vclId);
+            history.replaceState('', '', url.replace('//', '/'));
+            window.location = url.replace('//', '/');
         }
     }
 

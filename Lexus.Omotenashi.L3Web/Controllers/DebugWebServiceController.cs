@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 
@@ -52,7 +53,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// ステータス初期登録
         /// </summary>
-        public ActionResult SendPush(string tutiId, string kaisya, string tenpo, string rtt, string scset, string befArea ,string aftrArea , string chip)
+        public ActionResult SendPush(string tutiId, string kaisya, string tenpo, string rtt, string scset, string befArea, string aftrArea, string chip, string multiRtt, string multiVcl)
         {
             string ret = "OK";
             try 
@@ -77,6 +78,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     param[PushNotify.MOVE_NEXT_TENPO_AREA] = aftrArea;
                 if (chip != null)
                     param[PushNotify.CHIP_NO] = chip;
+                if (multiRtt != null  && multiVcl != null)  
+                {
+                    string[] mRtt = multiRtt.Split(',');
+                    string[] mVcl = multiVcl.Split(',');
+
+                    param[PushNotify.COUNT] = (mRtt.Length >= mVcl.Length ? mRtt.Length.ToString() : mVcl.Length.ToString());
+
+                    for (int i = 0; i < mRtt.Length; i++) {
+                        param[PushNotify.RTT_CD + (i + 1).ToString()] = mRtt[i];
+                    }
+                    for (int i = 0; i < mVcl.Length; i++)
+                    {
+                        param[PushNotify.ID_VEHICLE + (i + 1).ToString()] = mVcl[i];
+                    }
+                }
 
                 var context = new L0ServiceContext("Debug", this.Context);
                 context.GeneralPurposeNotification.Notify(kaisya, tenpo, tutiId, param);
@@ -289,6 +305,51 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult VehicleDeliveryService(int pattern = 0)
+        {
+            /* 引数(pattern)の値でテストケースを分岐(適当) */
+
+            var ret = ReturnCode.SUCCESS;
+
+            var ck = new CommonKey()
+            {
+                KaisyaCd =  UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
+            };
+
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            var rd = new RegistDeliveredCar();
+            ck.KaisyaCd = "01";
+            ck.TenpoCd = "77 ";
+
+            try {
+                // ステータス初期登録
+                // TODO:車両ID、駐車エリアコード追加未対応なのでコメントアウト
+                //var ret = a.VisitorService.SetInitStatus(ck.KaisyaCd, ck.TenpoCd, rttCd, cstmrCd);
+                this.Context.Success();
+                //return Json(ret, JsonRequestBehavior.AllowGet);
+                return Json(0, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                // ロールバック
+                Context.Abort();
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+
+        }
+        
+        /// <summary>
         /// ステータス初期登録
         /// </summary>
         public ActionResult SetInitStatus()
@@ -322,6 +383,44 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        ///// <summary>
+        ///// エリア空き情報取得API
+        ///// </summary>
+        //[HttpGet]
+        //public ActionResult TenpoAreaService()
+        //{
+        //    var ck = new CommonKey()
+        //    {
+        //        KaisyaCd = UserInfo.CdKaisya,
+        //        TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
+        //    };
+        //    Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+        //    var ret = new List<ParkingInfo>();
+        //    try
+        //    {
+        //        // 更新処理
+        //        ret = Context.parkingArea.Get(ck);
+        //    }
+        //    catch (ArgumentException ex)
+        //    {
+        //        Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+        //            , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+        //    }
+        //    catch (ApplicationException ex)
+        //    {
+        //        Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+        //            , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+        //            , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+        //    }
+
+        //    Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+        //    return Json(ret, JsonRequestBehavior.AllowGet);
+        //}
     }
 
 

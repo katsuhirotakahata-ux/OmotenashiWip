@@ -51,6 +51,7 @@
     <Compile Include="VehicleWashReservationRepository.cs" />
     <Compile Include="CreateReservationRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
+    <Compile Include="DTO\ParkingAreaDTO.cs" />
     <Compile Include="DTO\CustomerDetailsCarDTO.cs" />
     <Compile Include="DTO\CautionDTO.cs" />
     <Compile Include="DTO\ECareDTO.cs" />
@@ -81,6 +82,8 @@
     </Compile>
     <Compile Include="DTO\TVWL226TDTO.cs" />
     <Compile Include="DTO\TVWL227TDTO.cs" />
+    <Compile Include="DTO\VehiclePosiInfoT_DTO.cs" />
+    <Compile Include="DTO\VehicleWashWaitTimeDTO.cs" />
     <Compile Include="DTO\UpdateCustomerInfo_DTO.cs" />
     <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
@@ -111,11 +114,14 @@
     <Compile Include="Interface\IOC9L00214Repository.cs" />
     <Compile Include="Interface\IOC9L00215Repository.cs" />
     <Compile Include="Interface\IOC9L00216Repository.cs" />
+    <Compile Include="Interface\IParkingAreaRepository.cs" />
     <Compile Include="Interface\IReservationsCustomerRepository.cs" />
     <Compile Include="Interface\ISC9L00402Repository.cs" />
     <Compile Include="Interface\ISendNotifyUpdateCustomerInfoRepository.cs" />
     <Compile Include="Interface\ITeicyaRepository.cs" />
     <Compile Include="Interface\ITenpoAreaRepository.cs" />
+    <Compile Include="Interface\IVehiclePosiInfoRepository.cs" />
+    <Compile Include="Interface\IVehicleWashWaitTimeRepository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
     <Compile Include="Interface\IOmotenashiKokyakuRepository.cs" />
@@ -130,12 +136,15 @@
     <Compile Include="OC9L00216Repository.cs" />
     <Compile Include="OmotenashiKokyakuRepository.cs" />
     <Compile Include="OmotenashiSyaryoRepository.cs" />
+    <Compile Include="ParkingAreaRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReservationsCustomerRepository.cs" />
     <Compile Include="SC9L00402Repository.cs" />
     <Compile Include="SendNotifyUpdateCustomerInfoRepository.cs" />
     <Compile Include="TeicyaRepository.cs" />
     <Compile Include="TenpoAreaRepository.cs" />
+    <Compile Include="VehiclePosiInfoRepository.cs" />
+    <Compile Include="VehicleWashWaitTimeRepository.cs" />
     <Compile Include="VisitorChipRepository.cs" />
     <Compile Include="VisitorRepository.cs" />
   </ItemGroup>

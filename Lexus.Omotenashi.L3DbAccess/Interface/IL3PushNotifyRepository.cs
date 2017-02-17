@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
 {
@@ -54,7 +55,72 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         public string Note { get; set; }
     }
 
-    #region シーケンス情報取得
+    /// <summary>
+    /// 回送車両情報
+    /// </summary>
+    public class KaisoInfo_DTO
+    {
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal VclId { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+        /// <summary>
+        /// 回送指示時間
+        /// </summary>
+        [Column("DT_KSIJI")]
+        public DateTime OrderDate { get; set; }
+
+        /// <summary>
+        /// 陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string RikusiName { get; set; }
+
+        /// <summary>
+        /// 登録No
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string NoSeiri { get; set; }
+
+        /// <summary>
+        /// 車名
+        /// </summary>
+        [Column("MJ_SYAMEI")]
+        public string VehicleName { get; set; }
+
+        /// <summary>
+        /// 車色
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string VehicleColor { get; set; }
+
+        /// <summary>
+        /// 車両位置
+        /// </summary>
+        [Column("ORG_PA_NAME")]
+        public string PrevArea { get; set; }
+
+        /// <summary>
+        /// 回送先
+        /// </summary>
+        [Column("DST_PA_NAME")]
+        public string DestArea { get; set; }
+
+        /// <summary>
+        /// 留意事項
+        /// </summary>
+        [Column("MJ_RYUUI")]
+        public string Note { get; set; }
+    }
+
+    #region 情報取得
     public interface IL3PushNotifyRepository
     {
         /// <summary>
@@ -85,6 +151,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="rttId"></param>
         /// <returns></returns>
         decimal CountCustomer(string kaisyaCd, string tenpoCd, decimal rttId);
+        /// <summary>
+        /// 回送通知情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        KaisoInfo_DTO GetKaisoInfo(string kaisyaCd, string tenpoCd, decimal vclId);
     }
     #endregion
 }

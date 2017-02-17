@@ -31,6 +31,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int RttCd { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal VehicleId { get; set; }
+
+        /// <summary>
         /// チップNo
         /// </summary>
         public int ChipNo { get; set; }

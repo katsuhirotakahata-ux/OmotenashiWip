@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Tanto = customerInfo.TantoSCMei != null ? customerInfo.TantoSCMei : "",
                     Pair = customerInfo.TantoSCPMei != null ? customerInfo.TantoSCPMei : "",
                     Image = customerInfo.KaoImag != null ? System.IO.Path.Combine(strFacePath, customerInfo.KaoImag.Replace(@"\", "/")) : "",
-                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : "",
+                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : ""
                 };
 
                 // 活動目的の設定

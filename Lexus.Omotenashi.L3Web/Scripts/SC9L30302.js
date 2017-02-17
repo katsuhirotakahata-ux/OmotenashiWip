@@ -175,7 +175,12 @@ var closePopUpTeicyaJisseki;
                 /**
                  * TODOステータス設定
                  */
-                SetTodoStatus: ''
+                SetTodoStatus: '',
+
+                /**
+                 * 納車ポップアップ表示チェック
+                 */
+                GetVehicleNousyaStatus: ''
             },
             /**
              * 他画面のURL
@@ -229,6 +234,18 @@ var closePopUpTeicyaJisseki;
              * @type {bool}
              */
             IsTakaoka: false,
+            /**
+             * 詳細表示フラグ
+             */
+            Detail: false,
+            /**
+             * 詳細表示対象来店通知ID
+             */
+            RttId: '',
+            /**
+             * 詳細表示対象チップNo
+             */
+            ChipNo: 1,
 
             /**
              * エラーメッセージ
@@ -312,6 +329,17 @@ var closePopUpTeicyaJisseki;
              */
             this.outsideDate = null;
             /**
+             * 車両ID
+             * @type {decimal}
+             */
+            this.idVehicle = -1;
+
+            /**
+             * 車両ステータス
+             * @type {decimal}
+             */
+            this.vehicleStatus = '';
+            /**
              * 車両
              * @type {string}
              */
@@ -321,6 +349,11 @@ var closePopUpTeicyaJisseki;
              * @type {string}
              */
             this.number = '0000';
+            /**
+             * 整理番号
+             * @type {string}
+             */
+            this.uketukeStatus = '';
             /**
              * 来店目的コード
              * @type {string}
@@ -667,7 +700,7 @@ var closePopUpTeicyaJisseki;
          * @param {string} area - 移動先店内エリアCD
          * @return {Deferred}
          */
-        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji, aTableNo) {
+        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji, aTableNo, aIdVehicle) {
             // お客様位置登録API実行
             var p = self.post(L30302Model.Setting.Action.MoveVisitor,
                 {
@@ -675,8 +708,9 @@ var closePopUpTeicyaJisseki;
                     prev: aPrev,
                     next: aNext,
                     chipNo: aChipNo,
+                    tsiji: aTsiji,
                     tableNo: aTableNo,
-                    tsiji: aTsiji
+                    idVehicle: aIdVehicle
                 });
             return p;
         };
@@ -948,14 +982,20 @@ var closePopUpTeicyaJisseki;
          * @param {number} aChipNo - チップNo
          * @param {number} cstmr - 顧客ID
          */
-        self.registOutside = function (rttId, aChipNo, cstmr) {
+        self.registOutside = function (rttId, aChipNo, cstmr, vehicle, aKbRchip, isNousya) {
+
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
                 {
                     id: rttId,
                     chipNo: aChipNo,
-                    cstmrId: cstmr
+                    kbRChip: aKbRchip,
+                    cstmrId: cstmr,
+                    idVehicle: vehicle,
+                    nousya: isNousya
                 });
             return p;
+
+
         };
 
         /**
@@ -1379,6 +1419,47 @@ $(function () {
         });
     };
 
+    /**
+     * チップの作業ステータスを更新する
+     * @param {Array.<string>} areas - 更新対象エリアコードリスト
+     */
+    var updateChipsWorkStatus = function (data) {
+
+        var cnt = data[L30302.NOTIFY_ID.props.count];
+
+        var sData = [];
+
+        for (var i = 0 ; i < cnt ; i++) {
+            var obj = {
+                rttid: L3Common.getObjectValue(data, "rttCd" + (i + 1) ),
+                idVehicle: L3Common.getObjectValue(data, "idVehicle" + (i + 1))
+            }
+            sData.push(obj);
+        }
+
+        var p = L3Common.post(L30302Model.Setting.Action.GetVehicleStatus,
+        {
+            VehicleInfo: sData
+        });
+        p.done(function (vehicleStatus) {
+
+            // チップの作業状況を更新する
+            for (var j = 0 ; j < vehicleStatus.length ; j++) {
+                for (var areaCd in app.areas) {
+                    var area = app.areas[areaCd];
+                    for (var k = 0; k < area.visitors.length; k++) {
+                        if (vehicleStatus[j].rttid == area.visitors[k].id) {
+
+                            area.visitors[k].vehicleStatus = vehicleStatus[j].stVehicle; 
+                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: area.visitors[k].id, chipNo: area.visitors[k].chipNo });
+                        }
+                    }
+                }
+            }
+        });
+        return p;
+    };
+
     /*
      * 来店通知IDに紐づく店内エリアを更新する
      * @param {number} rttCd - 更新対象来店通知ID
@@ -1415,17 +1496,17 @@ $(function () {
         pushData.forEach(function (elm) {
             biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
             switch (elm.id) {
-                case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:          // SC在店設定変更通知
+                case 4180:                                                  // SC在店設定変更通知：SC_SCHEDULE_SET_VISITOR
                     var p = biz.getSchedule();
                     break;
-                case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:          // 満席通知
+                case 4130:                                                  // 満席通知：TENPO_AREA_FULL_VISITOR
                     var area = L30302.NOTIFY_ID.props.tAreaCd;
                     if (area in elm.para) {
                         updateArea(elm.para[area]);
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
-                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
+                case 4120:        　　　　　　　　　　　　　　　　　　     // 退店通知：VISITOR_TENPO_OUT_VISITOR
+                case 4200:                                                  // 来店通知：VISITOR_INCOMING
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
@@ -1452,7 +1533,7 @@ $(function () {
                         updateAreaWithRtt(rttCd, false);
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:                // 来店受付通知
+                case 2030:                                                  // 来店受付通知：VISITOR_RECEPTION
                     // 来店通知IDから移動先エリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
@@ -1464,7 +1545,7 @@ $(function () {
                         }
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
+                case 4030:                                                   // 人エリア移動通知：VISITOR_TENPO_POSITION
                     // 移動元・移動先の2エリアを更新
                     var areas = [];
                     var prev = L30302.NOTIFY_ID.props.movePrevTenpoArea;
@@ -1496,6 +1577,9 @@ $(function () {
                         i++;
                     }
                     break;
+                case 4040:                                                   // 作業完了通知：VISITOR_TENPO_POSITION
+                    updateChipsWorkStatus(elm.para);
+                    break;
                 default:
                     // 全体更新
                     var p = biz.updateAll();
@@ -1521,6 +1605,16 @@ $(function () {
         // PUSH通知キュー監視開始
         gPushQueue.StartMonitor();
     });
+
+    /**
+     * 詳細表示フラグが有効な場合はポップアップを表示
+     */
+    if (L30302Model.Setting.Detail == 'True') {
+        biz.popupVisitorDetail(L30302Model.Setting.CdKaisya,
+            L30302Model.Setting.CdTenpo,
+            L30302Model.Setting.RttId,
+            L30302Model.Setting.ChipNo);
+    }
 
 
     // 初回全エリア更新処理実行
@@ -1601,6 +1695,56 @@ $(function () {
      * @event {RegistOutside}
      */
     app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
+        // 納車初期化
+        data.nousya = false;
+
+        // メインチップ以外は退店処理のみ
+        if (data.kbRchip != "1") {
+            registOutside(data);
+        }
+        
+        // 納車初期化
+        data.nousya = false;
+
+        // メインチップ以外は退店処理のみ
+        if (data.kbRchip != "1") {
+            registOutside(data);
+        }
+        // メインチップは納車確認をする
+        else {
+
+            L3Common.post(
+                L30302Model.Setting.Action.GetVehicleNousyaStatus,
+                {
+                    rtt: data.rttId,
+                    vcl: data.idVehicle
+                },
+                function (rdata, textStatus, xhr) {
+                
+                    if (rdata == true)
+                    {
+                        L3Common.openDialog(
+                            "車両退店選択",
+                            "お客様に紐づく車両が在店中です。<br>車両の退店も行いますか？",
+                            function () { // はい
+                                data.nousya = true;
+                                registOutside(data);
+                            },
+                            function () { // いいえ
+                                registOutside(data);
+                            },
+                            true
+                        )
+                    }
+                    else
+                    {
+                        registOutside(data);
+                    }
+                });
+        }
+    });
+
+    function registOutside(data) {
         var q = biz.hasFreeWash(data.rttId);
         q.done(function (ret) {
             var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr);
@@ -1633,7 +1777,7 @@ $(function () {
             return;
 
         // お客様位置登録API実行
-        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
+        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo, data.idVehicle);
         m.done(function (returnCode) {
             if (returnCode == 0) {
             }
@@ -1782,7 +1926,7 @@ $(function () {
                     }
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo, data.idVehicle);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                         }
@@ -1799,7 +1943,7 @@ $(function () {
                     gPushQueue.StopMonitor();
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo, data.idVehicle);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                             var mp = biz.mergeChip(data.id, data.chipNo, data.next);

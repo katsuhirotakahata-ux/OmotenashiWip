@@ -1,0 +1,81 @@
+﻿<!-- 回送車両情報画面(SC9L30604) -->
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30604Model
+@{
+    ViewBag.Title = "回 送 車 両 情 報";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30604.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/SC9L30604.js")"></script>
+    <script type="text/javascript">
+        /* パラメータ設定 */
+        L30604Model.Setting.Action.KaisoCancel = '@Url.Action("KaisoCancel")';
+        L30604Model.KaisyaCd = '@ViewBag.cdKaisya'
+        L30604Model.TenpoCd = '@ViewBag.cdTenpo'
+        L30604Model.vclId = @ViewBag.idVehicle
+        L30604Model.orgParkAreaCd = '@Model.orgParkAreaCd'
+        L30604Model.dstParkAreaCd = '@Model.dstParkAreaCd'
+        L30604Model.cdAnsSyain = '@Model.cdAnsSyain'
+
+        /* エラーメッセージ */
+        L30604Model.errMsg[0] = '@ViewBag.ErrMsg0';
+    </script>
+}
+
+<!-- Loading -->
+<div id="L30604-divLoadingIcon" style="display:none">
+    <img id="L30604-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
+
+<div class="L30604">
+
+    <div class="L30604-row">
+        <div class="L30604-row1">
+            @Model.vclName  @Model.vclColor
+        </div>
+
+        <div class="L30604-row2">
+            @Model.noPlate
+        </div>
+
+        <div class="L30604-row3">
+            @Model.cstmrName 様
+        </div>
+
+        <div class="L30604-row4">
+            回送元：@Model.orgParkAreaName
+        </div>
+
+        <div class="L30604-row5">
+            回送先：@Model.dstParkAreaName
+        </div>
+
+        <div class="L30604-row6">
+            引渡予定日時：@Model.dtHikiwatashi @Model.tmHikiwatashi
+        </div>
+
+        <div class="L30604-row7">
+            指示日時：@Model.dtInstraction
+        </div>
+
+        <div class="L30604-row8">
+            回送者：@Model.ansSyainName
+            @{
+                if (Model.kaisoStatus == "2")
+                {
+                    <img id="L30604-checkImg" src="Image/check1.png"/>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="L30604-Button">
+        <input class="@(Model.kaisoStatus == "2" ? "L3-btn-Disable" : "L3-btnShadow")" id="L30604-KaisoCancel" @(Model.kaisoStatus == "2" ? "disabled=true" : string.Empty) type="button" value="回送キャンセル" />
+    </div>
+</div>

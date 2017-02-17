@@ -107,6 +107,31 @@ namespace Lexus.Omotenashi.Common.Constant
             public const string SC_STAFF_KB = "0007";
 
             /// <summary>
+            /// 洗車機台数
+            /// </summary>
+            public const string CAR_WASH_COUNT = "0008";
+
+            /// <summary>
+            /// 台当たり洗車待ち時間
+            /// </summary>
+            public const string CAR_WASH_TIME = "0009";
+
+            /// <summary>
+            /// 台当たり拭上時間
+            /// </summary>
+            public const string CAR_WIPE_TIME = "0010";
+
+            /// <summary>
+            /// 洗車待ち時間表示有無
+            /// </summary>
+            public const string VIEWED_WAITTIME_WATCH = "0011";
+
+            /// <summary>
+            /// 固定駐車エリアコード
+            /// </summary>
+            public const string FIXED_PARKING_AREA_CODE = "0012";
+
+            /// <summary>
             /// SCスタッフ在店設定画面戻り時間間隔
             /// </summary>
             public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
@@ -140,6 +165,22 @@ namespace Lexus.Omotenashi.Common.Constant
 
                 /// <summary>
                 /// 必要
+                /// </summary>
+                public const string ACT = "1";
+            }
+
+            /// <summary>
+            /// 洗車待ち時間表示有無
+            /// </summary>
+            public static class ID_0011
+            {
+                /// <summary>
+                /// 0:表示無
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 1:表示有
                 /// </summary>
                 public const string ACT = "1";
             }
@@ -199,6 +240,21 @@ namespace Lexus.Omotenashi.Common.Constant
             }
 
             /// <summary>
+            /// 受付ステータス
+            /// </summary>
+            public static class FG_TOHO
+            {
+                /// <summary>
+                /// 車
+                /// </summary>
+                public static readonly string VEHICLE = "0";
+
+                /// <summary>
+                /// 徒歩
+                /// </summary>
+                public static readonly string WALK = "1";
+            }
+
             /// 受付時待ち外出区分
             /// </summary>
             public static class KB_UMATIGAISYUTU
@@ -313,26 +369,36 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string PARKING = "01";
 
                 /// <summary>
-                /// 駐車場区分 02：洗車場
+                /// 駐車場区分 02：ストール
                 /// </summary>
-                public const string WORK = "02";
+                public const string STOLE = "02";
 
                 /// <summary>
-                /// 駐車場区分 03：拭上場
+                /// 駐車場区分 03：退店/納車
                 /// </summary>
-                public const string WIPING = "03";
+                public const string NOSYA = "03";
 
                 /// <summary>
-                /// 駐車場区分 04：ストール
+                /// 駐車場区分 04：洗車/整備待ち
                 /// </summary>
-                public const string STOLE = "04";
+                public const string WAIT = "04";
+
+                /// <summary>
+                /// 駐車場区分 05：洗車場
+                /// </summary>
+                public const string WORK = "05";
+
+                /// <summary>
+                /// 駐車場区分 06：拭上場
+                /// </summary>
+                public const string WIPING = "06";
 
             }
             #endregion
 
-            #region 表示区分
+            #region 呈茶の表示有無区分
             /// <summary>
-            /// 表示区分
+            /// 呈茶の表示有無区分
             /// </summary>
             public static class KB_DISP
             {
@@ -713,6 +779,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// チップ区分 2:別行動
                 /// </summary>
                 public const string CHILD = "2";
+            }
+            #endregion
+
+            #region 駐車可能台数表示区分
+            /// <summary>
+            /// 駐車可能台数表示区分
+            /// </summary>
+            public static class KB_DISPCAPA_VEHICLE
+            {
+                /// <summary>
+                /// ０：残数
+                /// </summary>
+                public const string COUNTABLE = "0";
+
+                /// <summary>
+                /// １：∞
+                /// </summary>
+                public const string INFINITY = "1";
             }
             #endregion
 

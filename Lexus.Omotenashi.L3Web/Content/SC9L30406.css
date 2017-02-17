@@ -1,0 +1,52 @@
+﻿/**
+ * @fileOverview 動作選択設定(SC9L30406).
+ */
+
+.L30406-FieldFrame {
+    font-size: 100%;
+    height: 392px;
+    margin: 6% 8%;
+}
+
+#L30406-Vehicle {
+    height: 75%;
+}
+
+.L30406-VehicleInfo {
+    margin: 5% 0;
+}
+
+.L30406-btnField {
+    margin: 5% 0;
+}
+
+.L30406-btnFrame {
+    font-size: 100%;
+    padding: 1em 2em;
+}
+
+/*-----------------*/
+/* 画面ローディング */
+/*-----------------*/
+#L30406-divLoadingIcon {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  z-index: 100;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+  border-radius:5px;
+}
+
+#L30406-imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}

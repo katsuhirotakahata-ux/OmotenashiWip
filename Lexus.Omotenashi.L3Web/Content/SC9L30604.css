@@ -1,0 +1,64 @@
+﻿/**
+ * @fileOverview 回送キャンセル(SC9L30604).
+ */
+/* 全体レイアウト */
+.L30604 {
+  top: -60px;
+    height:100%;
+    width:100%;
+}
+
+/* 行レイアウト */
+.L30604-row {
+  top: -60px;
+    margin-top:2%;
+    margin-left:10%;
+}
+
+.L30604-row > div{
+    margin-top:3%;
+}
+
+/* 8行目レイアウト */
+.L30604-Button {
+    margin-top:4%;
+    margin-left:10%;
+    margin-bottom:4%;
+    height:30%;
+    width:80%;
+}
+
+#L30604-KaisoCancel {
+    height:45px;
+    width:100%;
+    font-size:18pt;
+}
+
+#L30604-checkImg {
+    height:32px;
+    width:32px;
+    vertical-align:bottom;
+    cursor:default;
+}
+
+/*=======================================================
+LoadingIcon */
+#L30604-divLoadingIcon {
+  left: 0px;
+  top: 0px;
+  height:100%;
+  width:100%;
+  display: block;
+  position: absolute;
+  z-index: 100;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+}
+#L30604-imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}

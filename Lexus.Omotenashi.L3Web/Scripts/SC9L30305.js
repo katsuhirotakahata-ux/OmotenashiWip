@@ -158,6 +158,7 @@ var app = {
                 PushVisitor: "",
                 NofityNo: "",
                 Detail: "",
+                GetVehicleNousyaStatus: "", // 車両ステータス取得
             },
             /**
              * 他画面
@@ -186,6 +187,10 @@ var app = {
              */
             ErrMsg: '',
 
+            /**
+             * 作業遅延時間
+             */
+            DelayAlertTime: 0
         },
 
 
@@ -203,6 +208,11 @@ var app = {
              * @type {number}
              */
             this.id = null;
+            /**
+             * 車両ID
+             * @type {number}
+             */
+            this.idVehicle = null;
             /**
             * チップNo
             * @type {number}
@@ -273,6 +283,16 @@ var app = {
              * @type {string}
              */
             this.companion = '';
+            /**
+             * 車両ステータス
+             * @type {decimal}
+             */
+            this.vehicleStatus = '';
+            /**
+             * 整理番号
+             * @type {string}
+             */
+            this.uketukeStatus = '';
             /**
              * 来店目的コード
              * @type {string}
@@ -412,6 +432,7 @@ var app = {
                                 app.areas[L30305Const.AREA_NAME].visitors.push(visitor);
                             }
                             visitor.id = customer.CdRtt;
+                            visitor.idVehicle = customer.CdVehicle;
                             visitor.chipNo = customer.NoRchip;
                             visitor.chipType = customer.KbRchip;
                             visitor.cstmrId = customer.CdCstmr;
@@ -432,6 +453,8 @@ var app = {
                             visitor.isTaiten = true;
                             visitor.hkDate = customer.HkDate;
                             visitor.statusCode = customer.CdStatusWork;
+                            visitor.uketukeStatus = customer.uketukeStatus;
+                            visitor.vehicleStatus = customer.vehicleStatus;
 
                             visitor.facePix = customer.MjSkaoimg;
 
@@ -480,12 +503,58 @@ var app = {
             var text = e.dataTransfer.getData('text');
             var data = JSON.parse(text);
 
+            // 納車キャンセルを初期化
+            data.nousya = false;
+
+            // メインチップ以外は退店処理のみ
+            if (data.kbRchip != "1") {
+                L30305Biz._TaitenCancel(data);
+            }
+            // メインチップは納車キャンセル確認をする
+            else {
+
+                L3Common.post(
+                    L30305Model.Setting.Action.GetVehicleNousyaStatus,
+                    {
+                        rtt: data.rttId,
+                        vcl: data.idVehicle
+                    },
+                    function (rdata, textStatus, xhr) {
+
+                        if (rdata == true) {
+                            L3Common.openDialog(
+                                "車両退店選択",
+                                "お客様に紐づく車両が退店中です。<br>車両の退店取消も行いますか？",
+                                function () { // はい
+                                    data.nousya = true;
+                                    L30305Biz._TaitenCancel(data);
+                                },
+                                function () { // いいえ
+                                    L30305Biz._TaitenCancel(data);
+                                },
+                                true
+                            )
+                        }
+                        else {
+                            L30305Biz._TaitenCancel(data);
+                        }
+                    });
+            }
+        },
+
+        //------------------------------
+        // 退店キャンセル
+        //------------------------------
+        _TaitenCancel: function (data) {
+
             //退店キャンセル処理のAPI実行
             var p = L3Common.post(L30305Model.Setting.Action.RegistInside,
                     {
                         id: data.rttId,
                         chipNo: data.chipNo,
-                        cstmrId: data.cstmr
+                        cstmrId: data.cstmr,
+                        vehicleId: data.idVehicle,
+                        nousyaCancel: data.nousya,
                     });
 
             //API実行成功の場合
@@ -502,8 +571,6 @@ var app = {
                 alert(L30305Model.Setting.ErrMsg + response);
             });
             p.always(function (response) {
-                /* 処理中パネル非表示 */
-                //L30305._LoadComplete();
             });
         },
 
@@ -551,6 +618,7 @@ var log = new L3Log(L30305Const.FUNC_ID, L30305Model.Setting.PushUser);
 $(function () {
     app.ev = riot.observable();
     app.pathPrefix = L30305Model.Setting.PathPrefix;
+    app.delayAlertTime = L30305Model.Setting.DelayAlertTime;    // 設定値マスタから作業直前基準値を取得
     app.faceCameraImagePrefix = L30305Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
     riot.mixin(L30305Const.MIXIN, app);
 

@@ -196,13 +196,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //同伴者ステータステーブルに未登録の顧客IDを取得
             var setCstmr = GetCustomersList(rttCd);
 
-            if(setCstmr.Count != 0){
-                for(int i = 0 ;i < setCstmr.Count ;i++){
+            if (setCstmr.Count != 0)
+            {
+                for (int i = 0; i < setCstmr.Count; i++)
+                {
                     //未登録の顧客IDを同伴者テーブルに追加
                     CreateCustomer(kaisyaCd, tenpoCd, setCstmr[i].cstmrCd);
                 }
             }
-           
+
             //初期店内エリアCDが取得できた場合呈茶指示登録APIを呼び出す
             if (tareaCd != null)
             {

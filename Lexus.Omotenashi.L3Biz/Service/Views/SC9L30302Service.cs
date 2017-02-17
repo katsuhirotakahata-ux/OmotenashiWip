@@ -11,6 +11,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30302;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -170,6 +171,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 引渡予定日時
         /// </summary>
         public DateTime? hkDate { get; set; }
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal idVehicle { get; set; }
+        /// <summary>
+        /// 車両ステータス
+        /// </summary>
+        public string vehicleStatus { get; set; }
         /// <summary>
         /// 車両
         /// </summary>
@@ -354,6 +363,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 紐付け解除
         /// </summary>
         public const string SC_CANCEL = "1";
+
+        /// <summary>
+        /// 退店時の車両の処理
+        /// </summary>
+        public enum TaitenNousya 
+        { 
+            Popup = 1,             // ポップアップ選択
+            Auto = 2,              // 自動納車
+            None = 3               // 何も処理しない
+        }
 
         /// <summary>
         /// コンストラクタ
@@ -624,18 +643,38 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        public int RegistOutside(CommonKey ck, RegistOutside ro)
+        public int RegistOutside(CommonKey ck, RegistOutside ro, RegistDeliveredCar ve, bool nousya)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            string param = string.Format("rtt:{0}, chipNo:{1}, cstmrId:{2}, idVehicle:{3}, delivery:{4}", ro.RttCd, ro.ChipNo, ro.CstmrCd, ve.VclCd, nousya);
 
+            // 退店登録
+            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            if (ret != ReturnCode.SUCCESS)
+            {
+                throw new ApplicationException(string.Format("Set Visitor TenpoOut Err " + param));
+            }
+
+            // 納車登録
+            if (nousya == true && ve.VclCd != 0)
+            {
+                ret = ServiceContext.vehicleDelivery.Set(ck, ve);
+                if (ret != ReturnCode.SUCCESS)
+                    throw new ApplicationException(string.Format("Set Vehicle Delivery Err " + param));
+            }
+
+            // 通知送信
             if (ret == ReturnCode.SUCCESS)
             {
+                // 退店通知
                 ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-                return ReturnCode.SUCCESS;
+
+                // 納車通知
+                if (nousya == true) 
+                {
+                    ServiceContext.L3PushNotify.SendNotifyVehicleDelivery(FUNC_ID, ck, ve.VclCd);
+                }
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -648,11 +687,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <returns></returns>
-        public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
+        public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd, decimal? vehicle)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
-
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
@@ -956,6 +994,49 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// 納車ポップアップを表示するか判定する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public int GetVehicleNousyaStatus(CommonKey ck, decimal rtt, decimal? vcl)
+        {
+            // 車両IDがnullであればポップアップを表示しない
+            if (vcl == null){
+                return (int)TaitenNousya.None;
+            }
+
+            // 車両ステータスを取得する
+            SC9L30302_vehicleDeliveryInfo_DTO dto = this.DbContext.SC9L30302.GetVehicleNousyaStatus(ck.KaisyaCd, rtt, (decimal)vcl);
+
+            // 対象車両がなし、納車済
+            if (dto.cdVcl == null || dto.dtDelivery != null || dto.fgToho == L3Constant.DB_L2.FG_TOHO.WALK){
+                return (int)TaitenNousya.None;
+            }
+
+            // 引渡し予定時間が空の時
+            if ((dto.ddUModori == null && dto.tmUModori == null) ||
+                (dto.ddUModori != null && dto.tmUModori == null))
+            {
+                return (int)TaitenNousya.Popup; 
+            }
+
+            DateTime nTime = DateTime.Now;
+
+            int iNowTime = int.Parse(nTime.ToString("yyyyMMdd"));
+            int hkTime = int.Parse(dto.ddUModori);
+
+            if (iNowTime >= hkTime)
+            {
+                return (int)TaitenNousya.Auto;
+            }
+            else 
+            {
+                return (int)TaitenNousya.None;
+            }
+        }
+
+        /// <summary>
         /// 洗車予約キャンセル
         /// </summary>
         /// <param name="ck"></param>
@@ -965,6 +1046,40 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             var ret = l0context.VehicleWash.SetReservWashCancel(ck.KaisyaCd, ck.TenpoCd, cdVcl, washPlan, noWash);
+            return ret;
+        }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="veInfo"></param>
+        /// <returns></returns>
+        public List<SC9L30302_VehicleStatus> GetVehicleStatus(CommonKey ck, List<SC9L30302_VehicleInfo> veInfo) 
+        {
+            // Repository用に詰替
+            List<SC9L30302_VehicleInfo_DTO> List = new List<SC9L30302_VehicleInfo_DTO>();
+            for (int i = 0; i < veInfo.Count; i++) {
+                SC9L30302_VehicleInfo_DTO dto = new SC9L30302_VehicleInfo_DTO();
+                dto.rttid = veInfo[i].rttid;
+                dto.idVehicle = veInfo[i].idVehicle;
+                List.Add(dto);
+            }
+
+            List<SC9L30302_VehicleStatus> ret = new List<SC9L30302_VehicleStatus>();
+            if (List.Count > 0) 
+            {
+                // 車両ステータス取得
+                Log.Trace(ck.StopWatchProgress("GetVehicleStatus"));
+                List<SC9L30302_VehicleStatus_DTO> result = this.DbContext.SC9L30302.GetVehicleStatus(ck.KaisyaCd, ck.TenpoCd, List);
+                for (int i = 0; i < result.Count; i++)
+                {
+                    SC9L30302_VehicleStatus data = new SC9L30302_VehicleStatus();
+                    data.SetDtoParameter(result[i]);
+                    ret.Add(data);
+                }
+            }
+
             return ret;
         }
 

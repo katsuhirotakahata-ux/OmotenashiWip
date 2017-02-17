@@ -583,6 +583,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     NO_WORKACT,                                   ");
             sb.AppendLine("     DD_WASHPLAN,                                  ");
             sb.AppendLine("     NO_WASH,                                      ");
+            sb.AppendLine("     DT_LASTWASH,                                  ");
+            sb.AppendLine("     DT_SERVCEND,                                  ");
             sb.AppendLine("     DT_SAKUSEI,                                   ");
             sb.AppendLine("     DT_KOSIN,                                     ");
             sb.AppendLine("     CD_SKSISYA,                                   ");
@@ -608,6 +610,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     :NO_WORKACT,                                  ");
             sb.AppendLine("     :DD_WASHPLAN,                                 ");
             sb.AppendLine("     :NO_WASH,                                     ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
             sb.AppendLine("     :USER_ID,                                     ");
@@ -665,6 +669,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   NO_WORKACT  = :NO_WORKACT,                       ");
             sb.AppendLine("   DD_WASHPLAN = :DD_WASHPLAN,                      ");
             sb.AppendLine("   NO_WASH     = :NO_WASH,                          ");
+            sb.AppendLine("   DT_LASTWASH = NULL,                              ");
+            sb.AppendLine("   DT_SERVCEND = NULL,                              ");
             sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
             sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
             sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");

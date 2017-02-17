@@ -7,14 +7,15 @@ using System.Diagnostics;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30302;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
-using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -100,6 +101,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
+
+            // クエリパラメータ
+            if (Request.Params.HasKeys() && Request.Params.AllKeys.Contains("Detail"))
+            {
+                // 詳細表示
+                ViewBag.Detail = true;
+                ViewBag.RttId = Request.Params["RttId"];
+                ViewBag.ChipNo = Request.Params["ChipNo"];
+            }
+            else
+            {
+                ViewBag.Detail = false;
+                ViewBag.RttId = string.Empty;
+                ViewBag.ChipNo = string.Empty;
+            }
 
             // エラーメッセージ
             ViewBag.ErrMsg0 = Message[Msg.MSG30302001]; // 退店登録API失敗時のエラーメッセージ
@@ -347,7 +363,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="tsiji"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tableNo, string tsiji)
+        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tableNo, string tsiji, decimal? idVehicle)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -356,13 +372,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.RttCd = Int32.Parse(id);
                 va.ChipNo = Int32.Parse(chipNo);
                 va.TAreaCd = next;
+                va.VehicleId = idVehicle ?? 0;
                 va.TSijiFlag = Boolean.Parse(tsiji);
-                var ret = Context.SC9L30302.MoveVisitor(CommonKey, va, prev);
+                var ret = Context.SC9L30302.MoveVisitor(CommonKey, va, prev, idVehicle);
 
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // 人エリア移動通知
-                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, CommonKey, va.RttCd, va.ChipNo, prev, va.TAreaCd);
+                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, CommonKey, va.RttCd, va.VehicleId, va.ChipNo, prev, va.TAreaCd);
                     Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "Visitor Move prevTArea[" + prev + "] -> nextTArea[" + va.TAreaCd + "]"));
                     Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, Context.UserId));
 
@@ -383,10 +400,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="idVehicle"></param>
+        /// <param name="delivery"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(string id, string chipNo, string cstmrId)
+        public ActionResult RegistOutside(string id, string chipNo, string kbRChip, string cstmrId, string idVehicle, bool nousya)
         {
+            string param = string.Format("rtt:{0}, chipNo:{1}, cstmrId:{2}, idVehicle:{3}, delivery:{4}", id, chipNo, cstmrId, idVehicle, nousya);
+
             var func = new Func<ActionResult>(() =>
             {
                 var outsideInfo = new RegistOutside();
@@ -394,17 +416,47 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 outsideInfo.ChipNo = Decimal.Parse(chipNo);
                 outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
                 outsideInfo.ExistKbn = "1";
+
+                // 納車
+                RegistDeliveredCar veDelivery = new RegistDeliveredCar();
+                decimal idvehicle = 0;
+                decimal.TryParse(idVehicle, out idvehicle);
+                veDelivery.VclCd = idvehicle;
+                veDelivery.ZaitenKbn = L3Constant.DB.KB_VCZAITEN.DELIVERY;
+
+                // 車両のステータスを取得する
+                if (kbRChip == "1")
+                {
+                    var veStatus = Context.SC9L30302.GetVehicleNousyaStatus(CommonKey, outsideInfo.RttCd, idvehicle);
+                    switch (veStatus)
+                    {
+                        case 1:   // ポップアップ表示 - 変更しない
+                            break;
+                        case 2:   // 自動納車する
+                            nousya = true;
+                            break;
+                        case 3:   // 自動納車しない
+                            nousya = false;
+                            break;
+                    }
+                }
+                else 
+                {
+                    // メインチップ以外を納車処理をしない
+                    nousya = false;
+                }
+
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var from = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo));
-                var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo);
+
+                var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo, veDelivery, nousya);
 
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId),
                     from.TAreaCd, from.TableNo);
 
                 return Json(ret);
             });
-
-            return Wrapper(func);
+            return Wrapper(func, param);
         }
 
         /// <summary>
@@ -649,6 +701,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addId(PushNotify.ID.VISTOR_WIPEUP_START);
                 /// 通知ID:3460  吹上完了
                 addId(PushNotify.ID.VISTOR_WIPEUP_COMPLETE);
+                // 作業状況通知
+                addId(PushNotify.ID.VEHICLE_WORK_STATUS);
 
                 var addProp = new Action<string>(name =>
                 {
@@ -668,6 +722,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addProp(PushNotify.WORK_DELAY_STATUS);
                 addProp(PushNotify.VISITOR_ZAITEN_KB);
                 addProp(PushNotify.TENPO_OUT_AREA);
+                addProp(PushNotify.COUNT);
 
                 Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
                 return Json(new { ids = idDict, props = propDict }, JsonRequestBehavior.AllowGet);
@@ -766,6 +821,74 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             });
         }
 
+        /// <summary>
+        /// 車両の納車ステータスを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public async Task<ActionResult> GetVehicleNousyaStatus(decimal rtt, decimal? vcl)
+        {
+            var func = new Func<ActionResult>(() =>
+            {
+                var ret = Context.SC9L30302.GetVehicleNousyaStatus(CommonKey,rtt,vcl);
+                if (ret == 1)             // ポップアップ表示
+                {
+                    return Json(true);
+                }
+                else 
+                {
+                    return Json(false);
+                }
+            });
+            return await Task.Run(() =>
+            {
+                return Wrapper(func);
+            });
+        }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetVehicleStatus(List<SC9L30302_VehicleInfo> VehicleInfo)
+        {
+
+            List<SC9L30302_VehicleStatus> ret = new List<SC9L30302_VehicleStatus>();
+
+            try
+            {
+                Log.Trace(CommonKey.StopWatchStart(string.Format("user:{0}", this.Context.UserId) + VehicleInfo.Select(o => string.Format(" rtt:{0} vcl:{1}", o.rttid, o.idVehicle))));
+
+                // 車両のステータスを取得
+                ret = Context.SC9L30302.GetVehicleStatus(CommonKey, VehicleInfo);
+
+                Log.Trace(CommonKey.StopWatchEnd());
+                return Json(ret);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+        }
+
         #region private method
 
         /// <summary>
@@ -808,40 +931,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="action"></param>
-        /// <param name="notify"></param>
-        /// <returns></returns>
-        private ActionResult Wrapper(Func<ActionResult> action)
-        {
-            return Wrapper(action, null);
-        }
-        
-        /// <summary>
         /// トランザクション処理ラッパー
         /// </summary>
         /// <param name="action"></param>
         /// <param name="notify"></param>
         /// <returns></returns>
-        private ActionResult Wrapper(Func<ActionResult> action, Action notify)
+        private ActionResult Wrapper(Func<ActionResult> action, string param = "")
         {
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, action.Method.Name));
 
             try
             {
+                CommonKey ck = new CommonKey();
+                Log.Trace(ck.StopWatchStart(string.Format("user:{0}, {1}", this.Context.UserId, param)));
+
                 Context.Start();
 
                 var ret = action();
 
                 Context.Success();
 
-                if (notify != null)
-                {
-                    notify();
-                }
+                Log.Trace(ck.StopWatchEnd());
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, action.Method.Name));
                 return ret;
             }
             catch (ArgumentException ex)

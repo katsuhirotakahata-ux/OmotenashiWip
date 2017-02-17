@@ -1240,7 +1240,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarInfo", IsNullable = false)]
             private CarInfo outCarInfo;
-
             /// <summary>
             /// CarInfoタグ用のプロパティ
             /// </summary>

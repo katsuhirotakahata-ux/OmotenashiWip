@@ -144,8 +144,7 @@
             function generateXmlRequest(detail) {
                 var xml = '<?xml version="1.0" encoding="utf-16"?><Request xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><Head><TransmissionDate>';
                 var now = new Date();
-                var month = Number(now.getMonth()) + 1;
-                xml += now.getFullYear() + '/' + ("0" + month).slice(-2) + '/' + ("0" + now.getDate()).slice(-2) + ' ' + ("0" + now.getHours()).slice(-2) + ':' + ("0" + now.getMinutes()).slice(-2) + ':' + ("0" + now.getSeconds()).slice(-2);
+                xml += now.getFullYear() + '/' + Number(now.getMonth())+1 + '/' + now.getDate() + ' ' + ("0"+now.getHours()).slice(-2) + ':' + ("0"+now.getMinutes()).slice(-2) + ':' + ("0"+now.getSeconds()).slice(-2);
                 xml += '</TransmissionDate></Head><Detail>';
                 $.each(detail, function (index, elem) {
                     xml += "<" + elem[0] + ">" + elem[1] + "</" + elem[0] + ">";
@@ -331,3 +330,4 @@
 
 </body>
 </html>
+>>>>>>> step5

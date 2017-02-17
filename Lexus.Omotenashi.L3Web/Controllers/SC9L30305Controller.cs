@@ -1,7 +1,10 @@
 ﻿using System;
 using System.Configuration;
+using System.Diagnostics;
+using System.Linq;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -56,6 +59,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return _ck;                   
             }
         }
+
         #region ActionResult
         
         /// <summary>
@@ -76,6 +80,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // エラーメッセージ
             ViewBag.ErrMsg = Message[Msg.MSG30305001];
+
+            var l0Context = new L0ServiceContext(FUNC_ID, Context);
+            CommonKey.SettingMaster = l0Context.SettingMaster.GetSettingMaster(CommonKey.KaisyaCd, CommonKey.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03);
+            ViewBag.DelayAlertTime = CommonKey.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.DELAY_ALERT_TIME).SettingValue;
 
             try
             {
@@ -132,9 +140,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistInside(string id, string chipNo, string cstmrId)
+        public ActionResult RegistInside(string id, string chipNo, string cstmrId, decimal? vehicleId, bool nousyaCancel)
         {
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, id, chipNo));
+
+            string param = string.Format("kaisya:{0}, tenpo{1}, user:{2}, rtt:{3}, chipNo:{4}, cstmrId:{5}, idVehicle:{6}, nousyaCancel:{7}"
+                                                         , CommonKey.KaisyaCd, CommonKey.TenpoCd, this.Context.UserId, id, chipNo, cstmrId, vehicleId, nousyaCancel);
+
 
             var outsideInfo = new RegistOutside();
             outsideInfo.RttCd = Decimal.Parse(id);
@@ -148,9 +160,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション処理の開始
                 this.Context.Start();
 
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
+
                 // 退店取消
                 ret = this.Context.SC9L30305.RegistOutside(CommonKey, outsideInfo);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
+
+                // 納車登録
+                if (nousyaCancel == true && vehicleId != 0)
+                {
+
+                    // 納車
+                    RegistDeliveredCar veDelivery = new RegistDeliveredCar();
+                    veDelivery.VclCd = (decimal)vehicleId;
+                    veDelivery.ZaitenKbn = L3Constant.DB.KB_VCZAITEN.TENPO_IN;
+
+                    ret = Context.vehicleDelivery.Set(CommonKey, veDelivery);
+                    if (ret != ReturnCode.SUCCESS)
+                        throw new ApplicationException(string.Format("Set Vehicle Delivery Err " + param));
+
+                }
 
                 // 顧客情報更新通知
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
@@ -158,23 +186,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // コミット
                 this.Context.Success();
+                
+                if (nousyaCancel == true && vehicleId != 0)
+                {
+                    Context.L3PushNotify.SendNotifyVehicleDelivery(FUNC_ID, CommonKey, (decimal)vehicleId);
+                }
             }
             catch (ArgumentException ex)
             {
                 ret = ReturnCode.ERR_ARG;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}, {4}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace, param));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
                 ret = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}, {4}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace, param));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
                 ret = ReturnCode.ERR_SEQUENCE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}, {4}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace, param));
                 this.Context.Abort();
             }
 
@@ -196,6 +229,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetVehicleNousyaStatus(decimal rtt, decimal? vcl)
+        {
+            var ret = Context.SC9L30305.GetVehicleNousyaStatus(CommonKey, rtt, vcl);
+            if (ret == 1)             // ポップアップ表示
+            {
+                return Json(true);
+            }
+            else
+            {
+                return Json(false);
+            }
+        }
 
         #endregion
     }
