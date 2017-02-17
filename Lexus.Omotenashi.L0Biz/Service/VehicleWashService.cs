@@ -656,7 +656,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             StringBuilder ret = new StringBuilder();
 
-            ret.AppendLine(string.Format("CreateWashPlan: Kaisya=\"{0}\", Tenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\"", cdKaisya, cdTenpo, targetDate, mode));
+            ret.AppendLine(string.Format("CreateWashPlan: Kaisya=\"{0}\", Tenpo=\"{1}\", targetDate=\"{2}\", mode=\"{3}\", user=\"{4}\"", cdKaisya, cdTenpo, targetDate, mode,this.DbContext.UserId));
             ret.AppendLine("");
             ret.AppendLine(string.Format("[targetList]"));
             for (int i = 0; i < targetList.Count; i++)
