@@ -440,7 +440,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                                                 IC9L30329ResponseXmlData.CustomerInfo CstmrInfo,
                                                                 IC9L30329CustomerInfoData customerInfo)
         {
-            // 13032900 <= CD_RTT AND CD_RTT <= 13032950 テストデータ
             CstmrInfo.MaxYotei = "1";
             CstmrInfo.Mokuteki = cnvNullToString(customerInfo.MokutekiMei);
             // 待ち外出区分が「待ち」の場合
