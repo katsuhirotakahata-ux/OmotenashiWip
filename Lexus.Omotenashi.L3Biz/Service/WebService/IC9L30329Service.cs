@@ -217,7 +217,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 };
 
                 // 活動目的の設定
-                SetMokuteki(createRespDetail.CustomerInfo, customerInfo.Reservation, customerInfo.Nyusyukko);
+                if (customerInfo.Reservation.Count != 0)
+                {
+                    SetMokuteki(createRespDetail.CustomerInfo, customerInfo.Reservation, customerInfo.Nyusyukko);
+                }
+                else
+                {
+                    SetMokutekiWithoutReservation(createRespDetail.CustomerInfo, customerInfo);
+                }
 
                 // DrinkInfo値の設定
                 createRespDetail.CustomerInfo.DrinkInfo = new IC9L30329ResponseXmlData.DrinkInfo();
@@ -418,6 +425,37 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Mem9 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya9 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd9 = cnvNullToString(reservationList[idx].CdStatus);
+            }
+            return CstmrInfo;
+        }
+
+        /// <summary>
+        /// 予約が無い場合の活動目的を登録する
+        /// </summary>
+        /// <param name="CstmrInfo"></param>
+        /// <param name="reservationList"></param>
+        /// <param name="NyusyukkoList"></param>
+        /// <returns></returns>
+        private IC9L30329ResponseXmlData.CustomerInfo SetMokutekiWithoutReservation(
+                                                                IC9L30329ResponseXmlData.CustomerInfo CstmrInfo,
+                                                                IC9L30329CustomerInfoData customerInfo)
+        {
+            // 13032900 <= CD_RTT AND CD_RTT <= 13032950 テストデータ
+            CstmrInfo.MaxYotei = "1";
+            CstmrInfo.Mokuteki = cnvNullToString(customerInfo.MokutekiMei);
+            // 待ち外出区分が「待ち」の場合
+            if (customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait)
+            {
+                CstmrInfo.Hikyotei = cnvNullToString(customerInfo.tmHkyotei);
+            }
+            // 待ち外出区分が「外出」の場合
+            else if (customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
+            {
+                CstmrInfo.Hikyotei = cnvNullToString(customerInfo.tmUmodori);
+            }
+            else
+            {
+                CstmrInfo.Hikyotei = " ";
             }
             return CstmrInfo;
         }
