@@ -1,0 +1,116 @@
+﻿using System;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
+namespace Lexus.Omotenashi.L3DbAccess.DTO
+{
+    /// <summary>
+    /// 引渡予定日時変更
+    /// </summary>
+    public class MC9L30501ChangedHikiwatashiDateDTO
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public string CdRtt { get; set; }
+
+        /// <summary>
+        /// 変更後引渡予定日
+        /// </summary>
+        [Column("DD_HIKIWATASHI")]
+        public string DdHikiwatashi { get; set; }
+
+        /// <summary>
+        /// 変更後引渡予定時間
+        /// </summary>
+        [Column("TM_HIKIWATASHI")]
+        public string TmHikiwatashi { get; set; }
+    }
+
+    /// <summary>
+    /// 作業完了予定日時変更
+    /// </summary>
+    public class MC9L30501ChangedWorkEndDateDTO
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public string CdRtt { get; set; }
+
+        /// <summary>
+        /// 変更後作業完了予定日
+        /// </summary>
+        [Column("DD_WORK_END")]
+        public string DdWorkEnd { get; set; }
+
+        /// <summary>
+        /// 変更後変更後作業完了予定時間
+        /// </summary>
+        [Column("TM_WORK_END")]
+        public string TmWorkEnd { get; set; }
+    }
+
+    /// <summary>
+    /// 作業実績
+    /// </summary>
+    public class MC9L30501WorkStatusDTO
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public string CdRtt { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
+
+        /// <summary>
+        /// おもてなし作業ｽﾃｰﾀｽ
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string CdWorkStatus { get; set; }
+
+        /// <summary>
+        /// SMB作業実績
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CdJissekiStatus { get; set; }
+
+        /// <summary>
+        /// 中断日時
+        /// </summary>
+        [Column("DT_CHUDAN")]
+        public string DtChudan { get; set; }
+    }
+
+    /// <summary>
+    /// 他シス連携日時テーブル
+    /// </summary>
+    public class MC9L30501RenkeiDTO
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("DT_LASTUPDATE")]
+        public DateTime? DtLastUpdate { get; set; }
+
+    }
+
+    /// <summary>
+    /// SMB最新更新日時
+    /// </summary>
+    public class MC9L30501SMBRenkeiDTO
+    {
+        /// <summary>
+        /// 最新更新日
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime? DtLastUpdateSMB { get; set; }
+
+    }
+
+}

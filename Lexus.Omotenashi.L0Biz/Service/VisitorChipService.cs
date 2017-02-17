@@ -242,6 +242,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 case OPERATION.CREATE:  //作成
                     if(!GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd)){ //存在確認
                         SetChipCre_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                        // 車両の初期ステータスを登録する
+                        SetVehicleInitStatus(kaisyaCd, tenpoCd, RttCd);
                     }
                     if (!GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd)){ //存在確認
                         SetChipCre_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
@@ -263,6 +265,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("SetVisitorChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return ret;
+        }
+
+
+        /// <summary>
+        /// 車両の初期ステータスを登録する
+        /// </summary>
+        private void SetVehicleInitStatus(string kaisyaCd, string tenpoCd, decimal RttCd) 
+        {
+            // 車両IDがあるか確認する
+            DataTable dt = this.DbContext.VisitorChipRepository.GetVclId(kaisyaCd, tenpoCd, RttCd);
+            if (dt.Rows.Count == 0) 
+            {
+                return;
+            }
+
+            DateTime uDate = DateTime.Parse(dt.Rows[0]["DT_KENTI"].ToString());
+            string wDate = dt.Rows[0]["DD_SGYOED"] != DBNull.Value ? dt.Rows[0]["DD_SGYOED"].ToString() : uDate.ToString("yyyyMMdd");
+
+            if (int.Parse(uDate.ToString("yyyyMMdd")) < int.Parse(wDate))
+            {
+                return;
+            }
+
+            decimal? cdVcl = (decimal?)dt.Rows[0]["CD_VCL"];
+
+            if (cdVcl != null && cdVcl != 0) 
+            {
+                int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, (decimal)cdVcl) + 1;
+                // 車両ステータスが1件以上あるか
+                if (this.DbContext.VisitorChipRepository.GetVclStatusTableCount(kaisyaCd, tenpoCd, (decimal)cdVcl) == 0)
+                {
+                    this.DbContext.VisitorChipRepository.CreateVehicleStatus(kaisyaCd, tenpoCd, RttCd, (decimal)cdVcl, nextNoWorkAct);
+                }
+                else
+                {
+                    this.DbContext.VisitorChipRepository.UpdateVehicleStatus(kaisyaCd, tenpoCd, RttCd, (decimal)cdVcl, nextNoWorkAct);
+                }
+
+                // 車両作業実績を登録する
+                DbContext.VisitorChipRepository.InsertVehicleWorkJisseki(kaisyaCd, tenpoCd, RttCd, (decimal)cdVcl, nextNoWorkAct);
+            }
         }
 
         /// <summary>

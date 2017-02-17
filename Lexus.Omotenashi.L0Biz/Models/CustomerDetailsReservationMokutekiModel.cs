@@ -24,6 +24,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public CustomerDetailsReservationMokutekiModel(MokutekiDTO dto)
         {
             CdMokuteki = dto.CdMokuteki;
+            KbMokuteki = dto.KbMokuteki;
             MjMokuteki = dto.MjMokuteki;
         }
 
@@ -32,6 +33,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "mokutekiCd")]
         public string CdMokuteki { get; set; }
+
+        /// <summary>
+        /// 来店目的分類
+        /// </summary>
+        [JsonProperty(PropertyName = "mokutekiBunrui")]
+        public string KbMokuteki { get; set; }
 
         /// <summary>
         /// 来店目的名称

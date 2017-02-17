@@ -39,15 +39,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         // GET: /SC9L30305/
 
 
+        private CommonKey _ck = null;
         /// <summary>
         /// 共通キー情報取得
         /// </summary>
-        private CommonKey CreateCommonKey()
+        private CommonKey CommonKey
         {
-            var ck = new CommonKey();
-            ck.KaisyaCd = UserInfo.CdKaisya;
-            ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
-            return ck;
+            get
+            {
+                if (_ck == null)
+                {
+                    _ck = new CommonKey();
+                    _ck.KaisyaCd = UserInfo.CdKaisya;
+                    _ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
+                }
+                return _ck;                   
+            }
         }
         #region ActionResult
         
@@ -57,16 +64,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
 
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
 
             // 会社コード、店舗コード取得
-            ViewBag.CdKaisya = ck.KaisyaCd;
-            ViewBag.CdTenpo = ck.TenpoCd;
+            ViewBag.CdKaisya = CommonKey.KaisyaCd;
+            ViewBag.CdTenpo = CommonKey.TenpoCd;
 
             // エラーメッセージ
             ViewBag.ErrMsg = Message[Msg.MSG30305001];
@@ -82,7 +88,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ViewBag.FaceCameraImagePathBase = "~/";
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
             return View();
         }
 
@@ -94,14 +100,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetClosedCustomerData()
         {
-            var ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
 
             var ret = new SC9L30305Model();
 
             try
             {
-                ret = this.Context.SC9L30305.GetViewInfo(ck.KaisyaCd, ck.TenpoCd);
+                ret = this.Context.SC9L30305.GetViewInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd);
             }
             catch (ArgumentException ex)
             {
@@ -116,7 +121,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
 
@@ -129,8 +134,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult RegistInside(string id, string chipNo, string cstmrId)
         {
-            var ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, id, chipNo));
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, id, chipNo));
 
             var outsideInfo = new RegistOutside();
             outsideInfo.RttCd = Decimal.Parse(id);
@@ -145,12 +149,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // 退店取消
-                ret = this.Context.SC9L30305.RegistOutside(ck, outsideInfo);
+                ret = this.Context.SC9L30305.RegistOutside(CommonKey, outsideInfo);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
 
                 // 顧客情報更新通知
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(ck.KaisyaCd, ck.TenpoCd, decimal.Parse(id), true);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), true);
 
                 // コミット
                 this.Context.Success();
@@ -174,7 +178,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, id, chipNo));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, id, chipNo));
             return Json(ret);
         }
 

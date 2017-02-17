@@ -46,6 +46,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #endregion
 
+        #region 非公開定数
+
+        /// <summary>
+        /// 来店目的分類：サービス
+        /// </summary>
+        private const string RaitenMokutekiService = "1";
+
+        /// <summary>
+        /// 来店目的分類：洗車
+        /// </summary>
+        private const string RaitenMokutekiSensha = "2";
+
+        #endregion
+        
         #region 公開定数
 
         /// <summary>
@@ -287,6 +301,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.TmModori, WebServiceUtil.ErrorTypeMessage.Type);
             }
 
+            // 排他チェック
+            // 来店通知情報を取得
+            TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+            if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
+            {
+                throw new WebServiceException("5001", "排他チェックエラー");
+            }
+
             var ret = 0;
             try
             {
@@ -296,8 +318,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 来店目的コード、来店目的名称が指定されていない場合
                 if (string.IsNullOrWhiteSpace(cdMokuteki) && string.IsNullOrWhiteSpace(mjMokuteki))
                 {
-                    // 来店通知情報を取得
-                    TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
                     if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(dto.FgYotei))
                     {
                         // 予約有の場合は、予約から来店目的コード、来店目的名称を取得
@@ -342,6 +362,30 @@ namespace Lexus.Omotenashi.L2Biz.Service
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
             return dto;
+        }
+        
+        /// <summary>
+        /// 来店目的分類を確認し洗車以外の場合、洗車予約をキャンセル
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        /// <returns></returns>
+        public void CheckCarWashCancel(IC9L20141RequestXmlData xmlData)
+        {
+            DataTable dt = this.DbContext.IC9L20141Repository.GetKbRaitenMokuteki(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdRaitenMokuteki);
+
+            L0ServiceContext l0SvcCon = new L0ServiceContext("IC9L20141", this.ServiceContext);
+
+            foreach (DataRow dr in dt.Rows)
+            {
+                string kbMokuteki = dr["KB_MOKUTEKI"].ToString();
+                if ((kbMokuteki != RaitenMokutekiSensha) && (kbMokuteki != RaitenMokutekiService))
+                {
+                    // 来店目的が洗車でもサービスでもない場合、洗車予約をキャンセル
+                    l0SvcCon.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty);
+                    break;
+                }
+            }
+
         }
         #endregion
 

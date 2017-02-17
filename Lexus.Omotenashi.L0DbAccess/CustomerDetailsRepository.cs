@@ -101,9 +101,74 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>家族の誕生日</returns>
         public List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku, bool includeCustomer)
         {
+            // ai21 から取得
+            var list = GetCustomerFamilyBirthdayFromAi(cdKaisya, cdOkyaku, includeCustomer);
+            if (list.Count > 0)
+            {
+                return list;
+            }
+
+            // i-Crop-J から取得
+            list = GetCustomerFamilyBirthdayFromICropJ(cdKaisya, cdOkyaku, includeCustomer);
+            if (list.Count > 0)
+            {
+                return list;
+            }
+
+            // NOA から取得予定
+
+            return list;
+        }
+
+        /// <summary>
+        /// 家族DBから家族の誕生日を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdOkyaku">お客様コード</param>
+        /// <param name="includeCustomer">顧客本人を含めるか否か</param>
+        /// <returns>家族の誕生日</returns>
+        private List<FamilyBirthdayDTO> GetCustomerFamilyBirthdayFromAi(string cdKaisya, string cdOkyaku, bool includeCustomer)
+        {
             string sql =
                 "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNNAI MJ_ZOKUGARA "
               + "FROM TBAZ016M@ai21j t1 "
+              + "LEFT JOIN TBV0231M@ai21j t2 "
+              + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
+              + "  AND t2.MJ_BLOCKID = '02' "
+              + "  AND t2.MJ_KUBUNID = '0031' "
+              + "  AND t2.CD_KUBUN = t1.CD_ZOKUGARA "
+              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
+            if (!includeCustomer)
+            {
+                sql = sql + "  AND t1.CD_ZOKUGARA <> '" + ZOKUGARA_HONNIN + "' ";
+            }
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_OKYAKU", cdOkyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<FamilyBirthdayDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// J家族DBから家族の誕生日を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdOkyaku">お客様コード</param>
+        /// <param name="includeCustomer">顧客本人を含めるか否か</param>
+        /// <returns>家族の誕生日</returns>
+        private List<FamilyBirthdayDTO> GetCustomerFamilyBirthdayFromICropJ(string cdKaisya, string cdOkyaku, bool includeCustomer)
+        {
+            string sql =
+                "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNNAI MJ_ZOKUGARA "
+              + "FROM TBTEC10G@ai21j t1 "
               + "LEFT JOIN TBV0231M@ai21j t2 "
               + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.MJ_BLOCKID = '02' "
@@ -247,18 +312,26 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "LEFT JOIN TVWL224V t2 "
               + "   ON t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.CD_SYAIN = t1.CD_PEASYAIN "
+              + "JOIN TVWL003M t3 "
+              + "   ON t3.CD_KAISYA = t1.CD_KAISYA "
+              + "  AND t3.CD_TENPO = t1.CD_TENPO "
+              + "  AND t3.MJ_SETVALUE = t1.CD_YAKUSYOKU "
               + "WHERE t1.CD_KAISYA = :CD_KAISYA "
-              + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) ";
+              + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) "
+              + "  AND t3.CD_GMBLOCK = :CD_GMBLOCK "
+              + "  AND t3.CD_SETTING = :CD_SETTING ";
             if (!string.IsNullOrEmpty(cdTenpo))
             {
                 sql = sql
                   + "AND t1.CD_TENPO = :CD_TENPO ";
             }
-            sql = sql + "ORDER BY t1.CD_SYAIN ";
+            sql = sql + "ORDER BY t1.NO_DISPODR, t1.CD_SYAIN ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_GMBLOCK", "L00");
+            command.Add(":CD_SETTING", "0007");
             if (!string.IsNullOrEmpty(cdTenpo))
             {
                 command.Add(":CD_TENPO", cdTenpo.PadRight(3));
@@ -437,7 +510,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<MokutekiDTO> GetMokutekiList(string cdKaisya, string cdTenpo)
         {
             string sql =
-                "SELECT CD_MOKUTEKI, MJ_MOKUTEKI "
+                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI "
               + "FROM TVWL221M "
               + "WHERE CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO "
@@ -508,6 +581,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.CD_VCL, t101.CD_CSTMR, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
               + "  t101.DD_HKYOTEI, t101.TM_HKYOTEI, "
+              + "  t101.DD_SGYOED, t101.TM_SGYOED, "
               + "  t101.KB_LYOYAKU "
               + "FROM TVWL101T t101 "
               + "WHERE t101.CD_YOYAKU = :CD_YOYAKU ";
@@ -544,6 +618,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.CD_RTT, t101.CD_TODOID, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
               + "  t101.DD_HKYOTEI, t101.TM_HKYOTEI, "
+              + "  t101.DD_SGYOED, t101.TM_SGYOED, "
               + "  t101.KB_LYOYAKU "
               + "FROM TVWL225T t225 "
               + "JOIN TVWL101T t101 "
@@ -551,6 +626,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " AND t101.CD_CSTMR = t225.CD_CSTMR "
               + " AND (t101.CD_RTT IS NULL OR t101.CD_RTT = t225.CD_RTT) "
               + " AND t101.DT_YOYAKU = :DT_YOYAKU "
+              + " AND (t101.KB_DELETE IS NULL OR t101.KB_DELETE = '0') "
               + "WHERE t225.CD_RTT = :CD_RTT "
               + "ORDER BY t101.TM_YOTEI ";
 
@@ -925,6 +1001,33 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 予約の作業終了日時を更新します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="date">作業終了日付</param>
+        /// <param name="time">作業終了時刻</param>
+        public void UpdateReservationWorkEnd(decimal cdYoyaku, string date, string time)
+        {
+            string sql =
+                "UPDATE TVWL101T SET "
+              + "DD_HKYOTEI = :DD_HKYOTEI, "
+              + "TM_HKYOTEI = :TM_HKYOTEI, "
+              + "DD_SGYOED = :DD_SGYOED, "
+              + "TM_SGYOED = :TM_SGYOED "
+              + "WHERE CD_YOYAKU = :CD_YOYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DD_HKYOTEI", date);
+            command.Add(":TM_HKYOTEI", time);
+            command.Add(":DD_SGYOED", date);
+            command.Add(":TM_SGYOED", time);
+            command.Add(":CD_YOYAKU", cdYoyaku);
 
             this.ExecuteNonQuery(command);
         }

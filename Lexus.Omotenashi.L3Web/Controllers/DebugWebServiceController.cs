@@ -308,9 +308,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var cstmrCd = 5081;
 
                 // ステータス初期登録
-                var ret = a.VisitorService.SetInitStatus(ck.KaisyaCd, ck.TenpoCd, rttCd, cstmrCd);
+                // TODO:車両ID、駐車エリアコード追加未対応なのでコメントアウト
+                //var ret = a.VisitorService.SetInitStatus(ck.KaisyaCd, ck.TenpoCd, rttCd, cstmrCd);
                 this.Context.Success();
-                return Json(ret, JsonRequestBehavior.AllowGet);
+                //return Json(ret, JsonRequestBehavior.AllowGet);
+                return Json(0, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {

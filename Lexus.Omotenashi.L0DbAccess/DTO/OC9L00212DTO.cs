@@ -55,5 +55,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         //来店予定リスト．SMBその他ご用命
         [Column("MJ_SNTAGYME")]
         public string mjSntagyme { get; set; }
+
+        //来店通知．顧客ID
+        [Column("CD_CSTMR")]
+        public string cstmrCd { get; set; }
+        //来店通知．車両ID
+        [Column("CD_VCL")]
+        public string vclCd { get; set; }
     }
 }

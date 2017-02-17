@@ -154,6 +154,69 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 来店通知テーブルの無料洗車予約情報を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="KbMatiGaisyutu">待ち預り区分</param>
+        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateCarWashInfo(decimal NotifyVisitID, string KbMatiGaisyutu, string DdSgyoed, string TmSgyoed)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL225T T1 ");
+                sql.AppendLine("    SET T1.KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
+                sql.AppendLine("      , T1.DD_UMODORI = :DD_UMODORI ");
+                sql.AppendLine("      , T1.TM_UMODORI = :TM_UMODORI "); ;
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                if (!string.IsNullOrWhiteSpace(KbMatiGaisyutu))
+                {
+                    command.Add(":KB_UMATIGAISYUTU", KbMatiGaisyutu);
+                }
+                else
+                {
+                    command.Add(":KB_UMATIGAISYUTU", DBNull.Value);
+                }
+
+                if (!string.IsNullOrWhiteSpace(DdSgyoed))
+                {
+                    command.Add(":DD_UMODORI", DdSgyoed);
+                }
+                else
+                {
+                    command.Add(":DD_UMODORI", DBNull.Value);
+                }
+
+                if (!string.IsNullOrWhiteSpace(TmSgyoed))
+                {
+                    command.Add(":TM_UMODORI", TmSgyoed);
+                }
+                else
+                {
+                    command.Add(":TM_UMODORI", DBNull.Value);
+                }
+
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", NotifyVisitID);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
         #endregion
     }
 }

@@ -205,6 +205,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("             WHEN T1.CD_UKEST = '30' AND T8.FG_ALLTAITEN = '1' THEN T8.DD_TAITEN ");
                 sql.AppendLine("             ELSE T1.DT_KENTI ");
                 sql.AppendLine("        END AS DT_SORT ");
+                sql.AppendLine("      , T1.NO_WASH ");
                 sql.AppendLine("   FROM RAITEN T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL201M T2 ");
                 sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
@@ -280,6 +281,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("SELECT CD_KAISYA");
                 sql.AppendLine("     , CD_TENPO");
                 sql.AppendLine("     , CD_MOKUTEKI");
+                sql.AppendLine("     , KB_MOKUTEKI");
                 sql.AppendLine("     , MJ_MOKUTEKI");
                 sql.AppendLine("  FROM TVWL221M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
@@ -737,6 +739,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+
         #endregion
 
         #region 非公開関数

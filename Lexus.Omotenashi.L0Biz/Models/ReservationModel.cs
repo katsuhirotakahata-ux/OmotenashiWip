@@ -3,11 +3,67 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
     public class ReservationModel
     {
+        #region コンストラクタ
+        public ReservationModel()
+        {
+        }
+
+        public ReservationModel(ReservationDTO dto)
+        {
+            CdYoyaku = dto.CdYoyaku;
+            CdKaisya = dto.CdKaisya;
+            CdTenpo = dto.CdTenpo;
+            CdOkyaku = dto.CdOkyaku;
+            DtYoyaku = dto.DtYoyaku;
+            TmYotei = dto.TmYotei;
+            KnOkyakuse = dto.KnOkyakuse;
+            KnOkyakume = dto.KnOkyakume;
+            KjOkyakum1 = dto.KjOkyakum1;
+            KjOkyakum2 = dto.KjOkyakum2;
+            KjRikusim = dto.KjRikusim;
+            KbNosyasyu = dto.KbNosyasyu;
+            CdNogyotai = dto.CdNogyotai;
+            NoNoseiri = dto.NoNoseiri;
+            MjSyamei = dto.MjSyamei;
+            KjColor = dto.KjColor;
+            CdColor = dto.CdColor;
+            KjSyaryopoint = dto.KjSyaryopoint;
+            CdMokuteki = dto.CdMokuteki;
+            MjMokua = dto.MjMokua;
+            MjMokup = dto.MjMokup;
+            CdNyushukko = dto.CdNyushukko;
+            MjDaisyame = dto.MjDaisyame;
+            KjHantenpo = dto.KjHantenpo;
+            KjTanto = dto.KjTanto;
+            KjMeka = dto.KjMeka;
+            DdSyknmanr = dto.DdSyknmanr;
+            DdSyodotor = dto.DdSyodotor;
+            NuSokoukm = dto.NuSokoukm;
+            MjMem = dto.MjMem;
+            MjSiyosya = dto.MjSiyosya;
+            CdStatus = dto.CdStatus;
+            CdVcl = dto.CdVcl;
+            CdCstmr = dto.CdCstmr;
+            CdTodoid = dto.CdTodoid;
+            CdTntsc = dto.CdTntsc;
+            NoTel = dto.NoTel;
+            DdHkyotei = dto.DdHkyotei;
+            TmHkyotei = dto.TmHkyotei;
+            DdSgyoed = dto.DdSgyoed;
+            TmSgyoed = dto.TmSgyoed;
+            KbExtbirth = dto.KbExtbirth;
+            KbExtecare = dto.KbExtecare;
+            KbExtvip = dto.KbExtvip;
+            MjSntagyme = dto.MjSntagyme;
+        }
+        #endregion
+
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -227,6 +283,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 引渡時間
         /// </summary>
         public string TmHkyotei { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        public string TmSgyoed { get; set; }
 
         /// <summary>
         /// 誕生日フラグ

@@ -1,0 +1,413 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Diagnostics;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    /// <summary>
+    /// 受付共通処理サービス
+    /// </summary>
+    public class ReceptionService : BaseService<L0ServiceContext, L0DbAccessContext>, IReceptionService
+    {
+        #region コンストラクタ
+        
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
+        public ReceptionService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+
+        #endregion
+
+        #region 公開定数
+        
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 正常終了
+            /// </summary>
+            public static readonly string Success = "0";
+
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            public static readonly string ExclusiveError = "7000";
+
+        }
+
+        #endregion
+
+
+        #region 公開関数
+        /// <summary>
+        /// 受付完了処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raihoId">来訪リストID</param>
+        /// <param name="syaryoId">車両ID</param>
+        /// <param name="useKokyakuId">顧客ID(使用者)</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <param name="uketukeId">受付ユーザーID</param>
+        /// <param name="workEndDate">作業終了年月日</param>
+        /// <param name="workEndTime">作業終了時間</param>
+        /// <returns>
+        /// 正常終了："0"
+        /// 排他エラー時："7000"
+        /// </returns>
+        public string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string workEndDate, string workEndTime)
+        {
+            // 排他チェック
+            string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                    , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                    , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+            if (!ReceptionStatusCheck(raitenTutiId, uketukeStaus))
+            {
+                return ResultCode.ExclusiveError;
+            }
+
+            ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
+            {
+                KaisyaCd = kaisyaCd,
+                TenpoCd = tenpoCd,
+                RaitenTutiId = raitenTutiId,
+                SyaryoId = syaryoId,
+                UseKokyakuId = useKokyakuId,
+                RaitenMokutekiCd = raitenMokutekiCd,
+                RaitenMokutekiName = raitenMokutekiName,
+                MatiazukariKbn = matiazukariKbn,
+                ModoriDate = modoriDate,
+                ModoriTime = modoriTime,
+                UketukeId = uketukeId,
+                WorkEndDate = workEndDate,
+                WorkEndTime = workEndTime
+            };
+
+            // 受付完了処理
+            this.DbContext.ReceptionRepository.ReceptionCompletion(dto);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知の受付ステータスチェック
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="statusList">チェック対象の受付ステータスリスト</param>
+        /// <returns>
+        /// 引数[raitenTutiId]に該当する来店通知の受付ステータスが引数[statusList]と一致する場合True
+        /// 上記外の場合はFalse
+        /// </returns>
+        public bool ReceptionStatusCheck(decimal raitenTutiId, string[] statusList)
+        {
+            if(statusList == null || statusList.Length == 0)
+            {
+                return true;
+            }
+
+            return this.DbContext.ReceptionRepository.ReceptionStatusCheck(raitenTutiId, statusList);
+        }
+
+        /// <summary>
+        /// 受付情報の仮登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <returns></returns>
+        public string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
+            , string matiazukariKbn, string modoriDate, string modoriTime)
+        {
+            // 排他チェック
+            string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                    , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                    , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+            if (!ReceptionStatusCheck(raitenTutiId, uketukeStaus))
+            {
+                return ResultCode.ExclusiveError;
+            }
+
+            ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
+            {
+                KaisyaCd = kaisyaCd,
+                TenpoCd = tenpoCd,
+                RaitenTutiId = raitenTutiId,
+                RaitenMokutekiCd = raitenMokutekiCd,
+                RaitenMokutekiName = raitenMokutekiName,
+                MatiazukariKbn = matiazukariKbn,
+                ModoriDate = modoriDate,
+                ModoriTime = modoriTime
+            };
+
+            // 受付完了処理
+            this.DbContext.ReceptionRepository.ReceptionTemporarilyRegister(dto);
+
+            return ResultCode.Success;
+        }
+
+
+        /// <summary>
+        /// 来店客リストよりメインとなる顧客IDを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>メイン顧客の顧客ID</returns>
+        public decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId)
+        {
+            return this.DbContext.ReceptionRepository.GetRaitenKyakuMeinKyakuId(raitenTutiId);
+        }
+
+        /// <summary>
+        /// 戻り先の受付ｽﾃｰﾀｽを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        public string GetUndoUketukeStatus(decimal raitenTutiId)
+        {
+            TVWL225TDTO dto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+
+            // 「お出迎えスタッフコード」「受付時来店目的コード」が共に設定されている場合、受付ｽﾃｰﾀｽ「20：ウォッチ受付済」を返却
+            if (!string.IsNullOrWhiteSpace(dto.CdWelst) && !string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete;
+            }
+
+            //「お出迎えスタッフコード」のみ設定されている場合、受付ｽﾃｰﾀｽ「10：お出迎え中」を返却
+            if (!string.IsNullOrWhiteSpace(dto.CdWelst) && string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.Welcome;
+            }
+
+            //「受付時来店目的コード」のみ設定されている場合、受付ｽﾃｰﾀｽ「00：未処理」を返却
+            if (string.IsNullOrWhiteSpace(dto.CdWelst) && !string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+            }
+
+            return L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+        }
+
+        /// <summary>
+        /// 洗車予約の取得処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="KbWashMoto">洗車予約取得元区分</param>
+        /// <returns></returns>
+        public WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("GetCarWashReservation Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}, KbWashMoto:{3}", cdKaisya, cdTenpo, raitenTutiId, KbWashMoto));
+
+            // 来店通知テーブルを取得
+            TVWL225TDTO raitenTutiDto =  this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+
+            WashWaitInfo washWaitInfo;
+
+            // 洗車予約が取得済みか判断
+            if (raitenTutiDto.NoWash != null  && raitenTutiDto.NoWash != 0)
+            {
+                // 洗車予約取得済みの場合、来店通知テーブルに保持している作業完了日時を返却する
+                string workEnd = raitenTutiDto.DdSgyoed + raitenTutiDto.TmSgyoed;
+                DateTime dtWorkEnd;
+                DateTime.TryParseExact(workEnd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None, out dtWorkEnd);
+
+                washWaitInfo = new WashWaitInfo()
+                {
+                    WashNo = (int)raitenTutiDto.NoWash,
+                    WashEndTime = dtWorkEnd
+                };
+
+                Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return washWaitInfo;
+            }
+
+            // 洗車予約が未取得の場合洗車予約を作成する
+            washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, raitenTutiId, raitenTutiDto.CdVcl);
+
+            // 取得した値で来店通知テーブルの洗車予約情報を更新
+            this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiId, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), KbWashMoto);
+
+            Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            // 作業完了日時を返却する
+            return washWaitInfo;
+        }
+
+        /// <summary>
+        /// 洗車予約のキャンセル処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="KbWashMoto">洗車予約取得元区分</param>
+        /// <returns>処理結果</returns>
+        public int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("CarWashReservationCancel Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}, KbWashMoto:{3}", cdKaisya, cdTenpo, raitenTutiId, KbWashMoto));
+
+            int ret = 0;
+
+            // 来店通知テーブルを取得
+            TVWL225TDTO raitenTutiDto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+
+            // 予約取得元が指定されている場合
+            if (!string.IsNullOrWhiteSpace(KbWashMoto))
+            {
+                if (KbWashMoto != raitenTutiDto.KbWashMoto)
+                {
+                    // 指定値とDB値が一致しない場合はキャンセル処理は行わない。
+                    Log.Trace(string.Format("CarWashReservationCancel End. elapsed:{0} source does not match", watch.Elapsed.ToString("s'.'ffff")));
+                    return ret;
+                }
+            }
+
+            // 洗車予約が取得済みか判断
+            if (raitenTutiDto.NoWash == null || raitenTutiDto.NoWash == 0)
+            {
+                // 洗車予約未取得場合はキャンセル処理は行わない。
+                Log.Trace(string.Format("CarWashReservationCancel End. elapsed:{0} No Reservation", watch.Elapsed.ToString("s'.'ffff")));
+                return ret;
+            }
+
+            // 洗車予約のキャンセル
+            ret = this.ServiceContext.VehicleWash.SetReservWashCancel(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiId);
+
+            // 来店通知テーブルの洗車予約情報をクリアする
+            ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiId, string.Empty, string.Empty, string.Empty, string.Empty);
+
+            Log.Trace(string.Format("CarWashReservationCancel End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知情報削除・非通知時の受付情報のクリア処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int VisitChipDelOrHttClearReceptionInfo(string cdKaisya, string cdTenpo, decimal raitenTutiId)
+        {
+            Log.Trace(string.Format("ClearReceptionInfo Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}", cdKaisya, cdTenpo, raitenTutiId));
+            
+            int ret = 0;
+            var watch = Stopwatch.StartNew();
+
+            // 来店通知テーブルを取得
+            TVWL225TDTO raitenTutiDto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+
+            if (raitenTutiDto.NoWash == null || raitenTutiDto.NoWash == 0)
+            {
+                // 洗車予約未取得場合はキャンセル処理は行わない。
+                Log.Trace(string.Format("ClearReceptionInfo End. elapsed:{0} No Reservation", watch.Elapsed.ToString("s'.'ffff")));
+                return ret;
+            }
+
+            // 「待ち預り区分」「戻り予定日時」「戻り予定時間」をクリアする
+            ret = this.DbContext.ReceptionRepository.ClearReceptionInfo(raitenTutiId);
+
+            Log.Trace(string.Format("ClearReceptionInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
+
+        /// <summary>
+        /// 受付情報変更時の洗車予約確定処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int CarWashReservComplete(string cdKaisya, string cdTenpo, decimal raitenTutiId)
+        {
+            Log.Trace(string.Format("CarWashReservComplete Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}", cdKaisya, cdTenpo, raitenTutiId));
+
+            int ret = 0;
+            var watch = Stopwatch.StartNew();
+
+            // 来店通知テーブルを取得
+            TVWL225TDTO raitenTutiDto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+            
+            // 予約有無
+            if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(raitenTutiDto.FgYotei))
+            {
+                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return ret;
+            }
+
+            // 来店目的区分を取得
+            DataTable dt = this.DbContext.ReceptionRepository.GetKbRaitenMokuteki(cdKaisya, cdTenpo, raitenTutiDto.CdUmokuteki);
+
+            if (dt.Rows.Count == 0)
+            {
+                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return ret;
+            }
+
+            string kbMokuteki = dt.Rows[0]["KB_MOKUTEKI"].ToString();
+            if (!L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash.Equals(kbMokuteki) && !L2Constant.TVWL221MConst.KB_MOKUTEKI.Service.Equals(kbMokuteki))
+            {
+                // 来店目的が洗車/サービス以外の場合
+                // 無料洗車をキャンセルする
+                this.CarWashReservationCancel(cdKaisya, cdTenpo, raitenTutiId, string.Empty);
+            }
+            else
+            {
+                // 来店目的が洗車/サービスの場合
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiDto.KbUmatigaisyutu))
+                {
+                    DateTime mDate;
+                    DateTime mTime;
+                    DateTime.TryParseExact(raitenTutiDto.DdUmodori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                    DateTime.TryParseExact(raitenTutiDto.TmUmodori, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+
+                    DateTime WashCompTime = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, mTime.Second);
+                    WashWaitInfo washWaitInfo = this.ServiceContext.VehicleWash.SetReservWash(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiDto.CdRtt, WashCompTime);
+                    
+                    // 取得した値で来店通知テーブルの洗車予約情報を更新
+                    this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiId, washWaitInfo.WashNo.ToString(), washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                }
+            }
+
+            Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
+        #endregion
+    }
+}

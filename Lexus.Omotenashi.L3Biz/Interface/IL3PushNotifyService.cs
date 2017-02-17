@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.L3Biz.Service.Api;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -97,6 +98,32 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="aftTArea"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea);
+        
+        /// <summary>
+        /// 洗車拭上通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="statusCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyCarWashWipeUp(string funcId, CommonKey ck, string statusCd);
 
+        /// <summary>
+        /// 作業状況通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cmnKey"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVehicleWorkStatus(string funcId, CommonKey ck, List<string> rttIdList);
+
+        /// <summary>
+        /// ＳＭＢ洗車予約通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cmnKey"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck);
     }
 }

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
@@ -95,6 +96,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
             model.serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
             model.KbService = this.DbContext.SC9L10101Repository.GetServiceKb(kaisyaCd, tenpoCd);
+            model.DtKosin = this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyskuDt);
 
             foreach (SC9L10101DTO dto in model.reservationList)
             {
@@ -130,12 +132,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 車名を短縮する処理
                 dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
-
-                // データ更新日時をセットする
-                if (model.DtKosin < dto.DtKosin)
-                {
-                    model.DtKosin = dto.DtKosin;
-                }
             }
             return model;
         }
@@ -432,6 +428,38 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL010T kaisyaCd:{0}, cstmrCd:{1})", kaisyaCd, cstmrCd));
             }
+        }
+
+        /// <summary>
+        /// 来店予定リストを削除する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>
+        public int DeleteReservation(string kaisyaCd, string tenpoCd, string yoyakuCd)
+        {
+            // 現在の予約情報を取得
+            SC9L10101DTO dto = this.DbContext.SC9L10101Repository.GetReservationList(yoyakuCd);
+            
+            // ToDoリストを削除
+            this.DbContext.SC9L10101Repository.DeleteTVWL014T(yoyakuCd);
+
+            // 洗車予約キャンセル
+            if (dto.KbMokuteki == MokutekiSensya)
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
+                l0Context.VehicleWash.SetReservWashCancel(kaisyaCd, tenpoCd, "1", decimal.Parse(dto.CdVcl), decimal.Parse(yoyakuCd), null);
+            }
+
+            // 来店予定リストを削除
+            int del101tCount = this.DbContext.SC9L10101Repository.DeleteTVWL101T(yoyakuCd);
+            // 削除出来なかった場合はエラーを返します
+            if (del101tCount == 0)
+            {
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL101T yoyakuCd:{0})", yoyakuCd));
+            }
+
+
+            return 0;
         }
 
         /// <summary>

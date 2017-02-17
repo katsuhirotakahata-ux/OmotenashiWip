@@ -101,6 +101,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :KB_EXTECARE AS KB_EXTECARE,");
                         sb.AppendLine(" :KB_EXTVIP AS KB_EXTVIP,");
                         sb.AppendLine(" :MJ_SNTAGYME AS MJ_SNTAGYME,");
+                        sb.AppendLine(" :DD_SGYOED AS DD_SGYOED,");
+                        sb.AppendLine(" :TM_SGYOED AS TM_SGYOED,");
                         sb.AppendLine(" :DT_SAKUSEI AS DT_SAKUSEI,");
                         sb.AppendLine(" :DT_KOSIN AS DT_KOSIN,");
                         sb.AppendLine(" :CD_SKSIKINO AS CD_SKSIKINO,");
@@ -108,11 +110,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
-                        sb.AppendLine("  and TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU ");
                         sb.AppendLine("  and TVWL101T.CD_SMBYOYAKU = SMB.CD_SMBYOYAKU) ");
                         sb.AppendLine("  WHEN MATCHED THEN");
                         sb.AppendLine("  UPDATE SET");
                         sb.AppendLine("  TVWL101T.CD_OKYAKU = SMB.CD_OKYAKU,");
+                        sb.AppendLine("  TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU,");
                         sb.AppendLine("  TVWL101T.TM_YOTEI = SMB.TM_YOTEI,");
                         sb.AppendLine("  TVWL101T.KN_OKYAKUSE = SMB.KN_OKYAKUSE,");
                         sb.AppendLine("  TVWL101T.KN_OKYAKUME = SMB.KN_OKYAKUME,");
@@ -151,6 +153,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.KB_EXTECARE = SMB.KB_EXTECARE,");
                         sb.AppendLine("  TVWL101T.KB_EXTVIP = SMB.KB_EXTVIP,");
                         sb.AppendLine("  TVWL101T.MJ_SNTAGYME = SMB.MJ_SNTAGYME,");
+                        sb.AppendLine("  TVWL101T.DD_SGYOED= SMB.DD_SGYOED,");
+                        sb.AppendLine("  TVWL101T.TM_SGYOED= SMB.TM_SGYOED,");
+                        sb.AppendLine("  TVWL101T.KB_DELETE= '0',");
                         sb.AppendLine("  TVWL101T.DT_KOSIN = SMB.DT_KOSIN,");
                         sb.AppendLine("  TVWL101T.CD_KSNKINO = SMB.CD_KSNKINO");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
@@ -200,6 +205,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" KB_EXTECARE,");
                         sb.AppendLine(" KB_EXTVIP,");
                         sb.AppendLine(" MJ_SNTAGYME,");
+                        sb.AppendLine(" DD_SGYOED,");
+                        sb.AppendLine(" TM_SGYOED,");
+                        sb.AppendLine(" KB_DELETE,");
                         sb.AppendLine(" DT_SAKUSEI,");
                         sb.AppendLine(" DT_KOSIN,");
                         sb.AppendLine(" CD_SKSIKINO,");
@@ -250,6 +258,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.KB_EXTECARE,");
                         sb.AppendLine(" SMB.KB_EXTVIP,");
                         sb.AppendLine(" SMB.MJ_SNTAGYME,");
+                        sb.AppendLine(" SMB.DD_SGYOED,");
+                        sb.AppendLine(" SMB.TM_SGYOED,");
+                        sb.AppendLine(" '0',");
                         sb.AppendLine(" SMB.DT_SAKUSEI,");
                         sb.AppendLine(" SMB.DT_KOSIN,");
                         sb.AppendLine(" SMB.CD_SKSIKINO,");
@@ -257,50 +268,52 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":CD_KAISYA", dto.CdKaisya);
-                        command.Add(":CD_TENPO", dto.CdTenpo);
-                        command.Add(":CD_OKYAKU", dto.CdOkyaku);
-                        command.Add(":DT_YOYAKU", dto.DtYoyaku);
-                        command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku);
-                        command.Add(":TM_YOTEI", dto.TmYotei);
-                        command.Add(":KN_OKYAKUSE", dto.KnOkyakuse);
-                        command.Add(":KN_OKYAKUME", dto.KnOkyakume);
-                        command.Add(":KJ_OKYAKUM1", dto.KjOkyakum1);
-                        command.Add(":KJ_OKYAKUM2", dto.KjOkyakum2);
-                        command.Add(":CD_NORIKUSI", dto.CdNorikusi);
-                        command.Add(":KJ_RIKUSIM", dto.KjRikusim);
-                        command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
-                        command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
-                        command.Add(":CD_NOGYOTAID", dto.CdNogyotaid);
-                        command.Add(":NO_NOSEIRI", dto.NoNoseiri);
-                        command.Add(":MJ_SYAMEI", dto.MjSyamei);
-                        command.Add(":KJ_COLOR", dto.KjColor);
-                        command.Add(":CD_COLOR", dto.CdColor);
-                        command.Add(":CD_MOKUTEKI", dto.CdMokuteki);
-                        command.Add(":MJ_MOKUA", dto.MjMokua);
-                        command.Add(":MJ_MOKUP", dto.MjMokup);
-                        command.Add(":CD_NYUSYUKKO", dto.CdNyushukko);
-                        command.Add(":MJ_DAISYAME", dto.MjDaisyame);
-                        command.Add(":KJ_BUNRUI", dto.KjBunrui);
-                        command.Add(":KJ_HANTENPO", dto.KjHantenpo);
-                        command.Add(":KJ_TANTO", dto.KjTanto);
-                        command.Add(":KJ_MEKA", dto.StallKjSyainmei);
+                        command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
+                        command.Add(":CD_TENPO", dto.CdTenpo ?? string.Empty);
+                        command.Add(":CD_OKYAKU", dto.CdOkyaku ?? string.Empty);
+                        command.Add(":DT_YOYAKU", dto.DtYoyaku ?? "99999999");
+                        command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku ?? string.Empty);
+                        command.Add(":TM_YOTEI", dto.TmYotei ?? "0000");
+                        command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
+                        command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
+                        command.Add(":KJ_OKYAKUM1", dto.KjOkyakum1 ?? string.Empty);
+                        command.Add(":KJ_OKYAKUM2", dto.KjOkyakum2 ?? string.Empty);
+                        command.Add(":CD_NORIKUSI", dto.CdNorikusi ?? string.Empty);
+                        command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
+                        command.Add(":KB_NOSYASYU", dto.KbNosyasyu ?? string.Empty);
+                        command.Add(":CD_NOGYOTAI", dto.CdNogyotai ?? string.Empty);
+                        command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
+                        command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
+                        command.Add(":MJ_SYAMEI", dto.MjSyamei ?? string.Empty);
+                        command.Add(":KJ_COLOR", dto.KjColor ?? string.Empty);
+                        command.Add(":CD_COLOR", dto.CdColor ?? string.Empty);
+                        command.Add(":CD_MOKUTEKI", dto.CdMokuteki ?? string.Empty);
+                        command.Add(":MJ_MOKUA", dto.MjMokua ?? string.Empty);
+                        command.Add(":MJ_MOKUP", dto.MjMokup ?? string.Empty);
+                        command.Add(":CD_NYUSYUKKO", dto.CdNyushukko ?? string.Empty);
+                        command.Add(":MJ_DAISYAME", dto.MjDaisyame ?? string.Empty);
+                        command.Add(":KJ_BUNRUI", dto.KjBunrui ?? string.Empty);
+                        command.Add(":KJ_HANTENPO", dto.KjHantenpo ?? string.Empty);
+                        command.Add(":KJ_TANTO", dto.KjTanto ?? string.Empty);
+                        command.Add(":KJ_MEKA", dto.StallKjSyainmei ?? string.Empty);
                         command.Add(":DD_SYKNMANR", dto.DdSyknmanr);
                         command.Add(":DD_SYODOTOR", dto.DdSyodotor);
-                        command.Add(":NU_SOUKOUKM", dto.NuSokoukm);
-                        command.Add(":MJ_SIYOSYA", dto.MjSiyosya);
-                        command.Add(":CD_STATUS", dto.CdStatus);
-                        command.Add(":CD_VCL", dto.CdVcl);
-                        command.Add(":CD_CSTMR", dto.CdCstmr);
-                        command.Add(":CD_TODOID", dto.CdTodoid);
-                        command.Add(":CD_TNTSC", dto.CdTntsc);
-                        command.Add(":NO_TEL", dto.NoTel);
-                        command.Add(":DD_HKYOTEI", dto.DdHkyotei);
-                        command.Add(":TM_HKYOTEI", dto.TmHkyotei);
-                        command.Add(":KB_EXTBIRTH", dto.KbExtbirth);
-                        command.Add(":KB_EXTECARE", dto.KbExtecare);
-                        command.Add(":KB_EXTVIP", dto.KbExtvip);
-                        command.Add(":MJ_SNTAGYME", dto.MjSntagyme);
+                        command.Add(":NU_SOUKOUKM", dto.NuSokoukm ?? string.Empty);
+                        command.Add(":MJ_SIYOSYA", dto.MjSiyosya ?? string.Empty);
+                        command.Add(":CD_STATUS", dto.CdStatus ?? string.Empty);
+                        command.Add(":CD_VCL", dto.CdVcl ?? string.Empty);
+                        command.Add(":CD_CSTMR", dto.CdCstmr ?? string.Empty);
+                        command.Add(":CD_TODOID", dto.CdTodoid ?? string.Empty);
+                        command.Add(":CD_TNTSC", dto.CdTntsc ?? string.Empty);
+                        command.Add(":NO_TEL", dto.NoTel ?? string.Empty);
+                        command.Add(":DD_HKYOTEI", dto.DdHkyotei ?? string.Empty);
+                        command.Add(":TM_HKYOTEI", dto.TmHkyotei ?? string.Empty);
+                        command.Add(":KB_EXTBIRTH", dto.KbExtbirth ?? "0");
+                        command.Add(":KB_EXTECARE", dto.KbExtecare ?? "0");
+                        command.Add(":KB_EXTVIP", dto.KbExtvip ?? "0");
+                        command.Add(":MJ_SNTAGYME", dto.MjSntagyme ?? string.Empty);
+                        command.Add(":DD_SGYOED", dto.DD_SGYOED ?? string.Empty);
+                        command.Add(":TM_SGYOED", dto.TM_SGYOED ?? string.Empty);
                         command.Add(":DT_SAKUSEI", strNow);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_SKSIKINO", this.ProgramId);
@@ -531,7 +544,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
-        /// 来店予定DBから削除
+        /// 来店予定DBから論理削除(削除フラグに"1"をセット)
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
@@ -559,7 +572,8 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                         // 
                         // 
-                        sb.AppendLine("  DELETE FROM TVWL101T");
+                        sb.AppendLine("  UPDATE TVWL101T");
+                        sb.AppendLine("  SET TVWL101T.KB_DELETE = '1' ");
                         sb.AppendLine("  WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
                         sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO ");
                         sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause +  ")");

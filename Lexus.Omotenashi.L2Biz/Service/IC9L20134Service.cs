@@ -8,6 +8,8 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -140,9 +142,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="retCode">終了コード</param>
         /// <param name="msg">メッセージ</param>
+        /// <param name="tmSagyoed">作業終了時間</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate)
+        public IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, string tmSagyoed, DateTime rcvDate)
         {
             // Responseクラス生成
             IC9L20134ResponseXmlData createResponse = new IC9L20134ResponseXmlData();
@@ -158,7 +161,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             IC9L20134ResponseXmlData.RootDetail createRespDetail = new IC9L20134ResponseXmlData.RootDetail()
             {
                 ResultCode = retCode,
-                Message = msg
+                Message = msg,
+                TmSagyoEd = tmSagyoed
             };
 
             //Header,Detailにセットした値をResponseに反映
@@ -167,6 +171,25 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //生成したResponseオブジェクトを返却
             return createResponse;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの無料洗車予約情報を更新する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <param name="waitInfo">洗車情報</param>
+        /// <param name="isCancel">キャンセルか否か</param>
+        /// <returns></returns>
+        public void UpdateCarWashInfo(decimal notifyVisitId, WashWaitInfo waitInfo, bool isCancel)
+        {
+            if (isCancel)
+            {
+                this.DbContext.IC9L20134Repository.UpdateCarWashInfo(notifyVisitId, string.Empty, string.Empty, string.Empty);
+            }
+            else
+            {
+                this.DbContext.IC9L20134Repository.UpdateCarWashInfo(notifyVisitId, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, waitInfo.WashEndTime.ToString("yyyyMMdd"), waitInfo.WashEndTime.ToString("HHmm"));
+            }
         }
         #endregion
     }

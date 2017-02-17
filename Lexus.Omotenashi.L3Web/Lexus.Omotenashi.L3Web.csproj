@@ -131,6 +131,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\DebugApiController.cs" />
     <Compile Include="Controllers\DebugWebServiceController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
@@ -530,6 +531,7 @@
     <Content Include="Web_goguchi_taka.config">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Views\DebugApi\Index.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

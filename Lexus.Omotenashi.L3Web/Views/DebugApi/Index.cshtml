@@ -1,0 +1,333 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>DummyLoginテストページ</title>
+    
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    <script>
+
+        $(function () {
+
+            $("#IC9L30907").on('click', function () { // 洗車拭上リスト取得IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    syain: ["CdSyain", $('#IC9L30907_syain').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30907', obj);
+            });
+            $("#AC9L30601_1").on('click', function () {  // 回送指示
+                var obj = { valueType: $('#valueType').val(), aKaisya: $('#kaisya').val(), aTenpo: $('#tenpo').val(), vcl: $('#AC9L30601_1_vcl').val(), aRtt: $('#AC9L30601_1_rtt').val(), aSiji: $('#AC9L30601_1_siji').val(), aOrg: $('#AC9L30601_1_org').val(), aDst: $('#AC9L30601_1_dst').val() }
+                post('DebugApi/AC9L30601_1', obj);
+            });
+            $("#AC9L30601_2").on('click', function () {  // 回送応対
+                var obj = { valueType: $('#valueType').val(), aKaisya: $('#kaisya').val(), aTenpo: $('#tenpo').val(), vcl: $('#AC9L30601_2_vcl').val(), aRtt: $('#AC9L30601_2_rtt').val(), aSiji: $('#AC9L30601_2_siji').val(), aSyain: $('#AC9L30601_2_syain').val() }
+                post('DebugApi/AC9L30601_2', obj);
+            });
+            $("#AC9L30312").on('click', function () {  // ステータス初期登録
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30312_vcl').val(), rtt: $('#AC9L30312_rtt').val(), cstmr: $('#AC9L30312_cstmr').val(), parea: $('#AC9L30312_parea').val() }
+                post('DebugApi/AC9L30312', obj);
+            });
+            $("#AC9L30408").on('click', function () {  // エリア空き情報取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val() }
+                post('DebugApi/AC9L30408', obj);
+            });
+            $("#AC9L30401").on('click', function () {  // エリア空き情報取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30401_vcl').val(), nextPArea: $('#AC9L30401_parea').val() }
+                post('DebugApi/AC9L30401', obj);
+            });
+            $("#AC9L30503-1").on('click', function () {  // 洗車待ち時間取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val() }
+                post('DebugApi/AC9L30503_1', obj);
+            });
+            $("#AC9L30503-2").on('click', function () {  // 外出中リスト取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val() }
+                post('DebugApi/AC9L30503_2', obj);
+            });
+            $("#IC9L30414").on('click', function () { // 洗車待ち時間取得IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30414', obj);
+            });
+            $('#IC9L30605').on('click', function () { // 回送応対登録IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    operation: ["KbnOperation", $('#IC9L30605_ans').val()],
+                    vehicle: ["CdVehicle", $('#IC9L30605_vcl').val()],
+                    rtt: ["CdNotifyVisit", $('#IC9L30605_rtt').val()],
+                    staff: ["CdStaff", $("#IC9L30605_syain").val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30605', obj);
+            });
+            $("#IC9L30413").on('click', function () { // 駐車エリア取得IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30413', obj);
+            });
+
+            $("#AC9L30409").on('click', function () {  // 車両位置情報
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl1: $('#AC9L30409_vcl1').val(), vcl2: $('#AC9L30409_vcl2').val(), vcl3: $('#AC9L30409_vcl3').val() }
+                post('DebugApi/AC9L30409', obj);
+            });
+            $("#IC9L30329").on('click', function () { // 顧客詳細情報取得
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    rtt: ["CdNotifyVisit", $('#IC9L30329_rtt').val()],
+                    cstmr: ["CustomerId", $('#IC9L30329_cstmr').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30329', obj);
+            });
+            $("#IC9L30909").on('click', function () { // 洗車拭上実績登録IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    rtt: ["CdNotifyVisit", $('#IC9L30909_rtt').val()],
+                    vcl: ["CdVehicle", $('#IC9L30909_vcl').val()],
+                    stts: ["CdStatus", $('#IC9L30909_stts').val()],
+                    syain: ["CdSyain", $('#IC9L30909_syain').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30909', obj);
+            });
+
+            function post(controller, data) {
+
+                var ajaxDo = $.ajax({
+                    type: "POST",
+                    url: controller,
+                    data: JSON.stringify(data),
+                    contentType: "application/json; charset=utf-8",
+
+                })
+                .done(function (data, textStatus, xhr) {
+                    alert(data);
+                })
+                .fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert(getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                })
+                .always(function (XMLHttpRequest, textStatus) {
+
+                });
+                return ajaxDo;
+            }
+            function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
+                if (errorThrown && errorThrown.message) {
+                    return errorThrown.message;
+                }
+                if (XMLHttpRequest.statusText) {
+                    return XMLHttpRequest.statusText;
+                }
+            }
+            function generateXmlRequest(detail) {
+                var xml = '<?xml version="1.0" encoding="utf-16"?><Request xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><Head><TransmissionDate>';
+                var now = new Date();
+                var month = Number(now.getMonth()) + 1;
+                xml += now.getFullYear() + '/' + ("0" + month).slice(-2) + '/' + ("0" + now.getDate()).slice(-2) + ' ' + ("0" + now.getHours()).slice(-2) + ':' + ("0" + now.getMinutes()).slice(-2) + ':' + ("0" + now.getSeconds()).slice(-2);
+                xml += '</TransmissionDate></Head><Detail>';
+                $.each(detail, function (index, elem) {
+                    xml += "<" + elem[0] + ">" + elem[1] + "</" + elem[0] + ">";
+                });
+                xml += "</Detail></Request>";
+                return xml;
+            }
+        });
+
+</script>
+
+</head>
+<body style="background-color:silver;margin:0;padding:0;height:1000px;overflow:hidden;">
+  
+  <!-- ヘッダー -->
+　<div style="background:linear-gradient(#000, #303030);height:80px;padding:0;margin:0;margin-top:-18px;">
+     <div style="color:white;text-align:center;font-size:32pt;padding:15px;">
+         Debug API
+     </div>
+　</div>
+   
+  <!-- ボディ -->
+    <div style="height: 85%; width: 99.6%; background-color: #808080; padding: 0%; margin: 0.2%; overflow:auto;">
+
+        <div style="font-size: 18pt; padding-top: 10px;margin-left:10px;height:42px;">
+            <div style="display: inline-block;">会社コード</div>
+            <div style="display: inline-block; margin-left: 25px;">
+                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="kaisya" value="01" /></div>
+            <div style="display: inline-block; margin-left: 55px;">店舗コード</div>
+            <div style="display: inline-block; margin-left: 25px;">
+                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="tenpo" value="77 " /></div>
+            <div style="display: inline-block; margin-left: 55px;">パラメータType</div>
+            <div style="display: inline-block; margin-left: 25px;">
+                <select class="ddp" id="valueType" >
+                    <option value="0">0:null</option>
+                    <option value="1">1:String.Empty</option>
+                </select></div>
+        </div>
+        
+        <div class="tr"><!-- 洗車拭上リスト取得IF -->
+            <div class="mTitle">洗車拭上リスト取得IF</div><div id="IC9L30907" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">社員コード</div><div><input type="text" class="mItemValue" id="IC9L30907_syain" style="width:120px;" value="" /></div>
+            <div style="width:1280px"></div>
+        </div>
+
+        <div class="tr"><!-- 洗車拭上実績登録IF -->
+            <div class="mTitle">洗車拭上実績登録IF</div><div id="IC9L30909" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ID</div><div><input type="text" class="mItemValue" id="IC9L30909_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ID</div><div><input type="text" class="mItemValue" id="IC9L30909_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">ステータスコード</div><div><input type="text" class="mItemValue" id="IC9L30909_stts" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">社員コード</div><div><input type="text" class="mItemValue" id="IC9L30909_syain" style="width:120px;" value="" /></div>
+            <div style="width:520px"></div>
+        </div>
+
+        <div class="tr"> <!-- 回送指示 -->
+            <div class="mTitle">回送指示/取消   </div><div id="AC9L30601_1" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_1_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_1_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">指示区分</div>
+            <div><select class="ddp" id="AC9L30601_1_siji" >
+                    <option value="0">0:回送指示 登録</option>
+                    <option value="1">1:回送指示 取消</option>
+                    <option value="2">2:Value Error</option>
+                    <option value="">null:パラメータエラー</option>
+                </select></div>
+            <div class="mItemTitle">回送元      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_org" value="" /></div>
+            <div class="mItemTitle">回送先      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_dst" value="" /></div>
+            <div style="width:320px"></div>
+        </div>
+  
+        <div class="tr"> <!-- 回送応対 -->
+            <div class="mTitle">回送応答/取消   </div><div id="AC9L30601_2" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_2_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">指示区分</div>
+            <div><select class="ddp" id="AC9L30601_2_siji" >
+                    <option value="2">2:回送応対 登録</option>
+                    <option value="3">3:回送応対 取消</option>
+                </select></div>
+            <div class="mItemTitle">応対社員    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_syain" value="" /></div>
+            <div style="width:525px"></div>
+        </div>
+
+        <div class="tr"> <!-- ステータス初期登録 -->
+            <div class="mTitle">ステータス初期登録   </div><div id="AC9L30312" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30312_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">顧客ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30312_cstmr" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ　　</div><div><input type="text" class="mItemValue" id="AC9L30312_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle" style="width:180px">駐車エリアコード</div><div><input type="text" class="mItemValue" id="AC9L30312_parea" value="" /></div>
+            <div style="width:500px"></div>
+
+        </div>
+
+        <div class="tr"> <!-- エリア空き情報取得 -->
+            <div class="mTitle">エリア空き情報取得   </div><div id="AC9L30408" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"> <!-- 駐車場エリア登録 -->
+            <div class="mTitle">駐車場エリア登録   </div><div id="AC9L30401" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ　　</div><div><input type="text" class="mItemValue" id="AC9L30401_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle" style="width:180px">駐車エリアコード</div><div><input type="text" class="mItemValue" id="AC9L30401_parea" value="" /></div>
+            <div style="width:1000px"></div>
+
+        </div>
+
+        <div class="tr"> <!-- 洗車待ち時間取得 -->
+            <div class="mTitle">洗車待ち時間取得   </div><div id="AC9L30503-1" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"> <!-- 外出中リスト取得 -->
+            <div class="mTitle">外出中リスト取得   </div><div id="AC9L30503-2" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"><!-- 洗車待ち時間取得IF -->
+            <div class="mTitle">洗車待ち時間取得IF　</div><div id="IC9L30414" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"><!-- 回送応対登録IF -->
+            <div class="mTitle">回送応対登録IF</div><div id="IC9L30605" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="IC9L30605_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="IC9L30605_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">指示区分</div>
+            <div><select class="ddp" id="IC9L30605_ans" >
+                    <option value="2">2:回送応対 登録</option>
+                    <option value="3">3:回送応対 取消</option>
+                    <option value="4">4:回送応対 完了</option>
+                </select></div>
+            <div class="mItemTitle">応対社員    </div><div><input type="text" class="mItemValue" id="IC9L30605_syain" value="" /></div>
+            <div style="width:525px"></div>
+        </div>
+
+        <div class="tr"><!-- 駐車エリア情報IF -->
+            <div class="mTitle">駐車エリア情報IF　</div><div id="IC9L30413" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"> <!-- 車両位置情報 -->
+            <div class="mTitle">車両位置情報   </div><div id="AC9L30409" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ1 </div><div><input type="text" class="mItemValue" id="AC9L30409_vcl1" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ2 </div><div><input type="text" class="mItemValue" id="AC9L30409_vcl2" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ3 </div><div><input type="text" class="mItemValue" id="AC9L30409_vcl3" style="width:120px;" value="" /></div>
+            <div style="width:750px"></div>
+        </div>
+
+        <div class="tr"><!-- 顧客詳細情報取得 -->
+            <div class="mTitle">顧客詳細情報取得</div><div id="IC9L30329" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">来店通知ID</div><div><input type="text" class="mItemValue" id="IC9L30329_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">顧客ID</div><div><input type="text" class="mItemValue" id="IC9L30329_cstmr" style="width:120px;" value="" /></div>
+            <div style="width:1000px"></div>
+        </div>
+    </div>
+
+  <style type="text/css">
+      .tr {
+          height:56px; width: 1900px;background:silver;  margin: 7px; text-align: center; font-size: 18pt; border-radius: 8px; color:black;
+      }
+      .tr > div {
+          display:inline-block;
+      }
+      .mTitle {
+          height:55px; width: 200px;margin: 5px; text-align: left; font-size: 16pt;
+      }
+      .mItemTitle {
+           margin-left: 0px; font-size: 16pt; width:120px;
+      }
+      .mItemValue {
+          font-size: 16pt; height: 28px; width:70px;
+      }
+      .mbtn {
+          height:45px; width: 120px; background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84); margin: 6px; text-align: center; font-size: 16pt; border-radius: 8px; color:white;cursor:pointer;
+      }
+      .mbtn > div{
+          padding-top: 8px; font-size: 12pt;
+      }
+      .ddp {
+          font-size:14pt; height:36px; 
+      }  
+  </style>
+
+</body>
+</html>

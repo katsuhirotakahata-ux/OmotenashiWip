@@ -59,6 +59,286 @@ namespace Lexus.Omotenashi.L0DbAccess
             return MainChipNo;
         }
 
+
+        /// <summary>
+        /// 車両IDを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public DataTable GetVclId(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("--車両IDが登録されているか確認する");
+            sb.AppendLine("SELECT CD_VCL ");
+            sb.AppendLine("     , DT_KENTI ");
+            sb.AppendLine("     , DD_SGYOED ");
+            sb.AppendLine("  FROM TVWL225T ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("   AND CD_RTT    = :CD_RTT ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+            command.Add(":CD_RTT", rttCd);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+
+        /// <summary>
+        /// 車両ステータスの件数を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public int GetVclStatusTableCount(string kaisyaCd, string tenpoCd, decimal cdVcl)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("--車両IDが登録されているか確認する");
+            sb.AppendLine("SELECT CD_VCL ");
+            sb.AppendLine("  FROM TVWL306T ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_VCL", cdVcl);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt.Rows.Count;
+        }
+
+        /// <summary>
+        /// 車両ステータステーブル登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="workNo"></param>
+        /// <returns></returns>
+        public int CreateVehicleStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, int workactNo)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス追加(AC9L30312) ");
+            sb.AppendLine(" INSERT INTO TVWL306T                              ");
+            sb.AppendLine("   (                                               ");
+            sb.AppendLine("     CD_KAISYA,                                    ");
+            sb.AppendLine("     CD_VCL,                                       ");
+            sb.AppendLine("     CD_TENPO,                                     ");
+            sb.AppendLine("     CD_RTT,                                       ");
+            sb.AppendLine("     CD_PAREA,                                     ");
+            sb.AppendLine("     KB_KAISOST,                                   ");
+            sb.AppendLine("     CD_STTSWORK,                                  ");
+            sb.AppendLine("     DT_DELIVERY,                                  ");
+            sb.AppendLine("     DT_KSIJI,                                     ");
+            sb.AppendLine("     CD_ORGPAREA,                                  ");
+            sb.AppendLine("     CD_DSTPAREA,                                  ");
+            sb.AppendLine("     CD_KASYAIN,                                   ");
+            sb.AppendLine("     KB_SMBLINK,                                   ");
+            sb.AppendLine("     NO_WORKACT,                                   ");
+            sb.AppendLine("     DD_WASHPLAN,                                  ");
+            sb.AppendLine("     NO_WASH,                                      ");
+            sb.AppendLine("     DT_SAKUSEI,                                   ");
+            sb.AppendLine("     DT_KOSIN,                                     ");
+            sb.AppendLine("     CD_SKSISYA,                                   ");
+            sb.AppendLine("     CD_KSNSYA,                                    ");
+            sb.AppendLine("     CD_SKSIKINO,                                  ");
+            sb.AppendLine("     CD_KSNKINO                                    ");
+            sb.AppendLine("   )                                               ");
+            sb.AppendLine(" VALUES                                            ");
+            sb.AppendLine("   (                                               ");
+            sb.AppendLine("     :CD_KAISYA,                                   ");
+            sb.AppendLine("     :CD_VCL,                                      ");
+            sb.AppendLine("     :CD_TENPO,                                    ");
+            sb.AppendLine("     :CD_RTT,                                      ");
+            sb.AppendLine("     :CD_PAREA,                                    ");
+            sb.AppendLine("     :KB_KAISOST,                                  ");
+            sb.AppendLine("     :CD_STTSWORK,                                 ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     :KB_SMBLINK,                                  ");
+            sb.AppendLine("     :NO_WORKACT,                                  ");
+            sb.AppendLine("     :DD_WASHPLAN,                                 ");
+            sb.AppendLine("     :NO_WASH,                                     ");
+            sb.AppendLine("     SYSTIMESTAMP,                                 ");
+            sb.AppendLine("     SYSTIMESTAMP,                                 ");
+            sb.AppendLine("     :USER_ID,                                     ");
+            sb.AppendLine("     :USER_ID,                                     ");
+            sb.AppendLine("     :PROGRAM_ID,                                  ");
+            sb.AppendLine("     :PROGRAM_ID                                   ");
+            sb.AppendLine("   )                                               ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":CD_PAREA", DBNull.Value);
+                cmd.Add(":CD_STTSWORK", L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
+                cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
+                cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
+                cmd.Add(":NO_WORKACT", workactNo);
+                cmd.Add(":DD_WASHPLAN", DBNull.Value);
+                cmd.Add(":NO_WASH", DBNull.Value);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 車両のステータスを初期化する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        public int UpdateVehicleStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, int workactNo)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス更新(AC9L30312) ");
+            sb.AppendLine(" UPDATE                                             ");
+            sb.AppendLine("   TVWL306T                                         ");
+            sb.AppendLine(" SET                                                ");
+            sb.AppendLine("   CD_RTT      = :CD_RTT,                           ");
+            sb.AppendLine("   CD_PAREA    = NULL,                         ");
+            sb.AppendLine("   KB_KAISOST  = :KB_KAISOST,                       ");
+            sb.AppendLine("   CD_STTSWORK = :CD_STTSWORK,                      ");
+            sb.AppendLine("   DT_DELIVERY = NULL,                              ");
+            sb.AppendLine("   DT_KSIJI    = NULL,                              ");
+            sb.AppendLine("   CD_KASYAIN  = NULL,                              ");
+            sb.AppendLine("   CD_ORGPAREA = NULL,                              ");
+            sb.AppendLine("   CD_DSTPAREA = NULL,                              ");
+            sb.AppendLine("   KB_SMBLINK  = :KB_SMBLINK,                       ");
+            sb.AppendLine("   NO_WORKACT  = :NO_WORKACT,                       ");
+            sb.AppendLine("   DD_WASHPLAN = NULL,                      ");
+            sb.AppendLine("   NO_WASH     = NULL,                          ");
+            sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
+            sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
+            sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
+            sb.AppendLine(" WHERE                                              ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                       ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                          ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
+                cmd.Add(":CD_STTSWORK", L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
+                cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
+                cmd.Add(":NO_WORKACT", workactNo);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 車両作業実績のレコード追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        public int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, int workactNo)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine(" -- 初期ステータス登録(車両作業実績のレコード追加)(AC9L30312) ");
+            sb.AppendLine(" INSERT INTO TVWL313T(                                     ");
+            sb.AppendLine("   CD_KAISYA,                                              ");
+            sb.AppendLine("   CD_VCL,                                                 ");
+            sb.AppendLine("   NO_WORKACT,                                             ");
+            sb.AppendLine("   CD_TENPO,                                               ");
+            sb.AppendLine("   CD_YOYAKU,                                              ");
+            sb.AppendLine("   CD_RTT,                                                 ");
+            sb.AppendLine("   DT_MAINTST,                                             ");
+            sb.AppendLine("   DT_MAINTED,                                             ");
+            sb.AppendLine("   CD_MAINTSTAT,                                           ");
+            sb.AppendLine("   DD_WASHPLAN,                                            ");
+            sb.AppendLine("   NO_WASH,                                                ");
+            sb.AppendLine("   DT_WASHST,                                              ");
+            sb.AppendLine("   DT_WASHED,                                              ");
+            sb.AppendLine("   CD_WASHSTAT,                                            ");
+            sb.AppendLine("   CD_WASHSYAIN,                                           ");
+            sb.AppendLine("   DT_WIPEST,                                              ");
+            sb.AppendLine("   DT_WIPEED,                                              ");
+            sb.AppendLine("   CD_WIPESTAT,                                            ");
+            sb.AppendLine("   CD_WIPESYAIN,                                           ");
+            sb.AppendLine("   DT_SAKUSEI,                                             ");
+            sb.AppendLine("   DT_KOSIN,                                               ");
+            sb.AppendLine("   CD_SKSISYA,                                             ");
+            sb.AppendLine("   CD_KSNSYA,                                              ");
+            sb.AppendLine("   CD_SKSIKINO,                                            ");
+            sb.AppendLine("   CD_KSNKINO                                              ");
+            sb.AppendLine(" ) VALUES(                                                 ");
+            sb.AppendLine("   :CD_KAISYA,                                             ");
+            sb.AppendLine("   :CD_VCL,                                                ");
+            sb.AppendLine("   :NO_WORKACT,                                            ");
+            sb.AppendLine("   :CD_TENPO,                                              ");
+            sb.AppendLine("   :CD_YOYAKU,                                             ");
+            sb.AppendLine("   :CD_RTT,                                                ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   '01',                                                   ");
+            sb.AppendLine("   :DD_WASHPLAN,                                           ");
+            sb.AppendLine("   :NO_WASH,                                               ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   '01',                                                   ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   '01',                                                   ");
+            sb.AppendLine("   NULL,                                                   ");
+            sb.AppendLine("   SYSTIMESTAMP,                                           ");
+            sb.AppendLine("   SYSTIMESTAMP,                                           ");
+            sb.AppendLine("   :USER_ID,                                               ");
+            sb.AppendLine("   :USER_ID,                                               ");
+            sb.AppendLine("   :PROGRAM_ID,                                            ");
+            sb.AppendLine("   :PROGRAM_ID                                             ");
+            sb.AppendLine(" )                                                         ");
+
+            DbCommand cmd = Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_VCL", vehicleId);
+            cmd.Add(":NO_WORKACT", workactNo);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_YOYAKU",DBNull.Value);
+            cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":DD_WASHPLAN",  DBNull.Value);
+            cmd.Add(":NO_WASH",  DBNull.Value);
+            cmd.Add(":USER_ID", UserId);
+            cmd.Add(":PROGRAM_ID", ProgramId);
+
+            return ExecuteNonQuery(cmd);
+        }
+
+
+
         /// <summary>
         /// 指定エリアに対象来店通知IDのメインチップが存在チェック
         /// </summary>

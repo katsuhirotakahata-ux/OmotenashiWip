@@ -95,6 +95,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , FG_TANJYOBI");
             sb.AppendLine("  , FG_EKEA");
             sb.AppendLine("  , CD_UKEST");
+            sb.AppendLine("  , MJ_SNTAGYME");
             sb.AppendLine("  , FG_SRAITEN");
             sb.AppendLine("  , DT_ZRAITEN");
             sb.AppendLine("  , DT_SAKUSEI");
@@ -103,6 +104,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA");
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("  , DD_SGYOED");
+            sb.AppendLine("  , TM_SGYOED");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_RTT");
@@ -149,6 +152,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :FG_TANJYOBI");
             sb.AppendLine("  , :FG_EKEA");
             sb.AppendLine("  , :CD_UKEST");
+            sb.AppendLine("  , :MJ_SNTAGYME");
             sb.AppendLine("  , :FG_SRAITEN");
             sb.AppendLine("  , :DT_ZRAITEN");
             sb.AppendLine("  , SYSDATE");
@@ -157,6 +161,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_KSNSYA");
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
+            sb.AppendLine("  , :DD_SGYOED");
+            sb.AppendLine("  , :TM_SGYOED");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -206,8 +212,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":FG_TANJYOBI", ChangeNulltoDBNull(dto.FgTanjyobi));// 誕生日フラグ
             command.Add(":FG_EKEA", ChangeNulltoDBNull(dto.FgEkea));// eケア有無フラグ
             command.Add(":CD_UKEST", ChangeNulltoDBNull(dto.CdUkest));// 受付ステータス
+            command.Add(":MJ_SNTAGYME", ChangeNulltoDBNull(dto.MjSntagyme));// 受付時その他ご用命
             command.Add(":FG_SRAITEN", ChangeNulltoDBNull(dto.FgSraiten));// 再来店フラグ
             command.Add(":DT_ZRAITEN", ChangeNulltoDBNull(dto.DtZraiten));// 前回来店日時
+            command.Add(":DD_SGYOED", ChangeNulltoDBNull(dto.DdSgyoed));// 作業終了年月日
+            command.Add(":TM_SGYOED", ChangeNulltoDBNull(dto.TmSgyoed));// 作業終了時間
             command.Add(":CD_SKSISYA", this.ProgramId);// データ作成ユーザーID
             command.Add(":CD_KSNSYA", this.ProgramId);// データ更新ユーザーID
             command.Add(":CD_SKSIKINO", this.ProgramId);// データ作成アプリＩＤ

@@ -92,6 +92,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, bool isCreate = false)
         {
+            // ヴァレンタイン対応では不要なので削除
+            return 0;
+
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo kaisyaCd)");

@@ -54,7 +54,11 @@ SC9L20115 = {
         // 顔画像ドラッグ＆ドロップ
         UPDATE_FACEDRAG: "",
         // 顔画像ドラッグ＆ドロップ
-        FACECHIP_NON_NOTIFY_SETTING: ""
+        FACECHIP_NON_NOTIFY_SETTING: "",
+        // 洗車待ち時間
+        RELOAD_CAR_WASH_WAIT_TIME: "",
+        // 戻り時間
+        GET_MODORI_TIME: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -81,44 +85,37 @@ $(function () {
         // 顔認証更新
         ReloadFaceArea(false);
 
+        // 洗車待ち時間更新
+        ReloadCarWaitTime();
+
         // 通知ID毎の各エリアのリロード有無を設定
-        tutiSetting['2100'] = "0,0,1,0,0,0";
-        tutiSetting['2110'] = "0,0,1,0,0,0";
-        tutiSetting['2120'] = "0,1,1,0,0,1";
-        tutiSetting['2130'] = "0,0,1,0,0,1";
-        tutiSetting['2140'] = "1,0,1,1,0,0";
-        tutiSetting['2150'] = "0,1,1,1,1,1";
-        tutiSetting['2160'] = "0,1,0,0,0,0";
-        tutiSetting['2170'] = "0,0,1,0,0,1";
-        tutiSetting['2180'] = "1,1,1,1,1,0";
-        tutiSetting['2190'] = "0,1,1,0,0,1";
-        tutiSetting['2200'] = "0,0,1,0,0,0";
-        tutiSetting['2210'] = "0,0,1,0,0,0";
-        tutiSetting['2220'] = "0,1,0,0,0,0";
-        tutiSetting['2230'] = "0,0,1,1,0,0";
-        tutiSetting['2240'] = "0,0,0,1,1,0";
-        tutiSetting['2250'] = "0,0,0,1,1,0";
-        tutiSetting['2260'] = "0,0,1,0,0,1";
-        tutiSetting['2270'] = "0,1,0,0,0,0";
-        tutiSetting['2280'] = "0,1,0,0,0,0";
-        tutiSetting['2290'] = "0,1,0,0,0,0";
+        tutiSetting['2100'] = "0,0,1,0,0,0,1";
+        tutiSetting['2110'] = "0,0,1,0,0,0,1";
+        tutiSetting['2120'] = "0,1,1,0,0,1,1";
+        tutiSetting['2130'] = "0,0,1,0,0,1,1";
+        tutiSetting['2140'] = "1,0,1,1,0,0,1";
+        tutiSetting['2150'] = "0,1,1,1,1,1,1";
+        tutiSetting['2160'] = "0,1,0,0,0,0,1";
+        tutiSetting['2170'] = "0,0,1,0,0,1,1";
+        tutiSetting['2180'] = "1,1,1,1,1,0,1";
+        tutiSetting['2190'] = "0,1,1,0,0,1,1";
+        tutiSetting['2200'] = "0,0,1,0,0,0,1";
+        tutiSetting['2210'] = "0,0,1,0,0,0,1";
+        tutiSetting['2220'] = "0,1,0,0,0,0,1";
+        tutiSetting['2230'] = "0,0,1,1,0,0,1";
+        tutiSetting['2240'] = "0,0,0,1,1,0,1";
+        tutiSetting['2250'] = "0,0,0,1,1,0,1";
+        tutiSetting['2260'] = "0,0,1,0,0,1,1";
+        tutiSetting['2270'] = "0,1,0,0,0,0,1";
+        tutiSetting['2280'] = "0,1,0,0,0,0,1";
+        tutiSetting['2290'] = "0,1,0,0,0,0,1";
+        tutiSetting['2320'] = "0,0,0,0,0,0,1";
 
-        // TODO : STEP5の為、コメントアウト
-        // 洗車待ち時間取得
-        //var GetCarWashWaitTime = function() {
-        //    $.ajax({
-        //        type: "POST",
-        //        cache: false,
-        //        url: "GetCarWashWaitTime",
-        //        data: null,
-        //        traditional: true,
-        //        success: function (data) {
-        //            $('#CarWashWaitTime').html(data);
-        //        }
-        //    });
-        //}
+        var GetCarWashWaitTime = function () {
+            ReloadCarWaitTime();
+        }
 
-        //setInterval(GetCarWashWaitTime, 5000);
+        setInterval(GetCarWashWaitTime, 60000);
     }
 
     /////////////////////////////////////////////////////////////////////////
@@ -354,12 +351,23 @@ $(function () {
         ReloadChipArea(idx + '', "");
     });
 
-    // 目的ボタン押下
+    // 待ち/外出押下
     $(document).on("click", ".mokutekiTub", function () {
-
         var parent = $(this).parents(".visPurposeArea");
         $(parent).find(".mokutekiTub").removeClass("active");
         $(this).addClass("active");
+
+        // 戻り時間の設定
+        var targetChip = $(this).parents(".visitChip");
+        GetModoriTime(targetChip);
+    });
+
+    // 来店目的変更
+    $(document).on("change", ".visitPurposeSel", function () {
+
+        // 戻り時間の設定
+        var targetChip = $(this).parents(".visitChip");
+        GetModoriTime(targetChip);
     });
 
     // お客様名押下
@@ -378,10 +386,19 @@ $(function () {
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
         var targetChip = $(this).parents(".visitChip");
+
+        // 来店目的の選択チェック
         var mokutekiCd = $(targetChip).find(".visitPurposeSel").val();
         if (mokutekiCd == "00")
         {
             alert($("#MSG20115009").val());
+            return;
+        }
+
+        // 待ち・外出区分の選択チェック
+        var matiazuAct = $(targetChip).find(".mokutekiTub.active");
+        if (matiazuAct.length == 0) {
+            alert($("#MSG20115012").val());
             return;
         }
 
@@ -399,7 +416,9 @@ $(function () {
             RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
             MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
-            ModoriTime: $(targetChip).find(".hkYoteiTime").val()
+            ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
+            RaitenMokutekiKbn: $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki"),
+            YoteiFlg: $(targetChip).find("#YoyokuFlg").val()
         };
 
         L2Common.executePost(
@@ -469,8 +488,19 @@ $(function () {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
-        // パラメータ作成
         var targetChip = $(this).parents(".visitChip");
+
+        // 洗車の場合
+        if ($(targetChip).find("#NoWash").val() != "") {
+            myRet = confirm($("#MSG20115011").val());
+            if (myRet == false) {
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+                isOperation = false;
+                return;
+            }
+        }
+
+        // パラメータ作成
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
             CameraCode: $(targetChip).find("#GCameraCode").val(),
@@ -492,6 +522,9 @@ $(function () {
             // 顔画像エリア更新
             ReloadFaceArea(false);
 
+            // 洗車待ち時間更新
+            ReloadCarWaitTime();
+
         }).fail(function (data) {
             ShowMessage(data.Message);
         }).always(function (data) {
@@ -503,8 +536,17 @@ $(function () {
     // 非通知ボタン押下
     $(document).on("click", ".stop", function () {
 
-        // パラメータ作成
         var targetChip = $(this).parents(".visitChip");
+
+        // 洗車の場合
+        if ($(targetChip).find("#NoWash").val() != "") {
+            myRet = confirm($("#MSG20115011").val());
+            if (myRet == false) {
+                return;
+            }
+        }
+
+        // パラメータ作成
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
 
         var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="' + SC9L20115.SC9L20124ControllerPath + '/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
@@ -905,6 +947,9 @@ function ReloadAll()
 
     // アンドンエリアの更新
     ReloadAndonArea();
+
+    // 洗車待ち時間更新
+    ReloadCarWaitTime();
 }
 
 // cookieに保持している表示対象のゲートカメラ情報を取得する
@@ -933,6 +978,76 @@ function IsNotDisplayed(gkList, cameraCode) {
     }
 
     return false;
+}
+
+// 洗車待ち時間非同期更新
+function ReloadCarWaitTime() {
+    // アンドン情報取得      
+    L2Common.executePost(
+        SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME,
+        null
+    ).done(function (data) {
+        $('#CarWashWaitTime').html(data.WaitTimeMin);
+        $('#hdnCarWashTime').val(data.WaitTime);
+    });
+}
+
+// 戻り予定時間の取得
+function GetModoriTime(targetChip) {
+
+    // 予約有の場合は処理しない
+    if ($(targetChip).find("#YoyokuFlg").val() == "1") {
+        return;
+    }
+
+    var matiazuAct = $(targetChip).find(".mokutekiTub.active");
+    if (matiazuAct.length == 0) {
+        return;
+    }
+
+    var mokutekiCd = $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki");
+    var matiazukbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
+
+    // 来店目的分類が"1"サービス 又は "2"洗車の場合
+    if (mokutekiCd == "1" || mokutekiCd == "2")
+    {
+        // 待ち/外出区分により「戻り予定日」「戻り予定時間」の活性・非活性を切り替える
+        if (matiazukbn == "1") {
+            $(targetChip).find(".hkYoteiDate").prop('disabled', true);
+            $(targetChip).find(".hkYoteiTime").prop('disabled', true);
+        }
+        else {
+            $(targetChip).find(".hkYoteiDate").prop('disabled', false);
+            $(targetChip).find(".hkYoteiTime").prop('disabled', false);
+        }
+
+        // 戻り予定日時を取得する
+        var postParam = {
+            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+            KokyakuId: $(targetChip).find("#KokyakuId").val(),
+            SyaryoId: $(targetChip).find("#SyaryoId").val(),
+            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
+            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn")
+        };
+
+        L2Common.executePost(
+            SC9L20115.ACTIONS.GET_MODORI_TIME,
+            postParam
+        ).done(function (data) {
+            if (data.ResultCode == "0")
+            {
+                $(targetChip).find("#NoWash").val(data.WashNo);
+                $(targetChip).find(".hkYoteiDate").val(data.ModoriDate);
+                $(targetChip).find(".hkYoteiTime").val(data.ModoriTime);
+            }
+        });
+    }
+    else
+    {
+        $(targetChip).find(".hkYoteiDate").prop('disabled', false);
+        $(targetChip).find(".hkYoteiTime").prop('disabled', false);
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////
@@ -1034,6 +1149,11 @@ function PushReload(tutiId, cameraCode) {
     // 「来店」タブ更新
     if (setList[5] == "1" && selectTub == "4") {
         ReloadChipArea("4", cameraCode, true);
+    }
+
+    // 洗車待ち時間更新
+    if (setList[6] == "1") {
+        ReloadCarWaitTime();
     }
 }
 
