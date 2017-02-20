@@ -375,6 +375,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.KB_ZYOUTAI ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_KCAMERA ");
+                sql.AppendLine("      , T2.MJ_KCAMERANM ");
                 sql.AppendLine("      , T1.CD_GROUP ");
                 sql.AppendLine("      , 0 AS CD_CSTMR ");
                 sql.AppendLine("      , NULL AS KN_SISEI ");
@@ -383,6 +384,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , NULL AS KN_SSIMEI ");
                 sql.AppendLine("      , NULL AS KB_ZOKUGARA ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
+                sql.AppendLine("   LEFT JOIN TVWL230M T2 ");
+                sql.AppendLine("   ON T1.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("   AND T1.CD_TENPO = T2.CD_TENPO ");
+                sql.AppendLine("   AND TRIM(T1.CD_KCAMERA) = TRIM(T2.CD_KCAMERA) ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_1 ");
@@ -395,6 +400,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.KB_ZYOUTAI ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_KCAMERA ");
+                sql.AppendLine("      , T5.MJ_KCAMERANM ");
                 sql.AppendLine("      , T1.CD_GROUP ");
                 sql.AppendLine("      , T2.CD_CSTMR AS CD_CSTMR ");
                 sql.AppendLine("      , T2.KN_OKYAKUSE AS KN_SISEI ");
@@ -417,6 +423,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T3.YUNSEN= 1 "); 
                 sql.AppendLine("   LEFT JOIN TVWL010T T4 ");
                 sql.AppendLine("     ON T3.CD_CSTMR = T4.CD_CSTMR ");
+                sql.AppendLine("   LEFT JOIN TVWL230M T5 ");
+                sql.AppendLine("   ON T1.CD_KAISYA = T5.CD_KAISYA ");
+                sql.AppendLine("   AND T1.CD_TENPO = T5.CD_TENPO ");
+                sql.AppendLine("   AND TRIM(T1.CD_KCAMERA) = TRIM(T5.CD_KCAMERA) ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_4 ");

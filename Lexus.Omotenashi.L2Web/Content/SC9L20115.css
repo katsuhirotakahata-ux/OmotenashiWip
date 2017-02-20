@@ -1189,6 +1189,19 @@ andon */
     z-index: 500;
 }
 
+.MjKcameranm {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    font-size: 20px;
+    color: #ffffff;
+    text-align: center;
+    background-color: black;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+
 
 .faceChipBookImg{
     position: absolute;

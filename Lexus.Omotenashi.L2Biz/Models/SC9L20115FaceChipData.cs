@@ -77,5 +77,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("CD_GROUP")]
         public string GroupCd { get; set; }
+
+        /// <summary>
+        /// 顔検知カメラ名称
+        /// </summary>
+        [Column("MJ_KCAMERANM")]
+        public string MjKcameranm { get; set; }
     }
 }
