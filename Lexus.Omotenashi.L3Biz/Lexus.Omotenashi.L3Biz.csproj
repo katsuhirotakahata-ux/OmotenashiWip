@@ -67,6 +67,7 @@
     <Compile Include="Interface\WebService\IIC9L30330Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30414Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30606Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30804Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
@@ -86,6 +87,7 @@
     <Compile Include="Models\IC9L30414RequestXmlData.cs" />
     <Compile Include="Models\IC9L30414ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30606ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30804ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30907CarWashInfoData.cs" />
     <Compile Include="Models\IC9L30907RequestXmlData.cs" />
     <Compile Include="Models\IC9L30907ResponseXmlData.cs" />
@@ -120,6 +122,7 @@
     <Compile Include="Service\WebService\IC9L30330Service.cs" />
     <Compile Include="Service\WebService\IC9L30414Service.cs" />
     <Compile Include="Service\WebService\IC9L30606Service.cs" />
+    <Compile Include="Service\WebService\IC9L30804Service.cs" />
     <Compile Include="Service\WebService\IC9L30907Service.cs" />
     <Compile Include="Service\WebService\IC9L30909Service.cs" />
   </ItemGroup>
