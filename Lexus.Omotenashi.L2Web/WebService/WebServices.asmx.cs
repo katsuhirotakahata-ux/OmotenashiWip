@@ -161,6 +161,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string FUNC_ID_COM_PURPOSE_LIST = "IC9L20144";
 
+        /// <summary>
+        /// 機能ID：IC9L20201_お出迎え指示リスト取得I/F
+        /// </summary>
+        private const string FUNC_ID_GET_WELCOME_LIST = "IC9L20201";
+
         #endregion
 
         #endregion
@@ -1800,6 +1805,109 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     // エビデンス出力
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_LIST, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+        /// <summary>
+        /// お出迎え指示リスト取得IF
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20201ResponseXmlData IC9L20201(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            // RequestXML
+            NotificationHistoryRequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20201ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var Common = new IC9L20201ResponseXmlData.Common()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+            // お出迎え指示リスト
+            List<TVWL020TDTO> list = null;
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_WELCOME_LIST, rcvTime, true, paraXml);
+
+            // サービスコンテキスト
+            var l0ServiceContext = new L0ServiceContext(FUNC_ID_GET_WELCOME_LIST);
+
+            // トランザクション開始
+            l0ServiceContext.Start();
+
+            try
+            {
+                // xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(NotificationHistoryRequestXmlData));
+                    xmlData = (NotificationHistoryRequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // 入力チェック
+                l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
+
+                // お出迎え指示リスト取得
+                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "2090", DateTime.Parse(xmlData.Detail.AcquisitionDate));
+
+                // トランザクション終了[コミット]
+                l0ServiceContext.Success();
+            }
+            catch (WebServiceException wex)
+            {
+                // トランザクション終了[ロールバック]
+                l0ServiceContext.Abort();
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                // トランザクション終了[ロールバック]
+                l0ServiceContext.Abort();
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                // トランザクション終了[ロールバック]
+                l0ServiceContext.Abort();
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = new IC9L20201Service().CreateResponseXml(Common, list, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20201ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_WELCOME_LIST, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
                 }

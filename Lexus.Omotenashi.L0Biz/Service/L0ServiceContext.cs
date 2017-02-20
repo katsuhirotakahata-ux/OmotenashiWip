@@ -44,6 +44,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVehicleWashService _VehicleWash = null;
         private IReceptionService _ReceptionService;
         private ICreateReservationService _CreateReservationService;
+        private INotificationHistoryService _NotificationHistoryService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -292,6 +293,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ICreateReservationService CreateReservationService
         {
             get { return _CreateReservationService ?? (_CreateReservationService = new CreateReservationService(this)); }
+        }
+
+        /// <summary>
+        /// 通知履歴
+        /// </summary>
+        public INotificationHistoryService NotificationHistoryService
+        {
+            get { return _NotificationHistoryService ?? (_NotificationHistoryService = new NotificationHistoryService(this)); }
         }
         #endregion
     }

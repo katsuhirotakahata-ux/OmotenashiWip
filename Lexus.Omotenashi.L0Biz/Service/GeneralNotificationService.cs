@@ -250,6 +250,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sb.AppendLine("      </Parameters>");
             sb.AppendLine("    </Request>");
 
+            L0ServiceContext context = new L0ServiceContext(this.ProgramId);
+            context.NotificationHistoryService.CreateNotificationHistory(dest.CdKaisya, dest.CdTenpo, tutiCd, transDate, sb.ToString());
+
             return sb.ToString();
         }
     }
