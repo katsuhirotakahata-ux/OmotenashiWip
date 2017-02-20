@@ -13,9 +13,12 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;           //WebServiceException
 using Lexus.Omotenashi.L0Biz.Util;      //WebServiceUtil
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.WebService;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -663,6 +666,101 @@ namespace Lexus.Omotenashi.L3Web.WebService
             return resData;
         }
 
+        #endregion
+
+        #region 回送指示リスト取得API
+
+        /// <summary>
+        /// 回送指示リスト取得IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30606ResponseXmlData IC9L30606(string paraXml)
+        {
+            Log.Trace("回送指示リスト取得IF 開始");
+
+            const string FUNC_ID = "IC9L30606";
+
+            // RequestXML
+            NotificationHistoryRequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L30606ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var Common = new IC9L30606ResponseXmlData.Common()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+            // 回送指示リスト
+            List<TVWL020TDTO> list = null;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+                //xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(NotificationHistoryRequestXmlData));
+                    xmlData = (NotificationHistoryRequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // サービスコンテキスト
+                var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+                //入力チェック
+                l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
+
+                //回送指示リスト取得
+                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "3040", DateTime.Parse(xmlData.Detail.AcquisitionDate));
+
+            }
+            catch (WebServiceException wex)
+            {
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = new IC9L30606Service().CreateResponseXml(Common, list, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30606ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                }
+            }
+
+            Log.Trace("回送指示リスト取得IF 終了");
+            return resData;
+        }
+        
         #endregion
 
         #region Private Method
