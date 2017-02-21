@@ -529,6 +529,7 @@
                 return a.chipNo - b.chipNO;
             }
         }
+    };
 
 	// 呈茶指示のあるものを先頭に並び替え
 	self._comp = function (a, b) {
@@ -543,8 +544,7 @@
             	 !L3Common.isNullOrEmpty(b.nextTeicyaDate)) {
         	var aDate = L3Common.toDateFromCSStr(a.nextTeicyaDate);
         	var bDate = L3Common.toDateFromCSStr(b.nextTeicyaDate);
-        	if (aDate.getTime() < bDate.getTime()) {
-            return -1;
+        	return aDate.getTime() - bDate.getTime();
         }
         else if (a.teaServing == '0' && b.teaServing == '1') {
             return 1;

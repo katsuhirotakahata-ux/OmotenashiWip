@@ -1765,7 +1765,7 @@ $(function () {
                 var promise = biz.unbindStaff(data.rttId, chip.scId);
             }
         });
-    });
+    };
 
     /**
      * お客様エリア移動要求イベントハンドラ
