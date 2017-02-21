@@ -990,7 +990,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
 
-            int cnt = 0;
             if (dt.Rows.Count > 0) 
             {
                 if (dt.Rows[0][0] == DBNull.Value)
@@ -1142,6 +1141,63 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     return null;
                 }
+            }
+        }
+
+        /// <summary>
+        /// 車両から既存予約を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        public int? GetWashNo(string cdKaisya, string cdTenpo, string washPlan, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
+                sb.AppendLine(" SELECT NO_WASH ");
+                sb.AppendLine("   FROM TVWL315T ");
+                sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO   = :CD_TENPO ");
+                sb.AppendLine("    AND CD_VCL     = :CD_VCL ");
+                sb.AppendLine("    AND CD_RTT     = :CD_RTT ");
+                sb.AppendLine("    AND KB_RESERV  = :reserv ");
+                sb.AppendLine("    AND KB_DELETE  = :notDel ");
+
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_VCL", cdVcl);
+                if (cdYoyaku.HasValue)
+                    cmd.Add(":CD_YOYAKU", cdYoyaku);
+                else
+                    cmd.Add(":CD_YOYAKU", DBNull.Value);
+                if (rttId.HasValue)
+                    cmd.Add(":CD_RTT", rttId);
+                else
+                    cmd.Add(":CD_RTT", DBNull.Value);
+                cmd.Add(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":reserv", L3Constant.DB.KB_RESERV.RESERV);
+                cmd.CommandText = sb.ToString();
+                Fill(dt, cmd);
+
+                if (dt.Rows.Count > 0)
+                {
+                    if (dt.Rows[0][0] == DBNull.Value)
+                    {
+                        return null;
+                    }
+                    else
+                    {
+                        return int.Parse(dt.Rows[0][0].ToString());
+                    }
+                }
+
+                return null;
             }
         }
     }

@@ -165,5 +165,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         string GetMatiGaishutsu(string cdKaisya, string cdTenpo, decimal rttId);
+
+        /// <summary>
+        /// 洗車NO取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int? GetWashNo(string cdKaisya, string cdTenpo, string washPlan, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
     }
 }
