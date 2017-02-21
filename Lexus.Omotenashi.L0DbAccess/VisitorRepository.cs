@@ -872,7 +872,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="vclCd"></param>
         /// <returns></returns>
-        public VehicleWashReservDTO GetWashPlanForYoyaku(string kaisyaCd, decimal cdVcl, decimal cdYoyaku, string targetDate)
+        public VehicleWashReservDTO GetWashPlanForYoyaku(string kaisyaCd, decimal cdVcl, decimal cdYoyaku)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             {
@@ -885,7 +885,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("   TVWL315T L315T                        ");
                 sb.AppendLine(" WHERE L315T.CD_KAISYA   = :CD_KAISYA    ");
                 sb.AppendLine("   AND L315T.CD_VCL      = :CD_VCL  ");
-                sb.AppendLine("   AND L315T.DD_WASHPLAN = :DD_WASHPLAN  ");
                 sb.AppendLine("   AND L315T.CD_YOYAKU   = :CD_YOYAKU    ");
                 sb.AppendLine("   AND L315T.KB_DELETE   = :KB_DELETE    ");
 
@@ -893,7 +892,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", cdVcl);
                 cmd.Add(":CD_YOYAKU", cdYoyaku);
-                cmd.Add(":DD_WASHPLAN", targetDate);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 var dt = new DataTable();
                 Fill(dt, cmd);
