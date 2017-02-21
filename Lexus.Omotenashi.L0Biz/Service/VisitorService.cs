@@ -44,6 +44,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
 
+
+        #region 初期ステータス登録
+
+        /// <summary>
+        /// 受付後、人・車管理で必要な情報を作成する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
         public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
@@ -126,7 +137,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
-        #region Valentine専用初期ステータス登録
         /// <summary>
         /// 受付後、人・車管理で必要な情報を作成する(Valentine専用)
         /// </summary>
@@ -155,7 +165,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             VisitorRaitenInfoDTO raitenInfo = GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
 
             // 受付完了時のみエリア移動を実施する
-            if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE) 
+            if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
             {
                 // 外出優先
                 if (raitenInfo.kbMatiGaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
@@ -163,7 +173,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
                 }
                 // 外出以外は目的毎
-                else 
+                else
                 {
                     switch (raitenInfo.cdUmokuteki)
                     {
@@ -196,13 +206,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //同伴者ステータステーブルに未登録の顧客IDを取得
             var setCstmr = GetCustomersList(rttCd);
 
-            if(setCstmr.Count != 0){
-                for(int i = 0 ;i < setCstmr.Count ;i++){
+            if (setCstmr.Count != 0)
+            {
+                for (int i = 0; i < setCstmr.Count; i++)
+                {
                     //未登録の顧客IDを同伴者テーブルに追加
                     CreateCustomer(kaisyaCd, tenpoCd, setCstmr[i].cstmrCd);
                 }
             }
-           
+
             //初期店内エリアCDが取得できた場合呈茶指示登録APIを呼び出す
             if (tareaCd != null)
             {
@@ -235,14 +247,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     dto2.rtid = rttCd;
                     dto2.cdYoyaku = dto.cdYoyaku;
 
-                    if (dto2.ddWashplan != null) 
+                    if (dto2.ddWashplan != null)
                     {
                         // 車両ステータス更新
                         DbContext.VisitorRepository.SetVehicleStatusWashInfo(kaisyaCd, vclid, dto2);
 
-                            // 車両作業実績更新
-                            DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto2, this.DbContext.VisitorRepository.GetWorkActNo(kaisyaCd, vclid));
-                       
+                        // 車両作業実績更新
+                        DbContext.VisitorRepository.SetVehicleWorkResultInfo(kaisyaCd, tenpoCd, rttCd, vclid, dto2, this.DbContext.VisitorRepository.GetWorkActNo(kaisyaCd, vclid));
+
                         // 洗車リスト更新
                         DbContext.VisitorRepository.SetReservID(kaisyaCd, vclid, dto2);
                     }
@@ -252,7 +264,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
 
         }
-        #endregion
+
+        /// <summary>
+        /// ステータス初期化処理(受付完了用)
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="Trigger">1:受付完了、2:詳細画面</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vehicleId">予約ID</param>
+        /// <param name="WorkCompDate">null:予約なし、null以外:予約あり</param>
+        /// <param name="WorkNo">null:予約なし、null以外:予約あり</param>
+        /// <param name="pAreaCd">初期登録エリア</param>
+        /// <returns></returns>
+        public int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
+                                         , decimal rttCd, decimal cstmrCd, decimal? vehicleId
+                                         , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null) 
+        {
+            return 0;
+        }
+        #endregion 
 
         /// <summary>
         /// 来店者単位でデータを削除する
