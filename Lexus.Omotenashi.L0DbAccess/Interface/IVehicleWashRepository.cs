@@ -76,17 +76,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         List<WashInfoDTO> SelectCarWashList(string cdKaisya, string cdTenpo, string DdWashPlan);
 
-#if DEBUG
-        /// <summary>
-        /// データ取得ダミー
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="cdSyain"></param>
-        /// <returns></returns>
-        IEnumerable<TVWL313T_DTO> GetVehicleWash(string cdKaisya, string cdTenpo, string cdSyain);
-#else
-#endif
         /// <summary>
         /// 1時間あたりの洗車可能台数を取得する
         /// </summary>

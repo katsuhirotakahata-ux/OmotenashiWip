@@ -519,47 +519,6 @@ namespace Lexus.Omotenashi.L0DbAccess
            }
        }
 
-#if DEBUG
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="cdSyain"></param>
-        /// <returns></returns>
-        public IEnumerable<TVWL313T_DTO> GetVehicleWash(string cdKaisya, string cdTenpo, string cdSyain)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine("SELECT                                  ");
-            sb.AppendLine("  L306T.CD_RTT,                         ");
-            sb.AppendLine("  L306T.CD_VCL                          ");
-            sb.AppendLine("FROM                                    ");
-            sb.AppendLine("  TVWL306T L306T                        ");
-            sb.AppendLine("LEFT JOIN                               ");
-            sb.AppendLine("  TVWL313T L313T                        ");
-            sb.AppendLine("ON                                      ");
-            sb.AppendLine("      L313T.CD_KAISYA = L306T.CD_KAISYA ");
-            sb.AppendLine("  AND L313T.CD_VCL    = L306T.CD_VCL    ");
-            sb.AppendLine("WHERE                                   ");
-            sb.AppendLine("      L306T.CD_KAISYA = :cdKaisya       ");
-            sb.AppendLine("  AND L306T.CD_TENPO  = :cdTenpo        ");
-
-            using (DbCommand cmd = Connection.CreateCommand())
-            using (var dt = new DataTable())
-            {
-                cmd.CommandText = sb.ToString();
-                cmd.Add(":cdKaisya", cdKaisya);
-                cmd.Add(":cdTenpo", cdTenpo);
-
-                Fill(dt, cmd);
-                var dto = new List<TVWL313T_DTO>();
-                CommonUtil.SetDTOListValueFromDataTable(dto, dt);
-
-                return dto;
-            }
-        }
-#else
-#endif
         /// <summary>
         /// 洗車待ちリスト取得
         /// </summary>
