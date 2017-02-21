@@ -812,8 +812,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        AND L306T.CD_TENPO      = L225T.CD_TENPO ");
             sb.AppendLine("        AND L306T.CD_RTT        = L225T.CD_RTT ");
             sb.AppendLine("  LEFT JOIN TVWL012T L012T   -- おもてなし_留意事項 ");
-            sb.AppendLine("         ON L225T.CD_CSTMR      = L012T.CD_CSTMR ");
-            sb.AppendLine("        AND L225T.CD_KAISYA     = L012T.CD_KAISYA ");
+            sb.AppendLine("         ON L225T.CD_KAISYA     = L012T.CD_KAISYA ");
+            sb.AppendLine("        AND L225T.CD_TENPO      = L012T.CD_TENPO  ");
+            sb.AppendLine("        AND L225T.CD_CSTMR      = L012T.CD_CSTMR  ");
+            sb.AppendLine("        AND L225T.CD_VCL        = L012T.CD_VCL    ");
             sb.AppendLine("        AND L012T.CD_KOTEI      = :KYOTSU ");
             sb.AppendLine("  LEFT JOIN TVWL313T L313T  -- 車両作業実績 ");
             sb.AppendLine("         ON L306T.CD_KAISYA   = L313T.CD_KAISYA ");
