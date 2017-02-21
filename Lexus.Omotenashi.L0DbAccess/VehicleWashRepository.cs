@@ -384,7 +384,18 @@ namespace Lexus.Omotenashi.L0DbAccess
                     break;
                 case "2":
                     sb.AppendLine("    CD_WASHSTAT   = :CD_STATUS,");
-                    sb.AppendLine("    CD_WASHSYAIN   = :CD_SYAIN,");
+
+                    // 洗車ステータスが"待ち"に変わる場合
+                    if (cdStatus == "01")
+                    {
+                        // 社員コードをNULLとする
+                        sb.AppendLine("    CD_WASHSYAIN   = NULL,");
+                    }
+                    else
+                    {
+                        sb.AppendLine("    CD_WASHSYAIN   = :CD_SYAIN,");
+                    }
+
                     if (!string.IsNullOrEmpty(DT_TIME))
                     {
                         sb.AppendLine("    DT_WASH" + DT_TIME + " = SYSDATE,");
@@ -392,7 +403,18 @@ namespace Lexus.Omotenashi.L0DbAccess
                     break;
                 case "3":
                     sb.AppendLine("    CD_WIPESTAT   = :CD_STATUS,");
-                    sb.AppendLine("    CD_WIPESYAIN   = :CD_SYAIN,");
+
+                    // 拭上ステータスが"待ち"に変わる場合
+                    if (cdStatus == "01")
+                    {
+                        // 社員コードをNULLとする
+                        sb.AppendLine("    CD_WIPESYAIN   = NULL,");
+                    }
+                    else
+                    {
+                        sb.AppendLine("    CD_WIPESYAIN   = :CD_SYAIN,");
+                    }
+
                     if (!string.IsNullOrEmpty(DT_TIME))
                     {
                         sb.AppendLine("    DT_WIPE" + DT_TIME + " = SYSDATE,");
@@ -1165,6 +1187,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA ");
                 sb.AppendLine("    AND CD_TENPO   = :CD_TENPO ");
                 sb.AppendLine("    AND CD_VCL     = :CD_VCL ");
+                sb.AppendLine("    AND CD_YOYAKU  = :CD_YOYAKU ");
                 sb.AppendLine("    AND CD_RTT     = :CD_RTT ");
                 sb.AppendLine("    AND KB_DELETE  = :notDel ");
 
