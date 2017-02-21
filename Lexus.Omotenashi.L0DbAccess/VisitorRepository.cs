@@ -904,6 +904,42 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 日跨ぎの車両の情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vclCd"></param>
+        /// <returns></returns>
+        public RaitenHimatagiInfoDTO GetRaitenHimatagiInfo(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" -- 初期ステータス登録(洗車予約情報を取得)(AC9L30312)");
+                sb.AppendLine(" SELECT DT_KENTI        ");
+                sb.AppendLine("      , DD_SGYOED       ");
+                sb.AppendLine("      , TM_SGYOED       ");
+                sb.AppendLine("   FROM TVWL225T        ");
+                sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
+                sb.AppendLine("    AND CD_RTT    = :CD_RTT    ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
+                var dt = new DataTable();
+                Fill(dt, cmd);
+
+                var dto = new RaitenHimatagiInfoDTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
+
+
+        /// <summary>
         /// 洗車リスト内の予約IDを更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
