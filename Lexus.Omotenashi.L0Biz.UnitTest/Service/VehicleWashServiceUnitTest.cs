@@ -17,8 +17,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     public class VehicleWashServiceUnitTest
     {
         // 引数
-        private string cdKaisya = "01";
-        private string cdTenpo = "77 ";
+        private string cdKaisya = "02";
+        private string cdTenpo = "108";
 
         private L0ServiceContext l0context = new L0ServiceContext("MOCK");
 
@@ -230,9 +230,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             decimal cdVcl = 1;
             decimal cdYoyaku = 1;
-            DateTime target = new DateTime(2017, 2, 15, 20, 30, 0);
+            DateTime target = new DateTime(2017, 2, 15, 18, 57, 0);
 
             var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
+            var ret2 = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
         }
 
         [TestMethod]

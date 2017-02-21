@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (washNo.HasValue)
                     SetReservWashCancel(cdKaisya, cdTenpo, cdVcl, washCompTimeStr, washNo.Value);
                 // 新たに無料枠を取得し返却
-                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashWaitTimeAndGetFreeFrame, "1", vehicleWashReservInfoData);
+                return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashWaitTimeAndGetFreeFrame, RESERV_RAITEN, vehicleWashReservInfoData);
             }
             else
                 return new WashWaitInfo()
@@ -298,7 +298,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string washDate = targetDate.ToString("yyyyMMdd");
 
             // 洗車リストを取得する
-            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, washDate);
+            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
             WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, targetDate, WashListType.WashWaitTime, list);
 
             // 予約登録情報を設定する
@@ -326,7 +326,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     };
 
                     // 予約登録
-                    WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, "1", vehicleWashReservInfoData);
+                    WashWaitInfo washWaitInfodata = GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReserv, RESERV_RECEPT, vehicleWashReservInfoData);
                     return washWaitInfodata;
                 }
                 else

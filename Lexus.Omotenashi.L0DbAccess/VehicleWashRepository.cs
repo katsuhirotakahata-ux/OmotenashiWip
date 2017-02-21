@@ -1166,7 +1166,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("    AND CD_TENPO   = :CD_TENPO ");
                 sb.AppendLine("    AND CD_VCL     = :CD_VCL ");
                 sb.AppendLine("    AND CD_RTT     = :CD_RTT ");
-                sb.AppendLine("    AND KB_RESERV  = :reserv ");
                 sb.AppendLine("    AND KB_DELETE  = :notDel ");
 
                 cmd.Add(":CD_KAISYA", cdKaisya);
@@ -1181,7 +1180,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 else
                     cmd.Add(":CD_RTT", DBNull.Value);
                 cmd.Add(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.Add(":reserv", L3Constant.DB.KB_RESERV.RESERV);
                 cmd.CommandText = sb.ToString();
                 Fill(dt, cmd);
 
