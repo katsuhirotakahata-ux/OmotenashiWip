@@ -95,5 +95,30 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         public decimal rttId { get; set; }
     }
+
+    /// <summary>
+    /// 日跨ぎチェック
+    /// </summary>
+    public class RaitenHimatagiInfoDTO
+    {
+        /// <summary>
+        /// 計画日
+        /// </summary>
+        [Column("DT_KENTI")]
+        public DateTime dtKenti { get; set; }
+
+        /// <summary>
+        /// 作業完了日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string ddSagyoEd { get; set; }
+
+        /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSagyoEd { get; set; }
+    }
+
 }
 
