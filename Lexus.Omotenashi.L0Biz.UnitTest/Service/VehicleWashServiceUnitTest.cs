@@ -249,6 +249,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var ret = (WashWaitInfo)accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, DateTime.Now);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         [TestMethod]
         public void SetReservWashKeepTest()
         {
@@ -258,8 +261,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             decimal cdVcl = 30;
             decimal? cdYoyaku = 1;
             decimal? rttId = 137;
+            var target = new DateTime(2017, 2, 21, 12, 0, 0);
 
-            var ret = (WashWaitInfo)accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, DateTime.Now);
+            var ret = (WashWaitInfo)accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, target);
         }
 
         [TestMethod]
