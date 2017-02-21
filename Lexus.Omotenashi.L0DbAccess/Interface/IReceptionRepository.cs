@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        TVWL225TDTO GetRaitenTutiData(decimal raitenTutiId);
+        DataTable GetRaitenTutiData(decimal raitenTutiId);
 
         /// <summary>
         /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」「洗車予約取得元区分」)を更新する
@@ -80,5 +80,21 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>処理結果コード</returns>
         int ClearReceptionInfo(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 来店通知情報を取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns></returns>
+        DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl);
+
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽを更新する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdUkest">受付ステータス</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        int UpdateUketukeStatus(decimal cdRtt, string cdUkest);
     }
 }

@@ -121,7 +121,28 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                if (dto.SyaryoId != 0 && dto.MeiKokyakuId != 0)
+                {
+                    // 車両ID及び名義人顧客IDが共に指定されている場合は
+                    // 同一顧客車両の来店通知情報を一律更新する
+                    sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
+                    sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+                    sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                    sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                    command.Add(":CD_CSTMR", dto.MeiKokyakuId);
+                    command.Add(":CD_VCL", dto.SyaryoId);
+                    command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                    command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                    command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                }
+                else
+                {
+                    // 車両ID及び名義人顧客IDのいづれかでも指定されていない場合は
+                    // 指定された来店通知IDに紐づく来店通知のみ更新する
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+                    command.Add(":CD_RTT", dto.RaitenTutiId);
+                }
 
                 command.CommandText = sql.ToString();
 
@@ -133,7 +154,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":TM_MODORI", dto.ModoriTime);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", dto.RaitenTutiId);
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -183,10 +203,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        public TVWL225TDTO GetRaitenTutiData(decimal raitenTutiId)
+        public DataTable GetRaitenTutiData(decimal raitenTutiId)
         {
-            TVWL225TDTO dto = new TVWL225TDTO();
-
+            DataTable dt = new DataTable();
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
@@ -200,12 +219,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_RTT", raitenTutiId);
 
-                DataTable dt = new DataTable();
                 this.Fill(dt, command);
-                CommonUtil.SetDTOValueFromDataTable(dto, dt);
             }
-
-            return dto;
+            return dt;
         }
 
         /// <summary>
@@ -365,7 +381,71 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return ret;
         }
-        
+
+        /// <summary>
+        /// 来店通知情報を取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns></returns>
+        public DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl)
+        {
+            var dt = new DataTable();
+            using (var command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                var sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_VCL", cdVcl);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽを更新する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdUkest">受付ステータス</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        public int UpdateUketukeStatus(decimal cdRtt, string cdUkest)
+        {
+            var ret = 0;
+            using (var command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                var sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL225T T1 ");
+                sql.AppendLine("    SET T1.CD_UKEST = :CD_UKEST ");
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_UKEST", cdUkest);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", cdRtt);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開メソッド
