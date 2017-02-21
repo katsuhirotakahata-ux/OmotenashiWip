@@ -1,15 +1,14 @@
 ﻿using System;
-using System.IO;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
-using System.Globalization;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Configuration;
-using System.IO;
 using Lexus.Omotenashi.L0Biz;
 
 namespace Lexus.Omotenashi.L0Biz.Util
