@@ -585,6 +585,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         ON L315T.CD_KAISYA    = L306T.CD_KAISYA  ");
             sb.AppendLine("        AND L315T.CD_TENPO     = L306T.CD_TENPO  ");
             sb.AppendLine("        AND L315T.CD_VCL       = L306T.CD_VCL  ");
+            sb.AppendLine("        AND L315T.DD_WASHPLAN  = L306T.DD_WASHPLAN  ");
+            sb.AppendLine("        AND L315T.NO_WASH      = L306T.NO_WASH  ");
             sb.AppendLine("  LEFT JOIN  TVWL225T L225T -- 来店通知  ");
             sb.AppendLine("         ON L306T.CD_RTT     = L225T.CD_RTT ");
             sb.AppendLine("  LEFT JOIN TVWL012T L012T       ");
@@ -699,6 +701,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        ON L315T.CD_KAISYA    = L306T.CD_KAISYA ");
             sb.AppendLine("       AND L315T.CD_TENPO     = L306T.CD_TENPO ");
             sb.AppendLine("       AND L315T.CD_VCL       = L306T.CD_VCL ");
+            sb.AppendLine("       AND L315T.DD_WASHPLAN  = L306T.DD_WASHPLAN  ");
+            sb.AppendLine("       AND L315T.NO_WASH      = L306T.NO_WASH  ");
             sb.AppendLine(" LEFT JOIN TVWL313T L313T  -- 車両作業実績 ");
             sb.AppendLine("         ON L306T.CD_KAISYA   = L313T.CD_KAISYA ");
             sb.AppendLine("        AND L306T.CD_VCL      = L313T.CD_VCL ");
@@ -788,6 +792,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("         ON L315T.CD_KAISYA    = L306T.CD_KAISYA ");
             sb.AppendLine("        AND L315T.CD_TENPO     = L306T.CD_TENPO ");
             sb.AppendLine("        AND L315T.CD_VCL       = L306T.CD_VCL ");
+            sb.AppendLine("        AND L315T.DD_WASHPLAN  = L306T.DD_WASHPLAN  ");
+            sb.AppendLine("        AND L315T.NO_WASH      = L306T.NO_WASH  ");
             sb.AppendLine("  LEFT JOIN TVWL225T L225T   -- 来店通知 ");
             sb.AppendLine("         ON L306T.CD_KAISYA     = L225T.CD_KAISYA ");
             sb.AppendLine("        AND L306T.CD_TENPO      = L225T.CD_TENPO ");
