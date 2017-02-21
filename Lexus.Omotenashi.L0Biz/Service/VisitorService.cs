@@ -305,7 +305,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cdYoyaku != null && cdYoyaku != 0)
                 {
                     // 当日洗車予約があるか
-                    VehicleWashReservDTO plan = this.DbContext.VisitorRepository.GetWashPlanForYoyaku(kaisyaCd, vclid, (decimal)cdYoyaku, DateTime.Now.ToString("yyyyMMdd"));
+                    VehicleWashReservDTO plan = this.DbContext.VisitorRepository.GetWashPlanForYoyaku(kaisyaCd, vclid, (decimal)cdYoyaku);
                     plan.cdYoyaku = cdYoyaku;
                     plan.rttId = rttCd;
                     if (plan.ddWashplan != null)

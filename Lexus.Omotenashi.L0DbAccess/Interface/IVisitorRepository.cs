@@ -176,7 +176,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="cdYoyaku"></param>
         /// <returns></returns>
-        VehicleWashReservDTO GetWashPlanForYoyaku(string kaisyaCd, decimal cdVcl, decimal cdYoyaku, string targetDate);
+        VehicleWashReservDTO GetWashPlanForYoyaku(string kaisyaCd, decimal cdVcl, decimal cdYoyaku);
 
         /// <summary>
         /// 洗車リスト内の予約IDを更新
