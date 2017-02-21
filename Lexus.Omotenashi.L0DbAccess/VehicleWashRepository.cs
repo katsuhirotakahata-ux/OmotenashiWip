@@ -1165,6 +1165,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA ");
                 sb.AppendLine("    AND CD_TENPO   = :CD_TENPO ");
                 sb.AppendLine("    AND CD_VCL     = :CD_VCL ");
+                sb.AppendLine("    AND CD_YOYAKU  = :CD_YOYAKU ");
                 sb.AppendLine("    AND CD_RTT     = :CD_RTT ");
                 sb.AppendLine("    AND KB_DELETE  = :notDel ");
 
