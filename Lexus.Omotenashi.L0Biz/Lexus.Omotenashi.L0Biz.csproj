@@ -95,6 +95,7 @@
     <Compile Include="Models\VehicleWashModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Interface\IReceptionService.cs" />
+    <Compile Include="Service\OC9L00201Service.cs" />
     <Compile Include="Service\ReceptionService.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
