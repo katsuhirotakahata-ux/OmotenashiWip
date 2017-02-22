@@ -434,7 +434,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                                 cdKaisya, cdTenpo, div, cdVcl, workActNo, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
             }
 
-            return result;
+            return cnt;
         }
         #endregion
 
