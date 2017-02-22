@@ -453,9 +453,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 list[i] = SetWorkStartTime(data.TimeTable, list[i]);
 
             // log出力
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list).ToString());
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "洗車待ちリスト取得").ToString());
 
-            return data.data.Select(row => new WashWaitVehicleInfo()
+            return list.Select(row => new WashWaitVehicleInfo()
             {
                 addNumber = row.cstmrInfo.noNoseiri,
                 cdVcl = row.CD_VCL,
@@ -493,7 +493,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 list[i] = SetWorkStartTime(ret.TimeTable, list[i]);
 
             // log出力
-            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list).ToString());
+            WebServiceUtil.OutputWashPlanEvidencdLog(this.DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "拭上待ちリスト取得").ToString());
 
             // 出力
             return list.Select(row => new WashWaitVehicleInfo()
