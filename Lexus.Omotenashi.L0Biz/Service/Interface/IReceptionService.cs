@@ -55,9 +55,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="matiazukariKbn">待ち預り区分</param>
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
         /// <returns></returns>
         string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
-            , string matiazukariKbn, string modoriDate, string modoriTime);
+            , string matiazukariKbn, string modoriDate, string modoriTime, decimal cdCstmr = 0, decimal cdVcl = 0);
 
         /// <summary>
         /// 来店客リストよりメインとなる顧客IDを取得する
@@ -110,5 +112,28 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
         int CarWashReservComplete(string cdKaisya, string cdTenpo, decimal raitenTutiId);
+
+        /// <summary>
+        /// 同一顧客車両の来店通知情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        NotifyVisitModel GetRaitenTuti(decimal cdRtt);
+
+        /// <summary>
+        /// 同一顧客車両の来店通知情報を取得する
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns>来店通知情報</returns>
+        List<NotifyVisitModel> GetRaitenTutiInfoToSameCustVcl(decimal cdCstmr, decimal cdVcl);
+
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽを更新する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdUkest">受付ステータス</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        int UpdateUketukeStatus(decimal cdRtt, string cdUkest);
     }
 }

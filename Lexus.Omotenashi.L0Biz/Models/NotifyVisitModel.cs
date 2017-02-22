@@ -359,5 +359,34 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("DT_ZRAITEN")]
         public DateTime DtZraiten { get; set; }
+        /// <summary>
+        /// メモ
+        /// </summary>
+        [Column("MJ_MEM")]
+        public string MjMem { get; set; }
+
+        /// <summary>
+        /// 作業終了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSgyoed { get; set; }
+
+        /// <summary>
+        /// 作業終了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSgyoed { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        [Column("NO_WASH")]
+        public decimal? NoWash { get; set; }
+
+        /// <summary>
+        /// 洗車予約取得元区分
+        /// </summary>
+        [Column("KB_WASHMOTO")]
+        public string KbWashMoto { get; set; }
     }
 }
