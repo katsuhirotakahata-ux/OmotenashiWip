@@ -56,6 +56,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」「洗車予約取得元区分」)を更新する
         /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="noWash">洗車No</param>
@@ -63,7 +64,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <param name="kbWashMoto">洗車予約取得元区分</param>
         /// <returns>処理結果コード</returns>
-        int UpdateCarWashReservInfo(decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto);
+        int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto);
 
         /// <summary>
         /// 来店目的コードに紐付く来店目的分類を取得する

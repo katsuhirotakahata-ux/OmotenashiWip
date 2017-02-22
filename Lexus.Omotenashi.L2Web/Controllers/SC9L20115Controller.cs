@@ -778,6 +778,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // この処理は不要になった為戻す。ただし、今後必要になる可能性もあるためコメントアウトにしておく。
                     //l0Context.FaceAuthenticationService.AllUnLinkFacePicFromVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 
+                    // 受付情報のクリア処理
+                    l0Context.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
+                    // 無料洗車予約の解除処理
+                    l0Context.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
@@ -797,12 +803,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         Log.Error(e.Message);
                         Log.Error(e.StackTrace);
                     }
-
-                    // 受付情報のクリア処理
-                    l0Context.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
-
-                    // 無料洗車予約の解除処理
-                    l0Context.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, string.Empty);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -870,6 +870,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
+
+                    // 洗車予約情報の復元処理
+                    l0Context.ReceptionService.CarWashReservReviveRttChip(RaitenTutiId);
 
                     // AC9L30323_お客様チップAPIの呼び出し
                     var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.RESTORE, RaitenTutiId, KokyakuId);
@@ -947,6 +950,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
+
+                    // 洗車予約情報の復元処理
+                    l0Context.ReceptionService.CarWashReservReviveRttChip(RaitenTutiId);
 
                     // AC9L30323_お客様チップAPIの呼び出し
                     var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.RESTORE, RaitenTutiId, KokyakuId);

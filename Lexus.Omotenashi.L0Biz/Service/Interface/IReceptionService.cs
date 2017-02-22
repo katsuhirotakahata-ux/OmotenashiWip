@@ -135,5 +135,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdUkest">受付ステータス</param>
         /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
         int UpdateUketukeStatus(decimal cdRtt, string cdUkest);
+
+        /// <summary>
+        /// 来店通知チップの復活時の無料洗車予約情報の復元処理
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        void CarWashReservReviveRttChip(decimal cdRtt);
     }
 }

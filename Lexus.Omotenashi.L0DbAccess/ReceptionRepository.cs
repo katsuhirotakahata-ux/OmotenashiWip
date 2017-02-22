@@ -227,6 +227,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」「洗車予約取得元区分」)を更新する
         /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="noWash">洗車No</param>
@@ -234,7 +235,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
         /// <param name="kbWashMoto">洗車予約取得元区分</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateCarWashReservInfo(decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto)
+        public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto)
         {
             int ret = 0;
 
@@ -250,10 +251,24 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
-                sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
-                sql.AppendLine("    AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
-                sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') "); 
+
+                if (cdCstmr != 0 && cdVcl != 0)
+                {
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+                    sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
+                    sql.AppendLine("    AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                    sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') "); 
+                    command.Add(":CD_CSTMR", cdCstmr);
+                    command.Add(":CD_VCL", cdVcl);
+                    command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                    command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                    command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                }
+                else
+                {
+                    sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                    command.Add(":CD_RTT", cdRtt);
+                }
 
                 command.CommandText = sql.ToString();
 
@@ -294,11 +309,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_CSTMR", cdCstmr);
-                command.Add(":CD_VCL", cdVcl);
-                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
-                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
-                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -399,6 +409,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   FROM TVWL225T ");
                 sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
                 sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
                 
                 command.CommandText = sql.ToString();
@@ -406,6 +417,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_CSTMR", cdCstmr);
                 command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
 
                 this.Fill(dt, command);
             }

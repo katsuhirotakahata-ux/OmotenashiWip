@@ -16,13 +16,15 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店目的情報を更新
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
         /// <param name="mokutekiCd">来店目的コード</param>
         /// <param name="mokutekiMj">来店目的名称</param>
         /// <param name="matiazukariKb">待ち/外出区分</param>
         /// <param name="modoriDd">戻り予定日</param>
         /// <param name="modoriTm">戻り予定日時</param>
         /// <returns>処理結果</returns>
-        int UpdateIC9L20141(decimal rttCd, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm);
+        int UpdateIC9L20141(decimal rttCd, decimal cdCstmr, decimal cdVcl, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm);
 
         /// <summary>
         /// 来店通知情報を取得する
