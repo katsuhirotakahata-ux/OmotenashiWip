@@ -365,7 +365,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 予約キャンセル(洗車予約データより)
         /// </summary>
-        public int SetReservWashCancelNotAccept(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
+        public int SetReservWashCancelRaiten(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
