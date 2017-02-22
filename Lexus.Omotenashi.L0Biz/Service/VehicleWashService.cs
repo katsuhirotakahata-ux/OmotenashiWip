@@ -361,6 +361,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 予約キャンセル(受付完了前の洗車予約を洗車予約データからキャンセルする)
+        /// 受付専用処理のため、他での使用禁止(お出迎えと×を押した時の処理)
+        /// </summary>
+        public int SetReservWashCancelNotAccept(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argment Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argment Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(washPlan))
+                throw new ArgumentException("Argment Err (washPlan)");
+
+            // 予約をキャンセルする
+            int cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, CANCEL_PLAN, washPlan, washNo, null, null);
+            if (cnt == 0)
+            {
+                throw new ApplicationException(
+                    string.Format("DB Update Err (AC9L30914 SetReservWashCancelNotAccept kaisyaCd:{0} tenpoCd:{1} cdVcl:{2} washPlan:{3} washNo:{4} cdYoyaku:{5} rttId:{6}",
+                                                                                cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, GetLogString(washPlan), GetLogString(washNo)));
+            }
+
+            return cnt;
+        }
+
+        /// <summary>
         /// 予約キャンセル(予約ID or 来店通知ID)
         /// </summary>
         public int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
