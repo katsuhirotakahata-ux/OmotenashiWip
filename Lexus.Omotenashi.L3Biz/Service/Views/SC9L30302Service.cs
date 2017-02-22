@@ -974,6 +974,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ret;
         }
 
+        /// <summary>
+        /// 作業完了予定日時クリア
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public int ClearWorkEnd(decimal rttId)
+        {
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            string ret = l0context.NotifyVisitInfomationService.CancelWashReservation(rttId);
+            return int.Parse(ret);
+        }
+
         #region 内部処理
         /// <summary>
         /// エリア情報に来店者情報を紐づけ
