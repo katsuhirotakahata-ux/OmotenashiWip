@@ -33,7 +33,8 @@ OC9L00201.GetLog = function () {
   console.log(logs);
 }
 
-OC9L00201.UploadLog = function () {
+OC9L00201.UploadLog = function() {
+  var dfd = new jQuery.Deferred();
   var logs = '';
   for (var i = 1; i <= localStorage.systemConfLogCounter; i++) {
     logs += (OC9L00201.GetItemFromStorage('Log' + i) + '\r\n');
@@ -44,13 +45,16 @@ OC9L00201.UploadLog = function () {
     data: {
       'logs': logs,
     },
-    success: function (data) {
+    success: function(data) {
+      dfd.resolve();
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
       console.error('ログの出力に失敗: ' + XMLHttpRequest, textStatus, errorThrown);
+      dfd.reject('ログの出力に失敗: ' + XMLHttpRequest);
     }
   });
+  return dfd.promise();
 }
 
 // 保存
@@ -297,15 +301,21 @@ icrop.push._initializeWebSocket = function () {
 };
 
 // 画面遷移イベント
-window.onbeforeunload = function () {
-  OC9L00201.UploadLog();
-  OC9L00201.ClearLog();
+window.onbeforeunload = function() {
+  $.when(
+    OC9L00201.UploadLog())
+  .done(function() {
+    OC9L00201.ClearLog();
+  });
 }
 
-// 0時のタイミングでログを出力
+// ログを出力
 OC9L00201.NextDayUploadLog = function () {
-  OC9L00201.UploadLog();
-  OC9L00201.ClearLog();
+  $.when(
+    OC9L00201.UploadLog())
+  .done(function() {
+    OC9L00201.ClearLog();
+  });
 }
 
 // 1時間に1回実行する
