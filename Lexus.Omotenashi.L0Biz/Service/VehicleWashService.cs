@@ -197,7 +197,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
 
             // 予約登録
-            return GetFreeWashFrame(WashListType.WashReserv, washWaitList.TimeTable, vehicleWashReservInfoData);
+            return GetFreeWashFrame(WashListType.WashWaitTimeAndGetFreeFrame, washWaitList.TimeTable, vehicleWashReservInfoData);
         }
 
         /// <summary>
@@ -1203,7 +1203,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private string GetLogString(object val) 
         {
-            return val == null ? val.ToString() : "null";
+            return val != null ? val.ToString() : "null";
         }
 
         /// <summary>
