@@ -326,12 +326,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (plan.ddWashplan != null)
                     {
                         // 洗車情報を紐づける
-                        ret = SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
+                        SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
                     }
                     else 
                     {
                         // 車両ステータスを初期化
-                        ret = ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
+                        ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
                     }
                 }
                 // 予約がない時
@@ -345,12 +345,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         plan.rttId = rttCd;
                         plan.ddWashplan = WorkCompDate;
                         plan.noWash = (int)WorkNo;
-                        ret = SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
+                        SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
+
                     }
                     else
                     {
                         // 車両ステータスを初期化
-                        ret = ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
+                        ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
                     }
                 }
             }
@@ -391,6 +392,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 車両実績を登録する
             setCnt = DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, TenpoCd, rttId, vclId, data);
             if (setCnt == 0) result = 2;
+
+            // 登録失敗していたら例外を飛ばす
+            if (result != 0)
+            {
+                throw new ApplicationException(string.Format("Vehicle Init Error Code:{0} param={kaisya:{1},tempo:{2},rtt:{3},vcl:{4},yoyaku:{5}"
+                                                                                          , result, kaisyaCd, TenpoCd, rttId, vclId, cdYoyaku));
+            }
 
             return result;
         }
@@ -433,6 +441,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車リスト更新
             setCnt = DbContext.VisitorRepository.SetReservID(kaisyaCd, vclId, plan);
             if (setCnt == 0) result = 3;
+
+            // 登録失敗していたら例外を飛ばす
+            if (result != 0)
+            {
+                throw new ApplicationException(string.Format("Vehicle Wash Link Error Code:{0} param={kaisya:{1},tempo:{2},rtt:{3},vcl:{4},yoyaku:{5},plan:{6},noWash:{7}"
+                                                                                          , setCnt, kaisyaCd, TenpoCd, rttId, vclId, cdYoyaku, plan.ddWashplan, plan.noWash));
+            }
 
             return result;
         }
