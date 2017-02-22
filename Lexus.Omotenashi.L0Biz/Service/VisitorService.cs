@@ -292,19 +292,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 decimal vclid = (decimal)vehicleId;
 
                 // 日跨ぎかどうか確認する
-                RaitenHimatagiInfoDTO chkhimatagi = this.DbContext.VisitorRepository.GetRaitenHimatagiInfo(kaisyaCd, tenpoCd, rttCd);
-                if (string.IsNullOrEmpty(chkhimatagi.ddSagyoEd) == true) 
-                    chkhimatagi.ddSagyoEd = DateTime.Now.ToString("yyyyMMdd");
+                //RaitenHimatagiInfoDTO chkhimatagi = this.DbContext.VisitorRepository.GetRaitenHimatagiInfo(kaisyaCd, tenpoCd, rttCd);
+                //if (string.IsNullOrEmpty(chkhimatagi.ddSagyoEd) == true) 
+                //    chkhimatagi.ddSagyoEd = DateTime.Now.ToString("yyyyMMdd");
                 
-                int kentiDate = int.Parse(chkhimatagi.dtKenti.ToString("yyyyMMdd"));   // 来た日
-                int cmpDate = int.Parse(chkhimatagi.ddSagyoEd);                        // 作業完了日
-                int nowDate = int.Parse(DateTime.Now.ToString("yyyyMMdd"));            // 今の時間
+                //int kentiDate = int.Parse(chkhimatagi.dtKenti.ToString("yyyyMMdd"));   // 来た日
+                //int cmpDate = int.Parse(chkhimatagi.ddSagyoEd);                        // 作業完了日
+                //int nowDate = int.Parse(DateTime.Now.ToString("yyyyMMdd"));            // 今の時間
 
-                // 日跨ぎの車両で受取に来た時は、来店通知のみ
-                if (kentiDate < cmpDate && nowDate == cmpDate)
-                {
-                    return ret;
-                }
+                //// 日跨ぎの車両で受取に来た時は、来店通知のみ
+                //if (kentiDate < cmpDate && nowDate == cmpDate)
+                //{
+                //    return ret;
+                //}
 
                 // 受付時来店目的コードごとの車両の作業ステータスの初期値を設定
                 string initWorkStatusCd = GetInitWorkStatus(raitenInfo.cdUmokuteki);
