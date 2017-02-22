@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 cdVcl = cdVcl,
                 yoyakuId = cdYoyaku,
                 kbLink = L3Constant.DB.KB_LINK.SMB,
-                rttId = null,
+                rttId = rttId,
                 WashCompleteTime = WashCompTime
             };
 
