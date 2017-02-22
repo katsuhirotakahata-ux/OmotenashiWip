@@ -693,10 +693,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 引取
                     case strHikitori:
                         // 出庫日時を設定、活動は「引渡」を設定
-                        update.DtYoyaku = dto.DDYOTEI;
-                        update.TmYotei = dto.TMYOTEI;
-                        update.DdHkyotei = dto.DDYOTEI;
-                        update.TmHkyotei = dto.TMYOTEI;
+                        update.DtYoyaku = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmYotei = dto.DTSYUKOYT.ToString("HHmm");
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
@@ -705,10 +705,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 預り
                     case strAzukari:
                         // 出庫日時を設定、活動は「引渡」を設定
-                        update.DtYoyaku = dto.DDYOTEI;
-                        update.TmYotei = dto.TMYOTEI;
-                        update.DdHkyotei = dto.DDYOTEI;
-                        update.TmHkyotei = dto.TMYOTEI;
+                        update.DtYoyaku = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmYotei = dto.DTSYUKOYT.ToString("HHmm");
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
