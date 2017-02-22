@@ -121,7 +121,28 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                if (dto.SyaryoId != 0 && dto.MeiKokyakuId != 0)
+                {
+                    // 車両ID及び名義人顧客IDが共に指定されている場合は
+                    // 同一顧客車両の来店通知情報を一律更新する
+                    sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
+                    sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+                    sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                    sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                    command.Add(":CD_CSTMR", dto.MeiKokyakuId);
+                    command.Add(":CD_VCL", dto.SyaryoId);
+                    command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                    command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                    command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                }
+                else
+                {
+                    // 車両ID及び名義人顧客IDのいづれかでも指定されていない場合は
+                    // 指定された来店通知IDに紐づく来店通知のみ更新する
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+                    command.Add(":CD_RTT", dto.RaitenTutiId);
+                }
 
                 command.CommandText = sql.ToString();
 
@@ -133,7 +154,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":TM_MODORI", dto.ModoriTime);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", dto.RaitenTutiId);
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -183,10 +203,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        public TVWL225TDTO GetRaitenTutiData(decimal raitenTutiId)
+        public DataTable GetRaitenTutiData(decimal raitenTutiId)
         {
-            TVWL225TDTO dto = new TVWL225TDTO();
-
+            DataTable dt = new DataTable();
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
@@ -200,23 +219,22 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_RTT", raitenTutiId);
 
-                DataTable dt = new DataTable();
                 this.Fill(dt, command);
-                CommonUtil.SetDTOValueFromDataTable(dto, dt);
             }
-
-            return dto;
+            return dt;
         }
 
         /// <summary>
         /// 来店通知テーブルの洗車予約情報(「洗車番号」「作業終了年月日」「作業終了時間」「洗車予約取得元区分」)を更新する
         /// </summary>
-        /// <param name="NotifyVisitID">来店通知ID</param>
-        /// <param name="NoWash">洗車No</param>
-        /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
-        /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="noWash">洗車No</param>
+        /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="tmSgyoed">作業終了時間(HHMM形式)</param>
+        /// <param name="kbWashMoto">洗車予約取得元区分</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateCarWashReservInfo(decimal NotifyVisitID, string NoWash, string DdSgyoed, string TmSgyoed, string KbWashMoto)
+        public int UpdateCarWashReservInfo(decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto)
         {
             int ret = 0;
 
@@ -232,39 +250,42 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT "); 
+                sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') "); 
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                if (!string.IsNullOrWhiteSpace(NoWash))
+                if (!string.IsNullOrWhiteSpace(noWash))
                 {
-                    command.Add(":NO_WASH", NoWash);
+                    command.Add(":NO_WASH", noWash);
                 }
                 else
                 {
                     command.Add(":NO_WASH", DBNull.Value);
                 }
-                if (!string.IsNullOrWhiteSpace(DdSgyoed))
+                if (!string.IsNullOrWhiteSpace(ddSgyoed))
                 {
-                    command.Add(":DD_SGYOED", DdSgyoed);
+                    command.Add(":DD_SGYOED", ddSgyoed);
                 }
                 else
                 {
                     command.Add(":DD_SGYOED", DBNull.Value);
                 }
-                if (!string.IsNullOrWhiteSpace(TmSgyoed))
+                if (!string.IsNullOrWhiteSpace(tmSgyoed))
                 {
-                    command.Add(":TM_SGYOED", TmSgyoed);
+                    command.Add(":TM_SGYOED", tmSgyoed);
                 }
                 else
                 {
                     command.Add(":TM_SGYOED", DBNull.Value);
                 }
 
-                if (!string.IsNullOrWhiteSpace(KbWashMoto))
+                if (!string.IsNullOrWhiteSpace(kbWashMoto))
                 {
-                    command.Add(":KB_WASHMOTO", KbWashMoto);
+                    command.Add(":KB_WASHMOTO", kbWashMoto);
                 }
                 else
                 {
@@ -273,7 +294,11 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", NotifyVisitID);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -356,7 +381,71 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             return ret;
         }
-        
+
+        /// <summary>
+        /// 来店通知情報を取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns></returns>
+        public DataTable GetRaitenTutiData(decimal cdCstmr, decimal cdVcl)
+        {
+            var dt = new DataTable();
+            using (var command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                var sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_VCL", cdVcl);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽを更新する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdUkest">受付ステータス</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        public int UpdateUketukeStatus(decimal cdRtt, string cdUkest)
+        {
+            var ret = 0;
+            using (var command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                var sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL225T T1 ");
+                sql.AppendLine("    SET T1.CD_UKEST = :CD_UKEST ");
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_UKEST", cdUkest);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", cdRtt);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開メソッド
@@ -423,286 +512,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
                 command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
                 command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn);
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", dto.RaitenTutiId);
-
-                ret = this.ExecuteNonQuery(command);
-            }
-            return ret;
-        }
-
-        /// <summary>
-        /// 顔通知履歴を更新
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="dto">受付完了処理DTO</param>
-        /// <returns>処理結果</returns>
-        private int UpdateFaceHistory(DbTransaction tx, ReceptionCompletionDTO dto)
-        {
-            int ret = 0;
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                command.Transaction = tx;
-
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" UPDATE TVWL226T T1 ");
-                sql.AppendLine("    SET T1.KB_ZYOUTAI = :KB_ZYOUTAI ");
-                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
-                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
-                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine("  WHERE EXISTS ( ");
-                sql.AppendLine("     SELECT * ");
-                sql.AppendLine("       FROM TVWL227T T2 ");
-                sql.AppendLine("      WHERE T2.CD_KAOTUTI = T1.CD_KAOTUTI ");
-                sql.AppendLine("        AND T2.CD_RTT = :CD_RTT ");
-                sql.AppendLine("  ) ");
-
-                command.CommandText = sql.ToString();
-
-                // パラメータ構築
-                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", dto.RaitenTutiId);
-
-                ret = this.ExecuteNonQuery(command);
-            }
-            return ret;
-        }
-
-        /// <summary>
-        /// おもてなし_顧客基本を作成/更新する
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="dto">受付完了処理DTO</param>
-        /// <returns>処理結果</returns>
-        private int InsertOrUpdateOmotenashiCustomer(DbTransaction tx, ReceptionCompletionDTO dto)
-        {
-            int ret = 0;
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                command.Transaction = tx;
-
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" MERGE INTO TVWL010T CS ");
-                sql.AppendLine(" USING ( ");
-                sql.AppendLine("      SELECT T2.CD_CSTMR ");
-                sql.AppendLine("           , NVL(T2.KN_OKYAKUSE, T4.KN_OKYAKUSE) AS KN_OKYAKUSE ");
-                sql.AppendLine("           , NVL(T2.KN_OKYAKUME, T4.KN_OKYAKUME) AS KN_OKYAKUME ");
-                sql.AppendLine("           , NVL(T2.KJ_OKYAKUSE, T4.KJ_OKYAKUSE) AS KJ_OKYAKUSE ");
-                sql.AppendLine("           , NVL(T2.KJ_OKYAKUME, T4.KJ_OKYAKUME) AS KJ_OKYAKUME ");
-                sql.AppendLine("           , T3.MJ_SKAOIMG ");
-                sql.AppendLine("           , T3.MJ_LKAOIMG ");
-                sql.AppendLine("        FROM TVWL227T T2 ");
-                sql.AppendLine("       INNER JOIN TVWL226T T3 ");
-                sql.AppendLine("          ON T3.CD_KAOTUTI = T2.CD_KAOTUTI ");
-                sql.AppendLine("        LEFT JOIN TVWL010T T4 ");
-                sql.AppendLine("          ON T4.CD_CSTMR = T2.CD_CSTMR ");
-                sql.AppendLine("       WHERE T2.CD_RTT = :CD_RTT ");
-                sql.AppendLine(" ) UI ");
-                sql.AppendLine(" ON (CS.CD_CSTMR = UI.CD_CSTMR) ");
-                sql.AppendLine(" WHEN MATCHED THEN ");
-                sql.AppendLine(" UPDATE  ");
-                sql.AppendLine("    SET KN_OKYAKUSE = UI.KN_OKYAKUSE ");
-                sql.AppendLine("      , KN_OKYAKUME = UI.KN_OKYAKUME ");
-                sql.AppendLine("      , KJ_OKYAKUSE = UI.KJ_OKYAKUSE ");
-                sql.AppendLine("      , KJ_OKYAKUME = UI.KJ_OKYAKUME ");
-                sql.AppendLine("      , MJ_SKAOIMG = UI.MJ_SKAOIMG ");
-                sql.AppendLine("      , MJ_LKAOIMG = UI.MJ_LKAOIMG ");
-                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine(" WHEN NOT MATCHED THEN ");
-                sql.AppendLine(" INSERT ( ");
-                sql.AppendLine("        CD_CSTMR ");
-                sql.AppendLine("      , CD_KAISYA ");
-                sql.AppendLine("      , KN_OKYAKUSE ");
-                sql.AppendLine("      , KN_OKYAKUME ");
-                sql.AppendLine("      , KJ_OKYAKUSE ");
-                sql.AppendLine("      , KJ_OKYAKUME ");
-                sql.AppendLine("      , MJ_SKAOIMG ");
-                sql.AppendLine("      , MJ_LKAOIMG ");
-                sql.AppendLine("      , DT_SAKUSEI ");
-                sql.AppendLine("      , DT_KOSIN ");
-                sql.AppendLine("      , CD_SKSISYA ");
-                sql.AppendLine("      , CD_KSNSYA ");
-                sql.AppendLine("      , CD_SKSIKINO ");
-                sql.AppendLine("      , CD_KSNKINO ");
-                sql.AppendLine(" ) VALUES ( ");
-                sql.AppendLine("        TVWL010S.NEXTVAL ");
-                sql.AppendLine("      , :CD_KAISYA ");
-                sql.AppendLine("      , UI.KN_OKYAKUSE ");
-                sql.AppendLine("      , UI.KN_OKYAKUME ");
-                sql.AppendLine("      , UI.KJ_OKYAKUSE ");
-                sql.AppendLine("      , UI.KJ_OKYAKUME ");
-                sql.AppendLine("      , UI.MJ_SKAOIMG ");
-                sql.AppendLine("      , UI.MJ_LKAOIMG ");
-                sql.AppendLine("      , SYSDATE ");
-                sql.AppendLine("      , SYSDATE ");
-                sql.AppendLine("      , :CD_SKSISYA ");
-                sql.AppendLine("      , :CD_KSNSYA ");
-                sql.AppendLine("      , :CD_SKSIKINO ");
-                sql.AppendLine("      , :CD_KSNKINO ");
-                sql.AppendLine(" ) "); 
-
-                command.CommandText = sql.ToString();
-
-                // パラメータ構築
-                command.Add(":CD_RTT", dto.RaitenTutiId);
-                command.Add(":CD_KAISYA", dto.KaisyaCd);
-                command.Add(":CD_SKSISYA", this.UserId);
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_SKSIKINO", this.ProgramId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-
-                ret = this.ExecuteNonQuery(command);
-            }
-            return ret;
-        }
-
-        /// <summary>
-        /// 顧客関連性を作成/更新する
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="dto">受付完了処理DTO</param>
-        /// <returns>処理結果</returns>
-        private int InsertOrUpdateCustomerRelationship(DbTransaction tx, ReceptionCompletionDTO dto)
-        {
-            int ret = 0;
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                command.Transaction = tx;
-
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" MERGE INTO TVWL013T M1 ");
-                sql.AppendLine(" USING ( ");
-                sql.AppendLine("       SELECT T1.CD_VCL ");
-                sql.AppendLine("            , T1.CD_CSTMR AS CD_USCSTMR ");
-                sql.AppendLine("            , T4.CD_CSTMR ");
-                sql.AppendLine("            , T2.KB_ZOKUGARA ");
-                sql.AppendLine("         FROM TVWL225T T1 ");
-                sql.AppendLine("        INNER JOIN TVWL227T T2 ");
-                sql.AppendLine("           ON T1.CD_RTT = T2.CD_RTT ");
-                sql.AppendLine("        INNER JOIN TVWL226T T3 ");
-                sql.AppendLine("           ON T2.CD_KAOTUTI = T3.CD_KAOTUTI ");
-                sql.AppendLine("        INNER JOIN TVWL010T T4 ");
-                sql.AppendLine("           ON T3.MJ_SKAOIMG = T4.MJ_SKAOIMG ");
-                sql.AppendLine("        WHERE T1.CD_RTT = :CD_RTT ");
-                sql.AppendLine("       ) T3 ");
-                sql.AppendLine("    ON (  ");
-                sql.AppendLine("           M1.CD_VCL = T3.CD_VCL ");
-                sql.AppendLine("       AND M1.CD_OWCSTMR = T3.CD_USCSTMR ");
-                sql.AppendLine("       AND M1.CD_CSTMR = T3.CD_CSTMR ");
-                sql.AppendLine("       ) ");
-                sql.AppendLine(" WHEN MATCHED THEN ");
-                sql.AppendLine(" UPDATE  ");
-                sql.AppendLine("    SET KB_ZOKUGARA = T3.KB_ZOKUGARA ");
-                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine(" WHEN NOT MATCHED THEN ");
-                sql.AppendLine(" INSERT ( ");
-                sql.AppendLine("        CD_VCL ");
-                sql.AppendLine("      , CD_OWCSTMR ");
-                sql.AppendLine("      , CD_CSTMR ");
-                sql.AppendLine("      , KB_ZOKUGARA ");
-                sql.AppendLine("      , DT_SAKUSEI ");
-                sql.AppendLine("      , DT_KOSIN ");
-                sql.AppendLine("      , CD_SKSISYA ");
-                sql.AppendLine("      , CD_KSNSYA ");
-                sql.AppendLine("      , CD_SKSIKINO ");
-                sql.AppendLine("      , CD_KSNKINO ");
-                sql.AppendLine(" ) VALUES ( ");
-                sql.AppendLine("        T3.CD_VCL ");
-                sql.AppendLine("      , T3.CD_USCSTMR ");
-                sql.AppendLine("      , T3.CD_CSTMR ");
-                sql.AppendLine("      , T3.KB_ZOKUGARA ");
-                sql.AppendLine("      , SYSDATE ");
-                sql.AppendLine("      , SYSDATE ");
-                sql.AppendLine("      , :CD_SKSISYA ");
-                sql.AppendLine("      , :CD_KSNSYA ");
-                sql.AppendLine("      , :CD_SKSIKINO ");
-                sql.AppendLine("      , :CD_KSNKINO ");
-                sql.AppendLine(" ) "); 
-
-                command.CommandText = sql.ToString();
-
-                // パラメータ構築
-                command.Add(":CD_RTT", dto.RaitenTutiId);
-                command.Add(":CD_SKSISYA", this.UserId);
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_SKSIKINO", this.ProgramId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-
-                ret = this.ExecuteNonQuery(command);
-            }
-            return ret;
-        }
-
-        /// <summary>
-        /// 来店客リストを更新
-        /// </summary>
-        /// <param name="tx">トランザクション</param>
-        /// <param name="dto">受付完了処理DTO</param>
-        /// <returns>処理結果</returns>
-        private int UpdateRaitenKyakuList(DbTransaction tx, ReceptionCompletionDTO dto)
-        {
-            int ret = 0;
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                command.Transaction = tx;
-
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" UPDATE TVWL227T T5 "); 
-                sql.AppendLine("    SET ( "); 
-                sql.AppendLine("         T5.CD_CSTMR "); 
-                sql.AppendLine("       , T5.DT_KOSIN ");
-                sql.AppendLine("       , T5.CD_KSNSYA "); 
-                sql.AppendLine("       , T5.CD_KSNKINO "); 
-                sql.AppendLine("    ) = ( "); 
-                sql.AppendLine("       SELECT T4.CD_CSTMR "); 
-                sql.AppendLine("            , SYSDATE ");
-                sql.AppendLine("            , :CD_KSNSYA ");
-                sql.AppendLine("            , :CD_KSNKINO "); 
-                sql.AppendLine("         FROM TVWL225T T1 "); 
-                sql.AppendLine("        INNER JOIN TVWL227T T2 "); 
-                sql.AppendLine("           ON T1.CD_RTT = T2.CD_RTT "); 
-                sql.AppendLine("        INNER JOIN TVWL226T T3 "); 
-                sql.AppendLine("           ON T2.CD_KAOTUTI = T3.CD_KAOTUTI "); 
-                sql.AppendLine("        INNER JOIN TVWL010T T4 "); 
-                sql.AppendLine("           ON T3.MJ_SKAOIMG = T4.MJ_SKAOIMG "); 
-                sql.AppendLine("        WHERE T5.CD_RTT = T1.CD_RTT "); 
-                sql.AppendLine("          AND T5.CD_KAOTUTI = T2.CD_KAOTUTI "); 
-                sql.AppendLine("          AND T2.CD_CSTMR = 0 ");
-                sql.AppendLine("          AND T1.CD_RTT = :CD_RTT "); 
-                sql.AppendLine("    ) "); 
-                sql.AppendLine("    WHERE EXISTS ( "); 
-                sql.AppendLine("       SELECT 1 "); 
-                sql.AppendLine("         FROM TVWL225T T1 "); 
-                sql.AppendLine("        INNER JOIN TVWL227T T2 "); 
-                sql.AppendLine("           ON T1.CD_RTT = T2.CD_RTT "); 
-                sql.AppendLine("        INNER JOIN TVWL226T T3 "); 
-                sql.AppendLine("           ON T2.CD_KAOTUTI = T3.CD_KAOTUTI "); 
-                sql.AppendLine("        INNER JOIN TVWL010T T4 "); 
-                sql.AppendLine("           ON T3.MJ_SKAOIMG = T4.MJ_SKAOIMG "); 
-                sql.AppendLine("        WHERE T5.CD_RTT = T1.CD_RTT "); 
-                sql.AppendLine("          AND T5.CD_KAOTUTI = T2.CD_KAOTUTI "); 
-                sql.AppendLine("          AND T2.CD_CSTMR = 0 ");
-                sql.AppendLine("          AND T1.CD_RTT = :CD_RTT ");
-                sql.AppendLine("    )  "); 
-
-                command.CommandText = sql.ToString();
-
-                // パラメータ構築
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_RTT", dto.RaitenTutiId);
