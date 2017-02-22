@@ -805,12 +805,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 yoyakuTime.Substring(0, 2), yoyakuTime.Substring(2, 2));
             DateTime dt = DateTime.Parse(s);
             var info = ServiceContext.VehicleWash.SetReservDetail(kaisyaCd, tenpoCd, vclCd, yoyakuId, dt);
+            if (info == null)
+            {
+                // 洗車予約に失敗
+                Log.Error("VehicleWash.SetReservWash return null.");
+                throw new InvalidOperationException("空き枠が存在しない");
+            }
             if (info.Result != 0)
             {
                 // 洗車予約に失敗
                 string msg = string.Format("VehicleWash.SetReservWash result: {0}", info.Result);
                 Log.Error(msg);
-                //throw new InvalidOperationException(msg);
+                throw new InvalidOperationException("空き枠が存在しない");
             }
             string date = info.WashEndTime.ToString("yyyyMMdd");
             string time = info.WashEndTime.ToString("HHmm");
