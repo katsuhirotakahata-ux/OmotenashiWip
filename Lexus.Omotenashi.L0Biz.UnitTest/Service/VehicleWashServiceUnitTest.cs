@@ -222,15 +222,19 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
         [TestMethod]
         public void SetReservDetailTest()
         {
+            l0context.Start();
+
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
-            decimal cdVcl = 1;
+            decimal cdVcl = 8888;
             decimal cdYoyaku = 1;
             DateTime target = new DateTime(2017, 2, 15, 17, 57, 0);
 
             var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
-            var ret2 = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
+            var ret2 = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl + 1, cdYoyaku + 1, target) as WashWaitInfo;
+
+            l0context.Abort();
         }
 
         [TestMethod]

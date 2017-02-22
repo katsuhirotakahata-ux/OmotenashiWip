@@ -440,9 +440,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 visitor.color = row.MjColor ?? string.Empty;            // 色
                 visitor.number = row.NoNoseiri ?? string.Empty;         // 整理番号
-                visitor.statusCode = row.CdStatusWork;                  // 作業状況コード
                 visitor.purposeCode = row.CdMokuteki;                   // 来店目的コード
                 visitor.uketukeStatus = row.UketukeSt ?? string.Empty;  // 受付ステータス
+                
+                // 作業状況コード
+                if (visitor.uketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
+                    visitor.statusCode = row.CdStatusWork;
+                else
+                    visitor.statusCode = L3Constant.DB.CD_STTSWORK.WASH_WAIT;   // 受付未完了時は待ち
+
                 if (row.MjUmokuteki == null || row.UketukeSt != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                     visitor.purpose = string.IsNullOrEmpty(row.MjRtMokuteki) ? string.Empty : row.MjRtMokuteki.Split('/')[0];
                 else
