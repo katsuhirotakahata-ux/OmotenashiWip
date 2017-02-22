@@ -434,7 +434,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                                 cdKaisya, cdTenpo, div, cdVcl, workActNo, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
             }
 
-            return result;
+            return cnt;
         }
         #endregion
 
@@ -891,12 +891,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (cnt == 0) result = 2;
 
             // 車両ステータスに洗車予約情報を登録する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, null, dto.DdWashPlan, dto.NoWash);
-            if (cnt == 0) result = 3;
+            //cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, null, dto.DdWashPlan, dto.NoWash);
+            //if (cnt == 0) result = 3;
 
             // 車両作業実績にに洗車予約情報を登録する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, (int)workActNo, dto.DdWashPlan, dto.NoWash);
-            if (cnt == 0) result = 4;
+            //cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, (int)workActNo, dto.DdWashPlan, dto.NoWash);
+            //if (cnt == 0) result = 4;
 
             return result;
         }
