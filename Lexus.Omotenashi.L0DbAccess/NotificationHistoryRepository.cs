@@ -34,6 +34,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region メソッド
+
+        /// <summary>
+        /// 通知を保存します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知ID</param>
+        /// <param name="transDate">送信日時</param>
+        /// <param name="tutiData">通知内容</param>
         public void CreateNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime transDate, string tutiData)
         {
             Log.Trace("programId.." + this.ProgramId);
@@ -93,24 +102,39 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
-        public List<TVWL020TDTO> GetNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime acquisitionDate)
+
+        /// <summary>
+        /// 通知履歴を取得します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCdList">通知IDリスト</param>
+        /// <param name="acquisitionDate">取得日付</param>
+        /// <returns>通知履歴</returns>
+        public List<TVWL020TDTO> GetNotificationHistory(string kaisyaCd, string tenpoCd, List<string> tutiCdList, DateTime acquisitionDate)
         {
             Log.Trace("programId.." + this.ProgramId);
-
-            string sql =
-                "SELECT MJ_TUTI "
-              + "  FROM TVWL020T "
-              + " WHERE CD_KAISYA = :CD_KAISYA "
-              + "   AND CD_TENPO = :CD_TENPO "
-              + "   AND CD_TUTI = :CD_TUTI "
-              + "   AND DD_TUTI = :DD_TUTI "
-              + " ORDER BY NO_TUTI ";
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT MJ_TUTI");
+            sql.AppendLine("  FROM TVWL020T");
+            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sql.Append("   AND (CD_TUTI = ");
+            sql.AppendLine(tutiCdList[0]);
+            for (int i = 1; i < tutiCdList.Count; i++)
+            {
+                sql.Append("   OR CD_TUTI = ");
+                sql.AppendLine(tutiCdList[i]);
+            }
+            sql.AppendLine(")");
+            sql.AppendLine("   AND DD_TUTI = :DD_TUTI");
+            sql.AppendLine(" ORDER BY CD_TUTI");
+            sql.AppendLine("     , NO_TUTI");
 
             DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sql;
+            command.CommandText = sql.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_TUTI", tutiCd);
             command.Add(":DD_TUTI", acquisitionDate.ToString(DD_FORMAT));
 
             DataTable dt = new DataTable();

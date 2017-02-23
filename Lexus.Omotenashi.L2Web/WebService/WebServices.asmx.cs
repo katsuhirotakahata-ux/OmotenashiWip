@@ -1826,6 +1826,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
+            // お出迎えの通知IDリスト
+            List<string> tutiCdList = new List<string>()
+            {
+                "2040",
+                "2080",
+                "2090",
+                "2120",
+                "2200"
+            };
+
             // RequestXML
             NotificationHistoryRequestXmlData xmlData = null;
 
@@ -1867,7 +1877,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
 
                 // お出迎え指示リスト取得
-                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "2090", DateTime.Parse(xmlData.Detail.AcquisitionDate));
+                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 
                 // トランザクション終了[コミット]
                 l0ServiceContext.Success();

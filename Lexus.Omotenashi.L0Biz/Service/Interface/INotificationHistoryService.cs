@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     public interface INotificationHistoryService
     {
         void CreateNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime transDate, string tutiData);
-        List<TVWL020TDTO> GetNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime acquisitionDate);
+        List<TVWL020TDTO> GetNotificationHistory(string kaisyaCd, string tenpoCd, List<string> tutiCdList, DateTime acquisitionDate);
         void CheckData(NotificationHistoryRequestXmlData xmlData);
     }
 }

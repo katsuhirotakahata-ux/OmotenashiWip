@@ -683,6 +683,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             const string FUNC_ID = "IC9L30606";
 
+            // 回送の通知IDリスト
+            List<string> tutiCdList = new List<string>()
+            {
+                "3040",
+                "3060",
+                "3070",
+                "3080",
+                "3090"
+            };
+
             // RequestXML
             NotificationHistoryRequestXmlData xmlData = null;
 
@@ -721,7 +731,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
 
                 //回送指示リスト取得
-                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "3040", DateTime.Parse(xmlData.Detail.AcquisitionDate));
+                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 
             }
             catch (WebServiceException wex)
@@ -778,6 +788,16 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             const string FUNC_ID = "IC9L30804";
 
+            // お見送りの通知IDリスト
+            List<string> tutiCdList = new List<string>()
+            {
+                "3200",
+                "3210",
+                "3220",
+                "3230",
+                "3240"
+            };
+
             // RequestXML
             NotificationHistoryRequestXmlData xmlData = null;
 
@@ -816,7 +836,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
 
                 // お見送り指示リスト取得
-                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, "3200", DateTime.Parse(xmlData.Detail.AcquisitionDate));
+                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
 
             }
             catch (WebServiceException wex)
