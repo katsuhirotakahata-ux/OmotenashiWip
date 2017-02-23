@@ -158,11 +158,13 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店通知テーブルの無料洗車予約情報を更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
         /// <param name="KbMatiGaisyutu">待ち預り区分</param>
         /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果コード</returns>
-        public int UpdateCarWashInfo(decimal NotifyVisitID, string KbMatiGaisyutu, string DdSgyoed, string TmSgyoed)
+        public int UpdateCarWashInfo(decimal NotifyVisitID, decimal cdCstmr, decimal cdVcl, string KbMatiGaisyutu, string DdSgyoed, string TmSgyoed)
         {
             int ret = 0;
 
@@ -177,7 +179,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
 
                 command.CommandText = sql.ToString();
 
@@ -211,7 +216,11 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", NotifyVisitID);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
 
                 ret = this.ExecuteNonQuery(command);
             }

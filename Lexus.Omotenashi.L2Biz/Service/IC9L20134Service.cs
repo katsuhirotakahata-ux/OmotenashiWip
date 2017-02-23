@@ -15,6 +15,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Data;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -182,13 +183,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns></returns>
         public void UpdateCarWashInfo(decimal notifyVisitId, WashWaitInfo waitInfo, bool isCancel)
         {
+            var loSvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
+            var rttDto = loSvcCon.ReceptionService.GetRaitenTuti(notifyVisitId);
             if (isCancel)
             {
-                this.DbContext.IC9L20134Repository.UpdateCarWashInfo(notifyVisitId, string.Empty, string.Empty, string.Empty);
+                this.DbContext.IC9L20134Repository.UpdateCarWashInfo(notifyVisitId, rttDto.CdCstmr, rttDto.CdVcl, string.Empty, string.Empty, string.Empty);
             }
             else
             {
-                this.DbContext.IC9L20134Repository.UpdateCarWashInfo(notifyVisitId, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, waitInfo.WashEndTime.ToString("yyyyMMdd"), waitInfo.WashEndTime.ToString("HHmm"));
+                this.DbContext.IC9L20134Repository.UpdateCarWashInfo(notifyVisitId, rttDto.CdCstmr, rttDto.CdVcl, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, waitInfo.WashEndTime.ToString("yyyyMMdd"), waitInfo.WashEndTime.ToString("HHmm"));
             }
         }
         #endregion

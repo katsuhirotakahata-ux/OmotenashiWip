@@ -41,9 +41,11 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店通知テーブルの無料洗車予約情報を更新する
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
         /// <param name="DdSgyoed">作業終了年月日(YYYYMMDD形式)</param>
         /// <param name="TmSgyoed">作業終了時間(HHMM形式)</param>
         /// <returns>処理結果コード</returns>
-        int UpdateCarWashInfo(decimal NotifyVisitID, string KbMatiGaisyutu, string DdSgyoed, string TmSgyoed);
+        int UpdateCarWashInfo(decimal NotifyVisitID, decimal cdCstmr, decimal cdVcl, string KbMatiGaisyutu, string DdSgyoed, string TmSgyoed);
     }
 }

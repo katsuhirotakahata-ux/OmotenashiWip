@@ -353,6 +353,33 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         }
 
         /// <summary>
+        /// 予約キャンセル(洗車予約データより)
+        /// </summary>
+        public int SetReservWashCancelRaiten(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argment Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argment Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(washPlan))
+                throw new ArgumentException("Argment Err (washPlan)");
+
+            // 予約をキャンセルする
+            int cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, CANCEL_PLAN, washPlan, washNo, null, null);
+            if (cnt == 0) 
+            {
+                throw new ApplicationException(
+                    string.Format("DB Update Err (AC9L30914 SetReservWashCancelNotAccept kaisyaCd:{0} tenpoCd:{1} cdVcl:{2} washPlan:{3} washNo:{4} cdYoyaku:{5} rttId:{6}",
+                                                                                cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, GetLogString(washPlan), GetLogString(washNo)));
+            }
+
+            return cnt;
+        }
+
+        /// <summary>
         /// 予約キャンセル(予約ID or 来店通知ID)
         /// </summary>
         public int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
@@ -865,9 +892,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
 
             // 作業実績番号を取得する
-            int? workActNo = this.DbContext.VehicleWash.GetNowWorkActNo(dto.CdKaisya, dto.CdVcl);
-            if (workActNo == null)
-                throw new ApplicationException(string.Format("DB UpDate Error (GetNowWorkActNo:Get work No Error) param:cdkaisya:{0}, cdVcl:{1}", dto.CdKaisya, dto.CdVcl));
+            //int? workActNo = this.DbContext.VehicleWash.GetNowWorkActNo(dto.CdKaisya, dto.CdVcl);
+            //if (workActNo == null)
+            //    throw new ApplicationException(string.Format("DB UpDate Error (GetNowWorkActNo:Get work No Error) param:cdkaisya:{0}, cdVcl:{1}", dto.CdKaisya, dto.CdVcl));
 
             // 洗車予約を登録確認
             if (this.DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
@@ -881,12 +908,12 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             if (cnt == 0) result = 2;
 
             // 車両ステータスに洗車予約情報を登録する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, null, dto.DdWashPlan, dto.NoWash);
-            if (cnt == 0) result = 3;
+            //cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, null, dto.DdWashPlan, dto.NoWash);
+            //if (cnt == 0) result = 3;
 
             // 車両作業実績にに洗車予約情報を登録する
-            cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, (int)workActNo, dto.DdWashPlan, dto.NoWash);
-            if (cnt == 0) result = 4;
+            //cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(dto.CdKaisya, dto.CdTenpo, "1", dto.CdVcl, (int)workActNo, dto.DdWashPlan, dto.NoWash);
+            //if (cnt == 0) result = 4;
 
             return result;
         }

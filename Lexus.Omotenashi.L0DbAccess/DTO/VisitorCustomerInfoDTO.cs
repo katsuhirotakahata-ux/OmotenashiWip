@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 洗車予約情報DTO
     /// </summary>
-    public class VehicleWashReserDTO
+    public class VehicleWashReservDTO
     {
         /// <summary>
         /// 計画日
@@ -90,11 +90,35 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_YOYAKU")]
         public decimal? cdYoyaku { get; set; }
 
-
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public decimal rtid { get; set; }
+        public decimal rttId { get; set; }
     }
+
+    /// <summary>
+    /// 日跨ぎチェック
+    /// </summary>
+    public class RaitenHimatagiInfoDTO
+    {
+        /// <summary>
+        /// 計画日
+        /// </summary>
+        [Column("DT_KENTI")]
+        public DateTime dtKenti { get; set; }
+
+        /// <summary>
+        /// 作業完了日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string ddSagyoEd { get; set; }
+
+        /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSagyoEd { get; set; }
+    }
+
 }
 

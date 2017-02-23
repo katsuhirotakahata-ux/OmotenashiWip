@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
@@ -33,13 +34,15 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店目的情報を更新
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
         /// <param name="mokutekiCd">来店目的コード</param>
-        /// <param name="mokutekiMj">来店目的名称</param>
+        /// <param name="matiazukariMj">来店目的名称</param>
         /// <param name="matiazukariKb">待ち/外出区分</param>
         /// <param name="modoriDd">戻り予定日</param>
         /// <param name="modoriTm">戻り予定日時</param>
         /// <returns>処理結果</returns>
-        public int UpdateIC9L20141(decimal rttCd, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
+        public int UpdateIC9L20141(decimal rttCd, decimal cdCstmr, decimal cdVcl, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
         {
            int ret = 0;
 
@@ -69,14 +72,23 @@ namespace Lexus.Omotenashi.L2DbAccess
                sql.AppendLine("  , DT_KOSIN = SYSDATE");
                sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
-               sql.AppendLine("  , CD_UKEST = '20'");
-               sql.AppendLine("WHERE");
-               sql.AppendLine("  CD_RTT = :CD_RTT");
+               sql.AppendLine("  , CD_UKEST = CASE WHEN CD_RTT = :CD_RTT THEN '20'");
+               sql.AppendLine("                    ELSE CD_UKEST");
+               sql.AppendLine("               END");
+               sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
+               sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+               sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+               sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
 
                command.CommandText = sql.ToString();
 
                // パラメータ構築
                command.Add(":CD_RTT", rttCd);
+               command.Add(":CD_CSTMR", cdCstmr);
+               command.Add(":CD_VCL", cdVcl);
+               command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+               command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+               command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
                command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
                command.Add(":MJ_UMOKUTEKI", matiazukariMj ?? "");
                command.Add(":KB_UMATIGAISYUTU", matiazukariKb ?? "");

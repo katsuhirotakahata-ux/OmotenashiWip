@@ -32,6 +32,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal SyaryoId { get; set; }
 
         /// <summary>
+        /// 顧客ID(名義人)
+        /// </summary>
+        public decimal MeiKokyakuId { get; set; }
+
+        /// <summary>
         /// 顧客ID(使用者)
         /// </summary>
         public decimal UseKokyakuId { get; set; }
