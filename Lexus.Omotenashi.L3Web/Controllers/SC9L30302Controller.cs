@@ -444,6 +444,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 作業完了予定クリア
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult ClearWorkEnd(string rttId)
+        {
+            Log.Trace(CommonKey.StopWatchStart("CancelWash"));
+            var func = new Func<ActionResult>(() =>
+            {
+                var ret = Context.SC9L30302.ClearWorkEnd(decimal.Parse(rttId));
+                return Json(ret);
+            });
+            var ar = Wrapper(func);
+            Log.Trace(CommonKey.StopWatchEnd());
+            return ar;
+        }
+
+        /// <summary>
         /// スタッフ紐づけ
         /// </summary>
         /// <param name="rttId"></param>

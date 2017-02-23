@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             else 
             {   // 当日作業の場合
                 // 作業完了予定日時を洗車完了予定日時に設定する
-                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-60);
+                washCompDt = DateTime.Parse(ddHyotei.Insert(4, "/").Insert(7, "/") + " " + TmHkyoi.Insert(2, ":")).AddMinutes(-45);
             }
             
             return washCompDt;        

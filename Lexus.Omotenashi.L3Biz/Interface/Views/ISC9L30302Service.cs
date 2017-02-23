@@ -128,5 +128,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="noWash"></param>
         /// <returns></returns>
         int CancelWash(CommonKey ck, decimal cdVcl, string washPlan, int noWash);
+
+        /// <summary>
+        /// 作業完了日時初期化
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int ClearWorkEnd(decimal rttId);
     }
 }
