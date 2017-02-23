@@ -23,6 +23,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int? GetNowWorkActNo(string kaisyaCd, decimal cdVcl);
 
         /// <summary>
+        /// 予約が車両実績と紐づいているか確認し作業実績番号を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="ddWarkPlan"></param>
+        /// <param name="WorkNo"></param>
+        /// <returns></returns>
+        int? GetNowWashPlanWorkActNo(string kaisyaCd, decimal cdVcl, string ddWarkPlan, int WorkNo);
+
+        /// <summary>
         /// 予約を登録する
         /// </summary>
         /// <param name="data"></param>

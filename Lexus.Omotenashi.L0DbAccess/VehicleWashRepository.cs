@@ -116,6 +116,50 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
             }
         }
+
+        /// <summary>
+        /// 予約が車両実績と紐づいているか確認し作業実績番号を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="ddWarkPlan"></param>
+        /// <param name="WorkNo"></param>
+        /// <returns></returns>
+        public int? GetNowWashPlanWorkActNo(string kaisyaCd, decimal cdVcl, string ddWarkPlan ,int WorkNo)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --現在の作業実績番号を取得する(AC9L30914)  ");
+            sb.AppendLine(" SELECT NO_WORKACT                  ");
+            sb.AppendLine("   FROM TVWL306T                    ");
+            sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA    ");
+            sb.AppendLine("    AND CD_VCL      = :CD_VCL       ");
+            sb.AppendLine("    AND DD_WASHPLAN = :DD_WASHPLAN  ");
+            sb.AppendLine("    AND NO_WASH     = :NO_WASH      ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", cdVcl);
+                cmd.Add(":DD_WASHPLAN", ddWarkPlan);
+                cmd.Add(":NO_WASH", WorkNo);
+
+                using (DataTable dt = new DataTable())
+                {
+                    int? ret = null;
+                    this.Fill(dt, cmd);
+                    if (dt.Rows.Count > 0)
+                    {
+                        if (dt.Rows[0][0] != DBNull.Value)
+                        {
+                            ret = int.Parse(dt.Rows[0][0].ToString());
+                        }
+                    }
+                    return ret;
+                }
+            }
+        }
+
         /// <summary>
         /// 洗車予約を登録する
         /// </summary>
