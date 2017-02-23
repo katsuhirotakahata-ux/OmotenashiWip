@@ -140,10 +140,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
             sb.AppendLine(",SR.MJ_GYME");                                                   //ストール予約明細ＤＢ.ご用命
             sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");                 //ストール予約明細ＤＢ.予約ID または 来店予定DB.来店ID
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");                      //ストール予約明細ＤＢ.引取予定日
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'HH24MI') H_TIME");                        //ストール予約明細ＤＢ.引取予定時間
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'YYYYMMDD') N_DATE");                      //ストール予約明細ＤＢ.納車予定日
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'HH24MI') N_TIME");                        //ストール予約明細ＤＢ.納車予定時間
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");                      //ストール予約明細ＤＢ.引取予定日(開始)
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'HH24MI') H_TIME");                        //ストール予約明細ＤＢ.引取予定時間(開始)
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOED,'YYYYMMDD') HE_DATE");                     //ストール予約明細ＤＢ.引取予定日(終了)
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOED,'HH24MI') HE_TIME");                       //ストール予約明細ＤＢ.引取予定時間(終了)
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'YYYYMMDD') N_DATE");                      //ストール予約明細ＤＢ.納車予定日(開始)
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'HH24MI') N_TIME");                        //ストール予約明細ＤＢ.納車予定時間(開始)
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOED,'YYYYMMDD') NE_DATE");                     //ストール予約明細ＤＢ.納車予定日(終了)
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOED,'HH24MI') NE_TIME");                       //ストール予約明細ＤＢ.納車予定時間(終了)
             sb.AppendLine(",NVL(R2.DD_YOTEI,TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD')) W_DATE");     //来店予定DB.
             sb.AppendLine(",NVL(R2.TM_YOTEI,TO_CHAR(S.DT_SYUKOYT,'HH24MI')) W_TIME");       //来店予定DB.
             sb.AppendLine(",TSA.CD_SVKATEGR");                                              //サービスカテゴリマスタＤＢ.カテゴリコード
