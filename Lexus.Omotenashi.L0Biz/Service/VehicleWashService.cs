@@ -225,12 +225,13 @@ namespace Lexus.Omotenashi.L0Biz.Service {
 
             // 洗車リストを取得する
             List<WashInfoDTO> carWashList = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washCompTimeStr);
-            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, washCompTime, WashListType.WashReservKeep, carWashList);
 
             // 指定時間の1時間前に開始する予約を試る
+            List<TimeTable> tt = CreateTimeSchedule(cdKaisya, cdTenpo, washCompTimeStr);
             washCompTime = washCompTime.AddHours(-1);
-            washCompTime = washCompTime.AddMinutes(washWaitList.TimeTable[washCompTime.Hour].param.GetSpecTime());
-             
+            washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].param.GetSpecTime());
+
+            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, washCompTime, WashListType.WashReservKeep, carWashList);
 
             // 予約登録情報を設定する
             var vehicleWashReservInfoData = new VehicleWashReservInfo()
@@ -254,7 +255,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             {
                 start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour - 1].param.GetSpecTime());
             }
-            TimeSchedule t = washWaitList.TimeTable[washCompTime.Hour].schedule.First(s => s.StartTime <= start && start < s.EndTime);
+            TimeSchedule t = washWaitList.TimeTable[start.Hour].schedule.First(s => s.StartTime <= start && start < s.EndTime);
 
             // 結果を登録し返却 
             if (t.data.Count == 0) 
