@@ -11,34 +11,29 @@ OC9L00201.ControllerPath = '/OC9L00201';
 // ログの最大保持数
 OC9L00201.MaxLoggingCount = 1000;
 
-// 初期化
-OC9L00201.ClearLog = function () {
-  console.log('-- Clear Log Start ---' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + '-------------------------------');
-  for (var i = 1; i <= localStorage.systemConfLogCounter; i++) {
-    localStorage.removeItem('Log' + i);
-  }
-
-  localStorage.systemConfLogCounter = 0;
-  localStorage.systemConfLogCyclic = '0';
-  console.log('-- Clear Log End -----' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + '-------------------------------');
-
-}
-
 // テスト用
 OC9L00201.GetLog = function () {
   var logs = '';
   for (var i = 1; i <= localStorage.systemConfLogCounter; i++) {
-    logs += (OC9L00201.GetItemFromStorage('Log' + i) + '\r\n');
+    var log = OC9L00201.GetItemFromStorage('Log' + i)
+    if (log) {
+      logs += (log + '\r\n');
+    }
   }
   console.log(logs);
 }
+
 
 OC9L00201.UploadLog = function() {
   var dfd = new jQuery.Deferred();
   var logs = '';
   for (var i = 1; i <= localStorage.systemConfLogCounter; i++) {
-    logs += (OC9L00201.GetItemFromStorage('Log' + i) + '\r\n');
+    var log = OC9L00201.GetItemFromStorage('Log' + i)
+    if (log) {
+      logs += (log + '\r\n');
+    }
   }
+  
   $.ajax({
     type: 'POST',
     url: OC9L00201.ControllerPath + '/UploadLog',
@@ -227,6 +222,21 @@ icrop.push._initializeWebSocket = function () {
   localStorage.systemConfLogCounter = logCounter % OC9L00201.MaxLoggingCount;
 
 
+  // 初期化
+  OC9L00201.ClearLog = function () {
+    console.log('-- Clear Log Start ---' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + '-------------------------------');
+    for (var i = 1; i <= localStorage.systemConfLogCounter; i++) {
+      localStorage.removeItem('Log' + i);
+    }
+
+    logCounter = 1;
+    localStorage.systemConfLogCounter = logCounter;
+    localStorage.systemConfLogCyclic = '0';
+    console.log('-- Clear Log End -----' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + '-------------------------------');
+
+  }
+
+
   webSocket.onmessage = function (aEvent) {
     try {
       if ((typeof ReceiveXML) === "function") {
@@ -249,7 +259,17 @@ icrop.push._initializeWebSocket = function () {
       webSocketId = '[WebSocketID:' + aEvent.data.substr(start, end) + ']';
       if (log) {
         localStorage['Log' + logCounter] = JSON.stringify(log + webSocketId);
+      } else {
+        localStorage['Log' + logCounter] = JSON.stringify(webSocketId);
       }
+    } else {
+      var log = OC9L00201.GetLocalStorage('Log' + logCounter);
+      if (log) {
+        localStorage['Log' + logCounter] = JSON.stringify(log + '\r\n' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
+      } else {
+        localStorage['Log' + logCounter] = JSON.stringify(OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
+      }
+    
     }
   }
   
@@ -319,4 +339,4 @@ OC9L00201.NextDayUploadLog = function () {
 }
 
 // 1時間に1回実行する
-setInterval('OC9L00201.NextDayUploadLog', 3600000);
+setInterval(OC9L00201.NextDayUploadLog, 3600000);
