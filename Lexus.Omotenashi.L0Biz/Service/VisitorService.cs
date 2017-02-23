@@ -289,69 +289,71 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // ナンバー通知時には車両情報は初期化しない
             if (vehicleId != null)
             {
+                // 車両ID:0は何も処理をしない
+                if ((int)vehicleId == 0)
+                    return ret;
+
                 decimal vclid = (decimal)vehicleId;
 
-                //// 日跨ぎかどうか確認する
-                //RaitenHimatagiInfoDTO chkhimatagi = this.DbContext.VisitorRepository.GetRaitenHimatagiInfo(kaisyaCd, tenpoCd, rttCd);
-                //if (string.IsNullOrEmpty(chkhimatagi.ddSagyoEd) == true) 
-                //    chkhimatagi.ddSagyoEd = DateTime.Now.ToString("yyyyMMdd");
-                
-                //int kentiDate = int.Parse(chkhimatagi.dtKenti.ToString("yyyyMMdd"));   // 来た日
-                //int cmpDate = int.Parse(chkhimatagi.ddSagyoEd);                        // 作業完了日
-                //int nowDate = int.Parse(DateTime.Now.ToString("yyyyMMdd"));            // 今の時間
+                // 入出庫区分
+                var AzukariDiv = new string[] { "21", "22", "23", "24" };
 
-                //// 日跨ぎの車両で受取に来た時は、来店通知のみ
-                //if (kentiDate < cmpDate && nowDate == cmpDate)
-                //{
-                //    return ret;
-                //}
-
-                // 受付時来店目的コードごとの車両の作業ステータスの初期値を設定
-                string initWorkStatusCd = GetInitWorkStatus(raitenInfo.cdUmokuteki);
-                if (initWorkStatusCd.Equals("")) 
+                // 預かり車両を受け取りに来たか
+                if (raitenInfo.cdNyusyukko != null && AzukariDiv.Contains(raitenInfo.cdNyusyukko))
                 {
-                    initWorkStatusCd = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
+                    // 車両ステータス、車両作業実績、洗車リストの来店通知IDを紐づけ直す
+                    ret = ChangeRttVehicle(kaisyaCd, tenpoCd, rttCd, vclid);
                 }
-
-                // 予約ID取得
-                decimal? cdYoyaku = DbContext.VisitorRepository.GetRaitenYoyakuInfo(kaisyaCd, rttCd);
-
-                // 予約がある時
-                if (cdYoyaku != null && cdYoyaku != 0)
-                {
-                    // 当日洗車予約があるか
-                    VehicleWashReservDTO plan = this.DbContext.VisitorRepository.GetWashPlanForYoyaku(kaisyaCd, vclid, (decimal)cdYoyaku);
-                    plan.cdYoyaku = cdYoyaku;
-                    plan.rttId = rttCd;
-                    if (plan.ddWashplan != null)
-                    {
-                        // 洗車情報を紐づける
-                        SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
-                    }
-                    else 
-                    {
-                        // 車両ステータスを初期化
-                        ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
-                    }
-                }
-                // 予約がない時
+                // 新規入庫
                 else 
-                {
-                    if (WorkCompDate != null && WorkNo != null)
+                { 
+                    // 受付時来店目的コードごとの車両の作業ステータスの初期値を設定
+                    string initWorkStatusCd = GetInitWorkStatus(raitenInfo.cdUmokuteki);
+                    if (initWorkStatusCd.Equals("")) 
                     {
-                        // 洗車情報を紐づける
-                        VehicleWashReservDTO plan = new VehicleWashReservDTO();
+                        initWorkStatusCd = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
+                    }
+
+                    // 予約ID取得
+                    decimal? cdYoyaku = DbContext.VisitorRepository.GetRaitenYoyakuInfo(kaisyaCd, rttCd);
+
+                    // 予約がある時
+                    if (cdYoyaku != null && cdYoyaku != 0)
+                    {
+                        // 当日洗車予約があるか
+                        VehicleWashReservDTO plan = this.DbContext.VisitorRepository.GetWashPlanForYoyaku(kaisyaCd, vclid, (decimal)cdYoyaku);
                         plan.cdYoyaku = cdYoyaku;
                         plan.rttId = rttCd;
-                        plan.ddWashplan = WorkCompDate;
-                        plan.noWash = (int)WorkNo;
-                        SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
-
+                        if (plan.ddWashplan != null)
+                        {
+                            // 洗車情報を紐づける
+                            SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
+                        }
+                        else 
+                        {
+                            // 車両ステータスを初期化
+                            ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
+                        }
                     }
-                    else
+                    // 予約がない時
+                    else 
                     {
-                        // 車両ステータスを初期化
-                        ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
+                        if (WorkCompDate != null && WorkNo != null)
+                        {
+                            // 洗車情報を紐づける
+                            VehicleWashReservDTO plan = new VehicleWashReservDTO();
+                            plan.cdYoyaku = cdYoyaku;
+                            plan.rttId = rttCd;
+                            plan.ddWashplan = WorkCompDate;
+                            plan.noWash = (int)WorkNo;
+                            SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
+
+                        }
+                        else
+                        {
+                            // 車両ステータスを初期化
+                            ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
+                        }
                     }
                 }
             }
@@ -451,6 +453,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return result;
         }
+
+        /// <summary>
+        /// 車両ステータスを初期化/紐づけをする
+        /// </summary>
+        /// <returns></returns>
+        private int ChangeRttVehicle(string kaisyaCd, string tenpoCd, decimal rttId, decimal vclid)
+        {
+            int cnt = 0, result = 0;
+
+            // 車両ステータス
+            TVWL306TDTO dto = this.DbContext.VisitorRepository.GetVehicleStatusInfo(kaisyaCd, vclid);
+            // 車両IDが変わってなかったら何もしない
+            if (dto.rttId == rttId)
+                return result;
+
+            // 車両ステータスの来店通知IDの紐づけを変更する
+            cnt = this.DbContext.VisitorRepository.SetVehicleStatusRttId(kaisyaCd, vclid, (decimal)dto.rttId, rttId);
+            if (cnt == 0) result = 1;
+
+            // 車両作業実績の来店通知IDの紐づけを変更する
+            cnt = this.DbContext.VisitorRepository.SetVehicleWorkActualRttId(kaisyaCd, vclid, dto.noWorkAct, (decimal)dto.rttId, rttId);
+            if (cnt == 0) result = 2;
+
+            // 洗車リストの来店通知IDの紐づけを変更する
+            if (dto.ddWashPlan != null && dto.noWash != null)
+            {
+                cnt = this.DbContext.VisitorRepository.SetVehicleWashPlanRttId(kaisyaCd, vclid, dto.ddWashPlan, (int)dto.noWash, rttId);
+                if (cnt == 0) result = 3;
+            }
+
+            // 登録失敗していたら例外を飛ばす
+            if (result != 0)
+            {
+                throw new ApplicationException(
+                    string.Format("Vehicle Change rtt Error Code:{0} param={kaisya:{1},tempo:{2},befRtt:{3},aftrRtt:{4},vcl:{5},ddWashPlan:{6},noWash:{7}"
+                                                            , result, kaisyaCd, tenpoCd, (decimal)dto.rttId, rttId, vclid, GetLogString(dto.ddWashPlan), GetLogString(dto.noWash)));
+            }
+
+            return result;
+        }
+
         #endregion 
 
         /// <summary>
@@ -804,6 +847,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Trace(msg + ",Sql End   [" + sqlName + "]");
                     break;
             }
+        }
+
+        /// <summary>
+        /// log出力用にデータを変換する
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        private string GetLogString(object val)
+        {
+            return val != null ? val.ToString() : "null";
         }
 
         #endregion
