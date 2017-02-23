@@ -128,8 +128,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             sql.AppendLine(")");
             sql.AppendLine("   AND DD_TUTI = :DD_TUTI");
-            sql.AppendLine(" ORDER BY CD_TUTI");
-            sql.AppendLine("     , NO_TUTI");
+            sql.AppendLine(" ORDER BY TM_TUTI");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
