@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Reflection;
 using System.Diagnostics;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -117,6 +118,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // この処理は不要になった為戻す。ただし、今後必要になる可能性もあるためコメントアウトにしておく。
                 //l0ServiceContent.FaceAuthenticationService.AllUnLinkFacePicFromVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd);
 
+                // 受付情報のクリア処理
+                l0ServiceContent.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd);
+
+                // 無料洗車予約の解除処理
+                l0ServiceContent.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+
                 // 非通知車両情報を登録
                 int result = this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
                                             , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.KjSyainMei);
@@ -146,12 +153,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     Log.Error(e.Message);
                     Log.Error(e.StackTrace);
                 }
-
-                // 受付情報のクリア処理
-                l0ServiceContent.ReceptionService.VisitChipDelOrHttClearReceptionInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd);
-
-                // 無料洗車予約の解除処理
-                l0ServiceContent.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, string.Empty);
 
                 // トランザクション終了[コミット]
                 this.Context.Success();

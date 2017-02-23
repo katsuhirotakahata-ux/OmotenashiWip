@@ -164,9 +164,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="model">保存データ</param>
         public void Commit(OC9L00212Model model)
         {
-            this.DbContext.OC9L00212.UpdateOC9L00212(
-                model.kaisyaCd, model.tenpoCd, model.rttCd, model.mokutekiCd, model.mokutekiMj,
-                model.matiazukariKb, model.modoriDd, model.modoriTm, model.sntagymeMj);
+            // 該当の来店通知情報を取得
+            var dto = this.ServiceContext.ReceptionService.GetRaitenTuti(model.rttCd);
+
+            if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(dto.CdUkest) ||
+                L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest) ||
+                L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(dto.CdUkest))
+            {
+                // 受付前の場合は、同一顧客車両の来店通知情報を全て更新する
+                this.DbContext.OC9L00212.UpdateOC9L00212(
+                    model.kaisyaCd, model.tenpoCd, model.rttCd, model.mokutekiCd, model.mokutekiMj,
+                    model.matiazukariKb, model.modoriDd, model.modoriTm, model.sntagymeMj, dto.CdCstmr, dto.CdVcl);
+            }
+            else
+            {
+                // 受付後の場合は、対象の来店通知情報を更新する
+                this.DbContext.OC9L00212.UpdateOC9L00212(
+                    model.kaisyaCd, model.tenpoCd, model.rttCd, model.mokutekiCd, model.mokutekiMj,
+                    model.matiazukariKb, model.modoriDd, model.modoriTm, model.sntagymeMj, 0, 0);
+            }
         }
     }
 }

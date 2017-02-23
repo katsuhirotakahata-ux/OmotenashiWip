@@ -13,16 +13,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     {
 
         /// <summary>
-        /// 受付後、人・車管理で必要な情報を作成する(Valentine専用)
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="cstmrCd"></param>
-        /// <returns></returns>
-        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null);
-
-        /// <summary>
         /// ステータス初期化処理(受付完了用)
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -39,9 +29,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
                         , decimal rttCd, decimal cstmrCd, decimal? vehicleId
                         , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null);
 
-
         /// <summary>
-        /// 受付後、人・車管理で必要な情報を作成する
+        /// ステータス初期化処理(詳細画面用)
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -49,6 +38,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
         int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
+
+        /// <summary>
+        /// ステータス初期化処理(ナンバー通知用)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null);
 
         /// <summary>
         /// 来店者単位でデータを削除する

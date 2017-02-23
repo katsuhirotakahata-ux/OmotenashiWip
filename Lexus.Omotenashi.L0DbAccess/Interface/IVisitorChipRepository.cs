@@ -135,47 +135,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <returns></returns>
         DataTable GetVclId(string kaisyaCd, string tenpoCd, decimal rttCd);
-
-        /// <summary>
-        /// 車両ステータスがあるか確認する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="cdVcl"></param>
-        /// <returns></returns>
-        int GetVclStatusTableCount(string kaisyaCd, string tenpoCd, decimal cdVcl);
-
-        /// <summary>
-        /// 車両ステータスを新規登録する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="vehicleId"></param>
-        /// <param name="workNo"></param>
-        /// <returns></returns>
-        int CreateVehicleStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, int workactNo);
-
-        /// <summary>
-        /// 車両ステータスを初期化する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="vehicleId"></param>
-        /// <param name="workactNo"></param>
-        /// <returns></returns>
-        int UpdateVehicleStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, int workactNo);
-
-        /// <summary>
-        /// 車両作業実績を登録する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="vehicleId"></param>
-        /// <param name="workactNo"></param>
-        /// <returns></returns>
-        int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, int workactNo);
+                
     }
 }

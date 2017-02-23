@@ -89,6 +89,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo);
 
         /// <summary>
+        /// 予約キャンセル(受付完了前の洗車予約を洗車予約データからキャンセルする)
+        /// 受付専用処理のため、他での使用禁止(お出迎えと×を押した時の処理)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        int SetReservWashCancelRaiten(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo);
+
+        /// <summary>
         /// 予約キャンセル(予約ID or 来店通知ID)
         /// </summary>
         /// <param name="cdKaisya"></param>
