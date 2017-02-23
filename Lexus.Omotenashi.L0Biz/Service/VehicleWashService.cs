@@ -347,7 +347,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
         {
-            int result = 0;
             int cnt = 0;
 
             // 必須項目チェック
@@ -366,11 +365,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 車両作業実績テーブルの洗車No、計画日をNULL更新する
                 cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, null, null);
-                if (cnt == 0) result = 1;
+                if (cnt == 0)
+                    Log.Info(string.Format("UpdateReservCancelWorkActual param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4} workActNo:{5}}", cdKaisya, cdTenpo, "2", cdVcl, workActNo));
 
                 // 車両ステータステーブルの洗車No、計画日をNULL更新する
                 cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, null, null, null);
-                if (cnt == 0) result = 2;
+                if (cnt == 0)
+                    Log.Info(string.Format("UpdateReservCancelVehicleStatus param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4}", cdKaisya, cdTenpo, "2", cdVcl));
             }
 
             return SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
