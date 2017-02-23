@@ -250,9 +250,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             {
                 start = start.AddMinutes(-start.Minute);    // 00分
             }
-            else 
+            else if (start.Hour < washCompTime.Hour)
             {
-                start = washCompTime.AddMinutes(washWaitList.TimeTable[washCompTime.Hour - 1].param.GetSpecTime());
+                start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour - 1].param.GetSpecTime());
             }
             TimeSchedule t = washWaitList.TimeTable[washCompTime.Hour].schedule.First(s => s.StartTime <= start && start < s.EndTime);
 
