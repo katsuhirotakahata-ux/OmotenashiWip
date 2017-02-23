@@ -319,7 +319,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (douituRttList.Count() == 1)
                 {
                     // 洗車予約のキャンセルを行う
-                    ret = this.ServiceContext.VehicleWash.SetReservWashCancel(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiId);
+                    ret = this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
                 }
 
                 // 来店通知テーブルの洗車予約情報をクリアする
@@ -329,7 +329,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 更新元がAppleWatchの場合
                 // 洗車予約のキャンセルを行う
-                ret = this.ServiceContext.VehicleWash.SetReservWashCancel(cdKaisya, cdTenpo, "2", raitenTutiDto.CdVcl, null, raitenTutiId);
+                ret = this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
 
                 // 来店通知テーブルの洗車予約情報をクリアする
                 ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty);
