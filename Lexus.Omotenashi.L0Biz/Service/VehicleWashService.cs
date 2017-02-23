@@ -102,7 +102,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             var washDate = DateTime.Now.ToString("yyyyMMdd");
 
             // 洗車リストを取得する
-            List<WashInfoDTO> list = DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, washDate, washDate);
+            List<WashInfoDTO> list = DbContext.VehicleWash.SelectCarWashList(cdKaisya, cdTenpo, washDate);
 
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashWaitTimeAndGetFreeFrame, list);
