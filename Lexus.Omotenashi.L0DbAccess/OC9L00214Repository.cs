@@ -75,7 +75,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("LEFT JOIN TVWL306T L306T ");
             sb.AppendLine("       ON L306T.CD_KAISYA    = L225T.CD_KAISYA ");
             sb.AppendLine("      AND L306T.CD_VCL       = L225T.CD_VCL ");
-            sb.AppendLine("      AND L306T.CD_RTT       = L225T.CD_RTT ");
             sb.AppendLine("  WHERE ");
             sb.AppendLine("          L225T.CD_KAISYA    = :CD_KAISYA");
             sb.AppendLine("      AND L225T.CD_TENPO     = :CD_TENPO");

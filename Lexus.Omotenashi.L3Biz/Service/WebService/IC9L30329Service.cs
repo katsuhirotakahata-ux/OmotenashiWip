@@ -429,6 +429,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             return CstmrInfo;
         }
 
+
         /// <summary>
         /// 予約が無い場合の活動目的を登録する
         /// </summary>

@@ -291,7 +291,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 decimal vclid = (decimal)vehicleId;
 
-                // 日跨ぎかどうか確認する
+                //// 日跨ぎかどうか確認する
                 //RaitenHimatagiInfoDTO chkhimatagi = this.DbContext.VisitorRepository.GetRaitenHimatagiInfo(kaisyaCd, tenpoCd, rttCd);
                 //if (string.IsNullOrEmpty(chkhimatagi.ddSagyoEd) == true) 
                 //    chkhimatagi.ddSagyoEd = DateTime.Now.ToString("yyyyMMdd");
