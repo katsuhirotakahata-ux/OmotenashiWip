@@ -457,6 +457,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 CstmrInfo.Hikyotei = " ";
             }
+
+            // 取得できない要素には空文字を代入する
+            CstmrInfo.Katudo = " ";
+            CstmrInfo.Yotei = " ";
+            CstmrInfo.Mem = " ";
+            CstmrInfo.Daisya = " ";
+            CstmrInfo.StatusCd = " ";
+
             return CstmrInfo;
         }
 
