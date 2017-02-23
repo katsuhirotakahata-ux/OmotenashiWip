@@ -672,11 +672,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 洗車拭上通知
         /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="ck"></param>
-        /// <param name="statusCd"></param>
+        /// <param name="funcId">機能ID</param>
+        /// <param name="ck">共通キー</param>
+        /// <param name="statusCd">ステイタス</param>
+        /// <param name="rttId">来店通知</param>
         /// <returns></returns>
-        public PushResult SendNotifyCarWashWipeUp(string funcId, CommonKey ck, string statusCd)
+        public PushResult SendNotifyCarWashWipeUp(string funcId, CommonKey ck, string statusCd, decimal rttId)
         {
             PushNotify.ID pushId;
             PushResult wPush;
@@ -706,7 +707,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     pushId = 0;
                     break;
             }
-            wPush = SendNotifyCommon(pushId, funcId, ck);
+            wPush = SendNotifyCommon(pushId, funcId, ck, rttId);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
