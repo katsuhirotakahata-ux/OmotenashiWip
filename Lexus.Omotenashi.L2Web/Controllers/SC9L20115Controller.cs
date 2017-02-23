@@ -605,6 +605,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     var raitenTutiList = l0SvcCon.ReceptionService.GetRaitenTutiInfoToSameCustVcl(KokyakuId, SyaryoId);
 
                     // 受付完了したチップ以外で、同一顧客車両の来店チップが存在した場合は、削除する
+                    List<decimal> delRttId = new List<decimal>();
                     foreach (var item in raitenTutiList.Where(model => model.CdRtt != RaitenTutiId))
                     {
                         // 受付ステータスを更新
@@ -612,6 +613,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                         // AC9L30323_お客様チップAPIの呼び出し
                         l0SvcCon.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, item.CdRtt, item.CdCstmr);
+
+                        delRttId.Add(item.CdRtt);
                     }
 
                     if (rnt == 0)
@@ -623,8 +626,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
-                    // Push通知
+                    // Push通知(受付完了)
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipUketukeComplete);
+
+                    // Push通知(受付チップ削除)
+                    foreach (var id in delRttId)
+                    {
+                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, id, CameraCode.TrimEnd(), TitiId.RitenChipDelete);
+                    }
                 }
                 else
                 {

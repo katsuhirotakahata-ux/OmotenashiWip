@@ -109,7 +109,7 @@ $(function () {
         tutiSetting['2270'] = "0,1,0,0,0,0,1";
         tutiSetting['2280'] = "0,1,0,0,0,0,1";
         tutiSetting['2290'] = "0,1,0,0,0,0,1";
-        tutiSetting['2320'] = "0,0,0,0,0,0,1";
+        tutiSetting['2320'] = "0,0,1,0,0,0,1";
 
         var GetCarWashWaitTime = function () {
             ReloadCarWaitTime();
@@ -1031,6 +1031,9 @@ function GetModoriTime(targetChip) {
             MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn")
         };
 
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+        isOperation = true;
+
         L2Common.executePost(
             SC9L20115.ACTIONS.GET_MODORI_TIME,
             postParam
@@ -1041,6 +1044,9 @@ function GetModoriTime(targetChip) {
                 $(targetChip).find(".hkYoteiDate").val(data.ModoriDate);
                 $(targetChip).find(".hkYoteiTime").val(data.ModoriTime);
             }
+
+            // 来店エリア更新
+            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
         });
     }
     else
