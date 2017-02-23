@@ -34,8 +34,20 @@
         background: url("@Url.Content(WebUtil.PathPrefix + "/Image/Common/btn_bg.png")") no-repeat;
         background-size: 100% 100%;
     }
-</style>
-
+</style>*@
+@if (vmodel.DisplayType == "1")
+{
+    <style>
+        .visitorImg {
+            position: absolute;
+            top: 160px;
+            left: 430px;
+            width: 160px;
+            height: 208px;
+            border: 5px solid #AAAAAA;
+            border-radius: 10px;
+        }
+    </style>}
 @Html.HiddenFor(model => vmodel.MSG00213001)
 @Html.HiddenFor(model => vmodel.SihosyaKanaSei)
 @Html.HiddenFor(model => vmodel.SihosyaKanaMei)
@@ -133,18 +145,6 @@
                         </ul>
                         @if (vmodel.DisplayType == "1")
                         {
-                        <style>
-                            .visitorImg {
-                                position: absolute;
-                                float: left;
-                                left: 400px;
-                                top: 160px;
-                                width: 180px;
-                                height: 229px;
-                                border: 5px solid #AAAAAA;
-                                border-radius: 10px;
-                            }
-                        </style>
                         <ul class="inputRow spaceArea">
                         </ul>
                         <ul class="inputRow">
@@ -265,18 +265,6 @@
                         </ul>
                         @if (vmodel.DisplayType == "1")
                         {
-                        <style>
-                            .visitorImg {
-                                position: absolute;
-                                float: left;
-                                left: 400px;
-                                top: 160px;
-                                width: 180px;
-                                height: 229px;
-                                border: 5px solid #AAAAAA;
-                                border-radius: 10px;
-                            }
-                        </style>
                         <ul class="inputRow spaceArea">
                         </ul>
                         <ul class="inputRow">
