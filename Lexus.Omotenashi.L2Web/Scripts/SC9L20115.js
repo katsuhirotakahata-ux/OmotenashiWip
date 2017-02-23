@@ -431,7 +431,7 @@ $(function () {
             RaitenMokutekiKbn: $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki"),
             YoteiFlg: $(targetChip).find("#YoyokuFlg").val(),
             FgRuijiyoyaku: $(targetChip).find("#FgRuijiyoyaku").val(),
-            YoyakuCd: $(targetChip).find("input[type='radio']:checked").data("YoyakuCd")
+            YoyakuCd: $(targetChip).find("input[type='radio']:checked").data("yoyakucd")
         };
 
         L2Common.executePost(
