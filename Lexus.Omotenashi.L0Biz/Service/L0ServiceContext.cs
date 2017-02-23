@@ -296,7 +296,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 通知履歴
+        /// 通知履歴の保存と取得をする
         /// </summary>
         public INotificationHistoryService NotificationHistoryService
         {

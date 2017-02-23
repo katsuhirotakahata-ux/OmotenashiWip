@@ -16,23 +16,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// Headタグの定義
         /// </summary>
-        /// <remarks></remarks>
         [System.Xml.Serialization.XmlElementAttribute(ElementName = "Head", IsNullable = false)]
         private RootHead outHead;
 
         /// <summary>
-        /// Detailタグの定義
+        /// Headerタグのプロパティ
         /// </summary>
-        /// <remarks></remarks>
-        [System.Xml.Serialization.XmlElementAttribute(ElementName = "Detail", IsNullable = false)]
-        private RootDetail outDetail;
-
-        /// <summary>
-        /// Headerタグ用プロパティ
-        /// </summary>
-        /// <value></value>
-        /// <returns></returns>
-        /// <remarks></remarks>
         public RootHead Head
         {
             get { return outHead; }
@@ -40,11 +29,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
 
         /// <summary>
-        /// Detailタグ用プロパティ
+        /// Detailタグの定義
         /// </summary>
-        /// <value></value>
-        /// <returns></returns>
-        /// <remarks></remarks>
+        [System.Xml.Serialization.XmlElementAttribute(ElementName = "Detail", IsNullable = false)]
+        private RootDetail outDetail;
+
+        /// <summary>
+        /// Detailタグのプロパティ
+        /// </summary>
         public RootDetail Detail
         {
             get { return outDetail; }
@@ -54,22 +46,17 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// Headタグ用クラス
         /// </summary>
-        /// <remarks></remarks>
         public class RootHead
         {
             /// <summary>
-            /// TransmissionDateタグの定義
+            /// 送信日時(TransmissionDate)タグの定義
             /// </summary>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
             private string outTransmissionDate;
 
             /// <summary>
-            /// TransmissionDateタグ用のプロパティ
+            /// 送信日時(TransmissionDate)タグのプロパティ
             /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
             public string TransmissionDate
             {
@@ -81,22 +68,17 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// Detailタグ用クラス
         /// </summary>
-        /// <remarks></remarks>
         public class RootDetail
         {
             /// <summary>
-            /// CdKaisyaタグの定義
+            /// 会社コード(CdKaisya)タグの定義
             /// </summary>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]
             private String outCdKaisya;
 
             /// <summary>
-            /// CdKaisyaタグ用のプロパティ
+            /// 会社コード(CdKaisya)タグのプロパティ
             /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]
             public String CdKaisya
             {
@@ -105,18 +87,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
             }
 
             /// <summary>
-            /// CdTenpoタグの定義
+            /// 店舗コード(CdTenpo)タグの定義
             /// </summary>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdTenpo", IsNullable = false)]
             private String outCdTenpo;
 
             /// <summary>
-            /// CdTenpoタグ用のプロパティ
+            /// 店舗コード(CdTenpo)タグのプロパティ
             /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdTenpo", IsNullable = false)]
             public String CdTenpo
             {
@@ -125,18 +103,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
             }
 
             /// <summary>
-            /// AcquisitionDateタグの定義
+            /// 取得日付(AcquisitionDate)タグの定義
             /// </summary>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "AcquisitionDate", IsNullable = false)]
             private String outAcquisitionDate;
 
             /// <summary>
-            /// AcquisitionDateタグ用のプロパティ
+            /// 取得日付(AcquisitionDate)タグのプロパティ
             /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "AcquisitionDate", IsNullable = false)]
             public String AcquisitionDate
             {
