@@ -130,7 +130,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// 終了コード(ResultCode)タグの定義
             /// </summary>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
             private string outResultCode;
 
@@ -209,53 +208,50 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public SendOffInfo()
             {
             }
-            public SendOffInfo(IEnumerable<XElement> nodeList)
+            public SendOffInfo(string transmissionDate, string tutiID, IEnumerable<XElement> nodeList)
             {
+                TransmissionDate = transmissionDate;
+                TutiID = tutiID;
+
                 foreach (XElement node in nodeList)
                 {
-                    switch (WebServiceUtil.Value(WebServiceUtil.Track(node, "key")))
+                    switch (WebServiceUtil.Track(node, "key").Value)
                     {
-                        case "TransmissionDate":
-                            TransmissionDate = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
-                            break;
-                        case "TutiID":
-                            TutiID = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
-                            break;
                         case "CUSTOMERID":
-                            CUSTOMERID = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            CUSTOMERID = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "IMAGEURL":
-                            IMAGEURL = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            IMAGEURL = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "OKYAKUSEI":
-                            OKYAKUSEI = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            OKYAKUSEI = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "OKYAKUMEI":
-                            OKYAKUMEI = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            OKYAKUMEI = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "SHIYOUSYASEI":
-                            SHIYOUSYASEI = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            SHIYOUSYASEI = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "SHIYOUSYAMEI":
-                            SHIYOUSYAMEI = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            SHIYOUSYAMEI = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "JIKOKU":
-                            JIKOKU = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            JIKOKU = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "MOKUTEKI":
-                            MOKUTEKI = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            MOKUTEKI = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "SYASYU":
-                            SYASYU = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            SYASYU = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "IRO":
-                            IRO = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            IRO = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "SYABAN":
-                            SYABAN = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            SYABAN = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "RYUI":
-                            RYUI = WebServiceUtil.Value(WebServiceUtil.Track(node, "value"));
+                            RYUI = WebServiceUtil.Track(node, "value").Value;
                             break;
                         default:
                             break;

@@ -60,8 +60,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.WebService
                 foreach (TVWL020TDTO dto in dtoList)
                 {
                     XDocument reqXml = XDocument.Parse(dto.MjTuti);
+                    string transmissionDate = WebServiceUtil.Track(reqXml, "Request", "Destination", "TransmissionDate").Value;
+                    string tutiID = WebServiceUtil.Track(reqXml, "Request", "Destination", "TutiID").Value;
                     IEnumerable<XElement> nodeList = WebServiceUtil.TrackList(reqXml, "Request", "Parameters", "item");
-                    infoList.SendOffInfo.Add(new IC9L30804ResponseXmlData.SendOffInfo(nodeList));
+                    infoList.SendOffInfo.Add(new IC9L30804ResponseXmlData.SendOffInfo(transmissionDate, tutiID, nodeList));
                 }
             }
             return infoList;
