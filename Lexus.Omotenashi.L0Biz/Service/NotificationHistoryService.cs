@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        #region 変数
+        #region 定数
         /// <summary>
         /// 項目コード：送信日付
         /// </summary>
@@ -74,7 +74,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tutiCd">通知ID</param>
         /// <param name="transDate">送信日時</param>
         /// <param name="tutiData">通知内容</param>
-        /// <returns>通知のDetail</returns>
         public void CreateNotificationHistory(string kaisyaCd, string tenpoCd, string tutiCd, DateTime transDate, string tutiData)
         {
             // 通知情報を保存
@@ -107,28 +106,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, TRANSMISSION_DATE_CODE, WebServiceUtil.ItemType.MANDATORY, TRANSMISSION_DATE_SIZE, WebServiceUtil.ValueType.DATETIME);
 
             // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, KAISYA_CD_CODE, WebServiceUtil.ItemType.MANDATORY, KAISYA_CD_SIZE, WebServiceUtil.ValueType.OTHER);
-            if (xmlData.Detail.CdKaisya.Length != KAISYA_CD_SIZE)
-            {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Length + KAISYA_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
-            }
+            CheckCode(xmlData.Detail.CdKaisya, KAISYA_CD_CODE, KAISYA_CD_SIZE);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, TENPO_CD_CODE, WebServiceUtil.ItemType.MANDATORY, TENPO_CD_SIZE, WebServiceUtil.ValueType.OTHER);
-            if (xmlData.Detail.CdTenpo.Length != TENPO_CD_SIZE)
-            {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Length + TENPO_CD_CODE, WebServiceUtil.ErrorTypeMessage.Length);
-            }
+            CheckCode(xmlData.Detail.CdTenpo, TENPO_CD_CODE, TENPO_CD_SIZE);
 
             // 取得日付
-            WebServiceUtil.CheckItemValue(xmlData.Detail.AcquisitionDate, ACQUISITION_DATE_CODE, WebServiceUtil.ItemType.MANDATORY, ACQUISITION_DATE_SIZE, WebServiceUtil.ValueType.OTHER);
+            CheckDate(xmlData.Detail.AcquisitionDate, ACQUISITION_DATE_CODE, ACQUISITION_DATE_SIZE);
+        }
+
+        /// <summary>
+        /// 会社コード、店舗コード等の値をチェックする。
+        /// </summary>
+        /// <param name="item">チェックする値</param>
+        /// <param name="itemCode">項目コード</param>
+        /// <param name="itemSize">項目サイズ</param>
+        /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
+        private void CheckCode(string item, string itemCode, int itemSize)
+        {
+            WebServiceUtil.CheckItemValue(item, itemCode, WebServiceUtil.ItemType.MANDATORY, itemSize, WebServiceUtil.ValueType.OTHER);
+            if (item.Length != itemSize)
+            {
+                throw new WebServiceException(WebServiceUtil.ErrorType.Length + itemCode, WebServiceUtil.ErrorTypeMessage.Length);
+            }
+        }
+
+        /// <summary>
+        /// 年月日(yyyy/MM/dd)の値をチェックする。
+        /// </summary>
+        /// <param name="item">チェックする値</param>
+        /// <param name="itemCode">項目コード</param>
+        /// <param name="itemSize">項目サイズ</param>
+        /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
+        private void CheckDate(string item, string itemCode, int itemSize)
+        {
+            WebServiceUtil.CheckItemValue(item, itemCode, WebServiceUtil.ItemType.MANDATORY, itemSize, WebServiceUtil.ValueType.OTHER);
             try
             {
-                DateTime.Parse(xmlData.Detail.AcquisitionDate);
+                DateTime.Parse(item);
             }
             catch
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Type + ACQUISITION_DATE_CODE, WebServiceUtil.ErrorTypeMessage.Type);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Type + itemCode, WebServiceUtil.ErrorTypeMessage.Type);
             }
         }
     }
