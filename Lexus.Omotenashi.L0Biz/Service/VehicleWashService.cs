@@ -250,11 +250,11 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             {
                 start = start.AddMinutes(-start.Minute);    // 00分
             }
-            else 
+            else if (start.Hour < washCompTime.Hour)
             {
-                start = washCompTime.AddMinutes(washWaitList.TimeTable[washCompTime.Hour - 1].param.GetSpecTime());
+                start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour - 1].param.GetSpecTime());
             }
-            TimeSchedule t = washWaitList.TimeTable[washCompTime.Hour].schedule.First(s => s.StartTime <= start && start < s.EndTime);
+            TimeSchedule t = washWaitList.TimeTable[start.Hour].schedule.First(s => s.StartTime <= start && start < s.EndTime);
 
             // 結果を登録し返却 
             if (t.data.Count == 0) 
@@ -373,7 +373,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                     Log.Info(string.Format("UpdateReservCancelVehicleStatus param={cdKaisya:{0} cdTenpo:{1} div:{2} div:{3} cdVcl:{4}", cdKaisya, cdTenpo, "2", cdVcl));
             }
 
-            return SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
+            int ret =  SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
+
+            return ((ret > 0) ? (int)ReservErr.OK : (int)ReservErr.FreeReservErr);
         }
 
         /// <summary>
