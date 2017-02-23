@@ -1175,6 +1175,49 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return Json(new { ResultCode = resultCode, Message = message, ModoriDate = modoriDate, ModoriTime = modoriTime, WashNo = washNo });
         }
 
+        /// <summary>
+        /// 洗車予約をキャンセルするか判断
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public ActionResult IsDeleteCarWashReserv(decimal cdRtt)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string result = string.Empty;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+                var l0SvcCon = new L0ServiceContext(FuncId, this.Context);
+                var targetRtt = l0SvcCon.ReceptionService.GetRaitenTuti(cdRtt);
+
+                if (targetRtt.NoWash == null || targetRtt.NoWash == 0)
+                {
+                    result = "FALSE";
+                }
+                else
+                {
+                    var otherRttList = l0SvcCon.ReceptionService.GetRaitenTutiInfoToSameCustVcl(targetRtt.CdCstmr, targetRtt.CdVcl);
+                    // 削除対象の来店通知チップ以外に存在しない場合
+                    result = otherRttList.Count(p => p.CdRtt != cdRtt) == 0 ? "TURE" : "FALSE";
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return Json(new { Result = result});
+        }
+
         #endregion
 
         #region 非公開メソッド
