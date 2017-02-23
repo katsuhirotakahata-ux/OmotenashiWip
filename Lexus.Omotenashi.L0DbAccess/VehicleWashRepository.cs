@@ -1235,15 +1235,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
                 sb.AppendLine(" SELECT NO_WASH ");
                 sb.AppendLine("   FROM TVWL315T ");
-                sb.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA ");
-                sb.AppendLine("    AND CD_TENPO   = :CD_TENPO ");
-                sb.AppendLine("    AND CD_VCL     = :CD_VCL ");
-                sb.AppendLine("    AND CD_YOYAKU  = :CD_YOYAKU ");
-                sb.AppendLine("    AND CD_RTT     = :CD_RTT ");
-                sb.AppendLine("    AND KB_DELETE  = :notDel ");
+                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO ");
+                sb.AppendLine("    AND DD_WASHPLAN = :DD_WASHPLAN ");
+                sb.AppendLine("    AND CD_VCL      = :CD_VCL ");
+                sb.AppendLine("    AND CD_YOYAKU   = :CD_YOYAKU ");
+                sb.AppendLine("    AND CD_RTT      = :CD_RTT ");
+                sb.AppendLine("    AND KB_DELETE   = :notDel ");
 
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":DD_WASHPLAN", washPlan);
                 cmd.Add(":CD_VCL", cdVcl);
                 if (cdYoyaku.HasValue)
                     cmd.Add(":CD_YOYAKU", cdYoyaku);
