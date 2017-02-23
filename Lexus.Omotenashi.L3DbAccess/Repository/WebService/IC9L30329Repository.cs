@@ -73,6 +73,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L225T.KJ_TANSCMEI KJ_TANSCMEI,");
                 sql.AppendLine("    L225T.KJ_TANSCPMEI KJ_TANSCPMEI,");
                 sql.AppendLine("    L225T.CD_UMOKUTEKI CD_UMOKUTEKI,");
+                sql.AppendLine("    L225T.MJ_UMOKUTEKI,");
+                sql.AppendLine("    L225T.KB_UMATIGAISYUTU,");
+                sql.AppendLine("    L225T.TM_UMODORI, -- 受付時戻り時刻");
+                sql.AppendLine("    L101T.TM_HKYOTEI, -- 引渡時間");
                 sql.AppendLine("    L226T.MJ_SSKAOIMG MJ_SKAOIMG,");
                 sql.AppendLine("    L301T.DT_TJISSEKI DT_TJISSEKI,");
                 sql.AppendLine("    L010T.MJ_RTMEMO MJ_RTMEMO,");
@@ -192,6 +196,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    L225T.KJ_TANSCMEI KJ_TANSCMEI,");
                 sql.AppendLine("    L225T.KJ_TANSCPMEI KJ_TANSCPMEI,");
                 sql.AppendLine("    L225T.CD_UMOKUTEKI CD_UMOKUTEKI,");
+                sql.AppendLine("    L225T.MJ_UMOKUTEKI,");
+                sql.AppendLine("    L225T.KB_UMATIGAISYUTU,");
+                sql.AppendLine("    L225T.TM_UMODORI, -- 受付時戻り時刻");
+                sql.AppendLine("    L101T.TM_HKYOTEI, -- 引渡時間");
                 sql.AppendLine("    NULL MJ_SKAOIMG,");
                 sql.AppendLine("    L301T.DT_TJISSEKI DT_TJISSEKI,");
                 sql.AppendLine("    L010T.MJ_RTMEMO MJ_RTMEMO,");

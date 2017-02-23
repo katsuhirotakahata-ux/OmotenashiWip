@@ -2,23 +2,20 @@
 using System.Collections.Generic;
 using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.L0DbAccess.Interface;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
-{
+namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
     [TestClass]
     public class VehicleWashServiceUnitTest
     {
         // 引数
-        private string cdKaisya = "01";
-        private string cdTenpo = "77 ";
+        private string cdKaisya = "02";
+        private string cdTenpo = "108";
 
         private L0ServiceContext l0context = new L0ServiceContext("MOCK");
 
@@ -109,14 +106,16 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             // 引数
             List<TimeTable> timeSchedule =
                 accessor.Invoke("CreateTimeSchedule", cdKaisya, cdTenpo, targetDate) as List<TimeTable>;
-            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
+            //timeSchedule[10].schedule.Last().data.Add(new WashInfoDTO());
+            //timeSchedule[11].schedule.First().data.Add(new WashInfoDTO());
+            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTime;
             VehicleWashReservInfo reservData = new VehicleWashReservInfo()
                 {
                     cdKaisya = cdKaisya,
                     cdTenpo = cdTenpo,
                     cdVcl = 6,
                     rttId = 0,
-                    WashCompleteTime = DateTime.Now,
+                    WashCompleteTime = new DateTime(2017, 2, 16, 12, 00, 00),
                     yoyakuId = 0
                 };
 
@@ -228,9 +227,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             decimal cdVcl = 1;
             decimal cdYoyaku = 1;
-            DateTime target = new DateTime(2017, 2, 15, 20, 30, 0);
+            DateTime target = new DateTime(2017, 2, 15, 17, 57, 0);
 
             var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
+            var ret2 = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
         }
 
         [TestMethod]
@@ -244,6 +244,29 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             decimal? rttId = 137;
 
             var ret = (WashWaitInfo)accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, DateTime.Now);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [TestMethod]
+        public void SetReservWashKeepTest()
+        {
+            l0context.Start();
+
+            var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
+            var accessor = new PrivateObject(l0context.VehicleWash);
+            string div = "1";
+            decimal cdVcl = 30;
+            decimal? cdYoyaku = 1;
+            decimal? rttId = 137;
+            var target = new DateTime(2017, 2, 21, 12, 0, 0);
+
+            var ret1 = accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, target) as WashWaitInfo;
+
+            var ret2 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, target) as WashWaitInfo;
+
+            l0context.Abort();
         }
 
         [TestMethod]

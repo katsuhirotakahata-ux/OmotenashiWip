@@ -62,6 +62,30 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Mokuteki { get; set; }
 
         /// <summary>
+        /// 受付時来店目的名称
+        /// </summary>
+        [Column("MJ_UMOKUTEKI")]
+        public string MokutekiMei { get; set; }
+
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        [Column("KB_UMATIGAISYUTU")]
+        public string kbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string tmUmodori { get; set; }
+
+        /// <summary>
+        /// 引渡時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string tmHkyotei { get; set; }
+
+        /// <summary>
         /// 顔画像
         /// </summary>
         [Column("MJ_SKAOIMG")]

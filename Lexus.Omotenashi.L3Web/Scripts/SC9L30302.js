@@ -1156,8 +1156,26 @@ var closePopUpTeicyaJisseki;
                                     washPlan: ret.DdWashPlan,
                                     noWash: ret.NoWash
                                 });
-                            q.done(function() {
-                                d.resolve();
+                            q.done(function (cancelRet) {
+                                if (cancelRet != 0) {     // 登録ｴﾗｰの場合
+                                    d.reject();
+                                }
+                                else {              // 正常終了の場合
+
+                                    // 作業完了予定日時を初期化する
+                                    var r = self.post(L30302Model.Setting.Action.ClearWorkEnd,
+                                        {
+                                            rttId: rttId
+                                        });
+                                    r.done(function (ClearRet) {
+                                        if (0 == ClearRet) {      // 正常終了時
+                                            d.resolve();
+                                        }
+                                        else {
+                                            d.reject();
+                                        }
+                                    });
+                                }
                             });
                         },
                         function () {
@@ -1487,7 +1505,7 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.VISTOR_WIPEUP_WAIT:
                 case L30302.NOTIFY_ID.ids.VISTOR_WIPEUP_START:
                 case L30302.NOTIFY_ID.ids.VISTOR_WIPEUP_COMPLETE:
-                    updateChip(parseInt(elm.para.TUTI));
+                    updateChip(parseInt(elm.para.rttCd));
                     break;
                 case L30302.NOTIFY_ID.ids.WORK_STATUS_UPDATE:       // 作業状況通知
                     var i = 1;
