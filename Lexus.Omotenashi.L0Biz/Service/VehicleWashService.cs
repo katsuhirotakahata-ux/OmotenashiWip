@@ -349,6 +349,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo)
         {
+            int result = 0;
+            int cnt = 0;
+
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
                 throw new ArgumentException("Argment Err (cdKaisya)");
@@ -358,6 +361,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (String.IsNullOrEmpty(washPlan))
                 throw new ArgumentException("Argment Err (washPlan)");
+
+            // 作業実績Noの取得
+            int? workActNo = this.DbContext.VehicleWash.GetNowWashPlanWorkActNo(cdKaisya, cdVcl, washPlan, (int)washNo);
+            if (workActNo != null)
+            {
+                // 車両作業実績テーブルの洗車No、計画日をNULL更新する
+                cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, null, null);
+                if (cnt == 0) result = 1;
+
+                // 車両ステータステーブルの洗車No、計画日をNULL更新する
+                cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, null, null, null);
+                if (cnt == 0) result = 2;
+            }
 
             return SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
         }
@@ -377,16 +393,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(washPlan))
                 throw new ArgumentException("Argment Err (washPlan)");
 
-            // 予約をキャンセルする
-            int cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, CANCEL_PLAN, washPlan, washNo, null, null);
-            if (cnt == 0) 
-            {
-                throw new ApplicationException(
-                    string.Format("DB Update Err (AC9L30914 SetReservWashCancelNotAccept kaisyaCd:{0} tenpoCd:{1} cdVcl:{2} washPlan:{3} washNo:{4} cdYoyaku:{5} rttId:{6}",
-                                                                                cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, GetLogString(washPlan), GetLogString(washNo)));
-            }
-
-            return cnt;
+            return SetReservWashCancelCommon(cdKaisya, cdTenpo, CANCEL_PLAN, cdVcl, washPlan, washNo, null, null);
         }
 
         /// <summary>
@@ -436,19 +443,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int result = 0;
             int cnt = 0;
 
-            // 作業実績Noの取得
-            int? workActNo = this.DbContext.VehicleWash.GetNowWorkActNo(cdKaisya, cdVcl);
-            if (workActNo != null)
-            {
-                // 車両作業実績テーブルの洗車No、計画日をNULL更新する
-                cnt = this.DbContext.VehicleWash.UpdateReservCancelWorkActual(cdKaisya, cdTenpo, "2", cdVcl, (int)workActNo, washPlan, washNo);
-                if (cnt == 0) result = 1;
-
-                // 車両ステータステーブルの洗車No、計画日をNULL更新する
-                cnt = this.DbContext.VehicleWash.UpdateReservCancelVehicleStatus(cdKaisya, cdTenpo, "2", cdVcl, rttId, washPlan, washNo);
-                if (cnt == 0) result = 2;
-            }
-
             // 予約をキャンセルする
             cnt = this.DbContext.VehicleWash.UpdateReservCancel(cdKaisya, cdTenpo, div, washPlan, washNo, cdYoyaku, rttId);
             if (cnt == 0) result = 3;
@@ -457,8 +451,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (result != 0) 
             {
                 throw new ApplicationException(
-                    string.Format("DB Update Err (AC9L30914 SetReservWashCancel kaisyaCd:{0} tenpoCd:{1} div:{2} cdVcl:{3} workActNo:{4} washPlan:{5} washNo:{6} cdYoyaku:{7} rttId:{8}",
-                                                                                cdKaisya, cdTenpo, div, cdVcl, workActNo, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
+                    string.Format("DB Update Err (AC9L30914 SetReservWashCancel kaisyaCd:{0} tenpoCd:{1} div:{2} cdVcl:{3} washPlan:{4} washNo:{5} cdYoyaku:{6} rttId:{7}",
+                                                                                cdKaisya, cdTenpo, div, cdVcl, GetLogString(washPlan), GetLogString(washNo), GetLogString(cdYoyaku), GetLogString(rttId)));
             }
 
             return cnt;
