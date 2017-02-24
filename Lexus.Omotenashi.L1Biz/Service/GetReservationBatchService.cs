@@ -368,24 +368,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 引取納車
                 case strNobiki:
-                    update.DtYoyaku = dto.HDATE;
-                    update.TmYotei = dto.HTIME;
-                    update.DdHkyotei = dto.NDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
-                    update.TmHkyotei = dto.NTIME;
+                    update.DtYoyaku = dto.HDATE ?? dto.DTNYUUKOYT.ToString("yyyyMMdd");
+                    update.TmYotei = dto.HTIME ?? dto.DTNYUUKOYT.ToString("HHmm");
+                    update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                     break;
 
                 // 納車
                 case strNousya:
                     update.DtYoyaku = dto.DDYOTEI;
                     update.TmYotei = dto.TMYOTEI;
-                    update.DdHkyotei = dto.NDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
-                    update.TmHkyotei = dto.NTIME;
+                    update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                     break;
 
                 // 引取
                 case strHikitori:
-                    update.DtYoyaku = dto.HDATE;
-                    update.TmYotei = dto.HTIME;
+                    update.DtYoyaku = dto.HDATE ?? dto.DTNYUUKOYT.ToString("yyyyMMdd");
+                    update.TmYotei = dto.HTIME ?? dto.DTNYUUKOYT.ToString("HHmm");
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     break;
@@ -669,10 +669,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 引取納車 
                     case strNobiki:
                         // 納車日時を設定
-                        update.DtYoyaku = dto.NDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
-                        update.TmYotei = dto.NTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
-                        update.DdHkyotei = dto.NDATE;
-                        update.TmHkyotei = dto.NTIME;
+                        update.DtYoyaku = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmYotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
+                        update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
@@ -681,10 +681,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 納車
                     case strNousya:
                         // 納車日時を設定、活動は「納車」を設定
-                        update.DtYoyaku = dto.NDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
-                        update.TmYotei = dto.NTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
-                        update.DdHkyotei = dto.NDATE;
-                        update.TmHkyotei = dto.NTIME;
+                        update.DtYoyaku = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmYotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
+                        update.DdHkyotei = dto.NEDATE ?? dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.NETIME ?? dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
@@ -693,10 +693,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 引取
                     case strHikitori:
                         // 出庫日時を設定、活動は「引渡」を設定
-                        update.DtYoyaku = dto.DDYOTEI;
-                        update.TmYotei = dto.TMYOTEI;
-                        update.DdHkyotei = dto.DDYOTEI;
-                        update.TmHkyotei = dto.TMYOTEI;
+                        update.DtYoyaku = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmYotei = dto.DTSYUKOYT.ToString("HHmm");
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
@@ -705,10 +705,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     // 預り
                     case strAzukari:
                         // 出庫日時を設定、活動は「引渡」を設定
-                        update.DtYoyaku = dto.WDATE ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("yyyyMMdd") : null);
-                        update.TmYotei = dto.WTIME ?? (dto.DTSYUKOYT != DateTime.MinValue ? dto.DTSYUKOYT.ToString("HHmm") : null);
-                        update.DdHkyotei = dto.WDATE;
-                        update.TmHkyotei = dto.WTIME;
+                        update.DtYoyaku = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmYotei = dto.DTSYUKOYT.ToString("HHmm");
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);

@@ -316,28 +316,52 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CDRAITENID { get; set; }
 
         /// <summary>
-        /// 引取予定日
+        /// 引取予定日(開始)
         /// </summary>
         [Column("H_DATE")]
         public string HDATE { get; set; }
 
         /// <summary>
-        /// 引取予定時間
+        /// 引取予定時間(開始)
         /// </summary>
         [Column("H_TIME")]
         public string HTIME { get; set; }
 
         /// <summary>
-        /// 納車予定日
+        /// 引取予定日(終了)
+        /// </summary>
+        [Column("HE_DATE")]
+        public string HEDATE { get; set; }
+
+        /// <summary>
+        /// 引取予定時間(終了)
+        /// </summary>
+        [Column("HE_TIME")]
+        public string HETIME { get; set; }
+
+        /// <summary>
+        /// 納車予定日(開始)
         /// </summary>
         [Column("N_DATE")]
         public string NDATE { get; set; }
 
         /// <summary>
-        /// 納車予定時間
+        /// 納車予定時間(開始)
         /// </summary>
         [Column("N_TIME")]
         public string NTIME { get; set; }
+
+        /// <summary>
+        /// 納車予定日(終了)
+        /// </summary>
+        [Column("NE_DATE")]
+        public string NEDATE { get; set; }
+
+        /// <summary>
+        /// 納車予定時間(終了)
+        /// </summary>
+        [Column("NE_TIME")]
+        public string NETIME { get; set; }
 
         /// <summary>
         /// 来店予定日
