@@ -56,14 +56,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.WebService
             if (dtoList != null)
             {
                 infoList.Count = dtoList.Count;
-                infoList.FowardingInfo = new List<IC9L30606ResponseXmlData.FowardingInfo>();
+                infoList.ForwardingInfo = new List<IC9L30606ResponseXmlData.ForwardingInfo>();
                 foreach (TVWL020TDTO dto in dtoList)
                 {
                     XDocument reqXml = XDocument.Parse(dto.MjTuti);
                     string transmissionDate = WebServiceUtil.Track(reqXml, "Request", "Destination", "TransmissionDate").Value;
                     string tutiID = WebServiceUtil.Track(reqXml, "Request", "Destination", "TutiID").Value;
                     IEnumerable<XElement> nodeList = WebServiceUtil.TrackList(reqXml, "Request", "Parameters", "item");
-                    infoList.FowardingInfo.Add(new IC9L30606ResponseXmlData.FowardingInfo(transmissionDate, tutiID, nodeList));
+                    infoList.ForwardingInfo.Add(new IC9L30606ResponseXmlData.ForwardingInfo(transmissionDate, tutiID, nodeList));
                 }
             }
             return infoList;

@@ -183,32 +183,32 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// FowardingInfoタグの定義
+            /// ForwardingInfoタグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FowardingInfo", IsNullable = false)]
-            private List<FowardingInfo> outFowardingInfo;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ForwardingInfo", IsNullable = false)]
+            private List<ForwardingInfo> outForwardingInfo;
 
             /// <summary>
-            /// FowardingInfoタグのプロパティ
+            /// ForwardingInfoタグのプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FowardingInfo", IsNullable = false)]
-            public List<FowardingInfo> FowardingInfo
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ForwardingInfo", IsNullable = false)]
+            public List<ForwardingInfo> ForwardingInfo
             {
-                get { return outFowardingInfo; }
-                set { outFowardingInfo = value; }
+                get { return outForwardingInfo; }
+                set { outForwardingInfo = value; }
             }
         }
 
         /// <summary>
-        /// FowardingInfoタグ用クラス
+        /// ForwardingInfoタグ用クラス
         /// </summary>
-        public class FowardingInfo
+        public class ForwardingInfo
         {
             #region コンストラクタ
-            public FowardingInfo()
+            public ForwardingInfo()
             {
             }
-            public FowardingInfo(string transmissionDate, string tutiID, IEnumerable<XElement> nodeList)
+            public ForwardingInfo(string transmissionDate, string tutiID, IEnumerable<XElement> nodeList)
             {
                 TransmissionDate = transmissionDate;
                 TutiID = tutiID;
