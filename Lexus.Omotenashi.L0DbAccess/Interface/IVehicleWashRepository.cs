@@ -128,15 +128,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash);
 
         /// <summary>
-        /// 洗車待ち車両と対象の洗車作業員が作業中の車両情報取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="targetDate">洗車予定日</param>
-        /// <returns>洗車並び替え情報</returns>
-        List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd);
-
-        /// <summary>
         /// 拭上待ち車両と対象の拭上作業員が作業中の車両情報取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
