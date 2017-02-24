@@ -865,6 +865,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.CdSksikino = ProgramId;
                 notifyEntity.CdKsnkino = ProgramId;
 
+                if (info.PlanInfoList == null || info.PlanInfoList.Count == 0)
+                {
+                    // 予約無しの場合
+                    // 同一顧客車両の来店通知情報を取得する
+                    var douituRttList = this.ServiceContext.ReceptionService.GetRaitenTutiInfoToSameCustVcl(notifyEntity.CdCstmr, notifyEntity.CdVcl);
+
+                    if (douituRttList.Any())
+                    {
+                        // 同一顧客車両の来店通知情報が存在する場合
+                        // 以下の情報を引き継ぐ、
+                        // 「受付時来店目的コード」、「受付時来店目的名称」、「受付時待ち外出区分」、「受付時戻り予定日」「受付時戻り予定時間」、「受付時その他ご用命」
+                        notifyEntity.CdUmokuteki = douituRttList[0].CdUmokuteki;
+                        notifyEntity.MjUmokuteki = douituRttList[0].MjUmokuteki;
+                        notifyEntity.KbUmatigaisyutu = douituRttList[0].KbUmatigaisyutu;
+                        notifyEntity.DdUmodori = douituRttList[0].DdUmodori;
+                        notifyEntity.TmUmodori = douituRttList[0].TmUmodori;
+                        notifyEntity.MjSntagyme = douituRttList[0].MjSntagyme;
+
+                        // 「作業終了年月日」、「作業終了時間」、「洗車No」、「洗車予約取得元区分」
+                        notifyEntity.DdSgyoed = douituRttList[0].DdSgyoed;
+                        notifyEntity.TmSgyoed = douituRttList[0].TmSgyoed;
+                        notifyEntity.NoWash = douituRttList[0].NoWash;
+                        notifyEntity.KbWashMoto = douituRttList[0].KbWashMoto;
+                    }
+                }
+
                 var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity);
 
                 if (tvwl225tCnt == 0)

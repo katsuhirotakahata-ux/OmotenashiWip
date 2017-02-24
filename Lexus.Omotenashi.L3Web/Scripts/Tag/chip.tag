@@ -266,7 +266,7 @@
                         </div>
                     </div>
                     <div class="L30302-row {rowFontSize}">
-                        <span style="overflow: hidden; width: 30%; text-align: left;">
+                        <span class="L30302-omit-text" style="overflow: hidden; width: 30%; text-align: left;">
                             {visitor.vehicle}
                         </span>
                         <span style="overflow: hidden; width: 22%; text-align: center;">

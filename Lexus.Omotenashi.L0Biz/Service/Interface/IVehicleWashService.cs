@@ -55,6 +55,19 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         WashWaitInfo SetReservWash(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime WashCompTime);
 
         /// <summary>
+        /// サービス洗車予約(預り用)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="div"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="rttId"></param>
+        /// <param name="washCompTime"></param>
+        /// <returns></returns>
+        WashWaitInfo SetReservWashKeep(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime washCompTime);
+
+        /// <summary>
         /// サービス洗車予約(詳細用)
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -74,6 +87,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="washNo"></param>
         /// <returns></returns>
         int SetReservWashCancel(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo);
+
+        /// <summary>
+        /// 予約キャンセル(受付完了前の洗車予約を洗車予約データからキャンセルする)
+        /// 受付専用処理のため、他での使用禁止(お出迎えと×を押した時の処理)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        int SetReservWashCancelRaiten(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int washNo);
 
         /// <summary>
         /// 予約キャンセル(予約ID or 来店通知ID)

@@ -130,6 +130,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <returns></returns>
         int CancelWash(CommonKey ck, decimal cdVcl, string washPlan, int noWash);
 
+        /// <summary>
         /// 車両のステータス
         /// </summary>
         /// <param name="ck"></param>
@@ -146,5 +147,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="vcl"></param>
         /// <returns></returns>
         List<SC9L30302_VehicleStatus> GetVehicleStatus(CommonKey ck, List<SC9L30302_VehicleInfo> veInfo);
+
+        /// <summary>
+        /// 作業完了日時初期化
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int ClearWorkEnd(decimal rttId);
     }
 }

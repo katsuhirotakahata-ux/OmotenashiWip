@@ -327,6 +327,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 対象外(非通知)
                 /// </summary>
                 public static readonly string ExcludedOfNonNotify = "91";
+
+                /// <summary>
+                /// 受付完了(別チップ)
+                /// </summary>
+                public static readonly string ReceptionCompleteOtherChip = "92";
             }
 
             /// <summary>

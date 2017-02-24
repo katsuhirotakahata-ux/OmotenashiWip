@@ -534,7 +534,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     cmnKey.TenpoCd = xmlData.Detail.CdTenpo;
                     L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
                     Log.Trace("通知送信 開始");
-                    l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus);
+                    l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus, decimal.Parse(xmlData.Detail.CdNotifyVisit));
                     Log.Trace("通知送信 終了");
                 }
                 else {

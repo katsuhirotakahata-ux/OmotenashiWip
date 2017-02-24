@@ -2,23 +2,20 @@
 using System.Collections.Generic;
 using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.L0DbAccess.Interface;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
-{
+namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
     [TestClass]
     public class VehicleWashServiceUnitTest
     {
         // 引数
-        private string cdKaisya = "01";
-        private string cdTenpo = "77 ";
+        private string cdKaisya = "02";
+        private string cdTenpo = "108";
 
         private L0ServiceContext l0context = new L0ServiceContext("MOCK");
 
@@ -230,9 +227,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             decimal cdVcl = 1;
             decimal cdYoyaku = 1;
-            DateTime target = new DateTime(2017, 2, 15, 20, 30, 0);
+            DateTime target = new DateTime(2017, 2, 15, 17, 57, 0);
 
             var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
+            var ret2 = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
         }
 
         [TestMethod]
@@ -246,6 +244,33 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             decimal? rttId = 137;
 
             var ret = (WashWaitInfo)accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, DateTime.Now);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        [TestMethod]
+        public void SetReservWashKeepTest()
+        {
+            l0context.Start();
+
+            var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
+            var accessor = new PrivateObject(l0context.VehicleWash);
+            string div = "1";
+            decimal cdVcl = 30;
+            decimal? cdYoyaku = 1;
+            decimal? rttId = 137;
+            var target = new DateTime(2017, 2, 21, 12, 12, 0);
+            var target2 = new DateTime(2017, 2, 21, 11, 59, 0);
+
+            var ret1 = accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, target) as WashWaitInfo;
+
+            var ret2 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, target) as WashWaitInfo;
+            var ret3 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl+1, cdYoyaku+1, rttId+1, target2) as WashWaitInfo;
+            var ret4 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl+2, cdYoyaku+2, rttId+2, target) as WashWaitInfo;
+            var ret5 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl+3, cdYoyaku+3, rttId+3, target) as WashWaitInfo;
+
+            l0context.Abort();
         }
 
         [TestMethod]
