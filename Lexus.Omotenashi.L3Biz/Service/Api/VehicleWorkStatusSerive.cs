@@ -285,9 +285,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 case L3Constant.DB_SMB.CD_JISEKIST.NOUSYACHU:   // 納車中
                 case L3Constant.DB_SMB.CD_JISEKIST.KANRYO:      // 完了
 
-                    // おもてなしのｽﾃｰﾀｽが整備完了以外の場合、変更有とする
-                    checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE ? true : false;
-                    workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
+                    if (checkDTO.KbKoutei == L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO)
+                    {   // 工程区分が最終作業の場合
+                        // おもてなしのｽﾃｰﾀｽが整備完了以外の場合、変更有とする
+                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE ? true : false;
+                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE;
+                    }
+                    else if (checkDTO.KbKoutei == L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO)
+                    {   // 工程区分が通常作業の場合 
+                        // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
+                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
+                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
+                    }
                     break;
 
                 default:
