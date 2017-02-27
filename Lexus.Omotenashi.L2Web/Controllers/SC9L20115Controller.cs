@@ -578,11 +578,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // AC9L10105_予定客ステータス更新APIの呼び出し
                     l0SvcCon.ReservationsCustomer.Visit(SyaryoId, KokyakuId, RaitenTutiId);
 
-                    // 来店通知情報の取得
-                    var raitenTuti = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
-
                     // 洗車予約の確定処理
                     l0SvcCon.ReceptionService.CarWashReservComplete(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
+                    // 来店通知情報の取得
+                    var raitenTuti = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
 
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
                     var mainCstId = l0SvcCon.ReceptionService.GetRaitenKyakuMeinKyakuId(RaitenTutiId);
