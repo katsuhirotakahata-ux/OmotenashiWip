@@ -486,6 +486,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string Registered = "4";
 
                 /// <summary>
+                /// 紐付け済(同一グループID)
+                /// </summary>
+                public static readonly string SameGroupTying = "5";
+
+                /// <summary>
                 /// 非通知
                 /// </summary>
                 public static readonly string NonNotify = "8";

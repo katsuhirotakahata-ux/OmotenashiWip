@@ -128,6 +128,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             // 顔通知履歴を更新
             UpdateTVWL226T(kaoTutiId, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
 
+            // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
+            DeleteFacePicSameGroupId(kaoTutiId, kaoTutiHisInfo.CdGroup);
+
             // 来店チップに紐づけた顧客IDを取得する
             decimal ret = GetCdCstmrFromTVWL227T(raitenTutiId, kaoTutiId);
 
@@ -311,6 +314,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 // 顔通知履歴を更新
                 UpdateTVWL226T(kaoTutiId, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
+
+                // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
+                DeleteFacePicSameGroupId(kaoTutiId, kaoTutiHisInfo.CdGroup);
             }
 
             // 更新した顧客ID
@@ -1790,6 +1796,53 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
+        
+        /// <summary>
+        /// 同一グループIDの顔画像を削除(非表示)する
+        /// </summary>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns></returns>
+        private int DeleteFacePicSameGroupId(decimal cdKaotuti, decimal cdGroup)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+
+                    sql.AppendLine(" UPDATE TVWL226T T1 ");
+                    sql.AppendLine("    SET T1.KB_ZYOUTAI = :KB_ZYOUTAI_5 ");
+                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_GROUP = :CD_GROUP ");
+                    sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd')  ");
+                    sql.AppendLine("    AND T1.CD_KAOTUTI <> :CD_KAOTUTI ");
+                    sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_0 "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KB_ZYOUTAI_5", L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupTying);
+                    command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_GROUP", cdGroup);
+                    command.Add(":CD_KAOTUTI", cdKaotuti);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL226T Update Error", ex);
+            }
+            return ret;
+        }
+        
         #endregion
     }
 }
