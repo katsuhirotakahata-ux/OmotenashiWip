@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VisitorChip
 
         #region チップ統合用
         /// <summary>
-        /// 統合したチップNo
+        /// 統合したチップNo 
         /// </summary>
         public decimal MargeChipNo { get; set; }
         #endregion
