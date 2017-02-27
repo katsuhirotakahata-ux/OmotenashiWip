@@ -879,22 +879,22 @@ namespace Lexus.Omotenashi.Common.Constant
             }
 
             /// <summary>
-            /// 実績区分
+            /// 工程区分
             /// </summary>
-            public static class KBN_JISSEKI
+            public static class KBN_KOTEI
             {
                 /// <summary>
+                /// 通常作業
+                /// </summary>
+                public const string NORMAL_SAGYO = "0";
+
+                /// <summary>
+                /// 最終作業
+                /// </summary>
+                public const string LAST_SAGYO = "1";
+
+                /// <summary>
                 /// 引取
-                /// </summary>
-                public const string HIKITORI = "0";
-
-                /// <summary>
-                /// 作業
-                /// </summary>
-                public const string SAGYO = "1";
-
-                /// <summary>
-                /// 洗車
                 /// </summary>
                 public const string SENSYA = "2";
 
@@ -902,16 +902,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 納車
                 /// </summary>
                 public const string NOUSYA = "3";
-
-                /// <summary>
-                /// エンジニア洗車
-                /// </summary>
-                public const string ENG_SENSYA = "4";
-
-                /// <summary>
-                /// 予定
-                /// </summary>
-                public const string YOTEI = "9";
             }
 
             /// <summary>
