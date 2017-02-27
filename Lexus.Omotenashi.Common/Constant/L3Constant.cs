@@ -896,7 +896,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 引取
                 /// </summary>
-                public const string SENSYA = "2";
+                public const string HIKITORI = "2";
 
                 /// <summary>
                 /// 納車
