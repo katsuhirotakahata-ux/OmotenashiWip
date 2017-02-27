@@ -331,7 +331,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                     }
                 }
-                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
+                var loSvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
+                var rttDto = loSvcCon.ReceptionService.GetRaitenTuti(decimal.Parse(xmlData.Detail.CdNotifyVisit));
+
+                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), rttDto.CdCstmr, rttDto.CdVcl, cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
             }
             catch (Exception)
             {

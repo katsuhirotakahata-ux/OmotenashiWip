@@ -104,8 +104,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA");
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("  , CD_UMOKUTEKI");
+            sb.AppendLine("  , MJ_UMOKUTEKI");
+            sb.AppendLine("  , KB_UMATIGAISYUTU");
+            sb.AppendLine("  , DD_UMODORI");
+            sb.AppendLine("  , TM_UMODORI");
             sb.AppendLine("  , DD_SGYOED");
             sb.AppendLine("  , TM_SGYOED");
+            sb.AppendLine("  , NO_WASH");
+            sb.AppendLine("  , KB_WASHMOTO");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_RTT");
@@ -161,8 +168,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_KSNSYA");
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
+            sb.AppendLine("  , :CD_UMOKUTEKI");
+            sb.AppendLine("  , :MJ_UMOKUTEKI");
+            sb.AppendLine("  , :KB_UMATIGAISYUTU");
+            sb.AppendLine("  , :DD_UMODORI");
+            sb.AppendLine("  , :TM_UMODORI");
             sb.AppendLine("  , :DD_SGYOED");
             sb.AppendLine("  , :TM_SGYOED");
+            sb.AppendLine("  , :NO_WASH");
+            sb.AppendLine("  , :KB_WASHMOTO");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -217,6 +231,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DT_ZRAITEN", ChangeNulltoDBNull(dto.DtZraiten));// 前回来店日時
             command.Add(":DD_SGYOED", ChangeNulltoDBNull(dto.DdSgyoed));// 作業終了年月日
             command.Add(":TM_SGYOED", ChangeNulltoDBNull(dto.TmSgyoed));// 作業終了時間
+            command.Add(":CD_UMOKUTEKI", ChangeNulltoDBNull(dto.CdUmokuteki));// 受付時来店目的コード
+            command.Add(":MJ_UMOKUTEKI", ChangeNulltoDBNull(dto.MjUmokuteki));// 受付時来店目的名称
+            command.Add(":KB_UMATIGAISYUTU", ChangeNulltoDBNull(dto.KbUmatigaisyutu));// 受付時待ち外出区分
+            command.Add(":DD_UMODORI", ChangeNulltoDBNull(dto.DdUmodori));// 受付時戻り予定日
+            command.Add(":TM_UMODORI", ChangeNulltoDBNull(dto.TmUmodori));// 受付時戻り予定時間
+            command.Add(":NO_WASH", ChangeNulltoDBNull(dto.NoWash));// 洗車No
+            command.Add(":KB_WASHMOTO", ChangeNulltoDBNull(dto.KbUmatigaisyutu));// 洗車予約取得元区分
             command.Add(":CD_SKSISYA", this.ProgramId);// データ作成ユーザーID
             command.Add(":CD_KSNSYA", this.ProgramId);// データ更新ユーザーID
             command.Add(":CD_SKSIKINO", this.ProgramId);// データ作成アプリＩＤ

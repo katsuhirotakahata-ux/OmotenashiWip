@@ -2,15 +2,13 @@
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using System.Xml;
 using System.Xml.Linq;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Configuration;
-using System.IO;
-using Lexus.Omotenashi.L0Biz;
+using System.Threading;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Util
 {
@@ -298,7 +296,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <param name="size">項目サイズ</param>
         /// <param name="valueType">値タイプ</param>
         /// <param name="expects">一致すべき文字列のコレクション</param>
-        /// <exception cref="AppException">チェックに違反した場合に送出する。</exception>
+        /// <exception cref="WebServiceException">チェックに違反した場合に送出する。</exception>
         public static void CheckItemValue(string target, string itemCode, ItemType itemType, int size, ValueType valueType, string[] expects = null)
         {
             try
@@ -334,7 +332,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// </summary>
         /// <param name="target">チェックする項目</param>
         /// <param name="itemCode">項目コード</param>
-        /// <exception cref="AppException">チェックに違反した場合に送出する。</exception>
+        /// <exception cref="WebServiceException">チェックに違反した場合に送出する。</exception>
         public static void NecessaryCheck(string target, string itemCode)
         {
             if (string.IsNullOrEmpty(target))
@@ -349,7 +347,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <param name="target">チェックする項目</param>
         /// <param name="itemCode">項目コード</param>
         /// <param name="size">項目サイズ</param>
-        /// <exception cref="AppException">チェックに違反した場合に送出する。</exception>
+        /// <exception cref="WebServiceException">チェックに違反した場合に送出する。</exception>
         public static void SizeCheck(string target, string itemCode, int size)
         {
             if (target.Length > size)
@@ -364,7 +362,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <param name="target">チェックする項目</param>
         /// <param name="itemCode">項目コード</param>
         /// <param name="valueType">値タイプ</param>
-        /// <exception cref="AppException">チェックに違反した場合に送出する。</exception>
+        /// <exception cref="WebServiceException">チェックに違反した場合に送出する。</exception>
         public static void TypeCheck(string target, string itemCode, ValueType valueType)
         {
             // 日付型の場合
@@ -394,7 +392,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <param name="itemCode">項目コード</param>
         /// <param name="valueType">値タイプ</param>
         /// <param name="expects">一致すべき文字列のコレクション</param>
-        /// <exception cref="AppException">チェックに違反した場合に送出する。</exception>
+        /// <exception cref="WebServiceException">チェックに違反した場合に送出する。</exception>
         public static void ValueCheck(string target, string itemCode, ValueType valueType, string[] expects = null)
         {
             bool result;
@@ -447,7 +445,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <param name="target">チェックする項目</param>
         /// <param name="itemCode">項目コード</param>
         /// <param name="expects">一致すべき文字列のコレクション</param>
-        /// <exception cref="AppException">チェックに違反した場合に送出する。</exception>
+        /// <exception cref="WebServiceException">チェックに違反した場合に送出する。</exception>
         public static void ContainCheck(string target, string itemCode, ICollection<string> expects)
         {
             if (!expects.Contains(target))
@@ -463,35 +461,44 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// <summary>
         /// エビデンス出力
         /// </summary>
+        /// <param name="appId">プログラムID</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <param name="fileType">ファイルタイプ(true:IN false:OUT)</param>
+        /// <param name="content">出力文字列</param>
         public static void OutputEvidencdLog(string appId, DateTime rcvDate, bool fileType, string content)
         {
-            // 出力フォルダ
-            string folderPath =
-                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + appId;
-
-            // フォルダがない場合は作成する
-            if (!Directory.Exists(folderPath))
+            try
             {
-                Directory.CreateDirectory(@folderPath);
+                // 出力フォルダ
+                var folderPath = ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"];
+                if (folderPath == null || folderPath.Equals(""))  
+                {
+                    return;
+                }
+
+                folderPath = folderPath + appId;
+
+                // フォルダがない場合は作成する
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(@folderPath);
+                }
+
+                // ファイル名
+                var inOut = fileType ? "IN" : "OUT";
+                var id = Thread.CurrentThread.ManagedThreadId;
+                var fileName = string.Format("{0:yyyyMMddHHmmssffff}_{1}_{2}.txt", rcvDate, inOut, id);
+
+                var filePath = Path.Combine(folderPath, fileName);
+                using (var evidence = new StreamWriter(filePath))
+                {
+                    evidence.Write(content);
+                }
             }
-
-            // ファイル名
-            string fileName = folderPath + "\\" + rcvDate.ToString("yyyyMMddHHmmss");
-
-            if (fileType)
+            catch (Exception e)
             {
-                // 受信データ出力
-                fileName = fileName + "_IN.txt";
-            }
-            else
-            {
-                // 受信データ出力
-                fileName = fileName + "_OUT.txt";
-            }
-
-            using (StreamWriter evidence = new StreamWriter(fileName))
-            {
-                evidence.Write(content);
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
             }
         }
 

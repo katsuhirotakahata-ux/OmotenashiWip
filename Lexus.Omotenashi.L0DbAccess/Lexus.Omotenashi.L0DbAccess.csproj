@@ -40,6 +40,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs">
       <SubType>Code</SubType>

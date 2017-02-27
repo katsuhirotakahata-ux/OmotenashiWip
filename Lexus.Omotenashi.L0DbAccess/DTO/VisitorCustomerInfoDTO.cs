@@ -27,14 +27,29 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
 
     public class VisitorRaitenInfoDTO
     {
+        /// <summary>
+        /// 受付ステータス
+        /// </summary>
         [Column("CD_UKEST")]
         public string cdUketukeStatus { get; set; }
 
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
         [Column("KB_UMATIGAISYUTU")]
         public string kbMatiGaisyutu { get; set; }
 
+        /// <summary>
+        /// 受付目的
+        /// </summary>
         [Column("CD_UMOKUTEKI")]
         public string cdUmokuteki { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string cdNyusyukko { get; set; }
     }
 
     /// <summary>
@@ -70,7 +85,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 洗車予約情報DTO
     /// </summary>
-    public class VehicleWashReserDTO
+    public class VehicleWashReservDTO
     {
         /// <summary>
         /// 計画日
@@ -90,11 +105,19 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_YOYAKU")]
         public decimal? cdYoyaku { get; set; }
 
-
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public decimal rtid { get; set; }
+        public decimal rttId { get; set; }
     }
+
+    /// <summary>
+    /// 来店情報取得
+    /// </summary>
+    public class RaitenInfoDTO
+    {
+
+    }
+
 }
 

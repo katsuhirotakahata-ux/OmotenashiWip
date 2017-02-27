@@ -147,7 +147,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA
                            AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
                            AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
-                           AND TBSA005G.KB_KOUTEI = :SAGYO
+                           AND TBSA005G.KB_KOUTEI = :LAST_SAGYO
                            AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
                          WHERE TO_CHAR(TBSA005G.DT_SIYOED, 'YYYYMMDD') <> L225T.DD_SGYOED
                             OR TO_CHAR(TBSA005G.DT_SIYOED, 'HH24MI') <> L225T.TM_SGYOED
@@ -161,7 +161,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
-                cmd.Add(":SAGYO", L3Constant.DB_SMB.KBN_JISSEKI.SAGYO);
+                cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
                 cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
                 cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
 
@@ -197,6 +197,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                       SELECT L306T.CD_RTT,
                              L306T.CD_VCL,
                              L306T.CD_STTSWORK,
+                             TBSA005G.KB_KOUTEI,
                              TBSA005G.CD_JISEKIST,
                              TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN
                         FROM TVWL306T L306T 
@@ -222,7 +223,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          AND TBSA001G.CD_KAISYA = TBSA005G.CD_KAISYA
                          AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
                          AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
-                         AND TBSA005G.KB_KOUTEI = :SAGYO
+                         AND TBSA005G.KB_KOUTEI IN (:NORMAL_SAGYO, :LAST_SAGYO)
                          AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
                         LEFT JOIN TBSA010G@ai21j TBSA010G
                           ON TBSA005G.CD_KAISYA = TBSA010G.CD_KAISYA
@@ -231,7 +232,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
                          AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
                          AND TBSA010G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L306T.CD_STTSWORK, TBSA005G.CD_JISEKIST
+                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L306T.CD_STTSWORK, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST
                     ";
 
                 // パラメータ設定
@@ -239,7 +240,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
-                cmd.Add(":SAGYO", L3Constant.DB_SMB.KBN_JISSEKI.SAGYO);
+                cmd.Add(":NORMAL_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.NORMAL_SAGYO);
+                cmd.Add(":LAST_SAGYO", L3Constant.DB_SMB.KBN_KOTEI.LAST_SAGYO);
                 cmd.Add(":DT_LASTUPDATE", DtLastUpdate.ToString());
                 cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
 
@@ -591,7 +593,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            AND TBSA001G.CD_TENPO = TBSA005G.CD_TENPO
                            AND TBSA005G.MJ_SAKUJYO = :NOT_DELETE
                            AND TBSA005G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                           --AND TBSA005G.DT_KOSIN > :DT_LASTUPDATE
                            GROUP BY TBSA005G.DT_KOSIN
                     ";
 
