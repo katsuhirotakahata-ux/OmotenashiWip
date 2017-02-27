@@ -260,11 +260,15 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             decimal cdVcl = 30;
             decimal? cdYoyaku = 1;
             decimal? rttId = 137;
-            var target = new DateTime(2017, 2, 21, 12, 0, 0);
+            var target = new DateTime(2017, 2, 21, 12, 12, 0);
+            var target2 = new DateTime(2017, 2, 21, 11, 59, 0);
 
             var ret1 = accessor.Invoke("SetReservWash", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, target) as WashWaitInfo;
 
             var ret2 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl, cdYoyaku, rttId, target) as WashWaitInfo;
+            var ret3 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl+1, cdYoyaku+1, rttId+1, target2) as WashWaitInfo;
+            var ret4 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl+2, cdYoyaku+2, rttId+2, target) as WashWaitInfo;
+            var ret5 = accessor.Invoke("SetReservWashKeep", cdKaisya, cdTenpo, div, cdVcl+3, cdYoyaku+3, rttId+3, target) as WashWaitInfo;
 
             l0context.Abort();
         }
