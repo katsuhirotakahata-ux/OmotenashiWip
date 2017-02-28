@@ -11,6 +11,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface IVisitorRepository
     {
         /// <summary>
+        /// 車両ステータスを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        TVWL306TDTO GetVehicleStatusInfo(string kaisyaCd, decimal vehicleId);
+
+        /// <summary>
         /// 来店者_店内情報テーブルを確認
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -179,15 +187,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         VehicleWashReservDTO GetWashPlanForYoyaku(string kaisyaCd, decimal cdVcl, decimal cdYoyaku);
 
         /// <summary>
-        /// 日跨ぎ判断の情報を取得する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        RaitenHimatagiInfoDTO GetRaitenHimatagiInfo(string kaisyaCd, string tenpoCd, decimal rttId);
-
-        /// <summary>
         /// 洗車リスト内の予約IDを更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -195,5 +194,38 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dto"></param>
         /// <returns></returns>
         int SetReservID(string kaisyaCd, decimal vclCd, VehicleWashReservDTO dto);
+
+        /// <summary>
+        /// 車両ステータスの来店通知IDを紐づけ直す
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="noWash"></param>
+        /// <param name="aftrRttId"></param>
+        /// <returns></returns>
+        int SetVehicleStatusRttId(string kaisyaCd, decimal vclCd, decimal befRttId, decimal aftrRttId);
+
+        /// <summary>
+        /// 作業実績の来店通知IDを紐づけ直す
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="noWash"></param>
+        /// <param name="aftrRttId"></param>
+        /// <returns></returns>
+        int SetVehicleWorkActualRttId(string kaisyaCd, decimal vclCd,int workActNo, decimal befRttId, decimal aftrRttId);
+
+        /// <summary>
+        /// 洗車計画の来店通知IDを紐づけ直す
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="noWash"></param>
+        /// <param name="aftrRttId"></param>
+        /// <returns></returns>
+        int SetVehicleWashPlanRttId(string kaisyaCd, decimal vclCd, string washPlan, int noWash, decimal aftrRttId);
     }
 }
