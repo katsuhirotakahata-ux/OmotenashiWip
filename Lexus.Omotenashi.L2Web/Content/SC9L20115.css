@@ -1187,6 +1187,7 @@ andon */
     height: 25px;
     background-image:url("../Image/SC9L20115/faceDel.png");
     z-index: 500;
+    cursor:pointer;
 }
 
 .MjKcameranm {
@@ -1212,6 +1213,7 @@ andon */
     background-image:url("../Images/Common/Facebook.png");
     background-size:50px 43px;
     z-index: 500;
+    cursor:pointer;
 }
 
 .faceChipResetImg{
@@ -1224,6 +1226,7 @@ andon */
     background-size:50px 43px;
     z-index: 500;
     display:none;
+    cursor:pointer;
 }
 
 .faceChipInfo{
