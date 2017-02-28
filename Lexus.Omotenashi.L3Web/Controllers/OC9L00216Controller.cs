@@ -124,9 +124,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, aData);
 
-                // コミット
-                this.Context.Success();
-
                 // PUSH通知
                 SendNotify4020(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
                 foreach (var info in aData.CustomerInfoArray)
@@ -134,6 +131,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // 顧客情報更新通知
                     L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd);
                 }
+
+                // コミット
+                this.Context.Success();
             }
             catch (Exception ex)
             {

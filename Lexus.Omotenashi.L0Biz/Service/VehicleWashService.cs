@@ -162,6 +162,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         /// <summary>
         /// サービス洗車予約(おもてなし用)
         /// </summary>
+        [Obsolete]
         public WashWaitInfo SetReservWash(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime washCompTime)
         {
             // 必須項目チェック
@@ -198,7 +199,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         }
 
         /// <summary>
-        /// サービス洗車予約枠確認(預かり用)
+        /// サービス洗車予約枠確認(外出用)
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
