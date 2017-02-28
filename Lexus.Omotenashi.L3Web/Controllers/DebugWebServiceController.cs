@@ -304,8 +304,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ck.KaisyaCd = "01";
                 ck.TenpoCd = "77 ";
 
-                var rttCd = 750;
-                var cstmrCd = 5081;
+                //var rttCd = 750;
+                //var cstmrCd = 5081;
 
                 // ステータス初期登録
                 // TODO:車両ID、駐車エリアコード追加未対応なのでコメントアウト

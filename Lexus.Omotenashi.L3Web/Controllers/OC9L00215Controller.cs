@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using System.Diagnostics;
-using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -190,14 +190,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l0Context.OC9L00215Service.SetVisitorMemoInfo(wrtData.cdKaisya, wrtData.cdTenpo, visitorMemo);
                 }
 
+                // 顧客情報更新通知
+                if (wrtData.IsAreaChange || wrtData.chipMerge)
+                {
+                    var info = l0Context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo);
+                    var ret = l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya,
+                        wrtData.cdTenpo,
+                        wrtData.rttId,
+                        info.CustomerId,
+                        wrtData.prevCdTArea,
+                        wrtData.prevCdTableNo);
+                }
+                
                 // コミット
                 this.Context.Success();
-
-                if (wrtData.IsAreaChange)
-                {
-                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId);
-                }
-
             }
             catch (Exception ex)
             {

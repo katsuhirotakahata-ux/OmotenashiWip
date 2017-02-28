@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
@@ -166,61 +167,38 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // AreaListクラス生成
             createRespDetail.AreaList = new List<IC9L30330ResponseXmlData.AreaList>();
 
-            // データが存在する場合、中身のデータを抽出する
-            if (list != null)
+            var groupByList = list.GroupBy(m => new { AreaCode = m.cdPArea, AreaName = m.mjTanamea});
+            foreach (var areaInfo in groupByList)
             {
-                foreach (IC9L30330Model item in list)
+                var groupByArea = areaInfo.GroupBy(t => t.cdTableNo);
+                var area = new IC9L30330ResponseXmlData.AreaList();
+                area.AreaCode = areaInfo.Key.AreaCode;
+                area.AreaName = areaInfo.Key.AreaName;
+                area.TableList = new List<IC9L30330ResponseXmlData.TableList>();
+                foreach (var tableInfo in groupByArea)
                 {
-                    // データが存在しない場合、処理を中断する
-                    if (item == null)
+                    var tableList = new IC9L30330ResponseXmlData.TableList();
+                    tableList.TableNo = tableInfo.Key ?? "";
+
+                    var customerInfoList = new List<IC9L30330ResponseXmlData.CustomerInfo>();
+                    foreach (var customer in tableInfo)
                     {
-                        break;
-                    }
-
-                    // 要素数を取得
-                    int count = createRespDetail.AreaList.Count;
-
-                    // 顧客情報
-                    var customerInfo = new List<IC9L30330ResponseXmlData.CustomerInfo>();
-                    customerInfo.Add(new IC9L30330ResponseXmlData.CustomerInfo()
-                    {
-                        CdNotifyVisit = item.cdRtt,
-                        CustomerId = item.cdCstmr,
-                        Okyakusei = item.knOkyakuse != null ? item.knOkyakuse : "",
-                        Okyakumei = item.knOkyakume != null ? item.knOkyakume : "",
-                        ImageUrl = item.mjSskaoimg != null ? item.mjSskaoimg : "",
-                        RyuuiFlag = item.fgRyuui != null ? item.fgRyuui : ""
-                    });
-
-                    // テーブル情報
-                    var tableInfo = new IC9L30330ResponseXmlData.TableList()
-                    {
-                        TableNo = item.cdTableNo!=null ? item.cdTableNo : "",
-                        CustomerInfo = customerInfo
-                    };
-
-                    // 入力データとデータ重複が無い場合、エリア情報を新規追加する
-                    if (count == 0 ||
-                        createRespDetail.AreaList[count - 1].AreaCode != item.cdPArea)
-                    {
-                        // 新規テーブルリスト
-                        var tableList = new List<IC9L30330ResponseXmlData.TableList>();
-                        tableList.Add(tableInfo);
-
-                        // エリア情報
-                        createRespDetail.AreaList.Add(new IC9L30330ResponseXmlData.AreaList()
+                        var customerInfo = new IC9L30330ResponseXmlData.CustomerInfo()
                         {
-                            AreaCode = item.cdPArea,
-                            AreaName = item.mjTanamea,
-                            TableList = tableList
-                        });
+                            CdNotifyVisit = customer.cdRtt,
+                            CustomerId = customer.cdCstmr,
+                            Okyakusei = customer.knOkyakuse ?? "",
+                            Okyakumei = customer.knOkyakume ?? "",
+                            ImageUrl = customer.mjSskaoimg ?? "",
+                            RyuuiFlag = customer.fgRyuui
+
+                        };
+                        customerInfoList.Add(customerInfo);                        
                     }
-                    // エリア情報が既に存在する場合、テーブル情報を追加する
-                    else
-                    {
-                        createRespDetail.AreaList[count - 1].TableList.Add(tableInfo);
-                    }
+                    tableList.CustomerInfo = customerInfoList;
+                    area.TableList.Add(tableList);
                 }
+                createRespDetail.AreaList.Add(area);
             }
 
             // Header,Detailにセットした値をResponseに反映

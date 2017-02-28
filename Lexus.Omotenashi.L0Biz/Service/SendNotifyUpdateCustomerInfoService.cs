@@ -92,9 +92,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, bool isCreate = false)
         {
-            // ヴァレンタイン対応では不要なので削除
-            return 0;
-
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo kaisyaCd)");
@@ -102,14 +99,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (string.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo tenpoCd)");
 
+            var info = GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId);
+
             // 顧客情報の取得（客リストの基準）
-            var customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, 1);
+            var customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, info.CustomerId);
 
             if (customerDTO.CustomerID == null)
             {   // 客リストにデータが存在しない場合
 
                 // 顧客情報の取得（来店通知の名義人基準）
-                customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, 1);
+                customerDTO = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, info.CustomerId);
             }
 
             var param = new Dictionary<string, string>();
@@ -252,6 +251,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var result = new UpdateCustomerModel();
             var dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo);
+            result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
+            result.TableNo = dto.TableNo;
+            result.TAreaCd = dto.TAreaCd;
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public UpdateCustomerModel GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            var result = new UpdateCustomerModel();
+            var dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId);
             result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
             result.TableNo = dto.TableNo;
             result.TAreaCd = dto.TAreaCd;
