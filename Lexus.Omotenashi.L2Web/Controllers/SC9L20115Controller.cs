@@ -474,16 +474,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
                 // トランザクション開始
                 this.Context.Start();
 
                 // 更新処理
-                resultCode = this.Context.SC9L20115Service.DeleteFaceChip(KaoTutiId);
+                resultCode = l0Context.FaceAuthenticationService.FacePicDelete(KaoTutiId);
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
-                if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
+                if (FaceAuthenticationService.ResultCode.Success.Equals(resultCode))
                 {
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, 0, string.Empty, TitiId.FacePictureDelete);
@@ -532,13 +534,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
                 // トランザクション開始
                 this.Context.Start();
 
                 // 更新処理
-                resultCode = this.Context.SC9L20115Service.FaceChipNonNotifySetting(KaoTutiId);
-                
-                if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
+                resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(KaoTutiId);
+
+                if (FaceAuthenticationService.ResultCode.Success.Equals(resultCode))
                 {
                     // トランザクション終了[コミット]
                     this.Context.Success();

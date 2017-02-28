@@ -188,26 +188,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 顔画像情報の削除処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        public string DeleteFaceChip(decimal KaoTutiId)
-        {
-            // 顔画像の排他チェック
-            if (!KaoHimodukeExclusiveCheck(KaoTutiId))
-            {
-                // 排他エラー
-                return ResultCode.ExclusiveError;
-            }
-
-            // 更新処理
-            this.DbContext.SC9L20115Repository.DeleteFaceChip(KaoTutiId);
-
-            return ResultCode.Success;
-        }
-
-        /// <summary>
         /// 来店通知チップ削除処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
@@ -405,26 +385,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return this.DbContext.SC9L20115Repository.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId, uketukeStatus);
         }
         
-        /// <summary>
-        /// 顔画像チップの非通知設定処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        public string FaceChipNonNotifySetting(decimal KaoTutiId)
-        {
-            // 顔画像の排他チェック
-            if (!KaoHimodukeExclusiveCheck(KaoTutiId))
-            {
-                // 排他エラー
-                return ResultCode.ExclusiveError;
-            }
-
-            // 更新処理
-            this.DbContext.SC9L20115Repository.FaceChipNonNotifySetting(KaoTutiId);
-
-            return ResultCode.Success;
-        }
-        
         #endregion
 
         #region 非公開関数
@@ -525,30 +485,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             return list;
-        }
-
-        /// <summary>
-        /// 顔画像情報の排他チェック
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns></returns>
-        private bool KaoHimodukeExclusiveCheck(decimal KaoTutiId)
-        {
-            // 顔画像のステータスチェック(既に削除されているかチェックする)
-            if (this.DbContext.SC9L20115Repository.KaoTutiRirekiStatusCheck(KaoTutiId, new string[] { L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete }))
-            {
-                // 既に削除済み
-                return false;
-            }
-
-            // 顔画像の紐づけチェック
-            if (this.DbContext.SC9L20115Repository.KaoInfoAssignCheck(KaoTutiId))
-            {
-                // 既に画像の紐づけ済み
-                return false;
-            }
-
-            return true;
         }
 
         #region 通知関連

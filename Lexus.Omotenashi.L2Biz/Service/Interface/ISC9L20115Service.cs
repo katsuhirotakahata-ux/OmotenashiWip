@@ -43,13 +43,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList, string groupCd = null);
 
         /// <summary>
-        /// 顔画像情報の削除処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        string DeleteFaceChip(decimal KaoTutiId);
-
-        /// <summary>
         /// Push通知処理を実施します。
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -109,11 +102,5 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <returns>更新結果</returns>
         int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId);
 
-        /// <summary>
-        /// 顔画像チップの非通知設定処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        string FaceChipNonNotifySetting(decimal KaoTutiId);
     }
 }

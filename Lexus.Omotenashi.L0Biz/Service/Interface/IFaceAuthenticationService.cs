@@ -83,5 +83,19 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>排他エラーの場合False</returns>
         bool KaoHimodukeCancelExclusiveCheck(decimal raitenTutiId, decimal kaoTutiId);
+
+        /// <summary>
+        /// 顔画像の削除処理
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns></returns>
+        string FacePicDelete(decimal cdKaoTuti);
+
+        /// <summary>
+        /// 顔画像の非通知処理
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns></returns>
+        string FacePicNonNotification(decimal cdKaoTuti);
     }
 }

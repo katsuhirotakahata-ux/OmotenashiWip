@@ -69,13 +69,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         DataTable GetAndonInfo(string kaisyaCd, string tenpoCd);
 
         /// <summary>
-        /// 顔画像チップの削除処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        int DeleteFaceChip(decimal KaoTutiId);
-
-        /// <summary>
         /// 来店通知チップ削除処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
@@ -108,34 +101,5 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
         int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string UketukeStatus);
-
-        /// <summary>
-        /// 顔通知履歴のステータスチェック処理
-        /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="statusCdList">チェック対象のステータス</param>
-        /// <returns>
-        /// 引数[kaoTutiId]に該当する顔通知履歴のステータスが
-        /// 引数[status]と一致する場合Ture
-        /// 上記以外の場合 False
-        /// </returns>
-        bool KaoTutiRirekiStatusCheck(decimal kaoTutiId, string[] statusCdList);
-
-        /// <summary>
-        /// 顔通知情報の紐づけチェック
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>
-        /// 引数[KaoTutiId]に該当する顔通知履歴が
-        /// 既に来店通知情報と紐づいている場合Ture
-        /// 上記以外の場合 False
-        /// </returns>
-        bool KaoInfoAssignCheck(decimal KaoTutiId);
-        
-        /// <summary>
-        /// 顔画像チップの非通知設定処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        int FaceChipNonNotifySetting(decimal KaoTutiId);
-
     }
 }
