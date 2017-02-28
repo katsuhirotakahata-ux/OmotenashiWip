@@ -294,11 +294,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // トランザクション開始
                 l0Context.Start();
 
-                l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
+                // 「AC9L30322 コピーチップ登録」を呼び出し、コピーチップを作成する
+                L0Biz.Models.VisitorChip.CopyChipResult copyChipResult = l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
 
-                //TODO:API変更待ち
-                ////AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                //l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, (int)ChipNo, "2");
+                //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, (int)(copyChipResult.CopyChipNo), "2");
 
                 // コミット
                 l0Context.Success();
