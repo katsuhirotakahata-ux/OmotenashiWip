@@ -238,6 +238,27 @@ icrop.push._initializeWebSocket = function () {
 
 
   webSocket.onmessage = function (aEvent) {
+    var start = aEvent.data.indexOf('<WebSocketID>');
+    if (start != -1) {
+      start += 13;
+      var end = aEvent.data.indexOf('</WebSocketID>');
+      var log = OC9L00201.GetLocalStorage('Log' + logCounter);
+      webSocketId = '[WebSocketID:' + aEvent.data.substring(start, end) + ']';
+      if (log) {
+        localStorage['Log' + logCounter] = JSON.stringify(log + webSocketId);
+      } else {
+        localStorage['Log' + logCounter] = JSON.stringify(webSocketId);
+      }
+      return;
+    } else {
+      var log = OC9L00201.GetLocalStorage('Log' + logCounter);
+      if (log) {
+        localStorage['Log' + logCounter] = JSON.stringify(log + '\r\n' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
+      } else {
+        localStorage['Log' + logCounter] = JSON.stringify(OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
+      }
+    }
+
     try {
       if ((typeof ReceiveXML) === "function") {
         ReceiveXML(aEvent.data);
@@ -249,27 +270,6 @@ icrop.push._initializeWebSocket = function () {
     catch (e) {
       icrop.push._log("error at icrop.push._onmessageCallback aEvent.data="
         + aEvent.data + " - error=" + icrop.push._getDetailError(e));
-    }
-    var start = aEvent.data.indexOf('<WebSocketID>');
-    var end = aEvent.data.indexOf('</WebSocketID>');
-    if (start != -1) {
-      start += 13;
-      end = end - start;
-      var log = OC9L00201.GetLocalStorage('Log' + logCounter);
-      webSocketId = '[WebSocketID:' + aEvent.data.substr(start, end) + ']';
-      if (log) {
-        localStorage['Log' + logCounter] = JSON.stringify(log + webSocketId);
-      } else {
-        localStorage['Log' + logCounter] = JSON.stringify(webSocketId);
-      }
-    } else {
-      var log = OC9L00201.GetLocalStorage('Log' + logCounter);
-      if (log) {
-        localStorage['Log' + logCounter] = JSON.stringify(log + '\r\n' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
-      } else {
-        localStorage['Log' + logCounter] = JSON.stringify(OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
-      }
-    
     }
   }
   
