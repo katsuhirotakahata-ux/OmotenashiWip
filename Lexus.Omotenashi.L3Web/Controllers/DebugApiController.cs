@@ -704,6 +704,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception e) 
             {
+                var msg = e.Message;
                 this.Context.Abort();
             }
 
@@ -732,6 +733,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception e)
             {
+                var msg = e.Message;
                 this.Context.Abort();
             }
 
