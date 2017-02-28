@@ -815,6 +815,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             this.Context.Success();
                         }
                     }
+                    else
+                    {
+                        // トランザクション終了[コミット]
+                        this.Context.Success();
+                    }
                 }
             }
             catch (Exception e)
