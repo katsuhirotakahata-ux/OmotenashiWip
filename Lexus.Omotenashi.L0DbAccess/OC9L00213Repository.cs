@@ -191,6 +191,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.Append("   AND T5.CD_KAOTUTI NOT IN (");
                     sql.Append(string.Join(",", JogaiKaoTutiId));
                     sql.AppendLine(")");
+                    sql.AppendLine("  AND T5.CD_GROUP NOT IN (  ");
+                    sql.AppendLine("        SELECT T7.CD_GROUP  ");
+                    sql.AppendLine("          FROM TVWL226T T7 ");
+                    sql.AppendLine("         WHERE T7.CD_KAOTUTI IN ( ");
+                    sql.Append(string.Join(",", JogaiKaoTutiId));
+                    sql.AppendLine("  ) ");
+                    sql.AppendLine(")");
                 }
                 if (cameraCdList != null && cameraCdList.Count() >= 0)
                 {

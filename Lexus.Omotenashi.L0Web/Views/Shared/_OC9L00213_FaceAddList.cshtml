@@ -90,7 +90,9 @@
             tolerance: 'intersect',
             hoverClass: 'dropTargetVisitChip',
             drop: function (event, ui) {
-                OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), $(this).attr('value'), $(ui.draggable).html());
+                var draggableChip = ui.draggable;
+                $(".faceChipBookImg", draggableChip).remove();
+                OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), $(this).attr('value'), $(draggableChip).html());
             }
         });
 

@@ -447,7 +447,14 @@ relationClick = function (e) {
 
 OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     var limgPath = $('#' + dragId).attr('data-limg');
-    $('#' + dragId).parent().remove();
+    var groupCd = $(addHtml).data("groupcd");
+    if (groupCd == undefined) {
+        $('#' + dragId).parent().remove();
+    } else {
+        $(".FacePopup").remove();
+        $('input[value="' + groupCd + '"]').parent().remove();
+    }
+
     if ($('.popupAddCompanion .faceList span:nth-last-child(2)').hasClass('hidden')) {
         $('.popupAddCompanion .faceList span:not(:last):not(.hidden)').next().removeClass('hidden');
     } else {
