@@ -31,46 +31,42 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public UpdateCustomerInfo_DTO GetCustomerInfo(string kaisyaCd, string tenpoCd, decimal cdNotifyVisit, decimal customerId)
         {
-            DataTable dt = new DataTable();
-
             using (DbCommand command = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
             {
                 // SQL構築
-                StringBuilder sql = new StringBuilder();
+                var sql = new StringBuilder();
 
                 sql.AppendLine("-- 顧客情報取得(AC9L30331)");
-
-                sql.AppendLine("  SELECT ");
-                sql.AppendLine("        L310T.CD_CSTMR, ");
-                sql.AppendLine("        L310T.CD_TAREA, ");
-                sql.AppendLine("        L310T.CD_TABLENO, ");
-                sql.AppendLine("        CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TAREA ELSE '' END CD_TAREA, ");
-                sql.AppendLine("        CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TABLENO ELSE '' END CD_TABLENO, ");
-                sql.AppendLine("        CASE L225T.FG_NEW WHEN '1'  THEN '新規お客様' ELSE L225T.KN_OKYAKUSE  END KN_OKYAKUSE, ");
-                sql.AppendLine("        CASE L225T.FG_NEW WHEN '1'  THEN NULL       ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME, ");
-                sql.AppendLine("        CASE L225T.FG_NEW WHEN '1'  THEN NULL       ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI, ");
-                sql.AppendLine("        CASE L225T.FG_NEW WHEN '1'  THEN NULL       ELSE L225T.KN_SIYOMEI   END KN_SIYOMEI, ");
-                sql.AppendLine("        L225T.FG_RYUUI FG_RYUUI, ");
-                sql.AppendLine("        L226T.MJ_SSKAOIMG MJ_SKAOIMG, ");
-                sql.AppendLine("	    L225T.CD_CSTMR AS VCL_CUSTOMR,");
-                sql.AppendLine("	    L225T.CD_VCL   AS CD_VCL");
-                sql.AppendLine("  FROM TVWL310T L310T                            ");
-                sql.AppendLine("  INNER JOIN TVWL225T L225T                   -- 来店通知 ");
-                sql.AppendLine("     ON L225T.CD_RTT      = L310T.CD_RTT ");
-                sql.AppendLine("  INNER JOIN TVWL227T L227T                           -- 来店_客リスト ");
-                sql.AppendLine("     ON L225T.CD_RTT =   L227T.CD_RTT ");
-                sql.AppendLine("    AND L310T.CD_CSTMR = L227T.CD_CSTMR ");
-                sql.AppendLine("  LEFT JOIN TVWL226T L226T                -- 顔通知履歴 ");
-                sql.AppendLine("     ON L227T.CD_KAOTUTI  = L226T.CD_KAOTUTI ");
-                sql.AppendLine("    AND L225T.CD_KAISYA   = L226T.CD_KAISYA ");
-                sql.AppendLine("    AND L225T.CD_TENPO    = L226T.CD_TENPO ");
-                sql.AppendLine("   LEFT JOIN TVWL010T L010T                -- 顧客詳細 ");
-                sql.AppendLine("     ON L310T.CD_CSTMR    = L010T.CD_CSTMR ");
-
-                sql.AppendLine("  WHERE L310T.CD_KAISYA   = :CD_KAISYA   ");
-                sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");
-                sql.AppendLine("    AND L310T.CD_RTT      = :CD_RTT      ");
-                sql.AppendLine("    AND L310T.CD_CSTMR    = :CD_CSTMR    ");
+                sql.AppendLine("SELECT L310T.CD_CSTMR                       ");
+                //sql.AppendLine("     , CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TAREA   ELSE ''                 END AS CD_TAREA");
+                //sql.AppendLine("     , CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TABLENO ELSE ''                 END AS CD_TABLENO");
+                sql.AppendLine("     , L310T.CD_TAREA");
+                sql.AppendLine("     , L310T.CD_TABLENO");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN '新規お客様'     ELSE L225T.KN_OKYAKUSE  END AS KN_OKYAKUSE");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN NULL             ELSE L225T.KN_OKYAKUME  END AS KN_OKYAKUME");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN NULL             ELSE L225T.KN_SIYOSEI   END AS KN_SIYOSEI");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN NULL             ELSE L225T.KN_SIYOMEI   END AS KN_SIYOMEI");
+                sql.AppendLine("     , L225T.FG_RYUUI    AS FG_RYUUI        ");
+                sql.AppendLine("     , L226T.MJ_SSKAOIMG AS MJ_SKAOIMG      ");
+                sql.AppendLine("     , L225T.CD_CSTMR    AS VCL_CUSTOMR     ");
+                sql.AppendLine("     , L225T.CD_VCL      AS CD_VCL          ");
+                sql.AppendLine("  FROM TVWL310T L310T                       ");
+                sql.AppendLine(" INNER JOIN TVWL225T L225T                  ");     // 来店通知
+                sql.AppendLine("    ON L225T.CD_RTT     = L310T.CD_RTT      ");
+                sql.AppendLine(" INNER JOIN TVWL227T L227T                  ");     // 来店_客リスト
+                sql.AppendLine("    ON L225T.CD_RTT     = L227T.CD_RTT      ");
+                sql.AppendLine("   AND L310T.CD_CSTMR   = L227T.CD_CSTMR    ");
+                sql.AppendLine("  LEFT JOIN TVWL226T L226T                  ");     // 顔通知履歴
+                sql.AppendLine("    ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI  ");
+                sql.AppendLine("   AND L225T.CD_KAISYA  = L226T.CD_KAISYA   ");
+                sql.AppendLine("   AND L225T.CD_TENPO   = L226T.CD_TENPO    ");
+                sql.AppendLine("  LEFT JOIN TVWL010T L010T                  ");     // 顧客詳細
+                sql.AppendLine("    ON L310T.CD_CSTMR   = L010T.CD_CSTMR    ");
+                sql.AppendLine(" WHERE L310T.CD_KAISYA  = :CD_KAISYA        ");
+                sql.AppendLine("   AND L310T.CD_TENPO   = :CD_TENPO         ");
+                sql.AppendLine("   AND L310T.CD_RTT     = :CD_RTT           ");
+                sql.AppendLine("   AND L310T.CD_CSTMR   = :CD_CSTMR         ");
                 //sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
                 command.CommandText = sql.ToString();
@@ -81,14 +77,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 // 実行
-                this.Fill(dt, command);
+                Fill(dt, command);
+
+                // データの領域確保
+                var custmerInfo = new UpdateCustomerInfo_DTO();
+                CommonUtil.SetDTOValueFromDataTable(custmerInfo, dt);
+
+                return custmerInfo;
             }
-
-            // データの領域確保
-            UpdateCustomerInfo_DTO custmerInfo = new UpdateCustomerInfo_DTO();
-            CommonUtil.SetDTOValueFromDataTable(custmerInfo, dt);
-
-            return custmerInfo;
         }
 
         /// <summary>
@@ -101,43 +97,40 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public UpdateCustomerInfo_DTO GetCustomerInfoMeigi(string kaisyaCd, string tenpoCd, decimal cdNotifyVisit, decimal customerId)
         {
-            DataTable dt = new DataTable();
-
             using (DbCommand command = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
             {
                 // SQL構築
-                StringBuilder sql = new StringBuilder();
+                var sql = new StringBuilder();
 
                 sql.AppendLine("-- 顧客情報取得(AC9L30331)");
-                sql.AppendLine("SELECT  ");
-                sql.AppendLine("	  L310T.CD_CSTMR,");
-                sql.AppendLine("      L310T.CD_TAREA, ");
-                sql.AppendLine("      L310T.CD_TABLENO, ");
-                sql.AppendLine("      CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TAREA ELSE '' END CD_TAREA, ");
-                sql.AppendLine("      CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TABLENO ELSE '' END CD_TABLENO, ");
-                sql.AppendLine("      CASE L225T.FG_NEW WHEN '1'  THEN '新規お客様' ELSE L225T.KN_OKYAKUSE  END KN_OKYAKUSE, ");
-                sql.AppendLine("      CASE L225T.FG_NEW WHEN '1'  THEN NULL       ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME, ");
-                sql.AppendLine("      CASE L225T.FG_NEW WHEN '1'  THEN NULL       ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI, ");
-                sql.AppendLine("      CASE L225T.FG_NEW WHEN '1'  THEN NULL       ELSE L225T.KN_SIYOMEI   END KN_SIYOMEI, ");
-                sql.AppendLine("      L225T.FG_RYUUI FG_RYUUI,  ");
-                sql.AppendLine("      NULL MJ_SKAOIMG ,  ");
-                sql.AppendLine("	  L225T.CD_CSTMR AS VCL_CUSTOMR,");
-                sql.AppendLine("	  L225T.CD_VCL   AS CD_VCL");
-                sql.AppendLine(" FROM TVWL310T L310T ");
-                sql.AppendLine(" INNER JOIN TVWL301T L301T                -- 来店者/同伴者ステータス  ");
-                sql.AppendLine("    ON L310T.CD_KAISYA   = L301T.CD_KAISYA  ");
-                sql.AppendLine("   AND L310T.CD_TENPO    = L301T.CD_TENPO  ");
-                sql.AppendLine("   AND L310T.CD_CSTMR    = L301T.CD_CSTMR  ");
-                sql.AppendLine("   AND L301T.DD_RAITEN   = :NOW_DATE ");
-                sql.AppendLine("  LEFT JOIN TVWL010T L010T                -- 顧客詳細  ");
-                sql.AppendLine("    ON L301T.CD_CSTMR    = L010T.CD_CSTMR  ");
-                sql.AppendLine("  LEFT JOIN TVWL225T L225T                        -- 来店通知 ");
-                sql.AppendLine("    ON L310T.CD_RTT = L225T.CD_RTT");
-
-                sql.AppendLine("  WHERE L310T.CD_KAISYA   = :CD_KAISYA   ");
-                sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");
-                sql.AppendLine("    AND L310T.CD_RTT      = :CD_RTT      ");
-                sql.AppendLine("    AND L310T.CD_CSTMR    = :CD_CSTMR    ");
+                sql.AppendLine("SELECT L310T.CD_CSTMR                       ");
+                //sql.AppendLine("     , CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TAREA   ELSE ''                 END CD_TAREA");
+                //sql.AppendLine("     , CASE L310T.DD_TAITEN WHEN NULL THEN L310T.CD_TABLENO ELSE ''                 END CD_TABLENO");
+                sql.AppendLine("     , L310T.CD_TAREA");
+                sql.AppendLine("     , L310T.CD_TABLENO");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN '新規お客様'     ELSE L225T.KN_OKYAKUSE  END AS KN_OKYAKUSE");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN NULL             ELSE L225T.KN_OKYAKUME  END AS KN_OKYAKUME");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN NULL             ELSE L225T.KN_SIYOSEI   END AS KN_SIYOSEI");
+                sql.AppendLine("     , CASE L225T.FG_NEW    WHEN '1'  THEN NULL             ELSE L225T.KN_SIYOMEI   END AS KN_SIYOMEI");
+                sql.AppendLine("     , L225T.FG_RYUUI AS FG_RYUUI           ");
+                sql.AppendLine("     , NULL           AS MJ_SKAOIMG         ");
+                sql.AppendLine("	 , L225T.CD_CSTMR AS VCL_CUSTOMR        ");
+                sql.AppendLine("	 , L225T.CD_VCL   AS CD_VCL             ");
+                sql.AppendLine("  FROM TVWL310T L310T                       ");
+                sql.AppendLine(" INNER JOIN TVWL301T L301T                  "); // 来店者/同伴者ステータス
+                sql.AppendLine("    ON L310T.CD_KAISYA = L301T.CD_KAISYA    ");
+                sql.AppendLine("   AND L310T.CD_TENPO  = L301T.CD_TENPO     ");
+                sql.AppendLine("   AND L310T.CD_CSTMR  = L301T.CD_CSTMR     ");
+                sql.AppendLine("   AND L301T.DD_RAITEN = :NOW_DATE          ");
+                sql.AppendLine("  LEFT JOIN TVWL010T L010T                  "); // 顧客詳細
+                sql.AppendLine("    ON L301T.CD_CSTMR  = L010T.CD_CSTMR     ");
+                sql.AppendLine("  LEFT JOIN TVWL225T L225T                  "); // 来店通知
+                sql.AppendLine("    ON L310T.CD_RTT    = L225T.CD_RTT       ");
+                sql.AppendLine(" WHERE L310T.CD_KAISYA = :CD_KAISYA         ");
+                sql.AppendLine("   AND L310T.CD_TENPO  = :CD_TENPO          ");
+                sql.AppendLine("   AND L310T.CD_RTT    = :CD_RTT            ");
+                sql.AppendLine("   AND L310T.CD_CSTMR  = :CD_CSTMR          ");
                 //sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
 
@@ -151,14 +144,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
                 // 実行
-                this.Fill(dt, command);
+                Fill(dt, command);
+
+                // データの領域確保
+                var custmerInfo = new UpdateCustomerInfo_DTO();
+                CommonUtil.SetDTOValueFromDataTable(custmerInfo, dt);
+
+                return custmerInfo;
             }
-
-            // データの領域確保
-            var custmerInfo = new UpdateCustomerInfo_DTO();
-            CommonUtil.SetDTOValueFromDataTable(custmerInfo, dt);
-
-            return custmerInfo;
         }
 
         /// <summary>
@@ -172,7 +165,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public UpdateCustomerInfo_DTO GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
         {
             using (DbCommand command = this.Connection.CreateCommand())
-            using (DataTable dt = new DataTable())
+            using (var dt = new DataTable())
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
@@ -217,7 +210,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public UpdateCustomerInfo_DTO GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId)
         {
             using (DbCommand command = this.Connection.CreateCommand())
-            using (DataTable dt = new DataTable())
+            using (var dt = new DataTable())
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();

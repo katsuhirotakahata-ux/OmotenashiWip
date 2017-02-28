@@ -606,7 +606,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var addId = new Action<PushNotify.ID>(aId =>
                 {
-                    idDict[aId.ToString()] = (int)aId;
+                    idDict[aId.ToString()] = aId.ToInt32();
                 });
                 // 人エリア移動
                 addId(PushNotify.ID.VISITOR_TENPO_POSITION);

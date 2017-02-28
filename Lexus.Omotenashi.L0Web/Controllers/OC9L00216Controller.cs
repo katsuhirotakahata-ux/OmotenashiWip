@@ -128,7 +128,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 foreach (var info in aData.CustomerInfoArray)
                 {
                     // 顧客情報更新通知
-                    Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd);
+                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,
+                        tenpoCd,
+                        aData.RttCd,
+                        info.CstmrCd,
+                        aData.TAreaCd,
+                        aData.TableNo);
                 }
 
                 // コミット
