@@ -87,6 +87,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdJissekiStatus { get; set; }
 
         /// <summary>
+        /// 更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public string DtKosin { get; set; }
+
+        /// <summary>
         /// 中断日時
         /// </summary>
         [Column("DT_CHUDAN")]
