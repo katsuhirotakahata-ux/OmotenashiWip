@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Util;
-using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -39,7 +41,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
             this.answerSC = para.kjSyainmei;
             this.DaisyaName = para.MjDaisyaName;
             this.DaisyaAddNumber = para.kjDaisyaRikuun + " " + para.kbDaisyaSyasyu + " " + para.cdDaisyaGyotai + " " + para.noDaisyaNo;
-            this.workStatus = ConvUtil.GetWorkStatusText(para.CdUmokuteki, para.CdStatusWork);
+
+            DateTime deliveryDate = DateTime.MaxValue; // 引渡日
+            DateTime.TryParseExact(para.ddModori, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out deliveryDate);
+
+            DateTime now = DateTime.Now;
+            DateTime today = new DateTime(now.Year, now.Month, now.Day, 0, 0, 0); // 当日
+            Boolean nextDayFlag = false; // 日跨ぎ判定(日を跨いだ場合: true、跨がない場合: false)
+
+            // 来店目的「サービス」かつ車両の作業ステータス「整備完了」、引渡日が当日以降となる場合
+            if (para.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
+                para.CdStatusWork == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE &&
+                today < deliveryDate)
+            {
+                nextDayFlag = true;
+            }
+
+            this.workStatus = ConvUtil.GetWorkStatusText(para.CdUmokuteki, para.CdStatusWork, nextDayFlag);
         }
 
         /// <summary>
@@ -101,5 +119,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 応対SC
         /// </summary>
         public string answerSC { get; set; }
+
+
     }
 }

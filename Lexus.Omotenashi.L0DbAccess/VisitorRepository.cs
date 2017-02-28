@@ -1031,7 +1031,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("UPDATE");
             sb.AppendLine("  TVWL306T");
             sb.AppendLine("SET");
-            sb.AppendLine("  , CD_RTT       = :AFTER_CD_RTT");
+            sb.AppendLine("    CD_RTT       = :AFTER_CD_RTT");
             sb.AppendLine("  , DT_KOSIN     = :now");
             sb.AppendLine("  , CD_KSNSYA    = :USER_ID");
             sb.AppendLine("  , CD_KSNKINO   = :PROGRAM_ID");
@@ -1071,7 +1071,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" UPDATE                           ");
             sb.AppendLine("   TVWL313T                       ");
             sb.AppendLine(" SET                              ");
-            sb.AppendLine("  , CD_RTT       = :AFTER_CD_RTT  ");
+            sb.AppendLine("    CD_RTT       = :AFTER_CD_RTT  ");
             sb.AppendLine("  , CD_RTTOLD    = :BEFORE_CD_RTT ");
             sb.AppendLine("  , DT_KOSIN     = :now           ");
             sb.AppendLine("  , CD_KSNSYA    = :USER_ID       ");
@@ -1113,7 +1113,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" UPDATE                           ");
             sb.AppendLine("   TVWL315T                       ");
             sb.AppendLine(" SET                              ");
-            sb.AppendLine("  , CD_RTT       = :AFTER_CD_RTT  ");
+            sb.AppendLine("    CD_RTT       = :AFTER_CD_RTT  ");
             sb.AppendLine("  , DT_KOSIN     = :now           ");
             sb.AppendLine("  , CD_KSNSYA    = :USER_ID       ");
             sb.AppendLine("  , CD_KSNKINO   = :PROGRAM_ID    ");

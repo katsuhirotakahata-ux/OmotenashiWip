@@ -75,6 +75,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdWorkStatus { get; set; }
 
         /// <summary>
+        /// SMB工程区分
+        /// </summary>
+        [Column("KB_KOUTEI")]
+        public string KbKoutei { get; set; }
+        
+        /// <summary>
         /// SMB作業実績
         /// </summary>
         [Column("CD_JISEKIST")]
