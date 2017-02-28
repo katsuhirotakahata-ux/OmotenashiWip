@@ -476,6 +476,42 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 既に削除済みの顔情報か確認する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="groupCd">グループID</param>
+        /// <returns></returns>
+        public bool IsDeleted(string kaisyaCd, string tenpoCd, decimal groupCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL226T T1 ");
+                sql.AppendLine("  WHERE T1.CD_GROUP = :CD_GROUP ");
+                sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI ");
+                sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2 ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_GROUP", groupCd);
+                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed);
+                command.Add(":DT_KAOTUTI1", DateTime.Today);
+                command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt.Rows.Count > 0;
+        }
+
         #endregion
     }
 }

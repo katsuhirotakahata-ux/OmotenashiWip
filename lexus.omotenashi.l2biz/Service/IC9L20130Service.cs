@@ -18,6 +18,7 @@ using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Util;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -179,6 +180,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 状態区分：登録済み(更新用)
             /// </summary>
             public static readonly string mjTourokuZyotaiKb = "4";
+
+            /// <summary>
+            /// 状態区分：5:紐付け済(同一グループID)
+            /// </summary>
+            public static readonly string mjHimotsukezumiZyotaiKb = "5";
 
             /// <summary>
             /// 状態区分：8:非通知(更新用)
@@ -412,7 +418,34 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //リクエストXML．顔登録IDの設定値が0の場合
                         try
                         {
-                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjSinkiZyotaiKb, GroupId);
+                            //来店客リストを取得する	
+                            DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(null, GroupId);
+
+                            // 既に同一グループIDの顔情報が来店通知に紐づいている場合
+                            // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
+                            if (RaitenKyakuList.Rows.Count > 0)
+                            {
+                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed, GroupId);
+                            }
+                            else
+                            {
+                                // 既に同一グループIDの顔情報が削除済みか
+                                if (this.DbContext.IC9L20130Repository.IsDeleted(kaisyaCd, tenpoCd, GroupId))
+                                {
+                                    // 削除済みの場合
+                                    // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
+                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed, GroupId);
+                                }
+                                else
+                                {
+                                    // 未削除の場合
+                                    // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
+                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId);
+
+                                    //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                                    sinkiOrNolinkingPushFlg = true;
+                                }
+                            }
                         }
                         catch (Exception ex)
                         {
@@ -423,8 +456,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             continue;
                         }
                         resultList.Add(result);
-                        //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                        sinkiOrNolinkingPushFlg = true;
                         continue;
                     }
                     else
@@ -438,7 +469,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             try
                             {
-                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjHttZyotaiKb, GroupId);
+                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, GroupId);
                             }
                             catch (Exception ex)
                             {
@@ -449,8 +480,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 continue;
                             }
                             resultList.Add(result);
-                            //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
-                            linkingPushFlg = true;
+                            // 通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                            // linkingPushFlg = true;
                             continue;
                         }
                         else
@@ -489,7 +520,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         try
                                         {
                                             //顔通知履歴を作成する
-                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb,GroupId);
+                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId);
                                         }
                                         catch (Exception ex)
                                         {
@@ -579,7 +610,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         try
                                         {
                                             //顔通知履歴を作成する
-                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb,GroupId);
+                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId);
                                         }
                                         catch (Exception ex)
                                         {
@@ -601,7 +632,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                 resultList.Add(result);
                                                 continue;
                                             }
-
                                         }
                                         catch (Exception ex)
                                         {
@@ -621,7 +651,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     try
                                     {
                                         //顔通知履歴を作成する
-                                        CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb, GroupId);
+                                        CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered, GroupId);
                                     }
                                     catch (Exception ex)
                                     {
@@ -642,7 +672,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             resultList.Add(result);
                                             continue;
                                         }
-
                                     }
                                     catch (Exception ex)
                                     {
@@ -663,7 +692,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 //リクエストXML．顔登録IDの設定値が0以外でおもてなし顧客が存在しない場合は、状態区分新規で作成するの場合
                                 try
                                 {
-                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjSinkiZyotaiKb, GroupId);
+                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId);
                                 }
                                 catch (Exception ex)
                                 {

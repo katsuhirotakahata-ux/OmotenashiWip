@@ -106,5 +106,14 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="id">顔通知ID</param>
         /// <returns>顔非通知情報</returns>
         DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd, decimal id);
+
+        /// <summary>
+        /// 既に削除済みの顔情報か確認する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="groupCd">グループID</param>
+        /// <returns></returns>
+        bool IsDeleted(string kaisyaCd, string tenpoCd, decimal groupCd);
     }
 }

@@ -1826,7 +1826,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
-                    command.Add(":KB_ZYOUTAI_5", L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupTying);
+                    command.Add(":KB_ZYOUTAI_5", L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed);
                     command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
