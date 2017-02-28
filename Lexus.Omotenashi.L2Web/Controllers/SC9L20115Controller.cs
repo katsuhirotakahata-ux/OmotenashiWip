@@ -349,6 +349,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (DropChipArea == "2" || DropChipArea == "1")
                 {
+                    // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
+
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
                 }

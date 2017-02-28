@@ -166,22 +166,30 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 var newList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
                 var delList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
 
+                var rnt = -1;
+
                 //「12．来店者情報を更新」の「1-3)（削除の場合）来店者情報を削除する」を実施した場合
                 if (delList.Any())
                 {
                     //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
-                    l0Context.VisitorService.DelVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.RaitenTutiId, delList.ToArray());
+                    rnt = l0Context.VisitorService.DelVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.RaitenTutiId, delList.ToArray());
                 }
 
                 //「12．来店者情報を更新」の「1-1)（追加の場合）来店者情報を追加する」を実施した場合
                 if (newList.Any())
                 {
                     //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
-                    l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, newList.ToArray());
+                    rnt = l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, newList.ToArray());
                 }
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
+
+                if (rnt == 0)
+                {
+                    //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.RaitenTutiId, false);
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
