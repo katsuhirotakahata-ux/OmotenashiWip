@@ -474,7 +474,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 // トランザクション開始
                 this.Context.Start();
@@ -534,7 +534,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 // トランザクション開始
                 this.Context.Start();
