@@ -23,5 +23,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 顧客ID
         /// </summary>
         public decimal CustomerId { get; set; }
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        public string KbDelete { get; set; }
+        /// <summary>
+        /// 退店日
+        /// </summary>
+        public DateTime? DdTaiten { get; set; }
     }
 }

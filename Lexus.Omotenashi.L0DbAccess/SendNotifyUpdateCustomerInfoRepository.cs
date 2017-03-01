@@ -221,7 +221,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("SELECT                          ");
                 sql.AppendLine("  L310T.CD_TAREA,               ");
                 sql.AppendLine("  L310T.CD_TABLENO,             ");
-                sql.AppendLine("  L310T.CD_CSTMR                ");
+                sql.AppendLine("  L310T.CD_CSTMR,               ");
+                sql.AppendLine("  L310T.KB_DELETE,              ");
+                sql.AppendLine("  L310T.DD_TAITEN               ");
                 sql.AppendLine("FROM                            ");
                 sql.AppendLine("  TVWL310T L310T                ");
                 sql.AppendLine("WHERE                           ");
@@ -245,7 +247,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 
+        /// 削除済み顧客情報取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -263,10 +265,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("SELECT                                  ");
                 sql.AppendLine("  L310T.CD_TAREA,                       ");
                 sql.AppendLine("  L310T.CD_CSTMR,                       ");
+                sql.AppendLine("  L310T.KB_DELETE,                      ");
+                sql.AppendLine("  L310T.DD_TAITEN                       ");
                 sql.AppendLine("FROM                                    ");
                 sql.AppendLine("  TVWL310T L310T                        ");
-                sql.AppendLine("LEF JOIN                                ");
-                sql.AppendLine("   TVWL225T                             ");
+                sql.AppendLine("LEFT JOIN                               ");
+                sql.AppendLine("  TVWL225T L225T                        ");
                 sql.AppendLine("ON                                      ");
                 sql.AppendLine("      L310T.CD_KAISYA = L225T.CD_KAISYA ");
                 sql.AppendLine("  AND L310T.CD_TENPO  = L225T.CD_TENPO  ");

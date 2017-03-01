@@ -85,6 +85,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 退店日
         /// </summary>
         [Column("DD_TAITEN")]
-        public string ddTaiten { get; set; }
+        public DateTime? ddTaiten { get; set; }
     }
 }
