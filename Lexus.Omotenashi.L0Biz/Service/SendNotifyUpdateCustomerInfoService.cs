@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -94,10 +95,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo kaisyaCd)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo kaisyaCd)", FUNC_ID));
             // 店舗コード
             if (string.IsNullOrEmpty(tenpoCd))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo tenpoCd)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo tenpoCd)", FUNC_ID));
 
             var info = GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId);
 
@@ -119,7 +120,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[OKYAKUMEI] = customerDTO.OkyakuMei;               // お客様名(カナ)
             param[AREA] = customerDTO.TAreaCd;                      // 店内エリアコード
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
-            param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
+            // 顔画像パス
+            if (!string.IsNullOrEmpty(customerDTO.KaoImag))
+                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePath"] + customerDTO.KaoImag;
+            else
+                param[IMAGEURL] = customerDTO.KaoImag;
 
             if (isCreate)
             {
@@ -151,13 +156,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo kaisyaCd)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo kaisyaCd)",FUNC_ID));
             // 店舗コード
             if (string.IsNullOrEmpty(tenpoCd))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo tenpoCd)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo tenpoCd)", FUNC_ID));
             // 移動元エリア
             if (string.IsNullOrEmpty(fromArea))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo fromArea)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo fromArea)", FUNC_ID));
             // テーブルNoはnullの場合がありえる
 
             // 顧客情報の取得（客リストの基準）
@@ -178,7 +183,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[OKYAKUMEI] = customerDTO.OkyakuMei;               // お客様名(カナ)
             param[AREA] = customerDTO.TAreaCd;                      // 店内エリアコード
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
-            param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
+            // 顔画像パス
+            if (!string.IsNullOrEmpty(customerDTO.KaoImag))
+                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePath"] + customerDTO.KaoImag;
+            else
+                param[IMAGEURL] = customerDTO.KaoImag;
 
             param[FROMAREA] = fromArea;                             // 移動前エリアコード
             param[FROMTABLE] = tableNo;                             // 移動前テーブルNo
@@ -202,13 +211,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo kaisyaCd)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo kaisyaCd)", FUNC_ID));
             // 店舗コード
             if (string.IsNullOrEmpty(tenpoCd))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo tenpoCd)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo tenpoCd)", FUNC_ID));
             // チップ区分
             if (string.IsNullOrEmpty(chipKb))
-                throw new ArgumentException("Argment Err (OC9L30331 SendNotifyUpdateCustomerInfo chipKb)");
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo chipKb)", FUNC_ID));
 
             var ucm = GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo);
 
@@ -228,7 +237,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[OKYAKUMEI] = customerDTO.OkyakuMei;               // お客様名(カナ)
             param[AREA] = customerDTO.TAreaCd;                      // 店内エリアコード
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
-            param[IMAGEURL] = customerDTO.KaoImag;                  // 顔画像パス
+            // 顔画像パス
+            if (!string.IsNullOrEmpty(customerDTO.KaoImag))
+                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePath"] + customerDTO.KaoImag;
+            else
+                param[IMAGEURL] = customerDTO.KaoImag;
 
             param[FROMAREA] = customerDTO.TAreaCd;                  // 移動前エリアコード
             param[FROMTABLE] = customerDTO.TableNo;                 // 移動前テーブルNo
@@ -249,6 +262,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public UpdateCustomerModel GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
         {
+            // 会社コード
+            if (string.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException(string.Format("Argument Err ({0} GetUpdateCustomerInfo kaisyaCd)", FUNC_ID));
+            // 店舗コード
+            if (string.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException(string.Format("Argument Err ({0} GetUpdateCustomerInfo tenpoCd)", FUNC_ID));
+
             var result = new UpdateCustomerModel();
             var dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo);
             result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
@@ -267,6 +287,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public UpdateCustomerModel GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId)
         {
+            // 会社コード
+            if (string.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException(string.Format("Argument Err ({0} GetUpdateCustomerInfo kaisyaCd)", FUNC_ID));
+            // 店舗コード
+            if (string.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException(string.Format("Argument Err ({0} GetUpdateCustomerInfo tenpoCd)", FUNC_ID));
+
             var result = new UpdateCustomerModel();
             var dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId);
             result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
