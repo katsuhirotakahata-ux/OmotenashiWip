@@ -150,7 +150,7 @@ OC9L00213.setData = function (data, KaisyaCode, TenpoCode, RaitenTutiId, Custome
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 OC9L00213.commit = function () {
-    if ($("#vmodel_DisplayType").val() == "1") {
+    if ($("#vmodel_DisplayType").val() == "1" || $("#vmodel_DisplayType").val() == "2") {
         return false;
     }
 

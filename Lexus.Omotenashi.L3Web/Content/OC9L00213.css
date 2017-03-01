@@ -1,28 +1,22 @@
 ﻿.popupMain{
     position:absolute;
+    background-color:#a6a6a6;
     width: 100%;
     height: 100vh;
     min-width: 300px;
     min-height: 180px;
+    border-radius: 20px;
+    box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    border-style: solid;
+    border-width: 5px;
+    border-color: #a6a6a6;
     display: -webkit-box; /* Safari */
     display: -ms-flexbox;
     -webkit-box-orient: vertical; /* Safari */
     flex-direction:     column;
 }
-
-    .popupMain:not(.popupAddCompanion) {
-        overflow:hidden;
-        border-style: solid;
-        border-width: 2px;
-        border-color:
-        rgba(255, 255, 255, 50);
-        box-sizing: border-box;
-        background: -webkit-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-        background: -moz-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-        background: -o-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-        background: -ms-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-        background: linear-gradient(0deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-    }
 
 .popupChipHeader{
     height: 40px;
@@ -30,38 +24,18 @@
     max-height: 40px;
     text-align: center; 
     -ms-flex: 1;
-    color:#ffffff;
+    text-shadow: 2px 2px 0px #696969;
+    background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
 }
 
 .popupContentsArea {
+    background-color: #4c4c4c;
     display: -ms-flexbox;
     -ms-flex-direction: column;
     text-align: left;
     justify-content: flex-start;
-    border-style: solid;
-    border-width: 1px;
-    border-color: rgb(0, 0, 0);
-    border-radius: 3px;
-    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    margin: 6px;
-    width:600px;
-    height:374px;
-}
-
-.popupAddCompanion .popupContentsArea {
-    display: -ms-flexbox;
-    -ms-flex-direction: column;
-    text-align: left;
-    justify-content: flex-start;
-    border:0;
-    background-image:none;
-    box-shadow:none;
-    margin:0;
-    width:100%;
-    height:100%;
+    height: 405px;
 }
 
 .inputRow{
@@ -75,11 +49,6 @@
     margin-right:15px;
 }
 
-.visitorInfo1 .inputRow .inputRowCol4.inputRowlabel {
-    line-height:16px;
-    margin-top:10px;
-}
-
  .inputRowCol4{
     text-align: center;
     width: 60px;
@@ -90,62 +59,55 @@
     width: 180px;
 } 
 
-.inputRowBoxArea .inputRowBox1 {
-    width: 127px;
-    height: 33px;
-    line-height: 33px;
-    border-radius: 5px;
-    background: url(../Image/Common/button_gray.png) no-repeat center;
-    background-size : 105% 105%;
-    float: left;
+.inputRowBox1 {
+    width: 100px;
+    height: 42px;
     text-align: center;
-    color: rgb(255, 255, 255);
-    margin: 3px;
+    line-height: 42px;
+    margin: 5px 5px 10px 0px;
+    border-radius: 10px;
+    color: #228B22;
+    background-color: #87CEEB;
 }
 
  .visitorImg{
-    position: absolute;
-    bottom: 100px;
-    left:450px;
-    width: 160px;
-    height: 208px;
+    position: relative;
+    float: left;
+    left: 400px;
+    top: -238px;
+    width: 180px;
+    height: 230px;
     border: 5px solid #AAAAAA;
     border-radius: 10px;
 }
 
-.inputRowBoxArea .activebtn {
-    background: url(../Image/Common/button_yellow.png) no-repeat center;
-    background-size: 105% 105%;
+.activebtn {
+    background-color: #ffd966;
 }
 
 .inputRowText1 {
-    width: 170px;
-    height: 36px;
+    width: 150px;
+    height: 35px;
     font-size: 22px;
-
-    opacity: 0.6;
-    margin-top: -2px;
 }
 
 .inputRowText2 {
-    width: 340px;
+    width: 300px;
     height: 35px;
     font-size: 22px;
-
-    opacity: 0.6;
 }
 
 .inputRowBoxArea {
     flex-wrap: wrap;
-    width: 410px;
+    width: 350px;
     margin-left: 20px;
 }
 
 .faceAuthentication {
     width: 528px;
     height: 150px;
-    background: url("../Image/Common/facelist.png");
-    background-size: 101% 100%;
+    background: -ms-linear-gradient(#bcbcbc, #bcbcbc);
+    background: linear-gradient(#bcbcbc, #bcbcbc);
     border-radius: 10px;
     display: -ms-flexbox;
     margin-top: 5px;
@@ -161,7 +123,7 @@
     box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
 }
 
-.faceList:not(.pac) {
+.faceList {
     height: 150px;
     overflow-x: hidden;
     overflow-y: hidden;
@@ -169,6 +131,8 @@
     -ms-flex: 1;
     -ms-align-items: center;
     align-items: center;
+    background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
 }
 
 .faceListRightArrow {
@@ -182,23 +146,22 @@
 }
 
 .faceChip {
-    width: 99px;
-    height: 119px;
-    min-width:99px;
-    margin-left: 8px;
+    width: 100px;
+    height: 120px;
+    margin-left: 5px;
+    margin-right: 3px;
     border: 5px solid #AAAAAA;
     -ms-touch-action: none;
-    position:relative;
 }
 
 .faceAdd {
-    background-image: url("../Image/Common/ChipIcon03.png");
+    background-image: url("../Image/Common/ChipIcon01.png"), linear-gradient(#2476ff, #001ca8);
     background-size: cover;
     background-position: center;
     border-radius: 10px;
     height: 50px;
     width: 50px;
-    margin-left: 5px;
+    margin-left: 8px;
     margin-top: 20px;
 }
 
@@ -209,7 +172,7 @@
     border-radius: 10px;
     height: 50px;
     width: 50px;
-    margin-left: 5px;
+    margin-left: 8px;
     margin-top: 20px;
 }
 
@@ -219,127 +182,68 @@
 }
 
 .popupAddCompanion {
-    box-sizing: border-box;
-    background: -webkit-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-    background: -moz-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-    background: -o-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-    background: -ms-linear-gradient(90deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
-    background: linear-gradient(0deg, #5f5f5f 30%, #929292 54%, #d0d0d0 100%);
     position: absolute;
     float: left;
     width: 1058px;
-    height: 450px;
-    left: 415px;
-    top: 280px;
+    height: 425px;
+    left: 500px;
+    top: 120px;
     z-index: 600;
     display: none;
-    border:none;
 }
 
+    .popupAddCompanion .popupContentsArea {
+        border-radius: inherit;
+        height: 415px;
+    }
+
     .popupAddCompanion .popupACHeader {
-        background-image: url("../Image/header.png");
-        background-size:100% 100%;
-        height: 49px;
-        line-height:49px;
-        text-align:center;
+        width: 980px;
+        background-color: #3c3c3c;
+        margin-top: 25px;
+        margin-left: 20px;
+        padding-left: 30px;
+        color: rgb(191, 191, 191);
+        line-height: 35px;
     }
 
     .popupAddCompanion .faceAuthentication {
         width: 980px;
-        height: 150px;
-        border-radius: 5px;
-        background: url("../Image/Common/facelist.png");
-        background-size: 101% 100%;
-        /*position: absolute;
-        left: 526px;
-        top: 539px;*/
-        display: -webkit-box; /* Safari */
-        display: -ms-flexbox;
-        margin: auto;
     }
 
-    .popupAddCompanion .faceListLeftArrow {
-        width: 45px;
-        height: 150px;
-        background: url("../Image/Common/arrow_left.png") repeat-x #333333;
-        background-size: 100% 100%;
-    }
 
-    .popupAddCompanion .faceList {
-        overflow-x: hidden;
-        overflow-y: hidden;
-        display: -ms-flexbox;
-        -ms-flex: 1;
-        -ms-align-items: center;
-        align-items: center;
-        height: 150px;
-    }
-
-    .popupAddCompanion .faceListRightArrow {
-        width: 45px;
-        height: 150px;
-        background: url("../Image/Common/arrow_right.png") repeat-x #333333;
-        background-size: 100% 100%;
-    }
-
-    .popupAddCompanion .faceChip {
-        width: 100px;
-        height: 120px;
-        margin-left: 10px;
-        margin-right: 0px;
-        border: 5px solid #AAAAAA;
-        -ms-touch-action: none;
-        z-index:1;
-        cursor:pointer;
-    }
 
     .popupAddCompanion .closeButton {
-        font-size: 22px;
+        width: 100px;
         text-align: center;
         color: #ffffff;
-        text-align: center;
-        border-radius: 5px;
-        background-image: url("../Image/Common/button_blue.png");
-        background-size: 102% 102%;
-        position: relative;
-        left: 400px;
-        top: 8px;
-        width: 200px;
-        height: 43px;
-        border:none;
-        cursor:pointer;
+        border-radius: 10px;
+        background: linear-gradient(#2476ff, #001ca8);
+        float: right;
+        margin-top: 20px;
+        height: 38px;
+        font-size: 100%;
     }
 
     .popupAddCompanion .FaceAuthenticationArea {
-        border-radius: 3px;
-        border-style: solid;
-        border-width: 1px;
-        border-color: #000000;
-        background: -webkit-linear-gradient(-98.13deg, #646464 29%, #4b4b4b 50%, #323232 71%);
-        background: -moz-linear-gradient(-98.13deg, #646464 29%, #4b4b4b 50%, #323232 71%);
-        background: -o-linear-gradient(-98.13deg, #646464 29%, #4b4b4b 50%, #323232 71%);
-        background: -ms-linear-gradient(-98.13deg, #646464 29%, #4b4b4b 50%, #323232 71%);
-        background: linear-gradient(188.13deg, #646464 29%, #4b4b4b 50%, #323232 71%);
-        width: 1018px;
-        height: 365px;
-        margin:18px;
+        margin-left: 25px;
+        margin-right: 25px;
     }
 
     .popupAddCompanion .btn-kankei {
         width: 120px;
-        height: 120px;
+        height: 110px;
         background: url("../Image/Common/btn_bg.png") no-repeat;
         background-size: 100% 100%;
+        vertical-align: middle;
+        border-radius: 10px;
         float: left;
+        text-align: center;
         font-size: 28px;
         line-height: 70px;
         color: rgb(191, 191, 191);
-        margin: 16px 10px 16px auto;
+        margin: 10px 0px 10px 25px;
     }
-
-        .popupAddCompanion .btn-kankei:first-child {
-            margin-left: 120px;
-        }
 
 .hidden {
     display: none;
@@ -368,12 +272,10 @@
     margin-top: -12px;
     margin-left: 75px;
     padding: 0px;
-    background:url('../Image/Common/faceDel.png');
-    background-size:111% 100%;
 }
 
 .facebtn {
-    background:rgba(0,0,0,0);
+    background-color: #4c4c4c;
 }
 
 .faceImg {
@@ -382,8 +284,7 @@
 }
 
 .visitorInfoList input[readonly="readonly"] {
-    /*background-color: #4c4c4c;*/
-    background:rgba(0,0,0,0);
+    background-color: #4c4c4c;
     border:none;
     color:#ffffff;
     -ms-user-select: none;
@@ -393,7 +294,6 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
 .faceChip, .inputRowBox1, .faceAdd ,.faceSplit{
     cursor:pointer;
 }
@@ -407,6 +307,7 @@
     background-image:url("../Image/Common/Facebook.png");
     background-size:50px 43px;
     z-index: 500;
+    cursor:pointer;
 }
 .faceChipResetImg{
     position: absolute;
@@ -418,6 +319,7 @@
     background-size:50px 43px;
     z-index: 500;
     display:none;
+    cursor:pointer;
 }
 
 #FacePopup {
