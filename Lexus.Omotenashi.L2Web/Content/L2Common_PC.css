@@ -31,14 +31,14 @@ main */
 .main{
     position: relative;
 	width: 1920px;
-	height: 1020px;
+	height: 1009px;
 }
 /*=======================================================
 ContentsArea */
 #ContentsArea {
     position: relative;
 	width: 1870px;
-	height: 1020px;
+	height: 1009px;
 }
 .submitBtn{
     font-size: 25px;
