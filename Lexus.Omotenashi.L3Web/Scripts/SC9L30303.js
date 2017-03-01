@@ -281,6 +281,8 @@ var L30303Const;
                     'rttId': L30303Model.Setting.idRtt,
                     'befTArea': L30303Model.commitAreaInfo.befTArea,
                     'aftTArea': L30303Model.commitAreaInfo.aftTArea,
+                    'befTableNo': L30303Model.commitAreaInfo.befTableNo,
+                    'aftTableNo': L30303Model.commitAreaInfo.aftTableNo
                 },
                 success: function (data) {
                     dfd.resolve();
