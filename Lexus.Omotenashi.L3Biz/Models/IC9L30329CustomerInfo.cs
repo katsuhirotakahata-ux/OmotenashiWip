@@ -56,6 +56,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string TantoSCPMei { get; set; }
 
         /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        [Column("CD_UKEST")]
+        public string UketsukeStatus { get; set; }
+
+        /// <summary>
         /// 受付時来店目的コード
         /// </summary>
         [Column("CD_UMOKUTEKI")]
