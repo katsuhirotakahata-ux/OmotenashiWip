@@ -203,7 +203,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 顧客条項更新通知(削除)
+        /// 顧客情報更新通知(削除)
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -225,6 +225,40 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.TAreaCd = null;
                 dto.TableNo = null;
                 SendNotifyUpdateCustomerInfoRaw(kaisyaCd, tenpoCd, rttId, fromArea, fromTable, dto);
+            }
+
+            return 0;
+        }
+
+        /// <summary>
+        /// 顧客情報更新通知(削除取消)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public int SendNotifyRestoreCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            // 会社コード
+            if (string.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo kaisyaCd)", FUNC_ID));
+            // 店舗コード
+            if (string.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException(string.Format("Argument Err ({0} SendNotifyUpdateCustomerInfo tenpoCd)", FUNC_ID));
+
+            foreach (var info in GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId).Where(row => row.KbDelete == L3Constant.DB.KB_DELETE.NO_DELETE && row.DdTaiten == null))
+            {
+                // 顧客情報の取得（客リストの基準）
+                UpdateCustomerInfo_DTO dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, info.CustomerId);
+
+                if (dto.CustomerID == null)
+                {   // 客リストにデータが存在しない場合
+
+                    // 顧客情報の取得（来店通知の名義人基準）
+                    dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, info.CustomerId);
+                }
+
+                SendNotifyUpdateCustomerInfoRaw(kaisyaCd, tenpoCd, rttId, null, null, dto);
             }
 
             return 0;
@@ -297,6 +331,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
                 result.TableNo = dto.TableNo;
                 result.TAreaCd = dto.TAreaCd;
+                result.KbDelete = dto.kbDelete;
+                result.DdTaiten = dto.ddTaiten;
                 yield return result;
             }
         }
@@ -324,6 +360,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
                 result.TableNo = dto.TableNo;
                 result.TAreaCd = dto.TAreaCd;
+                result.KbDelete = dto.kbDelete;
+                result.DdTaiten = dto.ddTaiten;
                 yield return result;
             }
         }

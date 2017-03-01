@@ -44,13 +44,22 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb);
 
         /// <summary>
-        /// 
+        /// 顧客情報更新通知(削除)
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
         int SendNotifyDeleteCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 顧客情報更新通知(削除取消)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int SendNotifyRestoreCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId);
 
         /// <summary>
         /// 顧客情報取得
