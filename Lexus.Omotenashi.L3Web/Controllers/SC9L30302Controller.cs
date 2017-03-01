@@ -368,8 +368,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                     // 顧客情報更新通知
                     var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    var cstmrId = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo)).CustomerId;
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, tableNo);
+                    foreach (var info in l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo)))
+                    {
+                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), info.CustomerId, prev, tableNo);
+                    }
                 }
 
                 return Json(ret);
@@ -399,9 +401,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (ret == ReturnCode.SUCCESS)
                 {
                     var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    var from = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo));
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId),
-                        from.TAreaCd, from.TableNo);
+                    foreach (var from in l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo)))
+                    {
+                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId),
+                            from.TAreaCd, from.TableNo);
+                    }
                 }
 
                 return Json(ret);

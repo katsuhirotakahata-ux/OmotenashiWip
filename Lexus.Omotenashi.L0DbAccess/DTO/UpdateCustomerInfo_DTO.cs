@@ -74,5 +74,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("VCL_CUSTOMR")]
         public decimal vclCustomr { get; set; }
+
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string kbDelete { get; set; }
+
+        /// <summary>
+        /// 退店日
+        /// </summary>
+        [Column("DD_TAITEN")]
+        public string ddTaiten { get; set; }
     }
 }

@@ -44,13 +44,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb);
 
         /// <summary>
-        /// 顧客情報取得
+        /// 
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        UpdateCustomerModel GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
+        int SendNotifyDeleteCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId);
 
         /// <summary>
         /// 顧客情報取得
@@ -59,6 +59,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        UpdateCustomerModel GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId);
+        IEnumerable<UpdateCustomerModel> GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
+
+        /// <summary>
+        /// 顧客情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        IEnumerable<UpdateCustomerModel> GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId);
     }
 }

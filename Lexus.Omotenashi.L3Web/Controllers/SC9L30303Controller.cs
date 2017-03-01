@@ -223,8 +223,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 l3ServiceContent.L3PushNotify.SendNotifyVisitorDetailUpDate(FUNC_ID, cmnKey, rttId, befTArea, aftTArea);
 
                 var l0Context = new L0ServiceContext(FUNC_ID);
-                var info = l0Context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(cdKaisya, cdTenpo, rttId);
-                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cdKaisya, cdTenpo, rttId, info.CustomerId, befTArea, befTableNo);
+                foreach (var info in l0Context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(cdKaisya, cdTenpo, rttId))
+                {
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cdKaisya, cdTenpo, rttId, info.CustomerId, befTArea, befTableNo);
+                }
             }
             catch (Exception ex)
             {
