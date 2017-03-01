@@ -254,8 +254,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:  // 作業待ち
-                    if (String.IsNullOrEmpty(checkDTO.DtChudan) || DateTime.Parse(checkDTO.DtChudan) < DateTime.Parse(checkDTO.DtKosin))
-                    {   // 中断の実績無しの場合 または 過去の中断実績の場合
+                    if (String.IsNullOrEmpty(checkDTO.DtChudan))
+                    {   // 中断の実績無しの場合
 
                         // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
                         checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
