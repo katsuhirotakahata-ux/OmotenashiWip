@@ -122,7 +122,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
             // 顔画像パス
             if (!string.IsNullOrEmpty(customerDTO.KaoImag))
-                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePath"] + customerDTO.KaoImag;
+                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePathAppleWatch"] + customerDTO.KaoImag;
             else
                 param[IMAGEURL] = customerDTO.KaoImag;
 
@@ -185,7 +185,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
             // 顔画像パス
             if (!string.IsNullOrEmpty(customerDTO.KaoImag))
-                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePath"] + customerDTO.KaoImag;
+                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePathAppleWatch"] + customerDTO.KaoImag;
             else
                 param[IMAGEURL] = customerDTO.KaoImag;
 
@@ -239,7 +239,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             param[RYUI] = customerDTO.RyuiFlag;                     // 留意事項フラグ
             // 顔画像パス
             if (!string.IsNullOrEmpty(customerDTO.KaoImag))
-                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePath"] + customerDTO.KaoImag;
+                param[IMAGEURL] = ConfigurationManager.AppSettings["FacePicturePathAppleWatch"] + customerDTO.KaoImag;
             else
                 param[IMAGEURL] = customerDTO.KaoImag;
 
