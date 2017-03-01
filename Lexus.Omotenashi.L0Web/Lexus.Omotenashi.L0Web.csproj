@@ -246,7 +246,16 @@
     <Content Include="Image\Common\arrow_right.png" />
     <Content Include="Image\Common\btn_bg.png" />
     <Content Include="Image\Common\bunkatu.png" />
+    <Content Include="Image\Common\button_black.png" />
+    <Content Include="Image\Common\button_blue.png" />
+    <Content Include="Image\Common\button_gray.png" />
+    <Content Include="Image\Common\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon01.png" />
+    <Content Include="Image\Common\ChipIcon03.png" />
+    <Content Include="Image\Common\closebtn.png" />
+    <Content Include="Image\Common\dropdown2.png" />
+    <Content Include="Image\Common\faceDel.png" />
+    <Content Include="Image\Common\facelist.png" />
     <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_e-crb_logo.png" />
