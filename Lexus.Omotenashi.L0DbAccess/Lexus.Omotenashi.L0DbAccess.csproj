@@ -41,11 +41,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\TVWL306TDTO.cs" />
+    <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
+    <Compile Include="NotificationHistoryRepository.cs" />
     <Compile Include="ReceptionRepository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />

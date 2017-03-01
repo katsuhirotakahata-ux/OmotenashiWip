@@ -66,6 +66,8 @@
     <Compile Include="Interface\WebService\IIC9L30329Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30330Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30414Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30606Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30804Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
@@ -84,6 +86,8 @@
     <Compile Include="Models\IC9L30330ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30414RequestXmlData.cs" />
     <Compile Include="Models\IC9L30414ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30606ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30804ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30907CarWashInfoData.cs" />
     <Compile Include="Models\IC9L30907RequestXmlData.cs" />
     <Compile Include="Models\IC9L30907ResponseXmlData.cs" />
@@ -117,6 +121,8 @@
     <Compile Include="Service\WebService\IC9L30329Service.cs" />
     <Compile Include="Service\WebService\IC9L30330Service.cs" />
     <Compile Include="Service\WebService\IC9L30414Service.cs" />
+    <Compile Include="Service\WebService\IC9L30606Service.cs" />
+    <Compile Include="Service\WebService\IC9L30804Service.cs" />
     <Compile Include="Service\WebService\IC9L30907Service.cs" />
     <Compile Include="Service\WebService\IC9L30909Service.cs" />
   </ItemGroup>
@@ -128,6 +134,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
       <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
       <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
+      <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
+      <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L3DbAccess\Lexus.Omotenashi.L3DbAccess.csproj">
       <Project>{fc5592e4-325c-496f-93b9-006b413facc5}</Project>
