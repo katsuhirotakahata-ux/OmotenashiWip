@@ -244,7 +244,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
                     ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
                     WorkSituation = customerInfo.cdSttswork != null ? ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttswork) : "",
-                    DeliveryDate = dateTime != null ? dateTime.ToString("yyyy/MM/dd HH:mm:ss") : "",
                     CarNumber = customerInfo.noNoseiri ?? "",
                     WorkCompletionTime = customerInfo.tmSgyoend ?? "",
                 };
@@ -463,7 +462,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             CstmrInfo.Yotei = " ";
             CstmrInfo.Mem = " ";
             CstmrInfo.Daisya = " ";
-            CstmrInfo.StatusCd = " ";
+            CstmrInfo.StatusCd = customerInfo.UketsukeStatus == L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete ? "02" : "01";
 
             return CstmrInfo;
         }

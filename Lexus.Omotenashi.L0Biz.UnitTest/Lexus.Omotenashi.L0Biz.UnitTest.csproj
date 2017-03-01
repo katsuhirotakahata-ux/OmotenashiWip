@@ -67,6 +67,7 @@
     <Compile Include="Service\Interface\ILoginServiceUnitTest.cs" />
     <Compile Include="Service\L0ServiceContextUnitTest.cs" />
     <Compile Include="Service\LoginServiceUnitTest.cs" />
+    <Compile Include="Service\NotificationHistoryServiceUnitTest.cs" />
     <Compile Include="Service\ReservationsCustomerServiceUnitTest.cs" />
     <Compile Include="Service\VehicleWashServiceUnitTest.cs" />
     <Compile Include="Util\ConvUtilTest.cs" />
@@ -87,6 +88,22 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0Web\Lexus.Omotenashi.L0Web.csproj">
       <Project>{767bf114-ceb2-4eec-94d6-37dec5359d2a}</Project>
       <Name>Lexus.Omotenashi.L0Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L2Biz\Lexus.Omotenashi.L2Biz.csproj">
+      <Project>{1d4c6ebe-3513-472f-9da3-1a324035d564}</Project>
+      <Name>Lexus.Omotenashi.L2Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L2Web\Lexus.Omotenashi.L2Web.csproj">
+      <Project>{31e323b8-66b3-424a-9ddd-d14ab310a02d}</Project>
+      <Name>Lexus.Omotenashi.L2Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L3Biz\Lexus.Omotenashi.L3Biz.csproj">
+      <Project>{286933e8-5448-4c02-8938-5ab3d3744fcf}</Project>
+      <Name>Lexus.Omotenashi.L3Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L3Web\Lexus.Omotenashi.L3Web.csproj">
+      <Project>{4c778665-6686-46bd-b280-0970ef5e4bbb}</Project>
+      <Name>Lexus.Omotenashi.L3Web</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
