@@ -49,22 +49,15 @@ body {
 }*/
 
 .popupButton{
-    border-style: solid;
-    border-width: 1px;
-    border-color: rgb(0, 0, 0);
-    border-radius: 5px;
-    background-image: -moz-linear-gradient( 90deg, rgb(0,0,0) 0%, rgb(255,255,255) 100%);
-    background-image: -webkit-linear-gradient( 90deg, rgb(0,0,0) 0%, rgb(255,255,255) 100%);
-    background-image: -ms-linear-gradient( 90deg, rgb(0,0,0) 0%, rgb(255,255,255) 100%);
-    opacity: 0.3;
-    box-shadow: 0px 2px 0px 0px rgba(255, 255, 255, 0.6),inset 0px 2px 3px 0px rgba(0, 0, 0, 0.4);
+    border-radius:5px;
+    border:none;
+    background-color:  rgba(255, 255, 255, 0.5);
     width: 200px;
     height: 60px;
     line-height: 60px;
     text-align: center; 
-    /*font-size:20px;*/
     margin-right: 10px;
-    color:rgb(0, 0, 0);
+    color:#000000;
 }
 
 .popupButton2{
@@ -76,8 +69,9 @@ body {
     line-height: 60px;
     text-align: center; 
     color: #ffffff;
-    background: url("../Image/SC9L20115/button_blue.png") no-repeat center;
-    border-radius: 10px;
+    background: url("../Image/Common/button_blue.png") no-repeat center;
+    border-radius: 10px;    
+    border:none;
     background-size:103% 110%;
     /*font-size:20px;*/
 }
@@ -89,7 +83,7 @@ body {
     right: 15px;
     top: 10px;
     /*font-size: 30px;*/
-    background: url("../Image/SC9L20115/closebtn.png") no-repeat center;
+    background: url("../Image/Common/closebtn.png") no-repeat center;
     width: 30px;
     height: 30px;
 }
@@ -116,6 +110,10 @@ body {
     margin:0 5px;
 }
 
+    .regnumTxt:disabled {
+        background-color:#999999;
+    }
+
 .cstinfoTxt2{
     border-style: solid;
     border-width: 1px;
@@ -137,7 +135,7 @@ body {
     border-radius: 4px;
     opacity: 0.6;
     box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
-    width: 580px;
+    width: 530px;
     height: 60px;
     font-size: 38px;
     float:left;
@@ -145,16 +143,16 @@ body {
 }
 
 .active{
-    background-color: rgb(255, 217, 102);
+    background-color:  rgba(119, 176, 242, 0.5);
 }
 
 .visitPurposeSel{
     border-radius: 5px;
     border:none;
-    background: url("../Image/SC9L20115/dropdown2.png") no-repeat;
+    background: url("../Image/Common/dropdown2.png") no-repeat;
     background-size:100% 100%;
     /*color:#ffffff;*/
-    padding:2px 77px 2px 2px;
+    padding:5px 102px 5px 5px;
     width: 320px;
     height: 60px;
     font-size:25px;
@@ -162,6 +160,10 @@ body {
 
 select::-ms-expand {
 	display: none;
+}
+
+select,.popupButton,.popupButton2,.closebtn {
+    cursor:pointer;
 }
 
 .searchResultRow {
@@ -178,7 +180,10 @@ select::-ms-expand {
     width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
-    text-indent: 10px;
+}
+
+.resultTblHead th:first-of-type{
+    text-indent:10px;
 }
 
 .resultTblHead th {
@@ -202,7 +207,10 @@ select::-ms-expand {
     display: none;
     font-size: 20px;
     text-align: left;
-    text-indent: 10px;
+}
+
+.resultTblDetail td:first-of-type{
+    text-indent:10px;
 }
 
 .resultTblDetail tr{
@@ -286,11 +294,14 @@ ul {
     opacity: 0.6;
     background-color: black;
     -webkit-tap-highlight-color: #000000;
-    border-radius: 20px;
 }
 
 #imgLoadingIcon {
 	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
 }
 
 .Ellipsis {

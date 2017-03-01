@@ -266,6 +266,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_logo.png">
       <Link>Image\lexus_logo.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\LoadingIcon.png">
+      <Link>Image\LoadingIcon.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\no_image.png">
       <Link>Image\no_image.png</Link>
     </Content>
@@ -450,6 +453,7 @@
     <Content Include="Image\SC9L20115\raitenCountBox.png" />
     <Content Include="Image\SC9L20115\seach.png" />
     <Content Include="Image\SC9L20115\search.png" />
+    <Content Include="Image\SC9L20115\search2.png" />
     <Content Include="Image\SC9L20115\setting.png" />
     <Content Include="Image\SC9L20115\tabHeader.png" />
     <Content Include="Image\SC9L20115\Update.png" />

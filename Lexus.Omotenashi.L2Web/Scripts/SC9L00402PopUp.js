@@ -110,10 +110,10 @@ function SetCss() {
     frame.css("position", "absolute");
     frame.css("z-index", "501");
     frame.css("width", "1300px");
-    frame.css("height", "900px");
+    frame.css("height", "970px");
     frame.css("top", "50%");
     frame.css("left", "50%");
     frame.css("margin", "-450px 0 0 -650px");
-    frame.css("border-radius", "20px");
+    //frame.css("border-radius", "20px");
     frame.css("display", "none");
 }
