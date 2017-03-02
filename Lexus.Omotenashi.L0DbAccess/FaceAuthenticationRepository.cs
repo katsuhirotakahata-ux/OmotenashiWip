@@ -1270,7 +1270,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
                     sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
-                    sql.AppendLine("    AND KB_ZYOUTAI <> :KB_ZYOUTAI2 ");
+                    if (zyotaiKbn == L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore)
+                    {
+                        sql.AppendLine("    AND KB_ZYOUTAI <> :KB_ZYOUTAI2 ");
+                        command.Add(":KB_ZYOUTAI2", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
+                    }
 
                     command.CommandText = sql.ToString();
 
@@ -1279,7 +1283,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_KAOTUTI", KaoTutiId);
-                    command.Add(":KB_ZYOUTAI2", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
 
                     ret = this.ExecuteNonQuery(command);
                 }
