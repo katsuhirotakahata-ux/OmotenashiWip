@@ -304,8 +304,8 @@
 
 .faceChipBookImg{
     position: absolute;
-    bottom: 0px;
-    right: 0px;
+    bottom: -5px;
+    right: -5px;
     width: 50px;
     height: 43px;
     background-image:url("../Image/Common/Facebook.png");
@@ -315,8 +315,8 @@
 }
 .faceChipResetImg{
     position: absolute;
-    bottom: 0px;
-    right: 0px;
+    bottom: -5px;
+    right: -5px;
     width: 50px;
     height: 43px;
     background-image:url("../Image/Common/FaceReset.png");
