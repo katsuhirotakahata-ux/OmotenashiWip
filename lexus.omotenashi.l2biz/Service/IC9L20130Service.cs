@@ -429,22 +429,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             }
                             else
                             {
-                                // 既に同一グループIDの顔情報が削除済みか
-                                if (this.DbContext.IC9L20130Repository.IsDeleted(kaisyaCd, tenpoCd, GroupId))
-                                {
-                                    // 削除済みの場合
-                                    // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
-                                    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed, GroupId);
-                                }
-                                else
-                                {
+                                //2017/03/02 仕様変更　削除済みチェック不要
+                                //// 既に同一グループIDの顔情報が削除済みか
+                                //if (this.DbContext.IC9L20130Repository.IsDeleted(kaisyaCd, tenpoCd, GroupId))
+                                //{
+                                //    // 削除済みの場合
+                                //    // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
+                                //    CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed, GroupId);
+                                //}
+                                //else
+                                //{
                                     // 未削除の場合
                                     // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
                                     CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New, GroupId);
 
                                     //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
                                     sinkiOrNolinkingPushFlg = true;
-                                }
+                                //}
                             }
                         }
                         catch (Exception ex)
