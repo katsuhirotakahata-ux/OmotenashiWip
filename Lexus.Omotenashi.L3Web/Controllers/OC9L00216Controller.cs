@@ -1,10 +1,12 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
@@ -123,15 +125,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (aData.CustomerInfoArray == null)
                     aData.CustomerInfoArray = new CustomerInfoArray[]{};
 
+                IEnumerable<UpdateCustomerModel> before = L0Service.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd, aData.RchipNo).ToList();
                 ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, aData);
 
                 // PUSH通知
                 SendNotify4020(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
                 // 顧客情報更新通知
-                L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,
-                    tenpoCd,
-                    aData.RttCd,
-                    decimal.ToInt32(aData.RchipNo));
+                foreach (var row in before)
+                {
+                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,
+                        tenpoCd,
+                        aData.RttCd,
+                        decimal.ToInt32(aData.RchipNo),
+                        row.TAreaCd,
+                        row.TableNo);
+                }
 
                 // コミット
                 this.Context.Success();

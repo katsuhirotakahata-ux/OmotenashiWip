@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="chipNo"></param>
         /// <param name="chipKb"></param>
         /// <returns></returns>
-        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb = L3Constant.DB.KB_RCHIP.PARENT);
+        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb);
 
         /// <summary>
         /// 顧客情報更新通知(削除)

@@ -173,7 +173,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="chipNo"></param>
         /// <param name="chipKb"></param>
         /// <returns></returns>
-        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb = L3Constant.DB.KB_RCHIP.PARENT)
+        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb)
         {
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
