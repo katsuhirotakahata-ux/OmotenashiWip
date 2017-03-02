@@ -203,8 +203,20 @@ icrop.push._initializeWebSocket = function () {
   // WebSocket を使用してPC基盤へセッション確立
   var webSocket = new WebSocket(icrop.push.C_WEB_SOCKET_URL);
 
-  // 
+  // WebSocketID
   var webSocketId = '';
+
+  // PINGを投げるタイミングを設定する(ミリ秒)
+  var pingTimer = 10000;
+
+  // PONGをチェックするタイミングを設定する(ミリ秒)
+  var pongTimer = 5000;
+
+  // PONGのチェック後にPINGを投げるタイミング
+  var pingInterval = pingTimer - pongTimer;
+
+  // PONGを受け取っているかの判定用
+  var pongFlag = false;
 
   // 直前のログ出力時カウンタ抽出
   var logCounter = parseInt(localStorage.systemConfLogCounter, 10);
@@ -257,6 +269,10 @@ icrop.push._initializeWebSocket = function () {
       } else {
         localStorage['Log' + logCounter] = JSON.stringify(OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
       }
+      if (aEvent.data == 'PONG') {
+        pongFlag = true;
+        return;
+      }
     }
 
     try {
@@ -290,6 +306,7 @@ icrop.push._initializeWebSocket = function () {
       icrop.push._websocket.send(command);
       icrop.push._log("icrop.push._executeWithWebSoket send aCommandString=" + command);
     }
+    setTimeout(OC9L00201.SendPing, pingTimer);
   };
 
   webSocket.onclose = function (aEvent) {
@@ -316,6 +333,23 @@ icrop.push._initializeWebSocket = function () {
     icrop.push._log("called WebSocket#onerror");
     icrop.push._log(aEvent);
   };
+
+  // pingを送信する
+  OC9L00201.SendPing = function () {
+    icrop.push._websocket.send('PING');
+    setTimeout(OC9L00201.CheckPong, pongTimer);
+  }
+
+  // pongを受け取ったかを確認する
+  OC9L00201.CheckPong = function () {
+    if (pongFlag) {
+      pongFlag = false;
+      setTimeout(OC9L00201.SendPing, pingInterval);
+    } else {
+      // 切断されたら1秒後に再接続
+      setTimeout(icrop.push._initializeWebSocket, 1000);
+    }
+  }
 
   icrop.push._websocket = webSocket;
 };
