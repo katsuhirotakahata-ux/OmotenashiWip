@@ -42,6 +42,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IVehicleWashRepository _VehicleWash;
         private IReceptionRepository _ReceptionRepository;
         private ICreateReservationRepository _CreateReservation;
+        private INotificationHistoryRepository _NotificationHistory;
         #endregion
 
         #region コンストラクタ
@@ -176,6 +177,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ICreateReservationRepository CreateReservation
         {
             get { return _CreateReservation ?? (_CreateReservation = new CreateReservationRepository(this)); }
+        }
+        public INotificationHistoryRepository NotificationHistory
+        {
+            get { return _NotificationHistory ?? (_NotificationHistory = new NotificationHistoryRepository(this)); }
         }
         #endregion
     }
