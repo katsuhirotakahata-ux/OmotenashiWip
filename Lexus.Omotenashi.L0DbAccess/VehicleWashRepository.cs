@@ -1153,34 +1153,32 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="washPlan"></param>
         /// <param name="cdVcl"></param>
         /// <returns></returns>
-        public int? GetWashNo(string cdKaisya, string cdTenpo, string washPlan, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
+        public int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId)
         {
-            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
-                StringBuilder sb = new StringBuilder();
+                var sb = new StringBuilder();
 
                 sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
-                sb.AppendLine(" SELECT NO_WASH ");
-                sb.AppendLine("   FROM TVWL315T ");
+                sb.AppendLine(" SELECT NO_WASH                  ");
+                sb.AppendLine("   FROM TVWL315T                 ");
                 sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
-                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO ");
-                sb.AppendLine("    AND CD_VCL      = :CD_VCL ");
-                sb.AppendLine("    AND CD_YOYAKU   = :CD_YOYAKU ");
-                sb.AppendLine("    AND CD_RTT      = :CD_RTT ");
-                sb.AppendLine("    AND KB_DELETE   = :notDel ");
+                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO  ");
+                sb.AppendLine("    AND CD_VCL      = :CD_VCL    ");
+                if (cdYoyaku.HasValue)
+                    sb.AppendLine("    AND CD_YOYAKU   = :CD_YOYAKU ");
+                if (rttId.HasValue)
+                    sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
+                sb.AppendLine("    AND KB_DELETE   = :notDel    ");
 
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_VCL", cdVcl);
                 if (cdYoyaku.HasValue)
                     cmd.Add(":CD_YOYAKU", cdYoyaku);
-                else
-                    cmd.Add(":CD_YOYAKU", DBNull.Value);
                 if (rttId.HasValue)
                     cmd.Add(":CD_RTT", rttId);
-                else
-                    cmd.Add(":CD_RTT", DBNull.Value);
                 cmd.Add(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.CommandText = sb.ToString();
                 Fill(dt, cmd);
