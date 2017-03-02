@@ -508,7 +508,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 // パラメータ構築
                 command.Add(":CD_GROUP", groupCd);
-                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed);
+                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete);
                 command.Add(":DT_KAOTUTI1", DateTime.Today);
                 command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
 
