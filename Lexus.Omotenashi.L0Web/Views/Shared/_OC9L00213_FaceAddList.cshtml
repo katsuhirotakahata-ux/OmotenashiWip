@@ -77,13 +77,13 @@
             start: function (event, ui) {
                 // ﾄﾞﾗｯｸﾞ対象を半透明へ
                 $(this).css({ opacity: 0.3 });
-                $(this).parent().css('z-index', '502');
+                $(this).parent().css('z-index', '5002');
                 $(ui.helper).css('z-index', '999999');
             },
             stop: function (event, ui) {
                 // ﾄﾞﾗｯｸﾞ対象を半透明から解除
                 $(this).css({ opacity: 1 });
-                $(this).parent().css('z-index', '499');
+                $(this).parent().css('z-index', '4999');
             }
         }
         );
@@ -163,13 +163,13 @@
                     start: function (event, ui) {
                         // ﾄﾞﾗｯｸﾞ対象を半透明へ
                         $(this).css({ opacity: 0.3 });
-                        $(this).parent().css('z-index', '502');
+                        $(this).parent().css('z-index', '5002');
                         $(ui.helper).css('z-index', '999999');
                     },
                     stop: function (event, ui) {
                         // ﾄﾞﾗｯｸﾞ対象を半透明から解除
                         $(this).css({ opacity: 1 });
-                        $(this).parent().css('z-index', '499');
+                        $(this).parent().css('z-index', '4999');
                     }
                 });
             }).fail(function (data) {
