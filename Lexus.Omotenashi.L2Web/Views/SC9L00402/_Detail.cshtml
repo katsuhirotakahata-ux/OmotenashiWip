@@ -1,0 +1,56 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00402Model
+@using Lexus.Omotenashi.L0Biz.Models
+
+@if (Model != null && Model.Detail != null && Model.Detail.Count != 0)
+{
+<table class="resultTblDetail">
+    @if (Model != null && Model.Detail != null)
+    {
+        foreach (var item in Model.Detail)
+        {
+        <tr>
+            <td>@item.KjRikusim @item.KbNosyasyu @item.CdNogyotaid @item.NoNoseiri</td>
+            
+            @if (string.IsNullOrWhiteSpace(item.MjColor))
+            {
+                <td>@item.MjSyamei</td>
+            }
+            else
+            {
+                string colName = ChangeUtility.ChangeColorName(item.MjColor);
+                if (string.IsNullOrWhiteSpace(colName)) { 
+                    <td>@item.MjSyamei ( @item.MjColor )</td>
+                }
+                else {
+                    <td>@item.MjSyamei ( @colName )</td>
+                }
+            }
+
+            <td>@item.GetCustNameForDisplay()</td>
+            <td>@item.NoTel</td>
+            <td class="Ellipsis">@item.KjTenpomei</td>
+            <td class="Ellipsis">@item.KjTntsc</td>
+            <td>@item.FgYotei</td>
+            @Html.HiddenFor(model => item.KjRikusim)
+            @Html.HiddenFor(model => item.KbNosyasyu)
+            @Html.HiddenFor(model => item.CdNogyotai)
+            @Html.HiddenFor(model => item.CdNogyotaid)
+            @Html.HiddenFor(model => item.NoNoseiri)
+            @Html.HiddenFor(model => item.MjSyamei)
+            @Html.HiddenFor(model => item.MjColor)
+            @Html.HiddenFor(model => item.KnOkyakuse)
+            @Html.HiddenFor(model => item.KnOkyakume)
+            @Html.HiddenFor(model => item.KjOkyakum)
+            @Html.HiddenFor(model => item.NoTel)
+            @Html.HiddenFor(model => item.CdDcstmr)
+            @Html.HiddenFor(model => item.CdCstmr)
+            @Html.HiddenFor(model => item.CdVcl)
+        </tr>
+        }
+    }
+</table>
+}
+else
+{
+    <span class="resultTblDetail" style="font-size:25px;">該当する情報が存在しません</span>
+}
