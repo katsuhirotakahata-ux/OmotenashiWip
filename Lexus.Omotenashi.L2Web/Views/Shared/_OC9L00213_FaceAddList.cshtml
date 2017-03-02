@@ -79,6 +79,7 @@
                 $(this).css({ opacity: 0.3 });
                 $(this).parent().css('z-index', '5002');
                 $(ui.helper).css('z-index', '999999');
+                $(".faceChipDelImg,.MjKcameranm,.faceChipBookImg", ui.helper).hide();
             },
             stop: function (event, ui) {
                 // ﾄﾞﾗｯｸﾞ対象を半透明から解除
@@ -165,6 +166,7 @@
                         $(this).css({ opacity: 0.3 });
                         $(this).parent().css('z-index', '5002');
                         $(ui.helper).css('z-index', '999999');
+                        $(".faceChipDelImg,.MjKcameranm,.faceChipBookImg", ui.helper).hide();
                     },
                     stop: function (event, ui) {
                         // ﾄﾞﾗｯｸﾞ対象を半透明から解除
