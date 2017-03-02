@@ -176,16 +176,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdVcl"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        int? GetWashNo(string cdKaisya, string cdTenpo, string washPlan, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
-
-        /// <summary>
-        /// 予約情報取得
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="washPlan"></param>
-        /// <param name="washNo"></param>
-        /// <returns></returns>
-        WashInfoDTO GetWashInfo(string cdKaisya, string cdTenpo, string washPlan, int washNo);
+        int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
     }
 }
