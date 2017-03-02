@@ -199,6 +199,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                              L306T.CD_STTSWORK,
                              TBSA005G.KB_KOUTEI,
                              TBSA005G.CD_JISEKIST,
+                             TBSA005G.DT_KOSIN,
                              TO_CHAR(MAX(TBSA010G.DT_SAKUSEI), 'YYYY/MM/DD HH24:MI:SS') DT_CHUDAN
                         FROM TVWL306T L306T 
                        INNER JOIN TVWL225T L225T
@@ -231,8 +232,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID
                          AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
                          AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
-                         AND TBSA010G.DT_KOSIN > TO_DATE(:DT_LASTUPDATE, :FORMAT)
-                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L306T.CD_STTSWORK, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST
+                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L306T.CD_STTSWORK, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN
                     ";
 
                 // パラメータ設定

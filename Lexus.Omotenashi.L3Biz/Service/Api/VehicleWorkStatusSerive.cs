@@ -254,19 +254,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     break;
 
                 case L3Constant.DB_SMB.CD_JISEKIST.SAGYOMACHI:  // 作業待ち
-                    if (checkDTO.DtChudan != null)
-                    {   // 中断の実績有りの場合
-
-                        // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
-                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
-                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
-                    }
-                    else
+                    if (String.IsNullOrEmpty(checkDTO.DtChudan))
                     {   // 中断の実績無しの場合
 
                         // おもてなしのｽﾃｰﾀｽが整備待ち以外の場合、変更有とする
                         checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT ? true : false;
                         workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT;
+                    }
+                    else
+                    {   // 中断による作業待ちの場合
+                        // おもてなしのｽﾃｰﾀｽが整備中以外の場合、変更有とする
+                        checkResult = checkDTO.CdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN ? true : false;
+                        workStatus = L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN;
                     }
                     break;
 
