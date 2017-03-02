@@ -1213,6 +1213,10 @@ andon */
     z-index:499;
 }
 
+#FacePopup {
+    min-width:250px;
+}
+
     #FacePopup .faceChip {
         border: none;
         padding: 0;
