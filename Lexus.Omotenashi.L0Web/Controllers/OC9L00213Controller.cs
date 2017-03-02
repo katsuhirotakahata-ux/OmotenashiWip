@@ -321,10 +321,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 //SC9L30302 お客様行先管理へのPush通知
                 l0ContextPush.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4150", pushParams);
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 // トランザクション終了[ロールバック]
                 l0Context.Abort();
+
+                Log.Error(e);
+                Log.Error(e.StackTrace);
                 throw;
             }
 
