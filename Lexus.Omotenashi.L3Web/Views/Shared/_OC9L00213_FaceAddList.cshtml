@@ -26,7 +26,6 @@
                             continue;
                         }
 
-                        index++;
                         if (index < 8)
                         {
                             <div class="faceChip pac">
@@ -50,6 +49,7 @@
                                 <img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
                             </div>
                         }
+                        index++;
                     }
                 }
             </div>
@@ -101,17 +101,17 @@
 
         //リスト左矢印押下
         $('#faceListLeftArrow').on('click', function () {
-            if ($('.faceList span:first', this.parentNode).hasClass('hidden')) {
-                $('.faceList span:not(.hidden):last', this.parentNode).addClass('hidden');
-                $('.faceList span:not(.hidden):first', this.parentNode).prev().removeClass('hidden');
+            if ($('.faceList .faceChip:first', this.parentNode).hasClass('hidden')) {
+                $('.faceList .faceChip:not(.hidden):last', this.parentNode).addClass('hidden');
+                $('.faceList .faceChip:not(.hidden):first', this.parentNode).prev().removeClass('hidden');
             }
         });
 
         //リスト右矢印押下
         $('#faceListRightArrow').on('click', function () {
-            if ($('.faceList span:last', this.parentNode).hasClass('hidden')) {
-                $('.faceList span:not(.hidden):first', this.parentNode).addClass('hidden');
-                $('.faceList span:not(.hidden):last', this.parentNode).next().removeClass('hidden');
+            if ($('.faceList .faceChip:last', this.parentNode).hasClass('hidden')) {
+                $('.faceList .faceChip:not(.hidden):first', this.parentNode).addClass('hidden');
+                $('.faceList .faceChip:not(.hidden):last', this.parentNode).next().removeClass('hidden');
             }
         });
 
