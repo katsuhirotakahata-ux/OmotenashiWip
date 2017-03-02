@@ -209,8 +209,14 @@ icrop.push._initializeWebSocket = function () {
   // PINGを投げるタイミングを設定する(ミリ秒)
   var pingTimer = 10000;
 
+  // PINGのログ出力用メッセージ
+  var pingMessage = ' message : PING';
+
   // PONGをチェックするタイミングを設定する(ミリ秒)
   var pongTimer = 5000;
+
+  // PONGのログ出力用メッセージ
+  var pongMessage = ' message : PONG';
 
   // PONGのチェック後にPINGを投げるタイミング
   var pingInterval = pingTimer - pongTimer;
@@ -264,14 +270,19 @@ icrop.push._initializeWebSocket = function () {
       return;
     } else {
       var log = OC9L00201.GetLocalStorage('Log' + logCounter);
+      if (aEvent.data == 'PONG') {
+        pongFlag = true;
+        if (log) {
+          localStorage['Log' + logCounter] = JSON.stringify(log + '\r\n' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId + pongMessage);
+        } else {
+          localStorage['Log' + logCounter] = JSON.stringify(OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId + pongMessage);
+        }
+        return;
+      }
       if (log) {
         localStorage['Log' + logCounter] = JSON.stringify(log + '\r\n' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
       } else {
         localStorage['Log' + logCounter] = JSON.stringify(OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId);
-      }
-      if (aEvent.data == 'PONG') {
-        pongFlag = true;
-        return;
       }
     }
 
@@ -337,6 +348,12 @@ icrop.push._initializeWebSocket = function () {
   // pingを送信する
   OC9L00201.SendPing = function () {
     icrop.push._websocket.send('PING');
+    var log = OC9L00201.GetLocalStorage('Log' + logCounter);
+    if (log) {
+      localStorage['Log' + logCounter] = JSON.stringify(log + '\r\n' + OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService Send. ' + webSocketId + pingMessage);
+    } else {
+      localStorage['Log' + logCounter] = JSON.stringify(OC9L00201.FormatDate(OC9L00201.UtcDateTime()) + ',' + 'WebSocketService Send. ' + webSocketId + pingMessage);
+    }
     setTimeout(OC9L00201.CheckPong, pongTimer);
   }
 
