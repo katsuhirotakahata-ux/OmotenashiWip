@@ -36,5 +36,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="chipNo"></param>
         /// <returns></returns>
         UpdateCustomerInfo_DTO GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        UpdateCustomerInfo_DTO GetUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId);
     }
 }

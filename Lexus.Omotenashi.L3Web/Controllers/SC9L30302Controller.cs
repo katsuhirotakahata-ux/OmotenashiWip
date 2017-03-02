@@ -447,13 +447,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
 
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
-                var from = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo));
-
+                
                 var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo, veDelivery, nousya);
-
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId),
-                    from.TAreaCd, from.TableNo);
-
+                var from = l0context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo));
+                
                 return Json(ret);
             });
             return Wrapper(func, param);
@@ -655,7 +652,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var addId = new Action<PushNotify.ID>(aId =>
                 {
-                    idDict[aId.ToString()] = (int)aId;
+                    idDict[aId.ToString()] = aId.ToInt32();
                 });
                 // 人エリア移動
                 addId(PushNotify.ID.VISITOR_TENPO_POSITION);

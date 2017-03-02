@@ -1428,6 +1428,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// WorkSituationタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkSituation", IsNullable = false)]
+            private string outWorkSituation;
+
+            /// <summary>
+            /// WorkSituationタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkSituation", IsNullable = false)]
+            public string WorkSituation
+            {
+                get { return outWorkSituation; }
+                set { outWorkSituation = value; }
+            }
+
+            /// <summary>
             /// WorkCompletionTimeタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -1445,46 +1465,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outWorkCompletionTime; }
                 set { outWorkCompletionTime = value; }
-            }
-
-            /// <summary>
-            /// CarColorタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkSituation", IsNullable = false)]
-            private string outWorkSituation;
-
-            /// <summary>
-            /// CarColorタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkSituation", IsNullable = false)]
-            public string WorkSituation
-            {
-                get { return outWorkSituation; }
-                set { outWorkSituation = value; }
-            }
-
-            /// <summary>
-            /// DeliveryDateタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DeliveryDate", IsNullable = false)]
-            private string outDeliveryDate;
-
-            /// <summary>
-            /// DeliveryDateタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DeliveryDate", IsNullable = false)]
-            public string DeliveryDate
-            {
-                get { return outDeliveryDate; }
-                set { outDeliveryDate = value; }
             }
 
             /// <summary>

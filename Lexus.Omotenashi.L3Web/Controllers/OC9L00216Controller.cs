@@ -124,16 +124,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, aData);
 
-                // コミット
-                this.Context.Success();
-
                 // PUSH通知
                 SendNotify4020(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
                 foreach (var info in aData.CustomerInfoArray)
                 {
                     // 顧客情報更新通知
-                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd);
+                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,
+                        tenpoCd,
+                        aData.RttCd,
+                        info.CstmrCd,
+                        aData.TAreaCd,
+                        aData.TableNo);
                 }
+
+                // コミット
+                this.Context.Success();
             }
             catch (Exception ex)
             {
