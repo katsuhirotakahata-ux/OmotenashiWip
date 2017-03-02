@@ -27,9 +27,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="cdNotifyVisit"></param>
-        /// <param name="customerId"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
-        public UpdateCustomerInfo_DTO GetCustomerInfo(string kaisyaCd, string tenpoCd, decimal cdNotifyVisit, decimal customerId)
+        public UpdateCustomerInfo_DTO GetCustomerInfo(string kaisyaCd, string tenpoCd, decimal cdNotifyVisit, decimal chipNo)
         {
             using (DbCommand command = this.Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" WHERE L310T.CD_KAISYA  = :CD_KAISYA        ");
                 sql.AppendLine("   AND L310T.CD_TENPO   = :CD_TENPO         ");
                 sql.AppendLine("   AND L310T.CD_RTT     = :CD_RTT           ");
-                sql.AppendLine("   AND L310T.CD_CSTMR   = :CD_CSTMR         ");
+                sql.AppendLine("   AND L310T.NO_RCHIP   = :NO_RCHIP         ");
                 //sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
                 command.CommandText = sql.ToString();
@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
-                command.Add(":CD_CSTMR", customerId);
+                command.Add(":NO_RCHIP", chipNo);
                 // 実行
                 Fill(dt, command);
 
@@ -95,9 +95,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="cdNotifyVisit"></param>
-        /// <param name="customerId"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
-        public UpdateCustomerInfo_DTO GetCustomerInfoMeigi(string kaisyaCd, string tenpoCd, decimal cdNotifyVisit, decimal customerId)
+        public UpdateCustomerInfo_DTO GetCustomerInfoMeigi(string kaisyaCd, string tenpoCd, decimal cdNotifyVisit, decimal chipNo)
         {
             using (DbCommand command = this.Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" WHERE L310T.CD_KAISYA = :CD_KAISYA         ");
                 sql.AppendLine("   AND L310T.CD_TENPO  = :CD_TENPO          ");
                 sql.AppendLine("   AND L310T.CD_RTT    = :CD_RTT            ");
-                sql.AppendLine("   AND L310T.CD_CSTMR  = :CD_CSTMR          ");
+                sql.AppendLine("   AND L310T.NO_RCHIP  = :NO_RCHIP          ");
                 //sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
 
@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
-                command.Add(":CD_CSTMR", customerId);
+                command.Add(":NO_RCHIP", chipNo);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
                 // 実行
@@ -176,6 +176,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine("-- 顧客ID取得(AC9L30331)");
                 sql.AppendLine("SELECT                          ");
+                sql.AppendLine("  L310T.NO_RCHIP,               ");
                 sql.AppendLine("  L310T.CD_TAREA,               ");
                 sql.AppendLine("  L310T.CD_TABLENO,             ");
                 sql.AppendLine("  L310T.CD_CSTMR                ");
@@ -219,6 +220,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 sql.AppendLine("-- 顧客ID取得(AC9L30331)");
                 sql.AppendLine("SELECT                          ");
+                sql.AppendLine("  L310T.NO_RCHIP,               ");
                 sql.AppendLine("  L310T.CD_TAREA,               ");
                 sql.AppendLine("  L310T.CD_TABLENO,             ");
                 sql.AppendLine("  L310T.CD_CSTMR,               ");

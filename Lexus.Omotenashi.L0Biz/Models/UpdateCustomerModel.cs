@@ -12,6 +12,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class UpdateCustomerModel
     {
         /// <summary>
+        /// チップ番号
+        /// </summary>
+        public decimal ChipNo { get; set; }
+        /// <summary>
         /// 店内エリアコード
         /// </summary>
         public string TAreaCd { get; set; }

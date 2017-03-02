@@ -10,6 +10,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     public class UpdateCustomerInfo_DTO
     {
         /// <summary>
+        /// チップ番号
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public decimal NoRChip { get; set; }
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]

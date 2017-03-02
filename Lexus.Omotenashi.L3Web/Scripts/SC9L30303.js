@@ -279,6 +279,7 @@ var L30303Const;
                     'cdKaisya': L30303Model.Setting.cdKaisya,
                     'cdTenpo': L30303Model.Setting.cdTenpo,
                     'rttId': L30303Model.Setting.idRtt,
+                    'chipNo': L30303Model.Setting.chipNo,
                     'befTArea': L30303Model.commitAreaInfo.befTArea,
                     'aftTArea': L30303Model.commitAreaInfo.aftTArea,
                     'befTableNo': L30303Model.commitAreaInfo.befTableNo,

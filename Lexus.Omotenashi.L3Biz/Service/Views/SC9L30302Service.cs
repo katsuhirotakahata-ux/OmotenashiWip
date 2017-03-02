@@ -846,8 +846,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (result.Result == ReturnCode.SUCCESS)
             {
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(ck.KaisyaCd, ck.TenpoCd, rttId, decimal.ToInt32(chipNo), L3Constant.DB.KB_RCHIP.PARENT);
-                //l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(ck.KaisyaCd, ck.TenpoCd, rttId);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(ck.KaisyaCd, ck.TenpoCd, rttId);
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

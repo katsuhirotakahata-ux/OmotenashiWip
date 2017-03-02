@@ -107,13 +107,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
 
                 // 顧客情報の取得（客リストの基準）
-                UpdateCustomerInfo_DTO dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, info.CustomerId);
+                UpdateCustomerInfo_DTO dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, info.ChipNo);
 
                 if (dto.CustomerID == null)
                 {   // 客リストにデータが存在しない場合
 
                     // 顧客情報の取得（来店通知の名義人基準）
-                    dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, info.CustomerId);
+                    dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, info.ChipNo);
                 }
 
                 if (isCreate)
@@ -134,11 +134,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <param name="cstmrId"></param>
+        /// <param name="chipNo"></param>
         /// <param name="fromArea"></param>
         /// <param name="toArea"></param>
         /// <returns></returns>
-        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string fromArea, string tableNo)
+        public int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string fromArea, string tableNo)
         {
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -152,13 +152,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // テーブルNoはnullの場合がありえる
 
             // 顧客情報の取得（客リストの基準）
-            UpdateCustomerInfo_DTO dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, cstmrId);
+            UpdateCustomerInfo_DTO dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo);
 
             if (dto.CustomerID == null)
             {   // 客リストにデータが存在しない場合
 
                 // 顧客情報の取得（来店通知の名義人基準）
-                dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, cstmrId);
+                dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, chipNo);
             }
 
             return SendNotifyUpdateCustomerInfoRaw(kaisyaCd, tenpoCd, rttId, fromArea, tableNo, dto);
@@ -188,12 +188,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var ucm in GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo))
             {
 
-                UpdateCustomerInfo_DTO dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, ucm.CustomerId);
+                UpdateCustomerInfo_DTO dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfo(kaisyaCd, tenpoCd, rttId, ucm.ChipNo);
                 if (dto.CustomerID == null)
                 {   // 客リストにデータが存在しない場合
 
                     // 顧客情報の取得（来店通知の名義人基準）
-                    dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, ucm.CustomerId);
+                    dto = DbContext.SendNotifyUpdateCustomerInfoRepository.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, rttId, ucm.ChipNo);
                 }
 
                 SendNotifyUpdateCustomerInfoRaw(kaisyaCd, tenpoCd, rttId, dto.TAreaCd, dto.TableNo, dto);
@@ -328,6 +328,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var dto in DbContext.SendNotifyUpdateCustomerInfoRepository.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId, chipNo))
             {
                 var result = new UpdateCustomerModel();
+                result.ChipNo = dto.NoRChip;
                 result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
                 result.TableNo = dto.TableNo;
                 result.TAreaCd = dto.TAreaCd;
@@ -357,6 +358,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var dto in DbContext.SendNotifyUpdateCustomerInfoRepository.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, rttId))
             {
                 var result = new UpdateCustomerModel();
+                result.ChipNo = dto.NoRChip;
                 result.CustomerId = dto.CustomerID.HasValue ? dto.CustomerID.Value : default(decimal);
                 result.TableNo = dto.TableNo;
                 result.TAreaCd = dto.TAreaCd;

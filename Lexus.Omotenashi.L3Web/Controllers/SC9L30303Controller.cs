@@ -185,7 +185,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cdRtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public string CommitFinally(string cdKaisya, string cdTenpo, decimal rttId, string befTArea, string aftTArea, string befTableNo, string aftTableNo)
+        public string CommitFinally(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo, string befTArea, string aftTArea, string befTableNo, string aftTableNo)
         {
             RetCode rc = RetCode.None;
 
@@ -195,7 +195,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return "メインチップ顧客変更失敗";
 
             // 各画面に通知送信
-            rc = Notify(cdKaisya, cdTenpo, rttId, befTArea, aftTArea, befTableNo, aftTableNo);
+            rc = Notify(cdKaisya, cdTenpo, rttId, chipNo, befTArea, aftTArea, befTableNo, aftTableNo);
             if (rc != RetCode.None)
                 return "通知失敗";
 
@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cdRtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        private RetCode Notify(string cdKaisya, string cdTenpo, decimal rttId, string befTArea, string aftTArea, string befTableNo, string aftTableNo)
+        private RetCode Notify(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo, string befTArea, string aftTArea, string befTableNo, string aftTableNo)
         {
             RetCode ret = RetCode.None;
             try
@@ -223,10 +223,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 l3ServiceContent.L3PushNotify.SendNotifyVisitorDetailUpDate(FUNC_ID, cmnKey, rttId, befTArea, aftTArea);
 
                 var l0Context = new L0ServiceContext(FUNC_ID);
-                foreach (var info in l0Context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(cdKaisya, cdTenpo, rttId))
-                {
-                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cdKaisya, cdTenpo, rttId, info.CustomerId, befTArea, befTableNo);
-                }
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cdKaisya, cdTenpo, rttId, chipNo, befTArea, befTableNo);
             }
             catch (Exception ex)
             {
