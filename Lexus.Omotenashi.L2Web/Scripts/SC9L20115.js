@@ -14,6 +14,8 @@ var isOperation = false;
 // 操作中フラグ
 var isDeleteFaceChip = false;
 
+var task;
+
 SC9L20115 = {
     CONST: {
         // Cookieのキー名称(表示対象ゲートカメラ)
@@ -1014,6 +1016,13 @@ function ReloadAndonArea() {
 
 // 顔情報エリア非同期更新
 function ReloadFaceArea(isDispLoading) {
+
+    if ($(".FacePopup").length != 0) {
+        setTimeout(function () {
+            ReloadFaceArea(isDispLoading);
+        }, 100);
+        return false;
+    }
 
     // ローディングアイコン
     if (!isDispLoading) {
