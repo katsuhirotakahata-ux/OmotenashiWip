@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
@@ -41,7 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="chipNo"></param>
         /// <param name="chipKb"></param>
         /// <returns></returns>
-        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb);
+        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo, string chipKb = L3Constant.DB.KB_RCHIP.PARENT);
 
         /// <summary>
         /// 顧客情報更新通知(削除)

@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -126,16 +127,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // PUSH通知
                 SendNotify4020(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
-                foreach (var info in aData.CustomerInfoArray)
-                {
-                    // 顧客情報更新通知
-                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,
-                        tenpoCd,
-                        aData.RttCd,
-                        info.CstmrCd,
-                        aData.TAreaCd,
-                        aData.TableNo);
-                }
+                // 顧客情報更新通知
+                L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,
+                    tenpoCd,
+                    aData.RttCd,
+                    decimal.ToInt32(aData.RchipNo));
 
                 // コミット
                 this.Context.Success();
