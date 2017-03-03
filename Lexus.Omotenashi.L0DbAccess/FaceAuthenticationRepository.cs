@@ -1875,13 +1875,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  WHERE T1.CD_GROUP = :CD_GROUP ");
                     sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd')  ");
                     sql.AppendLine("    AND T1.CD_KAOTUTI <> :CD_KAOTUTI ");
-                    sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_0 "); 
+                    sql.AppendLine("    AND T1.KB_ZYOUTAI IN(:KB_ZYOUTAI_0, :KB_ZYOUTAI_4) "); 
 
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
                     command.Add(":KB_ZYOUTAI_5", L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed);
                     command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                    command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_GROUP", cdGroup);
