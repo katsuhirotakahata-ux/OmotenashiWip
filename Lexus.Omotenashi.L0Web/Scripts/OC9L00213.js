@@ -239,22 +239,22 @@ OC9L00213.setModel = function (data) {
     });
 
     //face
-    $('.faceList span:not(.pac)').on('click', facechipClick);
+    $('.faceList .faceChip:not(.pac)').on('click', facechipClick);
 
 
     //リスト左矢印押下
     $('.faceListLeftArrow').on('click', function () {
-        if ($('.faceList span:first', this.parentNode).hasClass('hidden')) {
-            $('.faceList span:not(.hidden):last', this.parentNode).addClass('hidden');
-            $('.faceList span:not(.hidden):first', this.parentNode).prev().removeClass('hidden');
+        if ($('.faceList .faceChip:first', this.parentNode).hasClass('hidden')) {
+            $('.faceList .faceChip:not(.hidden):last', this.parentNode).addClass('hidden');
+            $('.faceList .faceChip:not(.hidden):first', this.parentNode).prev().removeClass('hidden');
         }
     });
 
     //リスト右矢印押下
     $('.faceListRightArrow').on('click', function () {
-        if ($('.faceList span:last', this.parentNode).hasClass('hidden')) {
-            $('.faceList span:not(.hidden):first', this.parentNode).addClass('hidden');
-            $('.faceList span:not(.hidden):last', this.parentNode).next().removeClass('hidden');
+        if ($('.faceList .faceChip:last', this.parentNode).hasClass('hidden')) {
+            $('.faceList .faceChip:not(.hidden):first', this.parentNode).addClass('hidden');
+            $('.faceList .faceChip:not(.hidden):last', this.parentNode).next().removeClass('hidden');
         }
     });
 
@@ -265,12 +265,12 @@ OC9L00213.setModel = function (data) {
     $('.delFacebtn').on('click', delbtnClick);
 
     //初期表示
-    if ($('.faceList:not(.pac) span:first').length == 0) {
+    if ($('.faceList:not(.pac) .faceChip:first').length == 0) {
         $('.visitorinitInfo').show();
         $('.inputRowBoxArea').children('.inputRowBox1').off();
     } else {
         if (OC9L00213.CustomerId == null || $('#' + OC9L00213.CustomerId).length == 0) {
-            $('.faceList:not(.pac) span:first').click();
+            $('.faceList:not(.pac) .faceChip:first').click();
         } else {
             $('#' + OC9L00213.CustomerId).click();
         }
@@ -342,12 +342,12 @@ OC9L00213.setModel = function (data) {
 
 delbtnClick = function (e) {
 
-    var index = $('.faceList:not(.pac) span').index($(this).parent());
+    var index = $('.faceList:not(.pac) .faceChip').index($(this).parent());
     $(this).parent().remove();
-    if ($('.faceList:not(.pac) span:last').hasClass('hidden')) {
-        $('.faceList:not(.pac) span:not(.hidden):last').next().removeClass('hidden');
+    if ($('.faceList:not(.pac) .faceChip:last').hasClass('hidden')) {
+        $('.faceList:not(.pac) .faceChip:not(.hidden):last').next().removeClass('hidden');
     } else {
-        $('.faceList:not(.pac) span:not(.hidden):first').prev().removeClass('hidden');
+        $('.faceList:not(.pac) .faceChip:not(.hidden):first').prev().removeClass('hidden');
     }
 
     if (!$('.visitorInfo:eq(' + index + ')').hasClass('added')) {
@@ -365,7 +365,7 @@ delbtnClick = function (e) {
     $('.visitorInfo:eq(' + index + ')').remove();
 
     if ($(this).parent().hasClass('FSelected')) {
-        var target = $('.faceList:not(.pac):not(.hidden) span:first');
+        var target = $('.faceList:not(.pac):not(.hidden) .faceChip:first');
         if ($(target).length == 0) {
             $('.visitorinitInfo').show();
             $('.inputRowBoxArea').children('.inputRowBox1').off();
@@ -389,7 +389,7 @@ facechipClick = function (e) {
         $(this).addClass('FSelected');
         $(this).siblings().removeClass('FSelected');
 
-        var index = $('.faceList span').index(this);
+        var index = $('.faceList .faceChip').index(this);
         $('.visitorInfo:not(.hidden)').addClass('hidden');
         $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
 
@@ -455,10 +455,10 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
         $('input[value="' + groupCd + '"]').parent().remove();
     }
 
-    if ($('.popupAddCompanion .faceList span:nth-last-child(2)').hasClass('hidden')) {
-        $('.popupAddCompanion .faceList span:not(:last):not(.hidden)').next().removeClass('hidden');
+    if ($('.popupAddCompanion .faceList .faceChip:nth-last-child(2)').hasClass('hidden')) {
+        $('.popupAddCompanion .faceList .faceChip:not(:last):not(.hidden)').next().removeClass('hidden');
     } else {
-        $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
+        $('.popupAddCompanion .faceList .faceChip:not(.hidden):first').prev().removeClass('hidden');
     }
 
     var visitorhtml = $('<div class="visitorInfo added hidden"></div>').html($('.visitorinitInfo').html())
@@ -471,16 +471,16 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     $('.visitorInfoList').append(visitorhtml);
 
     var html = "";
-    var target = $('.faceList:not(.pac) span:last');
+    var target = $('.faceList:not(.pac) .faceChip:last');
 
     if ($(target).length == 0) {
         html = '<span id="0" class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         $('.faceList:not(.pac)').append(html);
         //face
-        $('.faceList span:not(.pac)').on('click', facechipClick);
+        $('.faceList .faceChip:not(.pac)').on('click', facechipClick);
         $('.faceList:not(.pac) span').click();
     } else {
-        var index = $('.faceList:not(.pac) span:not(.hidden)').index(target);
+        var index = $('.faceList:not(.pac) .faceChip:not(.hidden)').index(target);
         if (index > 2 || index == -1) {
             html = '<span id="0" class="faceChip hidden"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         } else {
@@ -488,8 +488,8 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
         }
         $(target).after(html);
         //face
-        $('.faceList span:not(.pac)').off();
-        $('.faceList span:not(.pac)').on('click', facechipClick);
+        $('.faceList .faceChip:not(.pac)').off();
+        $('.faceList .faceChip:not(.pac)').on('click', facechipClick);
     }
 
     //delボタン
@@ -524,8 +524,8 @@ OC9L00213.getModel = function () {
                 kaiyaCd: OC9L00213.KaisyaCode,
                 tenpoCd: OC9L00213.TenpoCode,
                 rttCd: OC9L00213.RaitenTutiId,
-                kaotutiCd: $('.faceList:not(.pac) span:eq(' + index + ') img').attr('id'),
-                cstmrCd: $('.faceList:not(.pac) span:eq(' + index + ')').attr('id'),
+                kaotutiCd: $('.faceList:not(.pac) .faceChip:eq(' + index + ') img').attr('id'),
+                cstmrCd: $('.faceList:not(.pac) .faceChip:eq(' + index + ')').attr('id'),
                 okyakuseKn: $('#kanasei', element).val(),
                 okyakumeKn: $('#kanamei', element).val(),
                 okyakumKj: $('#kanzime', element).val(),
@@ -540,8 +540,8 @@ OC9L00213.getModel = function () {
                 kaiyaCd: OC9L00213.KaisyaCode,
                 tenpoCd: OC9L00213.TenpoCode,
                 rttCd: OC9L00213.RaitenTutiId,
-                kaotutiCd: $('.faceList:not(.pac) span:eq(' + index + ') img').attr('id'),
-                cstmrCd: $('.faceList:not(.pac) span:eq(' + index + ')').attr('id'),
+                kaotutiCd: $('.faceList:not(.pac) .faceChip:eq(' + index + ') img').attr('id'),
+                cstmrCd: $('.faceList:not(.pac) .faceChip:eq(' + index + ')').attr('id'),
                 okyakuseKn: $('#kanasei', element).val(),
                 okyakumeKn: $('#kanamei', element).val(),
                 okyakumKj: $('#kanzime', element).val(),
