@@ -115,5 +115,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="groupCd">グループID</param>
         /// <returns></returns>
         bool IsDeleted(string kaisyaCd, string tenpoCd, decimal groupCd);
+
+        /// <summary>
+        /// 同一グループIDの顔画像が既に来店通知情報に紐づいているか確認する
+        /// </summary>
+        /// <param name="groupCd">グループID</param>
+        /// <returns></returns>
+        bool IsFaceChipAssignToVisitChip(decimal groupCd);
     }
 }

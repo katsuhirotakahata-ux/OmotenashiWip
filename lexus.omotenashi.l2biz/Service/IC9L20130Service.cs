@@ -418,12 +418,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //リクエストXML．顔登録IDの設定値が0の場合
                         try
                         {
-                            //来店客リストを取得する	
-                            DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(null, GroupId);
-
                             // 既に同一グループIDの顔情報が来店通知に紐づいている場合
                             // 状態区分=5:処理済(同一グループID)として顔通知履歴を作成する
-                            if (RaitenKyakuList.Rows.Count > 0)
+                            if (this.DbContext.IC9L20130Repository.IsFaceChipAssignToVisitChip(GroupId))
                             {
                                 CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed, GroupId);
                             }
