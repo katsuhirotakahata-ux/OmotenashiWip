@@ -1017,13 +1017,6 @@ function ReloadAndonArea() {
 // 顔情報エリア非同期更新
 function ReloadFaceArea(isDispLoading) {
 
-    if ($(".FacePopup").length != 0) {
-        setTimeout(function () {
-            ReloadFaceArea(isDispLoading);
-        }, 100);
-        return false;
-    }
-
     // ローディングアイコン
     if (!isDispLoading) {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
@@ -1047,6 +1040,18 @@ function ReloadFaceArea(isDispLoading) {
 
     //グループ顔ポップアップ閉じる
     $(".FacePopup").remove();
+}
+
+function ReloadFaceAreaForPushReload(isDispLoading) {
+
+    if ($(".FacePopup").length != 0) {
+        setTimeout(function () {
+            ReloadFaceAreaForPushReload(isDispLoading);
+        }, 100);
+        return false;
+    }
+
+    ReloadFaceArea(isDispLoading);
 }
 
 // 全エリアのリロード処理
@@ -1246,7 +1251,7 @@ function PushReload(tutiId, cameraCode) {
 
     // 顔認識エリアを更新する場合
     if (setList[1] == "1") {
-        ReloadFaceArea(true);
+        ReloadFaceAreaForPushReload(true);
     }
 
     // 現在選択中の来店通知タブを取得
