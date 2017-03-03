@@ -12,6 +12,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class UpdateCustomerModel
     {
         /// <summary>
+        /// チップ番号
+        /// </summary>
+        public decimal ChipNo { get; set; }
+        /// <summary>
         /// 店内エリアコード
         /// </summary>
         public string TAreaCd { get; set; }
@@ -23,5 +27,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 顧客ID
         /// </summary>
         public decimal CustomerId { get; set; }
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        public string KbDelete { get; set; }
+        /// <summary>
+        /// 退店日
+        /// </summary>
+        public DateTime? DdTaiten { get; set; }
     }
 }

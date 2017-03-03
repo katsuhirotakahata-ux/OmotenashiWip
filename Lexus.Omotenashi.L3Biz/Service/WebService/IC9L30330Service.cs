@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -164,6 +165,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 Message = msg
             };
 
+            //AppleWatch用にPathを取得
+            string strFacePath = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW];
+
             // AreaListクラス生成
             createRespDetail.AreaList = new List<IC9L30330ResponseXmlData.AreaList>();
 
@@ -189,7 +193,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                             CustomerId = customer.cdCstmr,
                             Okyakusei = customer.knOkyakuse ?? "",
                             Okyakumei = customer.knOkyakume ?? "",
-                            ImageUrl = customer.mjSskaoimg ?? "",
+                            ImageUrl = customer.mjSskaoimg != null ? System.IO.Path.Combine(strFacePath,  customer.mjSskaoimg.Replace(@"\", "/")) : "",
                             RyuuiFlag = customer.fgRyuui
 
                         };

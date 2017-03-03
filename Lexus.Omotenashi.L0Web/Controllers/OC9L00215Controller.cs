@@ -189,18 +189,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     l0Context.OC9L00215Service.SetVisitorMemoInfo(wrtData.cdKaisya, wrtData.cdTenpo, visitorMemo);
                 }
 
-                // 顧客情報更新通知
-                if (wrtData.IsAreaChange || wrtData.chipMerge)
-                {
-                    var info = l0Context.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo);
-                    var ret = l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya,
-                        wrtData.cdTenpo,
-                        wrtData.rttId,
-                        info.CustomerId,
-                        wrtData.prevCdTArea,
-                        wrtData.prevCdTableNo);
-                }
-
                 // コミット
                 this.Context.Success();
             }

@@ -166,22 +166,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var newList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
                 var delList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
 
+                var rnt = -1;
+
                 //「12．来店者情報を更新」の「1-3)（削除の場合）来店者情報を削除する」を実施した場合
                 if (delList.Any())
                 {
                     //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
-                    l0Context.VisitorService.DelVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.RaitenTutiId, delList.ToArray());
+                    rnt = l0Context.VisitorService.DelVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.RaitenTutiId, delList.ToArray());
                 }
 
                 //「12．来店者情報を更新」の「1-1)（追加の場合）来店者情報を追加する」を実施した場合
                 if (newList.Any())
                 {
                     //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
-                    l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, newList.ToArray());
+                    rnt = l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, newList.ToArray());
                 }
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
+
+                if (rnt == 0)
+                {
+                    //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.RaitenTutiId, false);
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -294,11 +302,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション開始
                 l0Context.Start();
 
-                l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
+                // 「AC9L30322 コピーチップ登録」を呼び出し、コピーチップを作成する
+                L0Biz.Models.VisitorChip.CopyChipResult copyChipResult = l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
 
-                //TODO:API変更待ち
-                ////AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                //l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, (int)ChipNo, "2");
+                //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, (int)(copyChipResult.CopyChipNo), "2");
 
                 // コミット
                 l0Context.Success();
@@ -313,10 +321,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 //SC9L30302 お客様行先管理へのPush通知
                 l0ContextPush.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4150", pushParams);
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 // トランザクション終了[ロールバック]
                 l0Context.Abort();
+
+                Log.Error(e);
+                Log.Error(e.StackTrace);
                 throw;
             }
 

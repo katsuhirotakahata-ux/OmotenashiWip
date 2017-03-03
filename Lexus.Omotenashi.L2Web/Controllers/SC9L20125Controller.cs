@@ -153,7 +153,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     if (rnt == 0)
                     {
                         //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, visData.CdRtt, false);
+                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, visData.CdRtt);
                     }
                 }
 

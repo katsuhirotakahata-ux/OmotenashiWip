@@ -110,14 +110,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         public decimal rttId { get; set; }
     }
-
-    /// <summary>
-    /// 来店情報取得
-    /// </summary>
-    public class RaitenInfoDTO
-    {
-
-    }
-
+    
 }
 

@@ -10,6 +10,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     public class UpdateCustomerInfo_DTO
     {
         /// <summary>
+        /// チップ番号
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public decimal NoRChip { get; set; }
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
@@ -74,5 +80,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("VCL_CUSTOMR")]
         public decimal vclCustomr { get; set; }
+
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string kbDelete { get; set; }
+
+        /// <summary>
+        /// 退店日
+        /// </summary>
+        [Column("DD_TAITEN")]
+        public DateTime? ddTaiten { get; set; }
     }
 }
