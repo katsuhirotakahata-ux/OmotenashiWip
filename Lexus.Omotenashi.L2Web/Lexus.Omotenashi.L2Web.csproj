@@ -414,6 +414,7 @@
     <Content Include="Image\Common\MngIconStaff.png" />
     <Content Include="Image\Common\MngIconStore.png" />
     <Content Include="Image\Common\walkIn.png" />
+    <Content Include="Image\header.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
     <Content Include="Image\SC9L20115\add.png" />
