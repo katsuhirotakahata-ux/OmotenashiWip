@@ -136,7 +136,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         // 顔登録IDが存在する場合は、紐づくおもてなし顧客の有無を判断
                         DataTable omtenashiCstDt = this.DbContext.SC9L20145Repository.GetOmotenashiKokyaku(dto.CdKaotoroku);
-                        if (dt == null || dt.Rows.Count == 0)
+                        if (omtenashiCstDt == null || omtenashiCstDt.Rows.Count == 0)
                         {
                             ret = this.DbContext.SC9L20145Repository.ResetDeleteFaceInfo(dto.CdKaotuti.ToString(), L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
                         }
