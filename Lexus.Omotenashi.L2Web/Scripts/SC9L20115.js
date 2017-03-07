@@ -174,6 +174,13 @@ $(function () {
             // 表示中の場合は閉じる
             SC9L20145ClosePopUp();
         }
+
+        // 非通知設定管理(顔認証)
+        if ($('#POPUP_SC9L20117').is(':visible')) {
+            $('#overlay').hide();
+            // 表示中の場合は閉じる
+            SC9L20117.Hide();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -195,6 +202,23 @@ $(function () {
                 // エリア更新
                 ReloadAll();
             },
+            function () {
+                $('#overlay').hide();
+
+                // エリア更新
+                ReloadAll();
+            });
+    });
+
+    //洗車待ち時間表示
+    $(document).on("click", "#MngBtnCarWash", function () {
+
+        $('#divLoadingIcon').show();
+
+        SC9L20117.Show(function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+        },
             function () {
                 $('#overlay').hide();
 

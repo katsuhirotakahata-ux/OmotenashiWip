@@ -32,9 +32,9 @@
                                 @if (!string.IsNullOrEmpty(Model.nopeggingList[i].GroupCd) && Model.nopeggingList.Count(t => t.GroupCd == Model.nopeggingList[i].GroupCd) > 1)
                                 {
                                     groupCdList.Add(Model.nopeggingList[i].GroupCd);
-                                <input type="hidden" id="GroupCd" value="@Model.nopeggingList[i].GroupCd" />
-                                <div class="faceChipBookImg"></div>
-                                                }
+                                    <input type="hidden" id="GroupCd" value="@Model.nopeggingList[i].GroupCd" />
+                                    <div class="faceChipBookImg"></div>
+                                }
                                 <img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
                             </div>
                         }
@@ -44,8 +44,9 @@
                                 @if (!string.IsNullOrEmpty(Model.nopeggingList[i].GroupCd) && Model.nopeggingList.Count(t => t.GroupCd == Model.nopeggingList[i].GroupCd) > 1)
                                 {
                                     groupCdList.Add(Model.nopeggingList[i].GroupCd);
+                                    <input type="hidden" id="GroupCd" value="@Model.nopeggingList[i].GroupCd" />
                                     <div class="faceChipBookImg"></div>
-                                                        }
+                                }
                                 <img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
                             </div>
                         }

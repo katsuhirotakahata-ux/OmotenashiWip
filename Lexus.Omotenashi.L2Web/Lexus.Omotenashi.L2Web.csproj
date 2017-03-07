@@ -154,6 +154,7 @@
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Controllers\SC9L20145Controller.cs" />
+    <Compile Include="Controllers\SC9L20117Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -334,6 +335,7 @@
     <Content Include="Content\L2Common_PC.css" />
     <Content Include="Content\L2Common_PopUp.css" />
     <Content Include="Content\Management_PC.css" />
+    <Content Include="Content\SC9L20117.css" />
     <Content Include="Content\SC9L20115.css" />
     <Content Include="Content\SC9L20116.css" />
     <Content Include="Content\SC9L20121.css" />
@@ -413,6 +415,7 @@
     <Content Include="Image\Common\MngIconParking.png" />
     <Content Include="Image\Common\MngIconStaff.png" />
     <Content Include="Image\Common\MngIconStore.png" />
+    <Content Include="Image\Common\waitBtnImg.png" />
     <Content Include="Image\Common\walkIn.png" />
     <Content Include="Image\header.png" />
     <Content Include="Image\log.png" />
@@ -565,12 +568,14 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\L2Common.js" />
+    <Content Include="Scripts\SC9L20117.js" />
     <Content Include="Scripts\SC9L20115Draggable.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
+    <Content Include="Scripts\SC9L20117PopUp.js" />
     <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
@@ -623,6 +628,7 @@
     <Content Include="Views\SC9L20145\_Detail.cshtml">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Views\SC9L20117\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
