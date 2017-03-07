@@ -1157,6 +1157,13 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 data.Add(work);
             }
 
+            // 時間枠の計算で発生した余り時間の枠を除外する
+            foreach (var t in data)
+            {
+                if ((t.schedule.Last().EndTime - t.schedule.Last().StartTime).Minutes < t.param.GetSpecTime())
+                    t.schedule.RemoveAt(t.schedule.Count - 1);
+            }
+
             return data;
         }
         #endregion
