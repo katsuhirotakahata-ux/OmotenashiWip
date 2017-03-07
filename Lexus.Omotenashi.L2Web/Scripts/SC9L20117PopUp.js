@@ -66,7 +66,7 @@ SC9L20117.Hide = function () {
     SC9L20117.frame.hide();
 
     // 削除する前にフォーカスをセットする
-    var dummyText = $('<input type="text" />');
+    var dummyText = $('<input type="text" style="position:absolute; left:0px; top:0px;"/>');
     $('body').append(dummyText);
     dummyText.focus();
     dummyText.remove();
