@@ -258,7 +258,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             {
                 start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour - 1].param.GetSpecTime());
             }
-            TimeSchedule t = washWaitList.TimeTable[start.Hour].schedule.First(s => s.StartTime <= start && start < s.EndTime);
+            TimeSchedule t = washWaitList.TimeTable[start.Hour].schedule.First(s => s.IsInTime(start));
 
             int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
 
@@ -771,7 +771,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                     {
                         // 現在時間枠もしくは
                         // 割当済み枠の時間を加算
-                        result.WaitTime += t.param.GetSpecTime();
+                        result.WaitTime += (int)Math.Ceiling(t.param.GetSpecTime());
                     }
                     else if (s.StartTime > targetDate && !s.Used)
                     {
@@ -789,7 +789,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 result.Result = (int)ReservErr.OK;
                 result.WashDate = targetDate.ToString("yyyyMMdd");
                 result.WashNo = GetNextWashNo(reserv.cdKaisya, reserv.cdTenpo, result.WashDate);
-                result.WaitTime += frame.HourPerAmount;
+                result.WaitTime += (int)Math.Ceiling(frame.HourPerAmount);
                 result.WashStartTime = frame.StartTime;
                 result.WashEndTime = frame.EndTime;
 
@@ -1086,10 +1086,13 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         /// <summary>
         /// タイムスケジュールを作成する
         /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="targetDate"></param>
         private List<TimeTable> CreateTimeSchedule(string cdKaisya, string cdTenpo, string targetDate)
         {
             // 1時間当たりの洗車時時間を取得する
-            List<WashHourMasterDTO> master = this.DbContext.VehicleWash.GetOneHourParameter(cdKaisya, cdTenpo, targetDate);
+            List<WashHourMasterDTO> master = DbContext.VehicleWash.GetOneHourParameter(cdKaisya, cdTenpo, targetDate);
 
             int year = Int32.Parse(targetDate.Substring(0, 4));
             int month = Int32.Parse(targetDate.Substring(4, 2));
@@ -1126,23 +1129,23 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                     var sc = new TimeSchedule();
                     sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, 0, 0);
                     sc.EndTime = sc.StartTime.AddHours(1);
-                    sc.HourPerAmount = work.param.GetSpecTime();
+                    sc.HourPerAmount = 60;
                     // スケジュールを登録する
                     work.schedule.Add(sc);
                 }
                 else
                 {
                     // 1回の洗車に必要な時間
-                    int OneHourTime = work.param.GetSpecTime();
+                    double unitTime = work.param.GetSpecTime();
+                    var start = new DateTime(year, month, day, work.param.TM_WASHHOUR, 0, 0);
                     // 時間当たりの枠を作成する
                     for (int j = 0; j < work.param.NO_HOURSPEC; j++)
                     {
                         var sc = new TimeSchedule();
 
-                        sc.StartTime = new DateTime(year, month, day, work.param.TM_WASHHOUR, OneHourTime * j, 0);
-                        sc.EndTime = sc.StartTime.AddMinutes(OneHourTime);
-                        sc.HourPerAmount = work.param.GetSpecTime();
-
+                        sc.StartTime = start.AddMinutes(j * unitTime);
+                        sc.EndTime = sc.StartTime.AddMinutes(unitTime);
+                        sc.HourPerAmount = unitTime;
 
                         if ((j + 1) == work.param.NO_HOURSPEC) 
                         {
@@ -1155,13 +1158,6 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                     }
                 }
                 data.Add(work);
-            }
-
-            // 時間枠の計算で発生した余り時間の枠を除外する
-            foreach (var t in data)
-            {
-                if ((t.schedule.Last().EndTime - t.schedule.Last().StartTime).Minutes < t.param.GetSpecTime())
-                    t.schedule.RemoveAt(t.schedule.Count - 1);
             }
 
             return data;
