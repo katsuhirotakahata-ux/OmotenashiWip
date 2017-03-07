@@ -1271,11 +1271,11 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             // 出力フォルダ
             string cfg = ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"];
 
-            string folderPath = System.IO.Path.Combine(cfg, DateTime.Now.ToString("yyyyMMdd"), appId);
-
             // web.configが定義されてないと出力しない
             if (cfg == null || cfg.Equals(""))
                 return;
+
+            string folderPath = System.IO.Path.Combine(cfg, DateTime.Now.ToString("yyyyMMdd"), appId);
 
             // フォルダがない場合は作成する
             if (!Directory.Exists(folderPath))
