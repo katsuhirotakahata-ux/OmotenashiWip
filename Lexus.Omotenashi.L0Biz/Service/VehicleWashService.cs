@@ -310,10 +310,10 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argment Err (cdKaisya)");
+                throw new ArgumentException("Argument Err (cdKaisya)");
 
             if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argment Err (cdTenpo)");
+                throw new ArgumentException("Argument Err (cdTenpo)");
 
             // 洗車完了予定日時を文字列変換する
             string washDate = targetDate.ToString("yyyyMMdd");
@@ -323,15 +323,14 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, targetDate, WashListType.WashReservDetail, list);
 
             // 予約登録情報を設定する
-            var isAfterTarget = new Func<TimeTable, bool>(t => (t.param.TM_WASHHOUR > targetDate.Hour && !t.IsFull(0)) ||
-                                                                t.param.TM_WASHHOUR == targetDate.Hour && !t.IsFull(targetDate.Minute));
-            if (washWaitList.TimeTable.FirstOrDefault(isAfterTarget) != null) 
+            var targetList = washWaitList.TimeTable.Where(t => (t.param.TM_WASHHOUR > targetDate.Hour && !t.IsFull(0)) ||
+                                                               (t.param.TM_WASHHOUR == targetDate.Hour && !t.IsFull(targetDate.Minute)));
+            if (targetList.Any()) 
             {
                 // 空き枠取得
-                var blankFrame = washWaitList.TimeTable
-                        .Where(isAfterTarget)
-                        .First()
-                        .schedule.Where(s => s.data.Count == 0 && s.StartTime > targetDate);
+                var blankFrame = targetList.SelectMany(t => t.schedule)
+                    .OrderBy(s => s.StartTime)
+                    .Where(s => s.StartTime > targetDate && s.data.Count == 0);
 
                 if (blankFrame.Any()) 
                 {
