@@ -1,22 +1,236 @@
-﻿@charset "utf-8";
-/*=======================================================
-popup */
-#popup{
-    position: absolute;
-    z-index: 50;
-    top: auto;
-    left: auto;
-    width: 100%;
-    height: 100%;
-    background-color: rgb(76, 76, 76);
-    border-radius: 20px;
-    box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
-    -webkit-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
-    -moz-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+﻿body {
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size: 25px;
+}
+
+.popupInputArea{
     border-style: solid;
-    border-width: 5px;
-    border-color: rgb(166, 166, 166);
-    display: block;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    width: 1840px;
+    height: 100%;
+    margin: 22px auto;
+}
+
+
+.inputRow{
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-align-items: center;
+    -ms-align-items:     center;
+    align-items:         center;
+    min-height: 40px;
+    margin:10px auto;
+}
+
+.inputRow li:first-child{
+    width: 128px;
+    text-align: left;
+}
+
+/*.inputTitle {
+    font-size: 20px;
+    text-indent: 22px;
+}*/
+
+.popupButton{
+    border-radius:5px;
+    border:none;
+    background-color:  rgba(255, 255, 255, 0.5);
+    width: 200px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center; 
+    margin-right: 10px;
+    color:#000000;
+}
+
+.popupButton2{
+    position: absolute;
+    float: right;
+    right: 230px;
+    width: 250px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center; 
+    color: #ffffff;
+    background: url("../Image/Common/button_blue.png") no-repeat center;
+    border-radius: 10px;    
+    border:none;
+    background-size:103% 110%;
+    /*font-size:20px;*/
+}
+
+.closebtn{
+    position: relative;
+    float: right;
+    /*color: #AAAAAA;*/
+    right: 15px;
+    top: 10px;
+    /*font-size: 30px;*/
+    background: url("../Image/Common/closebtn.png") no-repeat center;
+    width: 30px;
+    height: 30px;
+}
+
+#searchCstVcl{
+    top: 330px;
+}
+
+#createVcl{
+    top: 405px;
+}
+
+.regnumTxt{
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+    width: 180px;
+    height: 60px;
+    font-size: 38px;
+    float:left;
+    margin:0 5px;
+}
+
+    .regnumTxt:disabled {
+        background-color:#999999;
+    }
+
+.cstinfoTxt2{
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+    width: 258px;
+    height: 60px;
+    font-size: 38px;
+    float:left;
+    margin:0 5px;
+}
+
+.cstinfoTxt{
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+    width: 530px;
+    height: 60px;
+    font-size: 38px;
+    float:left;
+    margin:0 5px;
+}
+
+.active{
+    background-color:  rgba(119, 176, 242, 0.5);
+}
+
+.visitPurposeSel{
+    border-radius: 5px;
+    border:none;
+    background: url("../Image/Common/dropdown2.png") no-repeat;
+    background-size:100% 100%;
+    /*color:#ffffff;*/
+    padding:5px 102px 5px 5px;
+    width: 320px;
+    height: 60px;
+    font-size:25px;
+}
+
+select::-ms-expand {
+	display: none;
+}
+
+select,.popupButton,.popupButton2,.closebtn {
+    cursor:pointer;
+}
+
+.searchResultRow {
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    -ms-flex-direction:     column;
+    /*padding-right: 25px;*/
+    /*padding-top: 15px;*/
+    padding:0;
+    margin:0;
+    height: 600px;
+    overflow:auto;
+}
+
+.resultTblHead{
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.resultTblHead th:first-of-type{
+    text-indent:10px;
+}
+
+.resultTblHead th {
+    text-align: left;
+}
+
+.resultTblHead tr th{
+    height: 60px;
+    background-color: rgb(9, 9, 9);
+    border: 2px solid #000000;
+    vertical-align: middle;
+    font-weight: normal;
+    white-space:nowrap;
+    /*font-size:20px;*/
+    padding-left:10px;
+    padding-right:10px;
+}
+
+.resultTblDetail{
+    width: 100%;
+    height: 60px;
+    /*table-layout: fixed;*/
+    border-collapse: collapse;
+    /*display: none;*/
+    font-size: 20px;
+    text-align: left;
+}
+
+.resultTblDetail td:first-of-type{
+    text-indent:10px;
+}
+
+.resultTblDetail tr{
+    height: 60px;
+    background-color: rgb(235, 235, 235);
+    color: #000000;
+}
+
+.resultTblDetail tr:nth-child(even){
+    background-color: rgb(245, 245, 245);
+}
+
+.resultTblDetail tr:hover {
+  background-color: #FFCC99;    /* マウスオーバー時の行の背景色 */
+}
+
+
+.resultTblDetail tr td{
+    /*border: 2px solid #000000;*/
+    vertical-align: middle;
+    word-wrap: break-word;
+    white-space:nowrap;
+        padding-left:10px;
+    padding-right:10px;
 }
 
 .popupHeader {
@@ -54,115 +268,46 @@ popup */
     color:rgb(255, 255, 255);
 }
 
-.popupMain {
-    width:1880px;
-    height:600px;
-    overflow-x:auto;
+ul {
+    list-style: none;
 }
 
-.resultTblHead tr th{
-    height: 60px;
-    background-color: rgb(9, 9, 9);
-    border: 2px solid #000000;
-    vertical-align: middle;
-    font-weight: normal;
-    white-space:nowrap;
-    /*font-size:20px;*/
+.searchResultDetail {
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+    overflow: auto;
+    height: 550px;
 }
 
-.resultTblDetail{
+#SC9L00402_Loading {
+    position: absolute;
+    left: 0px;
+    top: 0px;
     width: 100%;
-    height: 60px;
-    table-layout: auto;
-    border-collapse: collapse;
-    font-size: 20px;
-    text-align: left;
+    height: 100%;
+    display: none;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
 }
 
-.resultTblDetail td:first-of-type{
-    text-indent:10px;
+#imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
 }
 
-.resultTblDetail tr{
-    height: 60px;
-    background-color: rgb(235, 235, 235);
-    color: #000000;
-}
-
-.resultTblDetail tr:nth-child(even){
-    background-color: rgb(245, 245, 245);
-}
-
-.resultTblDetail tr:hover {
-  background-color: #FFCC99;    /* マウスオーバー時の行の背景色 */
-}
-
-
-.resultTblDetail tr td{
-    /*border: 2px solid #000000;*/
-    vertical-align: middle;
-    word-wrap: break-word;
-    white-space:nowrap;
-}
-
-
-.popupContents{
-    background: url("../Image/Common/idg_gradient_contnts.png") repeat-x rgb(51, 51, 51);
-    background-size: contain;
-    height: 100px;
-    line-height: 100px; 
-    color: rgb(255, 255, 255);  
-    font-size: 27px; 
-    border-top-left-radius: 20px;
-    border-top-right-radius: 20px;
-    border-bottom-left-radius: 20px;
-    border-bottom-right-radius: 20px;
-    margin: 10px 10px;
-}
-
-.waitTime{
-    color: rgb(255, 255, 255); 
-    font-size: 60px; 
-	font-family:"ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    text-align: left;
-    margin-left: 30px;
-    height: 100px;
-    line-height: 100px;
-}
-
-.positionTitle{
-    color: rgb(255, 255, 255); 
-    font-size: 40px; 
-	font-family:"ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    text-align: left;
-    display: table-cell;
-    vertical-align: middle;
-    float: left;
-    margin-left: 20px;
-    width: 500px;
-}
-
-.positionTxt{
-    width: 300px;
-    height: 70px;
-	font-family:"ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-	font-size:30px;
-	color:rgba(2,0,0,1);
-    float: right;
-    text-align: center;
-    display: table-cell;
-    vertical-align:middle;
-    margin: 15px 20px;
-    line-height: 70px;
-    border: 1px none;
-    background-color: rgb(255, 255, 255);
-    box-shadow:5px 5px 10px 3px rgba(0, 0, 0, 0.2) inset;
-    box-sizing: border-box;
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .popupFooter{
     height: 50px;
     width: 100%;
+    padding-bottom:25px;
     font-size: 25px;
     text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
     clear:both; 
@@ -179,7 +324,6 @@ popup */
     -webkit-box-pack:        center;
     justify-content:         center;
 }
-
 #popupCancel, #popupWaitInfoPrint{
     width: 200px;
     height: 50px;
@@ -194,10 +338,6 @@ popup */
     background-repeat: no-repeat;
 }
 
-#exePush{
-    position: absolute;
-    top: 0px;
-    left: 1720px;
-    width: 200px;
-    height: 80px;
+.align_right {
+    text-align: right;
 }

@@ -116,9 +116,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     evidence.WriteLine("No,ゲートカメラ検知時間,受付日時,受付時来店目的名称,車両ID,陸支,車種,業態,登録NO,洗車NO,洗車計画日,予約ID,予約区分,連携区分,作業完了予定時間,作業ステータスコード,作業実績ＮＯ,整備開始実績日時,整備終了実績日時,整備ステータス,洗車開始実績日時,洗車終了実績日時,洗車ステータス,洗車作業社員コード,拭き上げ開始実績日時,拭き上げ終了実績日時,拭き上げステータス,拭き上げ作業社員コード,来店通知ID_洗車リスト,来店通知ID_車両ステータス");
 
                     var detail = this.Context.SC9L20117Service.GetWashCarInfo();
+                    var i = 0;
                     foreach (var item in detail)
                     {
-                        evidence.WriteLine("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25},{26},{27},{28},{29}", item.Rownum
+                        i++;
+                        evidence.WriteLine("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25},{26},{27},{28},{29}",
+                                      i
                                     , item.DtKenti
                                     , item.DtUketsike
                                     , item.MjUmokuteki
@@ -155,7 +158,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Directory.Delete(folderPath, true);
                 return File(fileBytes, System.Net.Mime.MediaTypeNames.Application.Octet, fileName);
         }
-
 
         #endregion
     }

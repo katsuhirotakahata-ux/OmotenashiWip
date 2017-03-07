@@ -3,7 +3,7 @@ $(function(){
     var target;
 
     // Popup Cancelボタン押下
-    $('#popupCancel').on('click', function(e){
+    $('#popupCancel,.closebtn').on('click', function (e) {
 
         // メイン画面を閉じる
         if (window.parent.SC9L20117 == undefined || (typeof window.parent.SC9L20117.Cancel) !== "function") {

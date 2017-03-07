@@ -23,7 +23,7 @@ SC9L20117.controllerPath = '/SC9L20117';
 SC9L20117.CallBackCancel = null;
 
 // 
-var frame = null;
+SC9L20117.frame = null;
 
 /**
  * 洗車待ち時間表示画面表示処理
@@ -33,15 +33,15 @@ SC9L20117.Show = function (callBackLoadComplete, callBackCancel) {
     // callback関数を保持
     SC9L20117.CallBackCancel = callBackCancel;
 
-    // iFrame生成
-    frame = $('<iframe id="POPUP_SC9L20117" class="popup" src="' + SC9L20117.controllerPath + '/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    // iSC9L20117.frame生成
+    SC9L20117.frame = $('<iframe id="POPUP_SC9L20117" class="popup" src="' + SC9L20117.controllerPath + '/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     // Css設定
     SC9L20117.SetCss();
 
-    $("body").append(frame);
+    $("body").append(SC9L20117.frame);
 
-    frame.load(function () {
+    SC9L20117.frame.load(function () {
         $(this).show();
         if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
             callBackLoadComplete();
@@ -63,7 +63,7 @@ SC9L20117.Cancel = function () {
  * 洗車待ち時間表示画面閉じる処理
  */
 SC9L20117.Hide = function () {
-    frame.hide();
+    SC9L20117.frame.hide();
 
     // 削除する前にフォーカスをセットする
     var dummyText = $('<input type="text" />');
@@ -72,17 +72,17 @@ SC9L20117.Hide = function () {
     dummyText.remove();
 
     setTimeout(function () {
-        frame.remove();
+        SC9L20117.frame.remove();
     }, 500);
 }
 
 SC9L20117.SetCss=function() {
-    frame.css("position", "absolute");
-    frame.css("z-index", "501");
-    frame.css("width", "1890px");
-    frame.css("height", "720px");
-    frame.css("top", "50%");
-    frame.css("left", "50%");
-    frame.css("margin", "-520px 0 0 -945px");
-    frame.css("display", "none");
+    SC9L20117.frame.css("position", "absolute");
+    SC9L20117.frame.css("z-index", "501");
+    SC9L20117.frame.css("width", "1890px");
+    SC9L20117.frame.css("height", "970px");
+    SC9L20117.frame.css("top", "50%");
+    SC9L20117.frame.css("left", "50%");
+    SC9L20117.frame.css("margin", "-380px 0 0 -945px");
+    SC9L20117.frame.css("display", "none");
 }
