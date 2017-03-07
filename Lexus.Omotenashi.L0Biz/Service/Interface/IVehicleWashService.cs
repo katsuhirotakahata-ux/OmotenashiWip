@@ -52,6 +52,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttId"></param>
         /// <param name="WashCompTime"></param>
         /// <returns></returns>
+        [Obsolete]
         WashWaitInfo SetReservWash(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId, DateTime WashCompTime);
 
         /// <summary>
