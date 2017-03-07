@@ -415,7 +415,6 @@
     <Content Include="Image\Common\MngIconParking.png" />
     <Content Include="Image\Common\MngIconStaff.png" />
     <Content Include="Image\Common\MngIconStore.png" />
-    <Content Include="Image\Common\waitBtnImg.png" />
     <Content Include="Image\Common\walkIn.png" />
     <Content Include="Image\header.png" />
     <Content Include="Image\log.png" />
