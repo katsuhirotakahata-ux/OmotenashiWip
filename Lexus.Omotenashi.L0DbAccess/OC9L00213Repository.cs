@@ -182,8 +182,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" ) T5 ");
                 sql.AppendLine("  WHERE NOT EXISTS (  ");
                 sql.AppendLine("        SELECT *  ");
-                sql.AppendLine("          FROM TVWL227T T6 ");
-                sql.AppendLine("         WHERE T5.CD_KAOTUTI = T6.CD_KAOTUTI ");
+                sql.AppendLine("          FROM TVWL225T T1 ");
+                sql.AppendLine("         INNER JOIN TVWL227T T2 ");
+                sql.AppendLine("            ON T2.CD_RTT = T1.CD_RTT ");
+                sql.AppendLine("         INNER JOIN TVWL226T T3 ");
+                sql.AppendLine("           ON T3.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                sql.AppendLine("        WHERE T1.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("          AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30) ");
+                sql.AppendLine("          AND T5.CD_GROUP = T3.CD_GROUP ");
                 sql.AppendLine("  ) ");
 
                 if (JogaiKaoTutiId != null && JogaiKaoTutiId.Count() >= 0)
@@ -217,6 +223,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
                 command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
                 command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
+
+                command.Add(":DT_KENTI_ST", DateTime.Today);
+                command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
 
                 // 実行
                 this.Fill(dt, command);
