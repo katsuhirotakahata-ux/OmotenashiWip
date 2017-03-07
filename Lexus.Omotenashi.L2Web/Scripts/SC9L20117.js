@@ -17,4 +17,18 @@ $(function(){
 
         location.href = "../SC9L20117/print"
     });
+
+    $('#popupReload').on('click', function (e) {
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "../SC9L20117/Reload",
+            data: {
+            },
+            success: function (data) {
+                $("#Detail").html(data);
+            }
+        });
+    });
 });

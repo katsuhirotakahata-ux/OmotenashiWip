@@ -89,6 +89,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
         }
 
+        public ActionResult Reload()
+        {
+            //洗車待ち時間情報を取得する
+            this.Model.detail = this.Context.SC9L20117Service.GetWashCarInfo();
+            return PartialView("Detail", Model);
+        }
+
         public FileResult print()
         {
                 // 出力フォルダ

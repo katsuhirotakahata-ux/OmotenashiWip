@@ -628,6 +628,7 @@
       <SubType>Code</SubType>
     </Content>
     <Content Include="Views\SC9L20117\Index.cshtml" />
+    <Content Include="Views\SC9L20117\Detail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
