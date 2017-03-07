@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    ELSE L313T.CD_WASHSTAT");
             sb.AppendLine("    END CD_WASHSTAT");
             sb.AppendLine("  , L313T.CD_WASHSYAIN AS CD_WASHSYAIN");
-            sb.AppendLine("  , L224VAWASH.KJ_SYAINMEI AS KJ_WASHSYAIN");
+            sb.AppendLine("  , CASE WHEN L224VAWASH.KJ_SYAINMEI IS NOT NULL THEN L313T.CD_WASHSYAIN|| '：' ||L224VAWASH.KJ_SYAINMEI ELSE L313T.CD_WASHSYAIN END  AS KJ_WASHSYAIN");
             sb.AppendLine("  , L313T.DT_WIPEST AS DT_WIPEST");
             sb.AppendLine("  , L313T.DT_WIPEED AS DT_WIPEED");
             sb.AppendLine("  , CASE");
@@ -125,7 +125,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    ELSE L313T.CD_WIPESTAT");
             sb.AppendLine("    END CD_WIPESTAT");
             sb.AppendLine("  , L313T.CD_WIPESYAIN AS CD_WIPESYAIN");
-            sb.AppendLine("  , L224VWIPE.KJ_SYAINMEI AS KJ_WIPESYAIN");
+            sb.AppendLine("  , CASE WHEN L224VWIPE.KJ_SYAINMEI IS NOT NULL THEN L313T.CD_WIPESYAIN|| '：' ||L224VWIPE.KJ_SYAINMEI ELSE L313T.CD_WIPESYAIN END AS KJ_WIPESYAIN");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL315T L315T");
             sb.AppendLine("  LEFT JOIN TVWL306T L306T");
