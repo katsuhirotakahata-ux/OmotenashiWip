@@ -190,7 +190,7 @@ select,.popupButton,.popupButton2,.closebtn {
     vertical-align: middle;
     font-weight: normal;
     white-space:nowrap;
-    /*font-size:20px;*/
+    font-size:20px;
     padding-left:10px;
     padding-right:10px;
 }
@@ -278,7 +278,7 @@ ul {
     height: 550px;
 }
 
-#SC9L00402_Loading {
+#SC9L20117_Loading {
     position: absolute;
     left: 0px;
     top: 0px;

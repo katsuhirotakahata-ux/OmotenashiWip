@@ -80,7 +80,7 @@ SC9L20117.SetCss=function() {
     SC9L20117.frame.css("position", "absolute");
     SC9L20117.frame.css("z-index", "501");
     SC9L20117.frame.css("width", "1890px");
-    SC9L20117.frame.css("height", "970px");
+    SC9L20117.frame.css("height", "775px");
     SC9L20117.frame.css("top", "50%");
     SC9L20117.frame.css("left", "50%");
     SC9L20117.frame.css("margin", "-380px 0 0 -945px");

@@ -19,7 +19,7 @@ $(function(){
     });
 
     $('#popupReload').on('click', function (e) {
-
+        SC9L20117.ShowLoading();
         $.ajax({
             type: "POST",
             cache: false,
@@ -28,7 +28,26 @@ $(function(){
             },
             success: function (data) {
                 $("#Detail").html(data);
+                SC9L20117.CloseLoading();
             }
         });
     });
 });
+SC9L20117 = {}
+// ローディングアイコン表示
+SC9L20117.ShowLoading = function () {
+    $("#SC9L20117_Loading").show();
+
+    setTimeout(function () {
+        $("#SC9L20117_Loading").css("z-index", "5000");
+    }, 100);
+}
+
+// ローディングアイコン非表示
+SC9L20117.CloseLoading = function () {
+    $("#SC9L20117_Loading").hide();
+
+    setTimeout(function () {
+        $("#SC9L20117_Loading").css("z-index", "0");
+    }, 100);
+}

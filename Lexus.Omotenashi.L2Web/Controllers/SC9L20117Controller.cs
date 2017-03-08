@@ -89,6 +89,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 更新ボタン押下処理
+        /// </summary>
+        /// <returns></returns>
         public ActionResult Reload()
         {
             //洗車待ち時間情報を取得する
@@ -96,6 +100,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return PartialView("Detail", Model);
         }
 
+        /// <summary>
+        /// CSVファイル出力（ダウンロード）
+        /// </summary>
+        /// <returns></returns>
         public FileResult print()
         {
                 // 出力フォルダ
