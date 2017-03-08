@@ -305,6 +305,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顧客情報更新通知
             ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, NOTIFY_ID, param);
 
+            string strparam = "";
+            foreach (var key in param.Keys)
+                strparam += string.Format("[{0}:{1}]", key, param[key]);
+            Log.Info(string.Format("{0},{1},{2}", FUNC_ID.ToString(), UserId, " Push Notify Send Complete (ID:" + NOTIFY_ID.ToString() + " param:" + strparam + ")"));
+
             return SUCCESS;
         }
 
