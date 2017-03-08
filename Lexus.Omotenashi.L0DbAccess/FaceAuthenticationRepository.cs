@@ -84,7 +84,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     // 登録済みの場合
                     // 登録されている顧客情報を元に、続柄「その他」として来店客リストを作成する
-                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
+                    int result = InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
+
+                    if (result == 0)
+                    {
+                        // 作成されていない場合
+                        // 顧客IDを新規採番し、続柄「その他」として来店客リストを作成
+                        InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other, 0);
+                    }
                 }
             }
             else
@@ -108,7 +115,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         // 登録済みの場合
                         // 登録されている顧客情報を元に、続柄「その他」として来店客リストを作成する
-                        InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
+                        int result = InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
+
+                        if (result == 0)
+                        {
+                            // 作成されていない場合
+                            // 顧客IDを新規採番し、続柄「その他」として来店客リストを作成
+                            InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other, 0);
+                        }
                     }
                 }
                 else
@@ -294,7 +308,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         // 登録済みの場合
                         // 登録されている顧客情報を元に、指定された続柄で来店客リストを作成する
-                        InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+                        int result = InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+
+                        if (result == 0)
+                        {
+                            // 作成されていない場合
+                            // 顧客IDを新規採番し、続柄「その他」として来店客リストを作成
+                            InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn, 0);
+                        }
                     }
                 }
                 else
