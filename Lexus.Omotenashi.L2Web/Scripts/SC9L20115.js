@@ -1201,6 +1201,9 @@ function GetModoriTime(targetChip) {
 
             // 来店エリア更新
             ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+            // 洗車待ち時間更新
+            ReloadCarWaitTime();
         });
     }
     else
