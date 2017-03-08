@@ -425,5 +425,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_WASHMOTO")]
         public string KbWashMoto { get; set; }
+
+        /// <summary>
+        /// 類似予約有無フラグ
+        /// </summary>
+        [Column("FG_RUIJIYOYAKU")]
+        public string FgRuijiyoyaku { get; set; }
     }
 }

@@ -14,10 +14,15 @@ var isOperation = false;
 // 操作中フラグ
 var isDeleteFaceChip = false;
 
+var task;
+
 SC9L20115 = {
     CONST: {
         // Cookieのキー名称(表示対象ゲートカメラ)
         KEY_GATE_CAMERA: "EXCLUDED_GATE_CAMERA_LIST",
+
+        // Cookieのキー名称(表示対象顔カメラ)
+        KEY_FACE_CAMERA: "EXCLUDED_FACE_CAMERA_LIST",
 
         // ローディングアイコン種別：画面全体
         LOAD_TYPE_ALL: "1",
@@ -26,7 +31,9 @@ SC9L20115 = {
         LOAD_TYPE_VISIT: "2",
 
         // ローディングアイコン種別：顔画像エリア
-        LOAD_TYPE_FACE: "3"
+        LOAD_TYPE_FACE: "3",
+
+        FG_RUIJIYOYAKU_Have:""
     },
     ACTIONS : {
         // 受付詳細を開く際の排他制御
@@ -39,6 +46,8 @@ SC9L20115 = {
         FACECHIP_DELETE: "",
         // ゲートカメラ情報取得
         GET_GATECAMERAINFO: "",
+        // 来店通知チップ非通知解除
+        GET_FACECAMERAINFO: "",
         // 来店通知チップ非通知解除
         HITUTICANCEL_VISITCHIP: "",
         // 受付完了
@@ -133,6 +142,13 @@ $(function () {
             $('#overlay').hide();
         }
 
+        // 顔カメラ設定画面
+        if ($('#FaceCameraSetting').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#FaceCameraSetting').hide();
+            $('#overlay').hide();
+        }
+
         // 非通知表示設定画面
         if ($('#POPUP_SC9L20124').is(':visible')) {
             // 表示中の場合は閉じる
@@ -158,6 +174,13 @@ $(function () {
             // 表示中の場合は閉じる
             SC9L20145ClosePopUp();
         }
+
+        // 非通知設定管理(顔認証)
+        if ($('#POPUP_SC9L20117').is(':visible')) {
+            $('#overlay').hide();
+            // 表示中の場合は閉じる
+            SC9L20117.Hide();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -179,6 +202,23 @@ $(function () {
                 // エリア更新
                 ReloadAll();
             },
+            function () {
+                $('#overlay').hide();
+
+                // エリア更新
+                ReloadAll();
+            });
+    });
+
+    //洗車待ち時間表示
+    $(document).on("click", "#MngBtnCarWash", function () {
+
+        $('#divLoadingIcon').show();
+
+        SC9L20117.Show(function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+        },
             function () {
                 $('#overlay').hide();
 
@@ -286,13 +326,40 @@ $(function () {
         }
     });
 
+    //顔カメラ設定ボタン押下
+    $("#FaceCameraSettingBtn").on("click", function () {
+        if ($('#FaceCameraSetting').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#FaceCameraSetting').hide();
+            $('#overlay').hide();
+        }
+        else {
+            // 顔カメラ情報取得
+            var gkList = GetDispFaceCameraInfo();
+
+            // アンドン情報取得        
+            var postParam = {
+                cameraList: gkList
+            };
+
+            L2Common.executePost(
+                SC9L20115.ACTIONS.GET_FACECAMERAINFO,
+                postParam
+            ).done(function (data) {
+                $("#FaceCameraSetting").html(data);
+                $("#FaceCameraSetting").show();
+                $('#overlay').show();
+            });
+        }
+    });
+
     // 登録ボタン押下(カメラ設定)
     $(document).on("click", "#CameraRegistBtn", function () {
 
         var cameraList = "";
 
         var isfast = true;
-        $(".settingChkBox").each(function (i, elem) {
+        $("#GateCameraSetting .settingChkBox").each(function (i, elem) {
             if (!$(elem).is(":checked")) {
                 var per = $(elem).parents('.settingChip').find(".CdGcamera").val();
 
@@ -315,6 +382,36 @@ $(function () {
 
         // 来店エリア更新
         ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    });
+
+    /////////////////////////////////////////////////////////////////////////
+    $(document).on("click", "#FaceCameraRegistBtn", function () {
+
+        var cameraList = "";
+
+        var isfast = true;
+        $("#FaceCameraSetting .settingChkBox").each(function (i, elem) {
+            if (!$(elem).is(":checked")) {
+                var per = $(elem).parents('.settingChip').find(".CdGcamera").val();
+
+                if (isfast) {
+                    cameraList = cameraList + per;
+                    isfast = false;
+                }
+                else {
+                    cameraList = cameraList + ',' + per;
+                }
+            }
+        });
+
+        // cookieへ保持
+        $.cookie(SC9L20115.CONST.KEY_FACE_CAMERA, cameraList, { expires: 3000 });
+
+        $("#FaceCameraSetting").hide();
+        $('#overlay').hide();
+
+        // 顔認証更新
+        ReloadFaceArea(false);
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -404,6 +501,13 @@ $(function () {
             return;
         }
 
+        if ($("#item_FgRuijiyoyaku", targetChip).val() == SC9L20115.CONST.FG_RUIJIYOYAKU_Have) {
+            if ($("input[name='cstNameRdo']:checked", targetChip).length == 0) {
+                alert($("#MSG20115010").val());
+                return;
+            }
+        }
+
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
@@ -420,7 +524,9 @@ $(function () {
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
             ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
             RaitenMokutekiKbn: $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki"),
-            YoteiFlg: $(targetChip).find("#YoyokuFlg").val()
+            YoteiFlg: $(targetChip).find("#YoyokuFlg").val(),
+            FgRuijiyoyaku: $(targetChip).find("#FgRuijiyoyaku").val(),
+            YoyakuCd: $(targetChip).find("input[type='radio']:checked").data("yoyakucd")
         };
 
         L2Common.executePost(
@@ -462,7 +568,9 @@ $(function () {
             RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
             MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
-            ModoriTime: $(targetChip).find(".hkYoteiTime").val()
+            ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
+            FgRuijiyoyaku: $(targetChip).find("#FgRuijiyoyaku").val(),
+            YoyakuCd: $("input[name='cstNameRdo']:checked", targetChip).data("yoyakucd")
         };
 
         L2Common.executePost(
@@ -940,7 +1048,8 @@ function ReloadFaceArea(isDispLoading) {
 
     // 顔情報エリア情報取得        
     var postParam = {
-        timeType: $("#raitenKbn").val()
+        timeType: $("#raitenKbn").val(),
+        cameraList: GetDispFaceCameraInfo()
     };
 
     L2Common.executePost(
@@ -952,6 +1061,21 @@ function ReloadFaceArea(isDispLoading) {
     }).always(function (data) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     });
+
+    //グループ顔ポップアップ閉じる
+    $(".FacePopup").remove();
+}
+
+function ReloadFaceAreaForPushReload(isDispLoading) {
+
+    if ($(".FacePopup").length != 0) {
+        setTimeout(function () {
+            ReloadFaceAreaForPushReload(isDispLoading);
+        }, 100);
+        return false;
+    }
+
+    ReloadFaceArea(isDispLoading);
 }
 
 // 全エリアのリロード処理
@@ -974,6 +1098,18 @@ function ReloadAll()
 function GetDispGateCameraInfo() {
 
     var camera = $.cookie(SC9L20115.CONST.KEY_GATE_CAMERA);
+
+    if (camera == null || camera == "") {
+        return [];
+    }
+
+    return camera.split(",");
+}
+
+// cookieに保持している表示対象の顔カメラ情報を取得する
+function GetDispFaceCameraInfo() {
+
+    var camera = $.cookie(SC9L20115.CONST.KEY_FACE_CAMERA);
 
     if (camera == null || camera == "") {
         return [];
@@ -1065,6 +1201,9 @@ function GetModoriTime(targetChip) {
 
             // 来店エリア更新
             ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+            // 洗車待ち時間更新
+            ReloadCarWaitTime();
         });
     }
     else
@@ -1139,7 +1278,7 @@ function PushReload(tutiId, cameraCode) {
 
     // 顔認識エリアを更新する場合
     if (setList[1] == "1") {
-        ReloadFaceArea(true);
+        ReloadFaceAreaForPushReload(true);
     }
 
     // 現在選択中の来店通知タブを取得
@@ -1286,4 +1425,26 @@ function CommonColsePopUp(iframe) {
     setTimeout(function () {
         iframe.remove();
     }, 1000);
+}
+
+//来店通知チップの顧客検索ボタン押下
+function ShowSC9L00402Popup() {
+
+    $('#divLoadingIcon').show();
+
+    SC9L00402.Show("1",
+        function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+        },
+        function (cstId, vclId) {
+            $('#overlay').hide();
+            // 来店エリア更新
+            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+        },
+        function () {
+            $('#overlay').hide();
+            // 来店エリア更新
+            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+        });
 }

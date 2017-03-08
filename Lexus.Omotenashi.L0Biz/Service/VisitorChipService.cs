@@ -11,6 +11,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VisitorChip;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -37,7 +38,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         public enum ErrCode
         {
-            OK = 0                            /* Errなし                    */
+            OK = 0,                           /* Errなし                    */
+            NG = 1                            /* Errあり                    */
         }
         /// <summary>
         /// 登録可能なチップの最大数
@@ -86,8 +88,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="operationKb"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? chipNo, string operationKb, string areaCd = null)
+        public CopyChipResult SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? chipNo, string operationKb, string areaCd = null)
         {
+            // コピー及び統合結果登録クラス
+            CopyChipResult res = new CopyChipResult(){};
+            res.Result = (int)ErrCode.NG;
+
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, operationKb:{5}"
                                     , kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo, operationKb));
@@ -119,7 +125,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
 
                     // コピーチップ作成
-                    SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, cstmrCd, orgChip);
+                    res = SetChipDataCopy(res, kaisyaCd, tenpoCd, rttCd, cstmrCd, orgChip);
+                    res.Result = (int)ErrCode.OK;
+
                     break;
                 case OPERATION_MERGE:     // 統合
                     // 統合する際に、エリアコードはnull許可しない
@@ -127,6 +135,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         throw new ArgumentException("Argment Err (ChipNo)");
 
                     SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd, chipNo.Value);
+
+                    res.Result = (int)ErrCode.OK;
                     break;
                 default:
                     // 設定エラー
@@ -134,6 +144,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Trace(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return res;
         }
 
         /// <summary>
@@ -145,33 +157,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        private void SetChipDataCopy(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal chipNo)
+        private CopyChipResult SetChipDataCopy(CopyChipResult res, string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal chipNo)
         {
+            // param String
+            string param = string.Format("param: kaisyaCd:{0} tenpoCd:{1} rttCd:{2} chipNo:{3}", kaisyaCd, tenpoCd, rttCd.ToString(), chipNo.ToString());
+
             int chipMaxNo = 2;         /* No1はメインチップで使用のため、2から採番 */
 
             // チップの最大数を取得
             SqlTraceLog(LogDiv.SQL_START, "GetVisitorMaxChipNo");
             int ret = DbContext.VisitorChipRepository.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetVisitorMaxChipNo");
+
             if (ret != 0) {
                 // チップNoが99か確認
                 chipMaxNo = ret;
                 if (chipMaxNo >= MAX_CHIP_NO)
-                    throw new ApplicationException("Copy Chip Create Err (AC9L30322 GetVisitorMaxChipNo " + "パラメータ:" + "ChipMaxNo:" + chipMaxNo);
+                    throw new ApplicationException("Copy Chip Create Err (AC9L30322 GetVisitorMaxChipNo " + param);
 
                 // チップNoを採番
                 chipMaxNo++;
             }
 
             // コピーチップを作成
+            SqlTraceLog(LogDiv.SQL_START, "SetChipDataCopy");
             int cnt = DbContext.VisitorChipRepository.SetChipDataCopy(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo, chipMaxNo);
             if (cnt <= 0)
-                throw new ApplicationException("DB Insert Err (AC9L30322 SetChipDataCopy " +
-                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-                                                               " tenpoCd:" + tenpoCd +
-                                                               " rttCd:" + rttCd.ToString() +
-                                                               " chipNo:" + chipNo.ToString() +
-                                                               " ChipMaxNo:" + chipMaxNo.ToString());
+                throw new ApplicationException("DB Insert Err (AC9L30322 SetChipDataCopy " + param + " ChipMaxNo:" + chipMaxNo.ToString());
+
+            // コピーチップNoを結果に登録
+            res.CopyChipNo = chipMaxNo;
+
+            return res;
         }
 
         /// <summary>

@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Data;
 using System.Globalization;
 using System.Linq;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -18,7 +16,6 @@ using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.DTO.Transaction;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
@@ -845,7 +842,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var integration = "1";
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, -1, chipNo, integration, areaCd);
+            var result = l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, -1, chipNo, integration, areaCd);
+
+            if (result.Result == ReturnCode.SUCCESS)
+            {
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(ck.KaisyaCd, ck.TenpoCd, rttId);
+            }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;

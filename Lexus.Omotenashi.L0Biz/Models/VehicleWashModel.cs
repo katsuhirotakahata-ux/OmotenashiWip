@@ -345,28 +345,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         }
 
         /// <summary>
-        /// 割当済み時間数(分)を取得する
-        /// </summary>
-        /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
-        /// <returns></returns>
-        public int GetUseTime(int min)
-        {
-            // この時間帯がいっぱいか確認する
-            if (this.IsFull(min) == true)
-            {
-                return 60;
-            }
-            else if (schedule.All(s => s.data.Count == 0))
-            {
-                return 0;
-            }
-            else
-            {
-                return schedule.Where(s => s.data.Count > 0 && s.StartTime.Minute > min).Select(s => param.GetSpecTime()).Sum();
-            }
-        }
-
-        /// <summary>
         /// 現在時刻からの空きがあるかを確認する
         /// </summary>
         /// <param name="TargetTime">Default:0分、以外:現在時刻</param>
@@ -385,30 +363,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
                 }
             }
             return ret;
-        }
-
-        /// <summary>
-        /// 全要素の所要時間
-        /// </summary>
-        /// <returns></returns>
-        public int CalcReqTime()
-        {
-            return CalcReqTime(schedule.First().StartTime);
-        }
-
-        /// <summary>
-        /// 基準時間から見た所要時間
-        /// </summary>
-        /// <param name="target">基準時間</param>
-        /// <returns></returns>
-        public int CalcReqTime(DateTime target)
-        {
-            // 基準時以降の枠を抽出
-            var after = schedule.Where(s => s.StartTime > target);
-            // 割当済みの枠を抽出
-            var uses = after.Where(s => s.Used).Count();
-            // 割当済みの枠数と1台当たりの必要時間から所要時間を算出
-            return uses * param.GetSpecTime();
         }
     }
 
@@ -435,7 +389,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 所属時間帯の1台にかかる洗車時間分数
         /// </summary>
-        public int HourPerAmount { get; set; }
+        public double HourPerAmount { get; set; }
 
         /// <summary>
         /// 割当済みかのフラグ

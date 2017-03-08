@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 引数[status]と一致する場合Ture
         /// 上記以外の場合 False
         /// </returns>
-        bool KaoTutiRirekiStatusCheck(decimal kaoTutiId, string status);
+        bool KaoTutiRirekiStatusCheck(decimal kaoTutiId, string[] statusCdList);
 
         /// <summary>
         /// 顔通知情報の紐づけチェック
@@ -83,5 +83,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
         DataTable GetRaitenKyakuList(decimal raitenTutiId);
+
+        /// <summary>
+        /// 顔画像の削除処理
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns></returns>
+        void FacePicDelete(decimal cdKaoTuti);
+
+        /// <summary>
+        /// 顔画像の非通知処理
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns></returns>
+        void FacePicNonNotification(decimal cdKaoTuti);
     }
 }

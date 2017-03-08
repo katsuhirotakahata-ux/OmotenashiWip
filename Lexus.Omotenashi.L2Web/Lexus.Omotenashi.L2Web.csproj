@@ -154,6 +154,7 @@
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Controllers\SC9L20145Controller.cs" />
+    <Compile Include="Controllers\SC9L20117Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -245,6 +246,21 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\close.png">
       <Link>Image\close.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\bunkatu.png">
+      <Link>Image\Common\bunkatu.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\button_black.png">
+      <Link>Image\Common\button_black.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\button_blue.png">
+      <Link>Image\Common\button_blue.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\button_gray.png">
+      <Link>Image\Common\button_gray.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\button_yellow.png">
+      <Link>Image\Common\button_yellow.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
     </Content>
@@ -253,6 +269,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_logo.png">
       <Link>Image\lexus_logo.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\LoadingIcon.png">
+      <Link>Image\LoadingIcon.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\no_image.png">
       <Link>Image\no_image.png</Link>
@@ -316,6 +335,7 @@
     <Content Include="Content\L2Common_PC.css" />
     <Content Include="Content\L2Common_PopUp.css" />
     <Content Include="Content\Management_PC.css" />
+    <Content Include="Content\SC9L20117.css" />
     <Content Include="Content\SC9L20115.css" />
     <Content Include="Content\SC9L20116.css" />
     <Content Include="Content\SC9L20121.css" />
@@ -368,15 +388,19 @@
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
+    <Content Include="Image\Common\ChipIcon03.png" />
+    <Content Include="Image\Common\closebtn.png" />
+    <Content Include="Image\Common\Facebook.png" />
     <Content Include="Image\Common\FaceCancel.png" />
     <Content Include="Image\Common\Answering.png" />
     <Content Include="Image\Common\arrow_left.png" />
     <Content Include="Image\Common\arrow_right.png" />
     <Content Include="Image\Common\btn_smb.png" />
-    <Content Include="Image\Common\bunkatu.png" />
     <Content Include="Image\Common\Complete.png" />
     <Content Include="Image\Common\FaceDel.png" />
+    <Content Include="Image\Common\facelist.png" />
     <Content Include="Image\Common\FaceNoImage.jpg" />
+    <Content Include="Image\Common\FaceReset.png" />
     <Content Include="Image\Common\HurryUp.png" />
     <Content Include="Image\Common\InfoIconBirthdayL.png" />
     <Content Include="Image\Common\InfoIconTodoL.png" />
@@ -393,6 +417,7 @@
     <Content Include="Image\Common\MngIconStaff.png" />
     <Content Include="Image\Common\MngIconStore.png" />
     <Content Include="Image\Common\walkIn.png" />
+    <Content Include="Image\header.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
     <Content Include="Image\SC9L20115\add.png" />
@@ -434,6 +459,7 @@
     <Content Include="Image\SC9L20115\raitenCountBox.png" />
     <Content Include="Image\SC9L20115\seach.png" />
     <Content Include="Image\SC9L20115\search.png" />
+    <Content Include="Image\SC9L20115\search2.png" />
     <Content Include="Image\SC9L20115\setting.png" />
     <Content Include="Image\SC9L20115\tabHeader.png" />
     <Content Include="Image\SC9L20115\Update.png" />
@@ -530,6 +556,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00402\_Detail.cshtml">
       <Link>Views\SC9L00402\_Detail.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FacePopup.cshtml">
+      <Link>Views\Shared\_OC9L00213_FacePopup.cshtml</Link>
+    </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
@@ -539,14 +568,18 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\L2Common.js" />
+    <Content Include="Scripts\SC9L20117.js" />
     <Content Include="Scripts\SC9L20115Draggable.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
+    <Content Include="Scripts\SC9L20117PopUp.js" />
     <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Sound\003.mp3" />
+    <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
+    <Content Include="Views\SC9L20115\_FacePopup.cshtml" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
@@ -595,6 +628,8 @@
     <Content Include="Views\SC9L20145\_Detail.cshtml">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Views\SC9L20117\Index.cshtml" />
+    <Content Include="Views\SC9L20117\Detail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
