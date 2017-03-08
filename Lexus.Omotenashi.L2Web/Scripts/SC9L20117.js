@@ -1,7 +1,7 @@
 $(function(){
 
     var target;
-
+    scrolify($('#tblNeedsScrolling'), 160);
     // Popup Cancelボタン押下
     $('#popupCancel,.closebtn').on('click', function (e) {
 
@@ -28,6 +28,13 @@ $(function(){
             },
             success: function (data) {
                 $("#Detail").html(data);
+                if ($(".resultTblDetail tr").length!=0) {
+                    $("#popupWaitInfoPrint").show();
+                    $("#popupWaitInfoPrint").prev().show();
+                } else {
+                    $("#popupWaitInfoPrint").hide();
+                    $("#popupWaitInfoPrint").prev().hide();
+                }
                 SC9L20117.CloseLoading();
             }
         });
@@ -37,17 +44,11 @@ SC9L20117 = {}
 // ローディングアイコン表示
 SC9L20117.ShowLoading = function () {
     $("#SC9L20117_Loading").show();
-
-    setTimeout(function () {
-        $("#SC9L20117_Loading").css("z-index", "5000");
-    }, 100);
+    $("#SC9L20117_Loading").css("z-index", "5000");
 }
 
 // ローディングアイコン非表示
 SC9L20117.CloseLoading = function () {
     $("#SC9L20117_Loading").hide();
-
-    setTimeout(function () {
-        $("#SC9L20117_Loading").css("z-index", "0");
-    }, 100);
+    $("#SC9L20117_Loading").css("z-index", "0");
 }

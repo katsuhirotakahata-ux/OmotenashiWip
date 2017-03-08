@@ -45,13 +45,13 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , L315T.CD_RTT AS CD_RTT_WASHL");
             sb.AppendLine("  , L306T.CD_RTT AS CD_RTT_CARS");
             sb.AppendLine("  , L225T.MJ_UMOKUTEKI AS MJ_UMOKUTEKI");
-            sb.AppendLine("  , L225T.DT_UKETSIKE AS DT_UKETSIKE");
+            sb.AppendLine("  , CASE WHEN L225T.DT_UKETSIKE IS NOT NULL THEN TO_CHAR(L225T.DT_UKETSIKE,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_UKETSIKE");
             sb.AppendLine("  , L315T.CD_VCL AS CD_VCL");
             sb.AppendLine("  , L225T.KJ_RIKUSIM AS KJ_RIKUSIM");
             sb.AppendLine("  , L225T.KB_NOSYASYU AS KB_NOSYASYU");
             sb.AppendLine("  , L225T.CD_NOGYOTAI AS CD_NOGYOTAI");
             sb.AppendLine("  , L225T.NO_NOSEIRI AS NO_NOSEIRI");
-            sb.AppendLine("  , L225T.DT_KENTI AS DT_KENTI");
+            sb.AppendLine("  , CASE WHEN L225T.DT_KENTI IS NOT NULL THEN TO_CHAR(L225T.DT_KENTI,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_KENTI");
             sb.AppendLine("  , L315T.NO_WASH AS NO_WASH");
             sb.AppendLine("  , L315T.DD_WASHPLAN AS DD_WASHPLAN");
             sb.AppendLine("  , L315T.CD_YOYAKU AS CD_YOYAKU");
@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    WHEN L315T.KB_LINK = '02'");
             sb.AppendLine("    THEN '02:おもてなし'");
             sb.AppendLine("    END AS KB_LINK");
-            sb.AppendLine("  , L315T.DT_WORKCOMP AS DT_WORKCOMP");
+            sb.AppendLine("  , CASE WHEN L315T.DT_WORKCOMP IS NOT NULL THEN TO_CHAR(L315T.DT_WORKCOMP,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_WORKCOMP");
             sb.AppendLine("  , CASE");
             sb.AppendLine("    WHEN L306T.CD_STTSWORK = '10'");
             sb.AppendLine("    THEN '10：整備待ち'");
@@ -89,8 +89,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    THEN '32：拭上完了'");
             sb.AppendLine("    END AS CD_STTSWORK");
             sb.AppendLine("  , L313T.NO_WORKACT AS NO_WORKACT");
-            sb.AppendLine("  , L313T.DT_MAINTST AS DT_MAINTST");
-            sb.AppendLine("  , L313T.DT_MAINTED AS DT_MAINTED");
+            sb.AppendLine("  , CASE WHEN L313T.DT_MAINTST IS NOT NULL THEN TO_CHAR(L313T.DT_MAINTST,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_MAINTST");
+            sb.AppendLine("  , CASE WHEN L313T.DT_MAINTED IS NOT NULL THEN TO_CHAR(L313T.DT_MAINTED,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_MAINTED");
             sb.AppendLine("  , CASE");
             sb.AppendLine("    WHEN L313T.CD_MAINTSTAT = '01'");
             sb.AppendLine("    THEN '01:待ち'");
@@ -100,8 +100,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    THEN '30:完了'");
             sb.AppendLine("    ELSE L313T.CD_MAINTSTAT");
             sb.AppendLine("    END CD_MAINTSTAT");
-            sb.AppendLine("  , L313T.DT_WASHST AS DT_WASHST");
-            sb.AppendLine("  , L313T.DT_WASHED AS DT_WASHED");
+            sb.AppendLine("  , CASE WHEN L313T.DT_WASHST IS NOT NULL THEN TO_CHAR(L313T.DT_WASHST,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_WASHST");
+            sb.AppendLine("  , CASE WHEN L313T.DT_WASHED IS NOT NULL THEN TO_CHAR(L313T.DT_WASHED,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_WASHED");
             sb.AppendLine("  , CASE");
             sb.AppendLine("    WHEN L313T.CD_WASHSTAT = '01'");
             sb.AppendLine("    THEN '01:待ち'");
@@ -113,8 +113,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    END CD_WASHSTAT");
             sb.AppendLine("  , L313T.CD_WASHSYAIN AS CD_WASHSYAIN");
             sb.AppendLine("  , CASE WHEN L224VAWASH.KJ_SYAINMEI IS NOT NULL THEN L313T.CD_WASHSYAIN|| '：' ||L224VAWASH.KJ_SYAINMEI ELSE L313T.CD_WASHSYAIN END  AS KJ_WASHSYAIN");
-            sb.AppendLine("  , L313T.DT_WIPEST AS DT_WIPEST");
-            sb.AppendLine("  , L313T.DT_WIPEED AS DT_WIPEED");
+            sb.AppendLine("  , CASE WHEN L313T.DT_WIPEST IS NOT NULL THEN TO_CHAR(L313T.DT_WIPEST,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_WIPEST");
+            sb.AppendLine("  , CASE WHEN L313T.DT_WIPEED IS NOT NULL THEN TO_CHAR(L313T.DT_WIPEED,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_WIPEED");
             sb.AppendLine("  , CASE");
             sb.AppendLine("    WHEN L313T.CD_WIPESTAT = '01'");
             sb.AppendLine("    THEN '01:待ち'");

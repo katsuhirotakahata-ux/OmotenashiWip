@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// ゲートカメラ検知時間
         /// </summary>
         [Column("DT_KENTI")]
-        public DateTime DtKenti { get; set; }
+        public string DtKenti { get; set; }
 
         /// <summary>
         /// 来店通知ID_洗車リスト

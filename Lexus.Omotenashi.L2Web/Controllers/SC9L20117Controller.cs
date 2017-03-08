@@ -122,8 +122,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 // ファイル名
-                var id = Thread.CurrentThread.ManagedThreadId;
-                var fileName = string.Format("{0:yyyyMMddHHmmssffff}_{1}.csv", DateTime.Now, id);
+                var fileName = string.Format("{0:yyyyMMddHHmmssffff}.csv", DateTime.Now);
 
                 var @filePath = Path.Combine(folderPath, fileName);
                 using (var evidence = new StreamWriter(filePath, false, System.Text.Encoding.GetEncoding("shift_jis")))

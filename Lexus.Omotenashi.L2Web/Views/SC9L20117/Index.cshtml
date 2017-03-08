@@ -44,7 +44,12 @@
                 @if (Model.detail != null && Model.detail.Count != 0)
                 {
                     <div style="width: 20px"></div>
-                    <div id="popupWaitInfoPrint">CSV出力</div>}
+                    <div id="popupWaitInfoPrint">CSV出力</div>
+                }
+                else { 
+                    <div style="width: 20px" hidden></div>
+                    <div id="popupWaitInfoPrint" hidden>CSV出力</div>
+                }
                 <div style="width: 20px"></div>
                 <div id="popupReload">更新</div>
             </div>
