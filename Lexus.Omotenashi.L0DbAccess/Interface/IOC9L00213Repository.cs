@@ -20,12 +20,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<OC9L00213DTO> GetOC9L00213(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
+        /// 関係者情報を取得
+        /// </summary>
+        /// <param name="vclCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        List<OC9L00213DTO> GetOC9L00213_Kanren(decimal vclCd, decimal cstmrCd);
+
+        /// <summary>
         /// 未紐づけ顔情報リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId);
+        List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId, string[] cameraCdList);
 
         /// <summary>
         /// 来店客リスト作成

@@ -38,15 +38,9 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="timeType">取得時間</param>
+        /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType);
-
-        /// <summary>
-        /// 顔画像情報の削除処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        string DeleteFaceChip(decimal KaoTutiId);
+        SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList, string groupCd = null);
 
         /// <summary>
         /// Push通知処理を実施します。
@@ -56,7 +50,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="cameraCode">更新した来店チップのカメラコード</param>
         /// <param name="TutiIdList">通知IDリスト</param>
-        void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList);
+        void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList, decimal vclCd = 0);
 
         /// <summary>
         /// 来店通知チップ削除処理
@@ -82,6 +76,15 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         List<SC9L20115GateCameraData> GetGateCameraList(string kaisyaCd, string tenpoCd, string[] cameraList);
 
         /// <summary>
+        /// 顔カメラ情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraList">選択中カメラリスト</param>
+        /// <returns>ゲートカメラ情報</returns>
+        List<SC9L20115GateCameraData> GetFaceCameraList(string kaisyaCd, string tenpoCd, string[] cameraList);
+
+        /// <summary>
         /// 来店通知チップの検索処理
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -99,11 +102,5 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <returns>更新結果</returns>
         int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId);
 
-        /// <summary>
-        /// 顔画像チップの非通知設定処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        string FaceChipNonNotifySetting(decimal KaoTutiId);
     }
 }

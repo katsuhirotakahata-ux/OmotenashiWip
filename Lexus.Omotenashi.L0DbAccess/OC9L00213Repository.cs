@@ -75,12 +75,69 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 関係者情報を取得
+        /// </summary>
+        /// <param name="vclCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        public List<OC9L00213DTO> GetOC9L00213_Kanren(decimal vclCd, decimal cstmrCd)
+        {
+
+            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  T3.* ,T6.DT_KENTI,T6.KB_ZOKUGARA");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL011T T1");
+                sb.AppendLine("  INNER JOIN TVWL013T T2");
+                sb.AppendLine("    ON T1.CD_VCL = T2.CD_VCL");
+                sb.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR");
+                sb.AppendLine("  INNER JOIN TVWL010T T3");
+                sb.AppendLine("    ON T2.CD_KANRENCSTMR = T3.CD_CSTMR");
+                sb.AppendLine("  INNER JOIN (");
+                sb.AppendLine("    SELECT");
+                sb.AppendLine("      T5.CD_CSTMR");
+                sb.AppendLine("      , Max(T4.DT_KENTI) AS DT_KENTI");
+                sb.AppendLine("      , T5.KB_ZOKUGARA");
+                sb.AppendLine("    FROM");
+                sb.AppendLine("      TAKADEV.TVWL225T T4");
+                sb.AppendLine("      INNER JOIN TAKADEV.TVWL227T T5");
+                sb.AppendLine("        ON T5.CD_RTT = T4.CD_RTT");
+                sb.AppendLine("    group BY");
+                sb.AppendLine("      T5.CD_CSTMR");
+                sb.AppendLine("      , T5.KB_ZOKUGARA");
+                sb.AppendLine("  ) T6");
+                sb.AppendLine("    ON T2.CD_KANRENCSTMR = T6.CD_CSTMR");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  T1.CD_VCL = :CD_VCL");
+                sb.AppendLine("  AND T1.CD_CSTMR = :CD_CSTMR");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  T6.KB_ZOKUGARA");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_VCL", vclCd);
+                command.Add(":CD_CSTMR", cstmrCd);
+
+                this.Fill(dt, command);
+
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            }
+
+            return list;
+        }
+
+        /// <summary>
         /// 未紐づけ顔情報リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        public List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId)
+        public List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId, string[] cameraCdList)
         {
             List<OC9L00213DTO> list = new List<OC9L00213DTO>();
             DataTable dt = new DataTable();
@@ -95,6 +152,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.MJ_SKAOIMG ");
                 sql.AppendLine("      , T1.MJ_LKAOIMG ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_GROUP ");
+                sql.AppendLine("      , T1.CD_KCAMERA ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
@@ -106,6 +165,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.MJ_SKAOIMG ");
                 sql.AppendLine("      , T1.MJ_LKAOIMG ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_GROUP ");
+                sql.AppendLine("      , T1.CD_KCAMERA ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL010T T2 ");
                 sql.AppendLine("     ON T1.CD_KAOTOROKU = T2.CD_KAOTOROKU ");
@@ -121,14 +182,33 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" ) T5 ");
                 sql.AppendLine("  WHERE NOT EXISTS (  ");
                 sql.AppendLine("        SELECT *  ");
-                sql.AppendLine("          FROM TVWL227T T6 ");
-                sql.AppendLine("         WHERE T5.CD_KAOTUTI = T6.CD_KAOTUTI ");
+                sql.AppendLine("          FROM TVWL225T T1 ");
+                sql.AppendLine("         INNER JOIN TVWL227T T2 ");
+                sql.AppendLine("            ON T2.CD_RTT = T1.CD_RTT ");
+                sql.AppendLine("         INNER JOIN TVWL226T T3 ");
+                sql.AppendLine("           ON T3.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                sql.AppendLine("        WHERE T1.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("          AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30) ");
+                sql.AppendLine("          AND T5.CD_GROUP = T3.CD_GROUP ");
                 sql.AppendLine("  ) ");
 
                 if (JogaiKaoTutiId != null && JogaiKaoTutiId.Count() >= 0)
                 {
                     sql.Append("   AND T5.CD_KAOTUTI NOT IN (");
                     sql.Append(string.Join(",", JogaiKaoTutiId));
+                    sql.AppendLine(")");
+                    sql.AppendLine("  AND T5.CD_GROUP NOT IN (  ");
+                    sql.AppendLine("        SELECT T7.CD_GROUP  ");
+                    sql.AppendLine("          FROM TVWL226T T7 ");
+                    sql.AppendLine("         WHERE T7.CD_KAOTUTI IN ( ");
+                    sql.Append(string.Join(",", JogaiKaoTutiId));
+                    sql.AppendLine("  ) ");
+                    sql.AppendLine(")");
+                }
+                if (cameraCdList != null && cameraCdList.Count() >= 0)
+                {
+                    sql.Append("   AND T5.CD_KCAMERA NOT IN (");
+                    sql.Append(string.Join(",", cameraCdList));
                     sql.AppendLine(")");
                 }
 
@@ -143,6 +223,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
                 command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
                 command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
+
+                command.Add(":DT_KENTI_ST", DateTime.Today);
+                command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
 
                 // 実行
                 this.Fill(dt, command);

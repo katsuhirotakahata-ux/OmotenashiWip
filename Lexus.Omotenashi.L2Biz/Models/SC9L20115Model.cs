@@ -82,14 +82,34 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public List<SC9L20115GateCameraData> GateCameraList { get; set; }
 
         /// <summary>
+        /// 顔カメラ情報リスト
+        /// </summary>
+        public List<SC9L20115GateCameraData> FaceCameraList { get; set; }
+
+        /// <summary>
         /// カメラ設定画面表示フラグ
         /// </summary>
         public string isDispGKSetting { get; set; }
 
         /// <summary>
+        /// 顔カメラ設定画面表示フラグ
+        /// </summary>
+        public string isDispKCSetting { get; set; }
+
+        /// <summary>
+        /// 洗車待ち時間取得間隔
+        /// </summary>
+        public string DelayTime { get; set; }
+
+        /// <summary>
         /// 来店目的未選択時のエラーメッセージ
         /// </summary>
         public string MSG20115009 { get; set; }
+
+        /// <summary>
+        /// 「もしかして選択」未選択時のエラーメッセージ
+        /// </summary>
+        public string MSG20115010 { get; set; }
 
         /// <summary>
         /// 洗車予約を行ったいる際に、削除・非通知に操作をした場合の確認メッセージ

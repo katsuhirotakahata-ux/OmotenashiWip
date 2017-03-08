@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>来店者情報</returns>
         [HttpPost]
-        public object Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo, string TAreaCd)
+        public object Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo, string TAreaCd, decimal SyaryoId, string DisplayType)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, CustomerId:{3}, ChipNo:{4}, TAreaCd:{5}", KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd));
@@ -49,6 +49,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             person.ChipNo = ChipNo;
             person.TAreaCd = TAreaCd;
+            person.DisplayType = DisplayType;
             person.MSG00213001 = Message[Msg.MSG00213001];
 
             // 変更前の来店客リストを取得
@@ -67,22 +68,39 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="KaisyaCode">会社コード</param>
         /// <param name="TenpoCode">店舗コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="DisplayType">表示タイプ 0：来店者情報、1：関係者情報、2：編集不可</param>
         /// <returns>来店者情報</returns>
-        public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo, string TAreaCd)
+        public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal? RaitenTutiId, decimal? CustomerId, string ChipNo, string TAreaCd, decimal? SyaryoId, string DisplayType)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, CustomerId:{3}, ChipNo:{4}, TAreaCd:{5}", KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
-            OC9L00213Model person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, RaitenTutiId);
+            OC9L00213Model person;
+            if (DisplayType == "1")
+            {
+                //関係者情報
+                person = l0Context.OC9L00213.Load((decimal)SyaryoId, (decimal)CustomerId);
+            }
+            else if (DisplayType == "2")
+            {
+                //編集不可
+                person = new OC9L00213Model();
+            }
+            else
+            {
+                //来店者情報
+                person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, (decimal)RaitenTutiId);
+            }
 
             person.ChipNo = ChipNo;
             person.TAreaCd = TAreaCd;
+            person.DisplayType = DisplayType;
             person.MSG00213001 = l0Context.GetMessage.GetMessage(Msg.MSG00213001, KaisyaCode, TenpoCode);
-            person.RaitenTutiId = RaitenTutiId;
+            person.RaitenTutiId = (decimal)RaitenTutiId;
 
             // 変更前の来店客リストを取得
-            List<decimal> befRaitenCastIdList = l0Context.OC9L00213.GetRaitenKyakuList(RaitenTutiId);
+            List<decimal> befRaitenCastIdList = l0Context.OC9L00213.GetRaitenKyakuList((decimal)RaitenTutiId);
             person.BefRaitenCastIdList = string.Join(",", befRaitenCastIdList.ToArray());
             return person;
         }
@@ -233,7 +251,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="KaisyaCode">会社コード</param>
         /// <param name="TenpoCode">店舗コード</param>
         /// <returns></returns>
-        public ActionResult GetFaceAddList(string KaisyaCode, string TenpoCode, string[] JogaiKaoTutiId)
+        public ActionResult GetFaceAddList(string KaisyaCode, string TenpoCode, string[] JogaiKaoTutiId, string[] cameraCdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -250,7 +268,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             try
             {
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
-                this.Model = l0Context.OC9L00213.GetNotPeggingFaceInfoList(KaisyaCode, TenpoCode, JogaiKaoTutiId);
+                this.Model = l0Context.OC9L00213.GetNotPeggingFaceInfoList(KaisyaCode, TenpoCode, JogaiKaoTutiId, cameraCdList);
             }
             catch (Exception e)
             {
@@ -261,6 +279,42 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return PartialView("_OC9L00213_FaceAddList", this.Model);
+        }
+
+        /// <summary>
+        /// 未紐づけ顔画像情報取得
+        /// </summary>
+        /// <param name="KaisyaCode">会社コード</param>
+        /// <param name="TenpoCode">店舗コード</param>
+        /// <returns></returns>
+        public ActionResult GroupFaceArea(string KaisyaCode, string TenpoCode, string[] JogaiKaoTutiId, string groupCd)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            OC9L00213Model model = new OC9L00213Model();
+
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:KaisyaCode=[{0}], TenpoCode=[{1}], JogaiKaoTutiId=[{2}])"
+                , KaisyaCode, TenpoCode, JogaiKaoTutiId == null ? "" : string.Join(",", JogaiKaoTutiId));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+                this.Model = l0Context.OC9L00213.GetNotPeggingFaceInfoList(KaisyaCode, TenpoCode, null, null, groupCd);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_OC9L00213_FacePopup", this.Model);
         }
 
         /// <summary>

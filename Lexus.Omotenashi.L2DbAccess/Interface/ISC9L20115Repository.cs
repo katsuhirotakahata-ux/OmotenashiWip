@@ -21,6 +21,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         DataTable GetGkameraInfoList(string kaisyaCd, string tenpoCd);
 
         /// <summary>
+        /// 顔カメラ情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>ゲートカメラ情報</returns>
+        DataTable GetFaceCameraInfoList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
         /// 来店通知情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -44,8 +51,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="stData">開始日時</param>
         /// <param name="edDate">終了日時</param>
+        /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate);
+        DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate, string[] cameraList);
 
         /// <summary>
         /// 紐づけ済顔情報リストを取得
@@ -59,13 +67,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>アンドン情報</returns>
         DataTable GetAndonInfo(string kaisyaCd, string tenpoCd);
-
-        /// <summary>
-        /// 顔画像チップの削除処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        int DeleteFaceChip(decimal KaoTutiId);
 
         /// <summary>
         /// 来店通知チップ削除処理
@@ -100,34 +101,5 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
         int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string UketukeStatus);
-
-        /// <summary>
-        /// 顔通知履歴のステータスチェック処理
-        /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="statusCdList">チェック対象のステータス</param>
-        /// <returns>
-        /// 引数[kaoTutiId]に該当する顔通知履歴のステータスが
-        /// 引数[status]と一致する場合Ture
-        /// 上記以外の場合 False
-        /// </returns>
-        bool KaoTutiRirekiStatusCheck(decimal kaoTutiId, string[] statusCdList);
-
-        /// <summary>
-        /// 顔通知情報の紐づけチェック
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>
-        /// 引数[KaoTutiId]に該当する顔通知履歴が
-        /// 既に来店通知情報と紐づいている場合Ture
-        /// 上記以外の場合 False
-        /// </returns>
-        bool KaoInfoAssignCheck(decimal KaoTutiId);
-        
-        /// <summary>
-        /// 顔画像チップの非通知設定処理
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <returns>更新結果</returns>
-        int FaceChipNonNotifySetting(decimal KaoTutiId);
-
     }
 }

@@ -97,5 +97,36 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdUkest">受付ステータス</param>
         /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
         int UpdateUketukeStatus(decimal cdRtt, string cdUkest);
+
+        /// <summary>
+        /// 予約情報の取得
+        /// </summary>
+        /// <param name="YoyakuCd">予約ID</param>
+        /// <returns></returns>
+        TVWL101TDTO GetYoyakuData(string YoyakuCd);
+
+        /// <summary>
+        /// 車両情報の取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        TVWL011TDTO GetSyaryoData(decimal raitenTutiId);
+
+        /// <summary>
+        /// 車両情報の更新
+        /// </summary>
+        /// <param name="dto">車両情報のDTO</param>
+        /// <returns>処理結果</returns>
+        int UpdateSyaryoData(TVWL011TDTO dto, decimal syaryoId, decimal kokyakuId);
+
+        /// <summary>
+        /// 来店通知を更新
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="syaryoId">来店通知ID</param>
+        /// <param name="kokyakuId">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        int UpdateRaitenTuti(decimal raitenTutiId, decimal syaryoId, decimal kokyakuId);
+ 
     }
 }
