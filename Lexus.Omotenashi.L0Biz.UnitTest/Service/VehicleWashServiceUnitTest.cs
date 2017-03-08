@@ -231,6 +231,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
 
             var ret = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
             var ret2 = accessor.Invoke("SetReservDetail", cdKaisya, cdTenpo, cdVcl, cdYoyaku, target) as WashWaitInfo;
+
+            Assert.AreNotEqual(ret.WashEndTime, ret2.WashEndTime);
         }
 
         [TestMethod]

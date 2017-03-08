@@ -217,7 +217,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl);
                 DateTime dt = new DateTime(2017, 2, 12);
                 //var ret = l0Service.VehicleWash.SetReservWashSMB(kaisya, "77 ", 13031213, 13031213, dt);
-                var ret = l0Service.VehicleWash.SetReservWash(kaisya, "77 ", "2", 13031213, 13031213 ,13031213, dt);
+                var ret = l0Service.VehicleWash.SetFreeReservWash(kaisya, "77 ", 13031213, 13031213);
 
                 //public int SetReservWashSMB(string cdKaisya, string cdTenpo, decimal cdYoyaku, decimal cdVcl, DateTime WashCompTime)
 
