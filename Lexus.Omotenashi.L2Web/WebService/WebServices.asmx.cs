@@ -1853,7 +1853,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             };
 
             // お出迎え指示リスト
-            List<TVWL020TDTO> list = null;
+            List<string> list = null;
 
             // エビデンス出力
             WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_WELCOME_LIST, rcvTime, true, paraXml);
