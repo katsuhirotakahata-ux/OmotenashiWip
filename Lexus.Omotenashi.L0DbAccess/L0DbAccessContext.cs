@@ -43,6 +43,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IReceptionRepository _ReceptionRepository;
         private ICreateReservationRepository _CreateReservation;
         private INotificationHistoryRepository _NotificationHistory;
+        private IGetCustomerDisplayNameRepository _GetCustomerDisplayName;
         #endregion
 
         #region コンストラクタ
@@ -181,6 +182,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public INotificationHistoryRepository NotificationHistory
         {
             get { return _NotificationHistory ?? (_NotificationHistory = new NotificationHistoryRepository(this)); }
+        }
+        public IGetCustomerDisplayNameRepository GetCustomerDisplayName
+        {
+            get { return _GetCustomerDisplayName ?? (_GetCustomerDisplayName = new GetCustomerDisplayNameRepository(this)); }
         }
         #endregion
     }
