@@ -148,7 +148,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("WHERE");
             sb.AppendLine("  L315T.DD_WASHPLAN = TO_CHAR(SYSDATE, 'yyyyMMdd')");
             sb.AppendLine("  AND L315T.KB_DELETE = '0'");
-            sb.AppendLine("  AND L313T.CD_WIPESTAT NOT IN ('30')");
             sb.AppendLine("  AND L225T.CD_UKEST = '30'");
             sb.AppendLine("ORDER BY");
             sb.AppendLine("  L315T.DT_WORKCOMP ASC");

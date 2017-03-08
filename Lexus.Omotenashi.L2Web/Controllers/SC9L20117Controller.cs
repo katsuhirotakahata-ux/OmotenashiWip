@@ -161,7 +161,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                                     , item.KjWashsyain
                                     , item.DtWipest
                                     , item.DtWipeed
-                                    , item.CdWashstat
+                                    , item.CdWipestat
                                     , item.KjWipesyain
                                     , item.CdRttWashL
                                     , item.CdRttCarS);
