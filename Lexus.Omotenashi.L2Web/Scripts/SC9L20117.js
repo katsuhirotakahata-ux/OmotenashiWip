@@ -1,7 +1,6 @@
 $(function(){
 
     var target;
-    scrolify($('#tblNeedsScrolling'), 160);
     // Popup Cancelボタン押下
     $('#popupCancel,.closebtn').on('click', function (e) {
 
