@@ -42,9 +42,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             {
                 CustomerDisplayNameModel model = context.GetCustomerDisplayNameService.GetCustomerDisplayName(0);
             }
-            catch (WebServiceException e)
+            catch (ArgumentException e)
             {
-                Assert.AreEqual("1101", e.ResultCode);
                 Assert.AreEqual("データ存在エラー", e.Message);
             }
         }

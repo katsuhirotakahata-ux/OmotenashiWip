@@ -34,11 +34,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 予約がない時の表示名
         /// </summary>
         private const string NEW_CUSTOMERS = "新規お客様";
-
-        /// <summary>
-        /// 項目コード：おもてなし顧客基本
-        /// </summary>
-        private const string TVWL010T_CODE = "01";
         #endregion
 
         /// <summary>
@@ -54,7 +49,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // データが取得出来なかった場合、データ存在エラーを返す
             if (dto == null)
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Existence + TVWL010T_CODE, WebServiceUtil.ErrorTypeMessage.Existence);
+                throw new ArgumentException(WebServiceUtil.ErrorTypeMessage.Existence);
             }
 
             // 戻り値作成
