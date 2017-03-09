@@ -28,7 +28,8 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaoImageLPath">顔画像(L)パス</param>
         /// <param name="zyotaiKb">状態区分</param>
         /// <param name="cameraCd">カメラコード</param>
-        void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd);
+        /// <param name="GroupId">グループID</param>
+        void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd, decimal GroupId);
 
         /// <summary>
         /// 顔通知履歴の顔通知ID用にシーケンスを取得
@@ -66,9 +67,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店_客リストを取得する
         /// </summary>
         /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="kaoTorokuId">来店登録ID</param>
+        /// <param name="GroupId">グループID</param>
         /// <returns>取得結果</returns>
-        DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal kaoTorokuId);
+        DataTable GetRaitenKyakuList(decimal? raitenTutiId, decimal GroupId);
 
         /// <summary>
         /// おもてなし_顧客基本を更新する
@@ -105,5 +106,21 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="id">顔通知ID</param>
         /// <returns>顔非通知情報</returns>
         DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd, decimal id);
+
+        /// <summary>
+        /// 既に削除済みの顔情報か確認する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="groupCd">グループID</param>
+        /// <returns></returns>
+        bool IsDeleted(string kaisyaCd, string tenpoCd, decimal groupCd);
+
+        /// <summary>
+        /// 同一グループIDの顔画像が既に来店通知情報に紐づいているか確認する
+        /// </summary>
+        /// <param name="groupCd">グループID</param>
+        /// <returns></returns>
+        bool IsFaceChipAssignToVisitChip(decimal groupCd);
     }
 }

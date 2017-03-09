@@ -42,7 +42,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaoImageLPath">顔画像(L)パス</param>
         /// <param name="zyotaiKb">状態区分</param>
         /// <param name="cameraCd">カメラコード</param>
-        public void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd)
+        /// <param name="GroupId">グループID</param>
+        public void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd, decimal GroupId)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -68,6 +69,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , CD_KCAMERA");
             sql.AppendLine("  , MJ_SSKAOIMG");
             sql.AppendLine("  , KB_SAKUJYO");
+            sql.AppendLine("  , CD_GROUP");
             sql.AppendLine(")");
             sql.AppendLine("VALUES (");
             sql.AppendLine("  :CD_KAOTUTI");
@@ -87,6 +89,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , :CD_KCAMERA");
             sql.AppendLine("  , :MJ_SSKAOIMG");
             sql.AppendLine("  , :KB_SAKUJYO");
+            sql.AppendLine("  , :CD_GROUP");
             sql.AppendLine(")");
 
             command.CommandText = sql.ToString();
@@ -107,6 +110,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_GROUP", GroupId);
 
             this.ExecuteNonQuery(command);
 
@@ -249,9 +253,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店_客リストを取得する
         /// </summary>
         /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="kaoTorokuId">来店登録ID</param>
+        /// <param name="GroupId">グループID</param>
         /// <returns>取得結果</returns>
-        public DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal kaoTorokuId)
+        public DataTable GetRaitenKyakuList(decimal? raitenTutiId, decimal GroupId)
         {
             DataTable dt = new DataTable();
 
@@ -275,18 +279,15 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  , T1.CD_KSNKINO");
                 sql.AppendLine("FROM");
                 sql.AppendLine("  TVWL227T T1,");
-                sql.AppendLine("(SELECT");
-                sql.AppendLine("  CD_KAOTOROKU");
-                sql.AppendLine("  , DT_KAOTUTI");
-                sql.AppendLine("  , CD_KAOTUTI");
-                sql.AppendLine("FROM");
-                sql.AppendLine("  TVWL226T");
+                sql.AppendLine("  TVWL226T T2");
                 sql.AppendLine("WHERE");
-                sql.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
-                sql.AppendLine("  AND DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2) T2");
-                sql.AppendLine("WHERE");
-                sql.AppendLine("  T1.CD_RTT = :CD_RTT");
-                sql.AppendLine("  and T1.CD_KAOTUTI = T2.CD_KAOTUTI");
+                sql.AppendLine("      T1.CD_KAOTUTI = T2.CD_KAOTUTI");
+                if (raitenTutiId != null)
+                {
+                    sql.AppendLine("  AND T1.CD_RTT = :CD_RTT");
+                }
+                sql.AppendLine("  AND T2.CD_GROUP = :CD_GROUP");
+                sql.AppendLine("  AND T2.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
                 sql.AppendLine("ORDER BY");
                 sql.AppendLine("  T1.CD_RTT");
                 sql.AppendLine("  , T1.CD_KAOTUTI");
@@ -294,8 +295,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_RTT", raitenTutiId);
-                command.Add(":CD_KAOTOROKU", kaoTorokuId);
+                if (raitenTutiId != null)
+                {
+                    command.Add(":CD_RTT", raitenTutiId);
+                }
+                command.Add(":CD_GROUP", GroupId);
                 command.Add(":DT_KAOTUTI1", DateTime.Today);
                 command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
 
@@ -476,6 +480,83 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
 
             return dt;
+        }
+
+        /// <summary>
+        /// 既に削除済みの顔情報か確認する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="groupCd">グループID</param>
+        /// <returns></returns>
+        public bool IsDeleted(string kaisyaCd, string tenpoCd, decimal groupCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL226T T1 ");
+                sql.AppendLine("  WHERE T1.CD_GROUP = :CD_GROUP ");
+                sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI ");
+                sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2 ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_GROUP", groupCd);
+                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete);
+                command.Add(":DT_KAOTUTI1", DateTime.Today);
+                command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt.Rows.Count > 0;
+        }
+
+        /// <summary>
+        /// 同一グループIDの顔画像が既に来店通知情報に紐づいているか確認する
+        /// </summary>
+        /// <param name="groupCd">グループID</param>
+        /// <returns></returns>
+        public bool IsFaceChipAssignToVisitChip(decimal groupCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL226T T1 ");
+                sql.AppendLine("  INNER JOIN TVWL227T T2 ");
+                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                sql.AppendLine("  INNER JOIN TVWL225T T3 ");
+                sql.AppendLine("     ON T3.CD_RTT = T2.CD_RTT ");
+                sql.AppendLine("  WHERE T1.CD_GROUP = :CD_GROUP ");
+                sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2 ");
+                sql.AppendLine("    AND T3.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30) "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_GROUP", groupCd);
+                command.Add(":DT_KAOTUTI1", DateTime.Today);
+                command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt.Rows.Count > 0;
         }
 
         #endregion

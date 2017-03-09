@@ -381,6 +381,23 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string AppleWatch = "2";
             }
+
+            /// <summary>
+            /// 類似予約有無フラグ
+            /// </summary>
+            public static class FG_RUIJIYOYAKU
+            {
+                /// <summary>
+                /// 類似予約無
+                /// </summary>
+                public static readonly string Nothing = "0";
+
+                /// <summary>
+                /// 類似予約有
+                /// </summary>
+                public static readonly string Have = "1";
+            }
+  
         }
 
         #endregion
@@ -467,6 +484,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 登録済
                 /// </summary>
                 public static readonly string Registered = "4";
+
+                /// <summary>
+                /// 処理済(同一グループID)
+                /// </summary>
+                public static readonly string SameGroupProcessed = "5";
 
                 /// <summary>
                 /// 非通知

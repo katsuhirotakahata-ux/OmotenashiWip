@@ -476,7 +476,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
                     return;
                 }
 
-                folderPath = folderPath + appId;
+                folderPath = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd"), appId);
 
                 // フォルダがない場合は作成する
                 if (!Directory.Exists(folderPath))

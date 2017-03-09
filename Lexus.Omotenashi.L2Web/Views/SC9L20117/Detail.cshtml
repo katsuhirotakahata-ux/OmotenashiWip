@@ -1,0 +1,84 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20117Model
+
+<div class="searchResultHeader">
+    <table>
+        <thead class="resultTblHead">
+            <tr>
+                <th>No</th>
+                <th>ゲートカメラ検知時間</th>
+                <th>受付日時</th>
+                <th>受付時<br />来店目的名称</th>
+                <th>車両ID</th>
+                <th>陸支</th>
+                <th>車種</th>
+                <th>業態</th>
+                <th>登録NO</th>
+                <th>洗車NO</th>
+                <th>洗車計画日</th>
+                <th>予約ID</th>
+                <th>予約区分</th>
+                <th>連携区分</th>
+                <th>作業完了予定時間</th>
+                <th>作業ステータスコード</th>
+                <th>作業実績ＮＯ</th>
+                <th>整備開始実績日時</th>
+                <th>整備終了実績日時</th>
+                <th>整備<br />ステータス</th>
+                <th>洗車開始実績日時</th>
+                <th>洗車終了実績日時</th>
+                <th>洗車<br />ステータス</th>
+                <th>洗車作業社員コード</th>
+                <th>拭き上げ開始実績日時</th>
+                <th>拭き上げ終了実績日時</th>
+                <th>拭き上げ<br />ステータス</th>
+                <th>拭き上げ作業社員コード</th>
+                <th>来店通知ID<br />洗車リスト</th>
+                <th>来店通知ID<br />車両ステータス</th>
+            </tr>
+        </thead>
+
+        <tbody class="resultTblDetail">
+            @{var i = 0;}
+            @foreach (var item in Model.detail)
+            {
+                i++;
+                <tr>
+                    <td class="align_right">@i</td>
+                    <td>@item.DtKenti</td>
+                    <td>@item.DtUketsike</td>
+                    <td>@item.MjUmokuteki</td>
+                    <td class="align_right">@item.CdVcl</td>
+                    <td>@item.KjRikusim</td>
+                    <td>@item.KbNosyasyu</td>
+                    <td>@item.CdNogyotai</td>
+                    <td>@item.NoNoseiri</td>
+                    <td class="align_right">@item.NoWash</td>
+                    <td>@item.DdWashplan</td>
+                    <td class="align_right">@item.CdYoyaku</td>
+                    <td>@item.KbYoyaku</td>
+                    <td>@item.KbLink</td>
+                    <td>@item.DtWorkcomp</td>
+                    <td>@item.CdSttswork</td>
+                    <td class="align_right">@item.NoWorkact</td>
+                    <td>@item.DtMaintst</td>
+                    <td>@item.DtMainted</td>
+                    <td>@item.CdMaintstat</td>
+                    <td>@item.DtWashst</td>
+                    <td>@item.DtWashed</td>
+                    <td>@item.CdWashstat</td>
+                    <td>@item.KjWashsyain</td>
+                    <td>@item.DtWipest</td>
+                    <td>@item.DtWipeed</td>
+                    <td>@item.CdWipestat</td>
+                    <td>@item.KjWipesyain</td>
+                    <td class="align_right">@item.CdRttWashL</td>
+                    <td class="align_right">@item.CdRttCarS</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if (Model.detail == null || Model.detail.Count == 0)
+{
+    <span class="resultTblDetail" style="font-size: 25px;">該当する情報が存在しません</span>
+}

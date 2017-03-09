@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
@@ -235,7 +236,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public bool KaoHimodukeExclusiveCheck(decimal kaoTutiId)
         {
             // 顔画像のステータスチェック(既に削除されているかチェックする)
-            if (this.DbContext.FaceAuthenticationRepository.KaoTutiRirekiStatusCheck(kaoTutiId, "9"))
+            if (this.DbContext.FaceAuthenticationRepository.KaoTutiRirekiStatusCheck(kaoTutiId, new string[] { L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete }))
             {
                 // 既に削除済み
                 return false;
@@ -281,6 +282,46 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// 顔画像の削除処理
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns>終了コード</returns>
+        public string FacePicDelete(decimal cdKaoTuti)
+        {
+            // 顔画像の排他チェック
+            if (!KaoHimodukeExclusiveCheck(cdKaoTuti))
+            {
+                // 排他エラー
+                return ResultCode.ExclusiveError;
+            }
+
+            // 顔画像の削除処理
+            this.DbContext.FaceAuthenticationRepository.FacePicDelete(cdKaoTuti);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 顔画像の非通知処理
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns>終了コード</returns>
+        public string FacePicNonNotification(decimal cdKaoTuti)
+        {
+            // 顔画像の排他チェック
+            if (!KaoHimodukeExclusiveCheck(cdKaoTuti))
+            {
+                // 排他エラー
+                return ResultCode.ExclusiveError;
+            }
+
+            // 顔画像の削除処理
+            this.DbContext.FaceAuthenticationRepository.FacePicNonNotification(cdKaoTuti);
+
+            return ResultCode.Success;
         }
 
         #endregion

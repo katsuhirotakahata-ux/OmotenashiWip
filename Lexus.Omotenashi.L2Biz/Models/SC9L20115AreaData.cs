@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -199,6 +200,27 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             return ret;
+        }
+
+        /// <summary>
+        /// ナンバー読取り失敗時文字列
+        /// </summary>
+        public string ReadingFailureStr { get; set; }
+
+        /// <summary>
+        /// ナンバー読取り失敗時スタイル
+        /// </summary>
+        /// <param name="str">ナンバー</param>
+        /// <param name="rfStr">ナンバー読取り失敗時文字列</param>
+        /// <returns></returns>
+        public string GetReadingFailureClass(string str)
+        {
+            var className = "";
+            if (!string.IsNullOrEmpty(str) && str.IndexOf(this.ReadingFailureStr) != -1)
+            {
+                className = "unfinished";
+            }
+            return className;
         }
 
         #endregion
