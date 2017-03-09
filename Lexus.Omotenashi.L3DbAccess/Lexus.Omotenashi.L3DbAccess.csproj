@@ -74,8 +74,8 @@
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
     <Compile Include="DTO\PushNotify_DTO.cs" />
     <Compile Include="Interface\Api\ICancelCarWashReservationRepository.cs" />
-    <Compile Include="Interface\Api\ISMBCarWashReservationRepository.cs" />
-    <Compile Include="Interface\Api\IVehicleWorkStatusRepository.cs" />
+    <Compile Include="Interface\Batch\ISMBCarWashReservationRepository.cs" />
+    <Compile Include="Interface\Batch\IVehicleWorkStatusRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
@@ -97,8 +97,8 @@
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\Api\CancelCarWashReservationRepository.cs" />
-    <Compile Include="Repository\Api\SMBCarWashReservationRepository.cs" />
-    <Compile Include="Repository\Api\VehicleWorkStatusRepository.cs" />
+    <Compile Include="Repository\Batch\SMBCarWashReservationRepository.cs" />
+    <Compile Include="Repository\Batch\VehicleWorkStatusRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\WebService\IC9L30326Repository.cs" />

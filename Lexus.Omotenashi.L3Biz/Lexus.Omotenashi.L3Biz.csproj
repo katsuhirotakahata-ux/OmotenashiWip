@@ -103,8 +103,8 @@
     <Compile Include="Models\IC9L30909RequestXmlData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Api\CancelCarWashReservationService.cs" />
-    <Compile Include="Service\Api\SMBCarWashReservationService.cs" />
-    <Compile Include="Service\Api\VehicleWorkStatusSerive.cs" />
+    <Compile Include="Service\Batch\SMBCarWashReservationService.cs" />
+    <Compile Include="Service\Batch\VehicleWorkStatusSerive.cs" />
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
     <Compile Include="Service\Api\VisitorTenpoOutService.cs" />
     <Compile Include="Service\L3VisitorService.cs" />
