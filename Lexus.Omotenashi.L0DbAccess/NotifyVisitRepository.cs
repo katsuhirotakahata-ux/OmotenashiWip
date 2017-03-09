@@ -875,6 +875,48 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 販売店コード
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="hanbaitnCd">販売店コード</param>
+        /// <param name="lexhanCd">レクサス販売店コード</param>
+        public void GetHanbaitenCode(string kaisyaCd, string tenpoCd,ref string hanbaitnCd,ref string lexhanCd)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  T1.CD_HANBAITN");
+            sb.AppendLine("  , T2.CD_LEXHAN");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TBV0200M@ai21j T1");
+            sb.AppendLine("  LEFT JOIN TBV0201M@ai21j T2");
+            sb.AppendLine("    ON T1.CD_KAISYA = T2.CD_KAISYA");
+            sb.AppendLine("    AND T2.CD_TENPO = :CD_TENPO");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count != 0)
+            {
+                hanbaitnCd = dt.Rows[0]["CD_HANBAITN"].ToString();
+                lexhanCd = dt.Rows[0]["CD_LEXHAN"].ToString();
+            }
+        }
+
+        /// <summary>
         /// メールマスタ取得
         /// </summary>
         /// <returns></returns>

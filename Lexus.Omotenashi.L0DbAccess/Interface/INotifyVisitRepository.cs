@@ -103,6 +103,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string GetCdNyusyukko(string kaisyaCd, string tenpoCd, string CdNyusyukko);
 
         /// <summary>
+        /// 販売店コード
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="hanbaitnCd">販売店コード</param>
+        /// <param name="lexhanCd">レクサス販売店コード</param>
+        void GetHanbaitenCode(string kaisyaCd, string tenpoCd, ref string hanbaitnCd, ref string lexhanCd);
+
+        /// <summary>
         /// メールマスタ取得
         /// </summary>
         /// <returns></returns>
