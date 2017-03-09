@@ -431,19 +431,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (info.PlanInfoList != null && info.PlanInfoList.Exists(t => t.CdNyusyukko.StartsWith("1")))
             {
                 //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
-                var list =info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1"));
+                var list = info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1"));
                 //<LOOP>上記該当する予定数分のループ	
                 //会社コードDBの販売店コードを取得する
                 string hanbaitenCode = null;
                 string lexhanCode = null;
                 this.DbContext.NotifyVisitRepository.GetHanbaitenCode(notifyEntity.CdKaisya, notifyEntity.CdTenpo, ref hanbaitenCode, ref lexhanCode);
-               
+
+                //JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス
+                SMB.I46C5301 smbService = new SMB.I46C5301();
+                //「JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス」の実行URL取得
+                smbService.Url = ConfigurationManager.AppSettings["URL_SMB_UpdateNyuko"];
+
                 foreach (var item in list)
                 {
-                    //JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス
-                    SMB.I46C5301 smbService = new SMB.I46C5301();
-                    //「JP-21-111-01_M1115301_ステータス更新（入庫状況更新）Webサービス」の実行URL取得
-                    smbService.Url = ConfigurationManager.AppSettings["URL_SMB_UpdateNyuko"];
                     smbService.UpdateNyukoAsync(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, (long)item.CdYoyaku, "GateCam@" + lexhanCode);
                     Log.Trace(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, (long)item.CdYoyaku, "GateCam@" + lexhanCode));
                 }
