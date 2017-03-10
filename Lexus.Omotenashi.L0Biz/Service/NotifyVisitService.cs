@@ -431,7 +431,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (info.PlanInfoList != null && info.PlanInfoList.Exists(t => t.CdNyusyukko.StartsWith("1")))
             {
                 //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
-                var list = info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1"));
+                var list = info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1") && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
                 //<LOOP>上記該当する予定数分のループ	
                 //会社コードDBの販売店コードを取得する
                 string hanbaitenCode = null;
@@ -445,11 +445,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 foreach (var item in list)
                 {
-                    if (item.CdSmbyoyaku != null && item.CdSmbyoyaku == "0")
-                    {
-                        smbService.UpdateNyukoAsync(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
-                        Log.Trace(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode));
-                    }
+                    smbService.UpdateNyukoAsync(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
+                    Log.Trace(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode));
                 }
             }
 
