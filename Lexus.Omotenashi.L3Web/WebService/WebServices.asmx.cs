@@ -14,7 +14,6 @@ using Lexus.Omotenashi.L0Biz;           //WebServiceException
 using Lexus.Omotenashi.L0Biz.Util;      //WebServiceUtil
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -710,7 +709,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             };
 
             // 回送指示リスト
-            List<TVWL020TDTO> list = null;
+            List<string> list = null;
 
             try
             {
@@ -815,7 +814,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             };
 
             // お見送り指示リスト
-            List<TVWL020TDTO> list = null;
+            List<string> list = null;
 
             try
             {

@@ -45,6 +45,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IReceptionService _ReceptionService;
         private ICreateReservationService _CreateReservationService;
         private INotificationHistoryService _NotificationHistoryService;
+        private IGetCustomerDisplayNameService _GetCustomerDisplayNameService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -301,6 +302,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public INotificationHistoryService NotificationHistoryService
         {
             get { return _NotificationHistoryService ?? (_NotificationHistoryService = new NotificationHistoryService(this)); }
+        }
+
+        /// <summary>
+        /// お客様表示名を取得する
+        /// </summary>
+        public IGetCustomerDisplayNameService GetCustomerDisplayNameService
+        {
+            get { return _GetCustomerDisplayNameService ?? (_GetCustomerDisplayNameService = new GetCustomerDisplayNameService(this)); }
         }
         #endregion
     }

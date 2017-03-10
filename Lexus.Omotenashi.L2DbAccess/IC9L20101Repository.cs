@@ -349,12 +349,12 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  INNER JOIN TVWL010T T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             sql.AppendLine("WHERE");
-            sql.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine("  AND T2.CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine("  AND T1.KJ_RIKUSIM LIKE :KJ_RIKUSIM");
-            sql.AppendLine("  AND T1.KB_NOSYASYU LIKE :KB_NOSYASYU");
-            sql.AppendLine("  AND T1.CD_NOGYOTAID LIKE :CD_NOGYOTAID");
-            sql.AppendLine("  AND T1.NO_NOSEIRI LIKE :NO_NOSEIRI");
+            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
+            sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
+            sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
+            sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
 
             command.CommandText = sql.ToString();
 
