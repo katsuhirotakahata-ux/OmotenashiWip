@@ -96,14 +96,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<WashHourMasterDTO> GetOneHourParameter(string kaisyaCd, string tenpoCd, string targetDate);
 
         /// <summary>
-        /// 固定の設定値マスタを取得する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
-        List<SystemSettingDTO> GetSettingMaster(string kaisyaCd, string tenpoCd);
-
-        /// <summary>
         /// 車両ステータスの洗車計画を登録/削除する
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -159,15 +151,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<WashInfoDTO> GetWashInfoListAW(string kaisyaCd, string tenpoCd, string targetDate, string syainCd);
 
         /// <summary>
-        /// 待ち外出区分取得
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        string GetMatiGaishutsu(string cdKaisya, string cdTenpo, decimal rttId);
-
-        /// <summary>
         /// 洗車NO取得
         /// </summary>
         /// <param name="cdKaisya"></param>
@@ -176,6 +159,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdVcl"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        int? GetWashNo(string cdKaisya, string cdTenpo, string washPlan, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
+        int? GetWashNo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
     }
 }

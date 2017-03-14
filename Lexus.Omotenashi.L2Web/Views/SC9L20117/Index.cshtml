@@ -1,0 +1,63 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20117Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>洗車情報</title>
+	<meta name="Author" content="" charset="utf-8"/>
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="~/Content/SC9L20117.css">
+	
+	<!-- Script -->
+	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="~/Scripts/Common.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L20117.js"></script>
+	
+</head>
+<body>
+    
+    <!-- Loading -->
+    <div id="SC9L20117_Loading" class="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- MainArea -->
+    <div class="popupMain">
+        <div class="closebtn"></div>
+        <div class="popupHeader">洗車情報</div>
+        <!-- ContentsArea -->
+        <div class="popupContentsArea">
+            <div class="popupInputArea">
+               <ul class="searchResultRow">
+                   <li id="Detail">
+                       @Html.Partial("Detail", Model)
+                   </li>
+               </ul>
+            </div>
+
+            <div class="popupFooter">
+                <div id="popupCancel">閉じる</div>
+                @if (Model.detail != null && Model.detail.Count != 0)
+                {
+                    <div style="width: 20px"></div>
+                    <div id="popupWaitInfoPrint">CSV出力</div>
+                }
+                else { 
+                    <div style="width: 20px" hidden></div>
+                    <div id="popupWaitInfoPrint" hidden>CSV出力</div>
+                }
+                <div style="width: 20px"></div>
+                <div id="popupReload">更新</div>
+            </div>
+
+        </div>
+        <!-- End ContentsArea -->
+    </div>
+	<!-- End MainArea -->
+
+</body>
+</html>

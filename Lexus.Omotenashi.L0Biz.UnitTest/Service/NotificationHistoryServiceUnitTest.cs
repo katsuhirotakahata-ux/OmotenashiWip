@@ -7,7 +7,6 @@ using System.Xml.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Lexus.Omotenashi;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 
@@ -204,8 +203,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime acquisitionDate = DateTime.Parse("2017/02/23");
 
             L0ServiceContext context = new L0ServiceContext("IC9L20201");
-            List<TVWL020TDTO> dtoList = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
-            Assert.AreEqual(0, dtoList.Count);
+            List<string> list = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            Assert.AreEqual(0, list.Count);
         }
 
         /// <summary>
@@ -223,8 +222,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime acquisitionDate = DateTime.Parse("2017/02/23");
 
             L0ServiceContext context = new L0ServiceContext("IC9L20201");
-            List<TVWL020TDTO> dtoList = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
-            Assert.AreEqual(0, dtoList.Count);
+            List<string> list = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            Assert.AreEqual(0, list.Count);
         }
 
         /// <summary>
@@ -242,9 +241,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime acquisitionDate = DateTime.Parse("2017/02/23");
 
             L0ServiceContext context = new L0ServiceContext("IC9L20201");
-            List<TVWL020TDTO> dtoList = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
-            Assert.AreEqual(1, dtoList.Count);
-            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2040", "2017/02/23 09:34:56.789"), dtoList[0].MjTuti);
+            List<string> list = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            Assert.AreEqual(1, list.Count);
+            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2040", "2017/02/23 09:34:56.789"), list[0]);
         }
 
         /// <summary>
@@ -263,10 +262,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime acquisitionDate = DateTime.Parse("2017/02/23");
 
             L0ServiceContext context = new L0ServiceContext("IC9L20201");
-            List<TVWL020TDTO> dtoList = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
-            Assert.AreEqual(2, dtoList.Count);
-            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2080", "2017/02/23 10:34:56.789"), dtoList[0].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2090", "2017/02/23 11:34:56.789"), dtoList[1].MjTuti);
+            List<string> list = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            Assert.AreEqual(2, list.Count);
+            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2080", "2017/02/23 10:34:56.789"), list[0]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2090", "2017/02/23 11:34:56.789"), list[1]);
         }
 
         /// <summary>
@@ -286,11 +285,11 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime acquisitionDate = DateTime.Parse("2017/02/23");
 
             L0ServiceContext context = new L0ServiceContext("IC9L20201");
-            List<TVWL020TDTO> dtoList = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
-            Assert.AreEqual(3, dtoList.Count);
-            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2120", "2017/02/23 12:34:56.789"), dtoList[0].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2200", "2017/02/23 13:34:56.789"), dtoList[1].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3040", "2017/02/23 14:34:56.789"), dtoList[2].MjTuti);
+            List<string> list = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            Assert.AreEqual(3, list.Count);
+            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2120", "2017/02/23 12:34:56.789"), list[0]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L20201, "2200", "2017/02/23 13:34:56.789"), list[1]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3040", "2017/02/23 14:34:56.789"), list[2]);
         }
 
         /// <summary>
@@ -311,12 +310,12 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime acquisitionDate = DateTime.Parse("2017/02/23");
 
             L0ServiceContext context = new L0ServiceContext("IC9L20201");
-            List<TVWL020TDTO> dtoList = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
-            Assert.AreEqual(4, dtoList.Count);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3060", "2017/02/23 15:34:56.789"), dtoList[0].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3070", "2017/02/23 16:34:56.789"), dtoList[1].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3080", "2017/02/23 17:34:56.789"), dtoList[2].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3090", "2017/02/23 18:34:56.789"), dtoList[3].MjTuti);
+            List<string> list = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            Assert.AreEqual(4, list.Count);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3060", "2017/02/23 15:34:56.789"), list[0]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3070", "2017/02/23 16:34:56.789"), list[1]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3080", "2017/02/23 17:34:56.789"), list[2]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30606, "3090", "2017/02/23 18:34:56.789"), list[3]);
         }
 
         /// <summary>
@@ -338,13 +337,13 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             DateTime acquisitionDate = DateTime.Parse("2017/02/23");
 
             L0ServiceContext context = new L0ServiceContext("IC9L20201");
-            List<TVWL020TDTO> dtoList = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
-            Assert.AreEqual(5, dtoList.Count);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3200", "2017/02/23 19:34:56.789"), dtoList[0].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3210", "2017/02/23 20:34:56.789"), dtoList[1].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3220", "2017/02/23 21:34:56.789"), dtoList[2].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3230", "2017/02/23 22:34:56.789"), dtoList[3].MjTuti);
-            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3240", "2017/02/23 23:34:56.789"), dtoList[4].MjTuti);
+            List<string> list = context.NotificationHistoryService.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            Assert.AreEqual(5, list.Count);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3200", "2017/02/23 19:34:56.789"), list[0]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3210", "2017/02/23 20:34:56.789"), list[1]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3220", "2017/02/23 21:34:56.789"), list[2]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3230", "2017/02/23 22:34:56.789"), list[3]);
+            Assert.AreEqual(string.Format(REQUEST_IC9L30804, "3240", "2017/02/23 23:34:56.789"), list[4]);
         }
 
         /// <summary>

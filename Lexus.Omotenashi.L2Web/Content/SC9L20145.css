@@ -1,6 +1,5 @@
 ﻿@charset "utf-8";
 .popupFaceAuthenticationInfoArea{
-    background-color:#4c4c4c;
     display: -ms-flexbox;
     -ms-flex-direction:     column;
     text-align: left;
@@ -13,10 +12,11 @@
 .closebtn{
     position: absolute;
     float: right;
-    color: #AAAAAA;
     right: 15px;
-    top: 5px;
-    font-size: 30px;
+    top: 10px;
+    background: url(../Image/SC9L20115/closebtn.png) no-repeat center;
+    width: 30px;
+    height: 30px;
 }
 
 .inputRow{
@@ -24,22 +24,24 @@
     top: 52px;
     font-size: 20px;
     display: -ms-flexbox;
-    padding-left: 10px;
+    padding-left: 20px;
 }
 
 .popupContentsArea .inputRowBox1{
-    width: 100px;
-    height: 42px;
+    width: 147px;
+    height: 44px;
     text-align: center;
     line-height: 42px;
     margin: 5px 5px 10px 0px;
-    border-radius: 10px;
-    color: #228B22;
-    background-color: #87CEEB;
+    border-radius: 6px;
+    background: url(../Image/SC9L20115/button_gray.png) no-repeat center;
+    background-size:103% 104%;
+    color: rgb(255, 255, 255);
 }
 
 .popupContentsArea .activebtn{
-    background-color: #ffd966;
+    background: url(../Image/SC9L20115/button_yellow.png) no-repeat center;
+    background-size:103% 104%;
 }
 
 .FaceAuthenticationArea{
@@ -51,21 +53,23 @@
 }
 
 .faceAuthentication {
-    background-color:#C4C4C4;
     position: absolute;
-    top: 106px;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
+    top: 110px;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
     width: auto;
     height: auto;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #bcbcbc), color-stop(0.00, #bcbcbc));
-    background: -webkit-linear-gradient(#bcbcbc, #bcbcbc);
-    background: -ms-linear-gradient(#bcbcbc, #bcbcbc);
-    background: linear-gradient(#bcbcbc, #bcbcbc);
-    border-radius: 10px;
     /*display: -webkit-box;  Safari */
     /*display: -ms-flexbox;*/
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
 .faceList{
@@ -142,25 +146,27 @@
     min-width: 110px;*/
     position:relative;
     height: auto;
-    border: 5px solid #AAAAAA;
     float: left;
-    border: none;
-    border-radius: 6px;
     box-shadow:none;
     margin: 0;
     margin-top: 3px;
     margin-left: 2px;
     font-size: 22px;
     padding: 4px;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #0d0d0d), color-stop(0.57, #404040), color-stop(0.46, #404040), color-stop(0.00, #0d0d0d));
-    background: -webkit-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
-    background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
-    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
     
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     
     z-index:51;
+
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
 .FSelected{
@@ -223,7 +229,6 @@
     opacity: 0.6;
     background-color: black;
     -webkit-tap-highlight-color: #000000;
-    border-radius: 20px;
 }
 
 #imgLoadingIcon {
@@ -232,4 +237,22 @@
 @keyframes LoadingAnimation {
 	0%{	transform:rotate(0deg);}
 	100%{transform:rotate(360deg);}
+}
+
+.popupMain {
+    border:none;
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    border-top-left-radius: 3px;
+}
+
+.popupContentsArea {
+    border-style: solid;
+    border-width: 2px;
+    border-color:  rgba(255, 255, 255, 50);
+}
+
+.inputRowBox1, .closebtn, .faceChip {
+    cursor:pointer;
 }

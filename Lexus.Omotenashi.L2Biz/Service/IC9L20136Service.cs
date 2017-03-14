@@ -254,7 +254,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 // 設定値マスタ取得APIを使用して「顔認証有無フラグ」を取得する
                 L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId);
-                SettingMasterModel set = l0SvcCon.SettingMaster.GetSettingMaster(CdKaisya, CdTenpo, "L02", "0004");
+                SettingMasterModel set = l0SvcCon.SettingMaster.GetSettingMaster(CdKaisya, CdTenpo, "L02", "0009");
 
                 // 顔認証ありの場合のみ紐づけデータを取得する
                 if (set != null && set.SettingValue == "1")

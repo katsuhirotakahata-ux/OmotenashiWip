@@ -59,5 +59,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_ZYOUTAI")]
         public string KbZyoutai { get; set; }
+
+        /// <summary>
+        /// グループID
+        /// </summary>
+        [Column("CD_GROUP")]
+        public decimal CdGroup { get; set; }
     }
 }

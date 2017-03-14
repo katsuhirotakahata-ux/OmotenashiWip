@@ -28,7 +28,7 @@
 
     <div class="popup">
         <input type="hidden" id="RttCd" value="@Model.RttCd" />
-        <div class="closebtn">ⓧ</div>
+        <div class="closebtn"></div>
         <div class="popupHeader">非通知ナンバー 追加</div>
         <div class="popupContentsArea">
             <div class="popupInputArea">
@@ -51,10 +51,8 @@
                    <li>
                        <div class="inputTitle">種別</div>
                    </li>
-               </ul>
-               <ul class="inputRow Reason">
                    <li>
-                        <select id="NonNotifyType" size="1">
+                        <select id="NonNotifyType">
                             @if (Model.NonNotificationTypeList != null && Model.NonNotificationTypeList.Any())
                             {
                                 foreach (var item in Model.NonNotificationTypeList)
@@ -63,27 +61,23 @@
                                 }
                             }
                         </select>
-                        <input type="text" id="NonNotifyType-txt" class="NonNotifyType-txt" disabled="disabled"/>
-                        <input type="button" id="NonNotifyType-btn" class="NonNotifyType-btn" value="▼" />
                    </li>
                </ul>
                <ul class="inputRow">
                    <li>
                        <div class="inputTitle">メモ</div>
                    </li>
-               </ul>
-               <ul class="inputRow">
                    <li>
                        <input id="NonNotifyMemo" class="inputTxt" type="text" value="">
                    </li>
                </ul>
+                <div class="popupFooter">
+                    <ul class="inputRow popupFooterBtnArea">
+                        <li id="popupCancel" class="popupFooterButton">キャンセル</li>
+                        <li id="popupOk" class="popupFooterButton">登録</li>
+                    </ul>
             </div>
         </div>
-        <div class="popupFooter">
-            <div class="popupFooterBtnArea">
-                <div id="popupCancel" class="popupFooterButton">キャンセル</div>
-                <div id="popupOk" class="popupFooterButton">登録</div>
-            </div>
         </div>
     </div>
 </body>

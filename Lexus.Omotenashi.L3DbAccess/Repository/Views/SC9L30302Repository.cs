@@ -276,7 +276,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          FROM
                            TVWL312M
                          WHERE
-                           TVWL312M.CD_VLAYOUT = :layout
+                               TVWL312M.CD_KAISYA  = :kaisyaCd
+                           AND TVWL312M.CD_TENPO   = :tenpoCd
+                           AND TVWL312M.CD_VLAYOUT = :layout
                          ) L312M
                       ON
                             L301M.CD_KAISYA = L312M.CD_KAISYA

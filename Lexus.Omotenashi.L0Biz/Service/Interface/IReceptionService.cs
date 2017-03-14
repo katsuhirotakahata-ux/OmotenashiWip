@@ -19,6 +19,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raihoId">来訪リストID</param>
         /// <param name="syaryoId">車両ID</param>
         /// <param name="useKokyakuId">顧客ID(使用者)</param>
         /// <param name="raitenMokutekiCd">来店目的コード</param>
@@ -29,8 +30,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="uketukeId">受付ユーザーID</param>
         /// <param name="workEndDate">作業終了年月日</param>
         /// <param name="workEndTime">作業終了時間</param>
+        /// <param name="FgRuijiyoyaku">類似予約有無フラグ</param>
+        /// <param name="YoyakuCd">来店チップ上で選択された顧客情報に紐づく予約ID</param>
+        /// <returns>
+        /// 正常終了："0"
+        /// 排他エラー時："7000"
+        /// </returns>
         string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
-            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId, string FgRuijiyoyaku, string YoyakuCd
             , string workEndDate, string workEndTime);
 
         /// <summary>
@@ -142,5 +149,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns></returns>
         void CarWashReservReviveRttChip(decimal cdRtt);
+ 
+        /// <summary>
+        /// 顧客確定処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="FgRuijiyoyaku">類似予約有無フラグ</param>
+        /// <param name="YoyakuCd">来店チップ上で選択された顧客情報に紐づく予約ID</param>
+        /// <returns>
+        /// 正常終了："0"
+        /// </returns>
+        string KokyakuKakunin(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string FgRuijiyoyaku, string YoyakuCd);
     }
 }

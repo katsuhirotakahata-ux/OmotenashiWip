@@ -5,6 +5,7 @@ using System.Data;
 using System.Data.Common;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
@@ -77,6 +78,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Context.Start();
 
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.Context);
+                IEnumerable<UpdateCustomerModel> before = L0Service.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.rttCd, aData.chipNo).ToList();
                 int ret = L0Service.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { aData });
 
                 // コミット
@@ -84,7 +86,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // PUSH通知
                 SendNotify4020(kaisyaCd, tenpoCd, aData.rttCd.ToString(), aData.chipNo.ToString());
-
+                // 顧客情報更新通知
+                foreach (var row in before)
+                {
+                    L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,
+                        tenpoCd,
+                        aData.rttCd,
+                        decimal.ToInt32(aData.chipNo),
+                        row.TAreaCd,
+                        row.TableNo);
+                }
             }
             catch (Exception ex)
             {

@@ -246,8 +246,19 @@
     <Content Include="Image\Common\arrow_right.png" />
     <Content Include="Image\Common\btn_bg.png" />
     <Content Include="Image\Common\bunkatu.png" />
+    <Content Include="Image\Common\button_black.png" />
+    <Content Include="Image\Common\button_blue.png" />
+    <Content Include="Image\Common\button_gray.png" />
+    <Content Include="Image\Common\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon01.png" />
+    <Content Include="Image\Common\ChipIcon03.png" />
+    <Content Include="Image\Common\closebtn.png" />
+    <Content Include="Image\Common\dropdown2.png" />
+    <Content Include="Image\Common\Facebook.png" />
+    <Content Include="Image\Common\faceDel.png" />
+    <Content Include="Image\Common\facelist.png" />
     <Content Include="Image\Common\FaceNoImage.jpg" />
+    <Content Include="Image\Common\FaceReset.png" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_e-crb_logo.png" />
     <Content Include="Image\infoicon.png" />
@@ -346,6 +357,7 @@
     <Content Include="Views\SC9L00402\_Detail.cshtml" />
     <Content Include="Views\OC9L00102\Index.cshtml" />
     <Content Include="Views\Shared\_OC9L00213_FaceAddList.cshtml" />
+    <Content Include="Views\Shared\_OC9L00213_FacePopup.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -383,7 +395,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>56954</DevelopmentServerPort>
+          <DevelopmentServerPort>50178</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:62347/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

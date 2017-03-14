@@ -234,7 +234,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 1時間当たりの能力値を取得する
         /// </summary>
         /// <returns></returns>
-        public int GetSpecTime()
+        public double GetSpecTime()
         { 
             if (NO_HOURSPEC == 0)
             {
@@ -242,7 +242,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             }
             else
             {
-                return (int)Math.Ceiling((60.0 / this.NO_HOURSPEC));
+                return 60.0 / this.NO_HOURSPEC;
             }
         }
     }

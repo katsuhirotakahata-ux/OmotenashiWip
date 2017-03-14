@@ -79,6 +79,19 @@ namespace Lexus.Omotenashi.L3Web
             var riotBundle = new Bundle("~/bundles/riot-tags", RiotTagTransform.Instance).Include(
                 "~/Scripts/Tag/*.js");
             bundles.Add(riotBundle);
+
+            bundles.Add(new ScriptBundle("~/bundles/PushNotify").Include(
+                "~/Scripts/icrop.push.lexus.js",
+                "~/Scripts/L3PushNotification.js"));
+
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30302").Include(
+                "~/Scripts/SC9L30302.js"));
+
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30303").Include(
+                "~/Scripts/SC9L30303.js"));
+
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30305").Include(
+                "~/Scripts/SC9L30305.js"));
         }
     }
 }

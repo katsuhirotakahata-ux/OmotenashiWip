@@ -1,0 +1,28 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+
+@if (Model.FaceCameraList != null)
+{
+    <div class="popupInputArea">
+        <ul class="inputRow">
+            @foreach (var item in Model.FaceCameraList)
+            {
+                <li class="settingChip">
+                    <input class="CdGcamera" type="hidden" value="@item.CdGcamera" />
+                    
+                    @if (item.IsSelect)
+                    {
+                        <input class="settingChkBox" type="checkbox" checked="checked" />
+                    }
+                    else
+                    {
+                        <input class="settingChkBox" type="checkbox"/>
+                    }
+                    <div class="settingWord">@item.MjGcameranm</div>
+                </li>
+            }
+            <li class="">
+                <input id="FaceCameraRegistBtn" type="button" class="resButton" value="登録" />
+            </li>
+        </ul>
+    </div>
+}

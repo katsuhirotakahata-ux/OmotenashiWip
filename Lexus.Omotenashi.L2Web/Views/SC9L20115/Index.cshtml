@@ -24,6 +24,7 @@
     <script type="text/javascript" src="~/Scripts/L2Common.js?201702061000"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201702061000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115.js?201702142000"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?20161025000003"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js?201702061000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201702061600")"></script>
     
@@ -49,6 +50,7 @@
         }
 
         SC9L00402.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00402")');
+        SC9L20117.setControllerPath('@Url.Content("~/SC9L20117")');
 
         // ACTION登録
         SC9L20115.ACTIONS.CAN_OPEN_DETAILS = '@Url.Action("CanOpenDetails")';
@@ -56,6 +58,7 @@
         SC9L20115.ACTIONS.DELETE_VISITCHIP = '@Url.Action("DeleteVisitChip")';
         SC9L20115.ACTIONS.FACECHIP_DELETE = '@Url.Action("FaceChipDelete")';
         SC9L20115.ACTIONS.GET_GATECAMERAINFO = '@Url.Action("GetGateCameraInfo")';
+        SC9L20115.ACTIONS.GET_FACECAMERAINFO = '@Url.Action("GetFaceCameraInfo")';
         SC9L20115.ACTIONS.HITUTICANCEL_VISITCHIP = '@Url.Action("HitutiCancelVisitChip")';
         SC9L20115.ACTIONS.RECEPTION_COMPLETION = '@Url.Action("ReceptionCompletion")';
         SC9L20115.ACTIONS.RELOAD_ANDON_AREA = '@Url.Action("ReloadAndonArea")';
@@ -64,6 +67,7 @@
         SC9L20115.ACTIONS.SEARCH_RAITENCHIP = '@Url.Action("SearchRaitenChip")';
         SC9L20115.ACTIONS.UPDATE_FACEDRAG = '@Url.Action("UpdateFaceDrag")';
         SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING = '@Url.Action("FaceChipNonNotifySetting")';
+        SC9L20115.ACTIONS.GET_FACE_GROUP = '@Url.Action("GroupFaceArea")';
         SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
         SC9L20115.ACTIONS.GET_MODORI_TIME = '@Url.Action("GetModoriTimeAtCarWash")';
         SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
@@ -71,9 +75,12 @@
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
         SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
+        SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
     </script>
 }
     @Html.HiddenFor(model => model.MSG20115009)
+    @Html.HiddenFor(model => model.MSG20115010)
+    @Html.HiddenFor(model => model.DelayTime)
     @Html.HiddenFor(model => model.ModoriTimeInterval)
     @Html.HiddenFor(model => model.MSG20115011)
     @Html.HiddenFor(model => model.MSG20115012)
@@ -141,6 +148,10 @@
                                 <option value="02" selected="selected">午後</option>
                             }
                         </select>
+                        @if (Model.isDispKCSetting == "1")
+                        {
+                            <div id="FaceCameraSettingBtn" class="notificationSetting2" style="z-index: 499;"></div>
+                            }
                     </div>
                     <div id="faceListLoading" class="SC9L20115_Loading">
                         <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
@@ -208,6 +219,11 @@
             @Html.Partial("_GateCameraSetting", Model)
         </div>
         <!-- End Setting Pop -->
+        <!-- Setting Pop2 -->
+        <div id="FaceCameraSetting" class="settingpopup2" style="display: none;">
+            @Html.Partial("_FaceCameraSetting", Model)
+        </div>
+        <!-- End Setting Pop2 -->
 
     </div>
     <!-- End MainArea -->

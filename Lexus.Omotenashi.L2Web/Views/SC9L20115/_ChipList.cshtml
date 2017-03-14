@@ -18,6 +18,7 @@
                 <input type="hidden" id="TenpoCode" value="@Model.tenpoCode" />
                 <input type="hidden" id="YoyokuFlg" value="@item.FgYotei" />
                 <input type="hidden" id="NoWash" value="@item.NoWash" />
+                <input type="hidden" id="FgRuijiyoyaku" value="@item.FgRuijiyoyaku" />
 
                 <ul class="visVclInfoArea">
                     <li>
@@ -106,6 +107,15 @@
                 </ul>
                 <ul class="visCstInfoArea">
                     @{
+                        if(!string.IsNullOrEmpty(Model.GetReadingFailureClass(@item.KjRikusim +@item.KbNosyasyu +@item.CdNogyotai+@item.NoNoseiri)))
+                        {
+                        <li>
+                            <div class="cstNameSearch">
+                                <input type="button" class="searchBtn" value="検索" onclick="ShowSC9L00402Popup();" />
+                            </div>
+                        </li>
+                        }
+                        else
                         if (L2Constant.TVWL225TConst.CD_UKEST.NonNotification.Equals(item.CdUkest))
                         {
                             <li><div class="cstKana Ellipsis"></div></li>
@@ -113,52 +123,82 @@
                         }
                         else
                         {
+                            @Html.HiddenFor(model => item.FgRuijiyoyaku);
                             string cstName1 = Model.GetOkyakuMei1(item);
                             string cstName2 = Model.GetOkyakuMei2(item);
-                        
-                            <li>
-                                <div class="cstKana Ellipsis">@cstName1</div>
-                            </li>
-                            if (L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
-                            {
-                            <li>
-                                <div class="cstName Ellipsis">@cstName2</div>
-                            </li>
-                            }
-                            else if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
-                            {
-                            <li>
-                                <div class="cstName Ellipsis">@cstName2</div>
-                                <div class="cstKeisyo"> 様</div>
-                            </li>
+                            if (!L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have.Equals(item.FgRuijiyoyaku)){
+                                <li>
+                                    <div class="cstKana Ellipsis">@cstName1</div>
+                                </li>
+                                if (L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
+                                {
+                                <li>
+                                    <div class="cstName Ellipsis">@cstName2</div>
+                                </li>
+                                }
+                                else if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+                                {
+                                <li>
+                                    <div class="cstName Ellipsis">@cstName2</div>
+                                    <div class="cstKeisyo"> 様</div>
+                                </li>
+                                }
+                                else
+                                {
+                                <li>
+                                    <div class="cstNameS">
+                                        (<span>使用者：</span><span class="Ellipsis">@cstName2</span>)
+                                    </div>
+                                    <div class="cstKeisyo"> 様</div>
+                                </li>
+                                }
                             }
                             else
                             {
                             <li>
-                                <div class="cstNameS">
-                                    (<span>使用者：</span><span class="Ellipsis">@cstName2</span>)
+                                <div class="cstNameSel">
+                                    @foreach (var resItem in item.ReservationList)
+                                    {
+                                    <div class="cstNameItem">
+                                        <input type="radio" name="cstNameRdo" value="@resItem.CdYoyaku" data-yoyakucd="@resItem.CdYoyaku"/>@resItem.KnOkyakuse @resItem.KnOkyakume
+                                    </div>
+                                    }
+@*                                    <div class="cstNameItem">
+                                        <input type="radio" name="cstNameRdo" value="1" data-yoyakucd="100001"/>新規お客様
+                                    </div>
+                                    <div class="cstNameItem">
+                                        <input type="radio" name="cstNameRdo" value="2" data-yoyakucd="100002"/>ｽｽﾞｷ ﾀﾛｳ
+                                    </div>*@
                                 </div>
-                                <div class="cstKeisyo"> 様</div>
+                                <div class="cstNameSama">様</div>
                             </li>
                             }
                         }
                     }
-                    
-                    @if (L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
-                    { 
+
+                    @if (L2Constant.TVWL225TConst.FG_TOHO.WalkIn.Equals(item.FgToho))
+                    {
                         <li>
-                            <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
-                            <div class="regNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>
+                            <div class="regNum">【徒歩来店】</div>
+                        </li>
+                        <li></li>
+                    }
+                    else
+                    {
+                        <li>
+                          @*<div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
+                            <div class="regNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>*@
+                            <div class="regNum">
+                                <div class="regnumRikusim @Model.GetReadingFailureClass(@item.KjRikusim)">@item.KjRikusim</div>
+                                <div class="regnumNoSyasyu @Model.GetReadingFailureClass(@item.KbNosyasyu)">@item.KbNosyasyu</div>
+                                <div class="regnumNoGyotai @Model.GetReadingFailureClass(@item.CdNogyotai)">@item.CdNogyotai</div>
+                            </div>
+                            <div class="regNumSeiri @Model.GetReadingFailureClass(@item.NoNoseiri)">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>
                         </li>
                         <li>
                             <div class="vclName Ellipsis">@item.MjSyasyu</div>
                             <div class="vclColor Ellipsis">@item.MjColor</div>
                         </li>
-                    }
-                    else
-                    {
-                        <li><div class="regNum">【徒歩来店】</div></li>
-                        <li></li>
                     }
                 </ul>
                 <ul class="visResvInfoArea">

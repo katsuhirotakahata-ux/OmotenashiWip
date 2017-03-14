@@ -61,5 +61,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 変更前の来店客リストの顧客ID
         /// </summary>
         public decimal RaitenTutiId { get; set; }
+
+        /// <summary>
+        /// 表示タイプ
+        /// </summary>
+        public string DisplayType { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal SyaryoId { get; set; }
     }
 }
