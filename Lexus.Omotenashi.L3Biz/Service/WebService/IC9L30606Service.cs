@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Lexus.Omotenashi.L0Biz.Util;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L3Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service.WebService
@@ -15,10 +14,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.WebService
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
-        /// <param name="dtoList">通知履歴</param>
+        /// <param name="list">通知履歴</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L30606ResponseXmlData CreateResponseXml(IC9L30606ResponseXmlData.Common creCommon, List<TVWL020TDTO> dtoList, DateTime rcvDate)
+        public IC9L30606ResponseXmlData CreateResponseXml(IC9L30606ResponseXmlData.Common creCommon, List<string> list, DateTime rcvDate)
         {
             // Responseクラス生成
             IC9L30606ResponseXmlData createResponse = new IC9L30606ResponseXmlData();
@@ -34,7 +33,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.WebService
             IC9L30606ResponseXmlData.RootDetail createRespDetail = new IC9L30606ResponseXmlData.RootDetail()
             {
                 Common = creCommon,
-                ForwardingList = CreateForwardingList(dtoList)
+                ForwardingList = CreateForwardingList(list)
             };
 
             //Header,Detailにセットした値をResponseに反映
@@ -48,18 +47,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.WebService
         /// <summary>
         /// ForwardingListクラス生成
         /// </summary>
-        /// <param name="dtoList">通知履歴</param>
+        /// <param name="list">通知履歴</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        private IC9L30606ResponseXmlData.ForwardingList CreateForwardingList(List<TVWL020TDTO> dtoList)
+        private IC9L30606ResponseXmlData.ForwardingList CreateForwardingList(List<string> list)
         {
             IC9L30606ResponseXmlData.ForwardingList infoList = new IC9L30606ResponseXmlData.ForwardingList();
-            if (dtoList != null)
+            if (list != null)
             {
-                infoList.Count = dtoList.Count;
+                infoList.Count = list.Count;
                 infoList.ForwardingInfo = new List<IC9L30606ResponseXmlData.ForwardingInfo>();
-                foreach (TVWL020TDTO dto in dtoList)
+                foreach (string tutiXml in list)
                 {
-                    XDocument reqXml = XDocument.Parse(dto.MjTuti);
+                    XDocument reqXml = XDocument.Parse(tutiXml);
                     string transmissionDate = WebServiceUtil.Track(reqXml, "Request", "Destination", "TransmissionDate").Value;
                     string tutiID = WebServiceUtil.Track(reqXml, "Request", "Destination", "TutiID").Value;
                     IEnumerable<XElement> nodeList = WebServiceUtil.TrackList(reqXml, "Request", "Parameters", "item");

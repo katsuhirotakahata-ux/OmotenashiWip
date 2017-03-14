@@ -88,10 +88,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tutiCdList">通知IDリスト</param>
         /// <param name="acquisitionDate">取得日付</param>
         /// <returns>通知履歴</returns>
-        public List<TVWL020TDTO> GetNotificationHistory(string kaisyaCd, string tenpoCd, List<string> tutiCdList, DateTime acquisitionDate)
+        public List<string> GetNotificationHistory(string kaisyaCd, string tenpoCd, List<string> tutiCdList, DateTime acquisitionDate)
         {
             // 通知履歴を取得
-            List<TVWL020TDTO> list = this.DbContext.NotificationHistory.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            List<TVWL020TDTO> dtoList = this.DbContext.NotificationHistory.GetNotificationHistory(kaisyaCd, tenpoCd, tutiCdList, acquisitionDate);
+            List<string> list = new List<string>();
+
+            // 通知内容のみを取り出す
+            foreach (TVWL020TDTO dto in dtoList)
+            {
+                list.Add(dto.MjTuti);
+            }
 
             return list;
         }
