@@ -164,6 +164,7 @@
     <Compile Include="Service\VisitorService.cs" />
     <Compile Include="Service\OmotenashiKokyakuService.cs" />
     <Compile Include="Service\OmotenashiSyaryoService.cs" />
+    <Compile Include="Models\CommonParameter.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
