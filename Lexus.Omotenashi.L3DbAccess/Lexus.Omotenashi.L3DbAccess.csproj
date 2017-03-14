@@ -74,8 +74,8 @@
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
     <Compile Include="DTO\PushNotify_DTO.cs" />
     <Compile Include="Interface\Api\ICancelCarWashReservationRepository.cs" />
-    <Compile Include="Interface\Api\ISMBCarWashReservationRepository.cs" />
-    <Compile Include="Interface\Api\IVehicleWorkStatusRepository.cs" />
+    <Compile Include="Interface\Batch\ISMBCarWashReservationRepository.cs" />
+    <Compile Include="Interface\Batch\IVehicleWorkStatusRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
@@ -97,19 +97,20 @@
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\Api\CancelCarWashReservationRepository.cs" />
-    <Compile Include="Repository\Api\SMBCarWashReservationRepository.cs" />
-    <Compile Include="Repository\Api\VehicleWorkStatusRepository.cs" />
+    <Compile Include="Repository\Batch\SMBCarWashReservationRepository.cs" />
+    <Compile Include="Repository\Batch\VehicleWorkStatusRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
-    <Compile Include="Repository\WebService\IC9L30326Repository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />
     <Compile Include="Repository\Views\SC9L30303Repository.cs" />
+    <Compile Include="Repository\Views\SC9L30304Repository.cs" />
     <Compile Include="Repository\Views\SC9L30305Repository.cs" />
     <Compile Include="Repository\Views\SC9L30313Repository.cs" />
     <Compile Include="Repository\Views\SC9L30321Repository.cs" />
     <Compile Include="Repository\Views\SC9L30328Repository.cs" />
     <Compile Include="Repository\VisitorRepository.cs" />
+    <Compile Include="Repository\WebService\IC9L30326Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30327Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30329Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30330Repository.cs" />
@@ -121,6 +122,10 @@
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Interface\mobile\" />
+    <Folder Include="Repository\mobile\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
