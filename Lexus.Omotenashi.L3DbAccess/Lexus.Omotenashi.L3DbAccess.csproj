@@ -83,6 +83,7 @@
     <Compile Include="Interface\IVisitorRepository.cs" />
     <Compile Include="Interface\Views\ISC9L30302Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30303Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30304Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30305Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30313Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30321Repository.cs" />
