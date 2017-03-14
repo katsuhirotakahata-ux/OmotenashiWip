@@ -49,8 +49,8 @@
     <Compile Include="Common\Util.cs" />
     <Compile Include="Common\VDO.cs" />
     <Compile Include="Interface\Api\ICancelCarWashReservationService.cs" />
-    <Compile Include="Interface\Api\ISMBCarWashReservationService.cs" />
-    <Compile Include="Interface\Api\IVehicleWorkStatusSerive.cs" />
+    <Compile Include="Interface\Batch\ISMBCarWashReservationService.cs" />
+    <Compile Include="Interface\Batch\IVehicleWorkStatusSerive.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiService.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutService.cs" />
     <Compile Include="Interface\IL3PushNotifyService.cs" />
@@ -142,6 +142,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="DTO\" />
+    <Folder Include="Interface\mobile\" />
     <Folder Include="Service\mobile\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
