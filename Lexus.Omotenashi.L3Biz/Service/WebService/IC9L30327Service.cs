@@ -82,6 +82,42 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// </summary>
             public static readonly string Size = "006";
         }
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのサイズ
+        /// </summary>
+        public static class ItemSize
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly int KaisyaCode = 2;
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly int TenpoCode = 3;
+
+            /// <summary>
+            /// エリアコード
+            /// </summary>
+            public static readonly int AreaCode = 2;
+
+            /// <summary>
+            /// リストの取得開始位置
+            /// </summary>
+            public static readonly int Index = 10;
+
+            /// <summary>
+            /// リスト要求数
+            /// </summary>
+            public static readonly int Size = 10;
+        }
         #endregion
 
 
@@ -185,12 +221,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
                         {
-                            CdNotifyVisit = Util.CnvNullToString(info.CdRtt),
-                            CustomerId = Util.CnvNullToString(info.CdCstmr),
-                            Okyakusei = Util.CnvNullToString(info.KnOkyakuse),
-                            Okyakumei = Util.CnvNullToString(info.KnOkyakume),
+                            CdNotifyVisit = info.CdRtt != null ? info.CdRtt: "",
+                            CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
+                            Okyakusei = info.KnOkyakuse != null ? info.KnOkyakuse : "",
+                            Okyakumei = info.KnOkyakume != null ? info.KnOkyakume : "",
                             ImageUrl = info.ImageUrl != null ? System.IO.Path.Combine(strFacePath,  info.ImageUrl.Replace(@"\","/")) : "",
-                            RyuuiFlag = Util.CnvNullToString(info.RyuuiFlag)
+                            RyuuiFlag = info.RyuuiFlag != null ? info.RyuuiFlag : ""
                         });
                     }
                 }
@@ -219,26 +255,26 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 送信日付
-            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TRANSMISSION_DATE, WebServiceUtil.ValueType.DATETIME);
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
             if (xmlData.Detail == null)
             {
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.KAISYA_CODE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TENPO_CODE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
             //エリアコード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TAREA_CODE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
 
             // リスト取得開始位置
-            WebServiceUtil.CheckItemValue(xmlData.Detail.Index, ItemID.Index, WebServiceUtil.ItemType.OPTIONAL, PgConst.ItemSize.CUSTOMER_LIST_INDEX, WebServiceUtil.ValueType.NUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.Index, ItemID.Index, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Index, WebServiceUtil.ValueType.NUMERIC);
 
             //要求数
-            WebServiceUtil.CheckItemValue(xmlData.Detail.Size, ItemID.Size, WebServiceUtil.ItemType.OPTIONAL, PgConst.ItemSize.CUSTOMER_LIST_SIZE, WebServiceUtil.ValueType.NUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.Size, ItemID.Size, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Size, WebServiceUtil.ValueType.NUMERIC);
         }
 
         #endregion

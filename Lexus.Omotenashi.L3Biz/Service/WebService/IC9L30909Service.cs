@@ -87,6 +87,47 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// </summary>
             public static readonly string SyainCode = "007";
         }
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのサイズ
+        /// </summary>
+        public static class ItemSize
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly int KaisyaCode = 2;
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly int TenpoCode = 3;
+
+            /// <summary>
+            /// 車両ID
+            /// </summary>
+            public static readonly int VehicleCode = 10;
+
+            /// <summary>
+            /// 来店通知ID
+            /// </summary>
+            public static readonly int NotifyVisitCode = 10;
+
+            /// <summary>
+            /// ステータスコード
+            /// </summary>
+            public static readonly int StatusCode = 2;
+
+            /// <summary>
+            /// 社員コード
+            /// </summary>
+            public static readonly int SyainCode = 6;
+        }
         #endregion
 
 
@@ -164,29 +205,29 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 送信日付
-            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TRANSMISSION_DATE, WebServiceUtil.ValueType.DATETIME);
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
             if (xmlData.Detail == null)
             {
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.KAISYA_CODE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TENPO_CODE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
             // 車両ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdVehicle, ItemID.VehicleCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.VEHICLE_ID, WebServiceUtil.ValueType.NUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdVehicle, ItemID.VehicleCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.VehicleCode, WebServiceUtil.ValueType.NUMERIC);
 
             // 来店通知ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.NotifyVisitCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.NOTIFY_VISIT_CODE, WebServiceUtil.ValueType.NUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.NotifyVisitCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.NotifyVisitCode, WebServiceUtil.ValueType.NUMERIC);
 
             // ステータスコード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdStatus, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.WASH_WIPE_STATUS_CODE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdStatus, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.StatusCode, WebServiceUtil.ValueType.OTHER);
 
             // 社員コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdSyain, ItemID.SyainCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.STAFF_CODE, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdSyain, ItemID.SyainCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.SyainCode, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion
