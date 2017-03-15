@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
 using Lexus.Omotenashi.L0Biz.Util;
+using Lexus.Omotenashi.L3Biz.Common;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -67,27 +68,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public static readonly string TenpoCode = "003";
         }
-
-        /// <summary>
-        /// 入力XML共通の属性項目ごとのサイズ
-        /// </summary>
-        public static class ItemSize
-        {
-            /// <summary>
-            /// 送信日付
-            /// </summary>
-            public static readonly int TransmissionDate = 19;
-
-            /// <summary>
-            /// 会社コード
-            /// </summary>
-            public static readonly int KaisyaCode = 2;
-
-            /// <summary>
-            /// 店舗コード
-            /// </summary>
-            public static readonly int TenpoCode = 3;
-        }
         #endregion
 
         #region 非公開関数
@@ -115,13 +95,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
         private void CheckData()
         {
             // 送信日付
-            WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+            WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TRANSMISSION_DATE, WebServiceUtil.ValueType.DATETIME);
 
             // 会社コード
-            WebServiceUtil.CheckItemValue(KaisyaCode, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(KaisyaCode, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.KAISYA_CODE, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(TenpoCode, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(TenpoCode, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TENPO_CODE, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion

@@ -34,51 +34,72 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
         #endregion
 
+        #region WebService用定数
         /// <summary>
         /// 入力XML共通の属性項目ごとのサイズ
         /// </summary>
-        public static class XmlItemSize
+        public static class ItemSize
         {
             /// <summary>
             /// 送信日付
             /// </summary>
-            public static readonly int TransmissionDate = 19;
+            public static readonly int TRANSMISSION_DATE = 19;
 
             /// <summary>
             /// 会社コード
             /// </summary>
-            public static readonly int KaisyaCode = 2;
+            public static readonly int KAISYA_CODE = 2;
 
             /// <summary>
             /// 店舗コード
             /// </summary>
-            public static readonly int TenpoCode = 3;
-
-            /// <summary>
-            /// 店内エリアコード
-            /// </summary>
-            public static readonly int TenpoAreaCode = 2;
+            public static readonly int TENPO_CODE = 3;
 
             /// <summary>
             /// 来店通知ID
             /// </summary>
-            public static readonly int NotifyVisitCode = 10;
+            public static readonly int NOTIFY_VISIT_CODE = 10;
 
             /// <summary>
-            /// 回送応対区分
+            /// 顧客ID
             /// </summary>
-            public static readonly int OperationKbn = 1;
+            public static readonly int CUSTOMER_ID = 10;
 
             /// <summary>
-            /// お出迎えスタッフコード
+            /// 店内エリアコード
             /// </summary>
-            public static readonly int WelcomeStaffCode = 6;
+            public static readonly int TAREA_CODE = 2;
 
             /// <summary>
             /// 車両ID
             /// </summary>
-            public static readonly int VehicleCode = 10;
-        }
+            public static readonly int VEHICLE_ID = 10;
 
+            /// <summary>
+            /// 洗車拭上ステータスコード
+            /// </summary>
+            public static readonly int WASH_WIPE_STATUS_CODE = 2;
+
+            /// <summary>
+            /// 回送応対区分
+            /// </summary>
+            public static readonly int OPERATION_KBN = 1;
+
+            /// <summary>
+            /// スタッフコード
+            /// </summary>
+            public static readonly int STAFF_CODE = 6;
+
+            /// <summary>
+            /// 顧客リストの取得開始位置
+            /// </summary>
+            public static readonly int CUSTOMER_LIST_INDEX = 10;
+
+            /// <summary>
+            /// 顧客リスト要求数
+            /// </summary>
+            public static readonly int CUSTOMER_LIST_SIZE = 10;
+        }
+        #endregion
     }
 }

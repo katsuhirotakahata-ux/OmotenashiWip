@@ -84,13 +84,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             if (xmlData.Head == null)
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + PgConst.XmlItemSize.TransmissionDate,
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + PgConst.ItemSize.TRANSMISSION_DATE,
                     WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
             // 送信日付
             WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate,
-                WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+                WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TRANSMISSION_DATE, WebServiceUtil.ValueType.DATETIME);
 
             if (xmlData.Detail == null)
             {
@@ -99,15 +99,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
             // 会社コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode,
-                WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.KAISYA_CODE, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode,
-                WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TENPO_CODE, WebServiceUtil.ValueType.OTHER);
 
             // 店内エリアコード
             WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.TenpoAreaCode,
-                WebServiceUtil.ItemType.OPTIONAL, PgConst.XmlItemSize.TenpoAreaCode, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.ItemType.OPTIONAL, PgConst.ItemSize.TAREA_CODE, WebServiceUtil.ValueType.OTHER);
         }
 
         /// <summary>
@@ -182,7 +182,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 foreach (var tableInfo in groupByArea)
                 {
                     var tableList = new IC9L30330ResponseXmlData.TableList();
-                    tableList.TableNo = tableInfo.Key ?? "";
+                    tableList.TableNo = Util.CnvNullToString(tableInfo.Key);
 
                     var customerInfoList = new List<IC9L30330ResponseXmlData.CustomerInfo>();
                     foreach (var customer in tableInfo)
@@ -191,8 +191,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         {
                             CdNotifyVisit = customer.cdRtt,
                             CustomerId = customer.cdCstmr,
-                            Okyakusei = customer.knOkyakuse ?? "",
-                            Okyakumei = customer.knOkyakume ?? "",
+                            Okyakusei = Util.CnvNullToString(customer.knOkyakuse),
+                            Okyakumei = Util.CnvNullToString(customer.knOkyakume),
                             ImageUrl = customer.mjSskaoimg != null ? System.IO.Path.Combine(strFacePath,  customer.mjSskaoimg.Replace(@"\", "/")) : "",
                             RyuuiFlag = customer.fgRyuui
 

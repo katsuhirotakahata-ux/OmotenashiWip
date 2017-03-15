@@ -26,6 +26,21 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
 
         /// <summary>
+        /// 対象データがnull または string.Emptyの時は半角スペースを入れる
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        public static string CnvNullToString(string val)
+        {
+            string ret = " ";
+            if (string.IsNullOrEmpty(val) == false)
+            {
+                ret = val;
+            }
+            return ret;
+        }
+
+        /// <summary>
         /// 0000(時間)を----に変換する
         /// </summary>
         /// <param name="str">対象文字列</param>

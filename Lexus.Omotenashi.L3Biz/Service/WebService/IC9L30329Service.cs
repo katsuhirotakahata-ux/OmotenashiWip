@@ -83,37 +83,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             /// </summary>
             public static readonly string CustomerId = "005";
         }
-
-        /// <summary>
-        /// 入力XML共通の属性項目ごとのサイズ
-        /// </summary>
-        public static class ItemSize
-        {
-            /// <summary>
-            /// 送信日付
-            /// </summary>
-            public static readonly int TransmissionDate = 19;
-
-            /// <summary>
-            /// 会社コード
-            /// </summary>
-            public static readonly int KaisyaCode = 2;
-
-            /// <summary>
-            /// 店舗コード
-            /// </summary>
-            public static readonly int TenpoCode = 3;
-
-            /// <summary>
-            /// 来店通知ID
-            /// </summary>
-            public static readonly int CdNotifyVisit = 10;
-
-            /// <summary>
-            /// 顧客ID
-            /// </summary>
-            public static readonly int CustomerId = 10;
-        }
         #endregion
 
 
@@ -205,15 +174,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // CustomerInfo値の設定
                 createRespDetail.CustomerInfo = new IC9L30329ResponseXmlData.CustomerInfo()
                 {
-                    CustomerId = customerInfo.CustomerID != null ? customerInfo.CustomerID : "",
-                    Okyakumei = customerInfo.OkyakuMei != null ? customerInfo.OkyakuMei : "",
-                    Okyakusei = customerInfo.OkyakuSei != null ? customerInfo.OkyakuSei : "",
-                    Siyousei = customerInfo.SiyosyaSei != null ? customerInfo.SiyosyaSei : "",
-                    Siyoumei = customerInfo.SiyosyaMei != null ? customerInfo.SiyosyaMei : "",
-                    Tanto = customerInfo.TantoSCMei != null ? customerInfo.TantoSCMei : "",
-                    Pair = customerInfo.TantoSCPMei != null ? customerInfo.TantoSCPMei : "",
+                    CustomerId = Util.CnvNullToString(customerInfo.CustomerID),
+                    Okyakumei = Util.CnvNullToString(customerInfo.OkyakuMei),
+                    Okyakusei = Util.CnvNullToString(customerInfo.OkyakuSei),
+                    Siyousei = Util.CnvNullToString(customerInfo.SiyosyaSei),
+                    Siyoumei = Util.CnvNullToString(customerInfo.SiyosyaMei),
+                    Tanto = Util.CnvNullToString(customerInfo.TantoSCMei),
+                    Pair = Util.CnvNullToString(customerInfo.TantoSCPMei),
                     Image = customerInfo.KaoImag != null ? System.IO.Path.Combine(strFacePath, customerInfo.KaoImag.Replace(@"\", "/")) : "",
-                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : "",
+                    Ryuui = Util.CnvNullToString(customerInfo.Ryui),
                 };
 
                 // 活動目的の設定
@@ -239,13 +208,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // CarInfo値の設定
                 createRespDetail.CustomerInfo.CarInfo = new IC9L30329ResponseXmlData.CarInfo()
                 {
-                    CarId = customerInfo.cdVcl.ToString() != null ? customerInfo.cdVcl.ToString() : "",
-                    CarName = customerInfo.mjSyasyu != null ? Util.GetShortenVehicleModelName(customerInfo.mjSyasyu) : "",
-                    CarColor = customerInfo.mjColor != null ? customerInfo.mjColor : "",
-                    ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
+                    CarId = Util.CnvNullToString(customerInfo.cdVcl.ToString()),
+                    CarName = Util.CnvNullToString(customerInfo.mjSyasyu),
+                    CarColor = Util.CnvNullToString(customerInfo.mjColor),
+                    ParkingArea = Util.CnvNullToString(customerInfo.cdPArea),
                     WorkSituation = customerInfo.cdSttswork != null ? ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttswork) : "",
-                    CarNumber = customerInfo.noNoseiri ?? "",
-                    WorkCompletionTime = customerInfo.tmSgyoend ?? "",
+                    CarNumber = Util.CnvNullToString(customerInfo.noNoseiri),
+                    WorkCompletionTime = Util.CnvNullToString(customerInfo.tmSgyoend),
                 };
 
                 // Results値の設定
@@ -313,117 +282,117 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
             else
             {
-                CstmrInfo.Mokuteki = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的2
             idx = 1;
             if (reservationList.Count > 1 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki2 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo2 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei2 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei2 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem2 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya2 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd2 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki2 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo2 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei2 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei2 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem2 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya2 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd2 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的3
             idx = 2;
             if (reservationList.Count > 2 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki3 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo3 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei3 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei3 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem3 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya3 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd3 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki3 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo3 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei3 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei3 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem3 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya3 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd3 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的4
             idx = 3;
             if (reservationList.Count > 3 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki4 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo4 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei4 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei4 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem4 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya4 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd4 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki4 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo4 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei4 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei4 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem4 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya4 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd4 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的5
             idx = 4;
             if (reservationList.Count > 4 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki5 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo5 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei5 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei5 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem5 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya5 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd5 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki5 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo5 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei5 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei5 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem5 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya5 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd5 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的6
             idx = 5;
             if (reservationList.Count > 5 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki6 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo6 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei6 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei6 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem6 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya6 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd6 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki6 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo6 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei6 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei6 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem6 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya6 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd6 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的7
             idx = 6;
             if (reservationList.Count > 6 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki7 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo7 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei7 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei7 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem7 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya7 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd7 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki7 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo7 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei7 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei7 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem7 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya7 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd7 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的8
             idx = 7;
             if (reservationList.Count > 7 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki8 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo8 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei8 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei8 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem8 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya8 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd8 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki8 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo8 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei8 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei8 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem8 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya8 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd8 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
 
             // 活動目的9
             idx = 8;
             if (reservationList.Count > 8 && idx < MaxCount)
             {
-                CstmrInfo.Mokuteki9 = cnvNullToString(reservationList[idx].MjMokua);
-                CstmrInfo.Katudo9 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
-                CstmrInfo.Yotei9 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
-                CstmrInfo.Hikyotei9 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem9 = cnvNullToString(reservationList[idx].MjMem);
-                CstmrInfo.Daisya9 = cnvNullToString(reservationList[idx].MjDaisyame);
-                CstmrInfo.StatusCd9 = cnvNullToString(reservationList[idx].CdStatus);
+                CstmrInfo.Mokuteki9 = Util.CnvNullToString(reservationList[idx].MjMokua);
+                CstmrInfo.Katudo9 = Util.CnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
+                CstmrInfo.Yotei9 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmYotei));
+                CstmrInfo.Hikyotei9 = Util.cnvTime0000(Util.CnvNullToString(reservationList[idx].TmHkyotei));
+                CstmrInfo.Mem9 = Util.CnvNullToString(reservationList[idx].MjMem);
+                CstmrInfo.Daisya9 = Util.CnvNullToString(reservationList[idx].MjDaisyame);
+                CstmrInfo.StatusCd9 = Util.CnvNullToString(reservationList[idx].CdStatus);
             }
             return CstmrInfo;
         }
@@ -441,16 +410,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                                                 IC9L30329CustomerInfoData customerInfo)
         {
             CstmrInfo.MaxYotei = "1";
-            CstmrInfo.Mokuteki = cnvNullToString(customerInfo.MokutekiMei);
+            CstmrInfo.Mokuteki = Util.CnvNullToString(customerInfo.MokutekiMei);
             // 待ち外出区分が「待ち」の場合
             if (customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait)
             {
-                CstmrInfo.Hikyotei = cnvNullToString(customerInfo.tmHkyotei);
+                CstmrInfo.Hikyotei = Util.CnvNullToString(customerInfo.tmHkyotei);
             }
             // 待ち外出区分が「外出」の場合
             else if (customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
             {
-                CstmrInfo.Hikyotei = cnvNullToString(customerInfo.tmUmodori);
+                CstmrInfo.Hikyotei = Util.CnvNullToString(customerInfo.tmUmodori);
             }
             else
             {
@@ -487,22 +456,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
-        /// 対象データがnull または string.Emptyの時は半角スペースを入れる
-        /// </summary>
-        /// <param name="cdNyusyukko"></param>
-        /// <param name="Nyusyukko"></param>
-        /// <returns></returns>
-        private string cnvNullToString(string val)
-        {
-            string ret = " ";
-            if (string.IsNullOrEmpty(val) == false)
-            {
-                ret = val;
-            }
-            return ret;
-        }
-
-        /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックする
         /// </summary>
         /// <param name="xmlData">Xmlデータ</param>
@@ -516,23 +469,23 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 送信日付
-            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TRANSMISSION_DATE, WebServiceUtil.ValueType.DATETIME);
 
             if (xmlData.Detail == null)
             {
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.KAISYA_CODE, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.TENPO_CODE, WebServiceUtil.ValueType.OTHER);
 
             // 来店通知ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.NOTIFY_VISIT_CODE, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
 
             // 顧客ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CustomerId, ItemID.CustomerId, WebServiceUtil.ItemType.MANDATORY, ItemSize.CustomerId, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CustomerId, ItemID.CustomerId, WebServiceUtil.ItemType.MANDATORY, PgConst.ItemSize.CUSTOMER_ID, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
         }
         #endregion
 
