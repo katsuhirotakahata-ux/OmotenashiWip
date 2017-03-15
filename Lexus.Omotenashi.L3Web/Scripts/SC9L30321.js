@@ -186,7 +186,7 @@ $(function () {
         });
 
         // 行先
-        if (!L3Common.isNullOrEmpty(a) && a.Detail1 == '1') {
+        if (!L3Common.isNullOrEmpty(a) && a.detail1 == '1') {
             $('#L30321-destination').removeAttr('disabled');
         }
         else {
@@ -194,7 +194,7 @@ $(function () {
         }
 
         // 戻り時間
-        if (!L3Common.isNullOrEmpty(a) && a.Detail2 == '1') {
+        if (!L3Common.isNullOrEmpty(a) && a.detail2 == '1') {
             $('#L30321-back-time').removeAttr('disabled');
         }
         else {
