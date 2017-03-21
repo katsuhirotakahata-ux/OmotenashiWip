@@ -1,0 +1,14 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.TabModel
+
+@{
+    if (Model.ActiveTab != null && !string.IsNullOrEmpty(Model.ActiveTab.Title)) {
+        ViewBag.Title = String.Format("Customer Info Board ({0})", Model.ActiveTab.Title);
+    }
+}
+
+<div class="L3-tab">
+    @foreach (var t in Model.Tabs)
+    {
+        <div class="L3-tab-item" onclick="Tab.onClick(event, '@t.Address');">@t.Label</div>
+    }
+</div>

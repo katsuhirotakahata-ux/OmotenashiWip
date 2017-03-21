@@ -60,6 +60,10 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Content/site.css",
                         "~/Content/Common.css"));
 
+            // 共通CSS
+            bundles.Add(new StyleBundle("~/Content/common").Include(
+                        "~/Content/L3Common.css"));
+
             bundles.Add(new StyleBundle("~/Content/themes/base/css").Include(
                         "~/Content/themes/base/core.css",
                         "~/Content/themes/base/resizable.css",
@@ -92,6 +96,28 @@ namespace Lexus.Omotenashi.L3Web
 
             bundles.Add(new ScriptBundle("~/bundles/SC9L30305").Include(
                 "~/Scripts/SC9L30305.js"));
+
+            // 統合管理画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30332").Include(
+                "~/Content/SC9L30332.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30332").Include(
+                "~/Scripts/tab.js",
+                "~/Scripts/SC9L30332.js"));
+
+
+            // フロア管理画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30333").Include(
+                "~/Content/SC9L30333.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30333").Include(
+                "~/Scripts/tab.js",
+                "~/Scripts/SC9L30333.js"));
+
+            // 退店客リスト画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30334").Include(
+                "~/Content/SC9L30334.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30334").Include(
+                "~/Scripts/tab.js",
+                "~/Scripts/SC9L30334.js"));
         }
     }
 }

@@ -462,6 +462,7 @@
     <Content Include="Scripts\SC9L30332.js" />
     <Content Include="Scripts\SC9L30333.js" />
     <Content Include="Scripts\SC9L30334.js" />
+    <Content Include="Scripts\tab.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
@@ -547,6 +548,7 @@
     <Content Include="Views\SC9L30332\Index.cshtml" />
     <Content Include="Views\SC9L30333\Index.cshtml" />
     <Content Include="Views\SC9L30334\Index.cshtml" />
+    <Content Include="Views\Shared\Tab.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>
