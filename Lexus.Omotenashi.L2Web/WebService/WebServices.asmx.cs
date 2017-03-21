@@ -162,6 +162,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private const string FUNC_ID_COM_PURPOSE_LIST = "IC9L20144";
 
         /// <summary>
+        /// 機能ID：IC9L20153_その他ご用命情報取得I/F
+        /// </summary>
+        private const string FUNC_ID_COM_GOYOMEI_LIST = "IC9L20153";
+
+        /// <summary>
         /// 機能ID：IC9L20201_お出迎え指示リスト取得I/F
         /// </summary>
         private const string FUNC_ID_GET_WELCOME_LIST = "IC9L20201";
@@ -1805,6 +1810,116 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     // エビデンス出力
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_LIST, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return resData;
+        }
+
+        /// <summary>
+        /// その他ご用命情報取得IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20153ResponseXmlData IC9L20153(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            // RequestXML
+            IC9L20153RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20153ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var Common = new IC9L20153ResponseXmlData.Common()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+            // 来店目的リスト
+            var ResultList = new IC9L20153ResponseXmlData.GoyomeiList();
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_GOYOMEI_LIST, rcvTime, true, paraXml);
+
+                // サービスコンテキスト
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_COM_GOYOMEI_LIST);
+
+                // トランザクション開始
+                l2ServiceContext.Start();
+
+                try
+                {
+                    //xml解析
+                    using (StringReader reader = new StringReader(paraXml))
+                    {
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20153RequestXmlData));
+                        xmlData = (IC9L20153RequestXmlData)inXml.Deserialize(reader);
+                    }
+                }
+                catch (Exception)
+                {
+                    throw new XmlException();
+                }
+
+                //入力チェック
+                l2ServiceContext.IC9L20153Service.CheckData(xmlData);
+
+                //その他ご用命情報取得
+                l2ServiceContext.IC9L20153Service.GetGoyomeiMasterInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, ref ResultList);
+
+                // トランザクション終了[コミット]
+                l2ServiceContext.Success();
+            }
+            catch (WebServiceException wex)
+            {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
+            }
+            catch (XmlException xmlEx)
+            {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message;
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20153Service.CreateResponseXml(Common, ResultList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20153ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_GOYOMEI_LIST, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
                 }
