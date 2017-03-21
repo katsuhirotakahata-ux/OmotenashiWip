@@ -99,6 +99,8 @@
     <Compile Include="Models\VehicleWashModel.cs" />
     <Compile Include="Models\VisitNoticeLinkedFaceData.cs" />
     <Compile Include="Models\VisitorChipModel.cs" />
+    <Compile Include="Models\SC9L00225Detail.cs" />
+    <Compile Include="Models\SC9L00225Model.cs" />
     <Compile Include="Models\OC9L00229Model.cs" />
     <Compile Include="Models\SC9L00228Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -1,0 +1,331 @@
+body {
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size: 25px;
+}
+
+.popupInputArea, .popupResultArea {
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    width: 1240px;
+    height: 100%;
+    margin: 22px auto;
+}
+
+.popupResultArea {
+    display: none;
+}
+
+.inputRow {
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-align-items: center;
+    -ms-align-items: center;
+    align-items: center;
+    margin: 10px auto;
+}
+
+    .inputRow li:first-child {
+        width: 280px;
+        text-align: left;
+    }
+
+/*.inputTitle {
+    font-size: 20px;
+    text-indent: 22px;
+}*/
+
+.popupButton {
+    border-radius: 5px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.5);
+    width: 200px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center;
+    margin-right: 10px;
+    color: #000000;
+}
+
+.footerBtn {
+    height: 80px;
+    width: 100%;
+    font-size: 25px;
+    text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+    clear: both;
+    display: block;
+    display: -webkit-box; /* Safari */
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-align-items: center;
+    align-items: center;
+    vertical-align: middle;
+    -webkit-justify-content: center; /* Safari */
+    -webkit-box-pack: center;
+    justify-content: center;
+}
+
+.popupButton2 {
+    float: left;
+    width: 250px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center;
+    color: #ffffff;
+    background: url("../Image/Common/button_blue.png") no-repeat center;
+    border-radius: 10px;
+    border: none;
+    background-size: 103% 110%;
+    /*font-size:20px;*/
+    margin: 0 10px;
+}
+
+.graybutton {
+    background: #999999 no-repeat;
+    color: rgba(235, 235, 235,0.5);
+    pointer-events: none;
+}
+
+.closebtn {
+    position: relative;
+    float: right;
+    /*color: #AAAAAA;*/
+    right: 15px;
+    top: 10px;
+    /*font-size: 30px;*/
+    background: url("../Image/Common/closebtn.png") no-repeat center;
+    width: 30px;
+    height: 30px;
+}
+
+.regnumTxt {
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+    width: 180px;
+    height: 60px;
+    font-size: 38px;
+    float: left;
+    margin: 0 5px;
+}
+
+    .regnumTxt:disabled {
+        background-color: #999999;
+    }
+
+.cstinfoTxt2 {
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+    width: 258px;
+    height: 60px;
+    font-size: 38px;
+    float: left;
+    margin: 0 5px;
+}
+
+.cstinfoTxt {
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 4px;
+    opacity: 0.6;
+    box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.4);
+    width: 530px;
+    height: 60px;
+    font-size: 38px;
+    float: left;
+    margin: 0 5px;
+}
+
+.active {
+    background-color: rgba(119, 176, 242, 0.5);
+}
+
+.selectBox {
+    border-radius: 5px;
+    border: none;
+    background: url("../Image/Common/dropdown2.png") no-repeat;
+    background-size: 100% 100%;
+    /*color:#ffffff;*/
+    padding: 5px 102px 5px 5px;
+    width: 320px;
+    height: 60px;
+    font-size: 25px;
+}
+
+select::-ms-expand {
+    display: none;
+}
+
+select, .popupButton, .popupButton2, .closebtn {
+    cursor: pointer;
+}
+
+.searchResultRow {
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    -ms-flex-direction: column;
+    padding-right: 25px;
+    /*padding-top: 15px;*/
+    height: 420px;
+}
+
+.resultTblHead {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+    .resultTblHead th:first-of-type {
+        text-indent: 10px;
+    }
+
+    .resultTblHead th {
+        text-align: left;
+    }
+
+    .resultTblHead tr th {
+        height: 60px;
+        background-color: rgb(9, 9, 9);
+        border: 2px solid #000000;
+        vertical-align: middle;
+        font-weight: normal;
+        /*font-size:20px;*/
+    }
+
+.resultTblDetail {
+    width: 100%;
+    height: 60px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    display: none;
+    font-size: 20px;
+    text-align: left;
+}
+
+    .resultTblDetail td:first-of-type {
+        text-indent: 10px;
+    }
+
+    .resultTblDetail tr {
+        height: 60px;
+        background-color: rgb(235, 235, 235);
+        color: #000000;
+    }
+
+        .resultTblDetail tr:nth-child(even) {
+            background-color: rgb(245, 245, 245);
+        }
+
+        .resultTblDetail tr:hover {
+            background-color: #FFCC99; /* マウスオーバー時の行の背景色 */
+        }
+
+
+        .resultTblDetail tr td {
+            /*border: 2px solid #000000;*/
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+            .resultTblDetail tr td:first-child,
+            .resultTblHead tr th:first-child {
+                width: 250px;
+            }
+
+.popupHeader {
+    /*font-size: 153.773px;*/
+    /*font-family: "LexusRodinPro";*/
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-shadow: 0px 1px 1px rgba(35, 28, 26, 0.004);
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    /*width: 982px;*/
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+}
+
+.popupContentsArea {
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    /*opacity: 0.451;*/
+    /*width: 982px;*/
+    /*height: 500px;*/
+}
+
+.popupMain {
+    position: relative;
+    border-radius: 0;
+    border: 0;
+    color: rgb(255, 255, 255);
+}
+
+ul {
+    list-style: none;
+}
+
+.searchResultDetail {
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+    overflow-y: auto;
+    height: 350px;
+}
+
+#SC9L00225_Loading {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+}
+
+#imgLoadingIcon {
+    animation: LoadingAnimation 2s linear infinite;
+    left: 48%;
+    top: 45%;
+    width: 75px;
+    height: 75px;
+    position: absolute;
+}
+
+@keyframes LoadingAnimation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
