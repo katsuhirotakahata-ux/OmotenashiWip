@@ -1,4 +1,6 @@
-﻿@{
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30333Model
+
+@{
     ViewBag.Title = "index";
 }
 
@@ -10,4 +12,5 @@
     @Scripts.Render("~/bundles/SC9L30333")
 }
 
-<h2>index</h2>
+@Html.Partial("_Tab", Model.Tab)
+

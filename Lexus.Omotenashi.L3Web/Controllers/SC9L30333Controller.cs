@@ -1,5 +1,6 @@
 ﻿using System.Web.Mvc;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -23,7 +24,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         public ActionResult Index()
         {
-            return View();
+            var model = new SC9L30333Model();
+
+            model.Tab.Tabs.Add(new TabItem("顧客位置管理", "test1", "/SC9L30302"));
+            model.Tab.Tabs.Add(new TabItem("退店客リスト", "test2", "/SC9L30305"));
+
+            return View(model);
         }
 
     }

@@ -568,7 +568,7 @@
 .L3-tab {
     display: flex;
     flex-direction: row;
-    height: 60px;
+    height: auto;
 }
 
 .L3-tab-item:before {

@@ -548,7 +548,7 @@
     <Content Include="Views\SC9L30332\Index.cshtml" />
     <Content Include="Views\SC9L30333\Index.cshtml" />
     <Content Include="Views\SC9L30334\Index.cshtml" />
-    <Content Include="Views\Shared\Tab.cshtml" />
+    <Content Include="Views\Shared\_Tab.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>
