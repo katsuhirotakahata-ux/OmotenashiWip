@@ -46,6 +46,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public TabItem ActiveTab { get; set; }
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public TabModel()
         {
             Tabs = new List<TabItem>();
