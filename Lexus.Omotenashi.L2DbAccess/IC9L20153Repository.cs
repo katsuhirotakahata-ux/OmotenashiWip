@@ -48,7 +48,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("  , MJ_TEXT");
                 sb.AppendLine("  , MJ_VALUE");
                 sb.AppendLine("  , CD_SORT");
-                sb.AppendLine("  , MJ_SIYO");
+                sb.AppendLine("  , MJ_SIYOU");
                 sb.AppendLine("  , DT_SAKUSEI");
                 sb.AppendLine("  , DT_KOSIN");
                 sb.AppendLine("  , CD_SKSISYA");
@@ -59,8 +59,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("  TVWL220M");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
-                sb.AppendLine("  AND MJ_SIYO = '1'/*１：使用する*/");
+                sb.AppendLine("  AND TRIM(CD_TENPO) = TRIM(:CD_TENPO)");
+                sb.AppendLine("  AND MJ_SIYOU = '1'/*1：使用する*/");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_SORT");
                 command.CommandText = sb.ToString();
