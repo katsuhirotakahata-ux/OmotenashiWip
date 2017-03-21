@@ -198,7 +198,121 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt;
         }
-        
+
+        /// <summary>
+        /// その他ご用命事項を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdSntagymeList">ご用命コードリスト</param>
+        /// <returns>その他ご用命事項</returns>
+        public DataTable GetSonotaGoyomeList(string kaisyaCd, string tenpoCd, string[] cdSntagymeList)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine(" SELECT *");
+                sb.AppendLine("   FROM TVWL220M");
+                sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("    AND CD_TENPO = :CD_TENPO");
+                sb.Append("    AND CD_GOYOMEI IN (");
+                for (int i = 0; i < cdSntagymeList.Count(); i++)
+                {
+                    if (i > 0)
+                    {
+                        sb.Append(", ");
+                    }
+                    sb.Append("'" + cdSntagymeList[i].PadRight(3, ' ') + "'");
+                }
+                sb.AppendLine(")");
+
+                command.CommandText = sb.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// ご用命事項を登録する
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdGoyomei">ご用命コード</param>
+        /// <param name="mjGgoyomei">ご用命内容</param>
+        /// <returns></returns>
+        public int CreateGoyomeiZikou(decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjGgoyomei)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" INSERT  ");
+                sql.AppendLine("   INTO TVWL021T ( ");
+                sql.AppendLine("     CD_GYMELIST ");
+                sql.AppendLine("   , CD_YOYAKU ");
+                sql.AppendLine("   , CD_RTUKE ");
+                sql.AppendLine("   , CD_CSTMR ");
+                sql.AppendLine("   , CD_VCL ");
+                sql.AppendLine("   , CD_GOYOMEI ");
+                sql.AppendLine("   , MJ_VALUE ");
+                sql.AppendLine("   , CD_STATUS ");
+                sql.AppendLine("   , DT_SAKUSEI ");
+                sql.AppendLine("   , DT_KOSIN ");
+                sql.AppendLine("   , CD_SKSISYA ");
+                sql.AppendLine("   , CD_KSNSYA ");
+                sql.AppendLine("   , CD_SKSIKINO ");
+                sql.AppendLine("   , CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+                sql.AppendLine(" VALUES ( ");
+                sql.AppendLine("     TVWL021S.NEXTVAL ");
+                sql.AppendLine("   , NULL ");
+                sql.AppendLine("   , NULL ");
+                sql.AppendLine("   , :CD_CSTMR ");
+                sql.AppendLine("   , :CD_VCL ");
+                sql.AppendLine("   , :CD_GOYOMEI ");
+                sql.AppendLine("   , :MJ_VALUE ");
+                sql.AppendLine("   , :CD_STATUS ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , :CD_SKSISYA ");
+                sql.AppendLine("   , :CD_KSNSYA ");
+                sql.AppendLine("   , :CD_SKSIKINO ");
+                sql.AppendLine("   , :CD_KSNKINO ");
+                sql.AppendLine(" ) "); 
+
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_GOYOMEI", cdGoyomei);
+                command.Add(":MJ_VALUE", mjGgoyomei);
+                command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }

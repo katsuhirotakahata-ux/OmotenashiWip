@@ -32,6 +32,12 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         void CheckAndSaveData(IC9L20141RequestXmlData xmlData);
 
         /// <summary>
+        /// 来店目的の登録処理
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        void ResistVisitPurpose(IC9L20141RequestXmlData xmlData);
+
+        /// <summary>
         /// 来店通知情報を取得する
         /// </summary>
         /// <param name="notifyVisitId">来店通知ID</param>

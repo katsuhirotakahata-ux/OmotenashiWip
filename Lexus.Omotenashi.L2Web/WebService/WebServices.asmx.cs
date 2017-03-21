@@ -1613,8 +1613,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
             // エビデンス出力
             WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, true, paraXml);
+
             // サービスコンテキスト
             l2ServiceContext = new L2ServiceContext(FUNC_ID_COM_PURPOSE_CREATE);
+
+            L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER, l2ServiceContext);
+
             // トランザクション開始
             l2ServiceContext.Start();
 
@@ -1627,7 +1631,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         XmlSerializer inXml = new XmlSerializer(typeof(IC9L20141RequestXmlData));
                         xmlData = (IC9L20141RequestXmlData)inXml.Deserialize(reader);
                     }
-                    catch (Exception e)
+                    catch (Exception)
                     {
                         throw new XmlException();
                     }
@@ -1637,26 +1641,66 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20141Service.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
 
-                    //来店目的分類を確認し、洗車でもサービスでもない場合、洗車予約をキャンセル
-                    l2ServiceContext.IC9L20141Service.CheckCarWashCancel(xmlData);
+                    Dictionary<string, string> pushParam;
+                    if (string.Equals("XX", xmlData.Detail.CdRaitenMokuteki))
+                    {
+                        // 退店の場合
+                        // 同一顧客車両の来店通知情報を全て削除する
+                        var raitenTutiList = l0ServiceContent.ReceptionService.GetRaitenTutiInfoToSameCustVcl(dto.CdCstmr, dto.CdVcl);
+                        List<decimal> delRttId = new List<decimal>();
+                        foreach (var item in raitenTutiList.Where(p => L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(p.CdUkest) || 
+                            L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(p.CdUkest) || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(p.CdUkest)))
+                        {
+                            // 受付ステータスを更新
+                            l0ServiceContent.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.Delete);
+                            delRttId.Add(item.CdRtt);
+                        }
 
-                    // トランザクション終了[コミット]
-                    l2ServiceContext.Success();
+                        // トランザクション終了[コミット]
+                        l2ServiceContext.Success();
 
-                    //関連機能への通知を行う
-                    L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER);
-                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                        //関連機能への通知を行う
+                        //来店表示（管理モニター）への通知
+                        foreach (var id in delRttId)
+                        {
+                            pushParam = new Dictionary<string, string>
+                            {
+                                {"CAMERACODE", dto.CdGcamera.Trim()},
+                                {"TUTI", id.ToString(CultureInfo.InvariantCulture)}
+                            };
+                            l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2120", pushParam);
+                        }
+                    }
+                    else
+                    {
+                        // 退店以外の場合
+                        // 来店目的の登録処理
+                        l2ServiceContext.IC9L20141Service.ResistVisitPurpose(xmlData);
 
-                    //来店表示（管理モニター）への通知
-                    parameters.Add("CAMERACODE", dto.CdGcamera.Trim());
-                    l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2210", parameters);
-                    
-                    l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2320", null);
-                    
-                    //来店通知（AS,警備用）への通知
-                    parameters = new Dictionary<string, string>();
-                    parameters.Add("TUTI", dto.CdRtt.ToString());
-                    l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", parameters);
+                        //来店目的分類を確認し、洗車でもサービスでもない場合、洗車予約をキャンセル
+                        l2ServiceContext.IC9L20141Service.CheckCarWashCancel(xmlData);
+
+                        // トランザクション終了[コミット]
+                        l2ServiceContext.Success();
+
+                        //関連機能への通知を行う
+                        //来店表示（管理モニター）への通知
+                        pushParam = new Dictionary<string, string>
+                        {
+                            {"CAMERACODE", dto.CdGcamera.Trim()}
+                        };
+
+                        l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2210", pushParam);
+
+                        l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2320", null);
+
+                        //来店通知（AS,警備用）への通知
+                        pushParam = new Dictionary<string, string>
+                        {
+                            {"TUTI", dto.CdRtt.ToString(CultureInfo.InvariantCulture)}
+                        };
+                        l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", pushParam);
+                    }
                 }
                 catch (WebServiceException wex)
                 {
@@ -1699,7 +1743,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
                 }
 
-                Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                Log.Info(string.Format("{0} WebService End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                 return resData;
             }
         }
