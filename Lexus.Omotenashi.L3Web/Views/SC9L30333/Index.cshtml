@@ -15,8 +15,8 @@
     }
     // 通常エリア
     var normal = Model.Areas.Where(a => {
-        return a.Category == AreaKbn.Normal.ToString() ||
-               a.Category == AreaKbn.Nego.ToString();
+        return a.Category == AreaKbn.Normal.ToDbValue() ||
+               a.Category == AreaKbn.Nego.ToDbValue();
     });
 }
 

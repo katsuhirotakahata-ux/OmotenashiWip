@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L3Biz.Common.Enums
 
     public static class EnumEx
     {
-        public static string ToString(this ChipType type)
+        public static string ToDbValue(this ChipType type)
         {
             switch (type)
             {
@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L3Biz.Common.Enums
             }
         }
 
-        public static string ToString(this AreaKbn kbn)
+        public static string ToDbValue(this AreaKbn kbn)
         {
             switch (kbn)
             {
