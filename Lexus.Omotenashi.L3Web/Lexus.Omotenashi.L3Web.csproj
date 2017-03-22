@@ -352,6 +352,8 @@
     <Content Include="Content\SC9L30332.css" />
     <Content Include="Content\SC9L30333.css" />
     <Content Include="Content\SC9L30334.css" />
+    <Content Include="Content\SC9L30336.css" />
+    <Content Include="Content\SC9L30337.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -462,7 +464,8 @@
     <Content Include="Scripts\SC9L30332.js" />
     <Content Include="Scripts\SC9L30333.js" />
     <Content Include="Scripts\SC9L30334.js" />
-    <Content Include="Scripts\tab.js" />
+    <Content Include="Scripts\SC9L30336.js" />
+    <Content Include="Scripts\SC9L30337.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
@@ -548,7 +551,9 @@
     <Content Include="Views\SC9L30332\Index.cshtml" />
     <Content Include="Views\SC9L30333\Index.cshtml" />
     <Content Include="Views\SC9L30334\Index.cshtml" />
-    <Content Include="Views\Shared\_Tab.cshtml" />
+    <Content Include="Views\Shared\_SC9L30336.cshtml" />
+    <Content Include="Views\SC9L30333\Main.cshtml" />
+    <Content Include="Views\Shared\_SC9L30337.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

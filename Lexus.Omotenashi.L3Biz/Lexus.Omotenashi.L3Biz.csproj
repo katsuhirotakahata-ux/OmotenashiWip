@@ -73,7 +73,7 @@
     <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
-    <Compile Include="Models\TabModel.cs" />
+    <Compile Include="Models\SC9L30336Model.cs" />
     <Compile Include="Models\IC9L30326AreaInfoData.cs" />
     <Compile Include="Models\IC9L30326RequestXmlData.cs" />
     <Compile Include="Models\IC9L30326ResponseXmlData.cs" />
@@ -107,6 +107,7 @@
     <Compile Include="Models\SC9L30332Model.cs" />
     <Compile Include="Models\SC9L30333Model.cs" />
     <Compile Include="Models\SC9L30334Model.cs" />
+    <Compile Include="Models\SC9L30337Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Batch\SMBCarWashReservationService.cs" />
     <Compile Include="Service\Batch\VehicleWorkStatusSerive.cs" />

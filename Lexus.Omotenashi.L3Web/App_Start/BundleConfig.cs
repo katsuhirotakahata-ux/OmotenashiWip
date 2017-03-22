@@ -104,7 +104,6 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Scripts/tab.js",
                 "~/Scripts/SC9L30332.js"));
 
-
             // フロア管理画面
             bundles.Add(new StyleBundle("~/Content/SC9L30333").Include(
                 "~/Content/SC9L30333.css"));
@@ -118,6 +117,18 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new ScriptBundle("~/bundles/SC9L30334").Include(
                 "~/Scripts/tab.js",
                 "~/Scripts/SC9L30334.js"));
+
+            // お客様タブ画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30336").Include(
+                "~/Content/SC9L30336.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30336").Include(
+                "~/Scripts/SC9L30336.js"));
+
+            // お客様チップ画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30337").Include(
+                "~/Content/SC9L30337.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30337").Include(
+                "~/Scripts/SC9L30337.js"));
         }
     }
 }

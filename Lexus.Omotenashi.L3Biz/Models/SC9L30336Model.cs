@@ -23,6 +23,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string Address { get; set; }
 
+        public bool IsActive { get; set; }
+
         public TabItem(string l, string t, string a)
         {
             Label = l;
@@ -34,7 +36,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// <summary>
     /// タブ部分ビュー用モデル
     /// </summary>
-    public class TabModel
+    public class SC9L30336Model
     {
         /// <summary>
         /// タブリスト
@@ -49,7 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TabModel()
+        public SC9L30336Model()
         {
             Tabs = new List<TabItem>();
         }

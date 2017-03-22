@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 選択タブ用モデル
         /// </summary>
-        public TabModel Tab { get; set; }
+        public SC9L30336Model Tab { get; set; }
 
         public IEnumerable<Area> Areas { get; set; }
 
@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public SC9L30333Model()
         {
-            Tab = new TabModel();
+            Tab = new SC9L30336Model();
         }
     }
 

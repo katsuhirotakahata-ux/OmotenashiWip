@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System.Linq;
+using System.Web.Mvc;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 
@@ -26,8 +27,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             var model = new SC9L30333Model();
 
-            model.Tab.Tabs.Add(new TabItem("顧客位置管理", "test1", "/SC9L30302"));
-            model.Tab.Tabs.Add(new TabItem("退店客リスト", "test2", "/SC9L30305"));
+            model.Tab.Tabs.Add(new TabItem("統合管理", string.Empty, "/SC9L30332"));
+            model.Tab.Tabs.Add(new TabItem("1F", "1F", "/SC9L30333?Floor=01"));
+            model.Tab.Tabs.Add(new TabItem("2F", "2F", "/SC9L30333?Floor=02"));
+            model.Tab.Tabs.Add(new TabItem("退店客リスト", string.Empty, "/SC9L30334"));
+
+            model.Tab.ActiveTab = model.Tab.Tabs.SingleOrDefault(row => Request.RawUrl.Contains(row.Address));
 
             return View(model);
         }
