@@ -445,7 +445,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 foreach (var item in list)
                 {
-                    smbService.UpdateNyukoAsync(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
+                    smbService.UpdateNyuko(hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode);
                     Log.Trace(string.Format("SMB入庫連携 Webサービスを呼出 param: hanbaitenCode={0}, kaisyaCode={1}, tenpoCode={2}, yoyakuId={3}, userId={4}", hanbaitenCode, notifyEntity.CdKaisya, notifyEntity.CdTenpo, long.Parse(item.CdSmbyoyaku), "GateCam@" + lexhanCode));
                 }
             }
