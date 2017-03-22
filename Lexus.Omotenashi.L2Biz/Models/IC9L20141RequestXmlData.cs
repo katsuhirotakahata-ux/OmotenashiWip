@@ -147,6 +147,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
             private string outTmModori;
 
             /// <summary>
+            /// CdSntagymeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdSntagyme", IsNullable = false)]
+            private string outCdSntagyme;
+
+            /// <summary>
             /// CdKaisyaタグ用のプロパティ
             /// </summary>
             /// <value></value>
@@ -237,7 +244,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 set { outDdModori = value; }
             }
 
-                         /// <summary>
+            /// <summary>
             /// TmModoriタグ用のプロパティ
             /// </summary>
             /// <value></value>
@@ -248,6 +255,19 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outTmModori; }
                 set { outTmModori = value; }
+            }
+
+            /// <summary>
+            /// CdSntagymeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdSntagyme", IsNullable = false)]
+            public string CdSntagyme
+            {
+                get { return outCdSntagyme; }
+                set { outCdSntagyme = value; }
             }
         }
     }
