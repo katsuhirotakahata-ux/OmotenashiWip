@@ -188,7 +188,8 @@
   height: 88px;
   margin-top: 29px;
   margin-left: 10px;
-  padding-top: 25px;
+  padding-top: 12px;
+  line-height: 32px;
   cursor: pointer;
 }
 #graph-open {
@@ -259,189 +260,154 @@
   box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
-/*時刻*/
 .chip-date {
-	float: left;
-	width: 180px;
-	height: 134px;
-	text-align: center;
-	border-right-width: 1px;
-	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
-    border-style: solid;
-    border-color: rgba(255, 255, 255, 0.302);
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
+  float: left;
+  width: 134px;
+  height: 134px;
+  text-align: center;
 }
 .chip-time {
-	font-size: 41px;
-	padding-top: 39px;
+  color: rgb(255, 255, 255);
+  font-size: 32px;
+  padding-top: 43px;
 }
-/*お客様情報*/
+
 .chip-okyakusama {
-	float: left;
-	width: 618px;
-	height: 134px;
-	padding: 0 40px;
-	border-right-width: 1px;
-	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
-    border-style: solid;
-    border-color: rgba(255, 255, 255, 0.302);
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
+  float: left;
+  width: 600px;
+  height: 134px;
+  padding-left: 10px;
 }
 .chip-meiginin-name {
-	float: left;
-	width: 284px;
-}
-.chip-meiginin-name-side {
-	float: left;
-	width: 251px;
-}
-.chip-kana {
-	height: 20px;
-	font-size: 20px;
-	line-height: 1;
-}
-.chip-shimei {
-	height: 53px;
-	font-size: 38px;
-	line-height: 1.4;
-}
-.chip-company {
-	height: 53px;
-	font-size: 28px;
-	padding-top: 9px;
-}
-.chip-shimei span,
-.chip-company span {
-	font-size: 20px;
-	padding-left: 10px;
+  font-size: 32px;
 }
 .chip-siyosya-name {
   font-size: 22px;
 }
 .chip-okyakusama-name {
-    height: 90px;
-	padding-top: 8px;
+  color: rgb(255, 255, 255);
+  text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+  height: 91px;
 }
-.chip-car-position {
-	float: left;
-	width: 284px;
-	height: 43px;
-	font-size: 30px;
-	color: #daba24;
+.chip-okyakusama-numberPlate {
+  height: 43px;
+  font-size: 22px;
+  float: left;
+}
+.chip-car-syamei {
+  padding-top: 16px;
+  width: 287px;
+  float: left;
 }
 .chip-car-number {
-	float: left;
-	width: 251px;
-	height: 43px;
-	font-size: 24px;
-	padding-top: 5px;
-	text-align: right;
+  float: left;
+  padding-top: 16px;
+  width: 188px;
 }
-/*車情報*/
-.chip-carinfo {
-	float: left;
-	width: 380px;
-	height: 134px;
-	padding: 0 15px 0 35px;
-	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
-}
-.chip-carinfo-model-box{
-	height: 74px;
-}
-.chip-carinfo-model {
-	float: left;
-	width: 244px;
-	height: 70px;
-	font-size: 46px;
-}
-.chip-carinfo-color {
-	float: left;
-	width: 84px;
-	height: 70px;
-	font-size: 34px;
-	text-align: right;
-	padding-top: 10px;
-}
-.chip-carinfo-number-box {
-	float: left;
-	width: 328px;
-	height: 60px;
-	font-size: 24px;
-}
-.chip-carinfo-number01 {
-	float: left;
-	width: 184px;
-	height: 60px;
-	padding-top: 22px;
-	letter-spacing: 2px;
-}
-.chip-carinfo-number02 {
-	float: left;
-	width: 144px;
-	height: 60px;
-	font-size: 46px;
-	letter-spacing: 4px;
-	text-align: right;
+.car-number {
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 38px;
+  width: 113px;
+  height: 43px;
+  font-weight: 600;
 }
 
-/*車状況*/
 .chip-content {
-	width: 380px;
-	height: 134px;
-	float: left;
-	padding: 0 30px 0 15px;
-	overflow: hidden;
-	border-right-width: 1px;
-	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
-    border-style: solid;
-    border-color: rgba(255, 255, 255, 0.302);
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
+  width: 440px;
+  height: 134px;
+  float: left;
+  padding-left: 10px;
+  overflow: hidden;
 }
 .chip-work {
-	height: 74px;
+  font-size: 22px;
+  height: 91px;
 }
-.chip-work-state {
-	float: left;
-	width: 200px;
-	height: 70px;
-	font-size: 46px;
-}
-.chip-work-state-side {
-	float: left;
-	width: 130px;
-	height: 70px;
-	font-size: 28px;
-	padding-top: 20px;
-}
+  .chip-work div {
+    float: left;
+  }
 .chip-loaner {
-	float: left;
-	width: 335px;
-	height: 60px;
-	font-size: 20px;
-	padding-top: 18px;
+  height: 43px;
+  font-size: 17px;
 }
-.chip-loaner span {
-	font-size: 28px;
+.chip-title {
+  margin-top: 15px;
+  font-size: 17px;
+  float: left;
+  height: 85px;
 }
-/*アイコン*/
+.chip-daisya {
+  margin-top: 50px;
+  float: left;
+  height: 85px;
+}
+.chip-responsible-title {
+  float: left;
+  width: 142px;
+  height: 134px;
+  padding-left: 10px;
+}
+.chip-tenpo-name {
+  font-size: 22px;
+  height: 46px;
+  text-align: left;
+}
+.chip-sc {
+  height: 44px;
+  font-size: 22px;
+}
+
+.chip-responsible {
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
+  float: left;
+  width: 301px;
+  height: 134px;
+}
+.chip-service {
+  height: 44px;
+  font-size: 22px;
+}
+
 .chip-icons {
-	float: left;
-	width: 284px;
-	height: 134px;
-	margin-left: 0;
-	padding: 0 36px 0 40px;
+  margin-left: 10px;
+  float: left;
+  width: 26px;
+  height: 134px;
 }
-.chip-icons .chip-icons-list {}
-.chip-icons .chip-icons-list li {
-	float: left;
-	width: 65px;
-	height: 65px;
-	margin: 0 4px 4px 0;
+.chip-consideration {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
 }
-.chip-icons .chip-icons-list li img {
-	border-radius: 4px;
-	-moz-border-radius: 4px;
-	-webkit-border-radius: 4px;
-	box-shadow: 0px 1px 2px 1px #555;
-	-moz-box-shadow: 0px 1px 2px 1px #555;
-	-webkit-box-shadow: 0px 1px 2px 1px #555;
+.chip-vip {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
+}
+.chip-eCare {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
+}
+.chip-todo {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 1px;
+}
+.chip-anniversary {
+  width: 26px;
+  height: 26px;
 }
 
 .chip-button {
