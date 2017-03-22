@@ -98,21 +98,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 取消
         /// </summary>
         /// <returns></returns>
-        public ActionResult ResetFaceInfo(string searchType, string KaoTutiId, string KaoTourokuId, string KaoTouHttId)
+        public ActionResult ResetFaceInfo(string searchType, string[] KaoTutiIdList, string[] KaoTourokuIdList, string[] KaoTouHttIdList)
         {
             this.Context.Start();
             try
             {
-                this.Context.SC9L20145Service.Reset(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType, KaoTutiId, KaoTourokuId, KaoTouHttId);
-                Model.Detail = this.Context.SC9L20145Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType);
-                L0ServiceContext l0SvcCnt = new L0ServiceContext("SC9L20145", this.Context);
-                if (searchType == SEARCH_TYPE_DEL)
+                for (int index = 0; index < KaoTutiIdList.Length; index++)
                 {
-                    l0SvcCnt.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2280", null);
-                }
-                else
-                {
-                    l0SvcCnt.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2290", null);
+                    this.Context.SC9L20145Service.Reset(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType, KaoTutiIdList[index], KaoTourokuIdList[index], KaoTouHttIdList[index]);
+                    Model.Detail = this.Context.SC9L20145Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType);
+                    L0ServiceContext l0SvcCnt = new L0ServiceContext("SC9L20145", this.Context);
+                    if (searchType == SEARCH_TYPE_DEL)
+                    {
+                        l0SvcCnt.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2280", null);
+                    }
+                    else
+                    {
+                        l0SvcCnt.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2290", null);
+                    }
                 }
 
                 this.Context.Success();
