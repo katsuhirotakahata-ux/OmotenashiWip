@@ -28,8 +28,6 @@ $(function () {
                 // ローディングアイコン非表示
                 CloseLoading();
 
-                $('.popupInputArea').hide();
-                $('.popupResultArea').show();
                 $('.searchResultDetail').html(data);
                 $('.resultTblDetail').show();
                 BindRowCliceEvent();

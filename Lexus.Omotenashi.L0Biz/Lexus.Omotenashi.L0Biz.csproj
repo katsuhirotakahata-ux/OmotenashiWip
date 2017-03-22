@@ -107,6 +107,7 @@
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\Interface\ISC9L00225Service.cs" />
     <Compile Include="Service\Interface\IDetailCommonHeaderService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
@@ -173,6 +174,7 @@
     <Compile Include="Service\VisitorService.cs" />
     <Compile Include="Service\OmotenashiKokyakuService.cs" />
     <Compile Include="Service\OmotenashiSyaryoService.cs" />
+    <Compile Include="Service\SC9L00225Service.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />

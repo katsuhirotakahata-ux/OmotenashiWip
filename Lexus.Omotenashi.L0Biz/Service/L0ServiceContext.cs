@@ -34,6 +34,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IOmotenashiSyaryoService _OmotenashiSyaryoService;
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
         private ISC9L00402Service _SC9L00402Service;
+        private ISC9L00225Service _SC9L00225Service;
         private INotifyVisitService _NotifyVisitService;
         private ISendNotifyUpdateCustomerInfoService _sendNotifyUpdateCustomerInfo;
         private IECareService _ECareService;
@@ -177,6 +178,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ISC9L00402Service SC9L00402Service
         {
             get { return _SC9L00402Service ?? (_SC9L00402Service = new SC9L00402Service(this)); }
+        }
+        /// <summary>
+        /// 予約登録・お客様検索サービスを取得する
+        /// </summary>
+        public ISC9L00225Service SC9L00225Service
+        {
+            get { return _SC9L00225Service ?? (_SC9L00225Service = new SC9L00225Service(this)); }
         }
         /// <summary>
         /// 来店通知共通処理サービスを取得する
