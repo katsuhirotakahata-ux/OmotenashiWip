@@ -25,6 +25,70 @@ $(function(){
         }
     });
     
+    $('.popupResetButton').on('click', function (e) {
+        
+        var selectedChipCount = 0;
+        
+        var kaoTutiIdList = [];
+        var kaoTourokuIdList = [];
+        var kaoTouHttIdList = [];
+        
+        // 選択状態の顔チップ情報をリスト化
+        $(".faceChip").each(function(i, elem) {
+            var chip = $(this).closest('.faceChip');
+            
+            if ($(chip).hasClass('faceSelected')) {            
+                kaoTutiIdList.push($("#KaoTutiId", chip).val());
+                kaoTourokuIdList.push($("#KaoTourokuId", chip).val());
+                kaoTouHttIdList.push($("#KaoTouHttId", chip).val());
+                
+                selectedChipCount++;
+            }
+        });
+        
+        // 選択状態の顔チップがある場合、顔情報リセット処理を実施
+        if(selectedChipCount > 0){
+            $("#SC9L20145_Loading").show();
+            setTimeout(function () {
+                $("#SC9L20145_Loading").css("z-index", "5000")
+            }, 100);
+
+            $.ajax({
+                url: "../SC9L20145/ResetFaceInfo",
+                type: 'POST',
+                traditional: true,
+                data:
+                    {
+                        searchType: $(".inputRowBox1.activebtn").data("kbn"),
+                        KaoTutiIdList: kaoTutiIdList,
+                        KaoTourokuIdList: kaoTourokuIdList,
+                        KaoTouHttIdList: kaoTouHttIdList,
+                    },
+                success:
+                    function (data) {
+                        $('.searchResultDetail').html(data);
+                        BindResetBtnCliceEvent();
+                        $("#SC9L20145_Loading").hide();
+                    },
+                error:
+                    function (e) {
+                        $("#SC9L20145_Loading").hide();
+                        alert($("#MSG20145001").val());
+                        $("#SC9L20145_Loading").show();
+                        $.post("../SC9L20145/SearchFaceInfo",
+                            {
+                                searchType: $(".inputRowBox1.activebtn").data("kbn")
+                            },
+                            function (data) {
+                                $('.searchResultDetail').html(data);
+                                BindResetBtnCliceEvent();
+                                $("#SC9L20145_Loading").hide();
+                            });
+                    }
+            });
+        }
+    });
+    
     $('.closebtn').on('click', function (e) {
         if ((typeof window.parent.SC9L20145ClosePopUp) !== "function") {
             return;
@@ -36,43 +100,13 @@ $(function(){
 });
 
 function BindResetBtnCliceEvent() {
-    //行click
-    $('.faceChipCancelImg').off('click');
-    $('.faceChipCancelImg').on('click', function (e) {
-        $("#SC9L20145_Loading").show();
-        var chip = $(this).closest('.faceChip');
-        $.ajax({
-            url: "../SC9L20145/ResetFaceInfo",
-            type: 'POST',
-            data:
-                {
-                    searchType: $(".inputRowBox1.activebtn").data("kbn"),
-                    KaoTutiId: $("#KaoTutiId", chip).val(),
-                    KaoTourokuId: $("#KaoTourokuId", chip).val(),
-                    KaoTouHttId: $("#KaoTouHttId", chip).val(),
-                },
-            success:
-                function (data) {
-                    $('.searchResultDetail').html(data);
-                    BindResetBtnCliceEvent();
-                    $("#SC9L20145_Loading").hide();
-                },
-            error:
-                function (e) {
-                    $("#SC9L20145_Loading").hide();
-                    alert($("#MSG20145001").val());
-                    $("#SC9L20145_Loading").show();
-                    $.post("../SC9L20145/SearchFaceInfo",
-                        {
-                            searchType: $(".inputRowBox1.activebtn").data("kbn")
-                        },
-                        function (data) {
-                            $('.searchResultDetail').html(data);
-                            BindResetBtnCliceEvent();
-                            $("#SC9L20145_Loading").hide();
-                        });
-                }
-        });
+    // 顔チップクリックで選択状態を切り替え
+    $('.faceChip').on('click', function (e) {
+        if (!$(this).hasClass('faceSelected')) {
+            $(this).addClass('faceSelected');
+        } else {
+            $(this).removeClass('faceSelected');
+        }
     });
 
 }
