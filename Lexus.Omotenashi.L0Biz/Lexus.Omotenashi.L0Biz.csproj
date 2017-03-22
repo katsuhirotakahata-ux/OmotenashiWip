@@ -69,11 +69,13 @@
     <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />
     <Compile Include="Models\CustomerDisplayNameModel.cs" />
     <Compile Include="Models\DetailPartsModel.cs" />
+    <Compile Include="Models\FaceChipData.cs" />
     <Compile Include="Models\IC9L00303Model.cs" />
     <Compile Include="Models\IC9L00303RequestXmlData.cs" />
     <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
     <Compile Include="Models\IC9L00304RequestXmlData.cs" />
     <Compile Include="Models\IC9L00304ResponseXmlData.cs" />
+    <Compile Include="Models\LinkedFaceData.cs" />
     <Compile Include="Models\NotificationHistoryRequestXmlData.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
@@ -95,6 +97,7 @@
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\SC9L00402SelectItems.cs" />
     <Compile Include="Models\VehicleWashModel.cs" />
+    <Compile Include="Models\VisitNoticeLinkedFaceData.cs" />
     <Compile Include="Models\VisitorChipModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
