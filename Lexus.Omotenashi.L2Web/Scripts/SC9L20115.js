@@ -126,7 +126,7 @@ $(function () {
             ReloadCarWaitTime();
         }
 
-        setInterval(GetCarWashWaitTime, 60000);
+        //setInterval(GetCarWashWaitTime, 60000);
     }
 
     /////////////////////////////////////////////////////////////////////////
