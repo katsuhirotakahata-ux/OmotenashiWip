@@ -1,16 +1,48 @@
-﻿@*お客様タブ画面*@
+﻿@*
+お客様タブ画面
 
-@model Lexus.Omotenashi.L3Biz.Models.TabModel
+レイアウトとして利用する想定
+*@
+
+@using Lexus.Omotenashi.L3Biz.Models
 
 @{
-    if (Model.ActiveTab != null && !string.IsNullOrEmpty(Model.ActiveTab.Title)) {
-        ViewBag.Title = String.Format("Customer Info Board ({0})", Model.ActiveTab.Title);
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    var Model = ViewBag.SC9L30336Model as SC9L30336Model;
+
+    var active = Model.Tabs.FirstOrDefault(t => t.IsActive);
+    if (active != null && !string.IsNullOrEmpty(active.Title))
+    {
+        ViewBag.Title = String.Format("Customer Info Board ({0})", active.Title);
     }
 }
 
-<div class="L3-tab">
-    @foreach (var t in Model.Tabs)
-    {
-        <div class="L3-tab-item" onclick="Tab.onClick(event, '@t.Address');">@t.Label</div>
-    }
+@section css {
+    @Styles.Render("~/Content/SC9L30333")
+    @RenderSection("css", false)
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/SC9L30333")
+    @RenderSection("scripts", false)
+}
+
+<div class="L30336-tab-base">
+    <div class="L30336-tab">
+        @foreach (var t in Model.Tabs)
+        {
+            if (t.IsActive)
+            {
+            <div class="L30336-tab-item L30336-tab-item-active">@t.Label</div>
+            }
+            else
+            {
+            <div class="L30336-tab-item L30336-tab-item-normal" onclick="SC9L30336.onClick(event, '@t.Address');">@t.Label</div>
+            }
+        }
+
+    </div>
+    <div class="L30336-content">
+        @RenderBody()
+    </div>
 </div>

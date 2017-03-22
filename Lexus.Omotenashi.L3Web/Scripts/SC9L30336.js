@@ -1,6 +1,4 @@
-﻿var Tab;
-
-Tab = {
+﻿var SC9L30336 = {
     /**
      * クリックイベントハンドラ
      * @param {EventHandler} e

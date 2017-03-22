@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\DbUtil.cs" />
+    <Compile Include="Common\Enums.cs" />
     <Compile Include="Common\LogUtil.cs" />
     <Compile Include="Common\ProgramConst.cs" />
     <Compile Include="Common\PushNotification.cs" />

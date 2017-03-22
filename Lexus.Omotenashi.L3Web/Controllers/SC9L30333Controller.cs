@@ -27,12 +27,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             var model = new SC9L30333Model();
 
-            model.Tab.Tabs.Add(new TabItem("統合管理", string.Empty, "/SC9L30332"));
-            model.Tab.Tabs.Add(new TabItem("1F", "1F", "/SC9L30333?Floor=01"));
-            model.Tab.Tabs.Add(new TabItem("2F", "2F", "/SC9L30333?Floor=02"));
-            model.Tab.Tabs.Add(new TabItem("退店客リスト", string.Empty, "/SC9L30334"));
+            //model.Tab.Tabs.AddNew("00", "統合管理", string.Empty, "/SC9L30332");
+            model.Tab.Tabs.AddNew("01", "1F", "1F", "/SC9L30333?Tab=01");
+            model.Tab.Tabs.AddNew("02", "2F", "2F", "/SC9L30333?Tab=02");
+            model.Tab.Tabs.AddNew("03", "3F", "3F", "/SC9L30333?Tab=03");
+            //model.Tab.Tabs.AddNew("03", "退店客リスト", string.Empty, "/SC9L30334");
 
-            model.Tab.ActiveTab = model.Tab.Tabs.SingleOrDefault(row => Request.RawUrl.Contains(row.Address));
+            // 選択中タブ判定
+            var id = Request.Params["Tab"];
+            if (id == null)
+            {
+                id = "01";
+            }
+            foreach (var t in model.Tab.Tabs)
+            {
+                if (id == t.Id)
+                {
+                    t.IsActive = true;
+                    break;
+                }
+            }
 
             return View(model);
         }

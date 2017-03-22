@@ -7,33 +7,6 @@ using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
-    public class Chip
-    {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        public decimal Id { get; set; }
-        /// <summary>
-        /// チップNo
-        /// </summary>
-        public decimal ChipNo { get; set; }
-        public string ImagePath { get; set; }
-        public string Sei { get; set; }
-        public string Mei { get; set; }
-        public string Vehicle { get; set; }
-        public string Number { get; set; }
-        public string Note { get; set; }
-        public string Purpose { get; set; }
-        public DateTime InTime { get; set; }
-        public DateTime? OutTime { get; set; }
-        public IEnumerable<string> CompanionImages { get; set; }
-
-        public Chip()
-        {
-            CompanionImages = new List<string>();
-        }
-    }
-
     /// <summary>
     /// お客様行先管理画面(フロア管理タブ)モデル
     /// </summary>
@@ -44,6 +17,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public SC9L30336Model Tab { get; set; }
 
+        /// <summary>
+        /// エリアリスト
+        /// </summary>
         public IEnumerable<Area> Areas { get; set; }
 
         /// <summary>
@@ -57,17 +33,23 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
     namespace SC9L30333
     {
+        /// <summary>
+        /// テーブルデータ
+        /// </summary>
         public class Table
         {
             public string Id { get; set; }
-            public IEnumerable<Chip> Chips { get; set; }
+            public IEnumerable<SC9L30337Model> Chips { get; set; }
 
             public Table()
             {
-                Chips = new List<Chip>();
+                Chips = new List<SC9L30337Model>();
             }
         }
 
+        /// <summary>
+        /// エリアデータ
+        /// </summary>
         public class Area
         {
             public string Id { get; set; }
@@ -80,6 +62,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
         }
 
+        /// <summary>
+        /// レイアウトデータ
+        /// </summary>
         public class Layout
         {
         }
