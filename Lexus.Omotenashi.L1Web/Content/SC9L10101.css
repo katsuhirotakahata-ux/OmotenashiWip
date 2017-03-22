@@ -638,6 +638,19 @@
     clear: both;
   }
 
+#graph-data-button {
+  float: left;
+  background-image: url("../Image/data.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 125px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
 /* 予約詳細画面固有スタイル */
 .details-dialog-popup {
   display: none;
