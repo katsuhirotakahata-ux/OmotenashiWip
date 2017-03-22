@@ -2,110 +2,121 @@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00228Model
 @using Lexus.Omotenashi.L0Biz.Models;
 @{
-    ViewBag.Title = "Reservation Board";
+  Layout = null;
 }
 
-@section header{
-    <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201702061000">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201702061000">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201702061000">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201702061000">
-    <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201702061000">
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <title>予約登録</title>
 
-    <!-- script -->
-    <script>
-        var PUSH_SERVER_IP = '@WebUtil.PushServer';
-    </script>
-    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js?201702061000"></script>
-    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js?201702061000"></script>
-    <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js?201702061000"></script>
-    <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201702061000"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201702061000")"></script>
-    <script type="text/javascript" src="~/Scripts/L2Common.js?201702061000"></script>
-    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201702061000"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201702142000"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?20161025000003"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js?201702061000")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201702061600")"></script>
-    
-    <script>
+  <!-- CSS -->
+  @Styles.Render("~/Content/themes/base/css")
+  @Styles.Render("~/Content/css")
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201703221200")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
 
-    </script>
-}
-    <!-- Loading -->
-    <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+  <!-- script -->
+  @Scripts.Render("~/bundles/modernizr")
+  @Scripts.Render("~/bundles/jquery")
+  @Scripts.Render("~/bundles/jqueryui")
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
+
+  <script>
+    $(function() {
+      SC9L00228.controllerPath = '@Url.Content("~/SC9L00228")';
+        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku');
+      });
+  </script>
+</head>
+<body>
+
+  <!-- Loading -->
+  <div id="divLoadingIcon">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+  </div>
+  <!-- End Loading -->
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+  <!-- End Overlay -->
+
+  <!-- MainArea -->
+  <div id="mainArea" class="main">
+
+    <!-- 詳細画面共通ヘッダ -->
+    <div id="reservation-information">
+      @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
     </div>
-    <!-- End Loading -->
 
-    <!-- Overlay -->
-    <div id="overlay"></div>
-    <!-- End Overlay -->
+    <div id="reservation-information-details">
+      <div id="reservation-information-detailsbox01">
 
-    <!-- MainArea -->
-    <div id="mainArea" class="main">
-	<div id="reservation-information">
-        @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
-	</div>
-	<div id="reservation-information-details">
-		<div id="reservation-information-detailsbox01">
-			<div class="detailsbox-visitdate02">
-				<div class="tit">来店日時</div>
-				<div class="inner">
-				<div class="selectBgBox">
-					<select id="" class="active" name="">
-					<option value="">02月20日 月　　10</option>
-					<option value="">02月21日 火　　11</option>
-					<option value="">　今日　　水　　12　  00</option>
-					<option value="">02月23日 木　　13　  30</option>
-					<option value="">02月24日 金　　14</option>
-					</select>
-				</div>
-				</div>
-			</div>
-			<div class="detailsbox-purpose02">
-				<div class="tit">来店目的</div>
-				<div class="inner">
-					<ul><li class="opportunity">商　談</li><li class="carwash">洗車来店</li><li class="testdrive active">試　乗</li><li class="luse">L利用</li><li class="deliverycar">納　車</li><li class="puse">P利用</li></ul>
-				</div>
-			</div>
-		</div>
-		<div id="reservation-information-detailsbox02">
-			<div class="detailsbox-info">
-				<div class="tit">情　報</div>
-				<div class="inner">
-				</div>
-			</div>
-		</div>
-		<div id="reservation-information-detailsbox03">
-			<div class="detailsbox-order02">
-				<div class="tit infoIconMaintenance">ご用命</div>
-				<div class="inner">
-				<ul><li>・タッチアップ</li><li>・空気圧チェック</li></ul>
-				</div>
-			</div>
-			<div class="detailsbox-acceptance02">
-				<div class="tit infoIconShin">申し送り</div>
-				<div class="inner">
-				<ul><li>・GM挨拶</li><li>15’07/01～</li><li>・カレンダー渡す事</li><li>今回のみ</li></ul>
-				<br clear="all">
-				</div>
-			</div>
-			<div class="detailsbox-attention02">
-				<div class="tit infoIcon">留意事項</div>
-				<div class="inner">
-				<ul><li>・１Fラウンジ案内</li><li>15’07/01</li><li>・土足禁止</li><li>16’10/12</li><li>・来店時、トイレ綺麗に</li><li>17’03/01</li><li>・○○スタッフは接触NG</li><li>&emsp;</li><li>・１Fラウンジ案内</li><li>15’07/01</li><li>・土足禁止</li><li>17’07/02</li><li>・土足禁止</li><li>17’07/02</li><li>・土足禁止</li><li>17’07/02</li></ul>
-				<br clear="all">
-				</div>
-			</div>
-		</div>
-	</div>
-	<div id="detailsbox-btn">
-		<div class="btn-box-left">戻　る</div>
-		<div class="btn-box-right">編　集</div>
-	</div>
+        <!-- 来店日時 -->
+        <div class="detailsbox-visitdate02">
+          <div class="tit">来店日時</div>
+          <div class="inner">
+            <div class="selectBgBox">
+              <select id="" class="active" name="">
+                <option value="">02月20日 月　　10</option>
+                <option value="">02月21日 火　　11</option>
+                <option value="">今日　　水　　12　  00</option>
+                <option value="">02月23日 木　　13　  30</option>
+                <option value="">02月24日 金　　14</option>
+              </select>
+            </div>
+          </div>
+        </div>
 
+        <!-- 来店目的 -->
+        <div class="detailsbox-purpose02">
+          <div class="tit">来店目的</div>
+          <div class="inner">
+            <ul>
+              <li class="opportunity">商　談</li>
+              <li class="carwash">洗車来店</li>
+              <li class="testdrive active">試　乗</li>
+              <li class="luse">L利用</li>
+              <li class="deliverycar">納　車</li>
+              <li class="puse">P利用</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+      <div id="reservation-information-detailsbox02">
+
+        <!-- 情報 -->
+        <div class="detailsbox-info">
+          <div class="tit">情　報</div>
+          <div class="inner">
+          </div>
+        </div>
+
+      </div>
+      <div id="reservation-information-detailsbox03">
+
+        <!-- ご用命 -->
+        <div class="detailsbox-order02">
+        </div>
+
+        <!-- 申し送り -->
+        <div class="detailsbox-acceptance02">
+        </div>
+
+        <!-- 留意事項 -->
+        <div class="detailsbox-attention02">
+        </div>
+
+      </div>
     </div>
-    <!-- End MainArea -->
+    <!-- 下部ボタン -->
+    <div id="detailsbox-btn">
+      <div class="btn-box-left">キャンセル</div>
+      <div class="btn-box-right">登録</div>
+    </div>
+  </div>
+</body>
+</html>

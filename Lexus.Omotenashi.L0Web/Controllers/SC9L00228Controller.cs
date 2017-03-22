@@ -56,6 +56,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     this.Model.PushUserId = FuncId + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 }
 
+                this.Model.CdKaisya = UserInfo.CdKaisya;
+                this.Model.CdTenpo = UserInfo.CdSyozoTen;
+                this.Model.CdCstmr = GetId("CdCstmr");
+                this.Model.CdVcl = GetId("CdVcl");
+                this.Model.CdYoyaku = GetId("CdYoyaku");
+
                 this.Model.DetailCommonHeader = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(11, 3408, 11, 11);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
@@ -68,6 +74,45 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// リクエストの各種IDを数値で取得します。
+        /// </summary>
+        /// <param name="name">パラメータ名</param>
+        /// <returns></returns>
+        private decimal GetId(string name)
+        {
+            if (!string.IsNullOrEmpty(Request[name]))
+            {
+                return decimal.Parse(Request[name]);
+            }
+            return 0;
+        }
+
+        /// <summary>
+        /// データを読み込みます。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="yoyakuId"></param>
+        /// <returns></returns>
+        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, decimal yoyakuId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}",
+                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId));
+
+            var model = new SC9L00228Model();
+            // TODO: データ取得
+
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
         }
 
         /// <summary>

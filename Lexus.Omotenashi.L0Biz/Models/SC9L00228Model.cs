@@ -11,6 +11,38 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class SC9L00228Model : BaseModel
     {
         /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L00228Model()
+        {
+        }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
         /// 詳細画面共通ヘッダモデル
         /// </summary>
         public OC9L00229Model DetailCommonHeader { get; set; }
