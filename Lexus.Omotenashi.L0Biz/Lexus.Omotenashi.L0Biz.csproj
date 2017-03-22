@@ -96,9 +96,13 @@
     <Compile Include="Models\SC9L00402SelectItems.cs" />
     <Compile Include="Models\VehicleWashModel.cs" />
     <Compile Include="Models\VisitorChipModel.cs" />
+    <Compile Include="Models\OC9L00229Model.cs" />
+    <Compile Include="Models\SC9L00228Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\Interface\IDetailCommonHeaderService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
     <Compile Include="Service\Interface\IReceptionService.cs" />

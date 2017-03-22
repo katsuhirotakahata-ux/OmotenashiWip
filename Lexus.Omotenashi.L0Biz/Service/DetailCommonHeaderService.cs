@@ -1,0 +1,156 @@
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    /// <summary>
+    /// 詳細画面共通ヘッダ情報サービス
+    /// </summary>
+    public class DetailCommonHeaderService : BaseService<L0ServiceContext, L0DbAccessContext>, IDetailCommonHeaderService
+    {
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext">サービスコンテキスト</param>
+        public DetailCommonHeaderService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        /// <summary>
+        /// 詳細画面共通ヘッダに出力する、予約情報あるいは来店情報を読み込みます
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <returns>詳細画面共通ヘッダ情報</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        public OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd)
+        {
+
+            OC9L00229Model headerInfo = new OC9L00229Model();
+            DetailCommonHeaderDTO dto = null;
+
+            // 引数チェック
+            if (yoyakuCd == null && rttCd == null && (vclCd == null || cstmrCd == null))
+            {
+                throw new ArgumentException("引数だめでっせ");
+            }
+
+            if (rttCd != null)
+            {
+                // 来店通知
+                // 来店通知情報取得
+                dto = this.DbContext.DetailCommonHeader.GetRaitenInfo(rttCd.Value);
+            }
+            else if (yoyakuCd != null)
+            {
+                // 予約
+                // 来店予定リストDB情報取得
+                dto = this.DbContext.DetailCommonHeader.GetRaitenYoteiInfo(yoyakuCd.Value);
+            }
+            else
+            {
+                // 新規
+                // おもてなし_顧客基本情報、おもてなし_車両基本情報取得
+                dto = this.DbContext.DetailCommonHeader.GetOmotenashiInfo(vclCd.Value, cstmrCd.Value);
+
+                // 共通関数を使用して、eケア有無フラグの設定を行う
+                List<CustomerDetailsECareModel> eCareList = this.ServiceContext.ECareService.GetECareList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
+                if (eCareList == null || !eCareList.Any())
+                {
+                    dto.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.Off;
+                }
+                else
+                {
+                    dto.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.On;
+                }
+            }
+
+            // 留意事項の取得
+            List<CautionDTO> ryuuiList = this.DbContext.CustomerDetails.GetCautionList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
+
+            SetModel(headerInfo, dto, ryuuiList);
+
+            return headerInfo;
+        }
+
+        /// <summary>
+        /// 検索結果をモデルにセットする
+        /// </summary>
+        /// <param name="model">詳細画面共通ヘッダモデル</param>
+        /// <param name="dto">検索結果</param>
+        private void SetModel(OC9L00229Model model, DetailCommonHeaderDTO dto, List<CautionDTO> ryuuiList)
+        {
+
+            StringBuilder sb = new StringBuilder();
+            sb.Append(dto.KnOkyakuse);
+            sb.Append(" ");
+            sb.Append(dto.KnOkyakume);
+            model.KnOkyaku = sb.ToString();
+
+            model.KjOkyaku = dto.KjOkyakum;
+
+            sb = new StringBuilder();
+            sb.Append(dto.KjKyayobi1);
+            if (!string.IsNullOrEmpty(dto.KjKyayobi2))
+            {
+                sb.Append("、");
+                sb.Append(dto.KjKyayobi2);
+            }
+            model.KjKyayobi = sb.ToString();
+
+            model.KjZokusei = ""; // 属性
+            model.KjStaff = dto.Staff;
+            model.KjRikusim = dto.KjRikusim;
+            model.KbNosyashu = dto.KbNosyasyu;
+            model.CdNogyotaid = dto.KbNosgyotai;
+            model.NoNoseiri = dto.NoNoseiri;
+            model.MjSyasyu = dto.MjSyasyu;
+
+            if (!string.IsNullOrEmpty(dto.MjColor))
+            {
+                sb = new StringBuilder();
+                sb.Append("(").Append(dto.MjColor).Append(")");
+                model.MjColor = sb.ToString();
+            }
+
+            model.FgEkea = dto.FgEkea;
+            model.Zenkairaitenbi = dto.DtUketsike.ToString("yyyy/MM/dd");
+            model.Zenkairaitenmokuteki = dto.MjUmokuteki;
+            model.Campaign = ""; // キャンペーン
+            model.FgTanjyobi = dto.FgTanjyobi; // 誕生日
+
+            if (!string.IsNullOrEmpty(dto.MjSntagyme))
+            {
+                model.FgGoyomei = "1";
+            }
+
+            if (!string.IsNullOrEmpty(dto.MjDaisyame))
+            {
+                model.FgDaisya = "1";
+            }
+
+            if(ryuuiList.Count > 0){
+                model.FgRyuui = "1";
+            }
+
+            if (!string.IsNullOrEmpty(dto.CdTodoid))
+            {
+                model.FgMoushiokuri = "1";
+            }
+        }
+    }
+}

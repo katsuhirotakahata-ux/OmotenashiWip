@@ -148,6 +148,8 @@
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
+    <Compile Include="Controllers\OC9L00229Controller.cs" />
+    <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -160,6 +162,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\OC9L00229.css" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\calendarDayButton.png" />
     <Content Include="Image\calendarDayButton2.png" />
@@ -358,6 +361,8 @@
     <Content Include="Views\OC9L00102\Index.cshtml" />
     <Content Include="Views\Shared\_OC9L00213_FaceAddList.cshtml" />
     <Content Include="Views\Shared\_OC9L00213_FacePopup.cshtml" />
+    <Content Include="Views\Shared\_OC9L00229.cshtml" />
+    <Content Include="Views\SC9L00228\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
