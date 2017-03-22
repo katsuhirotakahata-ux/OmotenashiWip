@@ -1,0 +1,10 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table
+
+<div class="L30333-table">
+    <div class="L30333-table-id">@Model.Id</div>
+
+    @foreach (var chip in Model.Chips)
+    {
+        @Html.Partial("_SC9L30337", chip)
+    }
+</div>

@@ -49,6 +49,7 @@
     <Compile Include="DTO\IC9L30330_DTO.cs" />
     <Compile Include="DTO\IC9L30907_DTO.cs" />
     <Compile Include="DTO\Matser\StaffActionM_DTO.cs" />
+    <Compile Include="DTO\Matser\TabM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaTableM_DTO.cs" />
     <Compile Include="DTO\Matser\DrinkM_DTO.cs" />

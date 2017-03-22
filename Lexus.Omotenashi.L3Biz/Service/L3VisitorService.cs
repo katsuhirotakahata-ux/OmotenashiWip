@@ -54,5 +54,23 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 yield return item;
             }
         }
+
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public SC9L30336Model GetTabMaster(string funcId, CommonKey ck)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+
+            var result = new SC9L30336Model();
+            foreach (TabM_DTO row in DbContext.Visitor.GetTabMaster(funcId, ck.KaisyaCd, ck.TenpoCd))
+            {
+                result.Tabs.AddNew(row.CdVtab, row.MjVtab, row.MjVtabUrl);
+            }
+            return result;
+        }
     }
 }

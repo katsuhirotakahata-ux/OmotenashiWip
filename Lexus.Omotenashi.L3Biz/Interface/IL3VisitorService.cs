@@ -16,5 +16,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="ck"></param>
         /// <returns></returns>
         IEnumerable<SC9L30321Model.WorkCategory> GetStaffActions(string funcId, CommonKey ck);
+
+        /// <summary>
+        /// 顧客タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        SC9L30336Model GetTabMaster(string funcId, CommonKey ck);
     }
 }

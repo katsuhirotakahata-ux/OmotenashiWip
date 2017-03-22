@@ -47,5 +47,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="dto"></param>
         /// <returns></returns>
         int InsertStaffSchedule(string kaisyaCd, string tenpoCd, StaffScheduleT_DTO dto);
+
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        IEnumerable<TabM_DTO> GetTabMaster(string funcId, string cdKaisya, string cdTenpo);
     }
 }

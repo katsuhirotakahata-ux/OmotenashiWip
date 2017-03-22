@@ -19,11 +19,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Label { get; set; }
         
         /// <summary>
-        /// ページタイトルに含める名称
-        /// </summary>
-        public string Title { get; set; }
-        
-        /// <summary>
         /// 遷移先アドレス
         /// </summary>
         public string Address { get; set; }
@@ -39,11 +34,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <param name="l"></param>
         /// <param name="t"></param>
         /// <param name="a"></param>
-        public TabItem(string id, string l, string t, string a)
+        public TabItem(string id, string l, string a)
         {
             Id = id;
             Label = l;
-            Title = t;
             Address = a;
         }
     }
@@ -77,9 +71,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <param name="l"></param>
         /// <param name="t"></param>
         /// <param name="a"></param>
-        public static void AddNew(this IList<TabItem> list, string id, string l, string t, string a)
+        public static void AddNew(this IList<TabItem> list, string id, string l, string a)
         {
-            list.Add(new TabItem(id, l, t, a));
+            list.Add(new TabItem(id, l, a));
         }
     }
 }

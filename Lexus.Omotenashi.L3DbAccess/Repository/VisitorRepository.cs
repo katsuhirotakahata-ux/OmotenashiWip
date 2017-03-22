@@ -189,5 +189,43 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return ExecuteNonQuery(cmd);
             }
         }
+
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public IEnumerable<TabM_DTO> GetTabMaster(string funcId, string cdKaisya, string cdTenpo)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"--
+                      SELECT
+                        L315M.CD_VTAB,
+                        L315M.MJ_VTAB,
+                        L315M.NO_DISPORDR,
+                        L315M.MJ_VTABURL
+                      FROM
+                        TVWL315M L315M
+                      WHERE
+                            L315M.CD_KAISYA = :kaisya
+                        AND L315M.CD_TENPO  = :tenpo
+                      ORDER BY
+                        L315M.NO_DISPORDR";
+                cmd.Parameters.Add(new OracleParameter(":kaisya", cdKaisya));
+                cmd.Parameters.Add(new OracleParameter(":tenpo", cdTenpo));
+                Fill(dt, cmd);
+
+                var result = new List<TabM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
     }
 }

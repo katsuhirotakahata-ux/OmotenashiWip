@@ -1,7 +1,10 @@
 ﻿using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -23,6 +26,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
     /// </summary>
     public class SC9L30333Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30333Service
     {
+        private readonly string FUNC_ID = "SC9L30333";
 
         #region コンストラクタ
         /// <summary>
@@ -34,5 +38,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
         }
         #endregion
+
+        public SC9L30336Model GetTabMaster(CommonKey ck)
+        {
+            var dto = new TabM_DTO();
+            dto.CdKaisya = ck.KaisyaCd;
+            dto.CdTenpo = ck.TenpoCd;
+
+            return ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, ck);
+        }
     }
 }

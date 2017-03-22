@@ -1,0 +1,10 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area
+
+<div class="L30333-area">
+    <div class="L30333-area-title">@Model.Name</div>
+
+    @foreach (var table in Model.Tables)
+    {
+        @Html.Partial("Table", table)
+    }
+</div>

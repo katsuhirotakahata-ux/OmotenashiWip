@@ -552,8 +552,10 @@
     <Content Include="Views\SC9L30333\Index.cshtml" />
     <Content Include="Views\SC9L30334\Index.cshtml" />
     <Content Include="Views\Shared\_SC9L30336.cshtml" />
-    <Content Include="Views\SC9L30333\Main.cshtml" />
     <Content Include="Views\Shared\_SC9L30337.cshtml" />
+    <Content Include="Views\SC9L30333\Area.cshtml" />
+    <Content Include="Views\SC9L30333\Table.cshtml" />
+    <Content Include="Views\SC9L30333\Button.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

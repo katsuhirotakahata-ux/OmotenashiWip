@@ -23,11 +23,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public IEnumerable<Area> Areas { get; set; }
 
         /// <summary>
+        /// ボタンリスト
+        /// </summary>
+        public IEnumerable<Button> Buttons { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30333Model()
         {
             Tab = new SC9L30336Model();
+            Areas = new List<Area>();
+            Buttons = new List<Button>();
         }
     }
 
@@ -54,12 +61,36 @@ namespace Lexus.Omotenashi.L3Biz.Models
         {
             public string Id { get; set; }
             public string Name { get; set; }
+            public string Category { get; set; }
             public IEnumerable<Table> Tables { get; set; }
 
             public Area()
             {
                 Tables = new List<Table>();
             }
+        }
+
+        /// <summary>
+        /// 移動ボタンデータ
+        /// </summary>
+        public class Button
+        {
+            /// <summary>
+            /// ボタンID
+            /// </summary>
+            public string Id { get; set; }
+            /// <summary>
+            /// ラベル
+            /// </summary>
+            public string Label { get; set; }
+            /// <summary>
+            /// 移動先店内エリアコード
+            /// </summary>
+            public string AreaCd { get; set; }
+            /// <summary>
+            /// 区分
+            /// </summary>
+            public string Category { get; set; }
         }
 
         /// <summary>

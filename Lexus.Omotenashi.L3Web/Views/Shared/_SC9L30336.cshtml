@@ -8,13 +8,22 @@
 
 @{
     Layout = "~/Views/Shared/_MainLayout.cshtml";
+    
+    if (null == ViewBag.SC9L30336Model ||
+        !(ViewBag.SC9L30336Model is SC9L30336Model))
+    {
+        throw new ArgumentException("タブ表示用データが存在しません。\n ViewBag.SC9L30336Modelにデータを設定してください。");
+    }
+    
     var Model = ViewBag.SC9L30336Model as SC9L30336Model;
+    
+    if (Model.Tabs.Count == 0)
+    {
+        Model.Tabs.AddNew(string.Empty, string.Empty, string.Empty);
+        Model.Tabs[0].IsActive = true;
+    }
 
     var active = Model.Tabs.FirstOrDefault(t => t.IsActive);
-    if (active != null && !string.IsNullOrEmpty(active.Title))
-    {
-        ViewBag.Title = String.Format("Customer Info Board ({0})", active.Title);
-    }
 }
 
 @section css {
