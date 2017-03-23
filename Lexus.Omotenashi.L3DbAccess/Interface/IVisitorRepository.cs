@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
@@ -64,7 +65,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        IEnumerable<LayoutM_DTO> GetLayoutMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor, string cdLayout);
+        IEnumerable<VisitorDispAreaM_DTO> GetLayoutMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor, string cdLayout);
 
         /// <summary>
         /// 店内フロア移動マスタ取得
@@ -75,5 +76,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="cdFloor"></param>
         /// <returns></returns>
         IEnumerable<ButtonM_DTO> GetButtonMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
+
+        /// <summary>
+        /// 店内エリアマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        IEnumerable<TenpoAreaM_DTO> GetAreaMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
     }
 }

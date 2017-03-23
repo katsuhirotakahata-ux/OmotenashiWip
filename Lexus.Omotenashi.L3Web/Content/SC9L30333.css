@@ -1,5 +1,8 @@
-﻿.L30333-btn {
+﻿body {
     box-sizing: border-box;
+}
+
+.L30333-btn {
     border-radius: 5px;
     border-width: 2px;
     border-style: solid;
@@ -20,12 +23,28 @@
 
 .L30333-left {
     display: flex;
-    flex: 0 0 274px;
+    flex: 1 1 274px;
     flex-direction: column;
 }
 
 .L30333-right {
-    flex: 0 0 1640px;
+    flex: 1 1 1640px;
+}
+
+.L30333-layout-table {
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+    margin: 0;
+}
+
+.L30333-layout-table tbody {
+    height: 100%;
+}
+
+.L30333-layout-table tr {
+    box-sizing: border-box;
+    height: 100%;
 }
 
 .L30333-area {
@@ -36,6 +55,7 @@
     border-width: 2px;
     border-color: rgba(255, 255, 255, 0.3);
     width: 100%;
+    height: 100%;
     background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
     background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
     background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
@@ -44,6 +64,7 @@
 .L30333-area-title {
     box-sizing: border-box;
     background: -ms-linear-gradient(top, #000, #303030, #000);
+    text-align: center;
 }
 
 .L30333-table {
@@ -62,4 +83,15 @@
     top: 0;
     background: dimgray;
     color: white;
+}
+
+.L30333-out-btn {
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
+    border: 2px solid white;
+    background: royalblue;
+    text-align: center;
+    vertical-align: middle;
+    margin: 5px;
 }

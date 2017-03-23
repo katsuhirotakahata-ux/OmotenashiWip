@@ -41,13 +41,9 @@
         {
             @Html.Partial("Button", btn)
         }
-        @if (Model.ShowOutButton)
-        {
-            <div>退店</div>
-        }
     </div>
     <div class="L30333-right">
-        <table>
+        <table class="L30333-layout-table">
             <tbody>
                 @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
                 {
@@ -55,13 +51,26 @@
                         @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
                         {
                             var l = Model.Layout.DispAreas.FirstOrDefault(row => row.DispAreaNo == Model.Layout.Width * rows + cols);
-                            if (l != null) {
+                            if (l != null)
+                            {
                                 var rowSpan = l.Height;
                                 var colSpan = l.Width;
                                 var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
-                                <td colspan="@colSpan" rowspan="@rowSpan">
-                                    @Html.Partial("Area", area)
-                                </td>
+                                if (area != null)
+                                {
+                            <td colspan="@colSpan" rowspan="@rowSpan">
+                                @Html.Partial("Area", area)
+                            </td>
+                                }
+
+                                if (rows == Model.Layout.Height - 1 &&
+                                    cols == Model.Layout.Width - 1 &&
+                                    !Model.ShowOutButton)
+                                {
+                                    <td rowspan="1" colspan="1">
+                                        <div class="L30333-out-btn">退店</div>
+                                    </td>
+                                }
                             }
                         }
                     </tr>

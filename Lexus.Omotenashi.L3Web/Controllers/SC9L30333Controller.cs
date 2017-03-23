@@ -47,10 +47,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         public ActionResult Index()
         {
+            // 選択中タブ判定
+            var id = Request.Params["Tab"];
+            if (id == null)
+            {
+                id = "02";
+            }
+
+            // レイアウト取得
+            var floor = Request.Params["Floor"];
+            if (floor == null)
+            {
+                floor = "01";
+            }
+
             var model = new SC9L30333Model();
 
+            // タブ
             model.Tab = Context.SC9L30333.GetTabMaster(CommonKey);
+            foreach (var t in model.Tab.Tabs)
+            {
+                if (id == t.Id)
+                {
+                    t.IsActive = true;
+                    break;
+                }
+            }
 
+            // 
             var chip = new SC9L30337Model();
             chip.Id = 1;
             chip.ChipNo = 1;
@@ -74,36 +98,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             table.Chips = chips;
             var tables = new List<Table>();
             tables.Add(table);
-            var area = new Area();
-            area.Name = "1F入店";
-            area.Tables = tables;
-            area.Category = L3Constant.DB.KB_TAREA.RAITEN;
-            var areas = new List<Area>();
-            areas.Add(area);
 
-            model.Areas = areas;
+            model.Areas = Context.SC9L30333.GetAllAreaData(CommonKey, floor).ToList();
+            model.Areas[0].Tables = tables;
 
-            // 選択中タブ判定
-            var id = Request.Params["Tab"];
-            if (id == null)
-            {
-                id = "01";
-            }
-            foreach (var t in model.Tab.Tabs)
-            {
-                if (id == t.Id)
-                {
-                    t.IsActive = true;
-                    break;
-                }
-            }
-
-            // レイアウト取得
-            var floor = Request.Params["Floor"];
-            if (floor == null)
-            {
-                floor = "01";
-            }
             var layoutId = Context.SC9L30333.GetLayoutId(CommonKey, UserInfo.CdSyain);
             model.Layout = Context.SC9L30333.GetLayout(CommonKey, floor, layoutId);
 

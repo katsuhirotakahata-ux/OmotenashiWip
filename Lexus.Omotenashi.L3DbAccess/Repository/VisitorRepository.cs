@@ -5,6 +5,7 @@ using System.Data.Common;
 using System.Data.OracleClient;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
@@ -237,7 +238,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// <param name="cdFloor"></param>
         /// <param name="cdLayout"></param>
         /// <returns></returns>
-        public IEnumerable<LayoutM_DTO> GetLayoutMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor, string cdLayout)
+        public IEnumerable<VisitorDispAreaM_DTO> GetLayoutMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor, string cdLayout)
         {
             using (var cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -262,7 +263,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 cmd.Add(":layout", cdLayout);
                 Fill(dt, cmd);
 
-                var result = new List<LayoutM_DTO>();
+                var result = new List<VisitorDispAreaM_DTO>();
 
                 CommonUtil.SetDTOListValueFromDataTable(result, dt);
 
@@ -306,6 +307,50 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 Fill(dt, cmd);
 
                 var result = new List<ButtonM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// 店内エリアマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        public IEnumerable<TenpoAreaM_DTO> GetAreaMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- エリアマスタ取得
+                      SELECT
+                        L301M.CD_TAREA,
+                        L301M.MJ_TANAME,
+                        L301M.MJ_TANAMEA,
+                        L301M.KB_TAREA,
+                        L301M.CD_TFLOOR,
+                        L301M.KB_DISPCAPA,
+                        L301M.KB_MANSEKI,
+                        L301M.NU_DISPORDR,
+                        L301M.NU_BEACOMA
+                      FROM
+                        TVWL301M L301M
+                      WHERE
+                            L301M.CD_KAISYA = :kaisya
+                        AND L301M.CD_TENPO  = :tenpo
+                        AND L301M.CD_TFLOOR = :floor";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":floor", cdFloor);
+                Fill(dt, cmd);
+
+                var result = new List<TenpoAreaM_DTO>();
 
                 CommonUtil.SetDTOListValueFromDataTable(result, dt);
 

@@ -14,6 +14,15 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
     /// </summary>
     public class ButtonM_DTO : BaseDTO
     {
+        /// <summary>カラム名：会社コード</summary>
+        public const string CD_KAISYA = "CD_KAISYA";
+
+        /// <summary>カラム名：店舗コード</summary>
+        public const string CD_TENPO = "CD_TENPO";
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public ButtonM_DTO()
             : base("TVWL318M", string.Empty, string.Empty)
         {
@@ -31,14 +40,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// 会社コード
         /// </summary>
         [PrimaryKey]
-        [Column("CD_KAISYA")]
+        [Column(CD_KAISYA)]
         public string CdKaisya { get; set; }
 
         /// <summary>
         /// 店舗コード
         /// </summary>
         [PrimaryKey]
-        [Column("CD_TENPO")]
+        [Column(CD_TENPO)]
         public string CdTenpo { get; set; }
 
         /// <summary>

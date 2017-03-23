@@ -1,10 +1,22 @@
-﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area
+﻿@using Lexus.Omotenashi.Common.Constant
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area
 
 <div class="L30333-area">
     <div class="L30333-area-title">@Model.Name</div>
 
-    @foreach (var table in Model.Tables)
+    @if (Model.DispCapaMode == L3Constant.DB.KB_DISPCAPA.NONE)
     {
-        @Html.Partial("Table", table)
+        foreach (var chip in Model.Tables.SelectMany(row => row.Chips))
+        {
+            @Html.Partial("_SC9L30337", chip)
+        }
+    }
+    else
+    {
+        foreach (var table in Model.Tables)
+        {
+            @Html.Partial("Table", table)
+        }
     }
 </div>

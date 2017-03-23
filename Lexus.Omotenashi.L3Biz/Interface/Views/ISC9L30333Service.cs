@@ -45,5 +45,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="floor"></param>
         /// <returns></returns>
         IEnumerable<Button> GetButtons(CommonKey ck, string floor);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="layoutId"></param>
+        /// <returns></returns>
+        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonKey ck, string layoutId);
     }
 }

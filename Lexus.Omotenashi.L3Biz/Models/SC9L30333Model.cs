@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// エリアリスト
         /// </summary>
-        public IEnumerable<Area> Areas { get; set; }
+        public IList<Area> Areas { get; set; }
 
         /// <summary>
         /// ボタンリスト
@@ -73,6 +73,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string Id { get; set; }
             public string Name { get; set; }
             public string Category { get; set; }
+
+            /// <summary>
+            /// 最大収容可能人数表示区分
+            /// </summary>
+            public string DispCapaMode { get; set; }
+
             public IEnumerable<Table> Tables { get; set; }
 
             public Area()

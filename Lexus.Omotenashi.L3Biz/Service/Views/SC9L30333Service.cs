@@ -155,6 +155,26 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ReturnCode.SUCCESS;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonKey ck, string floor)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreaData"));
+
+            var result = ServiceContext.L3Visitor.GetAreas(FUNC_ID, ck, floor);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return result;
+        }
+
         #region private method
 
         /// <summary>
@@ -170,14 +190,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         private Layout FormatDisplayLayout(IEnumerable<LayoutRaw> src)
         {
             var result = new Layout();
+            result.Width = 5;   // 全体の列数
+            result.Height = 6;  // 全体の行数
 
             foreach (var group in src.GroupBy(row => row.CdTArea))
             {
                 var rect = new DispArea();
                 group.OrderBy(i => i.NoDispArea);
 
-                var cols = 5;   // 全体の列数
-                var rows = 6;   // 全体の行数
+                var cols = result.Width;
+                var rows = result.Height ;
                 List<List<bool>> map = new List<List<bool>>();
                 foreach (var i in Enumerable.Range(0, rows))
                 {
@@ -234,6 +256,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 rect.Height = rowSpan;
                 rect.Width = columnSpan;
+                rect.AreaCd = group.Key;
                 result.DispAreas.Add(rect);
             }
             return result;

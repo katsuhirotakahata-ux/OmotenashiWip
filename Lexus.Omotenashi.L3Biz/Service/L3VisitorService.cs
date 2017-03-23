@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
@@ -86,9 +87,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
 
-            foreach (LayoutM_DTO row in DbContext.Visitor.GetLayoutMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor, layout))
+            foreach (VisitorDispAreaM_DTO row in DbContext.Visitor.GetLayoutMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor, layout))
             {
-                yield return new LayoutRaw(row.CdTFloor, row.NoDispArea, row.CdVLayout, row.CdTArea);
+                yield return new LayoutRaw(row.CdFloor, row.CdClass, row.CdLayout, row.CdTarea);
             }
         }
 
@@ -106,6 +107,26 @@ namespace Lexus.Omotenashi.L3Biz.Service
             foreach (ButtonM_DTO row in DbContext.Visitor.GetButtonMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor))
             {
                 yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMVTFArea, row.KbMVBtn);
+            }
+        }
+
+        /// <summary>
+        /// 店内エリアマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<Area> GetAreas(string funcId, CommonKey ck, string floor)
+        {
+            foreach (TenpoAreaM_DTO row in DbContext.Visitor.GetAreaMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor))
+            {
+                var area =  new Area();
+                area.Id = row.CdTarea;
+                area.Name = row.MjTaname;
+                area.Category = row.KbTarea;
+                area.DispCapaMode = row.KbDispCapacity;
+                yield return area;
             }
         }
     }
