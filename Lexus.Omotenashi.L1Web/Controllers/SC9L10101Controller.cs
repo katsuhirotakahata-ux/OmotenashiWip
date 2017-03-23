@@ -66,6 +66,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             var model = this.Context.SC9L10101Service.GetGraphData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"));
             model.Date = date.ToString("yyyy年MM月dd日");
+            model.DateParam = date.ToString("yyyy/MM/dd");
 
             return View(model);
         }
