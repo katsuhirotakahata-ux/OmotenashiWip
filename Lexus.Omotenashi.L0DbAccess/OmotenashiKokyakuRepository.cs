@@ -540,7 +540,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  , CD_NOGYOTAI");
                 sb.AppendLine("  , NO_NOSEIRI");
                 sb.AppendLine("  , MJ_SIYOSYA");
-                sb.AppendLine("  , KN_SIYOSYA");
+                sb.AppendLine("  , SUBSTRB(KN_SIYOSYA,0,30)||' '||SUBSTRB(KN_SIYOSYA,31) as KN_SIYOSYA");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TBAZ082M@ai21j");
                 sb.AppendLine("WHERE");

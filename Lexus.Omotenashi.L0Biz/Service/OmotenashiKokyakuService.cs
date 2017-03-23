@@ -177,15 +177,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         string[] fullname = siyosyaKn.Split(' ');
                         string firstname = fullname[0];
                         string secondname = string.Empty;
-                        if (firstname.Length > 30)
-                        {
-                            secondname = firstname.Substring(30);
-                            firstname = firstname.Substring(0, 30);
-                        }
-
+      
                         if (fullname.Count() > 1)
                         {
-                            secondname = secondname + fullname[1];
+                            secondname = fullname[1];
+                            if (fullname.Count() > 2)
+                            {
+                                secondname += fullname[2];
+                            }
                         }
 
                         update.KnOkyakuse = firstname;
