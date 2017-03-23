@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 

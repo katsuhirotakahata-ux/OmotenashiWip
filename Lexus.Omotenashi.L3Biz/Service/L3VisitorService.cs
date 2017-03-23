@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -71,6 +72,41 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 result.Tabs.AddNew(row.CdVtab, row.MjVtab, row.MjVtabUrl);
             }
             return result;
+        }
+
+        /// <summary>
+        /// レイアウトマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <param name="layout"></param>
+        /// <returns></returns>
+        public IEnumerable<LayoutRaw> GetLayout(string funcId, CommonKey ck, string floor, string layout)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+
+            foreach (LayoutM_DTO row in DbContext.Visitor.GetLayoutMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor, layout))
+            {
+                yield return new LayoutRaw(row.CdTFloor, row.NoDispArea, row.CdVLayout, row.CdTArea);
+            }
+        }
+
+        /// <summary>
+        /// 店内フロア移動ボタンマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<Button> GetButtons(string funcId, CommonKey ck, string floor)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+
+            foreach (ButtonM_DTO row in DbContext.Visitor.GetButtonMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor))
+            {
+                yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMVTFArea, row.KbMVBtn);
+            }
         }
     }
 }

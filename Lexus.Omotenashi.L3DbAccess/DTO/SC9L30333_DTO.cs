@@ -1,4 +1,5 @@
-﻿
+﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
     /// <summary>
@@ -6,5 +7,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// </summary>
     public class SC9L30333_DTO
     {
+
     }
 }

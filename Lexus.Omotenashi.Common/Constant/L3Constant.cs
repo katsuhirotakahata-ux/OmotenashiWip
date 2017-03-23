@@ -872,6 +872,41 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string RECEPTION = "2";
             }
             #endregion
+
+            #region フロア区分
+            public static class KB_FLOOR
+            {
+                /// <summary>
+                /// 通常
+                /// </summary>
+                public const string NORMAL = "01";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public const string OUTSIDE = "02";
+
+                /// <summary>
+                /// 受付カウンター
+                /// </summary>
+                public const string RECEPTION = "03";
+            }
+            #endregion
+
+            #region ボタン区分
+            public static class KB_MVBTN
+            {
+                /// <summary>
+                /// エリア移動
+                /// </summary>
+                public const string MOVE = "0";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public const string OUT = "1";
+            }
+            #endregion
         }
 
         public static class DB_SMB

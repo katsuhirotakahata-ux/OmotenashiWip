@@ -56,5 +56,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
         IEnumerable<TabM_DTO> GetTabMaster(string funcId, string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// レイアウトマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        IEnumerable<LayoutM_DTO> GetLayoutMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor, string cdLayout);
+
+        /// <summary>
+        /// 店内フロア移動マスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        IEnumerable<ButtonM_DTO> GetButtonMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
     }
 }

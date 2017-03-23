@@ -48,6 +48,8 @@
     <Compile Include="DTO\IC9L30328_DTO.cs" />
     <Compile Include="DTO\IC9L30330_DTO.cs" />
     <Compile Include="DTO\IC9L30907_DTO.cs" />
+    <Compile Include="DTO\Matser\ButtonM_DTO.cs" />
+    <Compile Include="DTO\Matser\LayoutM_DTO.cs" />
     <Compile Include="DTO\Matser\StaffActionM_DTO.cs" />
     <Compile Include="DTO\Matser\TabM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaM_DTO.cs" />

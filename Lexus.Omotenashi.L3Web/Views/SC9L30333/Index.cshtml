@@ -5,17 +5,20 @@
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30333Model
 
 @{
+    ViewBag.Title = "Customer Info Board";
     // タブ用部分レイアウト適用
     Layout = "~/Views/Shared/_SC9L30336.cshtml";
     ViewBag.SC9L30336Model = Model.Tab;
 
     // 入店エリア
     var entry = Model.Areas.SingleOrDefault(a => a.Category != null && a.Category == L3Constant.DB.KB_TAREA.RAITEN) as Area;
-    if (entry == null) {
+    if (entry == null)
+    {
         entry = new Area();
     }
     // 通常エリア
-    var normal = Model.Areas.Where(a => {
+    var normal = Model.Areas.Where(a =>
+    {
         return a.Category == L3Constant.DB.KB_TAREA.TENPO_AREA ||
                a.Category == L3Constant.DB.KB_TAREA.NEGOTIATION;
     });
@@ -31,16 +34,39 @@
     @Scripts.Render("~/bundles/SC9L30337")
 }
 
-<div>
-    <div>
+<div class="L30333-main">
+    <div class="L30333-left">
         @Html.Partial("Area", entry)
         @foreach (var btn in Model.Buttons)
         {
             @Html.Partial("Button", btn)
         }
+        @if (Model.ShowOutButton)
+        {
+            <div>退店</div>
+        }
     </div>
-@foreach (var area in normal)
-{
-    @Html.Partial("Area", area)
-}
+    <div class="L30333-right">
+        <table>
+            <tbody>
+                @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
+                {
+                    <tr>
+                        @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
+                        {
+                            var l = Model.Layout.DispAreas.FirstOrDefault(row => row.DispAreaNo == Model.Layout.Width * rows + cols);
+                            if (l != null) {
+                                var rowSpan = l.Height;
+                                var colSpan = l.Width;
+                                var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
+                                <td colspan="@colSpan" rowspan="@rowSpan">
+                                    @Html.Partial("Area", area)
+                                </td>
+                            }
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>

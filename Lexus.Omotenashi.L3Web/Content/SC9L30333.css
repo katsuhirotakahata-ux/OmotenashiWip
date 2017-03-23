@@ -1,12 +1,65 @@
 ﻿.L30333-btn {
+    box-sizing: border-box;
     border-radius: 5px;
     border-width: 2px;
     border-style: solid;
     border-color: white;
+    text-align: center;
+    vertical-align: middle;
+    margin: 5px;
+    width: 100%;
+    background: orange;
+    font-size: 36px;
+}
+
+.L30333-main {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+}
+
+.L30333-left {
+    display: flex;
+    flex: 0 0 274px;
+    flex-direction: column;
+}
+
+.L30333-right {
+    flex: 0 0 1640px;
 }
 
 .L30333-area {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    margin: 5px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.3);
+    width: 100%;
+    background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+}
+
+.L30333-area-title {
+    box-sizing: border-box;
+    background: -ms-linear-gradient(top, #000, #303030, #000);
 }
 
 .L30333-table {
+    box-sizing: border-box;
+    position: relative;
+    border-style: solid;
+    border-width: 1px;
+    border-color: dimgray;
+    padding: 4px;
+}
+
+.L30333-table-id {
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: dimgray;
+    color: white;
 }

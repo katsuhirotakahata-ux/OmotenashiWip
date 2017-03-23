@@ -49,11 +49,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             var model = new SC9L30333Model();
 
-            //model.Tab = Context.SC9L30333.GetTabMaster(CommonKey);
-            model.Tab.Tabs.AddNew("01", "統合管理", "/SC9L30332");
-            model.Tab.Tabs.AddNew("02", "1F", "/SC9L30333?Tab=02");
-            model.Tab.Tabs.AddNew("03", "2F", "/SC9L30333?Tab=03");
-            model.Tab.Tabs.AddNew("04", "退店", "/SC9L30334");
+            model.Tab = Context.SC9L30333.GetTabMaster(CommonKey);
 
             var chip = new SC9L30337Model();
             chip.Id = 1;
@@ -65,6 +61,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             chip.OutTime = chip.InTime.AddHours(1);
             chip.Vehicle = "LX";
             chip.Number = "0000";
+            chip.ImagePath = "/Image/Common/FaceNoImage.jpg";
+            chip.CompanionImages = new[] {
+                "/Image/Common/FaceNoImage.jpg",
+                "/Image/Common/FaceNoImage.jpg"
+            };
 
             var chips = new List<SC9L30337Model>();
             chips.Add(chip);
@@ -97,8 +98,60 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
             }
 
+            // レイアウト取得
+            var floor = Request.Params["Floor"];
+            if (floor == null)
+            {
+                floor = "01";
+            }
+            var layoutId = Context.SC9L30333.GetLayoutId(CommonKey, UserInfo.CdSyain);
+            model.Layout = Context.SC9L30333.GetLayout(CommonKey, floor, layoutId);
+
+            // 移動ボタン取得
+            model.Buttons = Context.SC9L30333.GetButtons(CommonKey, floor);
+
             return View(model);
         }
 
+        /// <summary>
+        /// 全エリアのデータ取得
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult GetAllAreaData()
+        {
+            return Json(0);
+        }
+
+        /// <summary>
+        /// エリア単位データ取得
+        /// </summary>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public ActionResult GetAreaData(string areaCd)
+        {
+            return Json(0);
+        }
+
+        /// <summary>
+        /// テーブル単位データ取得
+        /// </summary>
+        /// <param name="areaCd"></param>
+        /// <param name="tableId"></param>
+        /// <returns></returns>
+        public ActionResult GetTableData(string areaCd, string tableId)
+        {
+            return Json(0);
+        }
+
+        /// <summary>
+        /// チップ単位データ取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public ActionResult GetChipData(decimal rttId, decimal chipNo)
+        {
+            return Json(0);
+        }
     }
 }

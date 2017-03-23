@@ -28,6 +28,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public IEnumerable<Button> Buttons { get; set; }
 
         /// <summary>
+        /// レイアウト情報
+        /// </summary>
+        public Layout Layout { get; set; }
+
+        /// <summary>
+        /// 退店ボタン表示フラグ
+        /// </summary>
+        public bool ShowOutButton { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30333Model()
@@ -35,6 +45,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             Tab = new SC9L30336Model();
             Areas = new List<Area>();
             Buttons = new List<Button>();
+            Layout = new Layout();
         }
     }
 
@@ -78,7 +89,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// ボタンID
             /// </summary>
-            public string Id { get; set; }
+            public int Id { get; set; }
             /// <summary>
             /// ラベル
             /// </summary>
@@ -91,6 +102,41 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 区分
             /// </summary>
             public string Category { get; set; }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="id"></param>
+            /// <param name="label"></param>
+            /// <param name="area"></param>
+            /// <param name="cate"></param>
+            public Button(int id, string label, string area, string cate)
+            {
+                Id = id;
+                Label = label;
+                AreaCd = area;
+                Category = cate;
+            }
+        }
+
+        /// <summary>
+        /// 表示区画
+        /// </summary>
+        public class DispArea
+        {
+            #region 位置
+            /// <summary>
+            /// 基準となる区画No
+            /// </summary>
+            public int DispAreaNo { get; set; }
+            public int Width { get; set; }
+            public int Height { get; set; }
+            #endregion
+
+            /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            public string AreaCd { get; set; }
         }
 
         /// <summary>
@@ -98,6 +144,42 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public class Layout
         {
+            public int Width { get; set; }
+            public int Height { get; set; }
+            public IList<DispArea> DispAreas { get; set; }
+
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
+            /// <param name="no"></param>
+            /// <param name="area"></param>
+            public Layout()
+            {
+                DispAreas = new List<DispArea>();
+            }
+        }
+
+        public class LayoutRaw
+        {
+            public string CdTFloor { get; set; }
+            public int NoDispArea { get; set; }
+            public string CdVLayout { get; set; }
+            public string CdTArea { get; set; }
+
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
+            /// <param name="f"></param>
+            /// <param name="no"></param>
+            /// <param name="layoutId"></param>
+            /// <param name="areaCd"></param>
+            public LayoutRaw(string f, int no, string layoutId, string areaCd)
+            {
+                CdTFloor = f;
+                NoDispArea = no;
+                CdVLayout = layoutId;
+                CdTArea = areaCd;
+            }
         }
     }
 }

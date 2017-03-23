@@ -1,6 +1,13 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
@@ -39,13 +46,199 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
         #endregion
 
+        /// <summary>
+        /// お客様タブマスタ取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
         public SC9L30336Model GetTabMaster(CommonKey ck)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var dto = new TabM_DTO();
             dto.CdKaisya = ck.KaisyaCd;
             dto.CdTenpo = ck.TenpoCd;
 
             return ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, ck);
         }
+
+        /// <summary>
+        /// レイアウト設定取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <param name="layoutId"></param>
+        /// <returns></returns>
+        public Layout GetLayout(CommonKey ck, string floor, string layoutId)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var src = ServiceContext.L3Visitor.GetLayout(FUNC_ID, ck, floor, layoutId);
+            return FormatDisplayLayout(src);
+        }
+
+        /// <summary>
+        /// 表示ボタン取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<Button> GetButtons(CommonKey ck, string floor)
+        {
+            return ServiceContext.L3Visitor.GetButtons(FUNC_ID, ck, floor);
+        }
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(CommonKey ck, string syainCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var layoutId = DbContext.SC9L30302.GetLayoutId(ck.KaisyaCd, ck.TenpoCd, syainCd);
+            if (layoutId == null)
+                return "0";
+            else
+                return layoutId;
+        }
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="ro"></param>
+        /// <returns></returns>
+        public int RegistOutside(CommonKey ck, RegistOutside ro)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+                return ReturnCode.SUCCESS;
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public int MergeChip(CommonKey ck, int rttId, decimal chipNo, string areaCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var integration = "1";
+
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var result = l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, -1, chipNo, integration, areaCd);
+
+            if (result.Result == ReturnCode.SUCCESS)
+            {
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(ck.KaisyaCd, ck.TenpoCd, rttId);
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ReturnCode.SUCCESS;
+        }
+
+        #region private method
+
+        /// <summary>
+        /// DB上の設定値から表示区画設定を整形
+        /// </summary>
+        /// <param name="dict"></param>
+        /// <remarks>
+        /// 以下のレイアウトを前提とする
+        /// [ 0,       1,      2,      ... n]
+        /// [ n + 1,   n + 2,  n + 3,  ... 2n]
+        /// [ 2n + 1,  2n + 2, 2n + 3, ... 3n]
+        /// </remarks>
+        private Layout FormatDisplayLayout(IEnumerable<LayoutRaw> src)
+        {
+            var result = new Layout();
+
+            foreach (var group in src.GroupBy(row => row.CdTArea))
+            {
+                var rect = new DispArea();
+                group.OrderBy(i => i.NoDispArea);
+
+                var cols = 5;   // 全体の列数
+                var rows = 6;   // 全体の行数
+                List<List<bool>> map = new List<List<bool>>();
+                foreach (var i in Enumerable.Range(0, rows))
+                {
+                    var row = new List<bool>();
+                    foreach (var j in Enumerable.Range(0, cols))
+                    {
+                        row.Add(false);
+                    }
+                    map.Add(row);
+                }
+
+                // エリアの使用区画リストを取得
+                var nums = group.Select(row => row.NoDispArea);
+                rect.DispAreaNo = nums.First();
+                // 使用セルをマーク
+                foreach (var i in nums)
+                {
+                    map[i / cols][i % cols] = true;
+                }
+
+                // 行内の使用セル数をカウント
+                var countUse = new Func<List<List<bool>>, int>(a =>
+                {
+                    var max = 1;
+                    foreach (var row in a)
+                    {
+                        var count = row.Count(b => b);
+                        if (count > max)
+                        {
+                            max = count;
+                        }
+                    }
+                    return max;
+                });
+
+                // 縦横切替
+                var pivot = new Func<List<List<bool>>, List<List<bool>>>(a =>
+                {
+                    var list = new List<List<bool>>();
+                    foreach (var i in Enumerable.Range(0, cols))
+                    {
+                        var newRow = new List<bool>();
+                        foreach (var j in Enumerable.Range(0, rows))
+                        {
+                            newRow.Add(a[j][i]);
+                        }
+                        list.Add(newRow);
+                    }
+                    return list;
+                });
+
+                var columnSpan = countUse(map);
+                var rowSpan = countUse(pivot(map));
+
+                rect.Height = rowSpan;
+                rect.Width = columnSpan;
+                result.DispAreas.Add(rect);
+            }
+            return result;
+        }
+
+        #endregion private method
     }
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Interface
@@ -24,5 +25,24 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="ck"></param>
         /// <returns></returns>
         SC9L30336Model GetTabMaster(string funcId, CommonKey ck);
+
+        /// <summary>
+        /// レイアウトマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <param name="layout"></param>
+        /// <returns></returns>
+        IEnumerable<LayoutRaw> GetLayout(string funcId, CommonKey ck, string floor, string layout);
+
+        /// <summary>
+        /// 店内フロア移動ボタンマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        IEnumerable<Button> GetButtons(string funcId, CommonKey ck, string floor);
     }
 }
