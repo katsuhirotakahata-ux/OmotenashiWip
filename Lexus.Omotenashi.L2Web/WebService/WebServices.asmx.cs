@@ -743,6 +743,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
                                 }
 
+                                //使用者登録
+                                if (dtAi21j != null && !string.IsNullOrEmpty(customerEntity.CdDcstmr))
+                                {
+                                    var result = l0ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(carEntity.CdKaisya, carEntity.CdVcl.Value, carEntity.CdCstmr.Value, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, customerEntity.KjOkyakum1, customerEntity.KjOkyakum2, customerEntity.MjSiyosya);
+                                }
+
                                 //来店通知API処理へ
                                 RunNotifyVisitService(ref resultCode, ref message);
 
@@ -862,6 +868,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                             //おもてなしＤＢ更新・新規
                                             l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
+
+                                            //使用者登録
+                                            if (dtAi21j != null && !string.IsNullOrEmpty(customerEntity.CdDcstmr))
+                                            {
+                                                var result = l0ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(carEntity.CdKaisya, carEntity.CdVcl.Value, carEntity.CdCstmr.Value, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, customerEntity.KjOkyakum1, customerEntity.KjOkyakum2, customerEntity.MjSiyosya);
+                                            }
                                         }
                                         //来店通知API処理へ
                                         RunNotifyVisitService(ref resultCode, ref message, cnt);

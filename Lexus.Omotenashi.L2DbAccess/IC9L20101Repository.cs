@@ -123,6 +123,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2");
             sql.AppendLine("  , M018.CD_HANKAISY AS CD_HANKAISY");
             sql.AppendLine("  , M018.CD_HANTENPO AS CD_HANTENPO");
+            sql.AppendLine("  , M018.MJ_SIYOSYA");
             sql.AppendLine(" FROM");
             sql.AppendLine("  ( ");
             sql.AppendLine("        SELECT");
