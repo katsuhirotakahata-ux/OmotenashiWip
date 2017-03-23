@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -32,6 +33,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        private CommonParameter _cp = null;
+        private CommonParameter CommonParam
+        {
+            get
+            {
+                if (_cp == null)
+                {
+                    _cp = new CommonParameter(FUNC_ID, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+                }
+                return _cp;
+            }
+        }
+
         #region コンストラクタ
         /// <summary>
         /// コンストラクタ
@@ -54,17 +68,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 id = "02";
             }
 
-            // レイアウト取得
+            // フロア
             var floor = Request.Params["Floor"];
             if (floor == null)
             {
                 floor = "01";
             }
+            Floor fl = Context.SC9L30333.GetFloorData(CommonParam, floor);
 
             var model = new SC9L30333Model();
+            model.ShowOutButton = fl.ShowOutButton;
 
             // タブ
-            model.Tab = Context.SC9L30333.GetTabMaster(CommonKey);
+            model.Tab = Context.SC9L30333.GetTabMaster(CommonParam);
             foreach (var t in model.Tab.Tabs)
             {
                 if (id == t.Id)
@@ -99,14 +115,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var tables = new List<Table>();
             tables.Add(table);
 
-            model.Areas = Context.SC9L30333.GetAllAreaData(CommonKey, floor).ToList();
+            model.Areas = Context.SC9L30333.GetAllAreaData(CommonParam, floor).ToList();
             model.Areas[0].Tables = tables;
 
-            var layoutId = Context.SC9L30333.GetLayoutId(CommonKey, UserInfo.CdSyain);
-            model.Layout = Context.SC9L30333.GetLayout(CommonKey, floor, layoutId);
+            // レイアウト取得
+            var layoutId = Context.SC9L30333.GetLayoutId(CommonParam, UserInfo.CdSyain);
+            model.Layout = Context.SC9L30333.GetLayout(CommonParam, floor, layoutId);
 
             // 移動ボタン取得
-            model.Buttons = Context.SC9L30333.GetButtons(CommonKey, floor);
+            model.Buttons = Context.SC9L30333.GetButtons(CommonParam, floor);
 
             return View(model);
         }

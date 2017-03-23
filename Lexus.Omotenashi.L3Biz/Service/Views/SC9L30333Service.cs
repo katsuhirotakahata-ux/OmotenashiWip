@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
@@ -51,54 +53,54 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        public SC9L30336Model GetTabMaster(CommonKey ck)
+        public SC9L30336Model GetTabMaster(CommonParameter cp)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             var dto = new TabM_DTO();
-            dto.CdKaisya = ck.KaisyaCd;
-            dto.CdTenpo = ck.TenpoCd;
+            dto.CdKaisya = cp.cdKaisya;
+            dto.CdTenpo = cp.cdTenpo;
 
-            return ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, ck);
+            return ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, cp);
         }
 
         /// <summary>
         /// レイアウト設定取得
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="floor"></param>
         /// <param name="layoutId"></param>
         /// <returns></returns>
-        public Layout GetLayout(CommonKey ck, string floor, string layoutId)
+        public Layout GetLayout(CommonParameter cp, string floor, string layoutId)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var src = ServiceContext.L3Visitor.GetLayout(FUNC_ID, ck, floor, layoutId);
+            var src = ServiceContext.L3Visitor.GetLayout(FUNC_ID, cp, floor, layoutId);
             return FormatDisplayLayout(src);
         }
 
         /// <summary>
         /// 表示ボタン取得
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        public IEnumerable<Button> GetButtons(CommonKey ck, string floor)
+        public IEnumerable<Button> GetButtons(CommonParameter cp, string floor)
         {
-            return ServiceContext.L3Visitor.GetButtons(FUNC_ID, ck, floor);
+            return ServiceContext.L3Visitor.GetButtons(FUNC_ID, cp, floor);
         }
 
         /// <summary>
         /// レイアウト設定IDを取得
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="syainCd"></param>
         /// <returns></returns>
-        public string GetLayoutId(CommonKey ck, string syainCd)
+        public string GetLayoutId(CommonParameter cp, string syainCd)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var layoutId = DbContext.SC9L30302.GetLayoutId(ck.KaisyaCd, ck.TenpoCd, syainCd);
+            var layoutId = DbContext.SC9L30302.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
             if (layoutId == null)
                 return "0";
             else
@@ -132,23 +134,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// チップ統合
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public int MergeChip(CommonKey ck, int rttId, decimal chipNo, string areaCd)
+        public int MergeChip(CommonParameter cp, int rttId, decimal chipNo, string areaCd)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             var integration = "1";
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            var result = l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, -1, chipNo, integration, areaCd);
+            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, -1, chipNo, integration, areaCd);
 
             if (result.Result == ReturnCode.SUCCESS)
             {
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(ck.KaisyaCd, ck.TenpoCd, rttId);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -158,20 +160,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <returns></returns>
-        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonKey ck, string floor)
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonParameter cp, string floor)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreaData"));
 
-            var result = ServiceContext.L3Visitor.GetAreas(FUNC_ID, ck, floor);
+            var result = ServiceContext.L3Visitor.GetAreas(FUNC_ID, cp, floor);
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
+            return result;
+        }
+
+        public Floor GetFloorData(CommonParameter cp, string cdFloor)
+        {
+            var ret = DbContext.SC9L30333.GetFloorMaster(cp.cdKaisya, cp.cdTenpo, cdFloor);
+            var result = new Floor();
+            result.ShowOutButton = ret.FlTaiten == "1";
             return result;
         }
 

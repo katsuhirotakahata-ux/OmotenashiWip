@@ -26,12 +26,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         public const string CD_MVTFAREA = "CD_MVTFAREA";
         public const string FL_TAITEN = "FL_TAITEN";
         public const string NO_DISPORDR = "NO_DISPORDR";
-        public const string DT_SAKUSEI = "DT_SAKUSEI";
-        public const string DT_KOSIN = "DT_KOSIN";
-        public const string CD_SKSISYA = "CD_SKSISYA";
-        public const string CD_KSNSYA = "CD_KSNSYA";
-        public const string CD_SKSIKINO = "CD_SKSIKINO";
-        public const string CD_KSNKINO = "CD_KSNKINO";
         #endregion
 
         /// <summary>

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Interface;
@@ -61,14 +62,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// タブマスタ取得
         /// </summary>
         /// <param name="funcId"></param>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <returns></returns>
-        public SC9L30336Model GetTabMaster(string funcId, CommonKey ck)
+        public SC9L30336Model GetTabMaster(string funcId, CommonParameter cp)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
 
             var result = new SC9L30336Model();
-            foreach (TabM_DTO row in DbContext.Visitor.GetTabMaster(funcId, ck.KaisyaCd, ck.TenpoCd))
+            foreach (TabM_DTO row in DbContext.Visitor.GetTabMaster(funcId, cp.cdKaisya, cp.cdTenpo))
             {
                 result.Tabs.AddNew(row.CdVtab, row.MjVtab, row.MjVtabUrl);
             }
@@ -79,15 +80,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// レイアウトマスタ取得
         /// </summary>
         /// <param name="funcId"></param>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="floor"></param>
         /// <param name="layout"></param>
         /// <returns></returns>
-        public IEnumerable<LayoutRaw> GetLayout(string funcId, CommonKey ck, string floor, string layout)
+        public IEnumerable<LayoutRaw> GetLayout(string funcId, CommonParameter cp, string floor, string layout)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
 
-            foreach (VisitorDispAreaM_DTO row in DbContext.Visitor.GetLayoutMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor, layout))
+            foreach (VisitorDispAreaM_DTO row in DbContext.Visitor.GetLayoutMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor, layout))
             {
                 yield return new LayoutRaw(row.CdFloor, row.CdClass, row.CdLayout, row.CdTarea);
             }
@@ -97,14 +98,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 店内フロア移動ボタンマスタ取得
         /// </summary>
         /// <param name="funcId"></param>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        public IEnumerable<Button> GetButtons(string funcId, CommonKey ck, string floor)
+        public IEnumerable<Button> GetButtons(string funcId, CommonParameter cp, string floor)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
 
-            foreach (ButtonM_DTO row in DbContext.Visitor.GetButtonMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor))
+            foreach (ButtonM_DTO row in DbContext.Visitor.GetButtonMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor))
             {
                 yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMVTFArea, row.KbMVBtn);
             }
@@ -114,12 +115,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 店内エリアマスタ取得
         /// </summary>
         /// <param name="funcId"></param>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        public IEnumerable<Area> GetAreas(string funcId, CommonKey ck, string floor)
+        public IEnumerable<Area> GetAreas(string funcId, CommonParameter cp, string floor)
         {
-            foreach (TenpoAreaM_DTO row in DbContext.Visitor.GetAreaMaster(funcId, ck.KaisyaCd, ck.TenpoCd, floor))
+            foreach (TenpoAreaM_DTO row in DbContext.Visitor.GetAreaMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor))
             {
                 var area =  new Area();
                 area.Id = row.CdTarea;

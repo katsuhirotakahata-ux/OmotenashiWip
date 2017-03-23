@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -24,7 +25,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="funcId"></param>
         /// <param name="ck"></param>
         /// <returns></returns>
-        SC9L30336Model GetTabMaster(string funcId, CommonKey ck);
+        SC9L30336Model GetTabMaster(string funcId, CommonParameter ck);
 
         /// <summary>
         /// レイアウトマスタ取得
@@ -34,7 +35,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="floor"></param>
         /// <param name="layout"></param>
         /// <returns></returns>
-        IEnumerable<LayoutRaw> GetLayout(string funcId, CommonKey ck, string floor, string layout);
+        IEnumerable<LayoutRaw> GetLayout(string funcId, CommonParameter ck, string floor, string layout);
 
         /// <summary>
         /// 店内フロア移動ボタンマスタ取得
@@ -43,7 +44,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="ck"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        IEnumerable<Button> GetButtons(string funcId, CommonKey ck, string floor);
+        IEnumerable<Button> GetButtons(string funcId, CommonParameter ck, string floor);
 
         /// <summary>
         /// 
@@ -52,6 +53,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="ck"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        IEnumerable<Area> GetAreas(string funcId, CommonKey ck, string floor);
+        IEnumerable<Area> GetAreas(string funcId, CommonParameter ck, string floor);
     }
 }

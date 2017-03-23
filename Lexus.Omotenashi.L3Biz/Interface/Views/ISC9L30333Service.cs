@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -11,7 +12,12 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
     /// </summary>
     public interface ISC9L30333Service
     {
-        SC9L30336Model GetTabMaster(CommonKey ck);
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        SC9L30336Model GetTabMaster(CommonParameter cp);
 
         /// <summary>
         /// レイアウト取得
@@ -20,7 +26,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="floor"></param>
         /// <param name="layoutId"></param>
         /// <returns></returns>
-        Layout GetLayout(CommonKey ck, string floor, string layoutId);
+        Layout GetLayout(CommonParameter cp, string floor, string layoutId);
 
         /// <summary>
         /// レイアウトID取得
@@ -28,7 +34,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck"></param>
         /// <param name="syainCd"></param>
         /// <returns></returns>
-        string GetLayoutId(CommonKey ck, string syainCd);
+        string GetLayoutId(CommonParameter cp, string syainCd);
 
         /// <summary>
         /// 退店登録
@@ -44,7 +50,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        IEnumerable<Button> GetButtons(CommonKey ck, string floor);
+        IEnumerable<Button> GetButtons(CommonParameter cp, string floor);
 
         /// <summary>
         /// 
@@ -52,6 +58,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck"></param>
         /// <param name="layoutId"></param>
         /// <returns></returns>
-        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonKey ck, string layoutId);
+        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonParameter cp, string layoutId);
+
+        /// <summary>
+        /// フロア情報取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        Floor GetFloorData(CommonParameter cp, string cdFloor);
     }
 }

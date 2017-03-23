@@ -52,6 +52,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
     namespace SC9L30333
     {
         /// <summary>
+        /// フロアデータ
+        /// </summary>
+        public class Floor
+        {
+            public bool ShowOutButton { get; set; }
+        }
+
+        /// <summary>
         /// テーブルデータ
         /// </summary>
         public class Table

@@ -48,23 +48,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             using (var dt = new DataTable())
             {
                 cmd.CommandText =
-                    @"-- エリアマスタ取得
+                    @"-- フロアマスタ取得
                       SELECT
-                        L301M.CD_TAREA,
-                        L301M.MJ_TANAME,
-                        L301M.MJ_TANAMEA,
-                        L301M.KB_TAREA,
-                        L301M.CD_TFLOOR,
-                        L301M.KB_DISPCAPA,
-                        L301M.KB_MANSEKI,
-                        L301M.NU_DISPORDR,
-                        L301M.NU_BEACOMA
+                          L316M.KB_TFLOOR
+                        , L316M.MJ_TFLOORP
+                        , L316M.MJ_TFLOORA
+                        , L316M.KB_MGRTFLR
+                        --, L316M.CD_MVTFAREA
+                        , L316M.FL_TAITEN
+                        , L316M.NO_DISPORDR
                       FROM
-                        TVWL301M L301M
+                        TVWL316M L316M
                       WHERE
-                            L301M.CD_KAISYA = :kaisya
-                        AND L301M.CD_TENPO  = :tenpo
-                        AND L301M.CD_TFLOOR = :floor";
+                            L316M.CD_KAISYA = :kaisya
+                        AND L316M.CD_TENPO  = :tenpo
+                        AND L316M.CD_TFLOOR = :floor";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
