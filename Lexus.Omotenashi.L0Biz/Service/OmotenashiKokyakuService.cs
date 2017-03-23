@@ -158,6 +158,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             OmotenashiKokyakuModel result = null;
+
             //REPLACE(TRIM(パラメータ.お客様名漢字１）	
             //＋TRIM(パラメータ.お客様名漢字２）、”全角スペース”、””）	
             //＜＞REPLACE(TRIM(パラメータ.使用者）、”全角スペース”、””）　の場合	
@@ -170,32 +171,40 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (syakenshoDt.Rows.Count > 0)
                 {
                     update.KjOkyakum = syakenshoDt.Rows[0]["MJ_SIYOSYA"].ToString();
-                    string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString();
-                    string[] fullname = siyosyaKn.Split(' ');
-                    string firstname = fullname[0];
-                    string secondname = string.Empty;
-                    if (firstname.Length>30)
+                    if (!string.Equals(KjOkyakum1.Trim().Replace("　", "") + KjOkyakum2.Trim().Replace("　", ""), update.KjOkyakum.Trim().Replace("　", "")))
                     {
-                        secondname = firstname.Substring(30);
-                        firstname = firstname.Substring(0, 30);
-                    }
+                        string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString();
+                        string[] fullname = siyosyaKn.Split(' ');
+                        string firstname = fullname[0];
+                        string secondname = string.Empty;
+                        if (firstname.Length > 30)
+                        {
+                            secondname = firstname.Substring(30);
+                            firstname = firstname.Substring(0, 30);
+                        }
 
-                    if (fullname.Count() > 1)
+                        if (fullname.Count() > 1)
+                        {
+                            secondname = secondname + fullname[1];
+                        }
+
+                        update.KnOkyakuse = firstname;
+                        update.KnOkyakume = secondname;
+                    }
+                    else
                     {
-                        secondname = secondname + fullname[1];
+                        return result;
                     }
-
-                    update.KnOkyakuse = firstname;
-                    update.KnOkyakume = secondname;
                 }
 
                 //おもてなし_顧客基本の検索
-                update.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr(CdOkyaku);
+                var Customer = this.DbContext.OmotenashiKokyaku.GetCustomer(CdCstmr);
 
-                if (update.CdCstmr != 0)
+                if (Customer.Rows.Count != 0)
                 {
                     //＜該当有り＞
                     // おもてなし顧客基本を更新
+                    update.CdCstmr = CdCstmr;
                     this.DbContext.OmotenashiKokyaku.UpdateTVWL010T(update.KnOkyakuse, update.KnOkyakume, update.KjOkyakum, update.CdCstmr);
                 }
                 else
@@ -207,19 +216,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // おもてなし顧客基本を新規作成
                     this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(update));
 
-                    var renkeiEntity = new TVWL013TDTO();
-                    renkeiEntity.CdVcl = CdVcl;
-                    renkeiEntity.CdCstmr = update.CdCstmr;
-                    renkeiEntity.CdKanrencstmr = update.CdCstmr;
-                    renkeiEntity.KbZokugara = "0";
-                    renkeiEntity.DtSakusei = DateTime.Now;
-                    renkeiEntity.DtKosin = DateTime.Now;
-                    renkeiEntity.CdSksisya = this.ProgramId;
-                    renkeiEntity.CdKsnsya = this.ProgramId;
-                    renkeiEntity.CdSksikino = this.ProgramId;
-                    renkeiEntity.CdKsnkino = this.ProgramId;
-
-                    this.DbContext.OmotenashiKokyaku.SetRenkeiCustomerInfo(renkeiEntity);
+                    //顧客関連性を登録
+                    this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl,update.CdCstmr,update.CdCstmr);
                 }
 
                 var customerInfo = this.DbContext.OmotenashiKokyaku.GetCustomer(update.CdCstmr);

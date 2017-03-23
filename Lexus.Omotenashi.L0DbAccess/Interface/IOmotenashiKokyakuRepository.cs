@@ -41,13 +41,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateTVWL010T(string KnOkyakuse, string KnOkyakume, string KjOkyakum, decimal CdCstmr);
 
         /// <summary>
-        /// 顧客関連性を登録
-        /// </summary>
-        /// <param name="dto">顧客関連性DTO</param>
-        /// <returns></returns>
-        int SetRenkeiCustomerInfo(TVWL013TDTO dto);
-
-        /// <summary>
         /// 名義人の顔情報をクリアします。
         /// </summary>
         /// <param name="dto">おもてなし_顧客基本DTO</param>
