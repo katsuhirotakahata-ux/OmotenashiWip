@@ -1,2 +1,4 @@
 ﻿body {
 }
+
+table, td, th { border: 2px #808080 solid; }

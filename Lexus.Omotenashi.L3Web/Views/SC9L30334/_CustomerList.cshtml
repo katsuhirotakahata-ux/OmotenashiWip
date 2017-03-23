@@ -1,0 +1,45 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30334Model
+
+<div>
+
+    <table id="table">
+        <thead>
+            <tr class="noda_css">
+                <th >受付時間</th>
+                <th >お名前</th>
+                <th >担当SC</th>
+                <th >車種</th>
+                <!--<th class="andonTitleSub andonColLine">登録NO</th>-->
+                <th >来店目的</th>
+                <th >退店時間</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        @if (Model.TaitenCustomer == null)
+        {
+            <tr class="noda_css">
+                <td ></td>
+                <td ></td>
+                <td ></td>
+                <td ></td>
+                <td ></td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in @Model.TaitenCustomer)
+            {
+                <tr class="noda_css">
+                    <td >@item.DtUketsike</td>
+                    <td >@item.NoRchip</td>
+                    <td >@item.KjTanscmei</td>
+                    <td >@item.MJSyasyu</td>
+                    <td >@item.MjMokuteki</td>
+                    <td >@item.DdTaiten</td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
