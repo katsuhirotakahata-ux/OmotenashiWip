@@ -295,62 +295,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 顧客関連性を登録
-        /// </summary>
-        /// <param name="dto">顧客関連性DTO</param>
-        /// <returns></returns>
-        public int SetRenkeiCustomerInfo(TVWL013TDTO dto)
-        {
-            DbCommand command = this.Connection.CreateCommand();
-
-            // SQL構築
-            StringBuilder sb = new StringBuilder();
-
-            sb.AppendLine("INSERT");
-            sb.AppendLine("INTO TVWL013T(");
-            sb.AppendLine("  CD_VCL");
-            sb.AppendLine("  , CD_CSTMR");
-            sb.AppendLine("  , CD_KANRENCSTMR");
-            sb.AppendLine("  , KB_ZOKUGARA");
-            sb.AppendLine("  , DT_SAKUSEI");
-            sb.AppendLine("  , DT_KOSIN");
-            sb.AppendLine("  , CD_SKSISYA");
-            sb.AppendLine("  , CD_KSNSYA");
-            sb.AppendLine("  , CD_SKSIKINO");
-            sb.AppendLine("  , CD_KSNKINO");
-            sb.AppendLine(")");
-            sb.AppendLine("VALUES (");
-            sb.AppendLine("  :CD_VCL");
-            sb.AppendLine("  , :CD_CSTMR");
-            sb.AppendLine("  , :CD_KANRENCSTMR");
-            sb.AppendLine("  , :KB_ZOKUGARA");
-            sb.AppendLine("  , :DT_SAKUSEI");
-            sb.AppendLine("  , :DT_KOSIN");
-            sb.AppendLine("  , :CD_SKSISYA");
-            sb.AppendLine("  , :CD_KSNSYA");
-            sb.AppendLine("  , :CD_SKSIKINO");
-            sb.AppendLine("  , :CD_KSNKINO");
-            sb.AppendLine(")");
-
-            command.CommandText = sb.ToString();
-
-            // パラメータ構築
-            command.Add(":CD_VCL", ChangeNulltoDBNull(dto.CdVcl));        // 車両ID 
-            command.Add(":CD_CSTMR", ChangeNulltoDBNull(dto.CdCstmr));        // 顧客ID 
-            command.Add(":CD_KANRENCSTMR", ChangeNulltoDBNull(dto.CdKanrencstmr));        // 関連顧客ID 
-            command.Add(":KB_ZOKUGARA", ChangeNulltoDBNull(dto.KbZokugara));        // 続柄区分 
-            command.Add(":DT_SAKUSEI", ChangeNulltoDBNull(dto.DtSakusei));        // データ作成日時 
-            command.Add(":DT_KOSIN", ChangeNulltoDBNull(dto.DtKosin));        // テータ更新日時 
-            command.Add(":CD_SKSISYA", ChangeNulltoDBNull(dto.CdSksisya));        // データ作成ユーザーID 
-            command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));        // データ更新ユーザーID 
-            command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));        // データ作成アプリＩＤ 
-            command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));        // データ更新アプリＩＤ 
-
-            // 実行
-            return this.ExecuteNonQuery(command);
-        }
-
-        /// <summary>
         /// 名義人の顔情報をクリアします。
         /// </summary>
         /// <param name="dto">おもてなし_顧客基本DTO</param>
@@ -501,6 +445,53 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 顧客関連性の確認
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public decimal IsHasTVWL013T(decimal cdVcl, decimal cdCstmr)
+        {
+            decimal cdKanrencstmr = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" Select CD_KANRENCSTMR ");
+                sql.AppendLine("   FROM TVWL013T T1 ");
+                sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.KB_ZOKUGARA = :KB_ZOKUGARA ");
+                sql.AppendLine("    AND T1.CD_CSTMR <> T1.CD_KANRENCSTMR ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cdKanrencstmr = (decimal)dt.Rows[0]["CD_KANRENCSTMR"];
+                    }
+                    catch (Exception)
+                    {
+                        cdKanrencstmr = 0;
+                    }
+                }
+            }
+
+            return cdKanrencstmr;
+        }
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         /// <param name="cdCstmr">基幹顧客ID</param>
@@ -596,16 +587,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  , CD_NOGYOTAI");
                 sb.AppendLine("  , NO_NOSEIRI");
                 sb.AppendLine("  , MJ_SIYOSYA");
-                sb.AppendLine("  , KN_SIYOSYA");
+                sb.AppendLine("  , SUBSTRB(KN_SIYOSYA,0,30)||' '||SUBSTRB(KN_SIYOSYA,31) as KN_SIYOSYA");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TBAZ082M@ai21j");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  and CD_OKYAKU = :CD_OKYAKU");
-                sb.AppendLine("  and CD_NORIKUSI = :CD_NORIKUSI");
-                sb.AppendLine("  and KB_NOSYASYU = :KB_NOSYASYU");
-                sb.AppendLine("  and CD_NOGYOTAI = :CD_NOGYOTAI");
-                sb.AppendLine("  and NO_NOSEIRI = :NO_NOSEIRI");
+                sb.AppendLine("  and TRIM(CD_NORIKUSI) = :CD_NORIKUSI");
+                sb.AppendLine("  and TRIM(KB_NOSYASYU) = :KB_NOSYASYU");
+                sb.AppendLine("  and TRIM(CD_NOGYOTAI) = :CD_NOGYOTAI");
+                sb.AppendLine("  and TRIM(NO_NOSEIRI) = :NO_NOSEIRI");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_KAISYA");
                 sb.AppendLine("  , NO_SITERUIB");

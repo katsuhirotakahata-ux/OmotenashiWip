@@ -153,6 +153,7 @@
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
+    <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -163,6 +164,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\SC9L00225.css" />
     <Content Include="Content\OC9L00229.css" />
     <Content Include="Content\SC9L00227.css" />
     <Content Include="Content\SC9L00228.css" />
@@ -310,6 +312,8 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\SC9L00402.js" />
     <Content Include="Scripts\SC9L00402PopUp.js" />
+    <Content Include="Scripts\SC9L00225.js" />
+    <Content Include="Scripts\SC9L00225PopUp.js" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
     <Content Include="Views\ColorPickerTest\index.html" />
@@ -366,6 +370,8 @@
     <Content Include="Views\OC9L00102\Index.cshtml" />
     <Content Include="Views\Shared\_OC9L00213_FaceAddList.cshtml" />
     <Content Include="Views\Shared\_OC9L00213_FacePopup.cshtml" />
+    <Content Include="Views\SC9L00225\_Detail.cshtml" />
+    <Content Include="Views\SC9L00225\Index.cshtml" />
     <Content Include="Views\Shared\_OC9L00229.cshtml" />
     <Content Include="Views\SC9L00228\Index.cshtml" />
     <Content Include="Views\SC9L00227\Index.cshtml" />

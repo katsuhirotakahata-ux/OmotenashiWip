@@ -1,0 +1,126 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00225Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>新規登録・お客様検索</title>
+	<meta name="Author" content="" charset="utf-8"/>
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00225.css">
+	
+	<!-- Script -->
+	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="~/Scripts/Common.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00225.js"></script>
+	
+</head>
+<body>
+    @Html.Hidden("flgToho")
+    <!-- Loading -->
+    <div id="SC9L00225_Loading" class="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- MainArea -->
+    <div class="popupMain">
+        <div class="closebtn"></div>
+        <div class="popupHeader">新規登録・お客様検索</div>
+        <!-- ContentsArea -->
+        <div class="popupContentsArea">
+            <div class="popupInputArea">
+                <ul class="inputRow">
+                    <li>
+                        <div class="inputTitle">登録ナンバー（下4桁）</div>
+                    </li>
+                    <li>
+                        <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                        <div class="popupButton">徒歩</div>
+                    </li>
+                </ul>
+                <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">カナ氏名</div>
+                  </li>
+                  <li>
+                      <input id="KnOkyakuse" class="cstinfoTxt2" maxlength="30" type="text" value="">
+                      <input id="KnOkyakume" class="cstinfoTxt2" maxlength="30" type="text" value="">
+                  </li>
+                </ul>
+                <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">TEL(下4桁）</div>
+                  </li>
+                  <li>
+                      <input id="NoTel" class="cstinfoTxt" maxlength="4" type="text" value="" />
+                  </li>
+               </ul>
+                <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">車種</div>
+                  </li>
+                    <li>
+                        <input id="NoSaysyu" class="cstinfoTxt" maxlength="20" type="text" value="" />
+                    </li>
+               </ul>
+                <ul class="inputRow">
+                  <li>
+                      <div class="inputTitle">担当SC</div>
+                  </li>
+                  <li>
+                      <select id="CdTantoSc" class="selectBox" size="1">
+                          @if (Model.ScList != null)
+                          {
+                              foreach (var item in Model.ScList)
+                              {
+                          <option value="@item.code">@item.value</option>
+                              }
+                          }
+                      </select>
+                  </li>
+               </ul>
+                    <div id="searchCstVcl" class="popupButton2 graybutton">検索</div>
+                    <div id="createVcl" class="popupButton2 graybutton">新規登録</div>
+                <ul class="searchResultRow">
+                    <li>
+                        <div class="searchResultHeader">
+                            <table class="resultTblHead">
+                                <tr>
+                                    <th>ナンバー</th>
+                                    <th>車種(色)</th>
+                                    <th>お名前</th>
+                                    <th>TEL</th>
+                                    <th>担当店舗</th>
+                                    <th>担当SC</th>
+                                    <th>当日予約</th>
+                                </tr>
+                            </table>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="searchResultDetail">
+                            @Html.Partial("_Detail", Model)
+                        </div>
+                    </li>
+                </ul>
+@*                <div class="footerBtn">
+                    <div id="cancelBtn" class="popupButton2">キャンセル</div>
+                </div>*@
+            </div>
+        </div>
+        <!-- End ContentsArea -->
+    </div>
+	<!-- End MainArea -->
+</body>
+</html>
+
+<script type="text/javascript">
+    $(function () {
+        // 半角カナの入力制御
+        Common.setKanabox($('.cstinfoTxt2'), 30);
+        Common.setKanabox($('#NoSaysyu'), 20);
+    });
+</script>
