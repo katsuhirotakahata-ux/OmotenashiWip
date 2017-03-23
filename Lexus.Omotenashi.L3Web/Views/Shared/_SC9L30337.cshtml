@@ -1,7 +1,11 @@
 ﻿@*お客様チップ画面*@
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30337Model
 
 @{
     ViewBag.Title = "_SC9L30337";
 }
 
-<h2>_SC9L30337</h2>
+<div>
+    <img src="@Model.ImagePath" />
+    <div>@Model.Sei @Model.Mei</div>
+</div>

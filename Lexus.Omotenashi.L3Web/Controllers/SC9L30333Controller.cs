@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -74,9 +74,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var tables = new List<Table>();
             tables.Add(table);
             var area = new Area();
-            area.Name = "ラウンジ";
+            area.Name = "1F入店";
             area.Tables = tables;
-            area.Category = L3Constant.DB.KB_TAREA.TENPO_AREA;
+            area.Category = L3Constant.DB.KB_TAREA.RAITEN;
             var areas = new List<Area>();
             areas.Add(area);
 
