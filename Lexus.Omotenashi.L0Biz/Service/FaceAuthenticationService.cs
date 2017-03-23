@@ -423,7 +423,45 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-            return "";
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        public List<FaceChipData> GetLinkedFaceInfoList(decimal cdRtt)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
+
+            // 引数チェック
+            if (cdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+
+            DataTable dt = this.DbContext.FaceAuthenticationRepository.GetLinkedFaceInfoList(cdRtt);
+
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+            }
+
+            // 顔画像パス構築
+            var facePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+            foreach (var item in faceChipList)
+            {
+                item.MjSSkaoimg = facePicPath + item.MjSSkaoimg;
+                item.MjSkaoimg = facePicPath + item.MjSkaoimg;
+                item.MjLkaoimg = facePicPath + item.MjLkaoimg;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return faceChipList;
         }
 
         #endregion

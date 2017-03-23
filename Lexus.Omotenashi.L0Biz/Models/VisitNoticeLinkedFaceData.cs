@@ -19,6 +19,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 顔認証情報リスト
         /// </summary>
-        public List<LinkedFaceData> FaceChipList { get; set; }
+        public List<FaceChipData> FaceChipList { get; set; }
     }
 }

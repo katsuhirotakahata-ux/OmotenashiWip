@@ -75,7 +75,6 @@
     <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
     <Compile Include="Models\IC9L00304RequestXmlData.cs" />
     <Compile Include="Models\IC9L00304ResponseXmlData.cs" />
-    <Compile Include="Models\LinkedFaceData.cs" />
     <Compile Include="Models\NotificationHistoryRequestXmlData.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />

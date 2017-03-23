@@ -114,5 +114,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="data">来店通知に紐づく顔画像データ</param>
         /// <returns></returns>
         string UpdateLinkedFaceInfo(VisitNoticeLinkedFaceData data);
+
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        List<FaceChipData> GetLinkedFaceInfoList(decimal cdRtt);
     }
 }

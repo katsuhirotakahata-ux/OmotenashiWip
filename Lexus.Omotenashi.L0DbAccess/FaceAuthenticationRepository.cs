@@ -774,6 +774,49 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        public DataTable GetLinkedFaceInfoList(decimal cdRtt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.CD_RTT ");
+                sql.AppendLine("      , T1.CD_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_CSTMR ");
+                sql.AppendLine("      , T1.KB_ZOKUGARA ");
+                sql.AppendLine("      , T2.MJ_SSKAOIMG ");
+                sql.AppendLine("      , T2.MJ_SKAOIMG ");
+                sql.AppendLine("      , T2.MJ_LKAOIMG ");
+                sql.AppendLine("      , T2.CD_GROUP ");
+                sql.AppendLine("      , T3.KB_THUYO ");
+                sql.AppendLine("   FROM TVWL227T T1 ");
+                sql.AppendLine("   LEFT JOIN TVWL226T T2 ");
+                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                sql.AppendLine("   LEFT JOIN TVWL301T T3 ");
+                sql.AppendLine("     ON T1.CD_CSTMR = T3.CD_CSTMR ");
+                sql.AppendLine("    AND T3.DD_RAITEN = TO_CHAR(SYSDATE, 'yyyy-mm-dd') ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                sql.AppendLine("  ORDER BY ");
+                sql.AppendLine("        T1.KB_ZOKUGARA ");
+                sql.AppendLine("      , T2.DT_SAKUSEI "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", cdRtt);
+
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
         #endregion
 
         #region 非公開関数

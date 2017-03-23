@@ -60,5 +60,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("MJ_KCAMERANM")]
         public string MjKcameranm { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 続柄区分
+        /// </summary>
+        [Column("KB_ZOKUGARA")]
+        public string KbZokugara { get; set; }
+
+        /// <summary>
+        /// 呈茶不要区分
+        /// </summary>
+        [Column("KB_THUYO")]
+        public string KbThuyo { get; set; }
     }
 }

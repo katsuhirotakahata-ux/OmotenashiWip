@@ -125,5 +125,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kbZokugara">続柄区分</param>
         /// <returns></returns>
         int CreateVisitCustomer(decimal cdRtt, decimal cdKaoTuti, decimal cdCstmr, string kbZokugara);
+
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        DataTable GetLinkedFaceInfoList(decimal cdRtt);
     }
 }
