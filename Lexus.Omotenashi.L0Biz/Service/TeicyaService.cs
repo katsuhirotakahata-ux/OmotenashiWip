@@ -86,6 +86,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string DrinkId { get; set; }
     }
 
+    /// <summary>
+    /// 呈茶実績クラス
+    /// </summary>
+    public class TeicyaActual
+    {
+        /// <summary>
+        /// 呈茶実績日時
+        /// </summary>
+        public string dtTeicyaActual { get; set; }
+
+        /// <summary>
+        /// 呈茶情報
+        /// </summary>
+        public TeicyaInfo[] teicyaInfo { get; set; }
+    }
+
+    /// <summary>
+    /// 呈茶情報クラス
+    /// </summary>
+    public class TeicyaInfo
+    {
+        /// <summary>
+        /// ドリンク名称
+        /// </summary>
+        public string mjDrink;
+
+        /// <summary>
+        /// 続柄名称
+        /// </summary>
+        public string mjZokugara;
+
+        /// <summary>
+        /// 顧客ＩＤ
+        /// </summary>
+        public decimal cstmrId;
+    }
+
     #endregion
 
     public class TeicyaService : BaseService<L0ServiceContext, L0DbAccessContext>, ITeicyaService
@@ -383,6 +420,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 sr.RttCd, ci.CstmrCd, ci.DrinkId, sr.TAreaCd, sr.TableNo);
         }
 
+        #endregion
+
+        #region 呈茶実績情報取得　メソッド
+        /// <summary>
+        /// 呈茶実績情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="getCnt"></param>
+        /// <returns></returns>
+        public TeicyaActual GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt)
+        {
+            TeicyaActual data = new TeicyaActual();
+
+            return data;
+        }
         #endregion
 
         /// <summary>
