@@ -648,6 +648,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  ORDER BY T1.DT_KAOTUTI DESC ");
                 sql.AppendLine("         , T1.CD_KAOTUTI DESC ");
 
+                command.CommandText = sql.ToString();
+
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
