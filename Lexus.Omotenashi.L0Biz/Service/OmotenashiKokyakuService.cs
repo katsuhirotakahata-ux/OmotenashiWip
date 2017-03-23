@@ -170,6 +170,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 OmotenashiKokyakuModel update = new OmotenashiKokyakuModel();
                 if (syakenshoDt.Rows.Count > 0)
                 {
+                    update.CdKaisya = CdKaisya;
                     update.KjOkyakum = syakenshoDt.Rows[0]["MJ_SIYOSYA"].ToString();
                     if (!string.Equals(KjOkyakum1.Trim().Replace("　", "") + KjOkyakum2.Trim().Replace("　", ""), update.KjOkyakum.Trim().Replace("　", "")))
                     {
@@ -197,13 +198,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 //おもてなし_顧客基本の検索
-                var Customer = this.DbContext.OmotenashiKokyaku.GetCustomer(CdCstmr);
+                update.CdCstmr = this.DbContext.OmotenashiKokyaku.IsHasTVWL013T(CdVcl, CdCstmr);
 
-                if (Customer.Rows.Count != 0)
+                if (update.CdCstmr != 0)
                 {
                     //＜該当有り＞
                     // おもてなし顧客基本を更新
-                    update.CdCstmr = CdCstmr;
                     this.DbContext.OmotenashiKokyaku.UpdateTVWL010T(update.KnOkyakuse, update.KnOkyakume, update.KjOkyakum, update.CdCstmr);
                 }
                 else
@@ -216,7 +216,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(update));
 
                     //顧客関連性を登録
-                    this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl,update.CdCstmr,update.CdCstmr);
+                    this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, update.CdCstmr);
                 }
 
                 var customerInfo = this.DbContext.OmotenashiKokyaku.GetCustomer(update.CdCstmr);
