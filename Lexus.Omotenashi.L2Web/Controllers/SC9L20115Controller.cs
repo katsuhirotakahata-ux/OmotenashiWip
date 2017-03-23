@@ -229,12 +229,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 来店通知情報エリアのリロード処理
         /// </summary>
-        /// <param name="areaCode">エリアコード</param>
         /// <param name="cameraList">取得除外ゲートカメラコード</param>
-        /// <param name="searchType">検索タイプ</param>
-        /// <param name="searchValue">検索値</param>
         /// <returns></returns>
-        public ActionResult ReloadNotifyVisitArea(string areaCode, string[] cameraList, string searchType, string searchValue)
+        public ActionResult ReloadNotifyVisitArea(string[] cameraList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -243,14 +240,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             var watch = Stopwatch.StartNew();
-            string param = string.Format("(param:areaCode=[{0}], cameraList=[{1}], searchType=[{2}], searchValue=[{3}])"
-                , areaCode, cameraList == null ? "" : string.Join(",", cameraList), searchType, searchValue);
+            string param = string.Format("(param:cameraList=[{0}])", cameraList == null ? "" : string.Join(",", cameraList));
             Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
             ActionResult ret;
             try
             {
-                ret =  GetAreaData(areaCode, cameraList, searchType, searchValue);
+                ret =  GetAreaData("1", cameraList, "", "");
             }
             catch (Exception e)
             {
@@ -297,10 +293,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 顔認識エリアのリロード処理
         /// </summary>
-        /// <param name="timeType">取得時間</param>
         /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        public ActionResult ReloadFaceArea(string timeType, string[] cameraList)
+        public ActionResult ReloadFaceArea(string[] cameraList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -312,7 +307,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
             try
             {
-                this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType, cameraList);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+
+                SC9L20115FaceAreaData data = new SC9L20115FaceAreaData
+                {
+                    FaceChipList =
+                        l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList)
+                };
+
+                this.Model.FaceAreaData = data;
             }
             catch (Exception e)
             {
@@ -516,9 +519,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 顔写真非通知設定処理
         /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="KaoTutiIdList">非通知対象の顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult FaceChipNonNotifySetting(decimal KaoTutiId)
+        public ActionResult FaceChipNonNotifySetting(decimal[] KaoTutiIdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -531,7 +534,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiId);
+                string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiIdList == null ? "" : string.Join(",", KaoTutiIdList));
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
@@ -540,15 +543,25 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Context.Start();
 
                 // 更新処理
-                resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(KaoTutiId);
-
-                if (FaceAuthenticationService.ResultCode.Success.Equals(resultCode))
+                bool isSuccess = true;
+                foreach (var id in KaoTutiIdList)
                 {
+                    resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(id);
+                    if (!FaceAuthenticationService.ResultCode.Success.Equals(resultCode))
+                    {
+                        isSuccess = false;
+                    }
+                }
+
+                if (isSuccess)
+                {
+                    // 全て成功した場合
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, 0, string.Empty, TitiId.FacePictureNonNotify);
+                    resultCode = FaceAuthenticationService.ResultCode.Success;
                 }
                 else
                 {
@@ -557,6 +570,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                    resultCode = FaceAuthenticationService.ResultCode.ExclusiveError;
                     message = Message[Msg.MSG20115001];
                 }
             }
