@@ -205,10 +205,9 @@ $(function () {
     //洗車待ち時間表示
     $(document).on("click", "#MngBtnCarWash", function () {
 
-        $('#divLoadingIcon').show();
-
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         SC9L20117.Show(function () {
-            $('#divLoadingIcon').hide();
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
             $('#overlay').show();
         },
             function () {
@@ -247,13 +246,12 @@ $(function () {
             },
             function () {
                 $('#overlay').hide();
-
                 // エリア更新
                 ReloadAll();
             });
     });
 
-    // 削除一覧
+    // 削除一覧ボタン押下
     $(document).on("click", "#MenuBtnDeleteList", function () {
 
         $('#MenuListArea').hide();
@@ -291,7 +289,7 @@ $(function () {
         }
     });
 
-    // 非通知一覧
+    // 非通知一覧ボタン押下
     $(document).on("click", "#MenuBtnNonNotifyList", function () {
         $('#MenuListArea').hide();
         $("#divLoadingIcon").show();
