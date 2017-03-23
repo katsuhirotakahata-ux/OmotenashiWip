@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             List<SC9L00225Detail> icj = new List<SC9L00225Detail>();
             //i-CROP-Jを検索する	
-            DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, NoTel, null, NoSaysyu, CdTantoSc, null);
+            DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, null, NoTel, NoSaysyu, CdTantoSc, null);
             CommonUtil.SetDTOListValueFromDataTable(icj, icjDt);
             foreach (var item in icj)
             {
@@ -83,7 +83,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             var omtns = new List<SC9L00225Detail>();
-            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, NoTel, null, NoSaysyu, CdTantoSc);
+            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, null, NoTel, NoSaysyu, CdTantoSc);
             CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
             foreach (var item in omtns)
             {
