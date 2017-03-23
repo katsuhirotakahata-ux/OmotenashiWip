@@ -46,6 +46,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ICreateReservationService _CreateReservationService;
         private INotificationHistoryService _NotificationHistoryService;
         private IGetCustomerDisplayNameService _GetCustomerDisplayNameService;
+        private IDetailCommonHeaderService _DetailCommonHeaderService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -311,6 +312,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _GetCustomerDisplayNameService ?? (_GetCustomerDisplayNameService = new GetCustomerDisplayNameService(this)); }
         }
+
+        /// <summary>
+        /// 詳細画面共通ヘッダ情報を取得する
+        /// </summary>
+        public IDetailCommonHeaderService DetailCommonHeaderService
+        {
+            get { return _DetailCommonHeaderService ?? (_DetailCommonHeaderService = new DetailCommonHeaderService(this)); }
+        }
+
         #endregion
     }
 }

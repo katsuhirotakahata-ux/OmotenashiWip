@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0Biz.Models
+{
+    /// <summary>
+    /// 予約登録モデル
+    /// </summary>
+    public class SC9L00228Model : BaseModel
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L00228Model()
+        {
+        }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 詳細画面共通ヘッダモデル
+        /// </summary>
+        public OC9L00229Model DetailCommonHeader { get; set; }
+    }
+}

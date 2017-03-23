@@ -1,0 +1,122 @@
+﻿@*予約登録(SC9L00228)*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00228Model
+@using Lexus.Omotenashi.L0Biz.Models;
+@{
+  Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <title>予約登録</title>
+
+  <!-- CSS -->
+  @Styles.Render("~/Content/themes/base/css")
+  @Styles.Render("~/Content/css")
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201703221200")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+
+  <!-- script -->
+  @Scripts.Render("~/bundles/modernizr")
+  @Scripts.Render("~/bundles/jquery")
+  @Scripts.Render("~/bundles/jqueryui")
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
+
+  <script>
+    $(function() {
+      SC9L00228.controllerPath = '@Url.Content("~/SC9L00228")';
+        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku');
+      });
+  </script>
+</head>
+<body>
+
+  <!-- Loading -->
+  <div id="divLoadingIcon">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+  </div>
+  <!-- End Loading -->
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+  <!-- End Overlay -->
+
+  <!-- MainArea -->
+  <div id="mainArea" class="main">
+
+    <!-- 詳細画面共通ヘッダ -->
+    <div id="reservation-information">
+      @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
+    </div>
+
+    <div id="reservation-information-details">
+      <div id="reservation-information-detailsbox01">
+
+        <!-- 来店日時 -->
+        <div class="detailsbox-visitdate02">
+          <div class="tit">来店日時</div>
+          <div class="inner">
+            <div class="selectBgBox">
+              <select id="" class="active" name="">
+                <option value="">02月20日 月　　10</option>
+                <option value="">02月21日 火　　11</option>
+                <option value="">今日　　水　　12　  00</option>
+                <option value="">02月23日 木　　13　  30</option>
+                <option value="">02月24日 金　　14</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 来店目的 -->
+        <div class="detailsbox-purpose02">
+          <div class="tit">来店目的</div>
+          <div class="inner">
+            <ul>
+              <li class="opportunity">商　談</li>
+              <li class="carwash">洗車来店</li>
+              <li class="testdrive active">試　乗</li>
+              <li class="luse">L利用</li>
+              <li class="deliverycar">納　車</li>
+              <li class="puse">P利用</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+      <div id="reservation-information-detailsbox02">
+
+        <!-- 情報 -->
+        <div class="detailsbox-info">
+          <div class="tit">情　報</div>
+          <div class="inner">
+          </div>
+        </div>
+
+      </div>
+      <div id="reservation-information-detailsbox03">
+
+        <!-- ご用命 -->
+        <div class="detailsbox-order02">
+        </div>
+
+        <!-- 申し送り -->
+        <div class="detailsbox-acceptance02">
+        </div>
+
+        <!-- 留意事項 -->
+        <div class="detailsbox-attention02">
+        </div>
+
+      </div>
+    </div>
+    <!-- 下部ボタン -->
+    <div id="detailsbox-btn">
+      <div class="btn-box-left">キャンセル</div>
+      <div class="btn-box-right">登録</div>
+    </div>
+  </div>
+</body>
+</html>
