@@ -8,10 +8,18 @@ using Lexus.Omotenashi.L0Biz.Models;
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     /// <summary>
-    /// SC9L00225_予約登録・お客様検索サービスのInterface
+    /// SC9L00225_新規登録・お客様検索サービスのInterface
     /// </summary>
     public interface ISC9L00225Service
     {
+        /// <summary>
+        /// 初期表示用の画面表示情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        SC9L00225Model GetInitData(string kaisyaCd, string tenpoCd);
+
         /// <summary>
         /// 明細部データを取得
         /// </summary>

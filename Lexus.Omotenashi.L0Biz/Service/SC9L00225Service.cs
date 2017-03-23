@@ -13,7 +13,7 @@ using Lexus.Omotenashi.Common.Constant;
 namespace Lexus.Omotenashi.L0Biz.Service
 {
     /// <summary>
-    /// SC9L00225_予約登録・お客様検索サービス
+    /// SC9L00225_新規登録・お客様検索サービス
     /// </summary>
     public class SC9L00225Service : BaseService<L0ServiceContext, L0DbAccessContext>, ISC9L00225Service
     {
@@ -32,7 +32,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region 公開関数
 
+        /// <summary>
+        /// 初期表示用の画面表示情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public SC9L00225Model GetInitData(string kaisyaCd, string tenpoCd)
+        {
+            SC9L00225Model model = new SC9L00225Model();
 
+            //担当Scリスト取得
+            List<SC9L00225SelectItems> ScList = new List<SC9L00225SelectItems>();
+            DataTable ScDt = this.DbContext.SC9L00225.GetSCSyainList(kaisyaCd, tenpoCd);
+            CommonUtil.SetDTOListValueFromDataTable(ScList, ScDt);
+            model.ScList = ScList;
+
+            return model;
+        }
 
         /// <summary>
         /// 明細部データを取得
@@ -128,7 +145,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaisya = kaisyaCd,
                 KnOkyakuse = KnOkyakuseReg,
                 KnOkyakume = KnOkyakumeReg,
-                KjOkyakum = KjOkyakum,
+                KjOkyakum = null,
                 NoTel = NoTel,
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
@@ -141,12 +158,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // おもてなし車両基本を作成
             // 車両ID新規採番
             var CdVcl = this.ServiceContext.NotifyVisitService.GetVclCd();
-
-            // 登録NO業態コード(半角カナ変換)
-            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
-                        Microsoft.VisualBasic.VbStrConv.Katakana |
-                        Microsoft.VisualBasic.VbStrConv.Narrow,
-                        0x411);
 
             // 登録NO整理番号(左0埋め)
             string keyNoSeiriNo;
@@ -164,10 +175,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdVcl = CdVcl,
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
-                KjRikusim = rikusimKj,
-                KbNosyasyu = noSyasyuKb,
-                CdNogyotai = keyNoGyotaiCd,
-                CdNogyotaid = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
                 KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns,
                 DtSakusei = DateTime.Now,

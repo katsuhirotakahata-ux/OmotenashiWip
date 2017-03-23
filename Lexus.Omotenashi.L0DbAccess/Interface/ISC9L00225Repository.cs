@@ -9,7 +9,7 @@ using System.Data.Common;
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     /// <summary>
-    /// SC9L00225_予約登録・お客様検索のデータアクセスInterface
+    /// SC9L00225_新規登録・お客様検索のデータアクセスInterface
     /// </summary>
     public interface ISC9L00225Repository
     {
@@ -95,5 +95,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdVcl"></param>
         /// <returns></returns>
         DataTable GetCarAndCostomerInfo(string kaisyaCd, string CdCstmr, string CdVcl);
-    }
+
+        /// <summary>
+        /// SCリストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>スタッフ情報</returns>
+        DataTable GetSCSyainList(string kaisyaCd, string tenpoCd);
+        }
 }

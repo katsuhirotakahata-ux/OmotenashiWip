@@ -16,7 +16,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
     /// <summary>
-    /// 予約登録・お客様検索コントロール
+    /// 新規登録・お客様検索コントロール
     /// </summary>
     public class SC9L00225Controller : BaseController<SC9L00225Model>
     {
@@ -54,6 +54,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 var watch = Stopwatch.StartNew();
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00225", this.Context);
+                this.Model = l0SvcContext.SC9L00225Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
                 // プッシュID登録
                 if (this.Model != null)
@@ -169,25 +172,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakume) > 30)
                     {
                         return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123009] + "\"" + "})";
-                    }
-                }
-
-                //漢字氏名
-                if (!string.IsNullOrEmpty(KjOkyakum))
-                {
-                    string[] notShitJis;
-                    if (!Validator.IsShiftJIS(KjOkyakum, out notShitJis))
-                    {
-                        var str = string.Empty;
-                        foreach (var item in notShitJis)
-                        {
-                            str = str + "," + item;
-                        }
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + string.Format(Message[Msg.MSG20123010], str.Substring(1)) + "\"" + "})";
-                    }
-                    if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KjOkyakum) > 120)
-                    {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123011] + "\"" + "})";
                     }
                 }
 

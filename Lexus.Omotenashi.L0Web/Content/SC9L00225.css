@@ -50,6 +50,7 @@ body {
     text-align: center;
     margin-right: 10px;
     color: #000000;
+    float: left;
 }
 
 .footerBtn {

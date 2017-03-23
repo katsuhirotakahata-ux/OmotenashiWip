@@ -12,7 +12,7 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 namespace Lexus.Omotenashi.L0DbAccess
 {
     /// <summary>
-    /// SC9L00225_予約登録・お客様検索のデータアクセスクラス
+    /// SC9L00225_新規登録・お客様検索のデータアクセスクラス
     /// </summary>
     class SC9L00225Repository : BaseRepository, ISC9L00225Repository
     {
@@ -531,8 +531,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(NoTel))
             {
-                sql.AppendLine("          AND TRIM(T04.NO_TEL) = :NO_TEL");
+                sql.AppendLine("          AND SUBSTRB(TRIM(T04.NO_TEL),-4) = :NO_TEL");
                 command.Add(":NO_TEL", NoTel);
+            } 
+            if (!string.IsNullOrEmpty(NoSaysyu))
+            {
+                sql.AppendLine("          AND TRIM(T05.MJ_SYAMEI) = :MJ_SYAMEI");
+                command.Add(":MJ_SYAMEI", NoSaysyu);
+            } 
+            if (!string.IsNullOrEmpty(CdTantoSc))
+            {
+                sql.AppendLine("          AND P008.CD_STAFF = :CD_STAFF");
+                command.Add(":CD_STAFF", CdTantoSc);
             }
             command.CommandText = sql.ToString();
 
@@ -701,8 +711,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(NoTel))
             {
-                sql.AppendLine("          AND TRIM(T04.NO_TEL) = :NO_TEL");
+                sql.AppendLine("          AND SUBSTRB(TRIM(T04.NO_TEL),-4) = :NO_TEL");
                 command.Add(":NO_TEL", NoTel);
+            }
+            if (!string.IsNullOrEmpty(NoSaysyu))
+            {
+                sql.AppendLine("          AND TRIM(T05.MJ_SYAMEI) = :MJ_SYAMEI");
+                command.Add(":MJ_SYAMEI", NoSaysyu);
+            }
+            if (!string.IsNullOrEmpty(CdTantoSc))
+            {
+                sql.AppendLine("          AND P008.CD_STAFF = :CD_STAFF");
+                command.Add(":CD_STAFF", CdTantoSc);
             }
             command.CommandText = sql.ToString();
 
@@ -837,8 +857,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(NoTel))
             {
-                sql.AppendLine("          AND TRIM(T10.NO_TEL) = :NO_TEL");
+                sql.AppendLine("          AND SUBSTRB(TRIM(T10.NO_TEL),-4) = :NO_TEL");
                 command.Add(":NO_TEL", NoTel);
+            }
+            if (!string.IsNullOrEmpty(NoSaysyu))
+            {
+                sql.AppendLine("          AND TRIM(T11.MJ_SYAMEI) = :MJ_SYAMEI");
+                command.Add(":MJ_SYAMEI", NoSaysyu);
+            }
+            if (!string.IsNullOrEmpty(CdTantoSc))
+            {
+                sql.AppendLine("          AND T10.CD_STAFF = :CD_STAFF");
+                command.Add(":CD_STAFF", CdTantoSc);
             }
 
             command.CommandText = sql.ToString();
@@ -1032,6 +1062,46 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// SCリストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>スタッフ情報</returns>
+        public DataTable GetSCSyainList(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT DISTINCT");
+                sb.AppendLine("  CD_KAISYA");
+                sb.AppendLine("  , CD_TENPO");
+                sb.AppendLine("  , CD_SYAIN AS CD");
+                sb.AppendLine("  , TRIM(KJ_SYAINMEI) AS VALUE");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL224V");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  and CD_TENPO = :CD_TENPO");
+                sb.AppendLine("  and CD_YAKUSYOKU = '04'");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  CD_SYAIN");
+
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
         #endregion
     }
 }

@@ -35,6 +35,17 @@ $(function () {
         });
     });
 
+    // 徒歩ボタン押下
+    $('.popupButton').on('click', function (e) {
+        if ($(this).hasClass('active')) {
+            $(this).removeClass('active');
+            $("#flgToho").val(0);
+        } else {
+            $(this).addClass('active');
+            $("#flgToho").val(1);
+        }
+    });
+
     // キャンセルボタン押下
     $('#cancelBtn').on('click', function (e) {
         $('.popupInputArea').show();
@@ -108,8 +119,14 @@ $(function () {
     $('#KnOkyakuse').bind('input change', function () {
         if ($('#KnOkyakuse').val()) {
             $('#createVcl').removeClass("graybutton");
+            $('#searchCstVcl').removeClass("graybutton");
         } else {
             $('#createVcl').addClass("graybutton");
+            if ($('#noSeiriNo').val() != "") {
+                $('#searchCstVcl').removeClass("graybutton");
+            } else {
+                $('#searchCstVcl').addClass("graybutton");
+            }
         }
     });
 });
