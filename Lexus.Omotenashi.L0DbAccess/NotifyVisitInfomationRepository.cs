@@ -755,6 +755,49 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 退店日時を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="LeaveTime">退店日時</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateTaitenDt(decimal NotifyVisitID, DateTime? LeaveTime)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("    DT_TAITEN = :DT_TAITEN");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", NotifyVisitID);
+                    command.Add(":DT_TAITEN", LeaveTime);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }
