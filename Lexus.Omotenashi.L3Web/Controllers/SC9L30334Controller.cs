@@ -6,6 +6,10 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -42,6 +46,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+
+        private CommonParameter _cp = null;
+        private CommonParameter CommonParam
+        {
+            get
+            {
+                if (_cp == null)
+                {
+                    _cp = new CommonParameter(FUNC_ID, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+                }
+                return _cp;
+            }
+        }
+
         //
         // GET: /SC9L30334/
 
@@ -58,13 +76,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdKaisya = CommonKey.KaisyaCd;
             ViewBag.CdTenpo = CommonKey.TenpoCd;
 
+
+            // タブ
+            ViewBag.SC9L30336Model = Context.SC9L30333.GetTabMaster(CommonParam);
+            foreach (var t in ViewBag.SC9L30336Model.Tabs)
+            {
+                if ("04" == t.Id)
+                {
+                    t.IsActive = true;
+                    break;
+                }
+            }
+
             // エラーメッセージ
             //ViewBag.ErrMsg = Message[Msg.MSG30305001];
 
             try
             {
-//                ViewBag.FaceCameraImagePathBase =
-//                    ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE];
             }
             catch (Exception ex)
             {
@@ -73,7 +101,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
-            return View(Model);
+            return View();
 #else
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId));
 
@@ -162,6 +190,83 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     return new EmptyResult();
 #endif
         }
+
+
+
+        /// <summary>
+        /// 退店キャンセル
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult RegistInside(string id, string chipNo, string cstmrId)
+        {
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, id, chipNo));
+
+            var outsideInfo = new RegistOutside();
+            outsideInfo.RttCd = Decimal.Parse(id);
+            outsideInfo.ExistKbn = VisitorTenpoOutService.KB_TAITEN.CANCEL;
+            outsideInfo.ChipNo = Decimal.Parse(chipNo);
+            outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
+
+            var ret = ReturnCode.SUCCESS;
+            try
+            {
+                // トランザクション処理の開始
+                this.Context.Start();
+
+                // 退店取消 (SC9L30305使用している)
+                ret = this.Context.SC9L30305.RegistOutside(CommonKey, outsideInfo);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
+
+                // 顧客情報更新通知
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), true);
+
+                // NSKさんAPI
+
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                ret = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, id, chipNo));
+            return Json(ret);
+        }
+
+
+        /// <summary>
+        /// PUSH通知番号の取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult GetPushNofityNo()
+        {
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, FUNC_ID));
+            var ret = this.Context.SC9L30305.GetPushNofityNo();            // (SC9L30305使用している)
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, FUNC_ID));
+
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+
 
     }
 }

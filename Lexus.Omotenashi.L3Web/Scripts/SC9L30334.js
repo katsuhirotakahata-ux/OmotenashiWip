@@ -5,7 +5,7 @@
 // 作成者：NTPS 野田
 // 作成日：2017/03/23
 // 更新履歴      更新日           担当者           内容
-// 00.01.00      2017/03/23       NTPS 倉橋        新規作成
+// 00.01.00      2017/03/23       NTPS 野田        新規作成
 //
 
 /**
@@ -384,6 +384,27 @@ var app = {
          */
         NofityNo: {},
 
+        /** 退店者情報
+        * @classdesc 退店者情報
+        */
+        SelectVisitor:{
+            /**
+             * 来店通知ID
+             * @type {number}
+             */
+            cdRtt: '',
+            /**
+             * チップNO
+             * @type {number}
+             */
+            chipNo:'',
+            /**
+             * 顧客ID
+             * @type {number}
+             */
+            cstmerCd: '',
+        },
+
     }
 
 
@@ -414,6 +435,8 @@ var app = {
                     {
                         // 
                     }
+
+                    $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
                 })
         },
 
@@ -456,6 +479,40 @@ var app = {
             });
         },
 
+        //------------------------------
+        //退店キャンセル処理
+        //------------------------------
+        CustomerCancel: function () {
+
+            /* 処理中パネル表示 */
+            //L30334._Loading();
+
+            //退店キャンセル処理のAPI実行
+            var p = L3Common.post(L30334Model.Setting.Action.RegistInside,
+                    {
+                        id: L30334Model.SelectVisitor.cdRtt,
+                        chipNo: L30334Model.SelectVisitor.chipNo,
+                        cstmrId: L30334Model.SelectVisitor.cstmerCd
+                    });
+
+            //API実行成功の場合
+            p.done(function (response) {
+                if (response === L3Const.ERR_CODE.SUCCESS) {
+                }
+                else {
+                    log.error(response, '退店キャンセル処理API失敗');
+                    alert(L30334Model.Setting.ErrMsg + response);
+                }
+            });
+            p.fail(function (response) {
+                log.error(response, '退店キャンセル処理API失敗');
+                alert(L30334Model.Setting.ErrMsg + response);
+            });
+            p.always(function (response) {
+                /* 処理中パネル非表示 */
+                //L30334._LoadComplete();
+            });
+        },
 
         //------------------------------
         //戻るボタン　クリック処理
@@ -468,15 +525,42 @@ var app = {
         },
 
         //------------------------------
-        //行選択   クリック処理
+        //退店リスト　クリック処理
         //------------------------------
         onclickList: function (e) {
 
-            L30334._Loading();
+            L30334Biz.tr_default("#resultTblDetail");
+            L30334Biz.tr_click($(this));
 
-            window.location.href = L30334Model.Setting.Screen.Main;
+            // クリックがされたら活性
+            $("#hukki").prop('disabled', false);
+            $("#shosai").prop('disabled', false);
+            //$("#hukki").prop('disabled', false).removeClass('OC9L00216-btnDisable').addClass('OC9L00216-btnShadow');
+            //$("#shosai").prop('disabled', false).removeClass('OC9L00216-btnDisable').addClass('OC9L00216-btnShadow');
+
+
+            L30334Model.SelectVisitor.cdRtt = $(this).attr("rttid");
+            L30334Model.SelectVisitor.chipNo = $(this).attr("chipNo");
+            L30334Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
         },
 
+
+        //------------------------------
+        // 標準色に戻す
+        //------------------------------
+        tr_default: function (tblID) {
+            var vTR = tblID + " tr";
+            $(vTR).css("background-color", "#ffffff");
+        },
+
+
+        //------------------------------
+        // 選択色を設定する
+        //------------------------------
+        tr_click: function (trID) {
+
+            trID.css("background-color", "#e49e61");
+        },
 
 
         /**
@@ -523,15 +607,12 @@ $(function () {
             return L30334Const.FUNC_ID + '@' + L30334Model.Setting.CdKaisya + L30334Model.Setting.CdTenpo;
         };
     }
-    gPushQueue.pushIntervalTimer = 1000;
+    gPushQueue.pushIntervalTimer = 10;
 
 
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
-        //該当する処理IDで且つ画面操作中でなければデータ再取得および再描画を実施
-        if (!this._isDragging) {
-            L30334Biz.GetData(false);
-        }
+        L30334Biz.GetData(false);
     });
 
 
@@ -552,7 +633,6 @@ $(function () {
 
         });
 
-
     //---------------------
     //初期データ取得
     //---------------------
@@ -564,7 +644,6 @@ $(function () {
     ///////////////////
     $(document).ready(function (e) {
 
-
         //------------------------------
         //戻る
         //------------------------------
@@ -573,27 +652,18 @@ $(function () {
         });
 
         //------------------------------
-        //入店処理
-        //comestoreの要素をnyutenへ格納
+        //復帰ボタン
         //------------------------------
-        var nyuten = $(".L30334-comestore");
-
-        nyuten.on("dragenter", function (e) {
-            e.stopPropagation();
-            e.preventDefault();
+        $('#hukki').on("click", function () {
+            L30334Biz.CustomerCancel();
         });
 
-        nyuten.on("dragover", function (e) {
-            e.stopPropagation();
-            e.preventDefault();
-        });
+        //------------------------------
+        //詳細ボタン
+        //------------------------------
+        $('#shosai').on("click", function () {
 
-
-        nyuten.on("drop", function (e) {
-            e.stopPropagation();
-            e.preventDefault();
-
-            L30334Biz.onDropCustomer(e.originalEvent);
+            L30334Biz.popupVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, L30334Model.SelectVisitor.cdRtt, L30334Model.SelectVisitor.chipNo);
         });
 
     })
@@ -606,6 +676,18 @@ $(function () {
      */
     app.ev.on('PopupVisitorDetail', function (data) {
         L30334Biz.popupVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, data.rttId, data.chipNo);
+
+        /*
+            来店詳細画面を開くときのパラメータ
+            来店通知：rttId
+            チップNO：chipNo
+            戻りURL（クエリ付き）：backUrl
+            目的動作モード（1:参照、2:編集）：modeM
+            同伴者動作モード（1:参照、2:編集）：modeD
+            ご用命動作モード（1:参照、2:編集）：modeG
+            申し送り作モード（1:参照、2:編集）：modeT
+            留意事項動作モード（1:参照、2:編集）：modeR        
+        */
     });
 
     /* 処理中パネル非表示 */
