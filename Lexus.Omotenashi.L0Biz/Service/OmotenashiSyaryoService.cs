@@ -130,7 +130,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdHantenpo = target.CdHantenpo,
                 MjFramekat = target.MjFramekat,
                 NoFrame = target.NoFrame,
-                KbSyutoku = target.KbSyutoku
+                KbSyutoku = target.KbSyutoku,
+                KbSyryskbt = target.KbSyryskbt
             };
         }
 

@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _SC9L00402Service ?? (_SC9L00402Service = new SC9L00402Service(this)); }
         }
         /// <summary>
-        /// 予約登録・お客様検索サービスを取得する
+        /// 新規登録・お客様検索サービスを取得する
         /// </summary>
         public ISC9L00225Service SC9L00225Service
         {

@@ -18,6 +18,7 @@
     </script>
     <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js?201702061000"></script>
     <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js?201702061000"></script>
+    <script type="text/javascript" src="~/Scripts/jquery.multisortable.js"></script>
     <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js?201702061000"></script>
     <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201702061000"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201702061000")"></script>
@@ -31,7 +32,7 @@
     <script>
         // プッシュID登録
         icrop.getUser = function () {
-            return '@Model.PushUserId'
+            return '@Model.PushUserId';
         };
 
         // 通知履歴ボタン押下
@@ -74,6 +75,7 @@
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
+        SC9L20115.SC9L20125ControllerPath = '@Url.Content("~/SC9L20125/")';
         SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
         SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
     </script>
@@ -108,51 +110,20 @@
             
             <!-- ContorlerArea -->
             <div id="VisitContorlerArea">
-                <select id="SeachTypeSel"  class="seachSelect">
-                    <option value="1">ナンバー</option>
-                    <option value="2">顧客氏名</option>
-                </select>
-                <input id="SeachText" type="text" class="seachTxt" value="" />
-                <input id="SeachBtn" type="button" class="seachBtn" value="" />
-                <input id="SeachClearBtn" type="button" class="clearBtn" value="クリア" />
-                
-                <div id="MngBtnAdd" class="MngChip">
-                    <div class="MngChipTitle">追加</div>
-                </div>
-
-                <div id="MngBtnNofSet" class="MngChip">
-                    <div class="MngChipTitle">非通知設定</div>
-                </div>
- 
                 <div id="MngBtnCarWash" class="MngChip">
                     <div id="CarWashWaitTitle" class="MngChipTitle CarWashTitle">洗車待ち</div>
                     <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt"></div>
                     <div class="MngChipTitle CarWashTxt2">分</div>
+                </div>
+                <div id="MngBtnMenu" class="MngChip">
+                    <div class="MngChipTitle">ﾒﾆｭｰ</div>
                 </div>
             </div>
             <!-- End ContorlerArea -->
 
             <!-- FaceAuthenticationArea -->
             <div id="FaceAuthenticationArea">
-                <div class="faceAuthentication">          
-                    <div class="faceListLeftArrow">
-                        <select id="raitenKbn" class="raitenSel">
-                            @if (Model.FaceAreaInitDispType == "01")
-                            {
-                                <option value="01" selected="selected">午前</option>
-                                <option value="02">午後</option>
-                            }
-                            else
-                            {
-                                <option value="01">午前</option>
-                                <option value="02" selected="selected">午後</option>
-                            }
-                        </select>
-                        @if (Model.isDispKCSetting == "1")
-                        {
-                            <div id="FaceCameraSettingBtn" class="notificationSetting2" style="z-index: 499;"></div>
-                            }
-                    </div>
+                <div class="faceAuthentication">    
                     <div id="faceListLoading" class="SC9L20115_Loading">
                         <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
                     </div>
@@ -170,21 +141,6 @@
             <!-- VisitNotifyListArea -->
             <div id="VisitNotifyListArea">
                 <div class="section visitNotifyList">
-                    <div>
-                        <div id="VisitListAreaTab" class="tabHeader active" data-idx="1">来　店</div>
-                        <div id="StoreListAreaTab" class="tabHeader" data-idx="2">店　内</div>
-                        <div id="ClosedListAreaTab" class="tabHeader" data-idx="3">退　店</div>
-                        <div id="DeleteListAreaTab" class="tabHeader" data-idx="4">削　除／非通知</div>
-                        <div class="sectionHeaderbg">
-                            @*<div id="PrinterSettingBtn" class="printerSetting"></div>*@
-
-                            @if(Model.isDispGKSetting == "1")
-                            {
-                                <div id="CameraSettingBtn" class="notificationSetting"></div>
-                            }
-                        </div>
-                    </div>
-                    
                     <div id="visitListLoading" class="SC9L20115_Loading">
                         <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
                     </div>
@@ -193,37 +149,44 @@
                     <div id="VisitListArea" class="visitScroll" data-detail="1">
                         @Html.Partial("_NotifyVisitList", Model)
                     </div>
-
-                    <!--来店中リスト-->
-                    <div id="StoreListArea" class="visitScroll" data-detail="2" hidden>
-                        @Html.Partial("_ComingStoreList", Model)
-                    </div>
-
-                    <!--退店リスト-->
-                    <div id="ClosedListArea" class="visitScroll" data-detail="3" hidden>
-                        @Html.Partial("_ClosedList", Model)
-                    </div>
-
-                    <!--削除リスト-->
-                    <div id="DeleteListArea" class="visitScroll" data-detail="4" hidden>
-                        @Html.Partial("_DeleteList", Model)
-                    </div>
                 </div>
             </div>
             <!-- End VisitNotifyListArea -->
             
         </div>
         
-        <!-- Setting Pop -->
+        <!-- GateCameraSetting Pop -->
         <div id="GateCameraSetting" class="settingpopup" style="display: none;">
             @Html.Partial("_GateCameraSetting", Model)
         </div>
-        <!-- End Setting Pop -->
-        <!-- Setting Pop2 -->
-        <div id="FaceCameraSetting" class="settingpopup2" style="display: none;">
+        <!-- End GateCameraSetting Pop -->
+
+        <!-- FaceCameraSetting Pop -->
+        <div id="FaceCameraSetting" class="settingpopup" style="display: none;">
             @Html.Partial("_FaceCameraSetting", Model)
         </div>
-        <!-- End Setting Pop2 -->
+        <!-- End FaceCameraSetting Pop -->
+        
+        <!-- DeleteListPop -->
+        <div id="DeleteListArea" class="deleteListPopup" style="display: none;">
+            <div id="DeleteListClosebtn" class="popupCloseBtn"></div>
+            <div class="popupHeaderArea">削除一覧</div>
+            <div id="DeleteList" class="visitScroll">
+                @Html.Partial("_DeleteList", Model)
+            </div>
+        </div>
+        <!-- End DeleteListPop -->
 
+        <!-- MenuListPop -->
+        <div id="MenuListArea">
+            <ul>
+                <li id="MenuBtnAddVisitNotify" class="MenuListItem">来店追加</li>
+                <li id="MenuBtnDeleteList" class="MenuListItem">削除一覧</li>
+                <li id="MenuBtnNonNotifyList" class="MenuListItem">非通知一覧</li>
+                <li id="MenuBtnGateCameraSetting" class="MenuListItem">ゲートカメラ選択</li>
+                <li id="MenuBtnFaceCameraSetting" class="MenuListItem">エントランスカメラ選択</li>
+            </ul>
+        </div>
+        <!-- End MenuListPop -->
     </div>
     <!-- End MainArea -->

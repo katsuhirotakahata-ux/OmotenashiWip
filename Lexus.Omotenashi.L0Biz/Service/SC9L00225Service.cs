@@ -13,7 +13,7 @@ using Lexus.Omotenashi.Common.Constant;
 namespace Lexus.Omotenashi.L0Biz.Service
 {
     /// <summary>
-    /// SC9L00225_予約登録・お客様検索サービス
+    /// SC9L00225_新規登録・お客様検索サービス
     /// </summary>
     public class SC9L00225Service : BaseService<L0ServiceContext, L0DbAccessContext>, ISC9L00225Service
     {
@@ -32,7 +32,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region 公開関数
 
+        /// <summary>
+        /// 初期表示用の画面表示情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public SC9L00225Model GetInitData(string kaisyaCd, string tenpoCd)
+        {
+            SC9L00225Model model = new SC9L00225Model();
 
+            //担当Scリスト取得
+            List<SC9L00225SelectItems> ScList = new List<SC9L00225SelectItems>();
+            DataTable ScDt = this.DbContext.SC9L00225.GetSCSyainList(kaisyaCd, tenpoCd);
+            CommonUtil.SetDTOListValueFromDataTable(ScList, ScDt);
+            model.ScList = ScList;
+
+            return model;
+        }
 
         /// <summary>
         /// 明細部データを取得
@@ -51,7 +68,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             List<SC9L00225Detail> icj = new List<SC9L00225Detail>();
             //i-CROP-Jを検索する	
-            DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, NoTel, null, NoSaysyu, CdTantoSc, null);
+            DataTable icjDt = this.DbContext.SC9L00225.GetCarAndCostomerInfoListForICJ(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, null, NoTel, NoSaysyu, CdTantoSc, null);
             CommonUtil.SetDTOListValueFromDataTable(icj, icjDt);
             foreach (var item in icj)
             {
@@ -66,7 +83,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             var omtns = new List<SC9L00225Detail>();
-            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, NoTel, null, NoSaysyu, CdTantoSc);
+            DataTable omtnsDt = this.DbContext.SC9L00225.GetCarAndCustomerInfoListForOmtns(kaisyaCd, tenpoCd, null, null, null, noSeiriNo, KnOkyakuse, KnOkyakume, null, NoTel, NoSaysyu, CdTantoSc);
             CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
             foreach (var item in omtns)
             {
@@ -128,7 +145,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaisya = kaisyaCd,
                 KnOkyakuse = KnOkyakuseReg,
                 KnOkyakume = KnOkyakumeReg,
-                KjOkyakum = KjOkyakum,
+                KjOkyakum = null,
                 NoTel = NoTel,
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
@@ -141,12 +158,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // おもてなし車両基本を作成
             // 車両ID新規採番
             var CdVcl = this.ServiceContext.NotifyVisitService.GetVclCd();
-
-            // 登録NO業態コード(半角カナ変換)
-            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
-                        Microsoft.VisualBasic.VbStrConv.Katakana |
-                        Microsoft.VisualBasic.VbStrConv.Narrow,
-                        0x411);
 
             // 登録NO整理番号(左0埋め)
             string keyNoSeiriNo;
@@ -164,10 +175,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdVcl = CdVcl,
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
-                KjRikusim = rikusimKj,
-                KbNosyasyu = noSyasyuKb,
-                CdNogyotai = keyNoGyotaiCd,
-                CdNogyotaid = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
                 KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns,
                 DtSakusei = DateTime.Now,
@@ -199,7 +206,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // DB更新
             var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
 
-            return "0";
+            if (string.IsNullOrEmpty(mode))
+            {
+                return "0";
+            }
+
+            // 来店通知処理
+            TVWL225TDTO notifyEntity = new TVWL225TDTO()
+            {
+                CdKaisya = kaisyaCd,
+                CdTenpo = tenpoCd,
+                DtKenti = DateTime.Now,
+                KjRikusim = rikusimKj,
+                KbNosyasyu = noSyasyuKb,
+                CdNogyotai = noGyotaiCd,
+                NoNoseiri = keyNoSeiriNo,
+                CdGcamera = visitPurposeSel,
+                KbSyasyu = null,
+                MjVclpicnm = null,
+                KbInout = null,
+                KbRtt = "0"
+            };
+
+            var resultCode = "0";
+            try
+            {
+                resultCode = this.ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                {
+                    Notification = notifyEntity,
+                    VehicleInfo = carEntity,
+                    CustomerInfo = customerEntity,
+                    FgToho = flgToho ?? "0",
+                    FgSraiten = "0",
+                    DtZraiten = null,
+                    TutiIds = new string[] { "2110", "4200" }
+                });
+            }
+            catch (Exception)
+            {
+                resultCode = "9999";
+            }
+
+            return resultCode;
         }
 
         /// <summary>
@@ -412,7 +460,149 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 OutCdVcl = carEntity.CdVcl;
             }
 
-            return "0";
+            if (string.IsNullOrEmpty(mode))
+            {
+                return "0";
+            }
+
+            TVWL225TDTO notifyEntity = new TVWL225TDTO()
+            {
+                CdKaisya = kaisyaCd,
+                CdTenpo = tenpoCd,
+                DtKenti = DateTime.Now,
+                KjRikusim = rikusimKj,
+                KbNosyasyu = noSyasyuKb,
+                CdNogyotai = noGyotaiCd,
+                NoNoseiri = noSeiriNo,
+                CdGcamera = visitPurposeSel,
+                KbSyasyu = null,
+                MjVclpicnm = null,
+                KbInout = null,
+                KbRtt = "0"
+            };
+
+            // 予約情報の取得
+            List<ReservationModel> resInfoList = null;
+            if (!string.IsNullOrWhiteSpace(rikusimKj)
+                && !string.IsNullOrWhiteSpace(noSyasyuKb)
+                && !string.IsNullOrWhiteSpace(noGyotaiCd)
+                && !string.IsNullOrWhiteSpace(noSeiriNo))
+            {
+                // 登録番号が全て存在する場合、登録番号で予約を検索
+
+                // 登録NO業態コード(半角カナ変換)
+                string NoGyotaiCdReg = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                            Microsoft.VisualBasic.VbStrConv.Katakana |
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                // 登録NO整理番号(左0埋め)
+                string NoSeiriNoReg = noSeiriNo.PadLeft(4, '0');
+
+                resInfoList = this.ServiceContext.Reservation.GetReservationList(
+                        kaisyaCd,
+                        tenpoCd,
+                        DateTime.Now.Date.ToString("yyyyMMdd"),
+                        rikusimKj,
+                        noSyasyuKb,
+                        NoGyotaiCdReg,
+                        NoSeiriNoReg,
+                        0           // PC用
+                        );
+            }
+            else if ((OutCdVcl != null && OutCdVcl != 0) && (OutCdCstmr != null && OutCdCstmr != 0))
+            {
+                // 顧客ID・車両IDが存在する場合は、顧客ID・車両IDで予約を検索
+                resInfoList = this.ServiceContext.Reservation.GetReservationList(
+                            kaisyaCd,
+                            tenpoCd,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            (decimal)OutCdVcl,
+                            (decimal)OutCdCstmr,
+                            0           // PC用
+                );
+            }
+
+            List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
+            if (resInfoList != null && resInfoList.Any())
+            {
+                // TODO:顧客ID/車両IDで検索できるAPIへ変更すること（暫定：予約来店済みの場合も取得できるので、未来店のものに絞る）
+                foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null))
+                {
+                    // 予定リストテーブルEntityを生成
+                    reservationEntityList.Add(new TVWL101TDTO()
+                    {
+                        CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
+                        CdKaisya = item.CdKaisya,
+                        CdTenpo = item.CdTenpo,
+                        CdOkyaku = item.CdOkyaku,
+                        DtYoyaku = item.DtYoyaku,
+                        TmYotei = item.TmYotei,
+                        KnOkyakuse = item.KnOkyakuse,
+                        KnOkyakume = item.KnOkyakume,
+                        KjOkyakum1 = item.KjOkyakum1,
+                        KjOkyakum2 = item.KjOkyakum2,
+                        CdNorikusi = item.CdNorikusi,
+                        KjRikusim = item.KjRikusim,
+                        KbNosyasyu = item.KbNosyasyu,
+                        CdNogyotai = item.CdNogyotai,
+                        NoNoseiri = item.NoNoseiri,
+                        MjSyamei = item.MjSyamei,
+                        KjColor = item.KjColor,
+                        CdColor = item.CdColor,
+                        KjSyaryopoint = item.KjSyaryopoint,
+                        CdMokuteki = item.CdMokuteki,
+                        KjMokuteki = item.MjMokup,
+                        KjTutimoku = item.MjMokua,
+                        CdNyusyukko = item.CdNyushukko,
+                        MjDaisyame = item.MjDaisyame,
+                        KjDrikusim = item.KjDrikusim,
+                        KbDnosyasyu = item.KbDnosyasyu,
+                        CdDnogyotai = item.CdDnogyotai,
+                        NoDnoseiri = item.NoDnoseiri,
+                        KjHantenpo = item.KjHantenpo,
+                        KjTanto = item.KjTanto,
+                        KjMeka = item.KjMeka,
+                        DdSyknmanr = item.DdSyknmanr,
+                        DdSyodotor = item.DdSyodotor,
+                        MjMem = item.MjMem,
+                        MjSiyosya = item.MjSiyosya,
+                        CdStatus = item.CdStatus,
+                        CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),
+                        CdCstmr = string.IsNullOrWhiteSpace(item.CdCstmr) ? 0 : decimal.Parse(item.CdCstmr),
+                        CdTodoid = string.IsNullOrWhiteSpace(item.CdTodoid) ? 0 : decimal.Parse(item.CdTodoid),
+                        CdTntsc = item.CdTntsc,
+                        NoTel = item.NoTel,
+                        DdHkyotei = item.DdHkyotei,
+                        TmHkyotei = item.TmHkyotei,
+                        MjSntagyme = item.MjSntagyme,
+                        DdSgyoed = item.DdSgyoed,
+                        TmSgyoed = item.TmSgyoed
+                    });
+                }
+                
+            }
+
+            var resultCode = "0";
+            try
+            {
+                resultCode = this.ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                {
+                    Notification = notifyEntity,
+                    VehicleInfo = carEntity,
+                    CustomerInfo = customerEntity,
+                    PlanInfoList = reservationEntityList,
+                    FgToho = flgToho ?? "0",
+                    FgSraiten = "0",
+                    DtZraiten = null,
+                    TutiIds = new string[] { "2110", "4200" }
+                });
+            }
+            catch (Exception)
+            {
+                resultCode = "9999";
+            }
+
+            return resultCode;
         }
 
         #endregion

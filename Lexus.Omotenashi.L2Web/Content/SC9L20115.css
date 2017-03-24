@@ -244,8 +244,8 @@ andon */
 #MngBtnCarWash{
   background-image: url("../Image/SC9L20115/CarWashWaitTime.png");
   position: fixed;
-  left: 1760px;
-  top: 85px;
+  left: 1590px;
+  top: 100px;
   width: 145px;
   height: 112px;
   cursor: default;
@@ -266,6 +266,16 @@ andon */
         line-height:32px;
         margin-top:12px;
     }
+
+#MngBtnMenu{
+  background-image: url("../Image/SC9L20115/MenuList.png");
+  background-size:100% 100%;
+  position: fixed;
+  left: 1756px;
+  top: 115px;
+  width: 150px;
+  height: 88px;
+}
 
 .MngChipTitle{
     color: rgb(255, 255, 255);
@@ -328,9 +338,9 @@ visitNotifyList */
     background-color: rgb(30, 30, 30);
     position: fixed;
     left: 320px;
-    top: 313px;
+    top: 250px;
     width: 1575px;
-    height: 728px;
+    height: 791px;
     overflow-x: hidden;
     overflow-y: auto;
 }
@@ -1058,9 +1068,9 @@ andon */
     background-color: rgb(30, 30, 30);
     position: fixed;
     left: 20px;
-    top: 314px;
+    top: 250px;
     width: 270px;
-    height: 728px;
+    height: 791px;
 }
 
 .raitenSel {
@@ -1079,7 +1089,7 @@ andon */
 }
 
 .faceList{
-    height: 645px;
+    height: 730px;
     overflow-x:hidden;
     -webkit-box-flex: 1;
     -ms-flex: 1;
@@ -1164,7 +1174,7 @@ andon */
     background-size:102% 102%;
     position: absolute;
     left: 3px;
-    top: 662px;
+    top: 734px;
     width: 200px;
     height: 50px;
     border-style: none;
@@ -1181,7 +1191,7 @@ andon */
     background-size:102% 102%;
     position: absolute;
     left: 206px;
-    top: 662px;
+    top: 734px;
     width: 60px;
     height: 50px;
     border-style: none;
@@ -1211,6 +1221,9 @@ andon */
     font-size: 22px;
     padding:4px;
     z-index:499;
+    box-sizing: border-box;
+    -ms-touch-action: none;
+    touch-action: none;
 }
 
 #FacePopup {
@@ -1308,8 +1321,15 @@ andon */
                 display: -ms-flexbox;
             }
 
+.dragChipSelected
+{
+    border: 3px solid lawngreen;
+}
 
-
+#dragChips
+{
+    height: 150px;
+}
 
 .faceChipDouble {
     /*width: 118px;*/
@@ -1424,8 +1444,8 @@ andon */
     border-radius: 10px;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 25px;
-    margin-bottom: 25px;
+    margin-top: 10px;
+    margin-bottom: 10px;
     display: block;
 }
 
@@ -1443,14 +1463,14 @@ settingpopup */
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     display: none;
     z-index: 501;
-    left: 10px;
-    top: 70px;
-    width: 1900px;
-    height: 985px;
+    left: 470px;
+    top: 240px;
+    width: 950px;
+    height: 580px;
     
 }
 
-.settingpopup2{
+#DeleteListArea{
     position: fixed;
     border-style: solid;
     border-width: 1px;
@@ -1462,10 +1482,19 @@ settingpopup */
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     display: none;
     z-index: 501;
-    left: 10px;
-    top: 70px;
-    width: 1900px;
-    height: 985px;
+    left: 320px;
+    top: 250px;
+    width: 1575px;
+    height: 791px;
+}
+#DeleteList {
+    top: 300px;
+    height: 741px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
 }
 /*=======================================================
 popupContentsArea */
@@ -1505,16 +1534,13 @@ popupContentsArea */
 }
 
 .popupFooterArea {
-    height: 100px;
-    max-height: 100px;
-    
-
-
+    height: 80px;
+    max-height: 80px;
 }
 
 .popupInputArea{
     width: 100%;
-    height: 835px;
+    height: 450px;
     display: -webkit-box; /* Safari */
     display: -ms-flexbox;
     -webkit-box-orient:     vertical; /* Safari */
@@ -1528,6 +1554,9 @@ popupContentsArea */
     -ms-flex-direction:     column;
     padding: 5px;
     min-width: 222px;
+    height: 450px;
+    flex-wrap: wrap;
+    padding-left: 35px;
 }
 
 .settingChip{
@@ -1537,8 +1566,8 @@ popupContentsArea */
     display: -ms-flexbox;  
     -webkit-align-items: center; /* Safari */
     align-items:         center;
-    width: 850px;
-    height: 200px;
+    width: 425px;
+    height: 100px;
     margin-bottom: 10px;
     
 	border-style: solid;
@@ -1558,11 +1587,11 @@ popupContentsArea */
     text-align: right; 
     margin-left: 18px;
     margin-right: 10px;
-    margin-top: 15px;
+    /*margin-top: 15px;*/
 }
 
 .settingWord{
-    margin-top: 15px;
+    /*margin-top: 15px;*/
     line-height: 100px;
     font-size: 50px;
     width: 700px;
@@ -1592,10 +1621,11 @@ LoadingIcon */
 }
 
 #visitListLoading {
-    position:absolute;
-    top:60px;
+    position:fixed;
+    top:250px;
+    left: 320px;
     width:1575px;
-    height:728px;
+    height:791px;
 }
 
 #faceListLoading {
@@ -1667,3 +1697,46 @@ LoadingIcon */
         background-image:url("../Image/SC9L20115/hituchiDisable.png"); 
         background-repeat: no-repeat;
     }
+
+/*=======================================================
+MenuListPop */
+#MenuListArea {
+    position: fixed;
+    border-style: solid;
+    border-width: 1px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    display: none;
+    z-index: 501;
+    right: 85px;
+    top: 116px;
+    width: 500px;
+    height: 510px;
+}
+
+.MenuListItem{
+    border-radius: 10px;
+    display: -webkit-box; /* Safari */
+    display: -ms-flexbox;  
+    -webkit-align-items: center; /* Safari */
+    align-items:         center;
+    justify-content: center;
+    width: 480px;
+    height: 90px;
+    margin-top: 10px;
+    margin-left: 10px;
+
+	border-style: solid;
+	border-width: 3px;
+	border-radius: 3px;
+	border-color: rgb(0, 0, 0);
+	background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+	background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+	background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+	box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}

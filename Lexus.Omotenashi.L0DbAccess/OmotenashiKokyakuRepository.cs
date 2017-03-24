@@ -445,6 +445,53 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 顧客関連性の確認
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public decimal IsHasTVWL013T(decimal cdVcl, decimal cdCstmr)
+        {
+            decimal cdKanrencstmr = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" Select CD_KANRENCSTMR ");
+                sql.AppendLine("   FROM TVWL013T T1 ");
+                sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.KB_ZOKUGARA = :KB_ZOKUGARA ");
+                sql.AppendLine("    AND T1.CD_CSTMR <> T1.CD_KANRENCSTMR ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cdKanrencstmr = (decimal)dt.Rows[0]["CD_KANRENCSTMR"];
+                    }
+                    catch (Exception)
+                    {
+                        cdKanrencstmr = 0;
+                    }
+                }
+            }
+
+            return cdKanrencstmr;
+        }
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         /// <param name="cdCstmr">基幹顧客ID</param>

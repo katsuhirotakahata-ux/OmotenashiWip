@@ -35,6 +35,17 @@ $(function () {
         });
     });
 
+    // 徒歩ボタン押下
+    $('.popupButton').on('click', function (e) {
+        if ($(this).hasClass('active')) {
+            $(this).removeClass('active');
+            $("#flgToho").val(0);
+        } else {
+            $(this).addClass('active');
+            $("#flgToho").val(1);
+        }
+    });
+
     // キャンセルボタン押下
     $('#cancelBtn').on('click', function (e) {
         $('.popupInputArea').show();
@@ -55,8 +66,7 @@ $(function () {
         var KnOkyakume = $("#KnOkyakume").val();
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
-        var flgToho = $("#flgToho").val();
-        var visitPurposeSel = $("#visitPurposeSel").val();
+        var flgToho = $("input[name='flgToho']:checked").val();
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -73,7 +83,6 @@ $(function () {
                 KjOkyakum: KjOkyakum,
                 NoTel: NoTel,
                 flgToho: flgToho,
-                visitPurposeSel: visitPurposeSel,
                 mode: mode
             },
             success: function (data) {
@@ -108,8 +117,14 @@ $(function () {
     $('#KnOkyakuse').bind('input change', function () {
         if ($('#KnOkyakuse').val()) {
             $('#createVcl').removeClass("graybutton");
+            $('#searchCstVcl').removeClass("graybutton");
         } else {
             $('#createVcl').addClass("graybutton");
+            if ($('#noSeiriNo').val() != "") {
+                $('#searchCstVcl').removeClass("graybutton");
+            } else {
+                $('#searchCstVcl').addClass("graybutton");
+            }
         }
     });
 });
@@ -132,8 +147,7 @@ function BindRowCliceEvent() {
         var CdDcstmr = $("#item_CdDcstmr", this).val();
         var CdCstmr = $("#item_CdCstmr", this).val();
         var CdVcl = $("#item_CdVcl", this).val();
-        var flgToho = $("#flgToho").val();
-        var visitPurposeSel = $("#visitPurposeSel").val();
+        var flgToho = $("input[name='flgToho']:checked").val();
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -153,7 +167,6 @@ function BindRowCliceEvent() {
                 CdCstmr: CdCstmr,
                 CdVcl: CdVcl,
                 flgToho: flgToho,
-                visitPurposeSel: visitPurposeSel,
                 mode: mode
             },
             success: function (data) {

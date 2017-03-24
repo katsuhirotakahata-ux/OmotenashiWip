@@ -89,5 +89,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdCstmr">顧客ID</param>
         /// <returns></returns>
         DataTable GetCustomer(decimal cdCstmr);
+
+        /// <summary>
+        /// 顧客関連性の確認
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        decimal IsHasTVWL013T(decimal cdVcl, decimal cdCstmr);
     }
 }

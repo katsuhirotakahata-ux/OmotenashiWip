@@ -35,6 +35,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string displayMode { get; set; }
 
         /// <summary>
+        /// 担当SCリスト
+        /// </summary>
+        public List<SC9L00225SelectItems> ScList { get; set; }
+
+        /// <summary>
+        /// 車種リスト
+        /// </summary>
+        public List<SC9L00225SelectItems> SyasyuList { get; set; }
+
+        /// <summary>
         /// 明細部
         /// </summary>
         public List<SC9L00225Detail> Detail { get; set; }

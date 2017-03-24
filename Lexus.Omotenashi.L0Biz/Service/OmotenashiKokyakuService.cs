@@ -105,58 +105,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         public OmotenashiKokyakuModel CreateUpdateSiyosya(string CdKaisya, decimal CdVcl, decimal CdCstmr, string CdOkyaku, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, string KjOkyakum1, string KjOkyakum2, string KjSiyosya)
         {
-            // 引数チェック
-            // 車両ID
-            if (CdVcl == 0)
-            {
-                throw new ArgumentException("Invalid value of argument [CdVcl]");
-            }
-            // 顧客ID
-            if (CdCstmr == 0)
-            {
-                throw new ArgumentException("Invalid value of argument [CdCstmr]");
-            }
-            //お客コード
-            if (string.IsNullOrEmpty(CdOkyaku))
-            {
-                throw new ArgumentException("Invalid value of argument [CdOkyaku]");
-            }
-            //陸支コード
-            if (string.IsNullOrEmpty(CdNorikusi))
-            {
-                throw new ArgumentException("Invalid value of argument [CdNorikusi]");
-            }
-            //車種区分
-            if (string.IsNullOrEmpty(KbNosyasyu))
-            {
-                throw new ArgumentException("Invalid value of argument [KbNosyasyu]");
-            }
-            //業態コード
-            if (string.IsNullOrEmpty(CdNogyotai))
-            {
-                throw new ArgumentException("Invalid value of argument [CdNogyotai]");
-            }
-            //整理No
-            if (string.IsNullOrEmpty(NoNoseiri))
-            {
-                throw new ArgumentException("Invalid value of argument [NoNoseiri]");
-            }
-            //お客名１
-            if (string.IsNullOrEmpty(KjOkyakum1))
-            {
-                throw new ArgumentException("Invalid value of argument [KjOkyakum1]");
-            }
-            //お客名2
-            if (string.IsNullOrEmpty(KjOkyakum2))
-            {
-                throw new ArgumentException("Invalid value of argument [KjOkyakum2]");
-            }
-            //使用者名
-            if (string.IsNullOrEmpty(KjSiyosya))
-            {
-                throw new ArgumentException("Invalid value of argument [KjSiyosya]");
-            }
-
             OmotenashiKokyakuModel result = null;
 
             //REPLACE(TRIM(パラメータ.お客様名漢字１）	
@@ -170,6 +118,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 OmotenashiKokyakuModel update = new OmotenashiKokyakuModel();
                 if (syakenshoDt.Rows.Count > 0)
                 {
+                    update.CdKaisya = CdKaisya;
                     update.KjOkyakum = syakenshoDt.Rows[0]["MJ_SIYOSYA"].ToString();
                     if (!string.Equals(KjOkyakum1.Trim().Replace("　", "") + KjOkyakum2.Trim().Replace("　", ""), update.KjOkyakum.Trim().Replace("　", "")))
                     {
@@ -197,13 +146,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 //おもてなし_顧客基本の検索
-                var Customer = this.DbContext.OmotenashiKokyaku.GetCustomer(CdCstmr);
+                update.CdCstmr = this.DbContext.OmotenashiKokyaku.IsHasTVWL013T(CdVcl, CdCstmr);
 
-                if (Customer.Rows.Count != 0)
+                if (update.CdCstmr != 0)
                 {
                     //＜該当有り＞
                     // おもてなし顧客基本を更新
-                    update.CdCstmr = CdCstmr;
                     this.DbContext.OmotenashiKokyaku.UpdateTVWL010T(update.KnOkyakuse, update.KnOkyakume, update.KjOkyakum, update.CdCstmr);
                 }
                 else
@@ -216,7 +164,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(update));
 
                     //顧客関連性を登録
-                    this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl,update.CdCstmr,update.CdCstmr);
+                    this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, update.CdCstmr);
                 }
 
                 var customerInfo = this.DbContext.OmotenashiKokyaku.GetCustomer(update.CdCstmr);
