@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
 namespace Lexus.Omotenashi.L3Biz.Service
@@ -186,6 +187,41 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             result.ShowOutButton = ret.FlTaiten == "1";
             return result;
         }
+
+        /// <summary>
+        /// 来店者情報取得(フロア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInFloor(CommonParameter cp, string floor)
+        {
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(FUNC_ID, cp.cdKaisya, cp.cdTenpo, floor))
+            {
+                yield return new SC9L30337Model()
+                {
+                    Id = row.CdRtt,
+                    ChipNo = row.NoRaitenChip,
+                    ChipType = row.KbRaitenChip,
+                    AreaCode = row.CdTenpoArea,
+                    TableNo = row.NoTable,
+                    ImagePath = string.IsNullOrEmpty(row.MjSkaoimg) ? "/image/common/facenoimage.jpg" : row.MjSkaoimg,
+                    InTime = row.DtUketsike,
+                    OutTime = Util.ConvDbDate(row.DdUmodori, row.TmUmodori),
+                    Name = row.KjSiyom,
+                    Number = row.NoNoseiri,
+                    Vehicle = row.MjSyasyu,
+                    Purpose = row.MjUmokuteki,
+                    Note = row.MjMem,
+                    IsNameColorChanged = false,
+                    IsOuted = false,
+                    NextTeaTime = null,
+                    CustomerNo = row.CdCstmr
+                };
+            }
+        }
+
 
         #region private method
 

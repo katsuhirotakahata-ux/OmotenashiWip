@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L3Biz.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
@@ -118,11 +119,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cp"></param>
         /// <param name="floor"></param>
         /// <returns></returns>
-        public IEnumerable<Area> GetAreas(string funcId, CommonParameter cp, string floor)
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreas(string funcId, CommonParameter cp, string floor)
         {
             foreach (TenpoAreaM_DTO row in DbContext.Visitor.GetAreaMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor))
             {
-                var area =  new Area();
+                var area =  new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area();
                 area.Id = row.CdTarea;
                 area.Name = row.MjTaname;
                 area.Category = row.KbTarea;
@@ -138,11 +139,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cp"></param>
         /// <param name="area"></param>
         /// <returns></returns>
-        public IEnumerable<Table> GetAreaTableMaster(string funcId, CommonParameter cp)
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table> GetAreaTableMaster(string funcId, CommonParameter cp)
         {
             foreach (TenpoAreaTableM_DTO row in DbContext.Visitor.GetAreaTableMaster(funcId, cp.cdKaisya, cp.cdTenpo))
             {
-                yield return new Table()
+                yield return new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table()
                 {
                     Id = row.NoTable,
                     Name = row.TableDispName,

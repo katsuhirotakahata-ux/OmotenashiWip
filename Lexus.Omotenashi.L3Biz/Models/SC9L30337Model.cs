@@ -33,7 +33,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// チップ種別
         /// </summary>
-        public ChipType ChipType { get; set; }
+        public string ChipType { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string AreaCode { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        public string TableNo { get; set; }
 
         /// <summary>
         /// 顔画像パス
@@ -76,6 +86,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Purpose { get; set; }
 
         /// <summary>
+        /// 受付日時
+        /// </summary>
+        public DateTime InTime { get; set; }
+
+        /// <summary>
         /// 引渡予定・戻り時間
         /// </summary>
         public DateTime? OutTime { get; set; }
@@ -93,7 +108,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 次回呈茶時間
         /// </summary>
-        public DateTime NextTeaTime { get; set; }
+        public DateTime? NextTeaTime { get; set; }
 
         /// <summary>
         /// 作業完了チェックフラグ

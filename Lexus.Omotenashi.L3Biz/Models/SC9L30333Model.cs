@@ -12,6 +12,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// </summary>
     public class SC9L30333Model
     {
+        public string CdKaisya { get; set; }
+        public string CdTenpo { get; set; }
+
         /// <summary>
         /// 選択タブ用モデル
         /// </summary>
@@ -67,7 +70,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string Id { get; set; }
             public string Name { get; set; }
             public string Area { get; set; }
-            public IEnumerable<SC9L30337Model> Chips { get; set; }
+            public IList<SC9L30337Model> Chips { get; set; }
 
             public Table()
             {
@@ -94,7 +97,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string DispCapaMode { get; set; }
 
-            public IEnumerable<Table> Tables { get; set; }
+            public IList<Table> Tables { get; set; }
 
             public Area()
             {

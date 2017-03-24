@@ -1,4 +1,6 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Lexus.Omotenashi.L3Biz.Common
 {
@@ -114,6 +116,23 @@ namespace Lexus.Omotenashi.L3Biz.Common
             }
 
             return cnvStr;
+        }
+
+        /// <summary>
+        /// 日付文字列と時刻文字列からDateTimeを生成する
+        /// </summary>
+        /// <param name="dd"></param>
+        /// <param name="tm"></param>
+        /// <returns></returns>
+        public static DateTime? ConvDbDate(string dd, string tm)
+        {
+            var date = dd ?? string.Empty;
+            var time = tm ?? string.Empty;
+            DateTime dateTime = DateTime.MaxValue;
+            if (DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime))
+                return dateTime;
+            else
+                return null;
         }
 
         /// <summary>

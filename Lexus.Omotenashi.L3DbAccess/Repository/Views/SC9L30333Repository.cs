@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
@@ -71,6 +72,135 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 var result = new FloorM_DTO();
 
                 CommonUtil.SetDTOValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30333_DTO> GetVisitorInFloor(string funcId, string cdKaisya, string cdTenpo, string cdFloor)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- エリアマスタ取得
+                      SELECT
+                          L310T.CD_RTT
+                        , L310T.CD_TAREA
+                        , L310T.CD_TABLENO
+                        , L310T.NO_RCHIP
+                        , L310T.KB_RCHIP
+
+                        , L240V.CD_KAISYA
+                        , L240V.CD_TENPO
+                        , L240V.DT_KENTI
+                        , L240V.DT_UKETSIKE
+                        , L240V.KJ_RIKUSIM
+                        , L240V.KB_NOSYASYU
+                        , L240V.CD_NOGYOTAI
+                        , L240V.NO_NOSEIRI
+                        , L240V.CD_GCAMERA
+                        , L240V.KB_SYASYU
+                        , L240V.KB_INOUT
+                        , L240V.MJ_VCLPICNM
+                        , L240V.KB_RTT
+                        , L240V.CD_CSTMR
+                        , L240V.KB_ONAJI
+                        , L240V.KN_OKYAKUSE
+                        , L240V.KN_OKYAKUME
+                        , L240V.KJ_OKYAKUM
+                        , L240V.KN_SIYOSEI
+                        , L240V.KN_SIYOMEI
+                        , L240V.KJ_SIYOM
+                        , L240V.KJ_TANSCMEI
+                        , L240V.KJ_TANSCPMEI
+                        , L240V.KJ_KYYOBIT1
+                        , L240V.KJ_KYAYOBI1
+                        , L240V.KJ_KYYOBIT2
+                        , L240V.KJ_KYAYOBI2
+                        , L240V.CD_VCL
+                        , L240V.MJ_SYASYU
+                        , L240V.MJ_COLOR
+                        , L240V.DT_SHODO
+                        , L240V.MJ_KONYUTENPO
+                        , L240V.FG_NEW
+                        , L240V.FG_YOTEI
+                        , L240V.FG_TOHO
+                        , L240V.CD_YOYAKU
+                        , L240V.DT_YOYAKU
+                        , L240V.TM_YOTEI
+                        , L240V.MJ_DAISYAME
+                        , L240V.FG_YOYAKU
+                        , L240V.MJ_RTMOKUTEKI
+                        , L240V.CD_TODOID
+                        , L240V.FG_RYUUI
+                        , L240V.FG_TOKUBETU
+                        , L240V.FG_TANJYOBI
+                        , L240V.FG_EKEA
+                        , L240V.CD_UKEST
+                        , L240V.DT_WEL
+                        , L240V.CD_WELST
+                        , L240V.MJ_WELST
+                        , L240V.CD_UKESYA
+                        , L240V.CD_UMOKUTEKI
+                        , L240V.MJ_UMOKUTEKI
+                        , L240V.KB_UMATIGAISYUTU
+                        , L240V.DD_UMODORI
+                        , L240V.TM_UMODORI
+                        , L240V.MJ_SNTAGYME
+                        , L240V.CD_OUTAISC
+                        , L240V.FG_SRAITEN
+                        , L240V.DT_ZRAITEN
+                        , L240V.MJ_MEM
+                        , L240V.DD_SGYOED
+                        , L240V.TM_SGYOED
+                        , L240V.NO_WASH
+                        , L240V.KB_WASHMOTO
+                        , L240V.KB_KYAKUZOKUSEI
+                        , L240V.MJ_KYAKUZOKUSEI
+                        , L240V.CD_TFLOOR
+                        , L240V.DT_TAITEN
+                        , L240V.CD_HONCSTMR
+                        , L240V.MJ_SKAOIMG
+                        , L240V.MJ_LKAOIMG
+                        , L240V.MJ_SSKAOIMG
+                        , L240V.MJ_LKAOIMG
+
+                        , L301M.CD_TFLOOR
+                      FROM
+                        TVWL310T L310T
+                      LEFT JOIN
+                        TVWL240V L240V
+                      ON
+                            L310T.CD_KAISYA = L240V.CD_KAISYA
+                        AND L310T.CD_TENPO  = L240V.CD_TENPO
+                        AND L310T.CD_RTT    = L240V.CD_RTT
+                      LEFT JOIN
+                        TVWL301M L301M
+                      ON
+                            L310T.CD_KAISYA = L301M.CD_KAISYA
+                        AND L310T.CD_TENPO  = L301M.CD_TENPO
+                        AND L310T.CD_TAREA  = L301M.CD_TAREA
+                      WHERE
+                            L310T.CD_KAISYA = :kaisya
+                        AND L310T.CD_TENPO  = :tenpo
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L301M.CD_TFLOOR = :floor";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":floor", cdFloor);
+                Fill(dt, cmd);
+
+                var result = new List<SC9L30333_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
 
                 return result;
             }

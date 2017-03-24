@@ -30,9 +30,16 @@
 }
 
 @section scripts {
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
+    @Scripts.Render("~/bundles/PushNotify")
     @Scripts.Render("~/bundles/SC9L30333")
     @Scripts.Render("~/bundles/SC9L30336")
     @Scripts.Render("~/bundles/SC9L30337")
+
+    <script>
+        L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
+        L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
+    </script>
 }
 
 <div class="L30333-main">

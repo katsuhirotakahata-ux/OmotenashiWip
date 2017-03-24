@@ -67,5 +67,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="cdFloor"></param>
         /// <returns></returns>
         Floor GetFloorData(CommonParameter cp, string cdFloor);
+
+        /// <summary>
+        /// 来店者情報取得(フロア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Model> GetVisitorInFloor(CommonParameter cp, string floor);
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
@@ -13,5 +14,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
     public interface ISC9L30333Repository
     {
         FloorM_DTO GetFloorMaster(string cdKaisya, string cdTenpo, string cdFloor);
+
+        /// <summary>
+        /// 来店者情報(フロア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30333_DTO> GetVisitorInFloor(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
     }
 }

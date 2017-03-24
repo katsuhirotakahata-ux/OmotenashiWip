@@ -3,7 +3,7 @@
 
 @{
     ViewBag.Title = "_SC9L30337";
-    var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.L3Biz.Common.Enums.ChipType.Main));
+    var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT));
     var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? "/Image/Common/FaceNoImage.jpg" : Model.ImagePath;
     var dateTime = "--:--";
     

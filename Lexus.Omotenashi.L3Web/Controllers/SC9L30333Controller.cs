@@ -67,31 +67,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Floor fl = Context.SC9L30333.GetFloorData(CommonParam, floor);
 
             var model = new SC9L30333Model();
+            model.CdKaisya = CommonKey.KaisyaCd;
+            model.CdTenpo = CommonKey.TenpoCd;
             model.ShowOutButton = fl.ShowOutButton;
 
             // タブ
             model.Tab = Context.SC9L30333.GetTabMaster(CommonParam);
 
             ViewBag.SC9L30336Model = model.Tab;
-
-            // 
-            var chip = new SC9L30337Model();
-            chip.Id = 1;
-            chip.ChipNo = 1;
-            chip.Name = "織田 信長";
-            chip.Purpose = "ｵｲﾙ交換";
-            chip.OutTime = new DateTime().AddHours(2);
-            chip.Vehicle = "LX";
-            chip.Number = "1234";
-            chip.ImagePath = "/Image/Common/FaceNoImage.jpg";
-            chip.Companions = new List<SC9L30337Companion> {
-                new SC9L30337Companion(2, "/Image/Common/FaceNoImage.jpg")
-            };
-
-            var chips = new List<SC9L30337Model>();
-            chips.Add(chip);
-            var table = new Table();
-            table.Id = "01";
 
             // エリア取得
             model.Areas = Context.SC9L30333.GetAllAreaData(CommonParam, floor).ToList();
@@ -104,8 +87,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (null != a)
                 {
                     var list = group.ToList();
-                    list.First().Chips = chips;
-                    a.Tables = list.AsEnumerable();
+
+                    a.Tables = list;
+                }
+            }
+
+            // 来店者情報取得
+            var visitors = Context.SC9L30333.GetVisitorInFloor(CommonParam, floor);
+            foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
+            {
+                foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
+                {
+                    var ga = model.Areas.SingleOrDefault(a => a.Id == areaGroup.Key);
+                    if (ga != null)
+                    {
+                        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
+                        {
+                            var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
+                            if (gt != null)
+                            {
+                                gt.Chips = tableGroup.ToList();
+                            }
+                        }
+                        else
+                        {
+                            if (ga.Tables.Count() == 0)
+                            {
+                                var table = new Table();
+                                table.Area = areaGroup.Key;
+                                ga.Tables.Add(table);
+                            }
+                            ga.Tables[0].Chips = ga.Tables[0].Chips.Concat(tableGroup).ToList();
+                        }
+                    }
                 }
             }
 
