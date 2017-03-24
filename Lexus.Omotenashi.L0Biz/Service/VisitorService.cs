@@ -376,7 +376,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="WorkNo">洗車No</param>
         /// <returns></returns>
         public int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
-                                         , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd
+                                         , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd, string tAreaCd
                                          , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null)
         {
             var ret = (int)ErrCode.OK;
