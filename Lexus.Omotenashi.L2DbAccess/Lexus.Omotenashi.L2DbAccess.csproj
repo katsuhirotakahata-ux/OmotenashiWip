@@ -44,6 +44,7 @@
     <Compile Include="BC9L20140Repository.cs" />
     <Compile Include="DTO\RaitenTsuchiInfoDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs" />
+    <Compile Include="DTO\TVW240VDTO.cs" />
     <Compile Include="DTO\TVWL010TDTO.cs" />
     <Compile Include="DTO\TVWL013TDTO.cs" />
     <Compile Include="DTO\TVWL101TDTO.cs" />
