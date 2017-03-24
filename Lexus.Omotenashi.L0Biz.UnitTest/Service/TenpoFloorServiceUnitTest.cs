@@ -1,12 +1,11 @@
-﻿using System;
-using Lexus.Omotenashi.L0Biz.Models;
+﻿using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 {
     [TestClass]
-    public class FloorInfoServiceUnitTest
+    public class TenpoFloorServiceUnitTest
     {
         // 引数
         private string cdKaisya = "02";
@@ -22,7 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 cdKaisya = cdKaisya,
                 cdTenpo = cdTenpo
             };
-            var ret = l0context.FloorInfoService.GetTFloorInfo(cp);
+            var ret = l0context.TenpoFloorService.GetTFloorInfo(cp);
         }
     }
 }

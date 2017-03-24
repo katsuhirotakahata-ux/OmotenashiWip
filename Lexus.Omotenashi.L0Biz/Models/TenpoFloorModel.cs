@@ -4,7 +4,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// 店内フロア情報リスト
     /// </summary>
-    public class TFloorInfo
+    public class TenpoFloorModel
     {
         /// <summary>
         /// フロアコード
