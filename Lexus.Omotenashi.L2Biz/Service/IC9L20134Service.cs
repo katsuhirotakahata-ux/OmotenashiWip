@@ -105,7 +105,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="notifyVisitId">来店通知ID</param>
         /// <returns>来店通知情報</returns>
-        public TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId)
+        public TVW240VDTO GetNotifyVisitInfo(string notifyVisitId)
         {
             DataTable dt = this.DbContext.IC9L20134Repository.GetNotifyVisitInfo(notifyVisitId);
 
@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 return null;
             }
 
-            TVWL225TDTO dto = new TVWL225TDTO();
+            TVW240VDTO dto = new TVW240VDTO();
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
             return dto;

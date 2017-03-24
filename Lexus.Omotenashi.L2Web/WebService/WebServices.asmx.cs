@@ -1260,7 +1260,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xmlData = new IC9L20134RequestXmlData(reqXml);
 
                 //来店通知情報を取得する
-                L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
+                L2DbAccess.DTO.TVW240VDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
                 if (dto == null)
                 {
                     resultCode = ResultCode_DataRequired;
@@ -1284,7 +1284,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                             if (dto.CdYoyaku == 0){
+                            if (dto.CdYoyaku == 0 || dto.CdMokutekiYotei == "20")
+                            {
                                  // 来店予約がない場合、洗車予約取得処理実行
                                  WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
                                      xmlData.KaisyaCode, xmlData.TenpoCode, dto.CdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.AppleWatch);
