@@ -1,0 +1,76 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    /// <summary>
+    /// SC9L00149_来店詳細画面のデータアクセスクラス
+    /// </summary>
+    public class SC9L00149Repository : BaseRepository, ISC9L00149Repository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="programId">プログラムID</param>
+        /// <param name="connection">DbConnection</param>
+        public SC9L00149Repository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 予約情報取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>予約情報</returns>
+        public DataTable GetReservation(decimal rttCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  T225.CD_UMOKUTEKI,");
+                sb.AppendLine("  T225.MJ_UMOKUTEKI,");
+                sb.AppendLine("  T225.MJ_MEM,");
+                sb.AppendLine("  T101.DT_YOYAKU,");
+                sb.AppendLine("  T101.TM_YOTEI,");
+                sb.AppendLine("  T101.KJ_MEKA");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL225T T225");
+                sb.AppendLine("    LEFT OUTER JOIN TVWL101T T101");
+                sb.AppendLine("      ON T225.CD_YOYAKU = T101.CD_YOYAKU");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  T225.CD_RTT = :CD_RTT");
+
+                // パラメータ構築
+                command.Add(":CD_RTT", rttCd);
+
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        #endregion
+    }
+}

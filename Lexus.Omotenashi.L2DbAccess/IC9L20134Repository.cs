@@ -108,7 +108,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("SELECT");
             sql.AppendLine("  *");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL225T");
+            sql.AppendLine("  TVWL240V");
             sql.AppendLine("WHERE");
             sql.AppendLine("  CD_RTT = :CD_RTT");
             command.CommandText = sql.ToString();
@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("SELECT");
             sql.AppendLine("  *");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL225T");
+            sql.AppendLine("  TVWL240V");
             sql.AppendLine("WHERE CD_WELST = :CD_WELST");
             sql.AppendLine("  AND CD_UKEST = :CD_UKEST");
             sql.AppendLine("  AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd')");

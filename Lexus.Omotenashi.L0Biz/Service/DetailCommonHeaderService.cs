@@ -35,9 +35,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
-        public OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd)
+        public OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd)
         {
 
             OC9L00229Model headerInfo = new OC9L00229Model();
@@ -46,7 +47,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 引数チェック
             if (yoyakuCd == null && rttCd == null && (vclCd == null || cstmrCd == null))
             {
-                throw new ArgumentException("引数だめでっせ");
+                throw new ArgumentException("引数エラー");
             }
 
             if (rttCd != null)
@@ -65,7 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 新規
                 // おもてなし_顧客基本情報、おもてなし_車両基本情報取得
-                dto = this.DbContext.DetailCommonHeader.GetOmotenashiInfo(vclCd.Value, cstmrCd.Value);
+                dto = this.DbContext.DetailCommonHeader.GetOmotenashiInfo(vclCd.Value, cstmrCd.Value, tenpoCd);
 
                 // 共通関数を使用して、eケア有無フラグの設定を行う
                 List<CustomerDetailsECareModel> eCareList = this.ServiceContext.ECareService.GetECareList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
@@ -77,6 +78,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     dto.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.On;
                 }
+
+                // 誕生日フラグを取得する（とりあえず本日）
+                dto.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(dto.CdKaisya, dto.CdDcstmr);
             }
 
             // 留意事項の取得
@@ -96,9 +100,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
 
             StringBuilder sb = new StringBuilder();
-            sb.Append(dto.KnOkyakuse);
-            sb.Append(" ");
-            sb.Append(dto.KnOkyakume);
+            sb.Append(dto.KnOkyakuse).Append(" ").Append(dto.KnOkyakume);
             model.KnOkyaku = sb.ToString();
 
             model.KjOkyaku = dto.KjOkyakum;
@@ -107,28 +109,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sb.Append(dto.KjKyayobi1);
             if (!string.IsNullOrEmpty(dto.KjKyayobi2))
             {
-                sb.Append("、");
-                sb.Append(dto.KjKyayobi2);
+                sb.Append("、").Append(dto.KjKyayobi2);
             }
             model.KjKyayobi = sb.ToString();
 
-            model.KjZokusei = ""; // 属性
-            model.KjStaff = dto.Staff;
+            model.KjZokusei = dto.MjKyakuzokusei;
+            model.KjStaff = dto.SyainseiYaku;
+            model.KjTantoTenpo = dto.KjTentanms;
             model.KjRikusim = dto.KjRikusim;
             model.KbNosyashu = dto.KbNosyasyu;
-            model.CdNogyotaid = dto.KbNosgyotai;
+            model.CdNogyotaid = dto.KbNosgyotaid;
             model.NoNoseiri = dto.NoNoseiri;
             model.MjSyasyu = dto.MjSyasyu;
 
             if (!string.IsNullOrEmpty(dto.MjColor))
             {
                 sb = new StringBuilder();
-                sb.Append("(").Append(dto.MjColor).Append(")");
+                sb.Append("（").Append(dto.MjColor).Append("）");
                 model.MjColor = sb.ToString();
             }
 
             model.FgEkea = dto.FgEkea;
-            model.Zenkairaitenbi = dto.DtUketsike.ToString("yyyy/MM/dd");
+            model.Zenkairaitenbi = dto.DtUketsike;
             model.Zenkairaitenmokuteki = dto.MjUmokuteki;
             model.Campaign = ""; // キャンペーン
             model.FgTanjyobi = dto.FgTanjyobi; // 誕生日

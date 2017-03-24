@@ -14,7 +14,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="vclCd">車両ID</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
-        OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd);
+        OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd);
     }
 }

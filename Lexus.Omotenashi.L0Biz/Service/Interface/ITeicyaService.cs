@@ -29,5 +29,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="arg"></param>
         /// <returns></returns>
         int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
+
+
+        /// <summary>
+        /// 呈茶実績取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="getCnt"></param>
+        /// <returns></returns>
+        TeicyaActual[] GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt);
     }
 }

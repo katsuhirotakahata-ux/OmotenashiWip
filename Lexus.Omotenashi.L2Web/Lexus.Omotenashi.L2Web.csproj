@@ -146,6 +146,7 @@
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
+    <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
@@ -197,6 +198,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00221.css">
       <Link>Content\OC9L00221.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00225.css">
+      <Link>Content\SC9L00225.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>

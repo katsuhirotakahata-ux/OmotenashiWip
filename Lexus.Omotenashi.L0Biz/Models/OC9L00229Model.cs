@@ -27,9 +27,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KjZokusei { get; set; }
 
         /// <summary>
-        ///  担当営業
+        /// 担当営業
         /// </summary>
         public string KjStaff { get; set; }
+
+        /// <summary>
+        /// 担当店
+        /// </summary>
+        public string KjTantoTenpo { get; set; }
 
         /// <summary>
         /// 陸支名称
@@ -104,6 +109,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 申し送りフラグ
         /// </summary>
         public string FgMoushiokuri { get; set; }
+
     }
 
 }

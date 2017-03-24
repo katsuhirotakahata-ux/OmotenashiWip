@@ -437,6 +437,57 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+        /// <summary>
+        /// 退店処理
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="LeaveTime">退店日時</param>
+        /// <param name="CancelFlag">キャンセルフラグ(0:退店、1:退店キャンセル)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string Leave(decimal NotifyVisitID, DateTime? LeaveTime, string CancelFlag)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            // 来店通知ID
+            if (string.IsNullOrEmpty(CancelFlag))
+            {
+                throw new ArgumentException("Invalid value of argument [CancelFlag]");
+            }
+            else {
+                // 退店日時
+                if (CancelFlag == "0" && LeaveTime == null)
+                {
+                    throw new ArgumentException("Invalid value of argument [LeaveTime]");
+                }
+            }
+
+            // 退店処理
+            if (CancelFlag == "0")
+            {
+                // 退店日時を更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, LeaveTime);
+                // ご用命リストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, "90");
+                // 申し送りリストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCD(NotifyVisitID, "90");
+            }
+            else if (CancelFlag == "1")
+            {
+                // 退店日時を更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, null);
+                // ご用命リストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID);
+                // 申し送りリストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCD(NotifyVisitID);
+            }
+            return ResultCode.Success;
+        }
+
         #endregion
 
         #region 非公開メソッド
