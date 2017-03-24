@@ -42,6 +42,7 @@
   <ItemGroup>
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
+    <Compile Include="DTO\GoyomeiDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
@@ -50,7 +51,9 @@
     </Compile>
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
+    <Compile Include="GoyomeiRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
+    <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />

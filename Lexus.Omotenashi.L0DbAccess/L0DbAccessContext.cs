@@ -48,6 +48,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IDetailCommonHeaderRepository _DetailCommonHeader;
         private ISC9L00243Repository _SC9L00243Repository;
         private IPurposeRepository _PurposeRepository;
+        private IGoyomeiRepository _Goyomei;
         #endregion
 
         #region コンストラクタ
@@ -207,7 +208,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _PurposeRepository ?? (_PurposeRepository = new PurposeRepository(this)); }
         }
-        
+        public IGoyomeiRepository Goyomei
+        {
+            get { return _Goyomei ?? (_Goyomei = new GoyomeiRepository(this)); }
+        }
         #endregion
     }
 }

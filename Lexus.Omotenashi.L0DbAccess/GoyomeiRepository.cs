@@ -1,0 +1,178 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    public class GoyomeiRepository : BaseRepository, IGoyomeiRepository
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public GoyomeiRepository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+
+        /// <summary>
+        /// ご用命リストを取得します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtuke">来店通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns>ご用命リスト</returns>
+        public List<GoyomeiDTO> GetGoyomeiList(string cdYoyaku, string cdRtuke, string cdCstmr, string cdVcl)
+        {
+            string where = "";
+            DbCommand command = this.Connection.CreateCommand();
+
+            if (!string.IsNullOrEmpty(cdVcl) && !string.IsNullOrEmpty(cdCstmr))
+            {
+                where = "WHERE CD_YOYAKU = :CD_YOYAKU "
+                      + "   OR CD_RTUKE = :CD_RTUKE "
+                      + "   OR (   CD_CSTMR = :CD_CSTMR "
+                      + "      AND CD_VCL = :CD_VCL "
+                      + "      AND CD_RTUKE IS NULL) "
+                      + "ORDER BY CD_GYMELIST ";
+                command.Add(":CD_YOYAKU", cdYoyaku ?? string.Empty);
+                command.Add(":CD_RTUKE", cdRtuke ?? string.Empty);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_VCL", cdVcl);
+            }
+            else if (!string.IsNullOrEmpty(cdYoyaku))
+            {
+                where = "WHERE CD_YOYAKU = :CD_YOYAKU "
+                      + "ORDER BY CD_GYMELIST ";
+                command.Add(":CD_YOYAKU", cdYoyaku);
+            }
+            else if (!string.IsNullOrEmpty(cdRtuke))
+            {
+                where = "WHERE CD_RTUKE = :CD_RTUKE "
+                      + "ORDER BY CD_GYMELIST ";
+                command.Add(":CD_RTUKE", cdRtuke);
+            }
+            else
+            {
+                return new List<GoyomeiDTO>();
+            }
+
+            string sql =
+                "SELECT CD_GYMELIST "
+              + "     , CD_RTUKE "
+              + "     , CD_GOYOMEI "
+              + "     , MJ_VALUE "
+              + "     , CD_SKSIKINO "
+              + "  FROM TVWL021T "
+              + where;
+
+            command.CommandText = sql;
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<GoyomeiDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// ご用命リストを作成します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtuke">来店通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdGoyomei">ご用命コード</param>
+        /// <param name="mjValue">内容</param>
+        public void CreateGoyomeiList(string cdYoyaku, string cdRtuke, string cdCstmr, string cdVcl, string cdGoyomei, string mjValue)
+        {
+            string sql =
+                "INSERT INTO TVWL021T( "
+              + "       CD_GYMELIST "
+              + "     , CD_YOYAKU "
+              + "     , CD_RTUKE "
+              + "     , CD_CSTMR "
+              + "     , CD_VCL "
+              + "     , CD_GOYOMEI "
+              + "     , MJ_VALUE "
+              + "     , CD_STATUS "
+              + "     , DT_SAKUSEI "
+              + "     , DT_KOSIN "
+              + "     , CD_SKSISYA "
+              + "     , CD_KSNSYA "
+              + "     , CD_SKSIKINO "
+              + "     , CD_KSNKINO "
+              + ") "
+              + "VALUES ( "
+              + "       TVWL021S.NEXTVAL "
+              + "     , :CD_YOYAKU "
+              + "     , :CD_RTUKE "
+              + "     , :CD_CSTMR "
+              + "     , :CD_VCL "
+              + "     , :CD_GOYOMEI "
+              + "     , :MJ_VALUE "
+              + "     , :CD_STATUS "
+              + "     , SYSDATE "
+              + "     , SYSDATE "
+              + "     , :CD_SKSISYA "
+              + "     , :CD_KSNSYA "
+              + "     , :CD_SKSIKINO "
+              + "     , :CD_KSNKINO "
+              + ") ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_YOYAKU", cdYoyaku ?? string.Empty);
+            command.Add(":CD_RTUKE", cdRtuke ?? string.Empty);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_GOYOMEI", cdGoyomei ?? string.Empty);
+            command.Add(":MJ_VALUE", mjValue);
+            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+            command.Add(":CD_SKSISYA", this.UserId);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_SKSIKINO", this.ProgramId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// ご用命リストを更新します
+        /// </summary>
+        /// <param name="cdRtuke">来店通知ID</param>
+        /// <param name="cdStatus">ステータス</param>
+        /// <param name="cdGymelist">ご用命リストID</param>
+        public void UpdateGoyomeiList(string cdRtuke, string cdStatus, string cdGymelist)
+        {
+            string sql =
+                "UPDATE TVWL021T "
+              + "   SET CD_RTUKE = :CD_RTUKE "
+              + "     , CD_STATUS = :CD_STATUS "
+              + "     , DT_KOSIN = SYSDATE "
+              + "     , CD_KSNSYA = :CD_KSNSYA "
+              + "     , CD_KSNKINO = :CD_KSNKINO "
+              + " WHERE CD_GYMELIST = :CD_GYMELIST ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_RTUKE", cdRtuke ?? string.Empty);
+            command.Add(":CD_STATUS", cdStatus);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_GYMELIST", cdGymelist);
+
+            this.ExecuteNonQuery(command);
+        }
+    }
+}

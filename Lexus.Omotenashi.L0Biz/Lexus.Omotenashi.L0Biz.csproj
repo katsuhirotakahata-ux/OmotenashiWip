@@ -55,6 +55,7 @@
     <Compile Include="Models\CustomerDetailsCautionModel.cs" />
     <Compile Include="Models\CustomerDetailsECareListModel.cs" />
     <Compile Include="Models\CustomerDetailsECareModel.cs" />
+    <Compile Include="Models\GoyomeiModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonAnniversaryModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonInfoModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonModel.cs" />
@@ -117,12 +118,14 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\ISC9L00149Service.cs" />
     <Compile Include="Service\Interface\ISC9L00225Service.cs" />
     <Compile Include="Service\Interface\IDetailCommonHeaderService.cs" />
     <Compile Include="Service\Interface\IPurposeService.cs" />
     <Compile Include="Service\Interface\ISC9L00242Service.cs" />
+    <Compile Include="Service\Interface\IGoyomeiService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
     <Compile Include="Service\Interface\IReceptionService.cs" />

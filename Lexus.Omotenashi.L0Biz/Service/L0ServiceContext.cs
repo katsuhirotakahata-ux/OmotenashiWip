@@ -51,6 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IDetailCommonHeaderService _DetailCommonHeaderService;
         private IPurposeService _PurposeService;
         private ISC9L00243Service _SC9L00243Service;
+        private IGoyomeiService _GoyomeiService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -355,6 +356,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _SC9L00243Service ?? (_SC9L00243Service = new SC9L00243Service(this)); }
         }
 
+        /// <summary>
+        /// ご用命リストサービスを取得する
+        /// </summary>
+        public IGoyomeiService GoyomeiService
+        {
+            get { return _GoyomeiService ?? (_GoyomeiService = new GoyomeiService(this)); }
+        }
         #endregion
     }
 }
