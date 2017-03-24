@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 cdKaisya = cdKaisya,
                 cdTenpo = cdTenpo
             };
-            var ret = l0context.FloorInfoService.GetFloorInfo(cp);
+            var ret = l0context.FloorInfoService.GetTFloorInfo(cp);
         }
     }
 }

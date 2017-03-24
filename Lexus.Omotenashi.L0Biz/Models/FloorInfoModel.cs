@@ -4,12 +4,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// 店内フロア情報リスト
     /// </summary>
-    public class FloorInfo
+    public class TFloorInfo
     {
         /// <summary>
         /// フロアコード
         /// </summary>
-        public string FloorCd { get; set; }
+        public string TFloorCd { get; set; }
 
         /// <summary>
         /// 店内エリアコード

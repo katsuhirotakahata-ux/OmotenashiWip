@@ -10,6 +10,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="cp">共通キークラス</param>
         /// <returns></returns>
-        List<FloorInfo> GetFloorInfo(CommonParameter cp);
+        List<TFloorInfo> GetTFloorInfo(CommonParameter cp);
     }
 }
