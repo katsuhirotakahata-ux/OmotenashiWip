@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <returns>ご用命リスト</returns>
-        public List<GoyomeiModel> LoadGoyomeiList(string cdYoyaku, string cdRtuke, string cdCstmr, string cdVcl)
+        public List<GoyomeiModel> LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdYoyaku:{0}, cdRtuke:{1}, cdCstmr:{2}, cdVcl:{3}", cdYoyaku, cdRtuke, cdCstmr, cdVcl));
@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="modelList">ご用命リスト</param>
         /// <param name="cdYoyaku">予約ID：来店予定詳細のみ</param>
         /// <returns>正常終了時は"OK"</returns>
-        public string CommitGoyomeiList(string cdCstmr, string cdVcl, List<GoyomeiModel> modelList, string cdYoyaku = null)
+        public string CommitGoyomeiList(decimal cdCstmr, decimal cdVcl, List<GoyomeiModel> modelList, decimal cdYoyaku = 0)
         {
             try
             {
@@ -70,14 +70,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // ご用命の内容がない場合は次の処理に移る
                         continue;
                     }
-                    else if (string.IsNullOrEmpty(model.CdGymelist) && model.CdStatus == L0Constant.TVWL021TConst.CD_STATUS.Effectiveness)
+                    else if (model.CdGymelist == 0 && model.CdStatus == L0Constant.TVWL021TConst.CD_STATUS.Effectiveness)
                     {
-                        // ご用命リストIDが無く、ステータスが有効の場合は作成
+                        // ご用命リストIDが0、ステータスが有効の場合は作成
                         this.DbContext.Goyomei.CreateGoyomeiList(cdYoyaku, model.CdRtuke, cdCstmr, cdVcl, model.CdGoyomei, model.MjValue);
                     }
-                    else if (!string.IsNullOrEmpty(model.CdGymelist) && model.KbSmb == 0)
+                    else if (model.CdGymelist != 0 && model.KbSmb == 0)
                     {
-                        // ご用命リストIDが有り、SMBその他ご用命以外の場合は更新
+                        // ご用命リストIDが0以外で、SMBその他ご用命以外の場合は更新
                         this.DbContext.Goyomei.UpdateGoyomeiList(model.CdRtuke, model.CdStatus, model.CdGymelist);
                     }
                 }

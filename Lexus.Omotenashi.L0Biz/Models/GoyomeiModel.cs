@@ -39,12 +39,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// ご用命リストID
         /// </summary>
-        public string CdGymelist { get; set; }
+        public decimal CdGymelist { get; set; }
 
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public string CdRtuke { get; set; }
+        public decimal CdRtuke { get; set; }
 
         /// <summary>
         /// ご用命コード

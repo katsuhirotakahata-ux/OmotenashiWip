@@ -12,13 +12,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// ご用命リストID
         /// </summary>
         [Column("CD_GYMELIST")]
-        public string CdGymelist { get; set; }
+        public decimal CdGymelist { get; set; }
 
         /// <summary>
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTUKE")]
-        public string CdRtuke { get; set; }
+        public decimal CdRtuke { get; set; }
 
         /// <summary>
         /// ご用命コード
