@@ -718,7 +718,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);
 
                 //ゲートカメラコード 
-                var gateCameraCd = notifyEntity.CdGcamera.Trim();
+                var gateCameraCd = notifyEntity.CdGcamera != null ? notifyEntity.CdGcamera.Trim() : string.Empty;
                 // ゲートカメラコード←ゲートコードを設定
                 notifyEntity.CdGcamera = this.DbContext.NotifyVisitRepository.GetGetoCameraMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdGcamera);
                 // パスにはカメラコードのまま設定する
