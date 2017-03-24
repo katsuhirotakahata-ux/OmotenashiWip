@@ -147,6 +147,15 @@ body {
     margin: 0 5px;
 }
 
+#KnOkyakuse {
+    background-color: rgb(247,215,79);
+}
+input[type='radio']{
+    margin: 0 15px;
+    width: 24px;
+    height: 24px;
+}
+
 .cstinfoTxt {
     border-style: solid;
     border-width: 1px;

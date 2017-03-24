@@ -1,12 +1,22 @@
 ﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00225Model
 @{
     Layout = null;
+    
+    var popupHeader = "";
+    if (!string.IsNullOrEmpty(Model.displayMode))
+    {
+        popupHeader = "追加・お客様検索";
+    }
+    else
+    {
+        popupHeader = "予約登録・お客様検索";
+    }
 }
 
 <!DOCTYPE html>
 <html lang="">
 <head>
-    <title>新規登録・お客様検索</title>
+    <title>@popupHeader</title>
 	<meta name="Author" content="" charset="utf-8"/>
 	<!-- Css -->
 	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00225.css">
@@ -18,7 +28,6 @@
 	
 </head>
 <body>
-    @Html.Hidden("flgToho")
     <!-- Loading -->
     <div id="SC9L00225_Loading" class="divLoadingIcon">
         <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
@@ -28,17 +37,28 @@
     <!-- MainArea -->
     <div class="popupMain">
         <div class="closebtn"></div>
-        <div class="popupHeader">新規登録・お客様検索</div>
+        <div class="popupHeader">@popupHeader</div>
         <!-- ContentsArea -->
         <div class="popupContentsArea">
             <div class="popupInputArea">
+                @if (!string.IsNullOrEmpty(Model.displayMode))
+                {
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle">来店方式</div>
+                        </li>
+                        <li>
+                            <input type="radio" id="flgSyaryu" name="flgToho" value="0" checked /><label for="flgSyaryu">車両</label>
+                            <input type="radio" id="flgToho" name="flgToho" value="1" /><label for="flgToho">徒歩</label>
+                        </li>
+                    </ul>
+                }
                 <ul class="inputRow">
                     <li>
                         <div class="inputTitle">登録ナンバー（下4桁）</div>
                     </li>
                     <li>
                         <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
-                        <div class="popupButton">徒歩</div>
                     </li>
                 </ul>
                 <ul class="inputRow">
@@ -119,8 +139,78 @@
 
 <script type="text/javascript">
     $(function () {
+
+        Common.convertHankakuKanaAll = function(text, maxLength) {
+            var s = $(text).val();
+
+            // 全角記号を半角記号に変換
+            s = s.replace(/[！-～]/g, function(match) {
+                return String.fromCharCode(match.charCodeAt(0) - 0xFEE0);
+            });
+            s = s.replace(/”/g, "\"")
+              .replace(/’/g, "'")
+              .replace(/‘/g, "`")
+              .replace(/￥/g, "\\")
+              .replace(/　/g, " ")
+              .replace(/〜/g, "~");
+
+            // ひらがなを全角カナに変換
+            s = s.replace(/[\u3041-\u3096]/g, function(match) {
+                return String.fromCharCode(match.charCodeAt(0) + 0x60);
+            });
+
+            // 全角カナを半角カナに変換
+            var han = '';
+            var plus = 0;
+            for (var i = 0; i < s.length; i++) {
+                var c = s.charAt(i);
+                var pos = Common.zenKana.indexOf(c, 0);
+                if (pos == -1) {
+                    han += c;
+                } else {
+                    han += Common.hanKana[pos];
+                    plus += Common.hanKana[pos].length - 1;
+                }
+            }
+
+            if (han.length > maxLength) {
+                han = han.substr(0, maxLength);
+            }
+
+            if ($(text).val() != han) {
+                var cp = text.selectionStart + plus;
+                $(text).val(han).change();
+                text.setSelectionRange(cp, cp);
+            }
+        };
+
+        Common.setEisuKanabox = function (element, maxLength) {
+            // 日本語入力中は制御しない
+            element.on('compositionstart', function () {
+                Common.convertKanaMode = false;
+            });
+
+            // 日本語入力確定で半角カナ変換を行う
+            element.on('compositionend', function () {
+                Common.convertKanaMode = true;
+                Common.convertHankakuKanaAll(this, maxLength);
+            });
+
+            // 日本語入力中でない文字入力で半角カナ変換を行う
+            element.on('keyup', function () {
+                if (Common.convertKanaMode) {
+                    Common.convertHankakuKanaAll(this, maxLength);
+                }
+            });
+
+            // フォーカス喪失時は必ず半角カナ変換を行う
+            element.on('blur', function () {
+                Common.convertHankakuKanaAll(this, maxLength);
+            });
+        };
+
         // 半角カナの入力制御
         Common.setKanabox($('.cstinfoTxt2'), 30);
-        Common.setKanabox($('#NoSaysyu'), 20);
+        Common.setEisuKanabox($('#NoSaysyu'), 20);
     });
 </script>

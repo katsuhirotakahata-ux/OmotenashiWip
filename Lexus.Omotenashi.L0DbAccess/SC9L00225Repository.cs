@@ -531,12 +531,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(NoTel))
             {
-                sql.AppendLine("          AND SUBSTRB(TRIM(T04.NO_TEL),-4) = :NO_TEL");
+                sql.AppendLine("          AND SUBSTR(TRIM(T04.NO_TEL),-4) = :NO_TEL");
                 command.Add(":NO_TEL", NoTel);
             } 
             if (!string.IsNullOrEmpty(NoSaysyu))
             {
-                sql.AppendLine("          AND TRIM(T05.MJ_SYAMEI) = :MJ_SYAMEI");
+                sql.AppendLine("          AND TRIM(T05.MJ_SYAMEI) LIKE :MJ_SYAMEI||'%'");
                 command.Add(":MJ_SYAMEI", NoSaysyu);
             } 
             if (!string.IsNullOrEmpty(CdTantoSc))
@@ -711,12 +711,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(NoTel))
             {
-                sql.AppendLine("          AND SUBSTRB(TRIM(T04.NO_TEL),-4) = :NO_TEL");
+                sql.AppendLine("          AND SUBSTR(TRIM(T04.NO_TEL),-4) = :NO_TEL");
                 command.Add(":NO_TEL", NoTel);
             }
             if (!string.IsNullOrEmpty(NoSaysyu))
             {
-                sql.AppendLine("          AND TRIM(T05.MJ_SYAMEI) = :MJ_SYAMEI");
+                sql.AppendLine("          AND TRIM(T05.MJ_SYAMEI) LIKE :MJ_SYAMEI||'%'");
                 command.Add(":MJ_SYAMEI", NoSaysyu);
             }
             if (!string.IsNullOrEmpty(CdTantoSc))
@@ -857,12 +857,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(NoTel))
             {
-                sql.AppendLine("          AND SUBSTRB(TRIM(T10.NO_TEL),-4) = :NO_TEL");
+                sql.AppendLine("          AND SUBSTR(TRIM(T10.NO_TEL),-4) = :NO_TEL");
                 command.Add(":NO_TEL", NoTel);
             }
             if (!string.IsNullOrEmpty(NoSaysyu))
             {
-                sql.AppendLine("          AND TRIM(T11.MJ_SYAMEI) = :MJ_SYAMEI");
+                sql.AppendLine("          AND TRIM(T11.MJ_SYAMEI) LIKE :MJ_SYAMEI||'%'");
                 command.Add(":MJ_SYAMEI", NoSaysyu);
             }
             if (!string.IsNullOrEmpty(CdTantoSc))
