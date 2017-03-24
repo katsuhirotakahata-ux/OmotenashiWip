@@ -48,6 +48,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
     public class SC9L30336Model
     {
         /// <summary>
+        /// 
+        /// </summary>
+        public string DefaultTab { get; set; }
+
+        /// <summary>
         /// タブリスト
         /// </summary>
         public IList<TabItem> Tabs { get; set; }

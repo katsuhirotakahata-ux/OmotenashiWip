@@ -18,13 +18,28 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// <summary>カラム名：店舗コード</summary>
         public const string CD_TENPO = "CD_TENPO";
 
+        /// <summary>カラム名：フロアコード</summary>
         public const string CD_TFLOOR = "CD_TFLOOR";
+
+        /// <summary>カラム名：フロア区分</summary>
         public const string KB_TFLOOR = "KB_TFLOOR";
+
+        /// <summary>カラム名：フロア名称(PC)</summary>
         public const string MJ_TFLOORP = "MJ_TFLOORP";
+
+        /// <summary>カラム名：フロア名称(Apple Watch)</summary>
         public const string MJ_TFLOORA = "MJ_TFLOORA";
+
+        /// <summary>カラム名：フロア管理区分</summary>
         public const string KB_MGRTFLR = "KB_MGRTFLR";
+
+        /// <summary>カラム名：移動先店内エリアコード</summary>
         public const string CD_MVTFAREA = "CD_MVTFAREA";
+
+        /// <summary>カラム名：退店ボタンフラグ</summary>
         public const string FL_TAITEN = "FL_TAITEN";
+
+        /// <summary>カラム名：表示順</summary>
         public const string NO_DISPORDR = "NO_DISPORDR";
         #endregion
 

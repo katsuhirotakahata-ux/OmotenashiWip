@@ -16,23 +16,37 @@
     }
     
     var Model = ViewBag.SC9L30336Model as SC9L30336Model;
+
+    // 選択中タブ判定
+    var id = Request.Params["Tab"];
+    if (id == null)
+    {
+        id = Model.DefaultTab;
+    }
     
     if (Model.Tabs.Count == 0)
     {
         Model.Tabs.AddNew(string.Empty, string.Empty, string.Empty);
         Model.Tabs[0].IsActive = true;
     }
-
+    else {
+        foreach (var t in Model.Tabs)
+        {
+            if (id == t.Id)
+            {
+                t.IsActive = true;
+                break;
+            }
+        }
+    }
     var active = Model.Tabs.FirstOrDefault(t => t.IsActive);
 }
 
 @section css {
-    @Styles.Render("~/Content/SC9L30333")
     @RenderSection("css", false)
 }
 
 @section scripts {
-    @Scripts.Render("~/bundles/SC9L30333")
     @RenderSection("scripts", false)
 }
 

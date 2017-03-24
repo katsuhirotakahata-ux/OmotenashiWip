@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
@@ -33,16 +34,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
-        private CommonParameter _cp = null;
         private CommonParameter CommonParam
         {
             get
             {
-                if (_cp == null)
-                {
-                    _cp = new CommonParameter(FUNC_ID, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
-                }
-                return _cp;
+                StackFrame stackFrame = new StackFrame(1);
+                return new CommonParameter(stackFrame.GetMethod().Name, CommonKey.KaisyaCd, CommonKey.TenpoCd);
             }
         }
 
@@ -61,13 +58,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         public ActionResult Index()
         {
-            // 選択中タブ判定
-            var id = Request.Params["Tab"];
-            if (id == null)
-            {
-                id = "02";
-            }
-
             // フロア
             var floor = Request.Params["Floor"];
             if (floor == null)
@@ -81,14 +71,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // タブ
             model.Tab = Context.SC9L30333.GetTabMaster(CommonParam);
-            foreach (var t in model.Tab.Tabs)
-            {
-                if (id == t.Id)
-                {
-                    t.IsActive = true;
-                    break;
-                }
-            }
+
+            ViewBag.SC9L30336Model = model.Tab;
 
             // 
             var chip = new SC9L30337Model();
@@ -111,16 +95,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             chips.Add(chip);
             var table = new Table();
             table.Id = "01";
-            table.Chips = chips;
-            var tables = new List<Table>();
-            tables.Add(table);
 
+            // エリア取得
             model.Areas = Context.SC9L30333.GetAllAreaData(CommonParam, floor).ToList();
-            model.Areas[0].Tables = tables;
+
+            // テーブル取得
+            var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, CommonParam);
+            foreach (var group in tables.GroupBy(t => t.Area))
+            {
+                var a = model.Areas.SingleOrDefault(row => row.Id == group.Key);
+                if (null != a)
+                {
+                    var list = group.ToList();
+                    list.First().Chips = chips;
+                    a.Tables = list.AsEnumerable();
+                }
+            }
 
             // レイアウト取得
             var layoutId = Context.SC9L30333.GetLayoutId(CommonParam, UserInfo.CdSyain);
             model.Layout = Context.SC9L30333.GetLayout(CommonParam, floor, layoutId);
+            foreach (var l in model.Layout.DispAreas)
+            {
+                var m = model.Areas.SingleOrDefault(a => a.Id == l.AreaCd);
+                if (null != m)
+                {
+                    m.DispArea = l;
+                }
+            }
 
             // 移動ボタン取得
             model.Buttons = Context.SC9L30333.GetButtons(CommonParam, floor);

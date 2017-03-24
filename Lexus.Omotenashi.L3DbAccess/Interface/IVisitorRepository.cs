@@ -85,5 +85,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
         IEnumerable<TenpoAreaM_DTO> GetAreaMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
+
+        /// <summary>
+        /// テーブルマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdArea"></param>
+        /// <returns></returns>
+        IEnumerable<TenpoAreaTableM_DTO> GetAreaTableMaster(string funcId, string cdKaisya, string cdTenpo);
     }
 }

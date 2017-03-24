@@ -65,6 +65,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public class Table
         {
             public string Id { get; set; }
+            public string Name { get; set; }
+            public string Area { get; set; }
             public IEnumerable<SC9L30337Model> Chips { get; set; }
 
             public Table()
@@ -81,6 +83,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string Id { get; set; }
             public string Name { get; set; }
             public string Category { get; set; }
+
+            /// <summary>
+            /// 表示区画情報
+            /// </summary>
+            public DispArea DispArea { get; set; }
 
             /// <summary>
             /// 最大収容可能人数表示区分

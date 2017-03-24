@@ -57,10 +57,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var dto = new TabM_DTO();
-            dto.CdKaisya = cp.cdKaisya;
-            dto.CdTenpo = cp.cdTenpo;
-
             return ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, cp);
         }
 
@@ -177,6 +173,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return result;
         }
 
+        /// <summary>
+        /// フロア情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
         public Floor GetFloorData(CommonParameter cp, string cdFloor)
         {
             var ret = DbContext.SC9L30333.GetFloorMaster(cp.cdKaisya, cp.cdTenpo, cdFloor);

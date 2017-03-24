@@ -54,5 +54,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="floor"></param>
         /// <returns></returns>
         IEnumerable<Area> GetAreas(string funcId, CommonParameter ck, string floor);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <returns></returns>
+        IEnumerable<Table> GetAreaTableMaster(string funcId, CommonParameter cp);
     }
 }

@@ -357,5 +357,43 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return result;
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public IEnumerable<TenpoAreaTableM_DTO> GetAreaTableMaster(string funcId, string cdKaisya, string cdTenpo)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- エリアマスタ取得
+                      SELECT
+                        L302M.CD_TAREA,
+                        L302M.CD_TABLENO,
+                        L302M.MJ_TABLENO,
+                        L302M.NO_PEOPLE,
+                        L302M.NO_LDISPORDR,
+                        L302M.NU_BEACOMI
+                      FROM
+                        TVWL302M L302M
+                      WHERE
+                            L302M.CD_KAISYA = :kaisya
+                        AND L302M.CD_TENPO  = :tenpo";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                Fill(dt, cmd);
+
+                var result = new List<TenpoAreaTableM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
     }
 }

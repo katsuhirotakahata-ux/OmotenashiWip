@@ -8,7 +8,6 @@
     ViewBag.Title = "Customer Info Board";
     // タブ用部分レイアウト適用
     Layout = "~/Views/Shared/_SC9L30336.cshtml";
-    ViewBag.SC9L30336Model = Model.Tab;
 
     // 入店エリア
     var entry = Model.Areas.SingleOrDefault(a => a.Category != null && a.Category == L3Constant.DB.KB_TAREA.RAITEN) as Area;
@@ -25,11 +24,13 @@
 }
 
 @section css {
+    @Styles.Render("~/Content/SC9L30333")
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
 }
 
 @section scripts {
+    @Scripts.Render("~/bundles/SC9L30333")
     @Scripts.Render("~/bundles/SC9L30336")
     @Scripts.Render("~/bundles/SC9L30337")
 }
@@ -37,6 +38,7 @@
 <div class="L30333-main">
     <div class="L30333-left">
         @Html.Partial("Area", entry)
+
         @foreach (var btn in Model.Buttons)
         {
             @Html.Partial("Button", btn)

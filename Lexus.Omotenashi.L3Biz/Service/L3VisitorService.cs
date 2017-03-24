@@ -130,5 +130,25 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 yield return area;
             }
         }
+
+        /// <summary>
+        /// テーブルマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <returns></returns>
+        public IEnumerable<Table> GetAreaTableMaster(string funcId, CommonParameter cp)
+        {
+            foreach (TenpoAreaTableM_DTO row in DbContext.Visitor.GetAreaTableMaster(funcId, cp.cdKaisya, cp.cdTenpo))
+            {
+                yield return new Table()
+                {
+                    Id = row.NoTable,
+                    Name = row.TableDispName,
+                    Area = row.CdTarea
+                };
+            }
+        }
     }
 }
