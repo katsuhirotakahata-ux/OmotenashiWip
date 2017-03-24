@@ -43,8 +43,8 @@
     </script>
 }
 
-<div class="L30333-main">
-    <div class="L30333-left">
+<div class="main">
+    <div class="left">
         @Html.Partial("Area", entry)
 
         @foreach (var btn in Model.Buttons)
@@ -52,8 +52,8 @@
             @Html.Partial("Button", btn)
         }
     </div>
-    <div class="L30333-right">
-        <table class="L30333-layout-table">
+    <div class="right">
+        <table class="layout-table">
             <tbody>
                 @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
                 {
@@ -78,7 +78,7 @@
                                     Model.ShowOutButton)
                                 {
                                     <td rowspan="1" colspan="1">
-                                        <div class="L30333-out-btn">退店</div>
+                                        <div id="out-btn">退店</div>
                                     </td>
                                 }
                             }

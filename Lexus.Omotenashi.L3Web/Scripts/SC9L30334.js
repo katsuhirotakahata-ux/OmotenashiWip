@@ -33,14 +33,14 @@ var app = {
          * 処理中パネル表示
          */
         _Loading: function () {
-            $("#L30334-divLoadingIcon").css("visibility", "visible");
+            $("#L3-divLoadingIcon").show();
         },
 
         /**
          * 処理中パネル非表示
          */
         _LoadComplete: function () {
-            $("#L30334-divLoadingIcon").css("visibility", "hidden");
+            $("#L3-divLoadingIcon").hide();
         },
     },
 

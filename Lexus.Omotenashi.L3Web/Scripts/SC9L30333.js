@@ -50,4 +50,22 @@ $(function () {
         };
     }
 
+    gPushQueue.pushIntervalTimer = 100;
+    // メッセージキューコールバックを設定
+    gPushQueue.SetPopCallBack(function (pushData) {
+        pushData.forEach(function (elm) {
+            biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
+
+        })
+    });
+
+    $('#out-btn').droppable({
+        drop: function (event, ui) {
+        }
+    });
+
+    $('.area').droppable({
+        drop: function (event, ui) {
+        }
+    });
 });
