@@ -46,6 +46,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ICreateReservationService _CreateReservationService;
         private INotificationHistoryService _NotificationHistoryService;
         private IGetCustomerDisplayNameService _GetCustomerDisplayNameService;
+        private IFloorInfoService _FloorInfoService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -310,6 +311,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IGetCustomerDisplayNameService GetCustomerDisplayNameService
         {
             get { return _GetCustomerDisplayNameService ?? (_GetCustomerDisplayNameService = new GetCustomerDisplayNameService(this)); }
+        }
+
+        /// <summary>
+        /// 店内フロア一覧取得
+        /// </summary>
+        public IFloorInfoService FloorInfoService
+        {
+            get { return _FloorInfoService ?? (_FloorInfoService = new FloorInfoService(this)); }
         }
         #endregion
     }
