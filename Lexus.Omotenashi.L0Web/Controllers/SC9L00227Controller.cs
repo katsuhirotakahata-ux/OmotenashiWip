@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.CdVcl = GetId("CdVcl");
                 this.Model.CdYoyaku = GetId("CdYoyaku");
 
-                this.Model.DetailCommonHeader = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(11, 3408, 11, 11);
+                this.Model.DetailCommonHeader = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(11, 3408, 11, 11, this.Model.CdTenpo);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 

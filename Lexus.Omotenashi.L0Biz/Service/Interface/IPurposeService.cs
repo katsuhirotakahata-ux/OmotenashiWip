@@ -1,0 +1,37 @@
+﻿using Lexus.Omotenashi.L0Biz.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
+{
+    /// <summary>
+    /// 来店目的確認・登録サービスのインターフェース
+    /// </summary>
+    public interface IPurposeService
+    {
+        /// <summary>
+        /// 詳細画面で表示する来店目的コードリストを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        List<string> GetMokutekiCdList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 来店目的情報リストを取得します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        List<PurposeModel> GetPurposeList(decimal? cdYoyaku, decimal? cdRtt);
+
+        /// <summary>
+        /// 来店目的情報を更新します。
+        /// </summary>
+        /// <param name="purposeList"></param>
+        void UpdatePurposeList(List<PurposeModel> purposeList);
+    }
+}

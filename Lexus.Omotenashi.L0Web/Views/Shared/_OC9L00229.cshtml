@@ -1,24 +1,22 @@
 ﻿@*詳細共通ヘッダー(OC9L00229)*@
 @model Lexus.Omotenashi.L0Biz.Models.OC9L00229Model
-
 		<div class="reservation-information-okyakusama">
-			<div class="reservation-information-okyakusama-name">
+			<div class="reservation-information-okyakusama-name width400">
 				<div class="reservation-information-kana">@Model.KnOkyaku</div><div class="reservation-information-shimei">@Model.KjOkyaku<span>様</span></div>
 			</div>
-			<div class="reservation-information-numberPlate">
-				<div class="reservation-information-car-number">@Model.KjStaff</div><div class="reservation-information-car-position">@Model.KjKyayobi</div>
+			<div class="reservation-information-numberPlate width310">
+				<div class="reservation-information-car-number">&emsp;</div><div class="reservation-information-car-position">@Model.KjKyayobi</div>
 			</div>
-			<div class="reservation-information-store">
-				<div class="reservation-information-store-box01">前回来店：</div>
-				<div class="reservation-information-store-box02">@Model.Zenkairaitenbi</div>
-				<div class="reservation-information-store-box03">@Model.Zenkairaitenmokuteki</div>
-			</div>
-			<div class="reservation-information-icon">
-				<ul class="reservation-information-icons-list"><li><img src="./L1/Image/infoIconBirthday_s.png" alt="誕生日"></li></ul>
+			<div class="reservation-information-shopdetails">
+				<ul>
+                    <li>担当店：</li><li>@Model.GetDisplayValue(@Model.KjTantoTenpo)</li>
+                    <li>属性：</li><li>@Model.GetDisplayValue(@Model.KjZokusei)</li>
+                    <li>担当：</li><li>@Model.GetDisplayValue(@Model.KjStaff)</li>
+				</ul>
 			</div>
 		</div><!--reservation-information-okyakusama-->
 		<div class="reservation-information-carinfo">
-			<div class="reservation-information-carinfo-name">
+			<div class="reservation-information-carinfo-name width530">
 				<div class="reservation-information-carinfo-number-box">
 					<div class="reservation-information-carinfo-number01">@Model.KjRikusim @Model.KbNosyashu @Model.CdNogyotaid</div>
 					<div class="reservation-information-carinfo-number02">@Model.NoNoseiri</div>
@@ -28,49 +26,51 @@
 					<div class="reservation-information-carinfo-color">@Model.MjColor</div>
 				</div>
 			</div>
-			<div class="reservation-information-carinfo-iconbox">
-				<div class="reservation-information-carinfo-inspectiondate">
-					<div class="reservation-information-carinfo-inspectiondate-box01"><span>次回点検推奨日：</span>2017/07/02</div>
-					<div class="reservation-information-carinfo-inspectiondate-box02"><span>初度登録：</span>2017/07/02</div>
-				</div>
-				<div class="reservation-information-carinfo-icons">
-					<ul class="reservation-information-carinfo-icons-list">
-                    <li>
-                    @if (@Model.FgRyuui == "1")
-                    {
-                        <div class="infoIcon visInfoIcon infoIconInformation"></div>
-                    }
-                    </li>
-                    <li>
-                    @if (@Model.FgMoushiokuri == "1")
-                    {
-                        <div class="infoIcon visInfoIcon infoIconTodoLarge"></div>
-                    }
-                    </li>
-                    <li>
-                    @if (@Model.FgEkea == "1")
-                    {
-                        <div class="infoIcon visInfoIcon infoIconEcare"></div>
-                    }
-                    </li>
-                    <li>
-                    @if (@Model.FgGoyomei == "1")
-                    {
-                        <div class="infoIcon visInfoIcon infoIconTodoLarge"></div>
-                    }
-                    </li>
-                    <li>
-                    @if (@Model.FgTanjyobi == "1")
-                    {
-                        <div class="infoIcon visInfoIcon infoIconBirthdayLarge"></div>
-                    }
-                    </li>
-                    <li>
-                    @if (@Model.FgDaisya == "1")
-                    {
-                        <div class="infoIcon visInfoIcon infoIconBirthdayLarge"></div>
-                    }
-                    </li>
+			<div class="reservation-information-carinfo-shopdetails">
+				<ul>
+                    <li>前回来店日：</li><li>@Model.GetDisplayValue(@Model.Zenkairaitenbi)</li>
+                    <li>目的：</li><li>@Model.GetDisplayValue(@Model.Zenkairaitenmokuteki)</li>
+                    <li>リコール等：</li><li>@Model.GetDisplayValue(@Model.Campaign)</li></ul>
+			</div>
+			<div class="reservation-information-carinfo-iconbox02">
+				<div class="reservation-information-carinfo-icons02">
+					<ul class="reservation-information-carinfo-icons-list02">
+                        <li>
+                            @if (@Model.FgRyuui == "1")
+                            {
+                                <img src="../Image/infoicon_xs.png" alt="">
+                            }
+                        </li>
+                        <li>
+                            @if (@Model.FgGoyomei == "1")
+                            {
+                                <img src="../Image/infoIconMaintenance_xs.png" alt="">
+                            }
+                        </li>
+                        <li>
+                            @if (@Model.FgMoushiokuri == "1")
+                            {
+                                <img src="../Image/infoIconShin_xs.png" alt="">
+                            }
+                        </li>
+                        <li>
+                            @if (@Model.FgTanjyobi == "1")
+                            {
+                                <img src="../Image/infoIconBirthday_xs.png" alt="">
+                            }
+                        </li>
+                        <li>
+                            @if (@Model.FgEkea == "1")
+                            {
+                                <img src="../Image/infoIconEcare_xs.png" alt="">
+                            }
+                        </li>
+                        <li>
+                            @if (@Model.FgDaisya == "1")
+                            {
+                                <img src="../Image/infoIconDaisya_xs.png" alt="">
+                            }
+                        </li>
 					</ul>
 				</div>
 			</div>

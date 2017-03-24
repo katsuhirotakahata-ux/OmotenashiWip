@@ -48,6 +48,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotificationHistoryService _NotificationHistoryService;
         private IGetCustomerDisplayNameService _GetCustomerDisplayNameService;
         private IDetailCommonHeaderService _DetailCommonHeaderService;
+        private IPurposeService _PurposeService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -327,6 +328,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IDetailCommonHeaderService DetailCommonHeaderService
         {
             get { return _DetailCommonHeaderService ?? (_DetailCommonHeaderService = new DetailCommonHeaderService(this)); }
+        }
+
+        /// <summary>
+        /// 目的確認・登録サービスを取得する
+        /// </summary>
+        public IPurposeService PurposeService
+        {
+            get { return _PurposeService ?? (_PurposeService = new PurposeService(this)); }
         }
 
         #endregion

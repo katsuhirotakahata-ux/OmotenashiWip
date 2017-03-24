@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}, rttCd{1}, cstmrCd:{2}, vclCd:{3}", yoyakuCd, rttCd, cstmrCd, vclCd));
 
-            var headerInfo = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd);
+            var headerInfo = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(yoyakuCd, rttCd, cstmrCd, vclCd, UserInfo.CdSyozoTen);
             var content = Content(JsonConvert.SerializeObject(headerInfo), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

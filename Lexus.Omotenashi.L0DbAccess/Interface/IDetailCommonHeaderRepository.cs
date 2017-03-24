@@ -13,8 +13,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="vclCd">車両コード</param>
         /// <param name="cstmrCd">顧客コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <returns>ヘッダー情報（おもてなし）</returns>
-        DetailCommonHeaderDTO GetOmotenashiInfo(decimal vclCd, decimal cstmrCd);
+        DetailCommonHeaderDTO GetOmotenashiInfo(decimal vclCd, decimal cstmrCd, string tenpoCd);
 
         /// <summary>
         /// 来店通知を元にしたヘッダー情報を取得する
