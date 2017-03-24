@@ -363,6 +363,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// ステータス初期化処理(受付完了用)
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vehicleId">車両ID</param>
+        /// <param name="floorCd">移動先フロアコード</param>
+        /// <param name="pAreaCd">初期駐車エリアコード</param>
+        /// <param name="WorkCompDate">洗車計画日</param>
+        /// <param name="WorkNo">洗車No</param>
+        /// <returns></returns>
+        public int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
+                                         , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd, string tAreaCd
+                                         , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null)
+        {
+            var ret = (int)ErrCode.OK;
+            return ret;
+        }
+
+        /// <summary>
         /// 車両ステータスを初期化する
         /// </summary>
         /// <returns></returns>
