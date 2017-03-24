@@ -432,9 +432,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="chipNo"></param>
         /// <param name="getCnt"></param>
         /// <returns></returns>
-        public TeicyaActual GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt)
+        public TeicyaActual[] GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt)
         {
-            TeicyaActual data = new TeicyaActual();
+            TeicyaActual[] data = new TeicyaActual[]
+            {
+                new TeicyaActual(), new TeicyaActual()
+            };
+
+
+            data[0].dtTeicyaActual = DateTime.Now.ToString("HH:mm");
+            TeicyaInfo a = new TeicyaInfo();
+            a.cstmrId = 1;
+            a.mjDrink = "コーヒー";
+            a.mjZokugara = "本人";
+            TeicyaInfo b = new TeicyaInfo();
+            b.cstmrId = 2;
+            b.mjDrink = "コーヒー1";
+            b.mjZokugara = "お連れ様1";
+
+            TeicyaInfo c = new TeicyaInfo();
+            c.cstmrId = 3;
+            c.mjDrink = "コーヒー2";
+            c.mjZokugara = "お連れ様2";
+            data[0].teicyaInfo = new TeicyaInfo[] {
+                a , b , c
+            };
+            data[1].dtTeicyaActual = DateTime.Now.ToString("HH:mm");
+
+            a.cstmrId = 1;
+            a.mjDrink = "-";
+            a.mjZokugara = "本人";
+
+            b.cstmrId = 2;
+            b.mjDrink = "-";
+            b.mjZokugara = "お連れ様1";
+
+            c.cstmrId = 3;
+            c.mjDrink = "オレンジ";
+            c.mjZokugara = "お連れ様2";
+            data[1].teicyaInfo = new TeicyaInfo[] {
+                a , b , c
+            };
 
             return data;
         }
