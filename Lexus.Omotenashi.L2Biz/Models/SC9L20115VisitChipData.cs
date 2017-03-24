@@ -39,12 +39,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public decimal CdYoyaku { get; set; }
 
         /// <summary>
-        /// 非通知車両ID
-        /// </summary>
-        [Column("CD_HTSYARYO")]
-        public decimal CdHtsyaryo { get; set; }
-
-        /// <summary>
         /// 検知日時
         /// </summary>
         [Column("DT_KENTI")]
@@ -73,11 +67,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("MJ_VCLPICNM")]
         public string MjVclpicnm { get; set; }
-
-        /// <summary>
-        /// 顔画像リスト
-        /// </summary>
-        public List<SC9L20115VisitChipFaceData> FaceImgList { get; set; }
 
         /// <summary>
         /// 受付ステータス
@@ -212,18 +201,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string MjDaisha { get; set; }
 
         /// <summary>
-        /// 代車登録ＮＯ整理番号
-        /// </summary>
-        [Column("NO_DNOSEIRI")]
-        public string NoDnoseiri { get; set; }
-
-        /// <summary>
-        /// 購入店舗
-        /// </summary>
-        [Column("MJ_KONYUTENPO")]
-        public string MjKonyutenpo { get; set; }
-
-        /// <summary>
         /// 担当SC名
         /// </summary>
         [Column("KJ_TANSCMEI")]
@@ -239,7 +216,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 担当サービス名
         /// </summary>
         [Column("KJ_MEKA")]
-        public string KjTntsv { get; set; }
+        public string KjMeka { get; set; }
 
         /// <summary>
         /// 引渡予定日
@@ -278,10 +255,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string FlgRyuui { get; set; }
 
         /// <summary>
-        /// VIPフラグ
+        /// 申し送り事項有無フラグ
         /// </summary>
-        [Column("VIP_FLG")]
-        public string FlgVip { get; set; }
+        [Column("MOUSHI_FLG")]
+        public string FlgMoushi { get; set; }
 
         /// <summary>
         /// eケア有無フラグ
@@ -290,16 +267,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string FlgEcare { get; set; }
 
         /// <summary>
-        /// TODO有無フラグ
+        /// ご用命有無フラグ
         /// </summary>
-        [Column("TODO_FLG")]
-        public string FlgTodo { get; set; }
+        [Column("GOYOMEI_FLG")]
+        public string FlgGoyomei { get; set; }
 
         /// <summary>
         /// 記念日有無フラグ
         /// </summary>
         [Column("BDAY_FLG")]
         public string FlgBday { get; set; }
+
+        /// <summary>
+        /// 代車有無フラグ
+        /// </summary>
+        [Column("DAISYA_FLG")]
+        public string FlgDaisya { get; set; }
 
         /// <summary>
         /// 受付時来店目的コード
@@ -344,45 +327,40 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public DateTime DtZraiten { get; set; }
 
         /// <summary>
-        /// 非通知種別名称
-        /// </summary>
-        [Column("MJ_HTNM")]
-        public string MjHtnm { get; set; }
-
-        /// <summary>
-        /// 非通知メモ
-        /// </summary>
-        [Column("MJ_HTMEMO")]
-        public string MjHtmemo { get; set; }
-
-        /// <summary>
-        /// 非通知登録日時
-        /// </summary>
-        [Column("DT_HTTR")]
-        public DateTime DtHttr { get; set; }
-
-        /// <summary>
-        /// 非通知登録社員名
-        /// </summary>
-        [Column("KJ_HTTRMEI")]
-        public string KjHttrmei { get; set; }
-
-        /// <summary>
         /// 洗車No
         /// </summary>
         [Column("NO_WASH")]
         public string NoWash { get; set; }
 
         /// <summary>
-        /// 類似予約有無フラグ
+        /// ご本人様写真Path
         /// </summary>
-        [Column("FG_RUIJIYOYAKU")]
-        public string FgRuijiyoyaku { get; set; }
+        [Column("MJ_SKAOIMG")]
+        public string MjSkaoimg { get; set; }
 
         /// <summary>
-        /// 類似予約リスト
+        /// 顔紐付け件数
         /// </summary>
-        public List<ReservationModel> ReservationList { get; set; }
+        [Column("NO_KYAKU")]
+        public decimal NoKyaku { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分1
+        /// </summary>
+        [Column("KJ_KYAYOBI1")]
+        public string KjKyayobi1 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分2
+        /// </summary>
+        [Column("KJ_KYAYOBI2")]
+        public string KjKyayobi2 { get; set; }
+            
+        /// <summary>
+        /// 制御区分
+        /// </summary>
+        [Column("KB_CTL")]
+        public string KbCtl { get; set; }
 
         #endregion
     }

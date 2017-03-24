@@ -17,12 +17,10 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="areaType">エリアタイプ</param>
-        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
-        /// <param name="searchValue">検索値</param>
-        /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
+        /// <param name="type">取得区分(00:来店, 10:削除)</param>
+        /// <param name="cameraCd">取得除外ゲートカメラコード</param>
         /// <returns>エリア情報</returns>
-        SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string areaType, string searchType, string searchValue, string[] cameraCd = null);
+        SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string type, string[] cameraCd = null);
 
         /// <summary>
         /// アンドン情報を取得

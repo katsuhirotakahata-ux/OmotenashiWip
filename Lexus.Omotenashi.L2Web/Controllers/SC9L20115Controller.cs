@@ -246,7 +246,41 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             ActionResult ret;
             try
             {
-                ret =  GetAreaData("1", cameraList, "", "");
+                ret =  GetAreaData("00", cameraList);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 削除リストの取得処理
+        /// </summary>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <returns></returns>
+        public ActionResult GetDeleteChipList(string[] cameraList)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cameraList=[{0}])", cameraList == null ? "" : string.Join(",", cameraList));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            ActionResult ret;
+            try
+            {
+                ret = GetAreaData("10", cameraList);
             }
             catch (Exception e)
             {
@@ -1367,29 +1401,19 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="areaCode">エリアコード</param>
         /// <param name="cameraList">取得除外ゲートカメラコード</param>
-        /// <param name="searchType">検索タイプ</param>
-        /// <param name="searchValue">検索値</param>
         /// <returns></returns>
-        private ActionResult GetAreaData(string areaCode, string[] cameraList, string searchType, string searchValue)
+        private ActionResult GetAreaData(string areaCode, string[] cameraList)
         {
             // 対象エリアのチップデータを取得する
-            SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, searchType, searchValue, cameraList);
+            SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, cameraList);
 
             switch (areaCode)
             {
-                case "1":
+                case "00":
                     this.Model.VisitAreaData = areaData;
                     return PartialView("_NotifyVisitList", this.Model);
 
-                case "2":
-                    this.Model.ComingStoreAreaData = areaData;
-                    return PartialView("_ComingStoreList", this.Model);
-
-                case "3":
-                    this.Model.ClosedAreaData = areaData;
-                    return PartialView("_ClosedList", this.Model);
-
-                case "4":
+                case "10":
                     this.Model.DeleteAreaData = areaData;
                     return PartialView("_DeleteList", this.Model);
                 

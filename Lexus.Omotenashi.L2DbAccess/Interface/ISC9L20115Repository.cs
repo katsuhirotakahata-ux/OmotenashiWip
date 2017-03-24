@@ -29,6 +29,16 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
 
         /// <summary>
         /// 来店通知情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="type">取得区分(00:来店, 10:削除)</param>
+        /// <param name="excludedCameraList">除外カメラコードリスト</param>
+        /// <returns>来店通知情報</returns>
+        DataTable GetVisitNoticeList(string kaisyaCd, string tenpoCd, string type, string[] excludedCameraList = null);
+
+        /// <summary>
+        /// 来店通知情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="areaType">エリアタイプ</param>

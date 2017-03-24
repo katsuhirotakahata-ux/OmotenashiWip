@@ -14,6 +14,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Configuration;
+using System.IO;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -91,31 +92,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="areaType">エリアタイプ</param>
-        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
-        /// <param name="searchValue">検索値</param>
-        /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
+        /// <param name="type">取得区分(00:来店, 10:削除)</param>
+        /// <param name="cameraCd">取得除外ゲートカメラコード</param>
         /// <returns>エリア情報</returns>
-        public SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string areaType, string searchType, string searchValue, string[] cameraCd = null) 
+        public SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string type, string[] cameraCd = null) 
         {
             SC9L20115AreaData ret = new SC9L20115AreaData();
-
-            ret.dispAreaType = areaType;
+            ret.dispAreaType = type;
             ret.kaisyaCode = kaisyaCd;
             ret.tenpoCode = tenpoCd;
-            ret.VisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, areaType, searchType, searchValue, cameraCd);
-            ret.RaitenMokutekiList = GetRaitenmokutekiList(kaisyaCd, tenpoCd);
-
-            //設定値マスタ取得APIを使用して「ナンバー読取り失敗時文字列」を取得する
-            L0ServiceContext ServiceContext = new L0ServiceContext(this.ProgramId);
-            var setting = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0006");
-            var str = "?";
-            if (setting != null)
-            {
-                str = setting.SettingValue;
-            }
-            ret.ReadingFailureStr = str;
-
+            ret.VisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, type, cameraCd);
             return ret;
         }
 
@@ -394,75 +380,29 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="areaType">エリアタイプ</param>
-        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
+        /// <param name="type">取得区分(00:来店, 10:削除)</param>
         /// <param name="searchValue">検索値</param>
         /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
         /// <returns>来店目的リスト</returns>
-        private List<SC9L20115VisitChipData> GetRaitenInfoList(string kaisyaCd, string tenpoCd, string areaType, string searchType, string searchValue, string[] cameraCdList = null)
+        private List<SC9L20115VisitChipData> GetRaitenInfoList(string kaisyaCd, string tenpoCd, string type, string[] cameraCdList = null)
         {
             List<SC9L20115VisitChipData> chipList = new List<SC9L20115VisitChipData>();
 
             // 来店通知情報を取得
-            DataTable dt = this.DbContext.SC9L20115Repository.GetRaitenInfoList(kaisyaCd, tenpoCd, areaType, searchType, searchValue, cameraCdList);
+            DataTable dt = this.DbContext.SC9L20115Repository.GetVisitNoticeList(kaisyaCd, tenpoCd, type, cameraCdList);
 
             if (dt.Rows.Count >= 0)
             {
                 CommonUtil.SetDTOListValueFromDataTable(chipList, dt);
                 string carPicturePath = ConfigurationManager.AppSettings["CarPicturePath"];
+                string facePicturePath = ConfigurationManager.AppSettings["FacePicturePath"];
                 foreach (var item in chipList)
                 {
-                    item.MjVclpicnm = carPicturePath + item.MjVclpicnm;
-
-                    //※ 類似予約有無フラグ＝１：類似予約有の場合のみ実施	
-                    //    類似予約リストを取得する TODO:仮実装、APIソース待ち
-                    if (item.FgRuijiyoyaku == L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have)
+                    item.MjVclpicnm = Path.Combine(carPicturePath, item.MjVclpicnm);
+                    if (!string.IsNullOrWhiteSpace(item.MjSkaoimg))
                     {
-                        // 登録NO業態コード(半角カナ変換)
-                        string NoGyotaiCdReg = Microsoft.VisualBasic.Strings.StrConv(item.CdNogyotai,
-                                    Microsoft.VisualBasic.VbStrConv.Katakana |
-                                    Microsoft.VisualBasic.VbStrConv.Narrow,
-                                    0x411);
-                        // 登録NO整理番号(左0埋め)
-                        string NoSeiriNoReg = item.NoNoseiri.PadLeft(4, '0');
-                        L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
-                        var resListPc = l0ServiceContext.Reservation.GetReservationList(
-                                    kaisyaCd,
-                                    tenpoCd,
-                                    DateTime.Now.Date.ToString("yyyyMMdd"),
-                                    item.KjRikusim,
-                                    item.KbNosyasyu,
-                                    NoGyotaiCdReg,
-                                    NoSeiriNoReg);
-                        item.ReservationList = resListPc;
+                        item.MjSkaoimg = Path.Combine(facePicturePath, item.MjSkaoimg);
                     }
-                }
-            }
-
-            // 来店通知情報が取得できた場合
-            if (chipList.Any())
-            {
-                // 顔情報の取得
-                var rttList = from p in chipList select p.CdRtt;
-                DataTable dtFace = this.DbContext.SC9L20115Repository.GetPeggingFaceInfoList(rttList.ToArray());
-                List<SC9L20115VisitChipFaceData> faceList = new List<SC9L20115VisitChipFaceData>();
-                CommonUtil.SetDTOListValueFromDataTable(faceList, dtFace);
-
-                // 顔情報が取得できた場合
-                if (faceList.Any())
-                {
-                    string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
-                    // 来店通知情報と紐づける
-                    foreach (var item in chipList)
-                    {
-                        item.FaceImgList = new List<SC9L20115VisitChipFaceData>();
-                        item.FaceImgList.AddRange(from p in faceList
-                                                  where p.CdRtt == item.CdRtt
-                                                  select new SC9L20115VisitChipFaceData() { 
-                                                        CdRtt = p.CdRtt,
-                                                        MjSkaoimg = FacePicPath + p.MjSkaoimg
-                                                  });
-                    }
-                
                 }
             }
 

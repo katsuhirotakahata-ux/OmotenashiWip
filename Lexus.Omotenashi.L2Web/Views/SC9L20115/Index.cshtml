@@ -26,7 +26,7 @@
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201702061000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115.js?201702142000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?20161025000003"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js?201702061000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201702061000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201702061600")"></script>
     
     <script>
@@ -50,7 +50,7 @@
             setTimeout(function () { e.src = p; }, 1000);
         }
 
-        SC9L00402.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00402")');
+        SC9L00225.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00225")');
         SC9L20117.setControllerPath('@Url.Content("~/SC9L20117")');
 
         // ACTION登録
@@ -72,6 +72,7 @@
         SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
         SC9L20115.ACTIONS.GET_MODORI_TIME = '@Url.Action("GetModoriTimeAtCarWash")';
         SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
+        SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';

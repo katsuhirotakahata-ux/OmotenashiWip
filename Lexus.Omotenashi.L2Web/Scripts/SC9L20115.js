@@ -72,7 +72,9 @@ SC9L20115 = {
         // 戻り時間
         GET_MODORI_TIME: "",
         // 洗車予約をキャンセルするか判断
-        IS_DELETE_CAR_WASH_RESERV: ""
+        IS_DELETE_CAR_WASH_RESERV: "",
+        // 削除リスト取得処理
+        GET_DELETE_LIST: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -166,10 +168,10 @@ $(function () {
         }
 
         // 顧客車両検索画面
-        if ($('#POPUP_SC9L00402').is(':visible')) {
+        if ($('#POPUP_SC9L00225').is(':visible')) {
             $('#overlay').hide();
             // 表示中の場合は閉じる
-            SC9L00402.Hide();
+            SC9L00225.Hide();
         }
 
         // 非通知設定管理(顔認証)
@@ -234,7 +236,7 @@ $(function () {
         $('#overlay').hide();
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
 
-        SC9L00402.Show("1",
+        SC9L00225.Show("1",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 $('#overlay').show();
@@ -266,7 +268,7 @@ $(function () {
 
         // 来店通知リスト取得
         L2Common.executePost(
-            SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
+            SC9L20115.ACTIONS.GET_DELETE_LIST,
             param
         ).done(function (data) {
             $("#DeleteList").html(data);
@@ -753,6 +755,35 @@ $(function () {
         {
             // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
             OC9L00221.setTimebox(timeInput, $("#ModoriTimeInterval").val(), false);
+        }
+    });
+
+    // 左矢印押下
+    $(document).on("click", ".chip-reaction-red-box03", function () {
+        var target = $(this).parent(".chip-reaction-red");
+        if ($(target).hasClass("active")) {
+            var width = target.width() - 19;
+            target.animate({ left: '-' + width + 'px' }, { queue: false, duration: 500 });
+            $(target).removeClass("active");
+        }
+        else
+        {
+            target.animate({ left: '0px' }, { queue: false, duration: 500 });
+            $(target).addClass("active");
+        }
+    });
+
+    // 右矢印押下
+    $(document).on("click", ".chip-reaction-blue-box01", function () {
+        var target = $(this).parent(".chip-reaction-blue");
+        if ($(target).hasClass("active")) {
+            var width = target.width() - 19;
+            target.animate({ right: '-' + width + 'px' }, { queue: false, duration: 500 });
+            $(target).removeClass("active");
+        }
+        else {
+            target.animate({ right: '0px' }, { queue: false, duration: 500 });
+            $(target).addClass("active");
         }
     });
 
@@ -1353,26 +1384,4 @@ function CommonColsePopUp(iframe) {
     setTimeout(function () {
         iframe.remove();
     }, 1000);
-}
-
-//来店通知チップの顧客検索ボタン押下
-function ShowSC9L00402Popup() {
-
-    $('#divLoadingIcon').show();
-
-    SC9L00402.Show("1",
-        function () {
-            $('#divLoadingIcon').hide();
-            $('#overlay').show();
-        },
-        function (cstId, vclId) {
-            $('#overlay').hide();
-            // 来店エリア更新
-            ReloadChipArea("", false);
-        },
-        function () {
-            $('#overlay').hide();
-            // 来店エリア更新
-            ReloadChipArea("", false);
-        });
 }

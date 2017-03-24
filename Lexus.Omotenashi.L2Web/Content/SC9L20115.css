@@ -451,8 +451,8 @@ visitNotifyList */
     background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    width: 1550px;
-    height: 180px;
+    width: 1540px;
+    height: 160px;
     margin: 2px auto 0px 10px;
     float: left;
 }
@@ -475,12 +475,15 @@ visitNotifyList */
     font-size: 22px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
-    position:absolute;
+    position:relative;
+    overflow: hidden;
+    width: 1534px;
+    height: 155px;
 }
 
 .visVclInfoArea{
     width: 240px;
-    height: 170px;
+    height: 150px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
@@ -492,8 +495,8 @@ visitNotifyList */
 }
 
 .visitTime{
-    height: 40px;
-    line-height: 40px;
+    height: 30px;
+    line-height: 30px;
 }
 
 .visVclPic{
@@ -505,7 +508,7 @@ visitNotifyList */
 .picArea {
     position: absolute;
     width: 216px; 
-    height: 130px;
+    height: 120px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     display: flex;
@@ -514,7 +517,7 @@ visitNotifyList */
 
 .picArea img {
     width: 100%;
-    height: 100%;
+    height: 120px;
 }
 
 .feceSub {
@@ -559,7 +562,7 @@ visitNotifyList */
 
 #answering, #hurryUp, #complete {
     position: absolute;
-    top : 134px;
+    top : 113px;
     width: 216px;
     height: 36px;
     line-height: 45px;
@@ -587,24 +590,30 @@ visitNotifyList */
 }
 
 .visCstInfoArea{
-    width: 300px;
-    height: 170px;
+    width: 530px;
+    height: 145px;
     padding-left: 5px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
     flex-direction:         column;
+    padding-top: 10px;
 }
 
 .visCstInfoArea li{
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
+    border-right-width: 1px;
+    border-color: rgba(255, 255, 255, 0.302);
+    border-style: solid;
 }
 
 .cstKana{
     width: 300px;
     height: 35px;
     line-height: 35px;
+    font-size: 21px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .cstNameSel{
@@ -628,7 +637,26 @@ visitNotifyList */
 }
 
 .cstName{
-    width: 300px;
+    width: 260px;
+    height: 50px;
+    line-height: 50px;
+    font-size: 39px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.cstName-Mei {
+    width: 230px;
+    float: left;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.cstName-Keisyo {
+    font-size: 20px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.cstKeisyo{
+    width: 35px;
     height: 50px;
     line-height: 50px;
 }
@@ -650,16 +678,54 @@ visitNotifyList */
     font-size: 19px;
 }
 
-.cstKeisyo{
-    width: 35px;
+
+.notices {
+    width: 250px;
     height: 50px;
     line-height: 50px;
+    font-size: 31px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.scName {
+    width: 125px;
+    height: 50px;
+    line-height: 50px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+
+}
+
+.tcName {
+    width: 125px;
+    height: 50px;
+    line-height: 50px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+
+}
+
+.visCarInfoArea {
+    width: 300px;
+    height: 145px;
+    padding-left: 5px;
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    flex-direction:         column;
+    padding-top: 10px;
+    padding-left: 20px;
+}
+
+.visCarInfoArea li{
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
 }
 
 .regNum{
-    width: 200px;
-    height: 50px;
-    line-height: 50px;
+    width: 175px;
+    height: 75px;
+    line-height: 75px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .regnumRikusim {
@@ -681,9 +747,10 @@ visitNotifyList */
 }
 .regNumSeiri{
     width: 100px;
-    height: 50px;
-    line-height: 50px;
-    font-size: 38px;
+    height: 75px;
+    line-height: 75px;
+    font-size: 40px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 .regnumRikusim.unfinished{
     color:red;
@@ -700,14 +767,18 @@ visitNotifyList */
 
 .vclName{
     width: 200px;
-    height: 35px;
-    line-height: 35px;
+    height: 65px;
+    line-height: 65px;
+    font-size: 46px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .vclColor{
     width: 100px;
-    height: 35px;
-    line-height: 35px;
+    height: 65px;
+    line-height: 65px;
+    font-size: 34px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .visCstInfoArea2{
@@ -756,31 +827,53 @@ visitNotifyList */
 
 .visResvInfoArea{
     width: 320px;
-    height: 170px;
+    height: 145px;
     padding-left: 5px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
     flex-direction:         column;
+    padding-top: 10px;
 }
 
 .visResvInfoArea li{
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
-    height: 55px;
-    line-height: 55px;
+    height: 75px;
+    line-height: 75px;
+    border-right-width: 1px;
+    border-color: rgba(255, 255, 255, 0.302);
+    border-style: solid;
 }
 
 .resvContents {
-    width: 190px;
-    height: 55px;
-    line-height: 55px;
+    width: 250px;
+    height: 75px;
+    line-height: 75px;
+    font-size: 44px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .resvState{
-    width: 120px;
-    height: 55px;
-    line-height: 55px;
+    width: 70px;
+    height: 75px;
+    line-height: 75px;
+    font-size: 28px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+
+.resvDeliveryTitle {
+    width: 190px;
+    height: 75px;
+    line-height: 75px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+}
+.resvDelivery {
+    width: 190px;
+    height: 75px;
+    line-height: 75px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .loanerName {
@@ -938,8 +1031,8 @@ visitNotifyList */
     }
 
 .visDeleteArea {
-    width: 160px;
-    height: 170px;
+    width: 115px;
+    height: 155px;
     padding-left: 5px;
     line-height:170px;
 }
@@ -947,7 +1040,7 @@ visitNotifyList */
 .visDeleteArea input[type='button'] {
     font-size: 22px;
     width: 100%;
-    height: 75px;
+    height: 65px;
     text-align: center;
     color: #ffffff;
     border-radius: 10px;
@@ -1739,4 +1832,136 @@ MenuListPop */
 	background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
 	box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+
+
+/*=======================================================
+Add */
+.chip-reaction {
+    position: absolute;
+    left: 20px;
+    width: 1500px;
+    height: 160px;
+    display: -ms-flexbox;
+}
+
+.chip-reaction-red {
+	position: absolute;
+	top: 0px;
+	left: -223px;
+	width: 242px;
+    z-index: 1;
+}
+.chip-reaction-red .chip-reaction-red-box01 {
+	float: left;
+	width: 112px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 66px;
+	background-image: url(../Image/SC9L20115/reaction_button_red_bg01.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+}
+.chip-reaction-red .chip-reaction-red-box02 {
+	float: left;
+	width: 111px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 66px;
+	background-image: url(../Image/SC9L20115/reaction_button_red_bg02.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+}
+.chip-reaction-red .chip-reaction-red-box03 {
+	float: left;
+	width: 19px;
+	height: 153px;
+}
+.chip-reaction-blue {
+	position: absolute;
+	top: 0px;
+	right: -110px;
+    z-index: 1;
+}
+.chip-reaction-blue .chip-reaction-blue-box01 {
+	float: left;
+	width: 19px;
+	height: 153px;
+}
+.chip-reaction-blue .chip-reaction-blue-box02 {
+	float: left;
+	width: 111px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 50px;
+	background-image: url(../Image/SC9L20115/reaction_button_blue_bg01.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
+}
+
+.chip-reaction-left {
+	position: absolute;
+	top: 0px;
+	right: 0px;
+}
+
+/*アイコン*/
+.chip-icons {
+	float: left;
+	width: 110px;
+	height: 145px;
+	margin-left: 0;
+	padding: 0 0 0 0;
+}
+.chip-icons .chip-icons-list {}
+.chip-icons .chip-icons-list li {
+	float: left;
+	width: 43px;
+	height: 43px;
+	margin: 0 4px 4px 0;
+}
+
+#iRyui {
+    position: absolute;
+    top: 10px;
+    left: 1400px;
+}
+
+#iMoushi {
+    position: absolute;
+    top: 55px;
+    left: 1400px;
+}
+
+#iECare {
+    position: absolute;
+    top: 101px;
+    left: 1400px;
+}
+
+#iGoyome {
+    position: absolute;
+    top: 10px;
+    left: 1447px;
+}
+
+#iBday {
+    position: absolute;
+    top: 55px;
+    left: 1447px;
+}
+
+#iDaisya {
+    position: absolute;
+    top: 101px;
+    left: 1447px;
 }

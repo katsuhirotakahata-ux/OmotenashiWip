@@ -61,6 +61,141 @@ namespace Lexus.Omotenashi.L2Biz.Models
         }
 
         /// <summary>
+        /// 名義人カナを取得
+        /// </summary>
+        /// <param name="item">来店通知チップ情報クラス</param>
+        public string GetMiegiKana(SC9L20115VisitChipData item)
+        {
+            // 新規客の場合
+            if (L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
+            {
+                // 表示無し
+                return string.Empty;
+            }
+
+            return GetKokyakuMei(item.KnOkyakuse, item.KnOkyakume);
+        }
+
+        /// <summary>
+        /// 名義人漢字を取得
+        /// </summary>
+        /// <param name="item">来店通知チップ情報クラス</param>
+        public string GetMiegiMei(SC9L20115VisitChipData item)
+        {
+            return item.KjOkyakum;
+        }
+
+        /// <summary>
+        /// 使用者カナを取得
+        /// </summary>
+        /// <param name="item">来店通知チップ情報クラス</param>
+        public string GetSiyosyaKana(SC9L20115VisitChipData item)
+        {
+            // 新規客の場合
+            if (L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
+            {
+                // 表示無し
+                return string.Empty;
+            }
+
+            // お客様名が同じ場合
+            if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+            {
+                // 表示無し
+                return string.Empty;
+            }
+
+            return GetKokyakuMei(item.KnSiyosei, item.KnSiyomei);
+        }
+
+        /// <summary>
+        /// 使用者漢字を取得
+        /// </summary>
+        /// <param name="item">来店通知チップ情報クラス</param>
+        public string GetSiyosyaMei(SC9L20115VisitChipData item)
+        {
+            // 新規客の場合
+            if (L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
+            {
+                // 表示無し
+                return string.Empty;
+            }
+
+            // お客様名が同じ場合
+            if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+            {
+                // 表示無し
+                return string.Empty;
+            }
+
+            return item.KjSiyom;
+        }
+
+        /// <summary>
+        /// 特記事項を取得
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        public string GetNotices(SC9L20115VisitChipData item)
+        {
+            if (string.IsNullOrWhiteSpace(item.KjKyayobi1) && string.IsNullOrWhiteSpace(item.KjKyayobi2))
+            {
+                return string.Empty;
+            }
+
+            if (!string.IsNullOrWhiteSpace(item.KjKyayobi1) && !string.IsNullOrWhiteSpace(item.KjKyayobi2))
+            {
+                return item.KjKyayobi1.Trim() + "/" + item.KjKyayobi2.Trim();
+            }
+
+            return item.KjKyayobi1 + item.KjKyayobi2;
+        }
+
+        /// <summary>
+        /// SC名を取得
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        public string GetScName(SC9L20115VisitChipData item)
+        {
+            if (string.IsNullOrWhiteSpace(item.KjTanscmei))
+            {
+                return string.Empty;
+            }
+
+            return GetStaffNameOfSei(item.KjTanscmei) + "SC";
+        }
+
+        /// <summary>
+        /// TS名を取得
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        public string GetTsName(SC9L20115VisitChipData item)
+        {
+            if (string.IsNullOrWhiteSpace(item.KjMeka))
+            {
+                return string.Empty;
+            }
+
+            return GetStaffNameOfSei(item.KjMeka) + "TS";
+        }
+
+        /// <summary>
+        /// SC名を取得
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        public string GetColorName(SC9L20115VisitChipData item)
+        {
+            if (string.IsNullOrWhiteSpace(item.MjColor))
+            {
+                return string.Empty;
+            }
+            return "(" + item.MjColor + ")";
+        }
+
+        /// <summary>
         /// 顧客名①を取得
         /// </summary>
         /// <param name="item">来店通知チップ情報クラス</param>
@@ -116,7 +251,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns></returns>
         public string GetVisitChipClassName(string areaType)
         {
-            if (!areaType.Equals("4"))
+            if (!areaType.Equals("00"))
             {
                 return "visitChipInner visitChipDrop";
             }
@@ -144,19 +279,29 @@ namespace Lexus.Omotenashi.L2Biz.Models
         }
 
         /// <summary>
+        /// 引取予定日時を表示用に「mm/dd hh：㎜」形式で取得
+        /// </summary>
+        /// <param name="target">引取予定日時</param>
+        /// <returns>加工後の引取予定日時</returns>
+        public string GetHikitoriDateTime(SC9L20115VisitChipData item)
+        {
+            if (string.IsNullOrWhiteSpace(item.DdUmodori) && string.IsNullOrWhiteSpace(item.TmUmodori))
+            {
+                return string.Empty;
+            }
+
+            return GetHikitoriDate(item.DdUmodori) + " " + GetHikitoriTime(item.TmUmodori);
+        }
+
+        /// <summary>
         /// 引取予定日時を表示用に「mm/dd」形式で取得
         /// </summary>
         /// <param name="target">引取予定日時</param>
         /// <returns>加工後の引取予定日時</returns>
-        public string GetHikitoriDate(string target, bool isRiatenArea)
+        public string GetHikitoriDate(string target)
         {
             // 設定値がない場合の表示値
             string defaultHikitoriDate = string.Empty;
-            if (isRiatenArea)
-            {
-                // 来店エリアの場合
-                defaultHikitoriDate = GetDisplayValueOfDay(DateTime.Now);
-            }
 
             if (string.IsNullOrWhiteSpace(target))
             {
