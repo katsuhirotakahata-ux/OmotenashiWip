@@ -11,16 +11,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
     public interface ISC9L30334Service
     {
         /// <summary>
-        /// 飲み物マスタを表示分を取得する
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <returns>ドリンクマスタリスト</returns>
-        L30313_DrinkData_noda GetTeicyaMasterDisp_noda(CommonKey cmnkey);
-
-
-
-        /// <summary>
         /// 退店客リスト取得
         /// </summary>
         /// <param name="cdKaisya"></param>

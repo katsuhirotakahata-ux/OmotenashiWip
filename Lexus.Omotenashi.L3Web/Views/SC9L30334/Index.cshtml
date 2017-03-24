@@ -10,10 +10,10 @@
 @using Lexus.Omotenashi.L3Biz.Models;
 
 @section css {
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")" />
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30313.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30334.css")" />
+
+    <!-- いずれ消す -->
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30313.css")" />
 
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
@@ -21,6 +21,7 @@
 
 
 @section scripts {
+
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30334.js")"></script>
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
@@ -29,43 +30,35 @@
     @Scripts.Render("~/bundles/SC9L30336")
     @Scripts.Render("~/bundles/SC9L30337")
 
-    <!-- いずれ消す -->
-    @Scripts.Render("~/bundles/riot")
-    <script src="@Url.Content("~/Scripts/SC9L30313.js")"></script>
-    <script src="@Url.Content("~/Scripts/Tag/SC9L30305/taiten-list.tag")" type="riot/tag"></script>
-    <script src="@Url.Content("~/Scripts/Tag/chip.tag")" type="riot/tag"></script>
-    <!-- いずれ消す -->
-
 
 
     <script type="text/javascript">
+        // 変数
+        L30334Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
+        L30334Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
+        L30334Model.Setting.ErrMsg = '@ViewBag.ErrMsg'
 
+        // イベント
         L30334Model.Setting.Action.GetClosedCustomerData = '@Url.Action("GetClosedCustomerData")'
         L30334Model.Setting.Action.RegistInside = '@Url.Action("RegistInside")'
         L30334Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
         L30334Model.Setting.Action.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
 
-        L30334Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
-        L30334Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
-
-        // エラーメッセージ
-        L30313Model.ErrMessage[0] = '@ViewBag.errMsg1';
-        L30313Model.ErrMessage[1] = '@ViewBag.errMsg2';
-        L30313Model.ErrMessage[2] = '@ViewBag.errMsg3';
-        L30313Model.ErrMessage[3] = '@ViewBag.errMsg4';
     </script>
 }
 
-<div class="L30313">
-    <!-- Loading -->
-    <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
-    </div>
+
+<!-- Loading -->
+<div id="L30334-divLoadingIcon">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+</div>
+
+<div id="L30305-main-area" class="L3-Display">
     <div id="CustomerListArea" class="visitScroll" data-detail="1" style="L30336-content_noda">
         @Html.Partial("_CustomerList", Model)
     </div>
-
-    <input type="button" value="復帰" disabled id="hukki" style="width:300px;"/>
-    <input type="button" value="詳細" disabled id="shosai"style="width:300px;"/>
-
+    <input type="button" value="復帰" id="hukki" style="width:300px;"/>
+    <input type="button" value="詳細" id="shosai" style="width:300px;"/>
 </div>
+
+

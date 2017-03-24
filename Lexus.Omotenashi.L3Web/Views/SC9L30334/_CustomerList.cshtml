@@ -4,40 +4,33 @@
     <table id="resultTblDetail">
         <thead>
             <tr class="noda_css">
-                <th style="width:300px;">受付時間</th>
-                <th style="width:300px;">お名前</th>
-                <th style="width:300px;">担当SC</th>
-                <th style="width:300px;">車種</th>
-                <!--<th class="andonTitleSub andonColLine">登録NO</th>-->
-                <th style="width:300px;">来店目的</th>
-                <th style="width:300px;">退店時間</th>
+                <th style="width:100px;">チップNo</th>
+                <th style="width:250px;">受付時間</th>
+                <th style="width:250px;">お名前</th>
+                <th style="width:250px;">担当SC</th>
+                <th style="width:250px;">車種</th>
+                <th style="width:250px;">登録NO</th>
+                <th style="width:250px;">来店目的</th>
+                <th style="width:250px;">退店時間</th>
             </tr>
         </thead>
         <tbody>
 
-        @if (Model == null)
+        @if (Model != null && @Model.taitenCustomers != null)
         {
-            <tr class="noda_css">
-                <td style="width:300px;"></td>
-                <td style="width:300px;"></td>
-                <td style="width:300px;"></td>
-                <td style="width:300px;"></td>
-                <td style="width:300px;"></td>
-            </tr>
-        }
-        else
-        {
-            if (@Model.TaitenCustomer != null)
+            if (@Model.taitenCustomers != null)
             {
-                foreach (var item in @Model.TaitenCustomer)
+                foreach (var item in @Model.taitenCustomers)
                 {
                     <tr class="noda_css" rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr">
-                        <td style="width:300px;">@item.DtUketsike</td>
-                        <td style="width:300px;">@item.NoRchip</td>
-                        <td style="width:300px;">@item.KjTanscmei</td>
-                        <td style="width:300px;">@item.MJSyasyu</td>
-                        <td style="width:300px;">@item.MjMokuteki</td>
-                        <td style="width:300px;">@item.DdTaiten</td>
+                        <td style="width:100px;">@item.NoRchip</td>
+                        <td style="width:250px;">@item.DtUketsike</td>
+                        <td style="width:250px;">@item.KnMeigime</td>
+                        <td style="width:250px;">@item.KjTanscmei</td>
+                        <td style="width:150px;">@item.MJSyasyu</td>
+                        <td style="width:350px;">@item.MjNoToroku</td>
+                        <td style="width:250px;">@item.MjUmokuteki</td>
+                        <td style="width:250px;">@item.DdTaiten</td>
                     </tr>
                 }
             }
