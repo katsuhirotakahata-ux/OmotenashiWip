@@ -40,6 +40,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CautionRepository.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
     <Compile Include="DTO\GoyomeiDTO.cs" />
@@ -52,6 +53,7 @@
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
+    <Compile Include="Interface\ICautionRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
