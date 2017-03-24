@@ -247,10 +247,10 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string TmYotei { get; set; }
 
         /// <summary>
-        /// 来店目的コード（予定）
+        /// 来店目的コード
         /// </summary>
-        [Column("CD_MOKUTEKI_YOTEI")]
-        public string CdMokutekiYotei { get; set; }
+        [Column("CD_MOKUTEKI")]
+        public string CdMokuteki { get; set; }
 
         /// <summary>
         /// 代車車名

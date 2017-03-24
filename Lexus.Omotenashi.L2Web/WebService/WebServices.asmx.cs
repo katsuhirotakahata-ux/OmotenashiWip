@@ -1284,7 +1284,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0 || dto.CdMokutekiYotei == "20")
+                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == "20")
                             {
                                  // 来店予約がない場合、洗車予約取得処理実行
                                  WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
