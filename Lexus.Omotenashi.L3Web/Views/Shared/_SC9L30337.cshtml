@@ -3,9 +3,98 @@
 
 @{
     ViewBag.Title = "_SC9L30337";
+    var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.L3Biz.Common.Enums.ChipType.Main));
+    var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? "/Image/Common/FaceNoImage.jpg" : Model.ImagePath;
+    var dateTime = "--:--";
+    
+    if (Model.OutTime.HasValue)
+    {
+        // 現在日付取得.
+        var today = new DateTime().Date;
+        var outday = Model.OutTime.Value;
+        if (today.Equals(outday.Date))
+        {
+            dateTime = outday.ToString("HH:mm");
+        }
+        else
+        {
+            dateTime = outday.ToString("MM/dd");
+        }
+    }
 }
 
-<div>
-    <img src="@Model.ImagePath" />
-    <div>@Model.Sei @Model.Mei</div>
+<div class="divChip@((Model.IsNameColorChanged) ? " detailed" : "")@((isMain) ? "" : " copy")" draggable="true">
+    <div class="divChipSub">
+        <table class="tblChip">
+            <tr>
+                <td rowspan="3" class="tdImg">
+                    <div class="divImgWrap">
+                        <img class="imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
+                        <img class="imgCompanion" src="/Image/SC9L30337/companion.jpg" draggable="false"  alt="お連れ様" />
+                        <div class="divPorpaseWrap">
+                            <span>@Model.Purpose</span>
+                        </div>
+                    </div>
+                </td>
+                <td colspan="3" class="tdName">
+                    <span>@Model.Name</span>
+                </td>
+                <td class="tdMrMs">
+                    <span>様</span>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="tdModel">
+                    <div class="divModelWrap">
+                        <span>@Model.Vehicle</span>
+                        <div class="divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " hidden" : "")">
+                            <span>@Model.ScName</span>
+                        </div>
+                    </div>
+                </td>
+                <td colspan="2" class="tdNumber">
+                    <span>@Model.Number</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="tdEndTitle">
+                    <span>@((Model.IsOuted) ? "戻り" : "引渡")</span>
+                </td>
+                <td colspan="3" class="tdEndDateTime">
+                    <span>@dateTime</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="divCopyChip">
+        <span>Copy</span>
+    </div>
+    <img class="imgCheck hidden" src="/Image/SC9L30337/check.png" draggable="false" />
+    <div class="divWarning hidden">
+        <span>再呈茶</span>
+    </div>
+    <div class="divCompanionList displayNone">
+        <table>
+            <tr>
+                <td>
+                    <div class="divSubCompanionList">
+                        <table class="tblCompanionList">
+                            <tr>
+
+                                @foreach (var companion in Model.Companions)
+                                {
+                                    <td>
+                                        <img class="imgUserIcon" src="@companion.ImagePath" alt="顔写真" />
+                                    </td>
+                                }
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+                <td>
+                    <img class="imgClose" src="/Image/SC9L30337/check.png" draggable="false" />
+                </td>
+            </tr>
+        </table>
+    </div>
 </div>

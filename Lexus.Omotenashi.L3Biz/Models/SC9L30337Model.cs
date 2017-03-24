@@ -13,6 +13,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     public class SC9L30337Model
     {
         #region 主キー
+
         /// <summary>
         /// 来店通知ID
         /// </summary>
@@ -21,7 +22,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// チップNo
         /// </summary>
         public decimal ChipNo { get; set; }
+
         #endregion 主キー
+
+        /// <summary>
+        /// カスタマーNO
+        /// </summary>
+        public decimal CustomerNo { get; set; }
 
         /// <summary>
         /// チップ種別
@@ -34,15 +41,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string ImagePath { get; set; }
 
         /// <summary>
-        /// 姓
+        /// 名前
         /// </summary>
-        public string Sei { get; set; }
-
-        /// <summary>
-        /// 名
-        /// </summary>
-        public string Mei { get; set; }
-
+        public string Name { get; set; }
+        
         /// <summary>
         /// 車名
         /// </summary>
@@ -52,6 +54,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 整理番号
         /// </summary>
         public string Number { get; set; }
+
+        /// <summary>
+        /// 応対SC社員コード
+        /// </summary>
+        public string ScCode { get; set; }
+
+        /// <summary>
+        /// 応対SC社員名
+        /// </summary>
+        public string ScName { get; set; }
 
         /// <summary>
         /// 特記事項
@@ -64,26 +76,88 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Purpose { get; set; }
 
         /// <summary>
-        /// 受付日時
-        /// </summary>
-        public DateTime InTime { get; set; }
-
-        /// <summary>
         /// 引渡予定・戻り時間
         /// </summary>
         public DateTime? OutTime { get; set; }
 
         /// <summary>
+        /// 作業完了フラグ
+        /// </summary>
+        public bool IsCompleted { get; set; }
+
+        /// <summary>
+        /// お客様名色変更フラグ
+        /// </summary>
+        public bool IsNameColorChanged { get; set; }
+
+        /// <summary>
+        /// 次回呈茶時間
+        /// </summary>
+        public DateTime NextTeaTime { get; set; }
+
+        /// <summary>
+        /// 作業完了チェックフラグ
+        /// </summary>
+        public bool IsCheckCompleted { get; set; }
+
+        /// <summary>
+        /// 作業遅延チェックフラグ
+        /// </summary>
+        public bool IsCheckDelayed { get; set; }
+
+        /// <summary>
+        /// 呈茶チェックフラグ
+        /// </summary>
+        public bool IsCheckTeaTime { get; set; }
+
+        /// <summary>
+        /// 外出フラグ
+        /// </summary>
+        public bool IsOuted { get; set; }
+
+        /// <summary>
         /// 同伴者画像リスト
         /// </summary>
-        public IEnumerable<string> CompanionImages { get; set; }
+        public IEnumerable<SC9L30337Companion> Companions { get; set; }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30337Model()
         {
-            CompanionImages = new List<string>();
+            Companions = new List<SC9L30337Companion>();
+        }
+    }
+
+    /// <summary>
+    /// 同伴者データ
+    /// </summary>
+    public class SC9L30337Companion
+    {
+        /// <summary>
+        /// カスタマーNO
+        /// </summary>
+        public decimal CustomerNo { get; set; }
+
+        /// <summary>
+        /// 顔画像パス
+        /// </summary>
+        public string ImagePath { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30337Companion()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30337Companion(decimal CustomerNo, string ImagePath)
+        {
+            this.CustomerNo = CustomerNo;
+            this.ImagePath = ImagePath;
         }
     }
 }

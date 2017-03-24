@@ -1,1 +1,240 @@
-﻿
+﻿/* 共通 */
+.hidden {
+    visibility: hidden;
+}
+.displayNone {
+    display: none;
+}
+.top {
+    top: 0px;
+}
+.right {
+    right: 0px;
+}
+.bottom {
+    bottom: 0px;
+}
+.left {
+    left: 0px;
+}
+
+
+/* 全体 */
+.divChip {
+    position: relative;
+    margin: 16px;
+    height: 100px;
+    width: 260px;
+    border: 2px solid #515151;
+    font-size: large;
+    font-family: "Meiryo UI", Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    border-radius: 3px;
+    
+    background: -prefix-linear-gradient(bottom, black,
+                                              rgba(27, 27, 27, 0.42));
+    background: linear-gradient(to top, black,
+                                          rgba(27, 27, 27, 0.42));
+}
+
+.divChip.selected {
+    background: rgba(255, 255, 255, 0.83);
+    color: black;
+}
+
+.divChipSub {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
+    left: 4px;
+}
+.tblChip {
+    height: 100%;
+    width: 100%;
+}
+.tdImg {
+    height: 88px;
+    width: 92px;
+}
+.tdName, .tdModel, .tdEndtitle {
+    text-align: left;
+}
+.tdMrMs, .tdNumber, .tdEndDateTime {
+    text-align: right;
+}
+.tdName {
+    width: auto;
+    font-size: 16pt;
+    vertical-align: bottom;
+}
+.tdMrMs {
+    width: 18px;
+    vertical-align: bottom;
+}
+.tdModel {
+    width: 98px;
+}
+.tdNumber {
+    width: 36px;
+}
+.tdEndTitle {
+    width: 38px;
+}
+.tdEndDateTime {
+    width: auto;
+    text-align: center;
+}
+
+
+/* 画像 */
+.divImgWrap {
+    position: relative;
+    height: 88px;
+    width: 88px;
+}
+.imgUserIcon {
+    height: 88px;
+    width: 88px;
+}
+
+/* 同伴者 */
+.imgCompanion {
+    position: absolute;
+    left: 2px;
+    bottom: 32px;
+    height: 30px;
+    width: 30px;
+    cursor: pointer;
+}
+
+/* 目的 */
+.divPorpaseWrap {
+    position: absolute;
+    left: 0px;
+    bottom: 0px;
+    height: 30px;
+    width: 88px;
+    background-color: #404040;
+    text-align: center;
+}
+.divPorpaseWrap > span {
+    height: 30px;
+    line-height: 30px;
+}
+
+/* 型式 */
+.divModelWrap {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+/* 応対SC */
+.divScWrap {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    bottom: 0px;
+    right: 0px;
+    background-color: #284870;
+}
+
+/* 名前 */
+.detailed .tdName, .detailed .tdMrMs {
+    color: #E2D000;
+}
+
+
+/* コピー */
+.divCopyChip {
+    visibility: hidden;
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
+    font-size: x-large;
+    font-weight: bold;
+    color: yellow;
+    height: 60px;
+    width: 156px;
+    text-align: center;
+}
+.divCopyChip span {
+    height: 60px;
+    line-height: 60px;
+}
+
+/* チェック */
+.imgCheck {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    height: 30px;
+    width: 30px;
+}
+
+/* 警告 */
+.divWarning {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    left: 0px;
+    background-color: rgba(255, 0, 0, 0.43);
+}
+.divWarning > span {
+    position: absolute;
+    height: 100px;
+    width: 100%;
+    line-height: 100px;
+    text-align: center;
+    font-size: x-large;
+    font-weight: bold;
+}
+
+/* 同伴者リスト */
+.divCompanionList {
+    position: absolute;
+    width: auto;
+    max-width: 400px;
+    height: 130px;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+}
+.imgClose {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* コピーチップ */
+.copy .divCopyChip {
+    visibility: visible;
+}
+.copy .divPorpaseWrap {
+    visibility: hidden;
+}
+.copy .divModelWrap {
+    visibility: hidden;
+}
+.copy .tdNumber {
+    visibility: hidden;
+}
+.copy .tdEndTitle {
+    visibility: hidden;
+}
+.copy .tdEndDateTime {
+    visibility: hidden;
+}
+.copy .imgCompanion {
+    visibility: hidden;
+}
+.copy .divCheckWrap {
+    visibility: hidden;
+}
+.copy .divWarning {
+    visibility: hidden;
+}

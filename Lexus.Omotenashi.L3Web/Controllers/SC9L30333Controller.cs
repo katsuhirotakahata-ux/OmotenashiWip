@@ -78,17 +78,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var chip = new SC9L30337Model();
             chip.Id = 1;
             chip.ChipNo = 1;
-            chip.Sei = "姓";
-            chip.Mei = "名";
-            chip.Purpose = "サービス";
-            chip.InTime = DateTime.Now;
-            chip.OutTime = chip.InTime.AddHours(1);
+            chip.Name = "織田 信長";
+            chip.Purpose = "ｵｲﾙ交換";
+            chip.OutTime = new DateTime().AddHours(2);
             chip.Vehicle = "LX";
-            chip.Number = "0000";
+            chip.Number = "1234";
             chip.ImagePath = "/Image/Common/FaceNoImage.jpg";
-            chip.CompanionImages = new[] {
-                "/Image/Common/FaceNoImage.jpg",
-                "/Image/Common/FaceNoImage.jpg"
+            chip.Companions = new List<SC9L30337Companion> {
+                new SC9L30337Companion(2, "/Image/Common/FaceNoImage.jpg")
             };
 
             var chips = new List<SC9L30337Model>();
