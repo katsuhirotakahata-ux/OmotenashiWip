@@ -446,15 +446,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
-        public string Leave(decimal NotifyVisitID, decimal LeaveTime, string CancelFlag)
+        public string Leave(decimal NotifyVisitID, DateTime? LeaveTime, string CancelFlag)
         {
             // 来店通知ID
             if (NotifyVisitID == 0)
             {
                 throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
             }
+            // 来店通知ID
+            if (string.IsNullOrEmpty(CancelFlag))
+            {
+                throw new ArgumentException("Invalid value of argument [CancelFlag]");
+            }
+            else {
+                // 退店日時
+                if (CancelFlag == "0" && LeaveTime == null)
+                {
+                    throw new ArgumentException("Invalid value of argument [LeaveTime]");
+                }
+            }
 
+            // 退店処理
+            if (CancelFlag == "0")
+            {
 
+            }
+            else if (CancelFlag == "1")
+            { 
+            
+            }
             return ResultCode.Success;
         }
 
