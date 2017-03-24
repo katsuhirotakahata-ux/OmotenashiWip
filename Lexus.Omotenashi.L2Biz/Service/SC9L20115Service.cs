@@ -176,7 +176,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             SC9L20115FaceAreaData data = new SC9L20115FaceAreaData();
-            data.FaceChipList = list;
+            //data.FaceChipList = list;
 
             // 顔画像パス構築
             string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
