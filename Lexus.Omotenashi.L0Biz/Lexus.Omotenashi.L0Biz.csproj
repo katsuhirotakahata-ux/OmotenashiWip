@@ -88,6 +88,9 @@
     <Compile Include="Models\OmotenashiKokyakuModel.cs" />
     <Compile Include="Models\OmotenashiSyaryoModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
+    <Compile Include="Models\SC9L00149Model.cs" />
+    <Compile Include="Models\SC9L00149Reservation.cs" />
+    <Compile Include="Models\SC9L00149ReservationDetail.cs" />
     <Compile Include="Models\SC9L00227Model.cs" />
     <Compile Include="Models\SC9L00402Detail.cs" />
     <Compile Include="Models\SC9L00402Model.cs" />
@@ -107,12 +110,14 @@
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\Interface\ISC9L00149Service.cs" />
     <Compile Include="Service\Interface\ISC9L00225Service.cs" />
     <Compile Include="Service\Interface\IDetailCommonHeaderService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
     <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
+    <Compile Include="Service\SC9L00149Service.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
     <Compile Include="Service\VehicleWashScheduleService.cs" />

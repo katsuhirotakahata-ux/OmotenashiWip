@@ -33,8 +33,8 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 登録ＮＯ業態コード(表示)
         /// </summary>
-        [Column("CD_NOGYOTAI")]
-        public string KbNosgyotai { get; set; }
+        [Column("CD_NOGYOTAID")]
+        public string KbNosgyotaid { get; set; }
 
         /// <summary>
         /// 登録ＮＯ整理番号
@@ -47,6 +47,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_CSTMR")]
         public Decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 基幹顧客ID
+        /// </summary>
+        [Column("CD_DCSTMR")]
+        public string CdDcstmr { get; set; }
 
         /// <summary>
         /// お客様カナ姓
@@ -75,7 +81,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 車名
         /// </summary>
-        [Column("MJ_SYASYU")]
+        [Column("MJ_SYAMEI")]
         public string MjSyasyu { get; set; }
 
         /// <summary>
@@ -105,20 +111,20 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 担当営業
         /// </summary>
-        [Column("STAFF")]
-        public string Staff { get; set; }
+        [Column("SYAINSEIYAKU")]
+        public string SyainseiYaku { get; set; }
 
         /// <summary>
-        /// 購入店舗
+        /// 担当店
         /// </summary>
         [Column("KJ_TENTANMS")]
         public string KjTentanms { get; set; }
 
         /// <summary>
-        /// 受付日時
+        /// 受付日時(YYYY/MM/DD)
         /// </summary>
         [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        public string DtUketsike { get; set; }
 
         /// <summary>
         /// 受付時来店目的名称
@@ -167,5 +173,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_TENPO")]
         public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 属性名
+        /// </summary>
+        [Column("MJ_KYAKUZOKUSEI")]
+        public string MjKyakuzokusei { get; set; }
+
     }
 }

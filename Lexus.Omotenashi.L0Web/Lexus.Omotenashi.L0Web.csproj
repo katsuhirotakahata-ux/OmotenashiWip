@@ -154,6 +154,7 @@
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
+    <Compile Include="Controllers\SC9L00149Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -168,6 +169,7 @@
     <Content Include="Content\OC9L00229.css" />
     <Content Include="Content\SC9L00227.css" />
     <Content Include="Content\SC9L00228.css" />
+    <Content Include="Content\SC9L00149.css" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\calendarDayButton.png" />
     <Content Include="Image\calendarDayButton2.png" />
@@ -268,6 +270,12 @@
     <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\Common\FaceReset.png" />
     <Content Include="Image\e_care.png" />
+    <Content Include="Image\infoIconBirthday_xs.png" />
+    <Content Include="Image\infoIconDaisya_xs.png" />
+    <Content Include="Image\infoIconEcare_xs.png" />
+    <Content Include="Image\infoIconMaintenance_xs.png" />
+    <Content Include="Image\infoIconShin_xs.png" />
+    <Content Include="Image\infoicon_xs.png" />
     <Content Include="Image\lexus_e-crb_logo.png" />
     <Content Include="Image\infoicon.png" />
     <Content Include="Image\infoIconBirthday.png" />
@@ -374,6 +382,7 @@
     <Content Include="Views\Shared\_OC9L00229.cshtml" />
     <Content Include="Views\SC9L00228\Index.cshtml" />
     <Content Include="Views\SC9L00227\Index.cshtml" />
+    <Content Include="Views\SC9L00149\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
