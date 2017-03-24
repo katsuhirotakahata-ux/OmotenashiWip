@@ -30,6 +30,7 @@
 }
 
 @section scripts {
+    @Scripts.Render("~/bundles/jqueryui")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
     @Scripts.Render("~/bundles/SC9L30333")

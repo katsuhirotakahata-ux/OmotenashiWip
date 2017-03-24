@@ -222,6 +222,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
         }
 
+        /// <summary>
+        /// 来店者情報取得(エリア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area)
+        {
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(FUNC_ID, cp.cdKaisya, cp.cdTenpo, area))
+            {
+                yield return new SC9L30337Model()
+                {
+                    Id = row.CdRtt,
+                    ChipNo = row.NoRaitenChip,
+                    ChipType = row.KbRaitenChip,
+                    AreaCode = row.CdTenpoArea,
+                    TableNo = row.NoTable,
+                    ImagePath = string.IsNullOrEmpty(row.MjSkaoimg) ? "/image/common/facenoimage.jpg" : row.MjSkaoimg,
+                    InTime = row.DtUketsike,
+                    OutTime = Util.ConvDbDate(row.DdUmodori, row.TmUmodori),
+                    Name = row.KjSiyom,
+                    Number = row.NoNoseiri,
+                    Vehicle = row.MjSyasyu,
+                    Purpose = row.MjUmokuteki,
+                    Note = row.MjMem,
+                    IsNameColorChanged = false,
+                    IsOuted = false,
+                    NextTeaTime = null,
+                    CustomerNo = row.CdCstmr
+                };
+            }
+        }
 
         #region private method
 

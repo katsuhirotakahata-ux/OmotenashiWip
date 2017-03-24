@@ -24,5 +24,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdFloor"></param>
         /// <returns></returns>
         IEnumerable<SC9L30333_DTO> GetVisitorInFloor(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
+
+        /// <summary>
+        /// 来店者情報(エリア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdArea"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30333_DTO> GetVisitorInArea(string funcId, string cdKaisya, string cdTenpo, string cdArea);
     }
 }

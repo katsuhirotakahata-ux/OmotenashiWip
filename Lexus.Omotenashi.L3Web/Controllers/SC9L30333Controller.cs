@@ -13,7 +13,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 {
     public class SC9L30333Controller : BaseController<SC9L30333Model>
     {
-
+        /// <summary>
+        /// 機能ID
+        /// </summary>
         private const string FUNC_ID = "SC9L30333";
 
         private CommonKey _ck = null;
@@ -34,6 +36,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 共通パラメータ
+        /// </summary>
         private CommonParameter CommonParam
         {
             get
@@ -59,17 +64,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index()
         {
             // フロア
-            var floor = Request.Params["Floor"];
-            if (floor == null)
-            {
-                floor = "01";
-            }
-            Floor fl = Context.SC9L30333.GetFloorData(CommonParam, floor);
+            var floorCd = GetFloor();
+            Floor floor = Context.SC9L30333.GetFloorData(CommonParam, floorCd);
 
             var model = new SC9L30333Model();
             model.CdKaisya = CommonKey.KaisyaCd;
             model.CdTenpo = CommonKey.TenpoCd;
-            model.ShowOutButton = fl.ShowOutButton;
+            model.ShowOutButton = floor.ShowOutButton;
 
             // タブ
             model.Tab = Context.SC9L30333.GetTabMaster(CommonParam);
@@ -77,7 +78,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.SC9L30336Model = model.Tab;
 
             // エリア取得
-            model.Areas = Context.SC9L30333.GetAllAreaData(CommonParam, floor).ToList();
+            model.Areas = Context.SC9L30333.GetAllAreaData(CommonParam, floorCd).ToList();
 
             // テーブル取得
             var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, CommonParam);
@@ -93,7 +94,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             // 来店者情報取得
-            var visitors = Context.SC9L30333.GetVisitorInFloor(CommonParam, floor);
+            var visitors = Context.SC9L30333.GetVisitorInFloor(CommonParam, floorCd);
             foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
             {
                 foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
@@ -125,7 +126,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // レイアウト取得
             var layoutId = Context.SC9L30333.GetLayoutId(CommonParam, UserInfo.CdSyain);
-            model.Layout = Context.SC9L30333.GetLayout(CommonParam, floor, layoutId);
+            model.Layout = Context.SC9L30333.GetLayout(CommonParam, floorCd, layoutId);
             foreach (var l in model.Layout.DispAreas)
             {
                 var m = model.Areas.SingleOrDefault(a => a.Id == l.AreaCd);
@@ -136,18 +137,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             // 移動ボタン取得
-            model.Buttons = Context.SC9L30333.GetButtons(CommonParam, floor);
+            model.Buttons = Context.SC9L30333.GetButtons(CommonParam, floorCd);
 
             return View(model);
-        }
-
-        /// <summary>
-        /// 全エリアのデータ取得
-        /// </summary>
-        /// <returns></returns>
-        public ActionResult GetAllAreaData()
-        {
-            return Json(0);
         }
 
         /// <summary>
@@ -157,7 +149,56 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         public ActionResult GetAreaData(string areaCd)
         {
-            return Json(0);
+            // フロア
+            var floorCd = GetFloor();
+
+            // エリア取得
+            var areas = Context.SC9L30333.GetAllAreaData(CommonParam, floorCd).ToList();
+
+            // テーブル取得
+            var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, CommonParam);
+            foreach (var group in tables.GroupBy(t => t.Area))
+            {
+                var a = areas.SingleOrDefault(row => row.Id == group.Key);
+                if (null != a)
+                {
+                    var list = group.ToList();
+
+                    a.Tables = list;
+                }
+            }
+
+            // 来店者情報取得
+            var visitors = Context.SC9L30333.GetVisitorInArea(CommonParam, areaCd);
+            foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
+            {
+                foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
+                {
+                    var ga = areas.SingleOrDefault(a => a.Id == areaGroup.Key);
+                    if (ga != null)
+                    {
+                        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
+                        {
+                            var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
+                            if (gt != null)
+                            {
+                                gt.Chips = tableGroup.ToList();
+                            }
+                        }
+                        else
+                        {
+                            if (ga.Tables.Count() == 0)
+                            {
+                                var table = new Table();
+                                table.Area = areaGroup.Key;
+                                ga.Tables.Add(table);
+                            }
+                            ga.Tables[0].Chips = ga.Tables[0].Chips.Concat(tableGroup).ToList();
+                        }
+                    }
+                }
+            }
+            return PartialView("Area", areas.First());
         }
 
         /// <summary>
@@ -168,7 +209,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         public ActionResult GetTableData(string areaCd, string tableId)
         {
-            return Json(0);
+            return PartialView("Table", new Table());
         }
 
         /// <summary>
@@ -179,7 +220,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         public ActionResult GetChipData(decimal rttId, decimal chipNo)
         {
-            return Json(0);
+            return PartialView("_SC9L30337", new SC9L30337Model());
+        }
+
+        /// <summary>
+        /// パラメータからフロアコードを取得
+        /// </summary>
+        /// <returns></returns>
+        private string GetFloor()
+        {
+            // フロア
+            var floor = Request.Params["Floor"];
+            if (floor == null)
+            {
+                floor = "01";
+            }
+            return floor;
         }
     }
 }

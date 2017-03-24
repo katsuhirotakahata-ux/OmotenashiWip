@@ -1,8 +1,13 @@
-﻿body {
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
     box-sizing: border-box;
 }
 
 .L30333-btn {
+    flex: 0 0 auto;
     border-radius: 5px;
     border-width: 2px;
     border-style: solid;
@@ -22,6 +27,7 @@
 }
 
 .L30333-left {
+    box-sizing: border-box;
     display: flex;
     flex: 1 1 274px;
     flex-direction: column;
@@ -31,7 +37,9 @@
     box-sizing: border-box;
     flex: 1 1 1640px;
     margin: 0;
+    margin-top: -2px;
     padding: 0;
+    padding-bottom: 5px;
     height: 100%;
 }
 
@@ -115,10 +123,13 @@
 }
 
 .L30333-area-chips {
+    align-content: flex-start;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    justify-contents: flex-start;
     overflow-y: scroll;
+    height: 100%;
 }
 
 .L30333-area-table {
