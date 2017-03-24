@@ -1,50 +1,11 @@
 ﻿using System;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
+/// <summary>
+/// お客様行先管理画面(退店客リストタブ)
+/// </summary>
 namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
 {
-    /// <summary>
-    /// お客様行先管理画面(退店客リストタブ)
-    /// </summary>
-    public class SC9L30334_DTO
-    {
-        /// <summary>
-        /// ドリンクID
-        /// </summary>
-        [Column("CD_DRINK")]
-        public string cdDrink { get; set; }
-
-        /// <summary>
-        /// ドリンク名称
-        /// </summary>
-        [Column("MJ_DNAME")]
-        public string drinkName { get; set; }
-
-        /// <summary>
-        /// ドリンク名称(アップルウォッチ用)
-        /// </summary>
-        [Column("MJ_DNAMEA")]
-        public string drinkNameAW { get; set; }
-
-        /// <summary>
-        /// 表示順番
-        /// </summary>
-        [Column("NU_DISPORDR")]
-        public string dispOrder { get; set; }
-
-        /// <summary>
-        /// 表示区分(1:表示、0:非表示)
-        /// </summary>
-        [Column("KB_DISP")]
-        public string kbDisp { get; set; }
-
-        /// <summary>
-        /// 削除区分(1:削除、0:使用)
-        /// </summary>
-        [Column("KB_DELETE")]
-        public string isDelete { get; set; }
-    }
-
     /// <summary>
     /// 退店客情報DTO
     /// </summary>
@@ -63,16 +24,16 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         public decimal NoRchip { get; set; }
 
         /// <summary>
-        /// チップ区分
-        /// </summary>
-        [Column("KB_RCHIP")]
-        public string KbRchip { get; set; }
-
-        /// <summary>
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
         public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        [Column("DT_UKETSIKE")]
+        public DateTime DtUketsike { get; set; }
 
         /// <summary>
         /// お客様名同一フラグ(0:別/1:同一)
@@ -99,40 +60,52 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         public string KnSiyosei { get; set; }
 
         /// <summary>
-        /// 新規フラグ
-        /// </summary>
-        [Column("FG_NEW")]
-        public string FgNew { get; set; }
-
-        /// <summary>
         /// 使用者カナ名
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string KnSiyomei { get; set; }
 
         /// <summary>
-        /// 受付日時
+        /// 新規フラグ
         /// </summary>
-        [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        [Column("FG_NEW")]
+        public string FgNew { get; set; }
 
         /// <summary>
-        /// 受付時戻り予定日
+        /// 担当SC社員名
         /// </summary>
-        [Column("DD_UMODORI")]
-        public string DdUmodori { get; set; }
+        [Column("KJ_TANSCMEI")]
+        public string KjTanscmei { get; set; }
 
         /// <summary>
-        /// 受付時戻り予定時間
-        /// </summary>
-        [Column("TM_UMODORI")]
-        public string TmUmodori { get; set; }
-
-        /// <summary>
-        /// 車両ID
+        /// 車名
         /// </summary>
         [Column("MJ_SYASYU")]
         public string MjSyasyu { get; set; }
+
+        /// <summary>
+        /// カラー名称
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string MjColor { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string KjRikusim { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ車種区分
+        /// </summary>
+        [Column("KB_NOSYASYU")]
+        public string KbnNouSyasyu { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ業態コード(表示)
+        /// </summary>
+        [Column("CD_NOGYOTAI")]
+        public string CdNoGyotai { get; set; }
 
         /// <summary>
         /// 整理番号
@@ -141,124 +114,15 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         public string NoNoseiri { get; set; }
 
         /// <summary>
-        /// 受付ステータス
-        /// </summary>
-        [Column("UKETUKE_ST")]
-        public string UketukeStatus { get; set; }
-
-        /// <summary>
-        /// 来店通知来店目的
-        /// </summary>
-        [Column("MJ_RTMOKUTEKI")]
-        public string MjRtmokuteki { get; set; }
-
-        /// <summary>
-        /// 受付時来店目的コード
-        /// </summary>
-        [Column("CD_UMOKUTEKI")]
-        public string CdUmokuteki { get; set; }
-
-        /// <summary>
-        /// 来店目的/入庫区分
+        /// 受付時来店目的名称
         /// </summary>
         [Column("MJ_UMOKUTEKI")]
         public string MjUmokuteki { get; set; }
 
         /// <summary>
-        /// テーブルNo
-        /// </summary>
-        [Column("CD_TABLENO")]
-        public string CdTableNo { get; set; }
-
-        /// <summary>
-        /// 応対SC社員名
-        /// </summary>
-        [Column("KJ_TANSCMEI")]
-        public string KjTanscmei { get; set; }
-
-        /// <summary>
-        /// 特記事項有無フラグ
-        /// </summary>
-        [Column("FG_TOKUBETU")]
-        public string FgTokubetu { get; set; }
-
-        /// <summary>
-        /// 留意事項有無フラグ
-        /// </summary>
-        [Column("FG_RYUUI")]
-        public string FgRyuui { get; set; }
-
-        /// <summary>
-        /// TODO ID (NULL:TODOなし/その他:TODO ID)
-        /// </summary>
-        [Column("CD_TODOID")]
-        public string CdTodoId { get; set; }
-
-        /// <summary>
-        /// 誕生日フラグ
-        /// </summary>
-        [Column("FG_TANJYOBI")]
-        public string FgTanjyobi { get; set; }
-
-        /// <summary>
-        /// 引渡年月日
-        /// </summary>
-        [Column("DD_HKYOTEI")]
-        public string DdHkyotei { get; set; }
-
-        /// <summary>
-        /// 引渡時間
-        /// </summary>
-        [Column("TM_HKYOTEI")]
-        public string TmHkyotei { get; set; }
-
-        /// <summary>
-        /// 作業状況
-        /// </summary>
-        [Column("CD_STTSWORK")]
-        public string CdStatusWork { get; set; }
-
-        /// <summary>
         /// 退店日時
         /// </summary>
         [Column("DD_TAITEN")]
-        public DateTime? DdTaiten { get; set; }
+        public DateTime DdTaiten { get; set; }
     }
-
-    /// <summary>
-    /// 退店客画像情報DTO
-    /// </summary>
-    public class SC9L30334_VisitorImg_DTO
-    {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
-
-        /// <summary>
-        /// 顔通知ID
-        /// </summary>
-        //[Column("CD_KAOTUTI")]
-        //public decimal CdKaotuti { get; set; }
-
-        /// <summary>
-        /// 顧客ID
-        /// </summary>
-        [Column("CD_CSTMR")]
-        public decimal CdCstmr { get; set; }
-
-        /// <summary>
-        /// 続柄区分
-        /// </summary>
-        //[Column("KB_ZOKUGARA")]
-        //public string KbZokugara { get; set; }
-
-        /// <summary>
-        /// 顔画像(S)パス
-        /// </summary>
-        [Column("MJ_SKAOIMG")]
-        public string MjSkaoimg { get; set; }
-    }
-
 }
