@@ -219,6 +219,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\background1.png">
       <Link>Image\background1.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\button_blue.png">
+      <Link>Image\button_blue.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>
@@ -557,7 +560,7 @@
     <Content Include="Views\SC9L30333\Area.cshtml" />
     <Content Include="Views\SC9L30333\Table.cshtml" />
     <Content Include="Views\SC9L30333\Button.cshtml" />
-    <Content Include="Views\SC9L30334\_CustomerList.cshtml" />    
+    <Content Include="Views\SC9L30334\_CustomerList.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>
@@ -576,6 +579,8 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Image\SC9L30332\" />
+    <Folder Include="Image\SC9L30333\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />

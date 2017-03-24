@@ -1,2 +1,31 @@
 ﻿body {
 }
+
+.L30332_body {
+    height:100%;
+    width:100%;
+}
+
+.L30332_TFloorArea {
+    display:inline-block;
+    height:100%;
+    background-color:transparent;
+}
+
+.L30332_TFloor8 {
+    display:inline-block;
+    height:100%;
+    width:12.5%;
+    background-color:transparent;
+}
+
+.L30332_TFloorArea8 {
+    height:78%;
+    width:100%;
+    background-color:transparent;
+}
+
+.L30332_BtnTaiten {
+    height:20%;
+    width:100%;
+}

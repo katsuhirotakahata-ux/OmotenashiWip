@@ -1,5 +1,78 @@
-﻿@{
-    ViewBag.Title = "index";
+﻿@using Lexus.Omotenashi.Common.Constant
+@using Lexus.Omotenashi.L3Biz.Common.Enums
+@using Lexus.Omotenashi.L3Biz.Models.SC9L30332
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30332Model
+
+@{
+    ViewBag.Title = "Customer Info Board";
+    Layout = "~/Views/Shared/_SC9L30336.cshtml";   // タブ
 }
 
-<h2>index</h2>
+@section css {
+    @Styles.Render("~/Content/SC9L30336")
+    @Styles.Render("~/Content/SC9L30337")
+    @Styles.Render("~/Content/SC9L30332")
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/SC9L30336")
+    @Scripts.Render("~/bundles/SC9L30337")
+    @Scripts.Render("~/bundles/SC9L30332")
+}
+
+<div class="L30332_body">
+
+    @{ 
+        const int MaxAreaCnt = 8;
+
+        bool initFlg = false;
+        int cnt = 0;
+        int eightAreaIdx = 0;
+        string selTFloor = "";              // 表示するフロア
+
+        if (Model.Layout.Count > 0 ) {      // レイアウト設定
+            selTFloor = Model.Layout[0].cdTFloor;
+        }
+        
+        // 汎用エリア 1～7を割り当てる
+        for (int i = 0; i < Model.Layout.Count; i++) 
+        {
+            bool crtHtml = false;
+            if (Model.Layout[i].setNo == MaxAreaCnt) { eightAreaIdx = i; }
+            if (i > MaxAreaCnt) { continue; }
+            
+            // 同一フロア
+            if (selTFloor == Model.Layout[i].cdTFloor){
+                cnt += 1;
+            }
+            // 違うフロア
+            else {
+                crtHtml = true;
+            }
+
+            if (crtHtml == true) {
+                int iWidth = (int)(cnt * 12.4); 
+                string sWidth = iWidth.ToString() + "%;";
+                if (initFlg == false)
+                {
+                    sWidth = sWidth + " margin-left:0.5%;";
+                    initFlg = true;
+                }
+                <div class="L30332_TFloorArea" style="width:@sWidth">
+
+                </div>
+                selTFloor = Model.Layout[i].cdTFloor;
+                cnt = 1;
+            }
+        }
+        <div class="L30332_TFloor8">
+            <div class="L30332_TFloorArea8">
+
+            </div>
+            <div class="L30332_BtnTaiten">
+                <img src="~/Image/SC9L30305/walk1.png" />
+            </div>
+        </div>
+    }
+</div>
