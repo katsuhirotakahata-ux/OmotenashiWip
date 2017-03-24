@@ -1,0 +1,280 @@
+﻿using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    /// <summary>
+    /// 来店目的確認・登録サービス
+    /// </summary>
+    public class PurposeService : BaseService<L0ServiceContext, L0DbAccessContext>, IPurposeService
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
+        public PurposeService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+
+        /// <summary>
+        /// サービスの来店目的コード
+        /// </summary>
+        private const string MOKUTEKI_CD_SERVICE = "10";
+
+        /// <summary>
+        /// 詳細画面で表示する来店目的コードリストを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public List<string> GetMokutekiCdList(string cdKaisya, string cdTenpo)
+        {
+            var dtoList = DbContext.PurposeRepository.GetMokutekiCdList(cdKaisya, cdTenpo);
+            return dtoList.Select(dto => dto.CdMokuteki).ToList();
+        }
+
+        /// <summary>
+        /// 来店目的情報リストを取得します。
+        /// </summary>
+        /// <remarks>
+        /// 複数来店目的対応を考慮して List を戻しているが、
+        /// 現在は必ず 1 件のデータになっている。
+        /// </remarks>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public List<PurposeModel> GetPurposeList(decimal? cdYoyaku, decimal? cdRtt)
+        {
+            var list = new List<PurposeModel>();
+
+            if (cdRtt.HasValue && cdRtt.Value != 0)
+            {
+                // 来店通知からデータ取得
+                list.Add(CreatePurposeFromRaiten(cdRtt.Value));
+            }
+            else if (cdYoyaku.HasValue && cdYoyaku.Value != 0)
+            {
+                // 来店予定からデータ取得
+                list.Add(CreatePurposeFromReservation(cdYoyaku.Value));
+            }
+            else
+            {
+                // 新規予定作成
+                list.Add(CreateNewPurpose());
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// 来店予定から来店目的情報を生成します。
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        private PurposeModel CreatePurposeFromReservation(decimal cdYoyaku)
+        {
+            var dto = DbContext.PurposeRepository.GetPurposeFromReservation(cdYoyaku);
+            if (dto == null)
+            {
+                throw new ArgumentException("cdYoyaku");
+            }
+
+            PurposeModel purpose = new PurposeModel();
+            purpose.CdYoyaku = decimal.Parse(dto.CdYoyaku);
+            purpose.CdKaisya = dto.CdKaisya;
+            purpose.CdTenpo = dto.CdTenpo;
+            if (!string.IsNullOrEmpty(dto.CdCstmr))
+            {
+                purpose.CdCstmr = decimal.Parse(dto.CdCstmr);
+            }
+            if (!string.IsNullOrEmpty(dto.CdVcl))
+            {
+                purpose.CdVcl = decimal.Parse(dto.CdVcl);
+            }
+            purpose.DdRaiten = dto.DtYoyaku;
+            purpose.TmRaiten = dto.TmYotei;
+            purpose.CdMokuteki = dto.CdMokuteki;
+            purpose.MjMokua = dto.MjMokua;
+            purpose.MjMokup = dto.MjMokup;
+            purpose.DdModori = dto.DdHkyotei;
+            purpose.TmModori = dto.TmHkyotei;
+            purpose.MjMem = dto.MjMem;
+
+            if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
+            {
+                // サービスの情報を取得
+                purpose.Service = CreateService(purpose.CdYoyaku);
+            }
+
+            return purpose;
+        }
+
+        /// <summary>
+        /// 来店通知から来店目的情報を生成します。
+        /// </summary>
+        /// <param name="cdRtt"></param>
+        /// <returns></returns>
+        private PurposeModel CreatePurposeFromRaiten(decimal cdRtt)
+        {
+            var dto = DbContext.PurposeRepository.GetPurposeFromRaiten(cdRtt);
+            if (dto == null)
+            {
+                throw new ArgumentException("cdRtt");
+            }
+
+            PurposeModel purpose = new PurposeModel();
+            purpose.CdRtt = dto.CdRtt;
+            purpose.CdYoyaku = dto.CdYoyaku;
+            purpose.CdKaisya = dto.CdKaisya;
+            purpose.CdTenpo = dto.CdTenpo;
+            purpose.CdCstmr = dto.CdCstmr;
+            purpose.CdVcl = dto.CdVcl;
+            purpose.DdRaiten = dto.DtKenti.ToString("yyyyMMdd");
+            purpose.TmRaiten = dto.DtKenti.ToString("HHmm");
+            purpose.CdMokuteki = dto.CdUmokuteki;
+            purpose.MjMokua = dto.MjUmokuteki;
+            purpose.MjMokup = dto.MjUmokuteki;
+            purpose.KbMatigaisyutu = dto.KbUmatigaisyutu;
+            purpose.DdModori = dto.DdUmodori;
+            purpose.TmModori = dto.TmUmodori;
+            purpose.MjMem = dto.MjMem;
+
+            if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE && purpose.CdYoyaku != 0)
+            {
+                // サービスの情報を取得
+                purpose.Service = CreateService(purpose.CdYoyaku);
+            }
+
+            return purpose;
+        }
+
+        /// <summary>
+        /// 新規予定作成の来店目的情報を生成します。
+        /// </summary>
+        /// <returns></returns>
+        private PurposeModel CreateNewPurpose()
+        {
+            PurposeModel purpose = new PurposeModel();
+            return purpose;
+        }
+
+        /// <summary>
+        /// サービスを生成します。
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        private PurposeServiceModel CreateService(decimal cdYoyaku)
+        {
+            var dto = DbContext.PurposeRepository.GetService(cdYoyaku);
+            if (dto == null)
+            {
+                throw new ArgumentException("cdYoyaku");
+            }
+
+            PurposeServiceModel service = new PurposeServiceModel();
+            service.KjMeka = dto.KjMeka;
+            service.DdHkyotei = dto.DdHkyotei;
+            service.TmHkyotei = dto.TmHkyotei;
+            service.MjDaisyame = dto.MjDaisyame;
+            return service;
+        }
+
+        /// <summary>
+        /// 来店目的情報を更新します。
+        /// </summary>
+        /// <param name="purposeList"></param>
+        public void UpdatePurposeList(List<PurposeModel> purposeList)
+        {
+            foreach (var purpose in purposeList)
+            {
+                if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
+                {
+                    // サービスの場合は更新しない
+                    continue;
+                }
+
+                if (purpose.CdRtt != 0)
+                {
+                    // 来店通知を更新
+                }
+                else if (purpose.CdYoyaku != 0)
+                {
+                    // 来店予定を更新
+                    UpdateReservation(purpose);
+                }
+                else
+                {
+                    // 来店予定を新規作成
+                    InsertReservation(purpose);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 来店予定を新規作成します。
+        /// </summary>
+        /// <param name="purpose"></param>
+        private void InsertReservation(PurposeModel purpose)
+        {
+            ReservationDTO dto = new ReservationDTO();
+            dto.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId().ToString();
+            dto.CdKaisya = purpose.CdKaisya;
+            dto.CdTenpo = purpose.CdTenpo;
+            dto.DtYoyaku = purpose.DdRaiten;
+            dto.TmYotei = purpose.TmRaiten;
+            dto.CdMokuteki = purpose.CdMokuteki;
+            dto.MjMokua = purpose.MjMokua;
+            dto.MjMokup = purpose.MjMokup;
+            dto.DdHkyotei = purpose.DdModori;
+            dto.TmHkyotei = purpose.TmModori;
+            dto.MjMem = purpose.MjMem;
+            dto.CdVcl = purpose.CdVcl.ToString();
+            dto.CdCstmr = purpose.CdCstmr.ToString();
+            DbContext.PurposeRepository.InsertReservation(dto);
+        }
+
+        /// <summary>
+        /// 来店予定を更新します。
+        /// </summary>
+        /// <param name="purpose"></param>
+        private void UpdateReservation(PurposeModel purpose)
+        {
+            ReservationDTO dto = new ReservationDTO();
+            dto.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId().ToString();
+            dto.DtYoyaku = purpose.DdRaiten;
+            dto.TmYotei = purpose.TmRaiten;
+            dto.CdMokuteki = purpose.CdMokuteki;
+            dto.MjMokua = purpose.MjMokua;
+            dto.MjMokup = purpose.MjMokup;
+            dto.DdHkyotei = purpose.DdModori;
+            dto.TmHkyotei = purpose.TmModori;
+            dto.MjMem = purpose.MjMem;
+            DbContext.PurposeRepository.UpdateReservationPurpose(dto);
+        }
+
+        /// <summary>
+        /// 来店通知を更新します。
+        /// </summary>
+        /// <param name="purpose"></param>
+        private void UpdateRaiten(PurposeModel purpose)
+        {
+            TVWL225TDTO dto = new TVWL225TDTO();
+            dto.CdRtt = purpose.CdRtt;
+            dto.CdUmokuteki = purpose.CdMokuteki;
+            dto.MjUmokuteki = purpose.MjMokup;
+            dto.KbUmatigaisyutu = purpose.KbMatigaisyutu;
+            dto.DdUmodori = purpose.DdModori;
+            dto.TmUmodori = purpose.TmModori;
+            dto.MjMem = purpose.MjMem;
+        }
+    }
+}

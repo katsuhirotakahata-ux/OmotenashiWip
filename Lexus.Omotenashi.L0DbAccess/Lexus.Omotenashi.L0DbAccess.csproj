@@ -52,10 +52,12 @@
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
+    <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\ISC9L00149Repository.cs" />
     <Compile Include="Interface\ISC9L00225Repository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
+    <Compile Include="PurposeRepository.cs" />
     <Compile Include="ReceptionRepository.cs" />
     <Compile Include="SC9L00149Repository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
