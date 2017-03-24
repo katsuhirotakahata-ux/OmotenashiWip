@@ -66,8 +66,8 @@ $(function () {
         var KnOkyakume = $("#KnOkyakume").val();
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
-        var flgToho = $("#flgToho").val();
-        var visitPurposeSel = $("#visitPurposeSel").val();
+        var flgToho = $("input[name='flgToho']:checked").val();
+        var visitPurposeSel = "99";
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -149,8 +149,8 @@ function BindRowCliceEvent() {
         var CdDcstmr = $("#item_CdDcstmr", this).val();
         var CdCstmr = $("#item_CdCstmr", this).val();
         var CdVcl = $("#item_CdVcl", this).val();
-        var flgToho = $("#flgToho").val();
-        var visitPurposeSel = $("#visitPurposeSel").val();
+        var flgToho = $("input[name='flgToho']:checked").val();
+        var visitPurposeSel = "99";
         var mode = $("#displayMode").val();
 
         $.ajax({
