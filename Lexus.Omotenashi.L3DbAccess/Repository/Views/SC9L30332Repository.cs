@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
@@ -134,9 +135,91 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         }
         #endregion
 
-
-
         #region "SC処理"
+        /// <summary>
+        /// スタッフ情報取得
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scCode)
+        {
+            DateTime today = DateTime.Now.Date;
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                    SELECT
+                      L224V.CD_KAISYA,
+                      L224V.CD_TENPO,
+                      L224V.CD_SYAIN,
+                      L224V.KJ_SYAINMEI,
+                      T2.DT_SCHEDULE,
+                      T2.DT_SCHESTAT,
+                      T2.DT_SCHEEND,
+                      T2.KB_SCHEDULE,
+                      T2.MJ_SCHEDULE
+                    FROM
+                      TVWL224V L224V
+                    LEFT JOIN
+                      (SELECT
+                        TVWL224V.CD_KAISYA,
+                        TVWL224V.CD_TENPO,
+                        TVWL224V.CD_SYAIN,
+                        TVWL224V.KJ_SYAINMEI,
+                        L311T.DT_SCHEDULE,
+                        L311T.DT_SCHESTAT,
+                        L311T.DT_SCHEEND,
+                        L311T.KB_SCHEDULE,
+                        L311T.MJ_SCHEDULE,
+                        T1.MAX_SEQ_NO
+                      FROM
+                        TVWL224V
+                      LEFT JOIN
+                        TVWL311T L311T
+                      ON
+                        TVWL224V.CD_SYAIN  = L311T.CD_SYAIN
+                      LEFT JOIN
+                        (SELECT
+                           TVWL311T.CD_SYAIN,
+                           MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
+                         FROM
+                           TVWL311T
+                         WHERE
+                               TVWL311T.CD_KAISYA                = :kaisyaCd
+                           AND TVWL311T.CD_TENPO                 = :tenpoCd
+                           AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
+                           AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')
+                         GROUP BY
+                           TVWL311T.CD_SYAIN) T1
+                      ON
+                        TVWL224V.CD_SYAIN = T1.CD_SYAIN
+                      WHERE
+                            TVWL224V.CD_KAISYA             = :kaisyaCd
+                        AND TVWL224V.CD_TENPO              = :tenpoCd
+                        AND TVWL224V.CD_YAKUSYOKU          = :scCode
+                        AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
+                        AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
+                        AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
+                    ON
+                      L224V.CD_SYAIN  = T2.CD_SYAIN
+                    WHERE
+                          L224V.CD_KAISYA    = :kaisyaCd
+                      AND L224V.CD_TENPO     = :tenpoCd
+                      AND L224V.CD_YAKUSYOKU = :scCode";
+
+                cmd.Add(":kaisyaCd", kaisyaCd);
+                cmd.Add(":tenpoCd", tenpoCd);
+                cmd.Add(":today", today);
+                cmd.Add(":scCode", scCode);
+
+                Fill(dt, cmd);
+                var dto = new List<STAFF_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
 
         /// <summary>
         /// 応対しているお客様の件数を取得する

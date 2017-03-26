@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
@@ -101,27 +102,75 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         #endregion
 
 
+        #region 人の移動処理
+        /// <summary>
+        /// 店内お客様位置登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        public int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
+        {
+            cp.TraceProgress("MoveVisitorSet");
 
-        #region SC情報   
-            
+            CommonKey ck = new CommonKey();
+            ck.KaisyaCd = cp.cdKaisya;
+            ck.TenpoCd = cp.cdTenpo;
+
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="ro"></param>
+        /// <returns></returns>
+        public int RegistOutside(CommonParameter cp, RegistOutside ro)
+        {
+            cp.TraceProgress("TaitenSet");
+
+            CommonKey ck = new CommonKey();
+            ck.KaisyaCd = cp.cdKaisya;
+            ck.TenpoCd = cp.cdTenpo;
+
+            cp.TraceProgress("visitorTenpoOut");
+            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                return ReturnCode.SUCCESS;
+            }
+
+            return ret;
+        }
+
+
+        #endregion
+
+
+        #region SC情報
         /// <summary>
         /// スタッフスケジュール取得
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        public IEnumerable<Staff> GetStaffData(CommonParameter param)
+        public IEnumerable<STAFF> GetStaffData(CommonParameter cp)
         {
-            string ScStaff = param.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_KB);
+            string ScStaff = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_KB);
 
-            param.TraceProgress("GetStaffData");
-            var staffs = DbContext.SC9L30302.GetStaffData(param.cdKaisya, param.cdTenpo, ScStaff);
+            cp.TraceProgress("GetStaffData");
+            var staffs = DbContext.SC9L30302.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
 
             foreach (var s in staffs)
             {
                 var endDate = s.DtScheEnd ?? DateTime.MinValue;
                 var endStr = endDate == DateTime.MinValue ? string.Empty : endDate.ToString("HH:mm");
 
-                yield return new Staff()
+                yield return new STAFF()
                 {
                     id = s.CdSyain ?? string.Empty,
                     name = s.KjSyainMei ?? string.Empty,
@@ -138,7 +187,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="cs"></param>
         /// <returns></returns>
-        public int SetStaffBindInfo(CommonParameter param, decimal rttCd, string syainCd, bool SetSc)
+        public int SetStaffBindInfo(CommonParameter cp, decimal rttCd, string syainCd, bool SetSc)
         {
             string ret = string.Empty;
             
@@ -148,31 +197,31 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var countAndUpdateSchedule = new Action<string>(s =>
             {
                 // 応対中の客数をカウント
-                param.TraceProgress("CntOutaiVisitor");
-                var visitorCnt = DbContext.SC9L30332.CntOutaiVisitor(param.cdKaisya, param.cdTenpo, s);
+                cp.TraceProgress("CntOutaiVisitor");
+                var visitorCnt = DbContext.SC9L30332.CntOutaiVisitor(cp.cdKaisya, cp.cdTenpo, s);
                 // 応対客が居なくなった場合はステータスを出勤中に更新
                 if (visitorCnt == 0)
-                    RegistStaffSchedule(param, s, L3Constant.DB.KB_SCHEDULE.OFFICE_IN);
+                    RegistStaffSchedule(cp, s, L3Constant.DB.KB_SCHEDULE.OFFICE_IN);
             });
 
             if (SetSc == true)
             {
                 // 設定前の応対SC社員コードを保存
-                param.TraceProgress("GetOutaiSyainCode");
-                var lastScCode = DbContext.SC9L30332.GetOutaiSyainCode(param.cdKaisya, param.cdTenpo, rttCd);
+                cp.TraceProgress("GetOutaiSyainCode");
+                var lastScCode = DbContext.SC9L30332.GetOutaiSyainCode(cp.cdKaisya, cp.cdTenpo, rttCd);
 
                 // 紐づけ
-                param.TraceProgress("UpdateOutaiSC");
+                cp.TraceProgress("UpdateOutaiSC");
                 ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, syainCd);
 
                 // ステータスを応対中に更新
-                var staffData = GetStaffData(param);
+                var staffData = GetStaffData(cp);
                 if (staffData.Where(s => s.id == syainCd).Count() > 0)
                 {
                     // 既に応対中で無い時のみ更新
                     if (staffData.Single(s => s.id == syainCd).category != L3Constant.DB.KB_SCHEDULE.SERVING)
                     {
-                        RegistStaffSchedule(param, syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
+                        RegistStaffSchedule(cp, syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
                     }
                 }
 
@@ -193,10 +242,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (ret == "0")
             {
-                var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, param, rttCd);
+                var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, rttCd);
 
                 // SC在店設定変更通知
-                ServiceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, param);
+                ServiceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
 
                 return ReturnCode.SUCCESS;
             }
@@ -213,17 +262,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="cdSyain"></param>
         /// <param name="category"></param>
         /// <returns></returns>
-        private int RegistStaffSchedule(CommonParameter param, string cdSyain, string category)
+        private int RegistStaffSchedule(CommonParameter cp, string cdSyain, string category)
         {
             var now = DateTime.Now;
             var dto = new StaffScheduleT_DTO(FUNC_ID, UserId);
-            dto.CdKaisya = param.cdKaisya;
-            dto.CdTenpo = param.cdTenpo;
+            dto.CdKaisya = cp.cdKaisya;
+            dto.CdTenpo = cp.cdTenpo;
             dto.CdSyain = cdSyain.PadRight(6);
             dto.KbSchedule = category;
             dto.MjSchedule = string.Empty;
             dto.DtSchedule = now;
-            param.TraceProgress("GetMaxSeqNoStaffSchedule");
+            cp.TraceProgress("GetMaxSeqNoStaffSchedule");
             dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, dto.CdKaisya, dto.CdTenpo, cdSyain.PadRight(6), now.Date, DbContext.TransactionHolder.Transaction) + 1;
             dto.DtScheduleStart = now;
             dto.DtScheduleEnd = null;

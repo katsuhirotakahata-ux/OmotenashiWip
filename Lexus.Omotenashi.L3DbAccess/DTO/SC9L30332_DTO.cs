@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+﻿using System;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
 {
@@ -9,6 +10,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
     {
     }
 
+    #region 共通情報
     /// <summary>
     /// レイアウトDTO
     /// </summary>
@@ -82,8 +84,65 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public string cdTArea { get; set; }
 
     }
+    #endregion
 
+    #region スタッフ情報
+    public class STAFF_DTO
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
 
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
 
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        [Column("CD_SYAIN")]
+        public string CdSyain { get; set; }
+
+        /// <summary>
+        /// 社員名
+        /// </summary>
+        [Column("KJ_SYAINMEI")]
+        public string KjSyainMei { get; set; }
+
+        /// <summary>
+        /// 予定日
+        /// </summary>
+        [Column("DT_SCHEDULE")]
+        public DateTime DtSchedule { get; set; }
+
+        /// <summary>
+        /// 予定開始日時
+        /// </summary>
+        [Column("DT_SCHESTAT")]
+        public DateTime? DtScheStart { get; set; }
+
+        /// <summary>
+        /// 予定終了日時
+        /// </summary>
+        [Column("DT_SCHEEND")]
+        public DateTime? DtScheEnd { get; set; }
+
+        /// <summary>
+        /// スケジュール区分
+        /// </summary>
+        [Column("KB_SCHEDULE")]
+        public string KbSchedule { get; set; }
+
+        /// <summary>
+        /// スケジュール詳細(行先)
+        /// </summary>
+        [Column("MJ_SCHEDULE")]
+        public string MjSchedule { get; set; }
+    }
+    #endregion
 
 }

@@ -828,6 +828,97 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region 統合管理
         /// <summary>
+        /// 店内お客様位置通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <param name="cdTareaPrev">移動元店内エリアコード</param>
+        /// <param name="cdTareaNext">移動先店内エリアコード</param>
+        /// <returns></returns>
+        public PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext)
+        {
+            if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
+                return new PushResult(PushNotify.PARA_ERR);
+
+            var pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            param[PushNotify.RTT_CD] = rttId.ToString();
+            param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
+            param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
+
+            return SendNotify(pushId, funcId, cp, param);
+        }
+
+        /// <summary>
+        /// 退店登録時のプッシュ通知送信
+        /// </summary>
+        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
+        {
+            PushNotify.ID pushId;
+            PushResult wPush;
+            PushResult ret = new PushResult();
+
+            // 退店以外は処理しない
+            if (kbTaiten != "1")
+                return ret;
+
+            // 駐車エリア管理へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
+            wPush = SendNotifyCommon(pushId, funcId, cp, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // お客様行先管理へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
+            wPush = SendNotifyCommon(pushId, funcId, cp, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 退店リストへ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_TAITEN;
+            wPush = SendNotifyCommon(pushId, funcId, cp, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 全ての人が退店したら、通知を送信する必要がある
+            // メインチップもしくは、最後のコピーチップ
+            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cp.cdKaisya, cp.cdTenpo, rtt, noChip, cstmrId);
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
+            var param = GetCommonParameter(cp);
+            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            param["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
+            param["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
+            param["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
+            param["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
+            param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
+            param["MOKUTEKI"] = dto.Purpose;            // 目的
+            param["SYASYU"] = dto.CarName;              // 車名
+            param["IRO"] = dto.Color;                   // 車色
+            param["SYABAN"] = dto.Number;               // 整理番号
+            // 写真URL
+            if (!string.IsNullOrEmpty(dto.ImageUrl))
+                param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
+            // 留意事項
+            if (!string.IsNullOrEmpty(dto.Note))
+                param["RYUI"] = dto.Note;
+            wPush = SendNotify(pushId, funcId, cp, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 来店受付管理画面へ通知送信
+            // pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
+            // wPush = SendNotifyL2Common(pushId, funcId, cp, rtt);
+            // if (wPush.Result == PushNotify.ERR)
+            //     ret.SetErrId(pushId);
+
+            return ret;
+        }
+
+        /// <summary>
         /// 応対SC紐づけ通知
         /// </summary>
         /// <param name="funcId"></param>

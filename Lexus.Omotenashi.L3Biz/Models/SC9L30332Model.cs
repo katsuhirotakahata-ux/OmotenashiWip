@@ -171,4 +171,38 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         }
     }
 
+
+    /// <summary>
+    /// スタッフ社員情報
+    /// </summary>
+    /// <remarks>
+    /// JavaScript側のオブジェクトにそのまま変換するために
+    /// プロパティの先頭文字を小文字にしています。
+    /// </remarks>
+    public class STAFF
+    {
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        public string id { get; set; }
+        /// <summary>
+        /// 社員名
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        /// 区分
+        /// </summary>
+        public string category { get; set; }
+        /// <summary>
+        /// 詳細
+        /// </summary>
+        public string detail { get; set; }
+        /// <summary>
+        /// 終了予定時刻
+        /// </summary>
+        public string end { get; set; }
+    }
+
+
+
 }

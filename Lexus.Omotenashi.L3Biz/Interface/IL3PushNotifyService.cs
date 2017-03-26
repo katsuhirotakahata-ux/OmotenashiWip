@@ -132,6 +132,33 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         #endregion
 
         #region prototype
+
+        #region 統合管理
+
+        /// <summary>
+        /// お客様位置通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cdTareaPrev"></param>
+        /// <param name="cdTareaNext"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorPos(string funcId, CommonParameter ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext);
+
+        /// <summary>
+        /// 退店通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="kbTaiten"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorTenpoOut(string funcId, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten);
+
         /// <summary>
         /// 担当者紐づけ通知
         /// </summary>
@@ -145,6 +172,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// SC在店設定変更通知
         /// </summary>
         PushResult SendNotifyScScheduleSet(string funcId, CommonParameter cmnKey);
+        #endregion
+
+
+        
         #endregion
 
     }
