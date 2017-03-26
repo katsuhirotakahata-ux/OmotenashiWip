@@ -202,8 +202,6 @@ var app = {
         //------------------------------
         onclickList: function (e) {
 
-            //var row = $(this).closest('tr').index();
-
             L30334Biz.tr_default("#resultTblDetail");
             L30334Biz.tr_click($(this));
             L30334Model.SelectVisitor.cdRtt = $(this).attr("rttid");
@@ -219,8 +217,9 @@ var app = {
         // 標準色に戻す
         //------------------------------
         tr_default: function (tblID) {
-            var vTR = tblID + " tr";
-            $(vTR).css("background-color", "#1E1E1E");
+
+            var vTR = tblID + " tr td";
+            $(vTR).removeClass('select');
         },
 
 
@@ -229,10 +228,7 @@ var app = {
         //------------------------------
         tr_click: function (trID) {
 
-            trID.find("td").css("background", "#e49e61");
-            //trID.removeClass('chip-customer-info-board-list').addClass("select");
-
-            var row = $(this).index();
+            trID.find('td').addClass('select');
         },
 
 
@@ -269,7 +265,6 @@ var app = {
             申し送り作モード（1:参照、2:編集）：modeT
             留意事項動作モード（1:参照、2:編集）：modeR        
         */
-
         }
     }
 })();

@@ -15,15 +15,11 @@ thead.scrollHead,tbody.scrollBody {
 
 tbody.scrollBody {
     overflow-y: auto;
-    height: 725px;
+    height: 744px;
 }
 
 td,th {
     table-layout: fixed;
-}
-
-tr th:FIRST-CHILD, tr td:FIRST-CHILD {
-	/*width: 230px;*/
 }
 
 /*カスタマーボード*/
@@ -109,8 +105,6 @@ tr th:FIRST-CHILD, tr td:FIRST-CHILD {
 #chip-customer-info-board-search .search01 input::-ms-clear {
     visibility:hidden
 }
-
-
 #chip-customer-info-board-box02 {
 	width: 1880px;
 	height: 909px;
@@ -124,7 +118,7 @@ tr th:FIRST-CHILD, tr td:FIRST-CHILD {
 	height: 839px;
 	border-radius: 4px;
 	border: 3px solid #000;
-	background-image: url(../Image/customerInfoBoardListboxBg.png);
+	background-image: url(../Image/SC9L30334/customerInfoBoardListboxBg.png);
 	background-repeat: no-repeat;
 	margin-bottom: 6px;
 	padding: 9px;
@@ -164,6 +158,11 @@ tr th:FIRST-CHILD, tr td:FIRST-CHILD {
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 285px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .leavingtime{ width: 194px;}
 
+.select {
+    background: #e49e61 !important;
+}
+
+
 #chip-customer-info-board-box02 #detailsbox-btn {
     width: 624px;
     height: 47px;
@@ -194,7 +193,6 @@ tr th:FIRST-CHILD, tr td:FIRST-CHILD {
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
 }
-
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right {
 	float: right;
 	width: 274px;
