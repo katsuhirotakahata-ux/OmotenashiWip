@@ -1,10 +1,13 @@
-﻿using Lexus.Omotenashi.L3Biz.Service.Api;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     public interface IL3PushNotifyService
     {
+
+        #region prototype
         /// <summary>
         /// 担当者紐づけ通知
         /// </summary>
@@ -126,5 +129,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <returns></returns>
         PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck);
+        #endregion
+
+        #region prototype
+        /// <summary>
+        /// 担当者紐づけ通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorSetSc(string funcId, CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// SC在店設定変更通知
+        /// </summary>
+        PushResult SendNotifyScScheduleSet(string funcId, CommonParameter cmnKey);
+        #endregion
+
     }
 }

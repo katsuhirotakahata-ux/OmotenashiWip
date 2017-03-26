@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// <summary>
         /// フロア名称
         /// </summary>
-        [Column("MJ_TFLOOR")]
+        [Column("MJ_TFLOORP")]
         public string mjTFloor { get; set; }
 
         /// <summary>
@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// <summary>
         /// フロア管理区分
         /// </summary>
-        [Column("KB_MGRTFLOOR")]
+        [Column("KB_MGRTFLR")]
         public string kbMgrTFloor { get; set; }
 
         /// <summary>

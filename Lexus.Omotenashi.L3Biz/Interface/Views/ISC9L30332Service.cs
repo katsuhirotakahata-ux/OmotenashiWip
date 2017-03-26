@@ -16,5 +16,15 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="param"></param>
         /// <returns></returns>
         SC9L30332Model GetInitParameter(CommonParameter param);
+
+
+        /// <summary>
+        /// 担当SC紐づけ情報
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cs"></param>
+        /// <returns></returns>
+        int SetStaffBindInfo(CommonParameter ck, decimal rttCd, string syainCd, bool Set);
+
     }
 }

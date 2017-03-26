@@ -59,20 +59,58 @@
                     sWidth = sWidth + " margin-left:0.5%;";
                     initFlg = true;
                 }
-                <div class="L30332_TFloorArea" style="width:@sWidth">
-
+                int j = 0;
+                for (j = 0; j < Model.tFloor.Count;j++ )
+                {
+                    if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
+                }
+                
+                <div class="TFloorArea" style="width:@sWidth">
+                    <div class="TFloorAreaBody">
+                        <div class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
+                        <div class="TFloorChipArea"></div>
+                    </div>
                 </div>
                 selTFloor = Model.Layout[i].cdTFloor;
                 cnt = 1;
             }
         }
-        <div class="L30332_TFloor8">
-            <div class="L30332_TFloorArea8">
-
+        
+        <div class="TFloor8">
+            <div class="TFloorArea8">
+                <div class="TFloorAreaBody8">
+                    @{
+                        for (int k = 0; k < Model.tFloor.Count; k++)
+                        {
+                            if (Model.tFloor[k].cdTFloor == Model.Layout[eightAreaIdx].cdTFloor) 
+                            { 
+                                <div class="TFloorHeader">@Model.tFloor[k].mjTFloor</div>
+                                <div class="TFloorChipArea"></div>
+                                break;
+                            }
+                        }
+                    }
+                </div>
             </div>
-            <div class="L30332_BtnTaiten">
-                <img src="~/Image/SC9L30305/walk1.png" />
+            <div class="TaitenArea">
+                <div class="BtnTaiten">
+                    <div class="BtnTaiten_Title">退店</div>
+                    <div><img class="BtnTaiten_img" src="~/Image/SC9L30332/Taiten1.png"/></div>
+                    <img class="BtnTaiten_bkimg" src="~/Image/button_blue.png"/>
+                </div>
             </div>
         </div>
     }
+</div>
+
+<!-- SCエリア -->
+<div id="scArea">
+    <div style="display:inline-block;">
+        <img id="btnScArea" src="~/Image/SC9L30332/scbtn1.png"/>
+    </div>
+    <div style="display:inline-block;">
+        <div id="ScTitle">SC</div>
+        <div id="ScAreaList">
+    </div>
+    </div>
 </div>

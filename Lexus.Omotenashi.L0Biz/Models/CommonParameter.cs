@@ -105,7 +105,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 data = this.DbSetting.Where(o => o.SettingCode == code).ToList();
             
             if (data.Count > 0) 
-                ret = data[0].SettingCode;
+                ret = data[0].SettingValue;
 
             return ret;
         }

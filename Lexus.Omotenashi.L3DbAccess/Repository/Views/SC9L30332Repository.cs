@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
@@ -130,6 +131,95 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             List<TAREA_DTO> list = new List<TAREA_DTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             return list;
+        }
+        #endregion
+
+
+
+        #region "SC処理"
+
+        /// <summary>
+        /// 応対しているお客様の件数を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public int CntOutaiVisitor(string kaisyaCd, string tenpoCd, string syainCd)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- SC9L30332 応対中客数をカウント
+                      SELECT
+                        COUNT(1) as CNT
+                      FROM
+                        TVWL310T L310T
+                      LEFT JOIN
+                        TVWL240V L240V
+                      ON
+                        L310T.CD_RTT = L240V.CD_RTT
+                      WHERE
+                            L310T.CD_KAISYA  = :kaisyaCd
+                        AND L310T.CD_TENPO   = :tenpoCd
+                        AND L310T.DD_TAITEN  IS NULL
+                        AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        AND L310T.KB_DELETE  = :notDel
+                        AND L240V.CD_OUTAISC = :syainCd";
+
+                cmd.Add(":kaisyaCd", kaisyaCd);
+                cmd.Add(":tenpoCd", tenpoCd);
+                cmd.Add(":syainCd", syainCd);
+                cmd.Add(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0)
+                    return Decimal.ToInt32((decimal)dt.Rows[0][0]);
+                else
+                    return 0;
+            }
+        }
+
+        /// <summary>
+        /// 来店に紐づけられた応対社員コードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- SC9L30332 応対SCの社員コードを取得
+                      SELECT
+                        L240V.CD_OUTAISC
+                      FROM
+                        TVWL240V L240V
+                      WHERE
+                            L240V.CD_KAISYA = :kaisyaCd
+                        AND L240V.CD_TENPO  = :tenpoCd
+                        AND L240V.CD_RTT    = :rttId";
+
+                cmd.Add(":kaisyaCd", kaisyaCd);
+                cmd.Add(":tenpoCd", tenpoCd);
+                cmd.Add(":rttId", rttId);
+                Fill(dt, cmd);
+
+                string ret = null;
+                if (dt.Rows.Count > 0)
+                {
+                    if (dt.Rows[0][0] != DBNull.Value)
+                    {
+                        return (string)dt.Rows[0][0];
+                    }
+                }
+                return ret;
+            }
         }
         #endregion
 

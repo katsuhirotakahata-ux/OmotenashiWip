@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
     /// </summary>
     public interface ISC9L30332Repository : IL3BaseRepository
     {
-
+        #region 初期ステータス取得
         /// <summary>
         /// レイアウト設定を取得
         /// </summary>
@@ -37,5 +37,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
         List<TAREA_DTO> GetTAreaInfo(string cdKaisya, string cdTenpo);
+        #endregion
+
+
+
+
+
+        #region SC情報取得
+		 
+        /// <summary>
+        /// SCの応対人数を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        int CntOutaiVisitor(string kaisyaCd, string tenpoCd, string syainCd);
+
+        /// <summary>
+        /// 紐づけられたSCの社員コード
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId);
+    	#endregion
     }
 }

@@ -5,6 +5,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -409,6 +410,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
         }
 
+
+        #region prototype
         /// <summary>
         /// 応対SC紐づけ通知
         /// </summary>
@@ -772,7 +775,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // プッシュ通知送信
             return SendNotify(pushId, funcId, cmnKey, param);
         }
-
         /// <summary>
         /// 共通パラメータ設定取得
         /// </summary>
@@ -820,6 +822,105 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
             return ret;
         }
+        #endregion
 
+        #region Product
+
+        #region 統合管理
+        /// <summary>
+        /// 応対SC紐づけ通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyVisitorSetSc(string funcId, CommonParameter ck, decimal rttId)
+        {
+            Dictionary<string, string> param = GetCommonParameter(ck);
+            param[PushNotify.RTT_CD] = rttId.ToString();
+            return SendNotify(PushNotify.ID.VISITOR_SET_SC_VISITOR, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// SC在店設定変更通知
+        /// </summary>
+        public PushResult SendNotifyScScheduleSet(string funcId, CommonParameter cmnKey)
+        {
+            // SC在店設定変更通知
+            return SendNotifyCommon(PushNotify.ID.SC_SCHEDULE_SET_VISITOR, funcId, cmnKey);
+        }
+        #endregion
+
+        #region フロア管理
+        #endregion
+
+        #region 退店管理
+        #endregion
+
+        #region 共通処理
+        /// <summary>
+        /// 共通パラメータ設定取得
+        /// </summary>
+        private Dictionary<string, string> GetCommonParameter(CommonParameter cp)
+        {
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            return param;
+        }
+
+        /// <summary>
+        /// 共通通知処理
+        /// </summary>
+        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonParameter cmnKey, decimal? rtt = null)
+        {
+            // 送信パラメータ追加
+            Dictionary<string, string> param = GetCommonParameter(cmnKey);
+            if (rtt != null)
+                param[PushNotify.RTT_CD] = rtt.ToString();
+
+            // プッシュ通知送信
+            return SendNotify(pushId, funcId, cmnKey, param);
+        }
+
+        /// <summary>
+        /// プッシュ通知送信処理
+        /// </summary>
+        private PushResult SendNotify(PushNotify.ID pushId, string funcId, CommonParameter cp, Dictionary<string, string> param)
+        {
+            // 通知結果情報
+            PushResult ret = new PushResult();
+
+            try
+            {
+                // 通知送信
+                var context = new L0ServiceContext(funcId);
+                context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, ((int)pushId).ToString(), param);
+
+                string strparam = "";
+                foreach (var key in param.Keys)
+                    strparam += string.Format("[{0}:{1}]", key, param[key]);
+                Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, " Push Notify Send Complete (ID:" + ((int)pushId).ToString() + " param:" + strparam + ")"));
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.getPushFailErrMsg(funcId, UserId, pushId, ex));
+                ret.SetErrId(pushId);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Log.Error(LogUtil.getPushFailErrMsg(funcId, UserId, pushId, ex));
+                ret.SetErrId(pushId);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.getPushFailErrMsg(funcId, UserId, pushId, ex));
+                ret.SetErrId(pushId);
+            }
+            return ret;
+        }
+        #endregion
+
+        #endregion
     }
 }

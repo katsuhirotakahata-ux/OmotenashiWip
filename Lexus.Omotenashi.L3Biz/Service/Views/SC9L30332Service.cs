@@ -1,14 +1,19 @@
 ﻿using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
-using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -50,6 +55,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         #endregion
 
         #region メソッド
+
+        #region 初期ステータス取得
         /// <summary>
         /// 画面初期化時に必要なパラメータを取得
         /// </summary>
@@ -91,9 +98,145 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             return model;
         }
-
         #endregion
 
 
+
+        #region SC情報   
+            
+        /// <summary>
+        /// スタッフスケジュール取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public IEnumerable<Staff> GetStaffData(CommonParameter param)
+        {
+            string ScStaff = param.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_KB);
+
+            param.TraceProgress("GetStaffData");
+            var staffs = DbContext.SC9L30302.GetStaffData(param.cdKaisya, param.cdTenpo, ScStaff);
+
+            foreach (var s in staffs)
+            {
+                var endDate = s.DtScheEnd ?? DateTime.MinValue;
+                var endStr = endDate == DateTime.MinValue ? string.Empty : endDate.ToString("HH:mm");
+
+                yield return new Staff()
+                {
+                    id = s.CdSyain ?? string.Empty,
+                    name = s.KjSyainMei ?? string.Empty,
+                    category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim(),
+                    detail = s.MjSchedule ?? string.Empty,
+                    end = endStr
+                };
+            }
+        }
+
+        /// <summary>
+        /// 担当SC紐づけAPI呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cs"></param>
+        /// <returns></returns>
+        public int SetStaffBindInfo(CommonParameter param, decimal rttCd, string syainCd, bool SetSc)
+        {
+            string ret = string.Empty;
+            
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            // 応対中の来店をカウントし、0件になった場合に出勤状況を出勤中に更新する
+            var countAndUpdateSchedule = new Action<string>(s =>
+            {
+                // 応対中の客数をカウント
+                param.TraceProgress("CntOutaiVisitor");
+                var visitorCnt = DbContext.SC9L30332.CntOutaiVisitor(param.cdKaisya, param.cdTenpo, s);
+                // 応対客が居なくなった場合はステータスを出勤中に更新
+                if (visitorCnt == 0)
+                    RegistStaffSchedule(param, s, L3Constant.DB.KB_SCHEDULE.OFFICE_IN);
+            });
+
+            if (SetSc == true)
+            {
+                // 設定前の応対SC社員コードを保存
+                param.TraceProgress("GetOutaiSyainCode");
+                var lastScCode = DbContext.SC9L30332.GetOutaiSyainCode(param.cdKaisya, param.cdTenpo, rttCd);
+
+                // 紐づけ
+                param.TraceProgress("UpdateOutaiSC");
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, syainCd);
+
+                // ステータスを応対中に更新
+                var staffData = GetStaffData(param);
+                if (staffData.Where(s => s.id == syainCd).Count() > 0)
+                {
+                    // 既に応対中で無い時のみ更新
+                    if (staffData.Single(s => s.id == syainCd).category != L3Constant.DB.KB_SCHEDULE.SERVING)
+                    {
+                        RegistStaffSchedule(param, syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
+                    }
+                }
+
+                // 応対SCを上書きした場合は直前のスタッフに対応する来店を確認し出勤状況を更新する
+                if (lastScCode != null)
+                {
+                    countAndUpdateSchedule(lastScCode);
+                }
+            }
+            else
+            {
+                // 紐づけ解除
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, null);
+
+                // 紐づけ解除後にスタッフに紐づく来店を確認し出勤状況を更新する
+                countAndUpdateSchedule(syainCd);
+            }
+
+            if (ret == "0")
+            {
+                var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, param, rttCd);
+
+                // SC在店設定変更通知
+                ServiceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, param);
+
+                return ReturnCode.SUCCESS;
+            }
+            else
+            {
+                throw new ApplicationException("Application Error (" + FUNC_ID + " Argument Error)");
+            }
+        }
+
+        /// <summary>
+        /// スタッフスケジュール登録
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="category"></param>
+        /// <returns></returns>
+        private int RegistStaffSchedule(CommonParameter param, string cdSyain, string category)
+        {
+            var now = DateTime.Now;
+            var dto = new StaffScheduleT_DTO(FUNC_ID, UserId);
+            dto.CdKaisya = param.cdKaisya;
+            dto.CdTenpo = param.cdTenpo;
+            dto.CdSyain = cdSyain.PadRight(6);
+            dto.KbSchedule = category;
+            dto.MjSchedule = string.Empty;
+            dto.DtSchedule = now;
+            param.TraceProgress("GetMaxSeqNoStaffSchedule");
+            dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, dto.CdKaisya, dto.CdTenpo, cdSyain.PadRight(6), now.Date, DbContext.TransactionHolder.Transaction) + 1;
+            dto.DtScheduleStart = now;
+            dto.DtScheduleEnd = null;
+            dto.DtSakusei = now;
+            dto.DtKosin = now;
+
+            DbContext.Visitor.InsertStaffSchedule(dto.CdKaisya, dto.CdTenpo, dto);
+            //DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+
+            return ReturnCode.SUCCESS;
+        }
+        #endregion
+
+        #endregion
     }
 }
