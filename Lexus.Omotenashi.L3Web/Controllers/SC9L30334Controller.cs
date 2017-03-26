@@ -34,6 +34,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 機能ID
         /// </summary>
         private readonly string TAB_TAITEN = "04";
+
+        //キャンセルフラグ(0:退店、1:退店キャンセル)
+        private readonly string TAITEN = "0";
+        private readonly string TAITEN_CANCEL = "1";
+
         #endregion
 
         private CommonKey _ck = null;
@@ -174,8 +179,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(id), true);
 
-                // NSKさんAPI
-
+                // 退店キャンセル登録
+                l0context.NotifyVisitInfomationService.Leave(decimal.Parse(id), null, TAITEN_CANCEL);
 
                 // コミット
                 this.Context.Success();

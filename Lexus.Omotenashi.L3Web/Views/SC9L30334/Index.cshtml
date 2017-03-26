@@ -12,9 +12,6 @@
 @section css {
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30334.css")" />
 
-    <!-- いずれ消す -->
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30313.css")" />
-
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
 }
@@ -49,16 +46,43 @@
 
 
 <!-- Loading -->
-<div id="L30334-divLoadingIcon">
+<div id="L3-divLoadingIcon">
     <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
 </div>
 
+<!-- 全体のCSSは要確認 -->
 <div id="L30305-main-area" class="L3-Display">
-    <div id="CustomerListArea" class="visitScroll" data-detail="1" style="L30336-content_noda">
-        @Html.Partial("_CustomerList", Model)
-    </div>
-    <input type="button" value="復帰" id="hukki" style="width:300px;"/>
-    <input type="button" value="詳細" id="shosai" style="width:300px;"/>
-</div>
+	<div id="chip-customer-info-board">
 
+        <!--
+		<div id="chip-customer-info-board-box01">
+			<div id="chip-customer-info-board-tab">
+				<div class="tab01">統合管理画面</div>
+				<div class="tab02">1F</div>
+				<div class="tab03">2F</div>
+				<div class="tab04 active">退店</div>
+			</div>
+			<div id="chip-customer-info-board-search">
+				<div class="btn01"><img src="./L1/Image/customerInfoBoardSearchButton.png" alt=""></div>
+				<div class="btn02"><img src="./L1/Image/customerInfoBoardSearchButton2.png" alt=""></div>
+				<div class="search01"><input type="text" id="" class=""></div>
+				<div class="btn03"><img src="./L1/Image/customerInfoBoardSearchButton3.png" alt=""></div>
+			</div>
+		</div>
+        -->
+
+        <div id="chip-customer-info-board-box02">
+			<div id="chip-customer-info-board-listbox">
+                    @Html.Partial("_CustomerList", Model)
+            </div>
+            <div>
+			    <div id="detailsbox-btn">
+				    <div class="btn-box-left" id="hukki" >復　元</div>
+                    <!--<input type="button" value="復帰" id="hukki" style="width:300px;"/>-->
+				    <div class="btn-box-right" id="shosai" >詳　細</div>
+			    </div>
+            </div>
+        </div>
+    </div>
+</div>
 

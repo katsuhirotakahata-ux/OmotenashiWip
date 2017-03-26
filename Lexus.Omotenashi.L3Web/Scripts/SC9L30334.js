@@ -149,7 +149,8 @@ var app = {
                     if (response != "" && !L3Common.isNullOrEmpty(response))
                     {
                         var updateTag = null;
-                        updateTag = $("#CustomerListArea");
+                        updateTag = $("#chip-customer-info-board-listbox");
+                        
                         updateTag.html(response);
                     }
 
@@ -162,9 +163,9 @@ var app = {
         //------------------------------
         CustomerCancel: function () {
 
-            // ボタン非活性
-            $("#hukki").prop('disabled', true);
-            $("#shosai").prop('disabled', true);
+            // ボタン非活性(画像切替)
+            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
 
             /* 処理中パネル表示 */
             L30334._Loading();
@@ -201,14 +202,16 @@ var app = {
         //------------------------------
         onclickList: function (e) {
 
+            //var row = $(this).closest('tr').index();
+
             L30334Biz.tr_default("#resultTblDetail");
             L30334Biz.tr_click($(this));
             L30334Model.SelectVisitor.cdRtt = $(this).attr("rttid");
             L30334Model.SelectVisitor.chipNo = $(this).attr("chipNo");
             L30334Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
 
-            $("#hukki").prop('disabled', false);
-            $("#shosai").prop('disabled', false);
+            $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+            $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
         },
 
 
@@ -226,31 +229,47 @@ var app = {
         //------------------------------
         tr_click: function (trID) {
 
-            trID.css("background-color", "#e49e61");
+            trID.find("td").css("background", "#e49e61");
+            //trID.removeClass('chip-customer-info-board-list').addClass("select");
+
+            var row = $(this).index();
         },
 
 
         /**
-         * お客様詳細ポップアップ
+         * 詳細画面
          * @param {string} cdKaisya - 会社コード
          * @param {string} cdTenpo - 店舗コード
          * @param {string} cdRtt - 来店通知ID
          * @param {string} chipNo - チップNo
          */
-        popupVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+        dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
             gPushQueue.StopMonitor();
+
             var url = L30334Model.Setting.Action.Detail +
-                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
-                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
-                '&cdRtt=' + encodeURIComponent(cdRtt) +
-                '&chipNo=' + encodeURIComponent(chipNo);
-            L3Common.openPopup({
-                id: L30334Const.POPUP,
-                size: [1080, 1920],
-                posi: ['0', '0'],
-                src: url,
-                zidx: 999
-            });
+                '?rttId=' + encodeURIComponent(cdRtt) +
+                '&chipNo=' + encodeURIComponent(chipNo) +
+                '&backUrl=' + window.location.href +
+                '&modeM=' + encodeURIComponent("1") +
+                '&modeD=' + encodeURIComponent("1") +
+                '&modeG=' + encodeURIComponent("1") +
+                '&modeT=' + encodeURIComponent("1") +
+                '&modeR=' + encodeURIComponent("1");
+
+            window.location.href = url;
+
+        /*
+            来店詳細画面を開くときのパラメータ
+            来店通知：rttId
+            チップNO：chipNo
+            戻りURL（クエリ付き）：backUrl        //var href = window.location.href;
+            目的動作モード（1:参照、2:編集）：modeM
+            同伴者動作モード（1:参照、2:編集）：modeD
+            ご用命動作モード（1:参照、2:編集）：modeG
+            申し送り作モード（1:参照、2:編集）：modeT
+            留意事項動作モード（1:参照、2:編集）：modeR        
+        */
+
         }
     }
 })();
@@ -320,12 +339,12 @@ $(function () {
         //詳細ボタン
         //------------------------------
         $('#shosai').on("click", function () {
-            L30334Biz.popupVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, L30334Model.SelectVisitor.cdRtt, L30334Model.SelectVisitor.chipNo);
+            L30334Biz.dispVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, L30334Model.SelectVisitor.cdRtt, L30334Model.SelectVisitor.chipNo);
         });
 
         // ボタン非活性
-        $("#hukki").prop('disabled', true);
-        $("#shosai").prop('disabled', true);
+        $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+        $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
     })
 
     /* 処理中パネル非表示 */
