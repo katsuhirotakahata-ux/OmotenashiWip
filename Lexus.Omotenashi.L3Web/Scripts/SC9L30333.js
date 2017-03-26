@@ -22,7 +22,10 @@ var L30333Model;
     L30333Model = {
         Setting: {
             CdKaisya: "",
-            CdTenpo: ""
+            CdTenpo: "",
+
+            // アクションパス保持用
+            Action: {}
         }
     };
 
@@ -33,11 +36,35 @@ var L30333Model;
 
     //
     L30333Biz = function (app) {
+        var self = this;
+
+        /**
+         * @return {jQuery Element}
+         */
+        self.getChipElement = function (rttId, chipNo) {
+            return $('#divChip-' + rttId + '-' + chipNo);
+        };
+
+        /**
+         * チップ更新
+         */
+        self.updateChip = function (rttId, chipNo) {
+            var p = L3Common.post('/SC9L30333/GetChipData',
+                {
+                    rttId: rttId,
+                    chipNo: chipNo
+                });
+            p.done(function (tagStr) {
+                self.getChipElement(rttId, chipNo).html(tagStr);
+            });
+        };
     };
 })();
 
 // 初期化
 $(function () {
+    L30337.Load();
+
     // ビジネス処理クラス生成
     //biz = new L30333Biz(app);
 
@@ -55,17 +82,63 @@ $(function () {
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
             biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
-
+            switch (elm.id) {
+                case 2030:  // 来店受付通知
+                    break;
+                case 3460:  // 拭上完了通知
+                    break;
+                case 4010:  // 担当茶通知
+                    break;
+                case 4020:  // 呈茶通知
+                    break;
+                case 4030:  // 人エリア移動
+                    break;
+                case 4040:  // 作業状況通知
+                    break;
+                case 4150:  // チップコピー通知
+                    break;
+                case 4270:  // 作業報告通知
+                    break;
+            }
         })
     });
 
-    $('#out-btn').droppable({
+    // 移動ボタンへのドロップ
+    $('.btn').droppable({
+        accept: ".divChip",
         drop: function (event, ui) {
         }
     });
 
-    $('.area').droppable({
+    // 退店ボタンへのドロップ
+    $('#out-btn').droppable({
+        accept: ".divChip",
         drop: function (event, ui) {
+            var p = L3Common.post(L30333Model.Setting.Action.RegistOutside,
+                {
+                    rttId: L30337Model.draggingData.rttId,
+                    chipNo: L30337Model.draggingData.chipNo,
+                    cstmrId: L30337Model.draggingData.cstmrId
+                });
+            p.done(function (response) {
+                log(response);
+            });
+        }
+    });
+
+    // テーブルへのドロップ
+    $('.table').droppable({
+        accept: ".divChip",
+        drop: function (event, ui) {
+        }
+    });
+
+    // テーブル管理しないエリアへのドロップ
+    $('.area-chips').droppable({
+        accept: ".divChip",
+        tolerance: "pointer",
+        drop: function (event, ui) {
+            console.log(L30337Model.draggingData);
         }
     });
 });

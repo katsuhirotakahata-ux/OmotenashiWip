@@ -6,6 +6,7 @@
      */
     onClick: function (e, address) {
         if (!L3Common.isNullOrEmpty(address))
+            $('#L3-divLoadingIcon').show();
             window.location = address
     }
 };

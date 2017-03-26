@@ -12,7 +12,15 @@
 }
 
 <div class="area">
+    @if (Model.Category == L3Constant.DB.KB_TAREA.RAITEN)
+    {
+    <div class="area-title-in">@Model.Name</div>
+    }
+    else
+    {
     <div class="area-title">@Model.Name</div>
+    }
+        <div class="area-title-grad"></div>
 
         @if (Model.DispCapaMode == L3Constant.DB.KB_DISPCAPA.NONE)
         {

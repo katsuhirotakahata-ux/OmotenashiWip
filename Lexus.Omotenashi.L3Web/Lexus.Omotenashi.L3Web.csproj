@@ -15,7 +15,7 @@
     <AssemblyName>Lexus.Omotenashi.L3Web</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -465,6 +465,7 @@
     <Content Include="Image\SC9L30302\Teicya1.png" />
     <Content Include="Image\SC9L30305\back2.png" />
     <Content Include="Image\SC9L30305\walk1.png" />
+    <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30337\check.png" />
     <Content Include="Image\SC9L30337\companion.jpg" />
     <Content Include="Scripts\L3Common2.js" />
@@ -583,7 +584,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Image\SC9L30332\" />
-    <Folder Include="Image\SC9L30333\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />

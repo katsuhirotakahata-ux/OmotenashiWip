@@ -121,12 +121,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.KN_SIYOSEI
                         , L240V.KN_SIYOMEI
                         , L240V.KJ_SIYOM
-                        , L240V.KJ_TANSCMEI
-                        , L240V.KJ_TANSCPMEI
-                        , L240V.KJ_KYYOBIT1
-                        , L240V.KJ_KYAYOBI1
-                        , L240V.KJ_KYYOBIT2
-                        , L240V.KJ_KYAYOBI2
                         , L240V.CD_VCL
                         , L240V.MJ_SYASYU
                         , L240V.MJ_COLOR
@@ -147,9 +141,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.FG_TANJYOBI
                         , L240V.FG_EKEA
                         , L240V.CD_UKEST
-                        , L240V.DT_WEL
-                        , L240V.CD_WELST
-                        , L240V.MJ_WELST
                         , L240V.CD_UKESYA
                         , L240V.CD_UMOKUTEKI
                         , L240V.MJ_UMOKUTEKI
@@ -158,8 +149,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.TM_UMODORI
                         , L240V.MJ_SNTAGYME
                         , L240V.CD_OUTAISC
-                        , L240V.FG_SRAITEN
-                        , L240V.DT_ZRAITEN
                         , L240V.MJ_MEM
                         , L240V.DD_SGYOED
                         , L240V.TM_SGYOED
@@ -173,7 +162,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.MJ_SKAOIMG
                         , L240V.MJ_LKAOIMG
                         , L240V.MJ_SSKAOIMG
-                        , L240V.MJ_LKAOIMG
 
                         , L301M.CD_TFLOOR
                       FROM
@@ -258,12 +246,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.KN_SIYOSEI
                         , L240V.KN_SIYOMEI
                         , L240V.KJ_SIYOM
-                        , L240V.KJ_TANSCMEI
-                        , L240V.KJ_TANSCPMEI
-                        , L240V.KJ_KYYOBIT1
-                        , L240V.KJ_KYAYOBI1
-                        , L240V.KJ_KYYOBIT2
-                        , L240V.KJ_KYAYOBI2
                         , L240V.CD_VCL
                         , L240V.MJ_SYASYU
                         , L240V.MJ_COLOR
@@ -284,9 +266,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.FG_TANJYOBI
                         , L240V.FG_EKEA
                         , L240V.CD_UKEST
-                        , L240V.DT_WEL
-                        , L240V.CD_WELST
-                        , L240V.MJ_WELST
                         , L240V.CD_UKESYA
                         , L240V.CD_UMOKUTEKI
                         , L240V.MJ_UMOKUTEKI
@@ -295,8 +274,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.TM_UMODORI
                         , L240V.MJ_SNTAGYME
                         , L240V.CD_OUTAISC
-                        , L240V.FG_SRAITEN
-                        , L240V.DT_ZRAITEN
                         , L240V.MJ_MEM
                         , L240V.DD_SGYOED
                         , L240V.TM_SGYOED
@@ -310,8 +287,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         , L240V.MJ_SKAOIMG
                         , L240V.MJ_LKAOIMG
                         , L240V.MJ_SSKAOIMG
-                        , L240V.MJ_LKAOIMG
-
                         , L301M.CD_TFLOOR
                       FROM
                         TVWL310T L310T

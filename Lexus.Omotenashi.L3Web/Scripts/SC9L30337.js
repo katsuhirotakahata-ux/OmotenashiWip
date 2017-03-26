@@ -30,6 +30,14 @@ var L30337Const;
      * 画面内Model.
      */
     L30337Model = {
+        draggingData: {
+            rttId: 1,
+            chipNo: 1,
+            cstmrId: 1,
+            floorCd: '01',
+            areaCd: '03',
+            tableNo: '01'
+        }
     },
     /**
      * 画面内定数.
@@ -53,10 +61,25 @@ var L30337Const;
 
 
             // ドラッグ＆ドロップイベント付与.
-            $('.divChip').on('dragstart', L30337.onDragStartChip);
-            $('.divChip').on('dragend', L30337.onDragEndChip);
-            $('.divDrop').on('dragover', L30337.onDragOverCell);
-            $('.divDrop').on('drop', L30337.onDropCell);
+            //$('.divChip').on('dragstart', L30337.onDragStartChip);
+            //$('.divChip').on('dragend', L30337.onDragEndChip);
+            //$('.divDrop').on('dragover', L30337.onDragOverCell);
+            //$('.divDrop').on('drop', L30337.onDropCell);
+            $('.divChip').draggable({
+                cursor: 'move',
+                helper: 'clone',
+                scroll: false,
+                classes: { 'ui-draggable': 'dragging-elm' },
+                start: function (event, ui) {
+                    L30337Model.draggingData.rttId = 1;
+                    L30337Model.draggingData.chipNo = 1;
+                }
+            });
+            $('.divChip').droppable({
+                accept: '.divChip',
+                drop: function(event, ui) {
+                }
+            });
         },
 
         /**

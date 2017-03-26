@@ -39,7 +39,7 @@
 .L30336-tab-item-normal + .L30336-tab-item-normal {
     border-style: solid;
     border-left-width: 1px;
-    border-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.6);
     margin-top: 3px;
     margin-bottom: 3px;
 }
@@ -47,7 +47,7 @@
 .L30336-tab > .L30336-tab-item-normal:first-child {
     border-style: solid;
     border-left-width: 1px;
-    border-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.6);
     margin-top: 3px;
     margin-bottom: 3px;
 }
@@ -55,7 +55,7 @@
 .L30336-tab > .L30336-tab-item-normal:last-child {
     border-style: solid;
     border-right-width: 1px;
-    border-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.6);
     margin-top: 3px;
     margin-bottom: 3px;
 }

@@ -40,6 +40,9 @@
     <script>
         L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
+
+        L30333Model.Setting.Action.MoveVisitor = '@Url.Action("MoveVisitor")';
+        L30333Model.Setting.Action.RegistOutside = '@Url.Action("RegistOutside")';
     </script>
 }
 
@@ -78,7 +81,10 @@
                                     Model.ShowOutButton)
                                 {
                                     <td rowspan="1" colspan="1">
-                                        <div id="out-btn">退店</div>
+                                        <div id="out-btn">
+                                            <div><img src="/Image/SC9L30333/taiten.png" /></div>
+                                            <div>退店</div>
+                                        </div>
                                     </td>
                                 }
                             }

@@ -105,6 +105,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// 店内お客様位置登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
         /// 退店登録API呼び出し
         /// </summary>
         /// <param name="ck"></param>

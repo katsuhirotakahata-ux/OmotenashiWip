@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -48,6 +49,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        private string FloorCd
+        {
+            get
+            {
+                // フロア
+                var floor = Request.Params["Floor"];
+                if (floor == null)
+                {
+                    floor = "01";
+                }
+                return floor;
+            }
+        }
+
         #region コンストラクタ
         /// <summary>
         /// コンストラクタ
@@ -64,7 +82,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index()
         {
             // フロア
-            var floorCd = GetFloor();
+            var floorCd = FloorCd;
             Floor floor = Context.SC9L30333.GetFloorData(CommonParam, floorCd);
 
             var model = new SC9L30333Model();
@@ -94,7 +112,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             // 来店者情報取得
-            var visitors = Context.SC9L30333.GetVisitorInFloor(CommonParam, floorCd);
+            //var visitors = Context.SC9L30333.GetVisitorInFloor(CommonParam, floorCd);
+            var visitors = new List<SC9L30337Model>();
+            visitors.Add(new SC9L30337Model()
+            {
+                ChipNo = 1,
+                Id = 1,
+                ChipType = "1",
+                Name = "テスト 名",
+                AreaCode = "03",
+                TableNo = "01"
+            });
             foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
             {
                 foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
@@ -150,7 +178,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAreaData(string areaCd)
         {
             // フロア
-            var floorCd = GetFloor();
+            var floorCd = FloorCd;
 
             // エリア取得
             var areas = Context.SC9L30333.GetAllAreaData(CommonParam, floorCd).ToList();
@@ -224,18 +252,41 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// パラメータからフロアコードを取得
+        /// お客様チップ移動
         /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
-        private string GetFloor()
+        [HttpPost]
+        public ActionResult MoveVisitor(decimal rttId, int chipNo, string toArea, string fromArea)
         {
-            // フロア
-            var floor = Request.Params["Floor"];
-            if (floor == null)
-            {
-                floor = "01";
-            }
-            return floor;
+            var va = new VisitorAreaInfo();
+            va.RttCd = decimal.ToInt32(rttId);
+            va.ChipNo = chipNo;
+            va.TAreaCd = toArea;
+            va.TSijiFlag = false;
+
+            var ret = Context.SC9L30333.MoveVisitor(CommonKey, va, fromArea);
+            return Json(ret);
+        }
+
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId)
+        {
+            var ro = new RegistOutside();
+            ro.RttCd = rttId;
+            ro.ChipNo = chipNo;
+            ro.CstmrCd = cstmrId;
+            ro.ExistKbn = "1";
+
+            var ret = Context.SC9L30333.RegistOutside(CommonKey, ro);
+
+            return Json(ret);
         }
     }
 }

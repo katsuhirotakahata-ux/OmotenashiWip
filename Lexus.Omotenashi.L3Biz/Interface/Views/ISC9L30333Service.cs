@@ -37,6 +37,15 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         string GetLayoutId(CommonParameter cp, string syainCd);
 
         /// <summary>
+        /// チップ移動
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <param name="prevTAreaCd"></param>
+        /// <returns></returns>
+        int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd);
+
+        /// <summary>
         /// 退店登録
         /// </summary>
         /// <param name="ck"></param>
