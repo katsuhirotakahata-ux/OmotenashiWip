@@ -137,5 +137,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <returns>処理結果コード</returns>
         int UpdateWashReservationCancel(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 退店日時を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="LeaveTime">退店日時</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateTaitenDt(decimal NotifyVisitID, DateTime? LeaveTime);
     }
 }
