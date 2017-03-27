@@ -90,9 +90,9 @@
     <Compile Include="Models\PurposeModel.cs" />
     <Compile Include="Models\PurposeServiceModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
-    <Compile Include="Models\SC9L00149Model.cs" />
-    <Compile Include="Models\SC9L00149Reservation.cs" />
-    <Compile Include="Models\SC9L00149ReservationDetail.cs" />
+    <Compile Include="Models\SC9L00243Model.cs" />
+    <Compile Include="Models\SC9L00243Reservation.cs" />
+    <Compile Include="Models\SC9L00243ReservationDetail.cs" />
     <Compile Include="Models\SC9L00227Model.cs" />
     <Compile Include="Models\SC9L00402Detail.cs" />
     <Compile Include="Models\SC9L00402Model.cs" />
@@ -109,6 +109,7 @@
     <Compile Include="Models\OC9L00229Model.cs" />
     <Compile Include="Models\SC9L00228Model.cs" />
     <Compile Include="Models\SC9L00225SelectItems.cs" />
+    <Compile Include="Models\SC9L00243Teicya.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
@@ -122,7 +123,7 @@
     <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\PurposeService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
-    <Compile Include="Service\SC9L00149Service.cs" />
+    <Compile Include="Service\SC9L00243Service.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
     <Compile Include="Service\VehicleWashScheduleService.cs" />

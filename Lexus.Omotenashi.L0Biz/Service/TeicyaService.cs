@@ -440,7 +440,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
 
 
-            data[0].dtTeicyaActual = DateTime.Now.ToString("HH:mm");
+            data[0].dtTeicyaActual = "12:00";
             TeicyaInfo a = new TeicyaInfo();
             a.cstmrId = 1;
             a.mjDrink = "コーヒー";
@@ -457,21 +457,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             data[0].teicyaInfo = new TeicyaInfo[] {
                 a , b , c
             };
-            data[1].dtTeicyaActual = DateTime.Now.ToString("HH:mm");
+            data[1].dtTeicyaActual = "11:00";
 
-            a.cstmrId = 1;
-            a.mjDrink = "-";
-            a.mjZokugara = "本人";
+            TeicyaInfo d = new TeicyaInfo();
+            d.cstmrId = 1;
+            d.mjDrink = "-";
+            d.mjZokugara = "本人";
 
-            b.cstmrId = 2;
-            b.mjDrink = "-";
-            b.mjZokugara = "お連れ様1";
+            TeicyaInfo e = new TeicyaInfo();
+            e.cstmrId = 2;
+            e.mjDrink = "-";
+            e.mjZokugara = "お連れ様1";
 
-            c.cstmrId = 3;
-            c.mjDrink = "オレンジ";
-            c.mjZokugara = "お連れ様2";
+            TeicyaInfo f = new TeicyaInfo();
+            f.cstmrId = 3;
+            f.mjDrink = "オレンジ";
+            f.mjZokugara = "お連れ様2";
             data[1].teicyaInfo = new TeicyaInfo[] {
-                a , b , c
+                d, e , f
             };
 
             return data;

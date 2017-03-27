@@ -1,8 +1,24 @@
-﻿using System;
+﻿using Lexus.Omotenashi.L0Biz.Models;
+using System;
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    interface ISC9L00149Service
+    /// <summary>
+    /// SC9L00243_来店詳細画面サービス
+    /// </summary>
+    public interface ISC9L00243Service
     {
-        Lexus.Omotenashi.L0Biz.Models.SC9L00149Reservation GetReservationInfo(decimal rttCd);
+        /// <summary>
+        /// 予約情報を取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>予約情報モデル</returns>
+        SC9L00243Reservation GetReservationInfo(decimal rttCd);
+
+        /// <summary>
+        /// お好み情報（来店者メモ）を取得する
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>お好み情報（来店者メモ）</returns>
+        string GetOkonomiJoho(decimal cstmrCd);
     }
 }

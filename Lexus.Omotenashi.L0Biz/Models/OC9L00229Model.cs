@@ -110,6 +110,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string FgMoushiokuri { get; set; }
 
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVcl { get; set; }
+
     }
 
 }

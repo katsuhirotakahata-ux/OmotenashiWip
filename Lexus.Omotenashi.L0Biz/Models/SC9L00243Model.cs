@@ -1,11 +1,13 @@
 ﻿using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
     /// <summary>
     /// 来店詳細モデル
     /// </summary>
-    public class SC9L00149Model : BaseModel
+    public class SC9L00243Model : BaseModel
     {
         /// <summary>
         /// 来店通知ID
@@ -15,7 +17,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// チップNO
         /// </summary>
-        public string ChipNo { get; set; }
+        public decimal ChipNo { get; set; }
 
         /// <summary>
         /// 戻りURL（クエリ付き）
@@ -55,7 +57,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 予約情報
         /// </summary>
-        public SC9L00149Reservation Reservation { get; set; }
+        public SC9L00243Reservation Reservation { get; set; }
 
+        /// <summary>
+        /// 顔情報リスト
+        /// </summary>
+        public List<FaceChipData> FaceList{ get; set; }
+
+        /// <summary>
+        /// 呈茶情報
+        /// </summary>
+        public SC9L00243Teicya Teicya { get; set; }
     }
 }

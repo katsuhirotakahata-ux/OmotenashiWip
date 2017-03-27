@@ -1,0 +1,24 @@
+﻿using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Lexus.Omotenashi.L0Biz.Models
+{
+    /// <summary>
+    /// 来店詳細_呈茶情報モデル
+    /// </summary>
+    public class SC9L00243Teicya : BaseModel
+    {
+        /// <summary>
+        /// お好み
+        /// </summary>
+        public string Okonomi;
+        
+        /// <summary>
+        /// 呈茶実績リスト
+        /// </summary>
+        public TeicyaActual[] TeicyaList;
+     }
+}

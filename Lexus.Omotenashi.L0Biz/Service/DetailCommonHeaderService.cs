@@ -153,6 +153,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 model.FgMoushiokuri = "1";
             }
+
+            model.CdCstmr = dto.CdCstmr;
+            model.CdVcl = dto.CdVcl;
         }
     }
 }

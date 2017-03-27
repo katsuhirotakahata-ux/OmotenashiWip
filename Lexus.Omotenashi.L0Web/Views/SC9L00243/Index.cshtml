@@ -1,0 +1,267 @@
+﻿@*来店詳細(SC9L00243)*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00243Model
+@using Lexus.Omotenashi.L0Biz.Models;
+@using Lexus.Omotenashi.L0Biz.Service;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>来店詳細</title>
+
+    <!-- CSS -->
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00243.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+
+    <!-- script -->
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
+
+    <script>
+    </script>
+    <style>
+        body {
+            background-image: url(../Image/background1.png);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- Overlay -->
+    <div id="overlay"></div>
+    <!-- End Overlay -->
+
+    <!-- MainArea -->
+    <div id="mainArea" class="main">
+
+        <!-- 詳細画面共通ヘッダ -->
+        <div id="reservation-information">
+            @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
+        </div>
+
+        <div id="reservation-information-details" class="height810">
+            <div id="reservation-information-detailsbox04">
+                <div class="detailsbox-reservation">
+                    <div class="tit">予約情報</div>
+                    <div class="titBtn">目的編集</div>
+                    <div class="inner">
+                        <div class="reservation-leftbox">
+                            <div class="reservation-box01"><span>予約内容：</span>@Model.Reservation.GetYoyakuNaiyou()</div>
+                            @if (@Model.Reservation.Detail != null && @Model.Reservation.Detail.Count > 0)
+                            {
+                                if (@Model.Reservation.Detail[0].CdUmokuteki == "10")
+                                {
+                                <div class="reservation-box01"><span>担当TS：</span>@Model.Reservation.TantoTs</div>
+                                }
+                                else
+                                {
+                                <div class="reservation-box01"><span>来店予約時刻：</span>@Model.Reservation.DtYoyaku</div>
+                                }
+                            }
+                        </div>
+                        <div class="reservation-rightbox">
+                            <table>
+                                <tr>
+                                @if (@Model.Reservation.Detail[0].CdUmokuteki == "10")
+                                {
+                                    <td class="column-box"><img src="../Image/infoIconDaisya_xs.png" alt="" ></td>
+                                    <td class="content-box">@Html.Raw(@Model.Reservation.Detail[0].GetContent())</td>
+                                }
+                                else if (@Model.Reservation.Detail[0].CdUmokuteki == "30")
+                                {
+                                    <td class="column-box">検討車両</td>
+                                    <td class="content-box">@Html.Raw(@Model.Reservation.Detail[0].GetContent())</td>
+                                }
+                                else if (@Model.Reservation.Detail[0].CdUmokuteki == "31")
+                                {
+                                    <td class="column-box">試乗車両</td>
+                                    <td class="content-box">@Html.Raw(@Model.Reservation.Detail[0].GetContent())</td>
+                                }
+                                else if (@Model.Reservation.Detail[0].CdUmokuteki == "43")
+                                {
+                                    <td class="column-box">ラウンジ</td>
+                                    <td class="content-box">@Html.Raw(@Model.Reservation.Detail[0].GetContent())</td>
+                                }
+                                else if (@Model.Reservation.Detail[0].CdUmokuteki == "42")
+                                {
+                                    <td class="column-box">P利用</td>
+                                    <td class="content-box">@Html.Raw(@Model.Reservation.Detail[0].GetContent())</td>
+                                }
+                                else if (@Model.Reservation.Detail[0].CdUmokuteki == "41")
+                                {
+                                    <td class="column-box">納車</td>
+                                    <td class="content-box">@Html.Raw(@Model.Reservation.Detail[0].GetContent())</td>
+                                }
+                                else if (@Model.Reservation.Detail[0].CdUmokuteki == "40")
+                                {
+                                    <td class="column-box">サービス飛込み(仮)</td>
+                                    <td class="content-box"></td>
+                                }
+                                else if (@Model.Reservation.Detail[0].CdUmokuteki == "99")
+                                {
+                                    <td class="column-box">その他</td>
+                                    <td class="content-box">@Html.Raw(@Model.Reservation.Detail[0].GetContent())</td>
+                                }</tr>
+                                </table>
+                        </div>
+                        <br clear="all">
+                    </div>
+                </div>
+                <div class="detailsbox-comstore">
+                    <div class="tit">来店者情報</div>
+                    <div class="titBtn">来店者編集</div>
+                    <div class="inner">
+                        <div class="listBox">
+                            <table border="0" cellpadding="0" cellspacing="0">
+                                <tbody>
+                                    <tr>
+                                        @if (Model.FaceList != null)
+                                        {
+                                            int cnt = 1;
+                                            foreach (FaceChipData face in Model.FaceList)
+                                            {
+                                                string zokugaraMeisyo = "";
+                                                if (@face.KbZokugara == "0")
+                                                {
+                                                    zokugaraMeisyo = "ご本人";
+                                                }
+                                                else
+                                                {
+                                                    zokugaraMeisyo = "お連れ様" + cnt++;
+                                                }
+
+                                            <td>
+                                                <div>
+                                                    <img id="@face.CdKaotuti" src="@Url.Content(@face.MjSkaoimg)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+                                                </div>
+                                                <div>
+                                                    @zokugaraMeisyo
+                                                </div>
+                                            </td>
+                                            }
+                                        }
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="detailsbox-tea">
+                    <div class="tit">呈茶情報</div>
+                    <div class="titBtn">呈茶登録</div>
+                    <div class="inner">
+                        <div class="textBox">
+                            <div class="editBtn">お好み</div>
+                            <div class="okonomi active">@Model.Teicya.Okonomi</div>
+                        </div>
+                        <div class="tableBox">
+                            <table border="0" cellpadding="0" cellspacing="0">
+                                <tbody>
+                                    <tr>
+                                        <th class="teicha">呈茶時刻</th>
+                                        @if (Model.Teicya.TeicyaList != null)
+                                        {
+                                            for (int i = 0; i < Model.Teicya.TeicyaList[0].teicyaInfo.Length; i++)
+                                            {
+                                                if (i > 0)
+                                                {
+                                            <th class="douhan01">お連れ様1</th>
+                                                }
+                                                else
+                                                {
+                                            <th class="honnin">ご本人様</th>
+                                                }
+                                            }
+                                        }
+                                    </tr>
+                                    @if (Model.Teicya.TeicyaList != null)
+                                    {
+                                        int cnt = 1;
+                                        foreach (TeicyaActual teicyaActual in Model.Teicya.TeicyaList)
+                                        {
+                                        <tr>
+                                            <td>@teicyaActual.dtTeicyaActual</td>
+                                            @foreach (TeicyaInfo teicyaInfo in teicyaActual.teicyaInfo)
+                                            {
+                                                <td>@teicyaInfo.mjDrink</td>
+                                            }
+                                        </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="reservation-information-detailsbox03">
+                <div class="detailsbox-order02">
+                    <div class="tit infoIconMaintenance">ご用命</div>
+                    <div class="inner">
+                        <ul>
+                            <li>・タッチアップ</li>
+                            <li>・空気圧チェック</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="detailsbox-acceptance02">
+                    <div class="tit infoIconShin">申し送り</div>
+                    <div class="inner">
+                        <ul>
+                            <li>・GM挨拶</li>
+                            <li>15’07/01～</li>
+                            <li>・カレンダー渡す事</li>
+                            <li>今回のみ</li>
+                        </ul>
+                        <br clear="all">
+                    </div>
+                </div>
+                <div class="detailsbox-attention03">
+                    <div class="tit infoIcon">留意事項</div>
+                    <div class="inner">
+                        <ul>
+                            <li>・１Fラウンジ案内</li>
+                            <li>15’07/01</li>
+                            <li>・土足禁止</li>
+                            <li>16’07/02</li>
+                            <li>・来店時、トイレ綺麗に</li>
+                            <li>17’07/02</li>
+                            <li>・○○スタッフは接触NG</li>
+                            <li>&emsp;</li>
+                            <li>・１Fラウンジ案内</li>
+                            <li>15’07/01</li>
+                            <li>・土足禁止</li>
+                            <li>17’07/02</li>
+                            <li>・土足禁止</li>
+                            <li>17’07/02</li>
+                            <li>・土足禁止</li>
+                            <li>17’07/02</li>
+                            <li>・土足禁止</li>
+                            <li>17’07/02</li>
+                        </ul>
+                        <br clear="all">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="detailsbox-btn">
+            <div class="btn-box-left">キャンセル</div>
+            <div class="btn-box-right">登　録</div>
+        </div>
+    </div>
+</body>
+</html>

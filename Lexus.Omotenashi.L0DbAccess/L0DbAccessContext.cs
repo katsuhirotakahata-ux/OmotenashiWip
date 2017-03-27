@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private INotificationHistoryRepository _NotificationHistory;
         private IGetCustomerDisplayNameRepository _GetCustomerDisplayName;
         private IDetailCommonHeaderRepository _DetailCommonHeader;
-        private ISC9L00149Repository _SC9L00149Repository;
+        private ISC9L00243Repository _SC9L00243Repository;
         private IPurposeRepository _PurposeRepository;
         #endregion
 
@@ -199,9 +199,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _DetailCommonHeader ?? (_DetailCommonHeader = new DetailCommonHeaderRepository(this)); }
         }
-        public ISC9L00149Repository SC9L00149Repository
+        public ISC9L00243Repository SC9L00243Repository
         {
-            get { return _SC9L00149Repository ?? (_SC9L00149Repository = new SC9L00149Repository(this)); }
+            get { return _SC9L00243Repository ?? (_SC9L00243Repository = new SC9L00243Repository(this)); }
         }
         public IPurposeRepository PurposeRepository
         {

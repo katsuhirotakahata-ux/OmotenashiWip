@@ -48,10 +48,112 @@
 	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
 	font-weight: 500;
 }
+#chip-list-border.twoColumn {
+	float: left;
+	width: 1611px;
+}
 .schedule-chip.active {
 	background-image: url(../Image/chipList_active.jpg);
 	background-repeat: no-repeat;
 	background-color: #665326;
+}
+#chip-list-border.twoColumn #chip-list {
+	width: 1587px;
+}
+#chip-list-border.twoColumn .reservation-chip {
+	position: relative;
+    width: 1553px;
+	padding-top: 0px;
+}
+#chip-list-border .fCYellow {
+	color: #fed100;
+}
+
+/*リアクションボタン*/
+.chip-reaction-left {
+	float: left;
+	width: 19px;
+	height: 154px;
+}
+.chip-reaction-right {
+	float: left;
+	width: 19px;
+	height: 154px;
+}
+
+.chip-reaction-red {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+}
+.chip-reaction-red .chip-reaction-red-box01 {
+	float: left;
+	width: 112px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 66px;
+	background-image: url(../Image/reaction_button_red_bg01.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+}
+.chip-reaction-red .chip-reaction-red-box02 {
+	float: left;
+	width: 111px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 66px;
+	background-image: url(../Image/reaction_button_red_bg02.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+}
+.chip-reaction-red .chip-reaction-red-box03 {
+	float: left;
+	width: 19px;
+	height: 153px;
+}
+.chip-reaction-blue {
+	position: absolute;
+	top: 0px;
+	right: 0px;
+}
+.chip-reaction-blue .chip-reaction-blue-box01 {
+	float: left;
+	width: 19px;
+	height: 153px;
+}
+.chip-reaction-blue .chip-reaction-blue-box02 {
+	float: left;
+	width: 111px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 50px;
+	background-image: url(../Image/reaction_button_blue_bg01.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
+}
+
+/*時間-写真*/
+.chip-time-photo {
+	float: left;
+	width: 235px;
+	height: 154px;
+	padding: 4px 20px 0 20px;
+}
+.chip-time-text {
+	height: 29px;
+	font-size: 17px;
+}
+.chip-photo-img {
+	height: 110px;
 }
 
 /*時刻*/
@@ -78,18 +180,33 @@
 	border-right-width: 1px;
 	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
+#chip-list-border.twoColumn .chip-okyakusama {
+	width: 491px;
+	height: 134px;
+	margin-top: 10px;
+	padding: 0 20px 0 0;
+}
 .chip-okyakusama-name {
     height: 90px;
 	padding-top: 10px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
+#chip-list-border.twoColumn .chip-okyakusama-name {
+    height: 86px;
+}
 .chip-meiginin-name {
 	float: left;
 	width: 284px;
 }
+#chip-list-border.twoColumn .chip-meiginin-name {
+	width: 225px;
+}
 .chip-meiginin-name-side {
 	float: left;
 	width: 251px;
+}
+#chip-list-border.twoColumn .chip-meiginin-name-side {
+	width: 244px;
 }
 .chip-kana {
 	height: 20px;
@@ -101,6 +218,10 @@
 	font-size: 39px;
 	line-height: 1.4;
 	letter-spacing: 2px;
+}
+#chip-list-border.twoColumn .chip-shimei {
+	letter-spacing: 0px;
+	line-height: 1.2;
 }
 .chip-company {
 	height: 53px;
@@ -120,6 +241,9 @@
 	color: #daba24;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
+#chip-list-border.twoColumn .chip-car-position {
+	width: 225px;
+}
 .chip-car-number {
 	float: left;
 	width: 251px;
@@ -128,6 +252,9 @@
 	padding-top: 8px;
 	text-align: right;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#chip-list-border.twoColumn .chip-car-number {
+	width: 244px;
 }
 
 /*車情報*/
@@ -138,14 +265,27 @@
 	padding: 0 15px 0 35px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
+#chip-list-border.twoColumn .chip-carinfo {
+	width: 320px;
+	margin-top: 10px;
+	padding: 0 10px 0 20px;
+}
 .chip-carinfo-model-box{
 	height: 74px;
+}
+#chip-list-border.twoColumn .chip-carinfo-model-box{
+	height: 70px;
+	line-height: 1.5;
 }
 .chip-carinfo-model {
 	float: left;
 	width: 244px;
 	height: 70px;
 	font-size: 48px;
+}
+#chip-list-border.twoColumn .chip-carinfo-model {
+	width: 200px;
+	height: 66px;
 }
 .chip-carinfo-color {
 	float: left;
@@ -155,11 +295,18 @@
 	text-align: right;
 	padding-top: 10px;
 }
+#chip-list-border.twoColumn .chip-carinfo-color {
+	width: 90px;
+	height: 66px;
+}
 .chip-carinfo-number-box {
 	float: left;
 	width: 328px;
 	height: 60px;
 	font-size: 26px;
+}
+#chip-list-border.twoColumn .chip-carinfo-number-box {
+	width: 290px;
 }
 .chip-carinfo-number01 {
 	float: left;
@@ -167,6 +314,10 @@
 	height: 60px;
 	padding-top: 22px;
 	letter-spacing: 2px;
+}
+#chip-list-border.twoColumn .chip-carinfo-number01 {
+	width: 170px;
+	letter-spacing: 0px;
 }
 .chip-carinfo-number02 {
 	float: left;
@@ -176,6 +327,11 @@
 	letter-spacing: 5px;
 	text-align: right;
 	padding-right: 5px;
+}
+#chip-list-border.twoColumn .chip-carinfo-number02 {
+	width: 120px;
+	letter-spacing: 0px;
+	padding-right: 0px;
 }
 
 /*車状況*/
@@ -188,14 +344,27 @@
 	border-right-width: 1px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
+#chip-list-border.twoColumn .chip-content {
+	width: 335px;
+	margin-top: 10px;
+	padding: 0 15px 0 0px;
+}
 .chip-work {
 	height: 74px;
+}
+#chip-list-border.twoColumn .chip-work {
+	height: 74px;
+	line-height: 1.5;
 }
 .chip-work-state {
 	float: left;
 	width: 270px;
 	height: 70px;
 	font-size: 48px;
+}
+#chip-list-border.twoColumn .chip-work-state {
+	width: 250px;
+	font-size: 46px;
 }
 .chip-work-state-side {
 	float: left;
@@ -204,6 +373,10 @@
 	font-size: 28px;
 	padding-top: 20px;
 }
+#chip-list-border.twoColumn .chip-work-state-side {
+	width: 68px;
+	text-align: right;
+}
 .chip-loaner {
 	float: left;
 	width: 335px;
@@ -211,8 +384,15 @@
 	font-size: 20px;
 	padding-top: 16px;
 }
+#chip-list-border.twoColumn .chip-loaner {
+	width: 319px;
+	text-align: right;
+}
 .chip-loaner span {
 	font-size: 32px;
+}
+#chip-list-border.twoColumn .chip-loaner span {
+	font-size: 28px;
 }
 
 /*アイコン*/
@@ -223,12 +403,23 @@
 	margin-left: 0;
 	padding: 0 36px 0 40px;
 }
+#chip-list-border.twoColumn .chip-icons {
+	width: 128px;
+	margin-top: 9px;
+	padding: 0 15px 0 19px;
+}
 .chip-icons .chip-icons-list {}
 .chip-icons .chip-icons-list li {
 	float: left;
 	width: 65px;
 	height: 65px;
 	margin: 0 4px 4px 0;
+}
+#chip-list-border.twoColumn .chip-icons .chip-icons-list li {
+	float: left;
+	width: 43px;
+	height: 43px;
+	margin: 1px 1px 1px 1px;
 }
 .chip-icons .chip-icons-list li img {
 	border-radius: 4px;
@@ -237,6 +428,264 @@
 	box-shadow: 0px 1px 2px 1px #555;
 	-moz-box-shadow: 0px 1px 2px 1px #555;
 	-webkit-box-shadow: 0px 1px 2px 1px #555;
+}
+
+/*来店者情報（来店受付版）*/
+#chip-comstore-border {
+	border-style: solid;
+	border-width: 2px;
+	border-color: rgb(255, 255, 255);
+	background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+	background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+	background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+	margin-top: 10px;
+	margin-left: 10px;
+	float: left;
+	width: 278px;
+	height: 832px;
+}
+#chip-comstore {
+	background-color: rgb(30, 30, 30);
+	position: absolute;
+	margin-left: 10px;
+	margin-top: 10px;
+	width: 254px;
+	height: 808px;
+}
+.chip-comstore-listbox {
+	width: 254px;
+	height: 679px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 0 0 0 8px;
+}
+.chip-comstore-listbox ul {}
+.chip-comstore-listbox li {
+	position: relative;
+	float: left;
+	width: 111px;
+	height: 110px;
+	padding: 12px;
+	background-image: url(../Image/chipComstorePhotoBg.png);
+	background-repeat: no-repeat;
+}
+.chip-comstore-listbox li.active {
+	background-image: url(../Image/chipComstorePhotoBg_active.png);
+	background-repeat: no-repeat;
+}
+.chip-comstore-listbox li .close {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 25px;
+    height: 25px;
+}
+.chip-comstore-btnbox {
+	width: 254px;
+	height: 129px;
+	padding: 1px 0 0 1px;
+}
+.chip-comstore-btnbox ul {}
+.chip-comstore-btnbox li {
+	float: left;
+	height: 84px;
+	margin: 0 1px 1px 0;
+}
+.chip-comstore-btnbox li.height43 {
+	height: 43px;
+}
+
+/*特長・行先ポップアップ*/
+#features-destination-popup {
+	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	position: absolute;
+	top: 272px;
+	left: 0px;
+	right: 0px;
+	width: 917px;
+	height: 620px;
+	margin: 0 auto;
+	background-image: url(../Image/pop_m2.png);
+	background-repeat: no-repeat;
+	z-index: 999;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#features-destination-popup .tit {
+	height: 49px;
+	font-size: 21px;
+	line-height: 58px;
+	text-align: center;
+	margin-bottom: 20px;
+}
+#features-destination-popup .tit_left {
+	float: left;
+	width: 434px;
+	height: 49px;
+	border-right: 1px solid #4c4c4c;
+}
+#features-destination-popup .tit_right {
+	float: right;
+	width: 483px;
+	height: 49px;
+	border-left: 1px solid #1a1a1a;
+}
+#features-destination-popup .inner {}
+#features-destination-popup .content {
+	height: 463px;
+	margin-bottom: 20px;
+}
+#features-destination-popup .features-box {
+	position: relative;
+	float: left;
+	width: 434px;
+	height: 463px;
+	padding: 0 20px 0 30px;
+}
+#features-destination-popup .features-box .photolist-popup {
+	position: absolute;
+	top: -43px;
+	left: -125px;
+	min-width: 491px;
+	min-height: 107px;
+	z-index: 1000;
+	padding: 6px 3px 6px 6px;
+	border: 1px solid #000;
+	border-radius: 6px;
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#555555+0,2e2e2e+12,2e2e2e+12,010101+100 */
+	background: #555555; /* Old browsers */
+	background: -moz-linear-gradient(top,  #555555 0%, #2e2e2e 12%, #2e2e2e 12%, #010101 100%); /* FF3.6-15 */
+	background: -webkit-linear-gradient(top,  #555555 0%,#2e2e2e 12%,#2e2e2e 12%,#010101 100%); /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(to bottom,  #555555 0%,#2e2e2e 12%,#2e2e2e 12%,#010101 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#555555', endColorstr='#010101',GradientType=0 ); /* IE6-9 */
+}
+#features-destination-popup .features-box .photolist-popup .features-photolist {}
+#features-destination-popup .features-box .photolist-popup .features-photolist li {
+	float: left;
+	width: 85px;
+	height: 85px;
+	margin: 5px 6px 5px 5px;
+}
+#features-destination-popup .features-listbox {
+	width: 382px;
+	height: 461px;
+	border: 1px solid #000;
+	background: #191919;
+	border-radius: 4px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 11px 0 0 11px;
+}
+#features-destination-popup .features-listbox .features-list {}
+#features-destination-popup .features-listbox .features-list li {
+	width: 344px;
+	height: 105px;
+	background-image: url(../Image/featuresListBg.png);
+	background-repeat: no-repeat;
+	margin-bottom: 7px;
+	padding: 11px 11px 10px 11px;
+}
+#features-destination-popup .features-listbox .features-list li .photo {
+	position: relative;
+	float: left;
+	width: 85px;
+	height: 85px;
+}
+#features-destination-popup .features-listbox .features-list li .photo .icon {
+	position: absolute;
+	bottom: 2px;
+	right: 2px;
+	width: 26px;
+	height: 26px;
+}
+#features-destination-popup .features-listbox .features-list li .button {
+	float: left;
+	width: 149px;
+	height: 46px;
+	font-size: 24px;
+	line-height: 54px;
+	text-align: center;
+	background-image: url(../Image/featuresListButton.png);
+	background-repeat: no-repeat;
+	margin: 20px;
+}
+#features-destination-popup .features-listbox .features-list li .button.active {
+	background-image: url(../Image/featuresListButton_active.png);
+	background-repeat: no-repeat;
+}
+#features-destination-popup .features-listbox .features-list li .close {
+	float: left;
+	margin: 24px 0 0 0;
+}
+#features-destination-popup .destination-box {
+	float: left;
+	width: 483px;
+	height: 463px;
+	border-left: 1px solid #4c4c4c;
+	padding: 86px 0 0 20px;
+}
+#features-destination-popup .destination-listbox {
+	width: 438px;
+	height: 291px;
+	padding: 4px 0 0 6px;
+	border: 1px solid #000;
+	border-radius: 4px;
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#646464+0,323232+100 */
+	background: #646464; /* Old browsers */
+	background: -moz-linear-gradient(top,  #646464 0%, #323232 100%); /* FF3.6-15 */
+	background: -webkit-linear-gradient(top,  #646464 0%,#323232 100%); /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(to bottom,  #646464 0%,#323232 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#646464', endColorstr='#323232',GradientType=0 ); /* IE6-9 */
+}
+#features-destination-popup .destination-listbox ul {}
+#features-destination-popup .destination-listbox li {
+	float: left;
+	height: 82px;
+	font-size: 0px;
+	margin: 6px 4px;
+}
+#features-destination-popup .destination-listbox ul li:nth-child(odd) { width: 211px;}
+#features-destination-popup .destination-listbox ul li:nth-child(even) { width: 201px;}
+#features-destination-popup .destination-listbox ul li:nth-child(odd).lounge1f { background-image: url(../Image/destination_button_1flounge_off.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(odd).lounge1f.active { background-image: url(../Image/destination_button_1flounge_on.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(odd).llounge { background-image: url(../Image/destination_button_llounge_off.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(odd).llounge.active { background-image: url(../Image/destination_button_llounge_on.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(odd).showroom1f { background-image: url(../Image/destination_button_1fshowroom_off.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(odd).showroom1f.active { background-image: url(../Image/destination_button_1fshowroom_on.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(even).lounge2f { background-image: url(../Image/destination_button_2flounge_off.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(even).lounge2f.active { background-image: url(../Image/destination_button_2flounge_on.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(even).privateroom { background-image: url(../Image/destination_button_privateroom_off.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(even).privateroom.active { background-image: url(../Image/destination_button_privateroom_on.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(even).showroom2f { background-image: url(../Image/destination_button_2fshowroom_off.png); background-repeat: no-repeat;}
+#features-destination-popup .destination-listbox ul li:nth-child(even).showroom2f.active { background-image: url(../Image/destination_button_2fshowroom_on.png); background-repeat: no-repeat;}
+
+#features-destination-popup #features-destination-btn {
+	width: 438px;
+	height: 289px;
+	margin: 0 auto;
+}
+#features-destination-popup .btn-box-left {
+	float: left;
+	width: 204px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 54px;
+	font-weight: bold;
+	background-image: url(../Image/pop_button.png);
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+}
+#features-destination-popup .btn-box-right {
+	float: right;
+	width: 204px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 54px;
+	font-weight: bold;
+	background-image: url(../Image/pop_button.png);
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
 }
 
 /*紐づけスタッフリスト*/
@@ -407,19 +856,20 @@
 	float: left;
 	width: 210px;
 	height: 154px;
-	padding: 28px 0 0 0;
+	padding: 18px 0 0 0;
 }
 .reservation-information-numberPlate.width310 {
 	width: 310px;
 }
 .reservation-information-car-number {
-	height: 56px;
+	height: 36px;
 	font-size: 24px;
 }
 .reservation-information-car-position {
-	height: 44px;
-	font-size: 30px;
+	height: 89px;
+	font-size: 25px;
 	color: #daba24;
+	line-height: 1.2;
 }
 .reservation-information-store {
 	float: left;
@@ -738,35 +1188,35 @@
 
 .detailsbox-purpose02 .inner{
 	line-height: 1.4;
-	padding: 18px 18px 14px 19px;
+	padding: 19px 0px 0px 19px;
 }
 .detailsbox-purpose02 ul {}
-.detailsbox-purpose02 ul li:nth-child(odd) {
+.detailsbox-purpose02 ul li {
 	float: left;
-	width: 211px;
-	height: 82px;
-	font-size: 0px;
-	margin: 6px 4px;
+	width: 200px;
+	height: 61px;
+	font-size: 21px;
+	line-height: 66px;
+	font-weight: bold;
+	color: #fff;
+	text-align: center;
+	letter-spacing: 4px;
+	background-image: url(../Image/purpose_button_bg01.png);
+	background-repeat: no-repeat;
+}
+.detailsbox-purpose02 ul li.twoLines{
+	line-height: 1.2;
+	padding-top: 8px;
+}
+.detailsbox-purpose02 ul li.active{
+	color: #e5c35e;
+}
+.detailsbox-purpose02 ul li:nth-child(odd) {
+	margin: 4px 9px 4px 4px;
 }
 .detailsbox-purpose02 ul li:nth-child(even) {
-	float: left;
-	width: 201px;
-	height: 82px;
-	font-size: 0px;
-	margin: 6px 4px;
+	margin: 4px 4px 4px 9px;
 }
-.detailsbox-purpose02 ul li:nth-child(odd).opportunity { background-image: url(../Image/purpose_button_opportunity_off.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(odd).opportunity.active { background-image: url(../Image/purpose_button_opportunity_on.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(odd).testdrive { background-image: url(../Image/purpose_button_testdrive_off.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(odd).testdrive.active { background-image: url(../Image/purpose_button_testdrive_on.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(odd).deliverycar { background-image: url(../Image/purpose_button_deliverycar_off.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(odd).deliverycar.active { background-image: url(../Image/purpose_button_deliverycar_on.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(even).carwash { background-image: url(../Image/purpose_button_carwash_off.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(even).carwash.active { background-image: url(../Image/purpose_button_carwash_on.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(even).luse { background-image: url(../Image/purpose_button_l_off.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(even).luse.active { background-image: url(../Image/purpose_button_l_on.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(even).puse { background-image: url(../Image/purpose_button_p_off.png); background-repeat: no-repeat;}
-.detailsbox-purpose02 ul li:nth-child(even).puse.active { background-image: url(../Image/purpose_button_p_on.png); background-repeat: no-repeat;}
 
 /*情報*/
 .detailsbox-info {
@@ -998,6 +1448,44 @@
 	font-size: 30px;
 	vertical-align: middle;
 }
+.detailsbox-reservation .reservation-leftbox {
+	float: left;
+	width: 518px;
+	height: 436px;
+}
+.detailsbox-reservation .reservation-leftbox .reservation-box01 {
+	font-size: 44px;
+}
+.detailsbox-reservation .reservation-leftbox .reservation-box01 span {
+	font-size: 20px;
+	color: #b5b5b5;
+	vertical-align: middle;
+}
+.detailsbox-reservation .reservation-rightbox {
+	float: left;
+	width: 836px;
+	height: 436px;
+	overflow-x: hidden;
+	overflow-y: scroll;
+}
+.detailsbox-reservation .reservation-rightbox ui {}
+.detailsbox-reservation .reservation-rightbox li {
+	float: left;
+	padding: 5px 0;
+}
+.detailsbox-reservation .reservation-rightbox .column-box {
+	width: 150px;
+	font-size: 20px;
+	color: #b5b5b5;
+    vertical-align:top;
+	padding-top: 10px;
+	padding-right: 10px;
+	text-align: right;
+}
+.detailsbox-reservation .reservation-rightbox .content-box {
+	width: 669px;
+	font-size: 32px;
+}
 
 /*来店者情報*/
 .detailsbox-comstore {
@@ -1045,7 +1533,8 @@
 	width: 122px;
 	font-size: 20px;
 	text-align: center;
-	padding: 11px 6px 5px 5px;
+    padding: 11px 6px 1px 5px;
+	/* padding: 11px 6px 5px 5px; */
 }
 .detailsbox-comstore td .close {
 	position: absolute;
@@ -1182,6 +1671,173 @@
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
 }
 #detailsbox-btn .btn-box-right {
+	float: right;
+	width: 274px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 50px;
+	font-weight: bold;
+	background-image: url(../Image/calendarButton2.png);
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+}
+
+/*カスタマーボード*/
+#chip-customer-info-board {
+	width: 1900px;
+	height: 989px;
+	margin: 10px 0 0 10px;
+	background-image: url(../Image/customerInfoBoard_bg.png);
+	background-repeat: no-repeat;
+}
+#chip-customer-info-board-box01 {
+	width: 1880px;
+	height: 70px;
+	margin: 0 auto;
+	padding-top: 11px;
+}
+#chip-customer-info-board-tab {
+	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	float: left;
+	width: 1408px;
+	height: 59px;
+}
+#chip-customer-info-board-tab .tab01, #chip-customer-info-board-tab .tab02,
+#chip-customer-info-board-tab .tab03, #chip-customer-info-board-tab .tab04 {
+	float: left;
+	width: 352px;
+	height: 59px;
+	font-size: 26px;
+	font-weight: bold;
+	line-height: 69px;
+	color: #000;
+	text-align: center;
+	letter-spacing: 5px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+	background-image: url(../Image/customerInfoBoardTabBg.png);
+	background-repeat: no-repeat;
+}
+#chip-customer-info-board-tab .tab01.active, #chip-customer-info-board-tab .tab02.active,
+#chip-customer-info-board-tab .tab03.active, #chip-customer-info-board-tab .tab04.active {
+	color: #fff;
+	background-image: url(../Image/customerInfoBoardTabBg_active.png);
+	background-repeat: no-repeat;
+}
+#chip-customer-info-board-search {
+	float: right;
+	width: 472px;
+	height: 59px;
+}
+#chip-customer-info-board-search .btn01 {
+	float: left;
+	width: 73px;
+	height: 42px;
+	margin: 9px 0 8px 29px;
+}
+#chip-customer-info-board-search .btn02 {
+	float: left;
+	width: 73px;
+	height: 42px;
+	margin: 9px 0 8px 10px;
+}
+#chip-customer-info-board-search .btn03 {
+	float: left;
+	width: 42px;
+	height: 42px;
+	margin: 9px 0 8px 10px;
+}
+#chip-customer-info-board-search .search01 {
+	float: left;
+	width: 226px;
+	height: 42px;
+	background-image: url(../Image/customerInfoBoardSearchSearch.png);
+	background-repeat: no-repeat;
+	margin: 9px 0 8px 8px;
+}
+#chip-customer-info-board-search .search01 input[type="text"] {
+	width: 100%;
+	height: 42px;
+	font-size: 24px;
+	padding: 0 10px;
+	background: none;
+	border: none;
+}
+#chip-customer-info-board-search .search01 input::-ms-clear {
+    visibility:hidden
+}
+#chip-customer-info-board-box02 {
+	width: 1880px;
+	height: 909px;
+	margin: 0 auto;
+	background: #1e1e1e;
+	padding: 9px 10px 0 7px;
+}
+#chip-customer-info-board-listbox {
+	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	width: 1862px;
+	height: 839px;
+	border-radius: 4px;
+	border: 3px solid #000;
+	background-image: url(../Image/customerInfoBoardListboxBg.png);
+	background-repeat: no-repeat;
+	overflow-x: hidden;
+	overflow-y: auto;
+	margin-bottom: 6px;
+	padding: 9px;
+}
+#chip-customer-info-board-listbox .chip-customer-info-board-list {
+	width: 1828px;
+	padding: 9px 9px 9px 8px;
+	border: 1px solid #010101;
+	border-radius: 4px;
+}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table {
+	width: 100%;
+}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
+}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table th {
+	font-size: 26px;
+	font-weight: normal;
+	background: #333333;
+	text-align: left;
+	padding: 15px 0 6px 30px;
+}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table td {
+	font-size: 24px;
+	font-weight: normal;
+	color: #000;
+	background: #f5f5f5;
+	padding: 16px 0 9px 30px;
+}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) td{ background: #ebebeb;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .visitingtime{ width: 230px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 265px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .responsibleperson{ width: 205px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .model{ width: 235px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 395px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 285px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .leavingtime{ width: 194px;}
+
+#chip-customer-info-board-box02 #detailsbox-btn {
+    width: 624px;
+    height: 47px;
+    margin: 0 auto;
+}
+#chip-customer-info-board-box02 #detailsbox-btn .btn-box-left {
+	float: left;
+	width: 274px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 50px;
+	font-weight: bold;
+	background-image: url(../Image/calendarButton2.png);
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+}
+#chip-customer-info-board-box02 #detailsbox-btn .btn-box-right {
 	float: right;
 	width: 274px;
 	height: 47px;

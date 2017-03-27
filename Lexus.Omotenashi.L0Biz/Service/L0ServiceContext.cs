@@ -49,6 +49,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGetCustomerDisplayNameService _GetCustomerDisplayNameService;
         private IDetailCommonHeaderService _DetailCommonHeaderService;
         private IPurposeService _PurposeService;
+        private ISC9L00243Service _SC9L00243Service;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -336,6 +337,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IPurposeService PurposeService
         {
             get { return _PurposeService ?? (_PurposeService = new PurposeService(this)); }
+        }
+
+        /// <summary>
+        /// 来店詳細画面サービスを取得する
+        /// </summary>
+        public ISC9L00243Service SC9L00243Service
+        {
+            get { return _SC9L00243Service ?? (_SC9L00243Service = new SC9L00243Service(this)); }
         }
 
         #endregion

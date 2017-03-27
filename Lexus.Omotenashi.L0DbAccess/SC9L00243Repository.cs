@@ -13,9 +13,9 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 namespace Lexus.Omotenashi.L0DbAccess
 {
     /// <summary>
-    /// SC9L00149_来店詳細画面のデータアクセスクラス
+    /// SC9L00243_来店詳細画面のデータアクセスクラス
     /// </summary>
-    public class SC9L00149Repository : BaseRepository, ISC9L00149Repository
+    public class SC9L00243Repository : BaseRepository, ISC9L00243Repository
     {
         #region コンストラクタ
         /// <summary>
@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public SC9L00149Repository(BaseDbAccessContext context)
+        public SC9L00243Repository(BaseDbAccessContext context)
             : base(context)
         {
         }
@@ -69,6 +69,39 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return dt;
+        }
+
+        /// <summary>
+        /// 来店者メモ取得
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>お好み情報（来店者メモ）</returns>
+        public string GetMjRtMemo(decimal cstmrCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  MJ_RTMEMO");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL010T");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  CD_CSTMR = :CD_CSTMR");
+
+                // パラメータ構築
+                command.Add(":CD_CSTMR", cstmrCd);
+
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt.Rows[0][0].ToString();
         }
 
         #endregion

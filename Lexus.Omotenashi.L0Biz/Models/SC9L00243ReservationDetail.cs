@@ -1,11 +1,12 @@
 ﻿using Lexus.Omotenashi.L0Biz.Models;
+using System;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
     /// <summary>
     /// 来店詳細_予約情報詳細モデル
     /// </summary>
-    public class SC9L00149ReservationDetail : BaseModel
+    public class SC9L00243ReservationDetail : BaseModel
     {
         /// <summary>
         /// 受付時来店目的コード
@@ -26,6 +27,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予約内容
         /// </summary>
         public string Content { get; set; }
+
+        /// <summary>
+        /// 改行コードを表示用に修正した予約内容を返す
+        /// </summary>
+        /// <returns>改行コードを表示用に修正した予約内容</returns>
+        public string GetContent()
+        {
+            return Content.Replace("\n", "<BR>");
+        }
 
     }
 }
