@@ -2010,3 +2010,10 @@ Add */
     top: 101px;
     left: 1447px;
 }
+
+#dragChipsErr {
+    background-color: #000000;
+    width: 100px;
+    height: 100px;
+
+}

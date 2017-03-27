@@ -662,8 +662,7 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
     SC9L20115.SetCustomerList(info);
 
     // 特徴・行先登録ポップアップ表示
-    // TODO:仮実装
-    SC9L00242.Show("1",
+    SC9L00242.Show("1", raitenTutiId,
         function () {
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
             $('#overlay').show();
@@ -711,6 +710,10 @@ function FaceDragDeleteBtn(kaoTutiId) {
 
 // 顔写真ドラッグ処理(非通知ボタン)
 function FaceDragNonNotifySettingBtn() {
+
+    if (selectFaceChipList.length == 0) {
+        return;
+    }
 
     // ロードアイコン表示
     OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);

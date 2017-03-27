@@ -336,7 +336,9 @@
             "ui-droppable-hover": "dropTargetVisitChip"
         },
         drop: function (event, ui) {
-            FaceDragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
+            if (selectFaceChipList.length > 0) {
+                FaceDragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
+            }
         }
     });
 

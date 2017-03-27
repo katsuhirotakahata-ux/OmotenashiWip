@@ -42,11 +42,18 @@
             scroll: false,
             helper: function (event, ui) {
                 var selectChipCount = 0;
+
+                if (!$(this).hasClass("dragChipSelected")) {
+                    $(this).addClass("dragChipSelected");
+                    var cdKaotuti = $("#KaoTutiId", this).val();
+                    selectFaceChipList.push(cdKaotuti);
+                }
+
                 $(".dragChipSelected").each(function () {
                     selectChipCount = selectChipCount + 1;
                 });
-                var width = selectChipCount * 130;
 
+                var width = selectChipCount * 130;
                 return $('<div>').attr('id', 'dragChips').append($(".dragChipSelected").clone()).css('width', width + 'px');
             },
             start: function (event, ui) {
