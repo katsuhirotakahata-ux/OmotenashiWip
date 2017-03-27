@@ -433,9 +433,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             decimal CdVcl = string.IsNullOrWhiteSpace(resRow.CdVcl) ? 0 : decimal.Parse(resRow.CdVcl);
                             carEntity = l2ServiceContext.IC9L20101Service.GetCarInfo(CdVcl, CdCstmr);
 
-                            // 予定が存在する場合
-                            foreach (ReservationModel item in resInfoList)
-                            {
+                            // 予定が存在する場合 #AF対応（予約日昇順、目的コード昇順で1件目のみを対象とする）
+                            ReservationModel item = resInfoList.OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki).First();
+
+                            //foreach (ReservationModel item in resInfoList)
+                            //{
                                 // 予定リストテーブルEntityを生成
                                 reservationEntityList.Add(new TVWL101TDTO()
                                 {
@@ -486,7 +488,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     DdSgyoed = item.DdSgyoed,
                                     TmSgyoed = item.TmSgyoed
                                 });
-                            }
+                            //}
 
                             //8)	来店状況の取得	
                             //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	

@@ -147,6 +147,7 @@
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
+    <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
@@ -201,6 +202,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00225.css">
       <Link>Content\SC9L00225.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00242.css">
+      <Link>Content\SC9L00242.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -264,6 +268,99 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\button_yellow.png">
       <Link>Image\Common\button_yellow.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstoreButton1.png">
+      <Link>Image\Common\chipComstoreButton1.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstoreButton2.png">
+      <Link>Image\Common\chipComstoreButton2.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstoreButton3.png">
+      <Link>Image\Common\chipComstoreButton3.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstoreButton4.png">
+      <Link>Image\Common\chipComstoreButton4.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstoreButton5.png">
+      <Link>Image\Common\chipComstoreButton5.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstorePhoto001.jpg">
+      <Link>Image\Common\chipComstorePhoto001.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstorePhoto002.jpg">
+      <Link>Image\Common\chipComstorePhoto002.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstorePhoto003.jpg">
+      <Link>Image\Common\chipComstorePhoto003.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstorePhoto004.jpg">
+      <Link>Image\Common\chipComstorePhoto004.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstorePhotoBg.png">
+      <Link>Image\Common\chipComstorePhotoBg.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstorePhotoBg_active.png">
+      <Link>Image\Common\chipComstorePhotoBg_active.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\chipComstorePhoto_s001.jpg">
+      <Link>Image\Common\chipComstorePhoto_s001.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\close_button.png">
+      <Link>Image\Common\close_button.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\close_button2.png">
+      <Link>Image\Common\close_button2.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\companionIcon.png">
+      <Link>Image\Common\companionIcon.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\destination_button_bg01.png">
+      <Link>Image\Common\destination_button_bg01.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\destination_button_bg02.png">
+      <Link>Image\Common\destination_button_bg02.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListBg.png">
+      <Link>Image\Common\featuresListBg.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListButton.png">
+      <Link>Image\Common\featuresListButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListButton_active.png">
+      <Link>Image\Common\featuresListButton_active.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListIcon.png">
+      <Link>Image\Common\featuresListIcon.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListPhoto001.jpg">
+      <Link>Image\Common\featuresListPhoto001.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListPhoto002.jpg">
+      <Link>Image\Common\featuresListPhoto002.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListPhoto003.jpg">
+      <Link>Image\Common\featuresListPhoto003.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListPhoto004.jpg">
+      <Link>Image\Common\featuresListPhoto004.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\featuresListPhoto005.jpg">
+      <Link>Image\Common\featuresListPhoto005.jpg</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\greenButton.png">
+      <Link>Image\Common\greenButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\pop_button.png">
+      <Link>Image\Common\pop_button.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\pop_m2.png">
+      <Link>Image\Common\pop_m2.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\pop_m3.png">
+      <Link>Image\Common\pop_m3.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\pop_m4.png">
+      <Link>Image\Common\pop_m4.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>

@@ -218,6 +218,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("   FROM TVWL220M");
                 sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("    AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine("    AND MJ_SIYOU = '1' ");
                 sb.Append("    AND CD_GOYOMEI IN (");
                 for (int i = 0; i < cdSntagymeList.Count(); i++)
                 {
