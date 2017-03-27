@@ -641,6 +641,48 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, command);
             return dt;
         }
+
+        /// <summary>
+        /// お客様属性の更新
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kbType">属性コード</param>
+        /// <returns></returns>
+        public int UpdateKyakuZokusei(decimal cdCstmr, string kbType)
+        {
+
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL010T T1 ");
+                    sql.AppendLine("    SET KB_KYAKUZOKUSEI = :KB_KYAKUZOKUSEI ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KB_KYAKUZOKUSEI", kbType);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", cdCstmr);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL010T Update Error", ex);
+            }
+
+            return ret;
+        }
         #endregion
     }
 }

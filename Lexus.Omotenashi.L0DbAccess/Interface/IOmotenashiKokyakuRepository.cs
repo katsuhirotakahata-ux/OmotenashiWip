@@ -97,5 +97,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdCstmr">顧客ID</param>
         /// <returns></returns>
         decimal IsHasTVWL013T(decimal cdVcl, decimal cdCstmr);
+
+        /// <summary>
+        /// お客様属性の更新
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kbType">属性コード</param>
+        /// <returns></returns>
+        int UpdateKyakuZokusei(decimal cdCstmr, string kbType);
     }
 }
