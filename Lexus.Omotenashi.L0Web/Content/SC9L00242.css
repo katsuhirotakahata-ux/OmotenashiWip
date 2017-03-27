@@ -351,7 +351,7 @@ ul {
     height: 350px;
 }
 
-#SC9L00242_Loading {
+#SC9L00242_Loading,.SC9L00242_Loading{
     position: absolute;
     left: 0px;
     top: 0px;
@@ -363,7 +363,7 @@ ul {
     -webkit-tap-highlight-color: #000000;
 }
 
-#imgLoadingIcon {
+#imgLoadingIcon,.imgLoadingIcon {
 	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
 }
 @keyframes LoadingAnimation {
@@ -450,9 +450,15 @@ ul {
 }
 
 #faceListLoading {
-    position:absolute;
-    width:270px;
-    height:728px;
+    position: absolute;
+    width: 260px;
+    height: 558px;
+}
+
+#LinkedListLoading {
+    position: absolute;
+    width: 415px;
+    height: 463px;
 }
 
 .faceList{

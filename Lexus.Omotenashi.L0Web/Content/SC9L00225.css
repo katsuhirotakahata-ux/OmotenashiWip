@@ -127,6 +127,7 @@ body {
     font-size: 38px;
     float: left;
     margin: 0 5px;
+    ime-mode:disabled;
 }
 
     .regnumTxt:disabled {
@@ -145,6 +146,7 @@ body {
     font-size: 38px;
     float: left;
     margin: 0 5px;
+    ime-mode: active;
 }
 
 #KnOkyakuse {
@@ -168,6 +170,7 @@ input[type='radio']{
     font-size: 38px;
     float: left;
     margin: 0 5px;
+    ime-mode:disabled;
 }
 
 .active {

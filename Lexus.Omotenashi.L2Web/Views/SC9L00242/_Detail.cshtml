@@ -1,0 +1,74 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00242Model
+<ul class="features-list">
+   @* <li>
+        <div class="photo">
+            <img src="../Image/Common/featuresListIcon.png" class="icon" alt=""><img src="../Image/Common/featuresListPhoto001.jpg" alt=""></div>
+        <div class="button active">ご本人様</div>
+        <div class="close">
+            <img src="../Image/Common/close_button2.png" alt=""></div>
+    </li>
+    <li>
+        <div class="photo">
+            <img src="../Image/Common/featuresListIcon.png" class="icon" alt=""><img src="../Image/Common/featuresListPhoto002.jpg" alt=""></div>
+        <div class="button">お連れ様 1</div>
+        <div class="close">
+            <img src="../Image/Common/close_button2.png" alt=""></div>
+    </li>
+    <li>
+        <div class="photo">
+            <img src="../Image/Common/featuresListIcon.png" class="icon" alt=""><img src="../Image/Common/featuresListPhoto003.jpg" alt=""></div>
+        <div class="button">お連れ様 2</div>
+        <div class="close">
+            <img src="../Image/Common/close_button2.png" alt=""></div>
+    </li>
+    <li>
+        <div class="photo">
+            <img src="../Image/Common/featuresListIcon.png" class="icon" alt=""><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></div>
+        <div class="button">お連れ様 3</div>
+        <div class="close">
+            <img src="../Image/Common/close_button2.png" alt=""></div>
+    </li>
+    <li>
+        <div class="photo">
+            <img src="../Image/Common/featuresListIcon.png" class="icon" alt=""><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></div>
+        <div class="button">お連れ様 4</div>
+        <div class="close">
+            <img src="../Image/Common/close_button2.png" alt=""></div>
+    </li>
+    <li>
+        <div class="photo">
+            <img src="../Image/Common/featuresListIcon.png" class="icon" alt=""><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></div>
+        <div class="button">お連れ様 5</div>
+        <div class="close">
+            <img src="../Image/Common/close_button2.png" alt=""></div>
+    </li>*@
+@if (Model.LinkedFaceChipDataList!=null)
+{
+    int i =0;
+    foreach (var item in Model.LinkedFaceChipDataList)
+    {
+    <li>
+        <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+        <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+        <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+        <input type="hidden" id="GroupCd" value="@item.GroupCd" />
+        <div class="photo">
+            <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">
+            <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
+        </div>
+        @if (item.KbZokugara == "0")
+        {
+            <div class="button active">ご本人様</div>
+        }
+        else
+        {
+            i++;
+            <div class="button">お連れ様 @i</div>
+        }
+        <div class="close">
+            <img src="../Image/Common/close_button2.png" alt="">
+        </div>
+    </li>
+    }
+}
+</ul>
