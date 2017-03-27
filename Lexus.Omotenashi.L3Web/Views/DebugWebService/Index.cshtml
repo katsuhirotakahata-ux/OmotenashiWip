@@ -104,78 +104,78 @@
             // WebService通知処理                                                                                                  //
             //---------------------------------------------------------------------------------------------------------------//
             // お客様チップ：送信ボタン
-            //$("#Send").on("click", function () {
-            //    switch (selectbtn) {
-            //        case "btn01":
-            //            btn01Send();
-            //            break;
-            //        case "btn02":
-            //            btn02Send();
-            //            break;
-            //        case "btn03":
-            //            btn03Send();
-            //            break;
-            //        case "btn04":
-            //            btn04Send();
-            //            break;
-            //    }
-            //});
-
-
-            $("#PushSend").on("click", function () {
-                //L3Common.post("SC9L30332/GetAllCstmrInfo",
-                //    {},
-                //    function (data) {
-                //        var a = data;
-                //        var b = data;
-                //    },
-                //    function (data) {
-                //        var a = data;
-                //        var b = data;
-                //    });
-
-
-                //L3Common.post("SC9L30332/GetTFloorCstmrInfo",
-                //    {
-                //        cdTFloor: "02"
-                //    },
-                //    function (data) {
-                //        var a = data;
-                //        var b = data;
-                //    },
-                //    function (data) {
-                //        var a = data;
-                //        var b = data;
-                //    });
-
-                //L3Common.post("SC9L30332/GetRttCstmrInfo",
-                //    {
-                //        rttId: "6632700001"
-                //    },
-                //    function (data) {
-                //        var a = data;
-                //        var b = data;
-                //    },
-                //    function (data) {
-                //        var a = data;
-                //        var b = data;
-                //    });
-
-                L3Common.post("SC9L30332/GetChipCstmrInfo",
-                    {
-                        rttId: "6632700001",
-                        noChip: 1
-                    },
-                    function (data) {
-                        var a = data;
-                        var b = data;
-                    },
-                    function (data) {
-                        var a = data;
-                        var b = data;
-                    });
-
+            $("#Send").on("click", function () {
+                switch (selectbtn) {
+                    case "btn01":
+                        btn01Send();
+                        break;
+                    case "btn02":
+                        btn02Send();
+                        break;
+                    case "btn03":
+                        btn03Send();
+                        break;
+                    case "btn04":
+                        btn04Send();
+                        break;
+                }
             });
+
+
+            //$("#PushSend").on("click", function () {
+            //    //L3Common.post("SC9L30332/GetAllCstmrInfo",
+            //    //    {},
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    });
+
+
+            //    //L3Common.post("SC9L30332/GetTFloorCstmrInfo",
+            //    //    {
+            //    //        cdTFloor: "02"
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    });
+
+            //    L3Common.post("SC9L30332/GetRttCstmrInfo",
+            //        {
+            //            rttId: "6632700001"
+            //        },
+            //        function (data) {
+            //            var a = data;
+            //            var b = data;
+            //        },
+            //        function (data) {
+            //            var a = data;
+            //            var b = data;
+            //        });
+
+            //    //L3Common.post("SC9L30332/GetChipCstmrInfo",
+            //    //    {
+            //    //        rttId: "6632700001",
+            //    //        noChip: 1
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    });
+
+            //});
 
 
             function btn01Send() {
@@ -380,39 +380,39 @@
                 }
             }
 
-            //$("#PushSend").on("click", function () {
+            $("#PushSend").on("click", function () {
 
-            //    var obj = {
-            //        tutiId: $("#PushId").val(),
-            //        kaisya: getPushVal("Push1"),
-            //        tenpo: getPushVal("Push2"),
-            //        rtt: getPushVal("Push3"),
-            //        scset: getPushVal("Push4"),
-            //        befArea: getPushVal("Push5"),
-            //        aftrArea: getPushVal("Push6"),
-            //        chip: getPushVal("Push7"),
-            //    }
+                var obj = {
+                    tutiId: $("#PushId").val(),
+                    kaisya: getPushVal("Push1"),
+                    tenpo: getPushVal("Push2"),
+                    rtt: getPushVal("Push3"),
+                    scset: getPushVal("Push4"),
+                    befArea: getPushVal("Push5"),
+                    aftrArea: getPushVal("Push6"),
+                    chip: getPushVal("Push7"),
+                }
 
-            //    var ajaxDo = $.ajax({
-            //        type: "POST",
-            //        url: "DebugWebService/SendPush",
-            //        data: JSON.stringify(obj),
-            //        contentType: "application/json; charset=utf-8",
-            //    })
-            //    .done(function (data, textStatus, xhr) {
-            //        if (data == "OK") {
-            //            alert("送信しました");
-            //        } else {
-            //            alert("送信に失敗しました");
-            //        }
-            //    })
-            //    .fail(function (XMLHttpRequest, textStatus, errorThrown) {
-            //        alert("送信に失敗しました");
-            //    })
-            //    .always(function (XMLHttpRequest, textStatus) {
-            //    });
-            //    return ajaxDo;
-            //});
+                var ajaxDo = $.ajax({
+                    type: "POST",
+                    url: "DebugWebService/SendPush",
+                    data: JSON.stringify(obj),
+                    contentType: "application/json; charset=utf-8",
+                })
+                .done(function (data, textStatus, xhr) {
+                    if (data == "OK") {
+                        alert("送信しました");
+                    } else {
+                        alert("送信に失敗しました");
+                    }
+                })
+                .fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("送信に失敗しました");
+                })
+                .always(function (XMLHttpRequest, textStatus) {
+                });
+                return ajaxDo;
+            });
             function getPushVal(id) {
                 var v = null;
                 var dis = $("#" + id).is(':disabled');
