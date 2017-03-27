@@ -2,6 +2,7 @@
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Interface.Views
 {
@@ -25,6 +26,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ro">退店登録クラス</param>
         /// <returns>処理結果</returns>        
         int RegistOutside(CommonKey ck, RegistOutside ro);
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="ro">退店登録クラス</param>
+        /// <returns>処理結果</returns>        
+        int RegistOutside(CommonParameter cp, RegistOutside ro);
 
         /// <summary>
         /// PUSH通知番号の取得

@@ -277,6 +277,20 @@ L3Common = {
     },
 
     /**
+     * 処理中パネル表示
+     */
+    Loading: function () {
+        $("#L3-divLoadingIcon").show();
+    },
+
+    /**
+     * 処理中パネル非表示
+     */
+    LoadComplete: function () {
+        $("#L3-divLoadingIcon").hide();
+    },
+
+    /**
      * Ajax の通信で発生したエラーメッセージを取得します。
      * @param {Object} XMLHttpRequest - 
      */
@@ -368,7 +382,7 @@ L3Common = {
 /**
  * 共通定数(L3).
  */
-L3Const = {
+L3Const2 = {
 
     /**
      * 汎用定数.

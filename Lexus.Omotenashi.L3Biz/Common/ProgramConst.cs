@@ -154,6 +154,19 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
 
         #endregion
+
+        #region 他社向けAPI定義値
+        /// <summary>
+        /// 受付用退店キャンセルAPI 定義値
+        /// </summary>
+        public static class UketsukeTaitenCalcel
+        {
+            //キャンセルフラグ(0:退店、1:退店キャンセル)
+            public const string TAITEN = "0";
+            public const string TAITEN_CANCEL = "1";
+        }
+        #endregion
+
         #endregion
 
     }

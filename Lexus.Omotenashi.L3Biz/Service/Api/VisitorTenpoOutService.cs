@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -186,6 +187,111 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 }
             }
             
+            // 予約ステータス変更API実行
+            if (strchipKbn == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+                switch (registOutside.ExistKbn)
+                {
+                    case KB_TAITEN.REGISTER:
+                        l0context.ReservationsCustomer.Leave(registOutside.RttCd);
+                        break;
+                    case KB_TAITEN.CANCEL:
+                        l0context.ReservationsCustomer.LeaveCancel(registOutside.RttCd);
+                        break;
+                }
+            }
+
+            Log.Trace(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ReturnCode.SUCCESS;
+        }
+
+
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="registOutside">退店登録クラス</param>
+        /// <returns>終了コード</returns>
+        public int Set(CommonParameter cp, RegistOutside registOutside)
+        {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Set Begin. kaisyaCd:{0}, tenpoCd:{1}, registOutside.ExistKbn:{2}"
+                        , cp.cdKaisya, cp.cdTenpo, registOutside.ExistKbn));
+
+
+            // 入力チェック
+            if (cp == null)
+                throw new ArgumentException("Argment Err (" + FUNC_ID + " CommonKey)");
+            if (Util.IsNullOrEmpty(cp.cdKaisya))
+                throw new ArgumentException("Argment Err (" + FUNC_ID + " KaisyaCd)");
+            if (Util.IsNullOrEmpty(cp.cdTenpo))
+                throw new ArgumentException("Argment Err (" + FUNC_ID + " TenpoCd)");
+            if (registOutside == null)
+                throw new ArgumentException("Argment Err (" + FUNC_ID + " registOutside)");
+            if (Util.IsNullOrEmpty(registOutside.ExistKbn))
+                throw new ArgumentException("Argment Err (" + FUNC_ID + " ExistKbn)");
+
+            // 来店者/同伴者ステータスの生成、情報設定
+            var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId);
+            visitor.CdKaisya = cp.cdKaisya;
+            visitor.CdTenpo = cp.cdTenpo;
+            visitor.CdRtt = registOutside.RttCd;
+
+            int count = 0;
+
+            // 対象チップの区分取得
+            SqlTraceLog(LogDiv.SQL_START, "GetChipKbn");
+            string strchipKbn = this.DbContext.visitorTenpoOut.GetChipKbn(visitor, registOutside.ChipNo);
+            SqlTraceLog(LogDiv.SQL_END, "GetChipKbn");
+
+            // 退店区分が　0　の場合
+            if (registOutside.ExistKbn == KB_TAITEN.CANCEL)
+            {
+                //===退店取消===
+                // 来店者/店内情報テーブルの更新
+                count = this.DbContext.visitorTenpoOut.SetCancelTaiten(visitor, registOutside.ChipNo);
+                if (count == 0)
+                {
+                    throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetCancelTaiten "
+                                                        + " visitor.CdKaisya:" + visitor.CdKaisya
+                                                        + " visitor.CdTenpo:" + visitor.CdTenpo
+                                                        + " visitor.CdRtt:" + visitor.CdRtt.ToString()
+                                                        + " registOutside.ChipNo:" + registOutside.ChipNo.ToString());
+                }
+
+            }
+            // 退店区分が　1　の場合
+            else if (registOutside.ExistKbn == KB_TAITEN.REGISTER)
+            {
+                // ===退店登録===
+                switch (strchipKbn)
+                {
+                    case L3Constant.DB.KB_RCHIP.PARENT:
+                    case L3Constant.DB.KB_RCHIP.CHILD:
+                        // チップ区分:1 チップ退店
+                        count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, strchipKbn, registOutside.ChipNo);
+                        if (count == 0)
+                        {
+                            //更新0件の場合はError
+                            throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetTaiten "
+                                                                + " visitor.CdKaisya:" + visitor.CdKaisya
+                                                                + " visitor.CdTenpo:" + visitor.CdTenpo
+                                                                + " visitor.CdRtt:" + visitor.CdRtt.ToString());
+                        }
+                        break;
+                    default:
+                        // 設定エラー
+                        throw new ArgumentException("Argment Err (SC9L30319 visitorTenpoOut.ClearTeicya "
+                                    + " visitor.CdKaisya:" + visitor.CdKaisya
+                                    + " visitor.CdTenpo:" + visitor.CdTenpo
+                                    + " visitor.CdRtt:" + visitor.CdRtt.ToString()
+                                    + " registOutside.ChipNo:" + registOutside.ChipNo.ToString()
+                                    );
+                }
+            }
+
             // 予約ステータス変更API実行
             if (strchipKbn == L3Constant.DB.KB_RCHIP.PARENT)
             {

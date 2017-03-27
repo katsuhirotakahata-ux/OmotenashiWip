@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -108,6 +109,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (ret == ReturnCode.SUCCESS)
             {
                 ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, ck, ro.RttCd, ro.CstmrCd, ro.ExistKbn);
+                return ReturnCode.SUCCESS;
+            }
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="ro">退店登録クラス</param>
+        /// <returns>処理結果</returns>
+        public int RegistOutside(CommonParameter cp, RegistOutside ro)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var ret = ServiceContext.visitorTenpoOut.Set(cp, ro);
+            if (ret == ReturnCode.SUCCESS)
+            {
                 return ReturnCode.SUCCESS;
             }
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

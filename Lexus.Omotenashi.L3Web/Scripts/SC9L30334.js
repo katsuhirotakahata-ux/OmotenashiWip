@@ -37,19 +37,6 @@ var app = {
             gPushQueue.StartMonitor();
         },
 
-        /**
-         * 処理中パネル表示
-         */
-        _Loading: function () {
-            $("#L3-divLoadingIcon").show();
-        },
-
-        /**
-         * 処理中パネル非表示
-         */
-        _LoadComplete: function () {
-            $("#L3-divLoadingIcon").hide();
-        },
     },
 
     /////////
@@ -63,15 +50,8 @@ var app = {
         FUNC_ID: 'SC9L30334',
 
         /**
-         * 受信用 退店取消操作通知ID
+         * 画面名
          */
-        RECEIVE_NOTIFY: {
-            /**
-             * 退店リスト[SC9L30334] 4190
-             */
-            VISITOR_TENPO_OUT_TAITEN: '4190'
-        },
-
         POPUP: 'SC9L30334',
     }
 
@@ -157,8 +137,12 @@ var app = {
                     {
                         var updateTag = null;
                         updateTag = $("#chip-customer-info-board-listbox");
-                        
+
                         updateTag.html(response);
+                    }
+                    else
+                    {
+                        log.error(response, '初期データ取得失敗');
                     }
 
                     $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
@@ -175,7 +159,7 @@ var app = {
             $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
 
             /* 処理中パネル表示 */
-            L30334._Loading();
+            L3Common.Loading();
 
             //退店キャンセル処理のAPI実行
             var p = L3Common.post(L30334Model.Setting.Action.RegistInside,
@@ -187,7 +171,7 @@ var app = {
 
             //API実行成功の場合
             p.done(function (response) {
-                if (response === L3Const.ERR_CODE.SUCCESS) {
+                if (response === L3Const2.ERR_CODE.SUCCESS) {
                 }
                 else {
                     log.error(response, '退店キャンセル処理API失敗');
@@ -200,7 +184,7 @@ var app = {
             });
             p.always(function (response) {
                 /* 処理中パネル非表示 */
-                L30334._LoadComplete();
+                L3Common.LoadComplete();
             });
         },
 
@@ -208,6 +192,8 @@ var app = {
         //退店リスト　クリック処理
         //------------------------------
         onclickList: function (e) {
+
+            Common.traceLog("Load:");
 
             L30334Biz.tr_default("#resultTblDetail");
             L30334Biz.tr_click($(this));
@@ -289,7 +275,7 @@ var log = new L3Log(L30334Const.FUNC_ID, L30334Model.Setting.PushUser);
 $(function () {
 
     /* 処理中パネル表示 */
-    L30334._Loading();
+    L3Common.Loading();
 
     // PUSH通知処理初期化
     if (!L3Common.isNullOrEmpty(icrop)) {
@@ -304,7 +290,7 @@ $(function () {
 
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
-        L30334Biz.GetData(false);
+        L30334Biz.GetData();
     });
 
 
@@ -328,7 +314,7 @@ $(function () {
     //---------------------
     //初期データ取得
     //---------------------
-    L30334Biz.GetData(true);
+    L30334Biz.GetData();
 
     ///////////////////
     /// 初期化
@@ -355,5 +341,5 @@ $(function () {
     })
 
     /* 処理中パネル非表示 */
-    L30334._LoadComplete();
+    L3Common.LoadComplete();
 });
