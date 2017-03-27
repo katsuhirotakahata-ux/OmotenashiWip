@@ -890,6 +890,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         notifyEntity.KbWashMoto = douituRttList[0].KbWashMoto;
                     }
                 }
+                else //#AF対応
+                {
+                    //予約有りの場合
+                    //予約情報を受付情報の初期とする
+
+                    var plan = info.PlanInfoList.First();
+
+                    // 「受付時来店目的コード」、「受付時来店目的名称」、「受付時待ち外出区分」、「受付時戻り予定日」「受付時戻り予定時間」、「受付時その他ご用命」
+                    notifyEntity.CdUmokuteki = plan.CdMokuteki;
+                    notifyEntity.MjUmokuteki = plan.KjMokuteki;
+                    notifyEntity.KbUmatigaisyutu = "";
+                    notifyEntity.DdUmodori = plan.DdHkyotei;
+                    notifyEntity.TmUmodori = plan.TmHkyotei;
+                    notifyEntity.MjSntagyme = "";
+                    // 「作業終了年月日」、「作業終了時間」
+                    notifyEntity.DdSgyoed = plan.DdSgyoed;
+                    notifyEntity.TmSgyoed = plan.TmSgyoed;
+
+                }
 
                 var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity);
 
