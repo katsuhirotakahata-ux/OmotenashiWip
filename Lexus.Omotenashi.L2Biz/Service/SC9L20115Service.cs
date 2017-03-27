@@ -38,30 +38,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #region 公開定数
 
-        #region 来店通知エリアタイプ
-
-        /// <summary>
-        /// 来店
-        /// </summary>
-        public static readonly string AreaTypeVisit = "1";
-
-        /// <summary>
-        /// 店内
-        /// </summary>
-        public static readonly string AreaTypeStore = "2";
-
-        /// <summary>
-        /// 退店
-        /// </summary>
-        public static readonly string AreaTypeClose = "3";
-
-        /// <summary>
-        /// 削除/非通知
-        /// </summary>
-        public static readonly string AreaTypeDelete = "4";
-        
-        #endregion
-
         #region 終了コード
 
         /// <summary>
@@ -122,55 +98,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             return andonData;
-        }
-
-        /// <summary>
-        /// 顔認識エリア情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="timeType">取得時間</param>
-        /// <param name="cameraList">取得除外顔カメラコード</param>
-        /// <returns></returns>
-        public SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList, string groupCd = null)
-        {
-            // TODO:値設定は仮
-            DateTime nowDate = DateTime.Now;
-            DateTime stDate;
-            DateTime edDate;
-            if (timeType.Equals("01"))
-            {
-                stDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 0, 0, 0);
-                edDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 11, 59, 59);
-            }
-            else
-            {
-                stDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 12, 0, 0);
-                edDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 23, 59, 59);
-            }
-
-            DataTable dt = this.DbContext.SC9L20115Repository.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, stDate, edDate, cameraList);
-
-            List<SC9L20115FaceChipData> list = new List<SC9L20115FaceChipData>();
-            if (dt.Rows.Count > 0)
-            {
-                CommonUtil.SetDTOListValueFromDataTable(list, dt);
-                if (groupCd != null)
-                {
-                    list = list.Where(t => t.GroupCd == groupCd).Take(5).ToList();
-                }
-            }
-
-            SC9L20115FaceAreaData data = new SC9L20115FaceAreaData();
-            //data.FaceChipList = list;
-
-            // 顔画像パス構築
-            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
-            foreach (var item in data.FaceChipList)
-            {
-                item.MjSkaoimg = FacePicPath + item.MjSkaoimg;
-            }
-            return data;
         }
 
         /// <summary>
@@ -324,55 +251,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return list;
         }
 
-        /// <summary>
-        /// 来店通知チップの検索処理
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
-        /// <param name="searchValue">検索値</param>
-        /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
-        /// <returns>来店通知情報</returns>
-        public string SearchRaitenChip(string kaisyaCd, string tenpoCd, string searchType, string searchValue, string[] cameraCdList = null)
-        {
-            // ゲートカメラ情報を取得
-            DataTable dt = this.DbContext.SC9L20115Repository.SearchRaitenChip(kaisyaCd, tenpoCd, searchType, searchValue, cameraCdList);
-            if (dt.Rows.Count == 0)
-            {
-                return string.Empty;
-            }
-
-            string ret = string.Empty;
-
-            for (int i = 0; i < dt.Rows.Count; i++)
-            {
-                if (i == 0)
-                {
-                    ret = ret + dt.Rows[i]["AREA_TYPE"].ToString();
-                }
-                else
-                {
-                    ret = ret + "," + dt.Rows[i]["AREA_TYPE"].ToString();
-                }
-            }
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 来店通知チップ非通知取消処理
-        /// </summary>
-        /// <param name="RaitenTutiId">来店通知ID</param>
-        /// <param name="HtSyaryoId">非通知車両ID</param>
-        /// <returns>更新結果</returns>
-        public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId)
-        {
-            L0ServiceContext l0SvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
-            string uketukeStatus = l0SvcCon.ReceptionService.GetUndoUketukeStatus(RaitenTutiId);
-
-            // 更新処理
-            return this.DbContext.SC9L20115Repository.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId, uketukeStatus);
-        }
-        
         #endregion
 
         #region 非公開関数
@@ -417,24 +295,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             return chipList;
-        }
-        
-        /// <summary>
-        /// 来店目的リストを取得
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>来店目的リスト</returns>
-        private List<TVWL206MDTO> GetRaitenmokutekiList(string kaisyaCd, string tenpoCd)
-        {
-            List<TVWL206MDTO> list = new List<TVWL206MDTO>();
-            // 来店目的情報を取得
-            DataTable dt = this.DbContext.SC9L20115Repository.GetRaitenmokutekiList(kaisyaCd, tenpoCd);
-            if (dt.Rows.Count > 0)
-            {
-                CommonUtil.SetDTOListValueFromDataTable(list, dt);
-            }
-
-            return list;
         }
 
         #region 通知関連

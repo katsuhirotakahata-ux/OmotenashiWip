@@ -27,7 +27,8 @@
     <script type="text/javascript" src="~/Scripts/SC9L20115.js?201702142000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201702142000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?20161025000003"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201702061000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201702061600")"></script>
     
     <script>
@@ -36,15 +37,6 @@
             return '@Model.PushUserId';
         };
 
-        // 通知履歴ボタン押下
-        $(function () {
-            // SC9L20125_非通知設定管理へ遷移
-            $("#MngBtnNofSet").on("click", function () {
-                $("#divLoadingIcon").show();
-                location.href = '@Url.Content("~/SC9L20125/")';
-            });
-        });
-
         // 画像再読み込み
         function reloadImg(e, p) {
             e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
@@ -52,26 +44,21 @@
         }
 
         SC9L00225.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00225")');
+        SC9L00242.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00242")');
         SC9L20117.setControllerPath('@Url.Content("~/SC9L20117")');
 
         // ACTION登録
-        SC9L20115.ACTIONS.CAN_OPEN_DETAILS = '@Url.Action("CanOpenDetails")';
         SC9L20115.ACTIONS.DELETE_CANCEL_VISITCHIP = '@Url.Action("DeleteCancelVisitChip")';
         SC9L20115.ACTIONS.DELETE_VISITCHIP = '@Url.Action("DeleteVisitChip")';
         SC9L20115.ACTIONS.FACECHIP_DELETE = '@Url.Action("FaceChipDelete")';
         SC9L20115.ACTIONS.GET_GATECAMERAINFO = '@Url.Action("GetGateCameraInfo")';
         SC9L20115.ACTIONS.GET_FACECAMERAINFO = '@Url.Action("GetFaceCameraInfo")';
-        SC9L20115.ACTIONS.HITUTICANCEL_VISITCHIP = '@Url.Action("HitutiCancelVisitChip")';
         SC9L20115.ACTIONS.RECEPTION_COMPLETION = '@Url.Action("ReceptionCompletion")';
         SC9L20115.ACTIONS.RELOAD_ANDON_AREA = '@Url.Action("ReloadAndonArea")';
         SC9L20115.ACTIONS.RELOAD_FACE_AREA = '@Url.Action("ReloadFaceArea")';
         SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA = '@Url.Action("ReloadNotifyVisitArea")';
-        SC9L20115.ACTIONS.SEARCH_RAITENCHIP = '@Url.Action("SearchRaitenChip")';
-        SC9L20115.ACTIONS.UPDATE_FACEDRAG = '@Url.Action("UpdateFaceDrag")';
         SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING = '@Url.Action("FaceChipNonNotifySetting")';
-        SC9L20115.ACTIONS.GET_FACE_GROUP = '@Url.Action("GroupFaceArea")';
         SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
-        SC9L20115.ACTIONS.GET_MODORI_TIME = '@Url.Action("GetModoriTimeAtCarWash")';
         SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
         SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
 
@@ -143,11 +130,13 @@
             <!-- VisitNotifyListArea -->
             <div id="VisitNotifyListArea">
                 <div class="section visitNotifyList">
+                    
+                    <!-- 来店通知リスト ローディング-->
                     <div id="visitListLoading" class="SC9L20115_Loading">
                         <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
                     </div>
 
-                    <!--来店通知リスト-->
+                    <!-- 来店通知リスト -->
                     <div id="VisitListArea" class="visitScroll" data-detail="1">
                         @Html.Partial("_NotifyVisitList", Model)
                     </div>
@@ -186,11 +175,14 @@
                 <li id="MenuBtnDeleteList" class="MenuListItem">削除一覧</li>
                 <li id="MenuBtnNonNotifyList" class="MenuListItem">非通知一覧</li>
                 
+                <!-- ゲートカメラ設定 -->
                 @if (Model.isDispGKSetting == "1")
                 {
+                    <!-- ゲートカメラ設定 -->
                     <li id="MenuBtnGateCameraSetting" class="MenuListItem">ゲートカメラ選択</li>
                 }
                 
+                <!-- 顔カメラ設定 -->
                 @if (Model.isDispKCSetting == "1")
                 {
                     <li id="MenuBtnFaceCameraSetting" class="MenuListItem">エントランスカメラ選択</li>
