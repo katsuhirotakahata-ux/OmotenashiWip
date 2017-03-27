@@ -218,6 +218,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("   FROM TVWL220M");
                 sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("    AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine("    AND MJ_SIYOU = '1' ");
                 sb.Append("    AND CD_GOYOMEI IN (");
                 for (int i = 0; i < cdSntagymeList.Count(); i++)
                 {
@@ -245,12 +246,14 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// ご用命事項を登録する
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdGoyomei">ご用命コード</param>
         /// <param name="mjGgoyomei">ご用命内容</param>
         /// <returns></returns>
-        public int CreateGoyomeiZikou(decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjGgoyomei)
+        public int CreateGoyomeiZikou(string kaisyaCd, string tenpoCd, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjGgoyomei)
         {
             int ret = 0;
 
@@ -264,6 +267,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     CD_GYMELIST ");
                 sql.AppendLine("   , CD_YOYAKU ");
                 sql.AppendLine("   , CD_RTUKE ");
+                sql.AppendLine("   , CD_KAISYA ");
+                sql.AppendLine("   , CD_TENPO ");
                 sql.AppendLine("   , CD_CSTMR ");
                 sql.AppendLine("   , CD_VCL ");
                 sql.AppendLine("   , CD_GOYOMEI ");
@@ -280,6 +285,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     TVWL021S.NEXTVAL ");
                 sql.AppendLine("   , NULL ");
                 sql.AppendLine("   , NULL ");
+                sql.AppendLine("   , :CD_KAISYA ");
+                sql.AppendLine("   , :CD_TENPO ");
                 sql.AppendLine("   , :CD_CSTMR ");
                 sql.AppendLine("   , :CD_VCL ");
                 sql.AppendLine("   , :CD_GOYOMEI ");
@@ -297,6 +304,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_CSTMR", cdCstmr);
                 command.Add(":CD_VCL", cdVcl);
                 command.Add(":CD_GOYOMEI", cdGoyomei);

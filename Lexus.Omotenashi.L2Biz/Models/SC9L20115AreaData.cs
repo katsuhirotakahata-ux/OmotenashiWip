@@ -251,14 +251,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns></returns>
         public string GetVisitChipClassName(string areaType)
         {
-            if (!areaType.Equals("00"))
-            {
-                return "visitChipInner visitChipDrop";
-            }
-            else
-            {
-                return "visitChipInner";
-            }
+            return areaType.Equals("00") ? "visitChipInner visitChipDrop" : "visitChipInner";
         }
 
         /// <summary>

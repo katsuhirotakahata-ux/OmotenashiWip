@@ -525,9 +525,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
             if (resInfoList != null && resInfoList.Any())
             {
-                // TODO:顧客ID/車両IDで検索できるAPIへ変更すること（暫定：予約来店済みの場合も取得できるので、未来店のものに絞る）
-                foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null))
-                {
+                //// TODO:顧客ID/車両IDで検索できるAPIへ変更すること（暫定：予約来店済みの場合も取得できるので、未来店のものに絞る）
+                //foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null))
+                //{
+
+                    // AF対応：未来店で予約時間(昇順)、目的(昇順）の1件目を予約とする
+                    var item = resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki).First();
+
                     // 予定リストテーブルEntityを生成
                     reservationEntityList.Add(new TVWL101TDTO()
                     {
@@ -578,7 +582,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         DdSgyoed = item.DdSgyoed,
                         TmSgyoed = item.TmSgyoed
                     });
-                }
+                //}
                 
             }
 

@@ -1,0 +1,25 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00242Model
+<ul>
+    @*<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto001.jpg" alt=""></li>
+							<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto002.jpg" alt=""></li>
+							<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto003.jpg" alt=""></li>
+							<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto001.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto002.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto003.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></li>*@
+    @if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
+    {
+        foreach (var item in Model.FaceAreaData.FaceChipList)
+        {
+        <li class="">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+            <input type="hidden" id="GroupCd" value="@item.GroupCd" />
+            <img src="../Image/Common/close_button.png" class="close" alt="閉じる">
+            <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+        </li>
+        }
+    }
+</ul>
