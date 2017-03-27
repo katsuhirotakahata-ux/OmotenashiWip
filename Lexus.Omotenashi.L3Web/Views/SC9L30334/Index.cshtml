@@ -4,6 +4,7 @@
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30334Model
 @{
+    Layout = "~/Views/Shared/_SC9L30336.cshtml";
 }
 
 @using Lexus.Omotenashi.L3Biz.Models;
@@ -11,8 +12,9 @@
 @section css {
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30334.css")" />
 
+    @Styles.Render("~/Content/SC9L30336")
+    @Styles.Render("~/Content/SC9L30337")
 }
-
 
 @section scripts {
 
@@ -36,8 +38,9 @@
         L30334Model.Setting.Action.GetClosedCustomerData = '@Url.Action("GetClosedCustomerData")'
         L30334Model.Setting.Action.RegistInside = '@Url.Action("RegistInside")'
         L30334Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
-        L30334Model.Setting.Action.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
-
+        //L30334Model.Setting.Action.Detail = '@Url.Content(WebUtil.PathPrefix + "/SC9L00149")';  // 来店詳細画面
+        L30334Model.Setting.Action.Detail = '@Url.Content(WebUtil.PathPrefix + "/OC9L00206")';  // test画面
+        
     </script>
 }
 
@@ -46,10 +49,10 @@
     <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
 </div>
 
-<!-- 全体のCSSは要確認 -->
 <div id="L30305-main-area" class="L3-Display">
 	<div id="chip-customer-info-board">
 
+        <!--
 		<div id="chip-customer-info-board-box01">
 			<div id="chip-customer-info-board-tab">
 				<div class="tab01">統合管理画面</div>
@@ -64,6 +67,7 @@
 				<div class="btn03"><img src="./L1/Image/customerInfoBoardSearchButton3.png" alt=""></div>
 			</div>
 		</div>
+        -->
 
         <div id="chip-customer-info-board-box02">
 			<div id="chip-customer-info-board-listbox">

@@ -28,6 +28,14 @@ var app = {
 (function () {
 
     L30334 = {
+        /**
+         * 子ウインドウからクローズに呼び出される処理
+         * @param {bool} updated - 更新フラグ
+         */
+        closePopup: function (updated) {
+            L3Common.closePopup(L30334Const.POPUP);
+            gPushQueue.StartMonitor();
+        },
 
         /**
          * 処理中パネル表示
@@ -64,8 +72,7 @@ var app = {
             VISITOR_TENPO_OUT_TAITEN: '4190'
         },
 
-        // いずれ消す
-        POPUP: 'popupFrame',
+        POPUP: 'SC9L30334',
     }
 
     /////////
@@ -231,15 +238,26 @@ var app = {
             trID.find('td').addClass('select');
         },
 
-
         /**
          * 詳細画面
          * @param {string} cdKaisya - 会社コード
          * @param {string} cdTenpo - 店舗コード
          * @param {string} cdRtt - 来店通知ID
          * @param {string} chipNo - チップNo
+         ----------------------------------------------------
+            来店詳細画面を開くときのパラメータ
+            来店通知：rttId
+            チップNO：chipNo
+            戻りURL（クエリ付き）：backUrl        //var href = window.location.href;
+            目的動作モード（1:参照、2:編集）：modeM
+            同伴者動作モード（1:参照、2:編集）：modeD
+            ご用命動作モード（1:参照、2:編集）：modeG
+            申し送り作モード（1:参照、2:編集）：modeT
+            留意事項動作モード（1:参照、2:編集）：modeR        
+         ----------------------------------------------------
          */
         dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+
             gPushQueue.StopMonitor();
 
             var url = L30334Model.Setting.Action.Detail +
@@ -252,19 +270,13 @@ var app = {
                 '&modeT=' + encodeURIComponent("1") +
                 '&modeR=' + encodeURIComponent("1");
 
-            window.location.href = url;
-
-        /*
-            来店詳細画面を開くときのパラメータ
-            来店通知：rttId
-            チップNO：chipNo
-            戻りURL（クエリ付き）：backUrl        //var href = window.location.href;
-            目的動作モード（1:参照、2:編集）：modeM
-            同伴者動作モード（1:参照、2:編集）：modeD
-            ご用命動作モード（1:参照、2:編集）：modeG
-            申し送り作モード（1:参照、2:編集）：modeT
-            留意事項動作モード（1:参照、2:編集）：modeR        
-        */
+                L3Common.openPopup({
+                    id: L30334Const.POPUP,
+                    size: [1080, 1920],
+                    posi: ['0', '0'],
+                    src: url,
+                    zidx: 999
+                });
         }
     }
 })();

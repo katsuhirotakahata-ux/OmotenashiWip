@@ -54,6 +54,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         public string KnOkyakume { get; set; }
 
         /// <summary>
+        /// お客様名漢字
+        /// </summary>
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyaku { get; set; }
+
+        /// <summary>
         /// 使用者カナ姓
         /// </summary>
         [Column("KN_SIYOSEI")]
@@ -64,6 +70,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string KnSiyomei { get; set; }
+
+        /// <summary>
+        /// 使用者名漢字
+        /// </summary>
+        [Column("KJ_SIYOM")]
+        public string KjSiyo { get; set; }
 
         /// <summary>
         /// 新規フラグ

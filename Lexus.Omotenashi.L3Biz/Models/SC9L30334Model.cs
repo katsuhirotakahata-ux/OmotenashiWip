@@ -75,6 +75,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string KbOnaji { get; set; }
 
             /// <summary>
+            /// お客様名漢字
+            /// </summary>
+            public string KjMeigi { get; set; }
+
+            /// <summary>
             /// お客様カナ姓
             /// </summary>
             public string KnMeigise { get; set; }
@@ -83,6 +88,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// お客様カナ名
             /// </summary>
             public string KnMeigime { get; set; }
+
+            /// <summary>
+            /// 使用者名漢字
+            /// </summary>
+            public string KjSiyo { get; set; }
 
             /// <summary>
             /// 使用者カナ姓
@@ -100,19 +110,29 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string FgNew { get; set; }
 
             /// <summary>
+            /// 表示用お名前
+            /// </summary>
+            public string DispName { get; set; }
+
+            /// <summary>
             /// 担当SC社員名
             /// </summary>
             public string KjTanscmei { get; set; }
 
             /// <summary>
-            /// 車種
+            /// 車名
             /// </summary>
-            public string MJSyasyu { get; set; }
+            public string MJSyamei { get; set; }
 
             /// <summary>
             /// 色
             /// </summary>
             public string MJColor { get; set; }
+
+            /// <summary>
+            /// 車種
+            /// </summary>
+            public string MJSyasyu { get; set; }
 
             /// <summary>
             /// 陸支名称
@@ -175,17 +195,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.NoRchip = visitor.NoRchip;
                     data.CdCstmr = visitor.CdCstmr;
                     data.DtUketsike = visitor.DtUketsike.ToString("HH:mm");
-                    /**/
                     data.KbOnaji = visitor.KbOnaji;
                     data.KnMeigise = visitor.KnOkyakuse;
                     data.KnMeigime = visitor.KnOkyakume;
+                    data.KjMeigi = visitor.KjOkyaku;
                     data.KnSiyosei = visitor.KnSiyosei;
                     data.KnSiyomei = visitor.KnSiyomei;
+                    data.KjSiyo = visitor.KjSiyo;
                     data.FgNew = visitor.FgNew;
-                    /**/
+                    data.DispName = this.GetDispName(visitor.KnOkyakuse, visitor.KnOkyakume, visitor.KjOkyaku, visitor.KnSiyosei, visitor.KnSiyomei, visitor.KjSiyo, visitor.FgNew, visitor.KbOnaji);
                     data.KjTanscmei = visitor.KjTanscmei;
-                    data.MJSyasyu = Util.GetShortenVehicleModelName(visitor.MjSyasyu);
+                    data.MJSyamei = Util.GetShortenVehicleModelName(visitor.MjSyasyu);
                     data.MJColor = visitor.MjColor;
+                    data.MJSyasyu = data.MJSyamei + " " + "(" + data.MJColor + ")";
                     data.KjRikusim = visitor.KjRikusim;
                     data.KbnNouSyasyu = visitor.KbnNouSyasyu;
                     data.CdNoGyotai = visitor.CdNoGyotai;
@@ -199,6 +221,40 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 taitenCustomers = tList.ToArray();
             }
         }
+
+        private string GetDispName(string KnMeigise, string KnMeigime, string KjMeigi, string KnSiyosei, string KnSiyomei, string KjSiyo, string FgNew, string KbOnaji)
+        {
+            string dispName = "";
+
+            // 新規フラグが1：新規の場合
+            if (KnMeigise == "1")
+            {
+                dispName = KjMeigi;
+            }
+            else if (!String.IsNullOrEmpty(KjSiyo))   // 使用者漢字名が入力有
+            {
+                dispName = KjSiyo;
+            }
+            else if (!String.IsNullOrEmpty(KnSiyosei) || !String.IsNullOrEmpty(KnSiyomei))   // 使用者名カナが入力有
+            {
+                dispName = KnSiyosei + KnSiyomei;
+            }
+            else if (!String.IsNullOrEmpty(KjSiyo))  // お客様名漢字が入力有
+            {
+                dispName = KnMeigise + KnMeigime;
+            }
+            else if (!String.IsNullOrEmpty(KnMeigise) || !String.IsNullOrEmpty(KnMeigime))   // お客様名カナが入力有
+            {
+                dispName = KnMeigise + KnMeigime;
+            }
+            else // その他
+            {
+                dispName = "";
+            }
+
+            return dispName;
+        }
+
         #endregion
 
     }

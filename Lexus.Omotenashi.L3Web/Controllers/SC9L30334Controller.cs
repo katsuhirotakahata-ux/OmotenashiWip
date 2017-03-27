@@ -155,8 +155,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult RegistInside(string id, string chipNo, string cstmrId)
         {
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonParam.cdKaisya, CommonParam.cdTenpo, id, chipNo));
-            CommonParam.TraceStart("RegistInside");
+           //LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonParam.cdKaisya, CommonParam.cdTenpo, id, chipNo);
+            Log.Trace(CommonParam.TraceStart("RegistInside"));
 
             var outsideInfo = new RegistOutside();
             outsideInfo.RttCd = Decimal.Parse(id);
@@ -204,8 +204,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            CommonParam.TraceEnd();
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonParam.cdKaisya, CommonParam.cdTenpo, id, chipNo));
+            Log.Trace(CommonParam.TraceEnd());
+            LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonParam.cdKaisya, CommonParam.cdTenpo, id, chipNo);
             return Json(ret);
         }
 

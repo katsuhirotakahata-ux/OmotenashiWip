@@ -62,8 +62,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L240V.KB_ONAJI,     -- お名前（同じフラグ）
                     L240V.KN_OKYAKUSE,  -- お名前（お客様姓)
                     L240V.KN_OKYAKUME,  -- お名前（お客様名)
+                    L240V.KJ_OKYAKUM,   -- お名前（お客様名漢字)
                     L240V.KN_SIYOSEI,   -- お名前（使用者姓)
                     L240V.KN_SIYOMEI,   -- お名前（使用者名)
+                    L240V.KJ_SIYOM,     -- お名前（使用者名漢字)
                     L240V.FG_NEW,       -- お名前（新規フラグ）
                     L240V.KJ_TANSCMEI,  -- 担当SC名
                     L240V.MJ_SYASYU,    -- 車名
@@ -109,8 +111,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       L225T.KB_ONAJI,
                       L225T.KN_OKYAKUSE,
                       L225T.KN_OKYAKUME,
+                      L225T.KJ_OKYAKUM,
                       L225T.KN_SIYOSEI,
                       L225T.KN_SIYOMEI,
+                      L225T.KJ_SIYOM,     -- お名前（使用者名漢字)
                       L225T.FG_NEW,
                       L225T.DT_UKETSIKE,
                       L225T.DD_UMODORI,
