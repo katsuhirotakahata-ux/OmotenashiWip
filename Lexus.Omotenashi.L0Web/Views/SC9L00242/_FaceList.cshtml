@@ -1,0 +1,18 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00242Model
+@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
+{
+    foreach (var item in Model.FaceAreaData.FaceChipList)
+    {
+        <div class="faceChip">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+            <input type="hidden" id="GroupCd" value="@item.GroupCd" />
+            <div class="faceChipDelImg"></div>
+            <div class="faceChipOverlay"></div>
+            <div class="faceChipImg">
+                <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+            </div>
+        </div>
+    }
+}
