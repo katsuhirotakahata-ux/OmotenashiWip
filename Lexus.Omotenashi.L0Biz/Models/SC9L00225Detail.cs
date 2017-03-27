@@ -155,7 +155,20 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 // 予約来店済みの場合も取得できるので、未来店のものに絞る
                 if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null)) != 0)
                 {
-                    str = "有";
+                    //AF対応：当日1件目の予約内容を表示する
+                    //str = "有";
+                    var item = resInfoList.Where(model => (model.CdStatus == "01" || model.CdStatus == null)).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki).First();
+
+                    //str = string.Format("{0} {1}\r\n{2}",
+                    //       item.DtYoyaku.Substring(4).Insert(2,"/")
+                    //       ,string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2,":") + "～" + (string.IsNullOrWhiteSpace(item.TmHkyotei) ? "" : item.TmHkyotei.Insert(2,":"))
+                    //    ,item.MjMokup
+                    //    );
+                    str = string.Format("{0}\r\n{1}"
+                           , string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2, ":") 
+                        , item.MjMokup
+                        );
+
                 }
 
                 return str;

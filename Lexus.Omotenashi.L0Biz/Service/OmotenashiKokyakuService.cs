@@ -212,6 +212,147 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+
+        /// <summary>
+        /// お客様属性の更新
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="KbSyutokuMoto">取得元</param>
+        /// <param name="KbSyryskbt">車両識別区分</param>
+        /// <param name="CdHanbaiKaisya">販売会社コード</param>
+        /// <param name="CdHanbaiTenpo">販売店舗コード</param>
+        /// <param name="CdStaffTenpo">スタッフ担当店舗</param>
+        /// <param name="KjSyamei">車名</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns>属性コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string SetKyakuzokusei(string CdKaisya, string CdTenpo, string KbSyutokuMoto, string KbSyryskbt, string CdHanbaiKaisya, string CdHanbaiTenpo, string CdStaffTenpo, string KjSyamei, decimal CdCstmr)
+        {
+            if (CdCstmr == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [CdCstmr]");
+            }
+            if (string.IsNullOrEmpty(KjSyamei))
+            {
+                throw new ArgumentException("Invalid value of argument [KjSyamei]");
+            }
+
+            string kbType = "";
+
+            if (KbSyutokuMoto == "2")
+            {
+                kbType = "15";
+            }
+            else if (KbSyutokuMoto == "3")
+            {
+                kbType = "16";
+            }
+            else if (KbSyutokuMoto == "4")
+            {
+                kbType = "17";
+            }
+            else
+            {
+                if (KbSyryskbt != "6")
+                {
+                    if (CdHanbaiKaisya != CdKaisya)
+                    {
+                        kbType = "14";
+                    }
+                    else
+                    {
+                        if (CdHanbaiTenpo != CdTenpo)
+                        {
+                            kbType = "13";
+                        }
+                        else
+                        {
+                            if (KjSyamei.Substring(0, 1) != "L")
+                            {
+                                kbType = "12";
+                            }
+                            else
+                            {
+                                kbType = "11";
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    if (CdHanbaiKaisya != CdKaisya)
+                    {
+                        if (CdStaffTenpo != CdTenpo)
+                        {
+                            kbType = "10";
+                        }
+                        else
+                        {
+                            kbType = "09";
+                        }
+                    }
+                    else
+                    {
+                        if (CdHanbaiTenpo != CdTenpo)
+                        {
+                            if (CdStaffTenpo != CdTenpo)
+                            {
+                                if (KjSyamei.Substring(0, 1) != "L")
+                                {
+                                    kbType = "08";
+                                }
+                                else
+                                {
+                                    kbType = "07";
+                                }
+                            }
+                            else
+                            {
+                                if (KjSyamei.Substring(0, 1) != "L")
+                                {
+                                    kbType = "06";
+                                }
+                                else
+                                {
+                                    kbType = "05";
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (CdStaffTenpo != CdTenpo)
+                            {
+                                if (KjSyamei.Substring(0, 1) != "L")
+                                {
+                                    kbType = "04";
+                                }
+                                else
+                                {
+                                    kbType = "03";
+                                }
+                            }
+                            else
+                            {
+                                if (KjSyamei.Substring(0, 1) != "L")
+                                {
+                                    kbType = "02";
+                                }
+                                else
+                                {
+                                    kbType = "01";
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            this.DbContext.OmotenashiKokyaku.UpdateKyakuZokusei(CdCstmr, kbType);
+
+            return kbType;
+        }
+
         #endregion
 
         #region 非公開関数
