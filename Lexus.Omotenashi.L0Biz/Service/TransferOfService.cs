@@ -1,0 +1,109 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    public class TransferOfService : BaseService<L0ServiceContext, L0DbAccessContext>, ITransferOfService
+    {
+        public TransferOfService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+
+        /// <summary>
+        /// 申し送りリストを読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="ddTutied">通知終了日</param>
+        /// <param name="cdRtuke">完了来店受付ID</param>
+        /// <param name="editMode">編集モード(0:編集不可, 1:編集可)</param>
+        /// <returns>申し送りリスト</returns>
+        public TransferOfListModel LoadTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string ddTutied, decimal cdRtuke, int editMode)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdCstmr:{2}, cdVcl:{3}, ddTutied:{4}, cdRtuke:{5}, editMode:{6}", cdKaisya, cdTenpo, cdCstmr, cdVcl, ddTutied, cdRtuke, editMode));
+
+            TransferOfListModel modelList = new TransferOfListModel()
+            {
+                CdKaisya = cdKaisya,
+                CdTenpo = cdTenpo,
+                CdCstmr = cdCstmr,
+                CdVcl = cdVcl,
+                EditMode = editMode,
+                TransferOfList = new List<TransferOfModel>()
+            };
+
+            DateTime dtTaiten = this.DbContext.TransferOf.GetLeaveDate(cdRtuke);
+            List<TransferOfDTO> dtoList = this.DbContext.TransferOf.GetTransferOfList(cdKaisya, cdTenpo, cdCstmr, cdVcl, ddTutied, cdRtuke);
+
+            foreach (TransferOfDTO dto in dtoList)
+            {
+                modelList.TransferOfList.Add(new TransferOfModel(dto, dtTaiten));
+            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return modelList;
+        }
+
+        /// <summary>
+        /// 申し送りを保存します。
+        /// </summary>
+        /// <param name="modelList">申し送りリスト</param>
+        /// <returns>正常終了時は"OK"</returns>
+        public string CommitTransferOfList(TransferOfListModel modelList)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, CdCstmr:{2}, CdVcl:{3}, EditMode:{4}, TransferOfList:{5}", modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, modelList.EditMode, modelList.TransferOfList.Count));
+
+                // 編集可能モードの場合に保存処理を行う
+                if (modelList.EditMode == 1)
+                {
+                    foreach (TransferOfModel model in modelList.TransferOfList)
+                    {
+                        if (string.IsNullOrEmpty(model.MjValue))
+                        {
+                            // 申し送りの内容がない場合は次の処理に移る
+                            continue;
+                        }
+                        else if (model.CdMsoklist == 0 && model.CdStatus == L0Constant.TVWL022TConst.CD_STATUS.Effectiveness)
+                        {
+                            // 申し送りリストIDが0、ステータスが有効の場合は作成
+                            this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied);
+                        }
+                        else if (model.CdMsoklist != 0 && model.KbEdit == 1)
+                        {
+                            // 申し送りリストIDが0以外で、編集可能状態の場合は更新
+                            this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, model.CdStatus, model.CdMsoklist, model.CdRtuke);
+                        }
+                    }
+                }
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                return ex.Message;
+            }
+        }
+    }
+}

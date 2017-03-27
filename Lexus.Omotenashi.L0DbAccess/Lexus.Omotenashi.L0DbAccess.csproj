@@ -44,6 +44,7 @@
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
     <Compile Include="DTO\GoyomeiDTO.cs" />
+    <Compile Include="DTO\TransferOfDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
@@ -62,6 +63,8 @@
     <Compile Include="Interface\SC9L00243Repository.cs" />
     <Compile Include="Interface\ISC9L00225Repository.cs" />
     <Compile Include="Interface\ISC9L00242Repository.cs" />
+    <Compile Include="Interface\ITransferOfRepository.cs" />
+    <Compile Include="TransferOfRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
     <Compile Include="PurposeRepository.cs" />
     <Compile Include="ReceptionRepository.cs" />
