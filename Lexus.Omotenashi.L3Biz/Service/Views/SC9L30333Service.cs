@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -10,11 +9,9 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -110,10 +107,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <returns></returns>
-        public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
+        public int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
@@ -125,15 +122,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        public int RegistOutside(CommonKey ck, RegistOutside ro)
+        public int RegistOutside(CommonParameter cp, RegistOutside ro)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            var ret = ServiceContext.visitorTenpoOut.Set(cp.ToCommonKey(), ro);
 
             if (ret == ReturnCode.SUCCESS)
             {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp.ToCommonKey(), ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
@@ -174,15 +171,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="cp"></param>
         /// <returns></returns>
-        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonParameter cp, string floor)
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreaData(CommonParameter cp, string floor)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreaData"));
-
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaData"));
             var result = ServiceContext.L3Visitor.GetAreas(FUNC_ID, cp, floor);
-
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
@@ -201,6 +195,38 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var result = new Floor();
             result.ShowOutButton = ret.FlTaiten == "1";
             return result;
+        }
+
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(FUNC_ID, cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+            return new SC9L30337Model()
+            {
+                Id = row.CdRtt,
+                ChipNo = row.NoRaitenChip,
+                ChipType = row.KbRaitenChip,
+                AreaCode = row.CdTenpoArea,
+                TableNo = row.NoTable,
+                ImagePath = string.IsNullOrEmpty(row.MjSkaoimg) ? "/image/common/facenoimage.jpg" : row.MjSkaoimg,
+                InTime = row.DtUketsike,
+                OutTime = Util.ConvDbDate(row.DdUmodori, row.TmUmodori),
+                Name = row.KjSiyom,
+                Number = row.NoNoseiri,
+                Vehicle = row.MjSyasyu,
+                Purpose = row.MjUmokuteki,
+                Note = row.MjMem,
+                IsNameColorChanged = false,
+                IsOuted = false,
+                NextTeaTime = null,
+                CustomerNo = row.CdCstmr
+            };
         }
 
         /// <summary>

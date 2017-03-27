@@ -35,14 +35,38 @@ var L30333Model;
     };
 
     //
-    L30333Biz = function (app) {
+    L30333Biz = function () {
         var self = this;
 
         /**
-         * @return {jQuery Element}
+         * チップ要素取得
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         * @return {jQuery.Element}
          */
         self.getChipElement = function (rttId, chipNo) {
             return $('#divChip-' + rttId + '-' + chipNo);
+        };
+
+        /**
+         * チップ作成
+         */
+        self.createChip = function (rttId, chipNo, areaCd, tableNo) {
+            var parentElm = null;
+            if (L3Common.isNUllOrEmpty(tableNo)) {
+                parentElm = $('#area-' + areaCd)
+            }
+            else {
+                parentElm = $('#area-' + areaCd + ' > #table-' + tableNo)
+            }
+            var p = L3Common.post('/SC9L30333/GetChipData',
+                {
+                    rttId: rttId,
+                    chipNo: chipNo
+                });
+            p.done(function (tagStr) {
+                parentElm.add(tagStr);
+            });
         };
 
         /**
@@ -58,6 +82,22 @@ var L30333Model;
                 self.getChipElement(rttId, chipNo).html(tagStr);
             });
         };
+
+        /**
+         * チップ削除
+         */
+        self.removeChip = function (rttId, chipNo) {
+            var item = self.getChipElement(rttId, chipNo);
+            item.remove().fadeOut();
+        }
+
+        /**
+         * チップ移動
+         */
+        self.moveChip = function (rttId, chipNo, areaCd, tableNo) {
+            self.removeChip(rttId, chipNo);
+            self.createChip(rttId, chipNo, areaCd, tableNo);
+        };
     };
 })();
 
@@ -66,7 +106,7 @@ $(function () {
     L30337.Load();
 
     // ビジネス処理クラス生成
-    //biz = new L30333Biz(app);
+    biz = new L30333Biz();
 
     // PUSH通知処理初期化
     if (!L3Common.isNullOrEmpty(icrop)) {
@@ -86,18 +126,23 @@ $(function () {
                 case 2030:  // 来店受付通知
                     break;
                 case 3460:  // 拭上完了通知
+                    biz.updateChip(elm.para.CD_RTT, elm.para.CHIP_NO);
                     break;
-                case 4010:  // 担当茶通知
+                case 4010:  // 担当通知
+                    biz.updateChip(elm.para.CD_RTT, elm.para.CHIP_NO);
                     break;
                 case 4020:  // 呈茶通知
+                    biz.updateChip(elm.para.CD_RTT, elm.para.CHIP_NO);
                     break;
                 case 4030:  // 人エリア移動
                     break;
                 case 4040:  // 作業状況通知
+                    biz.updateChip(elm.para.CD_RTT, elm.para.CHIP_NO);
                     break;
                 case 4150:  // チップコピー通知
                     break;
                 case 4270:  // 作業報告通知
+                    biz.updateChip(elm.para.CD_RTT, elm.para.CHIP_NO);
                     break;
             }
         })

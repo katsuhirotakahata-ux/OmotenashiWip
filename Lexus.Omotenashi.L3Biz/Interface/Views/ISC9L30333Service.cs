@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="va"></param>
         /// <param name="prevTAreaCd"></param>
         /// <returns></returns>
-        int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd);
+        int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
 
         /// <summary>
         /// 退店登録
@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        int RegistOutside(CommonKey ck, RegistOutside ro);
+        int RegistOutside(CommonParameter cp, RegistOutside ro);
 
         /// <summary>
         /// 移動ボタン取得
@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck"></param>
         /// <param name="layoutId"></param>
         /// <returns></returns>
-        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAllAreaData(CommonParameter cp, string layoutId);
+        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreaData(CommonParameter cp, string layoutId);
 
         /// <summary>
         /// フロア情報取得
@@ -76,6 +76,15 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="cdFloor"></param>
         /// <returns></returns>
         Floor GetFloorData(CommonParameter cp, string cdFloor);
+
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo);
 
         /// <summary>
         /// 来店者情報取得(フロア単位)

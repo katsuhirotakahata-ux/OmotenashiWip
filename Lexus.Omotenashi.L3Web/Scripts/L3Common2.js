@@ -506,10 +506,10 @@ var L3Log = function (funcId, userId) {
         }
 
         var now = new Date();
-        var logStr = L3Common2.formatDate(now, 'yyyy/MM/dd hh:mm:ss.fff');
+        var logStr = L3Common.formatDate(now, 'yyyy/MM/dd hh:mm:ss.fff');
 
         var logStr = logStr + ',' + this.logLevel[lev] + ',' + code + ',' + this.funcId + ',' + msg;
-        if (!L3Common2.isNullOrEmpty(params)) {
+        if (!L3Common.isNullOrEmpty(params)) {
             var paramString = ' param:{';
             for (var k in params) {
                 paramString += k + ':' + params[k] + ',';
@@ -519,7 +519,7 @@ var L3Log = function (funcId, userId) {
 
         // log出力
         window.localStorage.setItem('omotenashiIndex', idx);
-        window.localStorage.setItem('omotenashi' + L3Common2.formatNumber(idx, 3), logStr);
+        window.localStorage.setItem('omotenashi' + L3Common.formatNumber(idx, 3), logStr);
     };
 
 

@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Content/Common.css"));
 
             // 共通CSS
-            bundles.Add(new StyleBundle("~/Content/common").Include(
+            bundles.Add(new StyleBundle("~/Content/L3Common").Include(
                         "~/Content/L3Common.css"));
 
             bundles.Add(new StyleBundle("~/Content/themes/base/css").Include(

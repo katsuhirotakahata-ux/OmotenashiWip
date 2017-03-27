@@ -16,6 +16,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         FloorM_DTO GetFloorMaster(string cdKaisya, string cdTenpo, string cdFloor);
 
         /// <summary>
+        /// 来店者情報取得(チップ単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        SC9L30333_DTO GetVisitor(string funcId, string cdKaisya, string cdTenpo, decimal rttId, int chipNo);
+
+        /// <summary>
         /// 来店者情報(フロア単位)
         /// </summary>
         /// <param name="funcId"></param>
