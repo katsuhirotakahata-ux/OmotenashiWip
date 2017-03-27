@@ -39,12 +39,57 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         List<TAREA_DTO> GetTAreaInfo(string cdKaisya, string cdTenpo);
         #endregion
 
+        #region お客様情報
+        /// <summary>
+        /// お客様情報取得(フロア全て)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo);
+        
+        /// <summary>
+        /// お客様情報取得(フロア毎)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdTFloor"></param>
+        /// <returns></returns>
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, string cdTFloor);
 
+        /// <summary>
+        /// お客様情報取得(来店通知毎)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId);
 
+        /// <summary>
+        /// お客様情報取得(チップ単位) 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        List<CSTMR_DTO> GetCustmrInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo);
 
+        /// <summary>
+        /// 同伴者リスト取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        List<COMPANION_DTO> GetCompanionInfo(string cdKaisya, string cdTenpo, decimal? rttId = null);
+
+        #endregion
 
         #region SC情報取得
-		 
+
         /// <summary>
         /// SCの応対人数を取得
         /// </summary>

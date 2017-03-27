@@ -36,7 +36,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <returns></returns>
         int RegistOutside(CommonParameter cp, RegistOutside ro);
 
-
         /// <summary>
         /// スタッフ情報取得
         /// </summary>

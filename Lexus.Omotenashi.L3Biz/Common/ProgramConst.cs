@@ -17,6 +17,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public const string L03 = "L03";
 
+        /// <summary>
+        /// 顔写真ない時のImagePath
+        /// </summary>
+        public const string NoImage = "/Image/Common/FaceNoImage.jpg";
+
         #endregion
 
         #region アプリケーション設定
@@ -100,6 +105,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             public static readonly int CUSTOMER_LIST_SIZE = 10;
         }
+
         #region 変更前
         /// <summary>
         /// 入力XML共通の属性項目ごとのサイズ
@@ -146,6 +152,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             public static readonly int VehicleCode = 10;
         }
+
         #endregion
         #endregion
 
