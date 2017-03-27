@@ -890,11 +890,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// 店内お客様位置通知
         /// </summary>
         /// <param name="funcId"></param>
-        /// <param name="ck"></param>
-        /// <param name="rttId">来店通知ID</param>
-        /// <param name="chipNo">チップNo</param>
-        /// <param name="cdTareaPrev">移動元店内エリアコード</param>
-        /// <param name="cdTareaNext">移動先店内エリアコード</param>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="orgTFloor"></param>
+        /// <param name="orgTArea"></param>
+        /// <param name="dstTFloor"></param>
+        /// <param name="dstTArea"></param>
+        /// <param name="noTable"></param>
         /// <returns></returns>
         public PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, 
                                                string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, string noTable)
@@ -917,12 +920,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(pushId, funcId, cp, param);
         }
 
-        #endregion
-
-        #region 統合管理
         /// <summary>
         /// 退店登録時のプッシュ通知送信
         /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="kbTaiten"></param>
+        /// <returns></returns>
         public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
         {
             PushNotify.ID pushId;
@@ -984,7 +991,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return ret;
         }
+        #endregion
 
+        #region 統合管理
         /// <summary>
         /// 応対SC紐づけ通知
         /// </summary>

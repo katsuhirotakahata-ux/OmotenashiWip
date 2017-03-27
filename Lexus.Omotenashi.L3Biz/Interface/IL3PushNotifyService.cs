@@ -145,8 +145,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck);
         #endregion
 
-        #region prototype
-
+        #region Product
 
         #region "共通通知"
         /// <summary>
