@@ -79,6 +79,7 @@
     <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
     <Compile Include="Models\IC9L00304RequestXmlData.cs" />
     <Compile Include="Models\IC9L00304ResponseXmlData.cs" />
+    <Compile Include="Models\MokutekiMasterModel.cs" />
     <Compile Include="Models\NotificationHistoryRequestXmlData.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
@@ -91,6 +92,7 @@
     <Compile Include="Models\OC9L00216Model.cs" />
     <Compile Include="Models\OmotenashiKokyakuModel.cs" />
     <Compile Include="Models\OmotenashiSyaryoModel.cs" />
+    <Compile Include="Models\OtherMokutekiMasterModel.cs" />
     <Compile Include="Models\PurposeModel.cs" />
     <Compile Include="Models\PurposeServiceModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />

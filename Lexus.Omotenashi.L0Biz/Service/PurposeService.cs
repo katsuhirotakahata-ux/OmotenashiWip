@@ -31,15 +31,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string MOKUTEKI_CD_SERVICE = "10";
 
         /// <summary>
-        /// 詳細画面で表示する来店目的コードリストを取得します。
+        /// 来店目的マスタリストを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        public List<string> GetMokutekiCdList(string cdKaisya, string cdTenpo)
+        public List<MokutekiMasterModel> GetMokutekiMasterList(string cdKaisya, string cdTenpo)
         {
-            var dtoList = DbContext.PurposeRepository.GetMokutekiCdList(cdKaisya, cdTenpo);
-            return dtoList.Select(dto => dto.CdMokuteki).ToList();
+            var dtoList = DbContext.PurposeRepository.GetMokutekiMasterList(cdKaisya, cdTenpo);
+            return dtoList.Select(dto => new MokutekiMasterModel(dto)).ToList();
+        }
+
+        /// <summary>
+        /// その他目的入力補助マスタを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public List<OtherMokutekiMasterModel> GetOtherMokutekiMasterList(string cdKaisya, string cdTenpo)
+        {
+            var dtoList = DbContext.PurposeRepository.GetOtherMokutekiMasterList(cdKaisya, cdTenpo);
+            return dtoList.Select(dto => new OtherMokutekiMasterModel(dto)).ToList();
         }
 
         /// <summary>
@@ -249,7 +261,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void UpdateReservation(PurposeModel purpose)
         {
             ReservationDTO dto = new ReservationDTO();
-            dto.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId().ToString();
+            dto.CdYoyaku = purpose.CdYoyaku.ToString();
             dto.DtYoyaku = purpose.DdRaiten;
             dto.TmYotei = purpose.TmRaiten;
             dto.CdMokuteki = purpose.CdMokuteki;

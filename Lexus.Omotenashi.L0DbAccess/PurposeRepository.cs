@@ -26,12 +26,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 詳細画面で表示する来店目的コードリストを取得します。
+        /// 来店目的マスタリストを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        public List<MokutekiDTO> GetMokutekiCdList(string cdKaisya, string cdTenpo)
+        public List<MokutekiDTO> GetMokutekiMasterList(string cdKaisya, string cdTenpo)
         {
             string sql =
                 "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI "
@@ -51,6 +51,35 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, command);
 
             var list = new List<MokutekiDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// その他目的入力補助マスタを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public List<OtherMokutekiMasterDTO> GetOtherMokutekiMasterList(string cdKaisya, string cdTenpo)
+        {
+            string sql =
+                "SELECT MJ_TEXT, MJ_VALUE "
+              + "FROM TVWL232M "
+              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "  AND CD_TENPO = :CD_TENPO "
+              + "  AND MJ_SIYOU = '1' "
+              + "ORDER BY CD_SORT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_TENPO", cdTenpo.PadRight(3));
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<OtherMokutekiMasterDTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             return list;
         }
@@ -319,7 +348,10 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " MJ_MOKUP = :MJ_MOKUP, "
               + " DD_HKYOTEI = :DD_HKYOTEI, "
               + " TM_HKYOTEI = :TM_HKYOTEI, "
-              + " MJ_MEM = :MJ_MEM "
+              + " MJ_MEM = :MJ_MEM, "
+              + " DT_KOSIN = SYSDATE, "
+              + " CD_KSNSYA = :CD_KSNSYA, "
+              + " CD_KSNKINO = :CD_KSNKINO "
               + "WHERE CD_YOYAKU = :CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -332,6 +364,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DD_HKYOTEI", dto.DdHkyotei ?? string.Empty);
             command.Add(":TM_HKYOTEI", dto.TmHkyotei ?? string.Empty);
             command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
 
             this.ExecuteNonQuery(command);
@@ -350,7 +384,10 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU, "
               + " DD_UMODORI = :DD_UMODORI, "
               + " TM_UMODORI = :TM_UMODORI, "
-              + " MJ_MEM = :MJ_MEM "
+              + " MJ_MEM = :MJ_MEM, "
+              + " DT_KOSIN = SYSDATE, "
+              + " CD_KSNSYA = :CD_KSNSYA, "
+              + " CD_KSNKINO = :CD_KSNKINO "
               + "WHERE CD_RTT = :CD_RTT ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -361,6 +398,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DD_UMODORI", dto.DdUmodori ?? string.Empty);
             command.Add(":TM_UMODORI", dto.TmUmodori ?? string.Empty);
             command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_RTT", dto.CdRtt);
 
             this.ExecuteNonQuery(command);

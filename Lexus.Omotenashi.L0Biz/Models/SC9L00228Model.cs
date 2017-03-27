@@ -15,6 +15,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public SC9L00228Model()
         {
+            MokutekiMasterList = new List<MokutekiMasterModel>();
+            OtherMokutekiMasterList = new List<OtherMokutekiMasterModel>();
+            PurposeList = new List<PurposeModel>();
         }
 
         /// <summary>
@@ -43,8 +46,28 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdYoyaku { get; set; }
 
         /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
         /// 詳細画面共通ヘッダモデル
         /// </summary>
         public OC9L00229Model DetailCommonHeader { get; set; }
+
+        /// <summary>
+        /// 来店目的マスタリスト
+        /// </summary>
+        public List<MokutekiMasterModel> MokutekiMasterList { get; set; }
+
+        /// <summary>
+        /// その他目的入力補助マスタリスト
+        /// </summary>
+        public List<OtherMokutekiMasterModel> OtherMokutekiMasterList { get; set; }
+
+        /// <summary>
+        /// 来店目的情報リスト
+        /// </summary>
+        public List<PurposeModel> PurposeList { get; set; }
     }
 }

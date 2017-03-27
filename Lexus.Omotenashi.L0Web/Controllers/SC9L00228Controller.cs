@@ -47,24 +47,27 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // モデル作成
-                // プッシュID登録
-                if (this.Model != null)
-                {
-                    this.Model.PushUserId = FuncId + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
-                }
+                Model.CdKaisya = UserInfo.CdKaisya;
+                Model.CdTenpo = UserInfo.CdSyozoTen;
+                Model.CdCstmr = GetId("CdCstmr");
+                Model.CdVcl = GetId("CdVcl");
+                Model.CdYoyaku = GetId("CdYoyaku");
+                Model.CdRtt = GetId("CdRtt");
 
-                this.Model.CdKaisya = UserInfo.CdKaisya;
-                this.Model.CdTenpo = UserInfo.CdSyozoTen;
-                this.Model.CdCstmr = GetId("CdCstmr");
-                this.Model.CdVcl = GetId("CdVcl");
-                this.Model.CdYoyaku = GetId("CdYoyaku");
+                Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt{3}",
+                    Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt));
 
-                this.Model.DetailCommonHeader = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(11, 3408, 11, 11, this.Model.CdTenpo);
+                this.Model.DetailCommonHeader = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
+                    GetNullableId(Model.CdYoyaku),
+                    GetNullableId(Model.CdRtt),
+                    GetNullableId(Model.CdVcl),
+                    GetNullableId(Model.CdCstmr),
+                    Model.CdTenpo);
 
-                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                Model.DetailCommonHeader = new OC9L00229Model();
+
+                Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
             }
@@ -91,6 +94,23 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
+        /// IDが0の場合はnullとして扱う
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        private decimal? GetNullableId(decimal id)
+        {
+            if (id == 0)
+            {
+                return null;
+            }
+            else
+            {
+                return id;
+            }
+        }
+
+        /// <summary>
         /// データを読み込みます。
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -98,15 +118,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="cstmrCd"></param>
         /// <param name="vclCd"></param>
         /// <param name="yoyakuId"></param>
+        /// <param name="rttCd"></param>
         /// <returns></returns>
-        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, decimal yoyakuId)
+        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}",
-                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
+                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
-            var model = new SC9L00228Model();
             // TODO: データ取得
+            var model = new SC9L00228Model();
+            model.MokutekiMasterList = Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
+            model.OtherMokutekiMasterList = Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
+            model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -119,22 +143,24 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 配下のパーシャルのサービスを呼び出し、予約登録画面の入力内容を保存する
         /// </summary>
         /// <returns>正常終了時は"OK"</returns>
-        public object AllCommit()
+        public object CommitAll()
         {
             try
             {
                 var watch = Stopwatch.StartNew();
                 var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
-                var person = JsonConvert.DeserializeObject<CustomerDetailsPersonModel>(str);
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.Holder.CdCstmr, person.CdRtt));
+                var model = JsonConvert.DeserializeObject<SC9L00228Model>(str);
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
+                    model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt));
 
                 this.Context.Start();
-                // TODO:配下のサービスを呼んで登録を行う
+                // TODO: データ登録
+                Context.PurposeService.UpdatePurposeList(model.PurposeList);
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return string.Format("OK:{0},{1}", person.Holder.CdCstmr, person.User.CdCstmr); // TODO:何を返せばよいのか。
+                return "OK";
             }
             catch (Exception ex)
             {

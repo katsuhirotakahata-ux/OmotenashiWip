@@ -13,12 +13,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface IPurposeRepository
     {
         /// <summary>
-        /// 詳細画面で表示する来店目的コードリストを取得します。
+        /// 来店目的マスタリストを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        List<MokutekiDTO> GetMokutekiCdList(string cdKaisya, string cdTenpo);
+        List<MokutekiDTO> GetMokutekiMasterList(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// その他目的入力補助マスタを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        List<OtherMokutekiMasterDTO> GetOtherMokutekiMasterList(string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// 来店予約から来店目的情報を取得します。

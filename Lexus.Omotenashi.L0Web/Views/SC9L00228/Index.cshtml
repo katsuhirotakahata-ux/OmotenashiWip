@@ -14,8 +14,8 @@
   @Styles.Render("~/Content/themes/base/css")
   @Styles.Render("~/Content/css")
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201703221200")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201703221200")" />
 
   <!-- script -->
   @Scripts.Render("~/bundles/modernizr")
@@ -27,7 +27,7 @@
   <script>
     $(function() {
       SC9L00228.controllerPath = '@Url.Content("~/SC9L00228")';
-        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku');
+        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt');
       });
   </script>
 </head>
@@ -35,7 +35,7 @@
 
   <!-- Loading -->
   <div id="divLoadingIcon">
-    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
   </div>
   <!-- End Loading -->
 
@@ -74,14 +74,39 @@
         <div class="detailsbox-purpose02">
           <div class="tit">来店目的</div>
           <div class="inner">
+
+            <table>
+              <tr>
+                <td><button class="purpose-button opportunity">商　談</button></td>
+                <td><button class="purpose-button luse">L利用</button></td>
+              </tr>
+              <tr>
+                <td><button class="purpose-button testdrive">試　乗</button></td>
+                <td><button class="purpose-button puse">P利用</button></td>
+              </tr>
+              <tr>
+                <td><button class="purpose-button deliverycar">納　車</button></td>
+                <td><button class="purpose-button other">その他</button></td>
+              </tr>
+              <tr>
+                <td><button class="purpose-button carwash">洗車来店</button></td>
+                <td><button class="purpose-button service">サービス<br />飛び込み</button></td>
+              </tr>
+            </table>
+
+
+            <!--
             <ul>
-              <li class="opportunity">商　談</li>
-              <li class="carwash">洗車来店</li>
-              <li class="testdrive active">試　乗</li>
-              <li class="luse">L利用</li>
-              <li class="deliverycar">納　車</li>
-              <li class="puse">P利用</li>
+              <li class="purpose-button opportunity">商　談</li>
+              <li class="purpose-button luse">L利用</li>
+              <li class="purpose-button testdrive">試　乗</li>
+              <li class="purpose-button puse">P利用</li>
+              <li class="purpose-button deliverycar">納　車</li>
+              <li class="purpose-button other">その他</li>
+              <li class="purpose-button carwash">洗車来店</li>
+              <li class="purpose-button service">サービス<br />飛び込み</li>
             </ul>
+              -->
           </div>
         </div>
 
@@ -92,6 +117,96 @@
         <div class="detailsbox-info">
           <div class="tit">情　報</div>
           <div class="inner">
+
+            <!-- 商談 -->
+            <div class="purpose-info opportunity-panel">
+              <div class="purpose-info-title">商談</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="opportunity-memo" rows="4" cols="50"></textarea>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- 試乗 -->
+            <div class="purpose-info testdrive-panel">
+              <div class="purpose-info-title">試乗</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="testdrive-memo" rows="4" cols="50"></textarea>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- 納車 -->
+            <div class="purpose-info deliverycar-panel">
+              <div class="purpose-info-title">納車</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="deliverycar-memo" rows="4" cols="50"></textarea>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- 洗車来店 -->
+            <div class="purpose-info carwash-panel">
+              <div class="purpose-info-title">洗車来店</div>
+              <table>
+                <tr>
+                  <th>待ち時間：</th>
+                  <td>00時間00分</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- L利用 -->
+            <div class="purpose-info luse-panel">
+              <div class="purpose-info-title">ラウンジ利用</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="luse-memo" rows="4" cols="50"></textarea>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- P利用 -->
+            <div class="purpose-info puse-panel">
+              <div class="purpose-info-title">駐車場利用</div>
+              戻り時間
+            </div>
+
+            <!-- その他 -->
+            <div class="purpose-info other-panel">
+              <div class="purpose-info-title">その他</div>
+              <div class="other-buttons"></div>
+              <textarea class="purpose-memo" id="other-memo" rows="3" cols="50"></textarea>
+            </div>
+
+            <!-- サービス飛び込み -->
+            <div class="purpose-info service-panel">
+              <div class="purpose-info-title">サービス飛び込み</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="service-memo" rows="4" cols="50"></textarea>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
           </div>
         </div>
 
@@ -107,16 +222,17 @@
         </div>
 
         <!-- 留意事項 -->
-        <div class="detailsbox-attention02">
+        <div class="detailsbox-attention03">
         </div>
 
       </div>
     </div>
     <!-- 下部ボタン -->
     <div id="detailsbox-btn">
-      <div class="btn-box-left">キャンセル</div>
-      <div class="btn-box-right">登録</div>
+      <div class="btn-box-left SC9L00228-cancel">キャンセル</div>
+      <div class="btn-box-right SC9L00228-commit">登録</div>
     </div>
   </div>
+
 </body>
 </html>
