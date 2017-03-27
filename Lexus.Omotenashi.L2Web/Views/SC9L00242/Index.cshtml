@@ -13,12 +13,14 @@
 	
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201702061000"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
 	<script type="text/javascript" src="~/Scripts/SC9L00242.js"></script>
 	
 </head>
 <body>
 	@Html.HiddenFor(model => model.displayMode)
+	@Html.HiddenFor(model => model.CdRtt)
     
     <!-- Loading -->
     <div id="SC9L00242_Loading" class="divLoadingIcon">
@@ -33,6 +35,9 @@
 					<div id="popup-comstore">
 						<div class="popup-comstore-listbox">
                             @Html.Partial("_FaceList", Model)
+                        </div>
+                        <div class="SC9L00242_Loading" id="faceListLoading">
+                            <img class="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
                         </div>
 						<div class="chip-comstore-btnbox">
 							<ul>
@@ -50,6 +55,9 @@
 						<div class="features-box">
                             <div class="features-listbox">
                                 @Html.Partial("_Detail", Model)
+                            </div>
+                            <div class="SC9L00242_Loading" id="LinkedListLoading">
+                                <img class="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
                             </div>
 						</div>
 						<div class="destination-box">
