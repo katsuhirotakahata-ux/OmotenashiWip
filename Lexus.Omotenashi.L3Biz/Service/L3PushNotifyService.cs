@@ -614,6 +614,50 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
+        /// 退店取消時のプッシュ通知送信
+        /// </summary>
+        public PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonParameter cmnParam, decimal rtt, decimal cstmrId, string kbTaiten)
+        {
+            PushNotify.ID pushId;
+            PushResult wPush;
+            PushResult ret = new PushResult();
+
+            // お客様行先管理へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
+            wPush = SendNotifyCommon(pushId, funcId, cmnParam, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 退店リストへ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_TAITEN;
+            wPush = SendNotifyCommon(pushId, funcId, cmnParam, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // お見送り受付(AppleWatch)へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_SEND_OFF;
+            var param = GetCommonParameter(cmnParam);
+            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            wPush = SendNotify(pushId, funcId, cmnParam, param);
+            //wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+
+            var kb = DbContext.L3PushNotify.GetChipType(cmnParam.cdKaisya, cmnParam.cdTenpo, rtt, cstmrId);
+            if (kb == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                // 来店受付管理画面へ通知送信
+                pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN;
+                wPush = SendNotifyL2Common(pushId, funcId, cmnParam, rtt);
+                if (wPush.Result == PushNotify.ERR)
+                    ret.SetErrId(pushId);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
         /// 店内お客様位置通知
         /// </summary>
         /// <param name="funcId"></param>
@@ -834,6 +878,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // プッシュ通知送信
             return SendNotify(pushId, funcId, cmnKey, param);
         }
+
+        /// <summary>
+        /// L2 - 受付通知共通処理
+        /// </summary>
+        private PushResult SendNotifyL2Common(PushNotify.ID pushId, string funcId, CommonParameter cmnParam, decimal rtt)
+        {
+            // 送信パラメータ追加
+            Dictionary<string, string> param = new Dictionary<string, string>();
+            param[PushNotify.GATE_CAMERA_CD] = this.DbContext.L3PushNotify.GetGateCameraCode(rtt);
+
+            // プッシュ通知送信
+            return SendNotify(pushId, funcId, cmnParam, param);
+        }
+
         /// <summary>
         /// 共通パラメータ設定取得
         /// </summary>

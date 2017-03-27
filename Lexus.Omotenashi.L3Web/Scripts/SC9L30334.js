@@ -193,8 +193,6 @@ var app = {
         //------------------------------
         onclickList: function (e) {
 
-            Common.traceLog("Load:");
-
             L30334Biz.tr_default("#resultTblDetail");
             L30334Biz.tr_click($(this));
             L30334Model.SelectVisitor.cdRtt = $(this).attr("rttid");
