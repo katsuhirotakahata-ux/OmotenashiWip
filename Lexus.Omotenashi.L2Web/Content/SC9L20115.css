@@ -497,6 +497,7 @@ visitNotifyList */
 .visitTime{
     height: 30px;
     line-height: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .visVclPic{
@@ -719,6 +720,8 @@ visitNotifyList */
 .visCarInfoArea li{
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
+    height: 75px;
+    line-height: 75px;
 }
 
 .regNum{
@@ -767,16 +770,16 @@ visitNotifyList */
 
 .vclName{
     width: 200px;
-    height: 65px;
-    line-height: 65px;
-    font-size: 46px;
+    height: 75px;
+    line-height: 75px;
+    font-size: 40px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .vclColor{
     width: 100px;
-    height: 65px;
-    line-height: 65px;
+    height: 75px;
+    line-height: 75px;
     font-size: 34px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
@@ -850,7 +853,7 @@ visitNotifyList */
     width: 250px;
     height: 75px;
     line-height: 75px;
-    font-size: 44px;
+    font-size: 40px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
@@ -1045,7 +1048,7 @@ visitNotifyList */
     color: #ffffff;
     border-radius: 10px;
     border: 0;
-    background-image: url(../Image/SC9L20115/button_blue.png);
+    background-image: url(../Image/SC9L20115/greenButton.png);
     background-repeat: no-repeat;
     background-size:102% 102%;
     word-break:break-all;
@@ -1317,6 +1320,24 @@ andon */
     box-sizing: border-box;
     -ms-touch-action: none;
     touch-action: none;
+}
+
+.VisitChipFace {
+    position:relative;
+    border-style: solid;
+    border-width: 3px;
+    float: left;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    height: auto;
+    display: -ms-flexbox;
+    font-size: 22px;
+    padding:4px;
+    box-sizing: border-box;
 }
 
 #FacePopup {
@@ -1808,7 +1829,7 @@ MenuListPop */
     right: 85px;
     top: 116px;
     width: 500px;
-    height: 510px;
+    padding-bottom: 10px;
 }
 
 .MenuListItem{
@@ -1850,7 +1871,7 @@ Add */
 	top: 0px;
 	left: -223px;
 	width: 242px;
-    z-index: 1;
+    z-index: 15;
 }
 .chip-reaction-red .chip-reaction-red-box01 {
 	float: left;
@@ -1886,8 +1907,8 @@ Add */
 .chip-reaction-blue {
 	position: absolute;
 	top: 0px;
-	right: -110px;
-    z-index: 1;
+	right: -800px;
+    z-index: 15;
 }
 .chip-reaction-blue .chip-reaction-blue-box01 {
 	float: left;
@@ -1896,7 +1917,7 @@ Add */
 }
 .chip-reaction-blue .chip-reaction-blue-box02 {
 	float: left;
-	width: 111px;
+	width: 800px;
 	height: 153px;
 	font-size: 29px;
 	font-weight: bold;
@@ -1908,10 +1929,29 @@ Add */
 	text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
 }
 
+.finshBtnText {
+    width: 110px
+}
+
 .chip-reaction-left {
 	position: absolute;
 	top: 0px;
 	right: 0px;
+}
+
+.fCYellow {
+	color: #fed100;
+}
+
+.vistChipSwipeArea {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 1495px;
+    height: 153px;
+    z-index: 10;
+    -ms-touch-action: none;
+    touch-action: none;
 }
 
 /*アイコン*/
