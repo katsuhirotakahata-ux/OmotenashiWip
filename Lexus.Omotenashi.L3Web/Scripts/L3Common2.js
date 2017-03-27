@@ -6,7 +6,7 @@ var L3Common;
 /**
  * 共通処理(L3).
  */
-L3Common = function () {
+L3Common = {
     /**
      * Ajax[post]通信をします。
      * @param {string} tag - WSUrl
@@ -14,7 +14,7 @@ L3Common = function () {
      * @param {Function} successCallback - 成功時に呼び出されるコールバック関数
      * @param {Function} errorCallback - 失敗時に呼び出されるコールバック関数
      */
-    post = function (url, arg, successCallback, errorCallback) {
+    post: function (url, arg, successCallback, errorCallback) {
 
         var ajaxDo = $.ajax({
             type: "POST",
@@ -48,7 +48,7 @@ L3Common = function () {
 
         });
         return ajaxDo;
-    };
+    },
 
     /**
      * Ajax[GET]通信をします
@@ -56,7 +56,7 @@ L3Common = function () {
      * @param {Function} successCallback - 成功時コールバック
      * @param {Function} errorcallback - 失敗時コールバック
      */
-    get = function (url, successCallback, errorCallback) {
+    get: function (url, successCallback, errorCallback) {
         var ajaxDo = $.ajax({
             url: url,
             type: 'GET',
@@ -71,14 +71,14 @@ L3Common = function () {
             }
         });
         return ajaxDo;
-    };
+    },
 
     /**
      * 日付フォーマット処理
      * @param {Date} date - 対象
      * @param {string} format - フォーマット
      */
-    formatDate = function (date, format) {
+    formatDate: function (date, format) {
         if (date &&
             date instanceof Date &&
             format.length > 0)
@@ -127,7 +127,7 @@ L3Common = function () {
 
         }
         return format;
-    };
+    },
 
     /**
      * ダイアログ表示
@@ -136,7 +136,7 @@ L3Common = function () {
      * @param {function} yes - 「はい」ボタンの処理
      * @param {function} no - 「いいえ」ボタンの処理
      */
-    openDialog = function (title, msg, yesCallback, noCallback, closeDisp) {
+    openDialog: function (title, msg, yesCallback, noCallback, closeDisp) {
         var dlgId = 'L3-confirm-dialog'
         $('html body').append("<div id='" + dlgId + "'><p>" + msg + "</p></div>");
         var wrap = function (f) {
@@ -164,5 +164,34 @@ L3Common = function () {
                 }
             }
         });
+    },
+
+    /**
+     * 文字整形
+     * @param {string} text - ベースとなる文字列
+     */
+    formatString: function (text) {
+        // 可変長引数を順番に取り出す
+        for (var i = 0; i < arguments.length; i++) {
+            var arg = arguments[i];
+
+            // 配列は内部を展開して表示
+            if (Array.isArray(arg)) {
+                var tmp = "[";
+                for (var j = 0; j < arg.length; j++) {
+                    tmp += arg[j];
+                    if (j != arg.length - 1) {
+                        tmp += ", ";
+                    }
+                }
+                tmp += "]";
+                arg = tmp;
+            }
+
+            // "{*}"部分(*: 数字)をi番目の引数で置換
+            var pattern = new RegExp('\\{' + (i - 1) + '\\}', 'g');
+            text = text.replace(pattern, arg);
+        }
+        return text;
     }
 };
