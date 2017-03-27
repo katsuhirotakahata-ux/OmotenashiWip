@@ -27,36 +27,46 @@
     <!-- End Loading -->
 
     <!-- MainArea -->
-    <div class="popupMain">
-        <div class="closebtn"></div>
-        <div class="popupHeader">     </div>
-        <!-- ContentsArea -->
-        <div class="popupContentsArea">
+                <div id="features-destination-popup" class="popup02">
+				<div class="tit"><div class="tit_link">顔紐づけ</div><div class="tit_features">特　徴</div><div class="tit_destination">行　先</div></div>
+				<div id="popup-comstore-border">
+					<div id="popup-comstore">
+						<div class="popup-comstore-listbox">
+                            @Html.Partial("_FaceList", Model)
+                        </div>
+						<div class="chip-comstore-btnbox">
+							<ul>
+							<li><img src="../Image/Common/chipComstoreButton1.png" alt=""></li>
+							<li><img src="../Image/Common/chipComstoreButton2.png" alt=""></li>
+							<li><img src="../Image/Common/chipComstoreButton3.png" alt=""></li>
+@*							<li class="height43"><img src="../Image/Common/chipComstoreButton4.png" alt=""></li>
+							<li class="height43"><img src="../Image/Common/chipComstoreButton5.png" alt=""></li>*@
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="inner">
+					<div class="content">
+						<div class="features-box">
+                            <div class="features-listbox">
+                                @Html.Partial("_Detail", Model)
+                            </div>
+						</div>
+						<div class="destination-box">
+							<div class="destination-listbox">
+								<ul>
+								<li>1F ラウンジ</li><li>2F ラウンジ</li><li class="active">Lラウンジ</li><li>個　室</li><li class="twoLines">1F<br>ショールーム</li><li class="twoLines">2F<br>ショールーム</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div id="features-destination-btn">
+						<div class="btn-box-left">キャンセル</div>
+						<div class="btn-box-right">登　録</div>
+					</div>
+				</div>
+			</div>
 
-           <!-- FaceAuthenticationArea -->
-           <div id="FaceAuthenticationArea">
-               <div class="faceAuthentication">    
-                    <div id="PopupFaceListArea" class="faceList">
-                        @Html.Partial("_FaceList", Model)
-                    </div>
-               </div>
-           </div>
-           <!-- End FaceAuthenticationArea -->
-                
-            <div class="popupInputArea">
-            
-                @if (!string.IsNullOrEmpty(Model.displayMode))
-                {
-                }
-                else
-                {
-                }
-               <div id="cancelBtn" class="popupButton2">キャンセル</div>
-               <div id="registBtn" class="popupButton2">登録</div>
-            </div>
-        </div>
-        <!-- End ContentsArea -->
-    </div>
 	<!-- End MainArea -->
 </body>
 </html>
