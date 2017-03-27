@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// <summary>
         /// 顔写真ない時のImagePath
         /// </summary>
-        public const string NoImage = "/Image/Common/FaceNoImage.jpg";
+        public const string NO_IMAGE = "/Image/Common/FaceNoImage.jpg";
 
         #endregion
 
