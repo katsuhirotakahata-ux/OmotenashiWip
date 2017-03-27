@@ -1,0 +1,69 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00242Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>特徴</title>
+	<meta name="Author" content="" charset="utf-8"/>
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00242.css">
+	
+	<!-- Script -->
+	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="~/Scripts/Common.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00242.js"></script>
+	
+</head>
+<body>
+	@Html.HiddenFor(model => model.displayMode)
+    
+    <!-- Loading -->
+    <div id="SC9L00242_Loading" class="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- MainArea -->
+    <div class="popupMain">
+        <div class="closebtn"></div>
+        <div class="popupHeader">     </div>
+        <!-- ContentsArea -->
+        <div class="popupContentsArea">
+
+           <!-- FaceAuthenticationArea -->
+           <div id="FaceAuthenticationArea">
+               <div class="faceAuthentication">    
+                    <div id="PopupFaceListArea" class="faceList">
+                        @Html.Partial("_FaceList", Model)
+                    </div>
+               </div>
+           </div>
+           <!-- End FaceAuthenticationArea -->
+                
+            <div class="popupInputArea">
+            
+                @if (!string.IsNullOrEmpty(Model.displayMode))
+                {
+                }
+                else
+                {
+                }
+               <div id="cancelBtn" class="popupButton2">キャンセル</div>
+               <div id="registBtn" class="popupButton2">登録</div>
+            </div>
+        </div>
+        <!-- End ContentsArea -->
+    </div>
+	<!-- End MainArea -->
+</body>
+</html>
+
+<script type="text/javascript">
+    $(function () {
+        // 半角カナの入力制御
+        Common.setKanabox($('.cstinfoTxt2'), 30);
+    });
+</script>
