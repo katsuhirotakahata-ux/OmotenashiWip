@@ -359,6 +359,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("DT_ZRAITEN")]
         public DateTime DtZraiten { get; set; }
+
         /// <summary>
         /// メモ
         /// </summary>
@@ -388,5 +389,29 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("KB_WASHMOTO")]
         public string KbWashMoto { get; set; }
+
+        /// <summary>
+        /// 客属性
+        /// </summary>
+        [Column("KB_KYAKUZOKUSEI")]
+        public string KbKaykuzokusei { get; set; }
+
+        /// <summary>
+        /// 行先フロアコード
+        /// </summary>
+        [Column("CD_TFLOOR")]
+        public string CdTFloor { get; set; }
+
+        /// <summary>
+        /// 退店日時
+        /// </summary>
+        [Column("DT_TAITEN")]
+        public DateTime DtTaiten { get; set; }
+
+        /// <summary>
+        /// 行先エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTArea { get; set; }
     }
 }
