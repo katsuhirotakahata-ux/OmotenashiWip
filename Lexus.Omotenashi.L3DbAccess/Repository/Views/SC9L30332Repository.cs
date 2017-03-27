@@ -137,7 +137,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         #endregion
 
         #region お客様情報取得
-
         /// <summary>
         /// お客様情報取得(フロア全て)
         /// </summary>
@@ -242,8 +241,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れフラグ           ");
             sql.AppendLine("     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了フラグ           ");
             sql.AppendLine("  FROM TVWL240V L240V");
-            sql.AppendLine("INNER JOIN TVWL310T L310T");
-            sql.AppendLine("     ON L240V.CD_RTT = L310T.CD_RTT");
+            sql.AppendLine("INNER JOIN TVWL310T L310T                ");
+            sql.AppendLine("     ON L240V.CD_RTT = L310T.CD_RTT      ");
+            sql.AppendLine("     AND L310T.KB_DELETE = '0'           ");
+            sql.AppendLine("     AND L310T.DD_TAITEN IS NULL         ");
             sql.AppendLine("LEFT JOIN TVWL301M L301M");
             sql.AppendLine("     ON L310T.CD_KAISYA = L301M.CD_KAISYA");
             sql.AppendLine("     AND L310T.CD_TENPO = L301M.CD_TENPO");
@@ -286,7 +287,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             // フロアコード
             if (cdTFloor != null) 
             {
-                sql.AppendLine(" ANDL301M.CD_TFLOOR = :CD_TFLOOR");
+                sql.AppendLine(" AND L301M.CD_TFLOOR = :CD_TFLOOR");
                 cmd.Add(":CD_TFLOOR", cdTFloor);
             }
 
@@ -300,21 +301,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             // チップNo
             if (rttId != null && chipNo != null) 
             {
-                sql.AppendLine(" AND L240V.NO_RCHIP = :NO_RCHIP");
+                sql.AppendLine(" AND L310T.NO_RCHIP = :NO_RCHIP");
                 cmd.Add(":NO_RCHIP", chipNo);
             }
 
             sql.AppendLine("");
             sql.AppendLine("ORDER BY L301M.CD_TFLOOR");
             sql.AppendLine("       , L306T.CD_STTSWORK");
-            sql.AppendLine("       , NVL(DD_HIKIWATASHI,'999999')");
-            sql.AppendLine("       , NVL(TM_HIKIWATASHI,'9999')");
+            sql.AppendLine("       , NVL(DD_HKYOTEI,'999999')");
+            sql.AppendLine("       , NVL(TM_HKYOTEI,'9999')");
             sql.AppendLine("       , L310T.NO_RCHIP");
+            cmd.CommandText = sql.ToString();
 
             cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
-            cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
-            cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
             cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+
 
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
@@ -352,6 +353,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Add(":CD_RTT", rttId);
             }
             sql.AppendLine(" ORDER BY L241V.KB_ZOKUGARA , L241V.CD_CSTMR ");
+            cmd.CommandText = sql.ToString();
 
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);

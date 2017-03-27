@@ -147,19 +147,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
 
         #region prototype
 
-        #region 統合管理
 
+        #region "共通通知"
         /// <summary>
-        /// お客様位置通知
+        /// お客様位置移動通知
         /// </summary>
         /// <param name="funcId"></param>
-        /// <param name="ck"></param>
+        /// <param name="cp"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
-        /// <param name="cdTareaPrev"></param>
-        /// <param name="cdTareaNext"></param>
+        /// <param name="orgTFloor"></param>
+        /// <param name="orgTArea"></param>
+        /// <param name="dstTFloor"></param>
+        /// <param name="dstTArea"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorPos(string funcId, CommonParameter ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext);
+        PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, string noTable);
 
         /// <summary>
         /// 退店通知
@@ -172,7 +174,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="kbTaiten"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorTenpoOut(string funcId, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten);
+        #endregion
 
+        #region 統合管理
         /// <summary>
         /// 担当者紐づけ通知
         /// </summary>

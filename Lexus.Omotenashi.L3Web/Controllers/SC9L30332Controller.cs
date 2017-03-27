@@ -95,13 +95,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+            // フロア毎のデータを渡す
+            List<PartialFloorInfo> ret = new List<PartialFloorInfo>();
+
             try
             {
                 // 全顧客情報を取得する
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetAllCstmrInfo(cp);
 
-                // フロア毎のデータを渡す
-                List<PartialFloorInfo> ret = new List<PartialFloorInfo>();
 
                 // フロアのリストを取得する
                 for (int i = 0; i < cstmr.Count; i++) 
@@ -134,7 +135,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return null;
+            return Json(ret);
         }
 
         /// <summary>
@@ -166,7 +167,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return null;
+            return Json(ret);
         }
 
         /// <summary>
@@ -195,7 +196,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return null;
+            return Json(ret);
         }
 
         /// <summary>
@@ -242,7 +243,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// フロア移動
         /// </summary>
         [HttpPost]
-        public ActionResult SetMoveVisitor(string rttid, string chipNo, string org, string dst, string tableNo, string tsiji)
+        public ActionResult SetMoveVisitor(string rttid, string chipNo, 
+                                           string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, 
+                                           string tsiji)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -258,21 +261,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var va = new VisitorAreaInfo();
                 va.RttCd = Int32.Parse(rttid);
                 va.ChipNo = Int32.Parse(chipNo);
-                va.TAreaCd = dst;
+                va.TAreaCd = orgTArea;
                 va.TSijiFlag = Boolean.Parse(tsiji);
-                var ret = Context.SC9L30332.MoveVisitor(this.cp, va, org);
+                var ret = Context.SC9L30332.MoveVisitor(this.cp, va, orgTArea);
 
                 this.Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // 人エリア移動通知
-                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, org, dst);
-                    Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Move prevTArea[{0}] -> nextTArea[{1}]", org, dst)));
+                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, orgTFloor, dstTArea, dstTFloor, dstTArea, "");
+                    Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Move prevTArea[{0}] -> nextTArea[{1}]", orgTArea, dstTArea)));
 
                     // 顧客情報更新通知
                     var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), org, tableNo);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), dstTArea, "");
                 }
             }
             catch (Exception ex)

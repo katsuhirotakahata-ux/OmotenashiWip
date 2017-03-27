@@ -885,7 +885,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region Product
 
-        #region 統合管理
+        #region "共通通知"
         /// <summary>
         /// 店内お客様位置通知
         /// </summary>
@@ -896,9 +896,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="cdTareaPrev">移動元店内エリアコード</param>
         /// <param name="cdTareaNext">移動先店内エリアコード</param>
         /// <returns></returns>
-        public PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext)
+        public PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, 
+                                               string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, string noTable)
         {
-            if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
+            if (Util.IsNullOrEmpty(orgTFloor) || Util.IsNullOrEmpty(orgTArea) || Util.IsNullOrEmpty(dstTFloor) || Util.IsNullOrEmpty(dstTArea))
                 return new PushResult(PushNotify.PARA_ERR);
 
             var pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
@@ -907,12 +908,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.TENPO_CD] = cp.cdTenpo;
             param[PushNotify.RTT_CD] = rttId.ToString();
             param[PushNotify.CHIP_NO] = chipNo.ToString();
-            param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
-            param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
+            param[PushNotify.MOVE_PREV_TENPO_FLOOR] = orgTFloor;
+            param[PushNotify.MOVE_PREV_TENPO_AREA] = orgTArea;
+            param[PushNotify.MOVE_NEXT_TENPO_FLOOR] = dstTFloor;
+            param[PushNotify.MOVE_NEXT_TENPO_AREA] = dstTArea;
+            param[PushNotify.TABLE_NO] = noTable;
 
             return SendNotify(pushId, funcId, cp, param);
         }
 
+        #endregion
+
+        #region 統合管理
         /// <summary>
         /// 退店登録時のプッシュ通知送信
         /// </summary>
