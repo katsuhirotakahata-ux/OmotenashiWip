@@ -9,18 +9,24 @@
 .L30336-tab {
     display: flex;
     flex-direction: row;
-    height: 40px;
+    height: 71px;
     padding-top: 4px;
 }
 
 /* タブ共通 */
 .L30336-tab-item {
-    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 297px;
     align-content: center;
     padding-left: 5px;
     text-align: center;
-    vertical-align: middle;
+    justify-content: center;
+    background: url("/image/tabheader.png");
+    background-repeat: no-repeat;
+}
 
+.L30336-tab-item > div {
     /* 3点リーダーでの省略用 */
     overflow: hidden;
     text-overflow: ellipsis;
@@ -40,34 +46,33 @@
     border-style: solid;
     border-left-width: 1px;
     border-color: rgba(255, 255, 255, 0.6);
-    margin-top: 3px;
-    margin-bottom: 3px;
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
 
 .L30336-tab > .L30336-tab-item-normal:first-child {
     border-style: solid;
     border-left-width: 1px;
     border-color: rgba(255, 255, 255, 0.6);
-    margin-top: 3px;
-    margin-bottom: 3px;
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
 
 .L30336-tab > .L30336-tab-item-normal:last-child {
     border-style: solid;
     border-right-width: 1px;
     border-color: rgba(255, 255, 255, 0.6);
-    margin-top: 3px;
-    margin-bottom: 3px;
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
 
 /* 選択タブ */
 .L30336-tab-item-active {
-    background: #1E1E1E;
     color: white;
 }
 
 /* コンテンツ */
 .L30336-content {
     background: #1E1E1E;
-    height: 950px;
+    height: 919px;
 }

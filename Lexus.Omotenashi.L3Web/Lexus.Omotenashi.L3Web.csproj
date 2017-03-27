@@ -468,6 +468,7 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30337\check.png" />
     <Content Include="Image\SC9L30337\companion.jpg" />
+    <Content Include="Image\tabHeader.png" />
     <Content Include="Scripts\L3Common2.js" />
     <Content Include="Scripts\SC9L30332.js" />
     <Content Include="Scripts\SC9L30333.js" />

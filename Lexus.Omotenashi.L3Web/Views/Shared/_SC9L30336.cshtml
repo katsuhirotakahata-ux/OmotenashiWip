@@ -56,11 +56,11 @@
         {
             if (t.IsActive)
             {
-            <div class="L30336-tab-item L30336-tab-item-active">@t.Label</div>
+            <div class="L30336-tab-item L30336-tab-item-active"><div>@t.Label</div></div>
             }
             else
             {
-            <div class="L30336-tab-item L30336-tab-item-normal" onclick="SC9L30336.onClick(event, '@t.Address');">@t.Label</div>
+            <div class="L30336-tab-item L30336-tab-item-normal" onclick="SC9L30336.onClick(event, '@t.Address');"><div>@t.Label</div></div>
             }
         }
 

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Common
 {
@@ -159,6 +161,19 @@ namespace Lexus.Omotenashi.L3Biz.Common
             {
                 return longName;
             }
+        }
+
+        /// <summary>
+        /// CommonParameterからCommonKeyを生成
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public static CommonKey ToCommonKey(this CommonParameter cp)
+        {
+            var ck = new CommonKey();
+            ck.KaisyaCd = cp.cdKaisya;
+            ck.TenpoCd = cp.cdTenpo;
+            return ck;
         }
     }
 }

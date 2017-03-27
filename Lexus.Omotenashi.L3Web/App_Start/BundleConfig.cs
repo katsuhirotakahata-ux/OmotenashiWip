@@ -84,6 +84,10 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Scripts/Tag/*.js");
             bundles.Add(riotBundle);
 
+            // 共通JS
+            bundles.Add(new ScriptBundle("~/bundles/L3Common").Include(
+                "~/Scripts/L3Common2.js"));
+
             bundles.Add(new ScriptBundle("~/bundles/PushNotify").Include(
                 "~/Scripts/icrop.push.lexus.js",
                 "~/Scripts/L3PushNotification.js"));

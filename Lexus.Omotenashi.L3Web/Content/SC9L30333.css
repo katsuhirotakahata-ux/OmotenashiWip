@@ -7,7 +7,9 @@ body {
 }
 
 .move-btn {
-    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 146px;
     border-radius: 5px;
     text-align: center;
     vertical-align: middle;
@@ -15,6 +17,7 @@ body {
     width: 100%;
     background: #036600;
     font-size: 32px;
+    justify-content: center;
 }
 
 .main {
@@ -70,7 +73,8 @@ body {
     flex-direction: column;
     box-sizing: border-box;
     flex: 1 0;
-    margin: 5px;
+    margin-left: 5px;
+    margin-top: 5px;
     border-style: solid;
     border-width: 2px;
     border-color: rgba(3, 3, 3, 0.3);

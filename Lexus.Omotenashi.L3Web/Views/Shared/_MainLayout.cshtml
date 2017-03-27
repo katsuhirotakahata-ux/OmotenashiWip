@@ -12,7 +12,7 @@
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/SC9L00401")
-    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    @Scripts.Render("~/bundles/L3Common")
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
 
     @RenderSection("scripts", required: false)
