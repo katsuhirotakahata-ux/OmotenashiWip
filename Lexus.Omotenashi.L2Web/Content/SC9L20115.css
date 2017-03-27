@@ -1471,7 +1471,7 @@ andon */
 }
 
 .draggableIn {
-    box-shadow: -6px 0px 0px 0px #3DFF00 inset,0px -6px 0px 0px #3DFF00 inset,0px 6px 0px 0px #3DFF00 inset,6px 0px 0px 0px #3DFF00 inset;
+    box-shadow: -3px 0px 0px 0px #3DFF00 inset,0px -3px 0px 0px #3DFF00 inset,0px 3px 0px 0px #3DFF00 inset,3px 0px 0px 0px #3DFF00 inset;
 }
     .faceChipDouble > div {
         width: 110px;

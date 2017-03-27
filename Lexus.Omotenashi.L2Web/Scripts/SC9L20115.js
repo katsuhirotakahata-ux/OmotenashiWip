@@ -200,6 +200,13 @@ $(function () {
             $('#DeleteListArea').hide();
             $('#overlay').hide();
         }
+
+        // 特徴・行先登録
+        if ($('#POPUP_SC9L00242').is(':visible')) {
+            $('#overlay').hide();
+            // 表示中の場合は閉じる
+            SC9L00242.Hide();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -655,9 +662,24 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
     SC9L20115.SetCustomerList(info);
 
     // 特徴・行先登録ポップアップ表示
-    // TODO:実装待ち
-    isOperation = false;
-    CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+    // TODO:仮実装
+    SC9L00242.Show("1",
+        function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            $('#overlay').show();
+        },
+        function () {
+            isOperation = false;
+            $('#overlay').hide();
+            // エリア更新
+            ReloadAll();
+        },
+        function () {
+            isOperation = false;
+            $('#overlay').hide();
+            // エリア更新
+            ReloadAll();
+        });
 }
 
 // 顔写真ドラッグ処理(削除ボタン)
