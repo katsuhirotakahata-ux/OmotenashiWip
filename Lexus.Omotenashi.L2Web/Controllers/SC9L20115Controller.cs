@@ -48,7 +48,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             public static readonly Dictionary<string, string> RitenChipDelete = new Dictionary<string, string>()
             {
                 {"SC9L20115", "2120"},
-                {"SC9L30302", "4200"},
                 {"AppleWatch", "2120"}
             };
 
@@ -57,8 +56,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> RitenChipDeleteCancel = new Dictionary<string, string>()
             {
-                {"SC9L20115", "2130"},
-                {"SC9L30302", "4200"}
+                {"SC9L20115", "2130"}
             };
 
             /// <summary>
@@ -67,7 +65,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             public static readonly Dictionary<string, string> RitenChipUketukeComplete = new Dictionary<string, string>()
             {
                 {"SC9L20115","2140"},
-                {"SC9L30302","2030"},
+                {"StoreManagement","2030"},
                 {"SC9L30805","3300"},
                 {"AppleWatch","2080"}
             };
@@ -85,8 +83,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> FacePictureAssign = new Dictionary<string, string>()
             {
-                {"SC9L20115","2150"},
-                {"SC9L30302","4140"}
+                {"SC9L20115","2150"}
             };
 
             /// <summary>
@@ -110,8 +107,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> RitenChipHitutiCancel = new Dictionary<string, string>()
             {
-                {"SC9L20115","2170"},
-                {"SC9L30302","4220"}
+                {"SC9L20115","2170"}
             };
 
             /// <summary>
@@ -143,19 +139,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (this.Model != null)
                 {
                     this.Model.PushUserId = FuncId + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
-                }
-
-                // 顔認証エリアの表示条件リストの初期値を指定
-                DateTime nowDate = DateTime.Now;
-
-                // 午前・午後判断
-                if (nowDate.Hour >= 0 && nowDate.Hour < 12)
-                {
-                    this.Model.FaceAreaInitDispType = "01";
-                }
-                else
-                {
-                    this.Model.FaceAreaInitDispType = "02";
                 }
 
                 // カメラ設定画面表示フラグを取得する
@@ -637,17 +620,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="KokyakuId">顧客ID</param>
         /// <param name="SyaryoId">車両ID</param>
         /// <param name="CameraCode">カメラコード</param>
-        /// <param name="RaitenMokutekiCd">来店目的コード</param>
-        /// <param name="RaitenMokutekiName">来店目的コード</param>
-        /// <param name="MatiAzukariKbn">待ち預り区分</param>
-        /// <param name="ModoriDate">引渡し希望日</param>
-        /// <param name="ModoriTime">引渡し希望時間</param>
-        /// <param name="RaitenMokutekiKbn">来店目的分類</param>
-        /// <param name="YoteiFlg">予約有無フラグ</param>
         /// <returns></returns>
-        public ActionResult ReceptionCompletion(decimal RaitenTutiId, decimal KokyakuId, decimal SyaryoId, string CameraCode
-            , string RaitenMokutekiCd, string RaitenMokutekiName, string MatiAzukariKbn, string ModoriDate, string ModoriTime, string FgRuijiyoyaku, string YoyakuCd
-            , string RaitenMokutekiKbn, string YoteiFlg)
+        public ActionResult ReceptionCompletion(decimal RaitenTutiId, decimal KokyakuId, decimal SyaryoId, string CameraCode)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -660,36 +634,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}],RaitenMokutekiCd=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}],YoyakuCd=[{9}])"
-                    , RaitenTutiId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ModoriDate, ModoriTime, YoyakuCd);
+                string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}])", RaitenTutiId, KokyakuId, SyaryoId, CameraCode);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
-
-                // 引渡し希望日時をDateTime型へ変換
-                DateTime mDate;
-                DateTime mTime;
-                DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
-                DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
 
-                string ddModori = string.Empty;
-                if (mDate != DateTime.MinValue)
-                {
-                    ddModori = mDate.ToString("yyyyMMdd");
-                }
-
-                string tmModori = string.Empty;
-                if (mTime != DateTime.MinValue)
-                {
-                    tmModori = mTime.ToString("HHmm");
-                }
-                
                 // トランザクション開始
                 this.Context.Start();
 
                 // 受付完了処理
-                resultCode = l0SvcCon.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain, FgRuijiyoyaku, YoyakuCd, string.Empty, string.Empty);
+                resultCode = 
+                    l0SvcCon.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId, UserInfo.CdSyain);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
@@ -745,7 +700,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.Success();
 
                     // Push通知(受付完了)
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipUketukeComplete);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipUketukeComplete, raitenTuti.CdTFloor);
 
                     // Push通知(受付チップ削除)
                     foreach (var id in delRttId)
@@ -939,23 +894,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
-                    try
-                    {
-                        // AC9L30323_お客様チップAPIの呼び出し
-                        var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, RaitenTutiId, KokyakuId);
-                        if (rnt == 0)
-                        {
-                            //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                            l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Log.Info(string.Format("{0} VisitorChipService.SetVisitorChip Error", MethodBase.GetCurrentMethod().Name));
-                        Log.Error(e.Message);
-                        Log.Error(e.StackTrace);
-                    }
-
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
@@ -1025,15 +963,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 洗車予約情報の復元処理
                     l0Context.ReceptionService.CarWashReservReviveRttChip(RaitenTutiId);
-
-                    // AC9L30323_お客様チップAPIの呼び出し
-                    var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.RESTORE, RaitenTutiId, KokyakuId);
-
-                    if (rnt == 0)
-                    {
-                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
-                    }
 
                     // トランザクション終了[コミット]
                     this.Context.Success();

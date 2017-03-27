@@ -71,6 +71,18 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     jamaraList = parmaCamaraList.Split(',');
                 }
 
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+
+                SC9L00242FaceAreaData data = new SC9L00242FaceAreaData
+                {
+                    FaceChipList =
+                        l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, jamaraList)
+                };
+
+                this.Model.FaceAreaData = data;
+
+                this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, jamaraList);
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);
             }
