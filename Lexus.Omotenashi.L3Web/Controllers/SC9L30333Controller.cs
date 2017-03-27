@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
@@ -278,7 +279,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveVisitor(decimal rttId, int chipNo, string toArea, string fromArea)
+        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea)
         {
             var cp = CommonParam;
             Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
@@ -286,12 +287,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 var va = new VisitorAreaInfo();
-                va.RttCd = decimal.ToInt32(rttId);
+                va.RttCd = rttId;
                 va.ChipNo = chipNo;
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
                 
                 var ret = Context.SC9L30333.MoveVisitor(cp, va, fromArea);
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult MoveTable(decimal rttId, int chipNo, string toArea, string toTable, string fromArea, string fromTable)
+        {
+            var cp = CommonParam;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+            try
+            {
+                var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, FloorCd, fromArea, fromTable, toArea, toTable);
 
                 Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
                 return Json(ret);

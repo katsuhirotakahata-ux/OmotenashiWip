@@ -49,7 +49,6 @@ var L30337Const;
      * 画面処理.
      */
     L30337 = {
-
         /**
          * 初期表示.
          */
@@ -65,21 +64,6 @@ var L30337Const;
             //$('.divChip').on('dragend', L30337.onDragEndChip);
             //$('.divDrop').on('dragover', L30337.onDragOverCell);
             //$('.divDrop').on('drop', L30337.onDropCell);
-            $('.divChip').draggable({
-                cursor: 'move',
-                helper: 'clone',
-                scroll: false,
-                classes: { 'ui-draggable': 'dragging-elm' },
-                start: function (event, ui) {
-                    L30337Model.draggingData.rttId = 1;
-                    L30337Model.draggingData.chipNo = 1;
-                }
-            });
-            $('.divChip').droppable({
-                accept: '.divChip',
-                drop: function(event, ui) {
-                }
-            });
         },
 
         /**
@@ -188,7 +172,9 @@ var L30337Const;
     }
 
 })();
+L30337.Dict = {};
 
+L30337.List = new Array();
 /**
  * 画面イベント処理.
  */

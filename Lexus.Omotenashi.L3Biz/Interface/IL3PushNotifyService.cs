@@ -83,6 +83,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTareaNext"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cdTareaPrev"></param>
+        /// <param name="cdTareaNext"></param>
+        /// <param name="cdTableNoNext"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTfloorPrev, string cdTareaPrev, string cdTfloorNext, string cdTareaNext, string cdTableNoNext);
+
         /// <summary>
         /// TODO通知
         /// </summary>

@@ -131,6 +131,7 @@ body {
     vertical-align: middle;
     padding-left: 6px;
     padding-right: 6px;
+    z-index: 10;
 }
 
 #out-btn {
@@ -167,8 +168,4 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     width: 100%;
-}
-
-.dragging-elm {
-    z-index: 10;
 }

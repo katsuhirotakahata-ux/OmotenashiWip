@@ -112,6 +112,53 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
             var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
 
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // 人エリア移動通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, prevTAreaCd, va.TAreaCd);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + prevTAreaCd + "] -> nextTArea[" + va.TAreaCd + "]"));
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+                // 顧客情報更新通知
+                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, prevTAreaCd, null);
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// 店内お客様位置登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var va = new VisitorAreaInfo();
+            va.RttCd = rttId;
+            va.ChipNo = chipNo;
+            va.TAreaCd = toArea;
+            va.TSijiFlag = false;
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
+
+            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            l0Context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, toArea, toTable);
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // 人エリア移動通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, floor, fromArea, floor, va.TAreaCd, toTable);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + fromArea + "] -> nextTArea[" + va.TAreaCd + "]"));
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+                // 顧客情報更新通知
+                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, fromTable);
+            }
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
@@ -207,26 +254,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo)
         {
             SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(FUNC_ID, cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
-            return new SC9L30337Model()
-            {
-                Id = row.CdRtt,
-                ChipNo = row.NoRaitenChip,
-                ChipType = row.KbRaitenChip,
-                AreaCode = row.CdTenpoArea,
-                TableNo = row.NoTable,
-                ImagePath = string.IsNullOrEmpty(row.MjSkaoimg) ? "/image/common/facenoimage.jpg" : row.MjSkaoimg,
-                InTime = row.DtUketsike,
-                OutTime = Util.ConvDbDate(row.DdUmodori, row.TmUmodori),
-                Name = row.KjSiyom,
-                Number = row.NoNoseiri,
-                Vehicle = row.MjSyasyu,
-                Purpose = row.MjUmokuteki,
-                Note = row.MjMem,
-                IsNameColorChanged = false,
-                IsOuted = false,
-                NextTeaTime = null,
-                CustomerNo = row.CdCstmr
-            };
+            return row.ToChipModel();
         }
 
         /// <summary>
@@ -240,26 +268,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(FUNC_ID, cp.cdKaisya, cp.cdTenpo, floor))
             {
-                yield return new SC9L30337Model()
-                {
-                    Id = row.CdRtt,
-                    ChipNo = row.NoRaitenChip,
-                    ChipType = row.KbRaitenChip,
-                    AreaCode = row.CdTenpoArea,
-                    TableNo = row.NoTable,
-                    ImagePath = string.IsNullOrEmpty(row.MjSkaoimg) ? "/image/common/facenoimage.jpg" : row.MjSkaoimg,
-                    InTime = row.DtUketsike,
-                    OutTime = Util.ConvDbDate(row.DdUmodori, row.TmUmodori),
-                    Name = row.KjSiyom,
-                    Number = row.NoNoseiri,
-                    Vehicle = row.MjSyasyu,
-                    Purpose = row.MjUmokuteki,
-                    Note = row.MjMem,
-                    IsNameColorChanged = false,
-                    IsOuted = false,
-                    NextTeaTime = null,
-                    CustomerNo = row.CdCstmr
-                };
+                yield return row.ToChipModel();
             }
         }
 
@@ -274,26 +283,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(FUNC_ID, cp.cdKaisya, cp.cdTenpo, area))
             {
-                yield return new SC9L30337Model()
-                {
-                    Id = row.CdRtt,
-                    ChipNo = row.NoRaitenChip,
-                    ChipType = row.KbRaitenChip,
-                    AreaCode = row.CdTenpoArea,
-                    TableNo = row.NoTable,
-                    ImagePath = string.IsNullOrEmpty(row.MjSkaoimg) ? "/image/common/facenoimage.jpg" : row.MjSkaoimg,
-                    InTime = row.DtUketsike,
-                    OutTime = Util.ConvDbDate(row.DdUmodori, row.TmUmodori),
-                    Name = row.KjSiyom,
-                    Number = row.NoNoseiri,
-                    Vehicle = row.MjSyasyu,
-                    Purpose = row.MjUmokuteki,
-                    Note = row.MjMem,
-                    IsNameColorChanged = false,
-                    IsOuted = false,
-                    NextTeaTime = null,
-                    CustomerNo = row.CdCstmr
-                };
+                yield return row.ToChipModel();
             }
         }
 
@@ -385,5 +375,62 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         #endregion private method
+    }
+
+    public static class SC9L30333Ex
+    {
+        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto)
+        {
+            var ret = new SC9L30337Model();
+            ret.Id = dto.CdRtt;                                  // 来店通知ID
+            ret.ChipType = dto.KbRaitenChip;                     // チップ区分
+            ret.ChipNo = dto.NoRaitenChip;                       // チップNo
+                                                                   
+           ret.CustomerNo = dto.CdCCstmr;                        // チップの顧客ID
+                                                                   
+           //ret.FloorCode = dto.CdTFloor;                       // フロアコード
+           ret.AreaCode = dto.CdTenpoArea;                       // エリアコード
+           ret.TableNo = dto.NoTable;                            // テーブルNo
+           ret.ImagePath = dto.MjSkaoimg;                        // 顔イメージ
+           ret.Name = dto.KjSiyom;                               // お客様名称
+           ret.Vehicle = dto.MjSyasyu;                           // 車種
+           ret.Number = dto.NoNoseiri;                           // 登録番号
+           ret.NextTeaTime = new DateTime();                     // 次回呈茶時間
+           ret.ScCode = dto.CdOutaisc;                           // SC応対コード
+           //ret.ScName = dto.sta;                               // SC応対社員名称
+           ret.Note = dto.Note;                                  // 特記事項
+           ret.Purpose = dto.MjUmokuteki;                        // 来店目的
+           ret.InTime = dto.DtUketsike;                          // 受付時間
+           ret.IsOuted = (dto.FlReturn == "1" ? true : false);   // 外出フラグ
+           //if (cstmr.flReturn == "1")                              // 引渡時間/戻り時間
+           //{
+           //    ret.OutTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
+           //}
+           //else
+           //{
+           //    ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
+           //}
+           //ret.IsCompleted = (cstmr.workComp == "1" ? true : false);           // 作業完了フラグ
+           //ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
+           //ret.NextTeaTime = cstmr.dtNextTeicya;                               // 次回呈茶時間
+           //ret.IsCheckCompleted = (cstmr.kbWorkComp == "1" ? true : false);    // 作業完了チェックフラグ
+           //ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
+           //ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ
+
+           //// 同伴者リストを作成
+           //List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();
+
+           // 同伴者リスト作成
+           //for (int i = 0; i < dto.Count; i++)
+           //{
+           //     同伴者リスト
+           //    SC9L30337Companion oneCmpn = new SC9L30337Companion();
+           //    oneCmpn.CustomerNo = dto[i].cstmrId;
+           //    oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].kaoImagePath) ? PgConst.NO_IMAGE : cmpn[i].kaoImagePath);
+           //    cmpnList.Add(oneCmpn);
+           //}
+           ret.Companions = Enumerable.Range(0, 10).Select(r => new SC9L30337Companion() { CustomerNo = r,  });
+           return ret;
+        }
     }
 }

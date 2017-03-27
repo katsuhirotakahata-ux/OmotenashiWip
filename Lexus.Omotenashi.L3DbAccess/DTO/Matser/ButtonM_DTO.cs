@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// <summary>
         /// 移動先店内エリアコード
         /// </summary>
-        [Column("CD_MNVTFAREA")]
+        [Column("CD_MVTFAREA")]
         public string CdMVTFArea { get; set; }
 
         /// <summary>

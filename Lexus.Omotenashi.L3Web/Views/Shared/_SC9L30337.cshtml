@@ -1,4 +1,6 @@
 ﻿@*お客様チップ画面*@
+
+@using System.Linq
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30337Model
 
 @{
@@ -23,7 +25,16 @@
     }
 }
 
-<div class="divChip@((Model.IsNameColorChanged) ? " detailed" : "")@((isMain) ? "" : " copy")" draggable="true">
+@{
+    <text>
+    <script type="text/javascript">
+        L30337.Dict['@Model.Id' + '-' + '@Model.ChipNo'] = [ @(string.Join(",", @Model.Companions.Select(row => row.CustomerNo)))];
+        L30337.List.push({ id: parseInt('@Model.Id'), no: parseInt('@Model.ChipNo'), nt: !L3Common.isNullOrEmpty('@Model.NextTeaTime') ? L3Common.toDateFromCSStr('@Model.NextTeaTime') : null });
+    </script>
+    </text>
+}
+
+<div class="divChip@((Model.IsNameColorChanged) ? " detailed" : "")@((isMain) ? "" : " copy")" id="L30337-chip-@Model.Id-@Model.ChipNo" draggable="true">
     <div class="divChipSub">
         <table class="tblChip">
             <tr>

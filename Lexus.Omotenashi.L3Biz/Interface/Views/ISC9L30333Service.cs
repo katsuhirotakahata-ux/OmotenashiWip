@@ -46,6 +46,20 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
 
         /// <summary>
+        /// テーブル移動
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="floor"></param>
+        /// <param name="fromArea"></param>
+        /// <param name="fromTable"></param>
+        /// <param name="toArea"></param>
+        /// <param name="toTable"></param>
+        /// <returns></returns>
+        int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable);
+
+        /// <summary>
         /// 退店登録
         /// </summary>
         /// <param name="ck"></param>

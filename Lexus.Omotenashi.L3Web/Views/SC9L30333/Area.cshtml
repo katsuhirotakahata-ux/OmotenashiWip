@@ -11,7 +11,7 @@
     }
 }
 
-<div class="area">
+<div class="area" data-area-id="@Model.Id">
     @if (Model.Category == L3Constant.DB.KB_TAREA.RAITEN)
     {
     <div class="area-title-in">@Model.Name</div>
@@ -24,7 +24,7 @@
 
         @if (Model.DispCapaMode == L3Constant.DB.KB_DISPCAPA.NONE)
         {
-    <div class="area-chips" id="area-@Model.Id">
+    <div class="area-chips">
             @foreach (var chip in Model.Tables.SelectMany(row => row.Chips))
             {
                 @Html.Partial("_SC9L30337", chip)
@@ -33,7 +33,7 @@
         }
         else
         {
-    <div class="area-table" id="area-@Model.Id">
+    <div class="area-table">
         @foreach(var table in Model.Tables)
         {
             <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">

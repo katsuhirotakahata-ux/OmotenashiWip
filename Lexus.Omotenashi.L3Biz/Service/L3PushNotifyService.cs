@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// パラメータエラー
         /// </summary>
         public const string PARA_ERR = "-2";
-	    #endregion
+        #endregion
 
         #region 通知ID
         public enum ID
@@ -195,7 +195,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             WASH_RESERV_COMPLETE = 3300,
             #endregion
-            
+
             #region 洗車拭上通知
             /// <summary>
             /// 通知ID:3350  洗車待ち
@@ -261,6 +261,17 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// 店内エリアCD
         /// </summary>
         public const string TAREA_CD = "tAreaCd";
+
+        /// <summary>
+        /// 移動前店内エリアコード
+        /// </summary>
+        public const string MOVE_PREV_TENPO_FLOOR = "movePrevTenpoFloor";
+
+        /// <summary>                      
+        /// 移動後店内エリアコード         
+        /// </summary>                     
+        public const string MOVE_NEXT_TENPO_FLOOR = "moveNextTenpoFloor";
+
 
         /// <summary>
         /// 移動前店内エリアコード
@@ -361,6 +372,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// 応対SC名
         /// </summary>
         public const string MJ_SCNAME = "mjScName";
+
+        /// <summary>
+        /// テーブル番号
+        /// </summary>
+        public const string TABLE_NO = "tableNo";
         #endregion
     }
     public static class PushNotifyEx
@@ -378,7 +394,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
     /// <summary>
     /// プッシュ通知結果
     /// </summary>
-    public class PushResult {
+    public class PushResult
+    {
 
         /// <summary>
         /// 送信結果
@@ -475,7 +492,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public PushResult SendNotifyTenpoAreaFull(string funcId, CommonKey cmnKey, string cdTArea)
         {
             // パラメータチェック
-            if (cdTArea == null){
+            if (cdTArea == null)
+            {
                 Log.Error(LogUtil.CreateCommonMsg(funcId, UserId, "Parameter Err : cdTArea:" + cdTArea));
                 return new PushResult(PushNotify.PARA_ERR);
             }
@@ -502,7 +520,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 駐車エリア管理へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
             wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR) 
+            if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
             // お客様行先管理へ通知送信
@@ -538,7 +556,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 param["RYUI"] = dto.Note;
-                wPush = SendNotify(pushId, funcId, cmnKey, param);
+            wPush = SendNotify(pushId, funcId, cmnKey, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
@@ -615,8 +633,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
             param[PushNotify.TENPO_CD] = ck.TenpoCd;
             param[PushNotify.RTT_CD] = rttId.ToString();
+            param[PushNotify.CHIP_NO] = chipNo.ToString();
             param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
             param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
+
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// 店内お客様位置通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <param name="cdTareaPrev">移動元店内エリアコード</param>
+        /// <param name="cdTareaNext">移動先店内エリアコード</param>
+        /// <returns></returns>
+        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTfloorPrev, string cdTareaPrev, string cdTfloorNext, string cdTareaNext, string cdTableNoNext)
+        {
+            if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
+                return new PushResult(PushNotify.PARA_ERR);
+
+            var pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
+            param[PushNotify.TENPO_CD] = ck.TenpoCd;
+            param[PushNotify.RTT_CD] = rttId.ToString();
+            param[PushNotify.CHIP_NO] = chipNo.ToString();
+            param[PushNotify.MOVE_PREV_TENPO_FLOOR] = cdTfloorPrev;
+            param[PushNotify.MOVE_NEXT_TENPO_FLOOR] = cdTfloorNext;
+            param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
+            param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
+            param[PushNotify.TABLE_NO] = cdTableNoNext;
 
             return SendNotify(pushId, funcId, ck, param);
         }
@@ -738,9 +787,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             Dictionary<string, string> param = GetCommonParameter(ck);
 
-            for (int i = 0; i < rttIdList.Count ; i++) 
+            for (int i = 0; i < rttIdList.Count; i++)
             {
-                param[PushNotify.RTT_CD + (i+1).ToString()] = rttIdList[i].ToString();
+                param[PushNotify.RTT_CD + (i + 1).ToString()] = rttIdList[i].ToString();
             }
             return SendNotify(PushNotify.ID.WORK_STATUS_UPDATE, funcId, ck, param);
         }
@@ -765,12 +814,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null)
         {
             // 送信パラメータ追加
-            Dictionary<string, string> param= GetCommonParameter(cmnKey);
+            Dictionary<string, string> param = GetCommonParameter(cmnKey);
             if (rtt != null)
                 param[PushNotify.RTT_CD] = rtt.ToString();
 
             // プッシュ通知送信
-            return SendNotify(pushId,funcId,  cmnKey, param);
+            return SendNotify(pushId, funcId, cmnKey, param);
         }
 
         /// <summary>
@@ -945,7 +994,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 param[PushNotify.KB_SETSC] = "0";  // 登録
                 param[PushNotify.MJ_SCNAME] = DbContext.L3PushNotify.GetSCName(rttId);
             }
-            else 
+            else
             {
                 param[PushNotify.KB_SETSC] = "1";  // 解除    
                 param[PushNotify.MJ_SCNAME] = "";
