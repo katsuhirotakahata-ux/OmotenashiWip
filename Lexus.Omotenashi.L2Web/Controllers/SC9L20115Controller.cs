@@ -497,11 +497,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                     if (raitenTuti.NoWash == null || raitenTuti.NoWash == 0)
                     {
-                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId);
+                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, raitenTuti.CdTFloor, raitenTuti.CdTArea, null, null, null);
                     }
                     else
                     {
-                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
+                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, raitenTuti.CdTFloor, raitenTuti.CdTArea, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
                     }
 
                     // 同一顧客車両の来店通知情報を取得
@@ -513,9 +513,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         // 受付ステータスを更新
                         l0SvcCon.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.ReceptionCompleteOtherChip);
-
-                        // AC9L30323_お客様チップAPIの呼び出し
-                        l0SvcCon.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, item.CdRtt, item.CdCstmr);
 
                         delRttId.Add(item.CdRtt);
                     }

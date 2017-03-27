@@ -712,6 +712,10 @@ function FaceDragDeleteBtn(kaoTutiId) {
 // 顔写真ドラッグ処理(非通知ボタン)
 function FaceDragNonNotifySettingBtn() {
 
+    if (selectFaceChipList.length == 0) {
+        return;
+    }
+
     // ロードアイコン表示
     OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     isOperation = true;

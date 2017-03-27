@@ -22,15 +22,14 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
         var isTouchStart = false;
         var isTouchMove = false;
         var isSetSwipe = false;
+        var isSetLeftSwipe = false;
+        var isSetRightSwipe = false;
         
         var startPageX = null;
         
         var isLeftSwipeComp = false;
         var isRightSwipeComp = false;
         var isRightHalfSwipeComp = false;
-        
-        $.fn.setChipSwipeEvent.cancelLeftSwipeFlag = false;
-        $.fn.setChipSwipeEvent.cancelRightSwipeFlag = false;
         
         $(this).on(C_TOUCH_START, function (aEvent) {
             isTouchStart = true;
@@ -59,37 +58,53 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
             isSetSwipe = true;
             
             // 左右どちらのスワイプか判断
-            if(move <= 0) {
-                if($.fn.setChipSwipeEvent.cancelLeftSwipeFlag) {
-                    return;
-                }
-                
+            if (move <= 0) {
+                // スワイプ対象が存在しない場合は処理しない
                 if (leftTarget.length == 0) {
                     return;
                 }
+
+                // 右スワイプ中は処理しない
+                if (isSetRightSwipe) {
+                    return;
+                }
+
+                isSetLeftSwipe = true;
                 
-                var absMove = Math.abs(move) - $(leftTarget).width() - options.swipeIntervalX;
+                var absMove = Math.abs(move) - $(leftTarget).width() - options.swipeIntervalX + 17;
                 if (absMove < 0) {
                     isLeftSwipeComp = false;
                     $(leftTarget).css({ left: absMove + 'px' });
                 }
                 else {
                     isLeftSwipeComp = true;
+                    $(leftTarget).css({ left: '0px' });
                 }
             }
             else {
-                if($.fn.setChipSwipeEvent.cancelRightSwipeFlag) {
-                    return;
-                }
-                
+
+                // スワイプ対象が存在しない場合は処理しない
                 if (rightTarget.length == 0) {
                     return;
                 }
 
-                var absMove = Math.abs(move) - $(rightTarget).width() - options.swipeIntervalX;
+                // 左スワイプ中は処理しない
+                if (isSetLeftSwipe) {
+                    return;
+                }
+
+                isSetRightSwipe = true;
+
+                var dispWidth = 0;
+                if ($(rightTarget).hasClass("active")) {
+                    dispWidth = 110;
+                }
+
+                var absMove = Math.abs(move) - $(rightTarget).width() - options.swipeIntervalX + dispWidth + 17;
                 if (absMove >= 0) {
                     isRightSwipeComp = true;
                     isRightHalfSwipeComp = false;
+                    $(rightTarget).css({ right: '0px' });
                 }
                 else if (absMove < 0 && absMove > -690) {
                     isRightSwipeComp = false;
@@ -123,6 +138,8 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
             if (isLeftSwipeComp) {
 
                 init();
+
+                $(this).parents("div.visitChipInner").find("." + options.LSwipeTargetClassName).addClass("active");
 
                 $(this).trigger('LeftSwipeComp');
                 return;
@@ -175,6 +192,8 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
             isRightSwipeComp = false;
             isRightHalfSwipeComp = false;
             isSetSwipe = false;
+            isSetLeftSwipe = false;
+            isSetRightSwipe = false;
         }
         
         // 左スワイプエリアの表示リセット
