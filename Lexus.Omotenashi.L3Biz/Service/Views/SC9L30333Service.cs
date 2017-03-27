@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <returns></returns>
-        public int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
+        public int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
             var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
@@ -188,6 +188,33 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// チップコピー
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var copy = "0";
+
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
+
+            if (result.Result == ReturnCode.SUCCESS)
+            {
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
         /// チップ統合
         /// </summary>
         /// <param name="cp"></param>
@@ -195,7 +222,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="chipNo"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public int MergeChip(CommonParameter cp, int rttId, decimal chipNo, string areaCd)
+        public int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string areaCd)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -253,8 +280,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo)
         {
-            SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(FUNC_ID, cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
-            return row.ToChipModel();
+            SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+            IEnumerable<SC9L30333Companion_DTO> list = DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, rttId);
+            return row.ToChipModel(list);
         }
 
         /// <summary>
@@ -266,9 +294,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IEnumerable<SC9L30337Model> GetVisitorInFloor(CommonParameter cp, string floor)
         {
-            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(FUNC_ID, cp.cdKaisya, cp.cdTenpo, floor))
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(cp.cdKaisya, cp.cdTenpo, floor))
             {
-                yield return row.ToChipModel();
+                IEnumerable<SC9L30333Companion_DTO> list = DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, row.CdRtt);
+                yield return row.ToChipModel(list);
             }
         }
 
@@ -281,9 +310,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area)
         {
-            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(FUNC_ID, cp.cdKaisya, cp.cdTenpo, area))
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(cp.cdKaisya, cp.cdTenpo, area))
             {
-                yield return row.ToChipModel();
+                IEnumerable<SC9L30333Companion_DTO> list = DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, row.CdRtt);
+                yield return row.ToChipModel(list);
             }
         }
 
@@ -311,7 +341,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 group.OrderBy(i => i.NoDispArea);
 
                 var cols = result.Width;
-                var rows = result.Height ;
+                var rows = result.Height;
                 List<List<bool>> map = new List<List<bool>>();
                 foreach (var i in Enumerable.Range(0, rows))
                 {
@@ -379,58 +409,57 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
     public static class SC9L30333Ex
     {
-        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto)
+        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto, IEnumerable<SC9L30333Companion_DTO> list)
         {
             var ret = new SC9L30337Model();
             ret.Id = dto.CdRtt;                                  // 来店通知ID
             ret.ChipType = dto.KbRaitenChip;                     // チップ区分
             ret.ChipNo = dto.NoRaitenChip;                       // チップNo
-                                                                   
-           ret.CustomerNo = dto.CdCCstmr;                        // チップの顧客ID
-                                                                   
-           //ret.FloorCode = dto.CdTFloor;                       // フロアコード
-           ret.AreaCode = dto.CdTenpoArea;                       // エリアコード
-           ret.TableNo = dto.NoTable;                            // テーブルNo
-           ret.ImagePath = dto.MjSkaoimg;                        // 顔イメージ
-           ret.Name = dto.KjSiyom;                               // お客様名称
-           ret.Vehicle = dto.MjSyasyu;                           // 車種
-           ret.Number = dto.NoNoseiri;                           // 登録番号
-           ret.NextTeaTime = new DateTime();                     // 次回呈茶時間
-           ret.ScCode = dto.CdOutaisc;                           // SC応対コード
-           //ret.ScName = dto.sta;                               // SC応対社員名称
-           ret.Note = dto.Note;                                  // 特記事項
-           ret.Purpose = dto.MjUmokuteki;                        // 来店目的
-           ret.InTime = dto.DtUketsike;                          // 受付時間
-           ret.IsOuted = (dto.FlReturn == "1" ? true : false);   // 外出フラグ
-           //if (cstmr.flReturn == "1")                              // 引渡時間/戻り時間
-           //{
-           //    ret.OutTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
-           //}
-           //else
-           //{
-           //    ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
-           //}
-           //ret.IsCompleted = (cstmr.workComp == "1" ? true : false);           // 作業完了フラグ
-           //ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
-           //ret.NextTeaTime = cstmr.dtNextTeicya;                               // 次回呈茶時間
-           //ret.IsCheckCompleted = (cstmr.kbWorkComp == "1" ? true : false);    // 作業完了チェックフラグ
-           //ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
-           //ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ
 
-           //// 同伴者リストを作成
-           //List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();
+            ret.CustomerNo = dto.CdCCstmr;                        // チップの顧客ID
 
-           // 同伴者リスト作成
-           //for (int i = 0; i < dto.Count; i++)
-           //{
-           //     同伴者リスト
-           //    SC9L30337Companion oneCmpn = new SC9L30337Companion();
-           //    oneCmpn.CustomerNo = dto[i].cstmrId;
-           //    oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].kaoImagePath) ? PgConst.NO_IMAGE : cmpn[i].kaoImagePath);
-           //    cmpnList.Add(oneCmpn);
-           //}
-           ret.Companions = Enumerable.Range(0, 10).Select(r => new SC9L30337Companion() { CustomerNo = r,  });
-           return ret;
+            ret.FloorCode = dto.CdTfloor;                         // フロアコード
+            ret.AreaCode = dto.CdTenpoArea;                       // エリアコード
+            ret.TableNo = dto.NoTable;                            // テーブルNo
+            ret.ImagePath = dto.MjSkaoimg;                        // 顔イメージ
+            ret.Name = dto.KjSiyom;                               // お客様名称
+            ret.Vehicle = dto.MjSyasyu;                           // 車種
+            ret.Number = dto.NoNoseiri;                           // 登録番号
+            ret.NextTeaTime = new DateTime();                     // 次回呈茶時間
+            ret.ScCode = dto.CdOutaisc;                           // SC応対コード
+            ret.ScName = dto.KjSyainmei;                          // SC応対社員名称
+            ret.Note = dto.Note;                                  // 特記事項
+            ret.Purpose = dto.MjUmokuteki;                        // 来店目的
+            ret.InTime = dto.DtUketsike;                          // 受付時間
+            ret.IsOuted = (dto.FlReturn == "1" ? true : false);   // 外出フラグ
+            if (dto.FlReturn == "1")                              // 引渡時間/戻り時間
+            {
+                ret.OutTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
+            }
+            else
+            {
+                ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
+            }
+            ret.IsCompleted = dto.WorkComp == "1";           // 作業完了フラグ
+            ret.IsNameColorChanged = dto.CstmrColor == "1";  // お客様文字色
+            ret.NextTeaTime = dto.DtNextTeicya;              // 次回呈茶時間
+            ret.IsCheckCompleted = dto.KbKanryo == "1";      // 作業完了チェックフラグ
+            ret.IsCheckDelayed = dto.KbYotei == "1";         // 作業遅延チェックフラグ
+            ret.IsCheckTeaTime = dto.KbTeicyaSiji == "2";    // 呈茶チェックフラグ
+
+            // 同伴者リストを作成
+            List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();
+
+            // 同伴者リスト作成
+            foreach (var cmpr in list)
+            {
+                // 同伴者リスト
+                SC9L30337Companion oneCmpn = new SC9L30337Companion();
+                oneCmpn.CustomerNo = cmpr.cdCstmr;
+                oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpr.MjSkaoImg) ? PgConst.NO_IMAGE : cmpr.MjSkaoImg);
+                cmpnList.Add(oneCmpn);
+            }
+            return ret;
         }
     }
 }

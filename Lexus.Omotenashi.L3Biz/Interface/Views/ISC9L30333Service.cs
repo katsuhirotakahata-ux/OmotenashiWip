@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="va"></param>
         /// <param name="prevTAreaCd"></param>
         /// <returns></returns>
-        int MoveVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
+        int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
 
         /// <summary>
         /// テーブル移動
@@ -66,6 +66,27 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ro"></param>
         /// <returns></returns>
         int RegistOutside(CommonParameter cp, RegistOutside ro);
+
+        /// <summary>
+        /// チップコピー
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd);
+
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string areaCd);
 
         /// <summary>
         /// 移動ボタン取得

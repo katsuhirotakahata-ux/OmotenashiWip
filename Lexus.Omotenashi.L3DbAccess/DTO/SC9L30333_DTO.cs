@@ -122,6 +122,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string TmHikiwatashi { get; set; }
         [Column(CD_OUTAISC)]
         public string CdOutaisc { get; set; }
+        [Column(KJ_SYAINMEI)]
+        public string KjSyainmei { get; set; }
         [Column(CD_TFLOOR)]
         public string CdTfloor { get; set; }
         [Column(MJ_SKAOIMG)]
@@ -184,6 +186,19 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column(KB_KANRYO)]
         public string KbKanryo { get; set; }
 
+        [Column(WORK_COMP)]
+        public string WorkComp { get; set; }
+
         #endregion 列定義
+    }
+
+    public class SC9L30333Companion_DTO
+    {
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+        [Column("CD_CSTMR")]
+        public decimal cdCstmr { get; set; }
+        [Column("MJ_SKAOIMG")]
+        public string MjSkaoImg { get; set; }
     }
 }

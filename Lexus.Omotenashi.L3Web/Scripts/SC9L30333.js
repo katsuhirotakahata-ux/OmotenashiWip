@@ -227,8 +227,17 @@ $(function () {
                 case 4040:  // 作業状況通知
                     biz.updateChip(elm.para.rttCd, elm.para.ChipNo);
                     break;
+                case 4120:  // 退店通知
+                    biz.removeChip(elm.para.rttCd, elm.para.ChipNo);
+                    break;
                 case 4150:  // チップコピー通知
                     biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.AREA);
+                    break;
+                case 4160:  // テーブルNo変更通知
+                    biz.moveLocalChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo);
+                    break;
+                case 4240:  // 受付詳細情報変更通知
+                    biz.updateChip(elm.para.rttCd, elm.para.ChipNo);
                     break;
                 case 4270:  // 作業報告通知
                     biz.updateChip(elm.para.rttCd, elm.para.ChipNo);
@@ -243,7 +252,9 @@ $(function () {
         4020,
         4030,
         4040,
+        4120,
         4150,
+        4160,
         4270
     ];
     gPushQueue.SetPushAbleId(pushIds);
@@ -266,7 +277,7 @@ $(function () {
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var areaCd = biz.getButtonAreaCd(event.target);
-            biz.moveArea(id, no, areaCd, L30337Model.DraggingData.areaCd);
+            biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCd);
 
             event.stopPropagation();
         }

@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        SC9L30333_DTO GetVisitor(string funcId, string cdKaisya, string cdTenpo, decimal rttId, int chipNo);
+        SC9L30333_DTO GetVisitor(string cdKaisya, string cdTenpo, decimal rttId, int chipNo);
 
         /// <summary>
         /// 来店者情報(フロア単位)
@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdTenpo"></param>
         /// <param name="cdFloor"></param>
         /// <returns></returns>
-        IEnumerable<SC9L30333_DTO> GetVisitorInFloor(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
+        IEnumerable<SC9L30333_DTO> GetVisitorInFloor(string cdKaisya, string cdTenpo, string cdFloor);
 
         /// <summary>
         /// 来店者情報(エリア単位)
@@ -44,6 +44,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdTenpo"></param>
         /// <param name="cdArea"></param>
         /// <returns></returns>
-        IEnumerable<SC9L30333_DTO> GetVisitorInArea(string funcId, string cdKaisya, string cdTenpo, string cdArea);
+        IEnumerable<SC9L30333_DTO> GetVisitorInArea(string cdKaisya, string cdTenpo, string cdArea);
+
+        /// <summary>
+        /// 同伴者リスト取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30333Companion_DTO> GetCompanionList(string cdKaisya, string cdTenpo, decimal rttId);
     }
 }

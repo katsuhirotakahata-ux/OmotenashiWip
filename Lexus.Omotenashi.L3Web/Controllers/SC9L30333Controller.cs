@@ -292,7 +292,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
                 
-                var ret = Context.SC9L30333.MoveVisitor(cp, va, fromArea);
+                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
 
                 Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
                 return Json(ret);
@@ -304,6 +304,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// テーブル移動
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="toArea"></param>
+        /// <param name="toTable"></param>
+        /// <param name="fromArea"></param>
+        /// <param name="fromTable"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult MoveTable(decimal rttId, int chipNo, string toArea, string toTable, string fromArea, string fromTable)
         {
