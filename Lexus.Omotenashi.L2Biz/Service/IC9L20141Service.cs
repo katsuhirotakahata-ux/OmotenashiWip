@@ -384,7 +384,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         // 取得したご用命情報分レコードを作成
                         foreach (var item in list)
                         {
-                            this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(rttDto.CdCstmr, rttDto.CdVcl, item.CdGoyomei, item.MjValue);
+                            this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(rttDto.CdKaisya, rttDto.CdTenpo, rttDto.CdCstmr, rttDto.CdVcl, item.CdGoyomei, item.MjValue);
                         }
                     }
                 }
