@@ -38,7 +38,7 @@ var frame = null;
  * @param {object} callBackCancel - 閉じるボタン押下時のコールバック関数
  */
 //SC9L00242.Show = function (displayMode, cdRtt, callBackLoadComplete, callBackSelectCustomer, callBackCancel) {
-SC9L00242.Show = function (displayMode, callBackLoadComplete, callBackSelectCustomer, callBackCancel) {
+SC9L00242.Show = function (displayMode, RaitenTutiId, callBackLoadComplete, callBackSelectCustomer, callBackCancel) {
 
     // callback関数を保持
     SC9L00242.CallBackSelectCustomer = callBackSelectCustomer;
@@ -53,7 +53,7 @@ SC9L00242.Show = function (displayMode, callBackLoadComplete, callBackSelectCust
     }
 
     // iFrame生成
-    frame = $('<iframe id="POPUP_SC9L00242" class="popup" src="' + SC9L00242.controllerPath + '/Index?displayMode=' + displayMode + '&CameraList=' + camera + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    frame = $('<iframe id="POPUP_SC9L00242" class="popup" src="' + SC9L00242.controllerPath + '/Index?displayMode=' + displayMode + '&CameraList=' + camera + '&RaitenTutiId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
     
     // Css設定
     SetCss();
@@ -63,9 +63,9 @@ SC9L00242.Show = function (displayMode, callBackLoadComplete, callBackSelectCust
     frame.load(function () {
         $(this).show();
         if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
-            LoadFaceArea(false);
+            //LoadFaceArea(false);
             //LoadLinkedFaceChipData(cdRtt); // showのI/Fをあわせたらコメントアウト解除
-            LoadTenpoFloorData();
+            //LoadTenpoFloorData();
 
             callBackLoadComplete();
         }
@@ -114,10 +114,10 @@ SC9L00242.Hide = function () {
 function SetCss() {
     frame.css("position", "absolute");
     frame.css("z-index", "501");
-    frame.css("width", "1600px");
-    frame.css("height", "818px");
-    frame.css("top", "238px");
-    frame.css("left", "10px");
+    frame.css("width", "1195px");
+    frame.css("height", "620px");
+    frame.css("top", "272px");
+    frame.css("left", "360px");
     frame.css("display", "none");
 }
 

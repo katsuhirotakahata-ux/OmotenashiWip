@@ -65,6 +65,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.displayMode = Request.Params["displayMode"];
 
                 string parmaCamaraList = Request.Params["CameraList"];
+
+                decimal cdRtt = 0;
+                decimal.TryParse(Request.Params["RaitenTutiId"], out cdRtt);
+
                 string[] jamaraList = null;
                 if (!string.IsNullOrWhiteSpace(parmaCamaraList))
                 {
@@ -81,7 +85,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 this.Model.FaceAreaData = data;
 
-                this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, jamaraList);
+                this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);

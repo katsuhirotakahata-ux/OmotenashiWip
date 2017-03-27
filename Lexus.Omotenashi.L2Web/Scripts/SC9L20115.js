@@ -175,6 +175,13 @@ $(function () {
             SC9L00225.Hide();
         }
 
+        // 顧客行先登録画面 仮実装
+        if ($('#POPUP_SC9L00242').is(':visible')) {
+            $('#overlay').hide();
+            // 表示中の場合は閉じる
+            SC9L00242.Hide();
+        }
+
         // 非通知設定管理(顔認証)
         if ($('#POPUP_SC9L20145').is(':visible')) {
             $('#overlay').hide();
@@ -252,6 +259,36 @@ $(function () {
                 // エリア更新
                 ReloadAll();
             });
+    });
+
+    // 顧客行先登録画面　仮実装 
+    var timeoutId = 0;
+    $(document).on('mousedown', '.visitChip', function () {
+        var obj = $(this);
+        timeoutId = setTimeout(function () {
+            $('#MenuListArea').hide();
+            $('#overlay').hide();
+            OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+
+            SC9L00242.Show("1",
+                $(obj).find("#RaitenTutiId").val(),
+                function () {
+                    CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+                    $('#overlay').show();
+                },
+                function (cstId, vclId) {
+                    $('#overlay').hide();
+                    // エリア更新
+                    ReloadAll();
+                },
+                function () {
+                    $('#overlay').hide();
+                    // エリア更新
+                    ReloadAll();
+                });
+        }, 1000);
+    }).on('mouseup mouseleave', '.visitChip', function () {
+        clearTimeout(timeoutId);
     });
 
     // 削除一覧ボタン押下

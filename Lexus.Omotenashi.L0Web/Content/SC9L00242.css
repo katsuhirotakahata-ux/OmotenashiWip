@@ -1,4 +1,4 @@
-@charset "utf-8";
+﻿@charset "utf-8";
 /*=======================================================
 reset */
 
@@ -681,6 +681,10 @@ ul {
     height: 25px;
     cursor:pointer;
 }
+.popup-comstore-listbox li img {
+    width: 100%;
+    height: 100%;
+}
 .popup-comstore-btnbox {
 	width: 254px;
 	height: 129px;
@@ -759,6 +763,10 @@ ul {
 	float: left;
 	width: 85px;
 	height: 85px;
+}
+#features-destination-popup .features-listbox .features-list li .photo img {
+    width: 100%;
+    height: 100%;
 }
 #features-destination-popup .features-listbox .features-list li .photo .icon {
 	position: absolute;
