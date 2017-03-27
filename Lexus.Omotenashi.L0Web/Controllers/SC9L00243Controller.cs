@@ -71,8 +71,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(this.Model.CdRtt);
 
-                // 顔紐付情報取得
-                this.Model.FaceList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(this.Model.CdRtt);
+                // 来店者情報取得
+                this.Model.Comstore = new SC9L00243Comstore();
+                this.Model.Comstore.FaceList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(this.Model.CdRtt);
 
                 // 呈茶情報取得
                 this.Model.Teicya = new SC9L00243Teicya();

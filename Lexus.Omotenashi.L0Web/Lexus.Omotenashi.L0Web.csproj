@@ -350,6 +350,7 @@
     <Content Include="Scripts\SC9L00228.js" />
     <Content Include="Scripts\SC9L00242.js" />
     <Content Include="Scripts\SC9L00242PopUp.js" />
+    <Content Include="Scripts\SC9L00243.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -428,6 +429,9 @@
     <Content Include="Views\SC9L00242\Index.cshtml" />
     <Content Include="Views\SC9L00242\_Detail.cshtml" />
     <Content Include="Views\SC9L00242\_FaceList.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_Reservation.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_Comstore.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_Teicya.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -60,9 +60,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public SC9L00243Reservation Reservation { get; set; }
 
         /// <summary>
-        /// 顔情報リスト
+        /// 来店者情報
         /// </summary>
-        public List<FaceChipData> FaceList{ get; set; }
+        public SC9L00243Comstore Comstore { get; set; }
 
         /// <summary>
         /// 呈茶情報

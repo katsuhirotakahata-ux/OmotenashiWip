@@ -113,6 +113,7 @@
     <Compile Include="Models\SC9L00228Model.cs" />
     <Compile Include="Models\SC9L00225SelectItems.cs" />
     <Compile Include="Models\SC9L00243Teicya.cs" />
+    <Compile Include="Models\SC9L00243Comstore.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
@@ -128,7 +129,6 @@
     <Compile Include="Service\PurposeService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
     <Compile Include="Service\SC9L00243Service.cs" />
-
     <Compile Include="Service\SC9L00242Service.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
