@@ -68,24 +68,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 decimal cdRtt = 0;
                 decimal.TryParse(Request.Params["RaitenTutiId"], out cdRtt);
+                this.Model.CdRtt = cdRtt;
 
                 string[] jamaraList = null;
                 if (!string.IsNullOrWhiteSpace(parmaCamaraList))
                 {
                     jamaraList = parmaCamaraList.Split(',');
                 }
-
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
-
-                SC9L00242FaceAreaData data = new SC9L00242FaceAreaData
-                {
-                    FaceChipList =
-                        l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, jamaraList)
-                };
-
-                this.Model.FaceAreaData = data;
-
-                this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);
@@ -156,7 +145,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
-                return PartialView("_Tokutyou", Model);
+                return PartialView("_Detail", Model);
             }
             catch (Exception e)
             {

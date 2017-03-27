@@ -26,6 +26,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 画面表示モード
         /// </summary>
         public string displayMode { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
     }
 
 
