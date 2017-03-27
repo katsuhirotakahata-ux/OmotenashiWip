@@ -67,6 +67,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             tArea.Add(new TAREA(aData));
         }
     }
+
 }
 
 namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332

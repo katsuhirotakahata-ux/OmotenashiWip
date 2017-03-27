@@ -166,7 +166,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorSetSc(string funcId, CommonParameter cp, decimal rttId);
+        PushResult SendNotifyVisitorSetSc(string funcId, CommonParameter cp, decimal rttId, bool SetSc);
 
         /// <summary>
         /// SC在店設定変更通知

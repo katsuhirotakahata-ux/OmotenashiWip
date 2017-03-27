@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using System.Collections.Generic;
 using System.Web.Mvc;
 using System.Reflection;
 using Lexus.Omotenashi.Common;
@@ -34,8 +36,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             cp = new CommonParameter(func, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
         }
-
         #endregion
+
+        #region ローカルクラス
+        /// <summary>
+        /// 統合画面フロア毎のお客様モデル
+        /// </summary>
+        public class PartialFloorInfo
+        {
+            /// <summary>
+            /// フロアコード
+            /// </summary>
+            public string cdTFloor { get; set; }
+
+            /// <summary>
+            /// お客様情報(データobject)
+            /// </summary>
+            public List<PartialViewResult> chip { get; set; }
+
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
+            public PartialFloorInfo()
+            {
+                chip = new List<PartialViewResult>();
+            }
+        }
+        #endregion
+
         /// <summary>
         /// 初期描画
         /// </summary>
@@ -44,7 +72,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
-            cp.TraceStart();
+            Log.Trace(cp.TraceStart());
 
             // 初期パラメータ取得
             this.Model = this.Context.SC9L30332.GetInitParameter(this.cp);
@@ -52,25 +80,162 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // タブ情報設定
             ViewBag.SC9L30336Model = Model.Tab;
 
-            cp.TraceEnd();
+            Log.Trace(cp.TraceEnd());
             return View(this.Model);
         }
-
-        #region フロア情報取得
+        
+        #region お客様情報取得処理
         /// <summary>
-        /// エリア情報取得
+        /// 全フロアのお客様情報を取得
         /// </summary>
         [HttpPost]
-        public ActionResult GetFloorInfo()
+        public ActionResult GetAllCstmrInfo()
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
-            cp.TraceStart();
+            Log.Trace(cp.TraceStart());
 
-            cp.TraceEnd();
+            try
+            {
+                // 全顧客情報を取得する
+                List<SC9L30337Model> cstmr = Context.SC9L30332.GetAllCstmrInfo(cp);
+
+                // フロア毎のデータを渡す
+                List<PartialFloorInfo> ret = new List<PartialFloorInfo>();
+
+                // フロアのリストを取得する
+                for (int i = 0; i < cstmr.Count; i++) 
+                {
+
+                    if ((ret.Where(o => o.cdTFloor == cstmr[i].FloorCode).ToList().Count) > 0)
+                        continue;
+
+                    // フロア追加
+                    ret.Add(new PartialFloorInfo()
+                    {
+                        cdTFloor = cstmr[i].FloorCode
+                    });
+
+                }
+
+                // フロアに顧客情報を紐づける
+                for (int i = 0; i < ret.Count; i++) 
+                {
+                    List<SC9L30337Model> targetCstmr = cstmr.Where(o => o.FloorCode == ret[i].cdTFloor).ToList();
+                    for (int j = 0 ; j < targetCstmr.Count ; j++)
+                    {
+                        ret[i].chip.Add(ConvertChip(targetCstmr[j]));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(cp.TraceEnd());
             return null;
         }
+
+        /// <summary>
+        /// 各フロアのお客様情報を取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetTFloorCstmrInfo(string cdTFloor)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            PartialFloorInfo ret = new PartialFloorInfo();
+
+            try
+            {
+                List<SC9L30337Model> cstmr = Context.SC9L30332.GetTFloorCstmrInfo(cp, cdTFloor);
+
+                // フロアコード登録
+                ret.cdTFloor = cdTFloor;
+                for (int i = 0; i < cstmr.Count; i++)
+                {
+                    ret.chip.Add(ConvertChip(cstmr[i]));
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return null;
+        }
+
+        /// <summary>
+        /// 来店毎のお客様情報を取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetRttCstmrInfo(decimal rttId)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            List<PartialViewResult> ret = new List<PartialViewResult>();
+
+            try
+            {
+                List<SC9L30337Model> cstmr = Context.SC9L30332.GetRttCstmrInfo(cp, rttId);
+                for (int i = 0; i < cstmr.Count; i++) 
+                {
+                    ret.Add(ConvertChip(cstmr[i]));
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return null;
+        }
+
+        /// <summary>
+        /// チップ毎のお客様情報を取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetChipCstmrInfo(decimal rttId, decimal noChip)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            SC9L30337Model ret = new SC9L30337Model();
+            
+            try
+            {
+                ret = Context.SC9L30332.GetChipCstmrInfo(cp, rttId, noChip);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return Json(ConvertChip(ret));
+
+        }
+
+        /// <summary>
+        /// チップをhtmlにコンバートする
+        /// </summary>
+        /// <param name="cstmr"></param>
+        /// <returns></returns>
+        private PartialViewResult ConvertChip(SC9L30337Model cstmr)
+        {
+            return PartialView("_SC9L30337", cstmr);
+        }
+
         #endregion
+
 
         #region お客様移動処理
         /// <summary>
@@ -81,10 +246,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
-            cp.TraceStart();
+            Log.Trace(cp.TraceStart());
 
             try
             {
+                this.Context.Start();
+
                 decimal rtt = Int32.Parse(rttid);
                 decimal chipno = Int32.Parse(chipNo);
 
@@ -94,6 +261,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.TAreaCd = dst;
                 va.TSijiFlag = Boolean.Parse(tsiji);
                 var ret = Context.SC9L30332.MoveVisitor(this.cp, va, org);
+
+                this.Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
                 {
@@ -108,10 +277,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
 
-            cp.TraceEnd();
+            Log.Trace(cp.TraceEnd());
             return null;
         }
 
@@ -127,12 +297,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
-            cp.TraceStart();
+            Log.Trace(cp.TraceStart());
 
             int ret = -ReturnCode.ERR_MODULE;
 
             try
             {
+                this.Context.Start();
+
                 // 退店処理
                 var outsideInfo = new RegistOutside();
                 outsideInfo.RttCd = Decimal.Parse(rttid);
@@ -140,6 +312,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
                 outsideInfo.ExistKbn = "1";
                 ret = Context.SC9L30332.RegistOutside(this.cp, outsideInfo);
+
+                this.Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
                 {
@@ -150,10 +324,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
 
-            cp.TraceEnd();
+            Log.Trace(cp.TraceEnd());
             return Json(ret);
         }
         #endregion
@@ -167,20 +342,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
-            cp.TraceStart();
+            Log.Trace(cp.TraceStart());
 
             try
             {
                 // スタッフ情報取得
                 var ret = Context.SC9L30332.GetStaffData(this.cp);
 
-                cp.TraceEnd();
+                Log.Trace(cp.TraceEnd());
                 return Json(ret, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                cp.TraceEnd();
+                Log.Trace(cp.TraceEnd());
                 return Json(ReturnCode.ERR_SEQUENCE);
             }
         }
@@ -196,12 +371,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
-            cp.TraceStart();
+            Log.Trace(cp.TraceStart());
 
             // SC紐づけ
             int ret = SetScBind(rttId, scId, true);
 
-            cp.TraceEnd();
+            Log.Trace(cp.TraceEnd());
             return Json(ret);
         }
 
@@ -216,12 +391,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
-            cp.TraceStart();
+            Log.Trace(cp.TraceStart());
 
             // SC紐づけ
             int ret = SetScBind(rttId, scId, false);
 
-            cp.TraceEnd();
+            Log.Trace(cp.TraceEnd());
             return Json(ret);
         }
 
@@ -234,16 +409,36 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         private int SetScBind(string rttId, string scId, bool SetSc) 
         {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
             int ret = -ReturnCode.ERR_MODULE;
             try
             {
+                this.Context.Start();
+
                 var rttCd = Decimal.Parse(rttId);
                 ret = Context.SC9L30332.SetStaffBindInfo(this.cp, rttCd, scId, SetSc);
+
+                this.Context.Success();
+
+                // 通知送信
+                if (ret == ReturnCode.SUCCESS) 
+                {
+                    // SC紐づけ通知
+                    this.Context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, rttCd, SetSc);
+
+                    // SC在店設定変更通知
+                    this.Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                }
+
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
+
+            Log.Trace(cp.TraceEnd());
             return ret;
         }
         #endregion

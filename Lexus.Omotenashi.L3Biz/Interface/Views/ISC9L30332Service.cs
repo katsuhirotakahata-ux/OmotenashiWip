@@ -19,6 +19,39 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <returns></returns>
         SC9L30332Model GetInitParameter(CommonParameter cp);
 
+
+        /// <summary>
+        /// お客様情報取得(全情報取得)
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        List<SC9L30337Model> GetAllCstmrInfo(CommonParameter cp);
+
+        /// <summary>
+        /// お客様情報取得(フロア毎)
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        List<SC9L30337Model> GetTFloorCstmrInfo(CommonParameter cp, string cdTFloor);
+
+        /// <summary>
+        /// お客様情報取得(来店通知)
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        List<SC9L30337Model> GetRttCstmrInfo(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// お客様情報取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        SC9L30337Model GetChipCstmrInfo(CommonParameter cp, decimal rttId, decimal chipNo);
+
         /// <summary>
         /// お客様移動処理
         /// </summary>

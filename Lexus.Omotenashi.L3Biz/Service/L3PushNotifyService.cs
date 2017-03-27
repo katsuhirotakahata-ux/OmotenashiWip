@@ -351,6 +351,16 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// ゲートカメラコードID
         /// </summary>
         public const string GATE_CAMERA_CD = "cameraCd";
+
+        /// <summary>
+        /// 応対SC紐づけ区分
+        /// </summary>
+        public const string KB_SETSC = "mjScSet";
+
+        /// <summary>
+        /// 応対SC名
+        /// </summary>
+        public const string MJ_SCNAME = "mjScName";
         #endregion
     }
     public static class PushNotifyEx
@@ -847,6 +857,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.KAISYA_CD] = cp.cdKaisya;
             param[PushNotify.TENPO_CD] = cp.cdTenpo;
             param[PushNotify.RTT_CD] = rttId.ToString();
+            param[PushNotify.CHIP_NO] = chipNo.ToString();
             param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
             param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
 
@@ -925,20 +936,30 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public PushResult SendNotifyVisitorSetSc(string funcId, CommonParameter ck, decimal rttId)
+        public PushResult SendNotifyVisitorSetSc(string funcId, CommonParameter cp, decimal rttId, bool SetSc)
         {
-            Dictionary<string, string> param = GetCommonParameter(ck);
+            Dictionary<string, string> param = GetCommonParameter(cp);
             param[PushNotify.RTT_CD] = rttId.ToString();
-            return SendNotify(PushNotify.ID.VISITOR_SET_SC_VISITOR, funcId, ck, param);
+            if (SetSc == true)
+            {
+                param[PushNotify.KB_SETSC] = "0";  // 登録
+                param[PushNotify.MJ_SCNAME] = DbContext.L3PushNotify.GetSCName(rttId);
+            }
+            else 
+            {
+                param[PushNotify.KB_SETSC] = "1";  // 解除    
+                param[PushNotify.MJ_SCNAME] = "";
+            }
+            return SendNotify(PushNotify.ID.VISITOR_SET_SC_VISITOR, funcId, cp, param);
         }
 
         /// <summary>
         /// SC在店設定変更通知
         /// </summary>
-        public PushResult SendNotifyScScheduleSet(string funcId, CommonParameter cmnKey)
+        public PushResult SendNotifyScScheduleSet(string funcId, CommonParameter cp)
         {
             // SC在店設定変更通知
-            return SendNotifyCommon(PushNotify.ID.SC_SCHEDULE_SET_VISITOR, funcId, cmnKey);
+            return SendNotifyCommon(PushNotify.ID.SC_SCHEDULE_SET_VISITOR, funcId, cp);
         }
         #endregion
 

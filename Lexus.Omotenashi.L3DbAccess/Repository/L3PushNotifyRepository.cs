@@ -209,5 +209,41 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return (decimal)dt.Rows[0][0];
             }
         }
+
+        /// <summary>
+        /// 応対SCの名前を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cstmrId"></param>
+        /// <returns></returns>
+        public string GetSCName(decimal rttId)
+        {
+            string ret = "";
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- SC名取得
+                        SELECT L224V.KJ_SYAINMEI
+                          FROM TVWL240V L240V
+                     LEFT JOIN TVWL224V L224V
+                            ON L240V.CD_KAISYA   = L224V.CD_KAISYA 
+                           AND L240V.CD_TENPO    = L224V.CD_TENPO
+                           AND L240V.CD_OUTAISC  = L224V.CD_SYAIN
+                         WHERE L240V.CD_RTT      = :CD_RTT ";
+                cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttId));
+
+                var dt = new DataTable();
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0) 
+                {
+                    ret = dt.Rows[0][0].ToString();
+                }
+            }
+            return ret;
+        }
+
+
     }
 }

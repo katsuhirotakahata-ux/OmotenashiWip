@@ -41,6 +41,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string AreaCode { get; set; }
 
         /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string FloorCode { get; set; }
+
+        /// <summary>
         /// テーブルNo
         /// </summary>
         public string TableNo { get; set; }
