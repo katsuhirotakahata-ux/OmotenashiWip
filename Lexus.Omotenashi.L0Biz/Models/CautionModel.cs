@@ -24,6 +24,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             CdRyui = dto.CdRyui;
             MjRyuui = dto.MjRyuui;
+            DtSakusei = dto.DtSakusei.ToString("yyyy/MM/dd");
             KbDelete = 0;
         }
 
@@ -36,6 +37,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 留意事項
         /// </summary>
         public string MjRyuui { get; set; }
+
+        /// <summary>
+        /// データ作成日時
+        /// </summary>
+        public string DtSakusei { get; set; }
 
         /// <summary>
         /// 削除フラグ

@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\BaseModel.cs" />
+    <Compile Include="Models\CautionListModel.cs" />
     <Compile Include="Models\CautionModel.cs" />
     <Compile Include="Models\ChangeUtility.cs" />
     <Compile Include="Models\CustomerDetailsCarModel.cs" />

@@ -27,59 +27,66 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
-        /// <returns>留意事項</returns>
-        public List<CautionModel> LoadCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr)
+        /// <param name="editMode">編集モード(0:編集不可, 1:編集可)</param>
+        /// <returns>留意事項リスト</returns>
+        public CautionListModel LoadCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, int editMode)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, cdCstmr:{3}", cdKaisya, cdTenpo, cdVcl, cdCstmr));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, cdCstmr:{3}, editMode:{4}", cdKaisya, cdTenpo, cdVcl, cdCstmr, editMode));
 
-            List<CautionModel> modelList = new List<CautionModel>();
+            CautionListModel modelList = new CautionListModel() {
+                CdKaisya = cdKaisya,
+                CdTenpo = cdTenpo,
+                CdVcl = cdVcl,
+                CdCstmr = cdCstmr,
+                EditMode = editMode,
+                CautionList = new List<CautionModel>()
+            };
 
             List<CautionDTO> dtoList = this.DbContext.Caution.GetCautionList(cdKaisya, cdTenpo, cdVcl, cdCstmr);
 
             foreach (CautionDTO dto in dtoList)
             {
-
-                modelList.Add(new CautionModel(dto));
+                modelList.CautionList.Add(new CautionModel(dto));
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return modelList;
         }
-
+        
         /// <summary>
         /// 留意事項を保存する
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdVcl">車両ID</param>
-        /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="modelList">留意事項</param>
+        /// <param name="modelList">留意事項リスト</param>
         /// <returns>正常終了時は"OK"</returns>
-        public string CommitCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, List<CautionModel> modelList)
+        public string CommitCautionList(CautionListModel modelList)
         {
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, cdCstmr:{3}, modelList:{4}", cdKaisya, cdTenpo, cdVcl, cdCstmr, modelList));
+                Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, CdVcl:{2}, CdCstmr:{3}, EditMode:{4}, CautionList:{5}", modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, modelList.EditMode, modelList.CautionList.Count));
 
-                foreach (CautionModel model in modelList)
+                // 編集可能モードの場合に保存処理を行う
+                if (modelList.EditMode == 1)
                 {
-                    if (string.IsNullOrEmpty(model.MjRyuui))
+                    foreach (CautionModel model in modelList.CautionList)
                     {
-                        // 留意事項がない場合は次の処理に移る
-                        continue;
-                    }
-                    else if (model.CdRyui == 0 && model.KbDelete == 0)
-                    {
-                        // 留意事項IDが0、削除フラグが0の場合は作成
-                        this.DbContext.Caution.CreateCautionList(cdKaisya, cdTenpo, cdVcl, cdCstmr, model.MjRyuui);
-                    }
-                    else if (model.KbDelete == 1)
-                    {
-                        // 削除フラグが1の場合は削除
-                        this.DbContext.Caution.DeleteCautionList(model.CdRyui);
+                        if (string.IsNullOrEmpty(model.MjRyuui))
+                        {
+                            // 留意事項がない場合は次の処理に移る
+                            continue;
+                        }
+                        else if (model.CdRyui == 0 && model.KbDelete == 0)
+                        {
+                            // 留意事項IDが0、削除フラグが0の場合は作成
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui);
+                        }
+                        else if (model.KbDelete == 1)
+                        {
+                            // 削除フラグが1の場合は削除
+                            this.DbContext.Caution.DeleteCautionList(model.CdRyui);
+                        }
                     }
                 }
 

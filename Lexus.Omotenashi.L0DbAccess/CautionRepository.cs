@@ -36,6 +36,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_RYUI "
               + "     , MJ_RYUUI "
+              + "     , DT_SAKUSEI "
               + "  FROM TVWL012T "
               + " WHERE CD_KAISYA = :CD_KAISYA "
               + "   AND CD_TENPO = :CD_TENPO "
