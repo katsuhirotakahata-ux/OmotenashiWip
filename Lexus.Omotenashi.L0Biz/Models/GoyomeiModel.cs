@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdGymelist { get; set; }
 
         /// <summary>
-        /// 来店通知ID
+        /// 来店受付ID
         /// </summary>
         public decimal CdRtuke { get; set; }
 

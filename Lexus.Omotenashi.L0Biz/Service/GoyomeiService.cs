@@ -25,22 +25,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// ご用命リストを読み込みます。
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
-        /// <param name="cdRtuke">来店通知ID</param>
+        /// <param name="cdRtuke">来店受付ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="editMode">編集モード(0:編集不可, 1:編集可)</param>
         /// <returns>ご用命リスト</returns>
-        public List<GoyomeiModel> LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl)
+        public GoyomeiListModel LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl, int editMode)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdYoyaku:{0}, cdRtuke:{1}, cdCstmr:{2}, cdVcl:{3}", cdYoyaku, cdRtuke, cdCstmr, cdVcl));
+            Log.Trace(string.Format("Begin. cdYoyaku:{0}, cdRtuke:{1}, cdCstmr:{2}, cdVcl:{3}, editMode:{4}", cdYoyaku, cdRtuke, cdCstmr, cdVcl, editMode));
 
-            List<GoyomeiModel> modelList = new List<GoyomeiModel>();
+            GoyomeiListModel modelList = new GoyomeiListModel()
+            {
+                CdYoyaku = cdYoyaku,
+                CdRtuke = cdRtuke,
+                CdCstmr = cdCstmr,
+                CdVcl = cdVcl,
+                EditMode = editMode,
+                GoyomeiList = new List<GoyomeiModel>()
+            };
 
             List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdCstmr, cdVcl);
 
             foreach (GoyomeiDTO dto in dtoList)
             {
-                modelList.Add(new GoyomeiModel(dto));
+                modelList.GoyomeiList.Add(new GoyomeiModel(dto));
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -51,34 +60,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// ご用命リストを保存します。
         /// </summary>
-        /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="cdVcl">車両ID</param>
         /// <param name="modelList">ご用命リスト</param>
-        /// <param name="cdYoyaku">予約ID：来店予定詳細のみ</param>
         /// <returns>正常終了時は"OK"</returns>
-        public string CommitGoyomeiList(decimal cdCstmr, decimal cdVcl, List<GoyomeiModel> modelList, decimal cdYoyaku = 0)
+        public string CommitGoyomeiList(GoyomeiListModel modelList)
         {
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Trace(string.Format("Begin. cdCstmr:{0}, cdVcl:{1}, modelList:{2}, cdYoyaku:{3}", cdCstmr, cdVcl, modelList, cdYoyaku));
+                Log.Trace(string.Format("Begin. CdYoyaku:{0}, CdRtuke:{1}, CdCstmr:{2}, CdVcl:{3}, EditMode:{4}, GoyomeiList:{5}", modelList.CdYoyaku, modelList.CdRtuke, modelList.CdCstmr, modelList.CdVcl, modelList.EditMode, modelList.GoyomeiList.Count));
 
-                foreach (GoyomeiModel model in modelList)
+                // 編集可能モードの場合に保存処理を行う
+                if (modelList.EditMode == 1)
                 {
-                    if (string.IsNullOrEmpty(model.MjValue))
+                    foreach (GoyomeiModel model in modelList.GoyomeiList)
                     {
-                        // ご用命の内容がない場合は次の処理に移る
-                        continue;
-                    }
-                    else if (model.CdGymelist == 0 && model.CdStatus == L0Constant.TVWL021TConst.CD_STATUS.Effectiveness)
-                    {
-                        // ご用命リストIDが0、ステータスが有効の場合は作成
-                        this.DbContext.Goyomei.CreateGoyomeiList(cdYoyaku, model.CdRtuke, cdCstmr, cdVcl, model.CdGoyomei, model.MjValue);
-                    }
-                    else if (model.CdGymelist != 0 && model.KbSmb == 0)
-                    {
-                        // ご用命リストIDが0以外で、SMBその他ご用命以外の場合は更新
-                        this.DbContext.Goyomei.UpdateGoyomeiList(model.CdRtuke, model.CdStatus, model.CdGymelist);
+                        if (string.IsNullOrEmpty(model.MjValue))
+                        {
+                            // ご用命の内容がない場合は次の処理に移る
+                            continue;
+                        }
+                        else if (model.CdGymelist == 0 && model.CdStatus == L0Constant.TVWL021TConst.CD_STATUS.Effectiveness)
+                        {
+                            // ご用命リストIDが0、ステータスが有効の場合は作成
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue);
+                        }
+                        else if (model.CdGymelist != 0 && model.KbSmb == 0)
+                        {
+                            // ご用命リストIDが0以外で、SMBその他ご用命以外の場合は更新
+                            this.DbContext.Goyomei.UpdateGoyomeiList(model.CdRtuke, model.CdStatus, model.CdGymelist);
+                        }
                     }
                 }
 

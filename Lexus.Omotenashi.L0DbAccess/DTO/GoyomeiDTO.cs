@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal CdGymelist { get; set; }
 
         /// <summary>
-        /// 来店通知ID
+        /// 来店受付ID
         /// </summary>
         [Column("CD_RTUKE")]
         public decimal CdRtuke { get; set; }

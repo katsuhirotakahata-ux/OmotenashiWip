@@ -9,7 +9,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface IGoyomeiService
     {
-        List<GoyomeiModel> LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl);
-        string CommitGoyomeiList(decimal cdCstmr, decimal cdVcl, List<GoyomeiModel> modelList, decimal cdYoyaku = 0);
+        GoyomeiListModel LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl, int editMode);
+        string CommitGoyomeiList(GoyomeiListModel modelList);
     }
 }
