@@ -241,20 +241,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             string kbType = "";
 
-            if (KbSyutokuMoto != "1")
+            if (KbSyutokuMoto == "2")
             {
-                if (KbSyutokuMoto == "2")
-                {
-                    kbType = "15";
-                }
-                else if (KbSyutokuMoto == "3")
-                {
-                    kbType = "16";
-                }
-                else if (KbSyutokuMoto == "4")
-                {
-                    kbType = "17";
-                }
+                kbType = "15";
+            }
+            else if (KbSyutokuMoto == "3")
+            {
+                kbType = "16";
+            }
+            else if (KbSyutokuMoto == "4")
+            {
+                kbType = "17";
             }
             else
             {
@@ -264,23 +261,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         kbType = "14";
                     }
-                    else {
+                    else
+                    {
                         if (CdHanbaiTenpo != CdTenpo)
                         {
                             kbType = "13";
                         }
-                        else {
+                        else
+                        {
                             if (KjSyamei.Substring(0, 1) != "L")
                             {
                                 kbType = "12";
                             }
-                            else {
+                            else
+                            {
                                 kbType = "11";
                             }
                         }
                     }
                 }
-                else {
+                else
+                {
                     if (CdHanbaiKaisya != CdKaisya)
                     {
                         if (CdStaffTenpo != CdTenpo)
@@ -292,7 +293,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             kbType = "09";
                         }
                     }
-                    else {
+                    else
+                    {
                         if (CdHanbaiTenpo != CdTenpo)
                         {
                             if (CdStaffTenpo != CdTenpo)
