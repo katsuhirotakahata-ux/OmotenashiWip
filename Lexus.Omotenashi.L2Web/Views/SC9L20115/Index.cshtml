@@ -25,6 +25,7 @@
     <script type="text/javascript" src="~/Scripts/L2Common.js?201702061000"></script>
     <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201702061000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115.js?201702142000"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201702142000"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?20161025000003"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201702061000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201702061000")"></script>
@@ -186,8 +187,17 @@
                 <li id="MenuBtnAddVisitNotify" class="MenuListItem">来店追加</li>
                 <li id="MenuBtnDeleteList" class="MenuListItem">削除一覧</li>
                 <li id="MenuBtnNonNotifyList" class="MenuListItem">非通知一覧</li>
-                <li id="MenuBtnGateCameraSetting" class="MenuListItem">ゲートカメラ選択</li>
-                <li id="MenuBtnFaceCameraSetting" class="MenuListItem">エントランスカメラ選択</li>
+                
+                @if (Model.isDispGKSetting == "1")
+                {
+                    <li id="MenuBtnGateCameraSetting" class="MenuListItem">ゲートカメラ選択</li>
+                }
+                
+                @if (Model.isDispKCSetting == "1")
+                {
+                    <li id="MenuBtnFaceCameraSetting" class="MenuListItem">エントランスカメラ選択</li>
+                }
+            
             </ul>
         </div>
         <!-- End MenuListPop -->

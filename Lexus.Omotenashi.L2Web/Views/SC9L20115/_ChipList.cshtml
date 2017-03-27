@@ -17,11 +17,12 @@
                 <input type="hidden" id="TenpoCode" value="@Model.tenpoCode" />
                 <input type="hidden" id="YoyokuFlg" value="@item.FgYotei" />
                 <input type="hidden" id="NoWash" value="@item.NoWash" />
+                <input type="hidden" id="ControlKbn" value="@item.KbCtl" />
                 
                 <!-- 左ボタンエリア -->
                 @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
                 {
-                    <div class="chip-reaction-red">
+                    <div class="chip-reaction-red visitChipDelArea">
                         <div class="chip-reaction-red-box01 stop">非表示</div>
                         <div class="chip-reaction-red-box02 delete">削除</div>
                         <div class="chip-reaction-red-box03">
@@ -33,6 +34,11 @@
                 
                 <!-- メインエリア -->
                 <div class="chip-reaction">
+                    @if (Model.dispAreaType == "00")
+                    {
+                        <div class="vistChipSwipeArea"></div>
+                    }
+
                     <ul class="visVclInfoArea">
                         <li>
                             <div class="visitTime">@Model.GetKentiTime(item)</div>
@@ -41,12 +47,14 @@
                             <div class="picArea">
                                 @if (!string.IsNullOrWhiteSpace(item.MjSkaoimg))
                                 {
-                                    <img src='@Url.Content(item.MjSkaoimg)' style="width:108px; height:130px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+                                    <div class="VisitChipFace">
+                                        <img src='@Url.Content(item.MjSkaoimg)' style="width:100px; height:105px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
 
-                                    if (item.NoKyaku >= 2)
-                                    {
-
-                                    }
+                                        @if (item.NoKyaku >= 2)
+                                        {
+                                            <img src="@Url.Content("~/Image/SC9L20115/companionIcon.png")" style="position: absolute; top: 60px; left: 2px; width:28px; height:28px;">
+                                        }
+                                    </div>
                                 }
                                 else
                                 {
@@ -56,7 +64,7 @@
                                     }
                                     else
                                     {
-                                        <img src="@Url.Content("~/Image/Common/walkIn.png")" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">
+                                        <img src="@Url.Content("~/Image/SC9L20115/chiplistPhoto002.jpg")" src="@Url.Content("~/Image/SC9L20115/chiplistPhoto002.jpg")">
                                     }
                                 }
                             </div>
@@ -178,7 +186,7 @@
                             }
                             else
                             {
-                                <div class="vclName Ellipsis">【徒歩来店】</div>
+                                <div class="vclName Ellipsis" style="width: 280px">【徒歩来店】</div>
                             }
                         </li>
                         <li>
@@ -192,6 +200,7 @@
                     <ul class="visResvInfoArea">
                         @{
                             var resvContents = string.Empty;
+                            var resvContentsCss = string.Empty;
                             var resvState = string.Empty;
                             var pickUpTime = string.Empty;
 
@@ -200,10 +209,12 @@
                                 case "0":
                                     @:<!-- 予約なしの場合 -->
                                     resvContents = "予約なし";
+                                    resvContentsCss = "fCYellow";
                                     break;
                                 case "1":
                                     @:<!-- 洗車来店の場合 -->
                                     resvContents = "洗車来店";
+                                    resvContentsCss = "fCYellow";
                                     break;
                                 default:
                                     resvContents = item.MjUmokuteki;
@@ -212,7 +223,14 @@
                                     break;
                             }
                             <li>
-                                <div class="resvContents Ellipsis">@resvContents</div>
+                                @if (resvContents.Length > 6)
+                                {
+                                    <div class="resvContents Ellipsis @resvContentsCss" style="font-size: 30px">@resvContents</div>
+                                }
+                                else
+                                {
+                                    <div class="resvContents Ellipsis @resvContentsCss">@resvContents</div>
+                                }
                                 <div class="resvState Ellipsis">@resvState</div>
                             </li>
                             <li>
@@ -269,11 +287,12 @@
                 {
                     if (item.KbCtl == "2")
                     {
-                        <div class="chip-reaction-blue">
+                        <div class="chip-reaction-blue visitChipCompArea">
                             <div class="chip-reaction-blue-box01">
                                 <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_blue.png")">
                             </div>
-                            <div class="chip-reaction-blue-box02 finshBtn">受付<br>完了
+                            <div class="chip-reaction-blue-box02 finshBtn">
+                                <div class="finshBtnText">受付<br>完了</div>
                             </div>
                         </div>
                     }
@@ -292,33 +311,15 @@
 
 <script type="text/javascript">
     $(function () {
-        var date = new Date();
-        var nowDate = ('00' + (date.getMonth() + 1)).slice(-2) + "/" + ('00' + (date.getDate())).slice(-2);
-        $(".hkYoteiTime").each(function (i, elem) {
-            var dateInput = $(elem).parents(".visPurposeArea").find(".hkYoteiDateActive");
-            if (dateInput.length > 0)
-            {
-                var inputData = dateInput.val();
-                if (inputData == nowDate) {
-                    // 選択されて日付が本日の場合、戻り時間の表示を現在時刻以降にする
-                    OC9L00221.setTimebox($(elem), $("#ModoriTimeInterval").val(), true);
-                }
-                else {
-                    // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
-                    OC9L00221.setTimebox($(elem), $("#ModoriTimeInterval").val(), false);
-                }
-            }
+        var visitChips = $('div.vistChipSwipeArea');
+        visitChips.setChipSwipeEvent({ LSwipeTargetClassName: "visitChipDelArea", RSwipeTargetClassName: "visitChipCompArea" });
+
+        visitChips.on('ChipTap', function () {
+            OpenDetail($(this).parents(".visitChip"));
         });
 
-        $(".visitChip").each(function (i, elem) {
-            if ($(elem).find("#YoyokuFlg").val() != "1") {
-                var mokutekiKbn = $(elem).find(".visitPurposeSel option:selected").data("kbmokuteki");
-                var matiazukbn = $(elem).find(".mokutekiTub.active").data("matiazukbn");
-                if ((mokutekiKbn == "1" || mokutekiKbn == "2") && matiazukbn == "1") {
-                    $(elem).find(".hkYoteiDate").prop('disabled', true);
-                    $(elem).find(".hkYoteiTime").prop('disabled', true);
-                }
-            }
+        visitChips.on('RightSwipeComp', function () {
+            ReceptionComplete($(this).parents(".visitChip"));
         });
     });
 
@@ -335,7 +336,7 @@
             "ui-droppable-hover": "dropTargetVisitChip"
         },
         drop: function (event, ui) {
-            FaceDragVisitChip($("#KaoTutiId", ui.draggable).val(), $("#RaitenTutiId", this).val(), $("#KaoKokyakuId", ui.draggable).val(), $("#KokyakuId", this).val(), $("#GCameraCode", this).val());
+            FaceDragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
         }
     });
 

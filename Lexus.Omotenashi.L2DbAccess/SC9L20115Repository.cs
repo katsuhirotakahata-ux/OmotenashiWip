@@ -33,6 +33,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
         /// <summary>
         /// ゲートカメラ情報を取得
+        /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>ゲートカメラ情報</returns>
@@ -68,6 +69,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
         /// <summary>
         /// 顔カメラ情報を取得
+        /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>ゲートカメラ情報</returns>
@@ -506,6 +508,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
         /// <summary>
         /// 来店目的情報を取得
+        /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>来店目的情報</returns>
@@ -546,6 +549,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
         /// <summary>
         /// 未紐づけ顔情報リストを取得
+        /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="stData">開始日時</param>
@@ -668,6 +672,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
         /// <summary>
         /// 紐づけ済顔情報リストを取得
+        /// </summary>
         /// <param name="rttCdList">来店通知IDリスト</param>
         /// <returns>紐づけ済顔情報リスト</returns>
         public DataTable GetPeggingFaceInfoList(decimal[] rttCdList = null) {
@@ -719,6 +724,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
         /// <summary>
         /// アンドン情報を取得
+        /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>アンドン情報</returns>
@@ -743,9 +749,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_UMOKUTEKI = T2.CD_MOKUTEKI "); 
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA "); 
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
-                sql.AppendLine("    AND T1.KB_RTT = :KB_RTT "); 
-                sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
-                sql.AppendLine("    AND T1.CD_UKEST = :CD_UKEST "); 
+                sql.AppendLine("    AND T1.KB_RTT = :KB_RTT ");
+                sql.AppendLine("    AND T1.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("    AND T1.CD_UKEST IN('" + L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete + "', '" + L2Constant.TVWL225TConst.CD_UKEST.Leaving + "') ");
 
                 command.CommandText = sql.ToString();
 
@@ -753,7 +759,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
                 command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotificationTarget);
-                command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+                command.Add(":DT_KENTI_ST", DateTime.Today);
+                command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
 
                 // 実行
                 this.Fill(dt, command);
@@ -789,6 +796,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         
         /// <summary>
         /// 来店通知チップの検索処理
+        /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>

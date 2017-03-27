@@ -542,8 +542,13 @@
     <Content Include="Image\SC9L20115\button_yellow.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
     <Content Include="Image\SC9L20115\CarWashWaitTime.png" />
+    <Content Include="Image\SC9L20115\chipComstoreButton1.png" />
+    <Content Include="Image\SC9L20115\chipComstoreButton2.png" />
+    <Content Include="Image\SC9L20115\chipComstoreButton3.png" />
+    <Content Include="Image\SC9L20115\chiplistPhoto002.jpg" />
     <Content Include="Image\SC9L20115\closebtn.png" />
     <Content Include="Image\SC9L20115\comebackAgain.png" />
+    <Content Include="Image\SC9L20115\companionIcon.png" />
     <Content Include="Image\SC9L20115\complete.png" />
     <Content Include="Image\SC9L20115\delete.png" />
     <Content Include="Image\SC9L20115\DeleteIcon.png" />
@@ -552,6 +557,7 @@
     <Content Include="Image\SC9L20115\dropdown3.png" />
     <Content Include="Image\SC9L20115\faceDel.png" />
     <Content Include="Image\SC9L20115\FaceMore.png" />
+    <Content Include="Image\SC9L20115\greenButton.png" />
     <Content Include="Image\SC9L20115\hituchi.png" />
     <Content Include="Image\SC9L20115\hituchiDisable.png" />
     <Content Include="Image\SC9L20115\hurryup.png" />
@@ -709,6 +715,7 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\L2Common.js" />
+    <Content Include="Scripts\SC9L20115VisitChipCommon.js" />
     <Content Include="Scripts\SC9L20117.js" />
     <Content Include="Scripts\SC9L20115Draggable.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />

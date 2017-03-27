@@ -207,7 +207,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="cameraCode">更新した来店チップのカメラコード</param>
         /// <param name="TutiIdList">通知IDリスト</param>
-        public void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList, decimal vclCd = 0)
+        /// <param name="tFloorCode">店内フロアコード</param>
+        /// <param name="vclCd">車両ID</param>
+        public void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList, string tFloorCode = "", decimal vclCd = 0)
         {
             // 通知IDの指定無しの場合
             if (!TutiIdList.Any())
@@ -227,9 +229,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             // SC9L20115 来店表示(管理モニター)への通知処理
                             SendPushToSC9L20115(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, cameraCode, raitenTutiId);
                             break;
-                        case "SC9L30302":
-                            // SC9L30302 お客様行先管理への通知処理
-                            SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId, vclCd);
+                        case "StoreManagement":
+                            // 店内管理への通知処理
+                            SendPushToStoreManagement(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId, vclCd, tFloorCode);
                             break;
                         case "SC9L30805":
                             // AppleWatch(洗車リスト)への通知処理
@@ -398,7 +400,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 string facePicturePath = ConfigurationManager.AppSettings["FacePicturePath"];
                 foreach (var item in chipList)
                 {
-                    item.MjVclpicnm = Path.Combine(carPicturePath, item.MjVclpicnm);
+                    if (!string.IsNullOrWhiteSpace(item.MjVclpicnm))
+                    {
+                        item.MjVclpicnm = Path.Combine(carPicturePath, item.MjVclpicnm);
+                    }
+                    else
+                    {
+                        item.MjVclpicnm = String.Empty;
+                    }
+
                     if (!string.IsNullOrWhiteSpace(item.MjSkaoimg))
                     {
                         item.MjSkaoimg = Path.Combine(facePicturePath, item.MjSkaoimg);
@@ -475,7 +485,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tutiId">通知ID</param>
         /// <param name="raitenTutiId">来店通知ID</param>
-        private void SendPushToSC9L30302(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId, decimal vclCd)
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="tFloorCode">店内フロアコード</param>
+        private void SendPushToStoreManagement(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId, decimal vclCd, string tFloorCode)
         {
             // パラメータ作成
             Dictionary<string, string> param = new Dictionary<string, string>();
@@ -491,6 +503,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 車両ID
             param.Add("vclCd", vclCd.ToString());
+
+            // 店内フロアコード
+            // TODO:コード名称提供待ち
+            param.Add("tFloorCd", tFloorCode);
 
             // Push通知
             SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
