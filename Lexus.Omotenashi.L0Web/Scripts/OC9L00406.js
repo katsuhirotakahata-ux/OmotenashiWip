@@ -30,6 +30,11 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
     + ('0' + (initDate.getMonth() + 1)).substr(-2)
     + ('0' + initDate.getDate()).substr(-2);
 
+  if (todayYMD > initYMD) {
+    // 初期日時が過去の場合、日付範囲を強制的に初期日時を中心に1年間に変更
+    dateRange = 1;
+  }
+
   var dr_h = $('#' + id).height() + 2;
   var dr_ans_h = 65;
   var dr_cen = dr_h / 2 - dr_ans_h / 2;
@@ -186,8 +191,12 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
     rMinN = Math.round((rMin - dr_cen) / dr_ans_h) * -1;
     rMinR = tD.find('ul.min li').eq(rMinN).html();
 
+    // 本来ありえない位置にドラムがある場合への対応
     if (!rHourR) {
       rHourR = '00';
+    }
+    if (!rMinR) {
+      rMinR = '00';
     }
     // 書式設定
     var sTemp = '' + rDayR;
