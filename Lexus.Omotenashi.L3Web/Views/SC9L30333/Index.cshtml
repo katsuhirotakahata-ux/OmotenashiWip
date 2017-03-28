@@ -45,6 +45,8 @@
         L30333Model.Setting.Action.MOVE_AREA = '@Url.Action("MoveArea")';
         L30333Model.Setting.Action.MOVE_TABLE = '@Url.Action("MoveTable")';
         L30333Model.Setting.Action.REGIST_OUTSIDE = '@Url.Action("RegistOutside")';
+        L30333Model.Setting.Action.COPY = '@Url.Action("CopyChip")';
+        L30333Model.Setting.Action.MERGE = '@Url.Action("MergeChip")';
     </script>
 }
 
@@ -58,41 +60,41 @@
         }
     </div>
     <div class="right">
-        <table class="layout-table">
+        <table class="layout-table" border="1" >
             <tbody>
-                @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
-                {
-                    <tr>
-                        @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
+            @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
+            {
+                <tr>
+                    @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
+                    {
+                        var l = Model.Layout.DispAreas.FirstOrDefault(row => row.DispAreaNo == Model.Layout.Width * rows + cols);
+                        if (l != null)
                         {
-                            var l = Model.Layout.DispAreas.FirstOrDefault(row => row.DispAreaNo == Model.Layout.Width * rows + cols);
-                            if (l != null)
+                            var rowSpan = l.Height;
+                            var colSpan = l.Width;
+                            var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
+                            if (area != null)
                             {
-                                var rowSpan = l.Height;
-                                var colSpan = l.Width;
-                                var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
-                                if (area != null)
-                                {
-                            <td colspan="@colSpan" rowspan="@rowSpan">
-                                @Html.Partial("Area", area)
-                            </td>
-                                }
+                        <td colspan="@colSpan" rowspan="@rowSpan">
+                            @Html.Partial("Area", area)
+                        </td>
+                            }
 
-                                if (rows == Model.Layout.Height - 1 &&
-                                    cols == Model.Layout.Width - 1 &&
-                                    Model.ShowOutButton)
-                                {
-                                    <td rowspan="1" colspan="1">
-                                        <div id="out-btn">
-                                            <div><img src="/Image/SC9L30333/taiten.png" /></div>
-                                            <div>退店</div>
-                                        </div>
-                                    </td>
-                                }
+                            if (rows == Model.Layout.Height - 1 &&
+                                cols == Model.Layout.Width - 1 &&
+                                Model.ShowOutButton)
+                            {
+                                <td rowspan="1" colspan="1">
+                                    <div id="out-btn">
+                                        <div><img src="/Image/SC9L30333/taiten.png" /></div>
+                                        <div>退店</div>
+                                    </div>
+                                </td>
                             }
                         }
-                    </tr>
-                }
+                    }
+                </tr>
+            }
             </tbody>
         </table>
     </div>

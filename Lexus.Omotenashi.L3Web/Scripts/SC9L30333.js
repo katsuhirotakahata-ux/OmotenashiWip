@@ -54,12 +54,12 @@ var L30333Model;
             return $('#L30337-chip-' + rttId + '-' + chipNo);
         };
 
-        self.getRttID = function (id) {
-            return /L30337-chip-(\d+)-\d+$/.exec(id)[1];
+        self.getRttID = function (selector) {
+            return selector.getAttribute('data-id');
         };
 
-        self.getChipNo = function (id) {
-            return /L30337-chip-\d+-(\d+)$/.exec(id)[1];
+        self.getChipNo = function (selector) {
+            return selector.getAttribute('data-chip-no');
         };
 
         self.getAreaCd = function (selector) {
@@ -82,6 +82,8 @@ var L30333Model;
 
         /**
          * チップ作成
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
          */
         self.createChip = function (rttId, chipNo, areaCd, tableNo) {
             var parentElm = null;
@@ -105,6 +107,9 @@ var L30333Model;
                 });
         };
 
+        /**
+         * ドラッグイベント設定
+         */
         self.setDraggable = function (selector) {
             selector.draggable({
                 cursor: 'move',
@@ -112,8 +117,30 @@ var L30333Model;
                 scroll: false,
                 zIndex: 20,
                 start: function (event, ui) {
-                    var id = biz.getRttID(event.target.id);
-                    var no = biz.getChipNo(event.target.id);
+                    var id = biz.getRttID(event.target);
+                    var no = biz.getChipNo(event.target);
+                    var areaRoot = $(event.target).parents('div.area')[0];
+                    var areaCd = biz.getAreaCd(areaRoot);
+
+                    L30337Model.draggingData.rttId = id;
+                    L30337Model.draggingData.chipNo = no;
+                    L30337Model.draggingData.areaCd = areaCd;
+
+                    var tableElem = $(areaRoot).find('div.table');
+                    if (tableElem.length > 0) {
+                        var tableNo = biz.getTableNo(tableElem[0]);
+                        L30337Model.draggingData.tableNo = tableNo;
+                    }
+                }
+            });
+            selector.find('.tblCompanionList > tr > td').draggable({
+                cursor: 'copy',
+                helper: 'clone',
+                scroll: false,
+                zIndex: 20,
+                start: function (event, ui) {
+                    var id = biz.getRttID(event.target);
+                    var no = biz.getChipNo(event.target);
                     var areaRoot = $(event.target).parents('div.area')[0];
                     var areaCd = biz.getAreaCd(areaRoot);
 
@@ -132,6 +159,8 @@ var L30333Model;
 
         /**
          * チップ更新
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
          */
         self.updateChip = function (rttId, chipNo) {
             var p = L3Common.post(L30333Model.Setting.Action.GET_CHIP_DATA,
@@ -146,6 +175,8 @@ var L30333Model;
 
         /**
          * チップ削除
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
          */
         self.removeChip = function (rttId, chipNo) {
             var item = self.getChipElement(rttId, chipNo);
@@ -154,6 +185,20 @@ var L30333Model;
 
         /**
          * チップ移動
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         */
+        self.moveLocalChip = function (rttId, chipNo, areaCd, tableNo) {
+            self.removeChip(rttId, chipNo);
+            self.createChip(rttId, chipNo, areaCd, tableNo);
+        };
+
+        /////////////
+        // POST処理
+        /////////////
+
+        /**
+         * チップ移動(エリア)
          */
         self.moveArea = function (rttId, chipNo, areaCd, fromArea) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_AREA,
@@ -166,7 +211,9 @@ var L30333Model;
         };
 
         /**
-         * チップ移動
+         * チップ移動(テーブル)
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
          */
         self.moveTable = function (rttId, chipNo, areaCd, tableNo, fromArea, fromTable) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_TABLE,
@@ -180,9 +227,34 @@ var L30333Model;
                 });
         };
 
-        self.moveLocalChip = function (rttId, chipNo, areaCd, tableNo) {
-            self.removeChip(rttId, chipNo);
-            self.createChip(rttId, chipNo, areaCd, tableNo);
+        /**
+         * チップコピー
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         */
+        self.copyChip = function (rttId, chipNo, cstmrId, areaCd) {
+            var p = L3Common.post(L30333Model.Setting.Action.COPY,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo,
+                    toArea: areaCd,
+                    fromArea: fromArea
+                });
+        };
+
+        /**
+         * チップ統合
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         */
+        self.mergeChip = function (rttId, chipNo, cstmrId, areaCd) {
+            var p = L3Common.post(L30333Model.Setting.Action.MERGE,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo,
+                    toArea: areaCd,
+                    fromArea: fromArea
+                });
         };
     };
 })();
@@ -301,13 +373,22 @@ $(function () {
 
     // テーブルへのドロップ
     $('.table').droppable({
-        accept: ".divChip",
+        accept: ".divChip, table.tblCompanionList > tr > td",
         drop: function (event, ui) {
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var areaCd = biz.getAreaCd($(event.target).parents('div.area')[0]);
-            var tableNo = biz.getTableNo(event.target);
-            biz.moveTable(id, no, areaCd, tableNo, L30337Model.draggingData.areaCd, L30337Model.draggingData.tableNo);
+
+            if (/divChip/.test(ui.helper[0].className)) {
+                // 移動
+                var tableNo = biz.getTableNo(event.target);
+                biz.moveTable(id, no, areaCd, tableNo, L30337Model.draggingData.areaCd, L30337Model.draggingData.tableNo);
+            }
+            else {
+                // コピー
+                var cstmrId = $(event.target).getAttribute('data-cstmr-id');
+                biz.copyChip(id, no, cstmrId, areaCd);
+            }
 
             event.stopPropagation();
         }
@@ -315,13 +396,22 @@ $(function () {
 
     // テーブル管理しないエリアへのドロップ
     $('.area-chips').droppable({
-        accept: ".divChip",
+        accept: ".divChip, table.tblCompanionList > tr > td",
         tolerance: "pointer",
         drop: function (event, ui) {
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var areaCd = biz.getAreaCd($(event.target).parents('div.area')[0]);
-            biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCd);
+
+            if (/divChip/.test(ui.helper[0].className)) {
+                // 移動
+                biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCd);
+            }
+            else {
+                // コピー
+                var cstmrId = $(event.target).getAttribute('data-cstmr-id');
+                biz.copyChip(id, no, cstmrId, areaCd);
+            }
 
             event.stopPropagation();
         }

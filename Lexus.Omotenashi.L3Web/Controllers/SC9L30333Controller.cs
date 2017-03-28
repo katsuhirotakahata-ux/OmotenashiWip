@@ -364,5 +364,59 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return Json(-1);
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult CopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, areaCd);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult MergeChip(decimal rttId, int chipNo, string areaCd)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, areaCd);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
     }
 }

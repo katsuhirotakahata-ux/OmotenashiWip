@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
+using Lexus.Omotenashi.L3DbAccess.DTO.Transaction;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -151,5 +152,42 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 };
             }
         }
+
+        /// <summary>
+        /// 完了ステータス設定
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="delay"></param>
+        /// <param name="report"></param>
+        /// <returns></returns>
+        public int SetWorkCompleteStatus(string funcId, CommonKey ck, int rttId, string delay, string report)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(funcId, UserId));
+
+            var dto = new TodoHistoryT_DTO(funcId, UserId);
+            dto.KbYotei = delay;
+            dto.KbKanryo = report;
+            dto.CdKaisya = ck.KaisyaCd;
+            dto.CdTenpo = ck.TenpoCd;
+            dto.CdRtt = rttId;
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(funcId, UserId, dto.TableName + "-CountRow"));
+            var count = DbContext.CountRow<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(funcId, UserId, dto.TableName + "-CountRow"));
+
+            if (count == 0)
+            {
+                DbContext.Insert<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            }
+            else
+            {
+                DbContext.Update<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            }
+            ServiceContext.L3PushNotify.SendNotifyTodo(funcId, ck, rttId);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(funcId, UserId));
+            return ReturnCode.SUCCESS;
+        }
+
     }
 }
