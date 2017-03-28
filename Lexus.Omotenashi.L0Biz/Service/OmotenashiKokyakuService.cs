@@ -234,10 +234,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Invalid value of argument [CdCstmr]");
             }
-            if (string.IsNullOrEmpty(KjSyamei))
-            {
-                throw new ArgumentException("Invalid value of argument [KjSyamei]");
-            }
 
             string kbType = "";
 
@@ -255,96 +251,96 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else if (KbSyutokuMoto == "1")
             {
-                if (KbSyryskbt != "6")
+                if (KbSyryskbt == "6")
                 {
-                    if (CdHanbaiKaisya != CdKaisya)
+                    if (CdHanbaiKaisya == CdKaisya)
                     {
-                        kbType = "14";
-                    }
-                    else
-                    {
-                        if (CdHanbaiTenpo != CdTenpo)
+                        if (CdHanbaiTenpo == CdTenpo)
                         {
-                            kbType = "13";
-                        }
-                        else
-                        {
-                            if (KjSyamei.Substring(0, 1) != "L")
+                            if (CdStaffTenpo == CdTenpo)
                             {
-                                kbType = "12";
+                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                {
+                                    kbType = "01";
+                                }
+                                else
+                                {
+                                    kbType = "02";
+                                }
                             }
                             else
                             {
-                                kbType = "11";
+                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                {
+                                    kbType = "03";
+                                }
+                                else
+                                {
+                                    kbType = "04";
+                                }
                             }
+                        }
+                        else
+                        {
+                            if (CdStaffTenpo == CdTenpo)
+                            {
+                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                {
+                                    kbType = "05";
+                                }
+                                else
+                                {
+                                    kbType = "06";
+                                }
+                            }
+                            else
+                            {
+                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                {
+                                    kbType = "07";
+                                }
+                                else
+                                {
+                                    kbType = "08";
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (CdStaffTenpo == CdTenpo)
+                        {
+                            kbType = "09";
+                        }
+                        else
+                        {
+                            kbType = "10";
                         }
                     }
                 }
                 else
                 {
-                    if (CdHanbaiKaisya != CdKaisya)
+                    if (CdHanbaiKaisya == CdKaisya)
                     {
-                        if (CdStaffTenpo != CdTenpo)
+                        if (CdHanbaiTenpo == CdTenpo)
                         {
-                            kbType = "10";
+                            if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                            {
+                                kbType = "11";
+                            }
+                            else
+                            {
+                                kbType = "12";
+                            }
                         }
                         else
                         {
-                            kbType = "09";
+                            kbType = "13";
                         }
                     }
                     else
                     {
-                        if (CdHanbaiTenpo != CdTenpo)
-                        {
-                            if (CdStaffTenpo != CdTenpo)
-                            {
-                                if (KjSyamei.Substring(0, 1) != "L")
-                                {
-                                    kbType = "08";
-                                }
-                                else
-                                {
-                                    kbType = "07";
-                                }
-                            }
-                            else
-                            {
-                                if (KjSyamei.Substring(0, 1) != "L")
-                                {
-                                    kbType = "06";
-                                }
-                                else
-                                {
-                                    kbType = "05";
-                                }
-                            }
-                        }
-                        else
-                        {
-                            if (CdStaffTenpo != CdTenpo)
-                            {
-                                if (KjSyamei.Substring(0, 1) != "L")
-                                {
-                                    kbType = "04";
-                                }
-                                else
-                                {
-                                    kbType = "03";
-                                }
-                            }
-                            else
-                            {
-                                if (KjSyamei.Substring(0, 1) != "L")
-                                {
-                                    kbType = "02";
-                                }
-                                else
-                                {
-                                    kbType = "01";
-                                }
-                            }
-                        }
+                        kbType = "14";
                     }
                 }
             }

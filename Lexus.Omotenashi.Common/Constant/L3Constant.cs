@@ -11,6 +11,20 @@ namespace Lexus.Omotenashi.Common.Constant
     /// </summary>
     public class L3Constant
     {
+
+        #region 共通
+        /// <summary>
+        /// システム共通
+        /// </summary>
+        public const string L00 = "L00";
+
+        /// <summary>
+        /// 人・車管理システム
+        /// </summary>
+        public const string L03 = "L03";
+
+        #endregion
+
         public static class TENPO_CONST
         {
             /// <summary>

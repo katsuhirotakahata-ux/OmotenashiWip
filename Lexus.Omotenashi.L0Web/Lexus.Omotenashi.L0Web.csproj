@@ -134,6 +134,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\CommonController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
     <Compile Include="Controllers\OC9L00102Controller.cs" />
@@ -166,6 +167,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\OC9L00406.css" />
     <Content Include="Content\SC9L00225.css" />
     <Content Include="Content\OC9L00229.css" />
     <Content Include="Content\SC9L00227.css" />
@@ -346,6 +348,7 @@
     <Content Include="Scripts\OC9L00216.js" />
     <Content Include="Scripts\OC9L00217.js" />
     <Content Include="Scripts\OC9L00221.js" />
+    <Content Include="Scripts\OC9L00406.js" />
     <Content Include="Scripts\SC9L00227.js" />
     <Content Include="Scripts\SC9L00228.js" />
     <Content Include="Scripts\SC9L00242.js" />

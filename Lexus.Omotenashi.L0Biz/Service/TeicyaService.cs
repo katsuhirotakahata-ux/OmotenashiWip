@@ -6,6 +6,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0Biz.Models;
 
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -52,7 +53,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// お客様情報配列
         /// </summary>
-        public CustomerInfoArray[] CustomerInfoArray { get; set; }
+        public CustomerTeicyaInfo[] CustomerTeicyaInfoArray { get; set; }
 
         /// <summary>
         /// 店内エリアコード
@@ -66,9 +67,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
     }
 
     /// <summary>
-    /// お客様情報配列
+    /// お客様呈茶情報
     /// </summary>
-    public class CustomerInfoArray
+    public class CustomerTeicyaInfo
     {
         /// <summary>
         /// 顧客ID
@@ -258,84 +259,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 呈茶実績登録
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
+        /// <param name="cp"></param>
         /// <param name="arg"></param>
         /// <returns></returns>
-        public int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg)
+        public int SetJisseki(CommonParameter cp, ServingResultInfo arg)
         {
-            int err = (int)ErrCode.OK;
-            var watch = Stopwatch.StartNew();
-
-            Log.Trace(string.Format("Set TeicyaJisekiService Begin. kaisyaCd:{0}, tenpoCd:{1}"
-                        , kaisyaCd, tenpoCd));
-
-            // 入力チェック
-            IsServingResultInfo(kaisyaCd, tenpoCd, arg);
-
-            // 設定値マスタの情報を取得
-            string dbaccess = "GetSettingMaster";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            var settingMaster = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03);
-
-            // 設定値マスタの情報を変数へ格納
-            var nextTeicyaTime = ""; // 設定値マスタ: 次回呈茶予定までの間隔
-            var isTeicyaTime = "";   // 設定値マスタ: 時間経過による呈茶必要
-            for (int i = 0; i < settingMaster.Count; i++)
-            {
-                if (settingMaster[i].SettingCode == L3Constant.CD_SETTING.NEXT_TEICYA_TIME)
-                {
-                    nextTeicyaTime = settingMaster[i].SettingValue;
-                }
-                if (settingMaster[i].SettingCode == L3Constant.CD_SETTING.IS_TEICYA_TIME)
-                {
-                    isTeicyaTime = settingMaster[i].SettingValue;
-                }
-            }
-
-            // 来店者_店内情報を更新する
-            int count = UpdateVisitorTenpoInfo(kaisyaCd, tenpoCd, arg, nextTeicyaTime, isTeicyaTime);
-            // 更新チェック
-            if (count == 0)
-            {
-                throw new ApplicationException("DB  Update Err (AC9L30316 UpdateVisitorTenpoInfo "
-                                                        + " kaisyaCd:"       + kaisyaCd
-                                                        + " tenpoCd:"        + tenpoCd
-                                                        + " rttCd:"          + arg.RttCd.ToString()
-                                                        + " tableNo:"        + arg.TableNo
-                                                        + " teicyaSijiKb:"   + L3Constant.DB.KB_TSIJI.NONE
-                                                        + " nextTeicyaTime:" + nextTeicyaTime
-                                                        + " isTeicyaTime:"   + isTeicyaTime);
-            }
-
-            // お客様情報配列の配列長だけ実行
-            for (int i = 0; i < arg.CustomerInfoArray.Length; i++)
-            {
-                // 来店者/同伴者ステータスを更新する
-                count = UpdateVisitorStatus(kaisyaCd, tenpoCd, arg, arg.CustomerInfoArray[i]);
-                // 更新チェック
-                if (count == 0)
-                {
-                    throw new ApplicationException("DB  Update Err (AC9L30316 UpdateVisitorStatus "
-                                                        + " kaisyaCd:" + kaisyaCd
-                                                        + " tenpoCd:"  + tenpoCd
-                                                        + " rttCd:"    + arg.RttCd.ToString()
-                                                        + " cstmrCd:"  + arg.CustomerInfoArray[i].CstmrCd.ToString()
-                                                        + " drinkCd:"  + arg.CustomerInfoArray[i].DrinkId
-                                                        + " tareaCd:"  + arg.TAreaCd
-                                                        + " tableNo:"  + arg.TableNo);
-                }
-
-                // 呈茶空以外は実績を残す
-                if (arg.CustomerInfoArray[i].DrinkId != null) 
-                {
-                    // 呈茶実績履歴を追加する
-                    InsertTeicyaActualHistory(kaisyaCd, tenpoCd, arg, arg.CustomerInfoArray[i]);
-                }
-            }
-
-            Log.Trace(string.Format("Set TeicyaJisekiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return err;
+            // インターフェース提供のためにダミー処理追加
+            return (int)ErrCode.OK;
         }
 
         /// <summary>
@@ -343,31 +273,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="resultInfo">呈茶実績データクラス</param>
-        private void IsServingResultInfo(string kaisyaCd, string tenpoCd, ServingResultInfo resultInfo)
+        /// <param name="sr">呈茶実績データクラス</param>
+        private void IsServingResultInfo(CommonParameter cp, ServingResultInfo sr)
         {
-            if (String.IsNullOrEmpty(kaisyaCd))
+            // 共通キークラス
+            if (cp == null)
+            {
+                throw new ArgumentException("Argment Err (AC9L30316 CommonParameter)");
+            }
+            // 会社コード
+            if (String.IsNullOrEmpty(cp.cdKaisya))
             {
                 throw new ArgumentException("Argment Err (AC9L30316 kaisyaCd)");
             }
-
-            if (String.IsNullOrEmpty(tenpoCd))
+            // 店舗コード
+            if (String.IsNullOrEmpty(cp.cdTenpo))
             {
                 throw new ArgumentException("Argment Err (AC9L30316 tenpoCd)");
             }
-            if (resultInfo == null)
+
+            // 呈茶実績データクラス
+            if (sr == null)
             {
                 throw new ArgumentException("Argment Err (AC9L30316 ServingResultInfo)");
             }
-            for (int i = 0; i < resultInfo.CustomerInfoArray.Length; i++)
+            // お客様情報配列
+            if (sr.CustomerTeicyaInfoArray == null)
             {
-                //if (String.IsNullOrEmpty(resultInfo.CustomerInfoArray[i].DrinkId))
-                //{
-                //    throw new ArgumentException("Argment Err (AC9L30316 DrinkId)");
-                //}
-                if (String.IsNullOrEmpty(resultInfo.CustomerInfoArray[i].HuyoKbn))
+                throw new ArgumentException("Argment Err (AC9L30316 CustomerInfoArray)");
+            }
+
+            for (int i = 0; i < sr.CustomerTeicyaInfoArray.Length; i++)
+            {
+                // ドリンクID
+                if (String.IsNullOrEmpty(sr.CustomerTeicyaInfoArray[i].DrinkId))
                 {
-                    throw new ArgumentException("Argment Err (AC9L30316 HuyoKbn)");
+                    throw new ArgumentException(string.Format("Argment Err (AC9L30316 DrinkId:[{0}])", i));
+                }
+                // 呈茶不要区分
+                if (String.IsNullOrEmpty(sr.CustomerTeicyaInfoArray[i].HuyoKbn))
+                {
+                    throw new ArgumentException(string.Format("Argment Err (AC9L30316 HuyoKbn:[{0}])", i));
                 }
             }
         }
@@ -399,7 +345,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="ci"></param>
         /// <returns></returns>
         private int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, 
-            ServingResultInfo sr, CustomerInfoArray ci)
+            ServingResultInfo sr, CustomerTeicyaInfo ci)
         {
             int ret = this.DbContext.TeicyaRepository.UpdateVisitorStatus(kaisyaCd, tenpoCd,
                 sr.RttCd, ci.CstmrCd, ci.HuyoKbn, ci.DrinkId);
@@ -414,10 +360,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="sr"></param>
         /// <param name="ci"></param>
-        private void InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, ServingResultInfo sr, CustomerInfoArray ci)
+        private void InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, 
+            ServingResultInfo sr, CustomerTeicyaInfo ci, int nextSeq)
         {
             int ret = this.DbContext.TeicyaRepository.InsertTeicyaActualHistory(kaisyaCd, tenpoCd,
-                sr.RttCd, ci.CstmrCd, ci.DrinkId, sr.TAreaCd, sr.TableNo);
+                sr.RttCd, ci.CstmrCd, ci.DrinkId, sr.TAreaCd, sr.TableNo, nextSeq, sr.RchipNo);
+        }
+
+        /// <summary>
+        /// 呈茶実績登録(変更前)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        public int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg)
+        {
+            return 0;
         }
 
         #endregion
