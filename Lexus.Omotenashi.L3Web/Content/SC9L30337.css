@@ -6,43 +6,37 @@
     display: none;
 }
 .top {
-    top: 0px;
+    top: -2px;
 }
 .right {
-    right: 0px;
+    right: -2px;
 }
 .bottom {
-    bottom: 0px;
+    bottom: -2px;
 }
 .left {
-    left: 0px;
+    left: -2px;
 }
 
 
 /* 全体 */
 .divChip {
     position: relative;
-    margin: 16px;
     height: 100px;
     width: 260px;
     border: 2px solid #515151;
-    font-size: large;
+    font-size: 15px;
     font-family: "Meiryo UI", Arial, sans-serif;
     font-weight: bold;
     color: white;
-    border-radius: 3px;
-    
-    background: -prefix-linear-gradient(bottom, black,
-                                              rgba(27, 27, 27, 0.42));
-    background: linear-gradient(to top, black,
-                                          rgba(27, 27, 27, 0.42));
+    border-radius: 5px;
+    background: -prefix-linear-gradient(top right, #444444, #252525);
+    background: linear-gradient(to bottom left, #444444, #252525);
+    box-sizing: content-box;
 }
-
-.divChip.selected {
-    background: rgba(255, 255, 255, 0.83);
-    color: black;
+.divChip td {
+    padding: 0px;
 }
-
 .divChipSub {
     position: absolute;
     top: 4px;
@@ -54,11 +48,18 @@
     height: 100%;
     width: 100%;
 }
+.tblChip tr:first-child {
+    height: 24px;
+}
+.tblChip tr {
+    height: 19px;
+}
+
 .tdImg {
     height: 88px;
     width: 92px;
 }
-.tdName, .tdModel, .tdEndtitle {
+.tdName, .tdModel, .tdNote, .tdEndtitle {
     text-align: left;
 }
 .tdMrMs, .tdNumber, .tdEndDateTime {
@@ -66,7 +67,7 @@
 }
 .tdName {
     width: auto;
-    font-size: 16pt;
+    font-size: 19px;
     vertical-align: bottom;
 }
 .tdMrMs {
@@ -78,6 +79,9 @@
 }
 .tdNumber {
     width: 36px;
+}
+.tdNote {
+    color: #DABA24;
 }
 .tdEndTitle {
     width: 38px;
@@ -98,9 +102,13 @@
     height: 88px;
     width: 88px;
 }
+.imgCompanionIcon {
+    height: 88px;
+    width: 88px;
+}
 
 /* 同伴者 */
-.imgCompanion {
+.imgCompanionBtn {
     position: absolute;
     left: 2px;
     bottom: 32px;
@@ -138,12 +146,12 @@
     left: 0px;
     bottom: 0px;
     right: 0px;
-    background-color: #284870;
+    background-color: rgba(39, 76, 126, 0.85);
 }
 
 /* 名前 */
 .detailed .tdName, .detailed .tdMrMs {
-    color: #E2D000;
+    color: #20B715;
 }
 
 
@@ -155,7 +163,6 @@
     bottom: 0px;
     font-size: x-large;
     font-weight: bold;
-    color: yellow;
     height: 60px;
     width: 156px;
     text-align: center;
@@ -202,12 +209,20 @@
     max-width: 400px;
     height: 130px;
     overflow-y: auto;
-    background-color: #FFFFFF;
+    border: 2px solid #515151;
+    border-radius: 5px;
+    background: -prefix-linear-gradient(top right, #444444, #252525);
+    background: linear-gradient(to bottom left, #444444, #252525);
+}
+.tdCompanionClose {
+    vertical-align: top;
 }
 .imgClose {
     width: 20px;
     height: 20px;
     cursor: pointer;
+    padding: 4px;
+    box-sizing: content-box;
 }
 
 /* コピーチップ */
@@ -223,6 +238,9 @@
 .copy .tdNumber {
     visibility: hidden;
 }
+.copy .tdNote {
+    visibility: hidden;
+}
 .copy .tdEndTitle {
     visibility: hidden;
 }
@@ -233,6 +251,9 @@
     visibility: hidden;
 }
 .copy .divCheckWrap {
+    visibility: hidden;
+}
+.copy .imgCheck {
     visibility: hidden;
 }
 .copy .divWarning {
