@@ -120,6 +120,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string CONST_UKETSUKECODE_10 = "10";
 
+        /// <summary>
+        /// 取得元 1:ai21	2:J	3:NOA	4:おもてなし
+        /// </summary>
+        public static class DB_KBN
+        {
+            public static readonly string AI21 = "1";
+            public static readonly string ICJ = "2";
+            public static readonly string NOA = "3";
+            public static readonly string OMTNS = "4";
+        }
+
         #region 機能ID
         /// <summary>
         /// 機能ID：IC9L20101 ナンバー受信IF
@@ -593,7 +604,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             if (dtOmtns == null)
                             {
                                 #region おもてなし登録無し（初回来店）*******************************
-
+                                var dbKbn = string.Empty;
                                 if (dtAi21j != null || dtIcj != null)
                                 {
                                     #region 基幹から登録>>>>>>>>>>>>>>>>>>>>
@@ -610,6 +621,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
                                         l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
+                                        dbKbn = DB_KBN.AI21;
                                     }
                                     else if (dtIcj != null)
                                     {
@@ -617,6 +629,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
                                         l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
+                                        dbKbn = DB_KBN.ICJ;
                                     }
 
                                     //※車両はなくても顧客情報は別の車両来店時に作成されている可能性があるので検索して判断
@@ -719,6 +732,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                     carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
                                     carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                                    dbKbn = DB_KBN.OMTNS;
 
                                     #endregion
 
@@ -750,6 +764,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 {
                                     var result = l0ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(carEntity.CdKaisya, carEntity.CdVcl.Value, carEntity.CdCstmr.Value, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, customerEntity.KjOkyakum1, customerEntity.KjOkyakum2, customerEntity.MjSiyosya);
                                 }
+
+                                //お客様属性取得呼び出し
+                                l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, carEntity.CdCstmr.Value);
 
                                 //来店通知API処理へ
                                 RunNotifyVisitService(ref resultCode, ref message);
@@ -829,12 +846,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             //AI21J顧客情報
                                             var customerEntityAi21j = new TVWL010TDTO();
                                             var carEntityAi21j = new TVWL011TDTO();
+                                            var dbKbn = string.Empty;
                                             if (dtAi21j != null)
                                             {
                                                 // ai21Jのデータからおもてなしデータを作成する
                                                 CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                                 CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
                                                 l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, ref customerEntity);
+                                                dbKbn = DB_KBN.AI21;
                                             }
                                             else if (dtIcj != null)
                                             {
@@ -842,6 +861,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                                 CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
                                                 l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, ref customerEntity);
+                                                dbKbn = DB_KBN.ICJ;
                                             }
 
                                             customerEntity.KbSex = customerEntityAi21j.KbSex;
@@ -876,6 +896,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             {
                                                 var result = l0ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(carEntity.CdKaisya, carEntity.CdVcl.Value, carEntity.CdCstmr.Value, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, customerEntity.KjOkyakum1, customerEntity.KjOkyakum2, customerEntity.MjSiyosya);
                                             }
+
+                                            //お客様属性取得呼び出し
+                                            l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, carEntity.CdCstmr.Value);
+
                                         }
                                         //来店通知API処理へ
                                         RunNotifyVisitService(ref resultCode, ref message, cnt);
@@ -889,12 +913,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         //AI21J顧客情報
                                         var customerEntityAi21j = new TVWL010TDTO();
                                         var carEntityAi21j = new TVWL011TDTO();
+                                        var dbKbn = string.Empty;
                                         if (dtAi21j != null)
                                         {
                                             // ai21Jのデータからおもてなしデータを作成する
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
                                             l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntityAi21j.CdDcstmr, ref customerEntity);
+                                            dbKbn = DB_KBN.AI21;
                                         }
                                         else if (dtIcj != null)
                                         {
@@ -902,6 +928,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
                                             l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntityAi21j.CdDcstmr, ref customerEntity);
+                                            dbKbn = DB_KBN.ICJ;
                                         }
 
                                         customerEntity.KbSex = customerEntityAi21j.KbSex;
@@ -930,6 +957,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                         //おもてなしＤＢ更新・新規
                                         l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
+
+                                        //お客様属性取得呼び出し
+                                        l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, carEntity.CdCstmr.Value);
                                     }
                                     //来店通知API処理へ
                                     RunNotifyVisitService(ref resultCode, ref message, cnt);
