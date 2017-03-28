@@ -129,14 +129,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.Context);
 
-                if (aData.CustomerInfoArray == null)
-                    aData.CustomerInfoArray = new CustomerInfoArray[]{};
+                if (aData.CustomerTeicyaInfoArray == null)
+                    aData.CustomerTeicyaInfoArray = new CustomerTeicyaInfo[] { };
 
                 ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, aData);
 
                 // PUSH通知
                 SendNotify4020(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
-                foreach (var info in aData.CustomerInfoArray)
+                foreach (var info in aData.CustomerTeicyaInfoArray)
                 {
                     // 顧客情報更新通知
                     L0Service.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(kaisyaCd,

@@ -48,7 +48,7 @@
                                 @if (!string.IsNullOrWhiteSpace(item.MjSkaoimg))
                                 {
                                     <div class="VisitChipFace">
-                                        <img src='@Url.Content(item.MjSkaoimg)' style="width:100px; height:105px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+                                        <img src='@Url.Content(item.MjSkaoimg)' style="width:90px; height:105px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
 
                                         @if (item.NoKyaku >= 2)
                                         {
@@ -338,7 +338,7 @@
     //来店チップdroppableイベント
     $(".visitChipDrop").droppable({
         accept: ".faceChip",
-        tolerance: "intersect",
+        tolerance: "pointer",
         classes: {
             "ui-droppable-hover": "dropTargetVisitChip"
         },
