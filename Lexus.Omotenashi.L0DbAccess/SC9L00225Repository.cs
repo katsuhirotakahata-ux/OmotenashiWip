@@ -432,6 +432,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , M018.CD_HANKAISY AS CD_HANKAISY");
             sql.AppendLine("  , M018.CD_HANTENPO AS CD_HANTENPO");
             sql.AppendLine("  , M018.KB_SYRYSKBT AS KB_SYRYSKBT");
+            sql.AppendLine("  , M018.MJ_SIYOSYA");
             sql.AppendLine("  , M201.KJ_TENPOMEI");
             sql.AppendLine("FROM");
             sql.AppendLine("  TBAZ000M@ai21j T04 /* 顧客基本ＤＢ */");
