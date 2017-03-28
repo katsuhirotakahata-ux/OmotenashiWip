@@ -69,9 +69,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ViewBag.CdTenpo = CommonParam.cdTenpo;
 
                 // エラーメッセージ
-                ViewBag.ErrMsg = Message[Msg.MSG30305001];
+                ViewBag.ErrMsg = Message[Msg.MSG30303341];
 
-                // タブ  ↓↓↓↓このあたりが処理不要になる予定らしい
+                // タブ生成処理
                 ViewBag.SC9L30336Model = Context.SC9L30333.GetTabMaster(CommonParam);
                 foreach (var t in ViewBag.SC9L30336Model.Tabs)
                 {
