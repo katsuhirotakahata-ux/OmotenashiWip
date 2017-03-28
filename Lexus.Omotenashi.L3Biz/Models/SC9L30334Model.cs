@@ -194,7 +194,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt = visitor.CdRtt;
                     data.NoRchip = visitor.NoRchip;
                     data.CdCstmr = visitor.CdCstmr;
-                    data.DtUketsike = visitor.DtUketsike.ToString("h:mm");
+                    data.DtUketsike = visitor.DtUketsike.ToString("H:mm");
                     data.KbOnaji = visitor.KbOnaji;
                     data.KnMeigise = visitor.KnOkyakuse;
                     data.KnMeigime = visitor.KnOkyakume;
@@ -214,7 +214,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki = visitor.MjUmokuteki;
-                    data.DdTaiten = visitor.DdTaiten.ToString("h:mm");
+                    data.DdTaiten = visitor.DdTaiten.ToString("H:mm");
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
