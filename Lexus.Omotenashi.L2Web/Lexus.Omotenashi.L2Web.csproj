@@ -149,6 +149,7 @@
     <Compile Include="Controllers\OC9L00213Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
+    <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
@@ -201,11 +202,17 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00221.css">
       <Link>Content\OC9L00221.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00229.css">
+      <Link>Content\OC9L00229.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00225.css">
       <Link>Content\SC9L00225.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00242.css">
       <Link>Content\SC9L00242.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00243.css">
+      <Link>Content\SC9L00243.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -434,6 +441,12 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00242PopUp.js">
       <Link>Scripts\SC9L00242PopUp.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00243.js">
+      <Link>Scripts\SC9L00243.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00243PopUp.js">
+      <Link>Scripts\SC9L00243PopUp.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
@@ -706,6 +719,21 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00242\_FaceList.cshtml">
       <Link>Views\SC9L00242\_FaceList.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\Index.cshtml">
+      <Link>Views\SC9L00243\Index.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_Comstore.cshtml">
+      <Link>Views\SC9L00243\_SC9L00243_Comstore.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_Reservation.cshtml">
+      <Link>Views\SC9L00243\_SC9L00243_Reservation.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_Teicya.cshtml">
+      <Link>Views\SC9L00243\_SC9L00243_Teicya.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00229.cshtml">
+      <Link>Views\Shared\_OC9L00229.cshtml</Link>
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
