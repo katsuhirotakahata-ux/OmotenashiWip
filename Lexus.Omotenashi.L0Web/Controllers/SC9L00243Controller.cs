@@ -153,8 +153,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 servingResultInfo.TAreaCd = string.Empty;
                 servingResultInfo.TableNo = string.Empty;
 
-                List<CustomerInfoArray> customerInfoArrayList = new List<CustomerInfoArray>();
-
                 l0Context.TeicyaService.SetJisseki(UserInfo.CdKaisya, UserInfo.CdSyozoTen, servingResultInfo);
 
                 this.Context.Success();
