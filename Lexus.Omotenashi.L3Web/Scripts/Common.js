@@ -246,7 +246,6 @@ Common.convertHankakuKana = function(text, maxLength) {
   }
 };
 
-
 // サーバのログファイルにトレースログを出力する。
 Common.traceLog = function (message) {
     _writeLog(0, message);

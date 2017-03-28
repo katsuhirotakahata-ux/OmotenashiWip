@@ -39,29 +39,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         #endregion
 
         #region ローカルクラス
-        /// <summary>
-        /// 統合画面フロア毎のお客様モデル
-        /// </summary>
-        public class PartialFloorInfo
-        {
-            /// <summary>
-            /// フロアコード
-            /// </summary>
-            public string cdTFloor { get; set; }
-
-            /// <summary>
-            /// お客様情報(データobject)
-            /// </summary>
-            public List<PartialViewResult> chip { get; set; }
-
-            /// <summary>
-            /// コンストラクタ
-            /// </summary>
-            public PartialFloorInfo()
-            {
-                chip = new List<PartialViewResult>();
-            }
-        }
         #endregion
 
         /// <summary>
@@ -91,7 +68,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 全フロアのお客様情報を取得
         /// </summary>
-        [HttpPost]
+        [HttpGet]
         public ActionResult GetAllCstmrInfo()
         {
             // 共通パラメータ
@@ -99,7 +76,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(cp.TraceStart());
 
             // フロア毎のデータを渡す
-            List<PartialFloorInfo> ret = new List<PartialFloorInfo>();
+            List<PartialFloor> ret = new List<PartialFloor>();
 
             try
             {
@@ -115,7 +92,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         continue;
 
                     // フロア追加
-                    ret.Add(new PartialFloorInfo()
+                    ret.Add(new PartialFloor()
                     {
                         cdTFloor = cstmr[i].FloorCode
                     });
@@ -128,7 +105,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     List<SC9L30337Model> targetCstmr = cstmr.Where(o => o.FloorCode == ret[i].cdTFloor).ToList();
                     for (int j = 0 ; j < targetCstmr.Count ; j++)
                     {
-                        ret[i].chip.Add(ConvertChip(targetCstmr[j]));
+                        ret[i].chip.Add(targetCstmr[j]);
                     }
                 }
             }
@@ -138,7 +115,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return Json(ret);
+            return PartialView("TFloor", new PartialFloorList() {
+                tFloor = ret
+            });
         }
 
         /// <summary>
@@ -151,7 +130,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            PartialFloorInfo ret = new PartialFloorInfo();
+            PartialFloor ret = new PartialFloor();
 
             try
             {
@@ -161,7 +140,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ret.cdTFloor = cdTFloor;
                 for (int i = 0; i < cstmr.Count; i++)
                 {
-                    ret.chip.Add(ConvertChip(cstmr[i]));
+                    ret.chip.Add(cstmr[i]);
                 }
             }
             catch (Exception ex)

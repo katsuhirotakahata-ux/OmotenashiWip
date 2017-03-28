@@ -225,7 +225,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                                                                                 
             ret.CustomerNo = cstmr.cdCCstmr;                                    // チップの顧客ID
                                                                                 
-            //ret.cdTFloor = cstmr.cdTFloor;                                      // フロアコード
+            ret.FloorCode = cstmr.cdTFloor;                                     // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                       // エリアコード
             ret.TableNo = cstmr.cdTableNo;                                      // テーブルNo
             ret.ImagePath = cstmr.mjKaoImage;                                   // 顔イメージ

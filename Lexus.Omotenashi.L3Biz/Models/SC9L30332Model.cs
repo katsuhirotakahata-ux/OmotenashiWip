@@ -77,7 +77,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             tArea.Add(new TAREA(aData));
         }
     }
-
 }
 
 namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
@@ -214,6 +213,48 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         public string end { get; set; }
     }
 
+    /// <summary>
+    /// 統合画面フロア毎のお客様モデル
+    /// </summary>
+    public class PartialFloorList
+    {
+        /// <summary>
+        /// フロア情報
+        /// </summary>
+        public List<PartialFloor> tFloor { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public PartialFloorList()
+        {
+            tFloor = new List<PartialFloor>();
+        }
+    }
+
+    /// <summary>
+    /// 統合画面フロア毎のお客様モデル
+    /// </summary>
+    public class PartialFloor
+    {
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string cdTFloor { get; set; }
+
+        /// <summary>
+        /// お客様情報(データobject)
+        /// </summary>
+        public List<SC9L30337Model> chip { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public PartialFloor()
+        {
+            chip = new List<SC9L30337Model>();
+        }
+    }
 
 
 }

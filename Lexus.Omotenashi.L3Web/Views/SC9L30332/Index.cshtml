@@ -90,34 +90,42 @@
                     if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
                 }
                 
-                <div class="TFloorArea" style="width:@sWidth">
+                <div id="TFloor_@Model.tFloor[j].cdTFloor" class="TFloorArea" tFloor ="@Model.tFloor[j].cdTFloor" tArea="@Model.tFloor[j].cdTArea" style="width:@sWidth">
                     <div class="TFloorAreaBody">
-                        <div class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
-                        <div class="TFloorChipArea"></div>
+                        <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
+                        <div id="TFloorChip_@Model.tFloor[j].cdTFloor" tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
                     </div>
                 </div>
                 selTFloor = Model.Layout[i].cdTFloor;
                 cnt = 1;
             }
         }
-        
-        <div class="TFloor8">
+
+        string cdtFloor = "";
+        string mjtFloor = "";
+        string tArea = "";
+        for (int k = 0; k < Model.tFloor.Count; k++)
+        {
+            if (Model.tFloor[k].cdTFloor == Model.Layout[eightAreaIdx].cdTFloor)
+            {
+                cdtFloor = Model.tFloor[k].cdTFloor;
+                mjtFloor = Model.tFloor[k].mjTFloor;
+                tArea = Model.tFloor[k].cdTArea;
+                break;
+            }
+        }
+            
+        <div id="TFloor_@cdtFloor" class="TFloor8" tFloor ="@cdtFloor" tArea="@tArea" >
             <div class="TFloorArea8">
                 <div class="TFloorAreaBody8">
-                    @{
-                        for (int k = 0; k < Model.tFloor.Count; k++)
-                        {
-                            if (Model.tFloor[k].cdTFloor == Model.Layout[eightAreaIdx].cdTFloor) 
-                            { 
-                                <div class="TFloorHeader">@Model.tFloor[k].mjTFloor</div>
-                                <div class="TFloorChipArea"></div>
-                                break;
-                            }
-                        }
-                    }
+
+                    <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
+                    <div id="TFloorChip_@cdtFloor" tFloor ="@cdtFloor" tArea="@tArea" class="TFloorChipArea">
+
+                    </div>
                 </div>
             </div>
-            <div class="TaitenArea">
+            <div id="btnTaiten" class="TaitenArea">
                 <div class="BtnTaiten">
                     <div class="BtnTaiten_Title">退店</div>
                     <div><img class="BtnTaiten_img" src="~/Image/SC9L30332/Taiten1.png"/></div>
@@ -135,7 +143,6 @@
     </div>
     <div style="display:inline-block;">
         <div id="ScTitle">SC</div>
-        <div id="ScAreaList">
-    </div>
+        <div id="ScAreaList"></div>
     </div>
 </div>
