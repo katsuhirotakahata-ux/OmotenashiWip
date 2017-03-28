@@ -27,7 +27,7 @@
     {
         warningType = 1;
     }
-    else if ((Model.OutTime.HasValue) && (Model.OutTime.Value < DateTime.Now) && (!Model.IsCheckDelayed))
+    else if ((!Model.IsCompleted) && (Model.OutTime.HasValue) && (Model.OutTime.Value < DateTime.Now) && (!Model.IsCheckDelayed))
     {
         warningType = 2;
     }
@@ -43,7 +43,7 @@
 <div class="L30337-divChip@((Model.IsNameColorChanged) ? " L30337-detailed" : "")@((isMain) ? "" : " L30337-copy")"
     data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-customer-no="@Model.CustomerNo" data-chip-type="@Model.ChipType"
     data-floor-code="@Model.FloorCode" data-area-code="@Model.AreaCode" data-table-no="@Model.TableNo"
-    data-out-time="@outTime" data-tea-time="@teaTime"
+    data-completed="@Model.IsCompleted" data-out-time="@outTime" data-tea-time="@teaTime"
     data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime">
     <div class="L30337-divChipSub">
         <table class="L30337-tblChip">
@@ -97,7 +97,7 @@
         </div>
     </div>
     <img class="L30337-imgCheck@((Model.IsCompleted && Model.IsCheckCompleted) ? "" : " L30337-hidden")" src="/Image/SC9L30337/check.png" draggable="false" />
-    <div class="L30337-divWarning@((0 < warningType) ? "" : " L30337-hidden")" data-type="@warningType">
+    <div class="L30337-divWarning@((0 < warningType) ? "" : " L30337-hidden")">
         <span class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</span>
         <span class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</span>
         <span class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</span>
