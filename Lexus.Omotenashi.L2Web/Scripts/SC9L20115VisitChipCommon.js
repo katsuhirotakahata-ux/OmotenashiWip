@@ -148,21 +148,22 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
                     }
 
                     var absMove = Math.abs(moveX) - $(rightTarget).width() - options.swipeIntervalX + dispWidth + 17;
-                    if (absMove >= 0) {
+                    if (absMove >= 0 || (absMove < 0 && absMove > -400)) {
                         isRightSwipeComp = true;
                         isRightHalfSwipeComp = false;
-                        $(rightTarget).css({ right: '0px' });
+                        if (absMove >= 0) {
+                            absMove = 0;
+                        }
                     }
                     else if (absMove < 0 && absMove > -640) {
                         isRightSwipeComp = false;
                         isRightHalfSwipeComp = true;
-                        $(rightTarget).css({ right: absMove + 'px' });
                     }
                     else {
                         isRightSwipeComp = false;
                         isRightHalfSwipeComp = false;
-                        $(rightTarget).css({ right: absMove + 'px' });
                     }
+                    $(rightTarget).css({ right: absMove + 'px' });
                 }
             }
         });
