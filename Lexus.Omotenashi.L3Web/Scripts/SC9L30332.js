@@ -152,6 +152,27 @@ var L30332Const;
             return $("#TFloorChipHead_" + tFloorCd);
         },
 
+        
+        GetRttID : function (selector) {
+            return selector.getAttribute('data-id');
+        },
+
+        GetChipNo : function (selector) {
+            return selector.getAttribute('data-chip-no');
+        },
+
+        GetFloorCd : function (selector) {
+            if (L3Common.isNullOrEmpty(selector))
+                return '';
+            return selector.getAttribute('data-floor-code');
+        },
+
+        GetAreaCd : function (selector) {
+            if (L3Common.isNullOrEmpty(selector))
+                return '';
+            return selector.getAttribute('data-area-code');
+        },
+
         // フロア情報を更新する        
         TFloorRefresh: function (tFloorData) {
 
@@ -170,18 +191,8 @@ var L30332Const;
             tFloorChipArea.empty();
 
             // チップを登録する
-            $(tFloorData).find(".divChip").each(function (index, elm) {
+            $(tFloorData).find(".L30337-divChip").each(function (index, elm) {
                 tFloorChipArea.append(this).trigger("create");
-
-                var id = "";
-                for (var i = 0 ; i < this.attributes.length; i++) {
-                    if (this.attributes[i].nodeName == "id") {
-                        id = this.attributes[i].nodeValue;
-                        break;
-                    }
-                }
-
-                $("#" + id).on("drag", L30332.onChipDrag);
             });
 
             // htmlの再描画
@@ -230,42 +241,26 @@ var L30332Const;
                 scroll: false,
                 zIndex: 20,
                 start: function (event, ui) {
-                    //var id = biz.getRttID(event.target);
-                    //var no = biz.getChipNo(event.target);
-                    //var areaRoot = $(event.target).parents('div.area')[0];
-                    //var areaCd = biz.getAreaCd(areaRoot);
 
-                    //L30337Model.draggingData.rttId = id;
-                    //L30337Model.draggingData.chipNo = no;
-                    //L30337Model.draggingData.areaCd = areaCd;
+                    L30337Model.draggingData.rttId =  L30332.GetRttID(event.target);
+                    L30337Model.draggingData.chipNo = L30332.GetChipNo(event.target);
+                    L30337Model.draggingData.floorCd = L30332.GetFloorCd(event.target);
+                    L30337Model.draggingData.areaCd = L30332.GetAreaCd(event.target);
 
-                    //var tableElem = $(areaRoot).find('div.table');
-                    //if (tableElem.length > 0) {
-                    //    var tableNo = biz.getTableNo(tableElem[0]);
-                    //    L30337Model.draggingData.tableNo = tableNo;
-                    //}
                 }
             });
-            selector.find('.tblCompanionList > tr > td').draggable({
+            selector.find('.L30337-tblCompanionList > tr > td').draggable({
                 cursor: 'copy',
                 helper: 'clone',
                 scroll: false,
                 zIndex: 20,
                 start: function (event, ui) {
-                    //var id = biz.getRttID(event.target);
-                    //var no = biz.getChipNo(event.target);
-                    //var areaRoot = $(event.target).parents('div.area')[0];
-                    //var areaCd = biz.getAreaCd(areaRoot);
 
-                    //L30337Model.draggingData.rttId = id;
-                    //L30337Model.draggingData.chipNo = no;
-                    //L30337Model.draggingData.areaCd = areaCd;
+                    L30337Model.draggingData.rttId = L30332.GetRttID(event.target);
+                    L30337Model.draggingData.chipNo = L30332.GetChipNo(event.target);
+                    L30337Model.draggingData.floorCd = L30332.GetFloorCd(event.target);
+                    L30337Model.draggingData.areaCd = L30332.GetAreaCd(event.target);
 
-                    //var tableElem = $(areaRoot).find('div.table');
-                    //if (tableElem.length > 0) {
-                    //    var tableNo = biz.getTableNo(tableElem[0]);
-                    //    L30337Model.draggingData.tableNo = tableNo;
-                    //}
                 }
             });
         },
@@ -319,7 +314,7 @@ var L30332Const;
                               //for (var i = 0 ; i < data.length; i++) {
                               //}
 
-                              L30332.setDraggable($('.divChip'));
+                              L30332.setDraggable($('.L30337-divChip'));
                               if ($.isFunction(callback)) {
                                   callback();
                               }
@@ -397,7 +392,8 @@ var L30332Const;
                               orgTFloor: aOrgTFloor, 
                               orgTArea: aOrgTArea, 
                               dstTFloor: aDstTFloor, 
-                              dstTArea: aDstTArea
+                              dstTArea: aDstTArea,
+                              tsiji: false
                           }, 
                           function(data, textStatus, xhr){
                           },
@@ -474,18 +470,32 @@ $(function () {
     L30332.Init();
 
     // ドラッグ
-    L30332.setDraggable($('.divChip'));
+    L30332.setDraggable($('.L30337-divChip'));
 
     /* フロアへドロップ */
     $(".TFloorArea").droppable({
-        accept: ".divChip",
+        accept: ".L30337-divChip",
         drop: function (event, ui) {
 
-            //var id = L30337Model.draggingData.rttId;
-            //var no = L30337Model.draggingData.chipNo;
-            //var areaCd = biz.getButtonAreaCd(event.target);
-            //biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCd);
+            var id = L30337Model.draggingData.rttId;
+            var no = L30337Model.draggingData.chipNo;
+            var orgTFloor = L30337Model.draggingData.chipNo;
+            var orgTArea = L30337Model.draggingData.chipNo;
+            
+            var dstTFloor = "";
+            var dstTArea = "";
 
+            for(var i = 0; i < event.target.attributes.length; i++){
+                if (event.target.attributes[i].nodeName == "tfloor"){
+                    dstTFloor = event.target.attributes[i].nodeValue;
+                }
+                if (event.target.attributes[i].nodeName == "tarea"){
+                    dstTArea = event.target.attributes[i].nodeValue;
+                }
+            }
+
+            // お客様移動処理
+            L30332Biz.SetMoveVisitor(id, no, orgTFloor, orgTArea, dstTFloor, dstTArea);
             event.stopPropagation();
         }
     });
@@ -497,7 +507,7 @@ $(function () {
 
     /* SCエリアへドロップ */
     $("#ScAreaList").droppable({
-        accept: ".divChip",
+        accept: ".L30337-divChip",
         drop: function (event, ui) {
 
             //var id = L30337Model.draggingData.rttId;
@@ -511,7 +521,7 @@ $(function () {
 
     /* 退店エリアへドロップ */
     $("#btnTaiten").droppable({
-        accept: ".divChip",
+        accept: ".L30337-divChip",
         drop: function (event, ui) {
 
             //var id = L30337Model.draggingData.rttId;
