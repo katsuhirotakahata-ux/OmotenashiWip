@@ -1,11 +1,14 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Web.Controllers;
 using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web.Mvc;
 
@@ -84,6 +87,21 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 int cnt = 0;
                 this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, cnt);
 
+                // 画面でやり取りするJsonを初期状態で作成する
+                SC9L00243JsonData jsonData = new SC9L00243JsonData();
+                jsonData.RttId = this.Model.CdRtt;
+                foreach (FaceChipData faceChipData in this.Model.Comstore.FaceList)
+                {
+                    SC9L00243KyakuData kyaku = new SC9L00243KyakuData();
+                    kyaku.KaoTutiId = faceChipData.CdKaotuti;
+                    kyaku.KokyakuId = faceChipData.CdCstmr;
+                    kyaku.ZokugaraKb = faceChipData.KbZokugara;
+                    kyaku.ZokugaraMj = GetZokugaraName(faceChipData.KbZokugara);
+                    kyaku.KaoPath = faceChipData.MjLkaoimg;
+                }
+
+                this.Model.InitJsonData = JsonConvert.SerializeObject(jsonData);
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
@@ -96,52 +114,91 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
         }
 
-        private OC9L00229Controller _OC9L00229;
-
-        private OC9L00229Controller OC9L00229
+        /// <summary>
+        /// 登録処理
+        /// </summary>
+        /// <returns>正常終了時は"OK"</returns>
+        [HttpPost]
+        public object Commit()
         {
-            get { return _OC9L00229 ?? (_OC9L00229 = new OC9L00229Controller()); }
-        }
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var data = JsonConvert.DeserializeObject<SC9L00243Model>(str);
 
-        private SC9L00243Controller _SC9L00243;
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.Teicya.Okonomi) > 230)
+                {
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG00243001] + "\"" + "})";
+                }
 
-        private SC9L00243Controller SC9L00243
-        {
-            get { return _SC9L00243 ?? (_SC9L00243 = new SC9L00243Controller()); }
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                this.Context.Start();
+
+                // お好み更新
+                l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
+
+                // 来店者情報登録
+                VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
+                faceData.CdRtt = data.CdRtt;
+                faceData.FaceChipList = data.Comstore.FaceList;
+                l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+
+                // 呈茶実績登録
+                ServingResultInfo servingResultInfo = new ServingResultInfo();
+                servingResultInfo.RttCd = data.CdRtt;
+                servingResultInfo.RchipNo = data.ChipNo;
+                servingResultInfo.TAreaCd = string.Empty;
+                servingResultInfo.TableNo = string.Empty;
+
+                List<CustomerInfoArray> customerInfoArrayList = new List<CustomerInfoArray>();
+
+                l0Context.TeicyaService.SetJisseki(UserInfo.CdKaisya, UserInfo.CdSyozoTen, servingResultInfo);
+
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                return "OK:";
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                return ex.Message;
+            }
         }
 
         /// <summary>
-        /// 全部品のデータを一括で読み込みます。
+        /// 予約情報画面再描画処理
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="vclCd"></param>
-        /// <param name="cstmrCd"></param>
-        /// <param name="todoId"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="yoyakuId"></param>
-        /// <param name="yoyakuDate"></param>
+        /// <param name=""></param>
         /// <returns></returns>
-        public ActionResult LoadAll(decimal rttId, decimal chipNo, string backUrl, string modeM, string modeD, string modeG, string modeT, string modeR)
+        public ActionResult ReloadReservation(decimal cdRtt)
         {
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, vclCd:{2}, cstmrCd:{3}, todoId:{4}, rttCd:{5}, yoyakuId:{6}, yoyakuDate:{7}",
-                rttId, chipNo, backUrl, modeM, modeD, modeG, modeT, modeR));
+            try
+            {
+                var watch = Stopwatch.StartNew();
 
-            var model = new DetailPartsModel();
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-            // 部品毎のデータを並行に取得
-            //Parallel.Invoke(
-            //    () => { model.OC9L00206 = OC9L00229.GetModel(null, rttId, null, null); }
-            //);
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                // 予約情報取得
+                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(cdRtt);
 
-            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return content;
+                return PartialView("_SC9L00243_Reservation", Model.Reservation);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
         }
-
         #endregion
 
         #region 非公開関数
@@ -158,6 +215,40 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return decimal.Parse(Request[name]);
             }
             return 0;
+        }
+
+        /// <summary>
+        /// 続柄区分より続柄名称を取得します。
+        /// </summary>
+        /// <param name="KbZokugara">続柄区分</param>
+        /// <returns>続柄名称</returns>
+        private string GetZokugaraName(string KbZokugara)
+        {
+            string name = "";
+            switch (KbZokugara)
+            {
+                case "0":
+                    name = "ご本人";
+                    break;
+                case "1":
+                    name = "配偶者";
+                    break;
+                case "2":
+                    name = "お子様";
+                    break;
+                case "3":
+                    name = "ご両親";
+                    break;
+                case "4":
+                    name = "ご友人";
+                    break;
+                case "9":
+                    name = "お連れ様";
+                    break;
+                default:
+                    break;
+            }
+            return name;
         }
 
         #endregion

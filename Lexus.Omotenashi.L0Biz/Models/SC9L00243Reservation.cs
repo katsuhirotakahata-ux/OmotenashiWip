@@ -33,12 +33,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
 
             StringBuilder sb = new StringBuilder();
 
-            foreach(SC9L00243ReservationDetail detail in Detail){
-                if (sb.Length > 0)
+            if (Detail != null)
+            {
+                foreach (SC9L00243ReservationDetail detail in Detail)
                 {
-                    sb.Append("/");
+                    if (sb.Length > 0)
+                    {
+                        sb.Append("/");
+                    }
+                    sb.Append(detail.MjUmokuteki);
                 }
-                sb.Append(detail.MjUmokuteki);
             }
 
             return sb.ToString();

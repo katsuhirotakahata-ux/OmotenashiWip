@@ -46,63 +46,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var dt = this.DbContext.SC9L00243Repository.GetReservation(rttCd);
 
             SC9L00243Reservation reservation = new SC9L00243Reservation();
-            reservation.TantoTs = dt.Rows[0]["KJ_MEKA"].ToString();
-            string time = dt.Rows[0]["TM_YOTEI"].ToString();
-            reservation.DtYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
-            var detailList = new List<SC9L00243ReservationDetail>();
-
-            foreach (DataRow row in dt.Rows)
+            if (dt.Rows.Count > 0)
             {
-                var detail = new SC9L00243ReservationDetail();
-                detail.CdUmokuteki = row["CD_UMOKUTEKI"].ToString();
-                detail.MjUmokuteki = row["MJ_UMOKUTEKI"].ToString();
-                detail.Content = row["MJ_MEM"].ToString();
+                reservation.TantoTs = dt.Rows[0]["KJ_MEKA"].ToString();
+                string time = dt.Rows[0]["TM_YOTEI"].ToString();
+                reservation.DtYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
+                var detailList = new List<SC9L00243ReservationDetail>();
 
-                if (detail.CdUmokuteki.Equals("10"))
+                foreach (DataRow row in dt.Rows)
                 {
-                    // L6ケア
-                    detail.ColumnName = "";
-                }
-                else if (detail.CdUmokuteki.Equals("30"))
-                {
-                    // 商談
-                    detail.ColumnName = "検討車両";
-                }
-                else if (detail.CdUmokuteki.Equals("31"))
-                {
-                    // 試乗
-                    detail.ColumnName = "試乗車両";
-                }
-                else if (detail.CdUmokuteki.Equals("43"))
-                {
-                    // L利用
-                    detail.ColumnName = "ラウンジ";
-                }
-                else if (detail.CdUmokuteki.Equals("42"))
-                {
-                    // P利用
-                    detail.ColumnName = "P利用";
-                }
-                else if (detail.CdUmokuteki.Equals("41"))
-                {
-                    // 納車
-                    detail.ColumnName = "納車";
-                }
-                else if (detail.CdUmokuteki.Equals("40"))
-                {
-                    // サービス飛込み
-                    detail.ColumnName = "試乗車両";
-                }
-                else if (detail.CdUmokuteki.Equals("99"))
-                {
-                    // その他
-                    detail.ColumnName = "その他";
+                    var detail = new SC9L00243ReservationDetail();
+                    detail.CdUmokuteki = row["CD_UMOKUTEKI"].ToString();
+                    detail.MjUmokuteki = row["MJ_UMOKUTEKI"].ToString();
+                    detail.Content = row["MJ_MEM"].ToString();
+
+                    detailList.Add(detail);
                 }
 
-                detailList.Add(detail);
+                reservation.Detail = detailList;
             }
-
-            reservation.Detail = detailList;
 
             return reservation;
         }
@@ -117,5 +79,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return this.DbContext.SC9L00243Repository.GetMjRtMemo(cstmrCd);
         }
 
+        /// <summary>
+        /// お好み情報（来店者メモ）を更新する
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="mjRtmemo">来店者メモ</param>
+        public void UpdateOkonomiJoho(decimal cstmrCd, string mjRtmemo)
+        {
+            this.DbContext.SC9L00243Repository.UpdateMjRtMemo(cstmrCd, mjRtmemo);
+        }
     }
 }

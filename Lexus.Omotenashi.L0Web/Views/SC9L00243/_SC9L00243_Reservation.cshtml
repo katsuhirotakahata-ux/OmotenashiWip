@@ -1,7 +1,7 @@
 ﻿@*来店詳細(SC9L00243) 予約情報 *@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00243Reservation
 <div class="tit">予約情報</div>
-<div class="titBtn">目的編集</div>
+<div class="titBtn" id="btnEditPurpose">目的編集</div>
 <div class="inner">
     <div class="reservation-leftbox">
         <div class="reservation-box01"><span>予約内容：</span>@Model.GetYoyakuNaiyou()</div>
@@ -20,47 +20,58 @@
     <div class="reservation-rightbox">
         <table>
             <tr>
-            @if (@Model.Detail[0].CdUmokuteki == "10")
-            {
-                <td class="column-box"><img src="../Image/infoIconDaisya_xs.png" alt="" ></td>
-                <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
-            }
-            else if (@Model.Detail[0].CdUmokuteki == "30")
-            {
-                <td class="column-box">検討車両</td>
-                <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
-            }
-            else if (@Model.Detail[0].CdUmokuteki == "31")
-            {
-                <td class="column-box">試乗車両</td>
-                <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
-            }
-            else if (@Model.Detail[0].CdUmokuteki == "43")
-            {
-                <td class="column-box">ラウンジ</td>
-                <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
-            }
-            else if (@Model.Detail[0].CdUmokuteki == "42")
-            {
-                <td class="column-box">P利用</td>
-                <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
-            }
-            else if (@Model.Detail[0].CdUmokuteki == "41")
-            {
-                <td class="column-box">納車</td>
-                <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
-            }
-            else if (@Model.Detail[0].CdUmokuteki == "40")
-            {
-                <td class="column-box">サービス飛込み(仮)</td>
-                <td class="content-box"></td>
-            }
-            else if (@Model.Detail[0].CdUmokuteki == "99")
-            {
-                <td class="column-box">その他</td>
-                <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
-            }</tr>
-            </table>
+                @if (@Model.Detail != null && @Model.Detail.Count > 0)
+                {
+                    if (@Model.Detail[0].CdUmokuteki == "10")
+                    {
+                    <td class="column-box">
+                        <img src="../Image/infoIconDaisya_xs.png" alt=""></td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    }
+                    else if (@Model.Detail[0].CdUmokuteki == "30")
+                    {
+                    <td class="column-box">検討車両</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    }
+                    else if (@Model.Detail[0].CdUmokuteki == "31")
+                    {
+                    <td class="column-box">試乗車両</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    }
+                    else if (@Model.Detail[0].CdUmokuteki == "43")
+                    {
+                    <td class="column-box">ラウンジ</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    }
+                    else if (@Model.Detail[0].CdUmokuteki == "42")
+                    {
+                    <td class="column-box">P利用</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    }
+                    else if (@Model.Detail[0].CdUmokuteki == "41")
+                    {
+                    <td class="column-box">納車</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    }
+                    else if (@Model.Detail[0].CdUmokuteki == "40")
+                    {
+                    <td class="column-box">サービス飛込み(仮)</td>
+                    <td class="content-box"></td>
+                    }
+                    else if (@Model.Detail[0].CdUmokuteki == "99")
+                    {
+                    <td class="column-box">その他</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    }
+                }
+                else
+                {
+                    <td class="column-box"></td>
+                    <td class="content-box"></td>
+                }
+
+            </tr>
+        </table>
     </div>
     <br clear="all">
 </div>

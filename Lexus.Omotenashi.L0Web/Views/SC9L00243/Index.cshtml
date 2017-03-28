@@ -25,6 +25,14 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243.js")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
 
+    <script>
+        $(function () {
+            SC9L00243.controllerPath = '@Url.Content("~/SC9L00243")';
+        });
+        // 来店者情報、呈茶情報やり取り用
+        var jsonObj = @Model.InitJsonData
+    </script>
+
     <style>
         body {
             background-image: url(../Image/background1.png);
@@ -114,8 +122,8 @@
             </div>
         </div>
         <div id="detailsbox-btn">
-            <div id="btn-box-left" class="btn-box-left">キャンセル</div>
-            <div class="btn-box-right">登　録</div>
+            <div id="btnCancel" class="btn-box-left">キャンセル</div>
+            <div id="btnRegist" class="btn-box-right">登　録</div>
         </div>
     </div>
 </body>

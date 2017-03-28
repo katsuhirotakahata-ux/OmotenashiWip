@@ -104,6 +104,48 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt.Rows[0][0].ToString();
         }
 
+        /// <summary>
+        /// 来店者メモ更新
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="mjRtmemo">来店者メモ</param>
+        public int UpdateMjRtMemo(decimal cstmrCd, string mjRtmemo)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL010T T1 ");
+                    sql.AppendLine("    SET MJ_RTMEMO = :MJ_RTMEMO ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":MJ_RTMEMO", mjRtmemo ?? string.Empty);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", cstmrCd);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL010T Update Error", ex);
+            }
+
+            return ret;
+
+        }
+
+
         #endregion
     }
 }
