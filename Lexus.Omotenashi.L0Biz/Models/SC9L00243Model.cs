@@ -50,6 +50,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string ModeR { get; set; }
 
         /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CstmrCd { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal VclCd { get; set; }
+
+        /// <summary>
+        /// 初期JSONデータ
+        /// </summary>
+        public string InitJsonData { get; set; }
+
+        /// <summary>
         /// 詳細画面共通ヘッダモデル
         /// </summary>
         public OC9L00229Model DetailCommonHeader { get; set; }

@@ -31,6 +31,7 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
         var startPageX = 0;
         var startPageY = 0;
         var oldScrollY = 0;
+        var moveValY = 0;
         
         var isLeftSwipeComp = false;
         var isRightSwipeComp = false;
@@ -81,7 +82,6 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
             if (isUpDuwn) {
                 // 上下時処理
                 // 来店チップエリアを上下にスクロールさせる
-                var moveValY;
                 if (oldScrollY == 0) {
                     moveValY = moveY - options.swipeIntervalY;
                 }
@@ -153,7 +153,7 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
                         isRightHalfSwipeComp = false;
                         $(rightTarget).css({ right: '0px' });
                     }
-                    else if (absMove < 0 && absMove > -690) {
+                    else if (absMove < 0 && absMove > -640) {
                         isRightSwipeComp = false;
                         isRightHalfSwipeComp = true;
                         $(rightTarget).css({ right: absMove + 'px' });
@@ -203,7 +203,7 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
 
                 init();
 
-                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).animate({ right: '-690px' }, { queue: false, duration: 500 });
+                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).animate({ right: '-640px' }, { queue: false, duration: 500 });
                 $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).addClass("active");
                 return;
             }

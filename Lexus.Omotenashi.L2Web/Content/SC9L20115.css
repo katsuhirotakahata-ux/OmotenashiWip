@@ -458,7 +458,7 @@ visitNotifyList */
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     width: 1540px;
     height: 160px;
-    margin: 2px auto 0px 10px;
+    margin: 0px auto 0px 10px;
     float: left;
 }
 
@@ -503,6 +503,7 @@ visitNotifyList */
     height: 30px;
     line-height: 30px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 17px;
 }
 
 .visVclPic{
@@ -1867,7 +1868,7 @@ Add */
     position: absolute;
     left: 20px;
     width: 1500px;
-    height: 160px;
+    height: 155px;
     display: -ms-flexbox;
 }
 
@@ -1912,7 +1913,7 @@ Add */
 .chip-reaction-blue {
 	position: absolute;
 	top: 0px;
-	right: -800px;
+	right: -750px;
     z-index: 15;
 }
 .chip-reaction-blue .chip-reaction-blue-box01 {
@@ -1922,7 +1923,7 @@ Add */
 }
 .chip-reaction-blue .chip-reaction-blue-box02 {
 	float: left;
-	width: 800px;
+	width: 750px;
 	height: 153px;
 	font-size: 29px;
 	font-weight: bold;
