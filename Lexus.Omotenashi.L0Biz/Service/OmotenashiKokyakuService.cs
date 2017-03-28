@@ -253,7 +253,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 kbType = "17";
             }
-            else
+            else if (KbSyutokuMoto == "1")
             {
                 if (KbSyryskbt != "6")
                 {
