@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #region メソッド
 
-        #region 受付行先情報取得
+        #region 店内フロア一覧取得
         /// <summary>
         /// 受付画面で利用する行先エリア情報を取得して返却する
         /// </summary>
@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
 
             // SQL生成
-            sb.AppendLine("-- 受付行先情報取得(AC9L30335-1) --");
+            sb.AppendLine("-- 店内フロア一覧取得(AC9L30335-1) --");
             sb.AppendLine("SELECT");
             sb.AppendLine("  CD_TFLOOR,");
             sb.AppendLine("  CD_TAREA,");
