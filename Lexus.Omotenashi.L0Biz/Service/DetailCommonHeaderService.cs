@@ -45,18 +45,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             DetailCommonHeaderDTO dto = null;
 
             // 引数チェック
-            if (yoyakuCd == null && rttCd == null && (vclCd == null || cstmrCd == null))
+            if (!CheckId(yoyakuCd) && !CheckId(rttCd) && (!CheckId(cstmrCd) && !CheckId(vclCd)))
             {
                 throw new ArgumentException("引数エラー");
             }
 
-            if (rttCd != null)
+            if (CheckId(rttCd))
             {
                 // 来店通知
                 // 来店通知情報取得
                 dto = this.DbContext.DetailCommonHeader.GetRaitenInfo(rttCd.Value);
             }
-            else if (yoyakuCd != null)
+            else if (CheckId(yoyakuCd))
             {
                 // 予約
                 // 来店予定リストDB情報取得
@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto = this.DbContext.DetailCommonHeader.GetOmotenashiInfo(vclCd.Value, cstmrCd.Value, tenpoCd);
 
                 // 共通関数を使用して、eケア有無フラグの設定を行う
-                List<CustomerDetailsECareModel> eCareList = this.ServiceContext.ECareService.GetECareList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
+                List<CustomerDetailsECareModel> eCareList = this.ServiceContext.ECareService.GetECareList(dto.CdKaisya, tenpoCd, dto.CdVcl, dto.CdCstmr);
                 if (eCareList == null || !eCareList.Any())
                 {
                     dto.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.Off;
@@ -145,7 +145,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.FgDaisya = "1";
             }
 
-            if(ryuuiList.Count > 0){
+            if (ryuuiList.Count > 0)
+            {
                 model.FgRyuui = "1";
             }
 
@@ -156,6 +157,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             model.CdCstmr = dto.CdCstmr;
             model.CdVcl = dto.CdVcl;
+        }
+
+        /// <summary>
+        /// IDチェック(null か 0 ならfalse)
+        /// </summary>
+        /// <param name="id">ID</param>
+        /// <returns>True/False</returns>
+        private bool CheckId(decimal? id)
+        {
+            if (id == null || id == 0)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }
