@@ -161,6 +161,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\OC9L00406.css" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\calendarDayButton.png" />
     <Content Include="Image\calendarDayButton2.png" />
@@ -275,6 +276,8 @@
     <Content Include="Image\setting.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Image\visitdate_select.png" />
+    <Content Include="Image\visitdate_select_check.png" />
     <Content Include="Scripts\Common.js" />
     <Content Include="Scripts\OC9L00203.js" />
     <Content Include="Scripts\OC9L00204.js" />
@@ -292,6 +295,7 @@
     <Content Include="Scripts\OC9L00216.js" />
     <Content Include="Scripts\OC9L00217.js" />
     <Content Include="Scripts\OC9L00221.js" />
+    <Content Include="Scripts\OC9L00406.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
