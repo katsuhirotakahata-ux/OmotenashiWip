@@ -134,6 +134,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\CommonController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
     <Compile Include="Controllers\OC9L00102Controller.cs" />

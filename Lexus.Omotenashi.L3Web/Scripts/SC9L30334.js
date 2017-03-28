@@ -142,7 +142,7 @@ var app = {
                     }
                     else
                     {
-                        log.error(response, '初期データ取得失敗');
+                        Common.errorLog("GetData 失敗");
                     }
 
                     $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
@@ -174,13 +174,23 @@ var app = {
                 if (response === L3Const2.ERR_CODE.SUCCESS) {
                 }
                 else {
-                    log.error(response, '退店キャンセル処理API失敗');
-                    alert(L30334Model.Setting.ErrMsg + response);
+
+                    // リスト選択色解除
+                    L30334Biz.tr_default("#resultTblDetail");
+
+                    // エラー処理
+                    Common.errorLog('退店キャンセル処理API失敗');
+                    L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
                 }
             });
             p.fail(function (response) {
-                log.error(response, '退店キャンセル処理API失敗');
-                alert(L30334Model.Setting.ErrMsg + response);
+
+                // リスト選択色解除
+                L30334Biz.tr_default("#resultTblDetail");
+
+                // エラー処理
+                Common.errorLog('退店キャンセル処理API失敗');
+                L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
             });
             p.always(function (response) {
                 /* 処理中パネル非表示 */

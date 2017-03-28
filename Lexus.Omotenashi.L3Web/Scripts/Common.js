@@ -245,3 +245,41 @@ Common.convertHankakuKana = function(text, maxLength) {
     text.setSelectionRange(cp, cp);
   }
 };
+
+
+// サーバのログファイルにトレースログを出力する。
+Common.traceLog = function (message) {
+    _writeLog(0, message);
+};
+
+// サーバのログファイルに情報ログを出力する。
+Common.infoLog = function (message) {
+    _writeLog(1, message);
+};
+
+// サーバのログファイルにエラーログを出力する。
+Common.errorLog = function (message) {
+    _writeLog(2, message);
+};
+
+// ログ出力用のプライベート関数。
+// traceLog(), infoLog(), errorLog() 以外から呼んではいけない。
+function _writeLog(level, message) {
+    var urlPath = location.pathname;
+    var regex = new RegExp("^(/L\\d/)");
+    var matched = regex.exec(urlPath);
+    var prefix = "/";
+    if (matched != null) {
+        prefix = matched[1];
+    }
+    var postPath = prefix + "Common/WriteClientLog";
+
+    $.ajax({
+        type: "POST",
+        url: postPath,
+        data: {
+            "level": level,
+            "message": message
+        }
+    });
+}
