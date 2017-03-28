@@ -20,5 +20,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns>お好み情報（来店者メモ）</returns>
         string GetOkonomiJoho(decimal cstmrCd);
+
+        /// <summary>
+        /// お好み情報（来店者メモ）を更新する
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="mjRtmemo">来店者メモ</param>
+        void UpdateOkonomiJoho(decimal cstmrCd, string mjRtmemo);
+
     }
 }

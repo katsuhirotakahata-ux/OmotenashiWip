@@ -234,6 +234,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Invalid value of argument [CdCstmr]");
             }
+            if (!string.IsNullOrEmpty(KjSyamei)) {
+                KjSyamei = ToDBC(KjSyamei).ToUpper();
+            }
 
             string kbType = "";
 
@@ -465,6 +468,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 MjLkaoimg = target.MjLkaoimg,
                 MjRtmemo = target.MjRtmemo 
             };
+        }
+
+        /// <summary>
+        /// 全角を半角に変換
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        private String ToDBC(String input)
+        {
+            char[] c = input.ToCharArray();
+            for (int i = 0; i < c.Length; i++)
+            {
+                if (c[i] == 12288)
+                {
+                    c[i] = (char)32;
+                    continue;
+                }
+                if (c[i] > 65280 && c[i] < 65375)
+                    c[i] = (char)(c[i] - 65248);
+            }
+            return new String(c);
         }
 
         #endregion
