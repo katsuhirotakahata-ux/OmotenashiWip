@@ -466,6 +466,11 @@
     <Content Include="Image\SC9L30302\Teicya1.png" />
     <Content Include="Image\SC9L30305\back2.png" />
     <Content Include="Image\SC9L30305\walk1.png" />
+    <Content Include="Image\SC9L30332\AreaHeader1.png" />
+    <Content Include="Image\SC9L30332\button_blue1.png" />
+    <Content Include="Image\SC9L30332\scbtn1.png" />
+    <Content Include="Image\SC9L30332\SCtitle.png" />
+    <Content Include="Image\SC9L30332\Taiten1.png" />
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30337\check.png" />
     <Content Include="Image\SC9L30337\companion.jpg" />
@@ -589,7 +594,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Image\SC9L30332\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
