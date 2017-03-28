@@ -111,7 +111,6 @@ var L30337Const;
 
                 if ((attr.outTime != null) && (new Date() < attr.outTime)) {
 
-                    alert(attr.outTime);
                     // 作業遅延判定.
                     warning.removeData('type');
                     warning.data('type', 2);
