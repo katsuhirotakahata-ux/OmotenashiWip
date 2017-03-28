@@ -248,7 +248,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.RttCd = Int32.Parse(rttid);
                 va.ChipNo = Int32.Parse(chipNo);
                 va.TAreaCd = dstTArea;
-                va.TSijiFlag = Boolean.Parse(tsiji);
+                va.TSijiFlag = false;
                 ret = Context.SC9L30332.MoveVisitor(this.cp, va, orgTArea);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Move prevTArea[{0}] -> nextTArea[{1}]", orgTArea, dstTArea)));
 

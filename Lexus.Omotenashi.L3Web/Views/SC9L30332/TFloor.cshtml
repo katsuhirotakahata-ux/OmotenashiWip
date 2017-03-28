@@ -4,7 +4,7 @@
 @foreach (var tfloor in Model.tFloor)
 {
     string id = tfloor.cdTFloor;
-    <div id="TFloorChip_@id" tFloor ="@id" tArea="@tfloor." class="TFloorChipArea">
+    <div id="TFloorChip_@id" tFloor="@id" tArea="@tfloor." class="TFloorChipArea">
     @foreach (var chips in tfloor.chip)
     {
         @Html.Partial("_SC9L30337", chips)
