@@ -122,8 +122,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.Context);
 
-                if (aData.CustomerInfoArray == null)
-                    aData.CustomerInfoArray = new CustomerInfoArray[]{};
+                if (aData.CustomerTeicyaInfoArray == null)
+                    aData.CustomerTeicyaInfoArray = new CustomerTeicyaInfo[] { };
 
                 IEnumerable<UpdateCustomerModel> before = L0Service.SendNotifyUpdateCustomerInfoService.GetUpdateCustomerInfo(kaisyaCd, tenpoCd, aData.RttCd, aData.RchipNo).ToList();
                 ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, aData);
