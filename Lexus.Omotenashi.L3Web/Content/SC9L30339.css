@@ -36,13 +36,15 @@
     margin: 9px auto;
     position: relative;
     box-sizing: content-box;
-    background-image: url(../Image/visitdate_select.png);
+    background-color: #DDD;
+    background-image: url(../Image/SC9L30339/visitdate_select.png);
     background-repeat: no-repeat;
     background-size: cover;
     border: 3px solid #DDD;
     border-radius: 20px;
     color: #000;
     overflow: hidden;
+    -ms-user-select: none;
 }
 
 .retTimeDlg .drumroll ul {
@@ -50,7 +52,6 @@
     position: absolute;
     z-index: 2;
     text-align: center;
-    user-select: none;
     font-size: 1.2em;
 }
 
@@ -80,8 +81,9 @@
     z-index: 1;
     position: absolute;
     top: 56px;
-    background-image: url(../Image/visitdate_select_check.png);
+    background-image: url(../Image/SC9L30339/visitdate_select_check.png);
     background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .retTimeDlg .ui-dialog-buttonpane{
@@ -98,7 +100,12 @@
     width: 40%;
     margin-left: 5%;
     margin-right: 5%;
-    background: linear-gradient(to bottom, #36d, #248 50%, #36d);
+    background-color: #888;
+    background-image: url(../Image/button_blue.png);
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: cover;
+    border-radius: 10px;
     border: 0;
     color: #FFF;
 }
