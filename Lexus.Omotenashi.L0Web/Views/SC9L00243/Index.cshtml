@@ -23,14 +23,28 @@
     @Scripts.Render("~/bundles/jqueryui")
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
 
     <script>
-        $(function () {
-            SC9L00243.controllerPath = '@Url.Content("~/SC9L00243")';
-        });
+        // 引数退避
+        SC9L00243.rttId = @Model.CdRtt;
+        SC9L00243.chipNo = @Model.ChipNo;
+        SC9L00243.backUrl = '@Model.BackUrl';
+        SC9L00243.modeM = '@Model.ModeM';
+        SC9L00243.modeD ='@Model.ModeD';
+        SC9L00243.modeG = '@Model.ModeG';
+        SC9L00243.modeT = '@Model.ModeT';
+        SC9L00243.modeR = '@Model.ModeR';
+
+        // 顧客ID
+        SC9L00243.cstmrCd = @Model.CstmrCd;
+
+        // パス
+        SC9L00243.controllerPath = '@Url.Content("~/SC9L00243")';
+
         // 来店者情報、呈茶情報やり取り用
-        var jsonObj = @Model.InitJsonData
+        SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
     </script>
 
     <style>

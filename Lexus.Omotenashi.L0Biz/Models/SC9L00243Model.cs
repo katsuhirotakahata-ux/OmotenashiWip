@@ -83,5 +83,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 呈茶情報
         /// </summary>
         public SC9L00243Teicya Teicya { get; set; }
+
+        /// <summary>
+        /// Jsonデータ
+        /// </summary>
+        public SC9L00243JsonData Json { get; set; }
     }
 }
