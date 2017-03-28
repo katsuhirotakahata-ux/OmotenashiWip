@@ -72,14 +72,11 @@ var L30337Const;
         Load: function () {
 
             // クリックイベント付与.
-            $('.imgCompanionBtn').off('click');
-            $('.imgClose').off('click');
-            $('.divChip').off('click');
-            $('.divWarning').off('click');
-            $('.imgCompanionBtn').on('click', L30337.onClickCompanion);
-            $('.imgClose').on('click', L30337.onClickCloseCompanion);
-            $('.divChip').on('click', L30337.onClickChip);
-            $('.divWarning').on('click', L30337.onClickWarning);
+            $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
+            $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
+            $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
+            $('.L30337-divCompanionList').on('click', L30337.onClickCompanionList);
+            $('.L30337-divWarning').on('click', L30337.onClickWarning);
         },
 
         /**
@@ -88,50 +85,59 @@ var L30337Const;
         onIntervalCheckWarning: function () {
 
             // 警告判定.
-            $('.divChip').each(function (aIndex, aElement) {
+            $('.L30337-divChip').each(function (aIndex, aElement) {
 
                 var chip = $(aElement);
-                var attr = L30337.getChipCustomAttributes(chip);
 
-                var warning = chip.children('.divWarning');
-                var warningText = warning.children('span');
-                var check = chip.children('.imgCheck');
+                var warning = chip.children('.L30337-divWarning');
+                var check = chip.children('.L30337-imgCheck');
                 var warningType = warning.data('type');
 
                 if ((warningType == 1) || (warningType == 2)) {
 
                     // 作業完了 or 作業遅延表示中は何もしない.
                     return true;
-
-                } else if ((warningType == 3) && ((!check.hasClass('hidden')))) {
-
-                    // 再呈茶表示中 and 作業完了済みの場合は何もしない.
-                    return true;
                 }
 
-                if ((attr.outTime != null) && (new Date() < attr.outTime)) {
+                var attr = L30337.getChipCustomAttributes(chip);
+                var spnDelayed = warning.children('.L30337-spnDelayed');
+                var spnTeaTime = warning.children('.L30337-spnTeaTime');
+                if (!attr.checkCompleted) {
 
-                    // 作業遅延判定.
-                    warning.removeData('type');
-                    warning.data('type', 2);
-                    warningText.html('作業遅延');
+                    // 未完了の場合のみ作業遅延確認.
+                    if ((attr.outTime != null) && (!attr.checkDelayed) && (attr.outTime < new Date())) {
 
-                } else if ((attr.teaTime != null) && (new date() < attr.teaTime)) {
+                        // 作業遅延.
+                        warning.removeClass('L30337-hidden');
+                        warning.data('type', 2);
+                        spnDelayed.removeClass('L30337-hidden');
+                        
+                        // 再呈茶を非表示.
+                        if (warningType == 3) {
 
-                    // 再呈茶判定.
-                    warning.removeData('type');
+                            spnTeaTime.addClass('L30337-hidden');
+                        }
+
+                        return true;
+                    }
+                }
+
+                if ((attr.teaTime != null) && (!attr.checkTeaTime) && (attr.teaTime < new Date())) {
+
+                    // 再呈茶.
+                    warning.removeClass('L30337-hidden');
                     warning.data('type', 3);
-                    warningText.html('再呈茶');
+                    spnTeaTime.removeClass('L30337-hidden');
                 }
             });
         },
 
         /**
-         * チップクリックイベント.
+         * チップダブルクリックイベント.
          *
          * @param {Object} aEvent イベント要素
          */
-        onClickChip: function (aEvent) {
+        onDblClickChip: function (aEvent) {
 
             var chip = $(aEvent.currentTarget);
 
@@ -154,35 +160,44 @@ var L30337Const;
 
             var warning = $(aEvent.currentTarget);
             var warningType = warning.data('type');
-            var chip = warning.parents('.divChip');
-
-            // 既存種別をクリア.
-            warning.removeData('type');
-            warning.data('type', 0);
+            var chip = warning.parents('.L30337-divChip');
 
             // 警告を非表示.
-            warning.addClass('hidden');
+            warning.addClass('L30337-hidden');
+            warning.data('type', 0);
 
             // カスタム属性取得.
             var attr = L30337.getChipCustomAttributes(chip);
 
-            // 再呈茶以外の場合は再呈茶判定.
-            if (warningType != 3) {
+            if (warningType == 3) {
 
-                // 次回呈茶時間取得.
-                if ((attr.teaTime) && (new Date() < attr.teaTime)) {
+                // 再呈茶の場合.
+                chip.data('checkTeaTime', 'True');
+                warning.children('.L30337-spnTeaTime').addClass('L30337-hidden');
+
+            } else {
+
+                // 再呈茶判定.
+                if ((attr.teaTime) && (!attr.checkTeaTime) && (attr.teaTime < new Date())) {
 
                     // 警告を再表示.
-                    warning.removeClass('hidden');
-                    warning.children('span').html('再呈茶');
-                    warning.removeData('type');
+                    warning.removeClass('L30337-hidden');
                     warning.data('type', 3);
+                    warning.children('.L30337-spnTeaTime').removeClass('L30337-hidden');
                 }
 
                 // 作業完了の場合はチェックマーク表示.
                 if (warningType == 1) {
 
-                    warning.siblings('.imgCheck').removeClass('hidden');
+                    warning.siblings('.L30337-imgCheck').removeClass('L30337-hidden');
+                    chip.data('checkCompleted', 'True');
+                    warning.children('.L30337-spnCompleted').addClass('L30337-hidden');
+
+                } else {
+
+                    // 作業遅延の場合.
+                    chip.data('checkDelayed', 'True');
+                    warning.children('.L30337-spnDelayed').addClass('L30337-hidden');
                 }
 
             }
@@ -197,14 +212,24 @@ var L30337Const;
         },
 
         /**
+         * 同伴者一覧クリックイベント.
+         *
+         * @param  {Object} aEvent イベント要素
+         */
+        onClickCompanionList: function (aEvent) {
+
+            aEvent.stopPropagation();
+        },
+
+        /**
          * 同伴者ボタンクリックイベント.
          *
          * @param  {Object} aEvent イベント要素
          */
         onClickCompanion: function (aEvent) {
 
-            var chip = $(aEvent.target).parents('.divChip');
-            var list = chip.children('.divCompanionList');
+            var chip = $(aEvent.target).parents('.L30337-divChip');
+            var list = chip.children('.L30337-divCompanionList');
 
             if (list) {
 
@@ -217,28 +242,30 @@ var L30337Const;
 
                 if (y < L30337Const.C_NO_MIN_TOP_OFFSET) {
 
-                    list.addClass('bottom');
+                    list.addClass('L30337-bottom');
 
                 } else {
 
-                    list.addClass('top');
+                    list.addClass('L30337-top');
                 }
 
                 if (x < L30337Const.C_NO_MIN_LEFT_OFFSET) {
 
-                    list.addClass('right');
+                    list.addClass('L30337-right');
 
                 } else {
 
-                    list.addClass('left');
+                    list.addClass('L30337-left');
                 }
 
                 // 同伴者一覧を表示.
-                list.removeClass('displayNone');
+                list.removeClass('L30337-displayNone');
 
                 // チップ本体のドラッグ無効化.
                 //chip.draggable('disable');
             }
+
+            aEvent.stopPropagation();
         },
 
         /**
@@ -248,17 +275,17 @@ var L30337Const;
          */
         onClickCloseCompanion: function (aEvent) {
 
-            var chip = $(aEvent.target).parents('.divChip');
-            var list = chip.children('.divCompanionList');
+            var chip = $(aEvent.target).parents('.L30337-divChip');
+            var list = chip.children('.L30337-divCompanionList');
 
             if (list) {
 
                 // 同伴者一覧を非表示.
-                list.addClass('displayNone');
-                list.removeClass('top');
-                list.removeClass('right');
-                list.removeClass('bottom');
-                list.removeClass('left');
+                list.addClass('L30337-displayNone');
+                list.removeClass('L30337-top');
+                list.removeClass('L30337-right');
+                list.removeClass('L30337-bottom');
+                list.removeClass('L30337-left');
 
                 // チップ本体のドラッグ有効化.
                 //chip.draggable('enable');
@@ -270,20 +297,80 @@ var L30337Const;
          *
          * @param  {Object} aChip チップ要素
          *
-         * @return {Object} id      ID
-         *                  chipNo  チップNO
-         *                  teaTime 次回呈茶時間
-         *                  outTime 引渡／戻り時間
+         * @return {Object} id             ID
+         *                  chipNo         チップNO
+         *                  customerNo     カスタマーNO
+         *                  chipType       チップ種別
+         *                  floorCode      フロアコード
+         *                  areaCode       エリアコード
+         *                  tableNo        テーブルNO
+         *                  teaTime        次回呈茶時間
+         *                  outTime        引渡／戻り時間
+         *                  checkCompleted 完了確認フラグ
+         *                  checkDelayed   遅延確認フラグ
+         *                  checkTeaTime   呈茶確認フラグ
          */
         getChipCustomAttributes: function (aChip) {
 
             var id = aChip.data('id');
             var chipNo = aChip.data('chip-no');
+            var customerNo = aChip.data('customer-no');
+            var chipType = aChip.data('chip-type');
+            var floorCode = aChip.data('floor-code');
+            var areaCode = aChip.data('area-code');
+            var tableNo = aChip.data('table-no');
             var teaTime = (aChip.data('tea-time') != '') ? new Date(aChip.data('tea-time')) : null;
             var outTime = (aChip.data('out-time') != '') ? new Date(aChip.data('out-time')) : null;
+            var checkCompleted = (aChip.data('check-completed') == 'True');
+            var checkDelayed = (aChip.data('check-delayed') == 'True');
+            var checkTeaTime = (aChip.data('check-tea-time') == 'True');
 
-            return { id: id, chipNo: chipNo, teaTime: teaTime, outTime: outTime };
-        }
+            return {
+                id: id, chipNo: chipNo, customerNo: customerNo, chipType: chipType,
+                floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
+                teaTime: teaTime, outTime: outTime,
+                checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime };
+        },
+
+        /**
+         * IdとチップNoからカスタム属性を取得.
+         *
+         * @param  {Number} aId            ID
+         * @param  {Number} aChipNo        チップNO
+         *
+         * @return {Object} id             ID
+         *                  chipNo         チップNO
+         *                  customerNo     カスタマーNO
+         *                  chipType       チップ種別
+         *                  floorCode      フロアコード
+         *                  areaCode       エリアコード
+         *                  tableNo        テーブルNO
+         *                  teaTime        次回呈茶時間
+         *                  outTime        引渡／戻り時間
+         *                  checkCompleted 完了確認フラグ
+         *                  checkDelayed   遅延確認フラグ
+         *                  checkTeaTime   呈茶確認フラグ
+         */
+        getCustomAttributes: function (aId, aChipNo) {
+
+            var chip = null;
+
+            // 対象チップ検索.
+            $('.L30337-divChip').each(function (aIndex, aElement) {
+
+                var _chip = $(aElement);
+                var id = _chip.data('id');
+                var chipNo = _chip.data('chip-no');
+
+                if (id == aId && chipNo == aChipNo) {
+
+                    chip = _chip;
+                    return false;
+                }
+            });
+
+            return (chip) ? L30337.getChipCustomAttributes(chip) : null;
+        },
     }
 })();
 

@@ -10,9 +10,8 @@
     if (Model.OutTime.HasValue)
     {
         // 現在日付取得.
-        var today = new DateTime().Date;
         var outday = Model.OutTime.Value;
-        if (today.Equals(outday.Date))
+        if (DateTime.Today.Equals(outday.Date))
         {
             dateTime = outday.ToString("HH:mm");
         }
@@ -28,11 +27,11 @@
     {
         warningType = 1;
     }
-    else if ((Model.OutTime.HasValue) && (new DateTime() < Model.OutTime.Value) && (!Model.IsCheckDelayed))
+    else if ((Model.OutTime.HasValue) && (Model.OutTime.Value < DateTime.Now) && (!Model.IsCheckDelayed))
     {
         warningType = 2;
     }
-    else if ((Model.NextTeaTime.HasValue) && (new DateTime() < Model.NextTeaTime.Value) && (!Model.IsCheckTeaTime))
+    else if ((Model.NextTeaTime.HasValue) && (Model.NextTeaTime.Value < DateTime.Now) && (!Model.IsCheckTeaTime))
     {
         warningType = 3;
     }
@@ -41,86 +40,92 @@
     var teaTime = (Model.NextTeaTime.HasValue) ? Model.NextTeaTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
 }
 
-<div id="L30337-chip-@Model.Id-@Model.ChipNo" class="divChip@((Model.IsNameColorChanged) ? " detailed" : "")@((isMain) ? "" : " copy")"
-    data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-out-time="@outTime" data-tea-time="@teaTime">
-    <div class="divChipSub">
-        <table class="tblChip">
+<div class="L30337-divChip@((Model.IsNameColorChanged) ? " L30337-detailed" : "")@((isMain) ? "" : " L30337-copy")"
+    data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-customer-no="@Model.CustomerNo" data-chip-type="@Model.ChipType"
+    data-floor-code="@Model.FloorCode" data-area-code="@Model.AreaCode" data-table-no="@Model.TableNo"
+    data-out-time="@outTime" data-tea-time="@teaTime"
+    data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime">
+    <div class="L30337-divChipSub">
+        <table class="L30337-tblChip">
             <tr>
-                <td rowspan="4" class="tdImg">
-                    <div class="divImgWrap">
-                        <img class="imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
-                        <img class="imgCompanionBtn@((Model.Companions.Count() <= 1) ? " hidden" : "")" src="/Image/SC9L30337/companion.jpg" draggable="false"  alt="お連れ様" />
-                        <div class="divPorpaseWrap">
+                <td rowspan="4" class="L30337-tdImg">
+                    <div class="L30337-divImgWrap">
+                        <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
+                        <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="/Image/SC9L30337/companion.png" draggable="false"  alt="お連れ様" />
+                        <div class="L30337-divPorpaseWrap">
                             <span>@Model.Purpose</span>
                         </div>
                     </div>
                 </td>
-                <td colspan="3" class="tdName">
+                <td colspan="3" class="L30337-tdName">
                     <span>@Model.Name</span>
                 </td>
-                <td class="tdMrMs">
+                <td class="L30337-tdMrMs">
                     <span>様</span>
                 </td>
             </tr>
             <tr>
-                <td colspan="2" class="tdModel">
-                    <div class="divModelWrap">
+                <td colspan="2" class="L30337-tdModel">
+                    <div class="L30337-divModelWrap">
                         <span>@Model.Vehicle</span>
-                        <div class="divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " hidden" : "")">
+                        <div class="L30337-divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " L30337-hidden" : "")">
                             <span>@Model.ScName</span>
                         </div>
                     </div>
                 </td>
-                <td colspan="2" class="tdNumber">
+                <td colspan="2" class="L30337-tdNumber">
                     <span>@Model.Number</span>
                 </td>
             </tr>
             <tr>
-                <td colspan="4" class="tdNote">
+                <td colspan="4" class="L30337-tdNote">
                     <span>@Model.Note</span>
                 </td>
             </tr>
             <tr>
-                <td class="tdEndTitle">
+                <td class="L30337-tdEndTitle">
                     <span>@((Model.IsOuted) ? "戻り" : "引渡")</span>
                 </td>
-                <td colspan="3" class="tdEndDateTime">
+                <td colspan="3" class="L30337-tdEndDateTime">
                     <span>@dateTime</span>
                 </td>
             </tr>
         </table>
-        <div class="divCopyChip">
+        <div class="L30337-divCopyChip">
+            <img class="L30337-imgCopyIcon" src="/Image/SC9L30337/copy.png" draggable="false" />
             <span>同伴者</span>
         </div>
     </div>
-    <img class="imgCheck@((Model.IsCompleted && Model.IsCheckCompleted) ? "" : " hidden")" src="/Image/SC9L30337/check.png" draggable="false" />
-    <div class="divWarning@((0 < warningType) ? "" : " hidden")" data-type="@warningType">
-        <span>@((warningType == 1) ? "作業完了" : (warningType == 2) ? "作業遅延" : (warningType == 3) ? "再呈茶" : "")</span>
+    <img class="L30337-imgCheck@((Model.IsCompleted && Model.IsCheckCompleted) ? "" : " L30337-hidden")" src="/Image/SC9L30337/check.png" draggable="false" />
+    <div class="L30337-divWarning@((0 < warningType) ? "" : " L30337-hidden")" data-type="@warningType">
+        <span class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</span>
+        <span class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</span>
+        <span class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</span>
     </div>
 
     @if (1 < Model.Companions.Count())
     {
-        <div class="divCompanionList displayNone">
+        <div class="L30337-divCompanionList L30337-displayNone">
             <table>
                 <tr>
                     <td>
-                        <div class="divSubCompanionList">
-                            <table class="tblCompanionList">
+                        <div class="L30337-divSubCompanionList">
+                            <table class="L30337-tblCompanionList">
                                 <tr>
 
                                     @foreach (var companion in Model.Companions)
                                     {
                                         var path = (string.IsNullOrEmpty(companion.ImagePath)) ? "/Image/Common/FaceNoImage.jpg" : companion.ImagePath;
                                         <td>
-                                            <img class="imgCompanionIcon" src="@path" alt="顔写真" data-custoner-no="@companion.CustomerNo" />
+                                            <img class="L30337-imgCompanionIcon" src="@path" alt="顔写真" data-custoner-no="@companion.CustomerNo" />
                                         </td>
                                     }
                                 </tr>
                             </table>
                         </div>
                     </td>
-                    <td class="tdCompanionClose">
-                        <img class="imgClose" src="/Image/SC9L30337/check.png" draggable="false" />
+                    <td class="L30337-tdCompanionClose">
+                        <img class="L30337-imgClose" src="/Image/SC9L30337/close.png" draggable="false" />
                     </td>
                 </tr>
             </table>

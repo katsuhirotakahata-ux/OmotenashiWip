@@ -473,7 +473,9 @@
     <Content Include="Image\SC9L30332\Taiten1.png" />
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30337\check.png" />
-    <Content Include="Image\SC9L30337\companion.jpg" />
+    <Content Include="Image\SC9L30337\close.png" />
+    <Content Include="Image\SC9L30337\companion.png" />
+    <Content Include="Image\SC9L30337\copy.png" />
     <Content Include="Image\SC9L30339\visitdate_select.png" />
     <Content Include="Image\SC9L30339\visitdate_select_check.png" />
     <Content Include="Image\tabHeader.png" />

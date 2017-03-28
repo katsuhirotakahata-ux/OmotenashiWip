@@ -1,26 +1,26 @@
 ﻿/* 共通 */
-.hidden {
+.L30337-hidden {
     visibility: hidden;
 }
-.displayNone {
+.L30337-displayNone {
     display: none;
 }
-.top {
+.L30337-top {
     top: -2px;
 }
-.right {
+.L30337-right {
     right: -2px;
 }
-.bottom {
+.L30337-bottom {
     bottom: -2px;
 }
-.left {
+.L30337-left {
     left: -2px;
 }
 
 
 /* 全体 */
-.divChip {
+.L30337-divChip {
     position: relative;
     height: 100px;
     width: 260px;
@@ -34,81 +34,81 @@
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
 }
-.divChip td {
+.L30337-divChip td {
     padding: 0px;
 }
-.divChipSub {
+.L30337-divChipSub {
     position: absolute;
     top: 4px;
     right: 4px;
     bottom: 4px;
     left: 4px;
 }
-.tblChip {
+.L30337-tblChip {
     height: 100%;
     width: 100%;
 }
-.tblChip tr:first-child {
+.L30337-tblChip tr:first-child {
     height: 24px;
 }
-.tblChip tr {
+.L30337-tblChip tr {
     height: 19px;
 }
 
-.tdImg {
+.L30337-tdImg {
     height: 88px;
     width: 92px;
 }
-.tdName, .tdModel, .tdNote, .tdEndtitle {
+.L30337-tdName, .L30337-tdModel, .L30337-tdNote, .L30337-tdEndtitle {
     text-align: left;
 }
-.tdMrMs, .tdNumber, .tdEndDateTime {
+.L30337-tdMrMs, .L30337-tdNumber, .L30337-tdEndDateTime {
     text-align: right;
 }
-.tdName {
+.L30337-tdName {
     width: auto;
     font-size: 19px;
     vertical-align: bottom;
 }
-.tdMrMs {
+.L30337-tdMrMs {
     width: 18px;
     vertical-align: bottom;
 }
-.tdModel {
+.L30337-tdModel {
     width: 98px;
 }
-.tdNumber {
+.L30337-tdNumber {
     width: 36px;
 }
-.tdNote {
+.L30337-tdNote {
     color: #DABA24;
 }
-.tdEndTitle {
+.L30337-tdEndTitle {
     width: 38px;
 }
-.tdEndDateTime {
+.L30337-tdEndDateTime {
     width: auto;
     text-align: center;
 }
 
 
 /* 画像 */
-.divImgWrap {
+.L30337-divImgWrap {
     position: relative;
     height: 88px;
     width: 88px;
 }
-.imgUserIcon {
+.L30337-imgUserIcon {
     height: 88px;
     width: 88px;
 }
-.imgCompanionIcon {
+.L30337-imgCompanionIcon {
     height: 88px;
     width: 88px;
 }
 
 /* 同伴者 */
-.imgCompanionBtn {
+.L30337-imgCompanionBtn {
     position: absolute;
     left: 2px;
     bottom: 32px;
@@ -118,7 +118,7 @@
 }
 
 /* 目的 */
-.divPorpaseWrap {
+.L30337-divPorpaseWrap {
     position: absolute;
     left: 0px;
     bottom: 0px;
@@ -127,20 +127,20 @@
     background-color: #404040;
     text-align: center;
 }
-.divPorpaseWrap > span {
+.L30337-divPorpaseWrap > span {
     height: 30px;
     line-height: 30px;
 }
 
 /* 型式 */
-.divModelWrap {
+.L30337-divModelWrap {
     position: relative;
     height: 100%;
     width: 100%;
 }
 
 /* 応対SC */
-.divScWrap {
+.L30337-divScWrap {
     position: absolute;
     top: 0px;
     left: 0px;
@@ -150,13 +150,13 @@
 }
 
 /* 名前 */
-.detailed .tdName, .detailed .tdMrMs {
+.L30337-detailed .L30337-tdName, .L30337-detailed .L30337-tdMrMs {
     color: #20B715;
 }
 
 
 /* コピー */
-.divCopyChip {
+.L30337-divCopyChip {
     visibility: hidden;
     position: absolute;
     right: 0px;
@@ -167,13 +167,13 @@
     width: 156px;
     text-align: center;
 }
-.divCopyChip span {
+.L30337-divCopyChip span {
     height: 60px;
     line-height: 60px;
 }
 
 /* チェック */
-.imgCheck {
+.L30337-imgCheck {
     position: absolute;
     bottom: 2px;
     left: 0;
@@ -184,7 +184,7 @@
 }
 
 /* 警告 */
-.divWarning {
+.L30337-divWarning {
     position: absolute;
     top: 0px;
     right: 0px;
@@ -192,7 +192,7 @@
     left: 0px;
     background-color: rgba(255, 0, 0, 0.43);
 }
-.divWarning > span {
+.L30337-divWarning > span {
     position: absolute;
     height: 100px;
     width: 100%;
@@ -203,7 +203,7 @@
 }
 
 /* 同伴者リスト */
-.divCompanionList {
+.L30337-divCompanionList {
     position: absolute;
     width: auto;
     max-width: 400px;
@@ -214,10 +214,10 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
 }
-.tdCompanionClose {
+.L30337-tdCompanionClose {
     vertical-align: top;
 }
-.imgClose {
+.L30337-imgClose {
     width: 20px;
     height: 20px;
     cursor: pointer;
@@ -226,36 +226,40 @@
 }
 
 /* コピーチップ */
-.copy .divCopyChip {
+.L30337-copy .L30337-divCopyChip {
     visibility: visible;
 }
-.copy .divPorpaseWrap {
+.L30337-imgCopyIcon {
+    width: 20px;
+    height: 20px;
+}
+.L30337-copy .L30337-divPorpaseWrap {
     visibility: hidden;
 }
-.copy .divModelWrap {
+.L30337-copy .L30337-divModelWrap {
     visibility: hidden;
 }
-.copy .tdNumber {
+.L30337-copy .L30337-tdNumber {
     visibility: hidden;
 }
-.copy .tdNote {
+.L30337-copy .L30337-tdNote {
     visibility: hidden;
 }
-.copy .tdEndTitle {
+.L30337-copy .L30337-tdEndTitle {
     visibility: hidden;
 }
-.copy .tdEndDateTime {
+.L30337-copy .L30337-tdEndDateTime {
     visibility: hidden;
 }
-.copy .imgCompanion {
+.L30337-copy .L30337-imgCompanionBtn {
     visibility: hidden;
 }
-.copy .divCheckWrap {
+.L30337-copy .L30337-divCheckWrap {
     visibility: hidden;
 }
-.copy .imgCheck {
+.L30337-copy .L30337-imgCheck {
     visibility: hidden;
 }
-.copy .divWarning {
+.L30337-copy .L30337-divWarning {
     visibility: hidden;
 }
