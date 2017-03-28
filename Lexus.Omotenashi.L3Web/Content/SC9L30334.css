@@ -16,10 +16,6 @@ tbody.scrollBody {
     height: 744px;
 }
 
-td,th {
-    table-layout: fixed;
-}
-
 /*カスタマーボード*/
 #chip-customer-info-board {
 	width: 1900px;
@@ -112,12 +108,16 @@ td,th {
 }
 #chip-customer-info-board-listbox {
 	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-	width: 1862px;
+	width: 1862px;  /*1862*/
 	height: 839px;
 	border-radius: 4px;
 	border: 3px solid #000;
 	background-image: url(../Image/SC9L30334/customerInfoBoardListboxBg.png);
 	background-repeat: no-repeat;
+/*
+	overflow-x: hidden;
+	overflow-y: auto;
+*/
 	margin-bottom: 6px;
 	padding: 9px;
 }
@@ -146,7 +146,6 @@ td,th {
 	background: #f5f5f5;
 	padding: 16px 0 9px 30px;
 }
-
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) td{ background: #ebebeb;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .visitingtime{ width: 230px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 265px;}
@@ -158,6 +157,37 @@ td,th {
 
 .select {
     background: #e49e61 !important;
+}
+
+
+.resultTbl{
+    table-layout: fixed;
+}
+
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.Ellipsis_name {
+    max-width: 265px;
+}
+
+.Ellipsis_responsibleperson {
+    max-width: 205px;
+}
+
+.Ellipsis_model {
+    max-width: 235px;
+}
+
+.Ellipsis_number {
+    max-width: 395px;
+}
+
+.Ellipsis_purpose {
+    max-width: 285px;
 }
 
 

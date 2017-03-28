@@ -194,7 +194,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt = visitor.CdRtt;
                     data.NoRchip = visitor.NoRchip;
                     data.CdCstmr = visitor.CdCstmr;
-                    data.DtUketsike = visitor.DtUketsike.ToString("HH:mm");
+                    data.DtUketsike = visitor.DtUketsike.ToString("h:mm");
                     data.KbOnaji = visitor.KbOnaji;
                     data.KnMeigise = visitor.KnOkyakuse;
                     data.KnMeigime = visitor.KnOkyakume;
@@ -207,15 +207,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.KjTanscmei = visitor.KjTanscmei;
                     data.MJSyamei = Util.GetShortenVehicleModelName(visitor.MjSyasyu);
                     data.MJColor = visitor.MjColor;
-                    data.MJSyasyu = data.MJSyamei + " " + "(" + data.MJColor + ")";
+                    data.MJSyasyu = !string.IsNullOrEmpty(data.MJSyamei) && !string.IsNullOrEmpty(data.MJColor) ? data.MJSyamei + " " + "(" + data.MJColor + ")" : "" ;
                     data.KjRikusim = visitor.KjRikusim;
                     data.KbnNouSyasyu = visitor.KbnNouSyasyu;
                     data.CdNoGyotai = visitor.CdNoGyotai;
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki = visitor.MjUmokuteki;
-                    data.DdTaiten = visitor.DdTaiten.ToString("HH:mm");
-
+                    data.DdTaiten = visitor.DdTaiten.ToString("h:mm");
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
@@ -227,7 +226,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             string dispName = "";
 
             // 新規フラグが1：新規の場合
-            if (KnMeigise == "1")
+            if (FgNew == "1")
             {
                 dispName = KjMeigi;
             }
@@ -237,15 +236,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
             else if (!String.IsNullOrEmpty(KnSiyosei) || !String.IsNullOrEmpty(KnSiyomei))   // 使用者名カナが入力有
             {
-                dispName = KnSiyosei + KnSiyomei;
+                dispName = KnSiyosei;
+                dispName = !string.IsNullOrEmpty(KnSiyosei) ? dispName + " " + KnSiyomei : KnSiyomei;
             }
-            else if (!String.IsNullOrEmpty(KjSiyo))  // お客様名漢字が入力有
+            else if (!String.IsNullOrEmpty(KjMeigi))  // お客様名漢字が入力有
             {
-                dispName = KnMeigise + KnMeigime;
+                dispName = KjMeigi;
             }
             else if (!String.IsNullOrEmpty(KnMeigise) || !String.IsNullOrEmpty(KnMeigime))   // お客様名カナが入力有
             {
-                dispName = KnMeigise + KnMeigime;
+                dispName = KnMeigise;
+                dispName = !string.IsNullOrEmpty(KnMeigise) ? dispName + " " + KnMeigime : KnMeigime;
             }
             else // その他
             {
