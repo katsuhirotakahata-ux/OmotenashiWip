@@ -2,10 +2,10 @@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00243Teicya
 @using Lexus.Omotenashi.L0Biz.Service;
 <div class="tit">呈茶情報</div>
-<div class="titBtn">呈茶登録</div>
+<div class="titBtn" id="btnRegistTeicya">呈茶登録</div>
 <div class="inner">
     <div class="textBox">
-        <div class="editBtn">お好み</div>
+        <div class="editBtn" id="btnFavorite">お好み</div>
         <div class="okonomi active">@Model.Okonomi</div>
     </div>
     <div class="tableBox">
@@ -19,11 +19,11 @@
                         {
                             if (i > 0)
                             {
-                        <th class="douhan01">お連れ様1</th>
+                        <th class="douhan01">@Model.TeicyaList[0].teicyaInfo[i].mjZokugara</th>
                             }
                             else
                             {
-                        <th class="honnin">ご本人様</th>
+                        <th class="honnin">@Model.TeicyaList[0].teicyaInfo[i].mjZokugara</th>
                             }
                         }
                     }

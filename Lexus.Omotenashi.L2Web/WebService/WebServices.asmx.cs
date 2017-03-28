@@ -456,6 +456,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdKaisya = item.CdKaisya,
                                     CdTenpo = item.CdTenpo,
                                     CdOkyaku = item.CdOkyaku,
+                                    CdSmbyoyaku = item.CdSmbyoyaku,
                                     DtYoyaku = item.DtYoyaku,
                                     TmYotei = item.TmYotei,
                                     KnOkyakuse = item.KnOkyakuse,
