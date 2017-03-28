@@ -367,6 +367,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 sr.RttCd, ci.CstmrCd, ci.DrinkId, sr.TAreaCd, sr.TableNo, nextSeq, sr.RchipNo);
         }
 
+        /// <summary>
+        /// 呈茶実績登録(変更前)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        public int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg)
+        {
+            return 0;
+        }
+
         #endregion
 
         #region 呈茶実績情報取得　メソッド

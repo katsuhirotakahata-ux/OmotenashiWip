@@ -30,6 +30,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns></returns>
         int SetJisseki(CommonParameter cp, ServingResultInfo arg);
 
+        /// <summary>
+        /// 呈茶実績登録(変更前)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
+
 
         /// <summary>
         /// 呈茶実績取得
