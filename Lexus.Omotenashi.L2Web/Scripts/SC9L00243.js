@@ -72,7 +72,7 @@ SC9L00243.CallSC9L00242 = function () {
     // TODO:仮実装
     SC9L00242.Show("2", SC9L00243.rttId,
         function () {
-            SC9L00243.hideLoading;
+            SC9L00243.hideLoading();
             $('#overlay').show();
         },
         function () {
@@ -197,12 +197,12 @@ $(function () {
 
     // キャンセルボタン押下
     $(document).on("click", "#btnCancel", function () {
-        SC9L00243.Cancel();
+        window.parent.SC9L00243.Cancel();
     });
 
     // 登録ボタン押下
     $(document).on("click", "#btnRegist", function () {
         SC9L00243.commit();
-        SC9L00243.Regist();
+        window.parent.SC9L00243.Regist();
     });
 });
