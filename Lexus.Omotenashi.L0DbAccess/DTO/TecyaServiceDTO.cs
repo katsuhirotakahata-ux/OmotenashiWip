@@ -7,6 +7,24 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
+     /// <summary>
+   /// 呈茶実績履歴登録DTO
+   /// </summary>
+    public class TeicyaAreaDTO
+    {
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTarea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+    }
+
     /// <summary>
     /// 来店者リスト
     /// </summary>
