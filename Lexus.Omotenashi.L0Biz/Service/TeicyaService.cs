@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Linq;
+using System.Collections.Generic;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0Biz.Models;
 
 
@@ -100,7 +102,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 呈茶情報
         /// </summary>
-        public TeicyaInfo[] teicyaInfo { get; set; }
+        public List<TeicyaInfo> teicyaInfo { get; set; }
     }
 
     /// <summary>
@@ -391,49 +393,135 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="chipNo"></param>
         /// <param name="getCnt"></param>
         /// <returns></returns>
-        public TeicyaActual[] GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt)
+        public List<TeicyaActual> GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt)
         {
-            TeicyaActual[] data = new TeicyaActual[]
+            var watch = Stopwatch.StartNew();
+
+            Log.Trace(string.Format("Set GetTeicyaActual Begin. kaisyaCd:{0}, tenpoCd:{1}"
+                        , kaisyaCd, tenpoCd));
+            // 入力チェック
+            IsParameter(kaisyaCd, tenpoCd);
+
+
+            //来店通知IDより来店者リストを取得する
+            List<TeicyaServiceCustomerDTO> retCustomer = this.DbContext.TeicyaRepository.GetTeicyaCustomer(kaisyaCd, tenpoCd, rttId);
+
+            //来店通知IDより呈茶実績情報を取得する。
+            List<TeicyaServiceJissekiDTO> retJisseki = this.DbContext.TeicyaRepository.GetTeicyaJisseki(kaisyaCd, tenpoCd, rttId);
+
+
+            Dictionary<decimal, string> dicCustomer = new Dictionary<decimal, string>();
+            int icnt = 0;
+            foreach (TeicyaServiceCustomerDTO tc in retCustomer)
             {
-                new TeicyaActual(), new TeicyaActual()
-            };
+                dicCustomer.Add(tc.CdCstmr, (icnt == 0 ? "本人" : "お連れ様" + icnt.ToString()));
+                icnt += 1;
+            }
 
+            List<TeicyaActual> TeicyaList = new List<TeicyaActual>();
+            TeicyaActual data = new TeicyaActual();
 
-            data[0].dtTeicyaActual = DateTime.Now.ToString("HH:mm");
-            TeicyaInfo a = new TeicyaInfo();
-            a.cstmrId = 1;
-            a.mjDrink = "コーヒー";
-            a.mjZokugara = "本人";
-            TeicyaInfo b = new TeicyaInfo();
-            b.cstmrId = 2;
-            b.mjDrink = "コーヒー1";
-            b.mjZokugara = "お連れ様1";
+            List<TeicyaInfo> TeicyaInfoList = new List<TeicyaInfo>();
 
-            TeicyaInfo c = new TeicyaInfo();
-            c.cstmrId = 3;
-            c.mjDrink = "コーヒー2";
-            c.mjZokugara = "お連れ様2";
-            data[0].teicyaInfo = new TeicyaInfo[] {
-                a , b , c
-            };
-            data[1].dtTeicyaActual = DateTime.Now.ToString("HH:mm");
+            decimal intseq = -1;
+            int intCnt = 0;
+            int intJisseki = 0;
+            bool blnChange = false;
+            foreach (TeicyaServiceJissekiDTO tj in retJisseki)
+            {
+                //Seq変更時にTeicyaActualを生成
+                if (intseq != tj.CdSeq)
+                {
+                    if (TeicyaInfoList.Count != 0)
+                    {
+                        //呈茶なしの場合はハイフン
+                        if (TeicyaInfoList.Count != dicCustomer.Count)
+                        {
+                            foreach (decimal key in dicCustomer.Keys)
+                            {
+                                blnChange = false;
+                                foreach (TeicyaInfo Nonetarget in TeicyaInfoList)
+                                {
+                                    if (Nonetarget.cstmrId == key)
+                                    {
+                                        blnChange = true;
+                                        break;
+                                    }
+                                }
+                                //dictionaryに存在しない場合はハイフンを追加
+                                if (!blnChange)
+                                {
+                                    TeicyaInfo tiNone = new TeicyaInfo();
+                                    tiNone.cstmrId = key;
+                                    tiNone.mjDrink = "-";
+                                    tiNone.mjZokugara = dicCustomer[key];
+                                    TeicyaInfoList.Add(tiNone);
+                                }
+                            }
+                        }
+                        data.teicyaInfo = TeicyaInfoList;
+                        TeicyaList.Add(data);
+                    }
 
-            a.cstmrId = 1;
-            a.mjDrink = "-";
-            a.mjZokugara = "本人";
+                    intCnt += 1;
+                    if (getCnt < intCnt) break;
 
-            b.cstmrId = 2;
-            b.mjDrink = "-";
-            b.mjZokugara = "お連れ様1";
+                    intseq = tj.CdSeq;
+                    TeicyaInfoList = new List<TeicyaInfo>();
+                    data = new TeicyaActual();
+                    data.dtTeicyaActual = tj.DtTeicya.ToString("HH:mm");
+                }
+                TeicyaInfo ti = new TeicyaInfo();
+                ti.cstmrId = tj.CdCstmr;
+                ti.mjDrink = tj.MjDnameA;
+                ti.mjZokugara = dicCustomer[tj.CdCstmr];
+                TeicyaInfoList.Add(ti);
 
-            c.cstmrId = 3;
-            c.mjDrink = "オレンジ";
-            c.mjZokugara = "お連れ様2";
-            data[1].teicyaInfo = new TeicyaInfo[] {
-                a , b , c
-            };
+                intJisseki += 1;
+                if (intJisseki == retJisseki.Count)
+                {
+                    //呈茶なしの場合はハイフン
+                    if (TeicyaInfoList.Count != dicCustomer.Count)
+                    {
+                        foreach (TeicyaInfo Nonetarget in data.teicyaInfo)
+                        {
+                            if (!dicCustomer.ContainsKey(Nonetarget.cstmrId))
+                            {
+                                TeicyaInfo tiNone = new TeicyaInfo();
+                                tiNone.cstmrId = tj.CdCstmr;
+                                tiNone.mjDrink = "-";
+                                tiNone.mjZokugara = dicCustomer[tj.CdCstmr];
+                                TeicyaInfoList.Add(tiNone);
+                            }
+                        }
+                    }
+                    data.teicyaInfo = TeicyaInfoList;
+                    TeicyaList.Add(data);
+                }
+            }
 
-            return data;
+            //1件も呈茶がない場合
+            if (TeicyaList.Count == 0)
+            {
+                TeicyaInfoList = new List<TeicyaInfo>();
+                data = new TeicyaActual();
+                data.dtTeicyaActual = string.Empty;
+
+                //本人+同伴者分の情報を格納する
+                foreach (decimal key in dicCustomer.Keys)
+                {
+                    TeicyaInfo tiNone = new TeicyaInfo();
+                    tiNone.cstmrId = key;
+                    tiNone.mjDrink = "-";
+                    tiNone.mjZokugara = dicCustomer[key];
+                    TeicyaInfoList.Add(tiNone);
+                }
+                data.teicyaInfo = TeicyaInfoList;
+                TeicyaList.Add(data);
+            }
+            Log.Trace(string.Format("GetTeicyaActual End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return TeicyaList;
         }
         #endregion
 
@@ -459,6 +547,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Argment Err (SC9L30310 sevInfo)");
             }
+        }
+
+
+        private void IsParameter(string kaisyaCd, string tenpoCd)
+        {
+            if (String.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("Argment Err (SC9L30338 kaisyaCd)");
+            }
+
+            if (String.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("Argment Err (SC9L30338 tenpoCd)");
+            }
+
         }
 
         /// <summary>

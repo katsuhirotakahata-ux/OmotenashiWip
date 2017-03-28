@@ -42,6 +42,7 @@
   <ItemGroup>
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
+    <Compile Include="DTO\TecyaServiceDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
