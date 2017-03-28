@@ -30,6 +30,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 定数
+        /// <summary>
+        /// 取得元 1:ai21	2:J	3:NOA	4:おもてなし
+        /// </summary>
+        public static class DB_KBN {
+            public static readonly string AI21 = "1";
+            public static readonly string ICJ = "2";
+            public static readonly string NOA = "3";
+            public static readonly string OMTNS = "4";
+        }
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -206,6 +218,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // DB更新
             var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
 
+            //お客様属性取得呼び出し
+            this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, DB_KBN.OMTNS, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, OutCdCstmr.Value);
+
             if (string.IsNullOrEmpty(mode))
             {
                 return "0";
@@ -298,6 +313,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                      noGyotaiCd,
                      noSeiriNo, null, null, null, null, CdDcstmr, orgCdCstmr);
 
+            var dbKbn = string.Empty;//1:ai21	2:J	3:NOA	4:おもてなし
+
             if ((dtAi21j != null && dtAi21j.Rows.Count != 0)
                 || (dtIcj != null && dtIcj.Rows.Count != 0))
             {
@@ -309,6 +326,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // ai21Jのデータからおもてなしデータを作成する
                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
+                    dbKbn = DB_KBN.AI21;
 
                     //顧客予備区分のタイトルと値名称の取得  ai21J
                     this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr, ref customerEntity);
@@ -318,6 +336,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // i-CROP-Jのデータからおもてなしデータを作成する
                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
+                    dbKbn = DB_KBN.ICJ;
 
                     //顧客予備区分のタイトルと値名称の取得  i-CROP-J
                     this.ServiceContext.NotifyVisitService.GetCustomersYobiKbn(kaisyaCd, tenpoCd, false, customerEntity.CdDcstmr, ref customerEntity);
@@ -424,6 +443,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.CdKsnsya = userId;
                 carEntity.CdSksikino = ProgramId;
                 carEntity.CdKsnkino = ProgramId;
+                dbKbn = DB_KBN.OMTNS;
             }
 
             if (dtOmtns == null || dtOmtns.Rows.Count == 0)
@@ -459,6 +479,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 OutCdCstmr = customerEntity.CdCstmr;
                 OutCdVcl = carEntity.CdVcl;
             }
+
+            //お客様属性取得呼び出し
+            this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, OutCdCstmr.Value);
 
             if (string.IsNullOrEmpty(mode))
             {

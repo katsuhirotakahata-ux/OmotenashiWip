@@ -720,7 +720,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //ゲートカメラコード 
                 var gateCameraCd = notifyEntity.CdGcamera != null ? notifyEntity.CdGcamera.Trim() : string.Empty;
                 // ゲートカメラコード←ゲートコードを設定
-                notifyEntity.CdGcamera = this.DbContext.NotifyVisitRepository.GetGetoCameraMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdGcamera);
+                notifyEntity.CdGcamera = this.DbContext.NotifyVisitRepository.GetGetoCameraMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, gateCameraCd);
                 // パスにはカメラコードのまま設定する
                 //車両画像ファイル名=来店通知Entity.会社コード＋"/"+来店通知Entity.店舗コード＋"/"＋来店通知Entity.通知日＋"/"＋来店通知Entity.カメラコード+"/"＋来店通知Entity.車両画像ファイル名
                 if (string.IsNullOrWhiteSpace(notifyEntity.MjVclpicnm))
