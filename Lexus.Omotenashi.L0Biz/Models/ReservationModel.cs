@@ -21,6 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdTenpo = dto.CdTenpo;
             CdOkyaku = dto.CdOkyaku;
             DtYoyaku = dto.DtYoyaku;
+            CdSmbyoyaku = dto.CdSmbyoyaku;
             TmYotei = dto.TmYotei;
             KnOkyakuse = dto.KnOkyakuse;
             KnOkyakume = dto.KnOkyakume;
@@ -88,6 +89,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予約ID
         /// </summary>
         public string CdYoyaku { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        public string CdSmbyoyaku { get; set; }
 
         /// <summary>
         /// 予約時間

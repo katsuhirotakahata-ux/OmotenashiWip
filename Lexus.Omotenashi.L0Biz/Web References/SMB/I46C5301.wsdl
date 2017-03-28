@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://ecrb.toyota.jp/WebService/NyukoUpdates/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://ecrb.toyota.jp/WebService/NyukoUpdates/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://ecrb.toyota.jp/WebService/NyukoUpdates/">
+      <s:element name="UpdateNyuko">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="hanbaitenCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kaisyaCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tenpoCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="yoyakuId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="userId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateNyukoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateNyukoResult" nillable="true" type="tns:UpdateNyukoResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="UpdateNyukoResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ResultCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="UpdateNyukoSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateNyuko" />
+  </wsdl:message>
+  <wsdl:message name="UpdateNyukoSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateNyukoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="I46C5301Soap">
+    <wsdl:operation name="UpdateNyuko">
+      <wsdl:input message="tns:UpdateNyukoSoapIn" />
+      <wsdl:output message="tns:UpdateNyukoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="I46C5301Soap" type="tns:I46C5301Soap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UpdateNyuko">
+      <soap:operation soapAction="http://ecrb.toyota.jp/WebService/NyukoUpdates/UpdateNyuko" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="I46C5301Soap12" type="tns:I46C5301Soap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UpdateNyuko">
+      <soap12:operation soapAction="http://ecrb.toyota.jp/WebService/NyukoUpdates/UpdateNyuko" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="I46C5301">
+    <wsdl:port name="I46C5301Soap" binding="tns:I46C5301Soap">
+      <soap:address location="http://localhost:51143/Toyota.eCRB.iCROPJ.WebUI/WebService/NyukoUpdates/I46C5301.asmx" />
+    </wsdl:port>
+    <wsdl:port name="I46C5301Soap12" binding="tns:I46C5301Soap12">
+      <soap12:address location="http://localhost:51143/Toyota.eCRB.iCROPJ.WebUI/WebService/NyukoUpdates/I46C5301.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

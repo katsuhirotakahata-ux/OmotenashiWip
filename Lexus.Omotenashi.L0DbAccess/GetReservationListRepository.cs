@@ -19,6 +19,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                                 + "     , CD_OKYAKU "
                                                 + "     , DT_YOYAKU "
                                                 + "     , CD_YOYAKU "
+                                                + "     , CD_SMBYOYAKU "
                                                 + "     , TM_YOTEI "
                                                 + "     , KN_OKYAKUSE "
                                                 + "     , KN_OKYAKUME "

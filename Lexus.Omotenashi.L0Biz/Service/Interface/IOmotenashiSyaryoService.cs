@@ -20,5 +20,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string CreateUpdate(OmotenashiSyaryoModel Syaryo);
+
+        /// <summary>
+        /// リコール・キャンペーン有無を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns>TRUE/FALSE</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        bool HasRecallSC(decimal CdVcl, decimal CdCstmr);
     }
 }
