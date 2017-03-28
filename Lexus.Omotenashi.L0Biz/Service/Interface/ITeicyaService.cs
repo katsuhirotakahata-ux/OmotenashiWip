@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -24,11 +25,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// 呈茶実績登録
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
+        /// <param name="cp"></param>
         /// <param name="arg"></param>
         /// <returns></returns>
-        int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
+        int SetJisseki(CommonParameter cp, ServingResultInfo arg);
 
 
         /// <summary>
