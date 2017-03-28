@@ -115,33 +115,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return PartialView("TFloor", new PartialFloorList() {
-                tFloor = ret
-            });
+            return PartialView("TFloor", new PartialFloorList() { tFloor = ret });
         }
 
         /// <summary>
         /// 各フロアのお客様情報を取得
         /// </summary>
-        [HttpPost]
+        [HttpGet]
         public ActionResult GetTFloorCstmrInfo(string cdTFloor)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            PartialFloor ret = new PartialFloor();
+            List<PartialFloor> ret = new List<PartialFloor>();
 
             try
             {
+                // 顧客情報取得
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetTFloorCstmrInfo(cp, cdTFloor);
 
                 // フロアコード登録
-                ret.cdTFloor = cdTFloor;
+                PartialFloor data = new PartialFloor();
+                data.cdTFloor = cdTFloor;
                 for (int i = 0; i < cstmr.Count; i++)
                 {
-                    ret.chip.Add(cstmr[i]);
+                    data.chip.Add(cstmr[i]);
                 }
+                ret.Add(data);
             }
             catch (Exception ex)
             {
@@ -149,13 +150,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return Json(ret);
+            return PartialView("TFloor", new PartialFloorList() { tFloor = ret });
         }
 
         /// <summary>
         /// 来店毎のお客様情報を取得
         /// </summary>
-        [HttpPost]
+        [HttpGet]
         public ActionResult GetRttCstmrInfo(decimal rttId)
         {
             // 共通パラメータ
@@ -184,7 +185,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// チップ毎のお客様情報を取得
         /// </summary>
-        [HttpPost]
+        [HttpGet]
         public ActionResult GetChipCstmrInfo(decimal rttId, decimal noChip)
         {
             // 共通パラメータ
@@ -233,8 +234,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            decimal rtt = Int32.Parse(rttid);
-            decimal chipno = Int32.Parse(chipNo);
+            decimal rtt = decimal.Parse(rttid);
+            decimal chipno = decimal.Parse(chipNo);
 
             int ret = -ReturnCode.ERR_MODULE;
 
@@ -245,8 +246,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 var va = new VisitorAreaInfo();
-                va.RttCd = Int32.Parse(rttid);
-                va.ChipNo = Int32.Parse(chipNo);
+                va.RttCd = decimal.Parse(rttid);
+                va.ChipNo = decimal.Parse(chipNo);
                 va.TAreaCd = dstTArea;
                 va.TSijiFlag = false;
                 ret = Context.SC9L30332.MoveVisitor(this.cp, va, orgTArea);
