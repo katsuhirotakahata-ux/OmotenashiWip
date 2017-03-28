@@ -358,6 +358,7 @@
     <Content Include="Content\SC9L30334.css" />
     <Content Include="Content\SC9L30336.css" />
     <Content Include="Content\SC9L30337.css" />
+    <Content Include="Content\SC9L30339.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -468,6 +469,8 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30337\check.png" />
     <Content Include="Image\SC9L30337\companion.jpg" />
+    <Content Include="Image\SC9L30339\visitdate_select.png" />
+    <Content Include="Image\SC9L30339\visitdate_select_check.png" />
     <Content Include="Image\tabHeader.png" />
     <Content Include="Scripts\jquery.ui.touch-punch.js" />
     <Content Include="Scripts\L3Common2.js" />
@@ -476,6 +479,7 @@
     <Content Include="Scripts\SC9L30334.js" />
     <Content Include="Scripts\SC9L30336.js" />
     <Content Include="Scripts\SC9L30337.js" />
+    <Content Include="Scripts\SC9L30339.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />

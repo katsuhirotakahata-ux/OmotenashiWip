@@ -36,14 +36,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string ChipType { get; set; }
 
         /// <summary>
-        /// 店内エリアコード
+        /// フロアコード
         /// </summary>
-        public string AreaCode { get; set; }
+        public string FloorCode { get; set; }
 
         /// <summary>
         /// 店内エリアコード
         /// </summary>
-        public string FloorCode { get; set; }
+        public string AreaCode { get; set; }
 
         /// <summary>
         /// テーブルNo
