@@ -284,7 +284,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     }
                     else
                     {
-                        item.MjVclpicnm = String.Empty;
+                        item.MjVclpicnm = string.Empty;
                     }
 
                     if (!string.IsNullOrWhiteSpace(item.MjSkaoimg))

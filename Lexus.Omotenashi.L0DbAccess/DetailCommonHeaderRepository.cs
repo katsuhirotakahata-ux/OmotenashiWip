@@ -46,6 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  LOCALTIMESTAMP DT_KENTI,");   // 今回来店日時　※前回来店日時取得用
+            sb.AppendLine("  T11.CD_KAISYA,");             // 会社コード
             sb.AppendLine("  T11.CD_VCL,");                // 車両ID　※前回来店日時取得用
             sb.AppendLine("  T11.CD_CSTMR,");              // 顧客ID　※前回来店日時取得用
             sb.AppendLine("  T11.KJ_RIKUSIM,");            // 登録ＮＯ陸支名称
@@ -63,7 +64,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  V224.SYAINSEIYAKU,");         // 担当SC
             sb.AppendLine("  M201.KJ_TENTANMS,");          // 担当店舗
             sb.AppendLine("  M023.MJ_KYAKUZOKUSEI,");      // 属性名
-            sb.AppendLine("  M023.CD_MSOKLIST CD_TODOID"); // 申し送りフラグ
+            sb.AppendLine("  T22.CD_MSOKLIST CD_TODOID");  // 申し送りフラグ
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL011T T11 /* おもてなし_車両基本 */");
             sb.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
@@ -77,7 +78,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    LEFT JOIN TVWL023M M023 /* 客属性マスタ */");
             sb.AppendLine("      ON T11.CD_KAISYA = M023.CD_KAISYA AND T10.KB_KYAKUZOKUSEI = M023.KB_KYAKUZOKUSEI");
             sb.AppendLine("    LEFT JOIN TVWL022T T22 /* 申し送りリスト */");
-            sb.AppendLine("      ON T11.CD_VCL = T22.CD_VCL AND T11.CD_CSTMR = M023.CD_CSTMR");
+            sb.AppendLine("      ON T11.CD_VCL = T22.CD_VCL AND T11.CD_CSTMR = T22.CD_CSTMR");
             sb.AppendLine("WHERE");
             sb.AppendLine("      T11.CD_VCL = :CD_VCL");
             sb.AppendLine("  AND T11.CD_CSTMR = :CD_CSTMR");
@@ -225,11 +226,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    LEFT JOIN TVWL021T T21 /* ご用命リスト */");
             sb.AppendLine("      ON T101.CD_YOYAKU = V240.CD_YOYAKU");
             sb.AppendLine("WHERE");
-            sb.AppendLine("      T101.CD_RTT = :CD_YOYAKU");
+            sb.AppendLine("      T101.CD_YOYAKU = :CD_YOYAKU");
             sb.AppendLine("  AND T13.KB_ZOKUGARA = :KB_ZOKUGARA");
 
             command.CommandText = sb.ToString();
             command.Add(":CD_YOYAKU", yoyakuCd);
+            command.Add(":KB_ZOKUGARA", "0"); // ご本人
             this.Fill(dt, command);
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
