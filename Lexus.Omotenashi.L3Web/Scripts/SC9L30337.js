@@ -411,6 +411,7 @@ var L30337Const;
          *                  completed      完了フラグ
          *                  teaTime        次回呈茶時間
          *                  outTime        引渡／戻り時間
+         *                  scCode         応対SCコード
          *                  checkCompleted 完了確認フラグ
          *                  checkDelayed   遅延確認フラグ
          *                  checkTeaTime   呈茶確認フラグ
@@ -427,6 +428,7 @@ var L30337Const;
             var completed = (aChip.data('completed') == 'True');
             var teaTime = (aChip.data('tea-time') != '') ? new Date(aChip.data('tea-time')) : null;
             var outTime = (aChip.data('out-time') != '') ? new Date(aChip.data('out-time')) : null;
+            var scCode = aChip.data('sc-code');
             var checkCompleted = (aChip.data('check-completed') == 'True');
             var checkDelayed = (aChip.data('check-delayed') == 'True');
             var checkTeaTime = (aChip.data('check-tea-time') == 'True');
@@ -434,7 +436,7 @@ var L30337Const;
             return {
                 id: id, chipNo: chipNo, customerNo: customerNo, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
-                completed: completed, teaTime: teaTime, outTime: outTime,
+                completed: completed, teaTime: teaTime, outTime: outTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime };
         },
 
@@ -454,6 +456,7 @@ var L30337Const;
          *                  completed      完了フラグ
          *                  teaTime        次回呈茶時間
          *                  outTime        引渡／戻り時間
+         *                  scCode         応対SCコード
          *                  checkCompleted 完了確認フラグ
          *                  checkDelayed   遅延確認フラグ
          *                  checkTeaTime   呈茶確認フラグ
