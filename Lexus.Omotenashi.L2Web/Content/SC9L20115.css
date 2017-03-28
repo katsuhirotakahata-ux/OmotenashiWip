@@ -1950,10 +1950,10 @@ Add */
 
 .vistChipSwipeArea {
     position: absolute;
-    top: 0px;
+    top: -2px;
     left: 0px;
     width: 1495px;
-    height: 153px;
+    height: 165px;
     z-index: 10;
     -ms-touch-action: none;
     touch-action: none;
