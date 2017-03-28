@@ -305,13 +305,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             cp.TraceProgress("visitorTenpoOut");
             var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
-
-            if (ret == ReturnCode.SUCCESS)
-            {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                return ReturnCode.SUCCESS;
-            }
-
+            
             return ret;
         }
         #endregion
@@ -325,7 +319,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IEnumerable<STAFF> GetStaffData(CommonParameter cp)
         {
-            string ScStaff = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_KB);
+            string ScStaff = cp.GetDbSettingVal(L3Constant.L00, L3Constant.CD_SETTING.SC_STAFF_KB);
 
             cp.TraceProgress("GetStaffData");
             var staffs = DbContext.SC9L30302.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);

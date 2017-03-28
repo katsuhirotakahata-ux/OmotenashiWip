@@ -7,7 +7,8 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 
-namespace Lexus.Omotenashi.L0Biz.Models
+
+using Lexus.Omotenashi.L0Biz.Service;namespace Lexus.Omotenashi.L0Biz.Models
 {
     /// <summary>
     /// 共通キークラス
@@ -108,6 +109,26 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 ret = data[0].SettingValue;
 
             return ret;
+        }
+
+        /// <summary>
+        /// 設定値を取得しcommonParameterに登録保存する 
+        /// </summary>
+        /// <param name="gblock"></param>
+        /// <param name="l0context"></param>
+        public void GetSettingMaster(string gblock, L0ServiceContext l0context)
+        {
+            switch (gblock)
+            {
+                case L3Constant.L00:
+                    // 設定パラメータを取得する
+                    SetDbSettingVal(L3Constant.L00, l0context.SettingMaster.GetSettingMaster(this.cdKaisya, this.cdTenpo, L3Constant.L00));
+                    break;
+                case L3Constant.L03:
+                    // 設定パラメータを取得する
+                    SetDbSettingVal(L3Constant.L03, l0context.SettingMaster.GetSettingMaster(this.cdKaisya, this.cdTenpo, L3Constant.L03));
+                    break;
+            }
         }
 
         /// <summary>
