@@ -77,6 +77,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 初期パラメータ取得
             this.Model = this.Context.SC9L30332.GetInitParameter(this.cp);
 
+            Model.cdKaisya = cp.cdKaisya;        // 会社コード
+            Model.cdTenpo = cp.cdTenpo;          // 店舗コード
+
             // タブ情報設定
             ViewBag.SC9L30336Model = Model.Tab;
 
@@ -386,7 +389,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="scId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult BindStaff(string rttId, string scId)
+        public ActionResult SetStaffBind(string rttId, string scId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -406,7 +409,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="scId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult UnbindStaff(string rttId, string scId)
+        public ActionResult SetStaffUnbind(string rttId, string scId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);

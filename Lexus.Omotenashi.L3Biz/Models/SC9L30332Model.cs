@@ -14,6 +14,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
     public class SC9L30332Model
     {
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
         /// 選択タブ用モデル
         /// </summary>
         public SC9L30336Model Tab { get; set; }

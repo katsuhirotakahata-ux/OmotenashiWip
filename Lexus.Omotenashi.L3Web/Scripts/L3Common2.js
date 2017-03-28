@@ -74,7 +74,7 @@ L3Common = {
     },
 
     /// <summary>
-    /// メッセージ表示
+    /// メッセージ表示 （破棄予定）
     /// </summary>
     /// <param name="type" type="String">メッセージタイプ</param>
     /// <param name="msg" type="String">メッセージ</param>
@@ -83,7 +83,7 @@ L3Common = {
     },
 
     /// <summary>
-    /// エラーメッセージ表示
+    /// エラーメッセージ表示　（破棄予定）
     /// </summary>
     /// <param name="type" type="String">メッセージタイプ</param>
     /// <param name="msg" type="String">メッセージ</param>
@@ -261,6 +261,21 @@ L3Common = {
             $('#' + data.id + '_popup').fadeIn('fast');
         }, 400);
     },
+
+    /// <summary>
+    /// 確認メッセージ表示
+    /// </summary>
+    InfoDailog: function (msg) {
+        alert(msg);
+    },
+
+    /// <summary>
+    /// エラーメッセージ表示
+    /// </summary>
+    ErrDailog: function (msg) {
+        alert(msg);
+    },
+
     /**
      * ポップアップ非表示
      * @param {string} id       - ポップアップID

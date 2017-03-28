@@ -19,6 +19,31 @@
     @Scripts.Render("~/bundles/SC9L30336")
     @Scripts.Render("~/bundles/SC9L30337")
     @Scripts.Render("~/bundles/SC9L30332")
+
+    @Scripts.Render("~/bundles/jqueryui")
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
+    @Scripts.Render("~/bundles/PushNotify")
+
+    <script>
+        /* 基本パラメータ */
+        L30332Model.Setting.CdKaisya = "@Model.cdKaisya";
+        L30332Model.Setting.CdTenpo = "@Model.cdTenpo";
+
+        /* 取得アクション */
+        L30332Model.Setting.Action.GetAllCstmr = '@Url.Action("GetAllCstmrInfo")',
+        L30332Model.Setting.Action.GetTFloorCstmr = '@Url.Action("GetTFloorCstmrInfo")',
+        L30332Model.Setting.Action.GetRttCstmr = '@Url.Action("GetRttCstmrInfo")',
+        L30332Model.Setting.Action.GetChipCstmr = '@Url.Action("GetChipCstmrInfo")',
+        L30332Model.Setting.Action.GetSc = '@Url.Action("GetScInfo")',
+
+        /* 登録アクション */
+        L30332Model.Setting.Action.SetVisitorMove = '@Url.Action("SetMoveVisitor")',
+        L30332Model.Setting.Action.SetVisitorTaiten = '@Url.Action("SetTaitenVisitor")',
+        L30332Model.Setting.Action.SetScStaffBind = '@Url.Action("SetStaffBind")',
+        L30332Model.Setting.Action.SetScStaffUnBind = '@Url.Action("SetStaffUnbind")'
+
+
+    </script>
 }
 
 <div class="L30332_body">
