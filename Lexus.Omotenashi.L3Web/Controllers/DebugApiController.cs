@@ -885,9 +885,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // 取得処理
-                //ret = l0Service.ParkingAreaService.Get(ck.KaisyaCd, ck.TenpoCd);
                 ret = l0Service.TenpoFloorService.GetTFloorInfo(ck);
-                //ret = Context.parkingArea.Get(ck);
             }
             catch (ArgumentException ex)
             {

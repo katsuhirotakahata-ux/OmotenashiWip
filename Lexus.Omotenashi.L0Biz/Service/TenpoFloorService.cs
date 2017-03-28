@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 店内フロア情報を取得
             List<TenpoFloorDTO> list = new List<TenpoFloorDTO>();
-            cp.TraceProgress(string.Format("GetTFloorInfo. kaisyaCd:{0}, tenpoCd:{1}", cp.cdKaisya, cp.cdTenpo));
+            Log.Trace(cp.TraceProgress(string.Format("GetTFloorInfo. kaisyaCd:{0}, tenpoCd:{1}", cp.cdKaisya, cp.cdTenpo)));
             list = this.DbContext.TenpoFloorRepository.GetTFloorInfo(cp.cdKaisya, cp.cdTenpo);
 
             // 取得情報の格納
