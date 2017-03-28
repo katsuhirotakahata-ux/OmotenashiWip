@@ -336,6 +336,83 @@ namespace Lexus.Omotenashi.L0DbAccess
             return cdVcl;
 
         }
+
+        /// <summary>
+        /// リコール・キャンペーン有無を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public bool GetRecallSC(decimal CdVcl, decimal CdCstmr)
+        {
+            bool ret = false;
+            decimal cnt = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT ");
+                sql.AppendLine("     --有効なリコールSCデータの件数をカウントする ");
+                sql.AppendLine("     COUNT( J002.NO_SEIRI ) + COUNT( Y205.NO_SEIRI ) RSCCNT ");
+                sql.AppendLine(" FROM ");
+                sql.AppendLine("     TVWL011T T011           --おもてなし_車両基本 ");
+                sql.AppendLine(" INNER JOIN ");
+                sql.AppendLine("     TBFJ001G@AI21J  J001    --リコールメインDB ");
+                sql.AppendLine(" ON  J001.CD_KAISYA   = T011.CD_KAISYA ");
+                sql.AppendLine(" AND J001.MJ_FRAMEKAT = SUBSTR(T011.MJ_FRAMEKAT,1,6) ");
+                sql.AppendLine(" AND J001.NO_FRAME    = SUBSTR(T011.NO_FRAME,3) ");
+                sql.AppendLine(" AND J001.KB_JISSI    = '0' --未実施 ");
+                sql.AppendLine(" LEFT JOIN ");
+                sql.AppendLine("     TBFJ002G@AI21J  J002    --リコール管理DB ");
+                sql.AppendLine(" ON ");
+                sql.AppendLine("     J001.CD_KAISYA = J002.CD_KAISYA ");
+                sql.AppendLine(" AND J001.NO_SEIRI  = J002.NO_SEIRI ");
+                sql.AppendLine(" AND J001.NO_SEIRI <> J002.NO_KARISEI    --仮整理NOでないこと ");
+                sql.AppendLine(" AND J002.KB_REKUSASU = 'L'              --レクサスであること ");
+                sql.AppendLine(" AND J002.DD_RECALLST <= SYSDATE         --リコール開始していること ");
+                sql.AppendLine(" AND J002.DD_RECALLDT <= SYSDATE         --削除されていない事 ");
+                sql.AppendLine(" LEFT JOIN ");
+                sql.AppendLine("     TBFY205M@AI21J  Y205 ");
+                sql.AppendLine(" ON ");
+                sql.AppendLine("     J001.CD_KAISYA = Y205.CD_KAISYA ");
+                sql.AppendLine(" AND J001.NO_SEIRI  = Y205.NO_SEIRI ");
+                sql.AppendLine(" AND Y205.DD_TEKKIKST <= SYSDATE         --適用開始期間内であること ");
+                sql.AppendLine(" AND Y205.DD_TEKKIKED >= SYSDATE ");
+                sql.AppendLine(" WHERE ");
+                sql.AppendLine("     T011.CD_VCL = :CD_VCL ");
+                sql.AppendLine(" AND T011.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine(" AND T011.KB_SYUTOKU = '1'               --基幹取得車両であること ");
+
+                command.CommandText = sql.ToString();
+
+                // 実行
+                DataTable dt = new DataTable();
+                command.Add(":CD_VCL", CdVcl);
+                command.Add(":CD_CSTMR", CdCstmr);
+
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cnt = (decimal)dt.Rows[0]["RSCCNT"];
+                    }
+                    catch (Exception e)
+                    {
+                        cnt = 0;
+                    }
+                }
+            }
+
+            if (cnt > 0) {
+                ret = true;
+            }
+
+            return ret;
+
+        }
         #endregion
     }
 }
