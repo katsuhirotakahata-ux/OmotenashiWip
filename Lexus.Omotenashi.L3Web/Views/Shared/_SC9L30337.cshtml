@@ -4,7 +4,7 @@
 @{
     ViewBag.Title = "_SC9L30337";
     var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT));
-    var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? "/Image/Common/FaceNoImage.jpg" : Model.ImagePath;
+    var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? Lexus.Omotenashi.L3Biz.Common.PgConst.NO_IMAGE : Model.ImagePath;
     var dateTime = "--:--";
     
     if (Model.OutTime.HasValue)
@@ -115,9 +115,9 @@
 
                                     @foreach (var companion in Model.Companions)
                                     {
-                                        var path = (string.IsNullOrEmpty(companion.ImagePath)) ? "/Image/Common/FaceNoImage.jpg" : companion.ImagePath;
+                                        var path = (string.IsNullOrEmpty(companion.ImagePath)) ? Lexus.Omotenashi.L3Biz.Common.PgConst.NO_IMAGE : companion.ImagePath;
                                         <td>
-                                            <img class="L30337-imgCompanionIcon" src="@path" alt="顔写真" data-custoner-no="@companion.CustomerNo" />
+                                            <img class="L30337-imgCompanionIcon" src="@path" alt="顔写真" data-customer-no="@companion.CustomerNo" />
                                         </td>
                                     }
                                 </tr>

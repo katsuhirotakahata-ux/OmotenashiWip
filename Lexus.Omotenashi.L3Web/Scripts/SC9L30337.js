@@ -49,6 +49,31 @@ var L30337Const;
         C_NO_MIN_LEFT_OFFSET: 450,
         C_NO_MIN_TOP_OFFSET: 180,
 
+        /**
+         * 警告種別.
+         */
+        WARNING_TYPE: {
+
+            /**
+             * 警告なし.
+             */
+            C_NONE: 0,
+
+            /**
+             * 作業完了.
+             */
+            C_COMPLETED: 1,
+
+            /**
+             * 作業遅延.
+             */
+            C_DELAYED: 2,
+
+            /**
+             * 再呈茶.
+             */
+            C_TEA_TIME: 3
+        },
     },
 
     /**
@@ -62,7 +87,7 @@ var L30337Const;
         ShowDetailView: null,
 
         /**
-         * 警告認識用ファンクション.
+         * 警告確認用ファンクション.
          */
         RecognizeWarning: null,
 
@@ -117,50 +142,55 @@ var L30337Const;
         onClickWarning: function (aEvent) {
 
             var warning = $(aEvent.currentTarget);
-            var spnCompleted = warning.children('.L30337-spnCompleted');
-            var spnDelayed = warning.children('.L30337-spnDelayed');
-            var spnTeaTime = warning.children('.L30337-spnTeaTime');
+            var spnCompleted = warning.find('.L30337-spnCompleted');
+            var spnDelayed = warning.find('.L30337-spnDelayed');
+            var spnTeaTime = warning.find('.L30337-spnTeaTime');
 
             // カスタム属性取得.
             var chip = warning.parents('.L30337-divChip');
             var attr = L30337.getChipCustomAttributes(chip);
             
             // 対象を判定.
+            var type = L30337Const.WARNING_TYPE.C_NONE;
             if (!spnCompleted.hasClass('L30337-hidden')) {
 
                 // 作業完了.
                 warning.siblings('.L30337-imgCheck').removeClass('L30337-hidden');
-                chip.data('checkCompleted', 'True');
+                chip.data('check-completed', 'True');
+                type = L30337Const.WARNING_TYPE.C_COMPLETED;
 
             } else if (!spnDelayed.hasClass('L30337-hidden')) {
 
                 // 作業遅延.
-                chip.data('checkDelayed', 'True');
+                chip.data('check-delayed', 'True');
+                type = L30337Const.WARNING_TYPE.C_DELAYED;
 
             } else {
 
                 // 再呈茶.
-                chip.data('checkTeaTime', 'True');
+                chip.data('check-tea-time', 'True');
+                type = L30337Const.WARNING_TYPE.C_TEA_TIME;
             }
 
-            // 警告を設定.
-            L30337.setWarning(chip);
+            if (type != L30337Const.WARNING_TYPE.C_NONE) {
 
-            // 警告確認通知.
-            if (L30337.RecognizeWarning && attr.id != '' && attr.chipNo != '') {
+                // 警告を設定.
+                L30337.setWarning(chip);
 
-                L30337.RecognizeWarning(attr.id, attr.chipNo);
+                // 警告確認通知.
+                if (L30337.RecognizeWarning && attr.id != '' && attr.chipNo != '') {
+
+                    L30337.RecognizeWarning(attr.id, attr.chipNo, type);
+                }
             }
-
-            aEvent.stopPropagation();
         },
 
         /**
-         * 同伴者一覧クリックイベント.
+         * 同伴者一覧ダブルクリックイベント.
          *
          * @param  {Object} aEvent イベント要素
          */
-        onClickCompanionList: function (aEvent) {
+        onDblClickCompanionList: function (aEvent) {
 
             aEvent.stopPropagation();
         },
@@ -172,16 +202,16 @@ var L30337Const;
          */
         onClickCompanion: function (aEvent) {
 
-            var chip = $(aEvent.target).parents('.L30337-divChip');
+            var chip = $(aEvent.currentTarget).parents('.L30337-divChip');
+            var btn = chip.find('.L30337-imgCompanionBtn');
 
-            var btn = chip.children('.L30337.imgCompanionBtn');
-            if (!btn || !btn.hasClass('L30337-hidden')) {
+            if (!btn || btn.hasClass('L30337-hidden')) {
 
                 // 同伴者がいない場合は何もしない.
                 return;
             }
 
-            var list = chip.children('.L30337-divCompanionList');
+            var list = chip.find('.L30337-divCompanionList');
             if (list) {
 
                 // 表示位置調整.
@@ -212,8 +242,6 @@ var L30337Const;
                 // 同伴者一覧を表示.
                 list.removeClass('L30337-displayNone');
             }
-
-            aEvent.stopPropagation();
         },
 
         /**
@@ -223,8 +251,8 @@ var L30337Const;
          */
         onClickCloseCompanion: function (aEvent) {
 
-            var chip = $(aEvent.target).parents('.L30337-divChip');
-            var list = chip.children('.L30337-divCompanionList');
+            var chip = $(aEvent.currentTarget).parents('.L30337-divChip');
+            var list = chip.find('.L30337-divCompanionList');
 
             if (list) {
 
@@ -245,10 +273,10 @@ var L30337Const;
         setWarning: function (aChip) {
 
             // 対象要素.
-            var warning = aChip.children('.L30337-divWarning');
-            var spnCompleted = warning.children('.L30337-spnCompleted');
-            var spnDelayed = warning.children('.L30337-spnDelayed');
-            var spnTeaTime = warning.children('.L30337-spnTeaTime');
+            var warning = aChip.find('.L30337-divWarning');
+            var spnCompleted = warning.find('.L30337-spnCompleted');
+            var spnDelayed = warning.find('.L30337-spnDelayed');
+            var spnTeaTime = warning.find('.L30337-spnTeaTime');
 
             var attr = L30337.getChipCustomAttributes(aChip);
 
@@ -325,16 +353,14 @@ var L30337Const;
         /**
          * 対象チップの警告確認を設定.
          *
-         * @param  {Number} aId
-         * @param  {Number} aChipNo
-         * @param  {Number} aWarningType 1: 作業完了
-         *                               2: 作業遅延
-         *                               3: 再呈茶
+         * @param  {Number} aId          ID
+         * @param  {Number} aChipNo      チップNO
+         * @param  {Number} aWarningType WARNING_TYPEの値
          */
         setCheckWarning: function (aId, aChipNo, aWarningType) {
 
             // 必須チェック.
-            if ((aWarningType < 1) || (3 < aWarningType)) {
+            if ((aWarningType < L30337Const.WARNING_TYPE.C_COMPLETED) || (L30337Const.WARNING_TYPE.C_TEA_TIME < aWarningType)) {
 
                 return;
             }
@@ -351,16 +377,16 @@ var L30337Const;
                     // フラグ更新.
                     switch (aWarningType) {
                         
-                        case 1:
-                            chip.data('checkCompleted', 'True');
+                        case L30337Const.WARNING_TYPE.C_COMPLETED:
+                            chip.data('check-completed', 'True');
                             break;
 
-                        case 2:
-                            chip.data('checkDelayed', 'True');
+                        case L30337Const.WARNING_TYPE.C_DELAYED:
+                            chip.data('check-delayed', 'True');
                             break;
 
-                        case 3:
-                            chip.data('checkTeaTime', 'True');
+                        case L30337Const.WARNING_TYPE.C_TEA_TIME:
+                            chip.data('check-tea-time', 'True');
                             break;
                     }
 
@@ -461,16 +487,16 @@ var L30337Const;
             // イベント削除.
             $('.L30337-divImgWrap').off('click');
             $('.L30337-imgClose').off('click');
-            $('.L30337-divCompanionList').off('click');
             $('.L30337-divWarning').off('click');
             $('.L30337-divChip').off('dblclick');
+            $('.L30337-divCompanionList').off('dblclick');
 
             // イベント追加.
             $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
-            $('.L30337-divCompanionList').on('click', L30337.onClickCompanionList);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
+            $('.L30337-divCompanionList').on('dblclick', L30337.onDblClickCompanionList);
         },
 
         /**
