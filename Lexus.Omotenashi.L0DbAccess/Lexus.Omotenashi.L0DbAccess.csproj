@@ -41,6 +41,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
+    <Compile Include="DTO\TenpoFloorDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
@@ -51,8 +52,10 @@
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
+    <Compile Include="Interface\ITenpoFloorRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
     <Compile Include="ReceptionRepository.cs" />
+    <Compile Include="TenpoFloorRepository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="VehicleWashReservationRepository.cs" />

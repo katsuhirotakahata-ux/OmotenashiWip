@@ -26,6 +26,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IOC9L00214Repository _OC9L00214;
         private IOC9L00215Repository _OC9L00215;
         private IOC9L00216Repository _OC9L00216;
+        private ITenpoFloorRepository _TenpoFloorRepository;
         private ITenpoAreaRepository _VisitorTable;
         private ITeicyaRepository _TeicyaRepository;
         private IVisitorRepository _VisitorRepository;
@@ -186,6 +187,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IGetCustomerDisplayNameRepository GetCustomerDisplayName
         {
             get { return _GetCustomerDisplayName ?? (_GetCustomerDisplayName = new GetCustomerDisplayNameRepository(this)); }
+        }
+        public ITenpoFloorRepository TenpoFloorRepository
+        {
+            get { return _TenpoFloorRepository ?? (_TenpoFloorRepository = new TenpoFloorRepository(this)); }
         }
         #endregion
     }

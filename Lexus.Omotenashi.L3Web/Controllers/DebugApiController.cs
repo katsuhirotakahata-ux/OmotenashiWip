@@ -846,6 +846,49 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
 
+
+        #region 店内フロア一覧取得
+        /// <summary>
+        /// 店内フロア一覧取得API
+        /// </summary>
+        public ActionResult AC9L30335(string kaisya, string tenpo)
+        {
+
+            var ck = new CommonParameter("AC9L30335", kaisya, tenpo);
+
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.cdKaisya, ck.cdTenpo));
+
+            var l0Service = new L0ServiceContext("TEST");
+
+            var ret = new List<TenpoFloorModel>();
+            try
+            {
+                // 取得処理
+                //ret = l0Service.ParkingAreaService.Get(ck.KaisyaCd, ck.TenpoCd);
+                ret = l0Service.TenpoFloorService.GetTFloorInfo(ck);
+                //ret = Context.parkingArea.Get(ck);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.cdKaisya, ck.cdTenpo));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+        #endregion
+
     }
 
 
