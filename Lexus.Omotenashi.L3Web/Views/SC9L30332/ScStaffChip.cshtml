@@ -1,4 +1,14 @@
 ﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30332.STAFF
 
 <div id="@Model.id">
+    <div class="L3-divScChip ">
+        <div class="L30337-divScName"><p>@Model.name</p></div>
+        <div class="L30337-divScStatus">
+            <p style="width:110px;">@Model.category
+                @if (@Model.end == null) {
+                    <br/><span>@Model.end 戻</span>
+                }
+            </p>
+        </div>
+    </div>
 </div>
