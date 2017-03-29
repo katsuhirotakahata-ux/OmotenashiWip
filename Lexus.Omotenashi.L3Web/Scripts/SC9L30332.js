@@ -150,7 +150,7 @@ var L30332Const;
                 icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
                 // PUSH通知ログインユーザー名を設定
                 icrop.getUser = function () {
-                    return L30332Const.FUNC_ID + '@' + L30332Model.Setting.CdKaisya + L30332Model.Setting.CdTenpo;
+                    return L30332Const.FUNC_ID + '@' + L30332Model.CdKaisya + L30332Model.CdTenpo;
                 };
             }
 
@@ -357,7 +357,7 @@ var L30332Const;
                     case 4150:  // チップコピー通知
 
                         if (L30332Biz.isNullOrEmpty(elm.para.tFloorCd) == true ||
-                            L30332Biz.isNullOrEmpty(elm.para.reportKb) == true) {
+                            L30332Biz.isNullOrEmpty(elm.para.copyKb) == true) {
                             return;
                         }
 
@@ -625,7 +625,7 @@ var L30332Const;
                         var attr = L30337.getChipCustomAttributes(chip)
 
                         if (L30337Model.draggingData.chipkb == '2' && attr.id == L30337Model.draggingData.rttId) {
-                            L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.areaCode)
+                            L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.floorCode, attr.areaCode)
                         }
 
                     } else {
@@ -895,13 +895,14 @@ var L30332Const;
         },
 
         /* チップをコピー合する */
-        SetCopyChip: function (rttId, chipNo, cstmrId, areaCd, tableNo) {
+        SetCopyChip: function (rttId, chipNo, cstmrId, atFloor, areaCd, tableNo) {
 
             L3Common.post(L30332Model.Setting.Action.SetCopyChip,
                           {
                               rttId: rttId,
                               chipNo: chipNo,
                               cstmrId: cstmrId,
+                              tFloor: atFloor,
                               areaCd: areaCd,
                               tableNo: tableNo
                           },
@@ -916,13 +917,14 @@ var L30332Const;
         },
 
         /* チップを統合する */
-        SetMergeChip: function (rttId, chipNo, cstmrId, areaCd) {
+        SetMergeChip: function (rttId, chipNo, cstmrId, atFloor, areaCd) {
 
             L3Common.post(L30332Model.Setting.Action.SetMergeChip,
                           {
                               rttId: rttId,
                               chipNo: chipNo,
                               cstmrId: cstmrId,
+                              tFloor: atFloor,
                               areaCd: areaCd
                           },
                           function (data, textStatus, xhr) {
@@ -995,7 +997,7 @@ $(function () {
             else {
                 // コピー
                 var cstmrId = L30337Model.draggingData.customerNo;
-                L30332Biz.SetCopyChip(id, no, cstmrId, dstTArea, "");
+                L30332Biz.SetCopyChip(id, no, cstmrId, dstTFloor, dstTArea, "");
             }
 
             event.stopPropagation();

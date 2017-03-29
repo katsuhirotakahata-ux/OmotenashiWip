@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTenpoArea"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, decimal rtt, string cdTenpoArea);
-        PushResult SendNotifyVisitorChipCopy(string funcId, CommonParameter cmnParam, decimal rtt, int chipNo, string cdTenpoArea, string tableNo, string mode);
+        PushResult SendNotifyVisitorChipCopy(string funcId, CommonParameter cmnParam, decimal rtt, int chipNo, string tFloor, string cdTenpoArea, string tableNo, string mode);
 
         /// <summary>
         /// 満席登録/取消通知

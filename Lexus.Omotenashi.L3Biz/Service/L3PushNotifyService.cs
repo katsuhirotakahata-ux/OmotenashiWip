@@ -258,6 +258,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         public const string INSTRUCT_KBN = "instructKbn";
 
         /// <summary>
+        /// 店内フロアCD
+        /// </summary>
+        public const string TFLOOR_CD = "tFloorCd";
+
+        /// <summary>
         /// 店内エリアCD
         /// </summary>
         public const string TAREA_CD = "tAreaCd";
@@ -488,19 +493,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// チップコピー通知
         /// </summary>
-        public PushResult SendNotifyVisitorChipCopy(string funcId, CommonParameter cmnParam, decimal rtt, int chipNo, string cdTenpoArea, string tableNo, string mode)
+        public PushResult SendNotifyVisitorChipCopy(string funcId, CommonParameter cmnParam, decimal rtt, int chipNo, string tFloor, string cdTenpoArea, string tableNo, string mode)
         {
-            var cmnKey = cmnParam.ToCommonKey();
             // お客様行先管理へ通知送信
-            Dictionary<string, string> param = GetCommonParameter(cmnKey);
+            Dictionary<string, string> param = GetCommonParameter(cmnParam);
             param[PushNotify.RTT_CD] = rtt.ToString();
-            param[PushNotify.TAREA_CD] = cdTenpoArea.ToString();
             param[PushNotify.CHIP_NO] = chipNo.ToString();
+            param[PushNotify.TFLOOR_CD] = tFloor;
             param[PushNotify.TAREA_CD] = cdTenpoArea;
             param[PushNotify.TABLE_NO] = tableNo;
             param[PushNotify.COPY_MODE] = mode;
 
-            return SendNotify(PushNotify.ID.VISITOR_CHIP_COPY_VISITOR, funcId, cmnKey, param);
+            return SendNotify(PushNotify.ID.VISITOR_CHIP_COPY_VISITOR, funcId, cmnParam, param);
         }
 
         /// <summary>

@@ -374,14 +374,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="tableNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetCopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo)
+        public ActionResult SetCopyChip(decimal rttId, int chipNo, decimal cstmrId, string tFloor, string areaCd, string tableNo)
         {
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
             try
             {
-                var ret = Context.SC9L30332.CopyChip(cp, rttId, chipNo, cstmrId, areaCd, tableNo);
+                var ret = Context.SC9L30332.SetCopyChip(cp, rttId, chipNo, cstmrId, tFloor, areaCd, tableNo);
 
                 return Json(ret);
             }
@@ -404,14 +404,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="areaCd"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetMergeChip(decimal rttId, int chipNo, string areaCd)
+        public ActionResult SetMergeChip(decimal rttId, int chipNo, string tFloor, string areaCd)
         {
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
             try
             {
-                var ret = Context.SC9L30332.MergeChip(cp, rttId, chipNo, areaCd);
+                var ret = Context.SC9L30332.SetMergeChip(cp, rttId, chipNo, tFloor, areaCd);
 
                 return Json(ret);
             }

@@ -360,7 +360,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="cstmrId"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo)
+        public int SetCopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string tFloor, string areaCd, string tableNo)
         {
             var copy = "0";
 
@@ -372,7 +372,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (result.Result == ReturnCode.SUCCESS)
             {
                 // お客様行先管理へのPush通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), areaCd, tableNo, "0");
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), tFloor, areaCd, tableNo, "0");
 
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
             }
@@ -388,7 +388,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="chipNo"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string areaCd)
+        public int SetMergeChip(CommonParameter cp, decimal rttId, int chipNo, string tFloor, string areaCd)
         {
             Log.Trace(cp.TraceProgress("SetCopyChip:Marge"));
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
@@ -397,7 +397,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (result.Result == ReturnCode.SUCCESS)
             {
                 // お客様行先管理へのPush通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, areaCd, null, "1");
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, tFloor, areaCd, null, "1");
 
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
             }
