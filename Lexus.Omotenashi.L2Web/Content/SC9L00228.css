@@ -1,0 +1,345 @@
+﻿/*--------------------------------------------------
+  予約確認で利用するスタイル
+---------------------------------------------------*/
+
+body {
+  background: url('../Image/background1.png') no-repeat;
+  background-color: black;
+}
+
+.main {
+  height: 1020px;
+  position: absolute;
+  top: 0px;
+  width: 1920px;
+  cursor: default;
+}
+
+/* 詳細画面共通ヘッダ */
+#reservation-information {
+  width: 1906px;
+  height: 160px;
+  margin: 7px 7px 30px 7px;
+}
+
+#reservation-information-details {
+  width: 1900px;
+  height: 726px;
+  margin: 0 10px 20px 10px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+
+  #reservation-information-details .tit {
+    width: 100%;
+    height: 40px;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 43px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+    #reservation-information-details .tit.infoIcon {
+      text-align: left;
+      padding-left: 58px;
+      background-image: url(../Image/infoicon_ss.png);
+      background-repeat: no-repeat;
+      background-position: 12px 6px;
+    }
+
+    #reservation-information-details .tit.infoIconMaintenance {
+      text-align: left;
+      padding-left: 58px;
+      background-image: url(../Image/infoIconMaintenance_ss.png);
+      background-repeat: no-repeat;
+      background-position: 12px 6px;
+    }
+
+    #reservation-information-details .tit.infoIconShin {
+      text-align: left;
+      padding-left: 58px;
+      background-image: url(../Image/infoIconShin_ss.png);
+      background-repeat: no-repeat;
+      background-position: 12px 6px;
+    }
+
+#reservation-information-detailsbox01 {
+  float: left;
+  width: 465px;
+  height: 726px;
+}
+
+#reservation-information-detailsbox02 {
+  float: left;
+  width: 930px;
+  height: 726px;
+  margin: 0 20px;
+}
+
+#reservation-information-detailsbox03 {
+  float: left;
+  width: 465px;
+  height: 726px;
+}
+
+/* 来店日時 */
+.detailsbox-visitdate,
+.detailsbox-visitdate02 {
+  width: 465px;
+  height: 353px;
+  background-image: url(../Image/pop_bg001.png);
+  background-repeat: no-repeat;
+  margin-bottom: 20px;
+}
+
+  .detailsbox-visitdate .inner {
+    line-height: 1.2;
+    padding: 54px 24px 0 49px;
+  }
+
+  .detailsbox-visitdate .box01 {
+    font-size: 39px;
+  }
+
+  .detailsbox-visitdate .box02 {
+    font-size: 56px;
+  }
+
+  .detailsbox-visitdate .box03 {
+    font-size: 87px;
+    font-weight: bold;
+  }
+
+  .detailsbox-visitdate02 .inner {
+    padding: 23px 9px 21px 23px;
+  }
+
+.visitdatetime-box {
+    width: 420px;
+    height: 270px;
+}
+
+/* 来店目的 */
+
+.detailsbox-purpose,
+.detailsbox-purpose02 {
+  width: 465px;
+  height: 353px;
+  background-image: url(../Image/pop_bg001.png);
+  background-repeat: no-repeat;
+}
+
+  .detailsbox-purpose .inner {
+    line-height: 1.4;
+    padding: 60px 25px 0 25px;
+  }
+
+  .detailsbox-purpose .box01 {
+    font-size: 74px;
+    font-weight: bold;
+  }
+
+  .detailsbox-purpose .box02 {
+    font-size: 74px;
+    font-weight: bold;
+  }
+
+  .detailsbox-purpose02 .inner {
+    line-height: 1.4;
+    padding: 18px 18px 14px 19px;
+  }
+
+  .detailsbox-purpose02 ul {
+  }
+
+    .detailsbox-purpose02 ul li:nth-child(odd) {
+      float: left;
+      width: 211px;
+      height: 82px;
+      font-size: 0;
+      margin: 6px 4px;
+    }
+
+    .detailsbox-purpose02 ul li:nth-child(even) {
+      float: left;
+      width: 201px;
+      height: 82px;
+      font-size: 0;
+      margin: 6px 4px;
+    }
+
+.purpose-button {
+  display: none;
+  background: none;
+  background-image: url(../Image/purpose_button_bg02.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: none;
+  color: #fff;
+  letter-spacing: 4px;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  width: 205px;
+  height: 82px;
+  margin: 6px 4px;
+}
+
+.purpose-button.active {
+    color: #e5c35e;
+  }
+
+/*情報*/
+.detailsbox-info {
+  width: 930px;
+  height: 726px;
+  background-image: url(../Image/pop_bg002.png);
+  background-repeat: no-repeat;
+}
+
+  .detailsbox-info .inner {
+    padding: 62px 33px 0 33px;
+    height: 700px;
+    overflow-y: auto;
+  }
+
+  .detailsbox-info table {
+    width: 100%;
+    line-height: 1.1;
+    border-collapse: collapse;
+    border-top: 1px solid #6f6f6f;
+  }
+
+    .detailsbox-info table tr {
+      border-bottom: 1px solid #6f6f6f;
+    }
+
+    .detailsbox-info table th {
+      width: 210px;
+      font-size: 34px;
+      font-weight: normal;
+      color: #cccccc;
+      text-align-last: left;
+      vertical-align: top;
+      padding-top: 40px;
+    }
+
+    .detailsbox-info table td {
+      width: 652px;
+      font-size: 50px;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 22px 10px 18px 20px;
+    }
+
+
+.purpose-info {
+  display: none;
+}
+
+.purpose-info-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.purpose-memo {
+  font-size: 22px;
+}
+
+.pusereturntime-out {
+  width: 100%;
+}
+
+.pusereturntime-box {
+  width: 420px;
+  height: 270px;
+  margin: 0 auto;
+}
+
+.other-button {
+  background: none;
+  background-image: url(../Image/purpose_button_bg01.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: none;
+  color: #fff;
+  letter-spacing: 4px;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  width: 200px;
+  height: 60px;
+  margin: 3px 6px 12px 0px;
+}
+
+
+/* 下部ボタン */
+#detailsbox-btn {
+  width: 565px;
+  height: 47px;
+  margin: 0 auto;
+}
+
+  #detailsbox-btn .btn-box-left {
+    float: left;
+    width: 274px;
+    height: 47px;
+    font-size: 21px;
+    line-height: 50px;
+    font-weight: bold;
+    background-image: url(../Image/calendarButton2.png);
+    background-repeat: no-repeat;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+  }
+
+  #detailsbox-btn .btn-box-right {
+    float: right;
+    width: 274px;
+    height: 47px;
+    font-size: 21px;
+    line-height: 50px;
+    font-weight: bold;
+    background-image: url(../Image/calendarButton2.png);
+    background-repeat: no-repeat;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+  }
+
+/* 確認ダイアログ関連 */
+
+.confirm-cancel-button {
+  color: #fff;
+  background-color: #f33;
+  width: 200px;
+  height: 60px;
+}
+
+  .confirm-cancel-button:hover {
+    color: #fff;
+  background-color: #f66;
+  }
+
+  .confirm-cancel-button:focus {
+    color: #fff;
+  background-color: #f66;
+  }
+
+.confirm-ok-button {
+  color: #fff;
+  background-color: #33f;
+  width: 200px;
+  height: 60px;
+}
+
+  .confirm-ok-button:hover {
+  color: #fff;
+  background-color: #66f;
+  }
+
+  .confirm-ok-button:focus {
+  color: #fff;
+  background-color: #66f;
+  }

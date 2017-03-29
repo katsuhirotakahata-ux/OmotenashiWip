@@ -495,13 +495,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         // 取得できない場合は、名義人の顧客IDを指定
                         mainCstId = KokyakuId;
                     }
+
+                    string tFloorCd = string.Empty;
+                    string tAreaCd = string.Empty;
+
+                    if (!string.IsNullOrWhiteSpace(raitenTuti.CdTFloor))
+                    {
+                        tFloorCd = raitenTuti.CdTFloor;
+                        tAreaCd = raitenTuti.CdTArea;
+                    }
+
                     if (raitenTuti.NoWash == null || raitenTuti.NoWash == 0)
                     {
-                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, raitenTuti.CdTFloor, raitenTuti.CdTArea, null, null, null);
+                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, null, null);
                     }
                     else
                     {
-                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, raitenTuti.CdTFloor, raitenTuti.CdTArea, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
+                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
                     }
 
                     // 同一顧客車両の来店通知情報を取得

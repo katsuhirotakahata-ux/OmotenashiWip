@@ -6,8 +6,8 @@
 @section header{
     <!-- CSS -->
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201702061000">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201702061000">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201702061000">
+    @*<link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201702061000">*@
+    @*<link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201702061000">*@
     <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201703280001">
     <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201702061000">
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201702061600")" />
@@ -28,6 +28,7 @@
     <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201703280001"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?20161025000003"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243PopUp.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201702061600")"></script>
@@ -45,6 +46,7 @@
         }
 
         SC9L00225.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00225")');
+        SC9L00228.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00228")';
         SC9L00242.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00242")');
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
         SC9L20117.setControllerPath('@Url.Content("~/SC9L20117")');
@@ -81,7 +83,7 @@
     <input id="hdnCarWashTime" type="hidden" />
 
     <!-- Loading -->
-    <div id="divLoadingIcon">
+    <div id="SC9L20115_Loading">
         <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
     </div>
     <!-- End Loading -->
