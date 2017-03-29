@@ -168,6 +168,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\OC9L00406.css" />
+    <Content Include="Content\OC9L00230.css" />
     <Content Include="Content\SC9L00225.css" />
     <Content Include="Content\OC9L00229.css" />
     <Content Include="Content\SC9L00227.css" />
@@ -310,8 +311,11 @@
     <Content Include="Image\infoIconBirthday_xs.png" />
     <Content Include="Image\infoIconDaisya_xs.png" />
     <Content Include="Image\infoIconEcare_xs.png" />
+    <Content Include="Image\infoIconMaintenance_ss.png" />
     <Content Include="Image\infoIconMaintenance_xs.png" />
+    <Content Include="Image\infoIconShin_ss.png" />
     <Content Include="Image\infoIconShin_xs.png" />
+    <Content Include="Image\infoicon_ss.png" />
     <Content Include="Image\infoicon_xs.png" />
     <Content Include="Image\lexus_e-crb_logo.png" />
     <Content Include="Image\infoicon.png" />
@@ -324,6 +328,14 @@
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
     <Content Include="Image\no_image.png" />
+    <Content Include="Image\OC9L00230_button.png" />
+    <Content Include="Image\OC9L00230_calendar.png" />
+    <Content Include="Image\OC9L00230_caution.png" />
+    <Content Include="Image\OC9L00230_goyomei.png" />
+    <Content Include="Image\OC9L00230_plus.png" />
+    <Content Include="Image\OC9L00230_pop.png" />
+    <Content Include="Image\OC9L00230_selectBox.png" />
+    <Content Include="Image\OC9L00230_transferOf.png" />
     <Content Include="Image\pop_bg007.png" />
     <Content Include="Image\pop_bg008.png" />
     <Content Include="Image\pop_bg009.png" />
@@ -350,6 +362,7 @@
     <Content Include="Scripts\OC9L00217.js" />
     <Content Include="Scripts\OC9L00221.js" />
     <Content Include="Scripts\OC9L00406.js" />
+    <Content Include="Scripts\OC9L00230.js" />
     <Content Include="Scripts\SC9L00227.js" />
     <Content Include="Scripts\SC9L00227Popup.js" />
     <Content Include="Scripts\SC9L00228.js" />
@@ -441,6 +454,7 @@
     <Content Include="Views\SC9L00243\_SC9L00243_Teicya.cshtml" />
     <Content Include="Views\SC9L00242\_FaceGroup.cshtml" />
     <Content Include="Views\SC9L00242\_Ikisaki.cshtml" />
+    <Content Include="Views\Shared\_OC9L00230.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
