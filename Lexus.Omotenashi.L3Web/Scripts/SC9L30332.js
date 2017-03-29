@@ -132,7 +132,7 @@ var L30332Const;
             L30332Biz.GetAllCstmrInfo(L30332.InitCompCallback);
 
             // SC情報取得
-            //L30332Biz.GetScInfo();
+            L30332Biz.GetScInfo();
         },
 
         // プッシュ通知受信処理
@@ -141,13 +141,18 @@ var L30332Const;
             // PUSH通知キュー監視開始
             gPushQueue.StartMonitor();
         },
-        
+
         GetChipElementChip: function (rttId, chipNo) {
             return $(L3Common.formatString('.L30337-divChip[data-id="{0}"][data-chip-no="{1}"]', rttId, chipNo));
         },
 
         GetChipElementRtt: function (rttId) {
             return $(L3Common.formatString('.L30337-divChip[data-id="{0}"]', rttId));
+        },
+        
+        // フロアのチップを表示するエリアのobjectを取得
+        GetTFloor: function (tFloorCd) {
+            return $("#TFloor_" + tFloorCd);
         },
 
         // フロアのチップを表示するエリアのobjectを取得
@@ -187,43 +192,144 @@ var L30332Const;
 
                 switch (elm.id) {
                     case 2030:  // 来店受付通知
-                        var tFloor = elm.para["tFloorCd"];
+                        var tFloor = elm.para.tFloorCd;
                         L30332Biz.GetTFloorCstmrInfo(tFloor);
                         break;
                     case 3460:  // 拭上完了通知
+
+                        if (L3Common.isNullOrEmpty(elm.para.rttCd) == true ) {
+                            return;
+                        }
+
+                        var rtt = elm.para.rttCd;
+                        $.each(L30332.GetChipElementRtt(rtt), function (elm) {
+                            //var attr = L30337.getChipCustomAttributes(this);
+                            L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb);
+                        });
+
                         break;
                     case 4010:  // 担当通知
                         break;
                     case 4030:  // 人エリア移動
-                        var orgTFloor = elm.para["movePrevTenpoFloor"];
-                        var dstTFloor = elm.para["moveNextTenpoFloor"];
+                        if (L3Common.isNullOrEmpty(orgTFloor) == true ||
+                            L3Common.isNullOrEmpty(dstTFloor)) {
+                            return;
+                        }
+
+                        var orgTFloor = elm.para.movePrevTenpoFloor;
+                        var dstTFloor = elm.para.moveNextTenpoFloor;
 
                         if (orgTFloor != dstTFloor) {
 
                             //L30332Biz.GetTFloorCstmrInfo(orgTFloor);
-                            var chip = L30332.GetChipElementChip(elm.para["rttCd"], elm.para["ChipNo"])
-                            chip.remove();
+                            L30332.delChip(elm.para.rttCd, elm.para.ChipNo);
 
+                            // 移動先フロアを更新
                             L30332Biz.GetTFloorCstmrInfo(dstTFloor);
                         }
-
                         break;
                     case 4040:  // 作業状況通知
+                        var rtt = elm.para.rttCd;
+                        var targetTFloor = [];
+                        $.each(L30332.GetChipElementRtt(rtt), function (elm) {
+
+                            //var attr = L30337.getChipCustomAttributes(this);
+                            var target = this.getAttribute('floor-code');
+
+                            if ($.inArray(target, targetTFloor) == -1) {
+                                targetTFloor.push(target);
+                            }
+                        });
+                        // 各フロアを更新する
+                        for (var i = 0; i < targetTFloor.length ; i++) {
+                            // フロアを更新
+                            L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
+                        }
                         break;
                     case 4120:  // 退店通知
+                        var rtt = elm.para.rttCd;
+                        if (L3Common.isNullOrEmpty(rtt) == true) {
+                            return;
+                        }
+                        $.each(L30332.GetChipElementRtt(rtt), function (elm) {
+
+                            //var attr = L30337.getChipCustomAttributes(this);
+                            L30332.delChip(rtt, this.getAttribute('data-chip-no'));
+                        });
                         break;
                     case 4150:  // チップコピー通知
+
+                        if (L3Common.isNullOrEmpty(elm.para.tFloorCd) == true ||
+                            L3Common.isNullOrEmpty(elm.para.reportKb) == true) {
+                            return;
+                        }
+
+                        var tFloor = elm.para.tFloorCd;
+                        var rtt = elm.para.rttCd;
+
+                        // フロアを更新
+                        L30332Biz.GetTFloorCstmrInfo(tFloor);
+
                         break;
                     case 4180:  // SC在店設定
                         break;
                     case 4240:  // 受付詳細情報変更通知
+
+                        var rtt = elm.para.rttCd;
+                        var targetTFloor = [];
+                        $.each(L30332.GetChipElementRtt(rtt), function (elm) {
+
+                            //var attr = L30337.getChipCustomAttributes(this);
+                            var target = this.getAttribute('floor-code');
+
+                            if ($.inArray(target, targetTFloor) == -1) {
+                                targetTFloor.push(target);
+                            }
+                        });
+                        // 各フロアを更新する
+                        for(var i = 0; i < targetTFloor.length ; i++ ){
+                            // フロアを更新
+                            L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
+                        }
                         break;
                     case 4270:  // 作業報告通知
+
+                        if (L3Common.isNullOrEmpty(elm.para.rttCd) == true ||
+                            L3Common.isNullOrEmpty(elm.para.ChipNo) == true ||
+                            L3Common.isNullOrEmpty(elm.para.reportKb) == true) {
+                            return;
+                        }
+
+                        var rtt = elm.para.rttCd;
+                        var ChipNo = elm.para.ChipNo;
+                        var reportKb = parseInt(elm.para.reportKb);
+
+                        switch (reportKb) {
+                            case "0":  // 作業完了
+                            case "1":  // 作業遅延
+                                $.each(L30332.GetChipElementRtt(rtt), function (elm) {
+                                    L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb);
+                                });
+                                break;
+                            case "2":  // 再呈茶指示
+                                L30337.setCheckWarning(rtt, ChipNo, reportKb);
+                                break;
+                        }
                         break;
                 }
             })
         },
         
+        /**
+         * チップを削除する
+         */
+        delChip: function (rtt, chipno) {
+            var chip = L30332.GetChipElementChip(rtt, chipno)
+            if (chip != undefined && chip != null) {
+                chip.remove();
+            }
+        },
+
         /**
          * ドラッグイベント設定
          */
@@ -312,11 +418,13 @@ var L30332Const;
                          function (data, textStatus, xhr) {
                              try{
                                  var xml = $.parseXML(data.trim());
-                                 $(xml).find(".TFloorChipArea").each(function (index, elm) {
-                                     L30332.TFloorRefresh(this);
-                                 });
+                                 if (xml != null) {
+                                     $(xml).find(".TFloorChipArea").each(function (index, elm) {
+                                         L30332.TFloorRefresh(this);
+                                     });
 
-                                 L30332.setDraggable($('.L30337-divChip'));
+                                     L30332.setDraggable($('.L30337-divChip'));
+                                 }
                                  if ($.isFunction(callback)) {
                                      callback();
                                  }
@@ -337,11 +445,13 @@ var L30332Const;
                           function (data, textStatus, xhr) {
                               try {
                                   var xml = $.parseXML(data.trim());
-                                  $(xml).find(".TFloorChipArea").each(function (index, elm) {
-                                      L30332.TFloorRefresh(this);
-                                  });
+                                  if (xml != null) {
+                                      $(xml).find(".TFloorChipArea").each(function (index, elm) {
+                                          L30332.TFloorRefresh(this);
+                                      });
+                                      L30332.setDraggable($('.L30337-divChip'));
+                                  }
 
-                                  L30332.setDraggable($('.L30337-divChip'));
                                   if ($.isFunction(callback)) {
                                       callback();
                                   }
@@ -469,6 +579,7 @@ var L30332Const;
             if (msg == undefined || msg == "") {
                 msg = msg + ":";
             }
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg + err);
         }
     };
@@ -499,8 +610,11 @@ $(function () {
             var dstTFloor = event.target.getAttribute('data-tFloor');
             var dstTArea = event.target.getAttribute('data-tarea');
 
-            // お客様移動処理
-            L30332Biz.SetMoveVisitor(id, no, orgTFloor, orgTArea, dstTFloor, dstTArea);
+            // 別フロアへの移動時のみ
+            if (orgTFloor != dstTFloor) {
+                // お客様移動処理
+                L30332Biz.SetMoveVisitor(id, no, orgTFloor, orgTArea, dstTFloor, dstTArea);
+            }
             event.stopPropagation();
         }
     });
@@ -543,7 +657,5 @@ $(function () {
             event.stopPropagation();
         }
     });
-
-
     
 });

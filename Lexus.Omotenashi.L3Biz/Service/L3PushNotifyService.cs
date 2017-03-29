@@ -377,6 +377,12 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// テーブル番号
         /// </summary>
         public const string TABLE_NO = "tableNo";
+
+        /// <summary>
+        /// 警告表示報告区分
+        /// </summary>
+        public const string REPORT_KB = "reportKb";
+
         #endregion
     }
     public static class PushNotifyEx

@@ -2,10 +2,10 @@
 
 <div id="@Model.id">
     <div class="L3-divScChip ">
-        <div class="L30337-divScName"><p>@Model.name</p></div>
-        <div class="L30337-divScStatus">
+        <div class="divScName"><p>@Model.name</p></div>
+        <div class="divScStatus">
             <p style="width:110px;">@Model.category
-                @if (@Model.end == null) {
+                @if (@Model.end != null) {
                     <br/><span>@Model.end 戻</span>
                 }
             </p>
