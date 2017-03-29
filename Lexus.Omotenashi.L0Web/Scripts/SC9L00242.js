@@ -168,6 +168,8 @@ $(function () {
             var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
 
             AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg);
+
+            draggableChip.remove();
         }
     });
 });
