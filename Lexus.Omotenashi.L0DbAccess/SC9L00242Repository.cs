@@ -198,7 +198,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdRtt">店内行先エリアコード</param>
         /// <param name="cdRtt">行先フロアコード</param>
         /// <returns></returns>
-        public int UpdateTAreaCdAndTFloorCd(decimal cdRtt, string tAreaCd, string tFloorCd)
+        public int UpdateTAreaCdAndTFloorCd(decimal cdRtt,  string tAreaCd, string tFloorCd)
         {
             int ret = 0;
             try
@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                    sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
 
                     command.CommandText = sql.ToString();
 

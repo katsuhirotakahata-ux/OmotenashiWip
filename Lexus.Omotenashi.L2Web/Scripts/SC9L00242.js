@@ -50,18 +50,30 @@ $(function () {
             tAreaCd = selected.find(".TAreaCd").val();
             tFloorCd = selected.find(".TFloorCd").val();
         }
-
-        var postParam = {
+        var data = {
+            LinkedFaceChipDataList: new Array(0),
             displayMode: $("#displayMode").val(),
-            cdRtt: $("#CdRtt").val(),
+            CdRtt: $("#CdRtt").val(),
             tAreaCd: tAreaCd,
             tFloorCd: tFloorCd
         };
+        $(".features-list li").each(function () {
+            var detailInfo = {
+                CdKaotuti: $(this).find("#KaoTutiId").val(),
+                CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                MjSkaoimg: $(this).find("#KaoTourokuId").val(),
+                CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                KbZokugara: $(this).find("#KbZokugara").val()
+            }
+            data["LinkedFaceChipDataList"].push(detailInfo);
+        });
+
         $.ajax({
             type: "POST",
             cache: false,
             url: "/SC9L00242/Update",
-            data: postParam,
+            contentType: 'application/json',
+            data: JSON.stringify(data),
             success: function (data) {
                 $(".popup-comstore-listbox").html(data);
                 $("#faceListLoading").hide();
