@@ -86,6 +86,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 顔グループ、最新5件顔画像を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="GroupId">グループID</param>
+        /// <returns>顔グループ</returns>
+        public List<FaceChipData> GetGroupFaceInfoList(string cdKaisya, string cdTenpo, string GroupId)
+        {
+            // 顔グループ、最新5件顔画像を取得
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
+
+            DataTable dt = this.DbContext.SC9L00242.GetFaceInfoListByGroupId(cdKaisya, cdTenpo, GroupId);
+
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+            }
+            return faceChipList;
+        }
+
+        /// <summary>
         /// 店内行先エリアコードを取得
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param

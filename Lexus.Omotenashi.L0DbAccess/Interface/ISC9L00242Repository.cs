@@ -30,6 +30,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         DataTable GetSameGroupIdData(string[] GroupId);
 
         /// <summary>
+        /// 顔グループを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="GroupId">グループID</param>
+        /// <returns>顔情報</returns>
+        DataTable GetFaceInfoListByGroupId(string kaisyaCd, string tenpoCd, string GroupId);
+
+        /// <summary>
         /// 店内行先エリアコードを取得
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param
