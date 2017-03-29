@@ -10,6 +10,7 @@
 							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></li>*@
     @if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
     {
+        int i = 0;
         foreach (var item in Model.FaceAreaData.FaceChipList)
         {
         <li class="UnLinkFaceChip">
@@ -17,6 +18,7 @@
             <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
             <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
             <input type="hidden" id="GroupCd" value="@item.GroupCd" />
+            <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
             <img src="../Image/Common/close_button.png" class="close" alt="閉じる">
             <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
         </li>
