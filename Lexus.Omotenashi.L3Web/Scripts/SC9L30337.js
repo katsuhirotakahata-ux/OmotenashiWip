@@ -239,7 +239,7 @@ var L30337Const;
                 }
 
                 // 同伴者一覧を表示.
-                list.removeClass('L30337-displayNone');
+                list.show();
                 list.css('top', top)
                 list.css('left', left)
             }
@@ -257,7 +257,7 @@ var L30337Const;
             if (list) {
 
                 // 同伴者一覧を非表示.
-                list.addClass('L30337-displayNone');
+                list.hide();
                 list.removeClass('L30337-top');
                 list.removeClass('L30337-right');
                 list.removeClass('L30337-bottom');
@@ -496,14 +496,14 @@ var L30337Const;
         resetChipEvent: function () {
 
             // イベント削除.
-            $('.L30337-divImgWrap').off('click');
+            $('.L30337-imgCompanionBtn').off('click');
             $('.L30337-imgClose').off('click');
             $('.L30337-divWarning').off('click');
             $('.L30337-divChip').off('dblclick');
             $('.L30337-divCompanionList').off('dblclick');
 
             // イベント追加.
-            $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
+            $('.L30337-imgCompanionBtn').on('click', L30337.onClickCompanion);
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);

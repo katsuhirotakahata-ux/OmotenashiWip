@@ -286,11 +286,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                                , L241V.CD_CSTMR
                                , L241V.MJ_SKAOIMG
                             FROM TVWL241V L241V
-                      INNER JOIN TVWL310T L310T
-                              ON L241V.CD_RTT = L310T.CD_RTT
-                             AND L310T.DD_TAITEN IS NULL
-                             AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                             AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                            WHERE L241V.CD_KAISYA = :kaisya
                              AND L241V.CD_TENPO  = :tenpo
                              AND L241V.CD_RTT    = :rtt";
