@@ -27,7 +27,11 @@ $(function () {
     LoadLinkedFaceChipData($("#displayMode").val());
 
     LoadTenpoFloorData();
-
+     
+    if ($("#displayMode").val() == "2") {
+        $(".destination-listbox").hide();
+        $(".tit_destination").hide();
+    }
     // キャンセルボタン押下
     $('.btn-box-left').on('click', function (e) {
 
@@ -43,43 +47,77 @@ $(function () {
 
         // ローディングアイコン表示
         ShowLoading();
-        var tAreaCd = "";
-        var tFloorCd = "";
+
         if ($("#displayMode").val() == "1") {
             var selected = $(".destination-listbox li.active");
-            tAreaCd = selected.find(".TAreaCd").val();
-            tFloorCd = selected.find(".TFloorCd").val();
+            var tAreaCd = selected.find(".TAreaCd").val();
+            var tFloorCd = selected.find(".TFloorCd").val();
+        
+            var data = {
+                LinkedFaceChipDataList: new Array(0),
+                CdRtt: $("#CdRtt").val(),
+                tAreaCd: tAreaCd,
+                tFloorCd: tFloorCd
+            };
+
+            $(".features-list li").each(function () {
+                var detailInfo = {
+                    CdKaotuti: $(this).find("#KaoTutiId").val(),
+                    CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                    MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                    CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                    KbZokugara: $(this).find("#KbZokugara").val()
+                }
+                data["LinkedFaceChipDataList"].push(detailInfo);
+            });
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: "/SC9L00242/Update",
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (data) {
+                    $(".popup-comstore-listbox").html(data);
+                    $("#faceListLoading").hide();
+                }
+            });
+        } else if ($("#displayMode").val() == "2") {
+            var data = {
+                RttId: $("#CdRtt").val(),
+                KyakuList: new Array(0)
+            };
+
+            $(".features-list li div.active").parent().each(function () {
+                var detailInfo = {
+                    KaoTutiId: $(this).find("#KaoTutiId").val(),
+                    KokyakuId: $(this).find("#KaoKokyakuId").val(),
+                    ZokugaraKb: $(this).find("#KbZokugara").val(),
+                    ZokugaraMj: "ご本人様",
+                    KaoPath: $(this).find("#MjSkaoimg").val(),
+                    DrinkCdList:[],
+                    TFuyoFlag: false
+                }
+                data["KyakuList"].push(detailInfo);
+            });
+
+            $(".features-list li").each(function () {
+                var KbZokugara = $(this).find("#KbZokugara").val();
+                if (KbZokugara != "0") {
+                    var detailInfo = {
+                        KaoTutiId: $(this).find("#KaoTutiId").val(),
+                        KokyakuId: $(this).find("#KaoKokyakuId").val(),
+                        ZokugaraKb: $(this).find("#KbZokugara").val(),
+                        ZokugaraMj: "お連れ様",
+                        KaoPath: $(this).find("#MjSkaoimg").val(),
+                        DrinkCdList: [],
+                        TFuyoFlag: false
+                    }
+                    data["KyakuList"].push(detailInfo);
+                }
+            });
+            parent.SC9L00243.SetCustomerList(data);
         }
-        var data = {
-            LinkedFaceChipDataList: new Array(0),
-            displayMode: $("#displayMode").val(),
-            CdRtt: $("#CdRtt").val(),
-            tAreaCd: tAreaCd,
-            tFloorCd: tFloorCd
-        };
-        $(".features-list li").each(function () {
-            var detailInfo = {
-                CdKaotuti: $(this).find("#KaoTutiId").val(),
-                CdKaotoroku: $(this).find("#KaoTourokuId").val(),
-                MjSkaoimg: $(this).find("#KaoTourokuId").val(),
-                CdCstmr: $(this).find("#KaoKokyakuId").val(),
-                KbZokugara: $(this).find("#KbZokugara").val()
-            }
-            data["LinkedFaceChipDataList"].push(detailInfo);
-        });
-
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: "/SC9L00242/Update",
-            contentType: 'application/json',
-            data: JSON.stringify(data),
-            success: function (data) {
-                $(".popup-comstore-listbox").html(data);
-                $("#faceListLoading").hide();
-            }
-        });
-
         CloseLoading();
 
     });
