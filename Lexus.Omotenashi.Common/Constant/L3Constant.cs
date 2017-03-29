@@ -256,6 +256,16 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 店内エリア区分 04：商談
                 /// </summary>
                 public const string NEGOTIATION = "04";
+
+                /// <summary>
+                /// 店内エリア区分 05：サービス受付
+                /// </summary>
+                public const string SERVICE_RECEPTION = "05";
+
+                /// <summary>
+                /// 店内エリア区分 06:受付カウンタ
+                /// </summary>
+                public const string RECEPTION_COUNTER = "06";
             }
             #endregion
 

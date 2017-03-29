@@ -251,10 +251,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 //===退店取消===
                 // 来店者/店内情報テーブルの更新
-                count = this.DbContext.visitorTenpoOut.SetCancelTaiten(visitor, registOutside.ChipNo);
+                count = this.DbContext.visitorTenpoOut.SetCancelTaitenToRC(visitor, registOutside.ChipNo);
                 if (count == 0)
                 {
-                    throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetCancelTaiten "
+                    throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetCancelTaitenToRC "
                                                         + " visitor.CdKaisya:" + visitor.CdKaisya
                                                         + " visitor.CdTenpo:" + visitor.CdTenpo
                                                         + " visitor.CdRtt:" + visitor.CdRtt.ToString()
