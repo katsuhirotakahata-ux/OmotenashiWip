@@ -749,7 +749,30 @@ function OpenDetail(targetChip) {
     // 処理タイプを判断
     if (kbCtl == "0" || kbCtl == "1") {
         // 来店目的未登録又は洗車来店時
-        alert("来店目的登録画面をポップアップで表示するよ！！！");
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        isOperation = true;
+        
+        SC9L00228.Show(
+            $(targetChip).find("#KokyakuId").val(),
+            $(targetChip).find("#SyaryoId").val(),
+            $(targetChip).find("#YoyakuId").val(),
+            $(targetChip).find("#RaitenTutiId").val(),
+            function () {
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+                $('#overlay').show();
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            });
     }
     else {
         // 来店目的未登録又は洗車来店時
@@ -1076,7 +1099,7 @@ function OpenLoadingIcon(dispAreaType) {
 
     switch (dispAreaType) {
         case SC9L20115.CONST.LOAD_TYPE_ALL:
-            $("#divLoadingIcon").show();
+            $("#SC9L20115_Loading").show();
             break;
         case SC9L20115.CONST.LOAD_TYPE_VISIT:
             $("#visitListLoading").show();
@@ -1093,7 +1116,7 @@ function OpenLoadingIcon(dispAreaType) {
 function CloseLoadingIcon(dispAreaType) {
     switch (dispAreaType) {
         case SC9L20115.CONST.LOAD_TYPE_ALL:
-            $("#divLoadingIcon").hide();
+            $("#SC9L20115_Loading").hide();
             break;
         case SC9L20115.CONST.LOAD_TYPE_VISIT:
             $("#visitListLoading").hide();
