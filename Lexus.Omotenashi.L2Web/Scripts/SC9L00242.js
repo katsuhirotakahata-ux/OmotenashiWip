@@ -1,15 +1,21 @@
 SC9L00242 = {
     CONST: {
-        // Cookieのキー名称(表示対象ゲートカメラ)
+        // SC9L20115からの呼び出し
+        PARENT_SC9L20115: '1',
+        
+        // SC9L00149からの呼び出し
+        PARENT_SC9L00243: '2',
+
+        // 続柄(本人)
         KB_ZOKUGARA_HONNIN: '0',
-
-        // Cookieのキー名称(表示対象顔カメラ)
+        
+        // 続柄(お連れ様)
         KB_ZOKUGARA_OTURE: '9',
-
-        // Cookieのキー名称(表示対象ゲートカメラ)
+        
+        // 続柄(本人)表示名称
         KB_ZOKUGARA_HONNIN_NAME: 'ご本人様',
-
-        // Cookieのキー名称(表示対象顔カメラ)
+        
+        // 続柄(お連れ様)表示名称
         KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
     }
 }
@@ -128,8 +134,11 @@ function LoadFaceArea(isDispLoading) {
         $("#faceListLoading").show();
     }
 
-    if ($("#displayMode").val() == "1") {
-        var customerList = parent.SC9L20115.GetCustomerList();
+    var customerList;
+    if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L20115) {
+        customerList = parent.SC9L20115.GetCustomerList();
+    } else if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L00243) {
+        customerList = parent.SC9L00243.GetCustomerList();
     }
 
     var kaoTutiIdList = [];
