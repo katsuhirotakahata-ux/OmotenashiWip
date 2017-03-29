@@ -23,27 +23,11 @@ var SC9L30339;
         /**
          * 設定値
          */
-        CONST_CONFIG: {
+        DIALOG_CONFIG: {
             /**
              * ダイアログのクラス
              */
-            DIALOG_CLASS: "retTimeDlg",
-            /**
-             * ダイアログ表示内容のクラス
-             */
-            DIALOG_CONTENT_CLASS: "dlgContent",
-            /**
-             * 時間ドラム表示部のID
-             */
-            DIALOG_DRUM_ID: "drumroll",
-            /**
-             * 時間ドラム表示部のCLASS
-             */
-            DIALOG_DRUM_CLASS: "drumroll",
-            /**
-             * 時間選択バーのクラス
-             */
-            DIALOG_SELECT_CLASS: "ans",
+            DIALOG_CLASS: "timeDlg",
             /**
              * ダイアログの高さ
              */
@@ -51,51 +35,52 @@ var SC9L30339;
             /**
              * ダイアログの横幅
              */
-            DIALOG_WIDTH: "550",
-            /**
-             * 設定できる時間間隔
-             */
-            ADJUST_MINITS: 15
+            DIALOG_WIDTH: "550"
 
         },
 
         
         /**
          * ダイアログ初期表示
-         * @param {Function} aCallBack - コールバック関数
+         * @param {String}   aTitle         - タイトル
+         * @param {String}   aLeftBtnWord   - 左ボタン文言
+         * @param {String}   aRightBtnWord  - 右ボタン文言
+         * @param {Function} aLeftCallBack  - 左ボタンコールバック関数
+         * @param {Function} aRightCallBack - 右ボタンコールバック関数
+         * @param {String}   aId            - ドラムロールID
+         * @param {Number}   aInterval      - 分の表示間隔
+         * @param {Number}   aDateRange     - 日付範囲（0:今日以降1年間、1:初期日時を中心に1年間）
+         * @param {Number}   aReadOnly      - 読取専用フラグ
          */
-        openReturnTime: function (aCallBack) {
-
-            //引数が関数でない場合
-            if (typeof aCallBack != "function") return;
-
-            //グローバルからキャッシュ
-            var cfg = SC9L30339.CONST_CONFIG;               //設定値
+        openTimeDialog: function (aTitle, aLeftBtnWord, aRightBtnWord,
+                                  aLeftCallBack, aRightCallBack, aId, aInterval, aDataRange, aReadOnly) {
 
             //ダイアログに表示する要素を作成
-            SC9L30339.createDialogElm();
+            SC9L30339.createDialogElm(aId);
 
             //ダイアログ表示
-            var dlg = SC9L30339.dispDialog(aCallBack);
+            var dlg = SC9L30339.dispDialog(aTitle, aLeftBtnWord, aRightBtnWord, aLeftCallBack, aRightCallBack);
 
             //ドラムロール内容生成
-            initDatetimeDrumroll(cfg.DIALOG_DRUM_ID, SC9L30339.increaseNearMin(), cfg.ADJUST_MINITS, 0, false);
+            initDatetimeDrumroll(aId, SC9L30339.increaseNearTime(aInterval), aInterval, aDataRange, aReadOnly);
 
         },
 
+
         /**
-         * 
+         * ダイアログに表示する要素を作成.
+         * @param {String} aId - ドラムロールのタグID
          */
-        createDialogElm: function () {
+        createDialogElm: function (aId) {
             //グローバルから設定値キャッシュ
-            var cfg = SC9L30339.CONST_CONFIG;
+            var cfg = SC9L30339.DIALOG_CONFIG;
 
             //ダイアログに表示する要素を作成
             var addHtml = [];
-            addHtml.push(  "<div class='" + cfg.DIALOG_CONTENT_CLASS + "'>");           //表示部
-            addHtml.push("      <div id='" + cfg.DIALOG_DRUM_ID +
-                                        "' class='" + cfg.DIALOG_DRUM_CLASS + "'>");    //ドラムロール
-            addHtml.push(  "        <div class='" + cfg.DIALOG_SELECT_CLASS + "'>");    //選択バー
+            addHtml.push(  "<div class='dlgContent'>");                                 //表示部
+            addHtml.push("      <div id='" + aId +
+                                        "' class='drumroll'>");                         //ドラムロール
+            addHtml.push(  "        <div class='ans'>");                                //選択バー
             addHtml.push(  "            <input type='hidden' value=''>");               //値格納部
             addHtml.push(  "        </div>");
             addHtml.push(  "        <ul class='day'></ul>");                            //日付選択部
@@ -108,73 +93,81 @@ var SC9L30339;
             $("html body").append(addHtml.join(" "));
         },
 
+
         /**
-         * 
-         * @param  {Function} aCallBack
-         * @return {Object}
+         * ダイアログを表示する
+         * @param  {String}   aTitle         - ダイアログタイトル
+         * @param  {String}   aLeftBtnWord   - 左ボタン文言
+         * @param  {String}   aRightBtnWord  - 右ボタン文言
+         * @param  {Function} aLeftCallBack  - 左ボタンコールバック関数
+         * @param  {Function} aRightCallBack - 右ボタンコールバック関数
+         * @return {Object}   ダイアログオブジェクト
          */
-        dispDialog: function (aCallBack) {
+        dispDialog: function (aTitle, aLeftBtnWord, aRightBtnWord, aLeftCallBack, aRightCallBack) {
 
             //グローバルからキャッシュ
-            var cfg = SC9L30339.CONST_CONFIG;               //設定値
-            var onClickDlgBtn = SC9L30339.onClickDlgBtn;    //ボタン押下時関数
+            var cfg = SC9L30339.DIALOG_CONFIG;                       //設定値
+            var onClickDlgBtn = SC9L30339.onClickDlgBtn;            //ボタン押下時関数
+
+            //ボタン設定オブジェクト
+            var btnConfig = {}
+            //ボタンオブジェクトに文言とコールバック関数を追加
+            if(aLeftBtnWord) btnConfig[aLeftBtnWord]   = onClickDlgBtn(aLeftCallBack, 0);     //左ボタン
+            if(aRightBtnWord) btnConfig[aRightBtnWord] = onClickDlgBtn(aRightCallBack, 1);    //右ボタン
 
             //ダイアログ表示
-            var dlg = $("." + cfg.DIALOG_CONTENT_CLASS).dialog({
-                title: "外出戻り時間",                                   //タイトル
-                height: cfg.DIALOG_HEIGHT,                              //高さ
-                width: cfg.DIALOG_WIDTH,                                //横幅
-                resizable: false,                                       //サイズ変更
-                closeOnEscape: false,                                   //ESCキー押下で閉じる
-                modal: true,                                            //背面モーダル
-                dialogClass: cfg.DIALOG_CLASS,                          //ダイアログのclass
-                buttons: {                                              //表示するボタン
-                    "キャンセル": onClickDlgBtn(this, aCallBack, 0),
-                    "登録": onClickDlgBtn(this, aCallBack, 1)
-                }
+            var dlg = $(".dlgContent").dialog({
+                title           : aTitle,                           //タイトル
+                height          : cfg.DIALOG_HEIGHT,                //高さ
+                width           : cfg.DIALOG_WIDTH,                 //横幅
+                resizable       : false,                            //サイズ変更
+                closeOnEscape   : false,                            //ESCキー押下で閉じない
+                modal           : true,                             //背面モーダル
+                dialogClass     : cfg.DIALOG_CLASS,                 //ダイアログのclass
+                buttons         : btnConfig                         //表示するボタン
             });
 
             return dlg;
         },
 
+
         /**
-         * 現在時刻に設定時間間隔を加算
-         * @return {Datetime} 現在時刻 + 設定時間間隔
+         * 現在時刻に分の表示間隔を加算
+         * @param  {Number}   aInterval - 分の表示間隔
+         * @return {Datetime} 現在時刻 + 分の表示間隔
          */
-         increaseNearMin: function () {
-            //グローバルから設定時間間隔をキャッシュ
-            var ajtMin = SC9L30339.CONST_CONFIG.ADJUST_MINITS;
+         increaseNearTime: function (aInterval) {
             //現在日時
             var nDate = new Date();
 
-            //設定時間間隔で割り切れるときは現在時刻を返す
-            return (nDate.getMinutes() % ajtMin === 0)
+            //分の表示間隔で割り切れるときは現在時刻を返す
+            return (nDate.getMinutes() % aInterval === 0)
                         ? nDate
-                        : nDate.setMinutes(nDate.getMinutes() + ajtMin);
+                        : nDate.setMinutes(nDate.getMinutes() + aInterval);
          },
+
 
         /**
          * ダイアログボタン押下時の処理
-         * @param   {Object}   aSelf      - ダイアログオブジェクト
          * @param   {Function} aCallBack  - コールバック関数
-         * @param   {Number}   aFlg       - 結果　　0: キャンセル, 1: 登録
-         * @return  コールバック関数実行, ダイアログクローズ, ダイアログ内容削除
+         * @param   {Number}   aFlg       - 結果　　0: 左ボタン, 1: 右ボタン
+         * @return  {Function} コールバック関数(ボタンフラグ, 選択時間)実行, ダイアログクローズ, ダイアログ内容削除
          */
-        onClickDlgBtn: function (aSelf, aCallBack, aFlg) {
+        onClickDlgBtn: function (aCallBack, aFlg) {
             return function () {
-                aCallBack(aFlg, SC9L30339.getDateTimeValue(SC9L30339.CONST_CONFIG.DIALOG_SELECT_CLASS));
+                if(typeof aCallBack === "function") aCallBack(aFlg, SC9L30339.getDateTimeValue());
                 $(this).dialog('close');
-                $("." + SC9L30339.CONST_CONFIG.DIALOG_CONTENT_CLASS).remove();
+                $(".dlgContent").remove();
             };
         },
 
+
         /**
          * ドラムで設定した値を取得する
-         * @param  {String}     aClass - ダイアログのクラス名
          * @return {DateTime}   選択日時
          */
-        getDateTimeValue: function (aClass) {
-            return new Date($("." + aClass + " input[type='hidden']").val());
+        getDateTimeValue: function () {
+            return new Date($(".ans input[type='hidden']").val());
         }
 
     }
@@ -202,6 +195,7 @@ var parent = {
          */
         success: function (aFlg, aDateTime) {
             console.log("結果: " + aFlg + "  指定された日時: " + aDateTime);
+            $("#RcvXml").text("結果: " + aFlg + "\r\n指定された日時: " + aDateTime);
         }
 
     }
