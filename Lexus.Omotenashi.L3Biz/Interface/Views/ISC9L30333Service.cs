@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="cstmrId"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd);
+        int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo);
 
         /// <summary>
         /// チップ統合

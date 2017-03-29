@@ -127,7 +127,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                                 var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
                                 if (gt != null)
                                 {
-                                    gt.Chips = tableGroup.ToList();
+                                    gt.Chips = tableGroup
+                                        .OrderBy(row => row.IsCompleted)
+                                        .OrderBy(row => row.OutTime)
+                                        .ToList();
                                 }
                             }
                             else
@@ -374,14 +377,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="areaCd"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd)
+        public ActionResult CopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
 
             try
             {
-                var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, areaCd);
+                var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, areaCd, tableNo);
 
                 return Json(ret);
             }
