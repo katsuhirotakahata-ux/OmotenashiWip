@@ -78,7 +78,7 @@ $(function () {
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: SC9L00242.controllerPath + "Update",
+                url: SC9L00242.controllerPath + "/Update",
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
