@@ -8,6 +8,7 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -108,6 +109,50 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("ORDER BY T1.DT_KAOTUTI DESC");
 
             command.CommandText = sql.ToString();
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 顔グループを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="GroupId">グループID</param>
+        /// <returns>顔情報</returns>
+        public DataTable GetFaceInfoListByGroupId(string kaisyaCd, string tenpoCd, string GroupId)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine(" SELECT * FROM ( ");
+            sql.AppendLine(" SELECT T1.CD_KAOTUTI ");
+            sql.AppendLine("      , T1.MJ_SKAOIMG ");
+            sql.AppendLine("      , T1.MJ_LKAOIMG ");
+            sql.AppendLine("      , T1.DT_KAOTUTI ");
+            sql.AppendLine("      , T1.CD_GROUP ");
+            sql.AppendLine("      , T1.CD_KCAMERA ");
+            sql.AppendLine("   FROM TVWL226T T1 ");
+            sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+            sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
+            sql.AppendLine("    AND T1.CD_GROUP = :CD_GROUP ");
+            sql.AppendLine("  ORDER BY T1.DT_KAOTUTI DESC ");
+            sql.AppendLine("         , T1.CD_KAOTUTI ");
+            sql.AppendLine("  )  WHERE ROWNUM <= 5 ");
+
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+            command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
+            command.Add(":CD_GROUP", GroupId);
 
             // 実行
             DataTable dt = new DataTable();
