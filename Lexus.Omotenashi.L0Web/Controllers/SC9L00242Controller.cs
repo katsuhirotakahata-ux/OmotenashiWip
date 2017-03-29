@@ -191,6 +191,38 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 顔グループ展開
+        /// </summary>
+        /// <param name="GroupId"></param>
+        /// <returns></returns>
+        public ActionResult OpenFaceGroup(string GroupId)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                var list = l0SvcCon.SC9L00242Service.GetGroupFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, GroupId);
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                if (list.Count == 1)
+                {
+                    throw new Exception();
+                }
+                return PartialView("_FaceGroup", list);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+
         #endregion
     }
 }

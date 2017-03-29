@@ -39,7 +39,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns>更新した顧客ID</returns>
         decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
 
-
         /// <summary>
         /// 来店チップに紐づく顔画像の紐づけ解除処理
         /// </summary>
@@ -132,5 +131,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>来店通知に紐づく顔画像情報</returns>
         DataTable GetLinkedFaceInfoList(decimal cdRtt);
+
+        /// <summary>
+        /// 顔通知履歴を更新する。
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <param name="kbZokugara">続柄区分</param>
+        /// <returns></returns>
+        int UpdateFaceNotificationHistory(decimal cdKaoTuti, string kbZokugara);
     }
 }

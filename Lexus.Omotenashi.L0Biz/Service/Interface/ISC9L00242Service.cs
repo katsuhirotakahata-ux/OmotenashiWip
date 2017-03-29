@@ -22,5 +22,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="kaoTutiIdList">顔通知IDリスト</param>
         /// <returns></returns>
         List<FaceChipData> GetKaotutiIdData(string cdKaisya, string cdTenpo, decimal cdRtt, decimal[] kaoTutiIdList);
+
+        /// <summary>
+        /// 顔グループ、最新5件顔画像を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="GroupId">グループID</param>
+        /// <returns>顔グループ</returns>
+        List<FaceChipData> GetGroupFaceInfoList(string cdKaisya, string cdTenpo, string GroupId);
+
     }
 }

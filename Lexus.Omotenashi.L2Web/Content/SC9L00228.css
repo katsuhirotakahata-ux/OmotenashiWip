@@ -15,17 +15,10 @@ body {
   cursor: default;
 }
 
-/* 詳細画面共通ヘッダ */
-#reservation-information {
-  width: 1906px;
-  height: 160px;
-  margin: 7px 7px 30px 7px;
-}
-
 #reservation-information-details {
   width: 1900px;
-  height: 726px;
-  margin: 0 10px 20px 10px;
+  height: 810px;
+  margin: 0 10px 15px 10px;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 
@@ -124,8 +117,8 @@ body {
 .detailsbox-purpose,
 .detailsbox-purpose02 {
   width: 465px;
-  height: 353px;
-  background-image: url(../Image/pop_bg001.png);
+  height: 437px;
+  background-image: url(../Image/pop_bg_purpose.png);
   background-repeat: no-repeat;
 }
 
@@ -182,7 +175,7 @@ body {
   text-align: center;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
   width: 205px;
-  height: 82px;
+  height: 77px;
   margin: 6px 4px;
 }
 
@@ -193,14 +186,14 @@ body {
 /*情報*/
 .detailsbox-info {
   width: 930px;
-  height: 726px;
-  background-image: url(../Image/pop_bg002.png);
+  height: 810px;
+  background-image: url(../Image/pop_bg_info.png);
   background-repeat: no-repeat;
 }
 
   .detailsbox-info .inner {
     padding: 62px 33px 0 33px;
-    height: 700px;
+    height: 770px;
     overflow-y: auto;
   }
 
@@ -274,6 +267,31 @@ body {
   margin: 3px 6px 12px 0px;
 }
 
+/* ご用命 */
+.detailsbox-order02 {
+	width: 465px;
+	height: 177px;
+	background-image: url(../Image/pop_bg004.png);
+	background-repeat: no-repeat;
+	margin-bottom: 20px;
+}
+
+/* 申し送り */
+.detailsbox-acceptance02 {
+	width: 465px;
+	height: 177px;
+	background-image: url(../Image/pop_bg004.png);
+	background-repeat: no-repeat;
+	margin-bottom: 20px;
+}
+
+/* 留意事項 */
+.detailsbox-attention03 {
+	width: 465px;
+	height: 416px;
+	background-image: url(../Image/pop_bg006.png);
+	background-repeat: no-repeat;
+}
 
 /* 下部ボタン */
 #detailsbox-btn {

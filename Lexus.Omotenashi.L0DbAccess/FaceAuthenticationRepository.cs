@@ -819,6 +819,47 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 顔通知履歴を更新する。
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <param name="kbZokugara">続柄区分</param>
+        /// <returns></returns>
+        public int UpdateFaceNotificationHistory(decimal cdKaoTuti, string kbZokugara)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+
+                    sql.AppendLine(" UPDATE TVWL226T ");
+                    sql.AppendLine("    SET KB_ZYOUTAI = :KB_ZYOUTAI ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KB_ZYOUTAI", kbZokugara);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_KAOTUTI", cdKaoTuti);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL226T Update Error", ex);
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数

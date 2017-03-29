@@ -752,7 +752,7 @@ function OpenDetail(targetChip) {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         isOperation = true;
         
-        SC9L00228.Show(
+        SC9L00228.show(
             $(targetChip).find("#KokyakuId").val(),
             $(targetChip).find("#SyaryoId").val(),
             $(targetChip).find("#YoyakuId").val(),

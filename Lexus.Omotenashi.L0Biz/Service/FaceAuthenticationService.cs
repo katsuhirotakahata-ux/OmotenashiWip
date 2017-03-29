@@ -406,6 +406,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Invalid value of argument [data.CdRtt]");
             }
 
+            // 変更前の来店客リストを取得
+            List<decimal> befRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+
             // 来店通知に紐づく来店_客リストを削除する
             this.DbContext.FaceAuthenticationRepository.AllDeleteVisitCustomerList(data.CdRtt);
 
@@ -420,6 +423,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 来店_客リストを作成する
                 this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+            }
+
+            // 変更後の来店客リストを取得
+            List<decimal> aftRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+
+            // 紐付け解除された顔情報を絞り込む
+            var delList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
+
+            // 顔通知履歴を更新
+            foreach (var id in delList)
+            {
+                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -514,6 +529,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Info("共通引数チェック 終了");
         }
 
+        /// <summary>
+        /// 来店客リストを取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        private List<decimal> GetRaitenKyakuList(decimal rttCd)
+        {
+            List<decimal> ret = new List<decimal>();
+
+            // 来店客リストを取得
+            DataTable dt = this.DbContext.FaceAuthenticationRepository.GetLinkedFaceInfoList(rttCd);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return ret;
+            }
+
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
+            CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+
+            ret.AddRange(faceChipList.Select(item => item.CdKaotuti));
+
+            return ret;
+        }
         #endregion
     }
 }
