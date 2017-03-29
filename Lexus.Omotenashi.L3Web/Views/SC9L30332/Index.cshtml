@@ -24,12 +24,16 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
 
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30339.js")"></script>
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30337_2.css")" />
 
     <script>
         /* 基本パラメータ */
-        L30332Model.Setting.CdKaisya = "@Model.cdKaisya";
-        L30332Model.Setting.CdTenpo = "@Model.cdTenpo";
+        L30332Model.CdKaisya = "@Model.cdKaisya";
+        L30332Model.CdTenpo = "@Model.cdTenpo";
+
+        /* 設定値 */
+        L30332Model.AutoRefresh = "@ViewBag.Setting0005";
 
         /* 画面url */
         L30332Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")';     // スタッフ在店登録
@@ -46,6 +50,16 @@
         L30332Model.Setting.Action.SetVisitorTaiten = '@Url.Action("SetTaitenVisitor")',
         L30332Model.Setting.Action.SetScStaffBind = '@Url.Action("SetStaffBind")',
         L30332Model.Setting.Action.SetScStaffUnBind = '@Url.Action("SetStaffUnbind")'
+        L30332Model.Setting.Action.SetWorkStatus = '@Url.Action("SetWorkStatus")'
+
+        /* エラーメッセージ */
+        L30332Model.ErrMsg[0] = "お客様情報の取得に失敗しました";
+        L30332Model.ErrMsg[1] = "スタッフ情報の取得に失敗しました";
+        L30332Model.ErrMsg[2] = "お客様位置情報の登録に失敗しました";
+        L30332Model.ErrMsg[3] = "お客様の退店登録に失敗しました";
+        L30332Model.ErrMsg[4] = "ＳＣ紐づけに失敗しました";
+        L30332Model.ErrMsg[5] = "ＳＣ紐づけ解除に失敗しました";
+        L30332Model.ErrMsg[6] = "作業報告の登録に失敗しました";
 
     </script>
 }
@@ -82,6 +96,7 @@
 
             if (crtHtml == true) {
                 int iWidth = (int)(cnt * 12.4); 
+                
                 string sWidth = iWidth.ToString() + "%;";
                 if (initFlg == false)
                 {
@@ -94,7 +109,7 @@
                     if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
                 }
                 
-                <div id="TFloor_@Model.tFloor[j].cdTFloor" class="TFloorArea" data-tFloor ="@Model.tFloor[j].cdTFloor" data-tArea="@Model.tFloor[j].cdTArea" style="width:@sWidth">
+                <div id="TFloor_@Model.tFloor[j].cdTFloor" class="TFloorArea" data-tFloor ="@Model.tFloor[j].cdTFloor" data-tArea="@Model.tFloor[j].cdTArea" data-Area-last="false" style="width:@sWidth">
                     <div class="TFloorAreaBody">
                         <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
                         <div id="TFloorChip_@Model.tFloor[j].cdTFloor" data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
@@ -119,7 +134,7 @@
             }
         }
             
-        <div id="TFloor_@cdtFloor" class="TFloorArea TFloor8" data-tFloor ="@cdtFloor" data-tArea="@tArea" >
+        <div id="TFloor_@cdtFloor" class="TFloorArea TFloor8" data-tFloor ="@cdtFloor" data-tArea="@tArea" data-Area-last="true">
             <div class="TFloorArea8">
                 <div class="TFloorAreaBody8">
 
@@ -146,7 +161,7 @@
         <img id="btnScArea" src="~/Image/SC9L30332/scbtn1.png"/>
     </div>
     <div style="display:inline-block;">
-        <div id="ScTitle">SC</div>
-        <div id="ScAreaList"></div>
+        <div id="ScTitle" style="display:none;">SC</div>
+        <div id="ScAreaList" style="display:none;"></div>
     </div>
 </div>

@@ -62,6 +62,13 @@ var L30332Const;
                   3460,
                   4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270],
 
+        /* 自動リフレッシュ */
+        AutoRefresh: 600,
+        /* 自動リフレッシュ中フラグ */
+        AutoRefreshFlag: false,
+        /* 自動リフレッシュ中止フラグ */
+        AutoRefreshAbort:false,
+
         /* 設定 */
         Setting: {
 
@@ -92,12 +99,15 @@ var L30332Const;
                 /* お客様退店 */
                 SetVisitorTaiten: '',
 
+                /* 作業状況登録 */
+                SetWorkStatus: '',
+
                 /* スタッフ紐づけ登録 */
                 SetScStaffBind: '',
 
                 /* スタッフ紐づけ解除 */
                 SetScStaffUnBind: '',
-
+                
             },
             
             /**
@@ -155,6 +165,40 @@ var L30332Const;
 
             // PUSH通知キュー監視開始
             gPushQueue.StartMonitor();
+
+            // 自動リフレッシュ開始
+            setTimeout(function () {
+                L30332.AutoRefreshStart();
+            }, L30332Model.AutoRefresh * (60 * 1000));
+        },
+
+        // 自動リフレッシュ開始
+        AutoRefreshStart: function () {
+
+            /* 自動リフレッシュ禁止中 */
+            if (L30332Model.AutoRefreshAbort == false) {
+
+                L30332Model.AutoRefreshFlag = true;
+
+                // SC情報取得
+                L30332Biz.GetScInfo();
+
+                // お客様情報取得
+                L30332Biz.GetAllCstmrInfo(L30332.AutoRefreshComp);
+
+            }
+        },
+        
+        // 自動リフレッシュ終了
+        AutoRefreshComp: function () {
+
+            L30332Model.AutoRefreshFlag = false;
+
+            // 自動リフレッシュ開始
+            setTimeout(function () {
+                L30332.AutoRefreshStart();
+            }, L30332Model.AutoRefresh * (60 * 1000));
+
         },
 
         GetChipElementChip: function (rttId, chipNo) {
@@ -383,8 +427,12 @@ var L30332Const;
          */
         setChipAction: function (selector) {
 
-            L30332.setChipDraggable($('.L30337-divChip'));
-            L30332.setChipDroppable($('.L30337-divChip'));
+            // チップのD&Dイベントをbindする
+            L30332.setChipDraggable($(selector));
+            L30332.setChipDroppable($(selector));
+
+            // チップのクリックイベントをbindする
+            L30337.resetChipEvent();
         },
 
         /**
@@ -415,11 +463,43 @@ var L30332Const;
             });
         },
         
+        
+        /**
+         * 顧客チップのクリックイベント(警告時)
+         */
+        onbtnChipClickWarning: function (id, chipno, type) {
+
+            switch (type) {
+
+                case L30337Const.WARNING_TYPE.C_COMPLETED:
+                    // 作業完了報告
+                    L30332Biz.SetWorkStatus(id, "0", "1");
+                    break;
+
+                case L30337Const.WARNING_TYPE.C_DELAYED:
+                    // 作業遅延報告
+                    L30332Biz.SetWorkStatus(id, "1", "0");
+                    break;
+
+            }
+
+        },
+        
+        /**
+         * 顧客チップのクリックイベント(詳細時)
+         */
+        onbtnChipClickDeatail: function (id, chipno, type) {
+
+            var a = 1;
+
+        },
+
         /**
          * SCのドラッグイベント設定
          */
         setScChipDraggable: function (selector) {
 
+            $(selector).off('click');
             $(selector).on("click", L30332.onbtnScChip);
 
             selector.draggable({
@@ -504,7 +584,7 @@ var L30332Const;
             var right = $("#scArea").css("right").replace("px", "");
             if (right >= 10) {
                 // SCエリアを閉じる
-                $("#scArea").animate({ "right": "0px" }, "slow",
+                $("#scArea").animate({ "right": "2px" }, "slow",
                     function () {
                         L30332.changeDisp("ScTitle", false);
                         L30332.changeDisp("ScAreaList", false);
@@ -582,7 +662,6 @@ var L30332Const;
                                           L30332.TFloorRefresh(this);
                                       });
                                       L30332.setChipAction(L30332Const.CSTMR_CHIP);
-
                                   }
 
                                   if ($.isFunction(callback)) {
@@ -645,7 +724,7 @@ var L30332Const;
                           }, 
                           function (data, textStatus, xhr) {
                               if (data != "0"){
-                                  L3Common.ErrDailog(L30332Model.ErrMsg[2]);
+                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[2]);
                               }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
@@ -663,6 +742,9 @@ var L30332Const;
                               cstmrId: aCstmrId
                           }, 
                           function(data, textStatus, xhr){
+                              if (data != "0") {
+                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
+                              }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[3], XMLHttpRequest, textStatus, errorThrown);
@@ -678,6 +760,9 @@ var L30332Const;
                               scId: aScId
                           }, 
                           function(data, textStatus, xhr){
+                              if (data != "0") {
+                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[4]);
+                              }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[4], XMLHttpRequest, textStatus, errorThrown);
@@ -693,10 +778,39 @@ var L30332Const;
                               scId: aScId
                           }, 
                           function(data, textStatus, xhr){
+                              if (data != "0") {
+                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[5]);
+                              }
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[5], XMLHttpRequest, textStatus, errorThrown);
                           });
+        },
+        
+        /* 作業報告登録 */
+        SetWorkStatus : function (arttId, adelay , acomp) {
+            
+            L3Common.post(L30332Model.Setting.Action.SetWorkStatus,
+                          {
+                              rttId: arttId,
+                              delay: adelay,
+                              comp: acomp
+                          }, 
+                          function (data, textStatus, xhr) {
+                              if (data != "0") {
+                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[6]);
+                              }
+                          },
+                          function (XMLHttpRequest, textStatus, errorThrown) {
+                              L30332Biz.aJaxErr(L30332Model.ErrMsg[6], XMLHttpRequest, textStatus, errorThrown);
+                          });
+        },
+        
+        /* aJaxエラー時の処理 */
+        aJaxErrData: function (msg)
+        {
+            Common.errorLog(msg); // サーバーにエラーlog送信
+            L3Common.ErrDailog(msg);
         },
 
         /* aJaxエラー時の処理 */
@@ -730,7 +844,7 @@ $(function () {
         drop: function (event, ui) {
 
             // SCエリアが表示されていたら処理しない
-            if (L30332.IsDispScArea() == true) {
+            if (L30332.IsDispScArea() == true && event.target.getAttribute('data-Area-last') == "true") {
                 return;
             }
 
@@ -739,7 +853,7 @@ $(function () {
             var orgTFloor = L30337Model.draggingData.floorCd;
             var orgTArea = L30337Model.draggingData.areaCd;
 
-            var dstTFloor = event.target.getAttribute('data-tFloor');
+            var dstTFloor = event.target.getAttribute('data-tFloor'); 
             var dstTArea = event.target.getAttribute('data-tarea');
 
             // 別フロアへの移動時のみ
@@ -790,6 +904,12 @@ $(function () {
         }
     });
     
+    // 警告ダイアログが表示時にチップがクリックされた時の処理
+    L30337.RecognizeWarning = L30332.onbtnChipClickWarning;
+
+    // チップクリック時の詳細画面表示時
+    L30337.ShowDetailView = L30332.onbtnChipClickDeatail;
+
 });
 
 /**

@@ -54,8 +54,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 初期パラメータ取得
             this.Model = this.Context.SC9L30332.GetInitParameter(this.cp);
 
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             Model.cdKaisya = cp.cdKaisya;        // 会社コード
             Model.cdTenpo = cp.cdTenpo;          // 店舗コード
+
+            // 設定値を保持
+            ViewBag.Setting0005 = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
 
             // タブ情報設定
             ViewBag.SC9L30336Model = Model.Tab;
@@ -324,6 +330,46 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 顧客情報更新通知
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(this.cp.cdKaisya, this.cp.cdTenpo, outsideInfo.RttCd);
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return Json(ret);
+        }
+        #endregion
+
+        #region お客様作業状況登録
+
+        /// <summary>
+        /// 作業状況報告登録
+        /// </summary>
+        [HttpPost]
+        public ActionResult SetWorkStatus(string rttid, string delay, string comp)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            decimal rtt = decimal.Parse(rttid);
+
+            int ret = -ReturnCode.ERR_MODULE;
+
+            //var l0context = new L0ServiceContext(FUNC_ID, Context);
+
+            try
+            {
+                this.Context.Start();
+
+                Context.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rtt, delay, comp);
+
+                ret = ReturnCode.SUCCESS;
+
+                this.Context.Success();
+
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
 
             Log.Trace(cp.TraceEnd());

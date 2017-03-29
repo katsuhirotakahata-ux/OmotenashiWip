@@ -21,9 +21,10 @@
 
 /* 全体 */
 .L30337-divChip {
+    float:left;
     position: relative;
-    height: 77px;
-    width: 200px;
+    height: 80px;
+    width: 210px;
     border: 2px solid #515151;
     font-size: 11px;
     font-family: "Meiryo UI", Arial, sans-serif;
@@ -33,6 +34,8 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
+    margin-left:1.9%;
+    margin-top:8px;
 }
 .L30337-divChip td {
     padding: 0px;
