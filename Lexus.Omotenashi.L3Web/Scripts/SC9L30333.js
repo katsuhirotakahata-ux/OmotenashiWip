@@ -94,7 +94,7 @@ var L30333Model
                 cursor: 'move',
                 helper: 'clone',
                 scroll: false,
-                zIndex: 20,
+                zIndex: 200,
                 start: function (event, ui) {
                     var model = L30337.getChipCustomAttributes($(event.target))
                     L30337Model.draggingData = model
@@ -470,6 +470,38 @@ $(function () {
     L30333.setDraggable($('.L30337-divChip'))
 
     // 同伴者パネル取得
+    //$('.L30337-imgCompanionBtn').on('click', function (event) {
+    //    var chip = $(event.target).parents('.L30337-divChip')
+    //    var attr = L30337.getChipCustomAttributes(chip)
+    //    L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
+    //        {
+    //            rttId: attr.id,
+    //            chipNo: attr.chipNo
+    //        },
+    //        function (response) {
+    //            console.log(response)
+    //            if (/L30337-imgCompanion/.test(response)) {
+    //                var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
+    //                if (images.length > 0) {
+    //                    images.draggable({
+    //                        cursor: 'copy',
+    //                        helper: 'clone',
+    //                        scroll: false,
+    //                        zIndex: 20,
+    //                        start: function (event, ui) {
+    //                            L30337Model.draggingData.id = attr.id
+    //                            L30337Model.draggingData.chipNo = attr.chipNo
+    //                            L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
+    //                        },
+    //                        stop: function (event, ui) {
+    //                            L30337Model.draggingData = {}
+    //                        }
+    //                    })
+    //                    L30337.resetChipEvent()
+    //                }
+    //            }
+    //        })
+    //})
     $('.L30337-divChip').each(function (index, element) {
         var attr = L30337.getChipCustomAttributes($(element))
         if (attr.companionCount == 0)
