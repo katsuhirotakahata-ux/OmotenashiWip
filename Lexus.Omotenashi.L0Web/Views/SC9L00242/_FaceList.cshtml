@@ -14,6 +14,7 @@
         foreach (var item in Model.FaceAreaData.FaceChipList)
         {
         <li class="UnLinkFaceChip">
+            <input type="hidden" id="UnLinkFaceChipId" value="@i" />
             <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
             <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
             <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />

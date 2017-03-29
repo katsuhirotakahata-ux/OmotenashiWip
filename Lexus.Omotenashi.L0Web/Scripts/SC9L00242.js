@@ -20,8 +20,7 @@ SC9L00242 = {
         
         // 続柄(お連れ様)表示名称
         KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
-    },
-    controllerPath: '/SC9L00242'
+    }
 }
 
 $(function () {
@@ -78,7 +77,7 @@ $(function () {
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: SC9L00242.controllerPath + "Update",
+                url: window.parent.SC9L00242.controllerPath + "Update",
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
@@ -239,7 +238,7 @@ function LoadFaceArea(isDispLoading) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: SC9L00242.controllerPath + "/ReloadFaceArea",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadFaceArea",
         data: postParam,
         traditional: true,
         success: function (data) {
@@ -277,7 +276,7 @@ function LoadLinkedFaceChipData(displayMode) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
         traditional: true,
         data: postParam,
         success: function (data) {
@@ -299,7 +298,7 @@ function LoadTenpoFloorData() {
     $.ajax({
         type: "POST",
         cache: false,
-        url: SC9L00242.controllerPath + "/ReloadTenpoFloorInfo",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadTenpoFloorInfo",
         data: postParam,
         success: function (data) {
             $(".destination-listbox").html(data);
@@ -331,6 +330,11 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSk
     var html = "";
     var list = $('.features-listbox').find('li');
     var otureCount = list.length + 1;
+    list.each(function () {
+        if ($(this).find('#KbZokugara').val() == SC9L00242.CONST.KB_ZOKUGARA_HONNIN) {
+            otureCount--;
+        }
+    });
 
     html = '<li>'
          + '<input type="hidden" id="KaoTutiId" value="' + kaoTutiId + '" />'
