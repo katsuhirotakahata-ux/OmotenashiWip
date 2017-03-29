@@ -65,7 +65,7 @@
         else
         {
             i++;
-            <div class="button">お連れ様 @i</div>
+            <div class="button">@Html.Raw("お連れ様" + i)</div>
         }
         <div class="close">
             <img src="../Image/Common/close_button2.png" alt="">
@@ -76,6 +76,7 @@
 </ul>
 <script>
     $(function () {
+        //顔グループ展開
         $(".photo .icon").click(function () {
 
             $(".FacePopup").remove();
@@ -106,6 +107,52 @@
                     var innerWidth = (imgs.outerWidth(true) + 8) * imgs.length;
                     chipClone.animate({ width: "auto" }, "fast");
                     imgs.show();
+                }
+            });
+        });
+
+        //紐付け取消
+        $(".close").click(function () {
+            var chip = $(this).closest("li");
+            var groupId = $("#GroupCd", chip).val();
+            var KaoTutiId = $("#KaoTutiId", chip).val();
+            var MjSkaoimg = $("#MjSkaoimg", chip).val();
+            var errorImg = "@Url.Content("~/Image/Common/FaceNoImage.jpg")";
+            var html = $("<li class=\"UnLinkFaceChip\">" +
+                            "<input type=\"hidden\" id=\"KaoTutiId\"/>" +
+                            "<input type=\"hidden\" id=\"KaoTourokuId\" />" +
+                            "<input type=\"hidden\" id=\"KaoKokyakuId\" />" +
+                            "<input type=\"hidden\" id=\"GroupCd\" />" +
+                            "<img src=\"../Image/Common/close_button.png\" class=\"close\" alt=\"閉じる\">" +
+                            "<img onerror='this.src = \"" + errorImg + "\"' class=\"faceimg\">" +
+                        "</li>");
+            $("#GroupCd", html).val(groupId);
+            $("#KaoTutiId", html).val(KaoTutiId);
+            $(".faceimg", html).attr("src", MjSkaoimg);
+            html.draggable({
+                    helper: "clone",
+                    containment: "document",
+                    scroll: false,
+                    start: function (event, ui) {
+                        // ﾄﾞﾗｯｸﾞ対象を半透明へ
+                        $(this).css({ opacity: 0.3 });
+                        $(this).parent().css('z-index', '5002');
+                        $(ui.helper).css('z-index', '999999');
+                    },
+                    stop: function (event, ui) {
+                        // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+                        $(this).css({ opacity: 1 });
+                        $(this).parent().css('z-index', '4999');
+                    }
+                }
+            );
+            $(".popup-comstore-listbox ul").append(html);
+            chip.remove();
+            var i = 1;
+            $(".button").each(function () {
+                if (!$(this).hasClass("active")) {
+                    $(this).html("お連れ様" + i);
+                    i++;
                 }
             });
         });
