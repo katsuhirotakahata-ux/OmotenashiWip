@@ -178,6 +178,29 @@ var L30333Model
         resetChipEvent: function (chip) {
             L30333.setDraggable(chip)
             L30337.resetChipEvent()
+        },
+
+        
+        openReturnTimeInputDlg: function () {
+            var p = new $.Deferred()
+            var dlg = SC9L30339.openTimeDialog(
+                '戻り時間入力',
+                new Date(),
+                'キャンセル',
+                '決定',
+                function () {
+                    p.reject()
+                },
+                function () {
+                    L30333.time = SC9L30339.getDateTimeValue();
+                    console.log(L30333.time)
+                    p.resolve()
+                },
+                'drumroll',
+                15,
+                0,
+                0)
+            return p
         }
     }
 
@@ -289,6 +312,7 @@ var L30333Model
                     areaCd: areaCd,
                     tableNo: tableNo
                 })
+            return p
         }
 
         /**
@@ -304,6 +328,7 @@ var L30333Model
                     cstmrId: cstmrId,
                     areaCd: areaCd
                 })
+            return p
         }
 
         /**
@@ -317,17 +342,31 @@ var L30333Model
                     delayCheck: delay,
                     compCheck: comp
                 })
+            return p
         }
 
         /**
          * 再呈茶チェック
          */
         self.checkTsiji = function (rttId, chipNo) {
-            varp = L3Common.post(L30333Model.Setting.Action.CHECK_TSIJI,
+            var p = L3Common.post(L30333Model.Setting.Action.CHECK_TSIJI,
                 {
                     rttId: rttId,
                     chipNo: chipNo
                 })
+            return p
+        }
+
+        /**
+         * 戻り時間設定
+         */
+        self.setReturnTime = function (rttId, time) {
+            var p = L3Common.post(L30333Model.Setting.Action.SET_RETURN_TIME,
+                {
+                    rttId: rttId,
+                    time: time
+                })
+            return p
         }
     }
 })()
@@ -492,8 +531,18 @@ $(function () {
         drop: function (event, ui) {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
-            var areaCd = biz.getButtonAreaCd($(event.target))
-            biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+            var areaCd = L30333.getButtonAreaCd($(event.target))
+
+            if (areaCd == '02') {
+                var p = L30333.openReturnTimeInputDlg()
+                p.done(function () {
+                    biz.setReturnTime(id, L30333.time)
+                    biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                })
+            }
+            else {
+                biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+            }
 
             L30337Model.draggingData = {}
             event.stopPropagation()

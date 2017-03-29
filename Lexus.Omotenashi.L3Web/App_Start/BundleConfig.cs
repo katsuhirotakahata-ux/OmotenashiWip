@@ -136,6 +136,14 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Content/SC9L30337.css"));
             bundles.Add(new ScriptBundle("~/bundles/SC9L30337").Include(
                 "~/Scripts/SC9L30337.js"));
+
+            // 戻り時間入力ダイアログ
+            bundles.Add(new StyleBundle("~/Content/SC9L30339").Include(
+                "~/Content/OC9L00406.css",
+                "~/Content/SC9L30339.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30339").Include(
+                "~/Scripts/OC9L00406.js",
+                "~/Scripts/SC9L30339.js"));
         }
     }
 }

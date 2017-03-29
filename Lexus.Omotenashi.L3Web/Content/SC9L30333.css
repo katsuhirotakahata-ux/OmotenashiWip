@@ -167,13 +167,14 @@ body {
 }
 
 .area-chips {
+    box-sizing: border-box;
     align-content: flex-start;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    overflow-y: hidden;
-    overflow-x: visible;
+    overflow-y: auto;
+    overflow-x: hidden;
     height: 100%;
     width: 100%;
 }
@@ -197,3 +198,6 @@ body {
     z-index: 15;
 }
 
+.timeDlg  {
+    z-index: 999;
+}
