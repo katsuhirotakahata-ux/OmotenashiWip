@@ -114,38 +114,10 @@ body {
     padding: 23px 9px 21px 23px;
   }
 
-  .detailsbox-visitdate02 .selectBgBox {
+.visitdatetime-box {
     width: 420px;
     height: 270px;
-    background-image: url(../Image/visitdate_select.png);
-    background-repeat: no-repeat;
-  }
-
-  .detailsbox-visitdate02 select {
-    width: 420px;
-    height: 270px;
-    font-size: 30px;
-    padding-left: 25px;
-    border: none;
-    border-radius: 6px;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background: none;
-  }
-
-    .detailsbox-visitdate02 select::-ms-expand {
-      display: none;
-    }
-
-    .detailsbox-visitdate02 select option {
-      background-color: #fff;
-    }
-
-    .detailsbox-visitdate02 select.active {
-      background-image: url(../Image/visitdate_select_check.png);
-      background-repeat: no-repeat;
-      background-position: center;
-    }
+}
 
 /* 来店目的 */
 
@@ -271,6 +243,16 @@ body {
 
 .purpose-memo {
   font-size: 22px;
+}
+
+.pusereturntime-out {
+  width: 100%;
+}
+
+.pusereturntime-box {
+  width: 420px;
+  height: 270px;
+  margin: 0 auto;
 }
 
 .other-button {

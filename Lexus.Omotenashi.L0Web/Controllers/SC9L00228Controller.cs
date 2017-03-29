@@ -58,14 +58,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt{3}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt));
 
-                this.Model.DetailCommonHeader = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
+                Model.DetailCommonHeader = Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     GetNullableId(Model.CdYoyaku),
                     GetNullableId(Model.CdRtt),
                     GetNullableId(Model.CdVcl),
                     GetNullableId(Model.CdCstmr),
                     Model.CdTenpo);
-
-                Model.DetailCommonHeader = new OC9L00229Model();
 
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -130,6 +128,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var model = new SC9L00228Model();
             model.MokutekiMasterList = Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
             model.OtherMokutekiMasterList = Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
+            model.TimeInterval = Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
             model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");

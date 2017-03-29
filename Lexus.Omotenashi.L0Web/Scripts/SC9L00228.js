@@ -46,6 +46,11 @@ SC9L00228.rttCd = 0;
 SC9L00228.mokutekiMasterList = new Array();
 
 /**
+ * 時間表示間隔
+ */
+SC9L00228.timeInterval = 15;
+
+/**
  * データを一括で読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -106,6 +111,7 @@ SC9L00228.commitAll = function() {
       if (msg == 'OK') {
         // 登録が完了
         SC9L00228.hideLoading();
+        SC9L00228.closeRegist();
       } else {
         // エラーが発生
         console.error(msg);
@@ -122,6 +128,23 @@ SC9L00228.commitAll = function() {
   });
 };
 
+/**
+ * 登録後の閉じる処理
+ */
+SC9L00228.closeRegist = function() {
+  if (window.parent.SC9L00228 && (typeof window.parent.SC9L00228.regist) == 'function') {
+    window.parent.SC9L00228.regist();
+  }
+};
+
+/**
+ * キャンセルで閉じる
+ */
+SC9L00228.closeCancel = function() {
+  if (window.parent.SC9L00228 && (typeof window.parent.SC9L00228.cancel) == 'function') {
+    window.parent.SC9L00228.cancel();
+  }
+};
 
 /**
  * ローディングアイコン表示
@@ -137,7 +160,10 @@ SC9L00228.hideLoading = function() {
   $('#divLoadingIcon').hide();
 };
 
-
+/**
+ * SMB予約（サービス）の来店目的コード
+ */
+SC9L00228.SMB_CD = '10';
 
 /**
  * 商談の来店目的コード
@@ -180,6 +206,12 @@ SC9L00228.DELIVERYCAR_CLASS = 'deliverycar';
  * @const {string}
  */
 SC9L00228.CARWASH_CD = '20';
+
+/**
+ * 洗車来店の来店目的コード
+ * @const {string}
+ */
+SC9L00228.CARWASH_RAITEN_CD = '22';
 
 /**
  * 洗車のクラス名
@@ -252,6 +284,7 @@ SC9L00228.getPurposeClass = function(mokutekiCd) {
       return SC9L00228.DELIVERYCAR_CLASS;
 
     case SC9L00228.CARWASH_CD:
+    case SC9L00228.CARWASH_RAITEN_CD:
       return SC9L00228.CARWASH_CLASS;
 
     case SC9L00228.LUSE_CD:
@@ -331,8 +364,16 @@ SC9L00228.ACTIVE_CLASS = 'active';
  */
 SC9L00228.setData = function(data) {
   SC9L00228.mokutekiMasterList = data.MokutekiMasterList;
+  SC9L00228.timeInterval = data.TimeInterval;
   SC9L00228.initPurposeButton(data);
   SC9L00228.initOtherButtons(data.OtherMokutekiMasterList);
+
+  // P利用の戻り時間ドラムロール初期化
+  var panel = SC9L00228.getPurposePanel(SC9L00228.PUSE_CLASS);
+  panel.show();
+  SC9L00228.clearPurposeDataPuse();
+  panel.hide();
+
   SC9L00228.setPurposeData(data.PurposeList);
 };
 
@@ -376,17 +417,20 @@ SC9L00228.initPurposeButton = function(data) {
  * @param {Object} purposeList - 来店目的情報リスト
  */
 SC9L00228.setPurposeData = function(purposeList) {
-  var firstPanel = true;
+  var firstClass = null;
   for (var i = 0; i < purposeList.length; i++) {
     var purposeClass = SC9L00228.getPurposeClass(purposeList[i].CdMokuteki);
     if (purposeClass) {
+      SC9L00228.showPurposePanel(purposeClass);
       SC9L00228.setPurposeDataTo(purposeClass, purposeList[i]);
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.ACTIVE_CLASS);
-      if (firstPanel) {
-        SC9L00228.showPurposePanel(purposeClass);
-        firstPanel = false;
+      if (!firstClass) {
+        firstClass = purposeClass;
       }
     }
+  }
+  if (firstClass) {
+    SC9L00228.showPurposePanel(purposeClass);
   }
 };
 
@@ -505,7 +549,14 @@ SC9L00228.setRaitenDateTime = function(purposeData) {
     SC9L00228.raitenDateTime = new Date(s);
   }
 
-  // TODO: 日付ドラムへ日時設定
+  // 日付ドラムへ日時設定
+  if (SC9L00228.rttCd > 0) {
+    // 来店通知は1分間隔で読取専用
+    initDatetimeDrumroll('visitdatetime-ctl', SC9L00228.raitenDateTime, 1, 1, true);
+  } else {
+    // 予約は指定間隔で変更可能
+    initDatetimeDrumroll('visitdatetime-ctl', SC9L00228.raitenDateTime, SC9L00228.timeInterval, 0, false);
+  }
 };
 
 /**
@@ -513,8 +564,7 @@ SC9L00228.setRaitenDateTime = function(purposeData) {
  * @param {Object} purposeData - 来店目的情報
  */
 SC9L00228.getRaitenDateTime = function(purposeData) {
-  // TODO: 日付ドラムから日時取得
-
+  SC9L00228.raitenDateTime = new Date($('#visitdatetime-value').val());
   var dateTime = SC9L00228.raitenDateTime;
 
   purposeData.DdRaiten =
@@ -925,10 +975,16 @@ SC9L00228.isInputedPurposeDataLuse = function() {
 // ========================================================
 
 /**
+ * P利用のデータ入力判定フラグ
+ */
+SC9L00228.puseDataExists = false;
+
+/**
  * P利用のデータを消去します。
  */
 SC9L00228.clearPurposeDataPuse = function() {
-  // TODO:
+  initDatetimeDrumroll('pusereturntime-ctrl', null, SC9L00228.timeInterval);
+  SC9L00228.puseDataExists = false;
 };
 
 /**
@@ -936,7 +992,19 @@ SC9L00228.clearPurposeDataPuse = function() {
  * @param {Object} data - P利用データ
  */
 SC9L00228.setPurposeDataPuse = function(data) {
-  // TODO:
+  var datetime = '';
+  if (data.DdModori && data.DdModori.length >= 8) {
+    datetime = data.DdModori.substr(0, 4)
+      + '/' + data.DdModori.substr(4, 2)
+      + '/' + data.DdModori.substr(6, 2);
+    if (data.TmModori && data.TmModori.length >= 4) {
+      datetime = datetime
+        + ' ' + data.TmModori.substr(0, 2)
+        + ':' + data.TmModori.substr(2, 2);
+    }
+  }
+  initDatetimeDrumroll('pusereturntime-ctrl', datetime, SC9L00228.timeInterval);
+  SC9L00228.puseDataExists = true;
 };
 
 /**
@@ -948,8 +1016,19 @@ SC9L00228.getPurposeDataPuse = function() {
   data.CdMokuteki = SC9L00228.PUSE_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.PUSE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.PUSE_CD);
-  // TODO:
+  
+  var datetime = $('#pusereturntime-value').val();
+  data.DdModori = datetime.substr(0, 4) + datetime.substr(5, 2) + datetime.substr(8, 2);
+  data.TmModori = datetime.substr(11, 2) + datetime.substr(14, 2);
+
   return data;
+};
+
+/**
+ * P利用の戻り時間が変更された
+ */
+SC9L00228.changePuseReturnTime = function() {
+  SC9L00228.puseDataExists = true;
 };
 
 /**
@@ -957,8 +1036,7 @@ SC9L00228.getPurposeDataPuse = function() {
  * @return {boolean} データが入力されている場合は true
  */
 SC9L00228.isInputedPurposeDataPuse = function() {
-  // TODO: 戻り時間入力判定
-  return false;
+  return SC9L00228.puseDataExists;
 };
 
 // ========================================================
@@ -1129,6 +1207,11 @@ $(function() {
   // 登録
   $('.SC9L00228-commit').click(function() {
     SC9L00228.commitAll();
+  });
+
+  // キャンセル
+  $('.SC9L00228-cancel').click(function() {
+    SC9L00228.closeCancel();
   });
 });
 

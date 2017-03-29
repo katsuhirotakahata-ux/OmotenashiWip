@@ -69,5 +69,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 来店目的情報リスト
         /// </summary>
         public List<PurposeModel> PurposeList { get; set; }
+
+        /// <summary>
+        /// 時間表示間隔
+        /// </summary>
+        public int TimeInterval { get; set; }
     }
 }
