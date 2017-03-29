@@ -240,6 +240,29 @@ body {
   font-size: 22px;
 }
 
+.carwashreturntime-box {
+  width: 420px;
+  height: 270px;
+  margin: 0 auto;
+}
+
+.carwash-return {
+  display: none;
+}
+
+.carwash-return table td {
+  text-align: center;
+}
+
+.carwash-button {
+  font-size: 32px;
+  width: 300px;
+}
+
+  .carwash-button.active {
+    background-color: #39f;
+  }
+
 .pusereturntime-out {
   width: 100%;
 }
