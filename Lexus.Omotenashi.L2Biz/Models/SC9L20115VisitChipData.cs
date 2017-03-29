@@ -281,7 +281,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 代車有無フラグ
         /// </summary>
-        [Column("DAISYA_FLG")]
+        [Column("DAISYAME_FLG")]
         public string FlgDaisya { get; set; }
 
         /// <summary>

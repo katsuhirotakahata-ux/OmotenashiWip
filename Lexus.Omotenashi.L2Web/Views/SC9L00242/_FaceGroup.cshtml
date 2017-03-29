@@ -29,9 +29,7 @@
             var MjSkaoimg = $("#MjSkaoimg", this).val();
             var orgChip = $("[data-group='" + groupId + "']");
             $("#KaoTutiId", orgChip).val(KaoTutiId);
-            $("#MjSkaoimg", orgChip).val(MjSkaoimg);
             $(".faceimg", orgChip).attr("src", MjSkaoimg);
-            $(".FacePopup").remove();
         });
     });
 </script>
