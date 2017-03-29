@@ -695,10 +695,11 @@ ul {
 	position: relative;
 	float: left;
 	width: 111px;
-	height: 110px;
+	height: 130px;
 	padding: 12px;
 	background-image: url(../Image/Common/chipComstorePhotoBg.png);
 	background-repeat: no-repeat;
+    background-size:100% 100%;
 }
 .popup-comstore-listbox li.active {
 	background-image: url(../Image/Common/chipComstorePhotoBg_active.png);
@@ -792,7 +793,7 @@ ul {
 #features-destination-popup .features-listbox .features-list li .photo {
 	position: relative;
 	float: left;
-	width: 85px;
+	width: 72px;
 	height: 85px;
 }
 #features-destination-popup .features-listbox .features-list li .photo img {
@@ -853,7 +854,7 @@ ul {
 #features-destination-popup .destination-listbox li {
 	float: left;
 	height: 82px;
-	font-size: 26px;
+	font-size: 24px;
 	/*line-height: 90px;*/
 	font-weight: bold;
 	color: #fff;

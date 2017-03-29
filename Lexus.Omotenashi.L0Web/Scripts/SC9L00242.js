@@ -40,7 +40,7 @@ $(function () {
 
         // ローディングアイコン表示
         ShowLoading();
-        ClosePopUp(null);
+        ClosePopUp(false);
         CloseLoading();
 
     });
@@ -102,8 +102,7 @@ $(function () {
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
-                    $(".popup-comstore-listbox").html(data);
-                    $("#faceListLoading").hide();
+                    ClosePopUp(true);
                 }
             });
         } else if ($("#displayMode").val() == "2") {
@@ -197,8 +196,8 @@ $(function () {
 
 
 // popUpクローズ処理
-function ClosePopUp(data) {
-    if (data == null) {
+function ClosePopUp(regist) {
+    if (regist == false) {
         if (window.parent.SC9L00242 == undefined || (typeof window.parent.SC9L00242.Cancel) !== "function") {
             return;
         }
@@ -208,7 +207,7 @@ function ClosePopUp(data) {
         if (window.parent.SC9L00242 == undefined || (typeof window.parent.SC9L00242.SelectCustomer) !== "function") {
             return;
         }
-        window.parent.SC9L00242.SelectCustomer(data.CdCstmr, data.CdVcl);
+        window.parent.SC9L00242.SelectCustomer();
     }
 }
 
