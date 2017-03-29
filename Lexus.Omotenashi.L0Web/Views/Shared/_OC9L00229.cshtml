@@ -2,16 +2,35 @@
 @model Lexus.Omotenashi.L0Biz.Models.OC9L00229Model
 		<div class="reservation-information-okyakusama">
 			<div class="reservation-information-okyakusama-name width400">
-				<div class="reservation-information-kana">@Model.KnOkyaku</div><div class="reservation-information-shimei">@Model.KjOkyaku<span>様</span></div>
+			    @if (string.IsNullOrWhiteSpace(Model.KjKyayobi))
+			    {
+                    <div class="reservation-information-kana Ellipsis" style="width: 680px">@Model.KnOkyaku</div>
+			        <div class="reservation-information-shimei" style="width: 680px">
+			            <div class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">@Model.KjOkyaku</div>
+                        <span>様</span>
+			        </div>
+			    }
+			    else
+			    {
+                    <div class="reservation-information-kana Ellipsis">@Model.KnOkyaku</div>
+			        <div class="reservation-information-shimei">
+			            <div class="reservation-information-shimei-val Ellipsis" style="max-width: 315px">@Model.KjOkyaku</div>
+                        <span>様</span>
+			        </div>
+			    }
 			</div>
-			<div class="reservation-information-numberPlate width310">
-				<div class="reservation-information-car-number">&emsp;</div><div class="reservation-information-car-position">@Model.KjKyayobi</div>
-			</div>
+			@if (!string.IsNullOrWhiteSpace(Model.KjKyayobi))
+			{
+                <div class="reservation-information-numberPlate width310">
+		            <div class="reservation-information-car-number">&emsp;</div>
+		            <div class="reservation-information-car-position">@Model.KjKyayobi</div>
+		        </div>
+			}
 			<div class="reservation-information-shopdetails">
 				<ul>
-                    <li>担当店：</li><li>@Model.GetDisplayValue(@Model.KjTantoTenpo)</li>
-                    <li>属性：</li><li>@Model.GetDisplayValue(@Model.KjZokusei)</li>
-                    <li>担当：</li><li>@Model.GetDisplayValue(@Model.KjStaff)</li>
+				    <li>担当店：</li><li><div class="Ellipsis" style="width: 110px;">@Model.GetDisplayValue(@Model.KjTantoTenpo)</div></li>
+                    <li>属性：</li><li><div class="Ellipsis" style="width: 110px;">@Model.GetDisplayValue(@Model.KjZokusei)</div></li>
+                    <li>担当：</li><li><div class="Ellipsis" style="width: 110px;">@Model.GetDisplayValue(@Model.KjStaff)</div></li>
 				</ul>
 			</div>
 		</div><!--reservation-information-okyakusama-->
@@ -22,15 +41,15 @@
 					<div class="reservation-information-carinfo-number02">@Model.NoNoseiri</div>
 				</div>
 				<div class="reservation-information-carinfo-model-box">
-					<div class="reservation-information-carinfo-model">@Model.MjSyasyu</div>
+					<div class="reservation-information-carinfo-model Ellipsis">@Model.MjSyasyu</div>
 					<div class="reservation-information-carinfo-color">@Model.MjColor</div>
 				</div>
 			</div>
 			<div class="reservation-information-carinfo-shopdetails">
 				<ul>
-                    <li>前回来店日：</li><li>@Model.GetDisplayValue(@Model.Zenkairaitenbi)</li>
-                    <li>目的：</li><li>@Model.GetDisplayValue(@Model.Zenkairaitenmokuteki)</li>
-                    <li>リコール等：</li><li>@Html.Raw(@Model.Campaign)</li></ul>
+                    <li>前回来店日：</li><li><div class="Ellipsis" style="width: 150px;">@Model.GetDisplayValue(@Model.Zenkairaitenbi)</div></li>
+                    <li>目的：</li><li><div class="Ellipsis" style="width: 150px;">@Model.GetDisplayValue(@Model.Zenkairaitenmokuteki)</div></li>
+                    <li>リコール等：</li><li><div class="Ellipsis" style="width: 150px;">@Html.Raw(@Model.Campaign)</div></li></ul>
 			</div>
 			<div class="reservation-information-carinfo-iconbox02">
 				<div class="reservation-information-carinfo-icons02">

@@ -47,24 +47,20 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sql.AppendLine("SELECT");
             sql.AppendLine("  T1.CD_KAOTUTI");
-            sql.AppendLine("  , T2.CD_KAOTOROKU");
-            sql.AppendLine("  , T2.MJ_SSKAOIMG");
-            sql.AppendLine("  , T2.MJ_SKAOIMG");
-            sql.AppendLine("  , T2.MJ_LKAOIMG");
-            sql.AppendLine("  , T2.KB_ZYOUTAI");
-            sql.AppendLine("  , T2.CD_GROUP");
-            sql.AppendLine("  , T2.CD_KCAMERA");
-            sql.AppendLine("  , T1.CD_CSTMR");
-            sql.AppendLine("  , T1.KB_ZOKUGARA");
+            sql.AppendLine("  , T1.CD_KAOTOROKU");
+            sql.AppendLine("  , T1.MJ_SSKAOIMG");
+            sql.AppendLine("  , T1.MJ_SKAOIMG");
+            sql.AppendLine("  , T1.MJ_LKAOIMG");
+            sql.AppendLine("  , T1.KB_ZYOUTAI");
+            sql.AppendLine("  , T1.CD_GROUP");
+            sql.AppendLine("  , T1.CD_KCAMERA");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL227T T1");
-            sql.AppendLine("  LEFT JOIN TVWL226T T2");
-            sql.AppendLine("    ON T1.CD_KAOTUTI = T2.CD_KAOTUTI");
+            sql.AppendLine("  TVWL226T T1");
             sql.AppendLine("WHERE");
 
             if (kaoTutiIdList != null && kaoTutiIdList.Count() >= 0)
             {
-                sql.Append("   T2.CD_KAOTUTI IN (");
+                sql.Append("   T1.CD_KAOTUTI IN (");
                 sql.Append(string.Join(",", kaoTutiIdList));
                 sql.AppendLine(")");
             }
@@ -92,30 +88,25 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sql.AppendLine("SELECT");
             sql.AppendLine("  T1.CD_KAOTUTI");
-            sql.AppendLine("  , T2.DT_KAOTUTI");
-            sql.AppendLine("  , T2.CD_KAOTOROKU");
-            sql.AppendLine("  , T2.MJ_SSKAOIMG");
-            sql.AppendLine("  , T2.MJ_SKAOIMG");
-            sql.AppendLine("  , T2.MJ_LKAOIMG");
-            sql.AppendLine("  , T2.KB_ZYOUTAI");
-            sql.AppendLine("  , T2.CD_GROUP");
-            sql.AppendLine("  , T2.CD_KCAMERA");
-            sql.AppendLine("  , T1.CD_CSTMR");
-            sql.AppendLine("  , T1.KB_ZOKUGARA");
+            sql.AppendLine("  , T1.CD_KAOTOROKU");
+            sql.AppendLine("  , T1.MJ_SSKAOIMG");
+            sql.AppendLine("  , T1.MJ_SKAOIMG");
+            sql.AppendLine("  , T1.MJ_LKAOIMG");
+            sql.AppendLine("  , T1.KB_ZYOUTAI");
+            sql.AppendLine("  , T1.CD_GROUP");
+            sql.AppendLine("  , T1.CD_KCAMERA");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL227T T1");
-            sql.AppendLine("  LEFT JOIN TVWL226T T2");
-            sql.AppendLine("    ON T1.CD_KAOTUTI = T2.CD_KAOTUTI");
+            sql.AppendLine("  TVWL226T T1");
             sql.AppendLine("WHERE");
 
             if (GroupId != null && GroupId.Count() >= 0)
             {
-                sql.Append("   T2.CD_GROUP IN (");
+                sql.Append("   T1.CD_GROUP IN (");
                 sql.Append(string.Join(",", GroupId));
                 sql.AppendLine(")");
             }
 
-            sql.AppendLine("ORDER BY T2.DT_KAOTUTI DESC");
+            sql.AppendLine("ORDER BY T1.DT_KAOTUTI DESC");
 
             command.CommandText = sql.ToString();
 

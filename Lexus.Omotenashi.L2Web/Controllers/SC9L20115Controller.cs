@@ -501,7 +501,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     if (!string.IsNullOrWhiteSpace(raitenTuti.CdTFloor))
                     {
-                        tFloorCd = raitenTuti.CdTFloor;
                         tAreaCd = raitenTuti.CdTArea;
                     }
 

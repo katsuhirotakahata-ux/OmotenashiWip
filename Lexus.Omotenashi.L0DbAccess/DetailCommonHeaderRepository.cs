@@ -56,9 +56,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");             // 車名
             sb.AppendLine("  T11.MJ_COLOR,");              // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");             // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  T10.KN_OKYAKUSE,");           // お客様カナ姓
-            sb.AppendLine("  T10.KN_OKYAKUME,");           // お客様カナ名
-            sb.AppendLine("  T10.KJ_OKYAKUM,");            // お客さま名漢字
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
             sb.AppendLine("  T10.KJ_KYAYOBI1,");           // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");           // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");         // 担当SC
@@ -70,7 +70,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
             sb.AppendLine("      ON T11.CD_VCL = T13.CD_VCL AND T11.CD_CSTMR = T13.CD_CSTMR");
             sb.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
-            sb.AppendLine("        ON T13.CD_KANRENCSTMR = T10.CD_CSTMR");
+            sb.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sb.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sb.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
             sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
             sb.AppendLine("        LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
@@ -126,9 +128,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  V240.MJ_KYAKUZOKUSEI,");   // 属性名
             sb.AppendLine("  V240.MJ_DAISYAME,");       // 代車名
             sb.AppendLine("  T10.CD_DCSTMR,");          // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  T10.KN_OKYAKUSE,");        // お客様カナ姓
-            sb.AppendLine("  T10.KN_OKYAKUME,");        // お客様カナ名
-            sb.AppendLine("  T10.KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
             sb.AppendLine("  T10.KJ_KYAYOBI1,");        // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");        // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");      // 担当SC
@@ -145,6 +147,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      ON V240.CD_VCL = T13.CD_VCL AND V240.CD_CSTMR = T13.CD_CSTMR");
             sb.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
             sb.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sb.AppendLine("      LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sb.AppendLine("        ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
             sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
             sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
@@ -199,9 +203,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");                 // 車名
             sb.AppendLine("  T11.MJ_COLOR,");                  // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");                 // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  T10.KN_OKYAKUSE,");               // お客様カナ姓
-            sb.AppendLine("  T10.KN_OKYAKUME,");               // お客様カナ名
-            sb.AppendLine("  T10.KJ_OKYAKUM,");                // お客さま名漢字
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
             sb.AppendLine("  T10.KJ_KYAYOBI1,");               // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");               // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");             // 担当SC
@@ -216,6 +220,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      ON T101.CD_VCL = T13.CD_VCL AND T101.CD_CSTMR = T13.CD_CSTMR");
             sb.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
             sb.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sb.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sb.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
             sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
             sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
             sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
