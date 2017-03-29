@@ -671,12 +671,18 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
         function () {
             isOperation = false;
             $('#overlay').hide();
+
+            selectFaceChipList = [];
+
             // エリア更新
             ReloadAll();
         },
         function () {
             isOperation = false;
             $('#overlay').hide();
+
+            selectFaceChipList = [];
+
             // エリア更新
             ReloadAll();
         });

@@ -20,6 +20,7 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
           , swipeIntervalY: 50          // スワイプ時の許容範囲 : 縦軸
           , LSwipeTargetClassName: ""   // 左スワイプ時に表示するタグ名
           , RSwipeTargetClassName: ""   // 右スワイプ時に表示するタグ名
+          , scrollSpeed: 10             // 上下フリック時のスクロールの速度
         }, aOptions);
         
         var isTouchStart = false;
@@ -89,6 +90,13 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
                 }
                 else {
                     moveValY = moveY - oldScrollY;
+                }
+
+                if (moveValY < 0) {
+                    moveValY = moveValY - options.scrollSpeed;
+                }
+                else {
+                    moveValY = moveValY + options.scrollSpeed;
                 }
 
                 oldScrollY = moveY;
