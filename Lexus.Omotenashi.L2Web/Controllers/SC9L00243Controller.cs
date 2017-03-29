@@ -221,6 +221,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // お好み更新
                 l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
 
+                l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+                l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
+                l0Context.CautionService.CommitCautionList(data.CautionList);
+
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -262,6 +266,38 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// データを読み込みます。
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>Jsonデータ</returns>
+        public ActionResult LoadAll(decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd)
+        {
+            var watch = Stopwatch.StartNew();
+            //Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
+            //    kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
+
+            // TODO:動作モードをClientから取得し、サービスの最後の引数として渡す
+
+            // データ取得
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+            var model = new SC9L00243Model();
+            string kaisyaCd = UserInfo.CdKaisya;
+            string tenpoCd = UserInfo.CdSyozoTen;
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 0);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 0);
+            model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
+
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
         }
         #endregion
 
