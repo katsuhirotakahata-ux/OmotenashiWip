@@ -638,25 +638,45 @@ namespace Lexus.Omotenashi.L2DbAccess
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
+            //sb.AppendLine("SELECT");
+            //sb.AppendLine("  SUM(");
+            //sb.AppendLine("  CASE WHEN T2.KB_RCHIP = '1' AND T2.DD_TAITEN IS NULL ");
+            //sb.AppendLine("  THEN 1");
+            //sb.AppendLine("  ELSE 0 END");
+            //sb.AppendLine("  ) AS FG_RAITEN");
+            //sb.AppendLine("  , MAX(T1.DT_KENTI) AS DT_ZRITEN");
+            //sb.AppendLine("FROM");
+            //sb.AppendLine("  TVWL225T T1");
+            //sb.AppendLine("  INNER JOIN TVWL310T T2");
+            //sb.AppendLine("    ON T2.CD_RTT = T1.CD_RTT");
+            //sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
+            //sb.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
+            //sb.AppendLine("WHERE");
+            //sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            //sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
+            //sb.AppendLine("  AND T1.CD_VCL = :CD_VCL");
+            //sb.AppendLine("  AND T1.CD_CSTMR = :CD_CSTMR");
+            //sb.AppendLine("  AND T1.CD_UKEST = '30'");
+            //sb.AppendLine("  AND T1.DT_KENTI BETWEEN :DT_KENTI1 AND :DT_KENTI2");
+            //sb.AppendLine("    GROUP BY ");
+            //sb.AppendLine("    T1.CD_KAISYA");
+            //sb.AppendLine("    ,T1.CD_TENPO");
+
             sb.AppendLine("SELECT");
             sb.AppendLine("  SUM(");
-            sb.AppendLine("  CASE WHEN T2.KB_RCHIP = '1' AND T2.DD_TAITEN IS NULL ");
+            sb.AppendLine("  CASE WHEN T1.CD_UKEST = '30' ");   //来店中のカウント
             sb.AppendLine("  THEN 1");
             sb.AppendLine("  ELSE 0 END");
             sb.AppendLine("  ) AS FG_RAITEN");
-            sb.AppendLine("  , MAX(T1.DT_KENTI) AS DT_ZRITEN");
+            sb.AppendLine("  , MAX(CASE WHEN T1.CD_UKEST IN ('40','60') THEN T1.DT_KENTI ELSE NULL END) AS DT_ZRITEN"); //直近の削除または退店データの検知時刻
             sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL225T T1");
-            sb.AppendLine("  INNER JOIN TVWL310T T2");
-            sb.AppendLine("    ON T2.CD_RTT = T1.CD_RTT");
-            sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
-            sb.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
+            sb.AppendLine("  TVWL240V T1");
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
             sb.AppendLine("  AND T1.CD_VCL = :CD_VCL");
             sb.AppendLine("  AND T1.CD_CSTMR = :CD_CSTMR");
-            sb.AppendLine("  AND T1.CD_UKEST = '30'");
+            sb.AppendLine("  AND T1.CD_UKEST IN('30','40','60')");
             sb.AppendLine("  AND T1.DT_KENTI BETWEEN :DT_KENTI1 AND :DT_KENTI2");
             sb.AppendLine("    GROUP BY ");
             sb.AppendLine("    T1.CD_KAISYA");

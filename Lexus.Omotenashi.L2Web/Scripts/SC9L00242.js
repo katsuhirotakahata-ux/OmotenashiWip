@@ -43,6 +43,30 @@ $(function () {
 
         // ローディングアイコン表示
         ShowLoading();
+        var tAreaCd = "";
+        var tFloorCd = "";
+        if ($("#displayMode").val() == "1") {
+            var selected = $(".destination-listbox li.active");
+            tAreaCd = selected.find(".TAreaCd").val();
+            tFloorCd = selected.find(".TFloorCd").val();
+        }
+
+        var postParam = {
+            displayMode: $("#displayMode").val(),
+            cdRtt: $("#CdRtt").val(),
+            tAreaCd: tAreaCd,
+            tFloorCd: tFloorCd
+        };
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "/SC9L00242/Update",
+            data: postParam,
+            success: function (data) {
+                $(".popup-comstore-listbox").html(data);
+                $("#faceListLoading").hide();
+            }
+        });
 
         CloseLoading();
 
@@ -211,6 +235,7 @@ function LoadTenpoFloorData() {
 
     // 顔情報エリア情報取得        
     var postParam = {
+        cdRtt: $("#CdRtt").val()
     };
 
     $.ajax({
@@ -219,9 +244,16 @@ function LoadTenpoFloorData() {
         url: "/SC9L00242/ReloadTenpoFloorInfo",
         data: postParam,
         success: function (data) {
-            //$(".features-listbox").html(data);
+            $(".destination-listbox").html(data);
         }
     });
+}
+
+function clickTenpoFloor(obj) {
+    $(obj).parent().children().each(function () {
+        $(this).removeClass("active");
+    });
+    $(obj).addClass("active");
 }
 
 // cookieに保持している表示対象の顔カメラ情報を取得する

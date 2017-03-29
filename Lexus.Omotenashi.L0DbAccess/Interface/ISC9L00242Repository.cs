@@ -37,5 +37,22 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="GroupId">グループID</param>
         /// <returns>顔情報</returns>
         DataTable GetFaceInfoListByGroupId(string kaisyaCd, string tenpoCd, string GroupId);
+
+        /// <summary>
+        /// 店内行先エリアコードを取得
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param
+        /// <returns>店内行先エリアコード</returns>
+        DataTable GetTareaCd(decimal cdRtt);
+
+        /// <summary>
+        /// 店内行先エリアコードと行先フロアコードを更新
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdRtt">店内行先エリアコード</param>
+        /// <param name="cdRtt">行先フロアコード</param>
+        /// <returns></returns>
+        int UpdateTAreaCdAndTFloorCd(decimal cdRtt, string tAreaCd, string tFloorCd);
+        
     }
 }

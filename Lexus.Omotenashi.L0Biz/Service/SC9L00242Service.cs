@@ -106,6 +106,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return faceChipList;
         }
 
+        /// <summary>
+        /// 店内行先エリアコードを取得
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param
+        /// <returns>店内行先エリアコード</returns>
+        public string GetTareaCd(decimal cdRtt)
+        {
+            string tareaCd = "";
+            DataTable dt = this.DbContext.SC9L00242.GetTareaCd(cdRtt);
+
+            if (dt.Rows.Count > 0)
+            {
+                tareaCd = dt.Rows[0]["CD_TAREA"].ToString();
+            }
+
+            return tareaCd;
+        }
+
+        /// <summary>
+        /// 店内行先エリアコードと行先フロアコードを更新
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdRtt">店内行先エリアコード</param>
+        /// <param name="cdRtt">行先フロアコード</param>
+        /// <returns></returns>
+        public void UpdateTAreaCdAndTFloorCd(decimal cdRtt, string tAreaCd, string tFloorCd)
+        {
+            this.DbContext.SC9L00242.UpdateTAreaCdAndTFloorCd(cdRtt, tAreaCd, tFloorCd);
+        }
+
+
         #endregion
 
         #region 非公開関数

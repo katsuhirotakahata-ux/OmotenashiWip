@@ -164,9 +164,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 店内フロア一覧更新
         /// </summary>
-        /// <param name=""></param>
+        /// <param name="cdRtt">来店通知ID</param>
         /// <returns></returns>
-        public ActionResult ReloadTenpoFloorInfo()
+        public ActionResult ReloadTenpoFloorInfo(decimal cdRtt)
         {
             try
             {
@@ -176,12 +176,61 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
-                //CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen); //NTPS殿API取り込み後コメントアウト解除
-                //l0SvcCon.TenpoFloorService.GetTFloorInfo(cp); //NTPS殿API取り込み後コメントアウト解除
+                CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen); //NTPS殿API取り込み後コメントアウト解除
+                List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp); //NTPS殿API取り込み後コメントアウト解除
+                string tareaCd = l0SvcCon.SC9L00242Service.GetTareaCd(cdRtt);
+                foreach (var item in infoList) {
+                    if (item.TAreaCd == tareaCd) {
+                        item.Selected = "1";
+                        break;
+                    }
+                }
+                Model.TenpoFloorList = infoList;
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return PartialView("_Ikisaki", Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 店内フロア一覧更新
+        /// </summary>
+        /// <param name="displayMode">画面表示モード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="tAreaCd">店内行先エリアコード</param>
+        /// <param name="tFloorCd">行先フロアコード</param>
+        /// <returns></returns>
+        public string Update(string displayMode, decimal cdRtt, string tAreaCd, string tFloorCd)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                if (cdRtt == 0)
+                {
+
+                }
+
+                if (displayMode == "1")
+                {
+                    // 店内行先エリアコードと行先フロアコードを更新
+                    l0SvcCon.SC9L00242Service.UpdateTAreaCdAndTFloorCd(cdRtt, tAreaCd, tFloorCd);
+
+                    // PUSH送信
+                    Dictionary<string, string> Params = new Dictionary<string, string>();
+                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+                }
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                return "";
             }
             catch (Exception e)
             {
@@ -223,6 +272,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
 
+        #endregion
+
+
+        #region 非公開関数
+        /// <summary>
+        /// 通知送信処理
+        /// </summary>
+        private void SendNotify(string pushId, string KaisyaCd, string TenpoCd, Dictionary<string, string> param)
+        {
+            try
+            {
+                // 通知送信
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+                context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
+                Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+        }
         #endregion
     }
 }

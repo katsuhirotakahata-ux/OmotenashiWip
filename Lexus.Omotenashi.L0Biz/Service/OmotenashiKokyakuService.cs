@@ -107,6 +107,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             OmotenashiKokyakuModel result = null;
 
+            //使用者取得できないの場合処理しない
+            if (string.IsNullOrEmpty(Trim(KjSiyosya)))
+            {
+                return null;
+            }
+
             //REPLACE(TRIM(パラメータ.お客様名漢字１）	
             //＋TRIM(パラメータ.お客様名漢字２）、”全角スペース”、””）	
             //＜＞REPLACE(TRIM(パラメータ.使用者）、”全角スペース”、””）　の場合	
@@ -120,6 +126,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     update.CdKaisya = CdKaisya;
                     update.KjOkyakum = syakenshoDt.Rows[0]["MJ_SIYOSYA"].ToString();
+
+                    //使用者取得できないの場合処理しない
+                    if (string.IsNullOrEmpty(Trim(update.KjOkyakum)))
+                    {
+                        return null;
+                    }
+
                     if (!string.Equals(Trim(KjOkyakum1) + Trim(KjOkyakum2), Trim(update.KjOkyakum)))
                     {
                         string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString();
