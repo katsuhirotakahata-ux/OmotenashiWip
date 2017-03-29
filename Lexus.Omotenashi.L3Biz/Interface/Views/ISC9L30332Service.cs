@@ -53,6 +53,15 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         SC9L30337Model GetChipCstmrInfo(CommonParameter cp, decimal rttId, decimal chipNo);
 
         /// <summary>
+        /// 同伴者の写真を取得する
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        List<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo);
+
+        /// <summary>
         /// お客様移動処理
         /// </summary>
         /// <param name="cp"></param>
@@ -68,6 +77,28 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ro"></param>
         /// <returns></returns>
         int RegistOutside(CommonParameter cp, RegistOutside ro);
+
+        /// <summary>
+        /// コピーチップ作成
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <param name="tableNo"></param>
+        /// <returns></returns>
+        int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo);
+
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string areaCd);
 
         /// <summary>
         /// スタッフ情報取得

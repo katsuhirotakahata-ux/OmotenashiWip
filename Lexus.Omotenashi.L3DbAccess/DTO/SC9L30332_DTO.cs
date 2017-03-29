@@ -271,7 +271,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// 同伴者
         /// </summary>
         [Column("COMPANION_CNT")]
-        public string companion { get; set; }
+        public int companion { get; set; }
         
         /// <summary>
         /// 呈茶不要フラグ
@@ -308,19 +308,19 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
-        public decimal rttId { get; set; }
+        public decimal CdRtt { get; set; }
 
         /// <summary>
         /// カスタマーNO
         /// </summary>
         [Column("CD_CSTMR")]
-        public decimal cstmrId { get; set; }
+        public decimal cdCstmr { get; set; }
 
         /// <summary>
         /// 顔画像パス
         /// </summary>
         [Column("MJ_SKAOIMG")]
-        public string kaoImagePath { get; set; }
+        public string MjSkaoImg { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -330,7 +330,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         }
     }
     #endregion
-
 
     #region スタッフ情報
     public class STAFF_DTO

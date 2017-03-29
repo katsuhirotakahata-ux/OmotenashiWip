@@ -15,6 +15,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -117,13 +118,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo);
 
             // 同伴者の情報を取得
-            cp.TraceProgress("GetCompanionInfo(All)");
-            List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
+            //cp.TraceProgress("GetCompanionInfo(All)");
+            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
 
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
             {
-                ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.rttId == cstmr[i].rttId).ToList()));
+                //ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.CdRtt == cstmr[i].rttId).ToList()));
+                ret.Add(SetCstmrInfo(cstmr[i]));
             }
 
             return ret;
@@ -143,13 +145,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo, cdTFloor);
 
             // 同伴者の情報を取得
-            cp.TraceProgress(string.Format("GetCompanionInfo(cdTFloor:{0})", cdTFloor));
-            List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
+            //cp.TraceProgress(string.Format("GetCompanionInfo(cdTFloor:{0})", cdTFloor));
+            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
 
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
             {
-                ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.rttId == cstmr[i].rttId).ToList()));
+                //ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.rttId == cstmr[i].rttId).ToList()));
+                ret.Add(SetCstmrInfo(cstmr[i]));
             }
 
             return ret;
@@ -169,13 +172,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo, rttId);
 
             // 同伴者の情報を取得
-            cp.TraceProgress(string.Format("GetCompanionInfo(rtt:{0})", rttId));
-            List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
+            //cp.TraceProgress(string.Format("GetCompanionInfo(rtt:{0})", rttId));
+            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
 
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
             {
-                ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.rttId == cstmr[i].rttId).ToList()));
+                //ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.rttId == cstmr[i].rttId).ToList()));
+                ret.Add(SetCstmrInfo(cstmr[i]));
             }
 
             return ret;
@@ -196,18 +200,45 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
 
             // 同伴者の情報を取得
-            cp.TraceProgress(string.Format("GetCompanionInfo(rtt:{0}, chip:{1})", rttId, chipNo));
-            List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+            //cp.TraceProgress(string.Format("GetCompanionInfo(rtt:{0}, chip:{1})", rttId, chipNo));
+            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo, rttId);
 
             // チップ情報を作成する
             if (cstmr.Count > 0) 
             {
-                ret = SetCstmrInfo(cstmr[0], cmpn);
+                //ret = SetCstmrInfo(cstmr[0], cmpn);
+                ret = SetCstmrInfo(cstmr[0]);
             }
 
             return ret;
         }
 
+        /// <summary>
+        /// 同伴者の写真を取得する
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public List<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            List<COMPANION_DTO> cmpn = DbContext.SC9L30332.GetCompanionList(cp.cdKaisya, cp.cdTenpo, rttId);
+
+            // 同伴者リストを作成
+            List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();
+
+            //同伴者リスト作成
+            for (int i = 0; i < cmpn.Count; i++) 
+            {
+                // 同伴者リスト
+                SC9L30337Companion oneCmpn = new SC9L30337Companion();
+                oneCmpn.CustomerNo = cmpn[i].cdCstmr;
+                oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].MjSkaoImg) ? PgConst.NO_IMAGE : cmpn[i].MjSkaoImg);
+                cmpnList.Add(oneCmpn);
+            }
+
+            return cmpnList;
+        }
 
         /// <summary>
         /// チップのモデルに追加
@@ -215,7 +246,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="cstmr"></param>
         /// <param name="companion"></param>
         /// <returns></returns>
-        private SC9L30337Model SetCstmrInfo(CSTMR_DTO cstmr, List<COMPANION_DTO> cmpn) 
+        private SC9L30337Model SetCstmrInfo(CSTMR_DTO cstmr) 
         {
             SC9L30337Model ret = new SC9L30337Model();
 
@@ -257,13 +288,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();
 
             // 同伴者リスト作成
-            for (int i = 0; i < cmpn.Count; i++) 
+            //for (int i = 0; i < cmpn.Count; i++) 
+            //{
+            //    // 同伴者リスト
+            //    SC9L30337Companion oneCmpn = new SC9L30337Companion();
+            //    oneCmpn.CustomerNo = cmpn[i].cstmrId;
+            //    oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].kaoImagePath) ? PgConst.NO_IMAGE : cmpn[i].kaoImagePath);
+            //    cmpnList.Add(oneCmpn);
+            //}
+
+            if (cstmr.companion > 1)
             {
-                // 同伴者リスト
                 SC9L30337Companion oneCmpn = new SC9L30337Companion();
-                oneCmpn.CustomerNo = cmpn[i].cstmrId;
-                oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].kaoImagePath) ? PgConst.NO_IMAGE : cmpn[i].kaoImagePath);
+                oneCmpn.CustomerNo = cstmr.cdCCstmr;
+                oneCmpn.ImagePath = PgConst.NO_IMAGE;
                 cmpnList.Add(oneCmpn);
+                cmpnList.Add(oneCmpn);
+
             }
             ret.Companions = cmpnList.AsEnumerable<SC9L30337Companion>();
 
@@ -308,11 +349,65 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             
             return ret;
         }
+
+
+        /// <summary>
+        /// チップコピー
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo)
+        {
+            var copy = "0";
+
+            Log.Trace(cp.TraceProgress("SetCopyChip:Copy"));
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
+            l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, result.CopyChipNo, areaCd, tableNo);
+
+            if (result.Result == ReturnCode.SUCCESS)
+            {
+                // お客様行先管理へのPush通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), areaCd, tableNo, "0");
+
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+            }
+
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string areaCd)
+        {
+            Log.Trace(cp.TraceProgress("SetCopyChip:Marge"));
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, -1, chipNo,  "1", areaCd);
+
+            if (result.Result == ReturnCode.SUCCESS)
+            {
+                // お客様行先管理へのPush通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, areaCd, null, "1");
+
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+            }
+
+            return ReturnCode.SUCCESS;
+        }
         #endregion
 
 
         #region SC情報
-
         /// <summary>
         /// スタッフスケジュール取得
         /// </summary>

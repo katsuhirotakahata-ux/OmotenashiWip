@@ -326,42 +326,39 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         }
 
         /// <summary>
-        /// エリア情報を取得
+        /// 同伴者の写真を取得する
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
         /// <returns></returns>
-        public List<COMPANION_DTO> GetCompanionInfo(string cdKaisya, string cdTenpo, decimal? rttId = null)
+        public List<COMPANION_DTO> GetCompanionList(string cdKaisya, string cdTenpo, decimal rttId)
         {
-            StringBuilder sql = new StringBuilder();
-            DbCommand cmd = this.Connection.CreateCommand();
-
-            sql.AppendLine("");
-            sql.AppendLine(" -- 同伴者ステータス取得(SC9L30332-GetCompanionInfo) ");
-            sql.AppendLine(" SELECT L241V.CD_RTT");
-            sql.AppendLine("     ,  L241V.CD_CSTMR");
-            sql.AppendLine("     ,  L241V.MJ_SKAOIMG");
-            sql.AppendLine("   FROM TVWL241V L241V");
-            sql.AppendLine(" INNER JOIN TVWL310T L310T");
-            sql.AppendLine("    ON L241V.CD_RTT = L310T.CD_RTT");
-            sql.AppendLine("    AND L310T.DD_TAITEN IS NULL");
-            sql.AppendLine("    AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')");
-            sql.AppendLine("    AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')");
-            if (rttId != null) 
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
             {
-                sql.AppendLine("    AND L241V.CD_RTT = :CD_RTT");
-                cmd.Add(":CD_RTT", rttId);
+                cmd.CommandText =
+                    @"-- 同伴者ステータス取得(SC9L30333-GetCompanionList)
+                          SELECT L241V.CD_RTT
+                               , L241V.CD_CSTMR
+                               , L241V.MJ_SKAOIMG
+                            FROM TVWL241V L241V
+                           WHERE L241V.CD_KAISYA = :kaisya
+                             AND L241V.CD_TENPO  = :tenpo
+                             AND L241V.CD_RTT    = :rtt";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":rtt", rttId);
+                Fill(dt, cmd);
+
+                var result = new List<COMPANION_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
             }
-            sql.AppendLine(" ORDER BY L241V.KB_ZOKUGARA , L241V.CD_CSTMR ");
-            cmd.CommandText = sql.ToString();
-
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
-
-            List<COMPANION_DTO> list = new List<COMPANION_DTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
-            return list;
         }
+
         #endregion
 
         #region "SC処理"

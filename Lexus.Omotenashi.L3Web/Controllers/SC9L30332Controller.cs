@@ -224,6 +224,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return PartialView("_SC9L30337", cstmr);
         }
 
+
+        /// <summary>
+        /// 同伴者の写真を取得する
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetCompanionData(decimal rttId, int chipNo)
+        {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            if (Request.IsAjaxRequest())
+            {
+                var model = new SC9L30337Model();
+                model.Id = rttId;
+                model.ChipNo = chipNo;
+                model.Companions = Context.SC9L30332.GetCompanions(cp, rttId, chipNo);
+
+                return PartialView("_SC9L30337_PopUp", model);
+            }
+            else
+            {
+                return new EmptyResult();
+            }
+        }
+
         #endregion
 
         #region お客様移動処理
@@ -335,10 +363,71 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(cp.TraceEnd());
             return Json(ret);
         }
+
+        /// <summary>
+        /// コピーチップ作成
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <param name="tableNo"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetCopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo)
+        {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30332.CopyChip(cp, rttId, chipNo, cstmrId, areaCd, tableNo);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// チップ統合処理
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetMergeChip(decimal rttId, int chipNo, string areaCd)
+        {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30332.MergeChip(cp, rttId, chipNo, areaCd);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
         #endregion
 
         #region お客様作業状況登録
-
         /// <summary>
         /// 作業状況報告登録
         /// </summary>

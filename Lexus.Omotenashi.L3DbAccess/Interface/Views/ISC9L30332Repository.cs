@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
 {
@@ -84,8 +85,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        List<COMPANION_DTO> GetCompanionInfo(string cdKaisya, string cdTenpo, decimal? rttId = null);
-
+        List<COMPANION_DTO> GetCompanionList(string cdKaisya, string cdTenpo, decimal rttId);
         #endregion
 
         #region SC情報取得

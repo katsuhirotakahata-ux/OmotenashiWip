@@ -32,6 +32,7 @@ var L30337Const;
         draggingData: {
             rttId: 1,
             chipNo: 1,
+            chipkb: 1,
             cstmrId: 1,
             floorCd: '01',
             areaCd: '03',
