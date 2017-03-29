@@ -36,6 +36,11 @@ SC9L00227.vclCd = 0;
 SC9L00227.yoyakuId = 0;
 
 /**
+ * 洗車待ち時間
+ */
+SC9L00227.washWaitTime = 0;
+
+/**
  * データを一括で読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -301,6 +306,7 @@ SC9L00227.getPurposeClass = function(mokutekiCd) {
  * @param {Object} data - データ
  */
 SC9L00227.setData = function(data) {
+  SC9L00227.washWaitTime = data.WashWaitTime;
   SC9L00227.clearData();
   SC9L00227.setPurposeData(data.PurposeList);
 };
@@ -461,6 +467,16 @@ SC9L00227.setPurposeDataDeliverycar = function(data) {
  * @param {Object} data - 洗車データ
  */
 SC9L00227.setPurposeDataCarwash = function(data) {
+  var wt = parseInt('0' + SC9L00227.washWaitTime);
+  var s = '';
+  if (wt > 60) {
+    s = Math.floor(wt / 60) + '時間';
+    wt = wt % 60;
+  }
+  s = s + wt + '分';
+  var table = SC9L00227.createInfoTable();
+  SC9L00227.addInfoRow(table, '待ち時間', s);
+  $('.SC9L00227-info-box').append(table);
 };
 
 /**

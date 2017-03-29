@@ -130,6 +130,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.OtherMokutekiMasterList = Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
             model.TimeInterval = Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
             model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
+            model.WashWaitTime = Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
