@@ -155,7 +155,6 @@ var L30337Const;
             if (!spnCompleted.hasClass('L30337-hidden')) {
 
                 // 作業完了.
-                warning.siblings('.L30337-imgCheck').removeClass('L30337-hidden');
                 chip.data('check-completed', 'True');
                 type = L30337Const.WARNING_TYPE.C_COMPLETED;
 
@@ -293,6 +292,10 @@ var L30337Const;
                     L30337.addClass(spnTeaTime, 'L30337-hidden');
                     return;
                 }
+
+                // 作業完了アイコン表示.
+                L30337.removeClass(warning.siblings('.L30337-imgCheck'), 'L30337-hidden');
+
             } else {
 
                 // 作業遅延.
@@ -416,6 +419,7 @@ var L30337Const;
          *                  checkCompleted 完了確認フラグ
          *                  checkDelayed   遅延確認フラグ
          *                  checkTeaTime   呈茶確認フラグ
+         *                  companionCount 同伴者人数
          */
         getChipCustomAttributes: function (aChip) {
 
@@ -463,6 +467,7 @@ var L30337Const;
          *                  checkCompleted 完了確認フラグ
          *                  checkDelayed   遅延確認フラグ
          *                  checkTeaTime   呈茶確認フラグ
+         *                  companionCount 同伴者人数
          */
         getCustomAttributes: function (aId, aChipNo) {
 
@@ -543,3 +548,4 @@ $(function () {
     // 警告確認タイマー.
     setInterval(L30337.onIntervalCheckWarning, 1000);
 });
+
