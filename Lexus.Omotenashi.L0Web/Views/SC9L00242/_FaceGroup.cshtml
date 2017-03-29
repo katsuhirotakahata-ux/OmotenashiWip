@@ -1,0 +1,22 @@
+﻿@model List<Lexus.Omotenashi.L0Biz.Models.FaceChipData>
+<div id="FacePopup" class="FacePopup">
+            <div class="faceChipResetImg"></div>
+
+@if (Model != null)
+{
+    foreach (var item in Model)
+    {
+        
+    <div class="faceChip pac">
+        <img id="@item.CdKaotuti" data-groupcd="@item.GroupCd" class="faceImg" src="@Url.Content(item.MjSkaoimg)" data-Limg="@Url.Content(item.MjLkaoimg)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
+    </div>
+    }
+}
+<script>
+    $(function () {
+        $("#features-destination-popup").mousedown(function () {
+            $(".FacePopup").remove();
+        });
+    });
+</script>
+</div>

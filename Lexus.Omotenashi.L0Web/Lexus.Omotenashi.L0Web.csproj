@@ -438,6 +438,7 @@
     <Content Include="Views\SC9L00243\_SC9L00243_Reservation.cshtml" />
     <Content Include="Views\SC9L00243\_SC9L00243_Comstore.cshtml" />
     <Content Include="Views\SC9L00243\_SC9L00243_Teicya.cshtml" />
+    <Content Include="Views\SC9L00242\_FaceGroup.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
