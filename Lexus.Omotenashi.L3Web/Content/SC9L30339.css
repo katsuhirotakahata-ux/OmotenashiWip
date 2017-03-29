@@ -81,7 +81,8 @@
     background-color: #888;
     border: 0;
 }
-.timeDlg .ui-dialog-buttonset{
+
+.timeDlg .ui-dialog-buttonset {
     width: 100%;
     margin: 0;
 }
@@ -91,6 +92,7 @@
     margin-left: 5%;
     margin-right: 5%;
     line-height: 30px;
+    padding: .4em 1em;
     background-color: #888;
     background-image: url(../Image/button_blue.png);
     background-repeat: no-repeat;
