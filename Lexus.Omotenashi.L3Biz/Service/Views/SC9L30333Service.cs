@@ -10,7 +10,6 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
-using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -47,6 +46,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
         }
         #endregion
+
+
+        #region 取得系
 
         /// <summary>
         /// お客様タブマスタ取得
@@ -102,6 +104,107 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             else
                 return layoutId;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public SC9L30337Model GetChipArea(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var dto = DbContext.SC9L30333.GetAreaCode(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+            return new SC9L30337Model()
+            {
+                AreaCode = dto.CdTenpoArea,
+                TableNo = dto.NoTable
+            };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreaData(CommonParameter cp, string floor)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaData"));
+            var result = ServiceContext.L3Visitor.GetAreas(FUNC_ID, cp, floor);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return result;
+        }
+
+        /// <summary>
+        /// フロア情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        public Floor GetFloorData(CommonParameter cp, string cdFloor)
+        {
+            var ret = DbContext.SC9L30333.GetFloorMaster(cp.cdKaisya, cp.cdTenpo, cdFloor);
+            var result = new Floor();
+            result.ShowOutButton = ret.FlTaiten == "1";
+            return result;
+        }
+
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+            return row.ToChipModel();
+        }
+
+        /// <summary>
+        /// 来店者情報取得(フロア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInFloor(CommonParameter cp, string floor)
+        {
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(cp.cdKaisya, cp.cdTenpo, floor).Distinct())
+            {
+                yield return row.ToChipModel();
+            }
+        }
+
+        /// <summary>
+        /// 来店者情報取得(エリア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area)
+        {
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(cp.cdKaisya, cp.cdTenpo, area).Distinct())
+            {
+                yield return row.ToChipModel();
+            }
+        }
+
+        public IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            return DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, rttId).Select(r => r.ToModel());
+        }
+
+        #endregion 取得系
+
+        #region API呼び出し
 
         /// <summary>
         /// 店内お客様位置登録API呼び出し
@@ -206,11 +309,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
-            var va = new VisitorAreaInfo();
-            va.RttCd = rttId;
-            va.ChipNo = decimal.ToInt32(result.CopyChipNo);
-            va.TAreaCd = areaCd;
-            va.TSijiFlag = false;
             l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, result.CopyChipNo, areaCd, tableNo);
 
             if (result.Result == ReturnCode.SUCCESS)
@@ -219,7 +317,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 pushParams.Add(PushNotify.KAISYA_CD, cp.cdKaisya);
                 pushParams.Add(PushNotify.TENPO_CD, cp.cdTenpo);
                 pushParams.Add(PushNotify.RTT_CD, rttId.ToString());
-                pushParams.Add(PushNotify.CHIP_NO, chipNo.ToString());
+                pushParams.Add(PushNotify.CHIP_NO, result.CopyChipNo.ToString());
                 pushParams.Add(PushNotify.TAREA_CD, areaCd);
                 pushParams.Add(PushNotify.TABLE_NO, tableNo);
 
@@ -259,82 +357,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ReturnCode.SUCCESS;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <returns></returns>
-        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreaData(CommonParameter cp, string floor)
+        public int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaData"));
-            var result = ServiceContext.L3Visitor.GetAreas(FUNC_ID, cp, floor);
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-
-            return result;
+            return ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp.ToCommonKey(), rttId, delayCheck, compCheck);
         }
 
-        /// <summary>
-        /// フロア情報取得
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="cdFloor"></param>
-        /// <returns></returns>
-        public Floor GetFloorData(CommonParameter cp, string cdFloor)
-        {
-            var ret = DbContext.SC9L30333.GetFloorMaster(cp.cdKaisya, cp.cdTenpo, cdFloor);
-            var result = new Floor();
-            result.ShowOutButton = ret.FlTaiten == "1";
-            return result;
-        }
-
-        /// <summary>
-        /// 来店者情報取得
-        /// </summary>
-        /// <param name="cp"></param>
-        /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
-        /// <returns></returns>
-        public SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo)
-        {
-            SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
-            IEnumerable<SC9L30333Companion_DTO> list = DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, rttId);
-            return row.ToChipModel(list);
-        }
-
-        /// <summary>
-        /// 来店者情報取得(フロア単位)
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cp"></param>
-        /// <param name="floor"></param>
-        /// <returns></returns>
-        public IEnumerable<SC9L30337Model> GetVisitorInFloor(CommonParameter cp, string floor)
-        {
-            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(cp.cdKaisya, cp.cdTenpo, floor).Distinct())
-            {
-                IEnumerable<SC9L30333Companion_DTO> list = DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, row.CdRtt);
-                yield return row.ToChipModel(list);
-            }
-        }
-
-        /// <summary>
-        /// 来店者情報取得(エリア単位)
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cp"></param>
-        /// <param name="floor"></param>
-        /// <returns></returns>
-        public IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area)
-        {
-            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(cp.cdKaisya, cp.cdTenpo, area).Distinct())
-            {
-                IEnumerable<SC9L30333Companion_DTO> list = DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, row.CdRtt);
-                yield return row.ToChipModel(list);
-            }
-        }
+        #endregion API呼び出し
 
         #region private method
 
@@ -428,7 +456,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
     public static class SC9L30333Ex
     {
-        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto, IEnumerable<SC9L30333Companion_DTO> list)
+        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto)
         {
             var ret = new SC9L30337Model();
             ret.Id = dto.CdRtt;                                  // 来店通知ID
@@ -456,7 +484,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ret.ImagePath = "~/" + dto.MjSkaoimg;
                 }
             }
-            ret.Name = dto.KjSiyom;                               // お客様名称
+            if (dto.FgNew == "1")
+            {
+                ret.Name = "新規お客";                            // お客様名称
+            }
+            else
+            {
+                ret.Name = dto.KjSiyom;                           // お客様名称
+            }
             ret.Vehicle = dto.MjSyasyu;                           // 車種
             ret.Number = dto.NoNoseiri;                           // 登録番号
             ret.NextTeaTime = new DateTime();                     // 次回呈茶時間
@@ -482,19 +517,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckTeaTime = dto.KbTeicyaSiji == "2";    // 呈茶チェックフラグ
 
             // 同伴者リストを作成
-            var cmpnList = new List<SC9L30337Companion>();
-
-            // 同伴者リスト作成
-            foreach (var cmpr in list)
+            var list = new List<SC9L30337Companion>();
+            foreach (var i in Enumerable.Range(0, decimal.ToInt32(dto.CompanionCnt)))
             {
-                // 同伴者リスト
-                var oneCmpn = new SC9L30337Companion();
-                oneCmpn.CustomerNo = cmpr.cdCstmr;
-                oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpr.MjSkaoImg) ? PgConst.NO_IMAGE : cmpr.MjSkaoImg);
-                cmpnList.Add(oneCmpn);
+                list.Add(new SC9L30337Companion());
             }
-            ret.Companions = cmpnList;
+            ret.Companions = list;
+
             return ret;
+        }
+
+        public static SC9L30337Companion ToModel(this SC9L30333Companion_DTO dto)
+        {
+            var oneCmpn = new SC9L30337Companion();
+            oneCmpn.CustomerNo = dto.cdCstmr;
+            oneCmpn.ImagePath = (string.IsNullOrEmpty(dto.MjSkaoImg) ? PgConst.NO_IMAGE : dto.MjSkaoImg);
+            return oneCmpn;
         }
     }
 }

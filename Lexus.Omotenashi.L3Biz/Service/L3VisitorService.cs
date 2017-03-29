@@ -160,7 +160,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="delay"></param>
         /// <param name="report"></param>
         /// <returns></returns>
-        public int SetWorkCompleteStatus(string funcId, CommonKey ck, int rttId, string delay, string report)
+        public int SetWorkCompleteStatus(string funcId, CommonKey ck, decimal rttId, string delay, string report)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(funcId, UserId));
 

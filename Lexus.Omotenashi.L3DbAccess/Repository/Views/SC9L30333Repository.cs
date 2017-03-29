@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -45,7 +46,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.MJ_UMOKUTEKI AS MJ_UMOKUTEKI                   -- 来店目的
                     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間
                
-                    , CASE WHEN L301M.KB_TAREA = '03' THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
+                    , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
                     
                     , L240V.DD_UMODORI AS DD_UMODORI  -- 戻り日      
                     , L240V.TM_UMODORI AS TM_UMODORI  -- 戻り時間
@@ -77,6 +78,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                  FROM TVWL240V L240V
                INNER JOIN TVWL310T L310T
                    ON L240V.CD_RTT = L310T.CD_RTT
+                  AND L310T.KB_DELETE = '0'
+                  AND L310T.DD_TAITEN IS NULL
                LEFT JOIN TVWL301M L301M
                    ON L310T.CD_KAISYA = L301M.CD_KAISYA
                   AND L310T.CD_TENPO  = L301M.CD_TENPO
@@ -85,8 +88,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                    ON L310T.CD_KAISYA = L301T.CD_KAISYA
                   AND L310T.CD_TENPO  = L301T.CD_TENPO
                   AND L310T.CD_CSTMR  = L301T.CD_CSTMR
-                  AND L310T.KB_DELETE = '0'
-                  AND L310T.DD_TAITEN IS NULL
+                  AND DD_RAITEN       = :NOW_DATE
                LEFT JOIN TVWL224V L224V 
                    ON L240V.CD_KAISYA  = L224V.CD_KAISYA
                   AND L240V.CD_TENPO   = L224V.CD_TENPO
@@ -185,12 +187,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L310T.CD_KAISYA = :kaisya
                         AND L310T.CD_TENPO  = :tenpo
                         AND L310T.CD_RTT    = :rttID
-                        AND L310T.NO_RCHIP  = :chipNo
-                        AND L301T.DD_RAITEN = :NOW_DATE";
+                        AND L310T.NO_RCHIP  = :chipNo";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":rttId", rttId);
                 cmd.Add(":chipNo", chipNo);
+                cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
                 cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
                 Fill(dt, cmd);
 
@@ -218,11 +220,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L240V.CD_KAISYA = :kaisya
                         AND L240V.CD_TENPO  = :tenpo
-                        AND L301M.CD_TFLOOR = :floor
-                        AND L301T.DD_RAITEN = :NOW_DATE";
+                        AND L301M.CD_TFLOOR = :floor";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", cdFloor);
+                cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
                 cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
                 Fill(dt, cmd);
 
@@ -250,11 +252,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"WHERE
                             L310T.CD_KAISYA = :kaisya
                         AND L310T.CD_TENPO  = :tenpo
-                        AND L301T.DD_RAITEN = :NOW_DATE
                         AND L301M.CD_TAREA  = :area";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":area", cdArea);
+                cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
                 cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
                 Fill(dt, cmd);
 
@@ -275,7 +277,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public IEnumerable<SC9L30333Companion_DTO> GetCompanionList(string cdKaisya, string cdTenpo, decimal rttId)
         {
-            using (var cmd = this.Connection.CreateCommand())
+            using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
             {
                 cmd.CommandText =
@@ -302,6 +304,47 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 CommonUtil.SetDTOListValueFromDataTable(result, dt);
 
                 return result;
+            }
+        }
+
+        /// <summary>
+        /// 指定チップの店内エリアコードを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="includeOut">退店済みも結果に含めるかのフラグ</param>
+        /// <returns></returns>
+        public SC9L30333_DTO GetAreaCode(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                          L310T.CD_TAREA
+                        , L310T.CD_TABLENO
+                      FROM
+                        TVWL310T L310T
+                      WHERE
+                            L310T.CD_KAISYA = :kaisyaCd
+                        AND L310T.CD_TENPO  = :tenpoCd
+                        AND L310T.CD_RTT    = :rttId
+                        AND L310T.NO_RCHIP  = :chipNo
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.KB_DELETE = :noDel";
+                cmd.Add(":kaisyaCd", kaisyaCd);
+                cmd.Add(":tenpoCd", tenpoCd);
+                cmd.Add(":rttId", rttId);
+                cmd.Add(":chipNo", chipNo);
+                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+
+                Fill(dt, cmd);
+                var dto = new SC9L30333_DTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                return dto;
             }
         }
     }

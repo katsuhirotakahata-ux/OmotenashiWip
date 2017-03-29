@@ -57,11 +57,12 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
                         "~/Scripts/modernizr-*"));
 
+            // おもてなし共通CSS
             bundles.Add(new StyleBundle("~/Content/css").Include(
                         "~/Content/site.css",
                         "~/Content/Common.css"));
 
-            // 共通CSS
+            // L3共通CSS
             bundles.Add(new StyleBundle("~/Content/L3Common").Include(
                         "~/Content/L3Common.css"));
 
@@ -87,6 +88,7 @@ namespace Lexus.Omotenashi.L3Web
 
             // 共通JS
             bundles.Add(new ScriptBundle("~/bundles/L3Common").Include(
+                "~/Scripts/Common.js",
                 "~/Scripts/L3Common2.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/PushNotify").Include(

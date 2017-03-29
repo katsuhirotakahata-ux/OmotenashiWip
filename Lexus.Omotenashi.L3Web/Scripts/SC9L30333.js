@@ -38,83 +38,58 @@ var L30333Model
 
     //
     L30333 = {
-        FUNC_ID: "SC9L30333"
-    }
-
-    //
-    L30333Biz = function () {
-        var self = this
-
+        FUNC_ID: "SC9L30333",
         /**
          * チップ要素取得
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
          * @return {jQuery.Element}
          */
-        self.getChipElement = function (rttId, chipNo) {
+        getChipElement: function (rttId, chipNo) {
             return $(L3Common.formatString('.L30337-divChip[data-id="{0}"][data-chip-no="{1}"]', rttId, chipNo))
-        }
+        },
 
-        self.getRttID = function (selector) {
+        getRttID: function (selector) {
             return selector.data('id')
-        }
+        },
 
-        self.getChipNo = function (selector) {
+        getChipNo: function (selector) {
             return selector.data('chip-no')
-        }
+        },
 
-        self.getAreaCd = function (selector) {
+        getAreaCd: function (selector) {
             if (L3Common.isNullOrEmpty(selector))
                 return ''
             return selector.data('area-id')
-        }
+        },
 
-        self.getTableNo = function (selector) {
+        getTableNo: function (selector) {
             if (L3Common.isNullOrEmpty(selector))
                 return ''
             return selector.data('table-id')
-        }
+        },
 
-        self.getButtonAreaCd = function (selector) {
+        getButtonAreaCd: function (selector) {
             if (L3Common.isNullOrEmpty(selector))
                 return ''
             return selector.data('area-id')
-        }
+        },
 
         /**
-         * チップ作成
+         * チップ削除
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
          */
-        self.createChip = function (rttId, chipNo, areaCd, tableNo) {
-            var p = L3Common.post(L30333Model.Setting.Action.GET_CHIP_DATA,
-                {
-                    rttId: rttId,
-                    chipNo: chipNo
-                },
-                function (tagStr) {
-                    parentElm.append(tagStr)
-                },
-                function (error) {
-                    //var areaCd = /data-area-code="(\w+)"/.exec(error.responseText)[1]
-                    var parentElm = null
-                    if (L3Common.isNullOrEmpty(tableNo)) {
-                        parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
-                    }
-                    else {
-                        parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
-                    }
-                    parentElm.append(error.responseText)
-                    self.setDraggable(self.getChipElement(rttId, chipNo))
-                    L30337.resetChipEvent()
-                    biz.sortLocalChip(areaCd)
-                })
-        }
+        removeChip: function (rttId, chipNo) {
+            var item = L30333.getChipElement(rttId, chipNo)
+            item.remove()
+        },
 
         /**
          * ドラッグイベント設定
          */
-        self.setDraggable = function (selector) {
+        setDraggable: function (selector) {
+            var attr = L30337.getChipCustomAttributes(selector)
             selector.draggable({
                 cursor: 'move',
                 helper: 'clone',
@@ -128,65 +103,12 @@ var L30333Model
                     L30337Model.draggingData = {}
                 }
             })
-            $('.tblCompanionList > tbody > tr > td > img').draggable({
-                cursor: 'copy',
-                helper: 'clone',
-                scroll: false,
-                zIndex: 20,
-                start: function (event, ui) {
-                    var id = biz.getRttID($(event.target.parents('.L30337-divChip')))
-                    var no = biz.getChipNo($(event.target.parents('.L30337-divChip')))
-
-                    L30337Model.draggingData.id = id
-                    L30337Model.draggingData.chipNo = no
-                    L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
-                },
-                stop: function (event, ui) {
-                    L30337Model.draggingData = null
-                }
-            })
-        }
-
-        /**
-         * チップ更新
-         * @param {number} rttId - 来店通知ID
-         * @param {number} chipNo - チップNo
-         */
-        self.updateChip = function (rttId, chipNo) {
-            var p = L3Common.post(L30333Model.Setting.Action.GET_CHIP_DATA,
-                {
-                    rttId: rttId,
-                    chipNo: chipNo
-                })
-            p.done(function (tagStr) {
-                self.getChipElement(rttId, chipNo).html(tagStr)
-            })
-        }
-
-        /**
-         * チップ削除
-         * @param {number} rttId - 来店通知ID
-         * @param {number} chipNo - チップNo
-         */
-        self.removeChip = function (rttId, chipNo) {
-            var item = self.getChipElement(rttId, chipNo)
-            item.remove()
-        }
-
-        /**
-         * チップ移動
-         * @param {number} rttId - 来店通知ID
-         * @param {number} chipNo - チップNo
-         */
-        self.moveLocalChip = function (rttId, chipNo, areaCd, tableNo) {
-            self.removeChip(rttId, chipNo)
-            self.createChip(rttId, chipNo, areaCd, tableNo)
-        }
+        },
 
         /**
          * チップソート
          */
-        self.sortLocalChip = function (areaCd) {
+        sortLocalChip: function (areaCd) {
             var area = $(L3Common.formatString('.area[data-area-id="{0}"]', areaCd))
             if (area.length == 0 || area[0].getAttribute('data-disp-capa-mode') != '0')
                 return
@@ -232,6 +154,86 @@ var L30333Model
             $.each(chips, function(index, elm) {
                 root.append(elm)
             })
+        },
+
+        /**
+         * 警告表示切替
+         */
+        setWarning: function (id, no, state) {
+            var chip = getChipElement(id, no)
+            switch (state) {
+                case '0':   // 作業完了
+                    chip.data('check-completed', 'True')
+                    break;
+                case '1':   // 作業遅延
+                    chip.data('check-delayed', 'True')
+                    break;
+                case '2':   // 再呈茶
+                    chip.data('check-tea-time', 'True')
+                    break;
+            }
+            L30337.setWarning(chip)
+        }
+    }
+
+
+    //
+    L30333Biz = function () {
+        var self = this
+
+        /**
+         * チップ作成
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         */
+        self.createChip = function (rttId, chipNo, areaCd, tableNo) {
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_CHIP_DATA,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo
+                },
+                function (ret) {
+                    var parentElm = null
+                    if (L3Common.isNullOrEmpty(tableNo)) {
+                        parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
+                    }
+                    else {
+                        parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
+                    }
+                    parentElm.append(ret)
+                    L30333.setDraggable(L30333.getChipElement(rttId, chipNo))
+                    L30337.resetChipEvent()
+                    L30333.sortLocalChip(areaCd)
+                })
+        }
+
+        /**
+         * チップ更新
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         */
+        self.updateChip = function (rttId, chipNo) {
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_CHIP_DATA,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo
+                })
+            p.done(function (ret) {
+                L30333.getChipElement(rttId, chipNo).html(ret)
+                L30333.setDraggable(L30333.getChipElement(rttId, chipNo))
+                L30337.resetChipEvent()
+                L30333.sortLocalChip(areaCd)
+            })
+        }
+
+        /**
+         * チップ移動
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         */
+        self.moveLocalChip = function (rttId, chipNo, areaCd, tableNo) {
+            L30333.removeChip(rttId, chipNo)
+            self.createChip(rttId, chipNo, areaCd, tableNo)
         }
 
         /////////////
@@ -324,15 +326,19 @@ $(function () {
             //biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para)
             switch (elm.id) {
                 case 2030:  // 来店受付通知
-                    biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, null)
+                    var areaCd = L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
+                        {
+                            rttId: elm.para.rttCd,
+                            chipNo: elm.para.ChipNo
+                        },
+                        function (ret) {
+                            biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
+                        });
                     break
                 case 3460:  // 拭上完了通知
                     biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4010:  // 担当通知
-                    biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
-                    break
-                case 4020:  // 呈茶通知
                     biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4030:  // 人エリア移動
@@ -342,19 +348,16 @@ $(function () {
                     biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4120:  // 退店通知
-                    biz.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4150:  // チップコピー通知
                     biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
-                    break
-                case 4160:  // テーブルNo変更通知
-                    biz.moveLocalChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
                     break
                 case 4240:  // 受付詳細情報変更通知
                     biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4270:  // 作業報告通知
-                    biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333.setWarning(elm.para.rttCd, elm.para.ChipNo, elm.para.state)
                     break
             }
         })
@@ -363,12 +366,10 @@ $(function () {
         2030,   // 来店受付通知
         3460,   // 拭上完了通知
         4010,   // 担当通知
-        4020,   // 呈茶通知
         4030,   // 人エリア移動
         4040,   // 作業状況通知
         4120,   // 退店通知
         4150,   // チップコピー通知
-        4160,   // テーブルNo変更通知
         4240,   // 受付詳細情報変更通知
         4270    // 作業報告通知
     ]
@@ -376,10 +377,45 @@ $(function () {
     // PUSH通知キュー監視開始
     gPushQueue.StartMonitor()
 
-    biz.setDraggable($('.L30337-divChip'))
+    L30333.setDraggable($('.L30337-divChip'))
 
-    var popups = $('.L30337-divCompanionList').detach()
-    $('body').append(popups)
+    $('.L30337-divChip').each(function (index, element) {
+        var attr = L30337.getChipCustomAttributes($(element));
+        if (attr.companionCount == 0)
+            return
+
+        L3Common.post(L30333Model.Setting.Action.GET_COMPANION_DATA,
+            {
+                rttId: attr.id,
+                chipNo: attr.chipNo
+            },
+            function (response) {
+                console.log('success')
+            },
+            function (response) {
+                console.log(response.responseText)
+                if (/L30337-imgCompanion/.test(response.responseText)) {
+                    var images = $('body').append(response.responseText).find('img.L30337-imgCompanionIcon')
+                    if (images.length > 0) {
+                        images.draggable({
+                            cursor: 'copy',
+                            helper: 'clone',
+                            scroll: false,
+                            zIndex: 20,
+                            start: function (event, ui) {
+                                L30337Model.draggingData.id = attr.id
+                                L30337Model.draggingData.chipNo = attr.chipNo
+                                L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
+                            },
+                            stop: function (event, ui) {
+                                L30337Model.draggingData = {}
+                            }
+                        })
+                        L30337.resetChipEvent()
+                    }
+                }
+            });
+    });
 
     // チップへのドロップ
     $('.L30337-divChip').droppable({
@@ -387,6 +423,7 @@ $(function () {
         drop: function (event, ui) {
             biz.mergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo)
 
+            L30337Model.draggingData = {}
             event.stopPropagation()
         }
     })
@@ -399,6 +436,9 @@ $(function () {
             var no = L30337Model.draggingData.chipNo
             var areaCd = biz.getButtonAreaCd($(event.target))
             biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+
+            L30337Model.draggingData = {}
+            event.stopPropagation()
         }
     })
 
@@ -415,6 +455,8 @@ $(function () {
             p.done(function (response) {
                 console.log(response)
             })
+            L30337Model.draggingData = {}
+            event.stopPropagation()
         }
     })
 
@@ -426,8 +468,8 @@ $(function () {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
             var target = $(event.target)
-            var areaCd = biz.getAreaCd(target.parents('.area'))
-            var tableNo = biz.getTableNo(target)
+            var areaCd = L30333.getAreaCd(target.parents('.area'))
+            var tableNo = L30333.getTableNo(target)
 
             if (ui.helper.hasClass('L30337-divChip')) {
                 // 移動
@@ -441,10 +483,7 @@ $(function () {
                 biz.copyChip(id, no, cstmrId, areaCd, tableNo)
             }
 
-            L30337Model.draggingData.rttId = null
-            L30337Model.draggingData.chipNo = null
-            L30337Model.draggingData.areaCd = null
-            L30337Model.draggingData.tableNo = null
+            L30337Model.draggingData = {}
             event.stopPropagation()
         }
     })
@@ -456,7 +495,7 @@ $(function () {
         drop: function (event, ui) {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
-            var areaCd = biz.getAreaCd($(event.target).parents('.area'))
+            var areaCd = L30333.getAreaCd($(event.target).parents('.area'))
 
             if (ui.helper.hasClass('L30337-divChip')) {
                 // 移動
@@ -469,7 +508,7 @@ $(function () {
                 biz.copyChip(id, no, cstmrId, areaCd, null)
             }
 
-            L30337Model.draggingData = null
+            L30337Model.draggingData = {}
             event.stopPropagation()
         }
     })

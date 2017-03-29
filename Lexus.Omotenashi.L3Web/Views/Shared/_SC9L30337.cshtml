@@ -44,7 +44,7 @@
     data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-customer-no="@Model.CustomerNo" data-chip-type="@Model.ChipType"
     data-floor-code="@Model.FloorCode" data-area-code="@Model.AreaCode" data-table-no="@Model.TableNo"
     data-completed="@Model.IsCompleted" data-out-time="@outTime" data-tea-time="@teaTime" data-sc-code="@Model.ScCode"
-    data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime">
+    data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime" data-companion-count="@Model.Companions.Count()">
     <div class="L30337-divChipSub">
         <table class="L30337-tblChip">
             <tr>
@@ -103,7 +103,7 @@
         <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
     </div>
 
-    @if (1 < Model.Companions.Count())
+@*    @if (1 < Model.Companions.Count())
     {
         <div class="L30337-divCompanionList L30337-displayNone">
             <table>
@@ -130,5 +130,5 @@
                 </tr>
             </table>
         </div>   
-    }
+    }*@
 </div>

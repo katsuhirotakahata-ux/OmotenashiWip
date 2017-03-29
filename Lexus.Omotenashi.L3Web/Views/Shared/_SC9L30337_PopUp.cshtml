@@ -1,0 +1,35 @@
+﻿@*お客様チップ画面*@
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30337Model
+
+@{
+
+}
+
+@if (1 < Model.Companions.Count())
+{
+    <div class="L30337-divCompanionList L30337-displayNone" data-id="@Model.Id" data-chip-no="@Model.ChipNo">
+        <table>
+            <tr>
+                <td>
+                    <div class="L30337-divSubCompanionList">
+                        <table class="L30337-tblCompanionList">
+                            <tr>
+
+                                @foreach (var companion in Model.Companions)
+                                {
+                                    var path = (string.IsNullOrEmpty(companion.ImagePath)) ? Lexus.Omotenashi.L3Biz.Common.PgConst.NO_IMAGE : companion.ImagePath;
+                                    <td>
+                                        <img class="L30337-imgCompanionIcon" src="@path" alt="顔写真" data-customer-no="@companion.CustomerNo" />
+                                    </td>
+                                }
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+                <td class="L30337-tdCompanionClose">
+                    <img class="L30337-imgClose" src="/Image/SC9L30337/close.png" draggable="false" />
+                </td>
+            </tr>
+        </table>
+    </div>   
+}

@@ -189,6 +189,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column(WORK_COMP)]
         public string WorkComp { get; set; }
 
+        /// <summary>
+        /// 同伴者人数
+        /// </summary>
+        [Column(COMPANION_CNT)]
+        public decimal CompanionCnt { get; set; }
+
         #endregion 列定義
     }
 

@@ -63,5 +63,16 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="area"></param>
         /// <returns></returns>
         IEnumerable<Table> GetAreaTableMaster(string funcId, CommonParameter cp);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="delay"></param>
+        /// <param name="report"></param>
+        /// <returns></returns>
+        int SetWorkCompleteStatus(string funcId, CommonKey ck, decimal rttId, string delay, string report);
     }
 }

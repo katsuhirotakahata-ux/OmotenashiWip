@@ -37,6 +37,15 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         string GetLayoutId(CommonParameter cp, string syainCd);
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        SC9L30337Model GetChipArea(CommonParameter cp, decimal rttId, int chipNo);
+
+        /// <summary>
         /// チップ移動
         /// </summary>
         /// <param name="ck"></param>
@@ -137,5 +146,16 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="area"></param>
         /// <returns></returns>
         IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area);
+
+        /// <summary>
+        /// 同伴者情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo);
+
+        int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck);
     }
 }

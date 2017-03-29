@@ -589,6 +589,7 @@
     <Content Include="Views\SC9L30334\_CustomerList.cshtml" />
     <Content Include="Views\SC9L30332\ScStaffChip.cshtml" />
     <Content Include="Views\SC9L30332\TFloor.cshtml" />
+    <Content Include="Views\Shared\_SC9L30337_PopUp.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

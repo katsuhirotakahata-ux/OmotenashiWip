@@ -51,6 +51,42 @@ L3Common = {
     },
 
     /**
+     * 部分ビュー取得
+     */
+    getPartialView: function (url, arg, successCallback, errorCallback) {
+        var ajaxDo = $.ajax({
+            type: 'POST',
+            url: url,
+            data: arg,
+
+            // 送信前
+            beforeSend: function (aJqXHR, aSettings) {
+            }
+        })
+        //成功時の処理
+		.done(function (data, textStatus, xhr) {
+
+		    if ($.isFunction(successCallback)) {
+		        successCallback(data, textStatus, xhr);
+		    }
+
+		})
+        //失敗時の処理
+        .fail(function (XMLHttpRequest, textStatus, errorThrown) {
+
+            if ($.isFunction(errorCallback)) {
+                errorCallback(XMLHttpRequest, textStatus, errorThrown);
+            }
+
+        })
+        //成功/失敗時の後処理
+        .always(function (XMLHttpRequest, textStatus) {
+
+        });
+        return ajaxDo;
+    },
+
+    /**
      * Ajax[GET]通信をします
      * @param {string} url -取得URL
      * @param {Function} successCallback - 成功時コールバック

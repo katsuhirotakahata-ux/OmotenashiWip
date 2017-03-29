@@ -42,11 +42,14 @@
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
 
         L30333Model.Setting.Action.GET_CHIP_DATA = '@Url.Action("GetChipData")';
+        L30333Model.Setting.Action.GET_COMPANION_DATA = '@Url.Action("GetCompanionData")';
+        L30333Model.Setting.Action.GET_CHIP_AREA = '@Url.Action("GetChipArea")';
         L30333Model.Setting.Action.MOVE_AREA = '@Url.Action("MoveArea")';
         L30333Model.Setting.Action.MOVE_TABLE = '@Url.Action("MoveTable")';
         L30333Model.Setting.Action.REGIST_OUTSIDE = '@Url.Action("RegistOutside")';
         L30333Model.Setting.Action.COPY = '@Url.Action("CopyChip")';
         L30333Model.Setting.Action.MERGE = '@Url.Action("MergeChip")';
+        L30333Model.Setting.Action.SET_COMP_STAT = '@Url.Action("SetWorkCompleteStatus")';
     </script>
 }
 
@@ -99,3 +102,10 @@
         </table>
     </div>
 </div>
+
+@*
+@foreach (var visitor in Model.Areas.SelectMany(a => a.Tables.SelectMany(t => t.Chips)))
+{
+    @Html.Partial("_SC9L30337_PopUp", visitor)
+}
+*@

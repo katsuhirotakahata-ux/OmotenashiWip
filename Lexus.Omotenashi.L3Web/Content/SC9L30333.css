@@ -172,7 +172,7 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    overflow-y: scroll;
+    overflow-y: hidden;
     overflow-x: visible;
     height: 100%;
     width: 100%;
@@ -196,3 +196,4 @@ body {
 .L30337-divCompanionList {
     z-index: 15;
 }
+

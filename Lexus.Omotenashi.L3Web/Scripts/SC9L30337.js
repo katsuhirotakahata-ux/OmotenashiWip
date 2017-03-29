@@ -210,8 +210,8 @@ var L30337Const;
                 // 同伴者がいない場合は何もしない.
                 return;
             }
-
-            var list = chip.find('.L30337-divCompanionList');
+            var attr = L30337.getChipCustomAttributes(chip)
+            var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', attr.id, attr.chipNo));
             if (list) {
 
                 // 表示位置調整.
@@ -241,6 +241,8 @@ var L30337Const;
 
                 // 同伴者一覧を表示.
                 list.removeClass('L30337-displayNone');
+                list.css('top', top)
+                list.css('left', left)
             }
         },
 
@@ -251,8 +253,7 @@ var L30337Const;
          */
         onClickCloseCompanion: function (aEvent) {
 
-            var chip = $(aEvent.currentTarget).parents('.L30337-divChip');
-            var list = chip.find('.L30337-divCompanionList');
+            var list = $(aEvent.currentTarget).parents('.L30337-divCompanionList');
 
             if (list) {
 
@@ -432,12 +433,14 @@ var L30337Const;
             var checkCompleted = (aChip.data('check-completed') == 'True');
             var checkDelayed = (aChip.data('check-delayed') == 'True');
             var checkTeaTime = (aChip.data('check-tea-time') == 'True');
+            var companionCount = aChip.data('companion-count');
 
             return {
                 id: id, chipNo: chipNo, customerNo: customerNo, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
                 completed: completed, teaTime: teaTime, outTime: outTime, scCode: scCode,
-                checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime };
+                checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,
+                companionCount: companionCount };
         },
 
         /**
