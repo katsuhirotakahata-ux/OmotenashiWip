@@ -275,6 +275,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else if (KbSyutokuMoto == "1")
             {
+                var reg = new System.Text.RegularExpressions.Regex("^[LlＬｌ]");
+                var isL = reg.IsMatch(string.IsNullOrWhiteSpace(KjSyamei)?string.Empty:KjSyamei);
+
                 if (KbSyryskbt == "6")
                 {
                     if (CdHanbaiKaisya == hanbaitnCd)
@@ -283,7 +286,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             if (CdStaffTenpo == CdTenpo)
                             {
-                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                if (isL)
                                 {
                                     kbType = "01";
                                 }
@@ -294,7 +297,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
                             else
                             {
-                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                if (isL)
                                 {
                                     kbType = "03";
                                 }
@@ -308,7 +311,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             if (CdStaffTenpo == CdTenpo)
                             {
-                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                if (isL)
                                 {
                                     kbType = "05";
                                 }
@@ -319,7 +322,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
                             else
                             {
-                                if (!string.IsNullOrEmpty(KjSyamei) && KjSyamei.Substring(0, 1) == "L")
+                                if (isL)
                                 {
                                     kbType = "07";
                                 }

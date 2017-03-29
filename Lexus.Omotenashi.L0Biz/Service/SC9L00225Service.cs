@@ -219,7 +219,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
 
             //お客様属性取得呼び出し
-            this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, DB_KBN.OMTNS, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, OutCdCstmr.Value);
+            this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, DB_KBN.OMTNS, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, OutCdCstmr.Value);
 
             if (string.IsNullOrEmpty(mode))
             {
@@ -487,7 +487,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //お客様属性取得呼び出し
-            this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, OutCdCstmr.Value);
+            this.ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(kaisyaCd, tenpoCd, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, OutCdCstmr.Value);
 
             if (string.IsNullOrEmpty(mode))
             {
