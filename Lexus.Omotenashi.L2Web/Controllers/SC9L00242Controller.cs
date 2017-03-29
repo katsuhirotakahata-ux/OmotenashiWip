@@ -130,8 +130,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 紐付け済みのデータ更新
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="kaoTutiIdList">顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt)
+        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt, decimal[] kaoTutiIdList)
         {
             try
             {
@@ -140,8 +141,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
+                // 来店通知IDに紐付くデータを設定
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+
+                // D&Dにて受け取った顔通知IDに紐付くデータを設定
+                List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
+                this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 

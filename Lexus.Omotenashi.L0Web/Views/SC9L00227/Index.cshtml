@@ -14,8 +14,8 @@
   @Styles.Render("~/Content/themes/base/css")
   @Styles.Render("~/Content/css")
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00227.css?201703221200")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00227.css?201703221200")" />
 
   <!-- script -->
   @Scripts.Render("~/bundles/modernizr")
@@ -23,6 +23,7 @@
   @Scripts.Render("~/bundles/jqueryui")
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00227.js?201703221200")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201703221200")"></script>
 
   <script>
     $(function() {
@@ -35,7 +36,7 @@
 
   <!-- Loading -->
   <div id="divLoadingIcon">
-    <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
   </div>
   <!-- End Loading -->
 
@@ -58,15 +59,9 @@
         <div class="detailsbox-visitdate02">
           <div class="tit">来店日時</div>
           <div class="inner">
-            <div class="selectBgBox">
-              <select id="" class="active" name="">
-                <option value="">02月20日 月　　10</option>
-                <option value="">02月21日 火　　11</option>
-                <option value="">今日　　水　　12　  00</option>
-                <option value="">02月23日 木　　13　  30</option>
-                <option value="">02月24日 金　　14</option>
-              </select>
-            </div>
+            <div class="raitendatetime-year"></div>
+            <div class="raitendatetime-date"></div>
+            <div class="raitendatetime-time"></div>
           </div>
         </div>
 
@@ -74,14 +69,8 @@
         <div class="detailsbox-purpose02">
           <div class="tit">来店目的</div>
           <div class="inner">
-            <ul>
-              <li class="opportunity">商　談</li>
-              <li class="carwash">洗車来店</li>
-              <li class="testdrive active">試　乗</li>
-              <li class="luse">L利用</li>
-              <li class="deliverycar">納　車</li>
-              <li class="puse">P利用</li>
-            </ul>
+            <div class="SC9L00227-purpose-box">
+            </div>
           </div>
         </div>
 
@@ -92,6 +81,8 @@
         <div class="detailsbox-info">
           <div class="tit">情　報</div>
           <div class="inner">
+            <div class="SC9L00227-info-box">
+            </div>
           </div>
         </div>
 
@@ -107,15 +98,15 @@
         </div>
 
         <!-- 留意事項 -->
-        <div class="detailsbox-attention02">
+        <div class="detailsbox-attention03">
         </div>
 
       </div>
     </div>
     <!-- 下部ボタン -->
     <div id="detailsbox-btn">
-      <div class="btn-box-left">キャンセル</div>
-      <div class="btn-box-right">登録</div>
+      <div class="btn-box-left SC9L00227-cancel">キャンセル</div>
+      <div class="btn-box-right SC9L00227-edit">編集</div>
     </div>
   </div>
 </body>

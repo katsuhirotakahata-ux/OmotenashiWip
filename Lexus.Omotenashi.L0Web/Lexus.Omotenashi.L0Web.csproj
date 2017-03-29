@@ -350,7 +350,9 @@
     <Content Include="Scripts\OC9L00221.js" />
     <Content Include="Scripts\OC9L00406.js" />
     <Content Include="Scripts\SC9L00227.js" />
+    <Content Include="Scripts\SC9L00227Popup.js" />
     <Content Include="Scripts\SC9L00228.js" />
+    <Content Include="Scripts\SC9L00228Popup.js" />
     <Content Include="Scripts\SC9L00242.js" />
     <Content Include="Scripts\SC9L00242PopUp.js" />
     <Content Include="Scripts\SC9L00243.js" />

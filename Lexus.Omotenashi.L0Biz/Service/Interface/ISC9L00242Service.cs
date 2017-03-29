@@ -12,5 +12,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     /// </summary>
     public interface ISC9L00242Service
     {
+
+        /// <summary>
+        /// 初期表示用の画面表示情報を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="kaoTutiIdList">顔通知IDリスト</param>
+        /// <returns></returns>
+        List<FaceChipData> GetKaotutiIdData(string cdKaisya, string cdTenpo, decimal cdRtt, decimal[] kaoTutiIdList);
     }
 }

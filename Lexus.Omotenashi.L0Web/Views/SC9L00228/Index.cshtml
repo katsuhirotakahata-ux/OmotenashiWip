@@ -15,6 +15,7 @@
   @Styles.Render("~/Content/css")
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201703221200")" />
 
   <!-- script -->
@@ -22,6 +23,7 @@
   @Scripts.Render("~/bundles/jquery")
   @Scripts.Render("~/bundles/jqueryui")
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
 
   <script>
@@ -58,14 +60,15 @@
         <div class="detailsbox-visitdate02">
           <div class="tit">来店日時</div>
           <div class="inner">
-            <div class="selectBgBox">
-              <select id="" class="active" name="">
-                <option value="">02月20日 月　　10</option>
-                <option value="">02月21日 火　　11</option>
-                <option value="">今日　　水　　12　  00</option>
-                <option value="">02月23日 木　　13　  30</option>
-                <option value="">02月24日 金　　14</option>
-              </select>
+            <div class="visitdatetime-box">
+              <div id="visitdatetime-ctl" class="drumroll">
+                <ul class="day"></ul>
+                <ul class="hour"></ul>
+                <ul class="min"></ul>
+                <div class="ans">
+                  <input id="visitdatetime-value" type="hidden">
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -94,19 +97,6 @@
               </tr>
             </table>
 
-
-            <!--
-            <ul>
-              <li class="purpose-button opportunity">商　談</li>
-              <li class="purpose-button luse">L利用</li>
-              <li class="purpose-button testdrive">試　乗</li>
-              <li class="purpose-button puse">P利用</li>
-              <li class="purpose-button deliverycar">納　車</li>
-              <li class="purpose-button other">その他</li>
-              <li class="purpose-button carwash">洗車来店</li>
-              <li class="purpose-button service">サービス<br />飛び込み</li>
-            </ul>
-              -->
           </div>
         </div>
 
@@ -185,6 +175,17 @@
             <div class="purpose-info puse-panel">
               <div class="purpose-info-title">駐車場利用</div>
               戻り時間
+              <div class="pusereturntime-out">
+                <div class="pusereturntime-box">
+                  <div id="pusereturntime-ctrl" class="drumroll">
+                    <ul class="day"></ul>
+                    <ul class="hour"></ul>
+                    <ul class="min"></ul>
+                    <div class="ans">
+                      <input id="pusereturntime-value" type="hidden"></div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- その他 -->

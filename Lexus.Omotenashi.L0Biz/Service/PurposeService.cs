@@ -55,6 +55,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 時間表示間隔を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public int GetTimeInterval(string cdKaisya, string cdTenpo)
+        {
+            int result = 15;
+            var sm = ServiceContext.SettingMaster.GetSettingMaster(cdKaisya, cdTenpo, "L01", "0002");
+            if (sm != null)
+            {
+                int interval;
+                if (int.TryParse(sm.SettingValue, out interval))
+                {
+                    result = interval;
+                }
+            }
+            return result;
+        }
+
+        /// <summary>
         /// 来店目的情報リストを取得します。
         /// </summary>
         /// <remarks>
