@@ -220,7 +220,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         #endregion
 
-
         #region お客様移動処理
         /// <summary>
         /// フロア移動
@@ -336,12 +335,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// SC情報取得
         /// </summary>
-        [HttpPost]
+        [HttpGet]
         public ActionResult GetScInfo()
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
+
+            List<STAFF> list = new List<STAFF>();
 
             try
             {
@@ -349,17 +350,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cp.GetSettingMaster(L3Constant.L00, new L0ServiceContext(FUNC_ID, Context));
 
                 // スタッフ情報取得
-                var ret = Context.SC9L30332.GetStaffData(this.cp);
+                list = Context.SC9L30332.GetStaffDataList(cp);
 
-                Log.Trace(cp.TraceEnd());
-                return Json(ret, JsonRequestBehavior.AllowGet);
+                //return Json(ret, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                Log.Trace(cp.TraceEnd());
-                return Json(ReturnCode.ERR_SEQUENCE);
+                //return Json(ReturnCode.ERR_SEQUENCE);
             }
+
+            Log.Trace(cp.TraceEnd());
+            return PartialView("ScStaffChip", new StaffList() { staff = list });
+
         }
 
         /// <summary>

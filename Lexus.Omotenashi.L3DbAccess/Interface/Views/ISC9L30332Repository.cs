@@ -91,6 +91,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         #region SC情報取得
 
         /// <summary>
+        /// SC情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="scCode"></param>
+        /// <returns></returns>
+        IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scCode);
+
+        /// <summary>
         /// SCの応対人数を取得
         /// </summary>
         /// <param name="kaisyaCd"></param>

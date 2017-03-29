@@ -24,10 +24,15 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
 
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30337_2.css")" />
+
     <script>
         /* 基本パラメータ */
         L30332Model.Setting.CdKaisya = "@Model.cdKaisya";
         L30332Model.Setting.CdTenpo = "@Model.cdTenpo";
+
+        /* 画面url */
+        L30332Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")';     // スタッフ在店登録
 
         /* 取得アクション */
         L30332Model.Setting.Action.GetAllCstmr = '@Url.Action("GetAllCstmrInfo")',
@@ -41,7 +46,6 @@
         L30332Model.Setting.Action.SetVisitorTaiten = '@Url.Action("SetTaitenVisitor")',
         L30332Model.Setting.Action.SetScStaffBind = '@Url.Action("SetStaffBind")',
         L30332Model.Setting.Action.SetScStaffUnBind = '@Url.Action("SetStaffUnbind")'
-
 
     </script>
 }

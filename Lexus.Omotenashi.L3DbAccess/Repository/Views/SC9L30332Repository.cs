@@ -387,7 +387,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       T2.DT_SCHESTAT,
                       T2.DT_SCHEEND,
                       T2.KB_SCHEDULE,
-                      T2.MJ_SCHEDULE
+                      T2.MJ_SCHEDULE,
+                      L313M.MJ_ACTION,
+                      L313M.KB_COLOR
                     FROM
                       TVWL224V L224V
                     LEFT JOIN
@@ -432,6 +434,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
                     ON
                       L224V.CD_SYAIN  = T2.CD_SYAIN
+                    LEFT JOIN TVWL313M L313M
+                           ON T2.CD_KAISYA   = L313M.CD_KAISYA
+                          AND T2.CD_TENPO    = L313M.CD_TENPO
+                          AND T2.KB_SCHEDULE = L313M.KB_ACTION
                     WHERE
                           L224V.CD_KAISYA    = :kaisyaCd
                       AND L224V.CD_TENPO     = :tenpoCd

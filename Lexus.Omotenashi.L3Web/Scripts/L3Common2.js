@@ -283,7 +283,7 @@ L3Common = {
     closePopup: function (id) {
         $('#' + id + '_popup').fadeOut('fast');
         setTimeout(function () {
-            $('body').append('<div id="work-text-parent" style="position:absolute;top:9000px;"><input id="work-text" style="height:1px;width:1px;font-size:1pt;" type="text" /></div>');
+            //$('body').append('<div id="work-text-parent" style="position:absolute;top:9000px;"><input id="work-text" style="height:1px;width:1px;font-size:1pt;" type="text" /></div>');
             $('#work-text').focus();
             $('#work-text-parent').remove("");
             $('#' + id + '_panel').remove("");

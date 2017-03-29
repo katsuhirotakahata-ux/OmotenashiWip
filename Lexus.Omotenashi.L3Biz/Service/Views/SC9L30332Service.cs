@@ -312,6 +312,48 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
 
         #region SC情報
+
+        /// <summary>
+        /// スタッフスケジュール取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public List<STAFF> GetStaffDataList(CommonParameter cp)
+        {
+
+            List<STAFF> list = new List<STAFF>();
+
+            // 設定値追加
+            string ScStaff = cp.GetDbSettingVal(L3Constant.L00, L3Constant.CD_SETTING.SC_STAFF_KB);
+
+            // スタッフリスト取得
+            cp.TraceProgress("GetStaffData");
+            var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
+
+            foreach (var s in staffs)
+            {
+                var endDate = s.DtScheEnd ?? DateTime.MinValue;
+                var endStr = endDate == DateTime.MinValue ? string.Empty : endDate.ToString("HH:mm");
+
+                STAFF wStaff = new STAFF();
+
+                wStaff.id = s.CdSyain ?? string.Empty;
+                wStaff.name = s.KjSyainMei ?? string.Empty;
+                wStaff.category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim();
+                wStaff.backGroundColor = s.kbColor;
+                wStaff.categoryName = s.MjAction;
+                wStaff.detail = s.MjSchedule ?? string.Empty;
+                wStaff.end = endStr;
+                list.Add(wStaff);
+            }
+
+            
+            return list;
+
+            //var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
+
+        }
+
         /// <summary>
         /// スタッフスケジュール取得
         /// </summary>
@@ -322,7 +364,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             string ScStaff = cp.GetDbSettingVal(L3Constant.L00, L3Constant.CD_SETTING.SC_STAFF_KB);
 
             cp.TraceProgress("GetStaffData");
-            var staffs = DbContext.SC9L30302.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
+            var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
 
             foreach (var s in staffs)
             {
@@ -334,6 +376,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     id = s.CdSyain ?? string.Empty,
                     name = s.KjSyainMei ?? string.Empty,
                     category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim(),
+                    backGroundColor = s.kbColor,
+                    categoryName = s.MjAction,
                     detail = s.MjSchedule ?? string.Empty,
                     end = endStr
                 };

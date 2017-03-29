@@ -384,6 +384,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public string KbSchedule { get; set; }
 
         /// <summary>
+        /// スケジュール名称
+        /// </summary>
+        [Column("MJ_ACTION")]
+        public string MjAction { get; set; }
+
+        /// <summary>
+        /// 背景色
+        /// </summary>
+        [Column("KB_COLOR")]
+        public string kbColor { get; set; }
+
+        /// <summary>
         /// スケジュール詳細(行先)
         /// </summary>
         [Column("MJ_SCHEDULE")]

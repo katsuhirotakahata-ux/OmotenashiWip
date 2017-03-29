@@ -103,7 +103,16 @@ var L30321Const;
         onbtnClose: function (e) {
 
             // 親画面にクローズの依頼
-            parent.L30302.closePopup(false);
+            if (parent.L30302 != undefined) {
+                if ($.isFunction(parent.L30302.closePopup) == true) {
+                    parent.L30302.closePopup(false);
+                }
+            } else {
+                if ($.isFunction(parent.closePopup) == true) {
+                    parent.closePopup(false);
+                }
+            }
+
             return false;
         },
 
@@ -153,7 +162,7 @@ var L30321Const;
                     alert(L30321Model.errMsg[0]);
                 } else {
                     setTimeout(function () {
-                        parent.L30302.closePopup(false)
+                        L30321.onbtnClose(false);
                     }, 1);
                 }
 

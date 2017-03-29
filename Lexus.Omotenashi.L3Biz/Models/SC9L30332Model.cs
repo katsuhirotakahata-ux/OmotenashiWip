@@ -181,6 +181,24 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         }
     }
 
+    /// <summary>
+    /// スタッフリスト
+    /// </summary>
+    public class StaffList
+    {
+        /// <summary>
+        /// スタッフ情報
+        /// </summary>
+        public List<STAFF> staff { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public StaffList()
+        {
+            staff = new List<STAFF>();
+        }
+    }
 
     /// <summary>
     /// スタッフ社員情報
@@ -203,6 +221,14 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// 区分
         /// </summary>
         public string category { get; set; }
+        /// <summary>
+        /// 行動名称
+        /// </summary>
+        public string categoryName { get; set; }
+        /// <summary>
+        /// 背景色
+        /// </summary>
+        public string backGroundColor { get; set; }
         /// <summary>
         /// 詳細
         /// </summary>

@@ -77,6 +77,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         IEnumerable<STAFF> GetStaffData(CommonParameter cp);
 
         /// <summary>
+        /// スタッフ情報取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        List<STAFF> GetStaffDataList(CommonParameter cp);
+
+        /// <summary>
         /// 担当SC紐づけ情報
         /// </summary>
         /// <param name="ck"></param>
