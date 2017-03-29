@@ -190,6 +190,7 @@ $(function () {
             AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg);
 
             draggableChip.remove();
+            SetZokugaraKubun();
         }
     });
 });
@@ -385,7 +386,7 @@ function SetZokugaraKubun() {
         $(".button").eq(0).html("ご本人様");
         var li = $(".button").eq(0).closest("li");
         $("#KbZokugara", li).val("0");
-
+        var i = 1;
         $(".button").each(function () {
             if (!$(this).hasClass("active")) {
                 $(this).html("お連れ様" + i);
