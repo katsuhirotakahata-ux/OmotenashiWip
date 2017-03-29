@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", cdVcl);
             command.Add(":MJ_VALUE", mjValue);
             command.Add(":KB_TUTI", kbTuti);
-            command.Add(":DD_TUTIED", ddTutied);
+            command.Add(":DD_TUTIED", ddTutied ?? string.Empty);
             command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_KSNSYA", this.UserId);
@@ -172,7 +172,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":KB_TUTI", kbTuti);
-            command.Add(":DD_TUTIED", ddTutied);
+            command.Add(":DD_TUTIED", ddTutied ?? string.Empty);
             command.Add(":CD_STATUS", cdStatus);
             if (cdRtuke == 0)
             {
