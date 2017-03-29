@@ -20,7 +20,8 @@ SC9L00242 = {
         
         // 続柄(お連れ様)表示名称
         KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
-    }
+    },
+    controllerPath: '/SC9L00242'
 }
 
 $(function () {
@@ -168,6 +169,8 @@ $(function () {
             var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
 
             AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg);
+
+            draggableChip.remove();
         }
     });
 });
