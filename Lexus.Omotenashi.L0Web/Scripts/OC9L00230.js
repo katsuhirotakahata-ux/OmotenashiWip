@@ -251,6 +251,9 @@ OC9L00230.setCaution = function (modelList) {
 $(function () {
   // ご用命の編集画面表示
   $('.detailsbox-order02 ul').click(function () {
+    if (OC9L00230.goyomeiList.EditMode == 0) {
+      return;
+    }
     OC9L00230.editList = OC9L00230.goyomeiList.GoyomeiList.concat();
     $('.OC9L00230-pop li').remove();
     $('.edit-text').val('');
@@ -287,6 +290,9 @@ $(function () {
 
   // 申し送りの編集画面表示
   $('.detailsbox-acceptance02 ul').click(function () {
+    if (OC9L00230.transferOfList.EditMode == 0) {
+      return;
+    }
     OC9L00230.editList = OC9L00230.transferOfList.TransferOfList.concat();
     $('.OC9L00230-pop li').remove();
     $('.edit-text').val('');
@@ -327,6 +333,9 @@ $(function () {
   
   // 留意事項の編集画面表示
   $('.detailsbox-attention03 ul').click(function () {
+    if (OC9L00230.cautionList.EditMode == 0) {
+      return;
+    }
     OC9L00230.editList = OC9L00230.cautionList.CautionList.concat();
     $('.OC9L00230-pop li').remove();
     $('.edit-text').val('');

@@ -26,5 +26,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="mjRtmemo">来店者メモ</param>
         int UpdateMjRtMemo(decimal cstmrCd, string mjRtmemo);
+
+        /// <summary>
+        /// 顧客IDを取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <returns>顧客ID</returns>
+        decimal GetCstmrCd(decimal rttCd, decimal kaotutiCd);
+
     }
 }

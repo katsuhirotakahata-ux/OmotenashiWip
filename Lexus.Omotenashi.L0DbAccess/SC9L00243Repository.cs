@@ -46,12 +46,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sb = new StringBuilder();
 
                 sb.AppendLine("SELECT");
+                sb.AppendLine("  T225.CD_YOYAKU,");
                 sb.AppendLine("  T225.CD_UMOKUTEKI,");
                 sb.AppendLine("  T225.MJ_UMOKUTEKI,");
                 sb.AppendLine("  T225.MJ_MEM,");
                 sb.AppendLine("  T101.DT_YOYAKU,");
-                sb.AppendLine("  T101.TM_YOTEI,");
-                sb.AppendLine("  T101.KJ_MEKA");
+                sb.AppendLine("  NVL(T101.TM_YOTEI, TO_CHAR(T225.DT_KENTI, 'HH24MI')) TM_YOTEI,");
+                sb.AppendLine("  T101.KJ_MEKA,");
+                sb.AppendLine("  T101.DD_HKYOTEI,");
+                sb.AppendLine("  T101.TM_HKYOTEI");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL225T T225");
                 sb.AppendLine("    LEFT OUTER JOIN TVWL101T T101");
@@ -145,6 +148,41 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         }
 
+        /// <summary>
+        /// 顧客IDを取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <returns>顧客ID</returns>
+        public decimal GetCstmrCd(decimal rttCd, decimal kaotutiCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_CSTMR");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL227T");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("      CD_RTT = :CD_RTT");
+                sb.AppendLine("  AND CD_KAOTUTI = :CD_KAOTUTI");
+
+                // パラメータ構築
+                command.Add(":CD_RTT", rttCd);
+                command.Add(":CD_KAOTUTI", kaotutiCd);
+
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return (decimal)dt.Rows[0][0];
+        }
 
         #endregion
     }

@@ -1,19 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Data;
-using Lexus.Omotenashi.Common.DbUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
-using Lexus.Omotenashi.L0DbAccess.DTO;
-using System.Configuration;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
+using System;
+using System.Collections.Generic;
+using System.Data;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -48,6 +39,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SC9L00243Reservation reservation = new SC9L00243Reservation();
             if (dt.Rows.Count > 0)
             {
+                reservation.CdYoyaku = decimal.Parse(dt.Rows[0]["CD_YOYAKU"].ToString());
                 reservation.TantoTs = dt.Rows[0]["KJ_MEKA"].ToString();
                 string time = dt.Rows[0]["TM_YOTEI"].ToString();
                 if (!string.IsNullOrWhiteSpace(time))
@@ -62,6 +54,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     detail.CdUmokuteki = row["CD_UMOKUTEKI"].ToString();
                     detail.MjUmokuteki = row["MJ_UMOKUTEKI"].ToString();
                     detail.Content = row["MJ_MEM"].ToString();
+
+                    // P利用のみ引渡予定時刻を取得
+                    if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
+                    {
+                        string ddHkyotei = row["DD_HKYOTEI"].ToString();
+                        string tmHkyotei = row["TM_HKYOTEI"].ToString();
+
+                        if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
+                        {
+                            var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
+                            detail.DtHkyotei = dtHkyotei.ToString("yyyy/M/d HH:mm");
+                        }
+                    }
 
                     detailList.Add(detail);
                 }
@@ -90,6 +95,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public void UpdateOkonomiJoho(decimal cstmrCd, string mjRtmemo)
         {
             this.DbContext.SC9L00243Repository.UpdateMjRtMemo(cstmrCd, mjRtmemo);
+        }
+
+        /// <summary>
+        /// 顧客IDを取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaotutiCd">顔通知ID</param>
+        /// <returns>顧客ID</returns>
+        public decimal GetCstmrCd(decimal rttCd, decimal kaotutiCd)
+        {
+            return this.DbContext.SC9L00243Repository.GetCstmrCd(rttCd, kaotutiCd);
         }
     }
 }

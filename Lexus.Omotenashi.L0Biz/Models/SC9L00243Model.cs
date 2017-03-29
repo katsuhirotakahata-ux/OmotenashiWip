@@ -88,5 +88,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// Jsonデータ
         /// </summary>
         public SC9L00243JsonData Json { get; set; }
+
+        /// <summary>
+        /// ご用命リスト
+        /// </summary>
+        public GoyomeiListModel GoyomeiList { get; set; }
+
+        /// <summary>
+        /// 申し送りリスト
+        /// </summary>
+        public TransferOfListModel TransferOfList { get; set; }
+
+        /// <summary>
+        /// 留意事項リスト
+        /// </summary>
+        public CautionListModel CautionList { get; set; }
+
     }
 }

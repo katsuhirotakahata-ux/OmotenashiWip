@@ -20,8 +20,7 @@ SC9L00242 = {
         
         // 続柄(お連れ様)表示名称
         KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
-    },
-    controllerPath: '/SC9L00242'
+    }
 }
 
 $(function () {
@@ -63,8 +62,8 @@ $(function () {
                 tAreaCd: tAreaCd,
                 tFloorCd: tFloorCd
             };
-
-            $(".features-list li").each(function () {
+            var honninFlg = false;
+            $(".features-list li div.active").parent().each(function () {
                 var detailInfo = {
                     CdKaotuti: $(this).find("#KaoTutiId").val(),
                     CdKaotoroku: $(this).find("#KaoTourokuId").val(),
@@ -73,12 +72,33 @@ $(function () {
                     KbZokugara: $(this).find("#KbZokugara").val()
                 }
                 data["LinkedFaceChipDataList"].push(detailInfo);
+                honninFlg = true;
+            });
+
+            $(".features-list li").each(function () {
+                var KbZokugara = $(this).find("#KbZokugara").val();
+                if (KbZokugara != "0") {
+                    if (!honninFlg) {
+                        KbZokugara = "0"
+                        honninFlg = true;
+                    } else {
+                        KbZokugara = "9"
+                    }
+                    var detailInfo = {
+                        CdKaotuti: $(this).find("#KaoTutiId").val(),
+                        CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                        MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                        CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                        KbZokugara: KbZokugara
+                    }
+                    data["LinkedFaceChipDataList"].push(detailInfo);
+                }
             });
 
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: window.parent.SC9L00242.controllerPath + "/Update",
+                url: window.parent.SC9L00242.controllerPath + "Update",
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
@@ -331,7 +351,6 @@ function GetDispFaceCameraInfo() {
 // 特徴表示エリアにチップを追加する
 function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg) {
     var html = "";
-
     var list = $('.features-listbox').find('li');
     var otureCount = list.length + 1;
     list.each(function () {
