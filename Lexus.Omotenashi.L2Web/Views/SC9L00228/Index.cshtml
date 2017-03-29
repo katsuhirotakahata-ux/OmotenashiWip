@@ -158,10 +158,32 @@
               <div class="purpose-info-title">洗車来店</div>
               <table>
                 <tr>
-                  <th>待ち時間：</th>
-                  <td>00時間00分</td>
+                  <th>待ち時間</th>
+                  <td id="carwash-waittime"></td>
                 </tr>
               </table>
+              <div class="carwash-return">
+                <table>
+                  <tr>
+                    <td><button id="carwash-mati" class="carwash-button">待ち</button></td>
+                    <td><button id="carwash-gaisyutu" class="carwash-button">外出</button></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <div class="carwashreturntime-box">
+                        <div id="carwashreturntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="carwashreturntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
             </div>
 
             <!-- L利用 -->
