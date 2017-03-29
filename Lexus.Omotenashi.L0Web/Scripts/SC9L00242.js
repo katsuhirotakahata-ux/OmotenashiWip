@@ -20,8 +20,7 @@ SC9L00242 = {
         
         // 続柄(お連れ様)表示名称
         KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
-    },
-    controllerPath: '/SC9L00242'
+    }
 }
 
 $(function () {
@@ -31,7 +30,11 @@ $(function () {
     LoadLinkedFaceChipData($("#displayMode").val());
 
     LoadTenpoFloorData();
-
+     
+    if ($("#displayMode").val() == "2") {
+        $(".destination-listbox").hide();
+        $(".tit_destination").hide();
+    }
     // キャンセルボタン押下
     $('.btn-box-left').on('click', function (e) {
 
@@ -47,42 +50,98 @@ $(function () {
 
         // ローディングアイコン表示
         ShowLoading();
-        var tAreaCd = "";
-        var tFloorCd = "";
+
         if ($("#displayMode").val() == "1") {
             var selected = $(".destination-listbox li.active");
-            tAreaCd = selected.find(".TAreaCd").val();
-            tFloorCd = selected.find(".TFloorCd").val();
+            var tAreaCd = selected.find(".TAreaCd").val();
+            var tFloorCd = selected.find(".TFloorCd").val();
+        
+            var data = {
+                LinkedFaceChipDataList: new Array(0),
+                CdRtt: $("#CdRtt").val(),
+                tAreaCd: tAreaCd,
+                tFloorCd: tFloorCd
+            };
+            var honninFlg = false;
+            $(".features-list li div.active").parent().each(function () {
+                var detailInfo = {
+                    CdKaotuti: $(this).find("#KaoTutiId").val(),
+                    CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                    MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                    CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                    KbZokugara: $(this).find("#KbZokugara").val()
+                }
+                data["LinkedFaceChipDataList"].push(detailInfo);
+                honninFlg = true;
+            });
+
+            $(".features-list li").each(function () {
+                var KbZokugara = $(this).find("#KbZokugara").val();
+                if (KbZokugara != "0") {
+                    if (!honninFlg) {
+                        KbZokugara = "0"
+                        honninFlg = true;
+                    } else {
+                        KbZokugara = "9"
+                    }
+                    var detailInfo = {
+                        CdKaotuti: $(this).find("#KaoTutiId").val(),
+                        CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                        MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                        CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                        KbZokugara: KbZokugara
+                    }
+                    data["LinkedFaceChipDataList"].push(detailInfo);
+                }
+            });
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: window.parent.SC9L00242.controllerPath + "Update",
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (data) {
+                    $(".popup-comstore-listbox").html(data);
+                    $("#faceListLoading").hide();
+                }
+            });
+        } else if ($("#displayMode").val() == "2") {
+            var data = {
+                RttId: $("#CdRtt").val(),
+                KyakuList: new Array(0)
+            };
+
+            $(".features-list li div.active").parent().each(function () {
+                var detailInfo = {
+                    KaoTutiId: $(this).find("#KaoTutiId").val(),
+                    KokyakuId: $(this).find("#KaoKokyakuId").val(),
+                    ZokugaraKb: $(this).find("#KbZokugara").val(),
+                    ZokugaraMj: "ご本人様",
+                    KaoPath: $(this).find("#MjSkaoimg").val(),
+                    DrinkCdList:[],
+                    TFuyoFlag: false
+                }
+                data["KyakuList"].push(detailInfo);
+            });
+
+            $(".features-list li").each(function () {
+                var KbZokugara = $(this).find("#KbZokugara").val();
+                if (KbZokugara != "0") {
+                    var detailInfo = {
+                        KaoTutiId: $(this).find("#KaoTutiId").val(),
+                        KokyakuId: $(this).find("#KaoKokyakuId").val(),
+                        ZokugaraKb: $(this).find("#KbZokugara").val(),
+                        ZokugaraMj: "お連れ様",
+                        KaoPath: $(this).find("#MjSkaoimg").val(),
+                        DrinkCdList: [],
+                        TFuyoFlag: false
+                    }
+                    data["KyakuList"].push(detailInfo);
+                }
+            });
+            parent.SC9L00243.SetCustomerList(data);
         }
-        var data = {
-            LinkedFaceChipDataList: new Array(0),
-            displayMode: $("#displayMode").val(),
-            CdRtt: $("#CdRtt").val(),
-            tAreaCd: tAreaCd,
-            tFloorCd: tFloorCd
-        };
-        $(".features-list li").each(function () {
-            var detailInfo = {
-                CdKaotuti: $(this).find("#KaoTutiId").val(),
-                CdKaotoroku: $(this).find("#KaoTourokuId").val(),
-                MjSkaoimg: $(this).find("#KaoTourokuId").val(),
-                CdCstmr: $(this).find("#KaoKokyakuId").val(),
-                KbZokugara: $(this).find("#KbZokugara").val()
-            }
-            data["LinkedFaceChipDataList"].push(detailInfo);
-        });
-
-        $.ajax({
-            type: "POST",
-            cache: false,
-            url: SC9L00242.controllerPath + "Update",
-            contentType: 'application/json',
-            data: JSON.stringify(data),            success: function (data) {
-                $(".popup-comstore-listbox").html(data);
-                $("#faceListLoading").hide();
-            }
-        });
-
         CloseLoading();
 
     });
@@ -130,6 +189,8 @@ $(function () {
             var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
 
             AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg);
+
+            draggableChip.remove();
         }
     });
 });
@@ -200,7 +261,7 @@ function LoadFaceArea(isDispLoading) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: SC9L00242.controllerPath + "/ReloadFaceArea",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadFaceArea",
         data: postParam,
         traditional: true,
         success: function (data) {
@@ -238,7 +299,7 @@ function LoadLinkedFaceChipData(displayMode) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
         traditional: true,
         data: postParam,
         success: function (data) {
@@ -260,7 +321,7 @@ function LoadTenpoFloorData() {
     $.ajax({
         type: "POST",
         cache: false,
-        url: SC9L00242.controllerPath + "/ReloadTenpoFloorInfo",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadTenpoFloorInfo",
         data: postParam,
         success: function (data) {
             $(".destination-listbox").html(data);
@@ -292,6 +353,11 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSk
     var html = "";
     var list = $('.features-listbox').find('li');
     var otureCount = list.length + 1;
+    list.each(function () {
+        if ($(this).find('#KbZokugara').val() == SC9L00242.CONST.KB_ZOKUGARA_HONNIN) {
+            otureCount--;
+        }
+    });
 
     html = '<li>'
          + '<input type="hidden" id="KaoTutiId" value="' + kaoTutiId + '" />'

@@ -28,10 +28,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="cdRtuke">来店通知ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="dispMode">予約画面:1, 退店後の受付画面:2</param>
         /// <returns>ご用命リスト</returns>
-        public List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl)
+        public List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int dispMode)
         {
             StringBuilder sql = new StringBuilder();
             sql.AppendLine("SELECT CD_GYMELIST");
@@ -43,12 +46,26 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
 
-            // 引数で取得する条件を変更する
-            if (cdVcl != 0 && cdCstmr != 0)
+            // 開いた画面で取得する条件を変更する
+            if (dispMode == 1)
             {
-                sql.AppendLine("WHERE (   CD_CSTMR = :CD_CSTMR");
+                sql.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU");
+                command.Add(":CD_YOYAKU", cdYoyaku);
+            }
+            else if (dispMode == 2)
+            {
+                sql.AppendLine("WHERE CD_RTUKE = :CD_RTUKE");
+                command.Add(":CD_RTUKE", cdRtuke);
+            }
+            else
+            {
+                sql.AppendLine("WHERE (   CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("      AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("      AND CD_CSTMR = :CD_CSTMR");
                 sql.AppendLine("      AND CD_VCL = :CD_VCL");
                 sql.AppendLine("      AND CD_RTUKE IS NULL)");
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_CSTMR", cdCstmr);
                 command.Add(":CD_VCL", cdVcl);
                 if (cdYoyaku != 0)
@@ -61,20 +78,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("   OR CD_RTUKE = :CD_RTUKE");
                     command.Add(":CD_RTUKE", cdRtuke);
                 }
-            }
-            else if (cdYoyaku != 0)
-            {
-                sql.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU");
-                command.Add(":CD_YOYAKU", cdYoyaku);
-            }
-            else if (cdRtuke != 0)
-            {
-                sql.AppendLine("WHERE CD_RTUKE = :CD_RTUKE");
-                command.Add(":CD_RTUKE", cdRtuke);
-            }
-            else
-            {
-                return new List<GoyomeiDTO>();
             }
 
             sql.AppendLine("ORDER BY CD_GYMELIST");
@@ -94,17 +97,21 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="cdRtuke">来店通知ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdGoyomei">ご用命コード</param>
         /// <param name="mjValue">内容</param>
-        public void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
+        public void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
         {
             string sql =
                 "INSERT INTO TVWL021T( "
               + "       CD_GYMELIST "
               + "     , CD_YOYAKU "
               + "     , CD_RTUKE "
+              + "     , CD_KAISYA "
+              + "     , CD_TENPO "
               + "     , CD_CSTMR "
               + "     , CD_VCL "
               + "     , CD_GOYOMEI "
@@ -121,6 +128,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "       TVWL021S.NEXTVAL "
               + "     , :CD_YOYAKU "
               + "     , :CD_RTUKE "
+              + "     , :CD_KAISYA "
+              + "     , :CD_TENPO "
               + "     , :CD_CSTMR "
               + "     , :CD_VCL "
               + "     , :CD_GOYOMEI "
@@ -138,6 +147,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sql;
             command.Add(":CD_YOYAKU", cdYoyaku);
             command.Add(":CD_RTUKE", cdRtuke);
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_GOYOMEI", cdGoyomei ?? string.Empty);

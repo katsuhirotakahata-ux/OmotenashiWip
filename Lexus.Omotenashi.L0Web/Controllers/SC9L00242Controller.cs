@@ -229,21 +229,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     throw new ArgumentException("Invalid value of argument [data.CdRtt]");
                 }
 
-                if (data.displayMode == "1")
-                {
-                    // 顔チップリストを更新
-                    VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
-                    faceData.CdRtt = data.CdRtt;
-                    faceData.FaceChipList = data.LinkedFaceChipDataList;
-                    l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+                // 顔チップリストを更新
+                VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
+                faceData.CdRtt = data.CdRtt;
+                faceData.FaceChipList = data.LinkedFaceChipDataList;
+                l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
 
-                    // 店内行先エリアコードと行先フロアコードを更新
-                    l0SvcCon.SC9L00242Service.UpdateTAreaCdAndTFloorCd(data.CdRtt, data.tAreaCd, data.tFloorCd);
+                // 店内行先エリアコードと行先フロアコードを更新
+                l0SvcCon.SC9L00242Service.UpdateTAreaCdAndTFloorCd(data.CdRtt, data.tAreaCd, data.tFloorCd);
 
-                    // PUSH送信
-                    Dictionary<string, string> Params = new Dictionary<string, string>();
-                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
-                }
+                // PUSH送信
+                Dictionary<string, string> Params = new Dictionary<string, string>();
+                SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return "";
             }

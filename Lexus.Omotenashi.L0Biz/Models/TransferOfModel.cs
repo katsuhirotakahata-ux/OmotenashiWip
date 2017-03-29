@@ -29,6 +29,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             DdTutied = dto.DdTutied;
             CdStatus = dto.CdStatus;
             CdRtuke = dto.CdRtuke;
+            DtSakusei = dto.DtSakusei.ToString("yyyy/MM/dd");
             if (dto.DtSakusei > dtTaiten)
             {
                 KbEdit = 1;
@@ -68,6 +69,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 完了来店受付ID
         /// </summary>
         public decimal CdRtuke { get; set; }
+
+        /// <summary>
+        /// データ作成日時
+        /// </summary>
+        public string DtSakusei { get; set; }
 
         /// <summary>
         /// 編集フラグ

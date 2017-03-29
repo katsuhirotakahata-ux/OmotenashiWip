@@ -26,26 +26,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="cdRtuke">来店受付ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="editMode">編集モード(0:編集不可, 1:編集可)</param>
+        /// <param name="dispMode">予約画面:1, 退店後の受付画面:2</param>
         /// <returns>ご用命リスト</returns>
-        public GoyomeiListModel LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, decimal cdCstmr, decimal cdVcl, int editMode)
+        public GoyomeiListModel LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int editMode, int dispMode = 0)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdYoyaku:{0}, cdRtuke:{1}, cdCstmr:{2}, cdVcl:{3}, editMode:{4}", cdYoyaku, cdRtuke, cdCstmr, cdVcl, editMode));
+            Log.Trace(string.Format("Begin. cdYoyaku:{0}, cdRtuke:{1}, cdKaisya:{2}, cdTenpo:{3}, cdCstmr:{4}, cdVcl:{5}, editMode:{6}, dispMode:{7}", cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl, editMode, dispMode));
 
             GoyomeiListModel modelList = new GoyomeiListModel()
             {
                 CdYoyaku = cdYoyaku,
                 CdRtuke = cdRtuke,
+                CdKaisya = cdKaisya,
+                CdTenpo = cdTenpo,
                 CdCstmr = cdCstmr,
                 CdVcl = cdVcl,
                 EditMode = editMode,
                 GoyomeiList = new List<GoyomeiModel>()
             };
 
-            List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdCstmr, cdVcl);
+            List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl, dispMode);
 
             foreach (GoyomeiDTO dto in dtoList)
             {
@@ -67,7 +72,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Trace(string.Format("Begin. CdYoyaku:{0}, CdRtuke:{1}, CdCstmr:{2}, CdVcl:{3}, EditMode:{4}, GoyomeiList:{5}", modelList.CdYoyaku, modelList.CdRtuke, modelList.CdCstmr, modelList.CdVcl, modelList.EditMode, modelList.GoyomeiList.Count));
+                Log.Trace(string.Format("Begin. CdYoyaku:{0}, CdRtuke:{1}, CdKaisya:{2}, CdTenpo:{3}, CdCstmr:{4}, CdVcl:{5}, EditMode:{6}, GoyomeiList:{7}", modelList.CdYoyaku, modelList.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, modelList.EditMode, modelList.GoyomeiList.Count));
 
                 // 編集可能モードの場合に保存処理を行う
                 if (modelList.EditMode == 1)
@@ -82,7 +87,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else if (model.CdGymelist == 0 && model.CdStatus == L0Constant.TVWL021TConst.CD_STATUS.Effectiveness)
                         {
                             // ご用命リストIDが0、ステータスが有効の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue);
                         }
                         else if (model.CdGymelist != 0 && model.KbSmb == 0)
                         {

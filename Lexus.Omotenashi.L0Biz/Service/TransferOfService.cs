@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else if (model.CdMsoklist != 0 && model.KbEdit == 1)
                         {
                             // 申し送りリストIDが0以外で、編集可能状態の場合は更新
-                            this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, model.CdStatus, model.CdMsoklist, model.CdRtuke);
+                            this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, model.CdStatus, model.CdRtuke, model.CdMsoklist);
                         }
                     }
                 }

@@ -124,13 +124,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
                 kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
-            // TODO: データ取得
+            // データ取得
             var model = new SC9L00228Model();
             model.MokutekiMasterList = Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
             model.OtherMokutekiMasterList = Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
             model.TimeInterval = Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
             model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
             model.WashWaitTime = Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 1, 1);
+            model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
+            model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -154,8 +157,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt));
 
                 this.Context.Start();
-                // TODO: データ登録
+                // データ登録
                 Context.PurposeService.UpdatePurposeList(model.PurposeList);
+                Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
+                Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
+                Context.CautionService.CommitCautionList(model.CautionList);
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
