@@ -495,5 +495,29 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(cp.TraceEnd());
             }
         }
+
+        [HttpPost]
+        public ActionResult CheckTsiji(decimal rttId, int chipNo)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30333.SetTsiji(cp, rttId, chipNo, L3Constant.DB.KB_TSIJI.CHECKED);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
     }
 }

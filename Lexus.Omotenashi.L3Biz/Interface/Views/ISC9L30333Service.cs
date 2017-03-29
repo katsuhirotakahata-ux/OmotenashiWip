@@ -157,5 +157,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo);
 
         int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck);
+
+        int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji);
     }
 }

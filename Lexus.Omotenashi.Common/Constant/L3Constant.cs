@@ -410,6 +410,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 呈茶指示フラグ 1：指示中
                 /// </summary>
                 public const string DOING = "1";
+
+                /// <summary>
+                /// 呈茶指示フラグ 2：応対済
+                /// </summary>
+                public const string CHECKED = "2";
             }
             #endregion
 

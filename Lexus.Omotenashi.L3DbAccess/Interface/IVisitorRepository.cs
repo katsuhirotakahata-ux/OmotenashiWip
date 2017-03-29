@@ -95,5 +95,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="cdArea"></param>
         /// <returns></returns>
         IEnumerable<TenpoAreaTableM_DTO> GetAreaTableMaster(string funcId, string cdKaisya, string cdTenpo);
+
+        int SetTsiji(string cdKaisya, string cdTenpo, decimal rttId, int chipNo, string tsiji);
     }
 }

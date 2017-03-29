@@ -198,5 +198,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
             return ReturnCode.SUCCESS;
         }
 
+        public int SetTsiji(string funcId, CommonParameter cp, decimal rttId, int chipNo, string tsiji)
+        {
+            Log.Trace(cp.TraceProgress("SetTsiji() Start"));
+
+            DbContext.Visitor.SetTsiji(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, tsiji);
+
+            Log.Trace(cp.TraceProgress("SetTsiji() End"));
+            return ReturnCode.SUCCESS;
+        }
     }
 }

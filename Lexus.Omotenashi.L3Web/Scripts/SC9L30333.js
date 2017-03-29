@@ -318,6 +318,17 @@ var L30333Model
                     compCheck: comp
                 })
         }
+
+        /**
+         * 再呈茶チェック
+         */
+        self.checkTsiji = function (rttId, chipNo) {
+            varp = L3Common.post(L30333Model.Setting.Action.CHECK_TSIJI,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo
+                })
+        }
     }
 })()
 
@@ -369,7 +380,12 @@ $(function () {
                     L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4150:  // チップコピー通知
-                    biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                    if (elm.para.copyKbn == '0') {
+                        biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                    }
+                    else if (elm.para.copyKbn == '1') {
+                        L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                    }
                     break
                 case 4240:  // 受付詳細情報変更通知
                     biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
@@ -449,6 +465,7 @@ $(function () {
                 biz.setWorkStat(id, chipNo, '1', '0')
                 break;
             case L30337Const.WARNING_TYPE.C_TEA_TIME:
+                biz.checkTsiji(id, chipNo)
                 break;
         }
     }

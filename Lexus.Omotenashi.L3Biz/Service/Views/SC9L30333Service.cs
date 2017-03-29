@@ -313,16 +313,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (result.Result == ReturnCode.SUCCESS)
             {
-                Dictionary<string, string> pushParams = new Dictionary<string, string>();
-                pushParams.Add(PushNotify.KAISYA_CD, cp.cdKaisya);
-                pushParams.Add(PushNotify.TENPO_CD, cp.cdTenpo);
-                pushParams.Add(PushNotify.RTT_CD, rttId.ToString());
-                pushParams.Add(PushNotify.CHIP_NO, result.CopyChipNo.ToString());
-                pushParams.Add(PushNotify.TAREA_CD, areaCd);
-                pushParams.Add(PushNotify.TABLE_NO, tableNo);
-
                 // お客様行先管理へのPush通知
-                l0context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "4150", pushParams);
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), areaCd, tableNo, "0");
 
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
             }
@@ -350,6 +342,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (result.Result == ReturnCode.SUCCESS)
             {
+                // お客様行先管理へのPush通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.MargeChipNo), areaCd, null, "1");
+
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
             }
 
@@ -360,6 +355,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck)
         {
             return ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rttId, delayCheck, compCheck);
+        }
+
+        public int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji)
+        {
+            return ServiceContext.L3Visitor.SetTsiji(FUNC_ID, cp, rttId, chipNo, tsiji);
         }
 
         #endregion API呼び出し
