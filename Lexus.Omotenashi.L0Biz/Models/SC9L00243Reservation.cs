@@ -11,6 +11,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class SC9L00243Reservation : BaseModel
     {
         /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal CdYoyaku { get; set; }
+        
+        /// <summary>
         /// 来店予約時刻(mm:dd)
         /// </summary>
         public string DtYoyaku { get; set; }

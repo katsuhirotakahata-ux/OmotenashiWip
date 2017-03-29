@@ -23,12 +23,17 @@ SC9L00243.modeD = '';
 SC9L00243.modeG = '';
 SC9L00243.modeT = '';
 SC9L00243.modeR = '';
+SC9L00243.modeC = '';
 
 /**
  * その他退避変数
  */
+// 予約ID
+SC9L00243.yoyakuCd = 0;
 // 顧客ID
 SC9L00243.cstmrCd = 0;
+// 車両ID
+SC9L00243.vclCd = 0;
 
 /**
  * 来店詳細画面と他画面とのやり取りに使用するJSON
@@ -58,6 +63,31 @@ SC9L00243.hideLoading = function () {
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
 /**
+ * 目的編集呼び出し
+ */
+SC9L00243.CallSC9L00228 = function () {
+
+    // ロードアイコン表示
+    SC9L00243.showLoading();
+
+    // 予約登録ポップアップ表示
+    SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId,
+        function () {
+            SC9L00243.hideLoading();
+            $('#overlay').show();
+        },
+        function () {
+            $('#overlay').hide();
+            // 予約情報リロード
+            SC9L00243.reloadReservation(SC9L00243.rttId);
+        },
+        function () {
+            $('#overlay').hide();
+            // キャンセル時処理なし
+        });
+}
+
+/**
  * 来店者編集呼び出し
  */
 SC9L00243.CallSC9L00242 = function () {
@@ -77,11 +107,34 @@ SC9L00243.CallSC9L00242 = function () {
         },
         function () {
             $('#overlay').hide();
-            // 書き換え
+            // 更新後Json取得
+            SC9L00243.jsonObj = SC9L00243.GetCustomerList();
+            // 来店者情報リロード
+            SC9L00243.reloadComsotore();
         },
         function () {
             $('#overlay').hide();
+            // キャンセル時処理なし
         });
+}
+
+/**
+ * 来店者情報リロード（Json情報反映）
+ */
+SC9L00243.reloadComsotore = function () {
+
+    // 消去
+    $("#kaoListTr").empty();
+
+    // タグ新規作成
+    for (var i in SC9L00243.jsonObj.KyakuList) {
+
+        var tag = "<td><div><img id='" + SC9L00243.jsonObj.KyakuList[i].KaoTutiId
+            + "' src='" + SC9L00243.jsonObj.KyakuList[i].KaoPath + "' /></div>"
+            + "<div>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</div></td>";
+
+        $('#kaoListTr').append(tag);
+    }
 }
 
 /**
@@ -108,7 +161,7 @@ SC9L00243.reloadReservation = function (cdRtt) {
 }
 
 /**
- * 来店者情報を保存します。
+ * 来店詳細情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 SC9L00243.commit = function () {
@@ -118,7 +171,7 @@ SC9L00243.commit = function () {
         CdRtt: SC9L00243.rttId,
         CstmrCd: SC9L00243.cstmrCd,
         Teicya: {
-            Okonomi: "おこのみ！"
+            Okonomi: $('#okonomiEdit').val()
         },
         Json: SC9L00243.jsonObj
     };
@@ -128,34 +181,75 @@ SC9L00243.commit = function () {
         contentType: 'application/json',
         data: JSON.stringify(data),
         success: function (msg) {
+            msg = eval(msg);
             if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
                 dfd.resolve();
-                //他部品との連携処理
-                if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
-                    var obA = [];
-                    for (var i = 0; i < msg.FaceChipList.length; i++) {
-                        var obit = {
-                            cstmrId: msg.FaceChipList[i].CstmrId,
-                            kaotutiId: msg.FaceChipList[i].KaoTutiId,
-                        };
-                        obA.push(obit);
-                    }
-                    var ob = JSON.stringify(obA);
-                    fCallBackCommit(ob);
-                }
-
             } else {
                 console.error(msg);
-                dfd.reject('来店者情報の保存に失敗: ' + msg);
+                dfd.reject('来店詳細情報の保存に失敗: ' + msg.Message);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            dfd.reject('来店者情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            dfd.reject('来店詳細情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
         }
     });
     return dfd.promise();
 }
+
+$(function () {
+
+    // 目的編集ボタン押下
+    $(document).on("click", "#btnEditPurpose", function () {
+        if (SC9L00243.modeM == "2") {
+            SC9L00243.CallSC9L00228();
+        }
+    });
+
+    // 来店者編集ボタン押下
+    $(document).on("click", "#btnEditComstore", function () {
+        if (SC9L00243.modeD == "2") {
+            SC9L00243.CallSC9L00242();
+        }
+    });
+
+    // 呈茶登録ボタン押下
+    $(document).on("click", "#btnRegistTeicya", function () {
+        if (SC9L00243.modeC == "2") {
+        }
+    });
+
+    // お好みボタン押下
+    $(document).on("click", "#btnFavorite", function () {
+        if ($('#okonomiView').css('display') == 'none') {
+            $('#okonomiView').text($('#okonomiEdit').val());
+            $('#okonomiView').css('display', '');
+            $('#okonomiEdit').css('display', 'none');
+        } else {
+            $('#okonomiView').css('display', 'none');
+            $('#okonomiEdit').css('display', '');
+        }
+    });
+
+    // キャンセルボタン押下
+    $(document).on("click", "#btnCancel", function () {
+        window.parent.SC9L00243.Cancel();
+    });
+
+    // 登録ボタン押下
+    $(document).on("click", "#btnRegist", function () {
+        SC9L00243.commit()
+        .done(function () {
+            // 全データの保存が完了
+            window.parent.SC9L00243.Regist();
+        })
+        .fail(function (msg) {
+            // エラーが発生
+            alert(msg);
+            SC9L00243.hideLoading();
+        });
+    });
+});
 
 // 来店通知に紐づく顧客リスト取得関数
 SC9L00243.GetCustomerList = function () {
@@ -166,43 +260,3 @@ SC9L00243.GetCustomerList = function () {
 SC9L00243.SetCustomerList = function (obj) {
     SC9L00243.jsonObj = obj;
 }
-
-$(function () {
-
-    // 目的編集ボタン押下
-    $(document).on("click", "#btnEditPurpose", function () {
-        SC9L00243.showLoading();
-        SC9L00243.reloadReservation(100001);
-        SC9L00243.hideLoading();
-    });
-
-    // 来店者編集ボタン押下
-    $(document).on("click", "#btnEditComstore", function () {
-        SC9L00243.CallSC9L00242();
-    });
-
-    // 呈茶登録ボタン押下
-    $(document).on("click", "#btnRegistTeicya", function () {
-        SC9L00243.showLoading();
-        alert(jsonObj);
-        SC9L00243.hideLoading();
-    });
-
-    // お好みボタン押下
-    $(document).on("click", "#btnFavorite", function () {
-        SC9L00243.showLoading();
-        alert("お好み");
-        SC9L00243.hideLoading();
-    });
-
-    // キャンセルボタン押下
-    $(document).on("click", "#btnCancel", function () {
-        window.parent.SC9L00243.Cancel();
-    });
-
-    // 登録ボタン押下
-    $(document).on("click", "#btnRegist", function () {
-        SC9L00243.commit();
-        window.parent.SC9L00243.Regist();
-    });
-});

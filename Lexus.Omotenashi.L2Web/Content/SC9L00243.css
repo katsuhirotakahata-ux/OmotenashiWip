@@ -1583,15 +1583,22 @@
 	width: 716px;
 	height: 45px;
 	font-size: 21px;
-	line-height: 46px;
 	color: #000;
 	text-shadow: none;
-	background-image: url(../Image/textbox_tea.png);
 	background-repeat: no-repeat;
 	margin-left: 10px;
-	padding-left: 30px;
 }
-.detailsbox-tea .textBox .okonomi.active {
+.detailsbox-tea .textBox .okonomi.edit {
+	padding-top: 3px;
+	padding-left: 27px;
+    border-radius: 7px;
+    background-color: white;
+    border: 3px solid rgba(172, 172, 172, 1);
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+}
+.detailsbox-tea .textBox .okonomi.view {
+	padding-left: 30px;
+    line-height: 46px;
 	background-image: url(../Image/textbox_tea_active.png);
 }
 .detailsbox-tea .textBox .okonomi span {

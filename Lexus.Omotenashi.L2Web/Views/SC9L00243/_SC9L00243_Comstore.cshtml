@@ -7,7 +7,7 @@
     <div class="listBox">
         <table border="0" cellpadding="0" cellspacing="0">
             <tbody>
-                <tr>
+                <tr id="kaoListTr">
                     @if (Model.FaceList != null)
                     {
                         int cnt = 1;
@@ -16,7 +16,7 @@
                             string zokugaraMeisyo = "";
                             if (@face.KbZokugara == "0")
                             {
-                                zokugaraMeisyo = "ご本人";
+                                zokugaraMeisyo = "ご本人様";
                             }
                             else
                             {
@@ -25,7 +25,7 @@
 
                         <td>
                             <div>
-                                <img id="@face.CdKaotuti" src="@Url.Content(@face.MjSkaoimg)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+                                <img id="@face.CdKaotuti" src="@Url.Content(@face.MjSkaoimg)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
                             </div>
                             <div>
                                 @zokugaraMeisyo

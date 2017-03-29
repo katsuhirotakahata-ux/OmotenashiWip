@@ -6,7 +6,8 @@
 <div class="inner">
     <div class="textBox">
         <div class="editBtn" id="btnFavorite">お好み</div>
-        <div class="okonomi active">@Model.Okonomi</div>
+        <div id="okonomiView" class="okonomi view" >@Model.Okonomi</div>
+        <input id="okonomiEdit" class="okonomi edit" value="@Model.Okonomi" style="display:none"></input>
     </div>
     <div class="tableBox">
         <table border="0" cellpadding="0" cellspacing="0">

@@ -23,8 +23,9 @@
     @Scripts.Render("~/bundles/jqueryui")
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243.js")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201703271000")"></script>
 
     <script>
         // 引数退避
@@ -37,11 +38,15 @@
         SC9L00243.modeT = '@Model.ModeT';
         SC9L00243.modeR = '@Model.ModeR';
 
+        // 予約ID
+        SC9L00243.yoyakuCd = @Model.Reservation.CdYoyaku;
         // 顧客ID
         SC9L00243.cstmrCd = @Model.CstmrCd;
+        // 車両ID
+        SC9L00243.vclCd = @Model.VclCd;
 
         // パス
-        SC9L00243.controllerPath = '@Url.Content("~/SC9L00243")';
+        SC9L00243.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00243")';
 
         // 来店者情報、呈茶情報やり取り用
         SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
@@ -57,7 +62,7 @@
 
     <!-- Loading -->
     <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+        <img id="imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/Common/LoadingIcon.png")">
     </div>
     <!-- End Loading -->
 
