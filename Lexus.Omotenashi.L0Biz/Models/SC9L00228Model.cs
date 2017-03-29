@@ -74,5 +74,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 時間表示間隔
         /// </summary>
         public int TimeInterval { get; set; }
+
+        /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public int WashWaitTime { get; set; }
     }
 }

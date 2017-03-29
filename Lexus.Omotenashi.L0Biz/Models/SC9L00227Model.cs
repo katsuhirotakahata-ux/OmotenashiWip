@@ -51,5 +51,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 来店目的情報リスト
         /// </summary>
         public List<PurposeModel> PurposeList { get; set; }
+
+        /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public int WashWaitTime { get; set; }
     }
 }
