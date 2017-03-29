@@ -56,6 +56,11 @@ SC9L00228.timeInterval = 15;
 SC9L00228.purposeSmb = null;
 
 /**
+ * 洗車待ち時間
+ */
+SC9L00228.washWaitTime = 0;
+
+/**
  * データを一括で読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -380,8 +385,12 @@ SC9L00228.ACTIVE_CLASS = 'active';
 SC9L00228.setData = function(data) {
   SC9L00228.mokutekiMasterList = data.MokutekiMasterList;
   SC9L00228.timeInterval = data.TimeInterval;
+  SC9L00228.washWaitTime = data.WashWaitTime;
   SC9L00228.initPurposeButton(data);
   SC9L00228.initOtherButtons(data.OtherMokutekiMasterList);
+
+  // ドラムロール初期化
+  // ※表示されている状態で初期化しないと、ドラム位置がずれる
 
   // 来店日時ドラムロール初期化
   initDatetimeDrumroll('visitdatetime-ctl', null, SC9L00228.timeInterval, 0, false);
@@ -390,6 +399,12 @@ SC9L00228.setData = function(data) {
   var panel = SC9L00228.getPurposePanel(SC9L00228.PUSE_CLASS);
   panel.show();
   SC9L00228.clearPurposeDataPuse();
+  panel.hide();
+
+  // 洗車の戻り時間ドラムロール初期化
+  var panel = SC9L00228.getPurposePanel(SC9L00228.CARWASH_CLASS);
+  panel.show();
+  SC9L00228.clearPurposeDataCarwash();
   panel.hide();
 
   SC9L00228.setPurposeData(data.PurposeList);
@@ -758,6 +773,32 @@ SC9L00228.showPurposePanel = function(purposeClass) {
 };
 
 /**
+ * 入力したデータが正常か判定します。
+ * @return {boolean} 正常な場合は true
+ */
+SC9L00228.checkInputData = function() {
+  for (var i = 0; i < SC9L00228.purposeClassList.length; i++) {
+    var btn = SC9L00228.getPurposeButton(SC9L00228.purposeClassList[i]);
+    if (btn && btn.hasClass(SC9L00228.ACTIVE_CLASS)) {
+      if (SC9L00228.rttCd > 0 && SC9L00228.purposeClassList[i] == SC9L00228.CARWASH_CLASS) {
+        if (!SC9L00228.isInputedPurposeDataCarwash()) {
+          SC9L00228.confirmDialog('確認', '待ち・外出を選択してください。');
+          return false;
+        }
+      }
+      return true;
+    }
+  }
+
+  if (SC9L00228.purposeSmb) {
+    return;
+  }
+
+  SC9L00228.confirmDialog('確認', '来店目的を選択してください。');
+  return false;
+};
+
+/**
  * 来店目的の共通データを取得します。
  * @return {Object} 共通データ
  */
@@ -836,6 +877,7 @@ SC9L00228.getPurposeDataOpportunity = function() {
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.OPPORTUNITY_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.OPPORTUNITY_CD);
   data.MjMem = $('#' + SC9L00228.OPPORTUNITY_CLASS + '-memo').val();
+  data.KbMatigaisyutu = '1'
   return data;
 };
 
@@ -881,6 +923,7 @@ SC9L00228.getPurposeDataTestdrive = function() {
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
   data.MjMem = $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val();
+  data.KbMatigaisyutu = '1'
   return data;
 };
 
@@ -925,6 +968,7 @@ SC9L00228.getPurposeDataDeliverycar = function() {
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.DELIVERYCAR_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.DELIVERYCAR_CD);
   data.MjMem = $('#' + SC9L00228.DELIVERYCAR_CLASS + '-memo').val();
+  data.KbMatigaisyutu = '1'
   return data;
 };
 
@@ -948,7 +992,23 @@ SC9L00228.isInputedPurposeDataDeliverycar = function() {
  * 洗車のデータを消去します。
  */
 SC9L00228.clearPurposeDataCarwash = function() {
-  // TODO:
+  var wt = parseInt('0' + SC9L00228.washWaitTime);
+  var s = '';
+  if (wt > 60) {
+    s = Math.floor(wt / 60) + '時間';
+    wt = wt % 60;
+  }
+  s = s + wt + '分';
+  $('#carwash-waittime').text(s);
+
+  if (SC9L00228.rttCd > 0) {
+    $('.carwash-return').show();
+  }
+
+  $('#carwash-mati').removeClass(SC9L00228.ACTIVE_CLASS);
+  $('#carwash-gaisyutu').removeClass(SC9L00228.ACTIVE_CLASS);
+
+  initDatetimeDrumroll('carwashreturntime-ctrl', null, SC9L00228.timeInterval);
 };
 
 /**
@@ -956,7 +1016,33 @@ SC9L00228.clearPurposeDataCarwash = function() {
  * @param {Object} data - 洗車データ
  */
 SC9L00228.setPurposeDataCarwash = function(data) {
-  // TODO:
+  var wt = parseInt('0' + SC9L00228.washWaitTime);
+  var s = '';
+  if (wt > 60) {
+    s = Math.floor(wt / 60) + '時間';
+    wt = wt % 60;
+  }
+  s = s + wt + '分';
+  $('#carwash-waittime').text(s);
+
+  if (data.KbMatigaisyutu == '1') {
+    $('#carwash-mati').addClass(SC9L00228.ACTIVE_CLASS);
+  } else if (data.KbMatigaisyutu == '2') {
+    $('#carwash-gaisyutu').addClass(SC9L00228.ACTIVE_CLASS);
+  }
+
+  var datetime = '';
+  if (data.DdModori && data.DdModori.length >= 8) {
+    datetime = data.DdModori.substr(0, 4)
+      + '/' + data.DdModori.substr(4, 2)
+      + '/' + data.DdModori.substr(6, 2);
+    if (data.TmModori && data.TmModori.length >= 4) {
+      datetime = datetime
+        + ' ' + data.TmModori.substr(0, 2)
+        + ':' + data.TmModori.substr(2, 2);
+    }
+  }
+  initDatetimeDrumroll('pusereturntime-ctrl', datetime, SC9L00228.timeInterval);
 };
 
 /**
@@ -965,10 +1051,27 @@ SC9L00228.setPurposeDataCarwash = function(data) {
  */
 SC9L00228.getPurposeDataCarwash = function() {
   var data = SC9L00228.getCommonPurposeData();
-  data.CdMokuteki = SC9L00228.CARWASH_CD;
-  data.MjMokua = SC9L00228.getPurposeName(SC9L00228.CARWASH_CD);
-  data.MjMokup = SC9L00228.getPurposeName(SC9L00228.CARWASH_CD);
-  // TODO:
+  if (SC9L00228.rttCd > 0) {
+    data.CdMokuteki = SC9L00228.CARWASH_CD;
+  } else {
+    data.CdMokuteki = SC9L00228.CARWASH_RAITEN_CD;
+  }
+  data.MjMokua = SC9L00228.getPurposeName(data.CdMokuteki);
+  data.MjMokup = SC9L00228.getPurposeName(data.CdMokuteki);
+
+  if (SC9L00228.rttCd > 0) {
+    if ($('#carwash-mati').hasClass(SC9L00228.ACTIVE_CLASS)) {
+      // 待ち
+      data.KbMatigaisyutu = '1'
+    }
+    if ($('#carwash-gaisyutu').hasClass(SC9L00228.ACTIVE_CLASS)) {
+      // 外出
+      data.KbMatigaisyutu = '2'
+      var datetime = $('#pusereturntime-value').val();
+      data.DdModori = datetime.substr(0, 4) + datetime.substr(5, 2) + datetime.substr(8, 2);
+      data.TmModori = datetime.substr(11, 2) + datetime.substr(14, 2);
+    }
+  }
   return data;
 };
 
@@ -978,9 +1081,29 @@ SC9L00228.getPurposeDataCarwash = function() {
  */
 SC9L00228.isInputedPurposeDataCarwash = function() {
   if (SC9L00228.rttCd > 0) {
-    // TODO: 待ち・戻り入力判定
+    // 待ち・外出入力判定
+    if ($('#carwash-mati').hasClass(SC9L00228.ACTIVE_CLASS) ||
+      $('#carwash-gaisyutu').hasClass(SC9L00228.ACTIVE_CLASS)) {
+      return true;
+    }
   }
   return false;
+};
+
+/**
+ * 洗車待ちを選択
+ */
+SC9L00228.carwashMatiClick = function() {
+  $('#carwash-mati').addClass(SC9L00228.ACTIVE_CLASS);
+  $('#carwash-gaisyutu').removeClass(SC9L00228.ACTIVE_CLASS);
+};
+
+/**
+ * 洗車外出を選択
+ */
+SC9L00228.carwashGaisyutuClick = function() {
+  $('#carwash-mati').removeClass(SC9L00228.ACTIVE_CLASS);
+  $('#carwash-gaisyutu').addClass(SC9L00228.ACTIVE_CLASS);
 };
 
 // ========================================================
@@ -1012,6 +1135,7 @@ SC9L00228.getPurposeDataLuse = function() {
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.LUSE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.LUSE_CD);
   data.MjMem = $('#' + SC9L00228.LUSE_CLASS + '-memo').val();
+  data.KbMatigaisyutu = '1'
   return data;
 };
 
@@ -1073,7 +1197,7 @@ SC9L00228.getPurposeDataPuse = function() {
   data.CdMokuteki = SC9L00228.PUSE_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.PUSE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.PUSE_CD);
-  
+  data.KbMatigaisyutu = '2'
   var datetime = $('#pusereturntime-value').val();
   data.DdModori = datetime.substr(0, 4) + datetime.substr(5, 2) + datetime.substr(8, 2);
   data.TmModori = datetime.substr(11, 2) + datetime.substr(14, 2);
@@ -1159,6 +1283,7 @@ SC9L00228.getPurposeDataOther = function() {
     data.MjMokup = SC9L00228.getPurposeName(SC9L00228.OTHER_CD);
   }
   data.MjMokua = data.MjMokup;
+  data.KbMatigaisyutu = '1'
   return data;
 };
 
@@ -1201,6 +1326,7 @@ SC9L00228.getPurposeDataService = function() {
   var data = SC9L00228.getCommonPurposeData();
   data.CdMokuteki = SC9L00228.SERVICE_CD;
   data.MjMem = $('#' + SC9L00228.SERVICE_CLASS + '-memo').val();
+  data.KbMatigaisyutu = '1'
   return data;
 };
 
@@ -1348,9 +1474,21 @@ $(function() {
     SC9L00228.selectPurpose(SC9L00228.SERVICE_CLASS);
   });
 
+  // 洗車：待ちを選択
+  $('#carwash-mati').click(function() {
+    SC9L00228.carwashMatiClick();
+  });
+
+  // 洗車：外出を選択
+  $('#carwash-gaisyutu').click(function() {
+    SC9L00228.carwashGaisyutuClick();
+  });
+
   // 登録
   $('.SC9L00228-commit').click(function() {
-    SC9L00228.commitAll();
+    if (SC9L00228.checkInputData()) {
+      SC9L00228.commitAll();
+    }
   });
 
   // キャンセル

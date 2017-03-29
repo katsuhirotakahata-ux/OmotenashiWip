@@ -124,6 +124,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             var model = new SC9L00227Model();
             model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, null);
+            model.WashWaitTime =  Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
             // TODO: データ取得
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
