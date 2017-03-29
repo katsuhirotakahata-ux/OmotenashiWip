@@ -642,6 +642,41 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
 
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult SetInitStatusAcceptCompEntrance(string kaisya, string tenpo, decimal? vcl, decimal rtt, decimal cstmr,  string floorCd, string tAreaCd
+                                         , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null)
+        {
+            //this.Model = this.UserInfo;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, kaisya, tenpo));
+
+            L0ServiceContext l0Service = new L0ServiceContext("AC9L30312", this.Context);
+
+            try
+            {
+                this.Context.Start();
+
+                // ステータス初期登録
+                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl, parea);
+                var ret = l0Service.VisitorService.SetInitStatusAcceptComp(kaisya, tenpo, rtt, cstmr, vcl, floorCd, tAreaCd, pAreaCd, WorkCompDate, WorkNo);
+                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr);
+
+                this.Context.Success();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, kaisya, tenpo));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+        }
 
         /// <summary>
         /// コピーチップ作成API
