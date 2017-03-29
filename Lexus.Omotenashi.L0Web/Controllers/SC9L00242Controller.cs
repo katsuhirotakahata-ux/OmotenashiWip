@@ -179,8 +179,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen); //NTPS殿API取り込み後コメントアウト解除
                 List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp); //NTPS殿API取り込み後コメントアウト解除
                 string tareaCd = l0SvcCon.SC9L00242Service.GetTareaCd(cdRtt);
-                foreach (var item in infoList) {
-                    if (item.TAreaCd == tareaCd) {
+                foreach (var item in infoList)
+                {
+                    if (item.TAreaCd == tareaCd)
+                    {
                         item.Selected = "1";
                         break;
                     }
@@ -207,23 +209,36 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="tAreaCd">店内行先エリアコード</param>
         /// <param name="tFloorCd">行先フロアコード</param>
         /// <returns></returns>
-        public string Update(string displayMode, decimal cdRtt, string tAreaCd, string tFloorCd)
+        public string Update(SC9L00242Model data)
         {
             try
             {
                 var watch = Stopwatch.StartNew();
-                string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
-                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
-                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
-                if (cdRtt == 0)
+                if (data == null)
                 {
-
+                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    throw new ArgumentException("Invalid value of argument [data]");
                 }
 
-                if (displayMode == "1")
+                string param = string.Format("(param:cdRtt=[{0}])", data.CdRtt);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                if (data.CdRtt == 0)
                 {
+                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    throw new ArgumentException("Invalid value of argument [data.CdRtt]");
+                }
+
+                if (data.displayMode == "1")
+                {
+                    // 顔チップリストを更新
+                    VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
+                    faceData.CdRtt = data.CdRtt;
+                    faceData.FaceChipList = data.LinkedFaceChipDataList;
+                    l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+
                     // 店内行先エリアコードと行先フロアコードを更新
-                    l0SvcCon.SC9L00242Service.UpdateTAreaCdAndTFloorCd(cdRtt, tAreaCd, tFloorCd);
+                    l0SvcCon.SC9L00242Service.UpdateTAreaCdAndTFloorCd(data.CdRtt, data.tAreaCd, data.tFloorCd);
 
                     // PUSH送信
                     Dictionary<string, string> Params = new Dictionary<string, string>();
