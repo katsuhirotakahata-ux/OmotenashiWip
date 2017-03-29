@@ -67,6 +67,7 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Content/L3Common.css"));
 
             bundles.Add(new StyleBundle("~/Content/themes/base/css").Include(
+                        "~/Content/themes/base/jquery-ui.css",
                         "~/Content/themes/base/core.css",
                         "~/Content/themes/base/resizable.css",
                         "~/Content/themes/base/selectable.css",

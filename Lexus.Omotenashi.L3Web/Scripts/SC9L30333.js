@@ -118,31 +118,31 @@ var L30333Model
             
             chips.sort(function(a, b) {
                 // 作業完了比較
-                var aWorkComp = a.getAttribute('data-work-comp')
-                var bWorkComp = b.getAttribute('data-work-comp')
-                if (aWorkComp == 'true' && bWorkComp == 'false')
+                var aWorkComp = a.getAttribute('data-completed')
+                var bWorkComp = b.getAttribute('data-completed')
+                if (aWorkComp == 'True' && bWorkComp == 'False')
                     return -1
-                else if (aWorkComp == 'false' && bWorkComp == 'true')
+                else if (aWorkComp == 'False' && bWorkComp == 'True')
                     return 1
 
                 // 引渡予定時間比較
                 var aOutTime = a.getAttribute('data-out-time')
                 var bOutTime = b.getAttribute('data-out-time')
                 if (aOutTime != bOutTime) {
-                    if (L3Common.isNullOrEmpty(aOutTime) && L3Common.isNullOrEmpty(bOutTime)) {
+                    if ("" == aOutTime && "" == bOutTime) {
                         // 両方引渡が空の場合は受付日時を比較
                         var aInTime = a.getAttribute('data-in-time')
                         var bInTime = b.getAttribute('data-in-time')
-                        return L3Common.toDateFromCSStr(aInTime).getTime() -
-                               L3Common.toDateFromCSStr(bInTime).getTime()
+                        return (new Date(aInTime)).getTime() -
+                               (new Date(bInTime)).getTime()
                     }
-                    else if (L3Common.isNullOrEmpty(bOutTime))
+                    else if ("" == bOutTime)
                         return -1
-                    else if (L3Common.isNullOrEmpty(bOutTime))
+                    else if ("" == aOutTime)
                         return 1
 
-                    return L3Common.toDateFromCSStr(aOutTime).getTime() -
-                           L3Common.toDateFromCSStr(bOutTime).getTime()
+                    return (new Date(aOutTime)).getTime() -
+                           (new Date(bOutTime)).getTime()
                 }
 
                 // チップ区分比較
@@ -201,6 +201,22 @@ var L30333Model
                 0,
                 0)
             return p
+        },
+
+        /* aJaxエラー時の処理 */
+        aJaxErrData: function (msg) {
+            Common.errorLog(msg); // サーバーにエラーlog送信
+            L3Common.ErrDailog(msg);
+        },
+
+        /* aJaxエラー時の処理 */
+        aJaxErr: function (msg, XMLHttpRequest, textStatus, errorThrown) {
+            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
+            if (msg == undefined || msg == "") {
+                msg = msg + ":";
+            }
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
+            L3Common.ErrDailog(msg + err);
         }
     }
 

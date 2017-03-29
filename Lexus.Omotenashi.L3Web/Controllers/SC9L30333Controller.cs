@@ -132,8 +132,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                                 if (gt != null)
                                 {
                                     gt.Chips = tableGroup
-                                        .OrderBy(row => row.IsCompleted)
-                                        .OrderBy(row => row.OutTime)
+                                        .OrderByDescending(row => row.IsCompleted)
+                                        .ThenByDescending(row => row.OutTime)
+                                        .ThenByDescending(row => row.InTime)
+                                        .ThenBy(row => row.ChipType)
                                         .ToList();
                                 }
                             }
@@ -371,19 +373,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult MoveTable(decimal rttId, int chipNo, string toArea, string toTable, string fromArea, string fromTable)
         {
             var cp = CommonParam;
-            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+            Log.Trace(cp.TraceStart());
 
             try
             {
                 var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, FloorCd, fromArea, fromTable, toArea, toTable);
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
                 return Json(ret);
             }
             catch (Exception ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
             }
         }
 
@@ -396,7 +401,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId)
         {
             var cp = CommonParam;
-            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+            Log.Trace(cp.TraceStart());
 
             try
             {
@@ -408,13 +413,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var ret = Context.SC9L30333.RegistOutside(cp, ro);
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
                 return Json(ret);
             }
             catch (Exception ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
             }
         }
 
@@ -529,9 +537,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Context.Start();
-                //var ret = Context.SC9L30333.SetTsiji(cp, rttId, chipNo, L3Constant.DB.KB_TSIJI.CHECKED);
+                var ret = Context.SC9L30333.SetReturnTime(cp, rttId, time);
                 Context.Success();
-                return Json(0);
+                return Json(ret);
             }
             catch (Exception ex)
             {

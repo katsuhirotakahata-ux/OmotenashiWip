@@ -352,14 +352,43 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ReturnCode.SUCCESS;
         }
 
+        /// <summary>
+        /// 作業完了報告設定
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="delayCheck"></param>
+        /// <param name="compCheck"></param>
+        /// <returns></returns>
         public int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck)
         {
             return ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rttId, delayCheck, compCheck);
         }
 
+        /// <summary>
+        /// 呈茶指示
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsiji"></param>
+        /// <returns></returns>
         public int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji)
         {
             return ServiceContext.L3Visitor.SetTsiji(FUNC_ID, cp, rttId, chipNo, tsiji);
+        }
+
+        /// <summary>
+        /// 戻り時間設定
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="rtDate"></param>
+        /// <returns></returns>
+        public int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate)
+        {
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            return int.Parse(l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId, rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm"), null, null));
         }
 
         #endregion API呼び出し

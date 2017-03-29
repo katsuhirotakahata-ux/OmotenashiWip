@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
@@ -159,5 +160,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck);
 
         int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji);
+
+        /// <summary>
+        /// 戻り時間設定
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="rtDate"></param>
+        /// <returns></returns>
+        int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate);
     }
 }
