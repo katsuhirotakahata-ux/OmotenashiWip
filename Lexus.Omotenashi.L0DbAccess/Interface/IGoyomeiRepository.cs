@@ -9,7 +9,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface IGoyomeiRepository
     {
-        List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl);
+        List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int dispMode);
         void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue);
         void UpdateGoyomeiList(decimal cdRtuke, string cdStatus, decimal cdGymelist);
     }

@@ -31,11 +31,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="editMode">編集モード(0:編集不可, 1:編集可)</param>
+        /// <param name="dispMode">予約画面:1, 退店後の受付画面:2</param>
         /// <returns>ご用命リスト</returns>
-        public GoyomeiListModel LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int editMode)
+        public GoyomeiListModel LoadGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int editMode, int dispMode = 0)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdYoyaku:{0}, cdRtuke:{1}, cdKaisya:{2}, cdTenpo:{3}, cdCstmr:{4}, cdVcl:{5}, editMode:{6}", cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl, editMode));
+            Log.Trace(string.Format("Begin. cdYoyaku:{0}, cdRtuke:{1}, cdKaisya:{2}, cdTenpo:{3}, cdCstmr:{4}, cdVcl:{5}, editMode:{6}, dispMode:{7}", cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl, editMode, dispMode));
 
             GoyomeiListModel modelList = new GoyomeiListModel()
             {
@@ -49,7 +50,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 GoyomeiList = new List<GoyomeiModel>()
             };
 
-            List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl);
+            List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl, dispMode);
 
             foreach (GoyomeiDTO dto in dtoList)
             {
