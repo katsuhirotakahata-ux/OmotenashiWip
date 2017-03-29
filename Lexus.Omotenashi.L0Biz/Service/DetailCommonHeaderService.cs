@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.FgRyuui = "1";
             }
 
-            if (!string.IsNullOrEmpty(dto.CdTodoid))
+            if (!string.IsNullOrEmpty(dto.CdTodoid) && dto.CdTodoid != "0")
             {
                 model.FgMoushiokuri = "1";
             }
