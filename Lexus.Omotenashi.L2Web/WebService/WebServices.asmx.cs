@@ -767,7 +767,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 }
 
                                 //お客様属性取得呼び出し
-                                l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, carEntity.CdCstmr.Value);
+                                l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, carEntity.CdCstmr.Value);
 
                                 //来店通知API処理へ
                                 RunNotifyVisitService(ref resultCode, ref message);
@@ -888,6 +888,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             carEntity.DtKosin = DateTime.Now;
                                             carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                             carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                                            carEntity.KbSyryskbt = carEntityAi21j.KbSyryskbt;
 
                                             //おもてなしＤＢ更新・新規
                                             l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
@@ -899,7 +900,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             }
 
                                             //お客様属性取得呼び出し
-                                            l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, carEntity.CdCstmr.Value);
+                                            l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, carEntity.CdCstmr.Value);
 
                                         }
                                         //来店通知API処理へ
@@ -955,12 +956,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         carEntity.DtKosin = DateTime.Now;
                                         carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                         carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                                        carEntity.KbSyryskbt = carEntityAi21j.KbSyryskbt;
 
                                         //おもてなしＤＢ更新・新規
                                         l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
 
                                         //お客様属性取得呼び出し
-                                        l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStaff, carEntity.MjSyamei, carEntity.CdCstmr.Value);
+                                        l0ServiceContext.OmotenashiKokyakuService.SetKyakuzokusei(CdKaisya, CdTenpo, dbKbn, carEntity.KbSyryskbt, carEntity.CdHankaisy, carEntity.CdHantenpo, customerEntity.CdStafften, carEntity.MjSyamei, carEntity.CdCstmr.Value);
                                     }
                                     //来店通知API処理へ
                                     RunNotifyVisitService(ref resultCode, ref message, cnt);

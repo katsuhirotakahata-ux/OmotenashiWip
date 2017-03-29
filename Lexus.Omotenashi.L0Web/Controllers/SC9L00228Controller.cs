@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.TimeInterval = Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
             model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
             model.WashWaitTime = Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 1);
+            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 1, 1);
             model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
 

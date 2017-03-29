@@ -14,9 +14,11 @@
   @Styles.Render("~/Content/themes/base/css")
   @Styles.Render("~/Content/css")
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201703221200")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?201703221200")" />
 
   <!-- script -->
   @Scripts.Render("~/bundles/modernizr")
@@ -24,7 +26,9 @@
   @Scripts.Render("~/bundles/jqueryui")
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703221200")"></script>
 
   <script>
     $(function() {
@@ -241,19 +245,7 @@
 
       </div>
       <div id="reservation-information-detailsbox03">
-
-        <!-- ご用命 -->
-        <div class="detailsbox-order02">
-        </div>
-
-        <!-- 申し送り -->
-        <div class="detailsbox-acceptance02">
-        </div>
-
-        <!-- 留意事項 -->
-        <div class="detailsbox-attention03">
-        </div>
-
+          @Html.Partial("_OC9L00230")
       </div>
     </div>
     <!-- 下部ボタン -->

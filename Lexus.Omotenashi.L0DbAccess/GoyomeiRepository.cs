@@ -32,8 +32,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
+        /// <param name="dispMode">予約画面:1, 退店後の受付画面:2</param>
         /// <returns>ご用命リスト</returns>
-        public List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl)
+        public List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int dispMode)
         {
             StringBuilder sql = new StringBuilder();
             sql.AppendLine("SELECT CD_GYMELIST");
@@ -45,8 +46,18 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
 
-            // 引数で取得する条件を変更する
-            if (cdVcl != 0 && cdCstmr != 0)
+            // 開いた画面で取得する条件を変更する
+            if (dispMode == 1)
+            {
+                sql.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU");
+                command.Add(":CD_YOYAKU", cdYoyaku);
+            }
+            else if (dispMode == 2)
+            {
+                sql.AppendLine("WHERE CD_RTUKE = :CD_RTUKE");
+                command.Add(":CD_RTUKE", cdRtuke);
+            }
+            else
             {
                 sql.AppendLine("WHERE (   CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("      AND CD_TENPO = :CD_TENPO");
@@ -67,20 +78,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("   OR CD_RTUKE = :CD_RTUKE");
                     command.Add(":CD_RTUKE", cdRtuke);
                 }
-            }
-            else if (cdYoyaku != 0)
-            {
-                sql.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU");
-                command.Add(":CD_YOYAKU", cdYoyaku);
-            }
-            else if (cdRtuke != 0)
-            {
-                sql.AppendLine("WHERE CD_RTUKE = :CD_RTUKE");
-                command.Add(":CD_RTUKE", cdRtuke);
-            }
-            else
-            {
-                return new List<GoyomeiDTO>();
             }
 
             sql.AppendLine("ORDER BY CD_GYMELIST");
