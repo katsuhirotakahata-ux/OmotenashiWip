@@ -53,41 +53,41 @@
                         <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
                         <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="/Image/SC9L30337/companion.png" draggable="false"  alt="お連れ様" />
                         <div class="L30337-divPorpaseWrap">
-                            <span>@Model.Purpose</span>
+                            <p>@Model.Purpose</p>
                         </div>
                     </div>
                 </td>
                 <td colspan="3" class="L30337-tdName">
-                    <span>@Model.Name</span>
+                    <p>@Model.Name</p>
                 </td>
                 <td class="L30337-tdMrMs">
-                    <span>様</span>
+                    <p>様</p>
                 </td>
             </tr>
             <tr>
                 <td colspan="2" class="L30337-tdModel">
                     <div class="L30337-divModelWrap">
-                        <span>@Model.Vehicle</span>
+                        <p>@Model.Vehicle</p>
                         <div class="L30337-divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " L30337-hidden" : "")">
-                            <span>@Model.ScName</span>
+                            <p>@Model.ScName</p>
                         </div>
                     </div>
                 </td>
                 <td colspan="2" class="L30337-tdNumber">
-                    <span>@Model.Number</span>
+                    <p>@Model.Number</p>
                 </td>
             </tr>
             <tr>
                 <td colspan="4" class="L30337-tdNote">
-                    <span>@Model.Note</span>
+                    <p>@Model.Note</p>
                 </td>
             </tr>
             <tr>
                 <td class="L30337-tdEndTitle">
-                    <span>@((Model.IsOuted) ? "戻り" : "引渡")</span>
+                    <p>@((Model.IsOuted) ? "戻り" : "引渡")</p>
                 </td>
                 <td colspan="3" class="L30337-tdEndDateTime">
-                    <span>@dateTime</span>
+                    <p>@dateTime</p>
                 </td>
             </tr>
         </table>
@@ -98,9 +98,9 @@
     </div>
     <img class="L30337-imgCheck@((Model.IsCompleted && Model.IsCheckCompleted) ? "" : " L30337-hidden")" src="/Image/SC9L30337/check.png" draggable="false" />
     <div class="L30337-divWarning@((0 < warningType) ? "" : " L30337-hidden")">
-        <span class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</span>
-        <span class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</span>
-        <span class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</span>
+        <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
+        <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>
+        <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
     </div>
 
     @if (1 < Model.Companions.Count())

@@ -66,19 +66,12 @@
     text-align: right;
 }
 .L30337-tdName {
-    width: auto;
     font-size: 15px;
     vertical-align: bottom;
 }
 .L30337-tdMrMs {
-    width: 12px;
     vertical-align: bottom;
-}
-.L30337-tdModel {
-    width: 85px;
-}
-.L30337-tdNumber {
-    width: 30px;
+    width: 12px;
 }
 .L30337-tdNote {
     color: #DABA24;
@@ -87,7 +80,6 @@
     width: 24px;
 }
 .L30337-tdEndDateTime {
-    width: auto;
     text-align: center;
 }
 
@@ -127,9 +119,13 @@
     background-color: #404040;
     text-align: center;
 }
-.L30337-divPorpaseWrap > span {
-    height: 23px;
-    line-height: 23px;
+.L30337-divPorpaseWrap > p {
+    height: 30px;
+    line-height: 30px;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* 型式 */
@@ -137,6 +133,17 @@
     position: relative;
     height: 100%;
     width: 100%;
+}
+.L30337-divModelWrap p {
+    width: 83px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 番号 */
+.L30337-tdNumber p {
+    width: 32px;
 }
 
 /* 応対SC */
@@ -149,9 +156,26 @@
     background-color: rgba(39, 76, 126, 0.85);
 }
 
+/* 特記事項 */
+.L30337-tdNote p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 117px;
+}
+
 /* 名前 */
 .L30337-detailed .L30337-tdName, .L30337-detailed .L30337-tdMrMs {
     color: #20B715;
+}
+.L30337-tdName p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 103px;
+}
+.L30337-tdMrMs p {
+    width: 12px;
 }
 
 
@@ -170,6 +194,10 @@
 .L30337-divCopyChip span {
     height: 46px;
     line-height: 46px;
+}
+.L30337-imgCopyIcon {
+    width: 12px;
+    height: 12px;
 }
 
 /* チェック */
@@ -192,7 +220,7 @@
     left: 0px;
     background-color: rgba(255, 0, 0, 0.43);
 }
-.L30337-divWarning > span {
+.L30337-divWarning > p {
     position: absolute;
     height: 77px;
     width: 100%;
@@ -228,10 +256,6 @@
 /* コピーチップ */
 .L30337-copy .L30337-divCopyChip {
     visibility: visible;
-}
-.L30337-imgCopyIcon {
-    width: 12px;
-    height: 12px;
 }
 .L30337-copy .L30337-divPorpaseWrap {
     visibility: hidden;
