@@ -86,25 +86,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 顔グループ、最新5件顔画像を取得
+        /// 店内行先エリアコードを取得
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="GroupId">グループID</param>
-        /// <returns>顔グループ</returns>
-        public List<FaceChipData> GetGroupFaceInfoList(string cdKaisya, string cdTenpo, string GroupId)
+        /// <param name="cdRtt">来店通知ID</param
+        /// <returns>店内行先エリアコード</returns>
+        public string GetTareaCd(decimal cdRtt)
         {
-            // 顔グループ、最新5件顔画像を取得
-            List<FaceChipData> faceChipList = new List<FaceChipData>();
-
-            DataTable dt = this.DbContext.SC9L00242.GetFaceInfoListByGroupId(cdKaisya, cdTenpo, GroupId);
+            string tareaCd = "";
+            DataTable dt = this.DbContext.SC9L00242.GetTareaCd(cdRtt);
 
             if (dt.Rows.Count > 0)
             {
-                CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+                tareaCd = dt.Rows[0]["CD_TAREA"].ToString();
             }
-            return faceChipList;
+
+            return tareaCd;
         }
+
+        /// <summary>
+        /// 店内行先エリアコードと行先フロアコードを更新
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdRtt">店内行先エリアコード</param>
+        /// <param name="cdRtt">行先フロアコード</param>
+        /// <returns></returns>
+        public void UpdateTAreaCdAndTFloorCd(decimal cdRtt, string tAreaCd, string tFloorCd)
+        {
+            this.DbContext.SC9L00242.UpdateTAreaCdAndTFloorCd(cdRtt, tAreaCd, tFloorCd);
+        }
+
 
         #endregion
 

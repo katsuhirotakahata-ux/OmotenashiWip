@@ -160,6 +160,80 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt;
         }
+        
+        /// <summary>
+        /// 店内行先エリアコードを取得
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param
+        /// <returns>店内行先エリアコード</returns>
+        public DataTable GetTareaCd(decimal cdRtt)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  T1.CD_TAREA");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL240V T1");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  T1.CD_RTT = :CD_RTT");
+
+            // パラメータ構築
+            command.Add(":CD_RTT", cdRtt);
+            command.CommandText = sql.ToString();
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 店内行先エリアコードと行先フロアコードを更新
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdRtt">店内行先エリアコード</param>
+        /// <param name="cdRtt">行先フロアコード</param>
+        /// <returns></returns>
+        public int UpdateTAreaCdAndTFloorCd(decimal cdRtt, string tAreaCd, string tFloorCd)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL225T ");
+                    sql.AppendLine("    SET CD_TFLOOR = :CD_TFLOOR ");
+                    sql.AppendLine("      , CD_TAREA = :CD_TAREA ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_TFLOOR", tFloorCd);
+                    command.Add(":CD_TAREA", tAreaCd);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_RTT", cdRtt);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
 
         #endregion
     }
