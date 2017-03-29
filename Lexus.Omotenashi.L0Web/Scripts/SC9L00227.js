@@ -401,6 +401,23 @@ SC9L00227.setRaitenDateTime = function(purposeData) {
  * @param {Object} data - SMBデータ
  */
 SC9L00227.setPurposeDataSMB = function(data) {
+  if (data.Service) {
+    var table = SC9L00227.createInfoTable();
+    // 担当TS
+    if (data.Service.KjMeka) {
+      SC9L00227.addInfoRow(table, '担当TS', data.Service.KjMeka);
+    }
+    // 引渡予定時刻
+    var hikiDate = SC9L00227.parseDate(data.Service.DdHkyotei, data.Service.TmHkyotei);
+    if (hikiDate) {
+      SC9L00227.addInfoRow(table, '引渡予定時刻', SC9L00227.formatDateTime(hikiDate));
+    }
+    // 代車
+    if (data.Service.MjDaisyame) {
+      SC9L00227.addInfoRow(table, '代車', data.Service.MjDaisyame);
+    }
+    $('.SC9L00227-info-box').append(table);
+  }
 };
 
 /**
