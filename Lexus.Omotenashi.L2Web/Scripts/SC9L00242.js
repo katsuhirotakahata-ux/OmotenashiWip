@@ -1,3 +1,6 @@
+/**
+ * @fileoverview 特徴、行先登録で利用するJavaScript
+ */
 SC9L00242 = {
     CONST: {
         // SC9L20115からの呼び出し
@@ -17,7 +20,8 @@ SC9L00242 = {
         
         // 続柄(お連れ様)表示名称
         KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
-    }
+    },
+    controllerPath: '/SC9L00242'
 }
 
 $(function () {
@@ -74,7 +78,7 @@ $(function () {
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: "/SC9L00242/Update",
+                url: window.parent.SC9L00242.controllerPath + "/Update",
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
@@ -157,10 +161,16 @@ $(function () {
         hoverClass: 'dropTarget',
         drop: function (event, ui) {
             var draggableChip = ui.draggable;
-            //紐付け動作
-            //・・
-            //・・・
-            //・・・・
+
+            var kaoTutiId = $("#KaoTutiId", draggableChip).val();
+            var kaoTourokuId = $("#KaoTourokuId", draggableChip).val();
+            var kaoKokyakuId = $("#KaoKokyakuId", draggableChip).val();
+            var groupCd = $("#GroupCd", draggableChip).val();
+            var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
+
+            AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg);
+
+            draggableChip.remove();
         }
     });
 });
@@ -231,7 +241,7 @@ function LoadFaceArea(isDispLoading) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: "/SC9L00242/ReloadFaceArea",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadFaceArea",
         data: postParam,
         traditional: true,
         success: function (data) {
@@ -269,7 +279,7 @@ function LoadLinkedFaceChipData(displayMode) {
     $.ajax({
         type: "POST",
         cache: false,
-        url: "/SC9L00242/ReloadLinkedFaceInfo",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
         traditional: true,
         data: postParam,
         success: function (data) {
@@ -291,7 +301,7 @@ function LoadTenpoFloorData() {
     $.ajax({
         type: "POST",
         cache: false,
-        url: "/SC9L00242/ReloadTenpoFloorInfo",
+        url: window.parent.SC9L00242.controllerPath + "/ReloadTenpoFloorInfo",
         data: postParam,
         success: function (data) {
             $(".destination-listbox").html(data);
@@ -316,4 +326,35 @@ function GetDispFaceCameraInfo() {
     }
 
     return camera.split(",");
+}
+
+// 特徴表示エリアにチップを追加する
+function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg) {
+    var html = "";
+
+    var list = $('.features-listbox').find('li');
+    var otureCount = list.length + 1;
+    list.each(function () {
+        if ($(this).find('#KbZokugara').val() == SC9L00242.CONST.KB_ZOKUGARA_HONNIN) {
+            otureCount--;
+        }
+    });
+
+    html = '<li>'
+         + '<input type="hidden" id="KaoTutiId" value="' + kaoTutiId + '" />'
+         + '<input type="hidden" id="KaoTourokuId" value="' + kaoTourokuId + '" />'
+         + '<input type="hidden" id="KaoKokyakuId" value="' + kaoKokyakuId + '" />'
+         + '<input type="hidden" id="GroupCd" value="' + groupCd + '" />'
+         + '<input type="hidden" id="KbZokugara" value="' + SC9L00242.CONST.KB_ZOKUGARA_OTURE + '" />'
+         + '<div class="photo">'
+         + '    <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">'
+         + '    <img src=\'' + mjSkaoimg + '\' onerror=\'this.src = "../Image/Common/FaceNoImage.jpg"\' alt="">'
+         + '</div>'
+         + '<div class="button">' + SC9L00242.CONST.KB_ZOKUGARA_OTURE_NAME + otureCount + '</div>'
+         + '<div class="close">'
+         + '    <img src="../Image/Common/close_button2.png" alt="">'
+         + '</div>'
+         + '</li>'
+    
+    $('.features-list').append(html);
 }
