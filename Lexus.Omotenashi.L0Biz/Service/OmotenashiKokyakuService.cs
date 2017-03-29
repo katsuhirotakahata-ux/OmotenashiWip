@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //REPLACE(TRIM(パラメータ.お客様名漢字１）	
             //＋TRIM(パラメータ.お客様名漢字２）、”全角スペース”、””）	
             //＜＞REPLACE(TRIM(パラメータ.使用者）、”全角スペース”、””）　の場合	
-            if (!string.Equals(KjOkyakum1.Trim().Replace("　", "") + KjOkyakum2.Trim().Replace("　", ""), KjSiyosya.Trim().Replace("　", "")))
+            if (!string.Equals(Trim(KjOkyakum1) + Trim(KjOkyakum2), Trim(KjSiyosya)))
             {
                 //車検証DB（TBAZ082M）を検索する
                 DataTable syakenshoDt = this.DbContext.OmotenashiKokyaku.GetSiyosyaMei(CdKaisya, CdOkyaku, CdNorikusi, KbNosyasyu, CdNogyotai, NoNoseiri);
@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     update.CdKaisya = CdKaisya;
                     update.KjOkyakum = syakenshoDt.Rows[0]["MJ_SIYOSYA"].ToString();
-                    if (!string.Equals(KjOkyakum1.Trim().Replace("　", "") + KjOkyakum2.Trim().Replace("　", ""), update.KjOkyakum.Trim().Replace("　", "")))
+                    if (!string.Equals(Trim(KjOkyakum1) + Trim(KjOkyakum2), Trim(update.KjOkyakum)))
                     {
                         string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString();
                         string[] fullname = siyosyaKn.Split(' ');
@@ -489,6 +489,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     c[i] = (char)(c[i] - 65248);
             }
             return new String(c);
+        }
+
+        /// <summary>
+        /// 全角半角スペースをトリム
+        /// </summary>
+        /// <param name="str"></param>
+        /// <returns></returns>
+        private string Trim(string str) {
+            if (string.IsNullOrEmpty(str))
+            {
+                return string.Empty;
+            }
+            return str.Trim().Replace("　", "");
         }
 
         #endregion
