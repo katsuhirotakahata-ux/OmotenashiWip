@@ -247,7 +247,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var va = new VisitorAreaInfo();
                 va.RttCd = decimal.Parse(rttid);
-                va.ChipNo = decimal.Parse(chipNo);
+                va.ChipNo = Int32.Parse(chipNo);
                 va.TAreaCd = dstTArea;
                 va.TSijiFlag = false;
                 ret = Context.SC9L30332.MoveVisitor(this.cp, va, orgTArea);
