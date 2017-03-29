@@ -1,14 +1,16 @@
 // タッチデバイスの判定用
-var gIsTouch = false;
-var gAgent = navigator.userAgent.toLowerCase();
-if (0 <= gAgent.indexOf('iphone') || 0 <= gAgent.indexOf('ipad') || ( gAgent.indexOf('windows') > 0 && gAgent.indexOf('phone') > 0)) {
-    gIsTouch = true;
-}
+var _ua = (function () {
+    return {
+        Touch: typeof document.ontouchstart != "undefined",
+        Pointer: window.navigator.pointerEnabled,
+        MSPoniter: window.navigator.msPointerEnabled
+    }
+})();
 
 // タッチ系イベント名
-var C_TOUCH_START = gIsTouch ? 'touchstart' : 'mousedown';
-var C_TOUCH_MOVE = gIsTouch ? 'touchmove' : 'mousemove';
-var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
+var C_TOUCH_START = _ua.Pointer ? 'pointerdown' : _ua.MSPointer ? 'MSPointerDown' : _ua.Touch ? 'touchstart' : 'mousedown';
+var C_TOUCH_MOVE = _ua.Pointer ? 'pointermove' : _ua.MSPointer ? 'MSPointerMove' : _ua.Touch ? 'touchmove' : 'mousemove';
+var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _ua.Touch ? 'touchend' : 'mouseup';
 
 // プラグイン定義
 (function ($) {
@@ -148,21 +150,22 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
                     }
 
                     var absMove = Math.abs(moveX) - $(rightTarget).width() - options.swipeIntervalX + dispWidth + 17;
-                    if (absMove >= 0) {
+                    if (absMove >= 0 || (absMove < 0 && absMove > -400)) {
                         isRightSwipeComp = true;
                         isRightHalfSwipeComp = false;
-                        $(rightTarget).css({ right: '0px' });
+                        if (absMove >= 0) {
+                            absMove = 0;
+                        }
                     }
                     else if (absMove < 0 && absMove > -640) {
                         isRightSwipeComp = false;
                         isRightHalfSwipeComp = true;
-                        $(rightTarget).css({ right: absMove + 'px' });
                     }
                     else {
                         isRightSwipeComp = false;
                         isRightHalfSwipeComp = false;
-                        $(rightTarget).css({ right: absMove + 'px' });
                     }
+                    $(rightTarget).css({ right: absMove + 'px' });
                 }
             }
         });
@@ -284,11 +287,13 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
     
     // 横軸の位置取得
     function getPositionX(aEvent) {
-        return gIsTouch ? aEvent.originalEvent.touches[0].pageX : aEvent.pageX;
+        var point = aEvent.originalEvent.changedTouches ? aEvent.originalEvent.changedTouches[0] : aEvent;
+        return point.pageX;
     }
 
     // 縦軸の位置取得
     function getPositionY(aEvent) {
-        return gIsTouch ? aEvent.originalEvent.touches[0].pageY : aEvent.pageY;
+        var point = aEvent.originalEvent.changedTouches ? aEvent.originalEvent.changedTouches[0] : aEvent;
+        return point.pageY;
     }
 })(jQuery);

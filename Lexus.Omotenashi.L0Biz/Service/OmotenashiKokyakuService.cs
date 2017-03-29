@@ -238,6 +238,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjSyamei = ToDBC(KjSyamei).ToUpper();
             }
 
+            string hanbaitnCd = "";
+            string lexhanCd = "";
+
+            if (!string.IsNullOrEmpty(CdKaisya) && !string.IsNullOrEmpty(CdTenpo))
+            {
+                this.DbContext.NotifyVisitRepository.GetHanbaitenCode(CdKaisya, CdTenpo,ref hanbaitnCd,ref lexhanCd);
+            }
+
             string kbType = "";
 
             if (KbSyutokuMoto == "2")
@@ -256,7 +264,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 if (KbSyryskbt == "6")
                 {
-                    if (CdHanbaiKaisya == CdKaisya)
+                    if (CdHanbaiKaisya == hanbaitnCd)
                     {
                         if (CdHanbaiTenpo == CdTenpo)
                         {
@@ -323,7 +331,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                    if (CdHanbaiKaisya == CdKaisya)
+                    if (CdHanbaiKaisya == hanbaitnCd)
                     {
                         if (CdHanbaiTenpo == CdTenpo)
                         {

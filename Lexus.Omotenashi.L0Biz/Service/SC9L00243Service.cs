@@ -50,7 +50,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 reservation.TantoTs = dt.Rows[0]["KJ_MEKA"].ToString();
                 string time = dt.Rows[0]["TM_YOTEI"].ToString();
-                reservation.DtYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
+                if (!string.IsNullOrWhiteSpace(time))
+                {
+                    reservation.DtYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
+                }
                 var detailList = new List<SC9L00243ReservationDetail>();
 
                 foreach (DataRow row in dt.Rows)

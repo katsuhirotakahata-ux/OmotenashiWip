@@ -70,6 +70,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // 詳細共通ヘッダー作成処理
                 this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen);
+                this.Model.CstmrCd = this.Model.DetailCommonHeader.CdCstmr;
 
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(this.Model.CdRtt);
@@ -81,7 +82,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // 呈茶情報取得
                 this.Model.Teicya = new SC9L00243Teicya();
                 // お好み取得
-                this.Model.Teicya.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(this.Model.DetailCommonHeader.CdCstmr);
+                this.Model.Teicya.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(this.Model.CstmrCd);
 
                 // 呈茶実績リスト取得
                 int cnt = 0;
@@ -90,14 +91,27 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // 画面でやり取りするJsonを初期状態で作成する
                 SC9L00243JsonData jsonData = new SC9L00243JsonData();
                 jsonData.RttId = this.Model.CdRtt;
+                jsonData.KyakuList = new List<SC9L00243KyakuData>();
+                int tureCnt = 1; // お連れ様人数
                 foreach (FaceChipData faceChipData in this.Model.Comstore.FaceList)
                 {
                     SC9L00243KyakuData kyaku = new SC9L00243KyakuData();
                     kyaku.KaoTutiId = faceChipData.CdKaotuti;
                     kyaku.KokyakuId = faceChipData.CdCstmr;
                     kyaku.ZokugaraKb = faceChipData.KbZokugara;
-                    kyaku.ZokugaraMj = GetZokugaraName(faceChipData.KbZokugara);
-                    kyaku.KaoPath = faceChipData.MjLkaoimg;
+                    if (faceChipData.KbZokugara == "0")
+                    {
+                        kyaku.ZokugaraMj = "ご本人様";
+                    }
+                    else if (faceChipData.KbZokugara == "9")
+                    {
+                        kyaku.ZokugaraMj = "お連れ様" + tureCnt++;
+                    }
+                    kyaku.KaoPath = faceChipData.MjSkaoimg;
+                    kyaku.DrinkCdList = new string[] { "" };
+                    kyaku.TFuyoFlag = string.Empty;
+
+                    jsonData.KyakuList.Add(kyaku);
                 }
 
                 this.Model.InitJsonData = JsonConvert.SerializeObject(jsonData);
@@ -137,23 +151,65 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 this.Context.Start();
 
-                // お好み更新
-                l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
+                // Jsonから登録情報を取得
+                
+                // 来店者情報
+                VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
+                faceData.CdRtt = data.Json.RttId;
+                List<FaceChipData> faceChipDataList = new List<FaceChipData>();
+
+                // 呈茶情報
+
+                List<CustomerTeicyaInfo> customerTeicyaInfoList = new List<CustomerTeicyaInfo>();
+
+                foreach (SC9L00243KyakuData kyaku in data.Json.KyakuList)
+                {
+                    // 来店者情報
+                    FaceChipData faceChipData = new FaceChipData()
+                    {
+                        CdCstmr = kyaku.KokyakuId,
+                        CdKaotuti = kyaku.KaoTutiId,
+                        KbZokugara = kyaku.ZokugaraKb
+                    };
+
+                    faceChipDataList.Add(faceChipData);
+
+                    // 呈茶情報
+                    if (!string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
+                    {
+                        CustomerTeicyaInfo customerTeicyaInfo = new CustomerTeicyaInfo()
+                        {
+                            CstmrCd = kyaku.KokyakuId,
+                            DrinkId = kyaku.DrinkCdList[0],
+                            HuyoKbn = kyaku.TFuyoFlag
+                        };
+                        customerTeicyaInfoList.Add(customerTeicyaInfo);
+                    }
+                }
 
                 // 来店者情報登録
-                VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
-                faceData.CdRtt = data.CdRtt;
-                faceData.FaceChipList = data.Comstore.FaceList;
+                faceData.FaceChipList = faceChipDataList;
                 l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
 
                 // 呈茶実績登録
-                ServingResultInfo servingResultInfo = new ServingResultInfo();
-                servingResultInfo.RttCd = data.CdRtt;
-                servingResultInfo.RchipNo = data.ChipNo;
-                servingResultInfo.TAreaCd = string.Empty;
-                servingResultInfo.TableNo = string.Empty;
+                CommonParameter cp = new CommonParameter(FuncId)
+                {
+                    cdKaisya = UserInfo.CdKaisya,
+                    cdTenpo = UserInfo.CdSyozoTen
+                };
+                ServingResultInfo servingResultInfo = new ServingResultInfo()
+                {
+                    RttCd = data.Json.RttId,
+                    RchipNo = data.ChipNo,
+                    TAreaCd = string.Empty,
+                    TableNo = string.Empty,
+                    CustomerTeicyaInfoArray = customerTeicyaInfoList.ToArray()
+                };
 
-                l0Context.TeicyaService.SetJisseki(UserInfo.CdKaisya, UserInfo.CdSyozoTen, servingResultInfo);
+                l0Context.TeicyaService.SetJisseki(cp, servingResultInfo);
+
+                // お好み更新
+                l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
 
                 this.Context.Success();
 
@@ -213,40 +269,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return decimal.Parse(Request[name]);
             }
             return 0;
-        }
-
-        /// <summary>
-        /// 続柄区分より続柄名称を取得します。
-        /// </summary>
-        /// <param name="KbZokugara">続柄区分</param>
-        /// <returns>続柄名称</returns>
-        private string GetZokugaraName(string KbZokugara)
-        {
-            string name = "";
-            switch (KbZokugara)
-            {
-                case "0":
-                    name = "ご本人";
-                    break;
-                case "1":
-                    name = "配偶者";
-                    break;
-                case "2":
-                    name = "お子様";
-                    break;
-                case "3":
-                    name = "ご両親";
-                    break;
-                case "4":
-                    name = "ご友人";
-                    break;
-                case "9":
-                    name = "お連れ様";
-                    break;
-                default:
-                    break;
-            }
-            return name;
         }
 
         #endregion

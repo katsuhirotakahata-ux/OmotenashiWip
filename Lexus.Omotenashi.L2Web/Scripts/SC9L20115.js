@@ -753,7 +753,26 @@ function OpenDetail(targetChip) {
     }
     else {
         // 来店目的未登録又は洗車来店時
-        alert("来店詳細登録画面をポップアップで表示するよ！！！");
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        isOperation = true;
+
+        SC9L00243.Show($(targetChip).find("#RaitenTutiId").val(), 0, "", "1", "2", "2", "2", "2",
+            function () {
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+                $('#overlay').show();
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            });
     }
 }
 
