@@ -109,6 +109,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int SetCreateChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd);
 
         /// <summary>
+        /// お客様チップを作成する 来店者_店内情報テーブル(行先指定)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="CstmrCd"></param>
+        /// <param name="tAreaCd"></param>
+        /// <returns></returns>
+        int SetCreateChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd, string tAreaCd);
+
+        /// <summary>
         /// お客様チップを登録 (TVWL301T)
         /// </summary>
         /// <param name="kaisyaCd"></param>

@@ -248,6 +248,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string RAITEN = "02";
 
                 /// <summary>
+                /// 店内エリア区分 02：入口
+                /// </summary>
+                public const string ENTRANCE = "02";
+
+                /// <summary>
                 /// 店内エリア区分 03：外出中
                 /// </summary>
                 public const string TENPO_OUT = "03";
