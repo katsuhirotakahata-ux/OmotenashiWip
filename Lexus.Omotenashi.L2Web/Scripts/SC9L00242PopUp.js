@@ -63,10 +63,6 @@ SC9L00242.Show = function (displayMode, RaitenTutiId, callBackLoadComplete, call
     frame.load(function () {
         $(this).show();
         if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
-            //LoadFaceArea(false);
-            //LoadLinkedFaceChipData(cdRtt); // showのI/Fをあわせたらコメントアウト解除
-            //LoadTenpoFloorData();
-
             callBackLoadComplete();
         }
     });
