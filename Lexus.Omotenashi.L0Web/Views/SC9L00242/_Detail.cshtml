@@ -47,15 +47,16 @@
     int i =0;
     foreach (var item in Model.LinkedFaceChipDataList)
     {
-    <li>
+    <li data-group="@item.GroupCd">
         <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
         <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
         <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
         <input type="hidden" id="GroupCd" value="@item.GroupCd" />
         <input type="hidden" id="KbZokugara" value="@item.KbZokugara" />
+        <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
         <div class="photo">
             <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">
-            <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
+            <img src='@Url.Content(item.MjSkaoimg)' class="faceimg" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
         </div>
         @if (item.KbZokugara == "0")
         {
