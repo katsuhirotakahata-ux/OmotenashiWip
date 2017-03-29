@@ -343,7 +343,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (result.Result == ReturnCode.SUCCESS)
             {
                 // お客様行先管理へのPush通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.MargeChipNo), areaCd, null, "1");
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, areaCd, null, "1");
 
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
             }

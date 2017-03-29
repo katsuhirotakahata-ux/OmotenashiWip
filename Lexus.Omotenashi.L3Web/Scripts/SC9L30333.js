@@ -177,7 +177,7 @@ var L30333Model
 
         resetChipEvent: function (chip) {
             L30333.setDraggable(chip)
-            L30333.resetChipEvent()
+            L30337.resetChipEvent()
         }
     }
 
@@ -380,10 +380,10 @@ $(function () {
                     L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4150:  // チップコピー通知
-                    if (elm.para.copyKbn == '0') {
+                    if (elm.para.copyKb == '0') {
                         biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
                     }
-                    else if (elm.para.copyKbn == '1') {
+                    else if (elm.para.copyKb == '1') {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     }
                     break
@@ -426,9 +426,9 @@ $(function () {
                 chipNo: attr.chipNo
             },
             function (response) {
-                console.log(response.responseText)
-                if (/L30337-imgCompanion/.test(response.responseText)) {
-                    var images = $('body').append(response.responseText).find('img.L30337-imgCompanionIcon')
+                console.log(response)
+                if (/L30337-imgCompanion/.test(response)) {
+                    var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
                     if (images.length > 0) {
                         images.draggable({
                             cursor: 'copy',
@@ -477,8 +477,8 @@ $(function () {
             var chip = $(event.target)
             var attr = L30337.getChipCustomAttributes(chip)
 
-            if (attr.id == L30337Model.draggingData.id) {
-                biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo)
+            if (L30337Model.draggingData.chipType == '2' && attr.id == L30337Model.draggingData.id) {
+                biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.areaCode)
             }
 
             L30337Model.draggingData = {}
