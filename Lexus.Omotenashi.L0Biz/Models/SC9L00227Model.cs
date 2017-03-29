@@ -46,5 +46,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 詳細画面共通ヘッダモデル
         /// </summary>
         public OC9L00229Model DetailCommonHeader { get; set; }
+
+        /// <summary>
+        /// 来店目的情報リスト
+        /// </summary>
+        public List<PurposeModel> PurposeList { get; set; }
     }
 }

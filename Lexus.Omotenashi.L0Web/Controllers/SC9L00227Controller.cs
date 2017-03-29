@@ -12,7 +12,7 @@ using System.Web.Mvc;
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
     /// <summary>
-    /// 予約登録コントローラ
+    /// 予約確認コントローラ
     /// </summary>
     public class SC9L00227Controller : BaseController<SC9L00227Model>
     {
@@ -47,24 +47,24 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
-                // モデル作成
-                // プッシュID登録
-                if (this.Model != null)
-                {
-                    this.Model.PushUserId = FuncId + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
-                }
+                Model.CdKaisya = UserInfo.CdKaisya;
+                Model.CdTenpo = UserInfo.CdSyozoTen;
+                Model.CdCstmr = GetId("CdCstmr");
+                Model.CdVcl = GetId("CdVcl");
+                Model.CdYoyaku = GetId("CdYoyaku");
 
-                this.Model.CdKaisya = UserInfo.CdKaisya;
-                this.Model.CdTenpo = UserInfo.CdSyozoTen;
-                this.Model.CdCstmr = GetId("CdCstmr");
-                this.Model.CdVcl = GetId("CdVcl");
-                this.Model.CdYoyaku = GetId("CdYoyaku");
+                Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}",
+                    Model.CdCstmr, Model.CdVcl, Model.CdYoyaku));
 
-                this.Model.DetailCommonHeader = this.Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(11, 3408, 11, 11, this.Model.CdTenpo);
+                Model.DetailCommonHeader = Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
+                    GetNullableId(Model.CdYoyaku),
+                    null,
+                    GetNullableId(Model.CdVcl),
+                    GetNullableId(Model.CdCstmr),
+                    Model.CdTenpo);
 
-                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
             }
@@ -91,6 +91,23 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
+        /// IDが0の場合はnullとして扱う
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        private decimal? GetNullableId(decimal id)
+        {
+            if (id == 0)
+            {
+                return null;
+            }
+            else
+            {
+                return id;
+            }
+        }
+
+        /// <summary>
         /// データを読み込みます。
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -106,6 +123,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId));
 
             var model = new SC9L00227Model();
+            model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, null);
             // TODO: データ取得
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
@@ -113,35 +131,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
-        }
-
-        /// <summary>
-        /// 配下のパーシャルのサービスを呼び出し、予約登録画面の入力内容を保存する
-        /// </summary>
-        /// <returns>正常終了時は"OK"</returns>
-        public object AllCommit()
-        {
-            try
-            {
-                var watch = Stopwatch.StartNew();
-                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
-                var person = JsonConvert.DeserializeObject<CustomerDetailsPersonModel>(str);
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.Holder.CdCstmr, person.CdRtt));
-
-                this.Context.Start();
-                // TODO:配下のサービスを呼んで登録を行う
-                this.Context.Success();
-
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-                return string.Format("OK:{0},{1}", person.Holder.CdCstmr, person.User.CdCstmr); // TODO:何を返せばよいのか。
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-                Log.Error(ex);
-                return ex.Message;
-            }
         }
         #endregion
     }

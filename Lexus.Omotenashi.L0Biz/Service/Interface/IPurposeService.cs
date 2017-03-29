@@ -29,6 +29,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         List<OtherMokutekiMasterModel> GetOtherMokutekiMasterList(string cdKaisya, string cdTenpo);
 
         /// <summary>
+        /// 時間表示間隔を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        int GetTimeInterval(string cdKaisya, string cdTenpo);
+
+        /// <summary>
         /// 来店目的情報リストを取得します。
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
