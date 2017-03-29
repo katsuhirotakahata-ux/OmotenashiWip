@@ -2,12 +2,12 @@ $(function () {
     
     LoadFaceArea(false);
 
-    LoadLinkedFaceChipData($("#CdRtt").val());
+    LoadLinkedFaceChipData($("#displayMode").val());
 
     LoadTenpoFloorData();
 
     // キャンセルボタン押下
-    $('#cancelBtn').on('click', function (e) {
+    $('.btn-box-left').on('click', function (e) {
 
         // ローディングアイコン表示
         ShowLoading();
@@ -17,8 +17,7 @@ $(function () {
     });
 
     // 登録ボタン押下
-    $('#registBtn').on('click', function (e) {
-
+    $('.btn-box-right').on('click', function (e) {
         // ローディングアイコン表示
         ShowLoading();
 
@@ -26,9 +25,33 @@ $(function () {
 
     });
 
+    // ご本人/お連れ様切り替えボタン押下
+    $('.button').on('click', function (e) {
+        var datailList = $("features-listbox").find("li")
+
+        // ローディングアイコン表示
+        ShowLoading();
+
+        CloseLoading();
+    });
+
     $('.closebtn').on('click', function (e) {
         // popUpクローズ処理
         ClosePopUp(null);
+    });
+
+    //顔認識エリアから紐付け済みエリアにdrag&drop
+    $('.features-listbox').droppable({
+        accept: ".UnLinkFaceChip",
+        tolerance: 'intersect',
+        hoverClass: 'dropTarget',
+        drop: function (event, ui) {
+            var draggableChip = ui.draggable;
+            //紐付け動作
+            //・・
+            //・・・
+            //・・・・
+        }
     });
 });
 
@@ -75,9 +98,21 @@ function LoadFaceArea(isDispLoading) {
         $("#faceListLoading").show();
     }
 
+    if ($("#displayMode").val() == "1") {
+        var customerList = parent.SC9L20115.GetCustomerList();
+    }
+
+    var kaoTutiIdList = [];
+    if (customerList != null) {
+        for (var i = 0; i < customerList.KyakuList.length; i++) {
+            kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
+        }
+    }
+
     // 顔情報エリア情報取得        
     var postParam = {
-        cameraList: GetDispFaceCameraInfo()
+        cameraList: GetDispFaceCameraInfo(),
+        kaoTutiIdList: kaoTutiIdList
     };
 
     $.ajax({
@@ -85,6 +120,7 @@ function LoadFaceArea(isDispLoading) {
         cache: false,
         url: "/SC9L00242/ReloadFaceArea",
         data: postParam,
+        traditional: true,
         success: function (data) {
             $(".popup-comstore-listbox").html(data);
             $("#faceListLoading").hide();
@@ -94,18 +130,31 @@ function LoadFaceArea(isDispLoading) {
 
 
 // 紐付済みの顔画像情報をロード
-function LoadLinkedFaceChipData(cdRtt) {
+function LoadLinkedFaceChipData(displayMode) {
     // ローディングアイコン
     $("#LinkedListLoading").show();
 
+    if (displayMode == "1") {
+        var customerList = parent.SC9L20115.GetCustomerList();
+    }
+
+    var kaoTutiIdList = [];
+    if(customerList != null){
+        for (var i = 0; i < customerList.KyakuList.length; i++) {
+            kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
+        }
+    }
+
     var postParam = {
-        cdRtt: cdRtt
+        cdRtt: customerList.ctRtt,
+        kaoTutiIdList: kaoTutiIdList
     };
 
     $.ajax({
         type: "POST",
         cache: false,
         url: "/SC9L00242/ReloadLinkedFaceInfo",
+        traditional: true,
         data: postParam,
         success: function (data) {
             $(".features-listbox").html(data);

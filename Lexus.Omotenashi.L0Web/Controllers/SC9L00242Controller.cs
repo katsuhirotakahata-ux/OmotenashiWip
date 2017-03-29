@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        public ActionResult ReloadFaceArea(string[] cameraList)
+        public ActionResult ReloadFaceArea(string[] cameraList, decimal[] kaoTutiIdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -107,11 +107,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             try
             {
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                var facelist = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
 
                 SC9L00242FaceAreaData data = new SC9L00242FaceAreaData
                 {
-                    FaceChipList =
-                        l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList)
+                    FaceChipList = facelist.Where(t => !kaoTutiIdList.Any(p => p == t.CdKaotuti)).ToList()
                 };
 
                 this.Model.FaceAreaData = data;
@@ -141,8 +141,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
+                // 来店通知IDに紐付くデータを設定
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+
+                // D&Dにて受け取った顔通知IDに紐付くデータを設定
+                List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
+                this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 

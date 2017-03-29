@@ -903,3 +903,6 @@ ul {
 	background-size: 165px 37px;
 }
 
+.dropTarget {
+    box-shadow: 0px 0px 0px 3px lawngreen;
+}

@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        public ActionResult ReloadFaceArea(string[] cameraList)
+        public ActionResult ReloadFaceArea(string[] cameraList, decimal[] kaoTutiIdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -107,11 +107,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
-
+                var facelist = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
+               
                 SC9L00242FaceAreaData data = new SC9L00242FaceAreaData
                 {
-                    FaceChipList =
-                        l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList)
+                    FaceChipList = facelist.Where(t => !kaoTutiIdList.Any(p => p == t.CdKaotuti)).ToList()
                 };
 
                 this.Model.FaceAreaData = data;
