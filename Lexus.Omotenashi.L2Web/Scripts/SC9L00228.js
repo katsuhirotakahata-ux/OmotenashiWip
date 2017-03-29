@@ -94,6 +94,7 @@ SC9L00228.loadAll = function(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd)
     success: function(data) {
       // 全データの読み込みが完了
       SC9L00228.setData(data);
+      OC9L00230.setData(data);
       SC9L00228.hideLoading();
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
@@ -424,6 +425,9 @@ SC9L00228.getData = function() {
   data.CdRtt = SC9L00228.rttCd ? SC9L00228.rttCd : 0;
 
   data.PurposeList = SC9L00228.getPurposeData();
+  data.GoyomeiList = OC9L00230.goyomeiList;
+  data.TransferOfList = OC9L00230.transferOfList;
+  data.CautionList = OC9L00230.cautionList;
 
   return data;
 };
