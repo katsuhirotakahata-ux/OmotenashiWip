@@ -43,6 +43,7 @@ var SC9L30339;
         /**
          * ダイアログ初期表示
          * @param {String}   aTitle         - タイトル
+         * @param {Datetime} aDateTime      - 指定日付
          * @param {String}   aLeftBtnWord   - 左ボタン文言
          * @param {String}   aRightBtnWord  - 右ボタン文言
          * @param {Function} aLeftCallBack  - 左ボタンコールバック関数
@@ -52,17 +53,32 @@ var SC9L30339;
          * @param {Number}   aDateRange     - 日付範囲（0:今日以降1年間、1:初期日時を中心に1年間）
          * @param {Number}   aReadOnly      - 読取専用フラグ
          */
-        openTimeDialog: function (aTitle, aLeftBtnWord, aRightBtnWord,
+        openTimeDialog: function (aTitle, aDatetime, aLeftBtnWord, aRightBtnWord,
                                   aLeftCallBack, aRightCallBack, aId, aInterval, aDataRange, aReadOnly) {
 
+            //引数確認
+            var title = (aTitle) ? aTitle : "";                                         //タイトル
+            var targetDt = (aDatetime && typeof aDatetime === "object")
+                                ? aDatetime : new Date();                               //指定日付(なければ今の日時を格納)
+            var leftBtnWord = (aLeftBtnWord) ? aLeftBtnWord : "";                       //左ボタン文言
+            var rightBtnWord = (aRightBtnWord) ? aRightBtnWord : "";                    //右ボタン文言
+            var leftCallBack = (aLeftCallBack || typeof aLeftCallBack != "function")    //左ボタンコールバック関数
+                                ? aLeftCallBack : function () { return; };
+            var rightCallBack = (aRightCallBack || typeof aRightCallBack != "function")
+                                ? aRightCallBack : function () { return; };             //右ボタンコールバック関数
+            var id = (aId) ? aId : "drumroll";                                          //ドラムロールID
+            var interval = (aInterval) ? aInterval : 15                                 //分の表示間隔
+            var dataRange = (aDataRange) ? aDataRange : 0                               //日付範囲
+            var readOnly = (aReadOnly) ? aReadOnly : 0                                  //読み取り専用フラグ
+
             //ダイアログに表示する要素を作成
-            SC9L30339.createDialogElm(aId);
+            SC9L30339.createDialogElm(id);
 
             //ダイアログ表示
-            var dlg = SC9L30339.dispDialog(aTitle, aLeftBtnWord, aRightBtnWord, aLeftCallBack, aRightCallBack);
+            var dlg = SC9L30339.dispDialog(title, leftBtnWord, rightBtnWord, leftCallBack, rightCallBack);
 
             //ドラムロール内容生成
-            initDatetimeDrumroll(aId, SC9L30339.increaseNearTime(aInterval), aInterval, aDataRange, aReadOnly);
+            initDatetimeDrumroll(id, SC9L30339.increaseNearTime(targetDt, interval), interval, dataRange, readOnly);
 
         },
 
@@ -112,8 +128,14 @@ var SC9L30339;
             //ボタン設定オブジェクト
             var btnConfig = {}
             //ボタンオブジェクトに文言とコールバック関数を追加
-            if(aLeftBtnWord) btnConfig[aLeftBtnWord]   = onClickDlgBtn(aLeftCallBack, 0);     //左ボタン
-            if(aRightBtnWord) btnConfig[aRightBtnWord] = onClickDlgBtn(aRightCallBack, 1);    //右ボタン
+            if (aLeftBtnWord) btnConfig[aLeftBtnWord] = onClickDlgBtn(aLeftCallBack, 0);        //左ボタン
+            if (aRightBtnWord) btnConfig[aRightBtnWord] = onClickDlgBtn(aRightCallBack, 1);     //右ボタン
+
+            //左ボタン・右ボタン共に存在しないとき"閉じる"ボタンを追加
+            if (!aLeftBtnWord && !aRightBtnWord) btnConfig["閉じる"]
+                                            = onClickDlgBtn(function () { return;}, 0);
+
+
 
             //ダイアログ表示
             var dlg = $(".dlgContent").dialog({
@@ -133,17 +155,15 @@ var SC9L30339;
 
         /**
          * 現在時刻に分の表示間隔を加算
+         * @param  {Datetime} aDatetime - 指定日付
          * @param  {Number}   aInterval - 分の表示間隔
          * @return {Datetime} 現在時刻 + 分の表示間隔
          */
-         increaseNearTime: function (aInterval) {
-            //現在日時
-            var nDate = new Date();
-
+         increaseNearTime: function (aDateTime, aInterval) {
             //分の表示間隔で割り切れるときは現在時刻を返す
-            return (nDate.getMinutes() % aInterval === 0)
-                        ? nDate
-                        : nDate.setMinutes(nDate.getMinutes() + aInterval);
+            return (aDateTime.getMinutes() % aInterval === 0)
+                        ? aDateTime
+                        : aDateTime.setMinutes(aDateTime.getMinutes() + aInterval);
          },
 
 

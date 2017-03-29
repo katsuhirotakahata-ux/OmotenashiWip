@@ -105,6 +105,6 @@
     .timeDlg .ui-dialog-buttonset .ui-button:first-child {
         float:left;
     }
-    .timeDlg .ui-dialog-buttonset .ui-button:last-child {
+    .timeDlg .ui-dialog-buttonset .ui-button:nth-child(2) {
         float:right;
     }
