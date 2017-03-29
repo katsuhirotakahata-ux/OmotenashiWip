@@ -652,7 +652,7 @@ visitNotifyList */
 }
 
 .cstName-Mei {
-    width: 230px;
+    max-width: 220px;
     float: left;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
@@ -660,6 +660,7 @@ visitNotifyList */
 .cstName-Keisyo {
     font-size: 20px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    margin-left: 10px;
 }
 
 .cstKeisyo{

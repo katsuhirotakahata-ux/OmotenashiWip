@@ -838,15 +838,27 @@
     min-width: 400px;
 }
 .reservation-information-kana {
+    width: 370px;
 	height: 30px;
 	font-size: 30px;
 	line-height: 1;
 }
 .reservation-information-shimei {
+    width: 370px;
 	height: 70px;
-	font-size: 57px;
+	font-size: 46px;
 	line-height: 1.4;
 	letter-spacing: 3px;
+    float: left;
+}
+
+.reservation-information-shimei-val {
+    max-width: 370px;
+	height: 70px;
+	font-size: 46px;
+	line-height: 1.4;
+	letter-spacing: 3px;
+    float: left;
 }
 .reservation-information-shimei span {
     font-size: 30px;
@@ -862,14 +874,17 @@
 	width: 310px;
 }
 .reservation-information-car-number {
+    width: 310px;
 	height: 36px;
 	font-size: 24px;
 }
 .reservation-information-car-position {
+    width: 310px;
 	height: 89px;
 	font-size: 25px;
 	color: #daba24;
 	line-height: 1.2;
+    overflow: hidden;
 }
 .reservation-information-store {
 	float: left;
@@ -966,6 +981,7 @@
 	min-width: 160px;
 	font-size: 44px;
 	letter-spacing: 4px;
+    max-width: 360px;
 }
 .reservation-information-carinfo-color {
 	float: left;
@@ -1059,3 +1075,8 @@
 }
 
 
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
