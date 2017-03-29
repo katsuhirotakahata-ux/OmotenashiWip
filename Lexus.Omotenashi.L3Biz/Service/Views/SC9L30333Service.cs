@@ -359,7 +359,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
         public int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck)
         {
-            return ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp.ToCommonKey(), rttId, delayCheck, compCheck);
+            return ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rttId, delayCheck, compCheck);
         }
 
         #endregion API呼び出し

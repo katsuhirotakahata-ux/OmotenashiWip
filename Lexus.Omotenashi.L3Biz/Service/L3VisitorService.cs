@@ -160,16 +160,25 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="delay"></param>
         /// <param name="report"></param>
         /// <returns></returns>
-        public int SetWorkCompleteStatus(string funcId, CommonKey ck, decimal rttId, string delay, string report)
+        public int SetWorkCompleteStatus(string funcId, CommonParameter cp, decimal rttId, string delay, string report)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(funcId, UserId));
 
             var dto = new TodoHistoryT_DTO(funcId, UserId);
             dto.KbYotei = delay;
             dto.KbKanryo = report;
-            dto.CdKaisya = ck.KaisyaCd;
-            dto.CdTenpo = ck.TenpoCd;
+            dto.CdKaisya = cp.cdKaisya;
+            dto.CdTenpo = cp.cdTenpo;
             dto.CdRtt = rttId;
+
+            var now = DateTime.Now;
+            dto.DtSakusei = now;
+            dto.DtKosin = now;
+
+            dto.CdSksisya = UserId;
+            dto.CdKsnsya = UserId;
+            dto.CdSksikino = funcId;
+            dto.CdKsnkino = funcId;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(funcId, UserId, dto.TableName + "-CountRow"));
             var count = DbContext.CountRow<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
@@ -183,7 +192,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 DbContext.Update<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
-            ServiceContext.L3PushNotify.SendNotifyTodo(funcId, ck, rttId);
+            ServiceContext.L3PushNotify.SendNotifyTodo(funcId, cp.ToCommonKey(), rttId);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(funcId, UserId));
             return ReturnCode.SUCCESS;

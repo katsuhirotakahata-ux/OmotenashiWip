@@ -173,6 +173,11 @@ var L30333Model
                     break;
             }
             L30337.setWarning(chip)
+        },
+
+        resetChipEvent: function (chip) {
+            L30333.setDraggable(chip)
+            L30333.resetChipEvent()
         }
     }
 
@@ -201,8 +206,8 @@ var L30333Model
                         parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
                     }
                     parentElm.append(ret)
-                    L30333.setDraggable(L30333.getChipElement(rttId, chipNo))
-                    L30337.resetChipEvent()
+                    var chip = L30333.getChipElement(rttId, chipNo)
+                    L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd)
                 })
         }
@@ -219,9 +224,9 @@ var L30333Model
                     chipNo: chipNo
                 })
             p.done(function (ret) {
-                L30333.getChipElement(rttId, chipNo).html(ret)
-                L30333.setDraggable(L30333.getChipElement(rttId, chipNo))
-                L30337.resetChipEvent()
+                var chip = L30333.getChipElement(rttId, chipNo);
+                chip.html(ret)
+                L30333.resetChipEvent(chip)
                 L30333.sortLocalChip(areaCd)
             })
         }
@@ -298,6 +303,19 @@ var L30333Model
                     chipNo: chipNo,
                     cstmrId: cstmrId,
                     areaCd: areaCd
+                })
+        }
+
+        /**
+         * 作業完了報告ステータス更新
+         */
+        self.setWorkStat = function (rttId, chipNo, delay, comp) {
+            var p = L3Common.post(L30333Model.Setting.Action.SET_COMP_STAT,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo,
+                    delayCheck: delay,
+                    compCheck: comp
                 })
         }
     }
@@ -377,20 +395,19 @@ $(function () {
     // PUSH通知キュー監視開始
     gPushQueue.StartMonitor()
 
+    // ドラッグイベント初期化
     L30333.setDraggable($('.L30337-divChip'))
 
+    // 同伴者パネル取得
     $('.L30337-divChip').each(function (index, element) {
-        var attr = L30337.getChipCustomAttributes($(element));
+        var attr = L30337.getChipCustomAttributes($(element))
         if (attr.companionCount == 0)
             return
 
-        L3Common.post(L30333Model.Setting.Action.GET_COMPANION_DATA,
+        L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
             {
                 rttId: attr.id,
                 chipNo: attr.chipNo
-            },
-            function (response) {
-                console.log('success')
             },
             function (response) {
                 console.log(response.responseText)
@@ -414,14 +431,38 @@ $(function () {
                         L30337.resetChipEvent()
                     }
                 }
-            });
-    });
+            })
+    })
+    // ダブルクリックイベントコールバック設定
+    L30337.ShowDetailView = function (id, chipNo) {
+        // TODO: 詳細表示
+    }
+    // 警告タップイベントコールバック設定
+    L30337.RecognizeWarning = function (id, chipNo, type) {
+        switch (type) {
+            case L30337Const.WARNING_TYPE.C_NONE:
+                break;
+            case L30337Const.WARNING_TYPE.C_COMPLETED:
+                biz.setWorkStat(id, chipNo, '1', '1')
+                break;
+            case L30337Const.WARNING_TYPE.C_DELAYED:
+                biz.setWorkStat(id, chipNo, '1', '0')
+                break;
+            case L30337Const.WARNING_TYPE.C_TEA_TIME:
+                break;
+        }
+    }
 
     // チップへのドロップ
     $('.L30337-divChip').droppable({
         accept: '.L30337-divChip',
         drop: function (event, ui) {
-            biz.mergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo)
+            var chip = $(event.target)
+            var attr = L30337.getChipCustomAttributes(chip)
+
+            if (attr.id == L30337Model.draggingData.id) {
+                biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo)
+            }
 
             L30337Model.draggingData = {}
             event.stopPropagation()

@@ -480,8 +480,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                Context.Start();
                 var ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, delayCheck, compCheck);
+                Context.Success();
                 return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                return Json(-1);
             }
             finally
             {
