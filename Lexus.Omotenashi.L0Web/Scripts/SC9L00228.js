@@ -51,6 +51,11 @@ SC9L00228.mokutekiMasterList = new Array();
 SC9L00228.timeInterval = 15;
 
 /**
+ * SMBサービス情報
+ */
+SC9L00228.purposeSmb = null;
+
+/**
  * データを一括で読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -166,6 +171,12 @@ SC9L00228.hideLoading = function() {
 SC9L00228.SMB_CD = '10';
 
 /**
+ * SMB予約（サービス）のクラス名
+ * @const {string}
+ */
+SC9L00228.SMB_CLASS = 'smb';
+
+/**
  * 商談の来店目的コード
  * @const {string}
  */
@@ -274,6 +285,9 @@ SC9L00228.SERVICE_CLASS = 'service';
  */
 SC9L00228.getPurposeClass = function(mokutekiCd) {
   switch (mokutekiCd) {
+    case SC9L00228.SMB_CD:
+      return SC9L00228.SMB_CLASS;
+
     case SC9L00228.OPPORTUNITY_CD:
       return SC9L00228.OPPORTUNITY_CLASS;
 
@@ -322,6 +336,7 @@ SC9L00228.getPurposeName = function(mokutekiCd) {
  * 来店目的クラスリスト
  */
 SC9L00228.purposeClassList = new Array(
+  SC9L00228.SMB_CLASS,
   SC9L00228.OPPORTUNITY_CLASS,
   SC9L00228.TESTDRIVE_CLASS,
   SC9L00228.DELIVERYCAR_CLASS,
@@ -368,6 +383,9 @@ SC9L00228.setData = function(data) {
   SC9L00228.initPurposeButton(data);
   SC9L00228.initOtherButtons(data.OtherMokutekiMasterList);
 
+  // 来店日時ドラムロール初期化
+  initDatetimeDrumroll('visitdatetime-ctl', null, SC9L00228.timeInterval, 0, false);
+
   // P利用の戻り時間ドラムロール初期化
   var panel = SC9L00228.getPurposePanel(SC9L00228.PUSE_CLASS);
   panel.show();
@@ -403,6 +421,10 @@ SC9L00228.initPurposeButton = function(data) {
 
   // 来店目的がサービスの場合、目的ボタンは全て非表示
   // TODO: 複数目的対応時に修正する
+  if (data.PurposeList.length == 1 &&
+    data.PurposeList[0].CdMokuteki == SC9L00228.SMB_CD) {
+    return;
+  }
 
   for (var i = 0; i < data.MokutekiMasterList.length; i++) {
     var purposeClass = SC9L00228.getPurposeClass(data.MokutekiMasterList[i].CdMokuteki);
@@ -442,6 +464,10 @@ SC9L00228.setPurposeData = function(purposeList) {
 SC9L00228.setPurposeDataTo = function(purposeClass, purposeData) {
   SC9L00228.setRaitenDateTime(purposeData);
   switch (purposeClass) {
+    case SC9L00228.SMB_CLASS:
+      SC9L00228.setPurposeDataSMB(purposeData);
+      break;
+
     case SC9L00228.OPPORTUNITY_CLASS:
       SC9L00228.setPurposeDataOpportunity(purposeData);
       break;
@@ -550,8 +576,8 @@ SC9L00228.setRaitenDateTime = function(purposeData) {
   }
 
   // 日付ドラムへ日時設定
-  if (SC9L00228.rttCd > 0) {
-    // 来店通知は1分間隔で読取専用
+  if (SC9L00228.rttCd > 0 || purposeData.CdMokuteki == SC9L00228.SMB_CD) {
+    // 来店通知・SMB予約は1分間隔で読取専用
     initDatetimeDrumroll('visitdatetime-ctl', SC9L00228.raitenDateTime, 1, 1, true);
   } else {
     // 予約は指定間隔で変更可能
@@ -749,6 +775,37 @@ SC9L00228.getCommonPurposeData = function() {
 
   return data;
 };
+
+// ========================================================
+// SMB関連処理
+// ========================================================
+
+/**
+ * SMBのデータを設定します。
+ * @param {Object} data - SMBデータ
+ */
+SC9L00228.setPurposeDataSMB = function(data) {
+  SC9L00228.purposeSmb = data;
+  $('.smb-info-title').text(data.MjMokup);
+  if (data.Service) {
+    var table = SC9L00228.createInfoTable();
+    // 担当TS
+    if (data.Service.KjMeka) {
+      SC9L00228.addInfoRow(table, '担当TS', data.Service.KjMeka);
+    }
+    // 引渡予定時刻
+    var hikiDate = SC9L00228.parseDate(data.Service.DdHkyotei, data.Service.TmHkyotei);
+    if (hikiDate) {
+      SC9L00228.addInfoRow(table, '引渡予定時刻', SC9L00228.formatDateTime(hikiDate));
+    }
+    // 代車
+    if (data.Service.MjDaisyame) {
+      SC9L00228.addInfoRow(table, '代車', data.Service.MjDaisyame);
+    }
+    $('.smb-info-box').append(table);
+  }
+};
+
 
 // ========================================================
 // 商談関連処理
@@ -1160,7 +1217,94 @@ SC9L00228.isInputedPurposeDataService = function() {
 };
 
 
+/**
+ * 情報テーブルを生成します。
+ * @return {Element} テーブル
+ */
+SC9L00228.createInfoTable = function() {
+  var table = $('<table></table>');
+  table.addClass('SC9L00227-info-table');
+  return table;
+};
 
+/**
+ * 情報テーブルに行を追加します。
+ * @param {Element} テーブル
+ * @param {string} title - タイトル
+ * @param {string} text - 内容
+ * @param {string} titleClass - タイトルのクラス名
+ * @param {string} textClass - 内容のクラス名
+ */
+SC9L00228.addInfoRow = function(table, title, text, titleClass, textClass) {
+  var th = $('<th></th>');
+  if (titleClass) {
+    th.addClass(titleClass);
+  }
+  th.text(title);
+
+  var td = $('<td></td>');
+  if (textClass) {
+    td.addClass(textClass);
+  }
+  td.text(text);
+
+  var tr = $('<tr></tr>');
+  tr.append(th);
+  tr.append(td);
+
+  table.append(tr);
+};
+
+/**
+ * 日時にパースします。
+ * @param {string} DD - yyyyMMdd
+ * @param {string} TM - HHmm
+ * @return {object} 日時
+ */
+SC9L00228.parseDate = function(DD, TM) {
+  if (DD && DD.length >= 8) {
+    var s = DD.substr(0, 4) + '/' + DD.substr(4, 2) + '/' + DD.substr(6, 2);
+    if (TM && TM.length >= 4) {
+      s = s + ' ' + TM.substr(0, 2) + ':' + TM.substr(2, 2);
+    }
+    return new Date(s);
+  }
+  return null;
+};
+
+/**
+ * 日時を yy'MM/dd HH:mm の形式に整形します。
+ * @param {Object} dateTime - 日時
+ * @return {string} 日付け文字列
+ */
+SC9L00228.formatDateTime = function(dateTime) {
+  return SC9L00228.formatDate(dateTime) + ' ' + SC9L00228.formatTime(dateTime);
+}
+
+/**
+ * 日付けを yy'MM/dd の形式に整形します。
+ * @param {Object} dateTime - 日時
+ * @return {string} 日付け文字列
+ */
+SC9L00228.formatDate = function(dateTime) {
+  var year = dateTime.getFullYear();
+  var month = dateTime.getMonth() + 1;
+  var date = dateTime.getDate();
+  var s = ('' + year).substr(-2) + "'" + ('0' + month).substr(-2) + '/' + ('0' + date).substr(-2);
+  return s;
+};
+
+/**
+ * 時刻を HH:mm の形式に整形します。
+ * @param {Object} dateTime - 日時
+ * @return {string} 時刻文字列
+ */
+SC9L00228.formatTime = function(dateTime) {
+  var hour = dateTime.getHours();
+  var minute = dateTime.getMinutes();
+  var s = ('0' + hour).substr(-2) + ':' + ('0' + minute).substr(-2);
+  return s;
+};
 
 
 $(function() {

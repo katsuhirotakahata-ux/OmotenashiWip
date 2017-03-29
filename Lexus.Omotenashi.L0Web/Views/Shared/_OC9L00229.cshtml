@@ -30,7 +30,7 @@
 				<ul>
                     <li>前回来店日：</li><li>@Model.GetDisplayValue(@Model.Zenkairaitenbi)</li>
                     <li>目的：</li><li>@Model.GetDisplayValue(@Model.Zenkairaitenmokuteki)</li>
-                    <li>リコール等：</li><li>@Model.GetDisplayValue(@Model.Campaign)</li></ul>
+                    <li>リコール等：</li><li>@Html.Raw(@Model.Campaign)</li></ul>
 			</div>
 			<div class="reservation-information-carinfo-iconbox02">
 				<div class="reservation-information-carinfo-icons02">

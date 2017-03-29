@@ -199,7 +199,9 @@ body {
 }
 
   .detailsbox-info .inner {
-    padding: 62px 53px 0 53px;
+    padding: 62px 33px 0 33px;
+    height: 700px;
+    overflow-y: auto;
   }
 
   .detailsbox-info table {
@@ -214,7 +216,7 @@ body {
     }
 
     .detailsbox-info table th {
-      width: 190px;
+      width: 210px;
       font-size: 34px;
       font-weight: normal;
       color: #cccccc;
@@ -224,8 +226,8 @@ body {
     }
 
     .detailsbox-info table td {
-      width: 632px;
-      font-size: 70px;
+      width: 652px;
+      font-size: 50px;
       font-weight: bold;
       color: #ffffff;
       padding: 22px 10px 18px 20px;
