@@ -130,8 +130,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 紐付け済みのデータ更新
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="kaoTutiIdList">顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt)
+        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt, decimal[] kaoTutiIdList)
         {
             try
             {

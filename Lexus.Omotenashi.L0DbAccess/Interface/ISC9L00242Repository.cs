@@ -14,86 +14,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface ISC9L00242Repository
     {
         /// <summary>
-        /// 顧客車両情報を取得
+        /// 顔通知IDに紐付くデータを取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録NO陸支名称</param>
-        /// <param name="noSyasyuKb">登録NO車種区分</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
         /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfoList(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel);
+        DataTable GetKaoTutiIdData(string kaisyaCd, string tenpoCd, decimal[] kaoTutiIdList);
 
         /// <summary>
-        /// 顧客車両情報を取得
+        /// グループIDに紐付くデータを取得
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録NO陸支名称</param>
-        /// <param name="noSyasyuKb">登録NO車種区分</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <param name="GroupId">グループID</param>
         /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForAi21(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr);
-       
-        /// <summary>
-        /// 顧客車両情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録NO陸支名称</param>
-        /// <param name="noSyasyuKb">登録NO車種区分</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr);
-
-        /// <summary>
-        /// 基幹、おもてなしSysの顧客・車両を検索する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録NO陸支名称</param>
-        /// <param name="noSyasyuKb">登録NO車種区分</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <param name="KnOkyakuse">カナ氏名（性）</param>
-        /// <param name="KnOkyakume">カナ氏名（名）</param>
-        /// <param name="KjOkyakum">漢字氏名</param>
-        /// <param name="NoTel">電話番号</param>
-        /// <returns>顧客・車両情報</returns>
-        DataTable GetCarAndCustomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel);
-       
-        /// <summary>
-        /// 顧客車両情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録NO陸支名称</param>
-        /// <param name="noSyasyuKb">登録NO車種区分</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr,string CdCstmr);
-
-        /// <summary>
-        /// ゲートカメラマスタ情報を取得する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="cameraList">除外カメラコードリスト</param>
-        /// <returns></returns>
-        DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string[] cameraList);
-
-        /// <summary>
-        /// 顧客車両情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="CdCstmr"></param>
-        /// <param name="CdVcl"></param>
-        /// <returns></returns>
-        DataTable GetCarAndCostomerInfo(string kaisyaCd, string CdCstmr, string CdVcl);
+        DataTable GetSameGroupIdData(string[] GroupId);
     }
 }
