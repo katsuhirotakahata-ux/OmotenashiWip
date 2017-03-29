@@ -59,6 +59,43 @@ SC9L00243.hideLoading = function () {
     $('#divLoadingIcon').hide();
 };
 
+/**
+ * データを一括で読み込みます。
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} cstmrCd - 顧客ID
+ * @param {number} vclCd - 車両ID
+ * @param {number} yoyakuId - 予約ID
+ * @param {number} rttCd - 来店通知ID
+ */
+SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd) {
+
+    SC9L00243.showLoading();
+
+    // 一括で読み込み
+    $.ajax({
+        type: 'POST',
+        url: SC9L00243.controllerPath + '/LoadAll',
+        data: {
+            'cstmrCd': cstmrCd,
+            'vclCd': vclCd,
+            'yoyakuId': yoyakuId,
+            'rttCd': rttCd,
+        },
+        success: function (data) {
+            // 全データの読み込みが完了
+            OC9L00230.setData(data);
+            SC9L00243.hideLoading();
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            // エラーが発生
+            console.error(XMLHttpRequest);
+            SC9L00243.confirmDialog('読込に失敗', SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            SC9L00243.hideLoading();
+        }
+    });
+};
+
 /////////////////////////////////////////////////////////////////////////
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
@@ -173,8 +210,12 @@ SC9L00243.commit = function () {
         Teicya: {
             Okonomi: $('#okonomiEdit').val()
         },
-        Json: SC9L00243.jsonObj
+        Json: SC9L00243.jsonObj,
+        GoyomeiList : OC9L00230.goyomeiList,
+        TransferOfList : OC9L00230.transferOfList,
+        CautionList: OC9L00230.cautionList
     };
+
     var result = $.ajax({
         type: 'POST',
         url: SC9L00243.controllerPath + '/Commit',

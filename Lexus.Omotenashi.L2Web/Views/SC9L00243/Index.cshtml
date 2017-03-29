@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00243.css")" />
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css")" />
 
     <!-- script -->
     @Scripts.Render("~/bundles/modernizr")
@@ -26,6 +27,7 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703271000")"></script>
 
     <script>
         // 引数退避
@@ -50,6 +52,9 @@
 
         // 来店者情報、呈茶情報やり取り用
         SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
+        
+        // ご用命、申し送り、留意事項読み込み
+        SC9L00243.loadAll(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId);
     </script>
 
     <style>
@@ -91,53 +96,7 @@
                 </div>
             </div>
             <div id="reservation-information-detailsbox03">
-                <div class="detailsbox-order02">
-                    <div class="tit infoIconMaintenance">ご用命</div>
-                    <div class="inner">
-                        <ul>
-                            <li>・タッチアップ</li>
-                            <li>・空気圧チェック</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="detailsbox-acceptance02">
-                    <div class="tit infoIconShin">申し送り</div>
-                    <div class="inner">
-                        <ul>
-                            <li>・GM挨拶</li>
-                            <li>15’07/01～</li>
-                            <li>・カレンダー渡す事</li>
-                            <li>今回のみ</li>
-                        </ul>
-                        <br clear="all">
-                    </div>
-                </div>
-                <div class="detailsbox-attention03">
-                    <div class="tit infoIcon">留意事項</div>
-                    <div class="inner">
-                        <ul>
-                            <li>・１Fラウンジ案内</li>
-                            <li>15’07/01</li>
-                            <li>・土足禁止</li>
-                            <li>16’07/02</li>
-                            <li>・来店時、トイレ綺麗に</li>
-                            <li>17’07/02</li>
-                            <li>・○○スタッフは接触NG</li>
-                            <li>&emsp;</li>
-                            <li>・１Fラウンジ案内</li>
-                            <li>15’07/01</li>
-                            <li>・土足禁止</li>
-                            <li>17’07/02</li>
-                            <li>・土足禁止</li>
-                            <li>17’07/02</li>
-                            <li>・土足禁止</li>
-                            <li>17’07/02</li>
-                            <li>・土足禁止</li>
-                            <li>17’07/02</li>
-                        </ul>
-                        <br clear="all">
-                    </div>
-                </div>
+                @Html.Partial("_OC9L00230")
             </div>
         </div>
         <div id="detailsbox-btn">
