@@ -1,3 +1,19 @@
+SC9L00242 = {
+    CONST: {
+        // Cookieのキー名称(表示対象ゲートカメラ)
+        KB_ZOKUGARA_HONNIN: '0',
+
+        // Cookieのキー名称(表示対象顔カメラ)
+        KB_ZOKUGARA_OTURE: '9',
+
+        // Cookieのキー名称(表示対象ゲートカメラ)
+        KB_ZOKUGARA_HONNIN_NAME: 'ご本人様',
+
+        // Cookieのキー名称(表示対象顔カメラ)
+        KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
+    }
+}
+
 $(function () {
     
     LoadFaceArea(false);
@@ -18,6 +34,7 @@ $(function () {
 
     // 登録ボタン押下
     $('.btn-box-right').on('click', function (e) {
+
         // ローディングアイコン表示
         ShowLoading();
 
@@ -26,13 +43,26 @@ $(function () {
     });
 
     // ご本人/お連れ様切り替えボタン押下
-    $('.button').on('click', function (e) {
-        var datailList = $("features-listbox").find("li")
+    $(document).on('click', '.button', function (e) {
+        
+        var list = $('.features-listbox').find('li');
+        list.each(function () {
+            $(this).find('#KbZokugara').val(SC9L00242.CONST.KB_ZOKUGARA_HONNIN);
+            $(this).find('.button').text('');
+            $(this).find('.button').removeClass('active');
+        });
 
-        // ローディングアイコン表示
-        ShowLoading();
+        $(this).text(SC9L00242.CONST.KB_ZOKUGARA_HONNIN_NAME);
+        $(this).addClass('active');
 
-        CloseLoading();
+        var count = 1;
+        list.each(function () {
+            if ($(this).find('.button').text() == '') {
+                $(this).find('#KbZokugara').val(SC9L00242.CONST.KB_ZOKUGARA_OTURE);
+                $(this).find('.button').text(SC9L00242.CONST.KB_ZOKUGARA_OTURE_NAME + count);
+                count++;
+            }
+        });
     });
 
     $('.closebtn').on('click', function (e) {
@@ -107,8 +137,11 @@ function LoadLinkedFaceChipData(displayMode) {
     // ローディングアイコン
     $("#LinkedListLoading").show();
 
+    var customerList;
     if (displayMode == "1") {
-        var customerList = parent.SC9L20115.GetCustomerList();
+        customerList = parent.SC9L20115.GetCustomerList();
+    } else if (displayMode == "2") {
+        customerList = parent.SC9L20149.GetCustomerList();
     }
 
     var kaoTutiIdList = [];
