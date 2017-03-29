@@ -63,8 +63,8 @@ $(function () {
                 tAreaCd: tAreaCd,
                 tFloorCd: tFloorCd
             };
-
-            $(".features-list li").each(function () {
+            var honninFlg = false;
+            $(".features-list li div.active").parent().each(function () {
                 var detailInfo = {
                     CdKaotuti: $(this).find("#KaoTutiId").val(),
                     CdKaotoroku: $(this).find("#KaoTourokuId").val(),
@@ -73,6 +73,27 @@ $(function () {
                     KbZokugara: $(this).find("#KbZokugara").val()
                 }
                 data["LinkedFaceChipDataList"].push(detailInfo);
+                honninFlg = true;
+            });
+
+            $(".features-list li").each(function () {
+                var KbZokugara = $(this).find("#KbZokugara").val();
+                if (KbZokugara != "0") {
+                    if (!honninFlg) {
+                        KbZokugara = "0"
+                        honninFlg = true;
+                    } else {
+                        KbZokugara = "9"
+                    }
+                    var detailInfo = {
+                        CdKaotuti: $(this).find("#KaoTutiId").val(),
+                        CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                        MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                        CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                        KbZokugara: KbZokugara
+                    }
+                    data["LinkedFaceChipDataList"].push(detailInfo);
+                }
             });
 
             $.ajax({
