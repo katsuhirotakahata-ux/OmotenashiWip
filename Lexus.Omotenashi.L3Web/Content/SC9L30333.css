@@ -191,63 +191,63 @@ body {
     height: 100%;
 }
 
-
 /******************************
     テーブルレイアウト Start
 *****************************/
-/*   1Fラウンジ   */
-.layout-table > tbody > tr:first-child > td:first-child > div.area {
-    max-height: 555px;
-    min-height: 555px;
+
+/** マージンキャンセル **/
+.layout-table > tbody > tr:nth-child(n+2) > td > div.area {
+    margin-top: -1px;
 }
-.layout-table > tbody > tr:first-child > td:first-child .area-table {
-    height: 517.5px;
+
+.layout-table > tbody > tr > td[rowspan = "1"] > div.area {
+    max-height: 150px;
+    min-height: 150px;
 }
-/*   商談ブース   */
-.layout-table > tbody >  tr:first-child > td:nth-child(2) > div.area {
-    max-height: 758px;
-    min-height: 758px;
+.layout-table > tbody > tr > td[rowspan = "1"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "1"] .area-chips {
+    height: 112.5px;
 }
-.layout-table > tbody >  tr:first-child > td:nth-child(2) .area-table {
-    height: 720.5px;
+.layout-table > tbody > tr > td[rowspan = "2"] > div.area{
+    max-height: 298px;
+    min-height: 298px;
 }
-/*   ショールーム   */
-.layout-table > tbody >  tr:first-child > td:nth-child(3) > div.area{
-    max-height: 303px;
-    min-height: 303px;
+.layout-table > tbody > tr > td[rowspan = "2"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "2"] .area-chips{
+    height: 260.5px;
 }
-/*   サービスデスク   */
-.layout-table > tbody >  tr:nth-child(3) > td:first-child > div.area{
-    margin-top: 3px;
-    max-height: 450px;
-    min-height: 450px;
+.layout-table > tbody > tr > td[rowspan = "3"] > div.area {
+    max-height: 458px;
+    min-height: 458px;
 }
-.layout-table > tbody >  tr:nth-child(3) > td:first-child .area-table{
-    height: 412.5px;
+.layout-table > tbody > tr > td[rowspan = "3"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "3"] .area-chips{
+    height: 421.5px;
 }
-/*   応接室・キッズ・喫煙所   */
-.layout-table > tbody >  tr:nth-child(5) > td > div.area{
-    margin-top: -52px;
-    max-height: 200px;
-    min-height: 200px;
+.layout-table > tbody > tr > td[rowspan = "4"] > div.area {
+    max-height: 605px;
+    min-height: 605px;
 }
-/*   プレゼンルーム・ファーストコンタクトルーム   */
-.layout-table > tbody > tr:nth-child(6) > td > div.area{
-    margin-top: 3px;
-    max-height: 146px;
-    min-height: 146px;
+.layout-table > tbody > tr > td[rowspan = "4"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "4"] .area-chips {
+    height: 567.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "5"] > div.area {
+    max-height: 759px;
+    min-height: 759px;
+}
+.layout-table > tbody > tr > td[rowspan = "5"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "5"] .area-chips {
+    height: 721.5px;
 }
 /*   退店   */
 .layout-table > tbody > tr:nth-child(6) > td:nth-child(3) > div#out-btn {
-    margin-top: 3px;
-    max-height: 146px;
-    min-height: 146px;
+    margin-top: -1px;
 }
 
-/******************************
-    テーブルレイアウト End
-*****************************/
-
+/*******************************
+/*    テーブルレイアウト End
+/******************************/
 
 .L30337-divChip {
     flex: 0 0 auto;
