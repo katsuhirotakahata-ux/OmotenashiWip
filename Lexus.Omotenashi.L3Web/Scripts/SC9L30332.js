@@ -38,6 +38,9 @@ var L30332Const;
         SC_CHIP: ".ScStaffChip",                // SCチップタグのターゲット
 
         POPUP: 'popupFrame',
+
+        FLOOR_HEIGHT: '855px'                   // フロアの表示域（高さ）の指定
+
     },
 
     /**
@@ -251,9 +254,14 @@ var L30332Const;
                 tFloorChipArea.append(this).trigger("create");
             });
 
+            //スクロール対応の為のheight指定
+            $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
+
+
             // htmlの再描画
             var el = $(tFloorChipArea).get(0);
             el.innerHTML = el.innerHTML;
+
         },
         
         // フロア情報を更新する        
