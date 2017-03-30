@@ -1544,6 +1544,10 @@
 	height: 25px;
 }
 
+.detailsbox-comstore .faceImg {
+    width: 110px;
+    height: auto;
+}
 /*呈茶情報*/
 .detailsbox-tea {
 	position: relative;

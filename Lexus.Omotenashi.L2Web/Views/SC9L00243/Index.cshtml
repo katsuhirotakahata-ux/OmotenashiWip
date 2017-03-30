@@ -39,6 +39,7 @@
         SC9L00243.modeG = '@Model.ModeG';
         SC9L00243.modeT = '@Model.ModeT';
         SC9L00243.modeR = '@Model.ModeR';
+        SC9L00243.modeC = '@Model.ModeC';
 
         // 予約ID
         SC9L00243.yoyakuCd = @Model.Reservation.CdYoyaku;
@@ -54,7 +55,7 @@
         SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
         
         // ご用命、申し送り、留意事項読み込み
-        SC9L00243.loadAll(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId);
+        SC9L00243.loadAll(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.modeG, SC9L00243.modeT, SC9L00243.modeR);
     </script>
 
     <style>
