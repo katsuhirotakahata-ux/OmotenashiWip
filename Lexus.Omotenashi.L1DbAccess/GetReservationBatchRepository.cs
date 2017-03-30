@@ -33,6 +33,21 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// 一回の検索で取得する件数
         /// </summary>
         const int pickCount = 1000;
+
+        /// <summary>
+        /// ソースシステムコード：ai21
+        /// </summary>
+        const int AI21_CODE = 1;
+
+        /// <summary>
+        /// ソースシステムコード：J
+        /// </summary>
+        const int J_CODE = 2;
+
+        /// <summary>
+        /// ソースシステムコード：NOA
+        /// </summary>
+        const int NOA_CODE = 3;
         #endregion
 
         /// <summary>
@@ -50,7 +65,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             var lstResult = new List<GetReservationBatchDTO>();
 
             //SMBストール予約DBから取得
-            LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 1).First();
+            LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == AI21_CODE).First();
             var lstSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
             if (lstSmb != null)
             {
@@ -58,7 +73,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             //ICJ来店予定DBから取得
-            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 2).First();
+            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == J_CODE).First();
             var lstIcropj1 = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
             if (lstIcropj1 != null)
             {
@@ -68,7 +83,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             //NOAへの接続文字列が設定されている場合、NOA.NA_T_JIKAI_KTDテーブルから取得
             if (!string.IsNullOrEmpty(noaConnection))
             {
-                LastestUpdateDTO noaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 3).First();
+                LastestUpdateDTO noaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == NOA_CODE).First();
                 var lstNoa = getReservationBatchFromNoa(CD_Kaisya, CD_Tenpo, DD_CurrentDate, noaLastUpdate.DtLastUpdatefrom, noaLastUpdate.DtLastUpdateto);
                 if (lstNoa != null)
                 {
@@ -801,6 +816,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S2.CD_HANKAISY");                                       //車両付加DB.販売会社
             sb.AppendLine(",S2.CD_HANTENPO");                                       //車両付加DB.販売店舗コード
             sb.AppendLine(",S2.MJ_SIYOSYA");                                        //車両付加DB.使用者
+            sb.AppendLine(",S2.KB_SYRYSKBT");                                       //車両付加DB.車両識別区分
             sb.AppendLine(",S1.MJ_FRAMEKAT");                                       //車両基本DB.フレーム型式
             sb.AppendLine(",S1.NO_FRAME");                                          //車両基本DB.フレームＮＯ
             sb.AppendLine(",S1.DT_KOSIN");                                          //顧客基本DB.更新日時
@@ -955,6 +971,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 reservation.CDHANKAISY = carinfo.CD_HANKAISY;               //車両付加DB.販売会社
                 reservation.CDHANTENPO = carinfo.CD_HANTENPO;               //車両付加DB.販売店舗コード
                 reservation.MJSIYOSYA = carinfo.MJ_SIYOSYA;                 //車両付加DB.使用者
+                reservation.KBSYRYSKBT = carinfo.KB_SYRYSKBT;               //車両付加DB.車両識別区分
                 reservation.MJFRAMEKAT = carinfo.MJ_FRAMEKAT;               //車両基本DB.フレーム型式
                 reservation.NOFRAME = carinfo.NO_FRAME;                     //車両基本DB.フレームＮＯ
                 reservation.KJTENTANMS = carinfo.KJ_TENTANMS;               //共通店舗DB.販売店舗名称

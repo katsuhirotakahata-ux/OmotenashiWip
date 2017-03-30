@@ -738,6 +738,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
             }
+            
+            //お客様属性登録
+            l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
         }
 
         /// <summary>
