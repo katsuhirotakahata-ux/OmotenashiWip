@@ -157,8 +157,24 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <returns></returns>
         IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo);
 
-        int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck);
+        /// <summary>
+        /// 作業報告完了
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="delayCheck"></param>
+        /// <param name="compCheck"></param>
+        /// <returns></returns>
+        int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, int chipNo, string delayCheck, string compCheck);
 
+        /// <summary>
+        /// 再呈茶
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsiji"></param>
+        /// <returns></returns>
         int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji);
 
         /// <summary>

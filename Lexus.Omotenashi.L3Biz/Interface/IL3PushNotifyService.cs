@@ -184,6 +184,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="kbTaiten"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorTenpoOut(string funcId, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten);
+
+        /// <summary>
+        /// 作業報告完了通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="reportKbn"></param>
+        /// <returns></returns>
+        PushResult SendNotifyWorkCompletedReport(string funcId, CommonParameter cp, decimal rtt, decimal noChip, string reportKbn);
         #endregion
 
         #region 統合管理

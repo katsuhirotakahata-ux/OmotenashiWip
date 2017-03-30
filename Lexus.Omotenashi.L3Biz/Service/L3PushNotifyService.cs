@@ -147,6 +147,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID: 4160  テーブルNo変更通知
             /// </summary>
             VISITOR_TENPO_TABLE = 4160,
+            /// <summary>
+            /// 通知ID: 4270  作業報告完了通知
+            /// </summary>
+            WORK_COMPLETED_REPORT = 4270,
             #endregion
 
             #region 来店情報管理
@@ -386,6 +390,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// <summary>
         /// 警告表示報告区分
         /// </summary>
+        /// <remarks>
+        /// 0: 作業完了
+        /// 1: 作業遅延
+        /// 2: 再呈茶
+        /// </remarks>
         public const string REPORT_KB = "reportKb";
 
         /// <summary>
@@ -1088,6 +1097,32 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return ret;
         }
+
+        /// <summary>
+        /// 作業報告完了通知送信
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="reportKbn"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyWorkCompletedReport(string funcId, CommonParameter cp, decimal rtt, decimal noChip, string reportKbn)
+        {
+            if (Util.IsNullOrEmpty(reportKbn))
+                return new PushResult(PushNotify.PARA_ERR);
+
+            var pushId = PushNotify.ID.WORK_COMPLETED_REPORT;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            param[PushNotify.RTT_CD] = rtt.ToString();
+            param[PushNotify.CHIP_NO] = noChip.ToString();
+            param[PushNotify.REPORT_KB] = reportKbn;
+
+            return SendNotify(pushId, funcId, cp, param);
+        }
+
         #endregion
 
         #region 統合管理

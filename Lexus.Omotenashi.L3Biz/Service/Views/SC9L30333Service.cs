@@ -360,9 +360,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="delayCheck"></param>
         /// <param name="compCheck"></param>
         /// <returns></returns>
-        public int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, string delayCheck, string compCheck)
+        public int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, int chipNo, string delayCheck, string compCheck)
         {
-            return ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rttId, delayCheck, compCheck);
+            Log.Trace(cp.TraceProgress("SetWorkCompleteStatus"));
+            var ret = ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rttId, delayCheck, compCheck);
+
+            string kbn = null;
+            if (delayCheck == "1" && compCheck == "1")
+            {
+                kbn = "0";
+            }
+            else if (delayCheck == "1" && compCheck == "0")
+            {
+                kbn = "1";
+            }
+
+            if (ReturnCode.SUCCESS == ret)
+                ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
+
+            return ret;
         }
 
         /// <summary>
@@ -375,7 +391,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji)
         {
-            return ServiceContext.L3Visitor.SetTsiji(FUNC_ID, cp, rttId, chipNo, tsiji);
+            var ret = ServiceContext.L3Visitor.SetTsiji(FUNC_ID, cp, rttId, chipNo, tsiji);
+            
+            if (ReturnCode.SUCCESS == ret)
+                ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+
+            return ret;
         }
 
         /// <summary>

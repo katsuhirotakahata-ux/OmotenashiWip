@@ -481,7 +481,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         [HttpPost]
-        public ActionResult SetWorkCompleteStatus(decimal rttId, string delayCheck, string compCheck)
+        public ActionResult SetWorkCompleteStatus(decimal rttId, int chipNo, string delayCheck, string compCheck)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -489,7 +489,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Context.Start();
-                var ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, delayCheck, compCheck);
+                var ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, chipNo, delayCheck, compCheck);
                 Context.Success();
                 return Json(ret);
             }
