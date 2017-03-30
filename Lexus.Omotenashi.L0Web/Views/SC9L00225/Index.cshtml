@@ -95,11 +95,12 @@
                   </li>
                   <li>
                       <select id="CdTantoSc" class="selectBox" size="1">
+                          <option value=""></option>
                           @if (Model.ScList != null)
                           {
                               foreach (var item in Model.ScList)
                               {
-                          <option value="@item.code">@item.value</option>
+                                    <option value="@item.code">@item.value</option>
                               }
                           }
                       </select>

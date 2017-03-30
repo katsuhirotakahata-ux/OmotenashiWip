@@ -139,34 +139,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         string[] fullname = siyosyaKn.Split(' ');
                         string firstname = fullname[0];
                         string secondname = string.Empty;
-
-                        foreach(var item in fullname){
-
-                            if (item.Length > 30)
-                            {
-                                //要素が30文字を超える場合は、単純分割
-                                firstname = siyosyaKn.Substring(0, 30);
-                                secondname = siyosyaKn.Substring(30);
-                                break;
-                            }
-                        }
-
-                        if (secondname.Equals(string.Empty))
+      
+                        if (fullname.Count() > 1)
                         {
+                            secondname = fullname[1];
                             if (fullname.Count() > 2)
                             {
-                                //要素が2を超える場合は、単純分割
-                                firstname = siyosyaKn.Substring(0, 30);
-                                secondname = siyosyaKn.Substring(30);
-                            }
-                            else
-                            {
-                                secondname = fullname[1];
+                                secondname += fullname[2];
                             }
                         }
-      
-                        update.KnOkyakuse = firstname.Trim();
-                        update.KnOkyakume = secondname.Trim();
+
+                        update.KnOkyakuse = firstname;
+                        update.KnOkyakume = secondname;
                     }
                     else
                     {
@@ -192,8 +176,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // おもてなし顧客基本を新規作成
                     this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(update));
 
-                    //顧客関連性を削除して登録
-                    this.DbContext.OmotenashiKokyaku.DeleteTVWL013T(CdVcl, CdCstmr);
+                    //顧客関連性を登録
                     this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, update.CdCstmr);
                 }
 

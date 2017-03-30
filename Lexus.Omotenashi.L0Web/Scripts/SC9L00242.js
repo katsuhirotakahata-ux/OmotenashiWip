@@ -32,8 +32,14 @@ $(function () {
     LoadTenpoFloorData();
      
     if ($("#displayMode").val() == "2") {
-        $(".destination-listbox").hide();
+        $(".destination-box").hide();
         $(".tit_destination").hide();
+        $("#features-destination-popup .tit_features").css("border-right", "0");
+        $("#features-destination-popup.popup02").css("width", "735px");
+        $("#features-destination-popup.popup02").css("background-size", "100% 100%");
+        $(".inner").css("margin-left", "10px");
+        $("#POPUP_SC9L00242", window.parent).css("left", "600px");
+        $("#POPUP_SC9L00242", window.parent).css("width", "735px");
     }
     // キャンセルボタン押下
     $('.btn-box-left').on('click', function (e) {
@@ -98,10 +104,11 @@ $(function () {
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: window.parent.SC9L00242.controllerPath + "Update",
+                url: window.parent.SC9L00242.controllerPath + "/Update",
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
+                    CloseLoading();
                     ClosePopUp(true);
                 }
             });
@@ -140,8 +147,9 @@ $(function () {
                 }
             });
             parent.SC9L00243.SetCustomerList(data);
+            CloseLoading();
+            ClosePopUp(true);
         }
-        CloseLoading();
 
     });
 
@@ -243,6 +251,7 @@ function LoadFaceArea(isDispLoading) {
         customerList = parent.SC9L20115.GetCustomerList();
     } else if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L00243) {
         customerList = parent.SC9L00243.GetCustomerList();
+        customerList.ctRtt = customerList.RttId;
     }
 
     var kaoTutiIdList = [];
@@ -281,7 +290,8 @@ function LoadLinkedFaceChipData(displayMode) {
     if (displayMode == "1") {
         customerList = parent.SC9L20115.GetCustomerList();
     } else if (displayMode == "2") {
-        customerList = parent.SC9L20149.GetCustomerList();
+        customerList = parent.SC9L00243.GetCustomerList();
+        customerList.ctRtt = customerList.RttId;
     }
 
     var kaoTutiIdList = [];
@@ -293,6 +303,7 @@ function LoadLinkedFaceChipData(displayMode) {
 
     var postParam = {
         cdRtt: customerList.ctRtt,
+        displayMode: displayMode,
         kaoTutiIdList: kaoTutiIdList
     };
 

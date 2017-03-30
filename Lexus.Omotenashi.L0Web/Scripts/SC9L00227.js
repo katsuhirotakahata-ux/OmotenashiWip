@@ -71,6 +71,7 @@ SC9L00227.loadAll = function(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId) {
     success: function(data) {
       // 全データの読み込みが完了
       SC9L00227.setData(data);
+      OC9L00230.setData(data);
       SC9L00227.hideLoading();
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {

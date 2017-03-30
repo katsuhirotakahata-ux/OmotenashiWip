@@ -176,7 +176,9 @@
     <Content Include="Content\SC9L00243.css" />
     <Content Include="Content\SC9L00242.css" />
     <Content Include="Image\button_blue.png" />
+    <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendarButton3.png" />
+    <Content Include="Image\calendarButton3_gray.png" />
     <Content Include="Image\calendarButton4.png" />
     <Content Include="Image\calendarDayButton.png" />
     <Content Include="Image\calendarDayButton2.png" />
@@ -336,12 +338,13 @@
     <Content Include="Image\no_image.png" />
     <Content Include="Image\OC9L00230_button.png" />
     <Content Include="Image\OC9L00230_calendar.png" />
-    <Content Include="Image\OC9L00230_caution.png" />
-    <Content Include="Image\OC9L00230_goyomei.png" />
     <Content Include="Image\OC9L00230_plus.png" />
-    <Content Include="Image\OC9L00230_pop.png" />
+    <Content Include="Image\OC9L00230_pop_black.png" />
+    <Content Include="Image\OC9L00230_pop_gray.png" />
+    <Content Include="Image\OC9L00230_pop_tit.png" />
     <Content Include="Image\OC9L00230_selectBox.png" />
-    <Content Include="Image\OC9L00230_transferOf.png" />
+    <Content Include="Image\pop_bg004.png" />
+    <Content Include="Image\pop_bg006.png" />
     <Content Include="Image\pop_bg007.png" />
     <Content Include="Image\pop_bg008.png" />
     <Content Include="Image\pop_bg009.png" />
@@ -349,6 +352,8 @@
     <Content Include="Image\textbox_tea_active.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Image\visitdate_select.png" />
+    <Content Include="Image\visitdate_select_check.png" />
     <Content Include="Scripts\Common.js" />
     <Content Include="Scripts\jquery.cookie.js" />
     <Content Include="Scripts\OC9L00203.js" />

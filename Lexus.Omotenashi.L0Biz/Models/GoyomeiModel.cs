@@ -26,6 +26,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdRtuke = dto.CdRtuke;
             CdGoyomei = dto.CdGoyomei;
             MjValue = dto.MjValue;
+            CdStatus = dto.CdStatus;
             if (dto.CdSksikino == "BC9L10104 ")
             {
                 KbSmb = 1;

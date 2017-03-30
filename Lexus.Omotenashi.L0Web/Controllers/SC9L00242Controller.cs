@@ -110,9 +110,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 var facelist = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
 
+                if (kaoTutiIdList != null)
+                {
+                    facelist = facelist.Where(t => !kaoTutiIdList.Any(p => p == t.CdKaotuti)).ToList();
+                }
+
                 SC9L00242FaceAreaData data = new SC9L00242FaceAreaData
                 {
-                    FaceChipList = facelist.Where(t => !kaoTutiIdList.Any(p => p == t.CdKaotuti)).ToList()
+                    FaceChipList = facelist
                 };
 
                 this.Model.FaceAreaData = data;
@@ -131,9 +136,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 紐付け済みのデータ更新
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="displayMode">画面表示モード</param>
         /// <param name="kaoTutiIdList">顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt, decimal[] kaoTutiIdList)
+        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt, string displayMode, decimal[] kaoTutiIdList)
         {
             try
             {
@@ -142,13 +148,23 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                // 来店通知IDに紐付くデータを設定
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
-                this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
-
+                if (displayMode == "1")
+                {
+                    // 来店通知IDに紐付くデータを設定
+                    this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+                }
                 // D&Dにて受け取った顔通知IDに紐付くデータを設定
-                List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
-                this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                if (kaoTutiIdList != null)
+                {
+                    if (this.Model.LinkedFaceChipDataList == null) {
+                        List<FaceChipData> dataList = new List<FaceChipData>();
+                        this.Model.LinkedFaceChipDataList = dataList;
+                    }
+                    List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
+                    this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                }
+
                 this.Model.CdKaisya = UserInfo.CdKaisya;
                 this.Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
@@ -181,14 +197,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen); //NTPS殿API取り込み後コメントアウト解除
                 List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp); //NTPS殿API取り込み後コメントアウト解除
                 string tareaCd = l0SvcCon.SC9L00242Service.GetTareaCd(cdRtt);
-                foreach (var item in infoList)
-                {
-                    if (item.TAreaCd == tareaCd)
-                    {
-                        item.Selected = "1";
-                        break;
-                    }
-                }
+
+                Model.tAreaCd = tareaCd;
                 Model.TenpoFloorList = infoList;
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));

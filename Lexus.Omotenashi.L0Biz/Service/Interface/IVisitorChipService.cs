@@ -35,5 +35,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
         int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal rttCd, decimal cstmrCd);
+
+        /// <summary>
+        /// お客様チップを作成、削除する(作成時の行先指定)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="operationKb"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="floorCd"></param>
+        /// <param name="tAreaCd"></param>
+        /// <returns></returns>
+        int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal rttCd, decimal cstmrCd, string tAreaCd);
     }
 }

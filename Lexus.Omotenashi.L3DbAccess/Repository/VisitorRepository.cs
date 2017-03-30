@@ -5,6 +5,7 @@ using System.Data.Common;
 using System.Data.OracleClient;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
@@ -36,81 +37,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         }
 
         #region シーケンス情報取得
-        /// <summary>
-        /// 車両移動履歴テーブルの移動SEQ_NOの最大値を取得
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="txn"></param>
-        /// <returns>移動SEQ_NOの最大値</returns>
-        public int GetMaxTeicyaJissekiRirekiSeqNo(string funcId, string kaisyaCd, string tenpoCd, int rttCd, DbTransaction txn)
-        {
-            var cmd = this.Connection.CreateCommand();
-            cmd.CommandText =
-                "-- 呈茶実績履歴の実績SEQ_NOの最大値を取得(" + funcId + @")
-                SELECT
-                  NVL(MAX(NO_JISSEQ), 0)
-                FROM
-                  TVWL303T L303T
-                WHERE
-                      L303T.CD_KAISYA = :kaisyaCd
-                  AND L303T.CD_TENPO  = :tenpoCd
-                  AND L303T.CD_RTT    = :rttCd
-                ";
-            cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
-            cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
-            cmd.Parameters.Add(new OracleParameter(":rttCd", rttCd));
-            if (txn != null)
-                cmd.Transaction = txn;
-
-            decimal ret = (decimal)cmd.ExecuteScalar();
-            return Decimal.ToInt32(ret);
-        }
-
-        /// <summary>
-        /// 呈茶指示履歴テーブルの指示SEQ_NOの最大値を取得
-        /// </summary>
-        /// <param name="funcId"></param> 
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="seqNo"></param>
-        /// <param name="txn"></param>
-        /// <returns>指示SEQ_NOの最大値</returns>
-        public int GetMaxSeqNoSiji(string funcId,
-                                   string kaisyaCd,
-                                   string tenpoCd,
-                                      int rttCd,
-                                      int seqNo,
-                            DbTransaction txn)
-        {
-            var cmd = this.Connection.CreateCommand();
-            cmd.CommandText = @"
-            -- 呈茶指示履歴テーブルの指示SEQ_NOの最大値を取得(" + funcId + @")
-            SELECT
-                   NVL(MAX(NO_TSIJISEQ), 0)
-              FROM
-                   TVWL302T L302T
-             WHERE
-                   L302T.CD_KAISYA   = :CD_KAISYA
-               AND L302T.CD_TENPO    = :CD_TENPO
-               AND L302T.CD_RTT      = :CD_RTT
-               AND L302T.NU_SEQ      = :NU_SEQ
-            ";
-
-            cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
-            cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
-            cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttCd));
-            cmd.Parameters.Add(new OracleParameter(":NU_SEQ", seqNo));
-            if (txn != null)
-                cmd.Transaction = txn;
-
-            decimal ret = (decimal)cmd.ExecuteScalar();
-            return Decimal.ToInt32(ret);
-        }
-
         /// <summary>
         /// スタッフスケジュールテーブルの指示SEQ_NOの最大値を取得
         /// </summary>
@@ -181,9 +107,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         AND L313M.KB_USED   = :used
                       ORDER BY
                         L313M.NO_ORDER";
-                cmd.Parameters.Add(new OracleParameter(":kaisya", cdKaisya));
-                cmd.Parameters.Add(new OracleParameter(":tenpo", cdTenpo));
-                cmd.Parameters.Add(new OracleParameter(":used", L3Constant.DB.KB_USED.USED));
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":used", L3Constant.DB.KB_USED.USED);
                 Fill(dt, cmd);
 
                 var result = new List<StaffActionM_DTO>();
@@ -233,35 +159,267 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         :app,
                         :app)";
                 var now = DateTime.Now;
-                cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
-                cmd.Parameters.Add(new OracleParameter(":tenpo", tenpoCd));
-                cmd.Parameters.Add(new OracleParameter(":syain", dto.CdSyain));
-                cmd.Parameters.Add(new OracleParameter(":seqNo", dto.NoSeq));
-                cmd.Parameters.Add(new OracleParameter(":sche", dto.DtSchedule));
-                cmd.Parameters.Add(new OracleParameter(":scheKb", dto.KbSchedule));
+                cmd.Add(":kaisya", kaisyaCd);
+                cmd.Add(":tenpo", tenpoCd);
+                cmd.Add(":syain", dto.CdSyain);
+                cmd.Add(":seqNo", dto.NoSeq);
+                cmd.Add(":sche", dto.DtSchedule);
+                cmd.Add(":scheKb", dto.KbSchedule);
                 if (string.IsNullOrEmpty(dto.MjSchedule))
                 {
-                    cmd.Parameters.Add(new OracleParameter(":scheStr", DBNull.Value));
+                    cmd.Add(":scheStr", DBNull.Value);
                 }
                 else
                 {
-                    cmd.Parameters.Add(new OracleParameter(":scheStr", dto.MjSchedule));
+                    cmd.Add(":scheStr", dto.MjSchedule);
                 }
-                cmd.Parameters.Add(new OracleParameter(":scheStart", dto.DtScheduleStart));
+                cmd.Add(":scheStart", dto.DtScheduleStart);
                 if (dto.DtScheduleEnd.HasValue)
                 {
-                    cmd.Parameters.Add(new OracleParameter(":scheEnd", dto.DtScheduleEnd));
+                    cmd.Add(":scheEnd", dto.DtScheduleEnd);
                 }
                 else
                 {
-                    cmd.Parameters.Add(new OracleParameter(":scheEnd", DBNull.Value));
+                    cmd.Add(":scheEnd", DBNull.Value);
                 }
 
-                cmd.Parameters.Add(new OracleParameter(":now", now));
-                cmd.Parameters.Add(new OracleParameter(":userId", UserId));
-                cmd.Parameters.Add(new OracleParameter(":app", ProgramId));
+                cmd.Add(":now", now);
+                cmd.Add(":userId", UserId);
+                cmd.Add(":app", ProgramId);
 
                 return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public IEnumerable<TabM_DTO> GetTabMaster(string funcId, string cdKaisya, string cdTenpo)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"--
+                      SELECT
+                        L315M.CD_VTAB,
+                        L315M.MJ_VTAB,
+                        L315M.NO_DISPORDR,
+                        L315M.MJ_VTABURL
+                      FROM
+                        TVWL315M L315M
+                      WHERE
+                            L315M.CD_KAISYA = :kaisya
+                        AND L315M.CD_TENPO  = :tenpo
+                      ORDER BY
+                        L315M.NO_DISPORDR";
+                cmd.Parameters.Add(new OracleParameter(":kaisya", cdKaisya));
+                cmd.Parameters.Add(new OracleParameter(":tenpo", cdTenpo));
+                Fill(dt, cmd);
+
+                var result = new List<TabM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// レイアウトマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdFloor"></param>
+        /// <param name="cdLayout"></param>
+        /// <returns></returns>
+        public IEnumerable<VisitorDispAreaM_DTO> GetLayoutMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor, string cdLayout)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"--
+                      SELECT
+                        L312M.CD_TFLOOR,
+                        L312M.CD_VLAYOUT,
+                        L312M.NO_DISPAREA,
+                        L312M.CD_TAREA
+                      FROM
+                        TVWL312M L312M
+                      WHERE
+                            L312M.CD_KAISYA  = :kaisya
+                        AND L312M.CD_TENPO   = :tenpo
+                        AND L312M.CD_TFLOOR  = :floor
+                        AND L312M.CD_VLAYOUT = :layout";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":floor", cdFloor);
+                cmd.Add(":layout", cdLayout);
+                Fill(dt, cmd);
+
+                var result = new List<VisitorDispAreaM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// 店内フロア移動ボタンマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        public IEnumerable<ButtonM_DTO> GetButtonMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"--
+                      SELECT
+                        L318M.CD_TFLOOR,
+                        L318M.CD_MVBTN,
+                        L318M.MJ_MVBTN,
+                        L318M.KB_MVBTN,
+                        L318M.CD_MVTFAREA,
+                        L318M.NO_DISPORDR
+                      FROM
+                        TVWL318M L318M
+                      WHERE
+                            L318M.CD_KAISYA = :kaisya
+                        AND L318M.CD_TENPO  = :tenpo
+                        AND L318M.CD_TFLOOR = :floor
+                      ORDER BY
+                        L318M.NO_DISPORDR";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":floor", cdFloor);
+                Fill(dt, cmd);
+
+                var result = new List<ButtonM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// 店内エリアマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        public IEnumerable<TenpoAreaM_DTO> GetAreaMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- エリアマスタ取得
+                      SELECT
+                        L301M.CD_TAREA,
+                        L301M.MJ_TANAME,
+                        L301M.MJ_TANAMEA,
+                        L301M.KB_TAREA,
+                        L301M.CD_TFLOOR,
+                        L301M.KB_DISPCAPA,
+                        L301M.KB_MANSEKI,
+                        L301M.NU_DISPORDR,
+                        L301M.NU_BEACOMA
+                      FROM
+                        TVWL301M L301M
+                      WHERE
+                            L301M.CD_KAISYA = :kaisya
+                        AND L301M.CD_TENPO  = :tenpo
+                        AND L301M.CD_TFLOOR = :floor";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":floor", cdFloor);
+                Fill(dt, cmd);
+
+                var result = new List<TenpoAreaM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public IEnumerable<TenpoAreaTableM_DTO> GetAreaTableMaster(string funcId, string cdKaisya, string cdTenpo)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- エリアマスタ取得
+                      SELECT
+                        L302M.CD_TAREA,
+                        L302M.CD_TABLENO,
+                        L302M.MJ_TABLENO,
+                        L302M.NO_PEOPLE,
+                        L302M.NO_LDISPORDR,
+                        L302M.NU_BEACOMI
+                      FROM
+                        TVWL302M L302M
+                      WHERE
+                            L302M.CD_KAISYA = :kaisya
+                        AND L302M.CD_TENPO  = :tenpo";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                Fill(dt, cmd);
+
+                var result = new List<TenpoAreaTableM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        public int SetTsiji(string cdKaisya, string cdTenpo, decimal rttId, int chipNo, string tsiji)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 呈茶指示区分更新
+                      UPDATE
+                        TVWL310T L310T
+                      SET
+                        KB_TSIJI = :tsiji
+                      WHERE
+                            L310T.CD_KAISYA   = :kaisya
+                        AND L310T.CD_TENPO    = :tenpo
+                        AND L310T.CD_RTT      = :rttId
+                        AND L310T.NO_RCHIP    = :chipNo";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":rttId", rttId);
+                cmd.Add(":chipNo", chipNo);
+                cmd.Add(":tsiji", tsiji);
+
+                var ret = ExecuteNonQuery(cmd);
+
+                return ret;
             }
         }
     }

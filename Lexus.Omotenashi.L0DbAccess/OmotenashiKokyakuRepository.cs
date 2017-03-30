@@ -593,10 +593,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  and CD_OKYAKU = :CD_OKYAKU");
-                sb.AppendLine("  and TRIM(CD_NORIKUSI) = TRIM(:CD_NORIKUSI)");
-                sb.AppendLine("  and TRIM(KB_NOSYASYU) = TRIM(:KB_NOSYASYU)");
-                sb.AppendLine("  and TRIM(CD_NOGYOTAI) = TRIM(:CD_NOGYOTAI)");
-                sb.AppendLine("  and TRIM(NO_NOSEIRI) = TRIM(:NO_NOSEIRI)");
+                sb.AppendLine("  and TRIM(CD_NORIKUSI) = :CD_NORIKUSI");
+                sb.AppendLine("  and TRIM(KB_NOSYASYU) = :KB_NOSYASYU");
+                sb.AppendLine("  and TRIM(CD_NOGYOTAI) = :CD_NOGYOTAI");
+                sb.AppendLine("  and TRIM(NO_NOSEIRI) = :NO_NOSEIRI");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_KAISYA");
                 sb.AppendLine("  , NO_SITERUIB");

@@ -331,6 +331,50 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
+        /// <summary>
+        /// 入口のエリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="tAreaCd"></param>
+        /// <returns></returns>
+        public string GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 入口エリアコード(AC9L30312)                               ");
+            sb.AppendLine("SELECT L301M.CD_TAREA                                         ");
+            sb.AppendLine("  FROM TVWL301M L301M                                         ");
+            sb.AppendLine(" WHERE L301M.CD_KAISYA = :CD_KAISYA                           ");
+            sb.AppendLine("   AND L301M.CD_TENPO  = :CD_TENPO                            ");
+            sb.AppendLine("   AND L301M.KB_TAREA  = :ENTRANCE                            ");
+            sb.AppendLine("   AND L301M.CD_TFLOOR = (SELECT L301M.CD_TFLOOR              ");
+            sb.AppendLine("                            FROM TVWL301M L301M               ");
+            sb.AppendLine("                           WHERE L301M.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("                             AND L301M.CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("                             AND L301M.CD_TAREA  = :CD_TAREA) ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":ENTRANCE", L3Constant.DB.KB_TAREA.ENTRANCE);
+                cmd.Add(":CD_TAREA", tAreaCd);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (0 == dt.Rows.Count) 
+                        return null;
+
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return null;
+
+                    return dt.Rows[0][0].ToString();
+                }
+            }
+        }
 
         /// <summary>
         /// 来店情報を取得する

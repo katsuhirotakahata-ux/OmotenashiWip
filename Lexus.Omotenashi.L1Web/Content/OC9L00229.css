@@ -1,0 +1,717 @@
+﻿@font-face {
+  font-family: "Yu Gothic";
+  src: local("Yu Gothic Medium");
+  font-weight: 100;
+}
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("Yu Gothic Medium");
+  font-weight: 200;
+}
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("Yu Gothic Medium");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("Yu Gothic Medium");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Yu Gothic";
+  src: local("Yu Gothic Bold");
+  font-weight: bold;
+}
+
+/*ヘッダー無し用コンテンツ*/
+.main.height1080 {
+    height: 1080px;
+    top: 7px;
+}
+
+/*ページ上部ボタン*/
+#link-button {
+	float: left;
+	background-image: url("../Image/link.png");
+	background-size: 100% 100%;
+	width: 150px;
+	height: 88px;
+	margin-top: 29px;
+	margin-left: 10px;
+	padding-top: 25px;
+	cursor: pointer;
+}
+
+/*リスト*/
+#chip-list-border{
+	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-weight: 500;
+}
+#chip-list-border.twoColumn {
+	float: left;
+	width: 1611px;
+}
+.schedule-chip.active {
+	background-image: url(../Image/chipList_active.jpg);
+	background-repeat: no-repeat;
+	background-color: #665326;
+}
+#chip-list-border.twoColumn #chip-list {
+	width: 1587px;
+}
+#chip-list-border.twoColumn .reservation-chip {
+	position: relative;
+    width: 1553px;
+	padding-top: 0px;
+}
+#chip-list-border .fCYellow {
+	color: #fed100;
+}
+
+/*リアクションボタン*/
+.chip-reaction-left {
+	float: left;
+	width: 19px;
+	height: 154px;
+}
+.chip-reaction-right {
+	float: left;
+	width: 19px;
+	height: 154px;
+}
+
+.chip-reaction-red {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+}
+.chip-reaction-red .chip-reaction-red-box01 {
+	float: left;
+	width: 112px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 66px;
+	background-image: url(../Image/reaction_button_red_bg01.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+}
+.chip-reaction-red .chip-reaction-red-box02 {
+	float: left;
+	width: 111px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 66px;
+	background-image: url(../Image/reaction_button_red_bg02.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+}
+.chip-reaction-red .chip-reaction-red-box03 {
+	float: left;
+	width: 19px;
+	height: 153px;
+}
+.chip-reaction-blue {
+	position: absolute;
+	top: 0px;
+	right: 0px;
+}
+.chip-reaction-blue .chip-reaction-blue-box01 {
+	float: left;
+	width: 19px;
+	height: 153px;
+}
+.chip-reaction-blue .chip-reaction-blue-box02 {
+	float: left;
+	width: 111px;
+	height: 153px;
+	font-size: 29px;
+	font-weight: bold;
+	line-height: 1.2;
+	text-align: center;
+	padding-top: 50px;
+	background-image: url(../Image/reaction_button_blue_bg01.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
+}
+
+/*時間-写真*/
+.chip-time-photo {
+	float: left;
+	width: 235px;
+	height: 154px;
+	padding: 4px 20px 0 20px;
+}
+.chip-time-text {
+	height: 29px;
+	font-size: 17px;
+}
+.chip-photo-img {
+	height: 110px;
+}
+
+/*時刻*/
+.chip-date {
+	float: left;
+	width: 180px;
+	height: 134px;
+	text-align: center;
+	border-right-width: 1px;
+	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+}
+.chip-time {
+	font-size: 48px;
+	padding-top: 38px;
+	letter-spacing: 5px;
+}
+
+/*お客様情報*/
+.chip-okyakusama {
+	float: left;
+	width: 618px;
+	height: 134px;
+	padding: 0 40px;
+	border-right-width: 1px;
+	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+}
+#chip-list-border.twoColumn .chip-okyakusama {
+	width: 491px;
+	height: 134px;
+	margin-top: 10px;
+	padding: 0 20px 0 0;
+}
+.chip-okyakusama-name {
+    height: 90px;
+	padding-top: 10px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#chip-list-border.twoColumn .chip-okyakusama-name {
+    height: 86px;
+}
+.chip-meiginin-name {
+	float: left;
+	width: 284px;
+}
+#chip-list-border.twoColumn .chip-meiginin-name {
+	width: 225px;
+}
+.chip-meiginin-name-side {
+	float: left;
+	width: 251px;
+}
+#chip-list-border.twoColumn .chip-meiginin-name-side {
+	width: 244px;
+}
+.chip-kana {
+	height: 20px;
+	font-size: 21px;
+	line-height: 1;
+}
+.chip-shimei {
+	height: 53px;
+	font-size: 39px;
+	line-height: 1.4;
+	letter-spacing: 2px;
+}
+#chip-list-border.twoColumn .chip-shimei {
+	letter-spacing: 0px;
+	line-height: 1.2;
+}
+.chip-company {
+	height: 53px;
+	font-size: 28px;
+	padding-top: 9px;
+}
+.chip-shimei span,
+.chip-company span {
+	font-size: 20px;
+	padding-left: 10px;
+}
+.chip-car-position {
+	float: left;
+	width: 284px;
+	height: 43px;
+	font-size: 31px;
+	color: #daba24;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#chip-list-border.twoColumn .chip-car-position {
+	width: 225px;
+}
+.chip-car-number {
+	float: left;
+	width: 251px;
+	height: 43px;
+	font-size: 25px;
+	padding-top: 8px;
+	text-align: right;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#chip-list-border.twoColumn .chip-car-number {
+	width: 244px;
+}
+
+/*車情報*/
+.chip-carinfo {
+	float: left;
+	width: 380px;
+	height: 134px;
+	padding: 0 15px 0 35px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#chip-list-border.twoColumn .chip-carinfo {
+	width: 320px;
+	margin-top: 10px;
+	padding: 0 10px 0 20px;
+}
+.chip-carinfo-model-box{
+	height: 74px;
+}
+#chip-list-border.twoColumn .chip-carinfo-model-box{
+	height: 70px;
+	line-height: 1.5;
+}
+.chip-carinfo-model {
+	float: left;
+	width: 244px;
+	height: 70px;
+	font-size: 48px;
+}
+#chip-list-border.twoColumn .chip-carinfo-model {
+	width: 200px;
+	height: 66px;
+}
+.chip-carinfo-color {
+	float: left;
+	width: 84px;
+	height: 70px;
+	font-size: 34px;
+	text-align: right;
+	padding-top: 10px;
+}
+#chip-list-border.twoColumn .chip-carinfo-color {
+	width: 90px;
+	height: 66px;
+}
+.chip-carinfo-number-box {
+	float: left;
+	width: 328px;
+	height: 60px;
+	font-size: 26px;
+}
+#chip-list-border.twoColumn .chip-carinfo-number-box {
+	width: 290px;
+}
+.chip-carinfo-number01 {
+	float: left;
+	width: 184px;
+	height: 60px;
+	padding-top: 22px;
+	letter-spacing: 2px;
+}
+#chip-list-border.twoColumn .chip-carinfo-number01 {
+	width: 170px;
+	letter-spacing: 0px;
+}
+.chip-carinfo-number02 {
+	float: left;
+	width: 144px;
+	height: 60px;
+	font-size: 50px;
+	letter-spacing: 5px;
+	text-align: right;
+	padding-right: 5px;
+}
+#chip-list-border.twoColumn .chip-carinfo-number02 {
+	width: 120px;
+	letter-spacing: 0px;
+	padding-right: 0px;
+}
+
+/*車状況*/
+.chip-content {
+	width: 380px;
+	height: 134px;
+	float: left;
+	padding: 0 30px 0 15px;
+	overflow: hidden;
+	border-right-width: 1px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#chip-list-border.twoColumn .chip-content {
+	width: 335px;
+	margin-top: 10px;
+	padding: 0 15px 0 0px;
+}
+.chip-work {
+	height: 74px;
+}
+#chip-list-border.twoColumn .chip-work {
+	height: 74px;
+	line-height: 1.5;
+}
+.chip-work-state {
+	float: left;
+	width: 270px;
+	height: 70px;
+	font-size: 48px;
+}
+#chip-list-border.twoColumn .chip-work-state {
+	width: 250px;
+	font-size: 46px;
+}
+.chip-work-state-side {
+	float: left;
+	width: 64px;
+	height: 70px;
+	font-size: 28px;
+	padding-top: 20px;
+}
+#chip-list-border.twoColumn .chip-work-state-side {
+	width: 68px;
+	text-align: right;
+}
+.chip-loaner {
+	float: left;
+	width: 335px;
+	height: 60px;
+	font-size: 20px;
+	padding-top: 16px;
+}
+#chip-list-border.twoColumn .chip-loaner {
+	width: 319px;
+	text-align: right;
+}
+.chip-loaner span {
+	font-size: 32px;
+}
+#chip-list-border.twoColumn .chip-loaner span {
+	font-size: 28px;
+}
+
+/*アイコン*/
+.chip-icons {
+	float: left;
+	width: 284px;
+	height: 134px;
+	margin-left: 0;
+	padding: 0 36px 0 40px;
+}
+#chip-list-border.twoColumn .chip-icons {
+	width: 128px;
+	margin-top: 9px;
+	padding: 0 15px 0 19px;
+}
+.chip-icons .chip-icons-list {}
+.chip-icons .chip-icons-list li {
+	float: left;
+	width: 65px;
+	height: 65px;
+	margin: 0 4px 4px 0;
+}
+#chip-list-border.twoColumn .chip-icons .chip-icons-list li {
+	float: left;
+	width: 43px;
+	height: 43px;
+	margin: 1px 1px 1px 1px;
+}
+.chip-icons .chip-icons-list li img {
+	border-radius: 4px;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	box-shadow: 0px 1px 2px 1px #555;
+	-moz-box-shadow: 0px 1px 2px 1px #555;
+	-webkit-box-shadow: 0px 1px 2px 1px #555;
+}
+
+/*--------------------------------------------------
+  お客様情報大枠
+---------------------------------------------------*/
+/*上部box*/
+#reservation-information {
+	width: 1906px;
+	height: 160px;
+	margin: 7px 7px 30px 7px;
+}
+.main.height1080 #reservation-information {
+	margin: 7px 7px 17px 7px;
+}
+.reservation-information-okyakusama {
+	float: left;
+}
+.reservation-information-carinfo {
+	float: right;
+}
+.reservation-information-okyakusama,
+.reservation-information-carinfo {
+	width: 950px;
+	height: 160px;
+	border-style: solid;
+	border-width: 3px;
+	border-radius: 3px;
+	border-color: rgb(0, 0, 0);
+	background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+	background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+	background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+	box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+.reservation-information-okyakusama-name {
+    float: left;
+    min-width: 465px;
+    height: 154px;
+    padding: 30px 0px 0 30px;
+}
+.reservation-information-okyakusama-name.width400 {
+    min-width: 400px;
+}
+.reservation-information-kana {
+    width: 370px;
+	height: 30px;
+	font-size: 30px;
+	line-height: 1;
+}
+.reservation-information-shimei {
+    width: 370px;
+	height: 70px;
+	font-size: 46px;
+	line-height: 1.4;
+	letter-spacing: 3px;
+    float: left;
+}
+
+.reservation-information-shimei-val {
+    max-width: 370px;
+	height: 70px;
+	font-size: 46px;
+	line-height: 1.4;
+	letter-spacing: 3px;
+    float: left;
+}
+.reservation-information-shimei span {
+    font-size: 30px;
+    padding-left: 20px;
+}
+.reservation-information-numberPlate {
+	float: left;
+	width: 210px;
+	height: 154px;
+	padding: 18px 0 0 0;
+}
+.reservation-information-numberPlate.width310 {
+	width: 310px;
+}
+.reservation-information-car-number {
+    width: 310px;
+	height: 36px;
+	font-size: 24px;
+}
+.reservation-information-car-position {
+    width: 310px;
+	height: 89px;
+	font-size: 25px;
+	color: #daba24;
+	line-height: 1.2;
+    overflow: hidden;
+}
+.reservation-information-store {
+	float: left;
+	width: 204px;
+	height: 154px;
+	padding: 35px 15px 0 20px;
+}
+.reservation-information-store-box01 {
+	font-size: 20px;
+	line-height: 1;
+	color: #b2b2b2;
+}
+.reservation-information-store-box02 {
+	font-size: 24px;
+}
+.reservation-information-store-box03 {
+	font-size: 24px;
+}
+.reservation-information-icon {
+	float: left;
+	width: 64px;
+	height: 154px;
+	padding: 85px 15px 0 0;
+}
+.reservation-information-icons-list {}
+.reservation-information-icons-list li {
+	float: left;
+	width: 49px;
+	height: 49px;
+	margin: 0;
+}
+.reservation-information-icons-list li img {
+	border-radius: 4px;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	box-shadow: 0px 1px 2px 1px #555;
+	-moz-box-shadow: 0px 1px 2px 1px #555;
+	-webkit-box-shadow: 0px 1px 2px 1px #555;
+}
+.reservation-information-shopdetails {
+	float: left;
+	width: 234px;
+	height: 154px;
+	padding: 13px 0 0 0;
+}
+.reservation-information-shopdetails ul {}
+.reservation-information-shopdetails li {
+	float: left;
+	min-width: 110px;
+	text-align: right;
+	margin: 3px 0;
+}
+.reservation-information-shopdetails li:nth-child(odd) {
+	font-size: 20px;
+	color: #b2b2b2;
+}
+.reservation-information-shopdetails li:nth-child(even) {
+	font-size: 24px;
+}
+
+.reservation-information-carinfo-name {
+	float: left;
+	min-width: 596px;
+	height: 154px;
+	padding: 32px 0 0 30px;
+}
+.reservation-information-carinfo-name.width530 {
+	min-width: 530px;
+}
+.reservation-information-carinfo-number-box {
+	height: 52px;
+	line-height: 1;
+}
+.reservation-information-carinfo-number01 {
+	float: left;
+	min-width: 130px;
+	font-size: 24px;
+	padding-top: 14px;
+	letter-spacing: 2px;
+}
+.reservation-information-carinfo-number02 {
+	float: left;
+	min-width: 140px;
+	font-size: 44px;
+	text-align: right;
+	letter-spacing: 5px;
+}
+.reservation-information-carinfo-model-box {
+	height: 52px;
+	line-height: 1;
+}
+.reservation-information-carinfo-model {
+	float: left;
+	min-width: 160px;
+	font-size: 44px;
+	letter-spacing: 4px;
+    max-width: 310px;
+/*    max-width: 360px; */
+}
+.reservation-information-carinfo-color {
+	float: left;
+	min-width: 110px;
+	font-size: 44px;
+	text-align: right;
+	letter-spacing: 2px;
+}
+.reservation-information-carinfo-iconbox {
+	float: left;
+	width: 348px;
+	height: 154px;
+	padding: 15px 12px 0 0;
+}
+.reservation-information-carinfo-iconbox02 {
+	float: left;
+	width: 94px;
+	height: 154px;
+	padding: 22px 20px 0 0;
+}
+.reservation-information-carinfo-inspectiondate {
+	height: 68px;
+	font-size: 18px;
+	text-align: right;
+	padding-right: 4px;
+	letter-spacing: 1px;
+}
+.reservation-information-carinfo-inspectiondate-box01 {}
+.reservation-information-carinfo-inspectiondate-box02 {}
+.reservation-information-carinfo-inspectiondate-box01 span,
+.reservation-information-carinfo-inspectiondate-box02 span {
+	color: #b2b2b2;
+}
+.reservation-information-carinfo-icons {
+	height: 49px;
+}
+.reservation-information-carinfo-icons-list {}
+.reservation-information-carinfo-icons-list li {
+	float: right;
+	width: 49px;
+	height: 49px;
+	margin: 0 3px 0 4px;
+}
+.reservation-information-carinfo-icons-list li img {
+	border-radius: 4px;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	box-shadow: 0px 1px 2px 1px #555;
+	-moz-box-shadow: 0px 1px 2px 1px #555;
+	-webkit-box-shadow: 0px 1px 2px 1px #555;
+}
+.reservation-information-carinfo-icons02 {
+	height: 36px;
+}
+.reservation-information-carinfo-icons-list02 {}
+.reservation-information-carinfo-icons-list02 li {
+	float: left;
+	width: 36px;
+	height: 36px;
+	margin: 0 1px 1px 0;
+}
+.reservation-information-carinfo-icons-list02 li img {
+	border-radius: 4px;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	box-shadow: 0px 1px 2px 1px #555;
+	-moz-box-shadow: 0px 1px 2px 1px #555;
+	-webkit-box-shadow: 0px 1px 2px 1px #555;
+}
+.reservation-information-carinfo-shopdetails {
+	float: left;
+	width: 320px;
+	height: 154px;
+	padding: 13px 0 0 0;
+}
+.reservation-information-carinfo-shopdetails ul {}
+.reservation-information-carinfo-shopdetails li {
+	float: left;
+	text-align: right;
+	margin: 3px 0;
+}
+.reservation-information-carinfo-shopdetails li:nth-child(odd) {
+	width: 120px;
+	font-size: 20px;
+	color: #b2b2b2;
+	vertical-align: middle;
+}
+.reservation-information-carinfo-shopdetails li:nth-child(even) {
+	width: 150px;
+	font-size: 24px;
+}
+
+
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -66,6 +66,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.ModeR = Request["modeR"];
                 this.Model.ModeC = Request["modeC"];
 
+                // ユーザ情報(呈茶実績呼出用)
+                this.Model.CdKaisya = UserInfo.CdKaisya;
+                this.Model.CdTenpo = UserInfo.CdSyozoTen;
+
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
@@ -76,15 +80,18 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(this.Model.CdRtt);
+                this.Model.Reservation.ModeM = this.Model.ModeM;
 
                 // 来店者情報取得
                 this.Model.Comstore = new SC9L00243Comstore();
                 this.Model.Comstore.FaceList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(this.Model.CdRtt);
+                this.Model.Comstore.ModeD = this.Model.ModeD;
 
                 // 呈茶情報取得
                 this.Model.Teicya = new SC9L00243Teicya();
                 // お好み取得
                 this.Model.Teicya.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(this.Model.CstmrCd);
+                this.Model.Teicya.ModeC = this.Model.ModeC;
 
                 // 呈茶実績リスト取得
                 int cnt = 0;
@@ -290,12 +297,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR));
 
             // データ取得
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
-            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
-            model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
-            model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
+            model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 

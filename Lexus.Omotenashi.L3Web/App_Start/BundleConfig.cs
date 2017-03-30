@@ -38,7 +38,8 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Scripts/jquery-{version}.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/jqueryui").Include(
-                        "~/Scripts/jquery-ui-{version}.js"));
+                        "~/Scripts/jquery-ui-{version}.js",
+                        "~/Scripts/jquery.ui.touch-punch.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
                         "~/Scripts/jquery.unobtrusive*",
@@ -56,11 +57,17 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
                         "~/Scripts/modernizr-*"));
 
+            // おもてなし共通CSS
             bundles.Add(new StyleBundle("~/Content/css").Include(
                         "~/Content/site.css",
                         "~/Content/Common.css"));
 
+            // L3共通CSS
+            bundles.Add(new StyleBundle("~/Content/L3Common").Include(
+                        "~/Content/L3Common.css"));
+
             bundles.Add(new StyleBundle("~/Content/themes/base/css").Include(
+                        "~/Content/themes/base/jquery-ui.css",
                         "~/Content/themes/base/core.css",
                         "~/Content/themes/base/resizable.css",
                         "~/Content/themes/base/selectable.css",
@@ -80,6 +87,11 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Scripts/Tag/*.js");
             bundles.Add(riotBundle);
 
+            // 共通JS
+            bundles.Add(new ScriptBundle("~/bundles/L3Common").Include(
+                "~/Scripts/Common.js",
+                "~/Scripts/L3Common2.js"));
+
             bundles.Add(new ScriptBundle("~/bundles/PushNotify").Include(
                 "~/Scripts/icrop.push.lexus.js",
                 "~/Scripts/L3PushNotification.js"));
@@ -92,6 +104,47 @@ namespace Lexus.Omotenashi.L3Web
 
             bundles.Add(new ScriptBundle("~/bundles/SC9L30305").Include(
                 "~/Scripts/SC9L30305.js"));
+
+            // 統合管理画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30332").Include(
+                "~/Content/SC9L30332.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30332").Include(
+                "~/Scripts/tab.js",
+                "~/Scripts/SC9L30332.js"));
+
+            // フロア管理画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30333").Include(
+                "~/Content/SC9L30333.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30333").Include(
+                "~/Scripts/tab.js",
+                "~/Scripts/SC9L30333.js"));
+
+            // 退店客リスト画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30334").Include(
+                "~/Content/SC9L30334.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30334").Include(
+                "~/Scripts/tab.js",
+                "~/Scripts/SC9L30334.js"));
+
+            // お客様タブ画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30336").Include(
+                "~/Content/SC9L30336.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30336").Include(
+                "~/Scripts/SC9L30336.js"));
+
+            // お客様チップ画面
+            bundles.Add(new StyleBundle("~/Content/SC9L30337").Include(
+                "~/Content/SC9L30337.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30337").Include(
+                "~/Scripts/SC9L30337.js"));
+
+            // 戻り時間入力ダイアログ
+            bundles.Add(new StyleBundle("~/Content/SC9L30339").Include(
+                "~/Content/OC9L00406.css",
+                "~/Content/SC9L30339.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30339").Include(
+                "~/Scripts/OC9L00406.js",
+                "~/Scripts/SC9L30339.js"));
         }
     }
 }

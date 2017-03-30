@@ -130,10 +130,16 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MJDAISYAME { get; set; }
 
         /// <summary>
-        /// 一見お客様名
+        /// 一見顧客名漢字
         /// </summary>
         [Column("MJ_ICHKKKJ")]
         public string MJICHKKKJ { get; set; }
+
+        /// <summary>
+        /// 一見顧客名カナ
+        /// </summary>
+        [Column("MJ_ICHKKKN")]
+        public string MJICHKKKN { get; set; }
 
         /// <summary>
         /// 車両メモ１

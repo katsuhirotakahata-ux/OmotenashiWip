@@ -156,8 +156,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("    ON T04.CD_KAISYA = VHC.CD_KAISYA ");
             sql.AppendLine("    AND T04.CD_OKYAKU = VHC.ID_CSTMR ");
             sql.AppendLine("  LEFT JOIN TVWL024V P008 /* 顧客担当DB */");
-            sql.AppendLine("        ON  T04.CD_KAISYA = P008.CD_KAISYA");
-            sql.AppendLine("       AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
+            sql.AppendLine("    ON  VHC.ID_CSTMR = P008.CD_OKYAKU ");
             sql.AppendLine("  LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
             sql.AppendLine("    ON P008.CD_KAISYA = M2141.CD_KAISYA ");
             sql.AppendLine("    AND P008.CD_STAFF = M2141.CD_SYAIN ");
@@ -278,8 +277,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("     ON T08.CD_JTSTAFF = M2142.CD_SYAIN  ");
             sql.AppendLine("    AND T08.CD_KAISYA = M2142.CD_KAISYA  ");
             sql.AppendLine("   LEFT JOIN TVWL024V P008 /* 顧客担当DB */ ");
-            sql.AppendLine("        ON  T04.CD_KAISYA = P008.CD_KAISYA");
-            sql.AppendLine("       AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
+            sql.AppendLine("     ON T04.CD_OKYAKU = P008.CD_OKYAKU ");
             sql.AppendLine("   LEFT JOIN TBV0214M@AI21J M2142I /* 社員DB */  ");
             sql.AppendLine("     ON P008.CD_STAFF = M2142I.CD_SYAIN  ");
             sql.AppendLine("    AND P008.CD_KAISYA = M2142I.CD_KAISYA  ");

@@ -2,7 +2,15 @@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00243Comstore
 @using Lexus.Omotenashi.L0Biz.Models
 <div class="tit">来店者情報</div>
-<div class="titBtn" id="btnEditComstore">来店者編集</div>
+@{
+    string cssName = "titBtnDisable";
+    if (Model.ModeD == "2")
+    {
+        cssName = "titBtn";
+    }
+    <div class="@cssName" id="btnEditComstore">来店者編集</div>
+
+}
 <div class="inner">
     <div class="listBox">
         <table border="0" cellpadding="0" cellspacing="0">

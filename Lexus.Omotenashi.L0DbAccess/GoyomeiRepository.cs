@@ -41,6 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , CD_RTUKE");
             sql.AppendLine("     , CD_GOYOMEI");
             sql.AppendLine("     , MJ_VALUE");
+            sql.AppendLine("     , CD_STATUS");
             sql.AppendLine("     , CD_SKSIKINO");
             sql.AppendLine("  FROM TVWL021T");
 
@@ -80,7 +81,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
             }
 
+            sql.AppendLine("  AND CD_STATUS = :CD_STATUS");
             sql.AppendLine("ORDER BY CD_GYMELIST");
+            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
 
             command.CommandText = sql.ToString();
 
@@ -186,6 +189,95 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_GYMELIST", cdGymelist);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// その他ご用命を更新します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdGoyomei">ご用命コード</param>
+        /// <param name="mjValue">内容</param>
+        public void MergeOtherGoyomei(decimal cdYoyaku, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
+        {
+            string sql =
+                   " MERGE INTO TVWL021T "
+                 + " USING (SELECT "
+                 + "       :CD_YOYAKU AS CD_YOYAKU "
+                 + "     , :CD_KAISYA AS CD_KAISYA "
+                 + "     , :CD_TENPO AS CD_TENPO "
+                 + "     , :CD_CSTMR AS CD_CSTMR "
+                 + "     , :CD_VCL AS CD_VCL "
+                 + "     , :CD_GOYOMEI AS CD_GOYOMEI "
+                 + "     , :MJ_VALUE AS MJ_VALUE "
+                 + "     , :CD_STATUS AS CD_STATUS "
+                 + "     , :CD_SKSISYA AS CD_SKSISYA "
+                 + "     , :CD_KSNSYA AS CD_KSNSYA "
+                 + "     , :CD_SKSIKINO AS CD_SKSIKINO "
+                 + "     , :CD_KSNKINO AS CD_KSNKINO "
+                 + "  FROM DUAL) SMB "
+                 + "    ON (TVWL021T.CD_YOYAKU = SMB.CD_YOYAKU "
+                 + "   AND TRIM(TVWL021T.CD_SKSIKINO) = SMB.CD_SKSIKINO "
+                 + "   AND TVWL021T.MJ_VALUE = TRIM(SMB.MJ_VALUE)) "
+                 + "  WHEN MATCHED THEN "
+                 + "UPDATE SET "
+                 + "       TVWL021T.MJ_VALUE = TRIM(SMB.MJ_VALUE) "
+                 + "     , TVWL021T.DT_KOSIN = SYSDATE "
+                 + "     , TVWL021T.CD_KSNSYA = SMB.CD_KSNSYA "
+                 + "     , TVWL021T.CD_KSNKINO = SMB.CD_KSNKINO "
+                 + "  WHEN NOT MATCHED THEN "
+                 + "INSERT ( "
+                 + "       CD_GYMELIST "
+                 + "     , CD_YOYAKU "
+                 + "     , CD_KAISYA "
+                 + "     , CD_TENPO "
+                 + "     , CD_CSTMR "
+                 + "     , CD_VCL "
+                 + "     , CD_GOYOMEI "
+                 + "     , MJ_VALUE "
+                 + "     , CD_STATUS "
+                 + "     , DT_SAKUSEI "
+                 + "     , DT_KOSIN "
+                 + "     , CD_SKSISYA "
+                 + "     , CD_KSNSYA "
+                 + "     , CD_SKSIKINO "
+                 + "     , CD_KSNKINO) "
+                 + "VALUES ( "
+                 + "       TVWL021S.NEXTVAL "
+                 + "     , SMB.CD_YOYAKU "
+                 + "     , SMB.CD_KAISYA "
+                 + "     , SMB.CD_TENPO "
+                 + "     , SMB.CD_CSTMR "
+                 + "     , SMB.CD_VCL "
+                 + "     , SMB.CD_GOYOMEI "
+                 + "     , TRIM(SMB.MJ_VALUE) "
+                 + "     , SMB.CD_STATUS "
+                 + "     , SYSDATE "
+                 + "     , SYSDATE "
+                 + "     , SMB.CD_SKSISYA "
+                 + "     , SMB.CD_KSNSYA "
+                 + "     , SMB.CD_SKSIKINO "
+                 + "     , SMB.CD_KSNKINO) ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_YOYAKU", cdYoyaku);
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_GOYOMEI", cdGoyomei ?? string.Empty);
+            command.Add(":MJ_VALUE", mjValue);
+            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
+            command.Add(":CD_SKSISYA", this.UserId);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_SKSIKINO", this.ProgramId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
 
             this.ExecuteNonQuery(command);
         }

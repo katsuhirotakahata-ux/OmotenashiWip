@@ -34,6 +34,10 @@ SC9L00243.yoyakuCd = 0;
 SC9L00243.cstmrCd = 0;
 // 車両ID
 SC9L00243.vclCd = 0;
+// 会社ID
+SC9L00243.kaisyaCd = '';
+// 店舗ID
+SC9L00243.tenpoCd = '';
 
 /**
  * 来店者紐付用呈茶実績
@@ -49,7 +53,7 @@ SC9L00243.jsonObj = {};
  * 来店詳細画面を管理するコントローラへのパス
  */
 SC9L00243.controllerPath = 'SC9L00243';
-
+SC9L00243.teicyaControllerPath = 'OC9L00216';
 /**
  * ローディングアイコン表示
  */
@@ -97,6 +101,10 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
         success: function (data) {
             // 全データの読み込みが完了
             OC9L00230.setData(data);
+
+            // 呈茶も再描写(横幅)
+            SC9L00243.reloadTeicya();
+
             SC9L00243.hideLoading();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -114,7 +122,7 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
 /**
  * 目的編集呼び出し
  */
-SC9L00243.CallSC9L00228 = function () {
+SC9L00243.callSC9L00228 = function () {
 
     // ロードアイコン表示
     SC9L00243.showLoading();
@@ -139,7 +147,7 @@ SC9L00243.CallSC9L00228 = function () {
 /**
  * 来店者編集呼び出し
  */
-SC9L00243.CallSC9L00242 = function () {
+SC9L00243.callSC9L00242 = function () {
 
     // ロードアイコン表示
     SC9L00243.showLoading();
@@ -159,11 +167,54 @@ SC9L00243.CallSC9L00242 = function () {
             SC9L00243.jsonObj = SC9L00243.GetCustomerList();
             // 来店者情報リロード
             SC9L00243.reloadComsotore();
+            // 呈茶情報リロード
+            SC9L00243.reloadTeicya();
         },
         function () {
             $('#overlay').hide();
             // キャンセル時処理なし
         });
+}
+
+/**
+ * 呈茶実績呼び出し
+ */
+SC9L00243.callOC9L00216 = function () {
+
+    // ロードアイコン表示
+    $('#overlay').show();
+
+    var html = [];
+    html.push('<div id = "SC9L00243_Teicya_popup" ');
+    html.push('  style = "position: absolute;');
+    html.push('           top:15%; left:30%;');
+    html.push('           z-index:2000;"');
+    html.push('  >');
+    html.push('  <iframe id = "SC9L00243_Teicya_popupFrame"  ');
+    html.push('         src = "' + SC9L00243.teicyaControllerPath + '?cdKaisya=' + SC9L00243.kaisyaCd + '&cdTenpo=' + SC9L00243.tenpoCd + '" ');
+    html.push('       style = "height:780px;');
+    html.push('                width: 650px;');
+    html.push('                top: 0; left: 0;');
+    html.push('                border: 0; margin: 0; padding: 0; border-radius: 5px;');
+    html.push('                overflow: hidden;"');
+    html.push('  />');
+    html.push('</div>');
+    html.push('<div id="SC9L00243_Teicya_panel" class="L3-WaitPanel" style="z-index:1999"></div>');
+    $('body').append(html.join(''));
+}
+
+/**
+ * 呈茶実績終了処理
+ */
+closePopup = function () {
+    $('#SC9L00243_Teicya_popup').fadeOut('fast');
+    setTimeout(function () {
+        $('body').append('<div id="work-text-parent" style="position:absolute;top:9000px;"><input id="work-text" style="height:1px;width:1px;font-size:1pt;" type="text" /></div>');
+        $('#work-text').focus();
+        $('#work-text-parent').remove("");
+        $('#SC9L00243_Teicya_panel').remove("");
+        $('#SC9L00243_Teicya_popup').remove("");
+    }, 200);
 }
 
 /**
@@ -214,6 +265,9 @@ SC9L00243.reloadTeicya = function () {
     // 呈茶実績
     var output = false;
     for (var i in SC9L00243.teicyaJsonObj) {
+        if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
+            break;
+        }
         tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
         for (var j in SC9L00243.jsonObj.KyakuList) {
             for (var k in SC9L00243.teicyaJsonObj[i].teicyaInfo) {
@@ -302,21 +356,21 @@ $(function () {
     // 目的編集ボタン押下
     $(document).on("click", "#btnEditPurpose", function () {
         if (SC9L00243.modeM == "2") {
-            SC9L00243.CallSC9L00228();
+            SC9L00243.callSC9L00228();
         }
     });
 
     // 来店者編集ボタン押下
     $(document).on("click", "#btnEditComstore", function () {
         if (SC9L00243.modeD == "2") {
-            SC9L00243.CallSC9L00242();
+            SC9L00243.callSC9L00242();
         }
     });
 
     // 呈茶登録ボタン押下
     $(document).on("click", "#btnRegistTeicya", function () {
         if (SC9L00243.modeC == "2") {
-            SC9L00243.reloadTeicya();
+            SC9L00243.callOC9L00216();
         }
     });
 
@@ -357,7 +411,15 @@ SC9L00243.GetCustomerList = function () {
     return SC9L00243.jsonObj;
 }
 
+GetCustomerList = function () {
+    return SC9L00243.jsonObj;
+}
+
 // 来店通知に紐づく顧客リスト設定関数
 SC9L00243.SetCustomerList = function (obj) {
+    SC9L00243.jsonObj = obj;
+}
+
+SetCustomerList = function (obj) {
     SC9L00243.jsonObj = obj;
 }
