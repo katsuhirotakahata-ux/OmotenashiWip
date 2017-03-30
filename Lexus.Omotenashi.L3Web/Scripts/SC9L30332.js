@@ -660,7 +660,7 @@ var L30332Const;
         IsDispScArea: function () {
 
             var right = $("#scArea").css("right").replace("px", "");
-            if (right >= 10) {
+            if (right >= 0) {
                 return true;
             } else {
                 return false;
@@ -670,16 +670,16 @@ var L30332Const;
         // SCエリア切替
         onbtnScArea: function () {
             var right = $("#scArea").css("right").replace("px", "");
-            if (right >= 10) {
+            if (right >= 0) {
                 // SCエリアを閉じる
-                $("#scArea").animate({ "right": "2px" }, "slow",
+                $("#scArea").animate({ "right": "-240px" }, "slow",
                     function () {
                         L30332.changeDisp("ScTitle", false);
                         L30332.changeDisp("ScAreaList", false);
                     });
             } else {
                 // SCエリアを開く
-                $("#scArea").animate({ "right": "270px" }, "slow");
+                $("#scArea").animate({ "right": "0px" }, "slow");
                 L30332.changeDisp("ScTitle", true);
                 L30332.changeDisp("ScAreaList", true);
             }
