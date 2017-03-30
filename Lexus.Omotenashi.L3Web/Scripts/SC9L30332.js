@@ -286,7 +286,6 @@ var L30332Const;
 
                         var rtt = elm.para.rttCd;
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
-                            //var attr = L30337.getChipCustomAttributes(this);
                             L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb);
                         });
 
@@ -300,7 +299,6 @@ var L30332Const;
                         var targetTFloor = [];
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                            //var attr = L30337.getChipCustomAttributes(this);
                             var target = this.getAttribute('data-floor-code');
 
                             if ($.inArray(target, targetTFloor) == -1) {
@@ -454,43 +452,6 @@ var L30332Const;
             L30332.setChipDraggable($(selector));
             L30332.setChipDroppable($(selector));
 
-            //$('.L30337-divChip').each(function (index, element) {
-
-            //    var attr = L30337.getChipCustomAttributes($(element))
-            //    if (attr.companionCount == 0)
-            //        return
-
-            //    L3Common.getPartialView(L30332Model.Setting.Action.GetCompanionData,
-            //        {
-            //            rttId: attr.id,
-            //            chipNo: attr.chipNo
-            //        },
-            //        function (response) {
-            //            console.log(response)
-            //            if (/L30337-imgCompanion/.test(response)) {
-            //                var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
-            //                if (images.length > 0) {
-            //                    images.draggable({
-            //                        cursor: 'copy',
-            //                        helper: 'clone',
-            //                        scroll: false,
-            //                        zIndex: 20,
-            //                        start: function (event, ui) {
-            //                            // ドラッグ開始時にデータを記憶する
-            //                            L30332.memChipDragStart(event.target);
-            //                            L30337Model.draggingData.rttId = attr.id
-            //                            L30337Model.draggingData.chipNo = attr.chipNo
-            //                            L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
-            //                        },
-            //                        stop: function (event, ui) {
-            //                            L30337Model.draggingData = {}
-            //                        }
-            //                    })
-            //                    L30337.resetChipEvent()
-            //                }
-            //            }
-            //        })
-            //});
             // チップのクリックイベントをbindする
             L30337.resetChipEvent();
         },
@@ -500,12 +461,6 @@ var L30332Const;
          */
         getCompanion: function (obj) {
             
-            //$('.L30337-divChip').each(function (index, element) {
-
-                //var attr = L30337.getChipCustomAttributes($(element))
-                //if (attr.companionCount == 0)
-            //    return
-
             var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', obj.id, obj.chipNo));
             if (list.length > 0) {
                 $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', obj.id, obj.chipNo)).remove();
@@ -541,15 +496,12 @@ var L30332Const;
                             L30337.resetChipEvent()
                         }
                     }
-                    p.resolve()
+                    p.resolve();
                 },
                 function () {
-                    p.reject()
+                    p.reject();
                 });
                 return p
-
-            //});
-
         },
 
         /**
@@ -567,19 +519,7 @@ var L30332Const;
                     L30332.memChipDragStart(event.target);
                 }
             });
-            //selector.find('.L30337-tblCompanionList > tr > td').draggable({
-            //    cursor: 'copy',
-            //    helper: 'clone',
-            //    scroll: false,
-            //    zIndex: 20,
-            //    start: function (event, ui) {
-
-            //        // ドラッグ開始時にデータを記憶する
-            //        L30332.memChipDragStart(event.target);
-            //    }
-            //});
         },
-        
         
         /**
          * 顧客チップのクリックイベント(警告時)

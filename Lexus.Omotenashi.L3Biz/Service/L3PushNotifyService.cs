@@ -252,6 +252,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         public const string CHIP_NO = "ChipNo";
 
         /// <summary>
+        /// チップID
+        /// </summary>
+        public const string CHIP_KB = "chipKb";
+
+        /// <summary>
         /// 顔通知ID
         /// </summary>
         public const string KAOTUTI_CD = "kaotutiCd";
@@ -281,6 +286,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>                     
         public const string MOVE_NEXT_TENPO_FLOOR = "moveNextTenpoFloor";
 
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        public const string ACPT_COUNTER = "acptArea";
 
         /// <summary>
         /// 移動前店内エリアコード
