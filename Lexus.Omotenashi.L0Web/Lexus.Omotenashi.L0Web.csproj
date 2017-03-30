@@ -178,6 +178,7 @@
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendarButton3.png" />
+    <Content Include="Image\calendarButton3_gray.png" />
     <Content Include="Image\calendarButton4.png" />
     <Content Include="Image\calendarDayButton.png" />
     <Content Include="Image\calendarDayButton2.png" />
