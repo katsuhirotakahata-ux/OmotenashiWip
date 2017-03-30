@@ -289,13 +289,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("Begin. cstmrCd:{0}, vclCd:{1}, yoyakuId:{2}, rttCd:{3}, modeG:{4}, modeT:{5}, modeR:{6}",
                 cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR));
 
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
             // データ取得
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
-            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
-            model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
-            model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
+            model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
