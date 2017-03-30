@@ -2,13 +2,13 @@
 .detailsbox-order02 {
 	width: 465px;
 	height: 177px;
-	background-image: url(../Image/OC9L00230_goyomei.png);
+	background-image: url(../Image/pop_bg004.png);
 	background-repeat: no-repeat;
 	margin-bottom: 20px;
 }
 .detailsbox-order02 .inner{
 	line-height: 1.8;
-	padding: 14px 15px 13px 13px;
+	padding: 14px 15px 14px 13px;
 }
 .detailsbox-order02 ul {
 	height: 110px;
@@ -21,17 +21,17 @@
 /*申し送り*/
 .detailsbox-acceptance02 {
 	width: 465px;
-	height: 175px;
-	background-image: url(../Image/OC9L00230_transferOf.png);
+	height: 177px;
+	background-image: url(../Image/pop_bg004.png);
 	background-repeat: no-repeat;
 	margin-bottom: 20px;
 }
 .detailsbox-acceptance02 .inner{
 	line-height: 1.8;
-	padding: 14px 15px 13px 13px;
+	padding: 14px 15px 14px 13px;
 }
 .detailsbox-acceptance02 ul {
-	height: 108px;
+	height: 110px;
 	padding-top: 20px;
 	padding-left: 20px;
 	overflow-y: auto;
@@ -50,16 +50,16 @@
 /*留意事項*/
 .detailsbox-attention03 {
 	width: 465px;
-	height: 405px;
-	background-image: url(../Image/OC9L00230_caution.png);
+	height: 416px;
+	background-image: url(../Image/pop_bg006.png);
 	background-repeat: no-repeat;
 }
 .detailsbox-attention03 .inner {
 	line-height: 1.8;
-	padding: 14px 15px 13px 13px;
+	padding: 14px 15px 14px 13px;
 }
 .detailsbox-attention03 ul {
-	height: 337px;
+	height: 348px;
 	padding-top: 20px;
 	padding-left: 20px;
 	overflow-y: auto;
@@ -77,13 +77,21 @@
 
 /*編集画面*/
 .OC9L00230-pop {
-	background-image: url(../Image/OC9L00230_pop.png);
+	background-image: url(../Image/OC9L00230_pop_gray.png);
 	background-repeat: no-repeat;
+  background-size: 465px 811px;
+  border-radius: 4px;
   width: 465px;
-  height: 797px;
+  height: 810px;
   z-index: 900;
   position: absolute;
   display: none;
+}
+.OC9L00230-title {
+	background-image: url(../Image/OC9L00230_pop_tit.png);
+	background-repeat: no-repeat;
+  width: 100%;
+  height: 40px;
 }
 .OC9L00230-free {
   height: 56px;
@@ -94,12 +102,17 @@
   text-align: left;
 }
 .OC9L00230-pop .inner {
-  height: 680px;
+	background-image: url(../Image/OC9L00230_pop_black.png);
+	background-repeat: no-repeat;
+  background-size: 437px 679px;
+  background-position-x: 13px;
+  background-position-y: 14px;
+  height: 693px;
 	line-height: 1.8;
   padding: 14px 15px 0px 13px;
 }
 .OC9L00230-pop ul {
-  height: 424px;
+  height: 437px;
   padding-top: 20px;
   padding-left: 20px;
 	overflow-y: auto;

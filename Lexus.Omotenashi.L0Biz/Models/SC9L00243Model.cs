@@ -65,6 +65,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal VclCd { get; set; }
 
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+        
+        /// <summary>
         /// 初期JSONデータ
         /// </summary>
         public string InitJsonData { get; set; }

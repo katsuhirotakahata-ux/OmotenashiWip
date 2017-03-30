@@ -144,11 +144,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Microsoft.VisualBasic.VbStrConv.Narrow,
                         0x411);
 
+
             // お客様カナ名
             string KnOkyakumeReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
                         Microsoft.VisualBasic.VbStrConv.Katakana |
                         Microsoft.VisualBasic.VbStrConv.Narrow,
                         0x411);
+
+            // お客様漢字名
+            string KnOkyakuseZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                        Microsoft.VisualBasic.VbStrConv.Wide,
+                        0x411);
+
+            string KnOkyakumeZenReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                        Microsoft.VisualBasic.VbStrConv.Wide,
+                        0x411);
+
+            string KjOkyakumVal = string.Empty; 
+            if (!string.IsNullOrWhiteSpace(KnOkyakuseZenReg) && !string.IsNullOrWhiteSpace(KnOkyakumeZenReg))
+            {
+                KjOkyakumVal = KnOkyakuseZenReg + " " + KnOkyakumeZenReg;
+            }
+            else
+            {
+                KjOkyakumVal = !string.IsNullOrWhiteSpace(KnOkyakuseZenReg) ? KnOkyakuseZenReg : KnOkyakumeZenReg;
+            }
 
             var CdCstmr = this.ServiceContext.NotifyVisitService.GetCstmrCd();
             customerEntity = new TVWL010TDTO()
@@ -157,7 +177,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaisya = kaisyaCd,
                 KnOkyakuse = KnOkyakuseReg,
                 KnOkyakume = KnOkyakumeReg,
-                KjOkyakum = null,
+                KjOkyakum = KjOkyakumVal,
                 NoTel = NoTel,
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
