@@ -20,7 +20,7 @@
             <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
             <input type="hidden" id="GroupCd" value="@item.GroupCd" />
             <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
-            <img src="../Image/Common/close_button.png" class="close" alt="閉じる">
+            @*<img src="../Image/Common/close_button.png" class="close" alt="閉じる">*@
             <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
         </li>
         }

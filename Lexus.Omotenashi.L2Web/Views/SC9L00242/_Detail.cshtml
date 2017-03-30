@@ -55,7 +55,10 @@
         <input type="hidden" id="KbZokugara" value="@item.KbZokugara" />
         <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
         <div class="photo">
-            <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">
+            @if (Model.HasFaceGroup(item.GroupCd))
+            {
+                <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">
+            }
             <img src='@Url.Content(item.MjSkaoimg)' class="faceimg" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
         </div>
         @if (item.KbZokugara == "0")
@@ -78,37 +81,7 @@
     $(function () {
         //顔グループ展開
         $(".photo .icon").click(function () {
-
-            $(".FacePopup").remove();
-            var chip = $(this).closest("li");
-
-            var postParam = {
-                GroupId: chip.find("#GroupCd").val()
-            };
-
-            $.ajax({
-                type: "POST",
-                cache: false,
-                url: "/SC9L00242/OpenFaceGroup",
-                data: postParam,
-                traditional: true,
-                success: function (data) {
-                    var chipClone = $(data);
-                    var offset = chip.offset();
-                    chipClone.css({ "position": "absolute", "margin": 0, "top": offset.top, "left": offset.left });
-                    chipClone.find(".faceChipResetImg").show().click(function () {
-                        chipClone.animate({ width: chip.outerWidth(true) + "px" }, "fast", function () {
-                            $(this).closest("#FacePopup").remove();
-                        });
-                    });
-                    chipClone.appendTo("body");
-
-                    var imgs = chipClone.find("img");
-                    var innerWidth = (imgs.outerWidth(true) + 8) * imgs.length;
-                    chipClone.animate({ width: "auto" }, "fast");
-                    imgs.show();
-                }
-            });
+            OpenFaceGroup(this);
         });
 
         //紐付け取消
@@ -129,7 +102,6 @@
                             "<input type=\"hidden\" id=\"KaoKokyakuId\" />" +
                             "<input type=\"hidden\" id=\"GroupCd\" />" +
                             "<input type=\"hidden\" id=\"MjSkaoimg\" value=\"" + MjSkaoimg + "\" />" +
-                            "<img src=\"../Image/Common/close_button.png\" class=\"close\" alt=\"閉じる\">" +
                             "<img onerror='this.src = \"" + errorImg + "\"' class=\"faceimg\">" +
                         "</li>");
             $("#GroupCd", html).val(groupId);
@@ -162,5 +134,38 @@
                 }
             });
             SetZokugaraKubun();
-        }
+    }
+
+    function OpenFaceGroup(obj) {
+        $(".FacePopup").remove();
+        var chip = $(obj).closest("li");
+
+        var postParam = {
+            GroupId: chip.find("#GroupCd").val()
+        };
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "/SC9L00242/OpenFaceGroup",
+            data: postParam,
+            traditional: true,
+            success: function (data) {
+                var chipClone = $(data);
+                var offset = chip.offset();
+                chipClone.css({ "position": "absolute", "margin": 0, "top": offset.top, "left": offset.left });
+                chipClone.find(".faceChipResetImg").show().click(function () {
+                    chipClone.animate({ width: chip.outerWidth(true) + "px" }, "fast", function () {
+                        $(this).closest("#FacePopup").remove();
+                    });
+                });
+                chipClone.appendTo("body");
+
+                var imgs = chipClone.find("img");
+                var innerWidth = (imgs.outerWidth(true) + 8) * imgs.length;
+                chipClone.animate({ width: "auto" }, "fast");
+                imgs.show();
+            }
+        });
+    }
 </script>

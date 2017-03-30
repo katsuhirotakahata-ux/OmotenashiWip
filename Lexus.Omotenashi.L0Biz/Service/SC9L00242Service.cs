@@ -50,31 +50,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (dt.Rows.Count > 0)
             {
                 CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
-            }
-
-            string[] GroupIdList = new string[faceChipList.Count];
-            var groupIdCount = 0;
-            foreach (var item in faceChipList)
-            {
-                GroupIdList[groupIdCount] = item.GroupCd;
-                groupIdCount++;
-            }
-
-            // グループIDに紐付くデータを取得
-            List<FaceChipData> faceChipList2 = new List<FaceChipData>();
-
-            if (groupIdCount > 0)
-            {
-                DataTable dt2 = this.DbContext.SC9L00242.GetSameGroupIdData(GroupIdList);
-
-                if (dt2.Rows.Count > 0)
-                {
-                    CommonUtil.SetDTOListValueFromDataTable(faceChipList2, dt2);
-                }
 
                 // 顔画像パス構築
                 string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
-                foreach (var item in faceChipList2)
+                foreach (var item in faceChipList)
                 {
                     item.MjSSkaoimg = FacePicPath + item.MjSSkaoimg;
                     item.MjSkaoimg = FacePicPath + item.MjSkaoimg;
@@ -82,7 +61,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
-            return faceChipList2;
+            return faceChipList;
         }
 
         /// <summary>
@@ -102,8 +81,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (dt.Rows.Count > 0)
             {
                 CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+                // 顔画像パス構築
+                string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+                foreach (var item in faceChipList)
+                {
+                    item.MjSSkaoimg = FacePicPath + item.MjSSkaoimg;
+                    item.MjSkaoimg = FacePicPath + item.MjSkaoimg;
+                    item.MjLkaoimg = FacePicPath + item.MjLkaoimg;
+                }
             }
             return faceChipList;
+        }
+
+        /// <summary>
+        /// 顔グループ存在チェック
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="GroupId">グループID</param>
+        /// <returns>顔グループTrue:存在、False:存在しない</returns>
+        public bool HasGroupFace(string cdKaisya, string cdTenpo, string GroupId)
+        {
+            DataTable dt = this.DbContext.SC9L00242.GetFaceInfoListByGroupId(cdKaisya, cdTenpo, GroupId);
+
+            if (dt.Rows.Count > 1)
+            {
+                return true;
+            }
+            return false;
         }
 
         /// <summary>

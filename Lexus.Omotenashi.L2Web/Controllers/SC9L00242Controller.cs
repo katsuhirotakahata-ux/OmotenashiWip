@@ -63,7 +63,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 //引数：画面表示モード
                 this.Model.displayMode = Request.Params["displayMode"];
-
+                this.Model.CdKaisya = UserInfo.CdKaisya;
+                this.Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
                 string parmaCamaraList = Request.Params["CameraList"];
 
                 decimal cdRtt = 0;
@@ -108,7 +109,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 var facelist = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
-               
+
                 SC9L00242FaceAreaData data = new SC9L00242FaceAreaData
                 {
                     FaceChipList = facelist.Where(t => !kaoTutiIdList.Any(p => p == t.CdKaotuti)).ToList()
@@ -148,7 +149,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // D&Dにて受け取った顔通知IDに紐付くデータを設定
                 List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
                 this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
-
+                this.Model.CdKaisya = UserInfo.CdKaisya;
+                this.Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return PartialView("_Detail", Model);
@@ -179,8 +181,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen); //NTPS殿API取り込み後コメントアウト解除
                 List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp); //NTPS殿API取り込み後コメントアウト解除
                 string tareaCd = l0SvcCon.SC9L00242Service.GetTareaCd(cdRtt);
-                foreach (var item in infoList) {
-                    if (item.TAreaCd == tareaCd) {
+                foreach (var item in infoList)
+                {
+                    if (item.TAreaCd == tareaCd)
+                    {
                         item.Selected = "1";
                         break;
                     }
@@ -239,7 +243,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // PUSH送信
                 Dictionary<string, string> Params = new Dictionary<string, string>();
                 SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
-                
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return "";
             }
@@ -282,6 +286,30 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
         }
 
+        /// <summary>
+        /// グルーピング表示可
+        /// </summary>
+        public bool HasFaceGroup(string GroupId)
+        {
+            var result = false;
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                result = l0SvcCon.SC9L00242Service.HasGroupFace(UserInfo.CdKaisya, UserInfo.CdSyozoTen, GroupId);
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+            return result;
+        }
 
         #endregion
 

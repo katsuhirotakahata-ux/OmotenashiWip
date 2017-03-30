@@ -360,7 +360,7 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSk
         }
     });
 
-    html = '<li data-group="' + groupCd + '">'
+    html = $('<li data-group="' + groupCd + '">'
          + '<input type="hidden" id="KaoTutiId" value="' + kaoTutiId + '" />'
          + '<input type="hidden" id="KaoTourokuId" value="' + kaoTourokuId + '" />'
          + '<input type="hidden" id="KaoKokyakuId" value="' + kaoKokyakuId + '" />'
@@ -368,16 +368,37 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSk
          + '<input type="hidden" id="KbZokugara" value="' + SC9L00242.CONST.KB_ZOKUGARA_OTURE + '" />'
          + '<input type="hidden" id="MjSkaoimg" value="' + mjSkaoimg + '" />'
          + '<div class="photo">'
-         + '    <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">'
+         + '    <img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">'
          + '    <img src=\'' + mjSkaoimg + '\' class="faceimg" onerror=\'this.src = "../Image/Common/FaceNoImage.jpg"\' alt="">'
          + '</div>'
          + '<div class="button">' + SC9L00242.CONST.KB_ZOKUGARA_OTURE_NAME + otureCount + '</div>'
          + '<div class="close" onclick=\"FaceCancel(this);\">'
          + '    <img src="../Image/Common/close_button2.png" alt="">'
          + '</div>'
-         + '</li>'
-    
+         + '</li>');
+
     $('.features-list').append(html);
+
+    var postParam = {
+        GroupId: groupCd
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: window.parent.SC9L00242.controllerPath + "/HasFaceGroup",
+        data: postParam,
+        success: function (data) {
+            if (data == "True") {
+                $(".icon", html).show();
+                $(".icon", html).bind("click", function () {
+                    OpenFaceGroup(this);
+                });
+            } else {
+                $(".icon", html).remove();
+            }
+        }
+    });
 }
 
 function SetZokugaraKubun() {
