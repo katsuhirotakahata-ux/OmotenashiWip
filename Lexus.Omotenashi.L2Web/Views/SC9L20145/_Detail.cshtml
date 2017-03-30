@@ -3,6 +3,8 @@
 <div id="FaceListArea" class="faceList">
     @if (Model.Detail!=null)
     {
+        var facePath = ConfigurationManager.AppSettings["FacePicturePath"];
+        
         foreach (var item in Model.Detail)
         {
         <div class="faceChip">
@@ -11,7 +13,7 @@
             <input type="hidden" id="KaoTouHttId" value="@item.CdKaohtt" />
             <div class="faceChipImg">
                 @{
-            var img = @ConfigurationManager.AppSettings["FacePicturePath"] + @item.MjSkaoimg;
+                    var img = @facePath + @item.MjSkaoimg;
                 }
                 <img src="@Url.Content(img)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
             </div>

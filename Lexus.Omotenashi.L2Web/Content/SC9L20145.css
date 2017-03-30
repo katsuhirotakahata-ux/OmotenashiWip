@@ -280,3 +280,7 @@
     cursor:pointer;
 }
 
+.inactive {
+    background: url('../Image/Common/button_gray.png') no-repeat;
+    background-size: 102% 102%;
+}
