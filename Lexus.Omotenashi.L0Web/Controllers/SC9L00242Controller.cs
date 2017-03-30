@@ -148,19 +148,23 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                // 来店通知IDに紐付くデータを設定
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
-                this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
-
                 if (displayMode == "1")
                 {
-                    // D&Dにて受け取った顔通知IDに紐付くデータを設定
-                    if (kaoTutiIdList != null)
-                    {
-                        List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
-                        this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
-                    }
+                    // 来店通知IDに紐付くデータを設定
+                    this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
                 }
+                // D&Dにて受け取った顔通知IDに紐付くデータを設定
+                if (kaoTutiIdList != null)
+                {
+                    if (this.Model.LinkedFaceChipDataList == null) {
+                        List<FaceChipData> dataList = new List<FaceChipData>();
+                        this.Model.LinkedFaceChipDataList = dataList;
+                    }
+                    List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
+                    this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                }
+
                 this.Model.CdKaisya = UserInfo.CdKaisya;
                 this.Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
