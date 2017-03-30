@@ -6,11 +6,12 @@ SC9L10101 = function() {
  * 来店予定リストのパス
  */
 SC9L10101.controllerPath = '/SC9L10101';
-SC9L10101.cautionImg = '/Image/infoicon.png';
-SC9L10101.tokuImg = '/Image/infoIconToku.png';
-SC9L10101.eCareImg = '/Image/infoIconEcare.png';
-SC9L10101.todoImg = '/Image/infoIconTodo.png';
-SC9L10101.cakeImg = '/Image/infoIconBirthday.png';
+SC9L10101.cautionImg = '/Image/infoicon_m.png';
+SC9L10101.goyomeiImg = '/Image/infoIconMaintenance_m.png';
+SC9L10101.transferImg = '/Image/infoIconShin_m.png';
+SC9L10101.eCareImg = '/Image/infoIconEcare_m.png';
+SC9L10101.cakeImg = '/Image/infoIconBirthday_m.png';
+SC9L10101.daisyaImg = '/Image/infoIconDaisya_m.png';
 
 SC9L10101.kaisyaCd = '';
 SC9L10101.tenpoCd = '';
@@ -101,6 +102,8 @@ SC9L10101.setReservationList = function(data) {
       chip.addClass('already-chip');
       rearArray.push(chip);
     }
+
+    // 時刻情報
     var yoteiTime = '';
     if (item.TmYotei == '0000') {
       yoteiTime = '--:--';
@@ -109,88 +112,84 @@ SC9L10101.setReservationList = function(data) {
     }
     chip.append('<div class="chip-date"><div class="chip-time">' + yoteiTime + '</div></div>');
 
-    var meigiName = '';
-    if (item.MeigiKnOkyakuse) {
-      meigiName += item.MeigiKnOkyakuse + ' ';
-    }
-    if (item.MeigiKnOkyakume) {
-      meigiName += item.MeigiKnOkyakume;
-    }
-    if (item.MeigiKjOkyakum  != item.SiyosyaKjOkyakum  ||
+    // 顧客情報
+    var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
+    okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
+    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
         item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
         item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
-      var siyosyaName = '';
-      if (item.SiyosyaKnOkyakuse) {
-        siyosyaName += item.SiyosyaKnOkyakuse + ' ';
-      }
-      if (item.SiyosyaKnOkyakume) {
-        siyosyaName += item.SiyosyaKnOkyakume;
-      }
-      if (siyosyaName) {
-        meigiName += '</div><div class="chip-siyosya-name">(使用者：' + siyosyaName + ')';
-      }
+      okyaku += SC9L10101.getNameElement('chip-meiginin-name-side', item.SiyosyaKnOkyakuse, item.SiyosyaKnOkyakume, item.SiyosyaKjOkyakum);
+    } else {
+      okyaku += SC9L10101.getNameElement('chip-meiginin-name-side', '', '', '');
     }
-    if (meigiName) {
-      meigiName += '　様';
+    okyaku += '</div><div class="chip-okyakusama-numberPlate">';
+    // 顧客情報予備区分
+    okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
+    // 担当SC, TS
+    okyaku += '<div class="chip-car-number">';
+    if (item.KjTantoOrTenpo) {
+      okyaku += item.KjTantoOrTenpo;
     }
-    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div class="chip-meiginin-name">' + meigiName + '</div></div><div class="chip-okyakusama-numberPlate"><div class="chip-car-syamei">' + (item.MjSyamei || '') + '　' + (item.KjColor || '') + '</div><div class="chip-car-number">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + (item.CdNogyotaid || '') + '</div><div style="float:left;" class="car-number">' + (item.NoNoseiri || '') + '</div></div></div>');
-    var daisyaName = '';
-    if (item.MjDaisyame) {
-      daisyaName = '代車　<samp class="car-number">' + item.MjDaisyame + '</samp>';
-    }
-    chip.append('<div class="chip-content"><div class="chip-work"><div style="width:242px;">' + (item.MjMokup || '') + '</div><div>' + (item.MjNyusyukko || '') + '</div></div><div class="chip-loaner">' + daisyaName + '</div></div>');
-    var tenpoTitle = '';
-    var tenpoName = '';
-    if (item.KjHantenpo) {
-      tenpoTitle = '購入店舗';
-      tenpoName = item.KjHantenpo;
-    }
-    var scName = '';
-    if (item.KjTanto) {
-      scName += 'SC：' + item.KjTanto;
-      if (item.KjSyainmei) {
-        scName += '(' + item.KjSyainmei + ')';
-      }
-    }
-    var serviceName = '';
     if (data.KbService == '1' && item.KjMeka) {
-      serviceName = 'ｻｰﾋﾞｽ：' + item.KjMeka;
+      okyaku += ' ' + item.KjMeka + 'TS';
     }
-    var tanto = '';
-    if (scName || serviceName) {
-      tanto = '担当';
+    okyaku += '</div></div></div>';
+    chip.append(okyaku);
+
+    // 車両情報
+    var car = '<div class="chip-carinfo"><div class="chip-carinfo-model-box">';
+    car += '<div class="chip-carinfo-model">' + (item.MjSyamei || '') + '</div>';
+    car += '<div class="chip-carinfo-color">' + (item.KjColor || '') + '</div>';
+    car += '</div><div class="chip-carinfo-number-box">';
+    car += '<div class="chip-carinfo-number01">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + ($.trim(item.CdNogyotaid) || '') + '</div>';
+    car += '<div class="chip-carinfo-number02">' + (item.NoNoseiri || '') + '</div>';
+    car += '</div></div>';
+    chip.append(car);
+
+    // 来店目的情報
+    var mokuteki = '<div class="chip-content"><div class="chip-work">';
+    mokuteki += '<div class="chip-work-state">' + (item.MjMokup || '') + '</div>';
+    mokuteki += '<div class="chip-work-state-side">' + SC9L10101.getNyusyukko(item.MjNyusyukko) + '</div>';
+    mokuteki += '</div><div class="chip-loaner">';
+    if (item.DdHkyotei) {
+      mokuteki += '引渡予定：<span>' + SC9L10101.getHikiwatashiDateTime(item.DdHkyotei, item.TmHkyotei) + '</span>';
     }
-    chip.append('<div class="chip-responsible-title"><div class="chip-tenpo-name">' + tenpoTitle + '</div><div class="chip-sc">' + tanto + '</div></div>');
-    chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo || '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');
-    //chip.append('<div class="chip-button"><input type="button" class="tying-button" value="来　店"/></div>');
-    chip.append('<div class="chip-button"><div class="tying-button">来　店</div></div>');
-    var caution = '';
+    mokuteki += '</div></div>';
+    chip.append(mokuteki);
+
+    // アイコン
+    var icons = '<div class="chip-icons"><ul class="chip-icons-list"><li>';
     if (item.KbRyui != '0') {
-      caution = '<div class="chip-consideration"><img src="' + SC9L10101.cautionImg + '" style="height:100%"/></div>';
+      icons += '<img src="' + SC9L10101.cautionImg + '" alt="留意事項">';
     }
-    var toku = '';
-    if (item.KbExvip != null && item.KbExvip == 1) {
-      toku = '<div class="chip-vip"><img src="' + SC9L10101.tokuImg + '" style="height:100%"/></div>';
+    icons += '</li><li>';
+    if (item.KbGoyomei != '0') {
+      icons += '<img src="' + SC9L10101.goyomeiImg + '" alt="ご用命">';
     }
-    var eCare = '';
-    if (item.KbExtecare != null && item.KbExtecare == 1) {
-      eCare = '<div class="chip-eCare"><img src="' + SC9L10101.eCareImg + '" style="height:100%"/></div>';
+    icons += '</li><li>';
+    if (item.KbTransfer != '0') {
+      icons += '<img src="' + SC9L10101.transferImg + '" alt="申し送り">';
     }
-    var todo = '';
-    if (item.KbTodo != '0') {
-      todo = '<div class="chip-todo"><img src="' + SC9L10101.todoImg + '" style="height:100%"/></div>';
+    icons += '</li><li>';
+    if (item.KbExtbirth == 1) {
+      icons += '<img src="' + SC9L10101.cakeImg + '" alt="誕生日">';
     }
-    var cake = '';
-    if (item.KbExtbirth != null && item.KbExtbirth == 1) {
-      cake = '<div class="chip-anniversary"><img src="' + SC9L10101.cakeImg + '" style="height:100%"/></div>';
+    icons += '</li><li>';
+    if (item.KbExtecare == 1) {
+      icons += '<img src="' + SC9L10101.eCareImg + '" alt="e">';
     }
-    chip.append('<div class="chip-icons">' + caution + toku + eCare + todo + cake + '</div>');
+    icons += '</li><li>';
+    if (item.MjDaisyame) {
+      icons += '<img src="' + SC9L10101.daisyaImg + '" alt="代車">';
+    }
+    icons += '</li></ul></div>';
+    chip.append(icons);
 
     // 削除ボタンを表示するかの判定
     var KbDelete = 0;
     if (item.KbLyoyaku == '1' && item.CdStatus == '01') {
       KbDelete = 1;
-      chip.append('<div class="del-button"></div>');
+      //chip.append('<div class="del-button"></div>');
     }
       
     // 詳細画面を開く処理
@@ -231,6 +230,73 @@ SC9L10101.setReservationList = function(data) {
     }
   });
 }
+
+/**
+ * カナのチップ要素を取得します。
+ * @param {string} className - 名義人・利用者を区別するクラス名
+ * @param {string} kanaSei - カナ姓
+ * @param {string} kanaMei - カナ名
+ * @param {string} kanjiName - 漢字氏名
+ * @return {string} 名前のチップ要素
+ */
+SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName) {
+  var nameElement = '<div class="' + className + '">';
+  
+  // カナ
+  var kana = (kanaSei || '');
+  if (kanaMei) {
+    if (kana) {
+      kana = kana + ' ' + kanaMei;
+    } else {
+      kana = kanaMei;
+    }
+  }
+  nameElement += '<div class="chip-kana">' + kana + '</div>';
+
+  // 漢字
+  if (kanjiName) {
+    nameElement += '<div class="chip-shimei">' + kanjiName + '<span>様</span></div>'
+  } else {
+    nameElement += '<div class="chip-shimei"></div>'
+  }
+
+  nameElement += '</div>'
+  return nameElement;
+};
+
+/**
+ * 引渡予定を MM/DD HH:MM の形式で取得します
+ * @param {string} DD - 引渡し日付 yyyyMMdd
+ * @param {string} TM - 引渡し時刻 HHmm
+ */
+SC9L10101.getHikiwatashiDateTime = function(DD, TM) {
+  var dateTime = '';
+  if (DD && DD.length >= 8) {
+    dateTime = DD.substr(4, 2) + '/' + DD.substr(6, 2);
+    if (TM && TM.length >= 4) {
+      dateTime += ' ' + TM.substr(0, 2) + ':' + TM.substr(2, 2);
+    }
+  }
+  return dateTime;
+};
+
+/**
+ * 入出庫の文字列を整形します。
+ * @param {string} nyusyukko - 入出庫の文字列
+ * @return {string} 整形された入出庫
+ */
+SC9L10101.getNyusyukko = function(nyusyukko) {
+  if (!nyusyukko) {
+    return '';
+  }
+  if (nyusyukko.indexOf('待ち') != -1) {
+    return '待ち';
+  }
+  if (nyusyukko.indexOf('預り') != -1) {
+    return '預り';
+  }
+  return nyusyukko;
+};
 
 /**
  * フィルターの内容を更新します

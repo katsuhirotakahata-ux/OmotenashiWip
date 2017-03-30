@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -41,6 +42,25 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 画面表示モード
         /// </summary>
         public string tFloorCd { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// グルーピング表示可
+        /// </summary>
+        public bool HasFaceGroup(string GroupId)
+        {
+            L0ServiceContext l0SvcCon = new L0ServiceContext(this.PushUserId);
+            return l0SvcCon.SC9L00242Service.HasGroupFace(CdKaisya, CdTenpo, GroupId);
+        }
     }
 
 

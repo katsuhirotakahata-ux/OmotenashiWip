@@ -132,6 +132,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 車名を短縮する処理
                 dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
+
+                // 担当SCまたは担当店舗を設定する処理
+                dto.KjTantoOrTenpo = GetTantoOrTenpo(dto, tenpoCd);
             }
             return model;
         }
@@ -267,6 +270,71 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
                 return sb.ToString();
+        }
+
+        /// <summary>
+        /// 担当SCまたは担当店を取得します。
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        private string GetTantoOrTenpo(SC9L10101DTO dto, string tenpoCd)
+        {
+            switch (dto.KbKyakuzokusei)
+            {
+                case "01":
+                case "02":
+                case "05":
+                case "06":
+                case "09":
+                case "11":
+                case "12":
+                    if (string.IsNullOrEmpty(dto.KjTanto))
+                    {
+                        return string.Empty;
+                    }
+                    else
+                    {
+                        return dto.KjTanto + "SC";
+                    }
+
+                case "03":
+                case "04":
+                case "07":
+                case "08":
+                case "10":
+                case "13":
+                    return dto.KjHantenpo;
+
+                case "14":
+                    return "他社オーナー";
+
+                case "15":
+                case "16":
+                    if (dto.CdHantenpo == tenpoCd)
+                    {
+                        if (string.IsNullOrEmpty(dto.KjTanto))
+                        {
+                            return string.Empty;
+                        }
+                        else
+                        {
+                            return dto.KjTanto + "SC";
+                        }
+                    }
+                    else
+                    {
+                        return dto.KjHantenpo;
+                    }
+
+                case "17":
+                case "18":
+                case "19":
+                    return string.Empty;
+
+                default:
+                    return dto.KjTanto;
+            }
         }
 
         /// <summary>

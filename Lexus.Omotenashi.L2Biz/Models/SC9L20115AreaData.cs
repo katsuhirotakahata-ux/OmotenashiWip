@@ -278,12 +278,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns>加工後の引取予定日時</returns>
         public string GetHikitoriDateTime(SC9L20115VisitChipData item)
         {
-            if (string.IsNullOrWhiteSpace(item.DdUmodori) && string.IsNullOrWhiteSpace(item.TmUmodori))
+            if (string.IsNullOrWhiteSpace(item.DdHkyotei) && string.IsNullOrWhiteSpace(item.TmHkyotei))
             {
                 return string.Empty;
             }
 
-            return GetHikitoriDate(item.DdUmodori) + " " + GetHikitoriTime(item.TmUmodori);
+            return GetHikitoriDate(item.DdHkyotei) + " " + GetHikitoriTime(item.TmHkyotei);
         }
 
         /// <summary>

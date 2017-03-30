@@ -32,26 +32,27 @@ var frame = null;
 
 /**
  * 来店詳細の表示処理
- * @param {string} rttId - 来店通知ID
- * @param {string} chipNo - チップNO
+ * @param {number} rttId - 来店通知ID
+ * @param {number} chipNo - チップNO
  * @param {string} backUrl - 戻りURL（クエリ付き）
  * @param {string} modeM - 目的動作モード（1:参照、2:編集）
  * @param {string} modeD - 同伴者動作モード（1:参照、2:編集）
  * @param {string} modeG - ご用命動作モード（1:参照、2:編集）
  * @param {string} modeT - 申し送り作モード（1:参照、2:編集）
  * @param {string} modeR - 留意事項動作モード（1:参照、2:編集）
+ * @param {string} modeC - 留意事項動作モード（1:参照、2:編集）
  * @param {object} callBackLoadComplete - 画面表示完了に実行するコールバック関数
  * @param {object} callBackRegist - 登録ボタン押下時のコールバック関数
  * @param {object} callBackCancel - キャンセルボタン押下時のコールバック関数
  */
-SC9L00243.Show = function (rttId, chipNo, backUrl, modeM, modeD, modeG, modeT, modeR, callBackLoadComplete, callBackRegist, callBackCancel) {
+SC9L00243.Show = function (rttId, chipNo, backUrl, modeM, modeD, modeG, modeT, modeR, modeC, callBackLoadComplete, callBackRegist, callBackCancel) {
 
     // callback関数を保持
     SC9L00243.CallBackRegist = callBackRegist;
     SC9L00243.CallBackCancel = callBackCancel;
 
     // iFrame生成
-    frame = $('<iframe id="POPUP_SC9L00243" class="popup" src="' + SC9L00243.controllerPath + '/Index?rttId=' + rttId + '&chipNo=' + chipNo + '&backUrl=' + backUrl + '&modeM=' + modeM + '&modeD=' + modeD + '&modeG=' + modeG + '&modeT=' + modeT + '&modeR=' + modeR + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    frame = $('<iframe id="POPUP_SC9L00243" class="popup" src="' + SC9L00243.controllerPath + '/Index?rttId=' + rttId + '&chipNo=' + chipNo + '&backUrl=' + backUrl + '&modeM=' + modeM + '&modeD=' + modeD + '&modeG=' + modeG + '&modeT=' + modeT + '&modeR=' + modeR + '&modeC=' + modeC + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     // Css設定
     SC9L00243.SetCss();
