@@ -225,7 +225,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         // お客様カナ 姓・名 生成
                         dispNameKana = info.KnOkyakuse;
-                        dispNameKana = (!string.IsNullOrEmpty(dispNameKana)) ? dispNameKana + " " + info.KnOkyakume : dispNameKana;
+                        dispNameKana = (!string.IsNullOrEmpty(dispNameKana)) ? dispNameKana + " " + info.KnOkyakume : info.KnOkyakume;
 
                         createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
                         {
