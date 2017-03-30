@@ -241,14 +241,32 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconBirthday.png">
       <Link>Image\infoIconBirthday.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconBirthday_m.png">
+      <Link>Image\infoIconBirthday_m.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconDaisya_m.png">
+      <Link>Image\infoIconDaisya_m.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconEcare.png">
       <Link>Image\infoIconEcare.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconEcare_m.png">
+      <Link>Image\infoIconEcare_m.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconMaintenance_m.png">
+      <Link>Image\infoIconMaintenance_m.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconShin_m.png">
+      <Link>Image\infoIconShin_m.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconTodo.png">
       <Link>Image\infoIconTodo.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconToku.png">
       <Link>Image\infoIconToku.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoicon_m.png">
+      <Link>Image\infoicon_m.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_e-crb_logo.png">
       <Link>Image\lexus_e-crb_logo.png</Link>

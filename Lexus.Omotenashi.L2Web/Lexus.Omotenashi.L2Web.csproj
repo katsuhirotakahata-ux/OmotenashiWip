@@ -520,9 +520,6 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\visitdate_select_check.png">
       <Link>Image\visitdate_select_check.png</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\war_senji_schoolboy.png">
-      <Link>Image\war_senji_schoolboy.png</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
       <Link>Scripts\Common.js</Link>
     </Content>
@@ -656,6 +653,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
+    <Content Include="Image\button_gray.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
     <Content Include="Image\Common\Facebook.png" />

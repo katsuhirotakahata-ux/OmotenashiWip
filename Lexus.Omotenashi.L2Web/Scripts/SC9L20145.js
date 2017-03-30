@@ -5,7 +5,7 @@ $(function(){
         } else {
             $("#SC9L20145_Loading").show();
             setTimeout(function () {
-                $("#SC9L20145_Loading").css("z-index", "5000")
+                $("#SC9L20145_Loading").css("z-index", "5000");
             }, 100);
 
             $('.inputRowBox1').removeClass('activebtn');
@@ -19,14 +19,21 @@ $(function(){
                     BindResetBtnCliceEvent();
                     $("#SC9L20145_Loading").hide();
                     setTimeout(function () {
-                        $("#SC9L20145_Loading").css("z-index", "0")
+                        $("#SC9L20145_Loading").css("z-index", "0");
                     }, 100);
+
+                    $("#resetButton").removeClass('inactive').addClass("inactive");
                 });
         }
     });
     
     $('.popupResetButton').on('click', function (e) {
-        
+
+        // 非活性の場合は無効
+        if ($("#resetButton").hasClass('inactive')) {
+            return;
+        }
+
         var selectedChipCount = 0;
         
         var kaoTutiIdList = [];
@@ -69,6 +76,7 @@ $(function(){
                         $('.searchResultDetail').html(data);
                         BindResetBtnCliceEvent();
                         $("#SC9L20145_Loading").hide();
+                        $("#resetButton").removeClass('inactive').addClass("inactive");
                     },
                 error:
                     function (e) {
@@ -83,6 +91,7 @@ $(function(){
                                 $('.searchResultDetail').html(data);
                                 BindResetBtnCliceEvent();
                                 $("#SC9L20145_Loading").hide();
+                                $("#resetButton").removeClass('inactive').addClass("inactive");
                             });
                     }
             });
@@ -107,6 +116,12 @@ function BindResetBtnCliceEvent() {
         } else {
             $(this).removeClass('faceSelected');
         }
-    });
 
+        // 復元ボタンの活性/非活性切替
+        if ($(".faceSelected").length > 0) {
+            $("#resetButton").removeClass('inactive');
+        } else {
+            $("#resetButton").removeClass('inactive').addClass("inactive");
+        }
+    });
 }
