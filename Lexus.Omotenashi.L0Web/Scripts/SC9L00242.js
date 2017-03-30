@@ -102,6 +102,7 @@ $(function () {
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
+                    CloseLoading();
                     ClosePopUp(true);
                 }
             });
@@ -140,9 +141,9 @@ $(function () {
                 }
             });
             parent.SC9L00243.SetCustomerList(data);
+            CloseLoading();
             ClosePopUp(true);
         }
-        CloseLoading();
 
     });
 
