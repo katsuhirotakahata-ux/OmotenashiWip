@@ -113,11 +113,10 @@ function SetCss(displayMode) {
     frame.css("height", "620px");
     frame.css("top", "272px");
     frame.css("display", "none");
+    frame.css("width", "1195px");
     if (displayMode == "2") {
-        frame.css("width", "735px");
         frame.css("left", "600px");
     } else {
-        frame.css("width", "1195px");
         frame.css("left", "360px");
     }
 }
