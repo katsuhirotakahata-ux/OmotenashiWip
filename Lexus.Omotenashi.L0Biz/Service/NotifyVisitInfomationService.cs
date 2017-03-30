@@ -522,7 +522,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return ResultCode.Success;
         }
-
         #endregion
 
         #region 非公開メソッド

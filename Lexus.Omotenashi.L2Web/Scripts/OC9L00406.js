@@ -111,8 +111,8 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
   var sT;
   var mY;
 
-  $('#' + id + ' ul').off(_start);
   if (!readOnly) {
+    $('#' + id + ' ul').off(_start);
     $('#' + id + ' ul').on(_start, function(e) {
       tD = $(this).closest('.drumroll');
       Du = $(this);

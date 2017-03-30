@@ -1,0 +1,47 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area
+
+@{
+    var cellWidth = 100.0;
+    var cellHeight = 100.0;
+    if (Model.DispArea != null)
+    {
+        cellWidth = 100.0 / Model.DispArea.Width;
+        cellHeight = 100.0 / Model.DispArea.Height;
+    }
+}
+
+<div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode">
+    @if (Model.Category == L3Constant.DB.KB_TAREA.RAITEN)
+    {
+        <div class="area-title-in">@Model.Name</div>
+    }
+    else
+    {
+        <div class="area-title">@Model.Name</div>
+    }
+    <div class="area-title-grad"></div>
+    <div class="area-body">
+        @if (Model.DispCapaMode == L3Constant.DB.KB_DISPCAPA.NONE)
+        {
+            <div class="area-chips">
+                @foreach (var chip in Model.Tables.SelectMany(row => row.Chips))
+                {
+                    @Html.Partial("_SC9L30337", chip)
+                }
+            </div>
+        }
+        else
+        {
+            <div class="area-table">
+                @foreach (var table in Model.Tables)
+                {
+                    <div style="flex: 0 0 @(cellWidth)%; height: @(cellHeight)%;">
+                        @Html.Partial("Table", table)
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

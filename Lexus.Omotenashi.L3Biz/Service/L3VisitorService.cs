@@ -5,13 +5,18 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
+using Lexus.Omotenashi.L3DbAccess.DTO.Transaction;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -53,6 +58,154 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 var item = new SC9L30321Model.WorkCategory(row.MjAction, row.KbAction, row.KbColor, row.KbDetail1, row.KbDetail2, row.NoOrder);
                 yield return item;
             }
+        }
+
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public SC9L30336Model GetTabMaster(string funcId, CommonParameter cp)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+
+            var result = new SC9L30336Model();
+            foreach (TabM_DTO row in DbContext.Visitor.GetTabMaster(funcId, cp.cdKaisya, cp.cdTenpo))
+            {
+                result.Tabs.AddNew(row.CdVtab, row.MjVtab, row.MjVtabUrl);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// レイアウトマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <param name="layout"></param>
+        /// <returns></returns>
+        public IEnumerable<LayoutRaw> GetLayout(string funcId, CommonParameter cp, string floor, string layout)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+
+            foreach (VisitorDispAreaM_DTO row in DbContext.Visitor.GetLayoutMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor, layout))
+            {
+                yield return new LayoutRaw(row.CdFloor, row.CdClass, row.CdLayout, row.CdTarea);
+            }
+        }
+
+        /// <summary>
+        /// 店内フロア移動ボタンマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<Button> GetButtons(string funcId, CommonParameter cp, string floor)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+
+            foreach (ButtonM_DTO row in DbContext.Visitor.GetButtonMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor))
+            {
+                yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMVTFArea, row.KbMVBtn);
+            }
+        }
+
+        /// <summary>
+        /// 店内エリアマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreas(string funcId, CommonParameter cp, string floor)
+        {
+            foreach (TenpoAreaM_DTO row in DbContext.Visitor.GetAreaMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor))
+            {
+                var area =  new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area();
+                area.Id = row.CdTarea;
+                area.Name = row.MjTaname;
+                area.Category = row.KbTarea;
+                area.DispCapaMode = row.KbDispCapacity;
+                yield return area;
+            }
+        }
+
+        /// <summary>
+        /// テーブルマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <returns></returns>
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table> GetAreaTableMaster(string funcId, CommonParameter cp)
+        {
+            foreach (TenpoAreaTableM_DTO row in DbContext.Visitor.GetAreaTableMaster(funcId, cp.cdKaisya, cp.cdTenpo))
+            {
+                yield return new Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table()
+                {
+                    Id = row.NoTable,
+                    Name = row.TableDispName,
+                    Area = row.CdTarea
+                };
+            }
+        }
+
+        /// <summary>
+        /// 完了ステータス設定
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="delay"></param>
+        /// <param name="report"></param>
+        /// <returns></returns>
+        public int SetWorkCompleteStatus(string funcId, CommonParameter cp, decimal rttId, string delay, string report)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(funcId, UserId));
+
+            var dto = new TodoHistoryT_DTO(funcId, UserId);
+            dto.KbYotei = delay;
+            dto.KbKanryo = report;
+            dto.CdKaisya = cp.cdKaisya;
+            dto.CdTenpo = cp.cdTenpo;
+            dto.CdRtt = rttId;
+
+            var now = DateTime.Now;
+            dto.DtSakusei = now;
+            dto.DtKosin = now;
+
+            dto.CdSksisya = UserId;
+            dto.CdKsnsya = UserId;
+            dto.CdSksikino = funcId;
+            dto.CdKsnkino = funcId;
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(funcId, UserId, dto.TableName + "-CountRow"));
+            var count = DbContext.CountRow<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(funcId, UserId, dto.TableName + "-CountRow"));
+
+            if (count == 0)
+            {
+                DbContext.Insert<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            }
+            else
+            {
+                DbContext.Update<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            }
+            ServiceContext.L3PushNotify.SendNotifyTodo(funcId, cp.ToCommonKey(), rttId);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(funcId, UserId));
+            return ReturnCode.SUCCESS;
+        }
+
+        public int SetTsiji(string funcId, CommonParameter cp, decimal rttId, int chipNo, string tsiji)
+        {
+            Log.Trace(cp.TraceProgress("SetTsiji() Start"));
+
+            DbContext.Visitor.SetTsiji(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, tsiji);
+
+            Log.Trace(cp.TraceProgress("SetTsiji() End"));
+            return ReturnCode.SUCCESS;
         }
     }
 }

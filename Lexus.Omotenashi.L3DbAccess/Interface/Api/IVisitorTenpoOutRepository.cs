@@ -31,8 +31,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
 
 
         #region 退店取消
+
         /// <summary>
-        /// 来店者/店内情報テーブルの更新
+        /// 来店者/店内情報テーブルの更新 [AF対応]
+        /// </summary>
+        /// <param name="dto">アップデートデータ</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <returns></returns>
+        int SetCancelTaitenToRC(VisitorStatusT_DTO dto, decimal chipNo);
+
+
+
+        /// <summary>
+        /// 来店者/店内情報テーブルの更新[AF対応前]
         /// </summary>
         /// <param name="dto">アップデートデータ</param>
         /// <param name="chipNo">チップNo</param>

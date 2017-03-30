@@ -1,10 +1,13 @@
-﻿using Lexus.Omotenashi.L3Biz.Service.Api;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     public interface IL3PushNotifyService
     {
+
+        #region prototype
         /// <summary>
         /// 担当者紐づけ通知
         /// </summary>
@@ -28,6 +31,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTenpoArea"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, decimal rtt, string cdTenpoArea);
+        PushResult SendNotifyVisitorChipCopy(string funcId, CommonParameter cmnParam, decimal rtt, int chipNo, string tFloor, string cdTenpoArea, string tableNo, string mode);
 
         /// <summary>
         /// 満席登録/取消通知
@@ -70,6 +74,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonKey cmnKey, decimal rtt, decimal cstmrId, string kbTaiten);
 
         /// <summary>
+        /// 退店取消通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cmnKey"></param>
+        /// <param name="rtt"></param>
+        /// <param name="kbTaiten"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonParameter cmnParam, decimal rtt, decimal cstmrId, string kbTaiten);
+
+        /// <summary>
         /// 店内お客様位置通知
         /// </summary>
         /// <param name="funcId"></param>
@@ -80,6 +94,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTareaNext"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cdTareaPrev"></param>
+        /// <param name="cdTareaNext"></param>
+        /// <param name="cdTableNoNext"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTfloorPrev, string cdTareaPrev, string cdTfloorNext, string cdTareaNext, string cdTableNoNext);
+
         /// <summary>
         /// TODO通知
         /// </summary>
@@ -126,5 +154,68 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <returns></returns>
         PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck);
+        #endregion
+
+        #region Product
+
+        #region "共通通知"
+        /// <summary>
+        /// お客様位置移動通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="orgTFloor"></param>
+        /// <param name="orgTArea"></param>
+        /// <param name="dstTFloor"></param>
+        /// <param name="dstTArea"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, string noTable);
+
+        /// <summary>
+        /// 退店通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="kbTaiten"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorTenpoOut(string funcId, CommonParameter cp, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten);
+
+        /// <summary>
+        /// 作業報告完了通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="reportKbn"></param>
+        /// <returns></returns>
+        PushResult SendNotifyWorkCompletedReport(string funcId, CommonParameter cp, decimal rtt, decimal noChip, string reportKbn);
+        #endregion
+
+        #region 統合管理
+        /// <summary>
+        /// 担当者紐づけ通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorSetSc(string funcId, CommonParameter cp, decimal rttId, bool SetSc);
+
+        /// <summary>
+        /// SC在店設定変更通知
+        /// </summary>
+        PushResult SendNotifyScScheduleSet(string funcId, CommonParameter cmnKey);
+        #endregion
+
+
+        
+        #endregion
+
     }
 }

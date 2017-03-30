@@ -124,8 +124,20 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             var model = new SC9L00227Model();
             model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, null);
+            // 対象日の確認
+            var date = DateTime.Now.ToString("yyyyMMdd");
+            foreach (var purpose in model.PurposeList)
+            {
+                if (!string.IsNullOrEmpty(purpose.DdRaiten))
+                {
+                    date = purpose.DdRaiten;
+                    break;
+                }
+            }
             model.WashWaitTime =  Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            // TODO: データ取得
+            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, 0, 1);
+            model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, 0, 0);
+            model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 

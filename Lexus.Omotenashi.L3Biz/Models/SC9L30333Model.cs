@@ -1,0 +1,209 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+
+namespace Lexus.Omotenashi.L3Biz.Models
+{
+    /// <summary>
+    /// お客様行先管理画面(フロア管理タブ)モデル
+    /// </summary>
+    public class SC9L30333Model
+    {
+        public string CdKaisya { get; set; }
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 選択タブ用モデル
+        /// </summary>
+        public SC9L30336Model Tab { get; set; }
+
+        /// <summary>
+        /// エリアリスト
+        /// </summary>
+        public IList<Area> Areas { get; set; }
+
+        /// <summary>
+        /// ボタンリスト
+        /// </summary>
+        public IEnumerable<Button> Buttons { get; set; }
+
+        /// <summary>
+        /// レイアウト情報
+        /// </summary>
+        public Layout Layout { get; set; }
+
+        /// <summary>
+        /// 退店ボタン表示フラグ
+        /// </summary>
+        public bool ShowOutButton { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30333Model()
+        {
+            Tab = new SC9L30336Model();
+            Areas = new List<Area>();
+            Buttons = new List<Button>();
+            Layout = new Layout();
+        }
+    }
+
+    namespace SC9L30333
+    {
+        /// <summary>
+        /// フロアデータ
+        /// </summary>
+        public class Floor
+        {
+            public bool ShowOutButton { get; set; }
+        }
+
+        /// <summary>
+        /// テーブルデータ
+        /// </summary>
+        public class Table
+        {
+            public string Id { get; set; }
+            public string Name { get; set; }
+            public string Area { get; set; }
+            public IList<SC9L30337Model> Chips { get; set; }
+
+            public Table()
+            {
+                Chips = new List<SC9L30337Model>();
+            }
+        }
+
+        /// <summary>
+        /// エリアデータ
+        /// </summary>
+        public class Area
+        {
+            public string Id { get; set; }
+            public string Name { get; set; }
+            public string Category { get; set; }
+
+            /// <summary>
+            /// 表示区画情報
+            /// </summary>
+            public DispArea DispArea { get; set; }
+
+            /// <summary>
+            /// 最大収容可能人数表示区分
+            /// </summary>
+            public string DispCapaMode { get; set; }
+
+            public IList<Table> Tables { get; set; }
+
+            public Area()
+            {
+                Tables = new List<Table>();
+            }
+        }
+
+        /// <summary>
+        /// 移動ボタンデータ
+        /// </summary>
+        public class Button
+        {
+            /// <summary>
+            /// ボタンID
+            /// </summary>
+            public int Id { get; set; }
+            /// <summary>
+            /// ラベル
+            /// </summary>
+            public string Label { get; set; }
+            /// <summary>
+            /// 移動先店内エリアコード
+            /// </summary>
+            public string AreaCd { get; set; }
+            /// <summary>
+            /// 区分
+            /// </summary>
+            public string Category { get; set; }
+
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="id"></param>
+            /// <param name="label"></param>
+            /// <param name="area"></param>
+            /// <param name="cate"></param>
+            public Button(int id, string label, string area, string cate)
+            {
+                Id = id;
+                Label = label;
+                AreaCd = area;
+                Category = cate;
+            }
+        }
+
+        /// <summary>
+        /// 表示区画
+        /// </summary>
+        public class DispArea
+        {
+            #region 位置
+            /// <summary>
+            /// 基準となる区画No
+            /// </summary>
+            public int DispAreaNo { get; set; }
+            public int Width { get; set; }
+            public int Height { get; set; }
+            #endregion
+
+            /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            public string AreaCd { get; set; }
+        }
+
+        /// <summary>
+        /// レイアウトデータ
+        /// </summary>
+        public class Layout
+        {
+            public int Width { get; set; }
+            public int Height { get; set; }
+            public IList<DispArea> DispAreas { get; set; }
+
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
+            /// <param name="no"></param>
+            /// <param name="area"></param>
+            public Layout()
+            {
+                DispAreas = new List<DispArea>();
+            }
+        }
+
+        public class LayoutRaw
+        {
+            public string CdTFloor { get; set; }
+            public int NoDispArea { get; set; }
+            public string CdVLayout { get; set; }
+            public string CdTArea { get; set; }
+
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
+            /// <param name="f"></param>
+            /// <param name="no"></param>
+            /// <param name="layoutId"></param>
+            /// <param name="areaCd"></param>
+            public LayoutRaw(string f, int no, string layoutId, string areaCd)
+            {
+                CdTFloor = f;
+                NoDispArea = no;
+                CdVLayout = layoutId;
+                CdTArea = areaCd;
+            }
+        }
+    }
+}
