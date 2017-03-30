@@ -405,6 +405,8 @@
                     kbchip: getPushVal("Push10"),
                     acptCounter: getPushVal("Push11"),
                     reportkb: getPushVal("Push12"),
+                    scName: getPushVal("Push13"),
+                    scdiv: getPushVal("Push14"),
                 }
 
                 var ajaxDo = $.ajax({
@@ -654,6 +656,14 @@
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">報告区分</div>
                               <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push12" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">紐づけ担当者名</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push13" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">紐づけ区分</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push14" value=""/></div>
                           </div>
                           <!--
                           <div style="font-size:18pt;margin-top:10px;">

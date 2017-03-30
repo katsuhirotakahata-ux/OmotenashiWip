@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult SendPush(string tutiId, string kaisya, string tenpo, 
                                      string rtt, string scset, 
                                      string befArea, string aftrArea, string chip, string floor,string area,
-                                     string kbchip, string acptCounter, string reportkb)
+                                     string kbchip, string acptCounter, string reportkb, string scName, string scdiv)
         {
             string ret = "OK";
             try 
@@ -90,6 +90,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     param[PushNotify.ACPT_COUNTER] = acptCounter;
                 if (reportkb != null)
                     param[PushNotify.REPORT_KB] = reportkb;
+                if (scName != null)
+                    param[PushNotify.MJ_SCNAME] = scName;
+                if (scdiv != null)
+                    param[PushNotify.KB_SETSC] = scdiv;
+                
                 
                 var context = new L0ServiceContext("Debug", this.Context);
                 context.GeneralPurposeNotification.Notify(kaisya, tenpo, tutiId, param);

@@ -500,6 +500,44 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(cp.TraceEnd());
             return Json(ret);
         }
+
+        /// <summary>
+        /// 再呈茶応答
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetTeicyaResponce(decimal rttId, int chipNo)
+        {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+
+                ServingInstructInfo sevInfo = new ServingInstructInfo();
+                sevInfo.rttCd = rttId;
+                sevInfo.chipNo = chipNo;
+                sevInfo.instructKbn = L3Constant.DB.KB_TSIJI.CHECKED;
+
+                // 再呈茶応答
+                var ret = l0context.TeicyaService.SetSiji(cp.cdKaisya, cp.cdTenpo, new ServingInstructInfo[]{sevInfo} );
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
         #endregion
 
         #region スタッフ情報

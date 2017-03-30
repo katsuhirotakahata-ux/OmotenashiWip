@@ -108,6 +108,9 @@ var L30332Const;
                 /* スタッフ紐づけ解除 */
                 SetScStaffUnBind: '',
                 
+                /* 再呈茶応答 */
+                SetTeicyaResponce: '',
+
                 /* コピーチップ作成 */
                 SetCopyChip: '',
                 
@@ -286,7 +289,7 @@ var L30332Const;
 
                         var rtt = elm.para.rttCd;
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
-                            L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb);
+                            L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
                         });
 
                         break;
@@ -418,14 +421,14 @@ var L30332Const;
                         var reportKb = parseInt(elm.para.reportKb);
 
                         switch (reportKb) {
-                            case "0":  // 作業完了
-                            case "1":  // 作業遅延
+                            case 1:  // 作業完了
+                            case 2:  // 作業遅延
                                 $.each(L30332.GetChipElementRtt(rtt), function (elm) {
                                     L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb);
                                 });
                                 break;
-                            case "2":  // 再呈茶指示
-                                L30337.setCheckWarning(rtt, ChipNo, reportKb);
+                            case 3:  // 再呈茶指示
+                                L30337.SetTeicyaResponce(rtt, ChipNo);
                                 break;
                         }
                         break;
@@ -538,6 +541,10 @@ var L30332Const;
                     L30332Biz.SetWorkStatus(id, "1", "0");
                     break;
 
+                case L30337Const.WARNING_TYPE.C_TEA_TIME:
+                    // 再呈茶報告
+                    L30332Biz.SetTeicyaResponce(id, chipno);
+                    break;
             }
 
         },
@@ -943,6 +950,24 @@ var L30332Const;
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[8], XMLHttpRequest, textStatus, errorThrown);
+                          });
+        },
+        
+        /* 再呈茶 */
+        SetTeicyaResponce: function (rttId, chipNo) {
+
+            L3Common.post(L30332Model.Setting.Action.SetTeicyaResponce,
+                          {
+                              rttId: rttId,
+                              chipNo: chipNo,
+                          },
+                          function (data, textStatus, xhr) {
+                              if (data != "0") {
+                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[9]);
+                              }
+                          },
+                          function (XMLHttpRequest, textStatus, errorThrown) {
+                              L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
 
