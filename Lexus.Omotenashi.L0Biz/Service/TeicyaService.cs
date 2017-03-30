@@ -234,7 +234,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 呈茶指示区分
             string KbTeicyaSiji = (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST) ? L3Constant.DB.KB_TSIJI.DOING :
-                                  (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.Answered) ? L3Constant.DB.KB_TSIJI.CHECKED : L3Constant.DB.KB_TSIJI.NONE;
+                                  (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.ANSWERED) ? L3Constant.DB.KB_TSIJI.CHECKED : L3Constant.DB.KB_TSIJI.NONE;
 
             int ret = this.DbContext.TeicyaRepository.UpdateTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, KbTeicyaSiji, now);
 

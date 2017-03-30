@@ -460,7 +460,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 呈茶指示区分 2：応対済
                 /// </summary>
-                public const string Answered = "2";
+                public const string ANSWERED = "2";
             }
             #endregion
 
