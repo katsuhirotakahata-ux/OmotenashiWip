@@ -185,7 +185,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     if (item.TAreaCd == tareaCd)
                     {
-                        // TODO: 2017/03/30 マージエラー 修正 item.Selected = "1";
+                        item.Selected = "1";
                         break;
                     }
                 }
