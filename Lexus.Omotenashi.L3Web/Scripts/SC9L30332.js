@@ -239,6 +239,33 @@ var L30332Const;
         GetTFloorChipId: function (tFloorCd) {
             return $("#TFloorChip_" + tFloorCd);
         },
+        
+        // フロア内の同伴者表示を消す
+        delTFloorCompanion: function (tFloor) {
+            $.each($(".L30337-divChip"),
+                function () {
+                    if (tFloor == this.getAttribute('data-floor-code')) {
+                        L30332.delCompanion(this.getAttribute('data-id'), this.getAttribute('data-chip-no'));
+                    }
+                });
+        },
+
+        // チップを削除する
+        delChip: function (rtt, chipno) {
+            var chip = L30332.GetChipElementChip(rtt, chipno)
+            if (chip != undefined && chip != null) {
+                chip.remove();
+                L30332.delTFloorCompanion(chip.data('floor-code'));
+            }
+        },
+
+        // 同伴者表示を消す
+        delCompanion: function (rttId, chipNo) {
+            var target = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', rttId, chipNo));
+            if (target != undefined && target != null) {
+                target.remove();
+            }
+        },
 
         // フロア情報を更新する        
         TFloorRefresh: function (tFloorData) {
@@ -246,9 +273,13 @@ var L30332Const;
             var tFloor = tFloorData.getAttribute('data-tFloor');
             var tFloorChipArea = L30332.GetTFloorChipId(tFloor);
 
+            // 同伴者の表示を消す
+            L30332.delTFloorCompanion(tFloor);
+
             // 現在のチップを削除する
             tFloorChipArea.empty();
 
+            var chipcnt = 0;
             // チップを登録する
             $(tFloorData).find(".L30337-divChip").each(function (index, elm) {
                 tFloorChipArea.append(this).trigger("create");
@@ -257,6 +288,8 @@ var L30332Const;
             //スクロール対応の為のheight指定
             $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
 
+            // チップの最大数
+            var maxchip = tFloorData.getAttribute('data-maxchipcnt');
 
             // htmlの再描画
             var el = $(tFloorChipArea).get(0);
@@ -421,7 +454,6 @@ var L30332Const;
                         var targetTFloor = [];
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                            //var attr = L30337.getChipCustomAttributes(this);
                             var target = this.getAttribute('floor-code');
 
                             if ($.inArray(target, targetTFloor) == -1) {
@@ -462,15 +494,6 @@ var L30332Const;
             })
         },
         
-        /**
-         * チップを削除する
-         */
-        delChip: function (rtt, chipno) {
-            var chip = L30332.GetChipElementChip(rtt, chipno)
-            if (chip != undefined && chip != null) {
-                chip.remove();
-            }
-        },
 
         /**
          * 顧客チップのイベント登録
@@ -653,6 +676,7 @@ var L30332Const;
         setChipDroppable: function (selector) {
             selector.droppable({
                 accept: '.L30337-divChip, .ScStaffChip',
+                tolerance: "touch",
                 drop: function (event, ui) {
 
                     var id = event.target.getAttribute('data-id');
@@ -1136,6 +1160,7 @@ $(function () {
     // チップクリック時の詳細画面表示時
     L30337.ShowDetailView = L30332.onbtnChipClickDeatail;
 
+    // 同伴者の画像を取得する
     L30337.CompanionView = L30332.getCompanion;
 });
 
