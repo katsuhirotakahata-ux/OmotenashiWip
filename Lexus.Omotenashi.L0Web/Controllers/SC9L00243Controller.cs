@@ -80,15 +80,18 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(this.Model.CdRtt);
+                this.Model.Reservation.ModeM = this.Model.ModeM;
 
                 // 来店者情報取得
                 this.Model.Comstore = new SC9L00243Comstore();
                 this.Model.Comstore.FaceList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(this.Model.CdRtt);
+                this.Model.Comstore.ModeD = this.Model.ModeD;
 
                 // 呈茶情報取得
                 this.Model.Teicya = new SC9L00243Teicya();
                 // お好み取得
                 this.Model.Teicya.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(this.Model.CstmrCd);
+                this.Model.Teicya.ModeC = this.Model.ModeC;
 
                 // 呈茶実績リスト取得
                 int cnt = 0;

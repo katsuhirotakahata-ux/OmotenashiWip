@@ -1396,6 +1396,23 @@
 	background-repeat: no-repeat;
 	letter-spacing: 2px;
 }
+
+.detailsbox-reservation .titBtnDisable {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3_gray.png);
+	background-repeat: no-repeat;
+	letter-spacing: 2px;
+}
+
 .detailsbox-reservation .inner {
 	padding: 20px 30px 30px 30px;
 }
@@ -1516,6 +1533,23 @@
 	background-repeat: no-repeat;
 	letter-spacing: 2px;
 }
+
+.detailsbox-comstore .titBtnDisable {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3_gray.png);
+	background-repeat: no-repeat;
+	letter-spacing: 2px;
+}
+
 .detailsbox-comstore .inner {
 	padding: 13px 14px 0px 15px;
 }
@@ -1574,6 +1608,21 @@
 	text-align: center;
 	background-image: url(../Image/calendarButton3.png);
 	background-repeat: no-repeat;
+	letter-spacing: 2px;
+}
+.detailsbox-tea .titBtnDisable {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3_gray.png);
+    background-repeat: no-repeat;
 	letter-spacing: 2px;
 }
 .detailsbox-tea .inner {

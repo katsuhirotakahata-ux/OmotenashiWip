@@ -177,27 +177,8 @@ SC9L00243.callSC9L00242 = function () {
 }
 
 /**
- * 呈茶実績登録ポップアップ
- * @param {string} cdKaisya - 会社コード
- * @param {string} cdTenpo - 店舗コード
- * @param {number} rttId - 来店通知ID
- * @param {number} chipNo - チップNo
+ * 呈茶実績呼び出し
  */
-self.popupTeicya = function (cdKaisya, cdTenpo, rttId, chipNo) {
-    gPushQueue.StopMonitor();
-    var url = L30302Model.Setting.Screen.Teicya +
-        '?cdKaisya=' + encodeURIComponent(cdKaisya) +
-        '&cdTenpo=' + encodeURIComponent(cdTenpo) +
-        '&cdRtt=' + encodeURIComponent(rttId) +
-        '&chipNo=' + encodeURIComponent(chipNo);
-    L3Common.openPopup({
-        id: L30302.POPUP,
-        size: [780, 650],
-        posi: ['16', '32'],
-        src: url,
-        zidx: 999
-    });
-};
 SC9L00243.callOC9L00216 = function () {
 
     // ロードアイコン表示
@@ -222,9 +203,18 @@ SC9L00243.callOC9L00216 = function () {
     $('body').append(html.join(''));
 }
 
-SC9L00243._closePopupTeicya = function () {
-    $('#SC9L00243_Teicya_panel').remove("");
-    $('#SC9L00243_Teicya_popup').remove("");
+/**
+ * 呈茶実績終了処理
+ */
+closePopup = function () {
+    $('#SC9L00243_Teicya_popup').fadeOut('fast');
+    setTimeout(function () {
+        $('body').append('<div id="work-text-parent" style="position:absolute;top:9000px;"><input id="work-text" style="height:1px;width:1px;font-size:1pt;" type="text" /></div>');
+        $('#work-text').focus();
+        $('#work-text-parent').remove("");
+        $('#SC9L00243_Teicya_panel').remove("");
+        $('#SC9L00243_Teicya_popup').remove("");
+    }, 200);
 }
 
 /**

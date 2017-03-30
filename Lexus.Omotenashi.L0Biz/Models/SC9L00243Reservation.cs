@@ -26,6 +26,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string TantoTs { get; set; }
 
         /// <summary>
+        /// 目的動作モード（1:参照、2:編集）
+        /// </summary>
+        public string ModeM { get; set; }
+
+        /// <summary>
         /// 明細部
         /// </summary>
         public List<SC9L00243ReservationDetail> Detail { get; set; }

@@ -429,7 +429,7 @@ ul {
 }
 
 #FacePopup {
-    min-width:250px;
+    /*min-width:250px;*/
 }
 
     #FacePopup .faceChip {
