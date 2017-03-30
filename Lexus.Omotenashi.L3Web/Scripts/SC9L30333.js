@@ -335,12 +335,13 @@ var L30333Model
                     }
                     else {
                         parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
-                    }
-                    var chip = parentElm.append(ret)
+                    }                    
+                    var chip = parentElm.append(ret).find('.L30337-divChip')
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd)
                     L30333.getCompanionView(rttId, chipNo)
-                    L30333.setDroppable(chip)
+                    if (chip.data('chip-type') == '1')
+                        L30333.setDroppable(chip)
                 })
         },
 
