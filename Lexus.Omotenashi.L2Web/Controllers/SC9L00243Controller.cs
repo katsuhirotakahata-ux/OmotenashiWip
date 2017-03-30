@@ -282,8 +282,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             //Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
             //    kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
-            // TODO:動作モードをClientから取得し、サービスの最後の引数として渡す
-
             // データ取得
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             var model = new SC9L00243Model();

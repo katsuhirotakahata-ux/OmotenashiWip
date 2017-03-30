@@ -814,7 +814,7 @@ function OpenDetail(targetChip) {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         isOperation = true;
 
-        SC9L00243.Show($(targetChip).find("#RaitenTutiId").val(), 0, "", "1", "2", "2", "2", "2",
+        SC9L00243.Show($(targetChip).find("#RaitenTutiId").val(), 0, "", "1", "2", "2", "2", "2", "2",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 $('#overlay').show();

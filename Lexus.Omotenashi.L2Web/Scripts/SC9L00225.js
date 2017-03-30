@@ -107,27 +107,54 @@ $(function () {
     });
 
     $('#noSeiriNo').bind('input change', function () {
-        if ($('#noSeiriNo').val() != "") {
-            $('#searchCstVcl').removeClass("graybutton");
-        } else {
-            $('#searchCstVcl').addClass("graybutton");
-        }
+        ChangeButtonActive();
     });
 
     $('#KnOkyakuse').bind('input change', function () {
-        if ($('#KnOkyakuse').val()) {
-            $('#createVcl').removeClass("graybutton");
-            $('#searchCstVcl').removeClass("graybutton");
-        } else {
-            $('#createVcl').addClass("graybutton");
-            if ($('#noSeiriNo').val() != "") {
-                $('#searchCstVcl').removeClass("graybutton");
-            } else {
-                $('#searchCstVcl').addClass("graybutton");
-            }
-        }
+        ChangeButtonActive();
+    });
+
+    $('#KnOkyakume').bind('input change', function () {
+        ChangeButtonActive();
+    });
+
+    $('#NoTel').bind('input change', function () {
+        ChangeButtonActive();
+    });
+
+    $('#NoSaysyu').bind('input change', function () {
+        ChangeButtonActive();
+    });
+
+    $('#CdTantoSc').bind('change', function () {
+        ChangeButtonActive();
     });
 });
+
+// 検索ボタン及び新規作成ボタンの活性非活性を切り替え
+function ChangeButtonActive() {
+
+    var seiriNum = $('#noSeiriNo').val();
+    var okyakuSei = $('#KnOkyakuse').val();
+    var okyakuMei = $('#KnOkyakume').val();
+    var tel = $('#NoTel').val();
+    var syasyu = $('#NoSaysyu').val();
+    var sc = $("#CdTantoSc").val();
+
+    // カナ姓が入力されている場合は新規登録ボタンを活性
+    if (okyakuSei !== "") {
+        $('#createVcl').removeClass("graybutton");
+    } else {
+        $('#createVcl').addClass("graybutton");
+    }
+
+    // いづれかの項目が入力されている場合は検索ボタンを活性
+    if (seiriNum !== "" || okyakuSei !== "" || okyakuMei !== "" || tel !== "" || syasyu !== "" || sc !== "") {
+        $('#searchCstVcl').removeClass("graybutton");
+    } else {
+        $('#searchCstVcl').addClass("graybutton");
+    }
+}
 
 function BindRowCliceEvent() {
     //行click

@@ -174,7 +174,9 @@
     <Content Include="Content\SC9L00227.css" />
     <Content Include="Content\SC9L00228.css" />
     <Content Include="Content\SC9L00243.css" />
-    <Content Include="Content\SC9L00242.css" />    <Content Include="Image\button_blue.png" />
+    <Content Include="Content\SC9L00242.css" />
+    <Content Include="Image\button_blue.png" />
+    <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendarButton3.png" />
     <Content Include="Image\calendarButton4.png" />
     <Content Include="Image\calendarDayButton.png" />
@@ -376,7 +378,8 @@
     <Content Include="Scripts\SC9L00228Popup.js" />
     <Content Include="Scripts\SC9L00242.js" />
     <Content Include="Scripts\SC9L00242PopUp.js" />
-    <Content Include="Scripts\SC9L00243.js" />    <Content Include="Scripts\SC9L00401.js" />
+    <Content Include="Scripts\SC9L00243.js" />
+    <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
