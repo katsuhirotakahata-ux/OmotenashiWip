@@ -98,7 +98,7 @@ $(function () {
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: window.parent.SC9L00242.controllerPath + "Update",
+                url: window.parent.SC9L00242.controllerPath + "/Update",
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
@@ -140,6 +140,7 @@ $(function () {
                 }
             });
             parent.SC9L00243.SetCustomerList(data);
+            ClosePopUp(true);
         }
         CloseLoading();
 

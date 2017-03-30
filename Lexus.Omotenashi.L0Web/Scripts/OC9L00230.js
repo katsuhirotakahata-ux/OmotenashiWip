@@ -45,11 +45,13 @@ OC9L00230.Calendar = '<div class="period">' +
  * @param {string} date - 日付(yyyyMMdd または yyyy/MM/dd)
  */
 OC9L00230.DateFormat = function (date) {
-  if (date.length == 8) {
-    return date.substr(2, 2) + '’' + date.substr(4, 2) + '/' + date.substr(6, 2);
-  } else {
-    var dates = date.split('/');
-    return dates[0].substr(2, 2) + '’' + dates[1] + '/' + dates[2];
+  if (date) {
+    if (date.length == 8) {
+      return date.substr(2, 2) + '’' + date.substr(4, 2) + '/' + date.substr(6, 2);
+    } else {
+      var dates = date.split('/');
+      return dates[0].substr(2, 2) + '’' + dates[1] + '/' + dates[2];
+    }
   }
 }
 
@@ -329,6 +331,7 @@ $(function () {
       }
       $('.OC9L00230-pop li').filter(':last').find('select').val(model.KbTuti);
     });
+    OC9L00230.setUpCheckbox();
     $('.OC9L00230-pop .tit').text('申し送り');
     $('.OC9L00230-pop .tit').removeClass('infoIconMaintenance');
     $('.OC9L00230-pop .tit').addClass('infoIconShin');
