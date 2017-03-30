@@ -880,7 +880,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Json(ret, JsonRequestBehavior.AllowGet);
 
         }
+        
+        [HttpPost]
+        public ActionResult AC9L30338(string cdKaisya, string cdTenpo, decimal cdRtt, decimal NoChip, int getCnt)
+        {
+            try
+            {
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
 
+
+                var ret = a.TeicyaService.GetTeicyaActual(cdKaisya, cdTenpo, cdRtt, NoChip, getCnt);
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+            
+        
+        
+        }
 
 
         #region 店内フロア一覧取得
@@ -922,6 +942,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
         #endregion
+
     }
 
 

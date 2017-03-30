@@ -429,6 +429,123 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
 
+
+        #region 呈茶実績取得　メソッド
+
+        /// <summary>
+        /// 来店通知IDより来店者リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<TeicyaServiceCustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                DbCommand cmd = this.Connection.CreateCommand();
+                cmd.CommandText = @"--呈茶実績情報取得(AC9L30338)";
+                cmd.CommandText += @"
+                    SELECT 				
+                       CD_CSTMR 				
+                      ,MIN(KB_ZOKUGARA) KB_ZOKUGARA
+                    FROM TVWL241V
+                    WHERE CD_KAISYA = :CD_KAISYA
+                      AND CD_TENPO  = :CD_TENPO
+                      AND CD_RTT    = :CD_RTT
+                    GROUP BY 
+                      CD_CSTMR
+                    ORDER BY	
+                      KB_ZOKUGARA  ASC	
+                    ";
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
+
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                List<TeicyaServiceCustomerDTO> list = new List<TeicyaServiceCustomerDTO>();
+                CommonUtil.SetDTOListValueFromDataTable<TeicyaServiceCustomerDTO>(list, dt);
+
+                return list;
+            }
+        }
+
+
+        /// <summary>
+        /// 来店通知IDより呈茶実績を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                DbCommand cmd = this.Connection.CreateCommand();
+                cmd.CommandText = @"--呈茶実績情報取得(AC9L30338)";
+                cmd.CommandText += @"
+                    SELECT 					
+                          L303T.NO_SEQ					
+                        , L303T.CD_CSTMR					
+                        , L303T.CD_DRINK					
+                        , L303M.MJ_DNAMEA					
+                        , L303T.DT_TEICYA
+                        , L241VC.KB_ZOKUGARA  --0:ご本人、1:配偶者、2:お子様、3:ご両親、4:ご友人、9:その他
+                        FROM TVWL303T L303T					
+                        LEFT JOIN TVWL303M L303M					
+                        ON  L303T.CD_KAISYA = L303M.CD_KAISYA					
+                        AND L303T.CD_TENPO  = L303M.CD_TENPO					
+                        AND L303T.CD_DRINK  = L303M.CD_DRINK					
+                        INNER JOIN 
+                        (
+                            SELECT 
+                                 CD_KAISYA
+                                ,CD_TENPO
+                                ,CD_CSTMR
+                                ,CD_RTT
+                                ,MIN(KB_ZOKUGARA) KB_ZOKUGARA
+                            FROM TVWL241V
+                            WHERE CD_KAISYA = :CD_KAISYA
+                                AND CD_TENPO  = :CD_TENPO
+                                AND CD_RTT    = :CD_RTT					
+                            GROUP BY 
+                                 CD_KAISYA
+                                ,CD_TENPO
+                                ,CD_CSTMR
+                                ,CD_RTT
+                        ) L241VC
+                        ON L241VC.CD_RTT      = :CD_RTT					
+                        AND L241VC.CD_CSTMR   = L303T.CD_CSTMR					
+                        WHERE L303T.CD_KAISYA = :CD_KAISYA
+                        AND L303T.CD_TENPO    = :CD_TENPO
+                        AND L303T.CD_RTT      = :CD_RTT					
+                        ORDER BY L303T.DT_TEICYA DESC					
+                    ";
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
+
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                List<TeicyaServiceJissekiDTO> list = new List<TeicyaServiceJissekiDTO>();
+                CommonUtil.SetDTOListValueFromDataTable<TeicyaServiceJissekiDTO>(list, dt);
+
+                return list;
+            }
+        }
+
+        #endregion
+
         #endregion
 
     }

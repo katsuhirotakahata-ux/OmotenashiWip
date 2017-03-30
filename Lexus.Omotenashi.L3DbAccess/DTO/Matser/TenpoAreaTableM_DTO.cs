@@ -27,9 +27,17 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>カラム名：テーブルNO</summary>
         public const string CD_TABLE_NO = "CD_TABLENO";
 
+        /// <summary>カラム名：テーブル名称</summary>
+        public const string MJ_TABLE_NO = "MJ_TABLENO";
+
         /// <summary>カラム名：テーブル人数</summary>
         public const string NO_PEOPLE = "NO_PEOPLE";
         #endregion
+
+        public TenpoAreaTableM_DTO()
+            : base("TVWL302M", string.Empty, string.Empty)
+        {
+        }
 
         /// <summary>
         /// コンストラクタ
@@ -69,10 +77,17 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         public string NoTable { get; set; }
 
         /// <summary>
+        /// テーブル名称
+        /// </summary>
+        [PrimaryKey]
+        [Column(MJ_TABLE_NO)]
+        public string TableDispName { get; set; }
+
+        /// <summary>
         /// テーブル人数
         /// </summary>
         [Column(NO_PEOPLE)]
-        public int? NoPeople { get; set; }
+        public decimal? NoPeople { get; set; }
         #endregion
     }
 }

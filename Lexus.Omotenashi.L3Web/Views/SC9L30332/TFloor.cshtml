@@ -1,0 +1,14 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30332.PartialFloorList
+
+<div>
+@foreach (var tfloor in Model.tFloor)
+{
+    string id = tfloor.cdTFloor;
+    <div id="TFloorChip_@id" data-tFloor="@id" data-tArea="@tfloor." class="TFloorChipArea">
+    @foreach (var chips in tfloor.chip)
+    {
+        @Html.Partial("_SC9L30337", chips)
+    }
+    </div>
+}
+</div>

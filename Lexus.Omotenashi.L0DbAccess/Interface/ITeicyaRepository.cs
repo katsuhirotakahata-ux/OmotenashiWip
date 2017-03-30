@@ -101,5 +101,27 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 
         #endregion
 
+        #region 呈茶実績取得
+
+        /// <summary>
+        /// 来店通知IDより来店者リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<TeicyaServiceCustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, decimal rttId);
+
+
+        /// <summary>
+        /// 来店通知IDより呈茶実績を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        #endregion
     }
 }

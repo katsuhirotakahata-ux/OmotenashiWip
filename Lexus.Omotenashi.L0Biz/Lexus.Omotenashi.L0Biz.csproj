@@ -50,7 +50,6 @@
   <ItemGroup>
     <Compile Include="Models\BaseModel.cs" />
     <Compile Include="Models\ChangeUtility.cs" />
-    <Compile Include="Models\CommonParameter.cs" />
     <Compile Include="Models\CustomerDetailsCarModel.cs" />
     <Compile Include="Models\CustomerDetailsCautionListModel.cs" />
     <Compile Include="Models\CustomerDetailsCautionModel.cs" />
@@ -70,6 +69,7 @@
     <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />
     <Compile Include="Models\CustomerDisplayNameModel.cs" />
     <Compile Include="Models\DetailPartsModel.cs" />
+    <Compile Include="Models\TenpoFloorModel.cs" />
     <Compile Include="Models\IC9L00303Model.cs" />
     <Compile Include="Models\IC9L00303RequestXmlData.cs" />
     <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
@@ -92,21 +92,20 @@
     <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
-    <Compile Include="Models\TenpoFloorModel.cs" />
     <Compile Include="Models\UpdateCustomerModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\SC9L00402SelectItems.cs" />
     <Compile Include="Models\VehicleWashModel.cs" />
     <Compile Include="Models\VisitorChipModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\TenpoFloorService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
-    <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\ITenpoFloorService.cs" />
+    <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
     <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
-    <Compile Include="Service\TenpoFloorService.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
     <Compile Include="Service\VehicleWashScheduleService.cs" />
@@ -168,6 +167,7 @@
     <Compile Include="Service\VisitorService.cs" />
     <Compile Include="Service\OmotenashiKokyakuService.cs" />
     <Compile Include="Service\OmotenashiSyaryoService.cs" />
+    <Compile Include="Models\CommonParameter.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
