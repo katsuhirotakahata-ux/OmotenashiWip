@@ -478,6 +478,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 OutCdCstmr = customerEntity.CdCstmr;
                 OutCdVcl = carEntity.CdVcl;
+                dbKbn = DB_KBN.OMTNS;
             }
 
             //使用者登録
