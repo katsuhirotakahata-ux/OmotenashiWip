@@ -1,4 +1,5 @@
 ﻿body {
+    overflow: hidden;
 }
 
 .L30332_body {
@@ -92,50 +93,68 @@
 /* SCエリア   */
 /**************/
 #scArea {
+    height: 707px;
+    width: 260px;
     position:absolute;
-    top:171px;
-    right:2px;
+    top:165px;
+    right: -240px;
     /*right:270px;*/
-    height:100%;
+    border-width: 0;
+    border-radius: 4px 0 0 4px;
+    background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    overflow: hidden;
 }
 
 #ScTitle {
     position:absolute;
-    top:4px;
-    left:25px;
-    height:35px;
-    width:266px;
+    top: 0;
+    left: 0;
+    height:40px;
+    width: 260px;
     z-index:10;
     background-image:url(/Image/SC9L30332/SCtitle.png);
     background-size: cover;
     background-color:blue;
     text-align:center;
-    border-top-left-radius:4px;
 }
 
 #btnScArea {
-    height:63.7%;
+    height:100%;
     width:25px;
     cursor:pointer;
+    position: relative;
+    border-width:2px;
+    border-right-width: 0;
+    border-style:solid;
+    border-color:#606060;
+}
+
+.btnScIcon {
+    height: 20px;
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #888;
 }
 
 #ScAreaList {
     padding-top:40px;
-  background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     position:absolute;
-    height:63.7%;
-    width:270px;
+    height:100%;
+    width:235px;
+    padding-right: 5px;
     /*background-color:#575757;*/
-    border-width:4px;
-    border-style:solid;
-    border-radius:2px;
-    border-color:#A6A6A6;
-    border-left-width:0px;
     top:0px;
     left:25px;
+    border-top-width:2px;
+    border-bottom-width:2px;
+    border-left-width: 0;
+    border-style:solid;
+    border-color:#606060;
 }
 
 /* 応対SC */
@@ -162,6 +181,7 @@
     border-width: 2px;
     border-color: rgb(51, 51, 51);
     border-radius: 3px;
+    font-size: 14px;
     overflow: hidden;
 }
 .divScChip-blue {
