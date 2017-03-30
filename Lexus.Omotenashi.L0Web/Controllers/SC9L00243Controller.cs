@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // 呈茶実績リスト取得
                 int cnt = 0;
-                this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, cnt);
+                // TODO:2017/03/30 マージエラー 尾池修正 this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, cnt);
 
                 // 呈茶実績リストをClientで利用するためJsonで保存
                 this.Model.InitTeicyaJsonData = JsonConvert.SerializeObject(this.Model.Teicya.TeicyaList);

@@ -1,0 +1,555 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Service;
+
+namespace Lexus.Omotenashi.L3Web.Controllers
+{
+    public class SC9L30333Controller : BaseController<SC9L30333Model>
+    {
+        #region プロパティ
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "SC9L30333";
+
+        /// <summary>
+        /// 共通パラメータ
+        /// </summary>
+        private CommonParameter CommonParam
+        {
+            get
+            {
+                StackFrame stackFrame = new StackFrame(1);
+                return new CommonParameter(stackFrame.GetMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+            }
+        }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        private string FloorCd
+        {
+            get
+            {
+                // フロア
+                var floor = Request.Params["Floor"];
+                if (floor == null)
+                {
+                    floor = "01";
+                }
+                return floor;
+            }
+        }
+        #endregion プロパティ
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30333Controller()
+            : base(new SC9L30333Model())
+        {
+        }
+        #endregion
+
+        //
+        // GET: /SC9L30333/
+
+        public ActionResult Index()
+        {
+            var cp = CommonParam;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+            try
+            {
+                // フロア
+                var floorCd = FloorCd;
+                Floor floor = Context.SC9L30333.GetFloorData(cp, floorCd);
+
+                var model = new SC9L30333Model();
+                model.CdKaisya = cp.cdKaisya;
+                model.CdTenpo = cp.cdTenpo;
+                model.ShowOutButton = floor.ShowOutButton;
+
+                // タブ
+                model.Tab = Context.SC9L30333.GetTabMaster(cp);
+
+                ViewBag.SC9L30336Model = model.Tab;
+
+                // エリア取得
+                model.Areas = Context.SC9L30333.GetAreaData(cp, floorCd).ToList();
+
+                // テーブル取得
+                var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
+                foreach (var group in tables.GroupBy(t => t.Area))
+                {
+                    var a = model.Areas.SingleOrDefault(row => row.Id == group.Key);
+                    if (null != a)
+                    {
+                        var list = group.ToList();
+
+                        a.Tables = list;
+                    }
+                }
+
+                // 来店者情報取得
+                var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
+                //var visitors = new List<SC9L30337Model>();
+                //visitors.Add(new SC9L30337Model()
+                //{
+                //    ChipNo = 1,
+                //    Id = 1,
+                //    ChipType = "1",
+                //    Name = "テスト 名",
+                //    AreaCode = "03",
+                //    TableNo = "01"
+                //});
+
+                // エリア単位にチップをグループ化
+                foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
+                {
+                    // 所属エリアを取得
+                    var ga = model.Areas.SingleOrDefault(a => a.Id == areaGroup.Key);
+                    if (ga != null)
+                    {
+                        // テーブル枠を表示する
+                        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
+                        {
+                            // テーブル単位にチップをグループ化
+                            foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
+                            {
+                                var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
+                                if (gt != null)
+                                {
+                                    gt.Chips = tableGroup
+                                        .OrderByDescending(row => row.IsCompleted)
+                                        .ThenByDescending(row => row.OutTime)
+                                        .ThenByDescending(row => row.InTime)
+                                        .ThenBy(row => row.ChipType)
+                                        .ToList();
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (ga.Tables.Count() == 0)
+                            {
+                                var table = new Table();
+                                table.Area = areaGroup.Key;
+                                ga.Tables.Add(table);
+                            }
+                            ga.Tables[0].Chips = areaGroup.ToList();
+                        }
+                    }
+                }
+
+                // レイアウト取得
+                var layoutId = Context.SC9L30333.GetLayoutId(cp, UserInfo.CdSyain);
+                model.Layout = Context.SC9L30333.GetLayout(cp, floorCd, layoutId);
+                foreach (var l in model.Layout.DispAreas)
+                {
+                    var m = model.Areas.SingleOrDefault(a => a.Id == l.AreaCd);
+                    if (null != m)
+                    {
+                        m.DispArea = l;
+                    }
+                }
+
+                // 移動ボタン取得
+                model.Buttons = Context.SC9L30333.GetButtons(cp, floorCd);
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return View(new SC9L30333Model());
+            }
+        }
+
+        /// <summary>
+        /// エリア単位データ取得
+        /// </summary>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public ActionResult GetAreaData(string areaCd)
+        {
+            var cp = CommonParam;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+            // フロア
+            var floorCd = FloorCd;
+
+            // エリア取得
+            var areas = Context.SC9L30333.GetAreaData(cp, floorCd).ToList();
+
+            // テーブル取得
+            var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
+            foreach (var group in tables.GroupBy(t => t.Area))
+            {
+                var a = areas.SingleOrDefault(row => row.Id == group.Key);
+                if (null != a)
+                {
+                    var list = group.ToList();
+
+                    a.Tables = list;
+                }
+            }
+
+            // 来店者情報取得
+            var visitors = Context.SC9L30333.GetVisitorInArea(cp, areaCd);
+            foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
+            {
+                foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
+                {
+                    var ga = areas.SingleOrDefault(a => a.Id == areaGroup.Key);
+                    if (ga != null)
+                    {
+                        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
+                        {
+                            var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
+                            if (gt != null)
+                            {
+                                gt.Chips = tableGroup.ToList();
+                            }
+                        }
+                        else
+                        {
+                            if (ga.Tables.Count() == 0)
+                            {
+                                var table = new Table();
+                                table.Area = areaGroup.Key;
+                                ga.Tables.Add(table);
+                            }
+                            ga.Tables[0].Chips = ga.Tables[0].Chips.Concat(tableGroup).ToList();
+                        }
+                    }
+                }
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+            return PartialView("Area", areas.First());
+        }
+
+        /// <summary>
+        /// テーブル単位データ取得
+        /// </summary>
+        /// <param name="areaCd"></param>
+        /// <param name="tableId"></param>
+        /// <returns></returns>
+        public ActionResult GetTableData(string areaCd, string tableId)
+        {
+            return PartialView("Table", new Table());
+        }
+
+        /// <summary>
+        /// チップ単位データ取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetChipData(decimal rttId, int chipNo)
+        {
+            if (Request.IsAjaxRequest())
+            {
+                var cp = CommonParam;
+                Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+                SC9L30337Model model = null;
+                try
+                {
+                    model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                }
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+                return PartialView("_SC9L30337", model);
+            }
+            else
+            {
+                return new EmptyResult();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult GetCompanionData(decimal rttId, int chipNo)
+        {
+            if (Request.IsAjaxRequest())
+            {
+                var cp = CommonParam;
+                Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+                var model = new SC9L30337Model();
+                model.Id = rttId;
+                model.ChipNo = chipNo;
+                model.Companions = Context.SC9L30333.GetCompanions(cp, rttId, chipNo);
+
+                return PartialView("_SC9L30337_PopUp", model);
+            }
+            else
+            {
+                return new EmptyResult();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult GetChipArea(decimal rttId, int chipNo)
+        {
+            if (Request.IsAjaxRequest())
+            {
+                var cp = CommonParam;
+                Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+                SC9L30337Model model = Context.SC9L30333.GetChipArea(cp, rttId, chipNo);
+
+                return Json(model);
+            }
+            else
+            {
+                return new EmptyResult();
+            }
+        }
+
+        /// <summary>
+        /// お客様チップ移動
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea)
+        {
+            var cp = CommonParam;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+
+            try
+            {
+                var va = new VisitorAreaInfo();
+                va.RttCd = rttId;
+                va.ChipNo = chipNo;
+                va.TAreaCd = toArea;
+                va.TSijiFlag = false;
+                
+                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+        }
+
+        /// <summary>
+        /// テーブル移動
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="toArea"></param>
+        /// <param name="toTable"></param>
+        /// <param name="fromArea"></param>
+        /// <param name="fromTable"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult MoveTable(decimal rttId, int chipNo, string toArea, string toTable, string fromArea, string fromTable)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, FloorCd, fromArea, fromTable, toArea, toTable);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ro = new RegistOutside();
+                ro.RttCd = rttId;
+                ro.ChipNo = chipNo;
+                ro.CstmrCd = cstmrId;
+                ro.ExistKbn = "1";
+
+                var ret = Context.SC9L30333.RegistOutside(cp, ro);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult CopyChip(decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, FloorCd, areaCd, tableNo);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult MergeChip(decimal rttId, int chipNo, string areaCd)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, FloorCd, areaCd);
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult SetWorkCompleteStatus(decimal rttId, int chipNo, string delayCheck, string compCheck)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30333.SetWorkCompleteStatus(cp, rttId, chipNo, delayCheck, compCheck);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult CheckTsiji(decimal rttId, int chipNo)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30333.SetTsiji(cp, rttId, chipNo, L3Constant.DB.KB_TSIJI.CHECKED);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult SetReturnTime(decimal rttId, DateTime time)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30333.SetReturnTime(cp, rttId, time);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+    }
+}

@@ -1,0 +1,234 @@
+﻿body {
+    overflow: hidden;
+}
+
+.L30332_body {
+    height:100%;
+    width:100%;
+}
+
+.TFloorHeader {
+    text-align:center;
+    height:40px;
+    background-image:url(/Image/SC9L30332/AreaHeader1.png);
+    background-size: cover;
+    border-radius:1px;
+}
+
+.TFloorChipArea {
+    height:94%;
+  background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    background-color:#575757;
+    border-radius:4px;
+    border-width:2px;
+    border-style:solid;
+    border-color:#606060
+}
+
+.TFloorArea {
+    display:inline-block;
+    height:100%;
+    background-color:transparent;
+    padding-bottom:5px;
+}
+
+.TFloorAreaBody {
+    display:table;
+    height:100%;width:100%;
+    margin-top:10px;
+}
+
+.TFloorAreaBody8 {
+    display:table;
+    height:100%;width:100%;
+    margin-top:0px;
+    padding-top:13px;
+}
+
+.TFloor8 {
+    display:inline-block;
+    height:100%;
+    width:12.5%;
+    background-color:transparent;
+}
+
+.TFloorArea8 {
+    height:79%;
+    width:100%;
+    background-color:transparent;
+}
+
+/**************/
+/* 退店ボタン */
+/**************/
+.TaitenArea {
+    height:200px; width:100%;
+}
+.BtnTaiten {
+    position:relative;
+    height:100%;width:100%;
+}
+
+.BtnTaiten_Title {
+    position:absolute;
+    /*margin-left:25px;margin-top:25px;*/
+    margin-left:90px;margin-top:140px;
+    font-weight:bold;
+}
+
+.BtnTaiten_bkimg {
+    height:100%;width:100%;
+}
+
+.BtnTaiten_img {
+    position:absolute; 
+    /*height:70%;width:70%;*/
+    margin-left:22%;margin-top:25%;
+}
+
+/**************/
+/* SCエリア   */
+/**************/
+#scArea {
+    height: 707px;
+    width: 260px;
+    position:absolute;
+    top:165px;
+    right: -240px;
+    /*right:270px;*/
+    border-width: 0;
+    border-radius: 4px 0 0 4px;
+    background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    overflow: hidden;
+}
+
+#ScTitle {
+    position:absolute;
+    top: 0;
+    left: 0;
+    height:40px;
+    width: 260px;
+    z-index:10;
+    background-image:url(/Image/SC9L30332/SCtitle.png);
+    background-size: cover;
+    background-color:blue;
+    text-align:center;
+}
+
+#btnScArea {
+    height:100%;
+    width:25px;
+    cursor:pointer;
+    position: relative;
+    border-width:2px;
+    border-right-width: 0;
+    border-style:solid;
+    border-color:#606060;
+}
+
+.btnScIcon {
+    height: 20px;
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #888;
+}
+
+#ScAreaList {
+    padding-top:40px;
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    position:absolute;
+    height:100%;
+    width:235px;
+    padding-right: 5px;
+    /*background-color:#575757;*/
+    top:0px;
+    left:25px;
+    border-top-width:2px;
+    border-bottom-width:2px;
+    border-left-width: 0;
+    border-style:solid;
+    border-color:#606060;
+}
+
+/* 応対SC */
+.divScWrap {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    bottom: 0px;
+    right: 0px;
+    background-color: rgba(39, 76, 126, 0.85);
+}
+.divScChip {
+    width: auto;
+    height: 50.6px;
+    margin: 5px;
+    padding: 5px;
+    justify-content: flex-start;
+    align-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0px 2px 6px 1px #0f0f0f;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(51, 51, 51);
+    border-radius: 3px;
+    font-size: 14px;
+    overflow: hidden;
+}
+.divScChip-blue {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+}
+.divScChip-yellow {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+ }
+.divScChip-gray {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+}
+.divScChip-green {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+}
+.divScChip-purple {
+    background-image: -ms-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+    background-image: -moz-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+}
+.divScName {
+   align-items: center;
+   display: flex;
+   flex-direction: row;
+   height: 100%;
+   margin: 0 0 0 15px;
+   text-align: left;
+   vertical-align: middle;
+   width: 35%;
+}
+.divScStatus {
+   align-items: center;
+   border-left: rgba(255, 255, 255, 0.4) solid 1px;
+   display: flex;
+   flex-direction: row;
+   height: 100%;
+   margin: 0 5px 0 5px;
+   padding-left: 10%;
+   text-align: center;
+   vertical-align: middle;
+   width: 50%;
+   text-align:center;
+}

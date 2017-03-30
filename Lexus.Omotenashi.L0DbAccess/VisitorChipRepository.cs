@@ -511,6 +511,86 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// お客様チップを作成する 来店者_店内情報テーブル(行先指定)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="CstmrCd"></param>
+        /// <param name="tAreaCd"></param>
+        /// <returns></returns>
+        public int SetCreateChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd, string tAreaCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("  --お客様チップ作成 (AC9L30323-3) ");
+            sb.AppendLine("  INSERT INTO TVWL310T ");
+            sb.AppendLine("    ( CD_KAISYA, 　　　");
+            sb.AppendLine("      CD_TENPO,  　　　");
+            sb.AppendLine("      CD_RTT,          ");
+            sb.AppendLine("      CD_CSTMR,        ");
+            sb.AppendLine("      NO_RCHIP,        ");
+            sb.AppendLine("      KB_RCHIP,        ");
+            if (!string.IsNullOrEmpty(tAreaCd))
+            {
+                sb.AppendLine("      CD_TAREA,        ");
+            }
+            sb.AppendLine("      CD_TABLENO,      ");
+            sb.AppendLine("      KB_TSIJI,        ");
+            sb.AppendLine("      DT_NTEICYA,      ");
+            sb.AppendLine("      KB_DELETE,       ");
+            sb.AppendLine("      DT_SAKUSEI,      ");
+            sb.AppendLine("      DT_KOSIN,        ");
+            sb.AppendLine("      CD_SKSISYA,      ");
+            sb.AppendLine("      CD_KSNSYA,       ");
+            sb.AppendLine("      CD_SKSIKINO,     ");
+            sb.AppendLine("      CD_KSNKINO,      ");
+            sb.AppendLine("      DD_TAITEN)       ");
+            sb.AppendLine("  VALUES(              ");
+            sb.AppendLine("      :CD_KAISYA,      ");
+            sb.AppendLine("      :CD_TENPO,       ");
+            sb.AppendLine("      :CD_RTT,         ");
+            sb.AppendLine("      :CD_CSTMR,       ");
+            sb.AppendLine("      :NO_RCHIP,       ");
+            sb.AppendLine("      :KB_RCHIP,       ");
+            if (!string.IsNullOrEmpty(tAreaCd))
+            {
+                sb.AppendLine("      :CD_TAREA,       ");
+            }
+            sb.AppendLine("      NULL,            ");
+            sb.AppendLine("      :KB_TSIJI,       ");
+            sb.AppendLine("      NULL,            ");
+            sb.AppendLine("      :KB_DELETE,      ");
+            sb.AppendLine("      SYSTIMESTAMP,    ");
+            sb.AppendLine("      SYSTIMESTAMP,    ");
+            sb.AppendLine("      :USER_ID,        ");
+            sb.AppendLine("      :USER_ID,        ");
+            sb.AppendLine("      :PROGRAM_ID,     ");
+            sb.AppendLine("      :PROGRAM_ID,     ");
+            sb.AppendLine("      NULL             ");
+            sb.AppendLine("      )             ");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+            cmd.Add(":CD_RTT", RttCd);
+            cmd.Add(":CD_CSTMR", CstmrCd);
+            cmd.Add(":NO_RCHIP", 1);
+            cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+            if (!string.IsNullOrEmpty(tAreaCd))
+            {
+                cmd.Add(":CD_TAREA", tAreaCd);
+            }
+            cmd.Add(":KB_TSIJI", L3Constant.DB.KB_TSIJI.NONE);
+            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+            cmd.Add(":USER_ID", UserId);
+            cmd.Add(":PROGRAM_ID", ProgramId);
+
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
+
+        /// <summary>
         /// お客様チップを作成する 来店者_同伴者ステータステーブル
         /// </summary>
         /// <param name="kaisyaCd"></param>

@@ -334,7 +334,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _GetCustomerDisplayNameService ?? (_GetCustomerDisplayNameService = new GetCustomerDisplayNameService(this)); }
         }
-
         /// <summary>
         /// 店内フロア一覧取得
         /// </summary>

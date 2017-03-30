@@ -7,13 +7,13 @@
 
     @Styles.Render("~/Content/css")
     @Styles.Render("~/Content/SC9L00401")
+    @Styles.Render("~/Content/L3Common")
     @RenderSection("css", required: false)
 
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/SC9L00401")
-    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    @Scripts.Render("~/bundles/L3Common")
 
     @RenderSection("scripts", required: false)
 
@@ -23,5 +23,10 @@
     @Html.Partial("SC9L00401")
 
     @RenderBody()
+
+    <!-- Loading -->
+    <div id="L3-divLoadingIcon" style="display:none">
+        <img id="L3-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+    </div>
 </body>
 </html>

@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             result.Destination = dto.Destination.Trim();
             DateTime retTime = new DateTime();
-            result.ReturnTime = ( DateTime.TryParse( dto.ReturnTime, out retTime) == true ? retTime.ToString("hh:mm"): "") ;
+            result.ReturnTime = DateTime.TryParse(dto.ReturnTime, out retTime) == true ? retTime.ToString("HH:mm") : "";
             result.Status = dto.Status;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

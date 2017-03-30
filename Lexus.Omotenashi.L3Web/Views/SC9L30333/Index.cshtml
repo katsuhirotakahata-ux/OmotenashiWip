@@ -1,0 +1,116 @@
+﻿@using Lexus.Omotenashi.Common.Constant
+@using Lexus.Omotenashi.L3Biz.Common.Enums
+@using Lexus.Omotenashi.L3Biz.Models.SC9L30333
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30333Model
+
+@{
+    ViewBag.Title = "Customer Info Board";
+    // タブ用部分レイアウト適用
+    Layout = "~/Views/Shared/_SC9L30336.cshtml";
+
+    // 入店エリア
+    var entry = Model.Areas.SingleOrDefault(a => a.Category != null && a.Category == L3Constant.DB.KB_TAREA.RAITEN) as Area;
+    if (entry == null)
+    {
+        entry = new Area();
+    }
+    // 通常エリア
+    var normal = Model.Areas.Where(a =>
+    {
+        return a.Category == L3Constant.DB.KB_TAREA.TENPO_AREA ||
+               a.Category == L3Constant.DB.KB_TAREA.NEGOTIATION;
+    });
+}
+
+@section css {
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/SC9L30333")
+    @Styles.Render("~/Content/SC9L30336")
+    @Styles.Render("~/Content/SC9L30337")
+    @Styles.Render("~/Content/SC9L30339")
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryui")
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
+    @Scripts.Render("~/bundles/PushNotify")
+    @Scripts.Render("~/bundles/SC9L30333")
+    @Scripts.Render("~/bundles/SC9L30336")
+    @Scripts.Render("~/bundles/SC9L30337")
+    @Scripts.Render("~/bundles/SC9L30339")
+
+    <script>
+        L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
+        L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
+
+        L30333Model.Setting.Action.GET_CHIP_DATA = '@Url.Action("GetChipData")';
+        L30333Model.Setting.Action.GET_COMPANION_DATA = '@Url.Action("GetCompanionData")';
+        L30333Model.Setting.Action.GET_CHIP_AREA = '@Url.Action("GetChipArea")';
+        L30333Model.Setting.Action.MOVE_AREA = '@Url.Action("MoveArea")';
+        L30333Model.Setting.Action.MOVE_TABLE = '@Url.Action("MoveTable")';
+        L30333Model.Setting.Action.REGIST_OUTSIDE = '@Url.Action("RegistOutside")';
+        L30333Model.Setting.Action.COPY = '@Url.Action("CopyChip")';
+        L30333Model.Setting.Action.MERGE = '@Url.Action("MergeChip")';
+        L30333Model.Setting.Action.SET_COMP_STAT = '@Url.Action("SetWorkCompleteStatus")';
+        L30333Model.Setting.Action.CHECK_TSIJI = '@Url.Action("CheckTsiji")';
+        L30333Model.Setting.Action.SET_RETURN_TIME = '@Url.Action("SetReturnTime")';
+    </script>
+}
+
+<div class="main">
+    <div class="left">
+        @Html.Partial("Area", entry)
+
+        @foreach (var btn in Model.Buttons)
+        {
+            @Html.Partial("Button", btn)
+        }
+    </div>
+    <div class="right">
+        <table class="layout-table" border="1" >
+            <tbody>
+            @foreach (var rows in Enumerable.Range(0, Model.Layout.Height))
+            {
+                <tr>
+                    @foreach (var cols in Enumerable.Range(0, Model.Layout.Width))
+                    {
+                        var l = Model.Layout.DispAreas.FirstOrDefault(row => row.DispAreaNo == Model.Layout.Width * rows + cols);
+                        if (l != null)
+                        {
+                            var rowSpan = l.Height;
+                            var colSpan = l.Width;
+                            var area = Model.Areas.FirstOrDefault(a => a.Id == l.AreaCd);
+                            if (area != null)
+                            {
+                        <td colspan="@colSpan" rowspan="@rowSpan">
+                            @Html.Partial("Area", area)
+                        </td>
+                            }
+
+                            if (rows == Model.Layout.Height - 1 &&
+                                cols == Model.Layout.Width - 1 &&
+                                Model.ShowOutButton)
+                            {
+                                <td rowspan="1" colspan="1">
+                                    <div id="out-btn">
+                                        <div><img src="/Image/SC9L30333/taiten1.png" /></div>
+                                        <div>退店</div>
+                                    </div>
+                                </td>
+                            }
+                        }
+                    }
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@*
+@foreach (var visitor in Model.Areas.SelectMany(a => a.Tables.SelectMany(t => t.Chips)))
+{
+    @Html.Partial("_SC9L30337_PopUp", visitor)
+}
+*@
