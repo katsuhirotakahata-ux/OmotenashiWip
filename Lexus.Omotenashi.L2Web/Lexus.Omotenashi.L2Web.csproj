@@ -520,9 +520,6 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\visitdate_select_check.png">
       <Link>Image\visitdate_select_check.png</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\war_senji_schoolboy.png">
-      <Link>Image\war_senji_schoolboy.png</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
       <Link>Scripts\Common.js</Link>
     </Content>
