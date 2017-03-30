@@ -28,7 +28,7 @@ SC9L00227.frame = null;
  * @param {Object} callBackLoadComplete - 画面表示完了時のコールバック関数
  * @param {Object} callBackClose - 閉じる時のコールバック関数
  */
-SC9L00227.show = function(cstmrCd, vclCd, yoyakuCd, rttCd, callBackLoadComplete, callBackClose) {
+SC9L00227.show = function(cstmrCd, vclCd, yoyakuCd, callBackLoadComplete, callBackClose) {
   // callback関数を保持
   SC9L00227.callBackClose = callBackClose;
 
@@ -64,7 +64,7 @@ SC9L00227.close = function() {
   if (SC9L00227.callBackClose && (typeof SC9L00227.callBackClose === 'function')) {
     SC9L00227.callBackClose();
   }
-  SC9L00227.Hide();
+  SC9L00227.hide();
 }
 
 /**
