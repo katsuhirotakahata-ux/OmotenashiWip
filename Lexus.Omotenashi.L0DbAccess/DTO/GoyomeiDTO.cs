@@ -33,6 +33,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string MjValue { get; set; }
 
         /// <summary>
+        /// ステータス
+        /// </summary>
+        [Column("CD_STATUS")]
+        public string CdStatus { get; set; }
+
+        /// <summary>
         /// データ作成アプリID
         /// </summary>
         [Column("CD_SKSIKINO")]
