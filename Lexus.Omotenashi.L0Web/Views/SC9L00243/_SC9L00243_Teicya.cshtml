@@ -14,9 +14,9 @@
             <tbody id="teicyaContent">
                 <tr>
                     <th class="teicha">呈茶時刻</th>
-                    @if (Model.TeicyaList != null)
+                    @if (Model.TeicyaList != null && Model.TeicyaList.Count > 1)
                     {
-                        for (int i = 0; i < Model.TeicyaList[0].teicyaInfo.Length; i++)
+                        for (int i = 0; i < Model.TeicyaList[0].teicyaInfo.Count; i++)
                         {
                             if (i > 0)
                             {
@@ -29,7 +29,7 @@
                         }
                     }
                 </tr>
-                @if (Model.TeicyaList != null)
+                @if (Model.TeicyaList != null && Model.TeicyaList.Count > 1)
                 {
                     int cnt = 1;
                     foreach (TeicyaActual teicyaActual in Model.TeicyaList)

@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // 呈茶実績リスト取得
                 int cnt = 0;
-                // TODO:2017/03/30 マージエラー 尾池修正 this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, cnt);
+                this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, cnt);
 
                 // 呈茶実績リストをClientで利用するためJsonで保存
                 this.Model.InitTeicyaJsonData = JsonConvert.SerializeObject(this.Model.Teicya.TeicyaList);
@@ -289,9 +289,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("Begin. cstmrCd:{0}, vclCd:{1}, yoyakuId:{2}, rttCd:{3}, modeG:{4}, modeT:{5}, modeR:{6}",
                 cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR));
 
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
-
             // データ取得
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
