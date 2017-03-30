@@ -252,6 +252,7 @@ body {
 .L30337-divChip {
     flex: 0 0 auto;
     position: relative;
+    z-index: 1;
 }
 
 .L30337-divCompanionList {
