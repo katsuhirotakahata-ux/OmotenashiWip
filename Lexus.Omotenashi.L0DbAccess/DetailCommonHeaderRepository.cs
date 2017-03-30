@@ -76,14 +76,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
             sb.AppendLine("    LEFT JOIN TVWL023M M023 /* 客属性マスタ */");
-            sb.AppendLine("      ON T11.CD_KAISYA = M023.CD_KAISYA AND T10.KB_KYAKUZOKUSEI = M023.KB_KYAKUZOKUSEI");
+            sb.AppendLine("      ON T11.CD_KAISYA = M023.CD_KAISYA AND M023.CD_TENPO = :CD_TENPO AND T10.KB_KYAKUZOKUSEI = M023.KB_KYAKUZOKUSEI");
             sb.AppendLine("    LEFT JOIN TVWL022T T22 /* 申し送りリスト */");
             sb.AppendLine("      ON T11.CD_VCL = T22.CD_VCL AND T11.CD_CSTMR = T22.CD_CSTMR");
             sb.AppendLine("WHERE");
             sb.AppendLine("      T11.CD_VCL = :CD_VCL");
             sb.AppendLine("  AND T11.CD_CSTMR = :CD_CSTMR");
             sb.AppendLine("  AND T13.KB_ZOKUGARA = :KB_ZOKUGARA");
-            sb.AppendLine("  AND M023.CD_TENPO = :CD_TENPO");
 
             command.CommandText = sb.ToString();
             command.Add(":CD_VCL", vclCd);
