@@ -346,43 +346,43 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// Okyakuseiタグの定義
+            /// Kanameiタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Okyakusei", IsNullable = false)]
-            private string outOkyakusei;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanamei", IsNullable = false)]
+            private string outKanamei;
 
             /// <summary>
-            /// Okyakuseiタグ用のプロパティ
+            /// Kanameiタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Okyakusei", IsNullable = false)]
-            public string Okyakusei
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanamei", IsNullable = false)]
+            public string Kanamei
             {
-                get { return outOkyakusei; }
-                set { outOkyakusei = value; }
+                get { return outKanamei; }
+                set { outKanamei = value; }
             }
 
             /// <summary>
-            /// Okyakumeiタグの定義
+            /// Kanjimeiタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Okyakumei", IsNullable = false)]
-            private string outOkyakumei;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanjimei", IsNullable = false)]
+            private string outKanjimei;
 
             /// <summary>
-            /// Okyakumeiタグ用のプロパティ
+            /// Kanjimeiタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Okyakumei", IsNullable = false)]
-            public string Okyakumei
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanjimei", IsNullable = false)]
+            public string Kanjimei
             {
-                get { return outOkyakumei; }
-                set { outOkyakumei = value; }
+                get { return outKanjimei; }
+                set { outKanjimei = value; }
             }
 
             /// <summary>

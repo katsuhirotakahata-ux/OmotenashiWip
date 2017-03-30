@@ -306,6 +306,12 @@ var L30332Const;
             var el = $(tFloorChipArea).get(0);
             el.innerHTML = el.innerHTML;
 
+
+            //フロアスクロールボタン表示/非表示判定
+            if (L30332.judgeDispArrowDown(el)) {
+                L30332.changeDispDom($(tFloorChipArea).siblings(".scrollArrowDown"), true);
+            }
+
         },
         
         // フロア情報を更新する        
@@ -811,8 +817,29 @@ var L30332Const;
                 $("#" + id).css("display", "");
             } else {
                 $("#" + id).css("display", "none");
+            }},
+
+            // 表示切替(DOM指定)
+            changeDispDom: function (dom, flag) {
+                if (flag) {
+                    $(dom).css("display", "block");
+                } else {
+                    $(dom).css("display", "none");
+                }
+            },
+            //下スクロールボタン表示判定
+            judgeDispArrowDown: function (tFloorChipArea) {
+                //チップ表示前のチップ表示エリアの高さ
+                var initFloorHeight = $(tFloorChipArea).height();
+                //チップ表示後のチップ表示エリアの高さ
+                var ChipDispFloorHeight = tFloorChipArea.scrollHeight;
+                if (initFloorHeight < ChipDispFloorHeight) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
-        }
+        
     };
 
     /**
@@ -1208,6 +1235,30 @@ $(function () {
             event.stopPropagation();
         }
     });
+
+    /*エリアスクロール*/
+
+    $(".TFloorChipArea").scroll(function () {
+        // スクロールされたピクセル数
+        var scroll = this.scrollTop;
+        // スクロール範囲の最大のピクセル数
+        var range = this.scrollHeight - this.offsetHeight;
+
+
+        if (scroll >= range) {
+            L30332.changeDispDom($(this).siblings(".scrollArrowDown"),false);
+        }
+        if (scroll == 0) {
+            L30332.changeDispDom($(this).siblings(".scrollArrowUp"), false);
+        }
+        if (scroll != 0) {
+            L30332.changeDispDom($(this).siblings(".scrollArrowUp"), true);
+        }
+        if (scroll < range) {
+            L30332.changeDispDom($(this).siblings(".scrollArrowDown"), true);
+        }
+    });
+    
     
     // 警告ダイアログが表示時にチップがクリックされた時の処理
     L30337.RecognizeWarning = L30332.onbtnChipClickWarning;
