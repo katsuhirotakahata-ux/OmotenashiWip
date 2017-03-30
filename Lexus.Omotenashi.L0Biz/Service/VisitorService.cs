@@ -290,7 +290,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (vehicleId != null)
             {
                 // 車両ID:0は何も処理をしない
-                if ((int)vehicleId == 0)
+                if (vehicleId == 0)
                     return ret;
 
                 decimal vclid = (decimal)vehicleId;
