@@ -33,6 +33,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         List<FaceChipData> GetGroupFaceInfoList(string cdKaisya, string cdTenpo, string GroupId);
 
         /// <summary>
+        /// 顔グループ存在チェック
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="GroupId">グループID</param>
+        /// <returns>顔グループTrue:存在、False:存在しない</returns>
+        bool HasGroupFace(string cdKaisya, string cdTenpo, string GroupId);
+
+        /// <summary>
         /// 店内行先エリアコードを取得
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param
