@@ -86,7 +86,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="cstmrId"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string areaCd, string tableNo);
+        int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string floorCd, string areaCd, string tableNo);
 
         /// <summary>
         /// チップ統合
@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="chipNo"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string areaCd);
+        int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string floorCd, string areaCd);
 
         /// <summary>
         /// 移動ボタン取得

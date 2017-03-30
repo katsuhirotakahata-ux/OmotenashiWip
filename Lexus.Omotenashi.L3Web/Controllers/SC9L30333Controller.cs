@@ -442,7 +442,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, areaCd, tableNo);
+                var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, FloorCd, areaCd, tableNo);
 
                 return Json(ret);
             }
@@ -465,7 +465,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, areaCd);
+                var ret = Context.SC9L30333.MergeChip(cp, rttId, chipNo, FloorCd, areaCd);
 
                 return Json(ret);
             }
