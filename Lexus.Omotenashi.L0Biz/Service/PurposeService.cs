@@ -238,6 +238,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (purpose.CdRtt != 0)
                 {
                     // 来店通知を更新
+                    UpdateRaiten(purpose);
                 }
                 else if (purpose.CdYoyaku != 0)
                 {
@@ -308,6 +309,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.DdUmodori = purpose.DdModori;
             dto.TmUmodori = purpose.TmModori;
             dto.MjMem = purpose.MjMem;
+            DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
         }
     }
 }
