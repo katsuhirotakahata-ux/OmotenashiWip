@@ -582,7 +582,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 同伴者リストを作成
             var list = new List<SC9L30337Companion>();
-            foreach (var i in Enumerable.Range(0, decimal.ToInt32(dto.CompanionCnt)))
+            foreach (var i in Enumerable.Range(0, decimal.ToInt32(Math.Min(2, dto.CompanionCnt))))
             {
                 list.Add(new SC9L30337Companion());
             }

@@ -208,13 +208,7 @@ var L30337Const;
         onClickCompanion: function (aEvent) {
 
             var chip = $(aEvent.currentTarget).parents('.L30337-divChip');
-            var btn = chip.find('.L30337-imgCompanionBtn');
 
-            if (!btn || btn.hasClass('L30337-hidden')) {
-
-                // 同伴者がいない場合は何もしない.
-                return;
-            }
             var attr = L30337.getChipCustomAttributes(chip)
 
             // 同伴者画像を表示する
@@ -509,14 +503,14 @@ var L30337Const;
         resetChipEvent: function () {
 
             // イベント削除.
-            $('.L30337-imgCompanionBtn').off('click');
+            $('.L30337-divImgWrap').off('click');
             $('.L30337-imgClose').off('click');
             $('.L30337-divWarning').off('click');
             $('.L30337-divChip').off('dblclick');
             $('.L30337-divCompanionList').off('dblclick');
 
             // イベント追加.
-            $('.L30337-imgCompanionBtn').on('click', L30337.onClickCompanion);
+            $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);

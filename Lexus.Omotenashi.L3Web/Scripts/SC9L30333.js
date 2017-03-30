@@ -273,7 +273,8 @@ var L30333Const
                             $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', attr.areaCode, attr.tableNo)).append(element)
                         }
 
-                        L30333.getCompanionView(attr.id, attr.chipNo)
+                        if (attr.companionCount > 1)
+                            L30333.getCompanionView(attr.id, attr.chipNo)
                     })
 
                     // ドラッグイベント初期化
