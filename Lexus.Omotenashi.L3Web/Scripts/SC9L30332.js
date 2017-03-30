@@ -291,8 +291,7 @@ var L30332Const;
             if (L30332.GetTFloor(tFloor).attr("data-Area-last") == "true") {
                 $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
             } else {
-            $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
-
+                $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
             }
 
             // チップの最大数
