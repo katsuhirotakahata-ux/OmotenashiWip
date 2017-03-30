@@ -737,4 +737,8 @@ $(function () {
             event.stopPropagation()
         }
     })
+
+    //テーブルに高さを指定
+    $(".layout-table > tbody").height($(".main").height());
+
 })

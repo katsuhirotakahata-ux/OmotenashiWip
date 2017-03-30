@@ -456,6 +456,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 呈茶指示区分 1：登録
                 /// </summary>
                 public const string REGIST = "1";
+
+                /// <summary>
+                /// 呈茶指示区分 2：応対済
+                /// </summary>
+                public const string ANSWERED = "2";
             }
             #endregion
 
