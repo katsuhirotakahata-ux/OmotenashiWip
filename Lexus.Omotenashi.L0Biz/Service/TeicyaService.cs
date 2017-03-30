@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public decimal chipNo { get; set; }
 
         /// <summary>
-        /// 呈茶指示区分(0:取り消し 1:登録)
+        /// 呈茶指示区分(0:取り消し 1:登録　2:呈茶応対)
         /// </summary>
         public string instructKbn { get; set; }
     }
