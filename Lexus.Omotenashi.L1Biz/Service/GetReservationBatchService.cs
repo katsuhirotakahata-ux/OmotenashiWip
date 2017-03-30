@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// ソースシステムコード：J
         /// </summary>
-        const int J_CODE = 2;
+        const int ICJ_CODE = 2;
 
         /// <summary>
         /// ソースシステムコード：NOA
@@ -442,6 +442,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (!string.IsNullOrEmpty(dto.KJOKYAKUM2))
             {
                 update.KjOkyakum2 = ChangeUtility.ChangecompanyName(dto.KJOKYAKUM2);
+            }
+            
+            //基本顧客ID無しの場合、ストール予約DBの一見顧客名を使用する ST No.2対応
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            {
+                if (!string.IsNullOrEmpty(dto.MJICHKKKN))
+                {
+                    update.KnOkyakuse = ChangeUtility.ChangecompanyName(dto.MJICHKKKN);
+
+                    if (!string.IsNullOrEmpty(dto.MJICHKKKJ))
+                    {
+                        update.KjOkyakum1 = ChangeUtility.ChangecompanyName(dto.MJICHKKKJ);
+                    }
+                }
             }
 
             // 車両登録NO
@@ -909,9 +923,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
-            if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            // お客様コードがなく、一見顧客名がある場合、一見顧客名を入れる
+            if (string.IsNullOrEmpty(dto.CDOKYAKU) &&
+                (!string.IsNullOrEmpty(dto.MJICHKKKN) || !string.IsNullOrEmpty(dto.MJICHKKKJ)))
             {
-                return;
+                dto.KNOKYAKUSE = dto.MJICHKKKN ?? string.Empty;
+                dto.KNOKYAKUME = string.Empty;
+                dto.KJOKYAKUM1 = dto.MJICHKKKJ ?? string.Empty;
+                dto.KJOKYAKUM2 = string.Empty;
             }
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
