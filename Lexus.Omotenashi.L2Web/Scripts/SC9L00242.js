@@ -32,8 +32,14 @@ $(function () {
     LoadTenpoFloorData();
      
     if ($("#displayMode").val() == "2") {
-        $(".destination-listbox").hide();
+        $(".destination-box").hide();
         $(".tit_destination").hide();
+        $("#features-destination-popup .tit_features").css("border-right", "0");
+        $("#features-destination-popup.popup02").css("width", "735px");
+        $("#features-destination-popup.popup02").css("background-size", "100% 100%");
+        $(".inner").css("margin-left", "10px");
+        $("#POPUP_SC9L00242", window.parent).css("left", "600px");
+        $("#POPUP_SC9L00242", window.parent).css("width", "735px");
     }
     // キャンセルボタン押下
     $('.btn-box-left').on('click', function (e) {
