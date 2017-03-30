@@ -47,9 +47,14 @@
         SC9L00243.cstmrCd = @Model.CstmrCd;
         // 車両ID
         SC9L00243.vclCd = @Model.VclCd;
+        // 会社ID
+        SC9L00243.kaisyaCd = '@Model.CdKaisya';
+        // 店舗ID
+        SC9L00243.tenpoCd = '@Model.CdTenpo';
 
         // パス
         SC9L00243.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00243")';
+        SC9L00243.teicyaControllerPath = '@Url.Content(WebUtil.PathPrefix + "/OC9L00216")';
 
         // 呈茶実績
         SC9L00243.teicyaJsonObj = @Html.Raw(@Model.InitTeicyaJsonData)
@@ -59,6 +64,7 @@
         
         // ご用命、申し送り、留意事項読み込み
         SC9L00243.loadAll(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.modeG, SC9L00243.modeT, SC9L00243.modeR);
+
     </script>
 
     <style>

@@ -470,23 +470,20 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_calendar.png">
       <Link>Image\OC9L00230_calendar.png</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_caution.png">
-      <Link>Image\OC9L00230_caution.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_goyomei.png">
-      <Link>Image\OC9L00230_goyomei.png</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_plus.png">
       <Link>Image\OC9L00230_plus.png</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_pop.png">
-      <Link>Image\OC9L00230_pop.png</Link>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_pop_black.png">
+      <Link>Image\OC9L00230_pop_black.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_pop_gray.png">
+      <Link>Image\OC9L00230_pop_gray.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_pop_tit.png">
+      <Link>Image\OC9L00230_pop_tit.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_selectBox.png">
       <Link>Image\OC9L00230_selectBox.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_transferOf.png">
-      <Link>Image\OC9L00230_transferOf.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg001.png">
       <Link>Image\pop_bg001.png</Link>
