@@ -39,8 +39,9 @@ var L30332Const;
 
         POPUP: 'popupFrame',
 
-        FLOOR_HEIGHT: '855px'                   // フロアの表示域（高さ）の指定
+        FLOOR_HEIGHT: '855px',                   // フロアの表示域（高さ）の指定
 
+        FLOOR8_HEIGHT: '660px'                   // 画面右端の表示域（高さ）の指定
     },
 
     /**
@@ -255,8 +256,12 @@ var L30332Const;
             });
 
             //スクロール対応の為のheight指定
-            $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
-
+            //CSSでheightをpx指定してもjsで後挿入されたtFloorChipAreaに適用されなかった為
+            if (L30332.GetTFloor(tFloor).attr("data-Area-last") == "true") {
+                $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
+            } else {
+                $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
+            }
 
             // htmlの再描画
             var el = $(tFloorChipArea).get(0);
