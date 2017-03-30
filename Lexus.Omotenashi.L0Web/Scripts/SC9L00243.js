@@ -61,14 +61,15 @@ SC9L00243.hideLoading = function () {
 
 /**
  * データを一括で読み込みます。
- * @param {string} kaisyaCd - 会社コード
- * @param {string} tenpoCd - 店舗コード
  * @param {number} cstmrCd - 顧客ID
  * @param {number} vclCd - 車両ID
  * @param {number} yoyakuId - 予約ID
  * @param {number} rttCd - 来店通知ID
+ * @param {number} modeG - ご用命動作モード（1: 参照、2: 編集）
+ * @param {number} modeT - 申し送り作モード（1: 参照、2: 編集）
+ * @param {number} modeR - 留意事項動作モード（1: 参照、2: 編集）
  */
-SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd) {
+SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR) {
 
     SC9L00243.showLoading();
 
@@ -81,6 +82,9 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd) {
             'vclCd': vclCd,
             'yoyakuId': yoyakuId,
             'rttCd': rttCd,
+            'modeG': modeG,
+            'modeT': modeT,
+            'modeR': modeR
         },
         success: function (data) {
             // 全データの読み込みが完了

@@ -50,6 +50,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string ModeR { get; set; }
 
         /// <summary>
+        /// 呈茶実績動作モード（1:参照、2:編集）
+        /// </summary>
+        public string ModeC { get; set; }
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         public decimal CstmrCd { get; set; }

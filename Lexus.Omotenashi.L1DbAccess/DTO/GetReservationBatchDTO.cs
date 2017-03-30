@@ -472,6 +472,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MJSIYOSYA { get; set; }
 
         /// <summary>
+        /// 車両識別区分
+        /// </summary>
+        [Column("KB_SYRYSKBT")]
+        public string KBSYRYSKBT { get; set; }
+
+        /// <summary>
         /// 担当SC社員コード
         /// </summary>
         [Column("CD_SYAIN")]

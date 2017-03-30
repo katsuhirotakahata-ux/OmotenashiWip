@@ -134,6 +134,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         const string strMokutekiNone = "目的入力なし";
 
+        /// <summary>
+        /// ソースシステムコード：ai21
+        /// </summary>
+        const int AI21_CODE = 1;
+
+        /// <summary>
+        /// ソースシステムコード：J
+        /// </summary>
+        const int J_CODE = 2;
+
+        /// <summary>
+        /// ソースシステムコード：NOA
+        /// </summary>
+        const int NOA_CODE = 3;
         #endregion
 
         /// <summary>
@@ -717,6 +731,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         break;
                 }
             }
+
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            //使用者登録
+            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
+            {
+                l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
+            }
+            
+            //お客様属性登録
+            l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
         }
 
         /// <summary>
@@ -948,6 +972,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            // TODO:使用者
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
             dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
@@ -961,6 +986,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
             {
                 L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+                // TODO:使用者
                 l0Context.OmotenashiKokyakuService.CreateUpdateRelation(dto.CDVCL.Value, dto.CDCSTMR.Value, null);
             }
         }

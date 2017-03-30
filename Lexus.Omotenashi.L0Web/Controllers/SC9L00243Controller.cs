@@ -64,6 +64,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.ModeG = Request["modeG"];
                 this.Model.ModeT = Request["modeT"];
                 this.Model.ModeR = Request["modeR"];
+                this.Model.ModeC = Request["modeC"];
 
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
@@ -275,22 +276,23 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="vclCd">車両ID</param>
         /// <param name="yoyakuId">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="modeG">ご用命動作モード（1:参照、2:編集）</param>
+        /// <param name="modeT">申し送り作モード（1:参照、2:編集）</param>
+        /// <param name="modeR">留意事項動作モード（1:参照、2:編集）</param>
         /// <returns>Jsonデータ</returns>
-        public ActionResult LoadAll(decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd)
+        public ActionResult LoadAll(decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd, string modeG, string modeT, string modeR)
         {
             var watch = Stopwatch.StartNew();
-            //Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
-            //    kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
-
-            // TODO:動作モードをClientから取得し、サービスの最後の引数として渡す
+            Log.Trace(string.Format("Begin. cstmrCd:{0}, vclCd:{1}, yoyakuId:{2}, rttCd:{3}, modeG:{4}, modeT:{5}, modeR:{6}",
+                cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR));
 
             // データ取得
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
-            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 0);
-            model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 0);
-            model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
+            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
+            model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
+            model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
