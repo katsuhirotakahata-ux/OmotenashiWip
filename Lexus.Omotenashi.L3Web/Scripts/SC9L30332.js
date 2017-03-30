@@ -39,6 +39,9 @@ var L30332Const;
 
         POPUP: 'popupFrame',
 
+        C_CHIP_MAIN: 1,
+        C_CHIP_COPY: 2,
+
         FLOOR_HEIGHT: '855px',                   // フロアの表示域（高さ）の指定
 
         FLOOR8_HEIGHT: '660px'                   // 画面右端の表示域（高さ）の指定
@@ -65,6 +68,9 @@ var L30332Const;
         pushIds: [2030,
                   3460,
                   4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270],
+
+        /* ドラッグモード */
+        DragMode: 'Move',
 
         /* 自動リフレッシュ */
         AutoRefresh: 600,
@@ -316,7 +322,6 @@ var L30332Const;
             el.innerHTML = el.innerHTML;
         },
 
-
         // プッシュ通知受信処理
         pushRecv: function (pushData) {
 
@@ -354,6 +359,7 @@ var L30332Const;
                                 targetTFloor.push(target);
                             }
                         });
+
                         // 各フロアを更新する
                         for (var i = 0; i < targetTFloor.length ; i++) {
                             // フロアを更新
@@ -681,7 +687,7 @@ var L30332Const;
         setChipDroppable: function (selector) {
             selector.droppable({
                 accept: '.L30337-divChip, .ScStaffChip',
-                tolerance: "touch",
+                greeedy: false,
                 drop: function (event, ui) {
 
                     var id = event.target.getAttribute('data-id');
@@ -691,7 +697,8 @@ var L30332Const;
                         var chip = $(event.target)
                         var attr = L30337.getChipCustomAttributes(chip)
 
-                        if (attr.chipType == '1' &&
+                        if (L30332Model.DragMode == 'Merge' &&
+                            attr.chipType == '1' &&
                             L30337Model.draggingData.chipkb == '2' &&
                             attr.id == L30337Model.draggingData.rttId) {
                             L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.floorCode, attr.areaCode)
@@ -705,6 +712,15 @@ var L30332Const;
                     }
 
                     event.stopPropagation();
+                },
+                over: function (event, ui) {
+                    if (L30337Model.draggingData.rttId == $(event.target).data('id') &&
+                        L30337Model.draggingData.chipkb == L30332Const.C_CHIP_COPY) {
+                        L30332Model.DragMode = 'Merge'
+                    }
+                },
+                out: function (event, ui) {
+                    L30332Model.DragMode = 'Move'
                 }
             });
         },
@@ -1086,8 +1102,9 @@ $(function () {
             }
 
             if (ui.helper.hasClass('L30337-divChip')) {
-                // 別フロアへの移動時のみ
-                if (wOrgTFloor != wDstTFloor) {
+
+                // フロア移動の時
+                if (L30332Model.DragMode == 'Move' && wOrgTFloor != wDstTFloor) {
 
                     // 外出エリアの時はポップアップを表示時
                     if (wDstkbTFloor == "02") {
