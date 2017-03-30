@@ -723,7 +723,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(CdTantoSc))
             {
-                sql.AppendLine("          AND P008.CD_STAFF = :CD_STAFF");
+                sql.AppendLine("          AND (P008.CD_STAFF = :CD_STAFF OR T08.CD_JTSTAFF = :CD_STAFF )");
                 command.Add(":CD_STAFF", CdTantoSc);
             }
             command.CommandText = sql.ToString();

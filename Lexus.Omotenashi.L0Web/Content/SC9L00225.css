@@ -91,7 +91,8 @@ body {
 }
 
 .graybutton {
-    background: #999999 no-repeat;
+    background: url("../Image/button_gray.png") no-repeat center;
+    background-size: 103% 110%;
     color: rgba(235, 235, 235,0.5);
     pointer-events: none;
 }

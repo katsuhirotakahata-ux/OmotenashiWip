@@ -176,6 +176,7 @@
     <Content Include="Content\SC9L00243.css" />
     <Content Include="Content\SC9L00242.css" />
     <Content Include="Image\button_blue.png" />
+    <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendarButton3.png" />
     <Content Include="Image\calendarButton4.png" />
     <Content Include="Image\calendarDayButton.png" />
