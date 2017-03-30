@@ -88,6 +88,11 @@ var L30337Const;
         ShowDetailView: null,
 
         /**
+         * 同伴者ボタン押下時のコールバック関数.
+         */
+        CompanionView : null,
+
+        /**
          * 警告確認用ファンクション.
          */
         RecognizeWarning: null,
@@ -211,38 +216,45 @@ var L30337Const;
                 return;
             }
             var attr = L30337.getChipCustomAttributes(chip)
-            var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', attr.id, attr.chipNo));
-            if (list) {
 
-                // 表示位置調整.
-                var top = chip.offset().top;
-                var left = chip.offset().left;
+            // 同伴者画像を表示する
+            if ($.isFunction(L30337.CompanionView)) {
+                var p = L30337.CompanionView(L30337.getChipCustomAttributes(chip));
+                p.done(function () {
+                    var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', attr.id, attr.chipNo));
+                    if (list) {
 
-                var y = $(window).height() - top;
-                var x = $(window).width() - left;
+                        // 表示位置調整.
+                        var top = chip.offset().top;
+                        var left = chip.offset().left;
 
-                if (y < L30337Const.C_NO_MIN_TOP_OFFSET) {
+                        var y = $(window).height() - top;
+                        var x = $(window).width() - left;
 
-                    list.addClass('L30337-bottom');
+                        if (y < L30337Const.C_NO_MIN_TOP_OFFSET) {
 
-                } else {
+                            list.addClass('L30337-bottom');
 
-                    list.addClass('L30337-top');
-                }
+                        } else {
 
-                if (x < L30337Const.C_NO_MIN_LEFT_OFFSET) {
+                            list.addClass('L30337-top');
+                        }
 
-                    list.addClass('L30337-right');
+                        if (x < L30337Const.C_NO_MIN_LEFT_OFFSET) {
 
-                } else {
+                            list.addClass('L30337-right');
 
-                    list.addClass('L30337-left');
-                }
+                        } else {
 
-                // 同伴者一覧を表示.
-                list.show();
-                list.css('top', top)
-                list.css('left', left)
+                            list.addClass('L30337-left');
+                        }
+
+                        // 同伴者一覧を表示.
+                        list.show();
+                        list.css('top', top)
+                        list.css('left', left)
+                    }
+                })
             }
         },
 
