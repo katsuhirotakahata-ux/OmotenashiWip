@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <summary>
         /// ソースシステムコード：J
         /// </summary>
-        const int J_CODE = 2;
+        const int ICJ_CODE = 2;
 
         /// <summary>
         /// ソースシステムコード：NOA
@@ -73,7 +73,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             //ICJ来店予定DBから取得
-            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == J_CODE).First();
+            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == ICJ_CODE).First();
             var lstIcropj1 = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
             if (lstIcropj1 != null)
             {
@@ -136,7 +136,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",TSB.KJ_SEIBIMEI");                                              //定点整備名称ＤＢ.整備名称
             sb.AppendLine(",D.DT_YOYAKSTA");                                                //代車予約DB.
             sb.AppendLine(",DM.MJ_DAISYAME");                                               //代車マスタ.代車名
-            sb.AppendLine(",S.MJ_ICHKKKJ");                                                 //ストール予約DB.一見お客様名
+            sb.AppendLine(",S.MJ_ICHKKKJ");                                                 //ストール予約DB.一見顧客名漢字
+            sb.AppendLine(",S.MJ_ICHKKKN");                                                 //ストール予約DB.一見顧客名カナ
             sb.AppendLine(",S.CD_NORIKUSI");                                                //ストール予約DB.登録NO陸支コード
             sb.AppendLine(",RKD.KJ_RIKUSIM");                                               //陸支コードDB.登録NO陸支名称
             sb.AppendLine(",S.KB_NOSYASYU");                                                //ストール予約DB.登録NO車種コード
