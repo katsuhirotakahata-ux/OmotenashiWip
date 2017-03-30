@@ -90,6 +90,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 int cnt = 0;
                 this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, cnt);
 
+                // 呈茶実績リストをClientで利用するためJsonで保存
+                this.Model.InitTeicyaJsonData = JsonConvert.SerializeObject(this.Model.Teicya.TeicyaList);
+
                 // 画面でやり取りするJsonを初期状態で作成する
                 SC9L00243JsonData jsonData = new SC9L00243JsonData();
                 jsonData.RttId = this.Model.CdRtt;

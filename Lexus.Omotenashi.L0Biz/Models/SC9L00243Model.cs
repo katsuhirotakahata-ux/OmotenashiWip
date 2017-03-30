@@ -70,6 +70,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string InitJsonData { get; set; }
 
         /// <summary>
+        /// 初期呈茶データ
+        /// </summary>
+        public string InitTeicyaJsonData { get; set; }
+
+        /// <summary>
         /// 詳細画面共通ヘッダモデル
         /// </summary>
         public OC9L00229Model DetailCommonHeader { get; set; }
