@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [PrimaryKey]
         [Column(CD_RTT)]
-        public int CdRtt { get; set; }
+        public decimal CdRtt { get; set; }
 
         /// <summary>
         /// チップNo

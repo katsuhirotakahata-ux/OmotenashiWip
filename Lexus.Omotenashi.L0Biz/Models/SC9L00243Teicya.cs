@@ -19,6 +19,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 呈茶実績リスト
         /// </summary>
-        public TeicyaActual[] TeicyaList;
+        public List<TeicyaActual> TeicyaList;
      }
 }

@@ -12,6 +12,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 {
     public class OC9L00216Service : BaseService<L0ServiceContext, L0DbAccessContext>, IOC9L00216Service
     {
+        #region コンストラクタ
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -20,18 +21,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+        #endregion
 
         #region 定数
-        public enum ErrCode
-        {
-            OK = 0 /* Errなし */
-        }
-
-        public enum LogDiv
-        {
-            SQL_START = 0,
-            SQL_END
-        }
         #endregion
 
         #region メソッド
@@ -39,79 +31,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 呈茶実績画面の画面情報取得
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <param name="rchipNo">チップNo</param>
+        /// <param name="cp">共通キークラス</param>
         /// <returns>呈茶実績登録画面モデル</returns>
-        public OC9L00216Model GetTeicyaJissekiInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal rchipNo)
+        public OC9L00216Model GetTeicyaMasterInfo(CommonParameter cp)
         {
 
-            var watch = Stopwatch.StartNew();
-
-            Log.Trace(string.Format("GetTeicyaJissekiInfo OC9L00216Service Begin. kaisyaCd:{0}, tenpoCd:{1}", kaisyaCd, tenpoCd));
+            Log.Trace(cp.TraceStart());
 
             // 会社コード
-            if (string.IsNullOrEmpty(kaisyaCd))
-                throw new ArgumentException("Argment Err (OC9L00216:GetTeicyaJissekiInfo  kaisyaCd)");
+            if (string.IsNullOrEmpty(cp.cdKaisya))
+                throw new ArgumentException("Argment Err (OC9L00216:GetTeicyaMasterInfo  kaisyaCd)");
 
             // 店舗コード
-            if (string.IsNullOrEmpty(tenpoCd))
-                throw new ArgumentException("Argment Err (OC9L00216:GetTeicyaJissekiInfo  CdTenpo)");
+            if (string.IsNullOrEmpty(cp.cdTenpo))
+                throw new ArgumentException("Argment Err (OC9L00216:GetTeicyaMasterInfo  CdTenpo)");
 
             // 呈茶マスタ情報の取得
-            string dbaccess = "GetTeicyaMaster";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            List<OC9L00216DTO.OC9L00216_Drink_DTO> teicyaMaster = DbContext.OC9L00216.GetTeicyaMaster(kaisyaCd, tenpoCd);
-
-            // 来店者情報の取得
-            dbaccess = "GetCustomerData";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            List<OC9L00216DTO.OC9L00216_Visitor_DTO> customerData = DbContext.OC9L00216.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
-            if(customerData.Count <= 0)
-            {
-                // 来店者リストが0件の時は、来店者を取得する
-                customerData = DbContext.OC9L00216.GetUsedCarCustomerData(kaisyaCd, tenpoCd, rttCd);
-            }
-
-            // 座席情報の取得
-            dbaccess = "GetMyLocation";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            OC9L00216DTO.OC9L00216_MyLocation_DTO seatData = DbContext.OC9L00216.GetMyLocation(kaisyaCd, tenpoCd, rttCd, rchipNo);
-
-            // テーブルNoの取得
-            dbaccess = "GetTableNo";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableList = DbContext.OC9L00216.GetTableNo(kaisyaCd, tenpoCd, rttCd, rchipNo);
+            Log.Trace(cp.TraceProgress("GetTeicyaMaster"));
+            List<OC9L00216DTO.OC9L00216_Drink_DTO> teicyaMaster = DbContext.OC9L00216.GetTeicyaMaster(cp.cdKaisya, cp.cdTenpo);
 
             // 結果の格納
             OC9L00216Model model = new OC9L00216Model();
-            model.SetRepository(teicyaMaster, customerData, tableList, seatData);
+            model.SetRepository(teicyaMaster);
 
-            Log.Trace(string.Format("GetTeicyaJissekiInfo OC9L00216Service End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(cp.TraceEnd());
             return model;
-        }
-        #endregion
-
-        #region "ログ出力"
-        /// <summary>
-        /// Sqlログ出力
-        /// </summary>
-        /// <param name="logdiv"></param>
-        /// <param name="SqlName"></param>
-        private void SqlTraceLog(LogDiv logdiv, string sqlName)
-        {
-            // 共通メッセージ
-            string msg = "funcid:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", userid:" + UserId;
-            switch (logdiv)
-            {
-                case LogDiv.SQL_START:
-                    Log.Trace(msg + ",Sql Start [" + sqlName + "]");
-                    break;
-                case LogDiv.SQL_END:
-                    Log.Trace(msg + ",Sql End   [" + sqlName + "]");
-                    break;
-            }
         }
         #endregion
     }

@@ -43,6 +43,14 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
+        public TenpoAreaM_DTO()
+            : base("TVWL301M", string.Empty, string.Empty)
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public TenpoAreaM_DTO(string funcId, string user)
             : base("TVWL301M", funcId, user)
         {

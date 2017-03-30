@@ -289,9 +289,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Trace(string.Format("Begin. cstmrCd:{0}, vclCd:{1}, yoyakuId:{2}, rttCd:{3}, modeG:{4}, modeT:{5}, modeR:{6}",
                 cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR));
 
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
-
             // データ取得
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
