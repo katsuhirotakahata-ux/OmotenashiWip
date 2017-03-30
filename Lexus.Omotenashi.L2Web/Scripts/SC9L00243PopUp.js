@@ -40,7 +40,7 @@ var frame = null;
  * @param {string} modeG - ご用命動作モード（1:参照、2:編集）
  * @param {string} modeT - 申し送り作モード（1:参照、2:編集）
  * @param {string} modeR - 留意事項動作モード（1:参照、2:編集）
- * @param {string} modeC - 留意事項動作モード（1:参照、2:編集）
+ * @param {string} modeC - 呈茶実績登録動作モード（1:参照、2:編集）
  * @param {object} callBackLoadComplete - 画面表示完了に実行するコールバック関数
  * @param {object} callBackRegist - 登録ボタン押下時のコールバック関数
  * @param {object} callBackCancel - キャンセルボタン押下時のコールバック関数

@@ -814,7 +814,16 @@ function OpenDetail(targetChip) {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         isOperation = true;
 
-        SC9L00243.Show($(targetChip).find("#RaitenTutiId").val(), 0, "", "1", "2", "2", "2", "2", "2",
+        SC9L00243.Show(
+            $(targetChip).find("#RaitenTutiId").val(), // 来店通知ID
+            0,   // チップNO
+            "",  // 戻りURL（クエリ付き）
+            "1", // 目的動作モード（1:参照、2:編集）
+            "2", // 同伴者動作モード（1:参照、2:編集）
+            "2", // ご用命動作モード（1:参照、2:編集）
+            "2", // 申し送り作モード（1:参照、2:編集）
+            "2", // 留意事項動作モード（1:参照、2:編集）
+            "1", // 呈茶実績登録動作モード（1:参照、2:編集）
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 $('#overlay').show();
