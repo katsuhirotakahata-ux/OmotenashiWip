@@ -337,12 +337,13 @@
     <Content Include="Image\no_image.png" />
     <Content Include="Image\OC9L00230_button.png" />
     <Content Include="Image\OC9L00230_calendar.png" />
-    <Content Include="Image\OC9L00230_caution.png" />
-    <Content Include="Image\OC9L00230_goyomei.png" />
     <Content Include="Image\OC9L00230_plus.png" />
-    <Content Include="Image\OC9L00230_pop.png" />
+    <Content Include="Image\OC9L00230_pop_black.png" />
+    <Content Include="Image\OC9L00230_pop_gray.png" />
+    <Content Include="Image\OC9L00230_pop_tit.png" />
     <Content Include="Image\OC9L00230_selectBox.png" />
-    <Content Include="Image\OC9L00230_transferOf.png" />
+    <Content Include="Image\pop_bg004.png" />
+    <Content Include="Image\pop_bg006.png" />
     <Content Include="Image\pop_bg007.png" />
     <Content Include="Image\pop_bg008.png" />
     <Content Include="Image\pop_bg009.png" />
