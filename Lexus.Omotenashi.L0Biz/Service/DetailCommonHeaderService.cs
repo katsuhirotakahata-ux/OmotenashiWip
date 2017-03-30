@@ -86,7 +86,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 留意事項の取得
             List<CautionDTO> ryuuiList = this.DbContext.CustomerDetails.GetCautionList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
 
-            SetModel(headerInfo, dto, ryuuiList);
+            //リコール・キャンペーン取得API
+            bool recall = this.ServiceContext.OmotenashiSyaryoService.HasRecallSC(dto.CdVcl, dto.CdCstmr);
+            SetModel(headerInfo, dto, ryuuiList, recall);
 
             return headerInfo;
         }
@@ -96,7 +98,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="model">詳細画面共通ヘッダモデル</param>
         /// <param name="dto">検索結果</param>
-        private void SetModel(OC9L00229Model model, DetailCommonHeaderDTO dto, List<CautionDTO> ryuuiList)
+        private void SetModel(OC9L00229Model model, DetailCommonHeaderDTO dto, List<CautionDTO> ryuuiList, bool HasRecallSC)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -132,7 +134,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             model.FgEkea = dto.FgEkea;
             model.Zenkairaitenbi = dto.DtUketsike;
             model.Zenkairaitenmokuteki = dto.MjUmokuteki;
-            model.Campaign = ""; // キャンペーン
+            if (HasRecallSC)
+            {
+                model.Campaign = "あり"; // キャンペーン
+            }
+            else
+            {
+                model.Campaign = "&nbsp;"; // キャンペーン
+            }
             model.FgTanjyobi = dto.FgTanjyobi; // 誕生日
 
             if (!string.IsNullOrEmpty(dto.MjSntagyme))
