@@ -1,7 +1,14 @@
 ﻿@*来店詳細(SC9L00243) 予約情報 *@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00243Reservation
 <div class="tit">予約情報</div>
-<div class="titBtn" id="btnEditPurpose">目的編集</div>
+@{
+    string cssName = "titBtnDisable";
+    if (Model.ModeM == "2")
+    {
+        cssName = "titBtn";
+    }
+    <div class="@cssName" id="btnEditPurpose">目的編集</div>
+}
 <div class="inner">
     <div class="reservation-leftbox">
         <div class="reservation-box01"><span>予約内容：</span>@Model.GetYoyakuNaiyou()</div>
