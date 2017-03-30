@@ -350,22 +350,15 @@ var L30332Const;
                         L30332Biz.GetScInfo();
 
                         var rtt = elm.para.rttCd;
-                        var targetTFloor = [];
+                        var scSet = elm.para.mjScSet;
+                        var scName = elm.para.mjScName;
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
-
-                            var target = this.getAttribute('data-floor-code');
-
-                            if ($.inArray(target, targetTFloor) == -1) {
-                                targetTFloor.push(target);
+                            if (scSet == "0") {
+                                L30337.setScName(rtt, true, scName);
+                            } else {
+                                L30337.setScName(rtt, false, null);
                             }
                         });
-
-                        // 各フロアを更新する
-                        for (var i = 0; i < targetTFloor.length ; i++) {
-                            // フロアを更新
-                            L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
-                        }
-
                         break;
                     case 4030:  // 人エリア移動
                         if (L30332Biz.isNullOrEmpty(elm.para.movePrevTenpoFloor) == true ||

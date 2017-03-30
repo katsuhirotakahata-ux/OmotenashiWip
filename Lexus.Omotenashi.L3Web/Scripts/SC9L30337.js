@@ -336,6 +336,22 @@ var L30337Const;
         },
 
         /**
+         * 応対SCの名称を切りカル.
+         *
+         * @param  {Number} aId     ID
+         */
+        setScName: function (aId, set ,scName) {
+
+            if (set == true) {
+                $('#L30337_TagName_' + aId).removeClass("L30337-hidden");
+                $('#L30337_ScName_' + aId).text(scName);
+            } else {
+                $('#L30337_TagName_' + aId).addClass("L30337-hidden");
+                $('#L30337_ScName_' + aId).text("");
+            }
+        },
+
+        /**
          * 対象チップの作業を完了.
          *
          * @param  {Number} aId     ID
