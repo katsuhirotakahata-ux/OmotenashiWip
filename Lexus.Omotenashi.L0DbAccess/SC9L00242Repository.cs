@@ -63,8 +63,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.Append("   T1.CD_KAOTUTI IN (");
                 sql.Append(string.Join(",", kaoTutiIdList));
                 sql.AppendLine(")");
-                sql.AppendLine("ORDER BY DECODE(T1.CD_KAOTUTI, ");
-                sql.Append(string.Join(",", kaoTutiIdList));
+                sql.AppendLine("ORDER BY DECODE(T1.CD_KAOTUTI ");
+                var i= 1;
+                foreach (var item in kaoTutiIdList)
+                {
+                    sql.Append("," + item + "," + i);
+                    i++;
+                }
                 sql.Append(")");
             }
 
