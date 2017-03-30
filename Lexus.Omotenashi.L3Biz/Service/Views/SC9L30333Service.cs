@@ -150,6 +150,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             var ret = DbContext.SC9L30333.GetFloorMaster(cp.cdKaisya, cp.cdTenpo, cdFloor);
             var result = new Floor();
+            result.FloorCd = cdFloor;
             result.ShowOutButton = ret.FlTaiten == "1";
             return result;
         }

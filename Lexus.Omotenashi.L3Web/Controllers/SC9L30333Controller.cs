@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index()
         {
             var cp = CommonParam;
-            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+            Log.Trace(cp.TraceStart());
 
             try
             {
@@ -79,6 +79,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var model = new SC9L30333Model();
                 model.CdKaisya = cp.cdKaisya;
                 model.CdTenpo = cp.cdTenpo;
+                model.FloorCd = FloorCd;
                 model.ShowOutButton = floor.ShowOutButton;
 
                 // タブ
@@ -102,56 +103,46 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     }
                 }
 
-                // 来店者情報取得
-                var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
-                //var visitors = new List<SC9L30337Model>();
-                //visitors.Add(new SC9L30337Model()
-                //{
-                //    ChipNo = 1,
-                //    Id = 1,
-                //    ChipType = "1",
-                //    Name = "テスト 名",
-                //    AreaCode = "03",
-                //    TableNo = "01"
-                //});
+                //// 来店者情報取得
+                //var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
 
-                // エリア単位にチップをグループ化
-                foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
-                {
-                    // 所属エリアを取得
-                    var ga = model.Areas.SingleOrDefault(a => a.Id == areaGroup.Key);
-                    if (ga != null)
-                    {
-                        // テーブル枠を表示する
-                        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
-                        {
-                            // テーブル単位にチップをグループ化
-                            foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
-                            {
-                                var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
-                                if (gt != null)
-                                {
-                                    gt.Chips = tableGroup
-                                        .OrderByDescending(row => row.IsCompleted)
-                                        .ThenByDescending(row => row.OutTime)
-                                        .ThenByDescending(row => row.InTime)
-                                        .ThenBy(row => row.ChipType)
-                                        .ToList();
-                                }
-                            }
-                        }
-                        else
-                        {
-                            if (ga.Tables.Count() == 0)
-                            {
-                                var table = new Table();
-                                table.Area = areaGroup.Key;
-                                ga.Tables.Add(table);
-                            }
-                            ga.Tables[0].Chips = areaGroup.ToList();
-                        }
-                    }
-                }
+                //// エリア単位にチップをグループ化
+                //foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
+                //{
+                //    // 所属エリアを取得
+                //    var ga = model.Areas.SingleOrDefault(a => a.Id == areaGroup.Key);
+                //    if (ga != null)
+                //    {
+                //        // テーブル枠を表示する
+                //        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
+                //        {
+                //            // テーブル単位にチップをグループ化
+                //            foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
+                //            {
+                //                var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
+                //                if (gt != null)
+                //                {
+                //                    gt.Chips = tableGroup
+                //                        .OrderByDescending(row => row.IsCompleted)
+                //                        .ThenByDescending(row => row.OutTime)
+                //                        .ThenByDescending(row => row.InTime)
+                //                        .ThenBy(row => row.ChipType)
+                //                        .ToList();
+                //                }
+                //            }
+                //        }
+                //        else
+                //        {
+                //            if (ga.Tables.Count() == 0)
+                //            {
+                //                var table = new Table();
+                //                table.Area = areaGroup.Key;
+                //                ga.Tables.Add(table);
+                //            }
+                //            ga.Tables[0].Chips = areaGroup.ToList();
+                //        }
+                //    }
+                //}
 
                 // レイアウト取得
                 var layoutId = Context.SC9L30333.GetLayoutId(cp, UserInfo.CdSyain);
@@ -168,13 +159,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 移動ボタン取得
                 model.Buttons = Context.SC9L30333.GetButtons(cp, floorCd);
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
                 return View(model);
             }
             catch (Exception ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return View(new SC9L30333Model());
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
             }
         }
 
@@ -288,6 +282,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetAllVisitor(string floorCd)
+        {
+            var cp = CommonParam;
+            // 来店者情報取得
+            var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
+
+            var model = new Chips();
+
+            model.List = visitors.ToList();
+
+            return PartialView("Chips", model);
+        }
+        
         [HttpPost]
         public ActionResult GetCompanionData(decimal rttId, int chipNo)
         {
