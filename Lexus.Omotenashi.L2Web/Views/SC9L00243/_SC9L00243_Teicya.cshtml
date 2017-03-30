@@ -1,5 +1,5 @@
 ﻿@*来店詳細(SC9L00243) 呈茶*@
-@model Lexus.Omotenashi.L0Biz.Models.SC9L00243Teicya
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00243Model
 @using Lexus.Omotenashi.L0Biz.Service;
 <div class="tit">呈茶情報</div>
 <div class="titBtn" id="btnRegistTeicya">呈茶登録</div>
@@ -29,7 +29,7 @@
                         }
                     }
                 </tr>
-                @if (Model.TeicyaList != null && Model.TeicyaList.Count > 1)
+                @if (Model.Teicya.TeicyaList != null && Model.TeicyaList.Count > 1)
                 {
                     int cnt = 1;
                     foreach (TeicyaActual teicyaActual in Model.TeicyaList)

@@ -1,6 +1,5 @@
 ﻿@*来店詳細(SC9L00243) 呈茶*@
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00243Teicya
-@using Lexus.Omotenashi.L0Biz.Service;
 <div class="tit">呈茶情報</div>
 <div class="titBtn" id="btnRegistTeicya">呈茶登録</div>
 <div class="inner">
@@ -14,35 +13,7 @@
             <tbody id="teicyaContent">
                 <tr>
                     <th class="teicha">呈茶時刻</th>
-                    @if (Model.TeicyaList != null && Model.TeicyaList.Count > 1)
-                    {
-                        for (int i = 0; i < Model.TeicyaList[0].teicyaInfo.Count; i++)
-                        {
-                            if (i > 0)
-                            {
-                        <th class="douhan01">@Model.TeicyaList[0].teicyaInfo[i].mjZokugara</th>
-                            }
-                            else
-                            {
-                        <th class="honnin">@Model.TeicyaList[0].teicyaInfo[i].mjZokugara</th>
-                            }
-                        }
-                    }
                 </tr>
-                @if (Model.TeicyaList != null && Model.TeicyaList.Count > 1)
-                {
-                    int cnt = 1;
-                    foreach (TeicyaActual teicyaActual in Model.TeicyaList)
-                    {
-                    <tr>
-                        <td>@teicyaActual.dtTeicyaActual</td>
-                        @foreach (TeicyaInfo teicyaInfo in teicyaActual.teicyaInfo)
-                        {
-                            <td>@teicyaInfo.mjDrink</td>
-                        }
-                    </tr>
-                    }
-                }
             </tbody>
         </table>
     </div>

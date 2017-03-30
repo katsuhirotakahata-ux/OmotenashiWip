@@ -6,7 +6,7 @@
     {
         foreach (var item in Model.TenpoFloorList)
         {
-            if (@item.Selected == "1")
+            if (string.Equals(Model.tAreaCd, item.TAreaCd))
             {
             <li class="active" onclick="clickTenpoFloor(this)">
                 <div>@item.TAreaMj</div>

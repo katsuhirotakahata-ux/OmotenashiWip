@@ -66,6 +66,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.ModeR = Request["modeR"];
                 this.Model.ModeC = Request["modeC"];
 
+                // ユーザ情報(呈茶実績呼出用)
+                this.Model.CdKaisya = UserInfo.CdKaisya;
+                this.Model.CdTenpo = UserInfo.CdSyozoTen;
+
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
