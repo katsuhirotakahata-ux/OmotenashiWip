@@ -10,8 +10,8 @@
         <input id="okonomiEdit" class="okonomi edit" value="@Model.Okonomi" style="display:none"></input>
     </div>
     <div class="tableBox">
-        <table border="0" cellpadding="0" cellspacing="0">
-            <tbody>
+        <table id="teicyaBox" border="0" cellpadding="0" cellspacing="0">
+            <tbody id="teicyaContent">
                 <tr>
                     <th class="teicha">呈茶時刻</th>
                     @if (Model.TeicyaList != null)
