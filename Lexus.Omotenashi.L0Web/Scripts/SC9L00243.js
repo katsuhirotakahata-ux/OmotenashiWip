@@ -36,6 +36,11 @@ SC9L00243.cstmrCd = 0;
 SC9L00243.vclCd = 0;
 
 /**
+ * 来店者紐付用呈茶実績
+ */
+SC9L00243.teicyaJsonObj = {};
+
+/**
  * 来店詳細画面と他画面とのやり取りに使用するJSON
  */
 SC9L00243.jsonObj = {};
@@ -59,15 +64,18 @@ SC9L00243.hideLoading = function () {
     $('#divLoadingIcon').hide();
 };
 
+/////////////////////////////////////////////////////////////////////////
+// 初期表示
+/////////////////////////////////////////////////////////////////////////
 /**
  * データを一括で読み込みます。
  * @param {number} cstmrCd - 顧客ID
  * @param {number} vclCd - 車両ID
  * @param {number} yoyakuId - 予約ID
  * @param {number} rttCd - 来店通知ID
- * @param {number} modeG - ご用命動作モード（1: 参照、2: 編集）
- * @param {number} modeT - 申し送り作モード（1: 参照、2: 編集）
- * @param {number} modeR - 留意事項動作モード（1: 参照、2: 編集）
+ * @param {string} modeG - ご用命動作モード（1: 参照、2: 編集）
+ * @param {string} modeT - 申し送り作モード（1: 参照、2: 編集）
+ * @param {string} modeR - 留意事項動作モード（1: 参照、2: 編集）
  */
 SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR) {
 
@@ -140,7 +148,6 @@ SC9L00243.CallSC9L00242 = function () {
     SC9L00243.SetCustomerList(SC9L00243.jsonObj);
 
     // 特徴・行先登録ポップアップ表示
-    // TODO:仮実装
     SC9L00242.Show("2", SC9L00243.rttId,
         function () {
             SC9L00243.hideLoading();
@@ -176,6 +183,54 @@ SC9L00243.reloadComsotore = function () {
 
         $('#kaoListTr').append(tag);
     }
+}
+
+/**
+ * 呈茶情報リロード（Json情報反映）
+ */
+SC9L00243.reloadTeicya = function () {
+
+    // 消去
+    $("#teicyaContent").empty();
+
+    // タグ新規作成
+
+    // ヘッダー
+    var tag = "<tr><th class='teicha'>呈茶時刻</th>";
+    var width = 196;
+    for (var i in SC9L00243.jsonObj.KyakuList) {
+
+        if (SC9L00243.jsonObj.KyakuList[i].ZokugaraKb == "0") {
+            tag += "<th class='honnin'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
+            width += 170;
+        } else {
+            tag += "<th class='douhan01'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
+            width += 170;
+        }
+    }
+    tag += "</tr>";
+    $("#teicyaBox").width(width);
+
+    // 呈茶実績
+    var output = false;
+    for (var i in SC9L00243.teicyaJsonObj) {
+        tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
+        for (var j in SC9L00243.jsonObj.KyakuList) {
+            for (var k in SC9L00243.teicyaJsonObj[i].teicyaInfo) {
+                // 顧客IDが同じ人の飲み物を出力
+                if (SC9L00243.jsonObj.KyakuList[j].KokyakuId == SC9L00243.teicyaJsonObj[i].teicyaInfo[k].cstmrId) {
+                    tag += "<td>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                    output = true;
+                }
+            }
+            if (output == false) {
+                tag += "<td>-</td>";
+            }
+            output = false;
+        }
+        tag += "</tr>";
+    }
+    $('#teicyaContent').append(tag);
 }
 
 /**
@@ -215,8 +270,8 @@ SC9L00243.commit = function () {
             Okonomi: $('#okonomiEdit').val()
         },
         Json: SC9L00243.jsonObj,
-        GoyomeiList : OC9L00230.goyomeiList,
-        TransferOfList : OC9L00230.transferOfList,
+        GoyomeiList: OC9L00230.goyomeiList,
+        TransferOfList: OC9L00230.transferOfList,
         CautionList: OC9L00230.cautionList
     };
 
@@ -261,6 +316,7 @@ $(function () {
     // 呈茶登録ボタン押下
     $(document).on("click", "#btnRegistTeicya", function () {
         if (SC9L00243.modeC == "2") {
+            SC9L00243.reloadTeicya();
         }
     });
 
