@@ -117,6 +117,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 移動ボタン取得
                 model.Buttons = Context.SC9L30333.GetButtons(cp, floorCd);
+                
+                cp.GetSettingMaster(PgConst.L03, new L0ServiceContext(FUNC_ID, Context));
+                ViewBag.AutoRefreshInterval = cp.GetDbSettingVal(PgConst.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
 
                 return View(model);
             }
