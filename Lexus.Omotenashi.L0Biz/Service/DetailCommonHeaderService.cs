@@ -130,7 +130,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (!string.IsNullOrEmpty(dto.MjColor))
             {
                 sb = new StringBuilder();
-                sb.Append("（").Append(dto.MjColor).Append("）");
+                sb.Append("(").Append(dto.MjColor).Append(")");
                 model.MjColor = sb.ToString();
             }
 

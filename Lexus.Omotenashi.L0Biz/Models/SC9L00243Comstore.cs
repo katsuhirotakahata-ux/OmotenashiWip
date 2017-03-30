@@ -11,7 +11,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// </summary>
     public class SC9L00243Comstore : BaseModel
     {
-        
+        /// <summary>
+        /// 同伴者動作モード（1:参照、2:編集）
+        /// </summary>
+        public string ModeD { get; set; }
+
         /// <summary>
         /// 顔情報リスト
         /// </summary>
