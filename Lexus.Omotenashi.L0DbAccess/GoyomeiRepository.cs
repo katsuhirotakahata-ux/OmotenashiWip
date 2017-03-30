@@ -41,6 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , CD_RTUKE");
             sql.AppendLine("     , CD_GOYOMEI");
             sql.AppendLine("     , MJ_VALUE");
+            sql.AppendLine("     , CD_STATUS");
             sql.AppendLine("     , CD_SKSIKINO");
             sql.AppendLine("  FROM TVWL021T");
 
@@ -80,7 +81,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
             }
 
+            sql.AppendLine("  AND CD_STATUS = :CD_STATUS");
             sql.AppendLine("ORDER BY CD_GYMELIST");
+            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
 
             command.CommandText = sql.ToString();
 

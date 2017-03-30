@@ -110,9 +110,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 var facelist = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
 
+                if (kaoTutiIdList != null)
+                {
+                    facelist = facelist.Where(t => !kaoTutiIdList.Any(p => p == t.CdKaotuti)).ToList();
+                }
+
                 SC9L00242FaceAreaData data = new SC9L00242FaceAreaData
                 {
-                    FaceChipList = facelist.Where(t => !kaoTutiIdList.Any(p => p == t.CdKaotuti)).ToList()
+                    FaceChipList = facelist
                 };
 
                 this.Model.FaceAreaData = data;
@@ -147,8 +152,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
 
                 // D&Dにて受け取った顔通知IDに紐付くデータを設定
-                List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
-                this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                if (kaoTutiIdList != null)
+                {
+                    List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
+                    this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                }
                 this.Model.CdKaisya = UserInfo.CdKaisya;
                 this.Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
@@ -181,14 +189,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen); //NTPS殿API取り込み後コメントアウト解除
                 List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp); //NTPS殿API取り込み後コメントアウト解除
                 string tareaCd = l0SvcCon.SC9L00242Service.GetTareaCd(cdRtt);
-                foreach (var item in infoList)
-                {
-                    if (item.TAreaCd == tareaCd)
-                    {
-                        // TODO: 2017/03/30 マージエラー 修正 item.Selected = "1";
-                        break;
-                    }
-                }
+
+                Model.tAreaCd = tareaCd;
                 Model.TenpoFloorList = infoList;
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));

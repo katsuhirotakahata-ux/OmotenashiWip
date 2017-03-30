@@ -98,10 +98,11 @@ $(function () {
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: window.parent.SC9L00242.controllerPath + "Update",
+                url: window.parent.SC9L00242.controllerPath + "/Update",
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
+                    CloseLoading();
                     ClosePopUp(true);
                 }
             });
@@ -140,8 +141,9 @@ $(function () {
                 }
             });
             parent.SC9L00243.SetCustomerList(data);
+            CloseLoading();
+            ClosePopUp(true);
         }
-        CloseLoading();
 
     });
 
@@ -243,6 +245,7 @@ function LoadFaceArea(isDispLoading) {
         customerList = parent.SC9L20115.GetCustomerList();
     } else if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L00243) {
         customerList = parent.SC9L00243.GetCustomerList();
+        customerList.ctRtt = customerList.RttId;
     }
 
     var kaoTutiIdList = [];
@@ -281,7 +284,8 @@ function LoadLinkedFaceChipData(displayMode) {
     if (displayMode == "1") {
         customerList = parent.SC9L20115.GetCustomerList();
     } else if (displayMode == "2") {
-        customerList = parent.SC9L20149.GetCustomerList();
+        customerList = parent.SC9L00243.GetCustomerList();
+        customerList.ctRtt = customerList.RttId;
     }
 
     var kaoTutiIdList = [];

@@ -45,11 +45,13 @@ OC9L00230.Calendar = '<div class="period">' +
  * @param {string} date - 日付(yyyyMMdd または yyyy/MM/dd)
  */
 OC9L00230.DateFormat = function (date) {
-  if (date.length == 8) {
-    return date.substr(2, 2) + '’' + date.substr(4, 2) + '/' + date.substr(6, 2);
-  } else {
-    var dates = date.split('/');
-    return dates[0].substr(2, 2) + '’' + dates[1] + '/' + dates[2];
+  if (date) {
+    if (date.length == 8) {
+      return date.substr(2, 2) + '’' + date.substr(4, 2) + '/' + date.substr(6, 2);
+    } else {
+      var dates = date.split('/');
+      return dates[0].substr(2, 2) + '’' + dates[1] + '/' + dates[2];
+    }
   }
 }
 
@@ -247,6 +249,26 @@ OC9L00230.setCaution = function (modelList) {
   });
 }
 
+/**
+ * 編集画面を表示します
+ */
+OC9L00230.showPop = function () {
+  $('.detailsbox-order02').hide();
+  $('.detailsbox-acceptance02').hide();
+  $('.detailsbox-attention03').hide();
+  $('.OC9L00230-pop').show();
+}
+
+/**
+ * 編集画面を非表示にします
+ */
+OC9L00230.hidePop = function () {
+  $('.detailsbox-order02').show();
+  $('.detailsbox-acceptance02').show();
+  $('.detailsbox-attention03').show();
+  $('.OC9L00230-pop').hide();
+}
+
 // jQuery
 $(function () {
   // ご用命の編集画面表示
@@ -283,9 +305,9 @@ $(function () {
     $('.OC9L00230-commit').click(function () {
       OC9L00230.goyomeiList.GoyomeiList = OC9L00230.editList.concat();
       OC9L00230.setGoyomei(OC9L00230.goyomeiList.GoyomeiList);
-      $('.OC9L00230-pop').hide();
+      OC9L00230.hidePop();
     });
-    $('.OC9L00230-pop').show();
+    OC9L00230.showPop();
   });
 
   // 申し送りの編集画面表示
@@ -309,6 +331,7 @@ $(function () {
       }
       $('.OC9L00230-pop li').filter(':last').find('select').val(model.KbTuti);
     });
+    OC9L00230.setUpCheckbox();
     $('.OC9L00230-pop .tit').text('申し送り');
     $('.OC9L00230-pop .tit').removeClass('infoIconMaintenance');
     $('.OC9L00230-pop .tit').addClass('infoIconShin');
@@ -326,9 +349,9 @@ $(function () {
     $('.OC9L00230-commit').click(function () {
       OC9L00230.transferOfList.TransferOfList = OC9L00230.editList.concat();
       OC9L00230.setTransferOf(OC9L00230.transferOfList.TransferOfList);
-      $('.OC9L00230-pop').hide();
+      OC9L00230.hidePop();
     });
-    $('.OC9L00230-pop').show();
+    OC9L00230.showPop();
   });
   
   // 留意事項の編集画面表示
@@ -365,13 +388,13 @@ $(function () {
     $('.OC9L00230-commit').click(function () {
       OC9L00230.cautionList.CautionList = OC9L00230.editList.concat();
       OC9L00230.setCaution(OC9L00230.cautionList.CautionList);
-      $('.OC9L00230-pop').hide();
+      OC9L00230.hidePop();
     });
-    $('.OC9L00230-pop').show();
+    OC9L00230.showPop();
   });
 
   // キャンセルボタン
   $('.OC9L00230-cancel').click(function () {
-    $('.OC9L00230-pop').hide();
+    OC9L00230.hidePop();
   });
 });
