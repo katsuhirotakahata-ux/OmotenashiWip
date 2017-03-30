@@ -656,6 +656,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
+    <Content Include="Image\button_gray.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
     <Content Include="Image\Common\Facebook.png" />
