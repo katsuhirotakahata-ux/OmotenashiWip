@@ -303,6 +303,7 @@ function LoadLinkedFaceChipData(displayMode) {
 
     var postParam = {
         cdRtt: customerList.ctRtt,
+        displayMode: displayMode,
         kaoTutiIdList: kaoTutiIdList
     };
 

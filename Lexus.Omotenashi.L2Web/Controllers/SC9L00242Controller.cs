@@ -136,9 +136,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 紐付け済みのデータ更新
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="displayMode">画面表示モード</param>
         /// <param name="kaoTutiIdList">顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt, decimal[] kaoTutiIdList)
+        public ActionResult ReloadLinkedFaceInfo(decimal cdRtt, string displayMode, decimal[] kaoTutiIdList)
         {
             try
             {
@@ -151,11 +152,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
 
-                // D&Dにて受け取った顔通知IDに紐付くデータを設定
-                if (kaoTutiIdList != null)
+                if (displayMode == "1")
                 {
-                    List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
-                    this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                    // D&Dにて受け取った顔通知IDに紐付くデータを設定
+                    if (kaoTutiIdList != null)
+                    {
+                        List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
+                        this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                    }
                 }
                 this.Model.CdKaisya = UserInfo.CdKaisya;
                 this.Model.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
