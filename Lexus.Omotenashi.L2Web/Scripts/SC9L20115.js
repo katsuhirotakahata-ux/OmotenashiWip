@@ -146,14 +146,12 @@ $(function () {
         if ($('#GateCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#GateCameraSetting').hide();
-            $('#overlay').hide();
         }
 
         // 顔カメラ設定画面
         if ($('#FaceCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#FaceCameraSetting').hide();
-            $('#overlay').hide();
         }
 
         // 非通知表示設定画面
@@ -170,21 +168,18 @@ $(function () {
 
         // 顧客車両検索画面
         if ($('#POPUP_SC9L00225').is(':visible')) {
-            $('#overlay').hide();
             // 表示中の場合は閉じる
             SC9L00225.Hide();
         }
 
         // 非通知設定管理(顔認証)
         if ($('#POPUP_SC9L20145').is(':visible')) {
-            $('#overlay').hide();
             // 表示中の場合は閉じる
             SC9L20145ClosePopUp();
         }
 
         // 非通知設定管理(顔認証)
         if ($('#POPUP_SC9L20117').is(':visible')) {
-            $('#overlay').hide();
             // 表示中の場合は閉じる
             SC9L20117.Hide();
         }
@@ -192,21 +187,30 @@ $(function () {
         // メニュー
         if ($('#MenuListArea').is(':visible')) {
             $('#MenuListArea').hide();
-            $('#overlay').hide();
         }
 
         // 削除一覧
         if ($('#DeleteListArea').is(':visible')) {
             $('#DeleteListArea').hide();
-            $('#overlay').hide();
         }
 
         // 特徴・行先登録
         if ($('#POPUP_SC9L00242').is(':visible')) {
-            $('#overlay').hide();
             // 表示中の場合は閉じる
             SC9L00242.Hide();
+            selectFaceChipList = [];
         }
+
+        isOperation = false;
+
+        // オーバーレイ表示中の場合は非表示へ
+        if ($('#overlay').is(':visible')) {
+            $('#overlay').hide();
+        }
+
+        // エリア更新
+        ReloadAll();
+
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -246,15 +250,18 @@ $(function () {
         SC9L00225.Show("1",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+                isOperation = true;
                 $('#overlay').show();
             },
             function (cstId, vclId) {
                 $('#overlay').hide();
+                isOperation = false;
                 // エリア更新
                 ReloadAll();
             },
             function () {
                 $('#overlay').hide();
+                isOperation = false;
                 // エリア更新
                 ReloadAll();
             });
@@ -265,6 +272,7 @@ $(function () {
 
         $('#MenuListArea').hide();
         $('#overlay').hide();
+        isOperation = true;
 
         ReloadDeleteList(SC9L20115.CONST.LOAD_TYPE_ALL);
     });
@@ -275,6 +283,11 @@ $(function () {
             // 表示中の場合は閉じる
             $('#DeleteListArea').hide();
             $('#overlay').hide();
+
+            isOperation = false;
+
+            // エリア更新
+            ReloadAll();
         }
     });
 
@@ -307,6 +320,7 @@ $(function () {
             $("#GateCameraSetting").html(data);
             $("#GateCameraSetting").show();
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            isOperation = true;
         });
     });
 
@@ -316,6 +330,11 @@ $(function () {
             // 表示中の場合は閉じる
             $('#GateCameraSetting').hide();
             $('#overlay').hide();
+
+            // エリア更新
+            ReloadAll();
+
+            isOperation = false;
         }
     });
 
@@ -346,6 +365,8 @@ $(function () {
         $("#GateCameraSetting").hide();
         $('#overlay').hide();
 
+        isOperation = false;
+
         // 来店エリア更新
         ReloadChipArea("", false);
     });
@@ -372,6 +393,7 @@ $(function () {
             $("#FaceCameraSetting").html(data);
             $("#FaceCameraSetting").show();
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            isOperation = true;
         });
     });
 
@@ -381,6 +403,11 @@ $(function () {
             // 表示中の場合は閉じる
             $('#FaceCameraSetting').hide();
             $('#overlay').hide();
+
+            // エリア更新
+            ReloadAll();
+
+            isOperation = false;
         }
     });
 
@@ -409,6 +436,8 @@ $(function () {
 
         $("#FaceCameraSetting").hide();
         $('#overlay').hide();
+
+        isOperation = false;
 
         // 顔認証更新
         ReloadFaceArea(false);
@@ -940,6 +969,8 @@ function ReloadFaceArea(isDispLoading) {
 // 全エリアのリロード処理
 function ReloadAll()
 {
+    isOperation = true;
+
     // 来店エリア更新
     ReloadChipArea("", false);
 
@@ -1103,6 +1134,7 @@ function PushReload(tutiId, cameraCode) {
 // ローディングアイコン表示
 function OpenLoadingIcon(dispAreaType) {
 
+    isOperation = true;
     switch (dispAreaType) {
         case SC9L20115.CONST.LOAD_TYPE_ALL:
             $("#SC9L20115_Loading").show();
