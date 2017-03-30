@@ -181,6 +181,48 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             }
         }
 
+        /// <summary>
+        /// チップの情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public CHIP_INFO_DTO GetChipInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- チップ区分取得
+                      SELECT 
+                         NO_RCHIP
+                       , CD_CSTMR
+                       , KB_RCHIP
+                       , CD_TAREA
+                       , CD_TAREA
+                       , KB_TSIJI
+                       , DT_NTEICYA
+                      FROM TVWL310T L310T
+                      WHERE L310T.CD_KAISYA = :CD_KAISYA
+                      AND L310T.CD_TENPO    = :CD_TENPO
+                      AND L310T.CD_RTT      = :CD_RTT
+                      AND L310T.NO_RCHIP    = :NO_RCHIP ";
+
+                cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttId));
+                cmd.Parameters.Add(new OracleParameter(":NO_RCHIP", chipNo));
+
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+                CHIP_INFO_DTO dto = new CHIP_INFO_DTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
+
         public decimal CountCustomer(string kaisyaCd, string tenpoCd, decimal rttId)
         {
             using (var cmd = Connection.CreateCommand())

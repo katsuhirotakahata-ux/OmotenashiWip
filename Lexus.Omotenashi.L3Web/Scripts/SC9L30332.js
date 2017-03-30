@@ -356,11 +356,29 @@ var L30332Const;
                         if (L30332Biz.isNullOrEmpty(rtt) == true) {
                             return;
                         }
-                        $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                            //var attr = L30337.getChipCustomAttributes(this);
-                            L30332.delChip(rtt, this.getAttribute('data-chip-no'));
-                        });
+                        if (elm.para.operationKbn == "0") {
+                            // 退店登録
+                            if (elm.para.chipKb == "1") {
+                                // メインチップ
+                                $.each(L30332.GetChipElementRtt(rtt), function (elm) {
+                                    L30332.delChip(rtt, this.getAttribute('data-chip-no'));
+                                });
+                            } else {
+                                // コピーチップ
+                                L30332.delChip(rtt, elm.para.ChipNo);
+                            }
+                        } else {
+                            // 退店キャンセル登録
+                            $.each($('.TFloorArea'), function (elm) {
+
+                                var kbTFloor = this.getAttribute('data-kbtFloor');
+                                var cdTFloor = this.getAttribute('data-tFloor');
+                                if (kbTFloor == '03') {
+                                    L30332Biz.GetTFloorCstmrInfo(cdTFloor);
+                                }
+                            });
+                        }
                         break;
                     case 4150:  // チップコピー通知
 
@@ -636,7 +654,9 @@ var L30332Const;
                         var chip = $(event.target)
                         var attr = L30337.getChipCustomAttributes(chip)
 
-                        if (L30337Model.draggingData.chipkb == '2' && attr.id == L30337Model.draggingData.rttId) {
+                        if (attr.chipType == '1' &&
+                            L30337Model.draggingData.chipkb == '2' &&
+                            attr.id == L30337Model.draggingData.rttId) {
                             L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.floorCode, attr.areaCode)
                         }
 
@@ -686,14 +706,14 @@ var L30332Const;
             var right = $("#scArea").css("right").replace("px", "");
             if (right >= 0) {
                 // SCエリアを閉じる
-                $("#scArea").animate({ "right": "-240px" }, "slow",
+                $("#scArea").animate({ "right": "-240px" }, "fast",
                     function () {
                         //L30332.changeDisp("ScTitle", false);
                         L30332.changeDisp("ScAreaList", false);
                     });
             } else {
                 // SCエリアを開く
-                $("#scArea").animate({ "right": "0px" }, "slow");
+                $("#scArea").animate({ "right": "0px" }, "fast");
                 L30332.changeDisp("ScTitle", true);
                 L30332.changeDisp("ScAreaList", true);
             }
@@ -1013,7 +1033,6 @@ $(function () {
                 return;
             }
 
-            
             var wId = L30337Model.draggingData.rttId;                         // 来店通知
             var wNo = L30337Model.draggingData.chipNo;                        // チップNo
             var wOrgTFloor = L30337Model.draggingData.floorCd;                // 移動前フロアコード

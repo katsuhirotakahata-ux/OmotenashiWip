@@ -157,11 +157,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 退店通知
                 L3ServiceContext cont = new L3ServiceContext(FUNC_ID);
-                Log.Trace(CommonParam.TraceProgress("SendNotifyVisitorTenpoOutCancel"));
-                cont.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, CommonParam, Decimal.Parse(id), Decimal.Parse(cstmrId), outsideInfo.ExistKbn);
+                cont.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, CommonParam, Decimal.Parse(id), Decimal.Parse(chipNo), outsideInfo.ExistKbn);
 
                 // 顧客情報更新通知
-                Log.Trace(CommonParam.TraceProgress("SendNotifyUpdateCustomerInfo"));
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(id), true);
             }
             catch (ArgumentException ex)
