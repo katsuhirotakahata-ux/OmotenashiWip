@@ -43,8 +43,8 @@ OC9L00216.noImagePath = '';             /* NoImage顔画像パス */
  */
 OC9L00216.KB_TSIJI_CANCEL = "0";　　　　/* 呈茶キャンセル       */
 OC9L00216.DRINK_NOT_NEED = "00";　　　　/* 呈茶不要のドリンクID */
-OC9L00216.KB_THUYO_NONE = "1";          /* 呈茶必要             */
-OC9L00216.KB_THUYO_DONE = "0";          /* 呈茶不要             */
+OC9L00216.KB_THUYO_NONE = "1";          /* 呈茶不要            */
+OC9L00216.KB_THUYO_DONE = "0";          /* 呈茶必要            */
 
 /* 
  * メイン処理         
@@ -79,8 +79,7 @@ OC9L00216.Get = function () {
     var customerInfo = parent.GetCustomerList();
 
     // 取得確認ログ
-    // TODO: 未対応なのでコメントアウト
-    //Common.traceLog("Load:" + OC9L00216.FormatCustomerInfo(customerInfo));
+    Common.traceLog("Load: " + OC9L00216.FormatCustomerInfo(customerInfo));
 
     return customerInfo;
 };
@@ -117,6 +116,7 @@ OC9L00216.Show = function (customerInfo) {
     var tableList = [];
 
     for (var i = 0; i < customerInfo.KyakuList.length; i++) {
+        var tFuyoFlag = true;
         var eo = i % 2 != 0 ? 'Odd' : 'Even';
 
         var kaoPath = OC9L00216.noImagePath;
@@ -134,8 +134,10 @@ OC9L00216.Show = function (customerInfo) {
         tableList.push('        <select id="OC9L00216-Select-' + customerInfo.KyakuList[i].KokyakuId + '" name="drink" TeicyaNone="' + customerInfo.KyakuList[i].TFuyoFlag + '">');
         tableList.push('            <option value="">―</option>');
         for (var j = 0; j < OC9L00216.teityaInfo.length; j++) {
-            if (customerInfo.KyakuList[i].DrinkCdList[0] === OC9L00216.teityaInfo[j].cdDrink) {
+            if ((customerInfo.KyakuList[i].TFuyoFlag === OC9L00216.KB_THUYO_NONE && tFuyoFlag === true) ||
+                (customerInfo.KyakuList[i].DrinkCdList[0] === OC9L00216.teityaInfo[j].cdDrink)) {
                 tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" selected="selected">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
+                tFuyoFlag = false;
             } else {
                 tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
             }
@@ -217,8 +219,7 @@ OC9L00216.CommitTeicyaActual = function () {
     })
 
     // 登録確認ログ
-    // TODO: 未対応なのでコメントアウト
-    //Common.traceLog("CommitTeicyaActual:" + OC9L00216.FormatCustomerInfo(OC9L00216.customerInfo));
+    Common.traceLog("CommitTeicyaActual: " + OC9L00216.FormatCustomerInfo(OC9L00216.customerInfo));
 
     /* 親画面へ顧客の呈茶情報を提供 */
     parent.SetCustomerList(OC9L00216.customerInfo);
@@ -261,12 +262,13 @@ OC9L00216.FormatCustomerInfo = function (customerInfo) {
         return "CustomerInfo is Null";
     }
 
-    var formatText = OC9L00216.formatString("RttId: {0} ", customerInfo.RttId);
+    var formatText = OC9L00216.formatString("{RttId:{0}, {", customerInfo.RttId);
     for (var i = 0; i < customerInfo.KyakuList.length; i++) {
         var ci = customerInfo.KyakuList[i];
-        formatText += OC9L00216.formatString("KokyakuId:{0} KokyakuId:{1} ZokugaraKb:{2} ZokugaraMj:{3} DrinkCdList:{4} TFuyoFlag:{5}"
-            , ci.KaoTutiId, ci.KokyakuId, ci.ZokugaraKb, ci.ZokugaraMj, ci.DrinkCdList, ci.TFuyoFlag);
+        formatText += OC9L00216.formatString("[KokyakuId:{0}, KokyakuId:{1}, ZokugaraKb:{2}, DrinkCdList:{3}, TFuyoFlag:{4}] "
+            , ci.KaoTutiId, ci.KokyakuId, ci.ZokugaraKb, ci.DrinkCdList, ci.TFuyoFlag);
     }
+    formatText += "}";
     return formatText;
 };
 
@@ -281,14 +283,14 @@ OC9L00216.formatString = function (text) {
 
         // 配列は内部を展開して表示
         if (Array.isArray(arg)) {
-            var tmp = "[";
+            var tmp = "['";
             for (var j = 0; j < arg.length; j++) {
                 tmp += arg[j];
                 if (j != arg.length - 1) {
-                    tmp += ", ";
+                    tmp += "', '";
                 }
             }
-            tmp += "]";
+            tmp += "']";
             arg = tmp;
         }
 
