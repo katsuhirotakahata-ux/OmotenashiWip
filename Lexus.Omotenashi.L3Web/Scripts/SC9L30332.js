@@ -497,7 +497,6 @@ var L30332Const;
                 }
             })
         },
-        
 
         /**
          * 顧客チップのイベント登録
@@ -607,7 +606,48 @@ var L30332Const;
          */
         onbtnChipClickDeatail: function (id, chipno, type) {
 
-            var a = 1;
+            // 詳細画面を表示する
+            SC9L00243.Show(id, chipno,
+                location.href,
+                "1", "1", "1", "1", "1", "1",
+                L30332.detailLoadComp,
+                L30332.detailRegist,
+                L30332.detailCancel);
+        },
+
+        /**
+         * 詳細画面のロードが終わった時の処理
+         */
+        detailLoadComp: function () {
+        },
+
+        /**
+         * 詳細画面の登録ボタンが押された時の処理
+         */
+        detailRegist: function () {
+            L30332.detailReStart();
+        },
+
+        /**
+         * 詳細画面のキャンセルボタンが押された時の処理
+         */
+        detailCancel: function () {
+            L30332.detailReStart();
+        },
+
+        /**
+         * 詳細画面の復帰処理
+         */
+        detailReStart: function () {
+
+            // お客様情報取得
+            L30332Biz.GetAllCstmrInfo();
+
+            // キューをクリアする
+            gPushQueue.queueClear();
+
+            // キューの監視を再開する
+            gPushQueue.StartMonitor();
 
         },
 
