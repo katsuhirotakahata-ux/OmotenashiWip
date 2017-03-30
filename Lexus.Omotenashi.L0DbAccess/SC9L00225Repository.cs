@@ -103,7 +103,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("        ON P044.CD_RIKUSI = T05.CD_NORIKUSI");
             sql.AppendLine("        AND P044.CD_KAISYA = T05.CD_KAISYA");
             sql.AppendLine("      LEFT JOIN TVWL024V P008 /* 顧客担当DB */");   //TODO:高岳スペシャルビュー
-            sql.AppendLine("        ON  T04.CD_OKYAKU = P008.CD_OKYAKU");
+            sql.AppendLine("        ON  T04.CD_KAISYA = P008.CD_KAISYA");
+            sql.AppendLine("       AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
             sql.AppendLine("      LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
             sql.AppendLine("        ON P008.CD_KAISYA = M2141.CD_KAISYA");
             sql.AppendLine("        AND P008.CD_STAFF = M2141.CD_SYAIN");
@@ -194,7 +195,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     ON P044.CD_RIKUSI = T05.CD_NORIKUSI ");
             sql.AppendLine("     AND P044.CD_KAISYA = T05.CD_KAISYA ");
             sql.AppendLine("   LEFT JOIN TVWL024V P008 /* 顧客担当DB */ ");   //TODO:高岳スペシャルビュー
-            sql.AppendLine("     ON  T04.CD_OKYAKU = P008.CD_OKYAKU ");
+            sql.AppendLine("      ON  T04.CD_KAISYA = P008.CD_KAISYA");
+            sql.AppendLine("     AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
             sql.AppendLine("   LEFT JOIN TBAZ001M@ai21j T008 /* 顧客付加ＤＢ */ ");
             sql.AppendLine("     ON T04.CD_OKYAKU = T008.CD_OKYAKU ");
             sql.AppendLine("    AND T04.CD_KAISYA = T008.CD_KAISYA ");
@@ -433,7 +435,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    ON P044.CD_RIKUSI = T05.CD_NORIKUSI");
             sql.AppendLine("    AND P044.CD_KAISYA = T05.CD_KAISYA");
             sql.AppendLine("  LEFT JOIN TVWL024V P008 /* 顧客担当DB */");   //TODO:高岳スペシャルビュー
-            sql.AppendLine("    ON  T04.CD_OKYAKU = P008.CD_OKYAKU");
+            sql.AppendLine("    ON  T04.CD_KAISYA = P008.CD_KAISYA");
+            sql.AppendLine("    AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
             sql.AppendLine("  LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
             sql.AppendLine("    ON P008.CD_KAISYA = M2141.CD_KAISYA");
             sql.AppendLine("    AND P008.CD_STAFF = M2141.CD_SYAIN");
@@ -599,7 +602,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     ON P044.CD_RIKUSI = T05.CD_NORIKUSI ");
             sql.AppendLine("     AND P044.CD_KAISYA = T05.CD_KAISYA ");
             sql.AppendLine("   LEFT JOIN TVWL024V P008 /* 顧客担当DB */ ");   //TODO:高岳スペシャルビュー
-            sql.AppendLine("     ON  T04.CD_OKYAKU = P008.CD_OKYAKU ");
+            sql.AppendLine("        ON  T04.CD_KAISYA = P008.CD_KAISYA");
+            sql.AppendLine("       AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
             sql.AppendLine("   LEFT JOIN TBAZ001M@ai21j T008 /* 顧客付加ＤＢ */ ");
             sql.AppendLine("     ON T04.CD_OKYAKU = T008.CD_OKYAKU ");
             sql.AppendLine("    AND T04.CD_KAISYA = T008.CD_KAISYA ");

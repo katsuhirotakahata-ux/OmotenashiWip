@@ -329,7 +329,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //引渡時間
                         Parameter["HIKYOTEI"] = planInfo.DdHkyotei + planInfo.TmHkyotei;
                         //メモ 
-                        Parameter["MEM"] = mem + (string.IsNullOrWhiteSpace(mem) ? string.Empty : "\r\n") + goyomei;
+                        Parameter["MEM"] = mem;
+                        //ご用命 
+                        Parameter["GOYOMEI"] = goyomei;
+                        
                         //代車/試乗車
                         Parameter["DAISYA"] = planInfo.MjDaisyame;
 

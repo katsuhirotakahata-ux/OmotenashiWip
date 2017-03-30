@@ -51,6 +51,9 @@
         // パス
         SC9L00243.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00243")';
 
+        // 呈茶実績
+        SC9L00243.teicyaJsonObj = @Html.Raw(@Model.InitTeicyaJsonData)
+
         // 来店者情報、呈茶情報やり取り用
         SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
         
