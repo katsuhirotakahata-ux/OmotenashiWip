@@ -801,6 +801,45 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 呈茶指示
+        /// </summary>
+        public ActionResult AC9L30310()
+        {
+            this.Model = this.UserInfo;
+
+            try
+            {
+                this.Context.Start();
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
+
+                Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[] sevInfo = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[1];
+
+                for (int i = 0; i < sevInfo.Count<Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo>(); i++)
+                {
+                    var sev = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo();
+                    sev.rttCd = 21;
+                    sev.chipNo = 1;
+                    sev.instructKbn = "2";
+                    sevInfo[i] = sev;
+                }
+
+                var ret = a.TeicyaService.SetSiji("02", "108", sevInfo);
+                
+                
+                this.Context.Success();
+
+
+
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            return View(this.Model);
+        }
+
+        /// <summary>
         /// 退店登録
         /// </summary>
         /// <returns></returns>

@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var sev = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo();
                     sev.rttCd = 20 + i;
                     sev.chipNo = 20 + i;
-                    sev.instructKbn = "1";
+                    sev.instructKbn = "2";
                     sevInfo[i] = sev;
                 }
 
