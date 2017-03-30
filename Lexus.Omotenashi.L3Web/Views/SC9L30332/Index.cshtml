@@ -112,7 +112,14 @@
                     if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
                 }
                 
-                <div id="TFloor_@Model.tFloor[j].cdTFloor" class="TFloorArea" data-tFloor ="@Model.tFloor[j].cdTFloor" data-tArea="@Model.tFloor[j].cdTArea" data-Area-last="false" style="width:@sWidth">
+                <!-- フロアエリア情報 -->
+                <div id="TFloor_@Model.tFloor[j].cdTFloor" 
+                    class="TFloorArea"   
+                    data-tFloor ="@Model.tFloor[j].cdTFloor"
+                    data-tArea="@Model.tFloor[j].cdTArea"
+                    data-Area-last="false" 
+                    data-kbtFloor="@Model.tFloor[j].kbTFloor" 
+                    style="width:@sWidth">
                     <div class="TFloorAreaBody">
                         <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
                         <div id="TFloorChip_@Model.tFloor[j].cdTFloor" data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
@@ -126,6 +133,7 @@
         string cdtFloor = "";
         string mjtFloor = "";
         string tArea = "";
+        string kbtFloor = "";
         for (int k = 0; k < Model.tFloor.Count; k++)
         {
             if (Model.tFloor[k].cdTFloor == Model.Layout[eightAreaIdx].cdTFloor)
@@ -133,11 +141,19 @@
                 cdtFloor = Model.tFloor[k].cdTFloor;
                 mjtFloor = Model.tFloor[k].mjTFloor;
                 tArea = Model.tFloor[k].cdTArea;
+                kbtFloor = Model.tFloor[k].kbTFloor;
                 break;
             }
         }
             
-        <div id="TFloor_@cdtFloor" class="TFloorArea TFloor8" data-tFloor ="@cdtFloor" data-tArea="@tArea" data-Area-last="true">
+        <!-- フロアエリア情報 --> 
+        <div id="TFloor_@cdtFloor" 
+            class="TFloorArea TFloor8" 
+            data-tFloor ="@cdtFloor" 
+            data-tArea="@tArea" 
+            data-Area-last="true" 
+            data-kbtFloor="@kbtFloor">
+
             <div class="TFloorArea8">
                 <div class="TFloorAreaBody8">
 

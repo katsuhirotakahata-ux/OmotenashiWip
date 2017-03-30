@@ -131,8 +131,13 @@ var L30332Const;
             },
         },
 
-        /* エラーメッセージ */
-        DragSc: {
+        /* ドラッグデータ */
+        DragScData: {
+            ScCode :"",
+        },
+        
+        /* ドラッグデータ */
+        DragChipData: {
             ScCode :"",
         },
     },
@@ -561,7 +566,7 @@ var L30332Const;
                 start: function (event, ui) {
 
                     // SCの社員コードを取得保持
-                    L30332Model.DragSc.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
+                    L30332Model.DragScData.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
                 }
             });
         },
@@ -617,7 +622,6 @@ var L30332Const;
                 drop: function (event, ui) {
 
                     var id = event.target.getAttribute('data-id');
-                    var scCode = L30332Model.DragSc.ScCode;
                     
                     if (ui.helper.hasClass('L30337-divChip')) {
 
@@ -630,7 +634,9 @@ var L30332Const;
 
                     } else {
                         // SC紐づけ
+                        var scCode = L30332Model.DragScData.ScCode;
                         L30332Biz.SetStaffBind(id, scCode);
+                        L30332Model.DragScData.ScCode = "";
                     }
 
                     event.stopPropagation();

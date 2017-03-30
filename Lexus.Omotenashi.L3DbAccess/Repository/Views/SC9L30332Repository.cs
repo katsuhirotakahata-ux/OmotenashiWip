@@ -93,7 +93,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                   FROM TVWL316M L316M
                  WHERE CD_KAISYA = :CD_KAISYA
                    AND CD_TENPO  = :CD_TENPO
-              ORDER BY CD_TFLOOR";
+              ORDER BY CD_TFLOOR ";
 
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);

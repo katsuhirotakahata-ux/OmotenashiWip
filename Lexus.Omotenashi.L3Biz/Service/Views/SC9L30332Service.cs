@@ -89,10 +89,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 model.setTFloorInfo(tFloorDto[i]);
 
             // エリア設定取得
-            param.TraceProgress("SC9L30332:GetTAreaInfo");
-            List<TAREA_DTO> tAreaDto = this.DbContext.SC9L30332.GetTAreaInfo(param.cdKaisya, param.cdTenpo);
-            for (int i = 0; i < tAreaDto.Count; i++)
-                model.setTAreaInfo(tAreaDto[i]);
+            //param.TraceProgress("SC9L30332:GetTAreaInfo");
+            //List<TAREA_DTO> tAreaDto = this.DbContext.SC9L30332.GetTAreaInfo(param.cdKaisya, param.cdTenpo);
+            //for (int i = 0; i < tAreaDto.Count; i++)
+            //    model.setTAreaInfo(tAreaDto[i]);
 
             // タブ情報取得
             param.TraceProgress("SC9L30332:GetTabMaster");
