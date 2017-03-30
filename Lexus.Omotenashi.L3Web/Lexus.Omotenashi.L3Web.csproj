@@ -465,6 +465,7 @@
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
     <Content Include="Image\camera2.png" />
+    <Content Include="Image\DownArrow2.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
     <Content Include="Image\Memo2.png" />
@@ -476,6 +477,7 @@
     <Content Include="Image\SC9L30332\AreaHeader1.png" />
     <Content Include="Image\SC9L30332\button_blue1.png" />
     <Content Include="Image\SC9L30332\scbtn1.png" />
+    <Content Include="Image\SC9L30332\ScOpnerBtn1.png" />
     <Content Include="Image\SC9L30332\SCtitle.png" />
     <Content Include="Image\SC9L30332\Taiten1.png" />
     <Content Include="Image\SC9L30333\button_blue1.png" />
@@ -488,6 +490,7 @@
     <Content Include="Image\SC9L30339\visitdate_select.png" />
     <Content Include="Image\SC9L30339\visitdate_select_check.png" />
     <Content Include="Image\tabHeader.png" />
+    <Content Include="Image\UpArrow2.png" />
     <Content Include="Scripts\jquery.ui.touch-punch.js" />
     <Content Include="Scripts\L3Common2.js" />
     <Content Include="Scripts\SC9L30332.js" />

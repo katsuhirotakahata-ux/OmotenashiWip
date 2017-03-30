@@ -688,7 +688,7 @@ var L30332Const;
                 // SCエリアを閉じる
                 $("#scArea").animate({ "right": "-240px" }, "slow",
                     function () {
-                        L30332.changeDisp("ScTitle", false);
+                        //L30332.changeDisp("ScTitle", false);
                         L30332.changeDisp("ScAreaList", false);
                     });
             } else {

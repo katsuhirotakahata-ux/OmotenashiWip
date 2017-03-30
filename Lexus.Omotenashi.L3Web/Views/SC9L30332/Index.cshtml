@@ -131,6 +131,8 @@
                     <div class="TFloorAreaBody">
                         <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
                         <div id="TFloorChip_@Model.tFloor[j].cdTFloor" data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
+                        <div class="scrollArrowUp"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
+                        <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                     </div>
                 </div>
                 selTFloor = Model.Layout[i].cdTFloor;
@@ -186,9 +188,10 @@
 <div id="scArea">
     <div id="btnScArea">
         <!-- ボタン表示部 -->
+        <img id="BtnOpnerScArea" src="~/Image/SC9L30332/ScOpnerBtn1.png"  />
     </div>
     <div style="display:inline-block;">
-        <div id="ScTitle" style="display:none;">SC</div>
+        <div id="ScTitle" style="">SC</div>
         <div id="ScAreaList" style="display:none;"></div>
     </div>
 </div>
