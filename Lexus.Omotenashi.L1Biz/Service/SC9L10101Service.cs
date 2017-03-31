@@ -311,7 +311,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 case "15":
                 case "16":
-                    if (dto.CdHantenpo == tenpoCd)
+                    if (dto.CdTantenpo == tenpoCd)
                     {
                         if (string.IsNullOrEmpty(dto.KjTanto))
                         {
