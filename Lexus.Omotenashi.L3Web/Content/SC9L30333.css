@@ -198,10 +198,11 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    overflow-y: auto;
+    overflow-y: hidden;
     overflow-x: hidden;
     height: 100%;
     width: 100%;
+    justify-content: center;
 }
 
 /************************************************
@@ -214,7 +215,7 @@ body {
     align-items: center;
 }
     /* チップ */
-    .right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip{
+    .right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
         margin-top: 4px;
     }
 /************ 2カラム *************/
@@ -311,7 +312,7 @@ body {
     opacity: 0.6;
     text-align: center;
     z-index:100;
-    top: 37px;
+    bottom: 0;
     cursor: pointer;
 }
 .scrollArrowDown {
@@ -324,7 +325,7 @@ body {
     opacity: 0.6;
     text-align: center;
     z-index:100;
-    bottom: 0;
+    top: 37px;
     border-bottom-left-radius:4px;
     border-bottom-right-radius:4px;
     cursor: pointer;

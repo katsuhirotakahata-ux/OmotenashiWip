@@ -396,7 +396,100 @@ var L30333Const
             }
             Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg + err);
+        },
+
+
+        /**
+         * ADD: 北中　スクロール追加部分　Start =>
+         */
+
+        
+        //スクロール設定値
+        moveY : 25,
+
+        /**
+         * スクロール確認先リスト
+         */
+        SCROLL_LIST : [
+            ".area-chips"
+        ],
+
+        /**
+         * 設定した要素のスクロールボタン表示を確認
+         */
+        checkAllScrollButton:function () {
+            $.each(L30333.SCROLL_LIST, function () {
+                L30333.checkScrollBtn(this);
+            });
+        },
+
+        /**
+         * スクロールボタン表示確認
+         * @param {String} aTargets - スクロール確認対象のセレクタ(ボタンと同一階層のもの)
+         */
+        checkScrollBtn: function (aTargets) {
+            var $targets = $(aTargets);
+            $.each($targets, function () {
+                L30333.dispScrollBtn(this);
+            });
+        },
+
+        /**
+         * スクロールボタン確認・表示処理
+         * @param {String or Object} elm - スクロール確認対象(ボタンと同一階層のもの)
+         *                                 jQueryのセレクタになるもの
+         */
+        dispScrollBtn: function (elm) {
+            var $elm = $(elm);
+            //一度に表示できる高さ
+            var limitHgt = $elm.height();
+            //現在のスクロール量
+            var isY = $elm.scrollTop();
+            //スクロール分を含めたの高さ
+            var selfHgt = L30333.getChipsHgt(elm);
+            //ボタンの削除
+            $elm.siblings(".scrollArrowDown").css("display", "none");
+            $elm.siblings(".scrollArrowUp").css("display", "none");
+
+            //条件を満たしたボタンを表示
+            if (isY) $elm.siblings(".scrollArrowUp").css("display", "block");
+            if ((isY + limitHgt) <= selfHgt) $elm.siblings(".scrollArrowDown").css("display", "block");
+        },
+
+        /**
+         * テーブルカラムの結合数を算出
+         * @param  {String or Object} elm - チップの先祖要素
+         *                                 jQueryのセレクタになるもの
+         * @return {Number} カラムの結合数
+         */
+        isColSpan: function (elm) {
+            return $(elm).closest("td").attr("colspan");
+        },
+
+        /**
+         * チップの高さ合計を取得する
+         * @param {String or Object} elm - チップの先祖要素
+         *                                 jQueryのセレクタになるもの
+         * @return {Number} チップの高さ合計
+         */
+        getChipsHgt: function (elm) {
+            //チップの数を取得
+            var hasChips = $(elm).find(".L30337-divChip").length;
+            //チップ1つをキャッシュ
+            var aChip = $(elm).find(".L30337-divChip")[0];
+            //チップ1つの高さを確認
+            var aChipHgt = $(aChip).outerHeight();
+            aChipHgt = (hasChips) ? aChipHgt : 0;
+            //カラムの結合数を確認
+            var spanedCols = (L30333.isColSpan(elm)) ? L30333.isColSpan(elm) : 1;
+
+            return aChipHgt * Math.ceil(hasChips / spanedCols);
         }
+
+        /**
+         * ADD: 北中　スクロール追加部分　END <=
+         */
+
     }
 
 
@@ -853,5 +946,47 @@ $(function () {
 
     //テーブルに高さを指定
     $(".layout-table > tbody").height($(".main").height());
+
+    /**
+     * ADD: 北中　スクロール追加部分　Start =>
+     */
+
+    //スクロール上ボタン　押下時処理
+    $(".scrollArrowUp").on("click", function () {
+        //クリック要素をキャッシュ
+        var $self = $(this);
+        //現在のスクロール量を取得
+        var isY = $self.siblings(".area-chips").scrollTop();
+        //スクロール計算
+        var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
+        //スクロール処理
+        $self.siblings(".area-chips").scrollTop(doneY);
+        //スクロールボタン表示確認
+        L30333.dispScrollBtn($self.siblings(".area-chips"));
+    });
+
+    //スクロール下ボタン　押下時処理
+    $(".scrollArrowDown").on("click", function () {
+        //クリック要素をキャッシュ
+        var $self = $(this);
+        //現在のスクロール量を取得
+        var isY = $self.siblings(".area-chips").scrollTop();
+        //スクロール計算
+        var doneY = isY + L30333.moveY;
+        //スクロール処理
+        $self.siblings(".area-chips").scrollTop(doneY);
+        //スクロールボタン表示確認
+        L30333.dispScrollBtn($self.siblings(".area-chips"));
+    });
+
+    $(".table-id").on("click", function () {
+        L30333.checkScrollBtn(".area-chips");
+    });
+
+
+    /**
+     * ADD: 北中　スクロール追加部分　END <=
+     */
+
 
 })
