@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         {
             if (string.IsNullOrWhiteSpace(target))
             {
-                return NoValueWord;
+                return string.Empty;
             }
             return target.PadLeft(4, '0');
         }

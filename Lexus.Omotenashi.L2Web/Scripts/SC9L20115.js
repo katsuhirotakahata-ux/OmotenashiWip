@@ -14,7 +14,8 @@ var isOperation = false;
 // 操作中フラグ
 var isDeleteFaceChip = false;
 
-var task;
+// 選択中の顔画像リスト
+var selectFaceChipList = [];
 
 SC9L20115 = {
     CONST: {
@@ -33,47 +34,53 @@ SC9L20115 = {
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3",
 
-        FG_RUIJIYOYAKU_Have:""
+        FG_RUIJIYOYAKU_Have: ""
     },
-    ACTIONS : {
-        // 受付詳細を開く際の排他制御
-        CAN_OPEN_DETAILS: "",
+    ACTIONS: {
         // 来店通知チップ削除取消
         DELETE_CANCEL_VISITCHIP: "",
+
         // 来店通知チップ削除
         DELETE_VISITCHIP: "",
+
         // 顔写真削除
         FACECHIP_DELETE: "",
+
         // ゲートカメラ情報取得
         GET_GATECAMERAINFO: "",
+
         // 来店通知チップ非通知解除
         GET_FACECAMERAINFO: "",
-        // 来店通知チップ非通知解除
-        HITUTICANCEL_VISITCHIP: "",
+
         // 受付完了
         RECEPTION_COMPLETION: "",
+
         // アンドンエリアのリロード
         RELOAD_ANDON_AREA: "",
+
         // 顔認識エリアのリロード
         RELOAD_FACE_AREA: "",
+
         // 来店通知情報エリアのリロード
         RELOAD_NOTIFYVISIT_AREA: "",
-        // 来店通知チップの検索
-        SEARCH_RAITENCHIP: "",
-        // 顔画像ドラッグ＆ドロップ
-        UPDATE_FACEDRAG: "",
+
         // 顔画像ドラッグ＆ドロップ
         FACECHIP_NON_NOTIFY_SETTING: "",
+
         // 洗車待ち時間
         RELOAD_CAR_WASH_WAIT_TIME: "",
-        // 戻り時間
-        GET_MODORI_TIME: "",
+
         // 洗車予約をキャンセルするか判断
-        IS_DELETE_CAR_WASH_RESERV: ""
+        IS_DELETE_CAR_WASH_RESERV: "",
+
+        // 削除リスト取得処理
+        GET_DELETE_LIST: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
-    SC9L20145ControllerPath: "/SC9L20145"
+    SC9L20125ControllerPath: "/SC9L20125",
+    SC9L20145ControllerPath: "/SC9L20145",
+    CustomerList: null
 }
 
 $(function () {
@@ -88,7 +95,7 @@ $(function () {
     // 初期表示処理
     function init() {   
         // 来店エリア更新
-        ReloadChipArea("1", "", false);
+        ReloadChipArea("", false);
 
         // アンドン更新
         ReloadAndonArea();
@@ -122,11 +129,11 @@ $(function () {
         tutiSetting['2290'] = "0,1,0,0,0,0,1";
         tutiSetting['2320'] = "0,0,1,0,0,0,1";
 
-        var GetCarWashWaitTime = function () {
+        var getCarWashWaitTime = function () {
             ReloadCarWaitTime();
         }
 
-        setInterval(GetCarWashWaitTime, 60000);
+        setInterval(getCarWashWaitTime, 60000);
     }
 
     /////////////////////////////////////////////////////////////////////////
@@ -139,14 +146,12 @@ $(function () {
         if ($('#GateCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#GateCameraSetting').hide();
-            $('#overlay').hide();
         }
 
         // 顔カメラ設定画面
         if ($('#FaceCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#FaceCameraSetting').hide();
-            $('#overlay').hide();
         }
 
         // 非通知表示設定画面
@@ -162,198 +167,178 @@ $(function () {
         }
 
         // 顧客車両検索画面
-        if ($('#POPUP_SC9L00402').is(':visible')) {
-            $('#overlay').hide();
+        if ($('#POPUP_SC9L00225').is(':visible')) {
             // 表示中の場合は閉じる
-            SC9L00402.Hide();
+            SC9L00225.Hide();
         }
 
         // 非通知設定管理(顔認証)
         if ($('#POPUP_SC9L20145').is(':visible')) {
-            $('#overlay').hide();
             // 表示中の場合は閉じる
             SC9L20145ClosePopUp();
         }
 
         // 非通知設定管理(顔認証)
         if ($('#POPUP_SC9L20117').is(':visible')) {
-            $('#overlay').hide();
             // 表示中の場合は閉じる
             SC9L20117.Hide();
         }
+
+        // メニュー
+        if ($('#MenuListArea').is(':visible')) {
+            $('#MenuListArea').hide();
+        }
+
+        // 削除一覧
+        if ($('#DeleteListArea').is(':visible')) {
+            $('#DeleteListArea').hide();
+        }
+
+        // 特徴・行先登録
+        if ($('#POPUP_SC9L00242').is(':visible')) {
+            // 表示中の場合は閉じる
+            SC9L00242.Hide();
+            selectFaceChipList = [];
+        }
+
+        isOperation = false;
+
+        // オーバーレイ表示中の場合は非表示へ
+        if ($('#overlay').is(':visible')) {
+            $('#overlay').hide();
+        }
+
+        // エリア更新
+        ReloadAll();
+
     });
 
     /////////////////////////////////////////////////////////////////////////
     // 管理ボタン操作イベント
     /////////////////////////////////////////////////////////////////////////
+    //洗車待ち時間表示
+    $(document).on("click", "#MngBtnCarWash", function () {
+
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        SC9L20117.Show(function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            $('#overlay').show();
+        },
+        function () {
+            $('#overlay').hide();
+            // エリア更新
+            ReloadAll();
+        });
+    });
+
+    // メニューボタン押下
+    $(document).on("click", "#MngBtnMenu", function () {
+        $("#overlay").show();
+        $("#MenuListArea").show();
+    });
+
+    /////////////////////////////////////////////////////////////////////////
+    // メニュー関連イベント
+    /////////////////////////////////////////////////////////////////////////
     // 来店チップ作成ボタン押下
-    $(document).on("click", "#MngBtnAdd", function () {
+    $(document).on("click", "#MenuBtnAddVisitNotify", function () {
 
-        $('#divLoadingIcon').show();
+        $('#MenuListArea').hide();
+        $('#overlay').hide();
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
 
-        SC9L00402.Show("1",
+        SC9L00225.Show("1",
             function () {
-                $('#divLoadingIcon').hide();
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+                isOperation = true;
                 $('#overlay').show();
             },
             function (cstId, vclId) {
                 $('#overlay').hide();
-
+                isOperation = false;
                 // エリア更新
                 ReloadAll();
             },
             function () {
                 $('#overlay').hide();
-
+                isOperation = false;
                 // エリア更新
                 ReloadAll();
             });
     });
 
-    //洗車待ち時間表示
-    $(document).on("click", "#MngBtnCarWash", function () {
+    // 削除一覧ボタン押下
+    $(document).on("click", "#MenuBtnDeleteList", function () {
 
-        $('#divLoadingIcon').show();
-
-        SC9L20117.Show(function () {
-            $('#divLoadingIcon').hide();
-            $('#overlay').show();
-        },
-            function () {
-                $('#overlay').hide();
-
-                // エリア更新
-                ReloadAll();
-            });
-    });
-
-    /////////////////////////////////////////////////////////////////////////
-    // 検索エリア操作イベント
-    /////////////////////////////////////////////////////////////////////////
-    // 検索ボタン押下
-    $("#SeachBtn").on("click", function () {
-
-        if (isOperation) {
-            return;
-        }
-
-        if ($("#SeachText").val() == "") {
-            return;
-        }
-
+        $('#MenuListArea').hide();
+        $('#overlay').hide();
         isOperation = true;
 
-        // タブの検索CSSを削除
-        $(".tabHeader.seach").removeClass("seach");
+        ReloadDeleteList(SC9L20115.CONST.LOAD_TYPE_ALL);
+    });
+
+    // 削除一覧閉じるボタン押下
+    $(document).on("click", "#DeleteListClosebtn", function () {
+        if ($('#DeleteListArea').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#DeleteListArea').hide();
+            $('#overlay').hide();
+
+            isOperation = false;
+
+            // エリア更新
+            ReloadAll();
+        }
+    });
+
+    // 非通知一覧ボタン押下
+    $(document).on("click", "#MenuBtnNonNotifyList", function () {
+        $('#MenuListArea').hide();
+        $("#SC9L20115_Loading").show();
+        location.href = SC9L20115.SC9L20125ControllerPath;
+    });
+
+    // ゲートカメラ設定ボタン押下
+    $(document).on("click", "#MenuBtnGateCameraSetting", function () {
+
+        $('#MenuListArea').hide();
+
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
 
         // ゲートカメラ情報取得
         var gkList = GetDispGateCameraInfo();
 
-        // 来店通知リスト取得
+        // アンドン情報取得        
         var postParam = {
-            cameraList: gkList,
-            searchType: $("#SeachTypeSel").val(),
-            searchValue: $("#SeachText").val()
+            cameraList: gkList
         };
 
         L2Common.executePost(
-            SC9L20115.ACTIONS.SEARCH_RAITENCHIP,
+            SC9L20115.ACTIONS.GET_GATECAMERAINFO,
             postParam
         ).done(function (data) {
-
-            var selectTub = $(".tabHeader.active").data("idx") + "";
-
-            if (data != "") {
-                var areaList = data.split(",");
-                for (var i = 0; i < areaList.length; i++) {
-                    if (areaList[i] != selectTub) {
-                        $("[data-idx='" + areaList[i] + "']").addClass("seach");
-                    }
-                }
-            }
-
-            ReloadChipArea(selectTub, "", false);
-        }).fail(function (data) {
-
-            alert(data);
-        }).always(function (data) {
+            $("#GateCameraSetting").html(data);
+            $("#GateCameraSetting").show();
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            isOperation = true;
         });
     });
 
-    // クリアボタン押下
-    $("#SeachClearBtn").on("click", function () {
-
-        // 検索条件を初期化
-        $("#SeachTypeSel").val("1");
-        $('#SeachText').val("");
-
-        // タブの検索CSSを削除
-        $(".tabHeader.seach").removeClass("seach");
-
-        // 来店エリア更新
-        isOperation = true;
-        ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-    });
-
-    /////////////////////////////////////////////////////////////////////////
-    // 設定ボタン操作イベント
-    /////////////////////////////////////////////////////////////////////////
-    // カメラ設定ボタン押下
-    $("#CameraSettingBtn").on("click", function () {
+    // ゲートカメラ設定閉じるボタン押下
+    $(document).on("click", "#gateCameraClosebtn", function () {
         if ($('#GateCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#GateCameraSetting').hide();
             $('#overlay').hide();
-        }
-        else
-        {
-            // ゲートカメラ情報取得
-            var gkList = GetDispGateCameraInfo();
 
-            // アンドン情報取得        
-            var postParam = {
-                cameraList: gkList
-            };
+            // エリア更新
+            ReloadAll();
 
-            L2Common.executePost(
-                SC9L20115.ACTIONS.GET_GATECAMERAINFO,
-                postParam
-            ).done(function (data) {
-                $("#GateCameraSetting").html(data);
-                $("#GateCameraSetting").show();
-                $('#overlay').show();
-            });
+            isOperation = false;
         }
     });
 
-    //顔カメラ設定ボタン押下
-    $("#FaceCameraSettingBtn").on("click", function () {
-        if ($('#FaceCameraSetting').is(':visible')) {
-            // 表示中の場合は閉じる
-            $('#FaceCameraSetting').hide();
-            $('#overlay').hide();
-        }
-        else {
-            // 顔カメラ情報取得
-            var gkList = GetDispFaceCameraInfo();
-
-            // アンドン情報取得        
-            var postParam = {
-                cameraList: gkList
-            };
-
-            L2Common.executePost(
-                SC9L20115.ACTIONS.GET_FACECAMERAINFO,
-                postParam
-            ).done(function (data) {
-                $("#FaceCameraSetting").html(data);
-                $("#FaceCameraSetting").show();
-                $('#overlay').show();
-            });
-        }
-    });
-
-    // 登録ボタン押下(カメラ設定)
+    // ゲートカメラ設定登録ボタン押下(カメラ設定)
     $(document).on("click", "#CameraRegistBtn", function () {
 
         var cameraList = "";
@@ -380,11 +365,53 @@ $(function () {
         $("#GateCameraSetting").hide();
         $('#overlay').hide();
 
+        isOperation = false;
+
         // 来店エリア更新
-        ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+        ReloadChipArea("", false);
     });
 
-    /////////////////////////////////////////////////////////////////////////
+    // 顔カメラ設定ボタン押下
+    $(document).on("click", "#MenuBtnFaceCameraSetting", function () {
+
+        $('#MenuListArea').hide();
+
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+
+        // 顔カメラ情報取得
+        var gkList = GetDispFaceCameraInfo();
+
+        // アンドン情報取得        
+        var postParam = {
+            cameraList: gkList
+        };
+
+        L2Common.executePost(
+            SC9L20115.ACTIONS.GET_FACECAMERAINFO,
+            postParam
+        ).done(function (data) {
+            $("#FaceCameraSetting").html(data);
+            $("#FaceCameraSetting").show();
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            isOperation = true;
+        });
+    });
+
+    // 顔カメラ設定閉じるボタン押下
+    $(document).on("click", "#FaceCameraClosebtn", function () {
+        if ($('#FaceCameraSetting').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#FaceCameraSetting').hide();
+            $('#overlay').hide();
+
+            // エリア更新
+            ReloadAll();
+
+            isOperation = false;
+        }
+    });
+
+    // 顔カメラ設定登録ボタン押下(カメラ設定)
     $(document).on("click", "#FaceCameraRegistBtn", function () {
 
         var cameraList = "";
@@ -410,186 +437,20 @@ $(function () {
         $("#FaceCameraSetting").hide();
         $('#overlay').hide();
 
+        isOperation = false;
+
         // 顔認証更新
         ReloadFaceArea(false);
     });
 
     /////////////////////////////////////////////////////////////////////////
-    // 来店通知チップ表示エリア
+    // 来店通知チップ関連イベント
     /////////////////////////////////////////////////////////////////////////
-    // タブ選択
-    $(".tabHeader").on("click", function (aEvent) {
-        if ($(this).hasClass("active")) {
-            return;
-        }
-
-        isOperation = true;
-
-        // 現在表示中のエリアを非表示にする
-        var nowShowArea = $("[data-detail='" + $(".tabHeader.active").data("idx") + "']");
-        nowShowArea.hide();
-        nowShowArea.html("");
-
-        // 選択されたエリアを表示する。
-        $(".tabHeader.active").removeClass("active").removeClass("seach").removeClass("newNotified");
-
-        $(this).removeClass("active").removeClass("seach").removeClass("newNotified");
-        $(this).addClass("active");
-        var idx = $(this).data("idx");
-        $("[data-detail='" + idx + "']").show();
-
-        // カメラ設定ボタンの表示切替
-        if (idx == 1) {
-            $("#CameraSettingBtn").show();
-        }
-        else {
-            $("#CameraSettingBtn").hide();
-        }
-
-        // 非同期更新処理
-        ReloadChipArea(idx + '', "");
-    });
-
-    // 待ち/外出押下
-    $(document).on("click", ".mokutekiTub", function () {
-        var parent = $(this).parents(".visPurposeArea");
-        $(parent).find(".mokutekiTub").removeClass("active");
-        $(this).addClass("active");
-
-        // 戻り時間の設定
-        var targetChip = $(this).parents(".visitChip");
-        GetModoriTime(targetChip);
-    });
-
-    // 来店目的変更
-    $(document).on("change", ".visitPurposeSel", function () {
-
-        // 戻り時間の設定
-        var targetChip = $(this).parents(".visitChip");
-        GetModoriTime(targetChip);
-    });
-
-    // お客様名押下
-    $(document).on("click", "[class*='visCstName']", function () {
-        if ($(this).hasClass("visCstName-Company")) {
-            $(this).removeClass("visCstName-Company").addClass("visCstName-Person");
-            $(this).find(".meigimei").hide();
-            $(this).find(".siyomei").show();
-        } else {
-            $(this).removeClass("visCstName-Person").addClass("visCstName-Company");
-            $(this).find(".meigimei").show();
-            $(this).find(".siyomei").hide();
-        }
-    });
-
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
-        var targetChip = $(this).parents(".visitChip");
 
-        // 来店目的の選択チェック
-        var mokutekiCd = $(targetChip).find(".visitPurposeSel").val();
-        if (mokutekiCd == "00")
-        {
-            alert($("#MSG20115009").val());
-            return;
-        }
-
-        // 待ち・外出区分の選択チェック
-        var matiazuAct = $(targetChip).find(".mokutekiTub.active");
-        if (matiazuAct.length == 0) {
-            alert($("#MSG20115012").val());
-            return;
-        }
-
-        if ($("#item_FgRuijiyoyaku", targetChip).val() == SC9L20115.CONST.FG_RUIJIYOYAKU_Have) {
-            if ($("input[name='cstNameRdo']:checked", targetChip).length == 0) {
-                alert($("#MSG20115010").val());
-                return;
-            }
-        }
-
-        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
-        isOperation = true;
-
-        // パラメータ作成
-
-        var postParam = {
-            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
-            KokyakuId: $(targetChip).find("#KokyakuId").val(),
-            SyaryoId: $(targetChip).find("#SyaryoId").val(),
-            CameraCode: $(targetChip).find("#GCameraCode").val(),
-            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
-            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
-            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
-            ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
-            ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
-            RaitenMokutekiKbn: $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki"),
-            YoteiFlg: $(targetChip).find("#YoyokuFlg").val(),
-            FgRuijiyoyaku: $(targetChip).find("#FgRuijiyoyaku").val(),
-            YoyakuCd: $(targetChip).find("input[type='radio']:checked").data("yoyakucd")
-        };
-
-        L2Common.executePost(
-            SC9L20115.ACTIONS.RECEPTION_COMPLETION,
-            postParam
-        ).done(function (data) {
-            if (data.ResultCode != "0") {
-                // 異常終了時
-                ShowMessage(data.Message);
-            }
-
-            // 来店エリア更新
-            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-
-            // アンドンエリア更新
-            ReloadAndonArea();
-
-        }).fail(function (data) {
-
-        }).always(function (data) {
-
-        });
-    });
-
-    // 詳細ボタン押下
-    $(document).on("click", ".detailBtn", function () {
-
-        isOperation = true;
-
-        // パラメータ作成
-        var targetChip = $(this).parents(".visitChip");
-        var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
-        var DispArea = $(".tabHeader.active").data("idx") + "";
-
-        var postParam = {
-            areaCode: DispArea,
-            RaitenTutiId: RaitenTutiId,
-            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
-            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
-            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
-            ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
-            ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
-            FgRuijiyoyaku: $(targetChip).find("#FgRuijiyoyaku").val(),
-            YoyakuCd: $("input[name='cstNameRdo']:checked", targetChip).data("yoyakucd")
-        };
-
-        L2Common.executePost(
-            SC9L20115.ACTIONS.CAN_OPEN_DETAILS,
-            postParam
-        ).done(function (data) {
-            if (data.ResultCode != "0") {
-                // 異常終了時
-                ShowMessage(data.Message);
-
-                // 来店エリア更新
-                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-            }
-            else
-            {
-                // 受付詳細表示
-                OpenReceptionDetail(targetChip);
-            }
-        });
+        // 受付完了処理
+        ReceptionComplete($(this).parents(".visitChip"));
     });
 
     // 削除ボタン押下
@@ -634,7 +495,7 @@ $(function () {
                     }
 
                     // 来店エリア更新
-                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+                    ReloadChipArea("", false);
 
                     // 顔画像エリア更新
                     ReloadFaceArea(false);
@@ -681,10 +542,10 @@ $(function () {
                     '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
                 $("#mainArea").append(frame);
-                $('#divLoadingIcon').show();
+                $('#SC9L20115_Loading').show();
 
                 frame.load(function() {
-                    $('#divLoadingIcon').hide();
+                    $('#SC9L20115_Loading').hide();
                     $('#overlay').show();
                     $(this).show();
                 });
@@ -717,75 +578,45 @@ $(function () {
             }
 
             // 来店エリア更新
-            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+            ReloadDeleteList(SC9L20115.CONST.LOAD_TYPE_VISIT);
 
         }).fail(function (data) {
             ShowMessage(data.Message);
         });
     });
 
-    // 非通知解除ボタン押下
-    $(document).on("click", ".hitutiCancel", function () {
-
-        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
-        isOperation = true;
-
-        // パラメータ作成
-        var targetChip = $(this).parents(".visitChip");
-
-        var postParam = {
-            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
-            HtSyaryoId: $(targetChip).find("#HtSyaryoId").val(),
-            CameraCode: $(targetChip).find("#GCameraCode").val(),
-            KokyakuId: $(targetChip).find("#KokyakuId").val()
-        };
-
-        L2Common.executePost(
-            SC9L20115.ACTIONS.HITUTICANCEL_VISITCHIP,
-            postParam
-        ).done(function (data) {
-            if (data.ResultCode != "0") {
-                // 異常終了時
-                ShowMessage(data.Message);
-            }
-
-            // 来店エリア更新
-            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-
-        }).fail(function (data) {
-            ShowMessage(data.Message);
-        }).always(function (data) {
-
-        });
-    });
-
-    // 戻り日付変更
-    $(document).on("change", ".hkYoteiDateActive", function () {
-        var inputData = $(this).val();
-        var date = new Date();
-        var nowDate = ('00' + (date.getMonth() + 1)).slice(-2) + "/" + ('00' + (date.getDate())).slice(-2);
-
-        var timeInput = $(this).parents(".visPurposeArea").find(".hkYoteiTime");
-        if (inputData == nowDate)
-        {
-            // 選択されて日付が本日の場合、戻り時間の表示を現在時刻以降にする
-            OC9L00221.setTimebox(timeInput, $("#ModoriTimeInterval").val(), true);
+    // 左矢印押下
+    $(document).on("click", ".chip-reaction-red-box03", function () {
+        var target = $(this).parent(".chip-reaction-red");
+        if ($(target).hasClass("active")) {
+            var width = target.width() - 19;
+            target.animate({ left: '-' + width + 'px' }, { queue: false, duration: 500 });
+            $(target).removeClass("active");
         }
         else
         {
-            // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
-            OC9L00221.setTimebox(timeInput, $("#ModoriTimeInterval").val(), false);
+            target.animate({ left: '0px' }, { queue: false, duration: 500 });
+            $(target).addClass("active");
+        }
+    });
+
+    // 右矢印押下
+    $(document).on("click", ".chip-reaction-blue-box01", function () {
+        var target = $(this).parent(".chip-reaction-blue");
+        if ($(target).hasClass("active")) {
+            var width = target.width() - 19;
+            target.animate({ right: '-' + width + 'px' }, { queue: false, duration: 500 });
+            $(target).removeClass("active");
+        }
+        else {
+            target.animate({ right: '-640px' }, { queue: false, duration: 500 });
+            $(target).addClass("active");
         }
     });
 
     /////////////////////////////////////////////////////////////////////////
     // 顔認証エリア
     /////////////////////////////////////////////////////////////////////////
-    $('#raitenKbn').change(function () {
-        // 顔認証更新
-        ReloadFaceArea(false);
-    });
-
     //顔非通知設定ボタンへの顔画像チップdroppableイベント
     $(".faceChipNonNotifyBtn").droppable({
         accept: ".faceChip",
@@ -794,33 +625,27 @@ $(function () {
             "ui-droppable-hover": "draggableIn"
         },
         drop: function (event, ui) {
-            FaceDragNonNotifySettingBtn($("#KaoTutiId", ui.draggable).val());
+            FaceDragNonNotifySettingBtn();
         }
     });
 
-    // 削除押下
+    // 顔削除ボタン押下
     $(document).on("mousedown", ".faceChipDelImg", function () {
-
         // パラメータ作成
         var targetChip = $(this).parents(".faceChip");
 
         FaceDragDeleteBtn(targetChip.find("#KaoTutiId").val());
     });
 
-    // 非通知ボタン押下
+    // 顔非通知リストボタン押下
     $(document).on("click", ".faceChipNonNotifyListBtn", function () {
-
-        // パラメータ作成
-        var targetChip = $(this).parents(".visitChip");
-        var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
-
         var frame = $('<iframe id="POPUP_SC9L20145" class="popup" src="' + SC9L20115.SC9L20145ControllerPath + '/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
-        $('#divLoadingIcon').show();
+        $('#SC9L20115_Loading').show();
 
         frame.load(function () {
-            $('#divLoadingIcon').hide();
+            $('#SC9L20115_Loading').hide();
             $('#overlay').show();
             $(this).show();
         });
@@ -835,42 +660,61 @@ var audio = new Audio("../Sound/003.mp3");
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
 // 顔写真ドラッグ処理(来店通知チップ)
-function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cameraCode) {
+function FaceDragVisitChip(raitenTutiId, cameraCode) {
 
     // ロードアイコン表示
-    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
-    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
     isOperation = true;
 
-    var postParam = {
-        KaoTutiId: kaoTutiId,
-        RaitenTutiId: raitenTutiId,
-        KokyakuId: kokyakuId,
-        UseKokyakuId: useKokyakuId,
-        CameraCode: cameraCode,
-        DropChipArea: $(".tabHeader.active").data("idx") + ""
-    };
+    var list = [];
 
-    L2Common.executePost(
-        SC9L20115.ACTIONS.UPDATE_FACEDRAG,
-        postParam
-    ).done(function (data) {
-        if (data.ResultCode != "0") {
-            // 異常終了時
-            ShowMessage(data.Message);
+    // ドロップ対象の顔リストに基づき客リストを作成する
+    $.each(selectFaceChipList, function (i, val) {
+        var cstInfo = {
+            KaoTutiId: val,
+            KokyakuId: 0,
+            ZokugaraKb: "",
+            ZokugaraMj: "",
+            KaoPath: "",
+            DrinkCdList:[],
+            TFuyoFlag: ""
         }
 
-        // 来店エリア更新
-        ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-
-        // 顔エリア更新
-        ReloadFaceArea(false);
-    }).fail(function (data) {
-        ShowMessage(data.Message);
-
-    }).always(function (data) {
-
+        list.push(cstInfo);
     });
+
+    var info = {
+        ctRtt: raitenTutiId,
+        KyakuList: list
+    }
+
+    SC9L20115.SetCustomerList(info);
+
+    // 特徴・行先登録ポップアップ表示
+    // TODO:仮実装
+    SC9L00242.Show("1", raitenTutiId,
+        function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            $('#overlay').show();
+        },
+        function () {
+            isOperation = false;
+            $('#overlay').hide();
+
+            selectFaceChipList = [];
+
+            // エリア更新
+            ReloadAll();
+        },
+        function () {
+            isOperation = false;
+            $('#overlay').hide();
+
+            selectFaceChipList = [];
+
+            // エリア更新
+            ReloadAll();
+        });
 }
 
 // 顔写真ドラッグ処理(削除ボタン)
@@ -901,20 +745,25 @@ function FaceDragDeleteBtn(kaoTutiId) {
 }
 
 // 顔写真ドラッグ処理(非通知ボタン)
-function FaceDragNonNotifySettingBtn(kaoTutiId) {
+function FaceDragNonNotifySettingBtn() {
+
+    if (selectFaceChipList.length == 0) {
+        return;
+    }
 
     // ロードアイコン表示
     OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     isOperation = true;
 
     var postParam = {
-        KaoTutiId: kaoTutiId
+        KaoTutiIdList: selectFaceChipList
     };
 
     L2Common.executePost(
         SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING,
         postParam
     ).done(function (data) {
+
         if (data.ResultCode != "0") {
             // 異常終了時
             ShowMessage(data.Message);
@@ -922,51 +771,107 @@ function FaceDragNonNotifySettingBtn(kaoTutiId) {
 
         // 顔エリア更新
         ReloadFaceArea(false);
-    }).fail(function (data) {
-    }).always(function (data) {
+
+        selectFaceChipList = [];
     });
 }
 
-// 受付詳細表示
-function OpenReceptionDetail(targetChip)
-{
-    // パラメータ作成
-    var KaisyaCode = $(targetChip).find("#KaisyaCode").val();
-    var TenpoCode = $(targetChip).find("#TenpoCode").val();
-    var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
-    var RaitenMokutekiCode = $(targetChip).find(".visitPurposeSel").val();
-    var RaitenMokutekiName = $(targetChip).find(".visitPurposeSel option:selected").text();
-    var MatiGaisyutuKbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
-    var ModoriDate = $(targetChip).find(".hkYoteiDate").val();
-    var ModoriTime = $(targetChip).find(".hkYoteiTime").val();
-    var DisplayType = "";
+// 詳細表示
+function OpenDetail(targetChip) {
 
-    var selecttab = $(".tabHeader.active").data("idx") + "";
-    if (selecttab == "1") {
-        DisplayType = "0";
+    var kbCtl = $(targetChip).find("#ControlKbn").val();
+
+    // 処理タイプを判断
+    if (kbCtl == "0" || kbCtl == "1") {
+        // 来店目的未登録又は洗車来店時
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        isOperation = true;
+        
+        SC9L00228.show(
+            $(targetChip).find("#KokyakuId").val(),
+            $(targetChip).find("#SyaryoId").val(),
+            $(targetChip).find("#YoyakuId").val(),
+            $(targetChip).find("#RaitenTutiId").val(),
+            function () {
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+                $('#overlay').show();
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            });
     }
     else {
-        DisplayType = "1";
+        // 来店目的未登録又は洗車来店時
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        isOperation = true;
+
+        SC9L00243.Show(
+            $(targetChip).find("#RaitenTutiId").val(), // 来店通知ID
+            0,   // チップNO
+            "",  // 戻りURL（クエリ付き）
+            "2", // 目的動作モード（1:参照、2:編集）
+            "2", // 同伴者動作モード（1:参照、2:編集）
+            "2", // ご用命動作モード（1:参照、2:編集）
+            "2", // 申し送り作モード（1:参照、2:編集）
+            "2", // 留意事項動作モード（1:参照、2:編集）
+            "1", // 呈茶実績登録動作モード（1:参照、2:編集）
+            function () {
+                CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+                $('#overlay').show();
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            },
+            function () {
+                $('#overlay').hide();
+                // エリア更新
+                ReloadAll();
+                isOperation = false;
+            });
     }
+}
 
-    var frame =
-        $('<iframe id="POPUP_SC9L20116" class="popup" src="' + SC9L20115.SC9L20116ControllerPath + '/Index?KaisyaCode=' + KaisyaCode
-            + '&TenpoCode=' + TenpoCode
-            + '&RaitenTutiId=' + RaitenTutiId
-            + '&RaitenMokutekiCode=' + RaitenMokutekiCode
-            + '&RaitenMokutekiName=' + RaitenMokutekiName
-            + '&MatiGaisyutuKbn=' + MatiGaisyutuKbn
-            + '&ModoriDate=' + ModoriDate
-            + '&ModoriTime=' + ModoriTime
-            + '&DisplayType=' + DisplayType
-            + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+// 受付完了処理
+function ReceptionComplete(targetChip) {
 
-    $("#mainArea").append(frame);
-    $('#divLoadingIcon').show();
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+    isOperation = true;
 
-    frame.load(function () {
-        $('#overlay').show();
-        $(this).show();
+    // パラメータ作成
+    var postParam = {
+        RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+        KokyakuId: $(targetChip).find("#KokyakuId").val(),
+        SyaryoId: $(targetChip).find("#SyaryoId").val(),
+        CameraCode: $(targetChip).find("#GCameraCode").val()
+    };
+
+    // 受付完了処理
+    L2Common.executePost(
+        SC9L20115.ACTIONS.RECEPTION_COMPLETION,
+        postParam
+    ).done(function (data) {
+        if (data.ResultCode != "0") {
+            // 異常終了時
+            ShowMessage(data.Message);
+        }
+
+        // 来店エリア更新
+        ReloadChipArea("", false);
+
+        // アンドンエリア更新
+        ReloadAndonArea();
     });
 }
 
@@ -974,26 +879,11 @@ function OpenReceptionDetail(targetChip)
 // エリア更新関連
 /////////////////////////////////////////////////////////////////////////
 // 来店通知チップ非同期更新
-function ReloadChipArea(areaType, cameraCode, isDispLoading) {
+function ReloadChipArea(cameraCode, isDispLoading) {
 
-    var updateTag = null;
+    // ゲートカメラ情報取得
     var gkList = [];
-    switch (areaType) {
-        case '1':
-            updateTag = $("#VisitListArea");
-            // ゲートカメラ情報取得
-            gkList = GetDispGateCameraInfo();
-            break;
-        case '2':
-            updateTag = $("#StoreListArea");
-            break;
-        case '3':
-            updateTag = $("#ClosedListArea");
-            break;
-        case '4':
-            updateTag = $("#DeleteListArea");
-            break;
-    }
+    gkList = GetDispGateCameraInfo();
 
     // 来店タブを更新する場合は、表示対象のゲートカメラかどうかチェックする
     if (IsNotDisplayed(gkList, cameraCode)) {
@@ -1005,12 +895,8 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
     }
 
-
     var param = {
-        areaCode: areaType,
-        cameraList: gkList,
-        searchType: $("#SeachTypeSel").val(),
-        searchValue: $("#SeachText").val()
+        cameraList: gkList
     }
 
     // 来店通知リスト取得
@@ -1018,11 +904,38 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
         SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
         param
     ).done(function (data) {
-        updateTag.html(data);
+        $("#VisitListArea").html(data);
     }).fail(function () {
 
     }).always(function() {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+    });
+}
+
+// 来店通知チップ非同期更新
+function ReloadDeleteList(loadType) {
+
+    OpenLoadingIcon(loadType);
+
+    var gkList = GetDispGateCameraInfo();
+
+    var param = {
+        cameraList: gkList
+    }
+
+    // 来店通知リスト取得
+    L2Common.executePost(
+        SC9L20115.ACTIONS.GET_DELETE_LIST,
+        param
+    ).done(function (data) {
+        $("#DeleteList").html(data);
+        $("#DeleteListArea").show();
+        $('#overlay').show();
+
+    }).fail(function () {
+
+    }).always(function () {
+        CloseLoadingIcon(loadType);
     });
 }
 
@@ -1048,7 +961,6 @@ function ReloadFaceArea(isDispLoading) {
 
     // 顔情報エリア情報取得        
     var postParam = {
-        timeType: $("#raitenKbn").val(),
         cameraList: GetDispFaceCameraInfo()
     };
 
@@ -1061,28 +973,15 @@ function ReloadFaceArea(isDispLoading) {
     }).always(function (data) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     });
-
-    //グループ顔ポップアップ閉じる
-    $(".FacePopup").remove();
-}
-
-function ReloadFaceAreaForPushReload(isDispLoading) {
-
-    if ($(".FacePopup").length != 0) {
-        setTimeout(function () {
-            ReloadFaceAreaForPushReload(isDispLoading);
-        }, 100);
-        return false;
-    }
-
-    ReloadFaceArea(isDispLoading);
 }
 
 // 全エリアのリロード処理
 function ReloadAll()
 {
+    isOperation = true;
+
     // 来店エリア更新
-    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    ReloadChipArea("", false);
 
     // 顔画像エリア更新
     ReloadFaceArea(false);
@@ -1144,73 +1043,6 @@ function ReloadCarWaitTime() {
         $('#CarWashWaitTime').html(data.WaitTimeMin);
         $('#hdnCarWashTime').val(data.WaitTime);
     });
-}
-
-// 戻り予定時間の取得
-function GetModoriTime(targetChip) {
-
-    // 予約有の場合は処理しない
-    if ($(targetChip).find("#YoyokuFlg").val() == "1") {
-        return;
-    }
-
-    var matiazuAct = $(targetChip).find(".mokutekiTub.active");
-    if (matiazuAct.length == 0) {
-        return;
-    }
-
-    var mokutekiCd = $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki");
-    var matiazukbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
-
-    // 来店目的分類が"1"サービス 又は "2"洗車の場合
-    if (mokutekiCd == "1" || mokutekiCd == "2")
-    {
-        // 待ち/外出区分により「戻り予定日」「戻り予定時間」の活性・非活性を切り替える
-        if (matiazukbn == "1") {
-            $(targetChip).find(".hkYoteiDate").prop('disabled', true);
-            $(targetChip).find(".hkYoteiTime").prop('disabled', true);
-        }
-        else {
-            $(targetChip).find(".hkYoteiDate").prop('disabled', false);
-            $(targetChip).find(".hkYoteiTime").prop('disabled', false);
-        }
-
-        // 戻り予定日時を取得する
-        var postParam = {
-            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
-            KokyakuId: $(targetChip).find("#KokyakuId").val(),
-            SyaryoId: $(targetChip).find("#SyaryoId").val(),
-            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
-            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
-            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn")
-        };
-
-        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
-        isOperation = true;
-
-        L2Common.executePost(
-            SC9L20115.ACTIONS.GET_MODORI_TIME,
-            postParam
-        ).done(function (data) {
-            if (data.ResultCode == "0")
-            {
-                $(targetChip).find("#NoWash").val(data.WashNo);
-                $(targetChip).find(".hkYoteiDate").val(data.ModoriDate);
-                $(targetChip).find(".hkYoteiTime").val(data.ModoriTime);
-            }
-
-            // 来店エリア更新
-            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-
-            // 洗車待ち時間更新
-            ReloadCarWaitTime();
-        });
-    }
-    else
-    {
-        $(targetChip).find(".hkYoteiDate").prop('disabled', false);
-        $(targetChip).find(".hkYoteiTime").prop('disabled', false);
-    }
 }
 
 /////////////////////////////////////////////////////////////////////////
@@ -1278,40 +1110,16 @@ function PushReload(tutiId, cameraCode) {
 
     // 顔認識エリアを更新する場合
     if (setList[1] == "1") {
-        ReloadFaceAreaForPushReload(true);
+        ReloadFaceArea(true);
     }
 
-    // 現在選択中の来店通知タブを取得
-    var selectTub = $(".tabHeader.active").data("idx") + "";
-
     // 「来店」タブ更新
-    var gkList = GetDispGateCameraInfo();
-    if (setList[2] == "1" && selectTub == "1") {
-        ReloadChipArea("1", cameraCode, true);
+    if (setList[2] == "1") {
+        var gkList = GetDispGateCameraInfo();
+        ReloadChipArea(cameraCode, true);
         if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
             audio.play();
         }
-    }
-    else if (setList[2] == "1" && selectTub != "1") {
-        if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
-            audio.play()
-            $("#VisitListAreaTab").addClass("newNotified");
-        }
-    }
-
-    // 「店内」タブ更新
-    if (setList[3] == "1" && selectTub == "2") {
-        ReloadChipArea("2", cameraCode, true);
-    }
-
-    // 「退店」タブ更新
-    if (setList[4] == "1" && selectTub == "3") {
-        ReloadChipArea("3", cameraCode, true);
-    }
-
-    // 「来店」タブ更新
-    if (setList[5] == "1" && selectTub == "4") {
-        ReloadChipArea("4", cameraCode, true);
     }
 
     // 洗車待ち時間更新
@@ -1326,9 +1134,10 @@ function PushReload(tutiId, cameraCode) {
 // ローディングアイコン表示
 function OpenLoadingIcon(dispAreaType) {
 
+    isOperation = true;
     switch (dispAreaType) {
         case SC9L20115.CONST.LOAD_TYPE_ALL:
-            $("#divLoadingIcon").show();
+            $("#SC9L20115_Loading").show();
             break;
         case SC9L20115.CONST.LOAD_TYPE_VISIT:
             $("#visitListLoading").show();
@@ -1345,7 +1154,7 @@ function OpenLoadingIcon(dispAreaType) {
 function CloseLoadingIcon(dispAreaType) {
     switch (dispAreaType) {
         case SC9L20115.CONST.LOAD_TYPE_ALL:
-            $("#divLoadingIcon").hide();
+            $("#SC9L20115_Loading").hide();
             break;
         case SC9L20115.CONST.LOAD_TYPE_VISIT:
             $("#visitListLoading").hide();
@@ -1358,7 +1167,7 @@ function CloseLoadingIcon(dispAreaType) {
     }
 
     // ローディングアイコンがすべて非表示になった場合、操作中フラグを落とす
-    if ($('#divLoadingIcon').is(':hidden') && $('#visitListLoading').is(':hidden') && $('#faceListLoading').is(':hidden')) {
+    if ($('#SC9L20115_Loading').is(':hidden') && $('#visitListLoading').is(':hidden') && $('#faceListLoading').is(':hidden')) {
         isOperation = false;
     }
 }
@@ -1427,24 +1236,12 @@ function CommonColsePopUp(iframe) {
     }, 1000);
 }
 
-//来店通知チップの顧客検索ボタン押下
-function ShowSC9L00402Popup() {
+// 来店通知に紐づく顧客リスト取得関数
+SC9L20115.GetCustomerList = function() {
+    return SC9L20115.CustomerList;
+}
 
-    $('#divLoadingIcon').show();
-
-    SC9L00402.Show("1",
-        function () {
-            $('#divLoadingIcon').hide();
-            $('#overlay').show();
-        },
-        function (cstId, vclId) {
-            $('#overlay').hide();
-            // 来店エリア更新
-            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-        },
-        function () {
-            $('#overlay').hide();
-            // 来店エリア更新
-            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-        });
+// 来店通知に紐づく顧客リスト設定関数
+SC9L20115.SetCustomerList = function (list) {
+    SC9L20115.CustomerList = list;
 }

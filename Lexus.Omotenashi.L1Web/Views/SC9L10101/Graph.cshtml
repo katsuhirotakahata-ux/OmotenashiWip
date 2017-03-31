@@ -25,6 +25,11 @@
         }
       });
     });
+
+    function csv() {
+      window.open("@Url.Content("~/SC9L10101")" + '/Csv?date=' + '@Model.DateParam');
+    }
+
   </script>
 </head>
 <body class="graph-body">
@@ -112,6 +117,9 @@
             </div>
           </div>
 
+          <div id="graph-data-button" onclick="csv()">
+            <div class="button-title">データ<br />出力</div>
+          </div>
           <!-- グラフ凡例 -->
           <div class="graph-legend">
             <div>

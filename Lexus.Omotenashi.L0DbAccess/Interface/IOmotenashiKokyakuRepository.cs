@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Data;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
@@ -31,6 +32,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dto">おもてなし_顧客基本DTO</param>
         /// <returns>処理結果</returns>
         int UpdateTVWL010T(TVWL010TDTO dto);
+
+        /// <summary>
+        /// おもてなし_顧客基本の更新処理
+        /// </summary>
+        /// <param name="dto">おもてなし_顧客基本DTO</param>
+        /// <returns>処理結果</returns>
+        int UpdateTVWL010T(string KnOkyakuse, string KnOkyakume, string KjOkyakum, decimal CdCstmr);
 
         /// <summary>
         /// 名義人の顔情報をクリアします。
@@ -62,5 +70,40 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdCstmr">基幹顧客ID</param>
         /// <returns>顧客ID</returns>
         decimal GetCdCstmr(string cdDCstmr);
+
+        /// <summary>
+        /// 使用者名を取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdOkyaku">お客コード</param>
+        /// <param name="CdNorikusi">陸支コード</param>
+        /// <param name="KbNosyasyu">車種区分</param>
+        /// <param name="CdNogyotai">業態コード</param>
+        /// <param name="NoNoseiri">整理No</param>
+        /// <returns>使用者名情報</returns>
+        DataTable GetSiyosyaMei(string CdKaisya, string CdOkyaku, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri);
+       
+        /// <summary>
+        /// おもてなし_顧客基本を取得します。
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        DataTable GetCustomer(decimal cdCstmr);
+
+        /// <summary>
+        /// 顧客関連性の確認
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        decimal IsHasTVWL013T(decimal cdVcl, decimal cdCstmr);
+
+        /// <summary>
+        /// お客様属性の更新
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kbType">属性コード</param>
+        /// <returns></returns>
+        int UpdateKyakuZokusei(decimal cdCstmr, string kbType);
     }
 }

@@ -134,6 +134,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         const string strMokutekiNone = "目的入力なし";
 
+        /// <summary>
+        /// ソースシステムコード：ai21
+        /// </summary>
+        const int AI21_CODE = 1;
+
+        /// <summary>
+        /// ソースシステムコード：J
+        /// </summary>
+        const int ICJ_CODE = 2;
+
+        /// <summary>
+        /// ソースシステムコード：NOA
+        /// </summary>
+        const int NOA_CODE = 3;
         #endregion
 
         /// <summary>
@@ -429,6 +443,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 update.KjOkyakum2 = ChangeUtility.ChangecompanyName(dto.KJOKYAKUM2);
             }
+            
+            //基本顧客ID無しの場合、ストール予約DBの一見顧客名を使用する ST No.2対応
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            {
+                if (!string.IsNullOrEmpty(dto.MJICHKKKN))
+                {
+                    update.KnOkyakuse = ChangeUtility.ChangecompanyName(dto.MJICHKKKN);
+
+                    if (!string.IsNullOrEmpty(dto.MJICHKKKJ))
+                    {
+                        update.KjOkyakum1 = ChangeUtility.ChangecompanyName(dto.MJICHKKKJ);
+                    }
+                }
+            }
 
             // 車両登録NO
             update.CdNorikusi = dto.CDNORIKUSI ?? string.Empty;
@@ -717,6 +745,28 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         break;
                 }
             }
+
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            //使用者登録
+            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
+            {
+                l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
+            }
+            
+            //お客様属性登録
+            l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
+
+            //その他ご用命登録
+            l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+
+            // サービス飛び込みとの紐付け
+            update.CdRtt = this.DbContext.GetReservationBatch.GetWalkInServiceId(update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl);
+            if (!string.IsNullOrEmpty(update.CdRtt))
+            {
+                update.CdStatus = "02";
+                this.DbContext.Updreservation.SetWalkInService(update);
+                this.DbContext.Updreservation.UpdReservation(update);
+            }
         }
 
         /// <summary>
@@ -872,6 +922,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
                 NoFrame = ConvertFrameNo(dto.NOFRAME),
                 KbSyutoku = strKbSyutokuKikan,
+                KbSyryskbt = dto.KBSYRYSKBT,
             };
             l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
             dto.CDVCL = syaryoModel.CdVcl;
@@ -885,9 +936,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
-            if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            // お客様コードがなく、一見顧客名がある場合、一見顧客名を入れる
+            if (string.IsNullOrEmpty(dto.CDOKYAKU) &&
+                (!string.IsNullOrEmpty(dto.MJICHKKKN) || !string.IsNullOrEmpty(dto.MJICHKKKJ)))
             {
-                return;
+                dto.KNOKYAKUSE = dto.MJICHKKKN ?? string.Empty;
+                dto.KNOKYAKUME = string.Empty;
+                dto.KJOKYAKUM1 = dto.MJICHKKKJ ?? string.Empty;
+                dto.KJOKYAKUM2 = string.Empty;
             }
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {

@@ -591,6 +591,275 @@ namespace Lexus.Omotenashi.L0DbAccess
             DeleteFacePicSameGroupId(cdKaoTuti, kaoTutiHisInfo.CdGroup);
         }
 
+        /// <summary>
+        /// 未紐付け顔画像情報取得リスト
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="stData">取得開始日時</param>
+        /// <param name="edDate">取得終了日時</param>
+        /// <param name="excludedCameraList">除外カメラコードリスト</param>
+        /// <returns></returns>
+        public DataTable GetUnLinkedFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate,
+            string[] excludedCameraList)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" WITH KAOTUTI AS ( ");
+                sql.AppendLine("     SELECT T1.* ");
+                sql.AppendLine("       FROM TVWL226T T1 ");
+                sql.AppendLine("      INNER JOIN ( ");
+                sql.AppendLine("             SELECT CD_KAOTUTI ");
+                sql.AppendLine("                  , RANK() OVER(PARTITION BY CD_GROUP ORDER BY DT_KAOTUTI DESC, CD_KAOTUTI DESC) AS SORT_ODR ");
+                sql.AppendLine("               FROM TVWL226T ");
+                sql.AppendLine("              WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("                AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("                AND KB_ZYOUTAI IN (:KB_ZYOUTAI_0, :KB_ZYOUTAI_4) ");
+                sql.AppendLine("                AND KB_SAKUJYO = :KB_SAKUJYO ");
+                sql.AppendLine("                AND DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
+                sql.AppendLine("          ) T2 ");
+                sql.AppendLine("         ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                sql.AppendLine("      WHERE T2.SORT_ODR = 1  ");
+                sql.AppendLine(" ) ");
+                sql.AppendLine(" SELECT T1.CD_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_KAOTOROKU ");
+                sql.AppendLine("      , T1.MJ_SSKAOIMG ");
+                sql.AppendLine("      , T1.MJ_SKAOIMG ");
+                sql.AppendLine("      , T1.MJ_LKAOIMG ");
+                sql.AppendLine("      , T1.KB_ZYOUTAI ");
+                sql.AppendLine("      , T1.DT_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_GROUP ");
+                sql.AppendLine("   FROM KAOTUTI T1 ");
+                sql.AppendLine("  WHERE NOT EXISTS (  ");
+                sql.AppendLine("     SELECT * ");
+                sql.AppendLine("       FROM TVWL225T T3 ");
+                sql.AppendLine("      INNER JOIN TVWL227T T4 ");
+                sql.AppendLine("         ON T4.CD_RTT = T3.CD_RTT ");
+                sql.AppendLine("      INNER JOIN TVWL226T T5 ");
+                sql.AppendLine("         ON T5.CD_KAOTUTI = T4.CD_KAOTUTI ");
+                sql.AppendLine("      WHERE T3.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("        AND T3.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30, :CD_UKEST_60) ");
+                sql.AppendLine("        AND T1.CD_GROUP = T5.CD_GROUP ");
+                sql.AppendLine("  ) ");
+                sql.AppendLine(CreateConditionsFaceCamera(excludedCameraList, "T1"));
+                sql.AppendLine("  ORDER BY T1.DT_KAOTUTI DESC ");
+                sql.AppendLine("         , T1.CD_KAOTUTI DESC ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
+                command.Add(":DT_KAOTUTI_ST", stData);
+                command.Add(":DT_KAOTUTI_ED", edDate);
+                command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
+
+                command.Add(":DT_KENTI_ST", DateTime.Today);
+                command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+                command.Add(":CD_UKEST_60", L2Constant.TVWL225TConst.CD_UKEST.Leaving);
+                
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知に紐づく来店_客リストを削除する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int AllDeleteVisitCustomerList(decimal cdRtt)
+        {
+            int ret;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" DELETE  ");
+                    sql.AppendLine("   FROM TVWL227T T1 ");
+                    sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", cdRtt);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL227T Delete Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店客リストを作成する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kbZokugara">続柄区分</param>
+        /// <returns></returns>
+        public int CreateVisitCustomer(decimal cdRtt, decimal cdKaoTuti, decimal cdCstmr, string kbZokugara)
+        {
+            int ret;
+            try
+            {
+                // 顧客IDが未指定の場合は新規採番
+                decimal cstId = cdCstmr == 0 ? GetCdCstmrFromSeq() : cdCstmr;
+
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" INSERT  ");
+                    sql.AppendLine("   INTO TVWL227T ( ");
+                    sql.AppendLine("        CD_RTT ");
+                    sql.AppendLine("      , CD_KAOTUTI ");
+                    sql.AppendLine("      , CD_CSTMR ");
+                    sql.AppendLine("      , KB_ZOKUGARA ");
+                    sql.AppendLine("      , DT_SAKUSEI ");
+                    sql.AppendLine("      , DT_KOSIN ");
+                    sql.AppendLine("      , CD_SKSISYA ");
+                    sql.AppendLine("      , CD_KSNSYA ");
+                    sql.AppendLine("      , CD_SKSIKINO ");
+                    sql.AppendLine("      , CD_KSNKINO ");
+                    sql.AppendLine(" ) ");
+                    sql.AppendLine(" VALUES ( ");
+                    sql.AppendLine("        :CD_RTT ");
+                    sql.AppendLine("      , :CD_KAOTUTI ");
+                    sql.AppendLine("      , :CD_CSTMR ");
+                    sql.AppendLine("      , :KB_ZOKUGARA ");
+                    sql.AppendLine("      , SYSDATE ");
+                    sql.AppendLine("      , SYSDATE ");
+                    sql.AppendLine("      , :CD_SKSISYA ");
+                    sql.AppendLine("      , :CD_KSNSYA ");
+                    sql.AppendLine("      , :CD_SKSIKINO ");
+                    sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine(" ) ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築;
+                    command.Add(":CD_RTT", cdRtt);
+                    command.Add(":CD_KAOTUTI", cdKaoTuti);
+                    command.Add(":CD_CSTMR", cstId);
+                    command.Add(":KB_ZOKUGARA", kbZokugara);
+                    command.Add(":CD_SKSISYA", this.UserId);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_SKSIKINO", this.ProgramId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL227T Insert Error", ex);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        public DataTable GetLinkedFaceInfoList(decimal cdRtt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.CD_RTT ");
+                sql.AppendLine("      , T1.CD_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_CSTMR ");
+                sql.AppendLine("      , T1.KB_ZOKUGARA ");
+                sql.AppendLine("      , T2.MJ_SSKAOIMG ");
+                sql.AppendLine("      , T2.MJ_SKAOIMG ");
+                sql.AppendLine("      , T2.MJ_LKAOIMG ");
+                sql.AppendLine("      , T2.CD_GROUP ");
+                sql.AppendLine("      , T3.KB_THUYO ");
+                sql.AppendLine("   FROM TVWL227T T1 ");
+                sql.AppendLine("   LEFT JOIN TVWL226T T2 ");
+                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                sql.AppendLine("   LEFT JOIN TVWL301T T3 ");
+                sql.AppendLine("     ON T1.CD_CSTMR = T3.CD_CSTMR ");
+                sql.AppendLine("    AND T3.DD_RAITEN = TO_CHAR(SYSDATE, 'yyyy-mm-dd') ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                sql.AppendLine("  ORDER BY ");
+                sql.AppendLine("        T1.KB_ZOKUGARA ");
+                sql.AppendLine("      , T2.DT_SAKUSEI "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", cdRtt);
+
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// 顔通知履歴を更新する。
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <param name="kbZokugara">続柄区分</param>
+        /// <returns></returns>
+        public int UpdateFaceNotificationHistory(decimal cdKaoTuti, string kbZokugara)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+
+                    sql.AppendLine(" UPDATE TVWL226T ");
+                    sql.AppendLine("    SET KB_ZYOUTAI = :KB_ZYOUTAI ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KB_ZYOUTAI", kbZokugara);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_KAOTUTI", cdKaoTuti);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL226T Update Error", ex);
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数
@@ -1973,6 +2242,42 @@ namespace Lexus.Omotenashi.L0DbAccess
                 ret = this.ExecuteNonQuery(command);
             }
             return ret;
+        }
+        
+        /// <summary>
+        /// 顔カメラの取得条件を生成します。
+        /// </summary>
+        /// <param name="cameraCdList">取得除外顔カメラコード</param>
+        /// <param name="tablePreFix">来店通知テーブルのSQL上のテーブル名</param>
+        /// <returns>顔カメラの取得条件</returns>
+        private string CreateConditionsFaceCamera(string[] cameraCdList, string tablePreFix)
+        {
+            StringBuilder con = new StringBuilder();
+
+            // 取得除外カメラコード
+            if (cameraCdList != null && cameraCdList.Count() != 0)
+            {
+                con.Append("   AND " + tablePreFix + ".CD_KCAMERA NOT IN (");
+                for (int i = 0; i < cameraCdList.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(cameraCdList[i]))
+                    {
+                        continue;
+                    }
+
+                    if (i == 0)
+                    {
+                        con.Append("'" + cameraCdList[i] + "'");
+                    }
+                    else
+                    {
+                        con.Append(", '" + cameraCdList[i] + "'");
+                    }
+                }
+                con.AppendLine(")");
+            }
+
+            return con.ToString();
         }
 
         #endregion
