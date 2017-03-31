@@ -116,6 +116,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , MEIGI.KJ_KYAYOBI1");
                 sql.AppendLine("     , MEIGI.KJ_KYAYOBI2");
                 sql.AppendLine("     , MEIGI.KB_KYAKUZOKUSEI");
+                sql.AppendLine("     , MEIGI.CD_STAFFTEN CD_TANTENPO");
                 sql.AppendLine("     , BV201.KJ_TENTANMS KJ_TANTENPO");
                 sql.AppendLine("     , TVWL101T.DT_KOSIN");
                 sql.AppendLine("  FROM TVWL101T");
