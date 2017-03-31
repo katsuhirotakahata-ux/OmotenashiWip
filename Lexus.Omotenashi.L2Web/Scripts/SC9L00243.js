@@ -191,7 +191,7 @@ SC9L00243.callOC9L00216 = function () {
     html.push('           z-index:2000;"');
     html.push('  >');
     html.push('  <iframe id = "SC9L00243_Teicya_popupFrame"  ');
-    html.push('         src = "' + SC9L00243.teicyaControllerPath + '?cdKaisya=' + SC9L00243.kaisyaCd + '&cdTenpo=' + SC9L00243.tenpoCd + '" ');
+    html.push('         src = "' + SC9L00243.teicyaControllerPath + '?cdkaisya=' + SC9L00243.kaisyaCd + '&cdtenpo=' + SC9L00243.tenpoCd + '" ');
     html.push('       style = "height:780px;');
     html.push('                width: 650px;');
     html.push('                top: 0; left: 0;');
@@ -215,6 +215,9 @@ closePopup = function () {
         $('#SC9L00243_Teicya_panel').remove("");
         $('#SC9L00243_Teicya_popup').remove("");
     }, 200);
+
+    $('#overlay').hide();
+
 }
 
 /**
@@ -253,7 +256,7 @@ SC9L00243.reloadTeicya = function () {
 
         if (SC9L00243.jsonObj.KyakuList[i].ZokugaraKb == "0") {
             tag += "<th class='honnin'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
-            width += 170;
+            width += 130;
         } else {
             tag += "<th class='douhan01'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
             width += 170;

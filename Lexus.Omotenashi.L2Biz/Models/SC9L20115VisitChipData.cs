@@ -362,6 +362,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("KB_CTL")]
         public string KbCtl { get; set; }
 
+        /// <summary>
+        /// Watch用担当者/社名
+        /// </summary>
+        [Column("MJ_WTANTO")]
+        public string MjWtanto { get; set; }
+
         #endregion
     }
 }

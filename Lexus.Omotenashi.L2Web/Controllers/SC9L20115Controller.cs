@@ -47,8 +47,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> RitenChipDelete = new Dictionary<string, string>()
             {
-                {"SC9L20115", "2120"},
-                {"AppleWatch", "2120"}
+                {"VisitChipDelete", "2120"}
             };
 
             /// <summary>

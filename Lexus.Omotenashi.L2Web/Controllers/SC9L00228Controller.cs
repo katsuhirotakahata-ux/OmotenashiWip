@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt{3}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
                 Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     GetNullableId(Model.CdYoyaku),
                     GetNullableId(Model.CdRtt),
@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
                 kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
             // データ取得
             var model = new SC9L00228Model();
             model.MokutekiMasterList = l0Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
@@ -159,10 +159,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
                     model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+
                 this.Context.Start();
                 // データ登録
-                l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
+                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
+                if (newCdYoyaku != 0)
+                {
+                    model.GoyomeiList.CdYoyaku = newCdYoyaku;
+                }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);

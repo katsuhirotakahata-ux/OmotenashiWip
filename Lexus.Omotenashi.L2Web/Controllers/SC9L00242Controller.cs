@@ -214,12 +214,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// 店内フロア一覧更新
+        /// 登録更新
         /// </summary>
-        /// <param name="displayMode">画面表示モード</param>
-        /// <param name="cdRtt">来店通知ID</param>
-        /// <param name="tAreaCd">店内行先エリアコード</param>
-        /// <param name="tFloorCd">行先フロアコード</param>
+        /// <param name="data">画面情報</param>
         /// <returns></returns>
         public string Update(SC9L00242Model data)
         {
@@ -244,7 +241,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // 顔チップリストを更新
                 VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
                 faceData.CdRtt = data.CdRtt;
-                faceData.FaceChipList = data.LinkedFaceChipDataList;
+                if (data.LinkedFaceChipDataList == null)
+                {
+                    faceData.FaceChipList = new List<FaceChipData>();
+                }
+                else
+                {
+                    faceData.FaceChipList = data.LinkedFaceChipDataList;
+                }
                 l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
 
                 // 店内行先エリアコードと行先フロアコードを更新
