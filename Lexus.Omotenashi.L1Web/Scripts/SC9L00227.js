@@ -390,7 +390,7 @@ SC9L00227.setRaitenDateTime = function(purposeData) {
     var year = parseInt(purposeData.DdRaiten.substr(0, 4));
     var month = parseInt(purposeData.DdRaiten.substr(4, 2));
     var date = parseInt(purposeData.DdRaiten.substr(6, 2));
-    var dateTime = new Date(year, month, date);
+    var dateTime = new Date(year, month - 1, date);
     var weekdayList = ["日", "月", "火", "水", "木", "金", "土"];
     var weekday = weekdayList[dateTime.getDay()];
     $('.raitendatetime-year').text(year);
