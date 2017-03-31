@@ -241,7 +241,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     ON T1.CD_KAISYA = T5.CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = T5.CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_NYUSYUKKO = T5.CD_NYUSYUKKO ");
-                sql.AppendLine("  ORDER BY DT_SORT ");
+                sql.AppendLine("  ORDER BY DT_SORT DESC ");
                 sql.AppendLine("         , T1.CD_RTT "); 
 
                 command.CommandText = sql.ToString();
