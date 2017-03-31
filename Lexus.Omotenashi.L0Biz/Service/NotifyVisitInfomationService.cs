@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     /// <summary>
     /// 来店通知情報操作API
     /// </summary>
-    class NotifyVisitInfomationService : BaseService<L0ServiceContext, L0DbAccessContext>, INotifyVisitInfomationService
+    public class NotifyVisitInfomationService : BaseService<L0ServiceContext, L0DbAccessContext>, INotifyVisitInfomationService
     {
         #region コンストラクタ
 

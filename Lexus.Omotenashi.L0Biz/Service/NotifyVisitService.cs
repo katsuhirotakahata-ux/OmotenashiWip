@@ -268,7 +268,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // カメラコード
                     Parameter["CAMERACODE"] = notifyEntity.CdGcamera == null ? null : notifyEntity.CdGcamera.Trim().Trim('　');
                     // 来店時刻
-                    Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
+                    Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString("yyyy/MM/dd HH:mm:ss");
 
                     // 顧客表示名称(ｶﾅ)
                     Parameter["KANAMEI"] = ChangeUtility.RemoveCompanyName((string.IsNullOrWhiteSpace(knOkyakumei) ? knSiyomei : knOkyakumei));
@@ -391,7 +391,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //4-4.SMB入庫連携	
-            if (info.PlanInfoList != null && info.PlanInfoList.Exists(t => t.CdNyusyukko.StartsWith("1")))
+            if (info.PlanInfoList != null && info.PlanInfoList.Exists(t => (!string.IsNullOrEmpty(t.CdNyusyukko) && t.CdNyusyukko.StartsWith("1"))))
             {
                 //引数.予定リストテーブルEntityの入出庫区分が"1"で始まる件数＞0の場合、SMB入庫連携を実施する
                 var list = info.PlanInfoList.Where(t => t.CdNyusyukko.StartsWith("1") && t.CdSmbyoyaku != null && t.CdSmbyoyaku != "0");
