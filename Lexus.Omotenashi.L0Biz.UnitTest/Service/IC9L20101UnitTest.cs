@@ -69,6 +69,11 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             target.Add(new string[] { "12", "050900033", "名古屋", "342", "り", "0919" });
             target.Add(new string[] { "12", "050900042", "春日井", "310", "さ", "0291" });
             target.Add(new string[] { "12", "050900043", "春日井", "310", "す", "0755" });
+            target.Add(new string[] { "12", "051000031", "名古屋", "304", "つ", "4821" });
+            target.Add(new string[] { "12", "051000033", "名古屋", "335", "さ", "0529" });
+            target.Add(new string[] { "12", "051000044", "名古屋", "339", "も", "1129" });
+            target.Add(new string[] { "12", "051000048", "尾張小牧", "363", "と", "0011" });
+            target.Add(new string[] { "12", "051000008", "名古屋", "349", "ら", "1211" });
 
             foreach (var t in target)
             {
@@ -85,7 +90,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             srv.FUNC_ID_RECV_NUMBER = "UNIT_TEST";
 
             var target = new List<string[]>();
-            target.Add(new string[] { "1", "060700072", "名古屋", "303", "ほ", "7496" });
+            target.Add(new string[] { "12", "051000008", "名古屋", "349", "ら", "1211" });
 
             foreach (var t in target)
             {
