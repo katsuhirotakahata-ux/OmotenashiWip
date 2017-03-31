@@ -56,7 +56,7 @@ SC9L00242.Show = function (displayMode, RaitenTutiId, callBackLoadComplete, call
     frame = $('<iframe id="POPUP_SC9L00242" class="popup" src="' + SC9L00242.controllerPath + '/Index?displayMode=' + displayMode + '&CameraList=' + camera + '&RaitenTutiId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
     
     // Css設定
-    SetCss();
+    SetCss(displayMode);
 
     $("body").append(frame)
 
@@ -107,12 +107,16 @@ SC9L00242.Hide = function () {
     }, 500);
 }
 
-function SetCss() {
+function SetCss(displayMode) {
     frame.css("position", "absolute");
     frame.css("z-index", "501");
-    frame.css("width", "1195px");
     frame.css("height", "620px");
     frame.css("top", "272px");
-    frame.css("left", "360px");
     frame.css("display", "none");
+    frame.css("width", "1195px");
+    if (displayMode == "2") {
+        frame.css("left", "600px");
+    } else {
+        frame.css("left", "360px");
+    }
 }

@@ -218,7 +218,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR "); 
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
 
                     command.CommandText = sql.ToString();
 
@@ -380,7 +380,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
                     sql.AppendLine("      , :CD_KSNKINO ");
-                    sql.AppendLine(" ) "); 
+                    sql.AppendLine(" ) ");
 
                     command.CommandText = sql.ToString();
 
@@ -593,10 +593,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
                 sb.AppendLine("  and CD_OKYAKU = :CD_OKYAKU");
-                sb.AppendLine("  and TRIM(CD_NORIKUSI) = :CD_NORIKUSI");
-                sb.AppendLine("  and TRIM(KB_NOSYASYU) = :KB_NOSYASYU");
-                sb.AppendLine("  and TRIM(CD_NOGYOTAI) = :CD_NOGYOTAI");
-                sb.AppendLine("  and TRIM(NO_NOSEIRI) = :NO_NOSEIRI");
+                sb.AppendLine("  and TRIM(CD_NORIKUSI) = TRIM(:CD_NORIKUSI)");
+                sb.AppendLine("  and TRIM(KB_NOSYASYU) = TRIM(:KB_NOSYASYU)");
+                sb.AppendLine("  and TRIM(CD_NOGYOTAI) = TRIM(:CD_NOGYOTAI)");
+                sb.AppendLine("  and TRIM(NO_NOSEIRI) = TRIM(:NO_NOSEIRI)");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_KAISYA");
                 sb.AppendLine("  , NO_SITERUIB");

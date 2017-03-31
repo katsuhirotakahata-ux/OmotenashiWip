@@ -156,7 +156,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("    ON T04.CD_KAISYA = VHC.CD_KAISYA ");
             sql.AppendLine("    AND T04.CD_OKYAKU = VHC.ID_CSTMR ");
             sql.AppendLine("  LEFT JOIN TVWL024V P008 /* 顧客担当DB */");
-            sql.AppendLine("    ON  VHC.ID_CSTMR = P008.CD_OKYAKU ");
+            sql.AppendLine("        ON  T04.CD_KAISYA = P008.CD_KAISYA");
+            sql.AppendLine("       AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
             sql.AppendLine("  LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
             sql.AppendLine("    ON P008.CD_KAISYA = M2141.CD_KAISYA ");
             sql.AppendLine("    AND P008.CD_STAFF = M2141.CD_SYAIN ");
@@ -277,7 +278,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("     ON T08.CD_JTSTAFF = M2142.CD_SYAIN  ");
             sql.AppendLine("    AND T08.CD_KAISYA = M2142.CD_KAISYA  ");
             sql.AppendLine("   LEFT JOIN TVWL024V P008 /* 顧客担当DB */ ");
-            sql.AppendLine("     ON T04.CD_OKYAKU = P008.CD_OKYAKU ");
+            sql.AppendLine("        ON  T04.CD_KAISYA = P008.CD_KAISYA");
+            sql.AppendLine("       AND  T04.CD_OKYAKU = P008.CD_OKYAKU");
             sql.AppendLine("   LEFT JOIN TBV0214M@AI21J M2142I /* 社員DB */  ");
             sql.AppendLine("     ON P008.CD_STAFF = M2142I.CD_SYAIN  ");
             sql.AppendLine("    AND P008.CD_KAISYA = M2142I.CD_KAISYA  ");
@@ -293,7 +295,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("    AND VHC.NO_NOSEIRI = M018.NO_NOSEIRI ");
             sql.AppendLine("   LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("     ON M018.CD_KAISYA = M201.CD_KAISYA ");
-            sql.AppendLine("    AND M018.CD_HANTENPO = M201.CD_TENPO "); 
+            sql.AppendLine("    AND M018.CD_HANTENPO = M201.CD_TENPO ");
 
             command.CommandText = sql.ToString();
 
@@ -437,7 +439,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         command.Transaction = tx;
 
                         // SQL構築
-                        StringBuilder sql = new StringBuilder(); 
+                        StringBuilder sql = new StringBuilder();
 
                         sql.AppendLine("INSERT ");
                         sql.AppendLine("  INTO TVWL225T ( ");
@@ -478,7 +480,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         sql.AppendLine("     , :MJ_VCLPICNM ");
                         sql.AppendLine("     , :KB_RTT ");
                         sql.AppendLine("     , :FG_TOHO ");
-                        sql.AppendLine("     , :CD_UKEST ");             
+                        sql.AppendLine("     , :CD_UKEST ");
                         sql.AppendLine("     , SYSDATE ");
                         sql.AppendLine("     , SYSDATE ");
                         sql.AppendLine("     , :CD_SKSISYA ");
@@ -776,7 +778,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 顧客情報を取得
         /// </summary>
         /// <param name="CdCstmr">顧客ID</param>
-        public DataTable GetCustomerInfo(decimal CdCstmr) {
+        public DataTable GetCustomerInfo(decimal CdCstmr)
+        {
             DbCommand command = this.Connection.CreateCommand();
 
             // SQL構築
@@ -805,7 +808,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
-        public DataTable GetCarInfo(decimal CdVcl, decimal CdCstmr) {
+        public DataTable GetCarInfo(decimal CdVcl, decimal CdCstmr)
+        {
             DbCommand command = this.Connection.CreateCommand();
 
             // SQL構築

@@ -755,6 +755,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             
             //お客様属性登録
             l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
+
+            //その他ご用命登録
+            l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
         }
 
         /// <summary>
@@ -910,6 +913,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
                 NoFrame = ConvertFrameNo(dto.NOFRAME),
                 KbSyutoku = strKbSyutokuKikan,
+                KbSyryskbt = dto.KBSYRYSKBT,
             };
             l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
             dto.CDVCL = syaryoModel.CdVcl;
@@ -991,7 +995,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
-            // TODO:使用者
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
             dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
@@ -1005,7 +1008,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
             {
                 L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
-                // TODO:使用者
                 l0Context.OmotenashiKokyakuService.CreateUpdateRelation(dto.CDVCL.Value, dto.CDCSTMR.Value, null);
             }
         }
