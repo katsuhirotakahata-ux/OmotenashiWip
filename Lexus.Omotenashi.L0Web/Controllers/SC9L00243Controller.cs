@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 foreach (SC9L00243KyakuData kyaku in data.Json.KyakuList)
                 {
                     // 呈茶情報
-                    if (!string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
+                    if (kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
                     {
                         if (kyaku.KokyakuId == 0)
                         {
@@ -238,10 +238,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 this.Context.Success();
 
-                // PUSH送信
-                Dictionary<string, string> Params = new Dictionary<string, string>();
-                SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
-
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return "({" + "\"ResultCode\":" + "\"OK\"" + "})";
@@ -249,7 +245,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex);
-                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + ex.Message + "\"" + "})";
+                return "({" + "\"Message\":" + "\"" + ex.Message + "\"})";
             }
         }
 
@@ -334,23 +330,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             return 0;
         }
 
-        /// <summary>
-        /// 通知送信処理
-        /// </summary>
-        private void SendNotify(string pushId, string KaisyaCd, string TenpoCd, Dictionary<string, string> param)
-        {
-            try
-            {
-                // 通知送信
-                L0ServiceContext context = new L0ServiceContext(FuncId);
-                context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
-                Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-        }
         #endregion
     }
 }
