@@ -125,8 +125,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 通知ID(3-3.	駐車エリア管理へ来店通知する)
         /// </summary>
-        private const string TUTI_ID_RAITEN_4210 = "4210";        
-        
+        private const string TUTI_ID_RAITEN_4210 = "4210";
+
         /// <summary>
         /// 通知ID(管理モニター（受付PC）へ来店通知する（手動追加）)
         /// </summary>
@@ -262,7 +262,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // パラメータ配列
                     Dictionary<string, string> Parameter = new Dictionary<string, string>();
-                      
+
                     // 来店通知ID
                     Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
                     // カメラコード
@@ -292,7 +292,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
                     Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
                     // 特記事項
-                    Parameter["TOKKI"] = (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi1) ? notifyEntity.KjKyayobi2 : 
+                    Parameter["TOKKI"] = (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi1) ? notifyEntity.KjKyayobi2 :
                                             notifyEntity.KjKyayobi1 + (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi2) ? string.Empty : "," + notifyEntity.KjKyayobi2));
 
                     //担当SCまたは店舗
@@ -304,7 +304,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     //応答キャンセルフラグ
                     Parameter["FGCANCEL"] = string.Empty;
-                    
+
                     //再来店フラグ
                     Parameter["FGSAI"] = notifyEntity.FgSraiten;
 
@@ -329,13 +329,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //引渡時間
                         Parameter["HIKYOTEI"] = planInfo.DdHkyotei + planInfo.TmHkyotei;
                         //メモ 
-                        Parameter["MEM"] = mem + (string.IsNullOrWhiteSpace(mem) ? string.Empty : "\r\n") + goyomei;
+                        Parameter["MEM"] = mem;
+                        //ご用命 
+                        Parameter["GOYOMEI"] = goyomei;
+
                         //代車/試乗車
                         Parameter["DAISYA"] = planInfo.MjDaisyame;
 
                     }
 
-                    
+
                     //3-1.	iPhone（AS用)へ来店通知する
                     Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
                     SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
@@ -438,8 +441,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             //件名
                             var subject = subjectFormat != null ? subjectFormat : string.Empty;
-                            StringFormatKey2Value(ref subject, "KJ_SIYOM", string.IsNullOrWhiteSpace(notifyEntity.KjSiyom) ? notifyEntity.KjOkyakum : notifyEntity.KjSiyom) ;
-                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki) ? string.Empty : string.Format("({0})",notifyEntity.MjRtmokuteki));
+                            StringFormatKey2Value(ref subject, "KJ_SIYOM", string.IsNullOrWhiteSpace(notifyEntity.KjSiyom) ? notifyEntity.KjOkyakum : notifyEntity.KjSiyom);
+                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki) ? string.Empty : string.Format("({0})", notifyEntity.MjRtmokuteki));
 
                             string mjKatudo = string.Empty;
                             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
@@ -637,7 +640,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CdCstmr">顧客ID</param>
         /// <param name="CdKanrencstmr">関連顧客ID</param>
         /// <returns></returns>
-        public int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr) {
+        public int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr)
+        {
             int ct = this.DbContext.NotifyVisitRepository.GetRenKeiInfo(CdVcl, CdCstmr, CdKanrencstmr);
             return ct;
         }
@@ -866,12 +870,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 //留意事項有無フラグ
-                notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(notifyEntity.CdKaisya,notifyEntity.CdTenpo, carVclCd, carCstmr,null);
+                notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(notifyEntity.CdKaisya, notifyEntity.CdTenpo, carVclCd, carCstmr, null);
                 if (string.IsNullOrEmpty(notifyEntity.FgRyuui))
                 {
                     notifyEntity.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.Off;
                 }
-                else {
+                else
+                {
                     notifyEntity.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.On;
                 }
 
@@ -976,7 +981,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 return ResultCodeNotificationDbUpdate;
             }
-                
+
             Log.Info(" 来店通知IF 来店情報の登録処理 終了");
             return ResultCodeSuccess;
         }
