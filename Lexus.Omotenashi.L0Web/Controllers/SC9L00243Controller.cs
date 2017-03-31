@@ -245,7 +245,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex);
-                return ex.Message;
+                return "({" + "\"Message\":" + "\"" + ex.Message + "\"})";
             }
         }
 
