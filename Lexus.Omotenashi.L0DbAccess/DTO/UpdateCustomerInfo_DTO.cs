@@ -34,28 +34,28 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string TableNo { get; set; }
 
         /// <summary>
-        /// お客様姓カナ
-        /// </summary>
-        [Column("KN_OKYAKUSE")]
-        public string OkyakuSei { get; set; }
-
-        /// <summary>
-        /// お客様名カナ
-        /// </summary>
-        [Column("KN_OKYAKUME")]
-        public string OkyakuMei { get; set; }
-
-        /// <summary>
-        /// 使用者姓カナ
+        /// 使用者名カナ姓
         /// </summary>
         [Column("KN_SIYOSEI")]
         public string SiyosyaSei { get; set; }
 
         /// <summary>
-        /// 使用者名カナ
+        /// 使用者名カナ名
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string SiyosyaMei { get; set; }
+
+        /// <summary>
+        /// 使用者名漢字
+        /// </summary>
+        [Column("KJ_SIYOM")]
+        public string SiyosyaKanji { get; set; }
+
+        /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        [Column("FG_NEW")]
+        public string newFlag { get; set; }
 
         /// <summary>
         /// 顔画像
