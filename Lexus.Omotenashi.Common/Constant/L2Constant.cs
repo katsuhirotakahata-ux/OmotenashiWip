@@ -45,6 +45,71 @@ namespace Lexus.Omotenashi.Common.Constant
             }
 
             /// <summary>
+            /// 来店目的分類
+            /// </summary>
+            public static class CD_MOKUTEKI
+            {
+                /// <summary>
+                /// サービス
+                /// </summary>
+                public static readonly string Service = "10";
+
+                /// <summary>
+                /// 洗車
+                /// </summary>
+                public static readonly string CarWash = "20";
+
+                /// <summary>
+                /// 内装清掃
+                /// </summary>
+                public static readonly string InteriorCleaning = "21";
+
+                /// <summary>
+                /// 洗車来店
+                /// </summary>
+                public static readonly string CarWashVisit = "22";
+
+                /// <summary>
+                /// 商談
+                /// </summary>
+                public static readonly string Opportunity = "30";
+                /// <summary>
+                /// 試乗車
+                /// </summary>
+                public static readonly string TestDrive = "31";
+
+                /// <summary>
+                /// ｻｰﾋﾞｽ飛込
+                /// </summary>
+                public static readonly string WalkInService = "40";
+
+                /// <summary>
+                /// 納車
+                /// </summary>
+                public static readonly string Delivery = "41";
+
+                /// <summary>
+                /// P利用
+                /// </summary>
+                public static readonly string UseParking = "42";
+
+                /// <summary>
+                /// ﾗｳﾝｼﾞ利用
+                /// </summary>
+                public static readonly string UseLounge = "43";
+
+                /// <summary>
+                /// その他
+                /// </summary>
+                public static readonly string Other = "99";
+
+                /// <summary>
+                /// 退店
+                /// </summary>
+                public static readonly string Leaving = "XX";
+            }
+
+            /// <summary>
             /// リスト使用フラグ
             /// </summary>
             public static class MJ_RSIYO
@@ -317,6 +382,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 非通知登録
                 /// </summary>
                 public static readonly string NonNotification = "50";
+
+                /// <summary>
+                /// 退店
+                /// </summary>
+                public static readonly string Leaving = "60";
 
                 /// <summary>
                 /// 対象外(来店中)

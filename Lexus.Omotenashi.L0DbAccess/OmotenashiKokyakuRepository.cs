@@ -218,7 +218,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR "); 
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
 
                     command.CommandText = sql.ToString();
 
@@ -238,6 +238,50 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_CSTMR", dto.CdCstmr);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL010T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// おもてなし_顧客基本の更新処理
+        /// </summary>
+        /// <param name="dto">おもてなし_顧客基本DTO</param>
+        /// <returns>処理結果</returns>
+        public int UpdateTVWL010T(string KnOkyakuse, string KnOkyakume, string KjOkyakum, decimal CdCstmr)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL010T T1 ");
+                    sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", ChangeNulltoDBNull(KnOkyakuse));
+                    command.Add(":KN_OKYAKUME", ChangeNulltoDBNull(KnOkyakume));
+                    command.Add(":KJ_OKYAKUM", ChangeNulltoDBNull(KjOkyakum));
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", ChangeNulltoDBNull(CdCstmr));
 
                     ret = this.ExecuteNonQuery(command);
                 }
@@ -336,7 +380,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
                     sql.AppendLine("      , :CD_KSNKINO ");
-                    sql.AppendLine(" ) "); 
+                    sql.AppendLine(" ) ");
 
                     command.CommandText = sql.ToString();
 
@@ -398,6 +442,53 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return ret;
+        }
+
+        /// <summary>
+        /// 顧客関連性の確認
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public decimal IsHasTVWL013T(decimal cdVcl, decimal cdCstmr)
+        {
+            decimal cdKanrencstmr = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" Select CD_KANRENCSTMR ");
+                sql.AppendLine("   FROM TVWL013T T1 ");
+                sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.KB_ZOKUGARA = :KB_ZOKUGARA ");
+                sql.AppendLine("    AND T1.CD_CSTMR <> T1.CD_KANRENCSTMR ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cdKanrencstmr = (decimal)dt.Rows[0]["CD_KANRENCSTMR"];
+                    }
+                    catch (Exception)
+                    {
+                        cdKanrencstmr = 0;
+                    }
+                }
+            }
+
+            return cdKanrencstmr;
         }
 
         /// <summary>
@@ -470,6 +561,128 @@ namespace Lexus.Omotenashi.L0DbAccess
             return cdCstmr;
         }
 
+        /// <summary>
+        /// 使用者名を取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdOkyaku">お客コード</param>
+        /// <param name="CdNorikusi">陸支コード</param>
+        /// <param name="KbNosyasyu">車種区分</param>
+        /// <param name="CdNogyotai">業態コード</param>
+        /// <param name="NoNoseiri">整理No</param>
+        /// <returns>使用者名情報</returns>
+        public DataTable GetSiyosyaMei(string CdKaisya, string CdOkyaku, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_KAISYA");
+                sb.AppendLine("  , CD_OKYAKU");
+                sb.AppendLine("  , CD_NORIKUSI");
+                sb.AppendLine("  , KB_NOSYASYU");
+                sb.AppendLine("  , CD_NOGYOTAI");
+                sb.AppendLine("  , NO_NOSEIRI");
+                sb.AppendLine("  , MJ_SIYOSYA");
+                sb.AppendLine("  , SUBSTRB(KN_SIYOSYA,0,30)||' '||SUBSTRB(KN_SIYOSYA,31) as KN_SIYOSYA");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TBAZ082M@ai21j");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  and CD_OKYAKU = :CD_OKYAKU");
+                sb.AppendLine("  and TRIM(CD_NORIKUSI) = TRIM(:CD_NORIKUSI)");
+                sb.AppendLine("  and TRIM(KB_NOSYASYU) = TRIM(:KB_NOSYASYU)");
+                sb.AppendLine("  and TRIM(CD_NOGYOTAI) = TRIM(:CD_NOGYOTAI)");
+                sb.AppendLine("  and TRIM(NO_NOSEIRI) = TRIM(:NO_NOSEIRI)");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  CD_KAISYA");
+                sb.AppendLine("  , NO_SITERUIB");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", CdKaisya);
+                command.Add(":CD_OKYAKU", CdOkyaku);
+                command.Add(":CD_NORIKUSI", CdNorikusi);
+                command.Add(":KB_NOSYASYU", KbNosyasyu);
+                command.Add(":CD_NOGYOTAI", CdNogyotai);
+                command.Add(":NO_NOSEIRI", NoNoseiri);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// おもてなし_顧客基本を取得します。
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public DataTable GetCustomer(decimal cdCstmr)
+        {
+            string sql =
+                "SELECT CD_CSTMR, CD_DCSTMR, CD_KAISYA, "
+              + "KN_OKYAKUSE, KN_OKYAKUME, KJ_OKYAKUM, "
+              + "CD_STAFFTEN, CD_STAFF, NO_TEL, NO_KEITAI, KB_SEX, "
+              + "KJ_KYYOBIT1, KJ_KYAYOBI1, KJ_KYYOBIT2, KJ_KYAYOBI2, "
+              + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, MJ_SSKAOIMG, "
+              + "MJ_RTMEMO "
+              + "FROM TVWL010T "
+              + "WHERE CD_CSTMR = :CD_CSTMR ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            return dt;
+        }
+
+        /// <summary>
+        /// お客様属性の更新
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kbType">属性コード</param>
+        /// <returns></returns>
+        public int UpdateKyakuZokusei(decimal cdCstmr, string kbType)
+        {
+
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL010T T1 ");
+                    sql.AppendLine("    SET KB_KYAKUZOKUSEI = :KB_KYAKUZOKUSEI ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KB_KYAKUZOKUSEI", kbType);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", cdCstmr);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL010T Update Error", ex);
+            }
+
+            return ret;
+        }
         #endregion
     }
 }

@@ -504,15 +504,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 退店処理
             if (CancelFlag == "0")
             {
-
+                // 退店日時を更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, LeaveTime);
+                // ご用命リストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID, "90");
+                // 申し送りリストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCD(NotifyVisitID, "90");
             }
             else if (CancelFlag == "1")
-            { 
-            
+            {
+                // 退店日時を更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTaitenDt(NotifyVisitID, null);
+                // ご用命リストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL021TStatusCD(NotifyVisitID);
+                // 申し送りリストテーブルにステータスを更新する
+                this.DbContext.NotifyVisitInfomation.UpdateTVWL022TStatusCD(NotifyVisitID);
             }
             return ResultCode.Success;
         }
-
         #endregion
 
         #region 非公開メソッド

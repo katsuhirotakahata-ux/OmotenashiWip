@@ -37,5 +37,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <returns>車両ID</returns>
         decimal GetCdVcl(TVWL011TDTO dto);
+
+        /// <summary>
+        /// リコール・キャンペーン有無を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        bool GetRecallSC(decimal CdVcl, decimal CdCstmr);
     }
 }

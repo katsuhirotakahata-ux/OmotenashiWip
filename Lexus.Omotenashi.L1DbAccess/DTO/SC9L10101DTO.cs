@@ -136,6 +136,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MjDaisyame { get; set; }
 
         /// <summary>
+        /// 購入店舗コード
+        /// </summary>
+        [Column("CD_HANTENPO")]
+        public string CdHantenpo { get; set; }
+
+        /// <summary>
         /// 購入店舗
         /// </summary>
         [Column("KJ_HANTENPO")]
@@ -166,10 +172,28 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KjMeka { get; set; }
 
         /// <summary>
+        /// 担当SCまはた担当店舗
+        /// </summary>
+        [Column("KJ_TANTO_OR_TENPO")]
+        public string KjTantoOrTenpo { get; set; }
+
+        /// <summary>
         /// 留意事項フラグ
         /// </summary>
         [Column("KB_RYUI")]
         public string KbRyui { get; set; }
+
+        /// <summary>
+        /// ご用命フラグ
+        /// </summary>
+        [Column("KB_GOYOMEI")]
+        public string KbGoyomei { get; set; }
+
+        /// <summary>
+        /// 申し送りフラグ
+        /// </summary>
+        [Column("KB_TRANSFER")]
+        public string KbTransfer { get; set; }
 
         /// <summary>
         /// VIPフラグ
@@ -260,6 +284,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分値1
+        /// </summary>
+        [Column("KJ_KYAYOBI1")]
+        public string KjKyayobi1 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分値2
+        /// </summary>
+        [Column("KJ_KYAYOBI2")]
+        public string KjKyayobi2 { get; set; }
+
+        /// <summary>
+        /// 客属性
+        /// </summary>
+        [Column("KB_KYAKUZOKUSEI")]
+        public string KbKyakuzokusei { get; set; }
 
         /// <summary>
         /// データ更新日時

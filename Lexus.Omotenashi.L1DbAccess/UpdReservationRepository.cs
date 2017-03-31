@@ -603,6 +603,33 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
         }
 
+        /// <summary>
+        /// サービス飛び込みとの紐付けをします
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        public void SetWalkInService(ReservationDTO dto)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("UPDATE TVWL225T");
+            sb.AppendLine("  SET CD_YOYAKU = :CD_YOYAKU");
+            sb.AppendLine("    , CD_UMOKUTEKI = :CD_UMOKUTEKI");
+            sb.AppendLine("    , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+            sb.AppendLine("    , DT_KOSIN = SYSDATE");
+            sb.AppendLine("    , CD_KSNSYA = :CD_KSNSYA");
+            sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
+            sb.AppendLine("WHERE CD_RTT = :CD_RTT");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_YOYAKU", dto.CdYoyaku);
+            command.Add(":CD_UMOKUTEKI", dto.CdMokuteki);
+            command.Add(":MJ_UMOKUTEKI", dto.MjMokup);
+            command.Add(":CD_KSNSYA", this.ProgramId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", dto.CdRtt);
+
+            this.ExecuteNonQuery(command);
+        }
         #endregion
     }
 }

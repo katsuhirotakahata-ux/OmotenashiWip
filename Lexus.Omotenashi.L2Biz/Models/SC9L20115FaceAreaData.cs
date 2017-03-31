@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -14,8 +15,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 顔認証情報リスト
         /// </summary>
-        public List<SC9L20115FaceChipData> FaceChipList { get; set; }
-
+        public List<FaceChipData> FaceChipList { get; set; }
 
         /// <summary>
         /// 続柄区分より続柄名称を取得します。

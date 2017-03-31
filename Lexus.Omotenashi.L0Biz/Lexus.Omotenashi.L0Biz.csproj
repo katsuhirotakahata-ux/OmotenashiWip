@@ -38,9 +38,12 @@
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -49,12 +52,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\BaseModel.cs" />
+    <Compile Include="Models\CautionListModel.cs" />
+    <Compile Include="Models\CautionModel.cs" />
     <Compile Include="Models\ChangeUtility.cs" />
+    <Compile Include="Models\CommonParameter.cs" />
     <Compile Include="Models\CustomerDetailsCarModel.cs" />
     <Compile Include="Models\CustomerDetailsCautionListModel.cs" />
     <Compile Include="Models\CustomerDetailsCautionModel.cs" />
     <Compile Include="Models\CustomerDetailsECareListModel.cs" />
     <Compile Include="Models\CustomerDetailsECareModel.cs" />
+    <Compile Include="Models\GoyomeiListModel.cs" />
+    <Compile Include="Models\GoyomeiModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonAnniversaryModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonInfoModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonModel.cs" />
@@ -69,12 +77,13 @@
     <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />
     <Compile Include="Models\CustomerDisplayNameModel.cs" />
     <Compile Include="Models\DetailPartsModel.cs" />
-    <Compile Include="Models\TenpoFloorModel.cs" />
+    <Compile Include="Models\FaceChipData.cs" />
     <Compile Include="Models\IC9L00303Model.cs" />
     <Compile Include="Models\IC9L00303RequestXmlData.cs" />
     <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
     <Compile Include="Models\IC9L00304RequestXmlData.cs" />
     <Compile Include="Models\IC9L00304ResponseXmlData.cs" />
+    <Compile Include="Models\MokutekiMasterModel.cs" />
     <Compile Include="Models\NotificationHistoryRequestXmlData.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
@@ -87,25 +96,68 @@
     <Compile Include="Models\OC9L00216Model.cs" />
     <Compile Include="Models\OmotenashiKokyakuModel.cs" />
     <Compile Include="Models\OmotenashiSyaryoModel.cs" />
+    <Compile Include="Models\OtherMokutekiMasterModel.cs" />
+    <Compile Include="Models\PurposeModel.cs" />
+    <Compile Include="Models\PurposeServiceModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
+    <Compile Include="Models\SC9L00243Model.cs" />
+    <Compile Include="Models\SC9L00243Reservation.cs" />
+    <Compile Include="Models\SC9L00243ReservationDetail.cs" />
+    <Compile Include="Models\SC9L00227Model.cs" />
+    <Compile Include="Models\SC9L00242Detail.cs" />
+    <Compile Include="Models\SC9L00242Model.cs" />
+    <Compile Include="Models\SC9L00242SelectItems.cs" />
     <Compile Include="Models\SC9L00402Detail.cs" />
     <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
+    <Compile Include="Models\TenpoFloorModel.cs" />
+    <Compile Include="Models\TransferOfModel.cs" />
+    <Compile Include="Models\TransferOfListModel.cs" />
     <Compile Include="Models\UpdateCustomerModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\SC9L00402SelectItems.cs" />
     <Compile Include="Models\VehicleWashModel.cs" />
+    <Compile Include="Models\VisitNoticeLinkedFaceData.cs" />
     <Compile Include="Models\VisitorChipModel.cs" />
+    <Compile Include="Models\SC9L00225Detail.cs" />
+    <Compile Include="Models\SC9L00225Model.cs" />
+    <Compile Include="Models\OC9L00229Model.cs" />
+    <Compile Include="Models\SC9L00228Model.cs" />
+    <Compile Include="Models\SC9L00225SelectItems.cs" />
+    <Compile Include="Models\SC9L00243Teicya.cs" />
+    <Compile Include="Models\SC9L00243Comstore.cs" />
+    <Compile Include="Models\SC9L00243JsonData.cs" />
+    <Compile Include="Models\SC9L00243KyakuData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Service\TenpoFloorService.cs" />
+    <Compile Include="Service\DetailCommonHeaderService.cs" />
+    <Compile Include="Service\CautionService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
-    <Compile Include="Service\Interface\ITenpoFloorService.cs" />
+    <Compile Include="Service\GoyomeiService.cs" />
+    <Compile Include="Service\Interface\ICautionService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\Interface\ITenpoFloorService.cs" />
+    <Compile Include="Service\Interface\ISC9L00149Service.cs" />
+    <Compile Include="Service\Interface\ISC9L00225Service.cs" />
+    <Compile Include="Service\Interface\IDetailCommonHeaderService.cs" />
+    <Compile Include="Service\Interface\IPurposeService.cs" />
+    <Compile Include="Service\Interface\ISC9L00242Service.cs" />
+    <Compile Include="Service\Interface\IGoyomeiService.cs" />
+    <Compile Include="Service\Interface\ITransferOfService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
     <Compile Include="Service\Interface\IReceptionService.cs" />
+    <Compile Include="Service\PurposeService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
+    <Compile Include="Service\SC9L00243Service.cs" />
+    <Compile Include="Service\SC9L00242Service.cs" />
+    <Compile Include="Service\TenpoFloorService.cs" />
+    <Compile Include="Service\TransferOfService.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
     <Compile Include="Service\VehicleWashScheduleService.cs" />
@@ -167,10 +219,15 @@
     <Compile Include="Service\VisitorService.cs" />
     <Compile Include="Service\OmotenashiKokyakuService.cs" />
     <Compile Include="Service\OmotenashiSyaryoService.cs" />
-    <Compile Include="Models\CommonParameter.cs" />
+    <Compile Include="Service\SC9L00225Service.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
+    <Compile Include="Web References\SMB\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
     <Compile Include="WebServiceException.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -184,12 +241,37 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadata Include="Service References\" />
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\SMB\I46C5301.wsdl" />
+    <None Include="Web References\SMB\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\SMB\UpdateNyukoResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
+    <WebReferences Include="Web References\" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WebReferenceUrl Include="C:\Users\Administrator\ChatAndMessenger\temp\I46C5301.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\SMB\</RelPath>
+      <UpdateFromURL>C:\Users\Administrator\ChatAndMessenger\temp\I46C5301.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>Lexus_Omotenashi_L0Biz_SMB_I46C5301</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
