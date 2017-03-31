@@ -877,13 +877,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("MERGE INTO TVWL021T T1 ");
                     sql.AppendLine("  USING TVWL240V T2 ");
                     sql.AppendLine("  ON ( ");
-                    sql.AppendLine("    T1.CD_YOYAKU = T2.CD_YOYAKU ");
+                    sql.AppendLine("    (T1.CD_YOYAKU = T2.CD_YOYAKU ");
                     sql.AppendLine("    OR (T1.CD_KAISYA = T2.CD_KAISYA ");
                     sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
                     sql.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
                     sql.AppendLine("    AND T1.CD_VCL = T2.CD_VCL ");
                     sql.AppendLine("    AND T1.CD_STATUS = '00' ");
-                    sql.AppendLine("    ) ");
+                    sql.AppendLine("    ) )");
                     sql.AppendLine("    AND T2.CD_RTT = :CD_RTT ");
                     sql.AppendLine("  ) ");
                     sql.AppendLine("  WHEN MATCHED THEN UPDATE ");
@@ -985,7 +985,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("          AND T1.KB_TUTI = '10') ");
                     sql.AppendLine("        OR (T1.CD_STATUS = '00' ");
                     sql.AppendLine("            AND T1.KB_TUTI = '20' ");
-                    sql.AppendLine("            AND T1.DD_TUTIED <= SYSDATE)) ");
+                    sql.AppendLine("            AND T1.DD_TUTIED <= TO_CHAR(SYSDATE,'yyyyMMdd'))) ");
                     sql.AppendLine("    AND T2.CD_RTT = :CD_RTT ");
                     sql.AppendLine("  ) ");
                     sql.AppendLine("  WHEN MATCHED THEN UPDATE ");

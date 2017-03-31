@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     if (!string.Equals(Trim(KjOkyakum1) + Trim(KjOkyakum2), Trim(update.KjOkyakum)))
                     {
-                        string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString();
+                        string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString().Trim();
                         string[] fullname = siyosyaKn.Split(' ');
                         string firstname = fullname[0];
                         string secondname = string.Empty;
