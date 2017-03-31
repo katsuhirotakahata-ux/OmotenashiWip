@@ -408,20 +408,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
 
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    // 顧客情報更新通知
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
-                }
-
                 Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // 人エリア移動通知
-                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, fromArea, va.TAreaCd);
-                    Log.Info(cp.TraceProgress("Visitor Move prevTArea[" + fromArea + "] -> nextTArea[" + va.TAreaCd + "]"));
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, fromArea, va.TAreaCd);
+                    // 顧客情報更新通知
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
                 }
 
                 return Json(ret);
@@ -460,20 +456,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var ret = Context.SC9L30333.MoveTable(cp, rttId, chipNo, FloorCd, fromArea, fromTable, toArea, toTable);
 
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    // 顧客情報更新通知
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, fromArea, fromTable);
-                }
-
                 Context.Success();
 
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // 人エリア移動通知
-                    Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), rttId, chipNo, FloorCd, fromArea, FloorCd, toArea, toTable);
-                    Log.Info(cp.TraceProgress("Visitor Move prevTArea[" + fromArea + "] -> nextTArea[" + toArea + "]"));
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), rttId, chipNo, FloorCd, fromArea, FloorCd, toArea, toTable);
+                    // 顧客情報更新通知
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, fromArea, fromTable);
                 }
 
                 return Json(ret);
@@ -511,12 +503,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ro.ExistKbn = "1";
 
                 var ret = Context.SC9L30333.RegistOutside(cp, ro);
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    Context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp.ToCommonKey(), ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                }
 
                 Context.Success();
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // コンテキスト再生成
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp.ToCommonKey(), ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                }
 
                 return Json(ret);
             }
@@ -551,18 +546,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
                 var ret = Context.SC9L30333.CopyChip(cp, rttId, chipNo, cstmrId, FloorCd, areaCd, tableNo);
 
-                if (ret > 0)
-                {
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-                }
-
                 Context.Success();
 
                 if (ret > 0)
                 {
+                    // コンテキスト再生成
                     // お客様行先管理へのPush通知
-                    Context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, ret, FloorCd, areaCd, tableNo, "0");
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, ret, FloorCd, areaCd, tableNo, "0");
+
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
                 return Json(ret);
@@ -608,7 +602,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // お客様行先管理へのPush通知
-                    Context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, FloorCd, areaCd, null, "1");
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, FloorCd, areaCd, null, "1");
                 }
 
                 return Json(ret);
@@ -656,8 +651,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
 
                 if (ReturnCode.SUCCESS == ret)
-                    Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
-
+                {
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
+                }
 
                 return Json(ret);
             }
@@ -692,7 +689,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Success();
 
                 if (ReturnCode.SUCCESS == ret)
-                    Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+                {
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+                }
 
                 return Json(ret);
             }
