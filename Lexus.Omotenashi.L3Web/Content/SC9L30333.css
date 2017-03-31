@@ -124,10 +124,13 @@ body {
 }
 
 .area-title-grad {
+    height: 37.5px;
+    width: 100%;
     position: absolute;
     top: 0;
     left: 0;
     background-image: url("/image/SC9L30333/title_grad.png");
+    background-repeat: no-repeat;
 }
 
 .table {
