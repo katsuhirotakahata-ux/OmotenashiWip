@@ -251,6 +251,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton3.png">
       <Link>Image\calendarButton3.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton3_gray.png">
+      <Link>Image\calendarButton3_gray.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton4.png">
       <Link>Image\calendarButton4.png</Link>
     </Content>
