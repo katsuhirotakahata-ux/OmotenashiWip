@@ -304,7 +304,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 case "08":
                 case "10":
                 case "13":
-                    return dto.KjHantenpo;
+                    return dto.KjTantenpo;
 
                 case "14":
                     return "他社オーナー";
@@ -324,7 +324,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     else
                     {
-                        return dto.KjHantenpo;
+                        return dto.KjTantenpo;
                     }
 
                 case "17":
@@ -333,7 +333,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     return string.Empty;
 
                 default:
-                    return dto.KjTanto;
+                    if (!string.IsNullOrEmpty(dto.KjTanto))
+                    {
+                        return dto.KjTanto + "SC";
+                    }
+                    else
+                    {
+                        return dto.KjTantenpo;
+                    }
             }
         }
 
