@@ -15,6 +15,8 @@ using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L0Biz.Models;
+
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -216,15 +218,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                 if (tCustomerInfoData.Data != null)
                 {
+                    string dispNameKana = "";
+
                     // リクエストの件数だけ結果をセットする
                     foreach (L30327_CustomerInfoData info in tCustomerInfoData.Data)
                     {
+                        // お客様カナ 姓・名 生成
+                        dispNameKana = info.KnOkyakuse;
+                        dispNameKana = (!string.IsNullOrEmpty(dispNameKana)) ? dispNameKana + " " + info.KnOkyakume : info.KnOkyakume;
+
                         createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
                         {
                             CdNotifyVisit = info.CdRtt != null ? info.CdRtt: "",
                             CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
-                            Okyakusei = info.KnOkyakuse != null ? info.KnOkyakuse : "",
-                            Okyakumei = info.KnOkyakume != null ? info.KnOkyakume : "",
+                            Kanamei = dispNameKana != null ? dispNameKana : "",
+                            Kanjimei = info.KjOkyaku != null ? info.KjOkyaku : "",
                             ImageUrl = info.ImageUrl != null ? System.IO.Path.Combine(strFacePath,  info.ImageUrl.Replace(@"\","/")) : "",
                             RyuuiFlag = info.RyuuiFlag != null ? info.RyuuiFlag : ""
                         });

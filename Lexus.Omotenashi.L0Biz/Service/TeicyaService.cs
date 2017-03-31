@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public decimal chipNo { get; set; }
 
         /// <summary>
-        /// 呈茶指示区分(0:取り消し 1:登録)
+        /// 呈茶指示区分(0:取り消し 1:登録　2:呈茶応対)
         /// </summary>
         public string instructKbn { get; set; }
     }
@@ -233,7 +233,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo sevInfo, DateTime now)
         {
             // 呈茶指示区分
-            string KbTeicyaSiji = (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST) ? L3Constant.DB.KB_TSIJI.DOING : L3Constant.DB.KB_TSIJI.NONE;
+            string KbTeicyaSiji = (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST) ? L3Constant.DB.KB_TSIJI.DOING :
+                                  (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.ANSWERED) ? L3Constant.DB.KB_TSIJI.CHECKED : L3Constant.DB.KB_TSIJI.NONE;
 
             int ret = this.DbContext.TeicyaRepository.UpdateTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, KbTeicyaSiji, now);
 

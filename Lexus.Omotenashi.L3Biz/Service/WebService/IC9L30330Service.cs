@@ -185,14 +185,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     tableList.TableNo = tableInfo.Key ?? "";
 
                     var customerInfoList = new List<IC9L30330ResponseXmlData.CustomerInfo>();
+                    string dispName = "";
                     foreach (var customer in tableInfo)
                     {
+                        // お客様カナ 姓・名 生成
+                        dispName = customer.knOkyakuse;
+                        dispName = (!string.IsNullOrEmpty(dispName)) ? dispName + " " + customer.knOkyakume : customer.knOkyakume;
+
                         var customerInfo = new IC9L30330ResponseXmlData.CustomerInfo()
                         {
                             CdNotifyVisit = customer.cdRtt,
                             CustomerId = customer.cdCstmr,
-                            Okyakusei = customer.knOkyakuse ?? "",
-                            Okyakumei = customer.knOkyakume ?? "",
+                            Kanamei = dispName != null ? dispName : "",
+                            Kanjimei = customer.kjOkyaku != null ? customer.kjOkyaku : "",
                             ImageUrl = customer.mjSskaoimg != null ? System.IO.Path.Combine(strFacePath,  customer.mjSskaoimg.Replace(@"\", "/")) : "",
                             RyuuiFlag = customer.fgRyuui
 

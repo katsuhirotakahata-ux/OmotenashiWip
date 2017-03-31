@@ -69,8 +69,8 @@
                 <td colspan="2" class="L30337-tdModel">
                     <div class="L30337-divModelWrap">
                         <p>@Model.Vehicle</p>
-                        <div class="L30337-divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " L30337-hidden" : "")">
-                            <p>@Model.ScName</p>
+                        <div id="L30337_TagName_@Model.Id" class="L30337-divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " L30337-hidden" : "")">
+                            <p id="L30337_ScName_@Model.Id">@Model.ScName</p>
                         </div>
                     </div>
                 </td>

@@ -74,16 +74,5 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="report"></param>
         /// <returns></returns>
         int SetWorkCompleteStatus(string funcId, CommonParameter cp, decimal rttId, string delay, string report);
-
-        /// <summary>
-        /// 呈茶指示区分更新
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cp"></param>
-        /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
-        /// <param name="tsiji"></param>
-        /// <returns></returns>
-        int SetTsiji(string funcId, CommonParameter cp, decimal rttId, int chipNo, string tsiji);
     }
 }
