@@ -548,6 +548,8 @@
     <Content Include="Image\pop.png" />
     <Content Include="Image\pop_button.png" />
     <Content Include="Image\pullDown.png" />
+    <Content Include="Image\reaction_button_red.png" />
+    <Content Include="Image\reaction_button_red_bg02.png" />
     <Content Include="Image\scheduleBox.png" />
     <Content Include="Image\scheduleNumber.png" />
     <Content Include="Image\smb.png" />
