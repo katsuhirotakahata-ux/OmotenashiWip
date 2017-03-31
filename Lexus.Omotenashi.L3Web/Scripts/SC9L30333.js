@@ -45,12 +45,32 @@ var L30333Const
             }
         },
 
-        DragMode: 'Move'
+        DragMode: 'Move',
+
+        _autoRefreshTimer: null,
     }
 
     //
     L30333 = {
         FUNC_ID: "SC9L30333",
+
+        toggleAutoRefresh: function () {
+            if (L30333Model._autoRefreshTimer == null) {
+                setInterval(function () {
+                    $('#L3-divLoadingIcon').show()
+                    $('.' + L30333Const.C_CLASS_CHIP).remove()
+                    var p = L30333.loadAllVisitor()
+                    p.done(function () {
+                        $('#L3-divLoadingIcon').hide()
+                    })
+                }, L30333Model.Setting.AutoRefreshInerval * 60 * 1000);
+            }
+            else {
+                clearInterval(L30333Model._autoRefreshTimer)
+                L30333Model._autoRefreshTimer = null
+            }
+        },
+
         /**
          * チップ要素取得
          * @param {number} rttId - 来店通知ID
@@ -143,7 +163,14 @@ var L30333Const
                 // チップ区分比較
                 var aChipType = a.getAttribute('data-chip-type')
                 var bChipType = b.getAttribute('data-chip-type')
-                return aChipType - bChipType
+                if (aChipType != bChipType)
+                    return aChipType - bChipType
+
+                // チップ番号比較
+                var aChipNo = a.getAttribute('data-chip-no')
+                var bChipNo = b.getAttribute('data-chip-no')
+                if (aChipNo != bChipNo)
+                    return aChipNo - bChipNo
             })
 
             $.each(chips, function (index, elm) {
@@ -429,20 +456,25 @@ var L30333Const
          * @param {string} tableNo - テーブルNo
          */
         moveLocalChip: function (rttId, chipNo, areaCd, tableNo) {
-            var chip = L30333.getChipElement(rttId, chipNo).detach()
+            var chip = L30333.getChipElement(rttId, chipNo)
 
-            var parentElm = null
+
+            var newParent = null
             if (L3Common.isNullOrEmpty(tableNo)) {
-                parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
+                newParent = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
             }
             else {
-                parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
+                newParent = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
             }
 
-            parentElm.append(chip)
+            //chip.fadeOut(200, function() {
+                chip.detach().appendTo(newParent)
+                L30333.sortLocalChip(areaCd)
+            //    chip.fadeIn()
+            //})
+            
             chip.data('area-code', areaCd)
             chip.data('table-no', tableNo)
-            L30333.sortLocalChip(areaCd)
             L30333.resetChipEvent(chip)
         },
 
@@ -584,6 +616,8 @@ var L30333Const
 $(function () {
     L30337.Load()
 
+    var log = new L3Log('SC9L30333', '');
+
     // PUSH通知処理初期化
     if (!L3Common.isNullOrEmpty(icrop)) {
         icrop.push.C_COMMAND_RAWXML = "icrop:lgin:"
@@ -597,7 +631,7 @@ $(function () {
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
-            //biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para)
+            log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para)
             switch (elm.id) {
                 case 2030:  // 来店受付通知
                     L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
@@ -670,18 +704,12 @@ $(function () {
     // 来店情報取得
     var p = L30333.loadAllVisitor()
 
-    // 自動リフレッシュ
-    setInterval(function () {
-        $('#L3-divLoadingIcon').show()
-        $('.' + L30333Const.C_CLASS_CHIP).remove()
-        var p = L30333.loadAllVisitor()
-        p.done(function () {
-            $('#L3-divLoadingIcon').hide()
-        })
-    }, L30333Model.Setting.AutoRefreshInerval * 60 * 1000);
+    // 自動リフレッシュ有効
+    L30333.toggleAutoRefresh()
 
     // ダブルクリックイベントコールバック設定
     L30337.ShowDetailView = function (id, chipNo) {
+        L30333.toggleAutoRefresh()
         // TODO: 詳細表示
         SC9L00243.Show(rttId, chipNo, window.location, 'modeM', 'modeD', 'modeG', 'modeT', 'modeR', 'modeC',
             // callBackLoadComplete
@@ -689,9 +717,11 @@ $(function () {
             },
             // callBackRegist
             function () {
+                L30333.toggleAutoRefresh()
             },
             // callBackCancel
             function () {
+                L30333.toggleAutoRefresh()
             })
     }
 

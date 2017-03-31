@@ -598,7 +598,7 @@ var L3Log = function (funcId, userId) {
         // log出力
         window.localStorage.setItem('omotenashiIndex', 0);
         for (var i = 0; i < this.logMaxCount; i++) {
-            window.localStorage.removeItem('omotenashi' + L3Common2.formatNumber(i, 3));
+            window.localStorage.removeItem('omotenashi' + L3Common.formatNumber(i, 3));
         }
     };
 }
@@ -614,7 +614,7 @@ var dumpLog = function () {
         if (index > max) {
             index = index - max;
         }
-        var str = localStorage.getItem('omotenashi' + L3Common2.formatNumber(index, 3));
+        var str = localStorage.getItem('omotenashi' + L3Common.formatNumber(index, 3));
         console.log(str);
     }
 };

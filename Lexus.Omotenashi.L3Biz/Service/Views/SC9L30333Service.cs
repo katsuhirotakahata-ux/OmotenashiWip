@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -58,8 +59,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public SC9L30336Model GetTabMaster(CommonParameter cp)
         {
             Log.Trace(cp.TraceProgress("GetTabMaster"));
-
-            return ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, cp);
+            var model = ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, cp);
+#if DEBUG
+            model.Tabs = model.Tabs.Select(t =>
+            {
+                t.Address = t.Address.Replace("/L3", string.Empty);
+                return t;
+            }).ToList();
+#endif
+            return model;
         }
 
         /// <summary>
@@ -360,6 +368,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(cp.TraceProgress("SetReturnTime"));
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            // return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm")));
             return int.Parse(l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId, rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm"), null, null));
         }
 
@@ -485,14 +494,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ret.ImagePath = "~/" + dto.MjSkaoimg;
                 }
             }
-            if (dto.FgNew == "1")
-            {
-                ret.Name = "新規お客";                            // お客様名称
-            }
-            else
-            {
-                ret.Name = dto.KjSiyom;                           // お客様名称
-            }
+
+            ret.Name = dto.KjSiyom;                               // お客様名称
             ret.Vehicle = dto.MjSyasyu;                           // 車種
             ret.Number = dto.NoNoseiri;                           // 登録番号
             ret.NextTeaTime = new DateTime();                     // 次回呈茶時間
@@ -501,6 +504,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Note = dto.Note;                                  // 特記事項
             ret.Purpose = dto.MjUmokuteki;                        // 来店目的
             ret.InTime = dto.DtUketsike;                          // 受付時間
+            ret.IsNew = dto.FgNew == "1";                         // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);   // 外出フラグ
             if (dto.FlReturn == "1")                              // 引渡時間/戻り時間
             {
@@ -510,7 +514,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
             }
-            ret.IsCompleted = dto.WorkComp == "1";           // 作業完了フラグ
+            // 作業完了フラグ
+            ret.IsCompleted = dto.WorkComp == L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE;
             ret.IsNameColorChanged = dto.CstmrColor == "1";  // お客様文字色
             ret.NextTeaTime = dto.DtNextTeicya;              // 次回呈茶時間
             ret.IsCheckCompleted = dto.KbKanryo == "1";      // 作業完了チェックフラグ

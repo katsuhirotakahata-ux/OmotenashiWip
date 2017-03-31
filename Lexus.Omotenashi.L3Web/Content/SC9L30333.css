@@ -6,6 +6,14 @@ body {
     box-sizing: border-box;
 }
 
+.ellipsis {
+    /* 3点リーダーでの省略用 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
 .move-btn {
     align-items: center;
     display: flex;
@@ -27,7 +35,7 @@ body {
 
 .move-btn > div {
     flex: 0 0 auto;
-    text-shadow: -1px 1px 2px #1a681b;
+    text-shadow: -1px 1px 2px #1a681b;    
 }
 
 .main {

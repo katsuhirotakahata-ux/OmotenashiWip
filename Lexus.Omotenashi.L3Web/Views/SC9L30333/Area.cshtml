@@ -15,11 +15,11 @@
 <div class="area" data-area-id="@Model.Id" data-disp-capa-mode="@Model.DispCapaMode">
     @if (Model.Category == L3Constant.DB.KB_TAREA.RAITEN)
     {
-        <div class="area-title-in">@Model.Name</div>
+        <div class="area-title-in ellipsis">@Model.Name</div>
     }
     else
     {
-        <div class="area-title">@Model.Name</div>
+        <div class="area-title ellipsis">@Model.Name</div>
     }
     <div class="area-title-grad"></div>
     <div class="area-body">
