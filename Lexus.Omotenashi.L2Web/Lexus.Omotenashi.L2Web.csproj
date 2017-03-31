@@ -147,6 +147,7 @@
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
+    <Compile Include="Controllers\OC9L00216Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
@@ -199,6 +200,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00213.css">
       <Link>Content\OC9L00213.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00216.css">
+      <Link>Content\OC9L00216.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00221.css">
       <Link>Content\OC9L00221.css</Link>
@@ -572,6 +576,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00213.js">
       <Link>Scripts\OC9L00213.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00216.js">
+      <Link>Scripts\OC9L00216.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
       <Link>Scripts\OC9L00221.js</Link>
     </Content>
@@ -904,6 +911,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00230.cshtml">
       <Link>Views\Shared\_OC9L00230.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00216\Index.cshtml">
+      <Link>Views\OC9L00216\Index.cshtml</Link>
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
