@@ -1,7 +1,4 @@
-@using Lexus.Omotenashi.Common.Constant
-@using Lexus.Omotenashi.L3Biz.Common.Enums
-@using Lexus.Omotenashi.L3Biz.Models.SC9L30332
-
+﻿
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30332Model
 
 @{
@@ -76,8 +73,8 @@
 }
 
 <div class="L30332_body">
-
-    @{ 
+    @{
+        
         const int MaxAreaCnt = 8;
 
         bool initFlg = false;
@@ -85,29 +82,33 @@
         int eightAreaIdx = 0;
         string selTFloor = "";              // 表示するフロア
 
-        if (Model.Layout.Count > 0 ) {      // レイアウト設定
+        if (Model.Layout.Count > 0)
+        {      // レイアウト設定
             selTFloor = Model.Layout[0].cdTFloor;
         }
-        
+
         // 汎用エリア 1～7を割り当てる
-        for (int i = 0; i < Model.Layout.Count; i++) 
+        for (int i = 0; i < Model.Layout.Count; i++)
         {
             bool crtHtml = false;
             if (Model.Layout[i].setNo == MaxAreaCnt) { eightAreaIdx = i; }
             if (i > MaxAreaCnt) { continue; }
-            
+
             // 同一フロア
-            if (selTFloor == Model.Layout[i].cdTFloor){
+            if (selTFloor == Model.Layout[i].cdTFloor)
+            {
                 cnt += 1;
             }
             // 違うフロア
-            else {
+            else
+            {
                 crtHtml = true;
             }
 
-            if (crtHtml == true) {
-                int iWidth = (int)(cnt * 12.4); 
-                
+            if (crtHtml == true)
+            {
+                int iWidth = (int)(cnt * 12.4);
+
                 string sWidth = iWidth.ToString() + "%;";
                 if (initFlg == false)
                 {
@@ -115,7 +116,7 @@
                     initFlg = true;
                 }
                 int j = 0;
-                for (j = 0; j < Model.tFloor.Count;j++ )
+                for (j = 0; j < Model.tFloor.Count; j++)
                 {
                     if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
                 }
@@ -163,7 +164,6 @@
                 break;
             }
         }
-            
         <!-- フロアエリア情報 --> 
         <div id="TFloor_@cdtFloor" 
             class="TFloorArea TFloor8" 
@@ -182,15 +182,23 @@
                     <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                 </div>
             </div>
+
+            @{
+                string str = "退店 ";
             <div id="btnTaiten" class="TaitenArea">
                 <div class="BtnTaiten">
-                    <div class="BtnTaiten_Title">退店</div>
-                    <div><img class="BtnTaiten_img" src="~/Image/SC9L30332/Taiten1.png"/></div>
+                    <div class="BtnTaiten_Title">@str</div>
+
+                    <div>
+                        <img class="BtnTaiten_img" src="~/Image/SC9L30332/Taiten1.png"/>
+                    </div>
                     <img class="BtnTaiten_bkimg" src="~/Image/button_blue.png"/>
                 </div>
             </div>
+                }
+
         </div>
-    }
+        }
 </div>
 
 <!-- SCエリア -->
