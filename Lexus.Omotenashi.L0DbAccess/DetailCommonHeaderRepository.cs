@@ -96,6 +96,9 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
+            // 店舗コードを格納
+            dto.CdTenpo = tenpoCd;
+
             // 前回来店情報を取得
             dto = GetLastRaitenInfo(dto);
 
@@ -229,7 +232,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    LEFT JOIN TVWL240V V240 /* 来店リストView */");
             sb.AppendLine("      ON T101.CD_RTT = V240.CD_RTT");
             sb.AppendLine("    LEFT JOIN TVWL021T T21 /* ご用命リスト */");
-            sb.AppendLine("      ON T101.CD_YOYAKU = V240.CD_YOYAKU");
+            sb.AppendLine("      ON T101.CD_YOYAKU = T21.CD_YOYAKU");
             sb.AppendLine("WHERE");
             sb.AppendLine("      T101.CD_YOYAKU = :CD_YOYAKU");
             sb.AppendLine("  AND T13.KB_ZOKUGARA = :KB_ZOKUGARA");
