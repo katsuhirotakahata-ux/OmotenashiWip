@@ -1305,6 +1305,7 @@ $(function () {
     /*エリアスクロール*/
     $(".TFloorChipArea").scroll(function () {
         L30332.dispScroll(this, '.scrollArrowUp', '.scrollArrowDown');
+        L30332.delTFloorCompanion($(this).data('tfloor'));
     });
 
     /* SCエリア */
