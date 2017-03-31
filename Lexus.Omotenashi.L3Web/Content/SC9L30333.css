@@ -15,9 +15,19 @@ body {
     vertical-align: middle;
     margin: 5px;
     width: 100%;
-    background: #036600;
-    font-size: 32px;
+    background-image: url("/image/SC9L30333/button_green1.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     justify-content: center;
+
+}
+.move-btn img {
+    height: 90%;
+}
+
+.move-btn > div {
+    flex: 0 0 auto;
+    text-shadow: -1px 1px 2px #1a681b;
 }
 
 .main {
@@ -166,6 +176,7 @@ body {
 
 #out-btn > div {
     flex: 0 0 auto;
+    text-shadow: -1px 1px 3px #336;
 }
 
 .area-chips {
@@ -174,11 +185,18 @@ body {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     overflow-y: auto;
     overflow-x: hidden;
     height: 100%;
     width: 100%;
+}
+
+.right td[colspan = "1"] .area-chips {
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    align-content: space-around;
 }
 
 .area-table {
