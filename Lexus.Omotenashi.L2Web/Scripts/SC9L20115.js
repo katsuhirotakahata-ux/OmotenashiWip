@@ -219,6 +219,10 @@ $(function () {
     //洗車待ち時間表示
     $(document).on("click", "#MngBtnCarWash", function () {
 
+        if (isOperation) {
+            return;
+        }
+
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         SC9L20117.Show(function () {
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
@@ -233,6 +237,11 @@ $(function () {
 
     // メニューボタン押下
     $(document).on("click", "#MngBtnMenu", function () {
+
+        if (isOperation) {
+            return;
+        }
+
         $("#overlay").show();
         $("#MenuListArea").show();
     });
