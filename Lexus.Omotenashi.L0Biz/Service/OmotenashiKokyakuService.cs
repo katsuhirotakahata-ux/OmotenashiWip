@@ -139,18 +139,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         string[] fullname = siyosyaKn.Split(' ');
                         string firstname = fullname[0];
                         string secondname = string.Empty;
-      
-                        if (fullname.Count() > 1)
+
+                        foreach (var item in fullname)
                         {
-                            secondname = fullname[1];
-                            if (fullname.Count() > 2)
+
+                            if (item.Length > 30)
                             {
-                                secondname += fullname[2];
+                                //要素が30文字を超える場合は、単純分割
+                                firstname = siyosyaKn.Substring(0, 30);
+                                secondname = siyosyaKn.Substring(30);
+                                break;
                             }
                         }
 
-                        update.KnOkyakuse = firstname;
-                        update.KnOkyakume = secondname;
+                        if (secondname.Equals(string.Empty))
+                        {
+                            if (fullname.Count() > 2)
+                            {
+                                //要素が2を超える場合は、単純分割
+                                firstname = siyosyaKn.Substring(0, 30);
+                                secondname = siyosyaKn.Substring(30);
+                            }
+                            else
+                            {
+                                secondname = fullname[1];
+                            }
+                        }
+
+                        update.KnOkyakuse = firstname.Trim();
+                        update.KnOkyakume = secondname.Trim();
                     }
                     else
                     {
@@ -176,7 +193,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // おもてなし顧客基本を新規作成
                     this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(update));
 
-                    //顧客関連性を登録
+                    //顧客関連性を削除して登録
+                    this.DbContext.OmotenashiKokyaku.DeleteTVWL013T(CdVcl, CdCstmr);
                     this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, update.CdCstmr);
                 }
 
@@ -201,7 +219,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
-        public string CreateUpdate(OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha) 
+        public string CreateUpdate(OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha)
         {
             // 引数チェック
             // 名義人用・使用者用共に未設定の場合
@@ -247,7 +265,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Invalid value of argument [CdCstmr]");
             }
-            if (!string.IsNullOrEmpty(KjSyamei)) {
+            if (!string.IsNullOrEmpty(KjSyamei))
+            {
                 KjSyamei = ToDBC(KjSyamei).ToUpper();
             }
 
@@ -256,7 +275,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (!string.IsNullOrEmpty(CdKaisya) && !string.IsNullOrEmpty(CdTenpo))
             {
-                this.DbContext.NotifyVisitRepository.GetHanbaitenCode(CdKaisya, CdTenpo,ref hanbaitnCd,ref lexhanCd);
+                this.DbContext.NotifyVisitRepository.GetHanbaitenCode(CdKaisya, CdTenpo, ref hanbaitnCd, ref lexhanCd);
             }
 
             string kbType = "";
@@ -276,7 +295,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else if (KbSyutokuMoto == "1")
             {
                 var reg = new System.Text.RegularExpressions.Regex("^[LlＬｌ]");
-                var isL = reg.IsMatch(string.IsNullOrWhiteSpace(KjSyamei)?string.Empty:KjSyamei);
+                var isL = reg.IsMatch(string.IsNullOrWhiteSpace(KjSyamei) ? string.Empty : KjSyamei);
 
                 if (KbSyryskbt == "6")
                 {
@@ -384,7 +403,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 名義人情報を作成又は更新
         /// </summary>
         /// <param name="Kokyaku">おもてなし_顧客基本Model(名義人用)</param>
-        private void CreateUpdateMeigininData(OmotenashiKokyakuModel Kokyaku) 
+        private void CreateUpdateMeigininData(OmotenashiKokyakuModel Kokyaku)
         {
             if (Kokyaku.CdCstmr == 0)
             {
@@ -438,7 +457,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 顧客IDを新規採番
                 Siyosha.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr();
-                
+
                 // 名義人の顔情報を引き継ぐ
                 TVWL010TDTO dto = ConvertDTO(Siyosha);
                 dto.CdKaotoroku = Kokyaku.CdKaotoroku;
@@ -471,7 +490,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>おもてなし_顧客基本DTO</returns>
         private TVWL010TDTO ConvertDTO(OmotenashiKokyakuModel target)
         {
-            return new TVWL010TDTO() {
+            return new TVWL010TDTO()
+            {
                 CdCstmr = target.CdCstmr,
                 CdDcstmr = target.CdDcstmr,
                 CdKaisya = target.CdKaisya,
@@ -490,7 +510,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaotoroku = target.CdKaotoroku,
                 MjSkaoimg = target.MjSkaoimg,
                 MjLkaoimg = target.MjLkaoimg,
-                MjRtmemo = target.MjRtmemo 
+                MjRtmemo = target.MjRtmemo
             };
         }
 
@@ -520,7 +540,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="str"></param>
         /// <returns></returns>
-        private string Trim(string str) {
+        private string Trim(string str)
+        {
             if (string.IsNullOrEmpty(str))
             {
                 return string.Empty;

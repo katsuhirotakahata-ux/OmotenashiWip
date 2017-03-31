@@ -15,7 +15,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// お好み
         /// </summary>
         public string Okonomi;
-        
+
+        /// <summary>
+        /// 呈茶実績動作モード（1:参照、2:編集）
+        /// </summary>
+        public string ModeC { get; set; }
+
         /// <summary>
         /// 呈茶実績リスト
         /// </summary>
