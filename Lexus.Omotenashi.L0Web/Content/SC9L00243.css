@@ -177,7 +177,7 @@
 	width: 836px;
 	height: 436px;
 	overflow-x: hidden;
-	overflow-y: scroll;
+	overflow-y: auto;
 }
 .detailsbox-reservation .reservation-rightbox ui {}
 .detailsbox-reservation .reservation-rightbox li {
@@ -250,7 +250,7 @@
 .detailsbox-comstore .listBox{
 	width: 499px;
 	height: 199px;
-	overflow-x: scroll;
+	overflow-x: auto;
 }
 .detailsbox-comstore table {
 	overflow-x: auto;
@@ -367,7 +367,7 @@
 .detailsbox-tea .tableBox {
 	width: 819px;
 	height: 145px;
-	overflow-x: scroll;
+	overflow-x: auto;
 	overflow-y: hidden;
 }
 .detailsbox-tea .tableBox table{
