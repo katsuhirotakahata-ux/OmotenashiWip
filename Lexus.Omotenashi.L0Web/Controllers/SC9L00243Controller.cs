@@ -212,22 +212,25 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 }
 
                 // 呈茶実績登録
-                CommonParameter cp = new CommonParameter(FuncId)
+                if (customerTeicyaInfoList.Count > 0)
                 {
-                    cdKaisya = UserInfo.CdKaisya,
-                    cdTenpo = UserInfo.CdSyozoTen
-                };
+                    CommonParameter cp = new CommonParameter(FuncId)
+                    {
+                        cdKaisya = UserInfo.CdKaisya,
+                        cdTenpo = UserInfo.CdSyozoTen
+                    };
 
-                ServingResultInfo servingResultInfo = new ServingResultInfo()
-                {
-                    RttCd = data.Json.RttId,
-                    RchipNo = data.ChipNo,
-                    TAreaCd = string.Empty,
-                    TableNo = string.Empty,
-                    CustomerTeicyaInfoArray = customerTeicyaInfoList.ToArray()
-                };
+                    ServingResultInfo servingResultInfo = new ServingResultInfo()
+                    {
+                        RttCd = data.Json.RttId,
+                        RchipNo = data.ChipNo,
+                        TAreaCd = string.Empty,
+                        TableNo = string.Empty,
+                        CustomerTeicyaInfoArray = customerTeicyaInfoList.ToArray()
+                    };
 
-                l0Context.TeicyaService.SetJisseki(cp, servingResultInfo);
+                    l0Context.TeicyaService.SetJisseki(cp, servingResultInfo);
+                }
 
                 // お好み更新
                 l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
