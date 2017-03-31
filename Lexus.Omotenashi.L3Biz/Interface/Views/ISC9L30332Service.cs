@@ -105,14 +105,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        IEnumerable<STAFF> GetStaffData(CommonParameter cp);
+        //IEnumerable<STAFF> GetStaffData(CommonParameter cp);
 
         /// <summary>
         /// スタッフ情報取得
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        List<STAFF> GetStaffDataList(CommonParameter cp);
+        List<STAFF> GetStaffData(CommonParameter cp, string scCode = null);
 
         /// <summary>
         /// 担当SC紐づけ情報
