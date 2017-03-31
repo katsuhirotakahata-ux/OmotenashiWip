@@ -826,16 +826,16 @@ function OpenDetail(targetChip) {
             "1", // 呈茶実績登録動作モード（1:参照、2:編集）
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-                $('#overlay').show();
+                $('#PopOverlay').show();
             },
             function () {
-                $('#overlay').hide();
+                $('#PopOverlay').hide();
                 // エリア更新
                 ReloadAll();
                 isOperation = false;
             },
             function () {
-                $('#overlay').hide();
+                $('#PopOverlay').hide();
                 // エリア更新
                 ReloadAll();
                 isOperation = false;
