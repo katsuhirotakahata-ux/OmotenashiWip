@@ -168,6 +168,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             // AppleWatchへの通知処理
                             SendPushToAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
                             break;
+                        case "VisitChipDelete":
+                            // AppleWatchへの通知処理
+                            SendPushToSC9L20115AndAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, cameraCode, raitenTutiId);
+                            break;
                         default:
                             // 上記以外へ通知処理
                             SendPushCommon(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, null);
@@ -391,6 +395,30 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // Push通知
             SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
         }
+
+        /// <summary>
+        /// SC9L20115 来店表示(管理モニター)とAppleWatchへの通知処理
+        /// </summary>
+        /// <param name="svcCon">L0ServiceContext</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        /// <param name="cameraCode">ゲートカメラコード</param>
+        private void SendPushToSC9L20115AndAppleWatch(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, string cameraCode, decimal raitenTutiId)
+        {
+            // パラメータ作成
+            Dictionary<string, string> param = new Dictionary<string, string>();
+
+            // ゲートカメラコード
+            param.Add("CAMERACODE", cameraCode);
+
+            // 来店通知ID
+            param.Add("TUTI", raitenTutiId.ToString());
+
+            // Push通知
+            SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
+        }
+        
         #endregion
 
         #endregion
