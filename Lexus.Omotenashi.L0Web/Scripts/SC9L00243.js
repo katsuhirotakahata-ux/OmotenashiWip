@@ -294,7 +294,13 @@ SC9L00243.reloadTeicya = function () {
             for (var k in SC9L00243.teicyaJsonObj[i].teicyaInfo) {
                 // 顧客IDが同じ人の飲み物を出力
                 if (SC9L00243.jsonObj.KyakuList[j].KokyakuId == SC9L00243.teicyaJsonObj[i].teicyaInfo[k].cstmrId) {
-                    tag += "<td>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                    var className = '';
+                    if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
+                        className = 'honnin Ellipsis';
+                    } else {
+                        className = 'douhan01 Ellipsis';
+                    }
+                    tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
                     output = true;
                 }
             }
@@ -340,6 +346,8 @@ SC9L00243.commit = function () {
     var dfd = jQuery.Deferred();
     var data = {
         CdRtt: SC9L00243.rttId,
+        ChipNo: SC9L00243.chipNo,
+        ModeC: SC9L00243.modeC,
         CstmrCd: SC9L00243.cstmrCd,
         Teicya: {
             Okonomi: $('#okonomiEdit').val()

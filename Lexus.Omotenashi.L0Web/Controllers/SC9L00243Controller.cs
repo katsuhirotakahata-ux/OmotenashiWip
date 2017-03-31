@@ -212,22 +212,25 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 }
 
                 // 呈茶実績登録
-                CommonParameter cp = new CommonParameter(FuncId)
+                if (customerTeicyaInfoList.Count > 0)
                 {
-                    cdKaisya = UserInfo.CdKaisya,
-                    cdTenpo = UserInfo.CdSyozoTen
-                };
+                    CommonParameter cp = new CommonParameter(FuncId)
+                    {
+                        cdKaisya = UserInfo.CdKaisya,
+                        cdTenpo = UserInfo.CdSyozoTen
+                    };
 
-                ServingResultInfo servingResultInfo = new ServingResultInfo()
-                {
-                    RttCd = data.Json.RttId,
-                    RchipNo = data.ChipNo,
-                    TAreaCd = string.Empty,
-                    TableNo = string.Empty,
-                    CustomerTeicyaInfoArray = customerTeicyaInfoList.ToArray()
-                };
+                    ServingResultInfo servingResultInfo = new ServingResultInfo()
+                    {
+                        RttCd = data.Json.RttId,
+                        RchipNo = data.ChipNo,
+                        TAreaCd = string.Empty,
+                        TableNo = string.Empty,
+                        CustomerTeicyaInfoArray = customerTeicyaInfoList.ToArray()
+                    };
 
-                l0Context.TeicyaService.SetJisseki(cp, servingResultInfo);
+                    l0Context.TeicyaService.SetJisseki(cp, servingResultInfo);
+                }
 
                 // お好み更新
                 l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
@@ -238,6 +241,17 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 this.Context.Success();
 
+                // PUSH送信
+                Dictionary<string, string> Params = new Dictionary<string, string>();
+                if (data.ModeC != "2")
+                {
+                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+                }
+                else
+                {
+                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+                }
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return "({" + "\"ResultCode\":" + "\"OK\"" + "})";
@@ -245,7 +259,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex);
-                return "({" + "\"Message\":" + "\"" + ex.Message + "\"})";
+                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + ex.Message + "\"" + "})";
             }
         }
 
@@ -328,6 +342,24 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 return result;
             }
             return 0;
+        }
+
+        /// <summary>
+        /// 通知送信処理
+        /// </summary>
+        private void SendNotify(string pushId, string KaisyaCd, string TenpoCd, Dictionary<string, string> param)
+        {
+            try
+            {
+                // 通知送信
+                L0ServiceContext context = new L0ServiceContext(FuncId);
+                context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
+                Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
         }
 
         #endregion
