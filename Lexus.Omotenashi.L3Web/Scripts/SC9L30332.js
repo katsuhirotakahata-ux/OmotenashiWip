@@ -44,7 +44,9 @@ var L30332Const;
 
         FLOOR_HEIGHT: '855px',                   // フロアの表示域（高さ）の指定
 
-        FLOOR8_HEIGHT: '660px'                   // 画面右端の表示域（高さ）の指定
+        FLOOR8_HEIGHT: '660px',                  // 画面右端の表示域（高さ）の指定
+
+        CHIP_SIZE: 80,
     },
 
     /**
@@ -263,6 +265,7 @@ var L30332Const;
             if (chip != undefined && chip != null) {
                 chip.remove();
                 L30332.delTFloorCompanion(chip.data('floor-code'));
+                L30332.dispScroll(L30332.GetTFloorChipId(chip.data('floor-code'))[0], '.scrollArrowUp', '.scrollArrowDown');
             }
         },
 
@@ -306,7 +309,6 @@ var L30332Const;
             var el = $(tFloorChipArea).get(0);
             el.innerHTML = el.innerHTML;
 
-
             //フロアスクロールボタン表示/非表示判定
             if (L30332.judgeDispArrowDown(el)) {
                 L30332.changeDispDom($(tFloorChipArea).siblings(".scrollArrowDown"), true);
@@ -326,6 +328,9 @@ var L30332Const;
             // htmlの再描画
             var el = $($("#ScAreaList")).get(0);
             el.innerHTML = el.innerHTML;
+
+            // スクロール
+            L30332.dispScroll($("#ScAreaList")[0], '.ScScrollUp', '.ScScrollDown');
         },
 
         // プッシュ通知受信処理
@@ -817,45 +822,80 @@ var L30332Const;
                 $("#scArea").animate({ "right": "-240px" }, "fast",
                     function () {
                         //L30332.changeDisp("ScTitle", false);
-                        L30332.changeDisp("ScAreaList", false);
+                        L30332.changeDisp("#ScAreaList", false);
+                        L30332.changeDisp(".ScScrollUp", false);
+                        L30332.changeDisp(".ScScrollDown", false);
                     });
             } else {
                 // SCエリアを開く
                 $("#scArea").animate({ "right": "0px" }, "fast");
-                L30332.changeDisp("ScTitle", true);
-                L30332.changeDisp("ScAreaList", true);
+                L30332.changeDisp("#ScTitle", true);
+                L30332.changeDisp("#ScAreaList", true);
+                //L30332.changeDisp(".ScScrollUp", true);
+                //L30332.changeDisp(".ScScrollDown", true);
+                L30332.dispScroll($("#ScAreaList")[0], '.ScScrollUp', '.ScScrollDown');
             }
         },
 
         // 表示切替
-        changeDisp: function (id, flag) {
+        changeDisp: function (dom, flag) {
             if (flag) {
-                $("#" + id).css("display", "");
+                $(dom).css("display", "");
             } else {
-                $("#" + id).css("display", "none");
-            }},
-
-            // 表示切替(DOM指定)
-            changeDispDom: function (dom, flag) {
-                if (flag) {
-                    $(dom).css("display", "block");
-                } else {
-                    $(dom).css("display", "none");
-                }
-            },
-            //下スクロールボタン表示判定
-            judgeDispArrowDown: function (tFloorChipArea) {
-                //チップ表示前のチップ表示エリアの高さ
-                var initFloorHeight = $(tFloorChipArea).height();
-                //チップ表示後のチップ表示エリアの高さ
-                var ChipDispFloorHeight = tFloorChipArea.scrollHeight;
-                if (initFloorHeight < ChipDispFloorHeight) {
-                    return true;
-                } else {
-                    return false;
-                }
+                $(dom).css("display", "none");
             }
+        },
+
+        // 表示切替(DOM指定)
+        changeDispDom: function (dom, flag) {
+            if (flag) {
+                $(dom).css("display", "block");
+            } else {
+                $(dom).css("display", "none");
+            }
+        },
+        //下スクロールボタン表示判定
+        judgeDispArrowDown: function (tFloorChipArea) {
+            //チップ表示前のチップ表示エリアの高さ
+            var initFloorHeight = $(tFloorChipArea).height();
+            //チップ表示後のチップ表示エリアの高さ
+            var ChipDispFloorHeight = tFloorChipArea.scrollHeight;
+            if (initFloorHeight < ChipDispFloorHeight) {
+                return true;
+            } else {
+                return false;
+            }
+        },
         
+        // 対象のフロアをスクロール
+        onbtnScroll: function (tFloor, move) {
+            var obj = L30332.GetTFloorChipId(tFloor);
+            if (obj != null && obj != undefined) {
+                obj.animate({ scrollTop: (obj.scrollTop() + move) }, "fast");
+                L30332.delTFloorCompanion(tFloor);
+            }
+        },
+        
+        // スクロールバーの制御
+        dispScroll: function (obj, up, down) {
+            // スクロールされたピクセル数
+            var scroll = obj.scrollTop;
+            // スクロール範囲の最大のピクセル数
+            var range = obj.scrollHeight - obj.offsetHeight;
+
+            if (scroll >= range) {
+                L30332.changeDispDom($(obj).siblings(down), false);
+            }
+            if (scroll == 0) {
+                L30332.changeDispDom($(obj).siblings(up), false);
+            }
+            if (scroll != 0) {
+                L30332.changeDispDom($(obj).siblings(up), true);
+            }
+            if (scroll < range) {
+                L30332.changeDispDom($(obj).siblings(down), true);
+            }
+        },
     };
 
     /**
@@ -1218,6 +1258,7 @@ $(function () {
         L30332.onbtnScArea();
     })
 
+
     /* SCエリアへドロップ */
     $("#ScAreaList").droppable({
         accept: ".L30337-divChip",
@@ -1252,29 +1293,24 @@ $(function () {
         }
     });
 
-    /*エリアスクロール*/
 
-    $(".TFloorChipArea").scroll(function () {
-        // スクロールされたピクセル数
-        var scroll = this.scrollTop;
-        // スクロール範囲の最大のピクセル数
-        var range = this.scrollHeight - this.offsetHeight;
-
-
-        if (scroll >= range) {
-            L30332.changeDispDom($(this).siblings(".scrollArrowDown"),false);
-        }
-        if (scroll == 0) {
-            L30332.changeDispDom($(this).siblings(".scrollArrowUp"), false);
-        }
-        if (scroll != 0) {
-            L30332.changeDispDom($(this).siblings(".scrollArrowUp"), true);
-        }
-        if (scroll < range) {
-            L30332.changeDispDom($(this).siblings(".scrollArrowDown"), true);
-        }
+    /* スクロールバー移動 */
+    $(".scrollArrowUp").on("click", function () {
+        L30332.onbtnScroll($(this).data("tfloor"), -L30332Const.CHIP_SIZE);
     });
-    
+
+    $(".scrollArrowDown").on("click", function () {
+        L30332.onbtnScroll($(this).data("tfloor"), L30332Const.CHIP_SIZE);
+    });
+
+    /*エリアスクロール*/
+    $(".TFloorChipArea").scroll(function () {
+        L30332.dispScroll(this, '.scrollArrowUp', '.scrollArrowDown');
+    });
+
+    $("#ScAreaList").scroll(function () {
+        L30332.dispScroll(this , '.ScScrollUp', '.ScScrollDown');
+    });
     
     // 警告ダイアログが表示時にチップがクリックされた時の処理
     L30337.RecognizeWarning = L30332.onbtnChipClickWarning;
