@@ -441,6 +441,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
+
+        /// <summary>
+        /// コピーチップを削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipno"></param>
+        /// <returns></returns>
+        public int DelVisitorCopyChip(CommonParameter cp, decimal rttCd, decimal chipno) 
+        { 
+            Log.Trace(cp.TraceProgress("SetChipDataMerge"));
+            int cnt = DbContext.VisitorChipRepository.DeleteChildChip(cp.cdKaisya, cp.cdTenpo, rttCd, chipno);
+            if (cnt == 0) 
+            {
+                throw new ApplicationException(string.Format("CopyChip Delete Err pram=[rtt:{0}, chipno:{1}]", rttCd, chipno));
+            }
+            return 0;
+        }
+
+
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力

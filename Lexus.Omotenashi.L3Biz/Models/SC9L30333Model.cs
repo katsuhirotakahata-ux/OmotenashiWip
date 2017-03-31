@@ -14,6 +14,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     {
         public string CdKaisya { get; set; }
         public string CdTenpo { get; set; }
+        public string FloorCd { get; set; }
 
         /// <summary>
         /// 選択タブ用モデル
@@ -59,7 +60,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public class Floor
         {
+            public string FloorCd { get; set; }
             public bool ShowOutButton { get; set; }
+        }
+
+        /// <summary>
+        /// チップリスト
+        /// </summary>
+        public class Chips
+        {
+            public List<SC9L30337Model> List { get; set; }
         }
 
         /// <summary>

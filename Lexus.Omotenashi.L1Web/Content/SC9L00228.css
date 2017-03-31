@@ -161,6 +161,10 @@ body {
       margin: 6px 4px;
     }
 
+  .detailsbox-purpose02 table tr td {
+    vertical-align: top;
+  }
+
 .purpose-button {
   display: none;
   background: none;

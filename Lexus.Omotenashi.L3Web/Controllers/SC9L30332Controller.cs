@@ -30,12 +30,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
-        #region ローカル変数
+        #region ローカル変数/定数
+        /// <summary>
+        /// 共通パラメータ
+        /// </summary>
         private CommonParameter cp = null;
         private void SetCommonParam(string func)
         {
             cp = new CommonParameter(func, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
         }
+
+        /// <summary>
+        /// 外出エリア移動かの区分
+        /// </summary>
+        private const string VISITOR_MOVE_OUT_NONE = "0";
+        private const string VISITOR_MOVE_OUT = "1";
         #endregion
 
         #region ローカルクラス
@@ -260,8 +269,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         [HttpPost]
         public ActionResult SetMoveVisitor(string rttid, string chipNo, 
-                                           string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, 
-                                           string tsiji)
+                                           string orgTFloor, string orgTArea, string dstTFloor, string dstTArea,
+                                           string flgTaiten, string outTime)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -278,6 +287,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 this.Context.Start();
 
+                // 戻り時間入力
+                DateTime cnvOutTime;
+                if (flgTaiten == VISITOR_MOVE_OUT && DateTime.TryParse(outTime, out cnvOutTime)) 
+                {
+                    // 戻り時間入力
+                    SetOutReturnTime(l0context, rtt, cnvOutTime);
+                }
+
+                // お客様移動登録
                 var va = new VisitorAreaInfo();
                 va.RttCd = decimal.Parse(rttid);
                 va.ChipNo = Int32.Parse(chipNo);
@@ -306,6 +324,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Trace(cp.TraceEnd());
             return Json(ret);
+        }
+
+        /// <summary>
+        /// 外出戻り時間の登録
+        /// </summary>
+        /// <param name="rtt"></param>
+        /// <param name="outTime"></param>
+        /// <returns></returns>
+        private void SetOutReturnTime(L0ServiceContext l0context, decimal rtt, DateTime outTime) 
+        {
+            // 戻り時間を登録する
+            string date = outTime.ToString("yyyyMMdd");
+            string time = outTime.ToString("HHmm");
+            string ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rtt, date, time, null, null);
+            if (int.Parse(ret) != ReturnCode.SUCCESS)
+            {
+                throw new ApplicationException(string.Format("Set OutReturnTime Update, rtt:{0}, day:{1}, time:{2}", rtt, date, time));
+            }
         }
 
         /// <summary>
@@ -463,6 +499,44 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Trace(cp.TraceEnd());
             return Json(ret);
+        }
+
+        /// <summary>
+        /// 再呈茶応答
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetTeicyaResponce(decimal rttId, int chipNo)
+        {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+
+                ServingInstructInfo sevInfo = new ServingInstructInfo();
+                sevInfo.rttCd = rttId;
+                sevInfo.chipNo = chipNo;
+                sevInfo.instructKbn = L3Constant.DB.KB_TSIJI.CHECKED;
+
+                // 再呈茶応答
+                var ret = l0context.TeicyaService.SetSiji(cp.cdKaisya, cp.cdTenpo, new ServingInstructInfo[]{sevInfo} );
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
         }
         #endregion
 

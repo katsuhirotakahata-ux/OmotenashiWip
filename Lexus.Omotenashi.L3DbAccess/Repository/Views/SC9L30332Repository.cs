@@ -245,6 +245,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     ON L240V.CD_RTT = L310T.CD_RTT      ");
             sql.AppendLine("     AND L310T.KB_DELETE = '0'           ");
             sql.AppendLine("     AND L310T.DD_TAITEN IS NULL         ");
+            sql.AppendLine("     AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')    ");
             sql.AppendLine("LEFT JOIN TVWL301M L301M");
             sql.AppendLine("     ON L310T.CD_KAISYA = L301M.CD_KAISYA");
             sql.AppendLine("     AND L310T.CD_TENPO = L301M.CD_TENPO");

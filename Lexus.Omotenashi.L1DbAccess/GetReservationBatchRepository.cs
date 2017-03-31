@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.DbUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
@@ -1204,6 +1205,49 @@ namespace Lexus.Omotenashi.L1DbAccess
             CommonUtil.SetDTOListValueFromDataTable<ReservationDeleteCheckDTO> (list, dt);
 
             return list;
+        }
+
+        /// <summary>
+        /// サービス飛び込みの来店通知IDを取得します
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="CD_Cstmr">顧客ID</param>
+        /// <param name="CD_Vcl">車両ID</param>
+        /// <returns>来店通知ID</returns>
+        public string GetWalkInServiceId(string CD_Kaisya, string CD_Tenpo, string CD_Cstmr, string CD_Vcl)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT CD_RTT");
+            sb.AppendLine("  FROM TVWL225T");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine("   AND (DT_UKETSIKE > :DT_TODAY");
+            sb.AppendLine("    OR DT_UKETSIKE < :DT_NEXTDAY)");
+            sb.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
+            sb.AppendLine("   AND CD_VCL = :CD_VCL");
+            sb.AppendLine("   AND CD_UMOKUTEKI = :CD_UMOKUTEKI");
+            sb.AppendLine("   AND DT_TAITEN IS NULL");
+
+            DateTime toDay = DateTime.Now;
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", CD_Kaisya);
+            command.Add(":CD_TENPO", CD_Tenpo);
+            command.Add(":DT_TODAY", toDay.ToString("yyyy/MM/dd"));
+            command.Add(":DT_NEXTDAY", toDay.AddDays(1).ToString("yyyy/MM/dd"));
+            command.Add(":CD_CSTMR", CD_Cstmr);
+            command.Add(":CD_VCL", CD_Vcl);
+            command.Add(":CD_UMOKUTEKI", L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            return dt.Rows[0].Field<string>(0);
         }
 
         /// <summary>

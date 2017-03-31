@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index()
         {
             var cp = CommonParam;
-            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+            Log.Trace(cp.TraceStart());
 
             try
             {
@@ -79,6 +79,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var model = new SC9L30333Model();
                 model.CdKaisya = cp.cdKaisya;
                 model.CdTenpo = cp.cdTenpo;
+                model.FloorCd = FloorCd;
                 model.ShowOutButton = floor.ShowOutButton;
 
                 // タブ
@@ -102,57 +103,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     }
                 }
 
-                // 来店者情報取得
-                var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
-                //var visitors = new List<SC9L30337Model>();
-                //visitors.Add(new SC9L30337Model()
-                //{
-                //    ChipNo = 1,
-                //    Id = 1,
-                //    ChipType = "1",
-                //    Name = "テスト 名",
-                //    AreaCode = "03",
-                //    TableNo = "01"
-                //});
-
-                // エリア単位にチップをグループ化
-                foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
-                {
-                    // 所属エリアを取得
-                    var ga = model.Areas.SingleOrDefault(a => a.Id == areaGroup.Key);
-                    if (ga != null)
-                    {
-                        // テーブル枠を表示する
-                        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
-                        {
-                            // テーブル単位にチップをグループ化
-                            foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
-                            {
-                                var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
-                                if (gt != null)
-                                {
-                                    gt.Chips = tableGroup
-                                        .OrderByDescending(row => row.IsCompleted)
-                                        .ThenByDescending(row => row.OutTime)
-                                        .ThenByDescending(row => row.InTime)
-                                        .ThenBy(row => row.ChipType)
-                                        .ToList();
-                                }
-                            }
-                        }
-                        else
-                        {
-                            if (ga.Tables.Count() == 0)
-                            {
-                                var table = new Table();
-                                table.Area = areaGroup.Key;
-                                ga.Tables.Add(table);
-                            }
-                            ga.Tables[0].Chips = areaGroup.ToList();
-                        }
-                    }
-                }
-
                 // レイアウト取得
                 var layoutId = Context.SC9L30333.GetLayoutId(cp, UserInfo.CdSyain);
                 model.Layout = Context.SC9L30333.GetLayout(cp, floorCd, layoutId);
@@ -167,14 +117,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 移動ボタン取得
                 model.Buttons = Context.SC9L30333.GetButtons(cp, floorCd);
+                
+                cp.GetSettingMaster(PgConst.L03, new L0ServiceContext(FUNC_ID, Context));
+                ViewBag.AutoRefreshInterval = cp.GetDbSettingVal(PgConst.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
                 return View(model);
             }
             catch (Exception ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return View(new SC9L30333Model());
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
             }
         }
 
@@ -186,61 +142,70 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAreaData(string areaCd)
         {
             var cp = CommonParam;
-            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+            Log.Trace(cp.TraceStart(areaCd));
 
-            // フロア
-            var floorCd = FloorCd;
-
-            // エリア取得
-            var areas = Context.SC9L30333.GetAreaData(cp, floorCd).ToList();
-
-            // テーブル取得
-            var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
-            foreach (var group in tables.GroupBy(t => t.Area))
+            try
             {
-                var a = areas.SingleOrDefault(row => row.Id == group.Key);
-                if (null != a)
-                {
-                    var list = group.ToList();
+                // フロア
+                var floorCd = FloorCd;
 
-                    a.Tables = list;
-                }
-            }
+                // エリア取得
+                var areas = Context.SC9L30333.GetAreaData(cp, floorCd).ToList();
 
-            // 来店者情報取得
-            var visitors = Context.SC9L30333.GetVisitorInArea(cp, areaCd);
-            foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
-            {
-                foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
+                // テーブル取得
+                var tables = Context.L3Visitor.GetAreaTableMaster(FUNC_ID, cp);
+                foreach (var group in tables.GroupBy(t => t.Area))
                 {
-                    var ga = areas.SingleOrDefault(a => a.Id == areaGroup.Key);
-                    if (ga != null)
+                    var a = areas.SingleOrDefault(row => row.Id == group.Key);
+                    if (null != a)
                     {
-                        if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
+                        var list = group.ToList();
+
+                        a.Tables = list;
+                    }
+                }
+
+                // 来店者情報取得
+                var visitors = Context.SC9L30333.GetVisitorInArea(cp, areaCd);
+                foreach (var areaGroup in visitors.GroupBy(v => v.AreaCode))
+                {
+                    foreach (var tableGroup in areaGroup.GroupBy(v => v.TableNo))
+                    {
+                        var ga = areas.SingleOrDefault(a => a.Id == areaGroup.Key);
+                        if (ga != null)
                         {
-                            var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
-                            if (gt != null)
+                            if (ga.DispCapaMode != L3Constant.DB.KB_DISPCAPA.NONE)
                             {
-                                gt.Chips = tableGroup.ToList();
+                                var gt = ga.Tables.SingleOrDefault(t => t.Id == tableGroup.Key);
+                                if (gt != null)
+                                {
+                                    gt.Chips = tableGroup.ToList();
+                                }
                             }
-                        }
-                        else
-                        {
-                            if (ga.Tables.Count() == 0)
+                            else
                             {
-                                var table = new Table();
-                                table.Area = areaGroup.Key;
-                                ga.Tables.Add(table);
+                                if (ga.Tables.Count() == 0)
+                                {
+                                    var table = new Table();
+                                    table.Area = areaGroup.Key;
+                                    ga.Tables.Add(table);
+                                }
+                                ga.Tables[0].Chips = ga.Tables[0].Chips.Concat(tableGroup).ToList();
                             }
-                            ga.Tables[0].Chips = ga.Tables[0].Chips.Concat(tableGroup).ToList();
                         }
                     }
                 }
+                return PartialView("Area", areas.First());
             }
-
-            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
-
-            return PartialView("Area", areas.First());
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString());
+                return new EmptyResult();
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
         }
 
         /// <summary>
@@ -251,7 +216,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         public ActionResult GetTableData(string areaCd, string tableId)
         {
-            return PartialView("Table", new Table());
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart(areaCd));
+
+            try
+            {
+                return PartialView("Table", new Table());
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString());
+                return new EmptyResult();
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
         }
 
         /// <summary>
@@ -266,21 +246,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             if (Request.IsAjaxRequest())
             {
                 var cp = CommonParam;
-                Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+                Log.Trace(cp.TraceStart());
 
                 SC9L30337Model model = null;
                 try
                 {
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
+                    return PartialView("_SC9L30337", model);
                 }
                 catch (Exception ex)
                 {
-                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                    Log.Error(cp.TraceProgress(ex.ToString()));
+                    return new EmptyResult();
                 }
-
-                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
-
-                return PartialView("_SC9L30337", model);
+                finally
+                {
+                    Log.Trace(cp.TraceEnd());
+                }
             }
             else
             {
@@ -288,20 +270,70 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 全来店者情報取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetAllVisitor(string floorCd)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                // 来店者情報取得
+                var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
+
+                var model = new Chips();
+
+                model.List = visitors.ToList();
+
+                return PartialView("Chips", model);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return new EmptyResult();
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+        
+        /// <summary>
+        /// 同伴者リスト取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult GetCompanionData(decimal rttId, int chipNo)
         {
             if (Request.IsAjaxRequest())
             {
                 var cp = CommonParam;
-                Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+                Log.Trace(cp.TraceStart());
 
-                var model = new SC9L30337Model();
-                model.Id = rttId;
-                model.ChipNo = chipNo;
-                model.Companions = Context.SC9L30333.GetCompanions(cp, rttId, chipNo);
+                try
+                {
+                    var model = new SC9L30337Model();
+                    model.Id = rttId;
+                    model.ChipNo = chipNo;
+                    model.Companions = Context.SC9L30333.GetCompanions(cp, rttId, chipNo);
 
-                return PartialView("_SC9L30337_PopUp", model);
+                    return PartialView("_SC9L30337_PopUp", model);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(cp.TraceProgress(ex.ToString()));
+                    return new EmptyResult();
+                }
+                finally
+                {
+                    Log.Trace(cp.TraceEnd());
+                }
             }
             else
             {
@@ -309,17 +341,35 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// チップの所属エリアを取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult GetChipArea(decimal rttId, int chipNo)
         {
             if (Request.IsAjaxRequest())
             {
                 var cp = CommonParam;
-                Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+                Log.Trace(cp.TraceStart());
 
-                SC9L30337Model model = Context.SC9L30333.GetChipArea(cp, rttId, chipNo);
+                try
+                {
+                    SC9L30337Model model = Context.SC9L30333.GetChipArea(cp, rttId, chipNo);
 
-                return Json(model);
+                    return Json(model);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(cp.TraceProgress(ex.ToString()));
+                    return new EmptyResult();
+                }
+                finally
+                {
+                    Log.Trace(cp.TraceEnd());
+                }
             }
             else
             {
@@ -337,7 +387,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea)
         {
             var cp = CommonParam;
-            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
+            Log.Trace(cp.TraceStart());
 
             try
             {
@@ -346,16 +396,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.ChipNo = chipNo;
                 va.TAreaCd = toArea;
                 va.TSijiFlag = false;
-                
+
                 var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, cp.cdKaisya, cp.cdTenpo));
                 return Json(ret);
             }
             catch (Exception ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
             }
         }
 
@@ -427,7 +480,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 
+        /// チップコピー
         /// </summary>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
@@ -448,7 +501,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
             }
             finally
@@ -457,6 +510,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult MergeChip(decimal rttId, int chipNo, string areaCd)
         {
@@ -471,7 +531,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
             }
             finally
@@ -480,6 +540,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 作業報告完了
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="delayCheck"></param>
+        /// <param name="compCheck"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult SetWorkCompleteStatus(decimal rttId, int chipNo, string delayCheck, string compCheck)
         {
@@ -496,6 +564,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
             }
             finally
@@ -504,6 +573,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 再呈茶指示
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult CheckTsiji(decimal rttId, int chipNo)
         {
@@ -520,6 +595,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
             }
             finally
@@ -528,6 +604,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 戻り時間登録
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="time"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult SetReturnTime(decimal rttId, DateTime time)
         {
@@ -544,6 +626,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
                 return Json(-1);
             }
             finally
