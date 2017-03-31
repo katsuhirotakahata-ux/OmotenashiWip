@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -252,6 +253,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         public const string CHIP_NO = "ChipNo";
 
         /// <summary>
+        /// チップID
+        /// </summary>
+        public const string CHIP_KB = "chipKb";
+
+        /// <summary>
         /// 顔通知ID
         /// </summary>
         public const string KAOTUTI_CD = "kaotutiCd";
@@ -281,6 +287,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>                     
         public const string MOVE_NEXT_TENPO_FLOOR = "moveNextTenpoFloor";
 
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        public const string ACPT_COUNTER = "acptArea";
 
         /// <summary>
         /// 移動前店内エリアコード
@@ -306,6 +316,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// SC担当者紐づけ操作区分
         /// </summary>
         public const string SC_OPERATION_KBN = "scOperationKbn";
+
+        /// <summary>
+        /// 操作区分
+        /// </summary>
+        public const string OPERATION_KBN = "operationKbn";
 
         /// <summary>
         /// 引き渡し予定時間
@@ -461,7 +476,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             : base(context)
         {
         }
-
 
         #region prototype
         /// <summary>
@@ -654,50 +668,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 来店受付管理画面へ通知送信
                 pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN;
                 wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
-                if (wPush.Result == PushNotify.ERR)
-                    ret.SetErrId(pushId);
-            }
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 退店取消時のプッシュ通知送信
-        /// </summary>
-        public PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonParameter cmnParam, decimal rtt, decimal cstmrId, string kbTaiten)
-        {
-            PushNotify.ID pushId;
-            PushResult wPush;
-            PushResult ret = new PushResult();
-
-            // お客様行先管理へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
-            wPush = SendNotifyCommon(pushId, funcId, cmnParam, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            // 退店リストへ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_TAITEN;
-            wPush = SendNotifyCommon(pushId, funcId, cmnParam, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            // お見送り受付(AppleWatch)へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_SEND_OFF;
-            var param = GetCommonParameter(cmnParam);
-            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            wPush = SendNotify(pushId, funcId, cmnParam, param);
-            //wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-
-            var kb = DbContext.L3PushNotify.GetChipType(cmnParam.cdKaisya, cmnParam.cdTenpo, rtt, cstmrId);
-            if (kb == L3Constant.DB.KB_RCHIP.PARENT)
-            {
-                // 来店受付管理画面へ通知送信
-                pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN;
-                wPush = SendNotifyL2Common(pushId, funcId, cmnParam, rtt);
                 if (wPush.Result == PushNotify.ERR)
                     ret.SetErrId(pushId);
             }
@@ -1046,6 +1016,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (kbTaiten != "1")
                 return ret;
 
+            // チップの情報を取得する
+            CHIP_INFO_DTO chipInfo = this.DbContext.L3PushNotify.GetChipInfo(cp.cdKaisya, cp.cdTenpo, rtt, noChip);
+
             // 駐車エリア管理へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
             wPush = SendNotifyCommon(pushId, funcId, cp, rtt);
@@ -1054,7 +1027,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // お客様行先管理へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
-            wPush = SendNotifyCommon(pushId, funcId, cp, rtt);
+            var visitor = GetCommonParameter(cp);
+            visitor[PushNotify.RTT_CD] = rtt.ToString();
+            visitor[PushNotify.CHIP_NO] = noChip.ToString();
+            visitor[PushNotify.CHIP_KB] = chipInfo.KbChip.ToString();
+            visitor[PushNotify.OPERATION_KBN] = "0";
+            wPush = SendNotify(pushId, funcId, cp, visitor);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
@@ -1164,6 +1142,58 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #endregion
 
         #region 退店管理
+        /// <summary>
+        /// 退店取消時のプッシュ通知送信
+        /// </summary>
+        public PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonParameter cmnParam, decimal rtt, decimal noChip, string kbTaiten)
+        {
+            PushNotify.ID pushId;
+            PushResult wPush;
+            PushResult ret = new PushResult();
+
+            // チップの情報を取得する
+            CHIP_INFO_DTO chipInfo = this.DbContext.L3PushNotify.GetChipInfo(cmnParam.cdKaisya, cmnParam.cdTenpo, rtt, noChip);
+
+            // お客様行先管理へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
+            var visitor = GetCommonParameter(cmnParam);
+            visitor[PushNotify.RTT_CD] = rtt.ToString();
+            visitor[PushNotify.CHIP_NO] = noChip.ToString();
+            visitor[PushNotify.CHIP_KB] = chipInfo.KbChip.ToString();
+            visitor[PushNotify.OPERATION_KBN] = "1";
+            wPush = SendNotify(pushId, funcId, cmnParam, visitor);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 退店リストへ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_TAITEN;
+            wPush = SendNotifyCommon(pushId, funcId, cmnParam, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // お見送り受付(AppleWatch)へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_SEND_OFF;
+            var param = GetCommonParameter(cmnParam);
+            param["CUSTOMERID"] = chipInfo.CdCustomer.ToString();   // 顧客ID
+            wPush = SendNotify(pushId, funcId, cmnParam, param);
+            //wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            //var kb = DbContext.L3PushNotify.GetChipType(cmnParam.cdKaisya, cmnParam.cdTenpo, rtt, cstmrId);
+            //if (kb == L3Constant.DB.KB_RCHIP.PARENT)
+            //{
+            //    // 来店受付管理画面へ通知送信
+            //    pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN;
+            //    wPush = SendNotifyL2Common(pushId, funcId, cmnParam, rtt);
+            //    if (wPush.Result == PushNotify.ERR)
+            //        ret.SetErrId(pushId);
+            //}
+
+            return ret;
+        }
+
+
         #endregion
 
         #region 共通処理

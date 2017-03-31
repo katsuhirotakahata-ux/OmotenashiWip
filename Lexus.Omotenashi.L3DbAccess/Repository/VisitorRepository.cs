@@ -395,32 +395,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return result;
             }
         }
-
-        public int SetTsiji(string cdKaisya, string cdTenpo, decimal rttId, int chipNo, string tsiji)
-        {
-            using (DbCommand cmd = Connection.CreateCommand())
-            {
-                cmd.CommandText =
-                    @"-- 呈茶指示区分更新
-                      UPDATE
-                        TVWL310T L310T
-                      SET
-                        KB_TSIJI = :tsiji
-                      WHERE
-                            L310T.CD_KAISYA   = :kaisya
-                        AND L310T.CD_TENPO    = :tenpo
-                        AND L310T.CD_RTT      = :rttId
-                        AND L310T.NO_RCHIP    = :chipNo";
-                cmd.Add(":kaisya", cdKaisya);
-                cmd.Add(":tenpo", cdTenpo);
-                cmd.Add(":rttId", rttId);
-                cmd.Add(":chipNo", chipNo);
-                cmd.Add(":tsiji", tsiji);
-
-                var ret = ExecuteNonQuery(cmd);
-
-                return ret;
-            }
-        }
     }
 }

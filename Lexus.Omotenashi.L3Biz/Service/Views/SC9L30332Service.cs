@@ -392,9 +392,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Log.Trace(cp.TraceProgress("SetCopyChip:Marge"));
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, -1, chipNo,  "1", areaCd);
+            var result = l0context.VisitorChipService.DelVisitorCopyChip(cp, rttId, chipNo);
 
-            if (result.Result == ReturnCode.SUCCESS)
+            if (result == ReturnCode.SUCCESS)
             {
                 // お客様行先管理へのPush通知
                 ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, tFloor, areaCd, null, "1");

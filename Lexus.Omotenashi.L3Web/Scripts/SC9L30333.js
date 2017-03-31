@@ -16,13 +16,23 @@ var L30333
 var L30333Biz
 // 画面データモデル
 var L30333Model
+// 定数
+var L30333Const
 
 (function () {
+    L30333Const = {
+        C_CLASS_CHIP: 'L30337-divChip',
+
+        C_CHIP_MAIN: 1,
+        C_CHIP_COPY: 2
+    }
+
     //
     L30333Model = {
         Setting: {
             CdKaisya: '',
             CdTenpo: '',
+            Floor: '',
 
             // アクションパス保持用
             Action: {
@@ -33,7 +43,9 @@ var L30333Model
                 COPY: '',
                 MERGE: ''
             }
-        }
+        },
+
+        DragMode: 'Move'
     }
 
     //
@@ -46,7 +58,7 @@ var L30333Model
          * @return {jQuery.Element}
          */
         getChipElement: function (rttId, chipNo) {
-            return $(L3Common.formatString('.L30337-divChip[data-id="{0}"][data-chip-no="{1}"]', rttId, chipNo))
+            return $(L3Common.formatString('.{0}[data-id="{1}"][data-chip-no="{2}"]', L30333Const.C_CLASS_CHIP, rttId, chipNo))
         },
 
         getRttID: function (selector) {
@@ -57,22 +69,25 @@ var L30333Model
             return selector.data('chip-no')
         },
 
-        getAreaCd: function (selector) {
-            if (L3Common.isNullOrEmpty(selector))
+        /**
+         * @param {jQuery} chip - チップ
+         */
+        getAreaCd: function (area) {
+            if (L3Common.isNullOrEmpty(area))
                 return ''
-            return selector.data('area-id')
+            return area.data('area-id')
         },
 
-        getTableNo: function (selector) {
-            if (L3Common.isNullOrEmpty(selector))
+        getTableNo: function (tbl) {
+            if (L3Common.isNullOrEmpty(tbl))
                 return ''
-            return selector.data('table-id')
+            return tbl.data('table-id')
         },
 
-        getButtonAreaCd: function (selector) {
-            if (L3Common.isNullOrEmpty(selector))
+        getButtonAreaCd: function (btn) {
+            if (L3Common.isNullOrEmpty(btn))
                 return ''
-            return selector.data('area-id')
+            return btn.data('area-id')
         },
 
         /**
@@ -86,26 +101,6 @@ var L30333Model
         },
 
         /**
-         * ドラッグイベント設定
-         */
-        setDraggable: function (selector) {
-            var attr = L30337.getChipCustomAttributes(selector)
-            selector.draggable({
-                cursor: 'move',
-                helper: 'clone',
-                scroll: false,
-                zIndex: 200,
-                start: function (event, ui) {
-                    var model = L30337.getChipCustomAttributes($(event.target))
-                    L30337Model.draggingData = model
-                },
-                stop: function (event, ui) {
-                    L30337Model.draggingData = {}
-                }
-            })
-        },
-
-        /**
          * チップソート
          */
         sortLocalChip: function (areaCd) {
@@ -114,9 +109,9 @@ var L30333Model
                 return
 
             var root = area.find('.area-chips')
-            var chips = area.find('.L30337-divChip').detach()
-            
-            chips.sort(function(a, b) {
+            var chips = area.find('.' + L30333Const.C_CLASS_CHIP).detach()
+
+            chips.sort(function (a, b) {
                 // 作業完了比較
                 var aWorkComp = a.getAttribute('data-completed')
                 var bWorkComp = b.getAttribute('data-completed')
@@ -151,7 +146,7 @@ var L30333Model
                 return aChipType - bChipType
             })
 
-            $.each(chips, function(index, elm) {
+            $.each(chips, function (index, elm) {
                 root.append(elm)
             })
         },
@@ -160,7 +155,7 @@ var L30333Model
          * 警告表示切替
          */
         setWarning: function (id, no, state) {
-            var chip = getChipElement(id, no)
+            var chip = L30333.getChipElement(id, no)
             switch (state) {
                 case '0':   // 作業完了
                     chip.data('check-completed', 'True')
@@ -175,12 +170,20 @@ var L30333Model
             L30337.setWarning(chip)
         },
 
+        /**
+         * チップのイベントを初期化
+         */
         resetChipEvent: function (chip) {
             L30333.setDraggable(chip)
+            $('.L30337-divChip[data-chip-type="1"]').each(function(index, element) {
+                L30333.setDroppable(element)
+            })
             L30337.resetChipEvent()
         },
 
-        
+        /**
+         * 戻り時間入力ダイアログを表示
+         */
         openReturnTimeInputDlg: function () {
             var p = new $.Deferred()
             var dlg = SC9L30339.openTimeDialog(
@@ -193,7 +196,6 @@ var L30333Model
                 },
                 function () {
                     L30333.time = SC9L30339.getDateTimeValue();
-                    console.log(L30333.time)
                     p.resolve()
                 },
                 'drumroll',
@@ -203,13 +205,163 @@ var L30333Model
             return p
         },
 
-        /* aJaxエラー時の処理 */
+        /**
+         * 同伴者リスト取得
+         */
+        getCompanionView: function (id, no) {
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
+                {
+                    rttId: id,
+                    chipNo: no
+                },
+                function (response) {
+                    if (/L30337-imgCompanion/.test(response)) {
+                        var list = $(L3Common.formatString('body > .L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', id, no))
+
+                        // 存在チェック
+                        if (list.length == 0) {
+                            list = $('body').append(response)
+                        }
+                        else {
+                            list.load(response)
+                        }
+
+                        var images = list.find('img.L30337-imgCompanionIcon')
+                        if (images.length > 0) {
+                            images.draggable({
+                                cursor: 'copy',
+                                helper: 'clone',
+                                scroll: false,
+                                zIndex: 20,
+                                start: function (event, ui) {
+                                    L30337Model.draggingData.id = id
+                                    L30337Model.draggingData.chipNo = no
+                                    L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
+                                    gPushQueue.StopMonitor()
+                                },
+                                stop: function (event, ui) {
+                                    L30337Model.draggingData = {}
+                                    gPushQueue.StartMonitor()
+                                }
+                            })
+                            L30337.resetChipEvent()
+                        }
+                    }
+                })
+            return p
+        },
+
+        /**
+         * 来店者情報取得
+         */
+        loadAllVisitor: function () {
+            var p = new $.Deferred();
+
+            // 部分ビュー取得
+            L3Common.getPartialView(L30333Model.Setting.Action.GET_ALL_VISITOR,
+                {
+                    floorCd: L30333Model.Setting.Floor
+                },
+                function (data) {
+                    var chips = $.parseHTML(data)
+                    // 各チップを表示エリアに振り分け
+                    $.each(chips, function (index, element) {
+                        var attr = L30337.getChipCustomAttributes($(element))
+                        if (L3Common.isNullOrEmpty(attr.tableNo) || attr.tableNo == "") {
+                            $(L3Common.formatString('.area[data-area-id="{0}"] .area-chips', attr.areaCode)).append(element)
+                        }
+                        else {
+                            $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', attr.areaCode, attr.tableNo)).append(element)
+                        }
+
+                    })
+                    $('.area').each(function (index, element) {
+                        var a = L30333.getAreaCd($(element))
+                        L30333.sortLocalChip(a)
+                    })
+                    // ドラッグイベント初期化
+                    L30333.resetChipEvent($('.' + L30333Const.C_CLASS_CHIP))
+
+                    // 全チップを配置したら完了とする
+                    p.resolve()
+                })
+            return p
+        },
+
+        /**
+         * ドラッグイベント設定
+         */
+        setDraggable: function (selector) {
+            var attr = L30337.getChipCustomAttributes(selector)
+            selector.draggable({
+                cursor: 'move',
+                helper: 'clone',
+                scroll: false,
+                zIndex: 200,
+                start: function (event, ui) {
+                    var model = L30337.getChipCustomAttributes($(event.target))
+                    L30337Model.draggingData = model
+                    gPushQueue.StopMonitor()
+                },
+                stop: function (event, ui) {
+                    gPushQueue.StartMonitor()
+                }
+            })
+        },
+
+        /**
+         * チップのドロップイベント追加
+         */
+        setDroppable: function(chip) {
+            $(chip).droppable({
+                accept: '.' + L30333Const.C_CLASS_CHIP,
+                greeedy: false,
+                drop: function (event, ui) {
+                    var chip = $(event.target)
+                    var attr = L30337.getChipCustomAttributes(chip)
+
+                    if (L30333Model.DragMode == 'Merge') {
+                        L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                    }
+
+                    event.stopPropagation()
+                },
+                over: function (event, ui) {
+                    if (L30337Model.draggingData.id == $(event.target).data('id') &&
+                        L30337Model.draggingData.chipType == L30333Const.C_CHIP_COPY) {
+                        L30333Model.DragMode = 'Merge'
+                    }
+                },
+                out: function (event, ui) {
+                    L30333Model.DragMode = 'Move'
+                }
+            })
+        },
+
+        /**
+         * ポップアップを閉じる
+         */
+        closePopup: function (areaCd) {
+            var area = $(L3Common.formatString('.area[data-area-id="{0}"] .L30337-divChip', areaCd))
+            area.each(function(index, element) {
+                var attr = L30337.getChipCustomAttributes($(element))
+                $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"]', attr.id)).hide()
+            })
+        },
+
+        /**
+         * aJaxエラー時の処理
+         * @param {string} msg
+         */
         aJaxErrData: function (msg) {
             Common.errorLog(msg); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg);
         },
 
-        /* aJaxエラー時の処理 */
+        /**
+         * aJaxエラー時の処理
+         * @param {string} msg
+         */
         aJaxErr: function (msg, XMLHttpRequest, textStatus, errorThrown) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
             if (msg == undefined || msg == "") {
@@ -221,16 +373,16 @@ var L30333Model
     }
 
 
-    //
-    L30333Biz = function () {
-        var self = this
-
+    // ビジネスロジック
+    L30333Biz = {
         /**
          * チップ作成
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
+         * @param {string} areaCd - エリアコード
+         * @param {string} tableNo - テーブルNo
          */
-        self.createChip = function (rttId, chipNo, areaCd, tableNo) {
+        createChip: function (rttId, chipNo, areaCd, tableNo) {
             var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_CHIP_DATA,
                 {
                     rttId: rttId,
@@ -238,25 +390,24 @@ var L30333Model
                 },
                 function (ret) {
                     var parentElm = null
-                    if (L3Common.isNullOrEmpty(tableNo)) {
+                    if (L3Common.isNullOrEmpty(tableNo) || tableNo == '') {
                         parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
                     }
                     else {
                         parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
-                    }
-                    parentElm.append(ret)
-                    var chip = L30333.getChipElement(rttId, chipNo)
+                    }                    
+                    var chip = parentElm.append(ret).find('.' + L30333Const.C_CLASS_CHIP)
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd)
                 })
-        }
+        },
 
         /**
          * チップ更新
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
          */
-        self.updateChip = function (rttId, chipNo) {
+        updateChip: function (rttId, chipNo) {
             var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_CHIP_DATA,
                 {
                     rttId: rttId,
@@ -266,19 +417,34 @@ var L30333Model
                 var chip = L30333.getChipElement(rttId, chipNo);
                 chip.html(ret)
                 L30333.resetChipEvent(chip)
-                L30333.sortLocalChip(areaCd)
+                L30333.sortLocalChip(chip.parents('.area').data('area-id'))
             })
-        }
+        },
 
         /**
          * チップ移動
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
+         * @param {string} areaCd - エリアコード
+         * @param {string} tableNo - テーブルNo
          */
-        self.moveLocalChip = function (rttId, chipNo, areaCd, tableNo) {
-            L30333.removeChip(rttId, chipNo)
-            self.createChip(rttId, chipNo, areaCd, tableNo)
-        }
+        moveLocalChip: function (rttId, chipNo, areaCd, tableNo) {
+            var chip = L30333.getChipElement(rttId, chipNo).detach()
+
+            var parentElm = null
+            if (L3Common.isNullOrEmpty(tableNo)) {
+                parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
+            }
+            else {
+                parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
+            }
+
+            parentElm.append(chip)
+            chip.data('area-code', areaCd)
+            chip.data('table-no', tableNo)
+            L30333.sortLocalChip(areaCd)
+            L30333.resetChipEvent(chip)
+        },
 
         /////////////
         // POST処理
@@ -286,8 +452,12 @@ var L30333Model
 
         /**
          * チップ移動(エリア)
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         * @param {string} areaCd - エリアコード
+         * @param {string} tableNo - テーブルNo
          */
-        self.moveArea = function (rttId, chipNo, areaCd, fromArea) {
+        moveArea: function (rttId, chipNo, areaCd, fromArea) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_AREA,
                 {
                     rttId: rttId,
@@ -295,14 +465,19 @@ var L30333Model
                     toArea: areaCd,
                     fromArea: fromArea
                 })
-        }
+            p.fail(L30333.aJaxErr)
+        },
 
         /**
          * チップ移動(テーブル)
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
+         * @param {string} areaCd - エリアコード
+         * @param {string} tableNo - テーブルNo
+         * @param {string} fromArea - 移動前エリアコード
+         * @param {string} fromTable - 移動前テーブルNo
          */
-        self.moveTable = function (rttId, chipNo, areaCd, tableNo, fromArea, fromTable) {
+        moveTable: function (rttId, chipNo, areaCd, tableNo, fromArea, fromTable) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_TABLE,
                 {
                     rttId: rttId,
@@ -312,14 +487,17 @@ var L30333Model
                     fromArea: fromArea,
                     fromTable: fromTable,
                 })
-        }
+            p.fail(L30333.aJaxErr)
+        },
 
         /**
          * チップコピー
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
+         * @param {string} areaCd - エリアコード
+         * @param {string} tableNo - テーブルNo
          */
-        self.copyChip = function (rttId, chipNo, cstmrId, areaCd, tableNo) {
+        copyChip: function (rttId, chipNo, cstmrId, areaCd, tableNo) {
             var p = L3Common.post(L30333Model.Setting.Action.COPY,
                 {
                     rttId: rttId,
@@ -328,15 +506,18 @@ var L30333Model
                     areaCd: areaCd,
                     tableNo: tableNo
                 })
+            p.fail(L30333.aJaxErr)
             return p
-        }
+        },
 
         /**
          * チップ統合
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
+         * @param {number} cstmrId - 顧客ID
+         * @param {string} areaCd - エリアコード
          */
-        self.mergeChip = function (rttId, chipNo, cstmrId, areaCd) {
+        mergeChip: function (rttId, chipNo, cstmrId, areaCd) {
             var p = L3Common.post(L30333Model.Setting.Action.MERGE,
                 {
                     rttId: rttId,
@@ -344,13 +525,18 @@ var L30333Model
                     cstmrId: cstmrId,
                     areaCd: areaCd
                 })
+            p.fail(L30333.aJaxErr)
             return p
-        }
+        },
 
         /**
          * 作業完了報告ステータス更新
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         * @param {string} delay - 遅延報告完了フラグ
+         * @param {string} comp - 完了報告完了フラグ
          */
-        self.setWorkStat = function (rttId, chipNo, delay, comp) {
+        setWorkStat: function (rttId, chipNo, delay, comp) {
             var p = L3Common.post(L30333Model.Setting.Action.SET_COMP_STAT,
                 {
                     rttId: rttId,
@@ -358,30 +544,37 @@ var L30333Model
                     delayCheck: delay,
                     compCheck: comp
                 })
+            p.fail(L30333.aJaxErr)
             return p
-        }
+        },
 
         /**
          * 再呈茶チェック
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
          */
-        self.checkTsiji = function (rttId, chipNo) {
+        checkTsiji: function (rttId, chipNo) {
             var p = L3Common.post(L30333Model.Setting.Action.CHECK_TSIJI,
                 {
                     rttId: rttId,
                     chipNo: chipNo
                 })
+            p.fail(L30333.aJaxErr)
             return p
-        }
+        },
 
         /**
          * 戻り時間設定
+         * @param {number} rttId - 来店通知ID
+         * @param {Date} time - 戻り時間
          */
-        self.setReturnTime = function (rttId, time) {
+        setReturnTime: function (rttId, time) {
             var p = L3Common.post(L30333Model.Setting.Action.SET_RETURN_TIME,
                 {
                     rttId: rttId,
                     time: time
                 })
+            p.fail(L30333.aJaxErr)
             return p
         }
     }
@@ -390,9 +583,6 @@ var L30333Model
 // 初期化
 $(function () {
     L30337.Load()
-
-    // ビジネス処理クラス生成
-    biz = new L30333Biz()
 
     // PUSH通知処理初期化
     if (!L3Common.isNullOrEmpty(icrop)) {
@@ -410,40 +600,51 @@ $(function () {
             //biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para)
             switch (elm.id) {
                 case 2030:  // 来店受付通知
-                    var areaCd = L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
+                    L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
                         {
                             rttId: elm.para.rttCd,
                             chipNo: elm.para.ChipNo
                         },
-                        function (ret) {
-                            biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
+                        function (model) {
+                            L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
+                            L30333.closePopup(model.AreaCode)
                         });
                     break
                 case 3460:  // 拭上完了通知
-                    biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4010:  // 担当通知
-                    biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4030:  // 人エリア移動
-                    biz.moveLocalChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
+                    var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
+                    if (chip.length > 0) {
+                        L30333Biz.moveLocalChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
+                    }
+                    else {
+                        L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.moveNextTenpoArea, elm.para.tableNo)
+                    }
+                    L30333.closePopup(elm.para.movePrevTenpoArea)
+                    L30333.closePopup(elm.para.moveNextTenpoArea)
                     break
                 case 4040:  // 作業状況通知
-                    biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4120:  // 退店通知
                     L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333.closePopup(elm.para.tAreaCd)
                     break
                 case 4150:  // チップコピー通知
                     if (elm.para.copyKb == '0') {
-                        biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                        L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                        L30333.closePopup(elm.para.tAreaCd)
                     }
                     else if (elm.para.copyKb == '1') {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     }
                     break
                 case 4240:  // 受付詳細情報変更通知
-                    biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
                     break
                 case 4270:  // 作業報告通知
                     L30333.setWarning(elm.para.rttCd, elm.para.ChipNo, elm.para.state)
@@ -466,116 +667,62 @@ $(function () {
     // PUSH通知キュー監視開始
     gPushQueue.StartMonitor()
 
-    // ドラッグイベント初期化
-    L30333.setDraggable($('.L30337-divChip'))
+    // 来店情報取得
+    var p = L30333.loadAllVisitor()
 
-    // 同伴者パネル取得
-    //$('.L30337-imgCompanionBtn').on('click', function (event) {
-    //    var chip = $(event.target).parents('.L30337-divChip')
-    //    var attr = L30337.getChipCustomAttributes(chip)
-    //    L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
-    //        {
-    //            rttId: attr.id,
-    //            chipNo: attr.chipNo
-    //        },
-    //        function (response) {
-    //            console.log(response)
-    //            if (/L30337-imgCompanion/.test(response)) {
-    //                var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
-    //                if (images.length > 0) {
-    //                    images.draggable({
-    //                        cursor: 'copy',
-    //                        helper: 'clone',
-    //                        scroll: false,
-    //                        zIndex: 20,
-    //                        start: function (event, ui) {
-    //                            L30337Model.draggingData.id = attr.id
-    //                            L30337Model.draggingData.chipNo = attr.chipNo
-    //                            L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
-    //                        },
-    //                        stop: function (event, ui) {
-    //                            L30337Model.draggingData = {}
-    //                        }
-    //                    })
-    //                    L30337.resetChipEvent()
-    //                }
-    //            }
-    //        })
-    //})
-    $('.L30337-divChip').each(function (index, element) {
-        var attr = L30337.getChipCustomAttributes($(element))
-        if (attr.companionCount == 0)
-            return
+    // 自動リフレッシュ
+    setInterval(function () {
+        $('#L3-divLoadingIcon').show()
+        $('.' + L30333Const.C_CLASS_CHIP).remove()
+        var p = L30333.loadAllVisitor()
+        p.done(function () {
+            $('#L3-divLoadingIcon').hide()
+        })
+    }, L30333Model.Setting.AutoRefreshInerval * 60 * 1000);
 
-        L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
-            {
-                rttId: attr.id,
-                chipNo: attr.chipNo
-            },
-            function (response) {
-                console.log(response)
-                if (/L30337-imgCompanion/.test(response)) {
-                    var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
-                    if (images.length > 0) {
-                        images.draggable({
-                            cursor: 'copy',
-                            helper: 'clone',
-                            scroll: false,
-                            zIndex: 20,
-                            start: function (event, ui) {
-                                L30337Model.draggingData.id = attr.id
-                                L30337Model.draggingData.chipNo = attr.chipNo
-                                L30337Model.draggingData.customerNo = $(event.target).data('customer-no')
-                            },
-                            stop: function (event, ui) {
-                                L30337Model.draggingData = {}
-                            }
-                        })
-                        L30337.resetChipEvent()
-                    }
-                }
-            })
-    })
     // ダブルクリックイベントコールバック設定
     L30337.ShowDetailView = function (id, chipNo) {
         // TODO: 詳細表示
+        SC9L00243.Show(rttId, chipNo, window.location, 'modeM', 'modeD', 'modeG', 'modeT', 'modeR', 'modeC',
+            // callBackLoadComplete
+            function () {
+            },
+            // callBackRegist
+            function () {
+            },
+            // callBackCancel
+            function () {
+            })
     }
+
     // 警告タップイベントコールバック設定
     L30337.RecognizeWarning = function (id, chipNo, type) {
         switch (type) {
             case L30337Const.WARNING_TYPE.C_NONE:
                 break;
             case L30337Const.WARNING_TYPE.C_COMPLETED:
-                biz.setWorkStat(id, chipNo, '1', '1')
+                L30333Biz.setWorkStat(id, chipNo, '1', '1')
                 break;
             case L30337Const.WARNING_TYPE.C_DELAYED:
-                biz.setWorkStat(id, chipNo, '1', '0')
+                L30333Biz.setWorkStat(id, chipNo, '1', '0')
                 break;
             case L30337Const.WARNING_TYPE.C_TEA_TIME:
-                biz.checkTsiji(id, chipNo)
+                L30333Biz.checkTsiji(id, chipNo)
                 break;
         }
     }
 
-    // チップへのドロップ
-    $('.L30337-divChip').droppable({
-        accept: '.L30337-divChip',
-        drop: function (event, ui) {
-            var chip = $(event.target)
-            var attr = L30337.getChipCustomAttributes(chip)
-
-            if (L30337Model.draggingData.chipType == '2' && attr.id == L30337Model.draggingData.id) {
-                biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.areaCode)
-            }
-
-            L30337Model.draggingData = {}
-            event.stopPropagation()
-        }
-    })
+    L30337.CompanionView = function (attr) {
+        var d = new $.Deferred()
+        var p = L30333.getCompanionView(attr.id, attr.chipNo)
+        p.done(function () { d.resolve() })
+        p.fail(function () { d.reject() })
+        return d
+    }
 
     // 移動ボタンへのドロップ
     $('.move-btn').droppable({
-        accept: ".L30337-divChip",
+        accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
@@ -584,22 +731,21 @@ $(function () {
             if (areaCd == '02') {
                 var p = L30333.openReturnTimeInputDlg()
                 p.done(function () {
-                    biz.setReturnTime(id, L30333.time)
-                    biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                    L30333Biz.setReturnTime(id, L30333.time)
+                    L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
                 })
             }
             else {
-                biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
             }
 
-            L30337Model.draggingData = {}
             event.stopPropagation()
         }
     })
 
     // 退店ボタンへのドロップ
     $('#out-btn').droppable({
-        accept: ".L30337-divChip",
+        accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
             var p = L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
                 {
@@ -610,61 +756,71 @@ $(function () {
             p.done(function (response) {
                 console.log(response)
             })
-            L30337Model.draggingData = {}
+
             event.stopPropagation()
         }
     })
 
     // テーブルへのドロップ
     $('.table').droppable({
-        accept: ".L30337-divChip, table.L30337-tblCompanionList > tbody > tr > td > img",
+        accept: L3Common.formatString('.{0}, img.L30337-imgCompanionIcon', L30333Const.C_CLASS_CHIP),
         tolerance: "pointer",
         drop: function (event, ui) {
+            var target = $(event.target)
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
-            var target = $(event.target)
             var areaCd = L30333.getAreaCd(target.parents('.area'))
             var tableNo = L30333.getTableNo(target)
 
-            if (ui.helper.hasClass('L30337-divChip')) {
-                // 移動
-                if (areaCd != L30337Model.draggingData.areaCode ||
-                    areaCd == L30337Model.draggingData.areaCode && tableNo != L30337Model.draggingData.tableNo)
-                    biz.moveTable(id, no, areaCd, tableNo, L30337Model.draggingData.areaCode, L30337Model.draggingData.tableNo)
+            if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
+                // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
+                if (L30333Model.DragMode == 'Move') {
+
+                    if (areaCd != L30337Model.draggingData.areaCode ||
+                        areaCd == L30337Model.draggingData.areaCode && tableNo != L30337Model.draggingData.tableNo)
+                        L30333Biz.moveTable(id, no, areaCd, tableNo, L30337Model.draggingData.areaCode, L30337Model.draggingData.tableNo)
+                }
             }
             else {
-                // コピー
+                // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
-                biz.copyChip(id, no, cstmrId, areaCd, tableNo)
+                L30333Biz.copyChip(id, no, cstmrId, areaCd, tableNo)
             }
 
-            L30337Model.draggingData = {}
             event.stopPropagation()
         }
     })
 
     // テーブル管理しないエリアへのドロップ
     $('.area-chips').droppable({
-        accept: ".L30337-divChip, table.tblCompanionList > tbody > tr > td > img",
+        accept: L3Common.formatString('.{0}, img.L30337-imgCompanionIcon', L30333Const.C_CLASS_CHIP),
         tolerance: "pointer",
         drop: function (event, ui) {
+            var target = $(event.target)
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
-            var areaCd = L30333.getAreaCd($(event.target).parents('.area'))
+            var areaCd = L30333.getAreaCd(target.parents('.area'))
 
-            if (ui.helper.hasClass('L30337-divChip')) {
-                // 移動
-                if (areaCd != L30337Model.draggingData.areaCode)
-                    biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+            if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
+                // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
+                if (L30333Model.DragMode == 'Move') {
+
+                    // チップなら移動
+                    if (areaCd != L30337Model.draggingData.areaCode)
+                        L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                }
             }
             else {
-                // コピー
+                // 写真ならコピー
                 var cstmrId = L30337Model.draggingData.customerNo
-                biz.copyChip(id, no, cstmrId, areaCd, null)
+                L30333Biz.copyChip(id, no, cstmrId, areaCd, null)
             }
 
-            L30337Model.draggingData = {}
             event.stopPropagation()
         }
     })
+
+    //テーブルに高さを指定
+    $(".layout-table > tbody").height($(".main").height());
+
 })

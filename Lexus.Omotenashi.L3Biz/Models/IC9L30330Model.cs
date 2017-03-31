@@ -50,6 +50,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string knOkyakume { get; set; }
 
         /// <summary>
+        /// お客様名漢字
+        /// </summary>
+        [Column("SEIMEI")]
+        public string kjOkyaku { get; set; }
+
+        /// <summary>
         /// 顔画像(SS)パス
         /// </summary>
         [Column("MJ_SSKAOIMG")]

@@ -88,6 +88,11 @@ var L30337Const;
         ShowDetailView: null,
 
         /**
+         * 同伴者ボタン押下時のコールバック関数.
+         */
+        CompanionView : null,
+
+        /**
          * 警告確認用ファンクション.
          */
         RecognizeWarning: null,
@@ -203,46 +208,47 @@ var L30337Const;
         onClickCompanion: function (aEvent) {
 
             var chip = $(aEvent.currentTarget).parents('.L30337-divChip');
-            var btn = chip.find('.L30337-imgCompanionBtn');
 
-            if (!btn || btn.hasClass('L30337-hidden')) {
-
-                // 同伴者がいない場合は何もしない.
-                return;
-            }
             var attr = L30337.getChipCustomAttributes(chip)
-            var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', attr.id, attr.chipNo));
-            if (list) {
 
-                // 表示位置調整.
-                var top = chip.offset().top;
-                var left = chip.offset().left;
+            // 同伴者画像を表示する
+            if ($.isFunction(L30337.CompanionView)) {
+                var p = L30337.CompanionView(L30337.getChipCustomAttributes(chip));
+                p.done(function () {
+                    var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', attr.id, attr.chipNo));
+                    if (list) {
 
-                var y = $(window).height() - top;
-                var x = $(window).width() - left;
+                        // 表示位置調整.
+                        var top = chip.offset().top;
+                        var left = chip.offset().left;
 
-                if (y < L30337Const.C_NO_MIN_TOP_OFFSET) {
+                        var y = $(window).height() - top;
+                        var x = $(window).width() - left;
 
-                    list.addClass('L30337-bottom');
+                        if (y < L30337Const.C_NO_MIN_TOP_OFFSET) {
 
-                } else {
+                            list.addClass('L30337-bottom');
 
-                    list.addClass('L30337-top');
-                }
+                        } else {
 
-                if (x < L30337Const.C_NO_MIN_LEFT_OFFSET) {
+                            list.addClass('L30337-top');
+                        }
 
-                    list.addClass('L30337-right');
+                        if (x < L30337Const.C_NO_MIN_LEFT_OFFSET) {
 
-                } else {
+                            list.addClass('L30337-right');
 
-                    list.addClass('L30337-left');
-                }
+                        } else {
 
-                // 同伴者一覧を表示.
-                list.show();
-                list.css('top', top)
-                list.css('left', left)
+                            list.addClass('L30337-left');
+                        }
+
+                        // 同伴者一覧を表示.
+                        list.show();
+                        list.css('top', top)
+                        list.css('left', left)
+                    }
+                })
             }
         },
 
@@ -327,6 +333,22 @@ var L30337Const;
             L30337.addClass(spnCompleted, 'L30337-hidden');
             L30337.addClass(spnDelayed, 'L30337-hidden');
             L30337.addClass(spnTeaTime, 'L30337-hidden');
+        },
+
+        /**
+         * 応対SCの名称を切りカル.
+         *
+         * @param  {Number} aId     ID
+         */
+        setScName: function (aId, set ,scName) {
+
+            if (set == true) {
+                $('#L30337_TagName_' + aId).removeClass("L30337-hidden");
+                $('#L30337_ScName_' + aId).text(scName);
+            } else {
+                $('#L30337_TagName_' + aId).addClass("L30337-hidden");
+                $('#L30337_ScName_' + aId).text("");
+            }
         },
 
         /**
@@ -497,14 +519,14 @@ var L30337Const;
         resetChipEvent: function () {
 
             // イベント削除.
-            $('.L30337-imgCompanionBtn').off('click');
+            $('.L30337-divImgWrap').off('click');
             $('.L30337-imgClose').off('click');
             $('.L30337-divWarning').off('click');
             $('.L30337-divChip').off('dblclick');
             $('.L30337-divCompanionList').off('dblclick');
 
             // イベント追加.
-            $('.L30337-imgCompanionBtn').on('click', L30337.onClickCompanion);
+            $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);

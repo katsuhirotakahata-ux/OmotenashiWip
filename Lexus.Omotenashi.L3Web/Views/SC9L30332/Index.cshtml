@@ -10,9 +10,13 @@
 }
 
 @section css {
+    @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30332")
+    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30339.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30337_2.css")" />
 }
 
 @section scripts {
@@ -24,8 +28,8 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
 
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30339.js")"></script>
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30337_2.css")" />
 
     <script>
         /* 基本パラメータ */
@@ -54,6 +58,7 @@
         L30332Model.Setting.Action.SetWorkStatus = '@Url.Action("SetWorkStatus")'
         L30332Model.Setting.Action.SetCopyChip = '@Url.Action("SetCopyChip")';
         L30332Model.Setting.Action.SetMergeChip = '@Url.Action("SetMergeChip")';
+        L30332Model.Setting.Action.SetTeicyaResponce = '@Url.Action("SetTeicyaResponce")';
 
         /* エラーメッセージ */
         L30332Model.ErrMsg[0] = "お客様情報の取得に失敗しました";
@@ -63,6 +68,9 @@
         L30332Model.ErrMsg[4] = "ＳＣ紐づけに失敗しました";
         L30332Model.ErrMsg[5] = "ＳＣ紐づけ解除に失敗しました";
         L30332Model.ErrMsg[6] = "作業報告の登録に失敗しました";
+        L30332Model.ErrMsg[7] = "コピーチップの作成に失敗しました";
+        L30332Model.ErrMsg[8] = "チップの統合に失敗しました";
+        L30332Model.ErrMsg[9] = "再呈茶応答に失敗しました";
 
     </script>
 }
@@ -111,6 +119,8 @@
                 {
                     if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
                 }
+
+                int maxchip = cnt * 9;
                 
                 <!-- フロアエリア情報 -->
                 <div id="TFloor_@Model.tFloor[j].cdTFloor" 
@@ -119,10 +129,13 @@
                     data-tArea="@Model.tFloor[j].cdTArea"
                     data-Area-last="false" 
                     data-kbtFloor="@Model.tFloor[j].kbTFloor" 
+                    data-maxchipcnt="@maxchip"
                     style="width:@sWidth">
                     <div class="TFloorAreaBody">
                         <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
                         <div id="TFloorChip_@Model.tFloor[j].cdTFloor" data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
+                        <div id="scrollup" class="scrollArrowUp" style="display:none;"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
+                        <div class="scrollArrowDown" style="display:none;"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                     </div>
                 </div>
                 selTFloor = Model.Layout[i].cdTFloor;
@@ -152,15 +165,16 @@
             data-tFloor ="@cdtFloor" 
             data-tArea="@tArea" 
             data-Area-last="true" 
-            data-kbtFloor="@kbtFloor">
+            data-kbtFloor="@kbtFloor"
+            data-maxchipcnt="7"
+            >
 
             <div class="TFloorArea8">
                 <div class="TFloorAreaBody8">
-
                     <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
-                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea">
-
-                    </div>
+                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea"></div>
+                    <div class="scrollArrowUp"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
+                    <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                 </div>
             </div>
             <div id="btnTaiten" class="TaitenArea">
@@ -178,9 +192,10 @@
 <div id="scArea">
     <div id="btnScArea">
         <!-- ボタン表示部 -->
+        <img id="BtnOpnerScArea" src="~/Image/SC9L30332/ScOpnerBtn1.png"  />
     </div>
     <div style="display:inline-block;">
-        <div id="ScTitle" style="display:none;">SC</div>
+        <div id="ScTitle" style="">SC</div>
         <div id="ScAreaList" style="display:none;"></div>
     </div>
 </div>

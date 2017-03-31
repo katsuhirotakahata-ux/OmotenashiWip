@@ -262,6 +262,7 @@ var app = {
                 '&modeD=' + encodeURIComponent("1") +
                 '&modeG=' + encodeURIComponent("1") +
                 '&modeT=' + encodeURIComponent("1") +
+                '&modeC=' + encodeURIComponent("1") +
                 '&modeR=' + encodeURIComponent("1");
 
                 L3Common.openPopup({

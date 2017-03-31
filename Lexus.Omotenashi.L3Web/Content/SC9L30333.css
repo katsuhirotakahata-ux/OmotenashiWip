@@ -55,12 +55,14 @@ body {
 
 .layout-table {
     height: 100%;
+    table-layout: fixed;
 }
 
 .layout-table > tbody > tr {
     box-sizing: border-box;
-    height: 100%;
+    max-height: 150px;
     width: 100%;
+    overflow: hidden;
 }
 
 .layout-table > tbody > tr > td {
@@ -187,13 +189,70 @@ body {
     justify-content: flex-start;
     width: 100%;
     height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
 }
+
+/******************************
+    テーブルレイアウト Start
+*****************************/
+
+/** マージンキャンセル **/
+.layout-table > tbody > tr:nth-child(n+2) > td > div.area {
+    margin-top: -1px;
+}
+
+.layout-table > tbody > tr > td[rowspan = "1"] > div.area {
+    max-height: 150px;
+    min-height: 150px;
+}
+.layout-table > tbody > tr > td[rowspan = "1"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "1"] .area-chips {
+    height: 112.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "2"] > div.area{
+    max-height: 298px;
+    min-height: 298px;
+}
+.layout-table > tbody > tr > td[rowspan = "2"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "2"] .area-chips{
+    height: 260.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "3"] > div.area {
+    max-height: 458px;
+    min-height: 458px;
+}
+.layout-table > tbody > tr > td[rowspan = "3"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "3"] .area-chips{
+    height: 421.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "4"] > div.area {
+    max-height: 605px;
+    min-height: 605px;
+}
+.layout-table > tbody > tr > td[rowspan = "4"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "4"] .area-chips {
+    height: 567.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "5"] > div.area {
+    max-height: 759px;
+    min-height: 759px;
+}
+.layout-table > tbody > tr > td[rowspan = "5"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "5"] .area-chips {
+    height: 721.5px;
+}
+/*   退店   */
+.layout-table > tbody > tr:nth-child(6) > td:nth-child(3) > div#out-btn {
+    margin-top: -1px;
+}
+
+/*******************************
+/*    テーブルレイアウト End
+/******************************/
 
 .L30337-divChip {
     flex: 0 0 auto;
     position: relative;
+    z-index: 1;
 }
 
 .L30337-divCompanionList {

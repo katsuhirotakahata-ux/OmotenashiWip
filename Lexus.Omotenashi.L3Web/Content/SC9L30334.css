@@ -7,15 +7,6 @@
 	height: 1009px;
 }
 
-/* メイン画面 */
-.L30334-Display {
-    /*color: white;*/
-    /*font-family: 'Meiryo UI';*/
-    height: 1007px;
-    /*overflow: hidden;*/
-    /*width: 1920px;*/
-}
-
 thead.scrollHead,tbody.scrollBody {
     display: block;
 }
@@ -109,9 +100,7 @@ tbody.scrollBody {
     visibility:hidden
 }
 #chip-customer-info-board-box02 {
-/*
 	width: 1880px;
-*/
 	height: 909px;
 	margin: 0 auto;
 	background: #1e1e1e;
