@@ -115,6 +115,7 @@ OC9L00230.createTransferOf = function () {
     model.CdStatus = '00';
     model.CdRtuke = '0';
     model.KbEdit = '1';
+    model.DtSakusei = OC9L00230.today;
     OC9L00230.editList.push(model);
     $('.OC9L00230-pop ul').append('<li></li>');
     $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text).append($('.OC9L00230-pop .edit .period'));
