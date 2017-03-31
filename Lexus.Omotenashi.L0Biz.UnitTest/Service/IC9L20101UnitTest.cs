@@ -76,5 +76,34 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             }
 
         }
+
+        [TestMethod]
+        public void TestKyakuzokusei2()
+        {
+            var srv = new Lexus.Omotenashi.L2Web.WebService.WebServices();
+
+            srv.FUNC_ID_RECV_NUMBER = "UNIT_TEST";
+
+            var target = new List<string[]>();
+            target.Add(new string[] { "1", "060700072", "名古屋", "303", "ほ", "7496" });
+
+            foreach (var t in target)
+            {
+                Assert.IsNotNull(srv.IC9L20101(string.Format(paraxml, t[2], t[3], t[4], t[5], DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))));
+            }
+
+        }
+
+
+        [TestMethod]
+        public void TestKyakuzokusei3()
+        {
+            var context = new L0ServiceContext("UNIT_TEST2");
+            var srv = new Lexus.Omotenashi.L0Biz.Service.NotifyVisitInfomationService(context);
+
+            Assert.IsNotNull( srv.Leave(554,DateTime.Now,"1" ));
+
+        }        
+    
     }
 }
