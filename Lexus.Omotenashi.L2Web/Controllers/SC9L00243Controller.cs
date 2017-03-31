@@ -238,6 +238,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 this.Context.Success();
 
+                // PUSH送信
+                Dictionary<string, string> Params = new Dictionary<string, string>();
+                SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return "({" + "\"ResultCode\":" + "\"OK\"" + "})";
@@ -245,7 +249,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(ex);
-                return ex.Message;
+                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + ex.Message + "\"" + "})";
             }
         }
 
@@ -330,6 +334,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return 0;
         }
 
+        /// <summary>
+        /// 通知送信処理
+        /// </summary>
+        private void SendNotify(string pushId, string KaisyaCd, string TenpoCd, Dictionary<string, string> param)
+        {
+            try
+            {
+                // 通知送信
+                L0ServiceContext context = new L0ServiceContext(FuncId);
+                context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
+                Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+        }
         #endregion
     }
 }
