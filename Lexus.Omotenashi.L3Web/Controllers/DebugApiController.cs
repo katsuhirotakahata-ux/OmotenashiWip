@@ -642,6 +642,41 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
 
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult SetInitStatusAcceptCompEntrance(string kaisya, string tenpo, decimal? vcl, decimal rtt, decimal cstmr,  string floorCd, string tAreaCd
+                                         , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null)
+        {
+            //this.Model = this.UserInfo;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, kaisya, tenpo));
+
+            L0ServiceContext l0Service = new L0ServiceContext("AC9L30312", this.Context);
+
+            try
+            {
+                this.Context.Start();
+
+                // ステータス初期登録
+                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl, parea);
+                var ret = l0Service.VisitorService.SetInitStatusAcceptComp(kaisya, tenpo, rtt, cstmr, vcl, floorCd, tAreaCd, pAreaCd, WorkCompDate, WorkNo);
+                //var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr);
+
+                this.Context.Success();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, kaisya, tenpo));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+        }
 
         /// <summary>
         /// コピーチップ作成API
@@ -845,6 +880,68 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Json(ret, JsonRequestBehavior.AllowGet);
 
         }
+        
+        [HttpPost]
+        public ActionResult AC9L30338(string cdKaisya, string cdTenpo, decimal cdRtt, decimal NoChip, int getCnt)
+        {
+            try
+            {
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
+
+
+                var ret = a.TeicyaService.GetTeicyaActual(cdKaisya, cdTenpo, cdRtt, NoChip, getCnt);
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+            
+        
+        
+        }
+
+
+        #region 店内フロア一覧取得
+        /// <summary>
+        /// 店内フロア一覧取得API
+        /// </summary>
+        public ActionResult AC9L30335(string kaisya, string tenpo)
+        {
+
+            var ck = new CommonParameter("AC9L30335", kaisya, tenpo);
+
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.cdKaisya, ck.cdTenpo));
+
+            var l0Service = new L0ServiceContext("TEST");
+
+            var ret = new List<TenpoFloorModel>();
+            try
+            {
+                // 取得処理
+                ret = l0Service.TenpoFloorService.GetTFloorInfo(ck);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.cdKaisya, ck.cdTenpo));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+        #endregion
 
     }
 

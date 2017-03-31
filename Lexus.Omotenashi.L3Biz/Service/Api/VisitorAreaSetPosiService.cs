@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public int RttCd { get; set; }
+        public decimal RttCd { get; set; }
 
         /// <summary>
         /// チップNo

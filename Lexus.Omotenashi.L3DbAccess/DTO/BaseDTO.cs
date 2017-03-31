@@ -37,6 +37,13 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
+        public BaseDTO()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         /// <param name="tableName">テーブル名</param>
         protected BaseDTO(string tableName, string funcId, string user)
         {

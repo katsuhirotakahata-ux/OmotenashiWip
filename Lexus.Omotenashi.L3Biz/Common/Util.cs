@@ -1,4 +1,8 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Common
 {
@@ -23,6 +27,21 @@ namespace Lexus.Omotenashi.L3Biz.Common
                 target = target.Trim(); 
             }
             return (target == string.Empty);
+        }
+
+        /// <summary>
+        /// 対象データがnull または string.Emptyの時は半角スペースを入れる
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        public static string CnvNullToString(string val)
+        {
+            string ret = " ";
+            if (string.IsNullOrEmpty(val) == false)
+            {
+                ret = val;
+            }
+            return ret;
         }
 
         /// <summary>
@@ -102,6 +121,23 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
 
         /// <summary>
+        /// 日付文字列と時刻文字列からDateTimeを生成する
+        /// </summary>
+        /// <param name="dd"></param>
+        /// <param name="tm"></param>
+        /// <returns></returns>
+        public static DateTime? ConvDbDate(string dd, string tm)
+        {
+            var date = dd ?? string.Empty;
+            var time = tm ?? string.Empty;
+            DateTime dateTime = DateTime.MaxValue;
+            if (DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime))
+                return dateTime;
+            else
+                return null;
+        }
+
+        /// <summary>
         /// 短縮形車名の正規表現
         /// </summary>
         private static Regex vnPattern = new Regex("^[a-zA-Z]+");
@@ -125,6 +161,19 @@ namespace Lexus.Omotenashi.L3Biz.Common
             {
                 return longName;
             }
+        }
+
+        /// <summary>
+        /// CommonParameterからCommonKeyを生成
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public static CommonKey ToCommonKey(this CommonParameter cp)
+        {
+            var ck = new CommonKey();
+            ck.KaisyaCd = cp.cdKaisya;
+            ck.TenpoCd = cp.cdTenpo;
+            return ck;
         }
     }
 }

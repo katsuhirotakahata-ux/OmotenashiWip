@@ -417,6 +417,41 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 待ち/外出（戻り時間）変更用
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="KbMatiGaisyutu">待ち外出区分（１：待ち、２：外出）</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateMatiGaisyutu(decimal NotifyVisitID, string KbMatiGaisyutu, string DdUmodori, string TmUmodori)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            // 待ち外出区分
+            if (string.IsNullOrWhiteSpace(KbMatiGaisyutu) || (!KbMatiGaisyutu.Equals("1") && !KbMatiGaisyutu.Equals("2")))
+            {
+                throw new ArgumentException("Invalid value of argument [KbMatiGaisyutu]");
+            }
+            if (KbMatiGaisyutu.Equals("1"))
+            {
+                //待ちの時は戻り時間をＮＵＬＬにする
+                DdUmodori = null;
+                TmUmodori = null;
+            }
+
+            // 対象の来店通知を検索する、取得した来店通知を更新する
+            this.DbContext.NotifyVisitInfomation.UpdateMatiGaisyutu(NotifyVisitID,KbMatiGaisyutu, DdUmodori, TmUmodori);
+
+            return ResultCode.Success;
+        }
+        
+        /// <summary>
         /// 来店通知テーブルの洗車予約情報をキャンセルする
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
@@ -434,6 +469,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車予約情報をキャンセルする
             this.DbContext.NotifyVisitInfomation.UpdateWashReservationCancel(NotifyVisitID);
 
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 退店処理
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="LeaveTime">退店日時</param>
+        /// <param name="CancelFlag">キャンセルフラグ(0:退店、1:退店キャンセル)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string Leave(decimal NotifyVisitID, DateTime? LeaveTime, string CancelFlag)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            // 来店通知ID
+            if (string.IsNullOrEmpty(CancelFlag))
+            {
+                throw new ArgumentException("Invalid value of argument [CancelFlag]");
+            }
+            else {
+                // 退店日時
+                if (CancelFlag == "0" && LeaveTime == null)
+                {
+                    throw new ArgumentException("Invalid value of argument [LeaveTime]");
+                }
+            }
+
+            // 退店処理
+            if (CancelFlag == "0")
+            {
+
+            }
+            else if (CancelFlag == "1")
+            { 
+            
+            }
             return ResultCode.Success;
         }
 

@@ -11,6 +11,20 @@ namespace Lexus.Omotenashi.Common.Constant
     /// </summary>
     public class L3Constant
     {
+
+        #region 共通
+        /// <summary>
+        /// システム共通
+        /// </summary>
+        public const string L00 = "L00";
+
+        /// <summary>
+        /// 人・車管理システム
+        /// </summary>
+        public const string L03 = "L03";
+
+        #endregion
+
         public static class TENPO_CONST
         {
             /// <summary>
@@ -234,6 +248,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string RAITEN = "02";
 
                 /// <summary>
+                /// 店内エリア区分 02：入口
+                /// </summary>
+                public const string ENTRANCE = "02";
+
+                /// <summary>
                 /// 店内エリア区分 03：外出中
                 /// </summary>
                 public const string TENPO_OUT = "03";
@@ -242,6 +261,16 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 店内エリア区分 04：商談
                 /// </summary>
                 public const string NEGOTIATION = "04";
+
+                /// <summary>
+                /// 店内エリア区分 05：サービス受付
+                /// </summary>
+                public const string SERVICE_RECEPTION = "05";
+
+                /// <summary>
+                /// 店内エリア区分 06:受付カウンタ
+                /// </summary>
+                public const string RECEPTION_COUNTER = "06";
             }
             #endregion
 
@@ -386,6 +415,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 呈茶指示フラグ 1：指示中
                 /// </summary>
                 public const string DOING = "1";
+
+                /// <summary>
+                /// 呈茶指示フラグ 2：応対済
+                /// </summary>
+                public const string CHECKED = "2";
             }
             #endregion
 
@@ -856,6 +890,41 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 2:受付
                 /// </summary>
                 public const string RECEPTION = "2";
+            }
+            #endregion
+
+            #region フロア区分
+            public static class KB_FLOOR
+            {
+                /// <summary>
+                /// 通常
+                /// </summary>
+                public const string NORMAL = "01";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public const string OUTSIDE = "02";
+
+                /// <summary>
+                /// 受付カウンター
+                /// </summary>
+                public const string RECEPTION = "03";
+            }
+            #endregion
+
+            #region ボタン区分
+            public static class KB_MVBTN
+            {
+                /// <summary>
+                /// エリア移動
+                /// </summary>
+                public const string MOVE = "0";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public const string OUT = "1";
             }
             #endregion
         }

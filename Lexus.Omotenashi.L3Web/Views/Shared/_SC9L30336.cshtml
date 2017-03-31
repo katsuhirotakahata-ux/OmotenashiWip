@@ -1,0 +1,71 @@
+﻿@*
+お客様タブ画面
+
+レイアウトとして利用する想定
+*@
+
+@using Lexus.Omotenashi.L3Biz.Models
+
+@{
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    
+    if (null == ViewBag.SC9L30336Model ||
+        !(ViewBag.SC9L30336Model is SC9L30336Model))
+    {
+        throw new ArgumentException("タブ表示用データが存在しません。\n ViewBag.SC9L30336Modelにデータを設定してください。");
+    }
+    
+    var Model = ViewBag.SC9L30336Model as SC9L30336Model;
+
+    // 選択中タブ判定
+    var id = Request.Params["Tab"];
+    if (id == null)
+    {
+        id = Model.DefaultTab;
+    }
+    
+    if (Model.Tabs.Count == 0)
+    {
+        Model.Tabs.AddNew(string.Empty, string.Empty, string.Empty);
+        Model.Tabs[0].IsActive = true;
+    }
+    else {
+        foreach (var t in Model.Tabs)
+        {
+            if (id == t.Id)
+            {
+                t.IsActive = true;
+                break;
+            }
+        }
+    }
+    var active = Model.Tabs.FirstOrDefault(t => t.IsActive);
+}
+
+@section css {
+    @RenderSection("css", false)
+}
+
+@section scripts {
+    @RenderSection("scripts", false)
+}
+
+<div class="L30336-tab-base">
+    <div class="L30336-tab">
+        @foreach (var t in Model.Tabs)
+        {
+            if (t.IsActive)
+            {
+            <div class="L30336-tab-item L30336-tab-item-active"><div>@t.Label</div></div>
+            }
+            else
+            {
+            <div class="L30336-tab-item L30336-tab-item-normal" onclick="SC9L30336.onClick(event, '@t.Address');"><div>@t.Label</div></div>
+            }
+        }
+
+    </div>
+    <div class="L30336-content">
+        @RenderBody()
+    </div>
+</div>

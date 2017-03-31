@@ -1,0 +1,63 @@
+﻿@{
+    ViewBag.Title = "Customer Info Board";
+}
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30334Model
+@{
+    Layout = "~/Views/Shared/_SC9L30336.cshtml";
+}
+
+@using Lexus.Omotenashi.L3Biz.Models;
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30334.css")" />
+
+    @Styles.Render("~/Content/SC9L30336")
+}
+
+@section scripts {
+
+    <script src="@Url.Content("~/Scripts/Common.js")"></script>
+    <script src="@Url.Content("~/Scripts/L3Common2.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30334.js")"></script>
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
+
+    @Scripts.Render("~/bundles/PushNotify")
+    @Scripts.Render("~/bundles/SC9L30336")
+
+
+
+    <script type="text/javascript">
+        // 変数
+        L30334Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
+        L30334Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
+        L30334Model.Setting.ErrMsg = '@ViewBag.ErrMsg'
+
+        // イベント
+        L30334Model.Setting.Action.GetClosedCustomerData = '@Url.Action("GetClosedCustomerData")'
+        L30334Model.Setting.Action.RegistInside = '@Url.Action("RegistInside")'
+        L30334Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
+        L30334Model.Setting.Action.Detail = '@Url.Content(WebUtil.PathPrefix + "/SC9L00149")';  // 来店詳細画面
+        //L30334Model.Setting.Action.Detail = '@Url.Content(WebUtil.PathPrefix + "/OC9L00206")';  // test画面
+        
+    </script>
+}
+
+
+<body>
+    <div id="L30305-main-area" class="L3-Display">
+	    <div id="chip-customer-info-board">
+            <div id="chip-customer-info-board-box02">
+			    <div id="chip-customer-info-board-listbox">
+                        @Html.Partial("_CustomerList", Model)
+                </div>
+                <div>
+			        <div id="detailsbox-btn">
+				        <div class="btn-box-left" id="hukki" >復　元</div>
+				        <div class="btn-box-right" id="shosai" >詳　細</div>
+			        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

@@ -196,15 +196,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="isTeicyaTime"></param>
         /// <returns></returns>
         public int UpdateVisitorTenpoInfo(
-            string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip, string tableNo, 
+            string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip,
             string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 呈茶実績登録(AC9L30316) --");
+            sb.AppendLine("-- 呈茶実績登録(AC9L30316)(来店者_店内情報更新) --");
             sb.AppendLine("UPDATE");
             sb.AppendLine("  TVWL310T");
             sb.AppendLine("SET");
-            sb.AppendLine("  CD_TABLENO   = :NO_TABLE,");
             sb.AppendLine("  KB_TSIJI     = :KB_TSIJI,");
             sb.AppendLine("  DT_NTEICYA   =");
             sb.AppendLine("    CASE");
@@ -228,14 +227,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
-            if (tableNo == null)
-            {
-                cmd.Add(":NO_TABLE", DBNull.Value);
-            }
-            else 
-            {
-                cmd.Add(":NO_TABLE", tableNo);
-            }
             cmd.Add(":KB_TSIJI", teicyaSijiKb);
             cmd.Add(":NO_RCHIP", noChip);
             cmd.Add(":CD_KSNSYA", UserId);
@@ -263,7 +254,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 呈茶実績登録(AC9L30316) --");
+            sb.AppendLine("-- 呈茶実績登録(AC9L30316)(来店者/同伴者ステータス更新) --");
             sb.AppendLine("UPDATE");
             sb.AppendLine("  TVWL301T");
             sb.AppendLine("SET");
@@ -298,7 +289,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 cmd.Add(":CD_DRINK", DBNull.Value);
             }
-            else 
+            else
             {
                 cmd.Add(":CD_DRINK", drinkCd);
             }
@@ -328,74 +319,254 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="drinkCd"></param>
         /// <param name="tareaCd"></param>
         /// <param name="tableNo"></param>
+        /// <param name="seq"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo)
+        public int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd,
+            decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 呈茶実績登録(AC9L30316) --");
-            sb.AppendLine("INSERT INTO TVWL303T (");
-            sb.AppendLine("  NO_SEQ,");
-            sb.AppendLine("  CD_KAISYA,");
-            sb.AppendLine("  CD_TENPO,");
-            sb.AppendLine("  CD_RTT,");
-            sb.AppendLine("  CD_CSTMR,");
-            sb.AppendLine("  CD_DRINK,");
-            sb.AppendLine("  CD_TAREA,");
-            sb.AppendLine("  CD_TABLENO,");
-            sb.AppendLine("  DT_TEICYA,");
-            sb.AppendLine("  DT_SAKUSEI,");
-            sb.AppendLine("  DT_KOSIN,");
-            sb.AppendLine("  CD_SKSISYA,");
-            sb.AppendLine("  CD_KSNSYA,");
-            sb.AppendLine("  CD_SKSIKINO,");
-            sb.AppendLine("  CD_KSNKINO");
-            sb.AppendLine(")");
-            sb.AppendLine("VALUES (");
-            sb.AppendLine("  TVWL303S.NEXTVAL,");
-            sb.AppendLine("  :CD_KAISYA,");
-            sb.AppendLine("  :CD_TENPO,");
-            sb.AppendLine("  :CD_RTT,");
-            sb.AppendLine("  :CD_CSTMR,");
-            sb.AppendLine("  :CD_DRINK,");
-            sb.AppendLine("  :CD_TAREA,");
-            sb.AppendLine("  :CD_TABLENO,");
-            sb.AppendLine("  SYSTIMESTAMP,");
-            sb.AppendLine("  SYSTIMESTAMP,");
-            sb.AppendLine("  SYSTIMESTAMP,");
-            sb.AppendLine("  :CD_SKSISYA,");
-            sb.AppendLine("  :CD_KSNSYA,");
-            sb.AppendLine("  :CD_SKSIKINO,");
-            sb.AppendLine("  :CD_KSNKINO)");
+            sb.AppendLine("-- 呈茶実績登録(AC9L30316)(呈茶実績履歴追加) --");
+            sb.AppendLine("INSERT INTO TVWL303T ( ");
+            sb.AppendLine("  NO_SEQ,            ");
+            sb.AppendLine("  CD_KAISYA,         ");
+            sb.AppendLine("  CD_TENPO,          ");
+            sb.AppendLine("  CD_RTT,            ");
+            sb.AppendLine("  NO_RCHIP,          ");
+            sb.AppendLine("  CD_CSTMR,          ");
+            sb.AppendLine("  CD_DRINK,          ");
+            sb.AppendLine("  CD_DRINK2,         ");
+            sb.AppendLine("  CD_TAREA,          ");
+            sb.AppendLine("  CD_TABLENO,        ");
+            sb.AppendLine("  DT_TEICYA,         ");
+            sb.AppendLine("  DT_SAKUSEI,        ");
+            sb.AppendLine("  DT_KOSIN,          ");
+            sb.AppendLine("  CD_SKSISYA,        ");
+            sb.AppendLine("  CD_KSNSYA,         ");
+            sb.AppendLine("  CD_SKSIKINO,       ");
+            sb.AppendLine("  CD_KSNKINO         ");
+            sb.AppendLine(") VALUES (           ");
+            sb.AppendLine("  :NO_SEQ,           ");
+            sb.AppendLine("  :CD_KAISYA,        ");
+            sb.AppendLine("  :CD_TENPO,         ");
+            sb.AppendLine("  :CD_RTT,           ");
+            sb.AppendLine("  :NO_RCHIP,         ");
+            sb.AppendLine("  :CD_CSTMR,         ");
+            sb.AppendLine("  :CD_DRINK,         ");
+            sb.AppendLine("  NULL,              ");
+            sb.AppendLine("  :CD_TAREA,         ");
+            sb.AppendLine("  :CD_TABLENO,       ");
+            sb.AppendLine("  SYSTIMESTAMP,      ");
+            sb.AppendLine("  SYSTIMESTAMP,      ");
+            sb.AppendLine("  SYSTIMESTAMP,      ");
+            sb.AppendLine("  :USER_ID,          ");
+            sb.AppendLine("  :USER_ID,          ");
+            sb.AppendLine("  :APP_ID,           ");
+            sb.AppendLine("  :APP_ID)           ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
 
+            cmd.Add(":NO_SEQ", seq);
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":NO_RCHIP", chipNo);
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":CD_DRINK", drinkCd);
-            cmd.Add(":CD_TAREA", tareaCd);
-            if (tableNo == null)
-            {
-                cmd.Add(":CD_TABLENO", DBNull.Value);
-            }
-            else 
-            {
-                cmd.Add(":CD_TABLENO", tableNo);
-            }
-            cmd.Add(":CD_SKSISYA", UserId);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_SKSIKINO", ProgramId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+            cmd.Add(":CD_TAREA", tareaCd ?? DBNull.Value.ToString());
+            cmd.Add(":CD_TABLENO", tableNo ?? DBNull.Value.ToString());
+            cmd.Add(":USER_ID", UserId);
+            cmd.Add(":APP_ID", ProgramId);
 
             // コマンド実行
             int count = this.ExecuteNonQuery(cmd);
             return count;
         }
 
+        /// <summary>
+        /// TVWL303Sの次の値を取得
+        /// </summary>
+        /// <returns></returns>
+        public int GetNextSeq()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("-- 呈茶実績登録(AC9L30316)(TVWL303Sの次の値を取得)");
+            sb.AppendLine("SELECT TVWL303S.NEXTVAL FROM DUAL");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+
+            var dt = new DataTable();
+
+            Fill(dt, cmd);
+            if (dt.Rows.Count > 0)
+            {
+                return int.Parse(dt.Rows[0][0].ToString());
+            }
+            else
+            {
+                throw new Exception("TVWL303S.NEXTVALの取得に失敗しました");
+            }
+        }
+
+        /// <summary>
+        /// 店内エリアコード、テーブルNoの取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="noChip"></param>
+        /// <returns></returns>
+        public TeicyaAreaDTO GetVisitorTenpoAreaInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("-- 呈茶実績登録(AC9L30316)(呈茶履歴更新用データ取得)");
+            sb.AppendLine(" SELECT                       ");
+            sb.AppendLine("   CD_TAREA,                  ");
+            sb.AppendLine("   CD_TABLENO                 ");
+            sb.AppendLine(" FROM                         ");
+            sb.AppendLine("   TVWL310T                   ");
+            sb.AppendLine(" WHERE                        ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
+            sb.AppendLine("   AND NO_RCHIP  = :NO_RCHIP  ");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":NO_RCHIP", noChip);
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+            var dto = new TeicyaAreaDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
         #endregion
 
+        #region 呈茶実績取得　メソッド
+
+        /// <summary>
+        /// 来店通知IDより来店者リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<TeicyaServiceCustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                DbCommand cmd = this.Connection.CreateCommand();
+                cmd.CommandText = @"--呈茶実績情報取得(AC9L30338)";
+                cmd.CommandText += @"
+                    SELECT 				
+                       CD_CSTMR 				
+                      ,MIN(KB_ZOKUGARA) KB_ZOKUGARA
+                    FROM TVWL241V
+                    WHERE CD_KAISYA = :CD_KAISYA
+                      AND CD_TENPO  = :CD_TENPO
+                      AND CD_RTT    = :CD_RTT
+                    GROUP BY 
+                      CD_CSTMR
+                    ORDER BY	
+                      KB_ZOKUGARA  ASC	
+                    ";
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
+
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                List<TeicyaServiceCustomerDTO> list = new List<TeicyaServiceCustomerDTO>();
+                CommonUtil.SetDTOListValueFromDataTable<TeicyaServiceCustomerDTO>(list, dt);
+
+                return list;
+            }
+        }
+
+
+        /// <summary>
+        /// 来店通知IDより呈茶実績を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                DbCommand cmd = this.Connection.CreateCommand();
+                cmd.CommandText = @"--呈茶実績情報取得(AC9L30338)";
+                cmd.CommandText += @"
+                    SELECT 					
+                          L303T.NO_SEQ					
+                        , L303T.CD_CSTMR					
+                        , L303T.CD_DRINK					
+                        , L303M.MJ_DNAMEA					
+                        , L303T.DT_TEICYA
+                        , L241VC.KB_ZOKUGARA  --0:ご本人、1:配偶者、2:お子様、3:ご両親、4:ご友人、9:その他
+                        FROM TVWL303T L303T					
+                        LEFT JOIN TVWL303M L303M					
+                        ON  L303T.CD_KAISYA = L303M.CD_KAISYA					
+                        AND L303T.CD_TENPO  = L303M.CD_TENPO					
+                        AND L303T.CD_DRINK  = L303M.CD_DRINK					
+                        INNER JOIN 
+                        (
+                            SELECT 
+                                 CD_KAISYA
+                                ,CD_TENPO
+                                ,CD_CSTMR
+                                ,CD_RTT
+                                ,MIN(KB_ZOKUGARA) KB_ZOKUGARA
+                            FROM TVWL241V
+                            WHERE CD_KAISYA = :CD_KAISYA
+                                AND CD_TENPO  = :CD_TENPO
+                                AND CD_RTT    = :CD_RTT					
+                            GROUP BY 
+                                 CD_KAISYA
+                                ,CD_TENPO
+                                ,CD_CSTMR
+                                ,CD_RTT
+                        ) L241VC
+                        ON L241VC.CD_RTT      = :CD_RTT					
+                        AND L241VC.CD_CSTMR   = L303T.CD_CSTMR					
+                        WHERE L303T.CD_KAISYA = :CD_KAISYA
+                        AND L303T.CD_TENPO    = :CD_TENPO
+                        AND L303T.CD_RTT      = :CD_RTT					
+                        ORDER BY L303T.DT_TEICYA DESC					
+                    ";
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttId);
+
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                List<TeicyaServiceJissekiDTO> list = new List<TeicyaServiceJissekiDTO>();
+                CommonUtil.SetDTOListValueFromDataTable<TeicyaServiceJissekiDTO>(list, dt);
+
+                return list;
+            }
+        }
+
+        #endregion
 
         #endregion
 

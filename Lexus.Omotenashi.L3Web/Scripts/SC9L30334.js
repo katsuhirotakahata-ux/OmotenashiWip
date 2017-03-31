@@ -1,0 +1,353 @@
+﻿//
+// Lexus おもてなし管理
+//
+// SRC_VERSION=00.01.00
+// 作成者：NTPS 野田
+// 作成日：2017/03/23
+// 更新履歴      更新日           担当者           内容
+// 00.01.00      2017/03/23       NTPS 野田        新規作成
+//
+
+/**
+ *グローバル変数
+ */
+
+// 画面処理
+var L30334;
+// 画面内定数
+var L30334Const;
+// ビジネスロジック
+var L30334Biz;
+// 画面データモデル
+var L30334Model;
+
+var app = {
+};
+
+
+(function () {
+
+    L30334 = {
+        /**
+         * 子ウインドウからクローズに呼び出される処理
+         * @param {bool} updated - 更新フラグ
+         */
+        closePopup: function (updated) {
+            L3Common.closePopup(L30334Const.POPUP);
+            gPushQueue.StartMonitor();
+        },
+
+    },
+
+    /////////
+    // 定数
+    /////////
+
+    L30334Const = {
+        /**
+         * 機能ID
+         */
+        FUNC_ID: 'SC9L30334',
+
+        /**
+         * 画面名
+         */
+        POPUP: 'SC9L30334',
+    }
+
+    /////////
+    // 画面データモデル
+    /////////
+    L30334Model = {
+
+        /**
+         * 設定
+        */
+        Setting: {
+            /**
+             * Action URL
+             */
+            Action: {
+                RegistInside: "",
+                NofityNo: "",
+                Detail: "",
+            },
+
+            /**
+             * 会社コード
+             */
+            CdKaisya: '',
+            /**
+             * 店舗コード
+             */
+            CdTenpo: '',
+
+            /**
+             * エラーメッセージ
+             */
+            ErrMsg: '',
+
+        },
+
+        /** PUSH通知No情報
+         * @type {string, string}
+         */
+        NofityNo: {},
+
+        /** 退店者情報
+        * @classdesc 退店者情報
+        */
+        SelectVisitor:{
+            /**
+             * 来店通知ID
+             * @type {number}
+             */
+            cdRtt: '',
+            /**
+             * チップNO
+             * @type {number}
+             */
+            chipNo:'',
+            /**
+             * 顧客ID
+             * @type {number}
+             */
+            cstmerCd: '',
+        },
+
+    }
+
+
+    /////////
+    // ビジネスロジック
+    /////////
+
+    L30334Biz = {
+
+        //--------------------------------
+        //初期データ取得
+        //--------------------------------
+        GetData: function () {
+
+            //初期データ取得
+            L3Common.get(L30334Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
+                function (response) {
+
+                    if (response != "" && !L3Common.isNullOrEmpty(response))
+                    {
+                        var updateTag = null;
+                        updateTag = $("#chip-customer-info-board-listbox");
+
+                        updateTag.html(response);
+                    }
+                    else
+                    {
+                        Common.errorLog("GetData 失敗");
+                    }
+
+                    $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
+                })
+        },
+
+        //------------------------------
+        //退店キャンセル処理
+        //------------------------------
+        CustomerCancel: function () {
+
+            // ボタン非活性(画像切替)
+            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            //退店キャンセル処理のAPI実行
+            var p = L3Common.post(L30334Model.Setting.Action.RegistInside,
+                    {
+                        id: L30334Model.SelectVisitor.cdRtt,
+                        chipNo: L30334Model.SelectVisitor.chipNo,
+                        cstmrId: L30334Model.SelectVisitor.cstmerCd
+                    });
+
+            //API実行成功の場合
+            p.done(function (response) {
+                if (response === L3Const2.ERR_CODE.SUCCESS) {
+                }
+                else {
+
+                    // リスト選択色解除
+                    L30334Biz.tr_default("#resultTblDetail");
+
+                    // エラー処理
+                    Common.errorLog('退店キャンセル処理API失敗');
+                    L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+                }
+            });
+            p.fail(function (response) {
+
+                // リスト選択色解除
+                L30334Biz.tr_default("#resultTblDetail");
+
+                // エラー処理
+                Common.errorLog('退店キャンセル処理API失敗');
+                L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+            });
+            p.always(function (response) {
+                /* 処理中パネル非表示 */
+                L3Common.LoadComplete();
+            });
+        },
+
+        //------------------------------
+        //退店リスト　クリック処理
+        //------------------------------
+        onclickList: function (e) {
+
+            L30334Biz.tr_default("#resultTblDetail");
+            L30334Biz.tr_click($(this));
+            L30334Model.SelectVisitor.cdRtt = $(this).attr("rttid");
+            L30334Model.SelectVisitor.chipNo = $(this).attr("chipNo");
+            L30334Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
+
+            $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+            $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+        },
+
+
+        //------------------------------
+        // 標準色に戻す
+        //------------------------------
+        tr_default: function (tblID) {
+
+            var vTR = tblID + " tr td";
+            $(vTR).removeClass('select');
+        },
+
+
+        //------------------------------
+        // 選択色を設定する
+        //------------------------------
+        tr_click: function (trID) {
+
+            trID.find('td').addClass('select');
+        },
+
+        /**
+         * 詳細画面
+         * @param {string} cdKaisya - 会社コード
+         * @param {string} cdTenpo - 店舗コード
+         * @param {string} cdRtt - 来店通知ID
+         * @param {string} chipNo - チップNo
+         ----------------------------------------------------
+            来店詳細画面を開くときのパラメータ
+            来店通知：rttId
+            チップNO：chipNo
+            戻りURL（クエリ付き）：backUrl        //var href = window.location.href;
+            目的動作モード（1:参照、2:編集）：modeM
+            同伴者動作モード（1:参照、2:編集）：modeD
+            ご用命動作モード（1:参照、2:編集）：modeG
+            申し送り作モード（1:参照、2:編集）：modeT
+            留意事項動作モード（1:参照、2:編集）：modeR        
+         ----------------------------------------------------
+         */
+        dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+
+            gPushQueue.StopMonitor();
+
+            var url = L30334Model.Setting.Action.Detail +
+                '?rttId=' + encodeURIComponent(cdRtt) +
+                '&chipNo=' + encodeURIComponent(chipNo) +
+                '&backUrl=' + window.location.href +
+                '&modeM=' + encodeURIComponent("1") +
+                '&modeD=' + encodeURIComponent("1") +
+                '&modeG=' + encodeURIComponent("1") +
+                '&modeT=' + encodeURIComponent("1") +
+                '&modeR=' + encodeURIComponent("1");
+
+                L3Common.openPopup({
+                    id: L30334Const.POPUP,
+                    size: [1080, 1920],
+                    posi: ['0', '0'],
+                    src: url,
+                    zidx: 999
+                });
+        }
+    }
+})();
+
+
+// ログ出力初期化
+var log = new L3Log(L30334Const.FUNC_ID, L30334Model.Setting.PushUser);
+
+
+$(function () {
+
+    /* 処理中パネル表示 */
+    L3Common.Loading();
+
+    // PUSH通知処理初期化
+    if (!L3Common.isNullOrEmpty(icrop)) {
+        icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
+        // PUSH通知ログインユーザー名を設定
+        icrop.getUser = function () {
+            return L30334Const.FUNC_ID + '@' + L30334Model.Setting.CdKaisya + L30334Model.Setting.CdTenpo;
+        };
+    }
+    gPushQueue.pushIntervalTimer = 10;
+
+
+    // メッセージキューコールバックを設定
+    gPushQueue.SetPopCallBack(function (pushData) {
+        L30334Biz.GetData();
+    });
+
+
+    // PUSH通知番号の取得
+    L3Common.get(L30334Model.Setting.Action.NofityNo + '?' + (new Date().getTime()),
+        function (data) {
+            L30334Model.NofityNo = data;
+
+            // 監視対象IDを設定
+            var pushIds = [];   // IDリスト
+            for (var id in L30334Model.NofityNo) {
+                pushIds.push(Number(id));
+            }
+            // PUSH通知キュー監視へターゲットとなる通知IDをセット
+            gPushQueue.SetPushAbleId(pushIds);
+            // PUSH通知キュー監視開始
+            gPushQueue.StartMonitor();
+
+        });
+
+    //---------------------
+    //初期データ取得
+    //---------------------
+    L30334Biz.GetData();
+
+    ///////////////////
+    /// 初期化
+    ///////////////////
+    $(document).ready(function (e) {
+
+        //------------------------------
+        //復帰ボタン
+        //------------------------------
+        $('#hukki').on("click", function () {
+            L30334Biz.CustomerCancel();
+        });
+
+        //------------------------------
+        //詳細ボタン
+        //------------------------------
+        $('#shosai').on("click", function () {
+            L30334Biz.dispVisitorDetail(L30334Model.Setting.CdKaisya, L30334Model.Setting.CdTenpo, L30334Model.SelectVisitor.cdRtt, L30334Model.SelectVisitor.chipNo);
+        });
+
+        // ボタン非活性
+        $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+        $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+    })
+
+    /* 処理中パネル非表示 */
+    L3Common.LoadComplete();
+});

@@ -1,0 +1,588 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L3Biz.Service
+{
+    public partial class L3ServiceContext : BaseServiceContext
+    {
+        private ISC9L30333Service _SC9L30333 = null;
+
+        public ISC9L30333Service SC9L30333
+        {
+            get { return _SC9L30333 ?? (_SC9L30333 = new SC9L30333Service((L3ServiceContext)this)); }
+        }
+    }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Service.Views
+{
+    /// <summary>
+    /// お客様行先管理画面(フロア管理タブ)
+    /// </summary>
+    public class SC9L30333Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30333Service
+    {
+        private readonly string FUNC_ID = "SC9L30333";
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public SC9L30333Service(L3ServiceContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+
+        #region 取得系
+
+        /// <summary>
+        /// お客様タブマスタ取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public SC9L30336Model GetTabMaster(CommonParameter cp)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            return ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, cp);
+        }
+
+        /// <summary>
+        /// レイアウト設定取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <param name="layoutId"></param>
+        /// <returns></returns>
+        public Layout GetLayout(CommonParameter cp, string floor, string layoutId)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var src = ServiceContext.L3Visitor.GetLayout(FUNC_ID, cp, floor, layoutId);
+            return FormatDisplayLayout(src);
+        }
+
+        /// <summary>
+        /// 表示ボタン取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<Button> GetButtons(CommonParameter cp, string floor)
+        {
+            return ServiceContext.L3Visitor.GetButtons(FUNC_ID, cp, floor);
+        }
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(CommonParameter cp, string syainCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var layoutId = DbContext.SC9L30302.GetLayoutId(cp.cdKaisya, cp.cdTenpo, syainCd);
+            if (layoutId == null)
+                return "0";
+            else
+                return layoutId;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public SC9L30337Model GetChipArea(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var dto = DbContext.SC9L30333.GetAreaCode(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+            return new SC9L30337Model()
+            {
+                AreaCode = dto.CdTenpoArea,
+                TableNo = dto.NoTable
+            };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreaData(CommonParameter cp, string floor)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaData"));
+            var result = ServiceContext.L3Visitor.GetAreas(FUNC_ID, cp, floor);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return result;
+        }
+
+        /// <summary>
+        /// フロア情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        public Floor GetFloorData(CommonParameter cp, string cdFloor)
+        {
+            var ret = DbContext.SC9L30333.GetFloorMaster(cp.cdKaisya, cp.cdTenpo, cdFloor);
+            var result = new Floor();
+            result.ShowOutButton = ret.FlTaiten == "1";
+            return result;
+        }
+
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
+            return row.ToChipModel();
+        }
+
+        /// <summary>
+        /// 来店者情報取得(フロア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInFloor(CommonParameter cp, string floor)
+        {
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(cp.cdKaisya, cp.cdTenpo, floor).Distinct())
+            {
+                yield return row.ToChipModel();
+            }
+        }
+
+        /// <summary>
+        /// 来店者情報取得(エリア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area)
+        {
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(cp.cdKaisya, cp.cdTenpo, area).Distinct())
+            {
+                yield return row.ToChipModel();
+            }
+        }
+
+        public IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo)
+        {
+            return DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, rttId).Select(r => r.ToModel());
+        }
+
+        #endregion 取得系
+
+        #region API呼び出し
+
+        /// <summary>
+        /// 店内お客様位置登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        public int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // 人エリア移動通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, prevTAreaCd, va.TAreaCd);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + prevTAreaCd + "] -> nextTArea[" + va.TAreaCd + "]"));
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+                // 顧客情報更新通知
+                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, prevTAreaCd, null);
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// 店内お客様位置登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        public int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var va = new VisitorAreaInfo();
+            va.RttCd = rttId;
+            va.ChipNo = chipNo;
+            va.TAreaCd = toArea;
+            va.TSijiFlag = false;
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
+
+            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            l0Context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, toArea, toTable);
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // 人エリア移動通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, floor, fromArea, floor, va.TAreaCd, toTable);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + fromArea + "] -> nextTArea[" + va.TAreaCd + "]"));
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+                // 顧客情報更新通知
+                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, fromTable);
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="ro"></param>
+        /// <returns></returns>
+        public int RegistOutside(CommonParameter cp, RegistOutside ro)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var ret = ServiceContext.visitorTenpoOut.Set(cp.ToCommonKey(), ro);
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp.ToCommonKey(), ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+                return ReturnCode.SUCCESS;
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// チップコピー
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string floorCd, string areaCd, string tableNo)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var copy = "0";
+
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
+            l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, result.CopyChipNo, areaCd, tableNo);
+
+            if (result.Result == ReturnCode.SUCCESS)
+            {
+                // お客様行先管理へのPush通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), floorCd, areaCd, tableNo, "0");
+
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string floorCd, string areaCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var integration = "1";
+
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, -1, chipNo, integration, areaCd);
+
+            if (result.Result == ReturnCode.SUCCESS)
+            {
+                // お客様行先管理へのPush通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, floorCd, areaCd, null, "1");
+
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
+        /// 作業完了報告設定
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="delayCheck"></param>
+        /// <param name="compCheck"></param>
+        /// <returns></returns>
+        public int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, int chipNo, string delayCheck, string compCheck)
+        {
+            Log.Trace(cp.TraceProgress("SetWorkCompleteStatus"));
+            var ret = ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rttId, delayCheck, compCheck);
+
+            string kbn = null;
+            if (delayCheck == "1" && compCheck == "1")
+            {
+                kbn = "0";
+            }
+            else if (delayCheck == "1" && compCheck == "0")
+            {
+                kbn = "1";
+            }
+
+            if (ReturnCode.SUCCESS == ret)
+                ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 呈茶指示
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsiji"></param>
+        /// <returns></returns>
+        public int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji)
+        {
+            var ret = ServiceContext.L3Visitor.SetTsiji(FUNC_ID, cp, rttId, chipNo, tsiji);
+            
+            if (ReturnCode.SUCCESS == ret)
+                ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 戻り時間設定
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="rtDate"></param>
+        /// <returns></returns>
+        public int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate)
+        {
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            return int.Parse(l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId, rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm"), null, null));
+        }
+
+        #endregion API呼び出し
+
+        #region private method
+
+        /// <summary>
+        /// DB上の設定値から表示区画設定を整形
+        /// </summary>
+        /// <param name="dict"></param>
+        /// <remarks>
+        /// 以下のレイアウトを前提とする
+        /// [ 0,       1,      2,      ... n]
+        /// [ n + 1,   n + 2,  n + 3,  ... 2n]
+        /// [ 2n + 1,  2n + 2, 2n + 3, ... 3n]
+        /// </remarks>
+        private Layout FormatDisplayLayout(IEnumerable<LayoutRaw> src)
+        {
+            var result = new Layout();
+            result.Width = 5;   // 全体の列数
+            result.Height = 6;  // 全体の行数
+
+            foreach (var group in src.GroupBy(row => row.CdTArea))
+            {
+                var rect = new DispArea();
+                group.OrderBy(i => i.NoDispArea);
+
+                var cols = result.Width;
+                var rows = result.Height;
+                List<List<bool>> map = new List<List<bool>>();
+                foreach (var i in Enumerable.Range(0, rows))
+                {
+                    var row = new List<bool>();
+                    foreach (var j in Enumerable.Range(0, cols))
+                    {
+                        row.Add(false);
+                    }
+                    map.Add(row);
+                }
+
+                // エリアの使用区画リストを取得
+                var nums = group.Select(row => row.NoDispArea);
+                rect.DispAreaNo = nums.First();
+                // 使用セルをマーク
+                foreach (var i in nums)
+                {
+                    map[i / cols][i % cols] = true;
+                }
+
+                // 行内の使用セル数をカウント
+                var countUse = new Func<List<List<bool>>, int>(a =>
+                {
+                    var max = 1;
+                    foreach (var row in a)
+                    {
+                        var count = row.Count(b => b);
+                        if (count > max)
+                        {
+                            max = count;
+                        }
+                    }
+                    return max;
+                });
+
+                // 縦横切替
+                var pivot = new Func<List<List<bool>>, List<List<bool>>>(a =>
+                {
+                    var list = new List<List<bool>>();
+                    foreach (var i in Enumerable.Range(0, cols))
+                    {
+                        var newRow = new List<bool>();
+                        foreach (var j in Enumerable.Range(0, rows))
+                        {
+                            newRow.Add(a[j][i]);
+                        }
+                        list.Add(newRow);
+                    }
+                    return list;
+                });
+
+                var columnSpan = countUse(map);
+                var rowSpan = countUse(pivot(map));
+
+                rect.Height = rowSpan;
+                rect.Width = columnSpan;
+                rect.AreaCd = group.Key;
+                result.DispAreas.Add(rect);
+            }
+            return result;
+        }
+
+        #endregion private method
+    }
+
+    public static class SC9L30333Ex
+    {
+        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto)
+        {
+            var ret = new SC9L30337Model();
+            ret.Id = dto.CdRtt;                                  // 来店通知ID
+            ret.ChipType = dto.KbRaitenChip;                     // チップ区分
+            ret.ChipNo = dto.NoRaitenChip;                       // チップNo
+
+            ret.CustomerNo = dto.CdCCstmr;                        // チップの顧客ID
+
+            ret.FloorCode = dto.CdTfloor;                         // フロアコード
+            ret.AreaCode = dto.CdTenpoArea;                       // エリアコード
+            ret.TableNo = dto.NoTable;                            // テーブルNo
+            if (dto.MjSkaoimg == null)
+            {
+                ret.ImagePath = PgConst.NO_IMAGE;                 // 顔イメージ
+            }
+            else
+            {
+                try
+                {
+                    ret.ImagePath =
+                        ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.MjSkaoimg;
+                }
+                catch (Exception ex)
+                {
+                    ret.ImagePath = "~/" + dto.MjSkaoimg;
+                }
+            }
+            if (dto.FgNew == "1")
+            {
+                ret.Name = "新規お客";                            // お客様名称
+            }
+            else
+            {
+                ret.Name = dto.KjSiyom;                           // お客様名称
+            }
+            ret.Vehicle = dto.MjSyasyu;                           // 車種
+            ret.Number = dto.NoNoseiri;                           // 登録番号
+            ret.NextTeaTime = new DateTime();                     // 次回呈茶時間
+            ret.ScCode = dto.CdOutaisc;                           // SC応対コード
+            ret.ScName = dto.KjSyainmei;                          // SC応対社員名称
+            ret.Note = dto.Note;                                  // 特記事項
+            ret.Purpose = dto.MjUmokuteki;                        // 来店目的
+            ret.InTime = dto.DtUketsike;                          // 受付時間
+            ret.IsOuted = (dto.FlReturn == "1" ? true : false);   // 外出フラグ
+            if (dto.FlReturn == "1")                              // 引渡時間/戻り時間
+            {
+                ret.OutTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
+            }
+            else
+            {
+                ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
+            }
+            ret.IsCompleted = dto.WorkComp == "1";           // 作業完了フラグ
+            ret.IsNameColorChanged = dto.CstmrColor == "1";  // お客様文字色
+            ret.NextTeaTime = dto.DtNextTeicya;              // 次回呈茶時間
+            ret.IsCheckCompleted = dto.KbKanryo == "1";      // 作業完了チェックフラグ
+            ret.IsCheckDelayed = dto.KbYotei == "1";         // 作業遅延チェックフラグ
+            ret.IsCheckTeaTime = dto.KbTeicyaSiji == "2";    // 呈茶チェックフラグ
+
+            // 同伴者リストを作成
+            var list = new List<SC9L30337Companion>();
+            foreach (var i in Enumerable.Range(0, decimal.ToInt32(dto.CompanionCnt)))
+            {
+                list.Add(new SC9L30337Companion());
+            }
+            ret.Companions = list;
+
+            return ret;
+        }
+
+        public static SC9L30337Companion ToModel(this SC9L30333Companion_DTO dto)
+        {
+            var oneCmpn = new SC9L30337Companion();
+            oneCmpn.CustomerNo = dto.cdCstmr;
+            oneCmpn.ImagePath = (string.IsNullOrEmpty(dto.MjSkaoImg) ? PgConst.NO_IMAGE : dto.MjSkaoImg);
+            return oneCmpn;
+        }
+    }
+}

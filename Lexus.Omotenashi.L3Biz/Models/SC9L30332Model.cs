@@ -1,0 +1,286 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
+
+namespace Lexus.Omotenashi.L3Biz.Models
+{
+    /// <summary>
+    /// 統合画面モデル
+    /// </summary>
+    public class SC9L30332Model
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 選択タブ用モデル
+        /// </summary>
+        public SC9L30336Model Tab { get; set; }
+
+        /// <summary>
+        /// 画面設定
+        /// </summary>
+        public List<LAYOUT> Layout { get; set; }
+
+        /// <summary>
+        /// フロア情報
+        /// </summary>
+        public List<TFLOOR> tFloor { get; set; }
+
+        /// <summary>
+        /// フロア情報
+        /// </summary>
+        public List<TAREA> tArea { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30332Model() 
+        {
+            Layout = new List<LAYOUT>();
+            tFloor = new List<TFLOOR>();
+            tArea = new List<TAREA>();
+        }
+
+        /// <summary>
+        /// レイアウト設定を登録する
+        /// </summary>
+        public void setLayoutInfo(LAYOUT_DTO aData) 
+        {
+            Layout.Add(new LAYOUT(aData));   
+        }
+
+        /// <summary>
+        /// フロア情報を登録する
+        /// </summary>
+        public void setTFloorInfo(TFLOOR_DTO aData)
+        {
+            tFloor.Add(new TFLOOR(aData));
+        }
+
+        /// <summary>
+        /// エリア情報を登録する
+        /// </summary>
+        public void setTAreaInfo(TAREA_DTO aData)
+        {
+            tArea.Add(new TAREA(aData));
+        }
+    }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
+{
+
+    /// <summary>
+    /// 画面レイアウトパラメータ
+    /// </summary>
+    public class LAYOUT
+    {
+        /// <summary>
+        /// 設定No
+        /// </summary>
+        public int setNo { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string cdTFloor { get; set; }
+
+        /// <summary>
+        /// パラメータ設定
+        /// </summary>
+        /// <param name="setNo"></param>
+        /// <param name="cdTFloor"></param>
+        public LAYOUT(LAYOUT_DTO aData)
+        {
+            this.setNo = aData.setNo;
+            this.cdTFloor = aData.cdTFloor;
+        }
+    }
+
+    /// <summary>
+    /// 店内フロア情報
+    /// </summary>
+    public class TFLOOR
+    {
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string cdTFloor { get; set; }
+
+        /// <summary>
+        /// フロア名称
+        /// </summary>
+        public string mjTFloor { get; set; }
+
+        /// <summary>
+        /// フロア区分
+        /// </summary>
+        public string kbTFloor { get; set; }
+
+        /// <summary>
+        /// フロア管理区分
+        /// </summary>
+        public string kbMgrTFloor { get; set; }
+
+        /// <summary>
+        /// 移動先店内エリアコード
+        /// </summary>
+        public string cdTArea { get; set; }
+        
+        /// <summary>
+        /// パラメータ設定
+        /// </summary>
+        /// <param name="setNo"></param>
+        /// <param name="cdTFloor"></param>
+        public TFLOOR(TFLOOR_DTO aData) 
+        {
+            this.cdTFloor = aData.cdTFloor;
+            this.mjTFloor = aData.mjTFloor;
+            this.kbTFloor = aData.kbTFloor;
+            this.kbMgrTFloor = aData.kbMgrTFloor;
+            this.cdTArea = aData.cdTArea;
+        }
+    }
+
+    /// <summary>
+    /// 店内エリア情報
+    /// </summary>
+    public class TAREA
+    {
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string cdTFloor { get; set; }
+
+        /// <summary>
+        /// エリア名称
+        /// </summary>
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// パラメータ設定
+        /// </summary>
+        /// <param name="setNo"></param>
+        /// <param name="cdTFloor"></param>
+        public TAREA(TAREA_DTO aData)
+        {
+            this.cdTFloor = aData.cdTFloor;
+            this.cdTArea = aData.cdTArea;
+        }
+    }
+
+    /// <summary>
+    /// スタッフリスト
+    /// </summary>
+    public class StaffList
+    {
+        /// <summary>
+        /// スタッフ情報
+        /// </summary>
+        public List<STAFF> staff { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public StaffList()
+        {
+            staff = new List<STAFF>();
+        }
+    }
+
+    /// <summary>
+    /// スタッフ社員情報
+    /// </summary>
+    /// <remarks>
+    /// JavaScript側のオブジェクトにそのまま変換するために
+    /// プロパティの先頭文字を小文字にしています。
+    /// </remarks>
+    public class STAFF
+    {
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        public string id { get; set; }
+        /// <summary>
+        /// 社員名
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        /// 区分
+        /// </summary>
+        public string category { get; set; }
+        /// <summary>
+        /// 行動名称
+        /// </summary>
+        public string categoryName { get; set; }
+        /// <summary>
+        /// 背景色
+        /// </summary>
+        public string backGroundColor { get; set; }
+        /// <summary>
+        /// 詳細
+        /// </summary>
+        public string detail { get; set; }
+        /// <summary>
+        /// 終了予定時刻
+        /// </summary>
+        public string end { get; set; }
+    }
+
+    /// <summary>
+    /// 統合画面フロア毎のお客様モデル
+    /// </summary>
+    public class PartialFloorList
+    {
+        /// <summary>
+        /// フロア情報
+        /// </summary>
+        public List<PartialFloor> tFloor { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public PartialFloorList()
+        {
+            tFloor = new List<PartialFloor>();
+        }
+    }
+
+    /// <summary>
+    /// 統合画面フロア毎のお客様モデル
+    /// </summary>
+    public class PartialFloor
+    {
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string cdTFloor { get; set; }
+
+        /// <summary>
+        /// お客様情報(データobject)
+        /// </summary>
+        public List<SC9L30337Model> chip { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public PartialFloor()
+        {
+            chip = new List<SC9L30337Model>();
+        }
+    }
+
+
+}
