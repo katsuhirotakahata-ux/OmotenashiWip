@@ -102,10 +102,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
-                sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 引渡時間
-                sql.AppendLine("    L240V.TM_UMODORI, -- 受付時戻り時刻");  // 引渡時間
-                sql.AppendLine("    L101T.DD_HKYOTEI, -- 引渡日時");        // 引渡時間
-                sql.AppendLine("    L101T.TM_HKYOTEI, -- 引渡時間");        // 引渡時間
+                sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
+                sql.AppendLine("    L240V.DD_UMODORI,");                    // 戻日時（受付）
+                sql.AppendLine("    L240V.TM_UMODORI,");                    // 戻時間（受付）
+                sql.AppendLine("    L240V.DD_HKYOTEI DD_UHKYOTEI,");        // 引渡時間（受付）
+                sql.AppendLine("    L240V.TM_HKYOTEI TM_UHKYOTEI,");        // 引渡時間（受付）
+                sql.AppendLine("    L101T.DD_HKYOTEI DD_YHKYOTEI,");        // 引渡時間（予約）
+                sql.AppendLine("    L101T.TM_HKYOTEI TM_YHKYOTEI,");        // 引渡時間（予約）
                 sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
                 // ----------------  BusinessInfo ----------------
                 sql.AppendLine("    L240V.MJ_SNTAGYME ");                   // その他ご用命
