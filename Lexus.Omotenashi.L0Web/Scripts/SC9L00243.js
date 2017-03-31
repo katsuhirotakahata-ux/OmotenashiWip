@@ -269,7 +269,7 @@ SC9L00243.reloadTeicya = function () {
     var output = false;
     for (var i in SC9L00243.teicyaJsonObj) {
         if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
-            break;
+            SC9L00243.teicyaJsonObj[i].dtTeicyaActual = "--:--";
         }
         tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
         for (var j in SC9L00243.jsonObj.KyakuList) {
