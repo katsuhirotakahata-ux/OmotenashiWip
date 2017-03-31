@@ -76,37 +76,38 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れフラグ
                     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了フラグ
                  FROM TVWL240V L240V
-               INNER JOIN TVWL310T L310T
-                   ON L240V.CD_RTT = L310T.CD_RTT
-                  AND L310T.KB_DELETE = '0'
-                  AND L310T.DD_TAITEN IS NULL
-               LEFT JOIN TVWL301M L301M
+                INNER JOIN TVWL310T L310T
+                   ON L240V.CD_RTT = L310T.CD_RTT      
+                  AND L310T.KB_DELETE = '0'          
+                  AND L310T.DD_TAITEN IS NULL        
+                  AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                 LEFT JOIN TVWL301M L301M
                    ON L310T.CD_KAISYA = L301M.CD_KAISYA
                   AND L310T.CD_TENPO  = L301M.CD_TENPO
                   AND L310T.CD_TAREA  = L301M.CD_TAREA
-               LEFT JOIN TVWL301T L301T
+                 LEFT JOIN TVWL301T L301T
                    ON L310T.CD_KAISYA = L301T.CD_KAISYA
                   AND L310T.CD_TENPO  = L301T.CD_TENPO
                   AND L310T.CD_CSTMR  = L301T.CD_CSTMR
                   AND DD_RAITEN       = :NOW_DATE
-               LEFT JOIN TVWL224V L224V 
+                 LEFT JOIN TVWL224V L224V 
                    ON L240V.CD_KAISYA  = L224V.CD_KAISYA
                   AND L240V.CD_TENPO   = L224V.CD_TENPO
                   AND L240V.CD_OUTAISC = L224V.CD_SYAIN
-               LEFT JOIN TVWL306T L306T
+                 LEFT JOIN TVWL306T L306T
                    ON L240V.CD_KAISYA = L306T.CD_KAISYA 
                   AND L240V.CD_VCL    = L306T.CD_VCL
                   AND L240V.CD_RTT    = L306T.CD_RTT
-               LEFT JOIN TVWL241V L241V
+                 LEFT JOIN TVWL241V L241V
                    ON L241V.CD_RTT    = L310T.CD_RTT
                   AND L241V.CD_CSTMR  = L301T.CD_CSTMR
-               LEFT JOIN TVWL315T L315T
+                 LEFT JOIN TVWL315T L315T
                    ON L240V.CD_RTT    = L315T.CD_RTT
-               LEFT JOIN TVWL307T L307T
+                 LEFT JOIN TVWL307T L307T
                    ON L240V.CD_KAISYA = L307T.CD_KAISYA
                   AND L240V.CD_TENPO  = L307T.CD_TENPO
                   AND L240V.CD_RTT    = L307T.CD_RTT
-               LEFT JOIN ( SELECT L227T.CD_RTT
+                 LEFT JOIN ( SELECT L227T.CD_RTT
                                 , COUNT(1) AS CNT
                                 , SUM(CASE WHEN L301T.KB_THUYO = '0' THEN 1 
                                       ELSE 0 END) AS HISSU_SUM 

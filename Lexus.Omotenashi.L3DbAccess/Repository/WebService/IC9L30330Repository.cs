@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             var cmd = Connection.CreateCommand();
 
             var sb = new StringBuilder();
-            sb.AppendLine("-- 近辺エリア顧客情報一覧取得(IC9L30330)                                                      ");
+            sb.AppendLine("-- 近辺エリア顧客情報一覧取得(IC9L30330)                                                    ");
             sb.AppendLine("SELECT                                                                                      ");
             sb.AppendLine("  L310T.CD_TAREA,                                                                           ");
             sb.AppendLine("  L301M.MJ_TANAMEA,                                                                         ");
@@ -100,8 +100,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);            
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-            cmd.Add(":KB_ONAJI", L2Constant.TVWL225TConst.KB_ONAJI.Same);
-            cmd.Add(":FG_NEW", L2Constant.TVWL225TConst.FG_NEW.New);
+            //cmd.Add(":KB_ONAJI", L2Constant.TVWL225TConst.KB_ONAJI.Same);
+            //cmd.Add(":FG_NEW", L2Constant.TVWL225TConst.FG_NEW.New);
 
             var dt = new DataTable();
             Fill(dt, cmd);

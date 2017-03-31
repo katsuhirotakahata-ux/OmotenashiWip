@@ -229,17 +229,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(cp.TraceStart("MoveArea"));
             var ret = ServiceContext.VisitorAreaSetPosi.Set(cp.ToCommonKey(), va);
 
-            if (ret == ReturnCode.SUCCESS)
-            {
-                // 人エリア移動通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, prevTAreaCd, va.TAreaCd);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + prevTAreaCd + "] -> nextTArea[" + va.TAreaCd + "]"));
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-
-                // 顧客情報更新通知
-                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, prevTAreaCd, null);
-            }
 
             return ret;
         }
@@ -263,18 +252,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
             l0Context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, toArea, toTable);
 
-            if (ret == ReturnCode.SUCCESS)
-            {
-                // 人エリア移動通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, floor, fromArea, floor, va.TAreaCd, toTable);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + fromArea + "] -> nextTArea[" + va.TAreaCd + "]"));
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-
-                // 顧客情報更新通知
-                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, fromTable);
-            }
-
             return ret;
         }
 
@@ -289,14 +266,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(cp.TraceProgress("RegistOutside"));
 
             var ret = ServiceContext.visitorTenpoOut.Set(cp.ToCommonKey(), ro);
-
-            if (ret == ReturnCode.SUCCESS)
-            {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp.ToCommonKey(), ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-                return ReturnCode.SUCCESS;
-            }
 
             return ret;
         }
@@ -320,15 +289,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
             l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, result.CopyChipNo, areaCd, tableNo);
 
-            if (result.Result == ReturnCode.SUCCESS)
-            {
-                // お客様行先管理へのPush通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), floorCd, areaCd, tableNo, "0");
-
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-            }
-
-            return ReturnCode.SUCCESS;
+            return decimal.ToInt32(result.CopyChipNo);
         }
 
         /// <summary>
@@ -346,14 +307,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             var result = l0context.VisitorChipService.DelVisitorCopyChip(cp, rttId, chipNo);
 
-            if (result == ReturnCode.SUCCESS)
-            {
-                // お客様行先管理へのPush通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, chipNo, floorCd, areaCd, null, "1");
-
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-            }
-
             return ReturnCode.SUCCESS;
         }
 
@@ -369,19 +322,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Log.Trace(cp.TraceProgress("SetWorkCompleteStatus"));
             var ret = ServiceContext.L3Visitor.SetWorkCompleteStatus(FUNC_ID, cp, rttId, delayCheck, compCheck);
-
-            string kbn = null;
-            if (delayCheck == "1" && compCheck == "1")
-            {
-                kbn = "0";
-            }
-            else if (delayCheck == "1" && compCheck == "0")
-            {
-                kbn = "1";
-            }
-
-            if (ReturnCode.SUCCESS == ret)
-                ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, kbn);
 
             return ret;
         }
@@ -404,9 +344,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             sii.chipNo = chipNo;
             sii.instructKbn = tsiji;
             var ret = l0context.TeicyaService.SetSiji(cp.cdKaisya, cp.cdTenpo, new[] { sii });
-            
-            if (ReturnCode.SUCCESS == ret)
-                ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
 
             return ret;
         }

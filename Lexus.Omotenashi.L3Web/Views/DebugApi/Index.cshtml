@@ -112,6 +112,17 @@
                 var obj = { paraXml: xmlData };
                 post('webService/WebServices.asmx/IC9L30909', obj);
             });
+            $("#IC9L30330").on('click', function () { // 近辺エリア顧客情報一覧取得IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    area: ["AreaCode", $('#IC9L30330_area').val()],
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30330', obj);
+            });
+
             $("#AC9L30310").on('click', function () {  // 呈茶指示情報取得
                 var obj = { cdKaisya: $('#kaisya').val(), cdTenpo: $('#tenpo').val(), cdRtt: $('#AC9L30310_rtt').val(), NoChip: $('#AC9L30310_chip').val(), getCnt: $('#AC9L30310_kbn').val() }
                 post('DebugApi/AC9L30310', obj);
@@ -195,6 +206,12 @@
                 </select></div>
         </div>
         
+        <div class="tr"><!-- 近辺エリア顧客情報一覧取得IF -->
+            <div class="mTitle">近辺エ顧客取得IF</div><div id="IC9L30330" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">店内コード</div><div><input type="text" class="mItemValue" id="IC9L30330_area" style="width:120px;" value="" /></div>
+            <div style="width:1280px"></div>
+        </div>
+
         <div class="tr"><!-- 洗車拭上リスト取得IF -->
             <div class="mTitle">洗車拭上リスト取得IF</div><div id="IC9L30907" class="mbtn"><div></div>送信</div>
             <div class="mItemTitle">社員コード</div><div><input type="text" class="mItemValue" id="IC9L30907_syain" style="width:120px;" value="" /></div>

@@ -136,6 +136,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 区分
             /// </summary>
             public string Category { get; set; }
+            /// <summary>
+            /// 画像パス
+            /// </summary>
+            public string ImagePath { get; set; }
 
             /// <summary>
             /// 
@@ -144,12 +148,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <param name="label"></param>
             /// <param name="area"></param>
             /// <param name="cate"></param>
-            public Button(int id, string label, string area, string cate)
+            public Button(int id, string label, string area, string cate, string img)
             {
                 Id = id;
                 Label = label;
                 AreaCd = area;
                 Category = cate;
+                ImagePath = img;
             }
         }
 

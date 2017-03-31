@@ -7,17 +7,27 @@ body {
 }
 
 .move-btn {
+    align-items: center;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     flex: 0 0 146px;
     border-radius: 5px;
     text-align: center;
     vertical-align: middle;
     margin: 5px;
     width: 100%;
-    background: #036600;
-    font-size: 32px;
-    justify-content: center;
+    background-image: url("/image/SC9L30333/button_green1.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+.move-btn > img {
+    flex: 0 0 auto;
+}
+
+.move-btn > div {
+    flex: 0 0 auto;
+    text-shadow: -1px 1px 2px #1a681b;
 }
 
 .main {
@@ -114,10 +124,13 @@ body {
 }
 
 .area-title-grad {
+    height: 37.5px;
+    width: 100%;
     position: absolute;
     top: 0;
     left: 0;
     background-image: url("/image/SC9L30333/title_grad.png");
+    background-repeat: no-repeat;
 }
 
 .table {
@@ -166,6 +179,7 @@ body {
 
 #out-btn > div {
     flex: 0 0 auto;
+    text-shadow: -1px 1px 3px #336;
 }
 
 .area-chips {
@@ -174,11 +188,18 @@ body {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     overflow-y: auto;
     overflow-x: hidden;
     height: 100%;
     width: 100%;
+}
+
+.right td[colspan = "1"] .area-chips {
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    align-content: space-around;
 }
 
 .area-table {
