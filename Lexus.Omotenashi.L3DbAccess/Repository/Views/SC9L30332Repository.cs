@@ -268,6 +268,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
             sql.AppendLine("LEFT JOIN TVWL315T L315T");
             sql.AppendLine("     ON L240V.CD_RTT = L315T.CD_RTT");
+            sql.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE");
             sql.AppendLine("LEFT JOIN TVWL307T L307T");
             sql.AppendLine("     ON L240V.CD_KAISYA = L307T.CD_KAISYA");
             sql.AppendLine("     AND L240V.CD_TENPO = L307T.CD_TENPO");
@@ -315,6 +316,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             cmd.CommandText = sql.ToString();
 
             cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
+            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
 

@@ -1301,14 +1301,22 @@ $(function () {
     $(".scrollArrowDown").on("click", function () {
         L30332.onbtnScroll($(this).data("tfloor"), L30332Const.CHIP_SIZE);
     });
-
+    
     /*エリアスクロール*/
     $(".TFloorChipArea").scroll(function () {
         L30332.dispScroll(this, '.scrollArrowUp', '.scrollArrowDown');
     });
 
+    /* SCエリア */
     $("#ScAreaList").scroll(function () {
         L30332.dispScroll(this, '.ScScrollUp', '.ScScrollDown');
+    });
+    $(".ScScrollUp").on("click", function () {
+        $("#ScAreaList").animate({ scrollTop: ($("#ScAreaList").scrollTop() - 59) }, "fast");
+    });
+
+    $(".ScScrollDown").on("click", function () {
+        $("#ScAreaList").animate({ scrollTop: ($("#ScAreaList").scrollTop() + 59) }, "fast");
     });
 
     // 警告ダイアログが表示時にチップがクリックされた時の処理
