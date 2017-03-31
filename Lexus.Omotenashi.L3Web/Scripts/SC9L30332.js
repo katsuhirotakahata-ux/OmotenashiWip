@@ -576,9 +576,17 @@ var L30332Const;
                 zIndex: 20,
                 start: function (event, ui) {
 
+                    // PUSH通知キュー監視停止
+                    gPushQueue.StopMonitor();
+
                     // ドラッグ開始時にデータを記憶する
                     L30332.memChipDragStart(event.target);
-                }
+                },
+                stop: function (event, ui) {
+
+                    // PUSH通知キュー監視開始
+                    gPushQueue.StartMonitor();
+                },
             });
         },
         
@@ -672,9 +680,17 @@ var L30332Const;
                 zIndex: 20,
                 start: function (event, ui) {
 
+                    // PUSH通知キュー監視停止
+                    gPushQueue.StopMonitor();
+
                     // SCの社員コードを取得保持
                     L30332Model.DragScData.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
-                }
+                },                
+                stop: function (event, ui) {
+
+                    // PUSH通知キュー監視開始
+                    gPushQueue.StartMonitor();
+                },
             });
         },
         
