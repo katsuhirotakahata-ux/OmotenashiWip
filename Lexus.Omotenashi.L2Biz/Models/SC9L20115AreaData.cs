@@ -158,12 +158,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns></returns>
         public string GetScName(SC9L20115VisitChipData item)
         {
-            if (string.IsNullOrWhiteSpace(item.KjTanscmei))
+            if (string.IsNullOrWhiteSpace(item.MjWtanto))
             {
                 return string.Empty;
             }
 
-            return GetStaffNameOfSei(item.KjTanscmei) + "SC";
+            return GetStaffNameOfSei(item.MjWtanto);
         }
 
         /// <summary>

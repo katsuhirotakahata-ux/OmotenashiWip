@@ -294,7 +294,7 @@ $(function () {
     // 非通知一覧ボタン押下
     $(document).on("click", "#MenuBtnNonNotifyList", function () {
         $('#MenuListArea').hide();
-        $("#divLoadingIcon").show();
+        $("#SC9L20115_Loading").show();
         location.href = SC9L20115.SC9L20125ControllerPath;
     });
 
@@ -542,10 +542,10 @@ $(function () {
                     '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
                 $("#mainArea").append(frame);
-                $('#divLoadingIcon').show();
+                $('#SC9L20115_Loading').show();
 
                 frame.load(function() {
-                    $('#divLoadingIcon').hide();
+                    $('#SC9L20115_Loading').hide();
                     $('#overlay').show();
                     $(this).show();
                 });
@@ -642,10 +642,10 @@ $(function () {
         var frame = $('<iframe id="POPUP_SC9L20145" class="popup" src="' + SC9L20115.SC9L20145ControllerPath + '/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
-        $('#divLoadingIcon').show();
+        $('#SC9L20115_Loading').show();
 
         frame.load(function () {
-            $('#divLoadingIcon').hide();
+            $('#SC9L20115_Loading').hide();
             $('#overlay').show();
             $(this).show();
         });
@@ -1113,21 +1113,12 @@ function PushReload(tutiId, cameraCode) {
         ReloadFaceArea(true);
     }
 
-    // 現在選択中の来店通知タブを取得
-    var selectTub = $(".tabHeader.active").data("idx") + "";
-
     // 「来店」タブ更新
-    var gkList = GetDispGateCameraInfo();
-    if (setList[2] == "1" && selectTub == "1") {
+    if (setList[2] == "1") {
+        var gkList = GetDispGateCameraInfo();
         ReloadChipArea(cameraCode, true);
         if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
             audio.play();
-        }
-    }
-    else if (setList[2] == "1" && selectTub != "1") {
-        if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
-            audio.play()
-            $("#VisitListAreaTab").addClass("newNotified");
         }
     }
 
@@ -1176,7 +1167,7 @@ function CloseLoadingIcon(dispAreaType) {
     }
 
     // ローディングアイコンがすべて非表示になった場合、操作中フラグを落とす
-    if ($('#divLoadingIcon').is(':hidden') && $('#visitListLoading').is(':hidden') && $('#faceListLoading').is(':hidden')) {
+    if ($('#SC9L20115_Loading').is(':hidden') && $('#visitListLoading').is(':hidden') && $('#faceListLoading').is(':hidden')) {
         isOperation = false;
     }
 }

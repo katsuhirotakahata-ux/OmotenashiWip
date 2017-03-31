@@ -227,6 +227,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , CASE WHEN T1.CD_UKEST = '" + L2Constant.TVWL225TConst.CD_UKEST.Delete + "' THEN T1.DT_UKETSIKE ");
                 sql.AppendLine("             ELSE T1.DT_KENTI ");
                 sql.AppendLine("        END AS DT_SORT ");
+                sql.AppendLine("      , T1.MJ_WTANTO ");
                 sql.AppendLine("   FROM RAITEN T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL201M T2 ");
                 sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
