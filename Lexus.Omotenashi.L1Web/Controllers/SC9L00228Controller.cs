@@ -162,7 +162,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 this.Context.Start();
                 // データ登録
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
-                l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
+                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
+                if (newCdYoyaku != 0)
+                {
+                    model.GoyomeiList.CdYoyaku = newCdYoyaku;
+                }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
