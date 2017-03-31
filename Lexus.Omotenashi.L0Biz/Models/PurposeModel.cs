@@ -1,0 +1,101 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0Biz.Models
+{
+    /// <summary>
+    /// 来店目的
+    /// </summary>
+    public class PurposeModel
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public PurposeModel()
+        {
+        }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 来店日(yyyyMMdd)
+        /// </summary>
+        public string DdRaiten { get; set; }
+
+        /// <summary>
+        /// 来店時間(HHmm)
+        /// </summary>
+        public string TmRaiten { get; set; }
+
+        /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        public string CdMokuteki { get; set; }
+
+        /// <summary>
+        /// 来店目的名称(AppleWatch用)
+        /// </summary>
+        public string MjMokua { get; set; }
+
+        /// <summary>
+        /// 来店目的名称(PC用)
+        /// </summary>
+        public string MjMokup { get; set; }
+
+        /// <summary>
+        /// 待ち外出区分（1:待ち、2:外出）
+        /// </summary>
+        public string KbMatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 戻り予定日(yyyyMMdd)
+        /// </summary>
+        public string DdModori { get; set; }
+
+        /// <summary>
+        /// 戻り予定時間(HHmm)
+        /// </summary>
+        public string TmModori { get; set; }
+
+        /// <summary>
+        /// メモ
+        /// </summary>
+        public string MjMem { get; set; }
+
+        /// <summary>
+        /// サービスの情報
+        /// </summary>
+        public PurposeServiceModel Service { get; set; }
+    }
+}

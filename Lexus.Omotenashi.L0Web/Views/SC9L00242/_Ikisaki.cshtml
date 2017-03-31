@@ -1,0 +1,30 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00242Model
+<ul>
+    @*<li>1F ラウンジ</li><li>2F ラウンジ</li><li class="active">Lラウンジ</li><li>個　室</li><li class="twoLines">1F<br>ショールーム</li><li class="twoLines">2F<br>ショールーム</li>*@
+
+    @if (Model.TenpoFloorList != null)
+    {
+        foreach (var item in Model.TenpoFloorList)
+        {
+            if (string.Equals(Model.tAreaCd, item.TAreaCd))
+            {
+            <li class="active" onclick="clickTenpoFloor(this)">
+                <div>@item.TAreaMj</div>
+                <input type="hidden" class="TAreaCd" value="@item.TAreaCd" />
+                <input type="hidden" class="TFloorCd" value="@item.TFloorCd" />
+                @*<input type="hidden" id="GroupCd" value="@item.GroupCd" />
+                <img src="../Image/Common/close_button.png" class="close" alt="閉じる">
+                <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>*@
+            </li>
+            }
+            else
+            {
+            <li class="" onclick="clickTenpoFloor(this)">
+                <div>@item.TAreaMj</div>
+                <input type="hidden" class="TAreaCd" value="@item.TAreaCd" />
+                <input type="hidden" class="TFloorCd" value="@item.TFloorCd" />
+            </li>
+            }
+        }
+    }
+</ul>

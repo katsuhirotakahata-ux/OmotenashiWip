@@ -1,0 +1,48 @@
+﻿@*来店詳細(SC9L00243) 来店者情報*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00243Comstore
+@using Lexus.Omotenashi.L0Biz.Models
+<div class="tit">来店者情報</div>
+@{
+    string cssName = "titBtnDisable";
+    if (Model.ModeD == "2")
+    {
+        cssName = "titBtn";
+    }
+    <div class="@cssName" id="btnEditComstore">来店者編集</div>
+
+}
+<div class="inner">
+    <div class="listBox">
+        <table border="0" cellpadding="0" cellspacing="0">
+            <tbody>
+                <tr id="kaoListTr">
+                    @if (Model.FaceList != null)
+                    {
+                        int cnt = 1;
+                        foreach (FaceChipData face in Model.FaceList)
+                        {
+                            string zokugaraMeisyo = "";
+                            if (@face.KbZokugara == "0")
+                            {
+                                zokugaraMeisyo = "ご本人様";
+                            }
+                            else
+                            {
+                                zokugaraMeisyo = "お連れ様" + cnt++;
+                            }
+
+                        <td>
+                            <div>
+                                <img id="@face.CdKaotuti" class="faceImg" src="@Url.Content(@face.MjSkaoimg)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
+                            </div>
+                            <div>
+                                @zokugaraMeisyo
+                            </div>
+                        </td>
+                        }
+                    }
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,98 @@
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0Biz.Models
+{
+    /// <summary>
+    /// 予約登録モデル
+    /// </summary>
+    public class SC9L00228Model : BaseModel
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L00228Model()
+        {
+            MokutekiMasterList = new List<MokutekiMasterModel>();
+            OtherMokutekiMasterList = new List<OtherMokutekiMasterModel>();
+            PurposeList = new List<PurposeModel>();
+        }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// 詳細画面共通ヘッダモデル
+        /// </summary>
+        public OC9L00229Model DetailCommonHeader { get; set; }
+
+        /// <summary>
+        /// 来店目的マスタリスト
+        /// </summary>
+        public List<MokutekiMasterModel> MokutekiMasterList { get; set; }
+
+        /// <summary>
+        /// その他目的入力補助マスタリスト
+        /// </summary>
+        public List<OtherMokutekiMasterModel> OtherMokutekiMasterList { get; set; }
+
+        /// <summary>
+        /// 来店目的情報リスト
+        /// </summary>
+        public List<PurposeModel> PurposeList { get; set; }
+
+        /// <summary>
+        /// 時間表示間隔
+        /// </summary>
+        public int TimeInterval { get; set; }
+
+        /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public int WashWaitTime { get; set; }
+
+        /// <summary>
+        /// ご用命リスト
+        /// </summary>
+        public GoyomeiListModel GoyomeiList { get; set; }
+
+        /// <summary>
+        /// 申し送りリスト
+        /// </summary>
+        public TransferOfListModel TransferOfList { get; set; }
+
+        /// <summary>
+        /// 留意事項リスト
+        /// </summary>
+        public CautionListModel CautionList { get; set; }
+    }
+}

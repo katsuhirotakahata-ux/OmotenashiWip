@@ -1,0 +1,296 @@
+﻿using System.Text;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+using System;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    /// <summary>
+    /// 詳細画面共通ヘッダ情報リポジトリクラス
+    /// </summary>
+    class DetailCommonHeaderRepository : BaseRepository, IDetailCommonHeaderRepository
+    {
+        #region 定数
+        #endregion
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context">DBAccessContext</param>
+        public DetailCommonHeaderRepository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region メソッド
+        /// <summary>
+        /// おもてなし_顧客基本、おもてなし_車両基本を元にしたヘッダー情報を取得する
+        /// </summary>
+        /// <param name="vclCd">車両コード</param>
+        /// <param name="cstmrCd">顧客コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>ヘッダー情報（おもてなし）</returns>
+        public DetailCommonHeaderDTO GetOmotenashiInfo(decimal vclCd, decimal cstmrCd, string tenpoCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            DetailCommonHeaderDTO dto = new DetailCommonHeaderDTO();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  LOCALTIMESTAMP DT_KENTI,");   // 今回来店日時　※前回来店日時取得用
+            sb.AppendLine("  T11.CD_KAISYA,");             // 会社コード
+            sb.AppendLine("  T11.CD_VCL,");                // 車両ID　※前回来店日時取得用
+            sb.AppendLine("  T11.CD_CSTMR,");              // 顧客ID　※前回来店日時取得用
+            sb.AppendLine("  T11.KJ_RIKUSIM,");            // 登録ＮＯ陸支名称
+            sb.AppendLine("  T11.KB_NOSYASYU,");           // 登録ＮＯ車種区分
+            sb.AppendLine("  T11.CD_NOGYOTAID,");          // 登録ＮＯ業態コード(表示)
+            sb.AppendLine("  T11.NO_NOSEIRI,");            // 登録ＮＯ整理番号
+            sb.AppendLine("  T11.MJ_SYAMEI,");             // 車名
+            sb.AppendLine("  T11.MJ_COLOR,");              // カラー名称
+            sb.AppendLine("  T10.CD_DCSTMR,");             // 基幹顧客ID　※誕生日フラグ取得用
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  T10.KJ_KYAYOBI1,");           // 顧客予備区分値1
+            sb.AppendLine("  T10.KJ_KYAYOBI2,");           // 顧客予備区分値2
+            sb.AppendLine("  V224.SYAINSEIYAKU,");         // 担当SC
+            sb.AppendLine("  M201.KJ_TENTANMS,");          // 担当店舗
+            sb.AppendLine("  M023.MJ_KYAKUZOKUSEI,");      // 属性名
+            sb.AppendLine("  T22.CD_MSOKLIST CD_TODOID");  // 申し送りフラグ
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL011T T11 /* おもてなし_車両基本 */");
+            sb.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
+            sb.AppendLine("      ON T11.CD_VCL = T13.CD_VCL AND T11.CD_CSTMR = T13.CD_CSTMR");
+            sb.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
+            sb.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sb.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sb.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
+            sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
+            sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
+            sb.AppendLine("        LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
+            sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
+            sb.AppendLine("    LEFT JOIN TVWL023M M023 /* 客属性マスタ */");
+            sb.AppendLine("      ON T11.CD_KAISYA = M023.CD_KAISYA AND M023.CD_TENPO = :CD_TENPO AND T10.KB_KYAKUZOKUSEI = M023.KB_KYAKUZOKUSEI");
+            sb.AppendLine("    LEFT JOIN TVWL022T T22 /* 申し送りリスト */");
+            sb.AppendLine("      ON T11.CD_VCL = T22.CD_VCL AND T11.CD_CSTMR = T22.CD_CSTMR");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      T11.CD_VCL = :CD_VCL");
+            sb.AppendLine("  AND T11.CD_CSTMR = :CD_CSTMR");
+            sb.AppendLine("  AND T13.KB_ZOKUGARA = :KB_ZOKUGARA");
+
+            command.CommandText = sb.ToString();
+            command.Add(":CD_VCL", vclCd);
+            command.Add(":CD_CSTMR", cstmrCd);
+            command.Add(":KB_ZOKUGARA", "0"); // ご本人
+            command.Add(":CD_TENPO", tenpoCd);
+   
+            this.Fill(dt, command);
+
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            // 店舗コードを格納
+            dto.CdTenpo = tenpoCd;
+
+            // 前回来店情報を取得
+            dto = GetLastRaitenInfo(dto);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 来店通知を元にしたヘッダー情報を取得する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>ヘッダー情報（来店通知）</returns>
+        public DetailCommonHeaderDTO GetRaitenInfo(decimal rttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            DetailCommonHeaderDTO dto = new DetailCommonHeaderDTO();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  V240.CD_KAISYA,");         // 会社コード
+            sb.AppendLine("  V240.CD_TENPO,");          // 店舗コード
+            sb.AppendLine("  V240.DT_KENTI,");          // 今回来店日時　※前回来店日時取得用
+            sb.AppendLine("  V240.CD_CSTMR,");          // 顧客ID　※前回来店日時取得用
+            sb.AppendLine("  V240.CD_VCL,");            // 車両ID　※前回来店日時取得用
+            sb.AppendLine("  V240.CD_TODOID,");         // ToDoリストID（申し送りフラグ）
+            sb.AppendLine("  V240.FG_TANJYOBI,");       // 誕生日フラグ
+            sb.AppendLine("  V240.FG_EKEA,");           // eケア有無フラグ
+            sb.AppendLine("  V240.MJ_SNTAGYME,");       // 受付時その他ご用命
+            sb.AppendLine("  V240.MJ_KYAKUZOKUSEI,");   // 属性名
+            sb.AppendLine("  V240.MJ_DAISYAME,");       // 代車名
+            sb.AppendLine("  T10.CD_DCSTMR,");          // 基幹顧客ID　※誕生日フラグ取得用
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  T10.KJ_KYAYOBI1,");        // 顧客予備区分値1
+            sb.AppendLine("  T10.KJ_KYAYOBI2,");        // 顧客予備区分値2
+            sb.AppendLine("  V224.SYAINSEIYAKU,");      // 担当SC
+            sb.AppendLine("  M201.KJ_TENTANMS,");       // 担当店舗
+            sb.AppendLine("  T11.KJ_RIKUSIM,");         // 登録ＮＯ陸支名称
+            sb.AppendLine("  T11.KB_NOSYASYU,");        // 登録ＮＯ車種区分
+            sb.AppendLine("  T11.CD_NOGYOTAID,");       // 登録ＮＯ業態コード(表示)
+            sb.AppendLine("  T11.NO_NOSEIRI,");         // 登録ＮＯ整理番号
+            sb.AppendLine("  T11.MJ_SYAMEI,");          // 車名
+            sb.AppendLine("  T11.MJ_COLOR");            // カラー名称
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL240V V240 /* 来店リストView */");
+            sb.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
+            sb.AppendLine("      ON V240.CD_VCL = T13.CD_VCL AND V240.CD_CSTMR = T13.CD_CSTMR");
+            sb.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
+            sb.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sb.AppendLine("      LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sb.AppendLine("        ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
+            sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
+            sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
+            sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
+            sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
+            sb.AppendLine("    INNER JOIN TVWL011T T11 /* おもてなし_車両基本 */");
+            sb.AppendLine("      ON V240.CD_VCL = T11.CD_VCL AND V240.CD_CSTMR = T11.CD_CSTMR");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      V240.CD_RTT = :CD_RTT");
+            sb.AppendLine("  AND T13.KB_ZOKUGARA = :KB_ZOKUGARA");
+
+            command.CommandText = sb.ToString();
+            command.Add(":CD_RTT", rttCd);
+            command.Add(":KB_ZOKUGARA", "0"); // ご本人
+            this.Fill(dt, command);
+
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            // 前回来店情報を取得
+            dto = GetLastRaitenInfo(dto);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 来店予定リストを元にしたヘッダー情報を取得する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>ヘッダー情報（来店予定リスト）</returns>
+        public DetailCommonHeaderDTO GetRaitenYoteiInfo(decimal yoyakuCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            DetailCommonHeaderDTO dto = new DetailCommonHeaderDTO();
+
+            // 別名は来店通知の項目名に合わせている
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  T101.CD_KAISYA,");                // 会社コード
+            sb.AppendLine("  T101.CD_TENPO,");                 // 店舗コード
+            sb.AppendLine("  TO_TIMESTAMP(T101.DT_YOYAKU || T101.TM_YOTEI, 'YYYYMMDDHH24MISS') DT_KENTI,");  // 今回来店日時　※前回来店日時取得用
+            sb.AppendLine("  T101.MJ_DAISYAME,");              // 代車名
+            sb.AppendLine("  T101.CD_VCL,");                   // 顧客ID　※前回来店日時取得用
+            sb.AppendLine("  T101.CD_CSTMR,");                 // 車両ID　※前回来店日時取得用
+            sb.AppendLine("  T101.CD_TODOID,");                // ToDoリストID（申し送りフラグ）
+            sb.AppendLine("  T101.KB_EXTBIRTH FG_TANJYOBI,");  // 誕生日フラグ
+            sb.AppendLine("  T101.KB_EXTECARE FG_EKEA,");      // eケア有無フラグ
+            sb.AppendLine("  T11.KJ_RIKUSIM,");                // 登録ＮＯ陸支名称
+            sb.AppendLine("  T11.KB_NOSYASYU,");               // 登録ＮＯ車種区分
+            sb.AppendLine("  T11.CD_NOGYOTAID,");              // 登録ＮＯ業態コード(表示)
+            sb.AppendLine("  T11.NO_NOSEIRI,");                // 登録ＮＯ整理番号
+            sb.AppendLine("  T11.MJ_SYAMEI,");                 // 車名
+            sb.AppendLine("  T11.MJ_COLOR,");                  // カラー名称
+            sb.AppendLine("  T10.CD_DCSTMR,");                 // 基幹顧客ID　※誕生日フラグ取得用
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  T10.KJ_KYAYOBI1,");               // 顧客予備区分値1
+            sb.AppendLine("  T10.KJ_KYAYOBI2,");               // 顧客予備区分値2
+            sb.AppendLine("  V224.SYAINSEIYAKU,");             // 担当SC
+            sb.AppendLine("  M201.KJ_TENTANMS,");              // 担当店舗
+            sb.AppendLine("  V240.MJ_KYAKUZOKUSEI,");          // 属性名
+            sb.AppendLine("  T21.CD_GYMELIST MJ_SNTAGYME");    // 受付時その他ご用命
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL101T T101 /* 来店予定リスト */");
+            sb.AppendLine("    INNER JOIN TVWL011T T11 /* おもてなし_車両基本 */");
+            sb.AppendLine("      ON T101.CD_VCL = T11.CD_VCL AND T101.CD_CSTMR = T11.CD_CSTMR");
+            sb.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");
+            sb.AppendLine("      ON T101.CD_VCL = T13.CD_VCL AND T101.CD_CSTMR = T13.CD_CSTMR");
+            sb.AppendLine("      INNER JOIN TVWL010T T10 /* おもてなし_顧客基本 */");
+            sb.AppendLine("        ON T13.CD_CSTMR = T10.CD_CSTMR");
+            sb.AppendLine("        LEFT JOIN TVWL010T T10_2 /* おもてなし_顧客基本 */");
+            sb.AppendLine("          ON T13.CD_KANRENCSTMR = T10_2.CD_CSTMR");
+            sb.AppendLine("        LEFT OUTER JOIN TVWL224V V224 /* スタッフマスタView */");
+            sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
+            sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
+            sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
+            sb.AppendLine("    LEFT JOIN TVWL240V V240 /* 来店リストView */");
+            sb.AppendLine("      ON T101.CD_RTT = V240.CD_RTT");
+            sb.AppendLine("    LEFT JOIN TVWL021T T21 /* ご用命リスト */");
+            sb.AppendLine("      ON T101.CD_YOYAKU = T21.CD_YOYAKU");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      T101.CD_YOYAKU = :CD_YOYAKU");
+            sb.AppendLine("  AND T13.KB_ZOKUGARA = :KB_ZOKUGARA");
+
+            command.CommandText = sb.ToString();
+            command.Add(":CD_YOYAKU", yoyakuCd);
+            command.Add(":KB_ZOKUGARA", "0"); // ご本人
+            this.Fill(dt, command);
+
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            
+            // 前回来店情報を取得
+            dto = GetLastRaitenInfo(dto);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 前回来店情報を取得する
+        /// </summary>
+        /// <param name="dto">結果を格納するヘッダー情報DTO</param>
+        /// <returns>前回来店情報を付与したヘッダー情報</returns>
+        private DetailCommonHeaderDTO GetLastRaitenInfo(DetailCommonHeaderDTO dto)
+        {
+            StringBuilder sb = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  TO_CHAR(T225.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
+            sb.AppendLine("  T225.MJ_UMOKUTEKI");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  (");
+            sb.AppendLine("    SELECT");
+            sb.AppendLine("      MAX(CD_RTT) AS CD_RTT");
+            sb.AppendLine("    FROM");
+            sb.AppendLine("      TVWL225T /* 来店通知 */");
+            sb.AppendLine("    WHERE");
+            sb.AppendLine("          DT_UKETSIKE < :DT_UKETSIKE");
+            sb.AppendLine("      AND CD_CSTMR = :CD_CSTMR");
+            sb.AppendLine("      AND CD_VCL = :CD_VCL");
+            sb.AppendLine("      AND CD_UKEST = :CD_UKEST");
+            sb.AppendLine("  ) A");
+            sb.AppendLine("    INNER JOIN TVWL225T T225 /* 来店通知 */");
+            sb.AppendLine("      ON T225.CD_RTT = A.CD_RTT");
+
+            command.CommandText = sb.ToString();
+            command.Add(":DT_UKETSIKE", dto.DtKenti);
+            command.Add(":CD_CSTMR", dto.CdCstmr);
+            command.Add(":CD_VCL", dto.CdVcl);
+            command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete); // 受付完了
+            this.Fill(dt, command);
+
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
+        #endregion
+    }
+}
