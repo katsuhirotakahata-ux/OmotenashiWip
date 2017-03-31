@@ -77,59 +77,56 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             {
                 cmd.CommandText =
                     @"-- 退店通知情報取得
-　　　　　　　　　　　   SELECT 
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN '新規お客様'
-　　　　　　　　　　　           ELSE L225T.KN_OKYAKUSE 
-　　　　　　　　　　　           END KN_OKYAKUSE,
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  
-　　　　　　　　　　　           THEN NULL
-　　　　　　　　　　　           ELSE L225T.KN_OKYAKUME END KN_OKYAKUME,
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN NULL
-　　　　　　　　　　　           ELSE L225T.KN_SIYOSEI  
-　　　　　　　　　　　           END KN_SIYOSEI,
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN NULL
-　　　　　　　　　　　           ELSE L225T.KN_SIYOMEI 
-　　　　　　　　　　　           END KN_SIYOMEI,
-　　　　　　　　　　　      L226T.MJ_SSKAOIMG MJ_LKAOIMG,
-　　　　　　　　　　　      L103M.MJ_MOKUA,
-　　　　　　　　　　　      L225T.MJ_SYASYU,
-　　　　　　　　　　　      L225T.MJ_COLOR,
-　　　　　　　　　　　      L225T.NO_NOSEIRI,
-                            CASE WHEN L012T1.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN concat(L012T1.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  
-                                 WHEN L012T1.MJ_RYUUI IS NOT NULL THEN L012T1.MJ_RYUUI
-                                 ELSE L012T2.MJ_RYUUI
-                                 END MJ_RYUUI   
-　　　　　　　　　　　   FROM 
-　　　　　　　　　　　      TVWL310T L310T
-　　　　　　　　　　　   LEFT JOIN 
-　　　　　　　　　　　      TVWL225T L225T
-　　　　　　　　　　　      ON L310T.CD_RTT  = L225T.CD_RTT
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL227T L227T
-　　　　　　　　　　　      ON L310T.CD_RTT   = L227T.CD_RTT
-　　　　　　　　　　　     AND L310T.CD_CSTMR = L227T.CD_CSTMR
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL226T L226T
-　　　　　　　　　　　      ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL103M L103M
-　　　　　　　　　　　      ON L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL012T L012T1
-　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T1.CD_CSTMR
-　　　　　　　　　　　      AND L012T1.CD_KAISYA = :kaisyaCd
-　　　　　　　　　　　　　  AND L012T1.CD_KOTEI = :HIKIWATASHI
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL012T L012T2
-　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T2.CD_CSTMR
-　　　　　　　　　　　      AND L012T2.CD_KAISYA = :kaisyaCd
-　　　　　　　　　　　　　  AND L012T2.CD_KOTEI = :KYOTSU
-　　　　　　　　　　　   WHERE 
-　　　　　　　　　　　      L310T.CD_KAISYA    = :kaisyaCd
-　　　　　　　　　　　      AND L310T.CD_TENPO = :tenpoCd
-　　　　　　　　　　　      AND L310T.CD_RTT   = :rttId
-　　　　　　　　　　　      AND L310T.NO_RCHIP = :noChip　　　　　
-　　　　　　　　　　　";
+                    SELECT
+                      L240V.KN_SIYOSEI,   -- 使用者名カナ性
+                      L240V.KN_SIYOMEI,   -- 使用者名カナ名
+                      L240V.KJ_SIYOM,     -- 使用者名漢字
+                      L240V.FG_NEW,       -- 新規フラグ
+                      L226T.MJ_SSKAOIMG MJ_LKAOIMG,
+                      L103M.MJ_MOKUA,
+                      L240V.MJ_SYASYU,
+                      L240V.MJ_COLOR,
+                      L240V.NO_NOSEIRI,
+                      CASE WHEN L012T1.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN concat(L012T1.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  
+                           WHEN L012T1.MJ_RYUUI IS NOT NULL THEN L012T1.MJ_RYUUI
+                           ELSE L012T2.MJ_RYUUI
+                      END MJ_RYUUI,
+                      CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)    
+                           WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
+                           WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
+                      ELSE NULL END TOKKI, -- 特記事項
+                      L240V.MJ_UMOKUTEKI  -- 来店目的
+                    FROM 
+                      TVWL310T L310T
+                    LEFT JOIN 
+                      TVWL240V L240V
+                      ON L310T.CD_RTT  = L240V.CD_RTT
+                    LEFT JOIN
+                      TVWL227T L227T
+                      ON L310T.CD_RTT   = L227T.CD_RTT
+                      AND L310T.CD_CSTMR = L227T.CD_CSTMR
+                    LEFT JOIN
+                      TVWL226T L226T
+                      ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                    LEFT JOIN
+                      TVWL103M L103M
+                      ON L240V.MJ_UMOKUTEKI = L103M.MJ_MOKUP
+                    LEFT JOIN
+                      TVWL012T L012T1
+                      ON L240V.CD_CSTMR = L012T1.CD_CSTMR
+                      AND L012T1.CD_KAISYA = :kaisyaCd
+                     AND L012T1.CD_KOTEI = :HIKIWATASHI
+                    LEFT JOIN
+                      TVWL012T L012T2
+                      ON L240V.CD_CSTMR = L012T2.CD_CSTMR
+                      AND L012T2.CD_KAISYA = :kaisyaCd
+                     AND L012T2.CD_KOTEI = :KYOTSU
+                    WHERE 
+                           L310T.CD_KAISYA    = :kaisyaCd
+                       AND L310T.CD_TENPO = :tenpoCd
+                       AND L310T.CD_RTT   = :rttId
+                       AND L310T.NO_RCHIP = :noChip";
+
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -143,16 +140,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 
                 if (dt.Rows.Count > 0)
                 {
-                    result.okyakuMei = dt.Rows[0]["KN_OKYAKUME"].ToString();
-                    result.okyakuSei = dt.Rows[0]["KN_OKYAKUSE"].ToString();
-                    result.siyoMei = dt.Rows[0]["KN_SIYOMEI"].ToString();
-                    result.siyoSei = dt.Rows[0]["KN_SIYOSEI"].ToString();
                     result.Number = dt.Rows[0]["NO_NOSEIRI"].ToString();
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
                     result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
                     result.Note = dt.Rows[0]["MJ_RYUUI"].ToString();
                     result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
+                    result.siyoMeiKana = dt.Rows[0]["KN_SIYOSEI"].ToString();
+                    if (!string.IsNullOrEmpty(dt.Rows[0]["KN_SIYOMEI"].ToString()))
+                    {
+                        result.siyoMeiKana += " " + dt.Rows[0]["KN_SIYOMEI"].ToString();
+                    }
+                    result.siyoMeiKanji = dt.Rows[0]["KJ_SIYOM"].ToString();
+                    result.newFlag = dt.Rows[0]["FG_NEW"].ToString();
+                    result.Tokki = dt.Rows[0]["TOKKI"].ToString();
                 }
 
                 return result;
