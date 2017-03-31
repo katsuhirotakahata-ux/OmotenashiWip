@@ -123,7 +123,7 @@ $(function () {
                     KaoTutiId: $(this).find("#KaoTutiId").val(),
                     KokyakuId: $(this).find("#KaoKokyakuId").val(),
                     ZokugaraKb: $(this).find("#KbZokugara").val(),
-                    ZokugaraMj: "ご本人様",
+                    ZokugaraMj: $(this).find(".button").text(),
                     KaoPath: $(this).find("#MjSkaoimg").val(),
                     DrinkCdList:[],
                     TFuyoFlag: false
@@ -138,7 +138,7 @@ $(function () {
                         KaoTutiId: $(this).find("#KaoTutiId").val(),
                         KokyakuId: $(this).find("#KaoKokyakuId").val(),
                         ZokugaraKb: $(this).find("#KbZokugara").val(),
-                        ZokugaraMj: "お連れ様",
+                        ZokugaraMj: $(this).find(".button").text(),
                         KaoPath: $(this).find("#MjSkaoimg").val(),
                         DrinkCdList: [],
                         TFuyoFlag: false
