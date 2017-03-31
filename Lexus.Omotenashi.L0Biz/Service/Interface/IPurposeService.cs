@@ -48,6 +48,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// 来店目的情報を更新します。
         /// </summary>
         /// <param name="purposeList"></param>
-        void UpdatePurposeList(List<PurposeModel> purposeList);
+        /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
+        decimal UpdatePurposeList(List<PurposeModel> purposeList);
     }
 }

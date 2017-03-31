@@ -225,8 +225,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 来店目的情報を更新します。
         /// </summary>
         /// <param name="purposeList"></param>
-        public void UpdatePurposeList(List<PurposeModel> purposeList)
+        /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
+        public decimal UpdatePurposeList(List<PurposeModel> purposeList)
         {
+            decimal re = 0;
             foreach (var purpose in purposeList)
             {
                 if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
@@ -248,19 +250,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 else
                 {
                     // 来店予定を新規作成
-                    InsertReservation(purpose);
+                    re = InsertReservation(purpose);
                 }
             }
+            return re;
         }
 
         /// <summary>
         /// 来店予定を新規作成します。
         /// </summary>
         /// <param name="purpose"></param>
-        private void InsertReservation(PurposeModel purpose)
+        /// <returns>予約ID</returns>
+        private decimal InsertReservation(PurposeModel purpose)
         {
+            decimal cdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
             ReservationDTO dto = new ReservationDTO();
-            dto.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId().ToString();
+            dto.CdYoyaku = cdYoyaku.ToString();
             dto.CdKaisya = purpose.CdKaisya;
             dto.CdTenpo = purpose.CdTenpo;
             dto.DtYoyaku = purpose.DdRaiten;
@@ -274,6 +279,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.CdVcl = purpose.CdVcl.ToString();
             dto.CdCstmr = purpose.CdCstmr.ToString();
             DbContext.PurposeRepository.InsertReservation(dto);
+            return cdYoyaku;
         }
 
         /// <summary>
