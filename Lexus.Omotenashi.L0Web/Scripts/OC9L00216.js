@@ -156,7 +156,7 @@ OC9L00216.Show = function (customerInfo) {
  */
 OC9L00216._ClosePopup = function (bool) {
 
-    parent.close();
+    parent.closePopup();
     return false;
 };
 

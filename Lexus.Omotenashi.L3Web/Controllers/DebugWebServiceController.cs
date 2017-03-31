@@ -52,7 +52,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// ステータス初期登録
         /// </summary>
-        public ActionResult SendPush(string tutiId, string kaisya, string tenpo, string rtt, string scset, string befArea ,string aftrArea , string chip)
+        public ActionResult SendPush(string tutiId, string kaisya, string tenpo, 
+                                     string rtt, string scset, 
+                                     string befArea, string aftrArea, string chip, string floor,string area,
+                                     string kbchip, string acptCounter, string reportkb, string scName, string scdiv)
         {
             string ret = "OK";
             try 
@@ -77,7 +80,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     param[PushNotify.MOVE_NEXT_TENPO_AREA] = aftrArea;
                 if (chip != null)
                     param[PushNotify.CHIP_NO] = chip;
-
+                if (floor != null)
+                    param[PushNotify.TFLOOR_CD] = floor;
+                if (area != null)
+                    param[PushNotify.TAREA_CD] = area;
+                if (kbchip != null)
+                    param[PushNotify.CHIP_KB] = kbchip;
+                if (acptCounter != null)
+                    param[PushNotify.ACPT_COUNTER] = acptCounter;
+                if (reportkb != null)
+                    param[PushNotify.REPORT_KB] = reportkb;
+                if (scName != null)
+                    param[PushNotify.MJ_SCNAME] = scName;
+                if (scdiv != null)
+                    param[PushNotify.KB_SETSC] = scdiv;
+                
+                
                 var context = new L0ServiceContext("Debug", this.Context);
                 context.GeneralPurposeNotification.Notify(kaisya, tenpo, tutiId, param);
             }
@@ -139,7 +157,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var sev = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo();
                     sev.rttCd = 20 + i;
                     sev.chipNo = 20 + i;
-                    sev.instructKbn = "1";
+                    sev.instructKbn = "2";
                     sevInfo[i] = sev;
                 }
 
