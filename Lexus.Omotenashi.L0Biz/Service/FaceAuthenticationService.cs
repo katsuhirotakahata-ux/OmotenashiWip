@@ -1,14 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
+using System.Reflection;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -324,6 +328,157 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+        /// <summary>
+        /// 未紐付け顔画像情報取得リスト
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="excludedCameraList">除外カメラコードリスト</param>
+        /// <returns>未紐付け顔画像情報リスト</returns>
+        public List<FaceChipData> GetUnLinkedFaceInfoList(string kaisyaCd, string tenpoCd, string[] excludedCameraList)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], excludedCameraList=[{2}])"
+                , kaisyaCd, tenpoCd, excludedCameraList == null ? "" : string.Join(",", excludedCameraList));
+
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            // 顔検知画像取得時間を取得する
+            SettingMasterModel set = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0010");
+
+            int time;
+            if (set == null || string.IsNullOrWhiteSpace(set.SettingValue))
+            {
+                Log.Error(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0010]", MethodBase.GetCurrentMethod().Name));
+                time = 60;
+            }
+            else
+            {
+                if (!int.TryParse(set.SettingValue.Trim(), out time))
+                {
+                    time = 60;
+                }
+            }
+
+            DataTable dt = this.DbContext.FaceAuthenticationRepository.GetUnLinkedFaceInfoList(kaisyaCd, tenpoCd,
+                DateTime.Now.AddMinutes(time * -1), DateTime.Now, excludedCameraList);
+
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+            }
+
+            // 顔画像パス構築
+            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+            foreach (var item in faceChipList)
+            {
+                item.MjSSkaoimg = FacePicPath + item.MjSSkaoimg;
+                item.MjSkaoimg = FacePicPath + item.MjSkaoimg;
+                item.MjLkaoimg = FacePicPath + item.MjLkaoimg;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
+            return faceChipList;
+        }
+
+        /// <summary>
+        /// 来店通知の紐付け済顔情報の更新処理
+        /// </summary>
+        /// <param name="data">来店通知に紐づく顔画像データ</param>
+        /// <returns></returns>
+        public string UpdateLinkedFaceInfo(VisitNoticeLinkedFaceData data)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
+
+            // 引数チェック
+            if (data == null)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [data]");
+            }
+
+            if (data.CdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [data.CdRtt]");
+            }
+
+            // 変更前の来店客リストを取得
+            List<decimal> befRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+
+            // 来店通知に紐づく来店_客リストを削除する
+            this.DbContext.FaceAuthenticationRepository.AllDeleteVisitCustomerList(data.CdRtt);
+
+            foreach (var item in data.FaceChipList)
+            {
+                // 排他チェック
+                if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
+                {
+                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    throw new ApplicationException(ResultCode.ExclusiveError);
+                }
+
+                // 来店_客リストを作成する
+                this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+            }
+
+            // 変更後の来店客リストを取得
+            List<decimal> aftRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+
+            // 紐付け解除された顔情報を絞り込む
+            var delList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
+
+            // 顔通知履歴を更新
+            foreach (var id in delList)
+            {
+                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        public List<FaceChipData> GetLinkedFaceInfoList(decimal cdRtt)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
+
+            // 引数チェック
+            if (cdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+
+            DataTable dt = this.DbContext.FaceAuthenticationRepository.GetLinkedFaceInfoList(cdRtt);
+
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+            }
+
+            // 顔画像パス構築
+            var facePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+            foreach (var item in faceChipList)
+            {
+                item.MjSSkaoimg = facePicPath + item.MjSSkaoimg;
+                item.MjSkaoimg = facePicPath + item.MjSkaoimg;
+                item.MjLkaoimg = facePicPath + item.MjLkaoimg;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return faceChipList;
+        }
+
         #endregion
 
         #region 非公開関数
@@ -374,6 +529,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Info("共通引数チェック 終了");
         }
 
+        /// <summary>
+        /// 来店客リストを取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        private List<decimal> GetRaitenKyakuList(decimal rttCd)
+        {
+            List<decimal> ret = new List<decimal>();
+
+            // 来店客リストを取得
+            DataTable dt = this.DbContext.FaceAuthenticationRepository.GetLinkedFaceInfoList(rttCd);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return ret;
+            }
+
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
+            CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+
+            ret.AddRange(faceChipList.Select(item => item.CdKaotuti));
+
+            return ret;
+        }
         #endregion
     }
 }

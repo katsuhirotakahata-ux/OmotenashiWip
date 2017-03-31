@@ -145,5 +145,36 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="LeaveTime">退店日時</param>
         /// <returns>処理結果コード</returns>
         int UpdateTaitenDt(decimal NotifyVisitID, DateTime? LeaveTime);
-    }
+
+        /// <summary>
+        /// ご用命リストテーブルにステータスを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="StatusCD">ステータス</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateTVWL021TStatusCD(decimal NotifyVisitID, string StatusCD);
+
+        /// <summary>
+        /// 申し送りリストテーブルにステータスを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="StatusCD">ステータス</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateTVWL022TStatusCD(decimal NotifyVisitID, string StatusCD);
+
+        /// <summary>
+        /// ご用命リストテーブルにステータスを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="StatusCD">ステータス</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateTVWL021TStatusCD(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 申し送りリストテーブルにステータスを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="StatusCD">ステータス</param>
+        /// <returns>処理結果コード</returns>
+        int UpdateTVWL022TStatusCD(decimal NotifyVisitID);    }
 }

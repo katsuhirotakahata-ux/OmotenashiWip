@@ -32,5 +32,41 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string CreateUpdate(OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha);
+
+        /// <summary>
+        /// 使用者更新
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdOkyaku">お客コード</param>
+        /// <param name="CdNorikusi">陸支コード</param>
+        /// <param name="KbNosyasyu">車種区分</param>
+        /// <param name="CdNogyotai">業態コード</param>
+        /// <param name="NoNoseiri">整理No</param>
+        /// <param name="KjOkyakum1">お客名１</param>
+        /// <param name="KjOkyakum2">お客名２</param>
+        /// <param name="KjSiyosya">使用者名</param>
+        /// <returns>おもてなし_顧客基本</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        OmotenashiKokyakuModel CreateUpdateSiyosya(string CdKaisya, decimal CdVcl, decimal CdCstmr, string CdOkyaku, string CdNorikusi, string KbNosyasyu, string CdNogyotai, string NoNoseiri, string KjOkyakum1, string KjOkyakum2, string KjSiyosya);
+
+        /// <summary>
+        /// お客様属性の更新
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="KbSyutokuMoto">取得元</param>
+        /// <param name="KbSyryskbt">車両識別区分</param>
+        /// <param name="CdHanbaiKaisya">販売会社コード</param>
+        /// <param name="CdHanbaiTenpo">販売店舗コード</param>
+        /// <param name="CdStaffTenpo">スタッフ担当店舗</param>
+        /// <param name="KjSyamei">車名</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns>属性コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string SetKyakuzokusei(string CdKaisya, string CdTenpo, string KbSyutokuMoto, string KbSyryskbt, string CdHanbaiKaisya, string CdHanbaiTenpo, string CdStaffTenpo, string KjSyamei, decimal CdCstmr);
     }
 }

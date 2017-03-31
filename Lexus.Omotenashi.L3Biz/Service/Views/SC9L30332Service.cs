@@ -405,7 +405,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 wStaff.end = endStr;
                 list.Add(wStaff);
             }
-            
+
             return list;
         }
 

@@ -42,6 +42,11 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public string Date { get; set; }
 
         /// <summary>
+        /// パラメータ用　年月日
+        /// </summary>
+        public string DateParam { get; set; }
+
+        /// <summary>
         /// グラフの時間別件数
         /// </summary>
         public List<GraphItemModel> Items { get; set; }

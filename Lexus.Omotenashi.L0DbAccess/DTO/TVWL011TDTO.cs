@@ -150,5 +150,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("KB_SYUTOKU")]
         public string KbSyutoku { get; set; }
 
+        /// <summary>
+        /// 車両識別区分
+        /// </summary>
+        [Column("KB_SYRYSKBT")]
+        public string KbSyryskbt { get; set; }
+
     }
 }

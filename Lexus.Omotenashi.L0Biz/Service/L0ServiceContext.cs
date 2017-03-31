@@ -33,7 +33,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IOmotenashiKokyakuService _OmotenashiKokyakuService;
         private IOmotenashiSyaryoService _OmotenashiSyaryoService;
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
+        private ISC9L00242Service _SC9L00242Service;
         private ISC9L00402Service _SC9L00402Service;
+        private ISC9L00225Service _SC9L00225Service;
         private INotifyVisitService _NotifyVisitService;
         private ISendNotifyUpdateCustomerInfoService _sendNotifyUpdateCustomerInfo;
         private IECareService _ECareService;
@@ -47,6 +49,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotificationHistoryService _NotificationHistoryService;
         private IGetCustomerDisplayNameService _GetCustomerDisplayNameService;
         private ITenpoFloorService _TenpoFloorService;
+        private IDetailCommonHeaderService _DetailCommonHeaderService;
+        private IPurposeService _PurposeService;
+        private ISC9L00243Service _SC9L00243Service;
+        private IGoyomeiService _GoyomeiService;
+        private ICautionService _CautionService;
+        private ITransferOfService _TransferOfService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -172,11 +180,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _NotifyVisitInfomationService ?? (_NotifyVisitInfomationService = new NotifyVisitInfomationService(this)); }
         }
         /// <summary>
+        /// 特徴、行先登録サービスを取得する
+        /// </summary>
+        public ISC9L00242Service SC9L00242Service
+        {
+            get { return _SC9L00242Service ?? (_SC9L00242Service = new SC9L00242Service(this)); }
+        }
+        /// <summary>
         /// 顧客車両情報検索サービスを取得する
         /// </summary>
         public ISC9L00402Service SC9L00402Service
         {
             get { return _SC9L00402Service ?? (_SC9L00402Service = new SC9L00402Service(this)); }
+        }
+        /// <summary>
+        /// 新規登録・お客様検索サービスを取得する
+        /// </summary>
+        public ISC9L00225Service SC9L00225Service
+        {
+            get { return _SC9L00225Service ?? (_SC9L00225Service = new SC9L00225Service(this)); }
         }
         /// <summary>
         /// 来店通知共通処理サービスを取得する
@@ -312,13 +334,60 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _GetCustomerDisplayNameService ?? (_GetCustomerDisplayNameService = new GetCustomerDisplayNameService(this)); }
         }
-
         /// <summary>
         /// 店内フロア一覧取得
         /// </summary>
         public ITenpoFloorService TenpoFloorService
         {
             get { return _TenpoFloorService ?? (_TenpoFloorService = new TenpoFloorService(this)); }
+        }
+
+        /// <summary>
+        /// 詳細画面共通ヘッダ情報を取得する
+        /// </summary>
+        public IDetailCommonHeaderService DetailCommonHeaderService
+        {
+            get { return _DetailCommonHeaderService ?? (_DetailCommonHeaderService = new DetailCommonHeaderService(this)); }
+        }
+
+        /// <summary>
+        /// 目的確認・登録サービスを取得する
+        /// </summary>
+        public IPurposeService PurposeService
+        {
+            get { return _PurposeService ?? (_PurposeService = new PurposeService(this)); }
+        }
+
+        /// <summary>
+        /// 来店詳細画面サービスを取得する
+        /// </summary>
+        public ISC9L00243Service SC9L00243Service
+        {
+            get { return _SC9L00243Service ?? (_SC9L00243Service = new SC9L00243Service(this)); }
+        }
+
+        /// <summary>
+        /// ご用命リストサービスを取得する
+        /// </summary>
+        public IGoyomeiService GoyomeiService
+        {
+            get { return _GoyomeiService ?? (_GoyomeiService = new GoyomeiService(this)); }
+        }
+
+        /// <summary>
+        /// 申し送りリストサービスを取得する
+        /// </summary>
+        public ITransferOfService TransferOfService
+        {
+            get { return _TransferOfService ?? (_TransferOfService = new TransferOfService(this)); }
+        }
+
+        /// <summary>
+        /// 留意事項サービスを取得する
+        /// </summary>
+        public ICautionService CautionService
+        {
+            get { return _CautionService ?? (_CautionService = new CautionService(this)); }
         }
         #endregion
     }

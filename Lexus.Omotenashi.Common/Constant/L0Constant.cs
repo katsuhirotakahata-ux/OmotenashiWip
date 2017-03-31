@@ -161,5 +161,78 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region ご用命リスト(TVWL021T) 定数値
+
+        /// <summary>
+        /// ご用命リストクラス
+        /// </summary>
+        public static class TVWL021TConst
+        {
+            /// <summary>
+            /// ステータス
+            /// </summary>
+            public static class CD_STATUS
+            {
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static readonly string Effectiveness = "00";
+
+                /// <summary>
+                /// 完了
+                /// </summary>
+                public static readonly string Complete = "90";
+            }
+        }
+
+        #endregion
+
+        #region 申し送りリスト(TVWL022T) 定数値
+
+        /// <summary>
+        /// 申し送りリストクラス
+        /// </summary>
+        public static class TVWL022TConst
+        {
+            /// <summary>
+            /// 通知区分
+            /// </summary>
+            public static class KB_TUTI
+            {
+                /// <summary>
+                /// 今回のみ
+                /// </summary>
+                public static readonly string OnlyThisTime = "10";
+
+                /// <summary>
+                /// 期間指定
+                /// </summary>
+                public static readonly string PeriodDesignation = "20";
+
+                /// <summary>
+                /// 毎回
+                /// </summary>
+                public static readonly string EveryTime = "30";
+            }
+
+            /// <summary>
+            /// ステータス
+            /// </summary>
+            public static class CD_STATUS
+            {
+                /// <summary>
+                /// 有効
+                /// </summary>
+                public static readonly string Effectiveness = "00";
+
+                /// <summary>
+                /// 完了
+                /// </summary>
+                public static readonly string Complete = "90";
+            }
+        }
+
+        #endregion
     }
 }

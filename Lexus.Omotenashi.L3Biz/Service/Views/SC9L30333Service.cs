@@ -352,7 +352,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             sii.chipNo = chipNo;
             sii.instructKbn = tsiji;
             var ret = l0context.TeicyaService.SetSiji(cp.cdKaisya, cp.cdTenpo, new[] { sii });
-
+            
             return ret;
         }
 

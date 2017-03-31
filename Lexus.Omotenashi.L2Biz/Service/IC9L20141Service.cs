@@ -58,6 +58,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         private const string RaitenMokutekiSensha = "2";
 
+        /// <summary>
+        /// 来店目的：退店
+        /// </summary>
+        private const string RaitenMokutekiTaiten = "XX";
+
         #endregion
         
         #region 公開定数
@@ -111,6 +116,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 戻り時間
             /// </summary>
             public static readonly string TmModori = "009";
+
+            /// <summary>
+            /// ご用命
+            /// </summary>
+            public static readonly string CdSntagyme = "010";
         }
 
         /// <summary>
@@ -162,6 +172,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 戻り時間
             /// </summary>
             public static readonly int TmModori = 4;
+
+            /// <summary>
+            /// ご用命
+            /// </summary>
+            public static readonly int CdSntagyme = 40;
         }
 
         /// <summary>
@@ -301,6 +316,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.TmModori, WebServiceUtil.ErrorTypeMessage.Type);
             }
 
+            // ご用命
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdSntagyme, ItemID.CdSntagyme, WebServiceUtil.ItemType.OPTIONAL, ItemSize.CdSntagyme, WebServiceUtil.ValueType.OTHER);
+
             // 排他チェック
             // 来店通知情報を取得
             TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
@@ -308,10 +326,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 throw new WebServiceException("5001", "排他チェックエラー");
             }
+        }
 
+        /// <summary>
+        /// 来店目的の登録処理
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        public void ResistVisitPurpose(IC9L20141RequestXmlData xmlData)
+        {
             var ret = 0;
             try
             {
+                TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+
                 string cdMokuteki = xmlData.Detail.CdRaitenMokuteki;
                 string mjMokuteki = xmlData.Detail.MjRaitenMokuteki;
 
@@ -335,12 +362,38 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 var loSvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
                 var rttDto = loSvcCon.ReceptionService.GetRaitenTuti(decimal.Parse(xmlData.Detail.CdNotifyVisit));
 
-                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), rttDto.CdCstmr, rttDto.CdVcl, cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+                // 来店目的の登録
+                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit),
+                    rttDto.CdCstmr, rttDto.CdVcl, cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu,
+                    xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
+                // その他ご用命情報の登録
+                if (!string.IsNullOrWhiteSpace(xmlData.Detail.CdSntagyme))
+                {
+                    // 既にご用命欄に値が設定されている場合
+                    string[] cdSntagymeList = xmlData.Detail.CdSntagyme.Split(',');
+
+                    DataTable dt = this.DbContext.IC9L20141Repository.GetSonotaGoyomeList(xmlData.Detail.CdKaisya,
+                        xmlData.Detail.CdTenpo, cdSntagymeList);
+
+                    if (dt.Rows.Count > 0)
+                    {
+                        List<TVWL220MDTO> list = new List<TVWL220MDTO>();
+                        CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+                        // 取得したご用命情報分レコードを作成
+                        foreach (var item in list)
+                        {
+                            this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(rttDto.CdKaisya, rttDto.CdTenpo, rttDto.CdCstmr, rttDto.CdVcl, item.CdGoyomei, item.MjValue);
+                        }
+                    }
+                }
             }
             catch (Exception)
             {
                 throw new WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
             }
+
             if (ret == 0)
             {
                 throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
