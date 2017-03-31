@@ -129,51 +129,57 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     update.KjOkyakum = syakenshoDt.Rows[0]["MJ_SIYOSYA"].ToString();
 
-                    //使用者取得できない場合処理しない
+                    //使用者取得できない場合
                     if (string.IsNullOrEmpty(Trim(update.KjOkyakum)))
                     {
-                        return null;
-                    }
+                        // 引数の使用者名で使用者を作成する
+                        update.KjOkyakum = KjSiyosya;   //使用者名
+                        update.KnOkyakume = string.Empty;
+                        update.KnOkyakuse = string.Empty;
 
-                    if (!string.Equals(Trim(KjOkyakum1) + Trim(KjOkyakum2), Trim(update.KjOkyakum)))
-                    {
-                        string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString().Trim();
-                        string[] fullname = siyosyaKn.Split(' ');
-                        string firstname = fullname[0];
-                        string secondname = string.Empty;
-
-                        foreach (var item in fullname)
-                        {
-
-                            if (item.Length > 30)
-                            {
-                                //要素が30文字を超える場合は、単純分割
-                                firstname = siyosyaKn.Substring(0, 30);
-                                secondname = siyosyaKn.Substring(30);
-                                break;
-                            }
-                        }
-
-                        if (secondname.Equals(string.Empty))
-                        {
-                            if (fullname.Count() > 2)
-                            {
-                                //要素が2を超える場合は、単純分割
-                                firstname = siyosyaKn.Substring(0, 30);
-                                secondname = siyosyaKn.Substring(30);
-                            }
-                            else
-                            {
-                                secondname = fullname[1];
-                            }
-                        }
-
-                        update.KnOkyakuse = firstname.Trim();
-                        update.KnOkyakume = secondname.Trim();
                     }
                     else
                     {
-                        return result;
+                        if (!string.Equals(Trim(KjOkyakum1) + Trim(KjOkyakum2), Trim(update.KjOkyakum)))
+                        {
+                            string siyosyaKn = syakenshoDt.Rows[0]["KN_SIYOSYA"].ToString().Trim();
+                            string[] fullname = siyosyaKn.Split(' ');
+                            string firstname = fullname[0];
+                            string secondname = string.Empty;
+
+                            foreach (var item in fullname)
+                            {
+
+                                if (item.Length > 30)
+                                {
+                                    //要素が30文字を超える場合は、単純分割
+                                    firstname = siyosyaKn.Substring(0, 30);
+                                    secondname = siyosyaKn.Substring(30);
+                                    break;
+                                }
+                            }
+
+                            if (secondname.Equals(string.Empty))
+                            {
+                                if (fullname.Count() > 2)
+                                {
+                                    //要素が2を超える場合は、単純分割
+                                    firstname = siyosyaKn.Substring(0, 30);
+                                    secondname = siyosyaKn.Substring(30);
+                                }
+                                else
+                                {
+                                    secondname = (fullname.Count() == 2) ? fullname[1] : string.Empty;
+                                }
+                            }
+
+                            update.KnOkyakuse = firstname.Trim();
+                            update.KnOkyakume = secondname.Trim();
+                        }
+                        else
+                        {
+                            return result;
+                        }
                     }
                 }
                 else
