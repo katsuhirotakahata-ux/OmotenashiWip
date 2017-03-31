@@ -104,9 +104,14 @@
     text-shadow: 1px 1px 2px #999;
 }
 
-    .timeDlg .ui-dialog-buttonset .ui-button:first-child {
-        float:left;
-    }
-    .timeDlg .ui-dialog-buttonset .ui-button:nth-child(2) {
-        float:right;
-    }
+.timeDlg .ui-dialog-buttonset .ui-button:first-child {
+    float:left;
+}
+.timeDlg .ui-dialog-buttonset .ui-button:nth-child(2) {
+    float:right;
+}
+
+.ui-widget-overlay {
+    background-color:rgba(0,0,0,0.7); 
+    opacity:1;
+}
