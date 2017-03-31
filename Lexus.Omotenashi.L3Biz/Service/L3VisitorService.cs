@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             foreach (ButtonM_DTO row in DbContext.Visitor.GetButtonMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor))
             {
-                yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMVTFArea, row.KbMVBtn);
+                yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMVTFArea, row.KbMVBtn, row.MjImgBtn);
             }
         }
 
