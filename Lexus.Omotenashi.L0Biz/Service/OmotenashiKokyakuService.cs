@@ -118,16 +118,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //＜＞REPLACE(TRIM(パラメータ.使用者）、”全角スペース”、””）　の場合	
             if (!string.Equals(Trim(KjOkyakum1) + Trim(KjOkyakum2), Trim(KjSiyosya)))
             {
+                //使用者登録情報
+                OmotenashiKokyakuModel update = new OmotenashiKokyakuModel();
+                update.CdKaisya = CdKaisya;
+
                 //車検証DB（TBAZ082M）を検索する
                 DataTable syakenshoDt = this.DbContext.OmotenashiKokyaku.GetSiyosyaMei(CdKaisya, CdOkyaku, CdNorikusi, KbNosyasyu, CdNogyotai, NoNoseiri);
 
-                OmotenashiKokyakuModel update = new OmotenashiKokyakuModel();
                 if (syakenshoDt.Rows.Count > 0)
                 {
-                    update.CdKaisya = CdKaisya;
                     update.KjOkyakum = syakenshoDt.Rows[0]["MJ_SIYOSYA"].ToString();
 
-                    //使用者取得できないの場合処理しない
+                    //使用者取得できない場合処理しない
                     if (string.IsNullOrEmpty(Trim(update.KjOkyakum)))
                     {
                         return null;
@@ -173,6 +175,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         return result;
                     }
+                }
+                else
+                {
+                    // 車検証DBが存在しない場合は、引数の使用者名で使用者を作成する
+
+                    update.KjOkyakum = KjSiyosya;   //使用者名
+                    update.KnOkyakume = string.Empty;
+                    update.KnOkyakuse = string.Empty;
                 }
 
                 //おもてなし_顧客基本の検索
