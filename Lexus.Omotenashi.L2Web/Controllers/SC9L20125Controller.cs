@@ -147,14 +147,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 洗車予約情報の復元処理
                     l0Context.ReceptionService.CarWashReservReviveRttChip(visData.CdRtt);
-
-                    // AC9L30323_お客様チップAPIの呼び出し
-                    var rnt = l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", visData.CdRtt, visData.CdCstmr);
-                    if (rnt == 0)
-                    {
-                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, visData.CdRtt);
-                    }
                 }
 
                 // 非通知車両情報を削除
