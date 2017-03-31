@@ -340,6 +340,7 @@ SC9L00243.commit = function () {
     var dfd = jQuery.Deferred();
     var data = {
         CdRtt: SC9L00243.rttId,
+        ModeC: SC9L00243.modeC,
         CstmrCd: SC9L00243.cstmrCd,
         Teicya: {
             Okonomi: $('#okonomiEdit').val()
