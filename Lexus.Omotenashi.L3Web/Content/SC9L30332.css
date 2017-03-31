@@ -205,13 +205,15 @@
 
 #ScAreaList {
     /*padding-top:40px;*/
+    padding-left:21px;
     margin-top:45px;
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    position:absolute;
-    height:92%;
-    width:255px;
+    /*position:absolute;*/
+    height:650px;
+    width:280px;
     padding-right: 5px;
     /*background-color:#575757;*/
+    margin-top:-688px;
     top:0px;
     left:25px;
     /*border-top-width:2px;
@@ -219,8 +221,8 @@
     border-left-width: 0;*/
     border-style:solid;
     border-color:#606060;
-    /*overflow-x:hidden;
-    overflow-y:scroll;*/
+    overflow-x:hidden;
+    overflow-y:scroll;
 }
 
 /* 応対SC */
@@ -235,6 +237,7 @@
 .divScChip {
     width: auto;
     height: 50.6px;
+    width:222px;
     margin: 5px;
     padding: 5px;
     justify-content: flex-start;
