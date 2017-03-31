@@ -106,6 +106,24 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
             SC9L00243.reloadTeicya();
 
             SC9L00243.hideLoading();
+
+            /////////////////////////////////////////////////////////////////////////
+            // オーバーレイイベント
+            /////////////////////////////////////////////////////////////////////////
+            // オーバーレイ押下
+            $("#overlay").on("click", function () {
+
+                // 特徴・行先登録
+                if ($('#POPUP_SC9L00242').is(':visible')) {
+                    // 表示中の場合は閉じる
+                    SC9L00242.Hide();
+                }
+
+                // オーバーレイ表示中の場合は非表示へ
+                if ($('#overlay').is(':visible')) {
+                    $('#overlay').hide();
+                }
+            });
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             // エラーが発生
@@ -231,7 +249,7 @@ SC9L00243.reloadComsotore = function () {
     // タグ新規作成
     for (var i in SC9L00243.jsonObj.KyakuList) {
 
-        var tag = "<td><div><img id='" + SC9L00243.jsonObj.KyakuList[i].KaoTutiId
+        var tag = "<td><div><img class='faceImg' id='" + SC9L00243.jsonObj.KyakuList[i].KaoTutiId
             + "' src='" + SC9L00243.jsonObj.KyakuList[i].KaoPath + "' /></div>"
             + "<div>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</div></td>";
 
@@ -269,7 +287,7 @@ SC9L00243.reloadTeicya = function () {
     var output = false;
     for (var i in SC9L00243.teicyaJsonObj) {
         if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
-            break;
+            SC9L00243.teicyaJsonObj[i].dtTeicyaActual = "--:--";
         }
         tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
         for (var j in SC9L00243.jsonObj.KyakuList) {

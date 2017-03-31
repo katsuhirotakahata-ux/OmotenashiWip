@@ -148,6 +148,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KjHantenpo { get; set; }
 
         /// <summary>
+        /// 担当店舗
+        /// </summary>
+        [Column("KJ_TANTENPO")]
+        public string KjTantenpo { get; set; }
+
+        /// <summary>
         /// 担当SC社員コード
         /// </summary>
         [Column("CD_TNTSC")]

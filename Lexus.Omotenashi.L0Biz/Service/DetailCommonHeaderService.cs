@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto = this.DbContext.DetailCommonHeader.GetOmotenashiInfo(vclCd.Value, cstmrCd.Value, tenpoCd);
 
                 // 共通関数を使用して、eケア有無フラグの設定を行う
-                List<CustomerDetailsECareModel> eCareList = this.ServiceContext.ECareService.GetECareList(dto.CdKaisya, tenpoCd, dto.CdVcl, dto.CdCstmr);
+                List<CustomerDetailsECareModel> eCareList = this.ServiceContext.ECareService.GetECareList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
                 if (eCareList == null || !eCareList.Any())
                 {
                     dto.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.Off;
@@ -83,11 +83,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(dto.CdKaisya, dto.CdDcstmr);
             }
 
-            // 留意事項の取得
-            List<CautionDTO> ryuuiList = this.DbContext.CustomerDetails.GetCautionList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
+            // 留意事項とリコール・キャンペーンの取得
+            List<CautionDTO> ryuuiList = new List<CautionDTO>();
+            bool recall = false;
 
-            //リコール・キャンペーン取得API
-            bool recall = this.ServiceContext.OmotenashiSyaryoService.HasRecallSC(dto.CdVcl, dto.CdCstmr);
+            // データが取得できなかった場合、取得を行わない
+            if (dto.CdVcl != 0 || dto.CdCstmr != 0)
+            {
+                ryuuiList = this.DbContext.CustomerDetails.GetCautionList(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
+
+                //リコール・キャンペーン取得API
+                recall = this.ServiceContext.OmotenashiSyaryoService.HasRecallSC(dto.CdVcl, dto.CdCstmr);
+            }
+
             SetModel(headerInfo, dto, ryuuiList, recall);
 
             return headerInfo;
