@@ -110,17 +110,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                    ON L240V.CD_KAISYA = L307T.CD_KAISYA
                   AND L240V.CD_TENPO  = L307T.CD_TENPO
                   AND L240V.CD_RTT    = L307T.CD_RTT
-                 LEFT JOIN ( SELECT L227T.CD_RTT
-                                , COUNT(1) AS CNT
-                                , SUM(CASE WHEN L301T.KB_THUYO = '0' THEN 1 
-                                      ELSE 0 END) AS HISSU_SUM 
-                             FROM TVWL227T L227T
-                        LEFT JOIN TVWL301T L301T
-                               ON L227T.CD_CSTMR = L301T.CD_CSTMR
-                              AND TO_CHAR(L227T.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN
-                              AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD')     = DD_RAITEN
-                         GROUP BY L227T.CD_RTT) COMPANION
-                    ON L240V.CD_RTT = COMPANION.CD_RTT
+                 LEFT JOIN ( SELECT L241V.CD_RTT
+                                  , COUNT(1) AS CNT
+                                  , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 
+                                    ELSE 0 END) AS HISSU_SUM 
+                               FROM TVWL241V L241V
+                               LEFT JOIN TVWL301T L301T
+                                 ON L241V.CD_CSTMR = L301T.CD_CSTMR
+                                AND TO_CHAR(L301T.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN
+                                AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN
+                              GROUP BY L241V.CD_RTT ) COMPANION
+                   ON L240V.CD_RTT = COMPANION.CD_RTT
 ";
 
         #region コンストラクタ

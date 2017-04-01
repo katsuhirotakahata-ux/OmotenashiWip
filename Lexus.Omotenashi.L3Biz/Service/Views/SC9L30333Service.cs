@@ -537,7 +537,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             var oneCmpn = new SC9L30337Companion();
             oneCmpn.CustomerNo = dto.cdCstmr;
-            oneCmpn.ImagePath = (string.IsNullOrEmpty(dto.MjSkaoImg) ? PgConst.NO_IMAGE : dto.MjSkaoImg);
+            oneCmpn.ImagePath = (string.IsNullOrEmpty(dto.MjSkaoImg) ?
+                PgConst.NO_IMAGE : ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.MjSkaoImg);
             return oneCmpn;
         }
     }

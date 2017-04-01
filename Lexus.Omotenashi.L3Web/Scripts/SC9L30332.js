@@ -905,6 +905,17 @@ var L30332Const;
                 L30332.changeDispDom($(obj).siblings(down), true);
             }
         },
+
+        
+        /**
+         * 子ウインドウからクローズに呼び出される処理
+         * @param {bool} updated - 更新フラグ
+         */
+        closePopup: function (updated) {
+            L3Common.closePopup(L30332.POPUP);
+            gPushQueue.StartMonitor();
+        },
+
     };
 
     /**
@@ -1338,13 +1349,4 @@ $(function () {
     // 同伴者の画像を取得する
     L30337.CompanionView = L30332.getCompanion;
 });
-
-/**
- * 子ウインドウからクローズに呼び出される処理
- * @param {bool} updated - 更新フラグ
- */
-function closePopup(updated) {
-    L3Common.closePopup(L30332.POPUP);
-    gPushQueue.StartMonitor();
-}
 
