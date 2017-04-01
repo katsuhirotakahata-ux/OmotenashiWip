@@ -148,11 +148,10 @@ body {
     border-style: solid;
     border-width: 1px;
     border-color: dimgray;
-    padding: 4px;
     margin: 0;
     height: 100%;
     overflow: hidden;
-    flex-wrap: wrap;
+    flex-direction: column;
 }
 
 .table-id {
@@ -192,6 +191,7 @@ body {
 
 .area-chips {
     box-sizing: border-box;
+    align-items: flex-start;
     align-content: flex-start;
     display: flex;
     flex-direction: row;
@@ -201,7 +201,6 @@ body {
     overflow-x: hidden;
     height: 100%;
     width: 100%;
-    justify-content: center;
 }
 
 /************************************************
@@ -210,25 +209,27 @@ body {
 
 /************ 1カラム *************/
 .right td[rowspan = "1"][colspan = "1"] .area-chips {
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
 }
-    /* チップ */
-    .right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
-        margin-top: 4px;
-    }
+/* チップ */
+.right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
+    margin-top: 4px;
+}
+
 /************ 2カラム *************/
 .right td[rowspan = "1"][colspan = "2"] .area-chips {
     justify-content: flex-start;
 }
-    /* チップ */
-    .right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip{
-        margin-top: 4px;
-        margin-left: 32px;
-    }
+/* チップ */
+.right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip {
+    margin-top: 4px;
+    margin-left: 32px;
+}
 
-
-
+.table > .L30337-divChip {
+    margin: 1px;
+}
 
 .area-table {
     display: flex;
@@ -341,6 +342,7 @@ body {
     position: relative;
     z-index: 1;
     cursor: pointer;
+    margin: 2px;
 }
 
 .L30337-divCompanionList {
@@ -349,4 +351,70 @@ body {
 
 .timeDlg  {
     z-index: 999;
+}
+
+/* ダイアログ */
+#L30333-confirm-dialog {
+    color: white;
+    text-align:center;
+}
+
+.L30333-dialog-frame {
+    border: solid 2px white;
+    background: rgba(114,114,114,1);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.L30333-dialog-frame .ui-dialog-titlebar {
+    border: none;
+    color: white;
+
+    background: rgba(114,114,114,1);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.L30333-dialog-frame .ui-dialog-content {
+    margin-top: 20px;
+}
+
+
+.L30333-dialog-frame .ui-dialog-buttonpane {
+    background: rgba(0,0,0,0);
+    border: none;
+}
+
+.L30333-dialog-frame .ui-dialog-buttonset .ui-button,
+.L30333-dialog-frame .ui-dialog-buttonset .ui-button:hover {
+    border: solid 1px rgba(0,121,196,1);
+    color: white;
+    background: radial-gradient(farthest-side ellipse at center top, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+    font-size: 15px;
+    width: 100px;
+    height: 45px;
+
+}
+
+.L30333-dialog-frame .ui-dialog-buttonset .ui-button:hover,
+.L30333-dialog-frame .ui-dialog-buttonset .ui-button:active {
+    color: #f99;
+    cursor:pointer;
+}
+
+.L30333-dialog-frame .ui-dialog-titlebar-close {
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+    background: rgba(64,64,64,1);
+    border: 2px solid #fff;
+    border-radius: 25px;
+    width: 28px;
+    height: 28px;
+}
+
+.L30333-dialog-frame .ui-button .ui-icon {
+    background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
 }

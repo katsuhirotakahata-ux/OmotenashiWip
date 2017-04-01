@@ -358,7 +358,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cstmrId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetTaitenVisitor(string rttid, string chipNo, string cstmrId)
+        public ActionResult SetTaitenVisitor(string rttid, string chipNo, string chipkb, string cstmrId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -380,11 +380,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 退店処理
                 ret = Context.SC9L30332.RegistOutside(this.cp, outsideInfo);
+                
+                // 退店キャンセル登録
+                if (chipkb == "1") 
+                {
+                    Log.Trace(cp.TraceProgress("Leave"));
+                    l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
+                }
 
                 this.Context.Success();
             }
             catch (Exception ex)
             {
+                ret = -1;
                 this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
@@ -451,7 +459,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // お客様行先管理へのPush通知
                     l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(ret), tFloor, areaCd, tableNo, "0");
 
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
                 Log.Trace(cp.TraceEnd());
