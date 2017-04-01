@@ -889,7 +889,7 @@ var L30332Const;
         // スクロールバーの制御
         dispScroll: function (obj, up, down) {
 
-            if (scroll == undefined || scroll == null) {
+            if (obj == undefined || obj == null) {
                 return;
             }
 
@@ -1055,12 +1055,13 @@ var L30332Const;
         },
 
         /* お客様を退店登録する */
-        SetTaitenVisitor: function (aRttid, aChipNo, aCstmrId) {
+        SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId) {
 
             L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
                           {
                               rttid: aRttid,
                               chipNo: aChipNo,
+                              chipkb: aChipKb,
                               cstmrId: aCstmrId
                           },
                           function (data, textStatus, xhr) {
@@ -1312,9 +1313,10 @@ $(function () {
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;
+            var kbChip = L30337Model.draggingData.chipkb;                    // チップ区分
 
             // お客様移動処理
-            L30332Biz.SetTaitenVisitor(id, no, cstmr);
+            L30332Biz.SetTaitenVisitor(id, no, kbChip, cstmr);
 
             event.stopPropagation();
         }
