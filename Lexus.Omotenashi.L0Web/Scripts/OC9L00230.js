@@ -41,6 +41,11 @@ OC9L00230.Calendar = '<div class="period">' +
                      '</div>';
 
 /**
+ * カレンダーアイコンのパス
+ */
+OC9L00230.calendarIconPath = '/Image/OC9L00230_calendar.png';
+
+/**
  * カレンダーから受け取った日付を"yy’MM/dd"の形に変更します
  * @param {string} date - 日付(yyyyMMdd または yyyy/MM/dd)
  */
@@ -154,7 +159,7 @@ OC9L00230.setUpCalendar = function () {
     showMonth: false,
     showOn: 'button',
     buttonImageOnly: true,
-    buttonImage: '../../Image/OC9L00230_calendar.png',
+    buttonImage: OC9L00230.calendarIconPath,
     buttonText: '',
   });
 
