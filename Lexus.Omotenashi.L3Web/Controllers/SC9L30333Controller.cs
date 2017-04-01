@@ -260,6 +260,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 try
                 {
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
+                    if (model.Id == 0)
+                        throw new ArgumentException(string.Format("来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}", rttId, chipNo));
+
                     return PartialView("_SC9L30337", model);
                 }
                 catch (Exception ex)

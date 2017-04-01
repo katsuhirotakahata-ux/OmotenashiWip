@@ -25,14 +25,16 @@
     <div class="area-body">
         @if (Model.DispCapaMode == L3Constant.DB.KB_DISPCAPA.NONE)
         {
-            <div class="area-chips">
+            <div class="area-chips chip-scrollable">
                 @foreach (var chip in Model.Tables.SelectMany(row => row.Chips))
                 {
                     @Html.Partial("_SC9L30337", chip)
                 }
+                <div class="scrollArrow scrollArrowUp">
+                    <img class="ImgArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")"></div>
+                <div class="scrollArrow scrollArrowDown">
+                    <img class="ImgArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")"></div>
             </div>
-            <div class="scrollArrowUp"><img class="ImgArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")"></div>
-            <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")"></div>
         }
         else
         {
