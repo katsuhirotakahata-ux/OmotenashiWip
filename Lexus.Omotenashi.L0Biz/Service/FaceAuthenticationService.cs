@@ -437,6 +437,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
             }
 
+            // 来店通知情報を取得
+            NotifyVisitModel notifyData = this.ServiceContext.ReceptionService.GetRaitenTuti(data.CdRtt);
+
+            // 受付完了の場合
+            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
+            {
+                // 新規で紐付けられた顔情報を絞り込む
+                var newList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
+                if (newList.Any())
+                {
+                    //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
+                    this.ServiceContext.VisitorService.CreateVisitor(notifyData.CdKaisya, notifyData.CdTenpo, newList.ToArray());
+                }
+                if (delList.Any())
+                {
+                    //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
+                    this.ServiceContext.VisitorService.DelVisitor(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt, delList.ToArray());
+                }
+            }
+
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
         }
