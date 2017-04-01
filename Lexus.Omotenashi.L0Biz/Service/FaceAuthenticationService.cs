@@ -455,6 +455,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
                     this.ServiceContext.VisitorService.DelVisitor(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt, delList.ToArray());
                 }
+
+                this.ServiceContext.VisitorService.SetMainChipCustomer(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
