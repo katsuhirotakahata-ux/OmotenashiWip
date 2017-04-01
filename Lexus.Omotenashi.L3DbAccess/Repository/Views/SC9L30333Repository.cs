@@ -75,8 +75,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            ELSE COMPANION.CNT END COMPANION_CNT　　　　　　-- 同伴者人数
                     , CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1
                            ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ
-                    , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れフラグ
-                    , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了フラグ
+                    , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れ報告フラグ
+                    , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告フラグ
+                    , CASE WHEN L306T.CD_STTSWORK = '32' THEN 2            -- 作業完了
+                      WHEN L306T.CD_STTSWORK <> '01' AND L306T.CD_STTSWORK <> '10' AND L306T.CD_STTSWORK IS NOT NULL THEN 1  -- 作業中
+                      ELSE 0                                               -- 待ち
+                      END AS WORK_STATUS                                   -- 作業完了フラグ
                  FROM TVWL240V L240V
                 INNER JOIN TVWL310T L310T
                    ON L240V.CD_RTT = L310T.CD_RTT      

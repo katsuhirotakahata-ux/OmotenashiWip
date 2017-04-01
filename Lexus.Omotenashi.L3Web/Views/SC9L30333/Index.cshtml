@@ -115,9 +115,6 @@
     </div>
 </div>
 
-@*
-@foreach (var visitor in Model.Areas.SelectMany(a => a.Tables.SelectMany(t => t.Chips)))
-{
-    @Html.Partial("_SC9L30337_PopUp", visitor)
-}
-*@
+<div id="L30333-confirm-dialog" style="display: none; z-index: 999;">
+    <p>コピーチップを統合しますか？</p>
+</div>

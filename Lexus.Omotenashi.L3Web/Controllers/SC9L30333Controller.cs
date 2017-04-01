@@ -516,6 +516,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // コンテキスト再生成
                     var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp.ToCommonKey(), ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                    var l0context = new L0ServiceContext(FUNC_ID, Context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
                 return Json(ret);
@@ -561,7 +563,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, ret, FloorCd, areaCd, tableNo, "0");
 
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId, ret, L3Constant.DB.KB_RCHIP.CHILD);
                 }
 
                 return Json(ret);

@@ -384,7 +384,40 @@ var L30333Const
                     var attr = L30337.getChipCustomAttributes(chip)
 
                     if (L30333Model.DragMode == 'Merge') {
-                        L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                        var dlg = $('#L30333-confirm-dialog').dialog({
+                            dialogClass: 'L30333-dialog-frame',
+                            title: 'Confirm',
+                            resizable: false,
+                            height: 'auto',
+                            width: 400,
+                            modal: true,
+                            buttons: {
+                                'いいえ': function () {
+                                    var target = $(event.target)
+                                    var id = L30337Model.draggingData.id
+                                    var no = L30337Model.draggingData.chipNo
+                                    var fromArea = L30337Model.draggingData.areaCode
+                                    var fromTable = L30337Model.draggingData.tableNo
+                                    var toArea = L30333.getAreaCd(target.parents('.area'))
+
+                                    // お客様位置登録API実行
+                                    var tbl = chip.parents('.table')
+                                    if (tbl.length > 0) {
+                                        var toTable = L30333.getTableNo(tbl)
+                                        L30333Biz.moveTable(id, no, toArea, toTable, fromArea, fromTable)
+                                    }
+                                    else {
+                                        L30333Biz.moveArea(id, no, toArea, fromArea)
+                                    }
+                                    $(this).dialog('close');
+                                },
+                                'はい': function () {
+                                    L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                                    $(this).dialog('close');
+                                }
+                            }
+                        });
+                        L30333Model.DragMode = 'Move'
                     }
 
                     event.stopPropagation()
@@ -988,6 +1021,8 @@ $(function () {
         //L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE))
         L30333.checkAllScrollButton()
 
+        L30333.closePopup($self.parents('.area').data('area-id'))
+
         e.stopPropagation()
     });
 
@@ -1004,6 +1039,8 @@ $(function () {
         //スクロールボタン表示確認
         //L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE))
         L30333.checkAllScrollButton()
+
+        L30333.closePopup($self.parents('.area').data('area-id'))
 
         e.stopPropagation()
     });
