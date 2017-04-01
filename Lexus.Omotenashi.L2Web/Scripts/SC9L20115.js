@@ -704,11 +704,11 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
     SC9L00242.Show("1", raitenTutiId,
         function () {
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            $('#SC9L20115-PopOverlay').show();
+            $('#SC9L20115-MainOverlay').show();
         },
         function () {
             isOperation = false;
-            $('#SC9L20115-PopOverlay').hide();
+            $('#SC9L20115-MainOverlay').hide();
 
             selectFaceChipList = [];
 
@@ -717,7 +717,7 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
         },
         function () {
             isOperation = false;
-            $('#SC9L20115-PopOverlay').hide();
+            $('#SC9L20115-MainOverlay').hide();
 
             selectFaceChipList = [];
 

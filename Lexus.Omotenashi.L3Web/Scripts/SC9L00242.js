@@ -123,7 +123,7 @@ $(function () {
                     KaoTutiId: $(this).find("#KaoTutiId").val(),
                     KokyakuId: $(this).find("#KaoKokyakuId").val(),
                     ZokugaraKb: $(this).find("#KbZokugara").val(),
-                    ZokugaraMj: "ご本人様",
+                    ZokugaraMj: $(this).find(".button").text(),
                     KaoPath: $(this).find("#MjSkaoimg").val(),
                     DrinkCdList:[],
                     TFuyoFlag: false
@@ -138,7 +138,7 @@ $(function () {
                         KaoTutiId: $(this).find("#KaoTutiId").val(),
                         KokyakuId: $(this).find("#KaoKokyakuId").val(),
                         ZokugaraKb: $(this).find("#KbZokugara").val(),
-                        ZokugaraMj: "お連れ様",
+                        ZokugaraMj: $(this).find(".button").text(),
                         KaoPath: $(this).find("#MjSkaoimg").val(),
                         DrinkCdList: [],
                         TFuyoFlag: false
@@ -351,7 +351,7 @@ function clickTenpoFloor(obj) {
 // cookieに保持している表示対象の顔カメラ情報を取得する
 function GetDispFaceCameraInfo() {
 
-    var camera = $.cookie("EXCLUDED_FACE_CAMERA_LIST");
+    var camera = getCookie("EXCLUDED_FACE_CAMERA_LIST");
 
     if (camera == null || camera == "") {
         return [];
@@ -359,6 +359,13 @@ function GetDispFaceCameraInfo() {
 
     return camera.split(",");
 }
+
+function getCookie(name) {
+    var value = "; " + window.parent.document.cookie;
+    var parts = value.split("; " + name + "=");
+    if (parts.length == 2) return parts.pop().split(";").shift();
+}
+
 
 // 特徴表示エリアにチップを追加する
 function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg) {
