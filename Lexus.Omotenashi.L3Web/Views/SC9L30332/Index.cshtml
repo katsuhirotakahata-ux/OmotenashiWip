@@ -1,42 +1,26 @@
-<<<<<<< HEAD
-﻿@using Lexus.Omotenashi.Common.Constant
-@using Lexus.Omotenashi.L3Biz.Common.Enums
-@using Lexus.Omotenashi.L3Biz.Models.SC9L30332
-
-=======
-﻿@using Lexus.Omotenashi.Common.Constant
-@using Lexus.Omotenashi.L3Biz.Common.Enums
-@using Lexus.Omotenashi.L3Biz.Models.SC9L30332
-
->>>>>>> master
+﻿
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30332Model
 
 @{
     ViewBag.Title = "Customer Info Board";
     Layout = "~/Views/Shared/_SC9L30336.cshtml";   // タブ
 }
-<<<<<<< HEAD
 
 @section css {
     @Styles.Render("~/Content/themes/base/css")
-=======
-
-@section css {
-    @Styles.Render("~/Content/themes/base/css")
->>>>>>> master
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30332")
     <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30339.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30337_2.css")" />
-<<<<<<< HEAD
 }
 
 @section scripts {
     @Scripts.Render("~/bundles/SC9L30336")
     @Scripts.Render("~/bundles/SC9L30337")
     @Scripts.Render("~/bundles/SC9L30332")
+    @Scripts.Render("~/bundles/SC9L00243") 
 
     @Scripts.Render("~/bundles/jqueryui")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
@@ -45,22 +29,6 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30339.js")"></script>
 
-=======
-}
-
-@section scripts {
-    @Scripts.Render("~/bundles/SC9L30336")
-    @Scripts.Render("~/bundles/SC9L30337")
-    @Scripts.Render("~/bundles/SC9L30332")
-
-    @Scripts.Render("~/bundles/jqueryui")
-    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
-    @Scripts.Render("~/bundles/PushNotify")
-
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
-    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30339.js")"></script>
-
->>>>>>> master
     <script>
         /* 基本パラメータ */
         L30332Model.CdKaisya = "@Model.cdKaisya";
@@ -106,8 +74,8 @@
 }
 
 <div class="L30332_body">
-
-    @{ 
+    @{
+        
         const int MaxAreaCnt = 8;
 
         bool initFlg = false;
@@ -115,29 +83,33 @@
         int eightAreaIdx = 0;
         string selTFloor = "";              // 表示するフロア
 
-        if (Model.Layout.Count > 0 ) {      // レイアウト設定
+        if (Model.Layout.Count > 0)
+        {      // レイアウト設定
             selTFloor = Model.Layout[0].cdTFloor;
         }
-        
+
         // 汎用エリア 1～7を割り当てる
-        for (int i = 0; i < Model.Layout.Count; i++) 
+        for (int i = 0; i < Model.Layout.Count; i++)
         {
             bool crtHtml = false;
             if (Model.Layout[i].setNo == MaxAreaCnt) { eightAreaIdx = i; }
             if (i > MaxAreaCnt) { continue; }
-            
+
             // 同一フロア
-            if (selTFloor == Model.Layout[i].cdTFloor){
+            if (selTFloor == Model.Layout[i].cdTFloor)
+            {
                 cnt += 1;
             }
             // 違うフロア
-            else {
+            else
+            {
                 crtHtml = true;
             }
 
-            if (crtHtml == true) {
-                int iWidth = (int)(cnt * 12.4); 
-                
+            if (crtHtml == true)
+            {
+                int iWidth = (int)(cnt * 12.4);
+
                 string sWidth = iWidth.ToString() + "%;";
                 if (initFlg == false)
                 {
@@ -145,7 +117,7 @@
                     initFlg = true;
                 }
                 int j = 0;
-                for (j = 0; j < Model.tFloor.Count;j++ )
+                for (j = 0; j < Model.tFloor.Count; j++)
                 {
                     if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
                 }
@@ -163,7 +135,6 @@
                     style="width:@sWidth">
                     <div class="TFloorAreaBody">
                         <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
-<<<<<<< HEAD
                         <div id="TFloorChip_@Model.tFloor[j].cdTFloor" 
                             data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
                         <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowUp" style="display:none;">
@@ -172,11 +143,6 @@
                         <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowDown" style="display:none;">
                             <img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
                         </div>
-=======
-                        <div id="TFloorChip_@Model.tFloor[j].cdTFloor" data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
-                        <div id="scrollup" class="scrollArrowUp" style="display:none;"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
-                        <div class="scrollArrowDown" style="display:none;"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
->>>>>>> master
                     </div>
                 </div>
                 selTFloor = Model.Layout[i].cdTFloor;
@@ -199,7 +165,6 @@
                 break;
             }
         }
-            
         <!-- フロアエリア情報 --> 
         <div id="TFloor_@cdtFloor" 
             class="TFloorArea TFloor8" 
@@ -218,15 +183,23 @@
                     <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                 </div>
             </div>
+
+            @{
+                string str = "退店 ";
             <div id="btnTaiten" class="TaitenArea">
                 <div class="BtnTaiten">
-                    <div class="BtnTaiten_Title">退店</div>
-                    <div><img class="BtnTaiten_img" src="~/Image/SC9L30332/Taiten1.png"/></div>
+                    <div class="BtnTaiten_Title">@str</div>
+
+                    <div>
+                        <img class="BtnTaiten_img" src="~/Image/SC9L30332/Taiten1.png"/>
+                    </div>
                     <img class="BtnTaiten_bkimg" src="~/Image/button_blue.png"/>
                 </div>
             </div>
+                }
+
         </div>
-    }
+        }
 </div>
 
 <!-- SCエリア -->
@@ -238,10 +211,7 @@
     <div style="display:inline-block;">
         <div id="ScTitle" style="">SC</div>
         <div id="ScAreaList" style="display:none;"></div>
-<<<<<<< HEAD
         <div class="ScScrollUp"><img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
         <div class="ScScrollDown"><img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
-=======
->>>>>>> master
     </div>
 </div>

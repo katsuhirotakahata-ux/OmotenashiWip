@@ -368,8 +368,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(cp.TraceProgress("SetReturnTime"));
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            // return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm")));
-            return int.Parse(l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId, rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm"), null, null));
+            return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm")));
         }
 
         #endregion API呼び出し
@@ -520,7 +519,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.NextTeaTime = dto.DtNextTeicya;              // 次回呈茶時間
             ret.IsCheckCompleted = dto.KbKanryo == "1";      // 作業完了チェックフラグ
             ret.IsCheckDelayed = dto.KbYotei == "1";         // 作業遅延チェックフラグ
-            ret.IsCheckTeaTime = dto.KbTeicyaSiji == "2";    // 呈茶チェックフラグ
+            // 呈茶チェックフラグ
+            ret.IsCheckTeaTime = dto.KbTeicyaSiji == L3Constant.DB.KB_TSIJI.CHECKED;
 
             // 同伴者リストを作成
             var list = new List<SC9L30337Companion>();

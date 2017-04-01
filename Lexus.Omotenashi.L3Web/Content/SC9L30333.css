@@ -198,10 +198,11 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    overflow-y: auto;
+    overflow-y: hidden;
     overflow-x: hidden;
     height: 100%;
     width: 100%;
+    justify-content: center;
 }
 
 /************************************************
@@ -214,7 +215,7 @@ body {
     align-items: center;
 }
     /* チップ */
-    .right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip{
+    .right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
         margin-top: 4px;
     }
 /************ 2カラム *************/
@@ -238,6 +239,14 @@ body {
     justify-content: flex-start;
     width: 100%;
     height: 100%;
+}
+
+.area-table > div {
+    position: relative;
+    flex-wrap: wrap;
+}
+.area-table  .scrollArrowUp {
+    top: 0;
 }
 
 /******************************
