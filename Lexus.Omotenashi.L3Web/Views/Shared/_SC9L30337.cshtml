@@ -52,7 +52,7 @@
                 <td rowspan="4" class="L30337-tdImg">
                     <div class="L30337-divImgWrap">
                         <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
-                        <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="/Image/SC9L30337/companion.png" draggable="false"  alt="お連れ様" />
+                        <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
                         <div class="L30337-divPorpaseWrap">
                             <p>@Model.Purpose</p>
                         </div>
@@ -96,11 +96,11 @@
             </tr>
         </table>
         <div class="L30337-divCopyChip">
-            <img class="L30337-imgCopyIcon" src="/Image/SC9L30337/copy.png" draggable="false" />
+            <img class="L30337-imgCopyIcon" src="@Url.Content("~/Image/SC9L30337/copy.png")" draggable="false" />
             <span>同伴者</span>
         </div>
     </div>
-    <img class="L30337-imgCheck@((Model.IsCompleted && Model.IsCheckCompleted) ? "" : " L30337-hidden")" src="/Image/SC9L30337/check.png" draggable="false" />
+    <img class="L30337-imgCheck@((Model.IsCompleted && Model.IsCheckCompleted) ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
     <div class="L30337-divWarning@((0 < warningType) ? "" : " L30337-hidden")">
         <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
         <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>
