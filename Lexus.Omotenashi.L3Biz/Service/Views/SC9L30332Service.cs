@@ -337,24 +337,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="cstmrId"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public int SetCopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string tFloor, string areaCd, string tableNo)
+        public decimal SetCopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string tFloor, string areaCd, string tableNo)
         {
             var copy = "0";
 
+            decimal copyChipNo = 0;
+
             Log.Trace(cp.TraceProgress("SetCopyChip:Copy"));
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
-            l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, result.CopyChipNo, areaCd, tableNo);
-
-            if (result.Result == ReturnCode.SUCCESS)
+            var res = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
+            if (res.Result == 0)
             {
-                // お客様行先管理へのPush通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), tFloor, areaCd, tableNo, "0");
-
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, res.CopyChipNo, areaCd, tableNo);
+                copyChipNo = res.CopyChipNo;
             }
 
-            return ReturnCode.SUCCESS;
+            return copyChipNo;
         }
 
         /// <summary>
