@@ -140,7 +140,7 @@ $(function () {
     // オーバーレイイベント
     /////////////////////////////////////////////////////////////////////////
     // オーバーレイ押下
-    $("#overlay").on("click", function () {
+    $(".SC9L20115-Overlay").on("click", function () {
 
         // ゲートカメラ設定画面
         if ($('#GateCameraSetting').is(':visible')) {
@@ -204,8 +204,8 @@ $(function () {
         isOperation = false;
 
         // オーバーレイ表示中の場合は非表示へ
-        if ($('#overlay').is(':visible')) {
-            $('#overlay').hide();
+        if ($('.SC9L20115-Overlay').is(':visible')) {
+            $('.SC9L20115-Overlay').hide();
         }
 
         // エリア更新
@@ -226,10 +226,10 @@ $(function () {
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
         SC9L20117.Show(function () {
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            $('#overlay').show();
+            $('#SC9L20115-MainOverlay').show();
         },
         function () {
-            $('#overlay').hide();
+            $('#SC9L20115-MainOverlay').hide();
             // エリア更新
             ReloadAll();
         });
@@ -242,7 +242,7 @@ $(function () {
             return;
         }
 
-        $("#overlay").show();
+        $("#SC9L20115-MainOverlay").show();
         $("#MenuListArea").show();
     });
 
@@ -253,23 +253,23 @@ $(function () {
     $(document).on("click", "#MenuBtnAddVisitNotify", function () {
 
         $('#MenuListArea').hide();
-        $('#overlay').hide();
+        $('#SC9L20115-MainOverlay').hide();
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
 
         SC9L00225.Show("1",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 isOperation = true;
-                $('#overlay').show();
+                $('#SC9L20115-MainOverlay').show();
             },
             function (cstId, vclId) {
-                $('#overlay').hide();
+                $('#SC9L20115-MainOverlay').hide();
                 isOperation = false;
                 // エリア更新
                 ReloadAll();
             },
             function () {
-                $('#overlay').hide();
+                $('#SC9L20115-MainOverlay').hide();
                 isOperation = false;
                 // エリア更新
                 ReloadAll();
@@ -280,7 +280,7 @@ $(function () {
     $(document).on("click", "#MenuBtnDeleteList", function () {
 
         $('#MenuListArea').hide();
-        $('#overlay').hide();
+        $('#SC9L20115-MainOverlay').hide();
         isOperation = true;
 
         ReloadDeleteList(SC9L20115.CONST.LOAD_TYPE_ALL);
@@ -291,7 +291,7 @@ $(function () {
         if ($('#DeleteListArea').is(':visible')) {
             // 表示中の場合は閉じる
             $('#DeleteListArea').hide();
-            $('#overlay').hide();
+            $('#SC9L20115-MainOverlay').hide();
 
             isOperation = false;
 
@@ -338,7 +338,7 @@ $(function () {
         if ($('#GateCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#GateCameraSetting').hide();
-            $('#overlay').hide();
+            $('#SC9L20115-MainOverlay').hide();
 
             // エリア更新
             ReloadAll();
@@ -372,7 +372,7 @@ $(function () {
         $.cookie(SC9L20115.CONST.KEY_GATE_CAMERA, cameraList, { expires: 3000 });
 
         $("#GateCameraSetting").hide();
-        $('#overlay').hide();
+        $('#SC9L20115-MainOverlay').hide();
 
         isOperation = false;
 
@@ -411,7 +411,7 @@ $(function () {
         if ($('#FaceCameraSetting').is(':visible')) {
             // 表示中の場合は閉じる
             $('#FaceCameraSetting').hide();
-            $('#overlay').hide();
+            $('#SC9L20115-MainOverlay').hide();
 
             // エリア更新
             ReloadAll();
@@ -444,7 +444,7 @@ $(function () {
         $.cookie(SC9L20115.CONST.KEY_FACE_CAMERA, cameraList, { expires: 3000 });
 
         $("#FaceCameraSetting").hide();
-        $('#overlay').hide();
+        $('#SC9L20115-MainOverlay').hide();
 
         isOperation = false;
 
@@ -555,7 +555,7 @@ $(function () {
 
                 frame.load(function() {
                     $('#SC9L20115_Loading').hide();
-                    $('#overlay').show();
+                    $('#SC9L20115-MainOverlay').show();
                     $(this).show();
                 });
             }
@@ -655,7 +655,7 @@ $(function () {
 
         frame.load(function () {
             $('#SC9L20115_Loading').hide();
-            $('#overlay').show();
+            $('#SC9L20115-MainOverlay').show();
             $(this).show();
         });
 
@@ -704,11 +704,11 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
     SC9L00242.Show("1", raitenTutiId,
         function () {
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-            $('#overlay').show();
+            $('#SC9L20115-PopOverlay').show();
         },
         function () {
             isOperation = false;
-            $('#overlay').hide();
+            $('#SC9L20115-PopOverlay').hide();
 
             selectFaceChipList = [];
 
@@ -717,7 +717,7 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
         },
         function () {
             isOperation = false;
-            $('#overlay').hide();
+            $('#SC9L20115-PopOverlay').hide();
 
             selectFaceChipList = [];
 
@@ -803,16 +803,16 @@ function OpenDetail(targetChip) {
             $(targetChip).find("#RaitenTutiId").val(),
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-                $('#overlay').show();
+                $('#SC9L20115-MainOverlay').show();
             },
             function () {
-                $('#overlay').hide();
+                $('#SC9L20115-MainOverlay').hide();
                 // エリア更新
                 ReloadAll();
                 isOperation = false;
             },
             function () {
-                $('#overlay').hide();
+                $('#SC9L20115-MainOverlay').hide();
                 // エリア更新
                 ReloadAll();
                 isOperation = false;
@@ -835,16 +835,16 @@ function OpenDetail(targetChip) {
             "1", // 呈茶実績登録動作モード（1:参照、2:編集）
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
-                $('#PopOverlay').show();
+                $('#SC9L20115-PopOverlay').show();
             },
             function () {
-                $('#PopOverlay').hide();
+                $('#SC9L20115-PopOverlay').hide();
                 // エリア更新
                 ReloadAll();
                 isOperation = false;
             },
             function () {
-                $('#PopOverlay').hide();
+                $('#SC9L20115-PopOverlay').hide();
                 // エリア更新
                 ReloadAll();
                 isOperation = false;
@@ -939,7 +939,7 @@ function ReloadDeleteList(loadType) {
     ).done(function (data) {
         $("#DeleteList").html(data);
         $("#DeleteListArea").show();
-        $('#overlay').show();
+        $('#SC9L20115-MainOverlay').show();
 
     }).fail(function () {
 
@@ -1234,7 +1234,7 @@ function CommonColsePopUp(iframe) {
     iframe.hide();
 
     // オーバーレイ非表示
-    $('#overlay').hide();
+    $('#SC9L20115-MainOverlay').hide();
 
     // iFrameを削除する前にフォーカスを移動
     $('#SeachText').focus();

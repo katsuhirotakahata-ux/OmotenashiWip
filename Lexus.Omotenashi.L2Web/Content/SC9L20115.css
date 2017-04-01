@@ -2040,13 +2040,16 @@ Add */
   background-color: black;
   -webkit-tap-highlight-color: #000000;
 }
+
 #overlay {
   z-index: 20;
-    
-
 }
 
-#PopOverlay {
+#SC9L20115-PopOverlay {
+    z-index: 15;
+}
+
+.SC9L20115-Overlay {
     left: 0px;
     top: 0px;
     width: 100%;
