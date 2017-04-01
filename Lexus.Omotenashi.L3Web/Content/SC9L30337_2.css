@@ -100,6 +100,7 @@
 .L30337-imgCompanionIcon {
     height: 65px;
     width: 65px;
+    cursor:pointer;
 }
 
 /* 同伴者 */
