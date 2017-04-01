@@ -247,14 +247,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsWork = (cstmr.flWork == "1" ? true : false);                  // 作業ステータスフラグ
             ret.IsOuted = (cstmr.flReturn == "1" ? true : false);               // 外出フラグ
             ret.IsNew = (cstmr.flNew == "1" ? true : false);                    // 新規フラグ
-            if (cstmr.flReturn == "1")                                          // 引渡時間/戻り時間
-            {
-                ret.OutTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
-            }
-            else 
-            {
-                ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
-            }
+            
+            ret.RetTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
+            ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
+
             ret.IsCompleted = (cstmr.workComp == "1" ? true : false);           // 作業完了フラグ
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
             ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
