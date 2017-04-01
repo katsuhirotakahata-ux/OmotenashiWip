@@ -552,6 +552,10 @@ ul {
     background:#1f1f1f;
 }
 
+.UnLinkFaceChip{
+    cursor: pointer;
+}
+
 /*来店者情報（来店受付版）*/
 #chip-comstore-border {
 	position: fixed;
@@ -852,6 +856,7 @@ ul {
 	background: -webkit-linear-gradient(top,  #646464 0%,#323232 100%); /* Chrome10-25,Safari5.1-6 */
 	background: linear-gradient(to bottom,  #646464 0%,#323232 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
 	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#646464', endColorstr='#323232',GradientType=0 ); /* IE6-9 */
+	cursor: pointer;
 }
 #features-destination-popup .destination-listbox ul {}
 #features-destination-popup .destination-listbox li {

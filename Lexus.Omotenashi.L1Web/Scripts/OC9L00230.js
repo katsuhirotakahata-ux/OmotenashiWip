@@ -76,8 +76,8 @@ OC9L00230.setData = function (data) {
  * ご用命を作成します。
  */
 OC9L00230.createGoyomei = function () {
-  var text = $('.edit-text').val();
-  if (text) {
+  var text = $.trim($('.edit-text').val());
+  if (text && text.length <= 20) {
     var model = new Object();
     var index = $('.OC9L00230-pop li').length;
     var text = $('.edit-text').val();
@@ -98,8 +98,8 @@ OC9L00230.createGoyomei = function () {
  * 申し送りを作成します。
  */
 OC9L00230.createTransferOf = function () {
-  var text = $('.edit-text').val();
-  if (text) {
+  var text = $.trim($('.edit-text').val());
+  if (text && text.length <= 20) {
     var model = new Object();
     var index = $('.OC9L00230-pop li').length;
     var code = $('.OC9L00230-pop .edit select').val();
@@ -115,6 +115,7 @@ OC9L00230.createTransferOf = function () {
     model.CdStatus = '00';
     model.CdRtuke = '0';
     model.KbEdit = '1';
+    model.DtSakusei = OC9L00230.today;
     OC9L00230.editList.push(model);
     $('.OC9L00230-pop ul').append('<li></li>');
     $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text).append($('.OC9L00230-pop .edit .period'));
@@ -127,8 +128,8 @@ OC9L00230.createTransferOf = function () {
  * 留意事項を作成します。
  */
 OC9L00230.createCaution = function () {
-  var text = $('.edit-text').val();
-  if (text) {
+  var text = $.trim($('.edit-text').val());
+  if (text && text.length <= 20) {
     var model = new Object();
     var index = $('.OC9L00230-pop li').length;
     $('.edit-text').val('');

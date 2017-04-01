@@ -108,6 +108,14 @@ $(function () {
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
+                    data = eval(data);
+                    if (data.ResultCode != 'OK') {
+                        alert(data.Message);
+                    }
+                    CloseLoading();
+                    ClosePopUp(true);
+                },
+                error: function (data) {
                     CloseLoading();
                     ClosePopUp(true);
                 }
@@ -123,10 +131,10 @@ $(function () {
                     KaoTutiId: $(this).find("#KaoTutiId").val(),
                     KokyakuId: $(this).find("#KaoKokyakuId").val(),
                     ZokugaraKb: $(this).find("#KbZokugara").val(),
-                    ZokugaraMj: "ご本人様",
+                    ZokugaraMj: $(this).find(".button").text(),
                     KaoPath: $(this).find("#MjSkaoimg").val(),
-                    DrinkCdList:[],
-                    TFuyoFlag: false
+                    DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
+                    TFuyoFlag: $(this).find("#TFuyoFlag").val()
                 }
                 data["KyakuList"].push(detailInfo);
             });
@@ -138,10 +146,10 @@ $(function () {
                         KaoTutiId: $(this).find("#KaoTutiId").val(),
                         KokyakuId: $(this).find("#KaoKokyakuId").val(),
                         ZokugaraKb: $(this).find("#KbZokugara").val(),
-                        ZokugaraMj: "お連れ様",
+                        ZokugaraMj: $(this).find(".button").text(),
                         KaoPath: $(this).find("#MjSkaoimg").val(),
-                        DrinkCdList: [],
-                        TFuyoFlag: false
+                        DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
+                        TFuyoFlag: $(this).find("#TFuyoFlag").val()
                     }
                     data["KyakuList"].push(detailInfo);
                 }
@@ -195,7 +203,7 @@ $(function () {
             var groupCd = $("#GroupCd", draggableChip).val();
             var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
 
-            AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg);
+            AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, SC9L00242.CONST.KB_ZOKUGARA_OTURE, mjSkaoimg, "", "0");
 
             draggableChip.remove();
             SetZokugaraKubun();
@@ -315,6 +323,15 @@ function LoadLinkedFaceChipData(displayMode) {
         data: postParam,
         success: function (data) {
             $(".features-listbox").html(data);
+            if (customerList != null) {
+                for (var i = 0; i < customerList.KyakuList.length; i++) {
+                    $(".features-listbox li").each(function () {
+                        if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[i].KaoTutiId.toString()) {
+                            $(this).find("#DrinkCdList").val(customerList.KyakuList[i].DrinkCdList);
+                        }
+                    });
+                }
+            }
             $("#LinkedListLoading").hide();
             SetZokugaraKubun();
         }
@@ -351,7 +368,7 @@ function clickTenpoFloor(obj) {
 // cookieに保持している表示対象の顔カメラ情報を取得する
 function GetDispFaceCameraInfo() {
 
-    var camera = $.cookie("EXCLUDED_FACE_CAMERA_LIST");
+    var camera = getCookie("EXCLUDED_FACE_CAMERA_LIST");
 
     if (camera == null || camera == "") {
         return [];
@@ -360,8 +377,15 @@ function GetDispFaceCameraInfo() {
     return camera.split(",");
 }
 
+function getCookie(name) {
+    var value = "; " + window.parent.document.cookie;
+    var parts = value.split("; " + name + "=");
+    if (parts.length == 2) return parts.pop().split(";").shift();
+}
+
+
 // 特徴表示エリアにチップを追加する
-function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg) {
+function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, kbZokugara, mjSkaoimg, drinkCdList, tFuyoFlag) {
     var html = "";
     var list = $('.features-listbox').find('li');
     var otureCount = list.length + 1;
@@ -376,8 +400,10 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSk
          + '<input type="hidden" id="KaoTourokuId" value="' + kaoTourokuId + '" />'
          + '<input type="hidden" id="KaoKokyakuId" value="' + kaoKokyakuId + '" />'
          + '<input type="hidden" id="GroupCd" value="' + groupCd + '" />'
-         + '<input type="hidden" id="KbZokugara" value="' + SC9L00242.CONST.KB_ZOKUGARA_OTURE + '" />'
+         + '<input type="hidden" id="KbZokugara" value="' + kbZokugara + '" />'
          + '<input type="hidden" id="MjSkaoimg" value="' + mjSkaoimg + '" />'
+         + '<input type="hidden" id="DrinkCdList" value="' + drinkCdList + '" />'
+         + '<input type="hidden" id="TFuyoFlag" value="' + tFuyoFlag + '" />'
          + '<div class="photo">'
          + '    <img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">'
          + '    <img src=\'' + mjSkaoimg + '\' class="faceimg" onerror=\'this.src = "../Image/Common/FaceNoImage.jpg"\' alt="">'
@@ -417,11 +443,12 @@ function SetZokugaraKubun() {
         $(".button").eq(0).addClass("active");
         $(".button").eq(0).html("ご本人様");
         var li = $(".button").eq(0).closest("li");
-        $("#KbZokugara", li).val("0");
+        $("#KbZokugara", li).val(SC9L00242.CONST.KB_ZOKUGARA_HONNIN);
         var i = 1;
         $(".button").each(function () {
             if (!$(this).hasClass("active")) {
                 $(this).html("お連れ様" + i);
+                $(this).find("#KbZokugara").val(SC9L00242.CONST.KB_ZOKUGARA_OTURE);
                 i++;
             }
         });

@@ -116,6 +116,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , MEIGI.KJ_KYAYOBI1");
                 sql.AppendLine("     , MEIGI.KJ_KYAYOBI2");
                 sql.AppendLine("     , MEIGI.KB_KYAKUZOKUSEI");
+                sql.AppendLine("     , MEIGI.CD_STAFFTEN CD_TANTENPO");
+                sql.AppendLine("     , BV201.KJ_TENTANMS KJ_TANTENPO");
                 sql.AppendLine("     , TVWL101T.DT_KOSIN");
                 sql.AppendLine("  FROM TVWL101T");
                 sql.AppendLine("  LEFT JOIN TVWL013T");
@@ -145,6 +147,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    ON TVWL224V.CD_KAISYA = PAIR.CD_KAISYA");
                 sql.AppendLine("   AND TVWL224V.CD_TENPO = PAIR.CD_TENPO");
                 sql.AppendLine("   AND TVWL224V.CD_PEASYAIN = PAIR.CD_SYAIN");
+                sql.AppendLine("  LEFT JOIN TBV0201M@ai21j BV201");
+                sql.AppendLine("    ON BV201.CD_KAISYA = MEIGI.CD_KAISYA");
+                sql.AppendLine("   AND BV201.CD_TENPO = MEIGI.CD_STAFFTEN");
                 sql.AppendLine(" WHERE TVWL101T.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");

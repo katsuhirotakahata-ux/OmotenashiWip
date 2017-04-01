@@ -1208,6 +1208,38 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
+        /// バッチで作成した予約IDを取得する
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="CD_Smbyoyaku">SMB予約ID</param>
+        /// <returns>予約ID</returns>
+        public string GetYoyakuId(string CD_Kaisya, string CD_Tenpo, string CD_Smbyoyaku)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT CD_YOYAKU");
+            sb.AppendLine("  FROM TVWL101T");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine("   AND CD_SMBYOYAKU = :CD_SMBYOYAKU");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", CD_Kaisya);
+            command.Add(":CD_TENPO", CD_Tenpo);
+            command.Add(":CD_SMBYOYAKU", CD_Smbyoyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            return dt.Rows[0].Field<object>(0).ToString();
+        }
+
+        /// <summary>
         /// サービス飛び込みの来店通知IDを取得します
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
@@ -1247,7 +1279,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 return null;
             }
 
-            return dt.Rows[0].Field<string>(0);
+            return dt.Rows[0].Field<object>(0).ToString();
         }
 
         /// <summary>
