@@ -260,6 +260,10 @@ var app = {
             // お客様情報取得
             L30334Biz.GetData();
 
+            // ボタン非活性(画像切替)
+            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+
             // キューをクリアする
             gPushQueue.queueClear();
 

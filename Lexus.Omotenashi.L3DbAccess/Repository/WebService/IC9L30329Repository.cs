@@ -101,6 +101,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
                 sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
                 sql.AppendLine("    L240V.DD_UMODORI,");                    // 戻日時（受付）
@@ -236,6 +237,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
                 sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
                 sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
                 sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
                 sql.AppendLine("    L240V.DD_UMODORI,");                    // 戻日時（受付）
