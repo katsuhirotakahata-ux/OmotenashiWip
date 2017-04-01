@@ -420,15 +420,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+            decimal ret = 0;
+
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+
             try
             {
                 this.Context.Start();
 
-                var ret = Context.SC9L30332.SetCopyChip(cp, rttId, chipNo, cstmrId, tFloor, areaCd, tableNo);
+                // コピーチップ作成
+                ret = Context.SC9L30332.SetCopyChip(cp, rttId, chipNo, cstmrId, tFloor, areaCd, tableNo);
 
                 this.Context.Success();
 
-                return Json(ret);
             }
             catch (Exception ex)
             {
@@ -438,8 +442,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             finally
             {
+                // コピーチップ作成完了
+                if (ret != 0)
+                {
+                    // コンテキスト再生成
+                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                    // お客様行先管理へのPush通知
+                    l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(ret), tFloor, areaCd, tableNo, "0");
+
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                }
+
                 Log.Trace(cp.TraceEnd());
             }
+
+            return Json( (ret == 0 ? "-1" : "0"));
         }
 
         /// <summary>

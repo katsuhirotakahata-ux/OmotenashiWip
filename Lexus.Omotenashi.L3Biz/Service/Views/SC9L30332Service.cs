@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 using Lexus.Omotenashi.Common.Util;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -208,7 +209,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 // 同伴者リスト
                 SC9L30337Companion oneCmpn = new SC9L30337Companion();
                 oneCmpn.CustomerNo = cmpn[i].cdCstmr;
-                oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].MjSkaoImg) ? PgConst.NO_IMAGE : cmpn[i].MjSkaoImg);
+                oneCmpn.ImagePath = GetImagePath(cmpn[i].MjSkaoImg);
                 cmpnList.Add(oneCmpn);
             }
 
@@ -234,7 +235,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.FloorCode = cstmr.cdTFloor;                                     // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                       // エリアコード
             ret.TableNo = cstmr.cdTableNo;                                      // テーブルNo
-            ret.ImagePath = cstmr.mjKaoImage;                                   // 顔イメージ
+            ret.ImagePath = GetImagePath(cstmr.mjKaoImage);                     // 顔イメージ
             ret.Name = cstmr.mjOkyaku;                                          // お客様名称
             ret.Vehicle = cstmr.mjSyasyu;                                       // 車種
             ret.Number = cstmr.noSeiri;                                         // 登録番号
@@ -244,6 +245,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Purpose = cstmr.mjUMokuteki;                                    // 来店目的
             ret.InTime = cstmr.dtUketuke;                                       // 受付時間
             ret.IsOuted = (cstmr.flReturn == "1" ? true : false);               // 外出フラグ
+            ret.IsNew = (cstmr.flNew == "1" ? true : false);                    // 新規フラグ
             if (cstmr.flReturn == "1")                                          // 引渡時間/戻り時間
             {
                 ret.OutTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
@@ -254,7 +256,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
             ret.IsCompleted = (cstmr.workComp == "1" ? true : false);           // 作業完了フラグ
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
-            ret.NextTeaTime = cstmr.dtNextTeicya;                               // 次回呈茶時間
+            ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
             ret.IsCheckCompleted = (cstmr.kbWorkComp == "1" ? true : false);    // 作業完了チェックフラグ
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
             ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ
@@ -273,6 +275,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Companions = cmpnList.AsEnumerable<SC9L30337Companion>();
 
             return ret;
+        }
+
+        public string GetImagePath(string aImg) 
+        {
+            string rImg = PgConst.NO_IMAGE;
+            if (aImg != null && 
+                ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] != null)
+            {
+                rImg = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + aImg;
+            }
+            return rImg;
         }
 
         /// <summary>
@@ -324,24 +337,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="cstmrId"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public int SetCopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string tFloor, string areaCd, string tableNo)
+        public decimal SetCopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string tFloor, string areaCd, string tableNo)
         {
             var copy = "0";
 
+            decimal copyChipNo = 0;
+
             Log.Trace(cp.TraceProgress("SetCopyChip:Copy"));
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            var result = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
-            l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, result.CopyChipNo, areaCd, tableNo);
-
-            if (result.Result == ReturnCode.SUCCESS)
+            var res = l0context.VisitorChipService.SetCopyChip(cp.cdKaisya, cp.cdTenpo, rttId, cstmrId, chipNo, copy, areaCd);
+            if (res.Result == 0)
             {
-                // お客様行先管理へのPush通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(result.CopyChipNo), tFloor, areaCd, tableNo, "0");
-
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                l0context.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttId, res.CopyChipNo, areaCd, tableNo);
+                copyChipNo = res.CopyChipNo;
             }
 
-            return ReturnCode.SUCCESS;
+            return copyChipNo;
         }
 
         /// <summary>
