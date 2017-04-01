@@ -35,18 +35,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
                     , L240V.KN_OKYAKUSE        --お客様名カナ姓
                     , L240V.KN_OKYAKUME        --お客様名カナ名
-                    , CASE     WHEN L240V.FG_NEW = '1' THEN
-                                 CASE WHEN L240V.CD_YOYAKU = 0 THEN '新規お客様' ELSE '予約お客様' END
-                             ELSE L240V.KJ_OKYAKUM END KJ_OKYAKUM --お客様名漢字
-                    , CASE     WHEN L240V.KB_ONAJI = '1' THEN  L240V.KN_OKYAKUSE ELSE L240V.KN_SIYOSEI END KN_SIYOSEI
-                    , CASE     WHEN L240V.KB_ONAJI = '1' THEN  L240V.KN_OKYAKUME ELSE L240V.KN_SIYOMEI END KN_SIYOMEI
-                    , CASE     WHEN L240V.KB_ONAJI = '1' AND L240V.FG_NEW = '1' THEN
-                                 CASE WHEN L240V.CD_YOYAKU = 0 THEN '新規お客様' ELSE '予約お客様' END
-                             WHEN L240V.KB_ONAJI = '1' AND L240V.FG_NEW = '0' THEN
-                                 L240V.KJ_OKYAKUM
-                             ELSE
-                                 L240V.KJ_SIYOM
-                       END KJ_SIYOM
+                    , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
                     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ
                     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種
                     , L240V.NO_NOSEIRI  AS NO_NOSEIRI                      -- 登録番号
@@ -102,7 +91,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                    ON L310T.CD_KAISYA = L301T.CD_KAISYA
                   AND L310T.CD_TENPO  = L301T.CD_TENPO
                   AND L310T.CD_CSTMR  = L301T.CD_CSTMR
-                  AND DD_RAITEN       = :NOW_DATE
+                  AND L301T.DD_RAITEN = :NOW_DATE
                  LEFT JOIN TVWL224V L224V 
                    ON L240V.CD_KAISYA  = L224V.CD_KAISYA
                   AND L240V.CD_TENPO   = L224V.CD_TENPO

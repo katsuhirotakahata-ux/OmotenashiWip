@@ -81,6 +81,25 @@ var L30333Const
             return $(L3Common.formatString('.{0}[data-id="{1}"][data-chip-no="{2}"]', L30333Const.C_CLASS_CHIP, rttId, chipNo))
         },
 
+        /**
+         * エリア要素取得
+         * @param {string} areaCd - 店内エリアコード
+         * @return {jQuery.Element}
+         */
+        getAreaElement: function (areaCd) {
+            return $(L3Common.formatString('.area[data-area-id="{0}"]', areaCd))
+        },
+
+        /**
+         * テーブル要素取得
+         * @param {string} areaCd - 店内エリアコード
+         * @param {string} tableNo
+         * @return {jQuery.Element}
+         */
+        getTableElement: function (areaCd, tableNo) {
+            return $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
+        },
+
         getRttID: function (selector) {
             return selector.data('id')
         },
@@ -90,7 +109,7 @@ var L30333Const
         },
 
         /**
-         * @param {jQuery} chip - チップ
+         * @param {jQuery} area - エリア要素
          */
         getAreaCd: function (area) {
             if (L3Common.isNullOrEmpty(area))
@@ -98,6 +117,9 @@ var L30333Const
             return area.data('area-id')
         },
 
+        /**
+         * @param {jQuery} tbl - エリアテーブル要素
+         */
         getTableNo: function (tbl) {
             if (L3Common.isNullOrEmpty(tbl))
                 return ''
@@ -123,13 +145,16 @@ var L30333Const
         /**
          * チップソート
          */
-        sortLocalChip: function (areaCd) {
-            var area = $(L3Common.formatString('.area[data-area-id="{0}"]', areaCd))
-            if (area.length == 0 || area[0].getAttribute('data-disp-capa-mode') != '0')
-                return
+        sortLocalChip: function (areaCd, tableNo) {
+            var root = null
+            if (L3Common.isNullOrEmpty(tableNo) || tableNo == '') {
+                root = L30333.getAreaElement(areaCd).find('.area-chips')
+            }
+            else {
+                root = L30333.getTableElement(areaCd, tableNo)
+            }
 
-            var root = area.find('.area-chips')
-            var chips = area.find('.' + L30333Const.C_CLASS_CHIP).detach()
+            var chips = root.find('.' + L30333Const.C_CLASS_CHIP).detach()
 
             chips.sort(function (a, b) {
                 // 作業完了比較
@@ -173,9 +198,10 @@ var L30333Const
                     return aChipNo - bChipNo
             })
 
-            $.each(chips, function (index, elm) {
-                root.append(elm)
-            })
+            chips.appendTo(root)
+            //$.each(chips, function (index, elm) {
+            //    root.append(elm)
+            //})
         },
 
         /**
@@ -206,6 +232,7 @@ var L30333Const
                 L30333.setDroppable(element)
             })
             L30337.resetChipEvent()
+            L30333.checkAllScrollButton()
         },
 
         /**
@@ -295,10 +322,10 @@ var L30333Const
                     $.each(chips, function (index, element) {
                         var attr = L30337.getChipCustomAttributes($(element))
                         if (L3Common.isNullOrEmpty(attr.tableNo) || attr.tableNo == "") {
-                            $(L3Common.formatString('.area[data-area-id="{0}"] .area-chips', attr.areaCode)).append(element)
+                            L30333.getAreaElement(attr.areaCode).find('.area-chips').append(element)
                         }
                         else {
-                            $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', attr.areaCode, attr.tableNo)).append(element)
+                            L30333.getTableElement(attr.areaCode, attr.tableNo).append(element)
                         }
 
                     })
@@ -369,7 +396,7 @@ var L30333Const
          * ポップアップを閉じる
          */
         closePopup: function (areaCd) {
-            var area = $(L3Common.formatString('.area[data-area-id="{0}"] .L30337-divChip', areaCd))
+            var area = L30333.getAreaElement(areaCd).find('.L30337-divChip')
             area.each(function(index, element) {
                 var attr = L30337.getChipCustomAttributes($(element))
                 $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"]', attr.id)).hide()
@@ -511,14 +538,14 @@ var L30333Const
                 function (ret) {
                     var parentElm = null
                     if (L3Common.isNullOrEmpty(tableNo) || tableNo == '') {
-                        parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
+                        parentElm = L30333.getAreaElement(areaCd).find('.area-chips')
                     }
                     else {
-                        parentElm = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
-                    }                    
+                        parentElm = L30333.getTableElement(areaCd, tableNo)
+                    }
                     var chip = parentElm.append(ret).find('.' + L30333Const.C_CLASS_CHIP)
                     L30333.resetChipEvent(chip)
-                    L30333.sortLocalChip(areaCd)
+                    L30333.sortLocalChip(areaCd, tableNo)
                 })
         },
 
@@ -554,10 +581,10 @@ var L30333Const
 
             var newParent = null
             if (L3Common.isNullOrEmpty(tableNo)) {
-                newParent = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-chips', areaCd))
+                newParent = L30333.getAreaElement(areaCd).find('.area-chips')
             }
             else {
-                newParent = $(L3Common.formatString('.area[data-area-id="{0}"] > div > .area-table > div > .table[data-table-id="{1}"]', areaCd, tableNo))
+                newParent = L30333.getTableElement(areaCd, tableNo)
             }
 
             //chip.fadeOut(200, function() {
@@ -796,6 +823,9 @@ $(function () {
 
     // 来店情報取得
     var p = L30333.loadAllVisitor()
+    p.done(function () {
+        L30333.checkScrollBtn(".area-chips")
+    })
 
     // 自動リフレッシュ有効
     L30333.toggleAutoRefresh()
@@ -805,7 +835,7 @@ $(function () {
         L30333.toggleAutoRefresh()
 
         // TODO: 詳細表示
-        SC9L00243.Show(rttId, chipNo, window.location, 'modeM', 'modeD', 'modeG', 'modeT', 'modeR', 'modeC',
+        SC9L00243.Show(id, chipNo, window.location, '1', '1', '1', '1', '1', '1',
             // callBackLoadComplete
             function () {
             },
@@ -952,7 +982,7 @@ $(function () {
      */
 
     //スクロール上ボタン　押下時処理
-    $(".scrollArrowUp").on("click", function () {
+    $(".scrollArrowUp").on("click", function (e) {
         //クリック要素をキャッシュ
         var $self = $(this);
         //現在のスクロール量を取得
@@ -963,10 +993,12 @@ $(function () {
         $self.siblings(".area-chips").scrollTop(doneY);
         //スクロールボタン表示確認
         L30333.dispScrollBtn($self.siblings(".area-chips"));
+
+        e.stopPropagation()
     });
 
     //スクロール下ボタン　押下時処理
-    $(".scrollArrowDown").on("click", function () {
+    $(".scrollArrowDown").on("click", function (e) {
         //クリック要素をキャッシュ
         var $self = $(this);
         //現在のスクロール量を取得
@@ -977,12 +1009,9 @@ $(function () {
         $self.siblings(".area-chips").scrollTop(doneY);
         //スクロールボタン表示確認
         L30333.dispScrollBtn($self.siblings(".area-chips"));
-    });
 
-    $(".table-id").on("click", function () {
-        L30333.checkScrollBtn(".area-chips");
+        e.stopPropagation()
     });
-
 
     /**
      * ADD: 北中　スクロール追加部分　END <=
