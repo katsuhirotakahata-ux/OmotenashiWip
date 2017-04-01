@@ -596,28 +596,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 ret.SetErrId(pushId);
 
             #region お見送り通知
-            // 全ての人が退店したら、通知を送信する必要がある
-            // メインチップもしくは、最後のコピーチップ
-            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, noChip, cstmrId);
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
-            var p = GetCommonParameter(cmnKey);
-            p["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            p["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
-            p["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
-            p["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
-            p["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
-            p["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
-            p["MOKUTEKI"] = dto.Purpose;            // 目的
-            p["SYASYU"] = dto.CarName;              // 車名
-            p["IRO"] = dto.Color;                   // 車色
-            p["SYABAN"] = dto.Number;               // 整理番号
-            // 写真URL
-            if (!string.IsNullOrEmpty(dto.ImageUrl))
-                param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
-            // 留意事項
-            if (!string.IsNullOrEmpty(dto.Note))
-                param["RYUI"] = dto.Note;
-            wPush = SendNotify(pushId, funcId, cmnKey, p);
+            wPush = SendNotifyOmiokuri(funcId, cmnKey, rtt, noChip, cstmrId);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
             #endregion お見送り通知
@@ -625,6 +604,47 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 来店受付管理画面へ通知送信
             pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
             wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// お見送り通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cmnKey"></param>
+        /// <param name="rtt"></param>
+        /// <param name="noChip"></param>
+        /// <param name="cstmrId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyOmiokuri(string funcId, CommonKey cmnKey, decimal rtt, decimal noChip, decimal cstmrId)
+        {
+            PushResult ret = new PushResult();
+
+            // 全ての人が退店したら、通知を送信する必要がある
+            // メインチップもしくは、最後のコピーチップ
+            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, noChip, cstmrId);
+            var pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
+            var p = GetCommonParameter(cmnKey);
+            p["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            p["KANAMEI"] = dto.siyoMeiKana;         // 顧客表示名称(ｶﾅ)
+            p["KANJIMEI"] = dto.siyoMeiKanji;       // 顧客表示名称(漢字)
+            p["FGSAMA"] = dto.newFlag;              // 様不要フラグ
+            p["TOKKI"] = dto.Tokki;                 // 特記事項
+            p["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 退店時間
+            p["MOKUTEKI"] = dto.Purpose;            // 来店目的
+            p["SYASYU"] = dto.CarName;              // 車名
+            p["IRO"] = dto.Color;                   // 車色
+            p["SYABAN"] = dto.Number;               // 整理番号
+            // 画像URL
+            if (!string.IsNullOrEmpty(dto.ImageUrl))
+                p["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
+            // 留意事項
+            if (!string.IsNullOrEmpty(dto.Note))
+                p["RYUI"] = dto.Note;
+            var wPush = SendNotify(pushId, funcId, cmnKey, p);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
@@ -975,7 +995,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="dstTArea"></param>
         /// <param name="noTable"></param>
         /// <returns></returns>
-        public PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo, 
+        public PushResult SendNotifyVisitorPos(string funcId, CommonParameter cp, decimal rttId, decimal chipNo,
                                                string orgTFloor, string orgTArea, string dstTFloor, string dstTArea, string noTable)
         {
             if (Util.IsNullOrEmpty(orgTFloor) || Util.IsNullOrEmpty(orgTArea) || Util.IsNullOrEmpty(dstTFloor) || Util.IsNullOrEmpty(dstTArea))
@@ -1048,16 +1068,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
             var param = GetCommonParameter(cp);
             param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-            param["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
-            param["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
-            param["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
-            param["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
-            param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
-            param["MOKUTEKI"] = dto.Purpose;            // 目的
+            param["KANAMEI"] = dto.siyoMeiKana;         // 顧客表示名称(ｶﾅ)
+            param["KANJIMEI"] = dto.siyoMeiKanji;       // 顧客表示名称(漢字)
+            param["FGSAMA"] = dto.newFlag;              // 様不要フラグ
+            param["TOKKI"] = dto.Tokki;                 // 特記事項
+            param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 退店時間
+            param["MOKUTEKI"] = dto.Purpose;            // 来店目的
             param["SYASYU"] = dto.CarName;              // 車名
             param["IRO"] = dto.Color;                   // 車色
             param["SYABAN"] = dto.Number;               // 整理番号
-            // 写真URL
+            // 画像URL
             if (!string.IsNullOrEmpty(dto.ImageUrl))
                 param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
             // 留意事項

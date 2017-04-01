@@ -24,6 +24,7 @@
     justify-content: center;
     background: url("/image/tabheader.png");
     background-repeat: no-repeat;
+    text-shadow: -1px 1px 2px dimgray;
 }
 
 .L30336-tab-item > div {

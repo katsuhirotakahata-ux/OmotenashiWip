@@ -1,0 +1,87 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00242Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>特徴</title>
+	<meta name="Author" content="" charset="utf-8"/>
+	<!-- Css -->
+    <link rel="stylesheet" type="text/css" href="~/Content/themes/base/draggable.css">
+	<link rel="stylesheet" type="text/css" href="~/Content/SC9L00242.css">
+	
+	<!-- Script -->
+	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js?201702061000"></script>
+    <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201702061000"></script>
+	<script type="text/javascript" src="~/Scripts/Common.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00242.js"></script>
+	
+</head>
+<body>
+	@Html.HiddenFor(model => model.displayMode)
+	@Html.HiddenFor(model => model.CdRtt)
+    
+    <!-- Loading -->
+    <div id="SC9L00242_Loading" class="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- MainArea -->
+                <div id="features-destination-popup" class="popup02">
+				<div class="tit"><div class="tit_link">顔紐づけ</div><div class="tit_features">特　徴</div><div class="tit_destination">行　先</div></div>
+				<div id="popup-comstore-border">
+					<div id="popup-comstore">
+						<div class="popup-comstore-listbox">
+                            @Html.Partial("_FaceList", Model)
+                        </div>
+                        <div class="SC9L00242_Loading" id="faceListLoading">
+                            <img class="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+                        </div>
+@*						<div class="chip-comstore-btnbox">
+							<ul>
+							<li><img src="../Image/Common/chipComstoreButton1.png" alt=""></li>
+							<li><img src="../Image/Common/chipComstoreButton2.png" alt=""></li>
+							<li><img src="../Image/Common/chipComstoreButton3.png" alt=""></li>
+							<li class="height43"><img src="../Image/Common/chipComstoreButton4.png" alt=""></li>
+							<li class="height43"><img src="../Image/Common/chipComstoreButton5.png" alt=""></li>
+							</ul>
+						</div>*@
+					</div>
+				</div>
+				<div class="inner">
+					<div class="content">
+						<div class="features-box">
+                            <div class="features-listbox">
+                                @Html.Partial("_Detail", Model)
+                            </div>
+                            <div class="SC9L00242_Loading" id="LinkedListLoading">
+                                <img class="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+                            </div>
+						</div>
+						<div class="destination-box">
+							<div class="destination-listbox">
+                                @Html.Partial("_Ikisaki", Model)
+							</div>
+						</div>
+					</div>
+					<div id="features-destination-btn">
+						<div class="btn-box-left">キャンセル</div>
+						<div class="btn-box-right">登　録</div>
+					</div>
+				</div>
+			</div>
+
+	<!-- End MainArea -->
+</body>
+</html>
+
+<script type="text/javascript">
+    $(function () {
+        // 半角カナの入力制御
+        Common.setKanabox($('.cstinfoTxt2'), 30);
+    });
+</script>

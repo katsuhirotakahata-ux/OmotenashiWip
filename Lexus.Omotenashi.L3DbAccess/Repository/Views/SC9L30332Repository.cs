@@ -268,6 +268,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
             sql.AppendLine("LEFT JOIN TVWL315T L315T");
             sql.AppendLine("     ON L240V.CD_RTT = L315T.CD_RTT");
+            sql.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE");
             sql.AppendLine("LEFT JOIN TVWL307T L307T");
             sql.AppendLine("     ON L240V.CD_KAISYA = L307T.CD_KAISYA");
             sql.AppendLine("     AND L240V.CD_TENPO = L307T.CD_TENPO");
@@ -315,6 +316,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             cmd.CommandText = sql.ToString();
 
             cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
+            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
 
@@ -367,84 +369,69 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// スタッフ情報取得
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scCode)
+        public IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scPstCode, string scCode = null)
         {
             DateTime today = DateTime.Now.Date;
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
-                cmd.CommandText =
-                    @"-- お客様行先管理画面
-                    SELECT
-                      L224V.CD_KAISYA,
-                      L224V.CD_TENPO,
-                      L224V.CD_SYAIN,
-                      L224V.KJ_SYAINMEI,
-                      T2.DT_SCHEDULE,
-                      T2.DT_SCHESTAT,
-                      T2.DT_SCHEEND,
-                      T2.KB_SCHEDULE,
-                      T2.MJ_SCHEDULE,
-                      L313M.MJ_ACTION,
-                      L313M.KB_COLOR
-                    FROM
-                      TVWL224V L224V
-                    LEFT JOIN
-                      (SELECT
-                        TVWL224V.CD_KAISYA,
-                        TVWL224V.CD_TENPO,
-                        TVWL224V.CD_SYAIN,
-                        TVWL224V.KJ_SYAINMEI,
-                        L311T.DT_SCHEDULE,
-                        L311T.DT_SCHESTAT,
-                        L311T.DT_SCHEEND,
-                        L311T.KB_SCHEDULE,
-                        L311T.MJ_SCHEDULE,
-                        T1.MAX_SEQ_NO
-                      FROM
-                        TVWL224V
-                      LEFT JOIN
-                        TVWL311T L311T
-                      ON
-                        TVWL224V.CD_SYAIN  = L311T.CD_SYAIN
-                      LEFT JOIN
-                        (SELECT
-                           TVWL311T.CD_SYAIN,
-                           MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
-                         FROM
-                           TVWL311T
-                         WHERE
-                               TVWL311T.CD_KAISYA                = :kaisyaCd
-                           AND TVWL311T.CD_TENPO                 = :tenpoCd
-                           AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
-                           AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')
-                         GROUP BY
-                           TVWL311T.CD_SYAIN) T1
-                      ON
-                        TVWL224V.CD_SYAIN = T1.CD_SYAIN
-                      WHERE
-                            TVWL224V.CD_KAISYA             = :kaisyaCd
-                        AND TVWL224V.CD_TENPO              = :tenpoCd
-                        AND TVWL224V.CD_YAKUSYOKU          = :scCode
-                        AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
-                        AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
-                        AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
-                    ON
-                      L224V.CD_SYAIN  = T2.CD_SYAIN
-                    LEFT JOIN TVWL313M L313M
-                           ON T2.CD_KAISYA   = L313M.CD_KAISYA
-                          AND T2.CD_TENPO    = L313M.CD_TENPO
-                          AND T2.KB_SCHEDULE = L313M.KB_ACTION
-                    WHERE
-                          L224V.CD_KAISYA    = :kaisyaCd
-                      AND L224V.CD_TENPO     = :tenpoCd
-                      AND L224V.CD_YAKUSYOKU = :scCode";
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("");
+                sql.AppendLine(" SELECT L224V.CD_KAISYA,        ");
+                sql.AppendLine("        L224V.CD_TENPO,         ");
+                sql.AppendLine("        L224V.CD_SYAIN,         ");
+                sql.AppendLine("        L224V.KJ_SYAINMEI,      ");
+                sql.AppendLine("        SCHEDULE.DT_SCHEDULE,   ");
+                sql.AppendLine("        SCHEDULE.DT_SCHESTAT,   ");
+                sql.AppendLine("        SCHEDULE.DT_SCHEEND,    ");
+                sql.AppendLine("        SCHEDULE.KB_SCHEDULE,   ");
+                sql.AppendLine("        SCHEDULE.MJ_SCHEDULE,   ");
+                sql.AppendLine("        L313M.MJ_ACTION,        ");
+                sql.AppendLine("        L313M.KB_COLOR          ");
+                sql.AppendLine("   FROM TVWL224V L224V          ");
+                sql.AppendLine("   LEFT JOIN ( SELECT CD_KAISYA, CD_TENPO    ");
+                sql.AppendLine("                   , CD_SYAIN                ");
+                sql.AppendLine("                   , NO_SEQ, DT_SCHEDULE, KB_SCHEDULE, MJ_SCHEDULE ");
+                sql.AppendLine("                   , DT_SCHESTAT, DT_SCHEEND ");
+                sql.AppendLine("                   , ROW_NUMBER() OVER ( PARTITION BY CD_KAISYA ,CD_TENPO ,CD_SYAIN                        ");
+                sql.AppendLine("                                         ORDER BY CD_KAISYA ,CD_TENPO ,CD_SYAIN,NO_SEQ DESC) as row_number ");
+                sql.AppendLine("                FROM TVWL311T L311T          ");
+                sql.AppendLine("                WHERE L311T.DT_SCHEDULE >= TO_DATE(TO_CHAR(SYSDATE,'YYYY-MM-DD'), 'YYYY-MM-DD')            ");
+                sql.AppendLine("                  AND L311T.DT_SCHEDULE < TO_DATE(TO_CHAR(SYSDATE　+ 1,'YYYY-MM-DD'), 'YYYY-MM-DD')        ");
+                sql.AppendLine("            ) SCHEDULE          ");
+                sql.AppendLine("         ON L224V.CD_KAISYA = SCHEDULE.CD_KAISYA ");
+                sql.AppendLine("        AND L224V.CD_TENPO  = SCHEDULE.CD_TENPO  ");
+                sql.AppendLine("        AND L224V.CD_SYAIN  = SCHEDULE.CD_SYAIN  ");
+                sql.AppendLine("        AND row_number = 1        ");
+                sql.AppendLine("   LEFT JOIN TVWL313M L313M       ");
+                sql.AppendLine("          ON SCHEDULE.CD_KAISYA   = L313M.CD_KAISYA ");
+                sql.AppendLine("         AND SCHEDULE.CD_TENPO    = L313M.CD_TENPO  ");
+                sql.AppendLine("         AND SCHEDULE.KB_SCHEDULE = L313M.KB_ACTION ");
+                sql.AppendLine(" WHERE L224V.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND L224V.CD_TENPO  = :CD_TENPO  ");
+                if (scPstCode != null) 
+                {
+                    string[] tPost = scPstCode.Split(',');
+                    sql.Append("   AND L224V.CD_YAKUSYOKU IN (");
+                    for (int i = 0; i < tPost.Length; i++) 
+                    {
+                        if (i != 0) sql.Append(" ,");
+                        sql.Append(" :CD_SC_" + i);
+                        cmd.Add(":CD_SC_" + i, tPost[i]);
+                    }
+                    sql.AppendLine(")");
+                }
+                if (scCode != null) 
+                {
+                    sql.AppendLine("   AND L224V.CD_SYAIN  = :CD_SYAIN  ");
+                    cmd.Add(":CD_SYAIN", scCode);
+                }
+                sql.AppendLine(" ORDER BY L224V.NO_DISPODR , L224V.CD_SYAIN  ");
 
-                cmd.Add(":kaisyaCd", kaisyaCd);
-                cmd.Add(":tenpoCd", tenpoCd);
-                cmd.Add(":today", today);
-                cmd.Add(":scCode", scCode);
+                cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
 
                 Fill(dt, cmd);
                 var dto = new List<STAFF_DTO>();

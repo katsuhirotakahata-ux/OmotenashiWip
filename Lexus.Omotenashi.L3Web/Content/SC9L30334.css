@@ -21,7 +21,7 @@ tbody.scrollBody {
 	width: 1900px;
 	height: 989px;
 	margin: 10px 0 0 10px;
-	background-image: url(../Image/customerInfoBoard_bg.png);
+	/*background-image: url(../Image/customerInfoBoard_bg.png);*/
 	background-repeat: no-repeat;
 }
 #chip-customer-info-board-box01 {
@@ -29,6 +29,12 @@ tbody.scrollBody {
 	height: 70px;
 	margin: 0 auto;
 	padding-top: 11px;
+}
+#chip-customer-info-board-box02 {
+	width: 1880px;
+	height: 909px;
+	background: #1e1e1e;
+	padding: 9px 10px 0 7px;
 }
 #chip-customer-info-board-tab {
 	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
@@ -98,13 +104,6 @@ tbody.scrollBody {
 }
 #chip-customer-info-board-search .search01 input::-ms-clear {
     visibility:hidden
-}
-#chip-customer-info-board-box02 {
-	width: 1880px;
-	height: 909px;
-	margin: 0 auto;
-	background: #1e1e1e;
-	padding: 9px 10px 0 7px;
 }
 #chip-customer-info-board-listbox {
 	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
