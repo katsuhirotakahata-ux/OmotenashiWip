@@ -245,6 +245,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Purpose = cstmr.mjUMokuteki;                                    // 来店目的
             ret.InTime = cstmr.dtUketuke;                                       // 受付時間
             ret.IsOuted = (cstmr.flReturn == "1" ? true : false);               // 外出フラグ
+            ret.IsNew = (cstmr.flNew == "1" ? true : false);                    // 新規フラグ
             if (cstmr.flReturn == "1")                                          // 引渡時間/戻り時間
             {
                 ret.OutTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
@@ -255,7 +256,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
             ret.IsCompleted = (cstmr.workComp == "1" ? true : false);           // 作業完了フラグ
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
-            ret.NextTeaTime = cstmr.dtNextTeicya;                               // 次回呈茶時間
+            ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
             ret.IsCheckCompleted = (cstmr.kbWorkComp == "1" ? true : false);    // 作業完了チェックフラグ
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
             ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ

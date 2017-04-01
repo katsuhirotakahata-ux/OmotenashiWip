@@ -280,7 +280,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("              FROM TVWL241V L241V");
             sql.AppendLine("         LEFT JOIN TVWL301T L301T");
             sql.AppendLine("                ON L241V.CD_CSTMR = L301T.CD_CSTMR");
-            sql.AppendLine("               AND TO_CHAR(L301T.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN");
+            sql.AppendLine("               AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN");
             sql.AppendLine("               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN");
             sql.AppendLine("          GROUP BY L241V.CD_RTT  ) COMPANION");
             sql.AppendLine("     ON L240V.CD_RTT = COMPANION.CD_RTT");
