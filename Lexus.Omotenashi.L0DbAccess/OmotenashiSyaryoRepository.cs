@@ -377,6 +377,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" ON ");
                 sql.AppendLine("     J001.CD_KAISYA = Y205.CD_KAISYA ");
                 sql.AppendLine(" AND J001.NO_SEIRI  = Y205.NO_SEIRI ");
+                sql.AppendLine(" AND J001.MJ_FRAMEKAT = Y205.MJ_FRAMEKAT ");
                 sql.AppendLine(" AND Y205.DD_TEKKIKST <= SYSDATE         --適用開始期間内であること ");
                 sql.AppendLine(" AND Y205.DD_TEKKIKED >= SYSDATE ");
                 sql.AppendLine(" WHERE ");

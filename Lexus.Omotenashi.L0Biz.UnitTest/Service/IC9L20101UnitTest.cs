@@ -106,7 +106,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var context = new L0ServiceContext("UNIT_TEST2");
             var srv = new Lexus.Omotenashi.L0Biz.Service.NotifyVisitInfomationService(context);
 
-            Assert.IsNotNull( srv.Leave(554,DateTime.Now,"1" ));
+            Assert.IsNotNull( srv.Leave(699,DateTime.Now,"0" ));
 
         }        
     

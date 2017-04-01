@@ -826,10 +826,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     if (LeaveTime == null) 
                     {
                         sql.AppendLine("    DT_TAITEN = null");
+                        sql.AppendLine("  , CD_UKEST = '30'");
                     }
                     else
                     {
                         sql.AppendLine("    DT_TAITEN = :DT_TAITEN");
+                        sql.AppendLine("  , CD_UKEST = '60'");
                     }
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
@@ -877,12 +879,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("MERGE INTO TVWL021T T1 ");
                     sql.AppendLine("  USING TVWL240V T2 ");
                     sql.AppendLine("  ON ( ");
-                    sql.AppendLine("    (T1.CD_YOYAKU = T2.CD_YOYAKU ");
-                    sql.AppendLine("    OR (T1.CD_KAISYA = T2.CD_KAISYA ");
+                    sql.AppendLine("    (T1.CD_YOYAKU = T2.CD_YOYAKU ");        //予約コードに紐づく
+                    sql.AppendLine("    OR (T1.CD_KAISYA = T2.CD_KAISYA ");     //または、予約に紐づいていない未完了
                     sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
                     sql.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
                     sql.AppendLine("    AND T1.CD_VCL = T2.CD_VCL ");
                     sql.AppendLine("    AND T1.CD_STATUS = '00' ");
+                    sql.AppendLine("    AND (T1.CD_YOYAKU IS NULL OR T1.CD_YOYAKU = 0) "); 
                     sql.AppendLine("    ) )");
                     sql.AppendLine("    AND T2.CD_RTT = :CD_RTT ");
                     sql.AppendLine("  ) ");
