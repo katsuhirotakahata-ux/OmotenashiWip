@@ -709,6 +709,56 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+
+        /// <summary>
+        /// 来店通知テーブルの「待ち外出区分」「受付時戻り日・時刻」を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="KbMatiGaisyutu">待ち外出区分（１：待ち、２：外出）</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateMatiGaisyutu(decimal NotifyVisitID, string KbMatiGaisyutu, string DdUmodori, string TmUmodori)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("    DD_UMODORI = :DD_UMODORI");
+                    sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
+                    sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", NotifyVisitID);
+                    command.Add(":DD_UMODORI", string.IsNullOrWhiteSpace(DdUmodori) ? DBNull.Value : (object)DdUmodori);
+                    command.Add(":TM_UMODORI", string.IsNullOrWhiteSpace(TmUmodori) ? DBNull.Value : (object)TmUmodori);
+                    command.Add(":KB_UMATIGAISYUTU", KbMatiGaisyutu);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
         /// <summary>
         /// 来店通知テーブルの洗車予約情報をキャンセルする
         /// </summary>
