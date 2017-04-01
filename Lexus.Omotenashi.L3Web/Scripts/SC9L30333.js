@@ -858,10 +858,13 @@ $(function () {
     L30337.ShowDetailView = function (id, chipNo) {
         L30333.toggleAutoRefresh()
 
+        $('#L3-divLoadingIcon').show()
+
         // TODO: 詳細表示
         SC9L00243.Show(id, chipNo, window.location, '1', '2', '1', '1', '1', '2',
             // callBackLoadComplete
             function () {
+                $('#L3-divLoadingIcon').hide()
             },
             // callBackRegist
             function () {
