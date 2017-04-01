@@ -467,14 +467,19 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL227T ");
-                sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+                sql.AppendLine(" SELECT T1.* ");
+                sql.AppendLine("   FROM TVWL227T T1 ");
+                sql.AppendLine("  INNER JOIN TVWL225T T2 ");
+                sql.AppendLine("     ON T1.CD_RTT = T2.CD_RTT ");
+                sql.AppendLine("  WHERE T1.CD_KAOTUTI = :CD_KAOTUTI ");
+                sql.AppendLine("    AND T2.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED "); 
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAOTUTI", KaoTutiId);
+                command.Add(":DT_KENTI_ST", DateTime.Today);
+                command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
 
                 // 実行
                 DataTable dt = new DataTable();

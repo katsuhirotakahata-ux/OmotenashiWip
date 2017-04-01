@@ -230,7 +230,7 @@
                                     break;
                             }
                             <li>
-                                @if (resvContents.Length > 6)
+                                @if (!string.IsNullOrWhiteSpace(resvContents) && resvContents.Length > 6)
                                 {
                                     <div class="resvContents Ellipsis @resvContentsCss" style="font-size: 30px">@resvContents</div>
                                 }

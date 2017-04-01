@@ -54,6 +54,7 @@ SC9L00243.jsonObj = {};
  */
 SC9L00243.controllerPath = 'SC9L00243';
 SC9L00243.teicyaControllerPath = 'OC9L00216';
+SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
 /**
  * ローディングアイコン表示
  */
@@ -250,7 +251,7 @@ SC9L00243.reloadComsotore = function () {
     for (var i in SC9L00243.jsonObj.KyakuList) {
 
         var tag = "<td><div><img class='faceImg' id='" + SC9L00243.jsonObj.KyakuList[i].KaoTutiId
-            + "' src='" + SC9L00243.jsonObj.KyakuList[i].KaoPath + "' /></div>"
+            + "' src='" + SC9L00243.jsonObj.KyakuList[i].KaoPath + "' onerror=\'this.src = \"" + SC9L00243.noPhotoPath + "\"' /></div>"
             + "<div>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</div></td>";
 
         $('#kaoListTr').append(tag);
