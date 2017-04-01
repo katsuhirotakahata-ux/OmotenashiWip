@@ -125,8 +125,8 @@ $(function () {
                     ZokugaraKb: $(this).find("#KbZokugara").val(),
                     ZokugaraMj: $(this).find(".button").text(),
                     KaoPath: $(this).find("#MjSkaoimg").val(),
-                    DrinkCdList:[],
-                    TFuyoFlag: false
+                    DrinkCdList: $(this).find("#DrinkCdList").val(),
+                    TFuyoFlag: $(this).find("#TFuyoFlag").val()
                 }
                 data["KyakuList"].push(detailInfo);
             });
@@ -140,8 +140,8 @@ $(function () {
                         ZokugaraKb: $(this).find("#KbZokugara").val(),
                         ZokugaraMj: $(this).find(".button").text(),
                         KaoPath: $(this).find("#MjSkaoimg").val(),
-                        DrinkCdList: [],
-                        TFuyoFlag: false
+                        DrinkCdList: $(this).find("#DrinkCdList").val(),
+                        TFuyoFlag: $(this).find("#TFuyoFlag").val()
                     }
                     data["KyakuList"].push(detailInfo);
                 }
@@ -195,7 +195,7 @@ $(function () {
             var groupCd = $("#GroupCd", draggableChip).val();
             var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
 
-            AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg);
+            AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, SC9L00242.CONST.KB_ZOKUGARA_OTURE, mjSkaoimg, "", "0");
 
             draggableChip.remove();
             SetZokugaraKubun();
@@ -368,7 +368,7 @@ function getCookie(name) {
 
 
 // 特徴表示エリアにチップを追加する
-function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSkaoimg) {
+function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, kbZokugara, mjSkaoimg, drinkCdList, tFuyoFlag) {
     var html = "";
     var list = $('.features-listbox').find('li');
     var otureCount = list.length + 1;
@@ -383,8 +383,10 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, mjSk
          + '<input type="hidden" id="KaoTourokuId" value="' + kaoTourokuId + '" />'
          + '<input type="hidden" id="KaoKokyakuId" value="' + kaoKokyakuId + '" />'
          + '<input type="hidden" id="GroupCd" value="' + groupCd + '" />'
-         + '<input type="hidden" id="KbZokugara" value="' + SC9L00242.CONST.KB_ZOKUGARA_OTURE + '" />'
+         + '<input type="hidden" id="KbZokugara" value="' + kbZokugara + '" />'
          + '<input type="hidden" id="MjSkaoimg" value="' + mjSkaoimg + '" />'
+         + '<input type="hidden" id="DrinkCdList" value="' + drinkCdList + '" />'
+         + '<input type="hidden" id="TFuyoFlag" value="' + tFuyoFlag + '" />'
          + '<div class="photo">'
          + '    <img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">'
          + '    <img src=\'' + mjSkaoimg + '\' class="faceimg" onerror=\'this.src = "../Image/Common/FaceNoImage.jpg"\' alt="">'
@@ -424,11 +426,12 @@ function SetZokugaraKubun() {
         $(".button").eq(0).addClass("active");
         $(".button").eq(0).html("ご本人様");
         var li = $(".button").eq(0).closest("li");
-        $("#KbZokugara", li).val("0");
+        $("#KbZokugara", li).val(SC9L00242.CONST.KB_ZOKUGARA_HONNIN);
         var i = 1;
         $(".button").each(function () {
             if (!$(this).hasClass("active")) {
                 $(this).html("お連れ様" + i);
+                $(this).find("#KbZokugara").val(SC9L00242.CONST.KB_ZOKUGARA_OTURE);
                 i++;
             }
         });
