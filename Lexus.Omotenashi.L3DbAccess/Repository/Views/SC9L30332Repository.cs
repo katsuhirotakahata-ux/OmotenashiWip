@@ -284,7 +284,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN");
             sql.AppendLine("          GROUP BY L227T.CD_RTT  ) COMPANION");
             sql.AppendLine("     ON L240V.CD_RTT = COMPANION.CD_RTT");
-            sql.AppendLine(" WHERE 1 = 1");
+            sql.AppendLine(" WHERE L240V.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine(" 　AND L240V.CD_TENPO  = :CD_TENPO");
 
             // フロアコード
             if (cdTFloor != null) 
@@ -315,6 +316,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("       , L310T.NO_RCHIP");
             cmd.CommandText = sql.ToString();
 
+            cmd.Add(":CD_KAISYA", cdKaisya);
+            cmd.Add(":CD_TENPO", cdTenpo);
             cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));

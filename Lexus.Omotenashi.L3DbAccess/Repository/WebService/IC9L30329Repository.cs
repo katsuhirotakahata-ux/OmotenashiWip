@@ -64,58 +64,70 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
                 sql.AppendLine("-- 顧客情報取得(IC9L30329-1)");
                 sql.AppendLine("SELECT");
-                sql.AppendLine("    L310T.CD_CSTMR,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN '新規お客様' ELSE L225T.KN_OKYAKUSE  END KN_OKYAKUSE,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOMEI   END KN_SIYOMEI,");
-                sql.AppendLine("    L225T.TM_SGYOED,");
-                sql.AppendLine("    L225T.KJ_TANSCMEI KJ_TANSCMEI,");
-                sql.AppendLine("    L225T.KJ_TANSCPMEI KJ_TANSCPMEI,");
-                sql.AppendLine("    L225T.CD_UMOKUTEKI CD_UMOKUTEKI,");
-                sql.AppendLine("    L225T.MJ_UMOKUTEKI,");
-                sql.AppendLine("    L225T.KB_UMATIGAISYUTU,");
-                sql.AppendLine("    L225T.TM_UMODORI, -- 受付時戻り時刻");
-                sql.AppendLine("    L101T.TM_HKYOTEI, -- 引渡時間");
-                sql.AppendLine("    L226T.MJ_SSKAOIMG MJ_SKAOIMG,");
-                sql.AppendLine("    L301T.DT_TJISSEKI DT_TJISSEKI,");
-                sql.AppendLine("    L010T.MJ_RTMEMO MJ_RTMEMO,");
-                sql.AppendLine("    L225T.MJ_MEM SYODAN_MEMO,");
-                sql.AppendLine("    L012T.CD_KOTEI CD_KOTEI,");
+                // ----------------  CustomerInfo ----------------
+                sql.AppendLine("    L310T.CD_CSTMR,");                      // 顧客ID
+                sql.AppendLine("    L240V.KN_SIYOSEI,");                    // 顧客表示名称（姓ｶﾅ）
+                sql.AppendLine("    L240V.KN_SIYOMEI,");                    // 顧客表示名称（名ｶﾅ）
+                sql.AppendLine("    L240V.KJ_SIYOM,");                      // 顧客表示名称（漢字）
+                sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
+                sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
+                sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
+                sql.AppendLine("    L226T.MJ_SSKAOIMG MJ_SKAOIMG,");        // 顔画像
+                sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");
+                sql.AppendLine("         WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)");
+                sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
+                sql.AppendLine("    ELSE NULL END TOKKIJIKO,");             // 特記事項
                 sql.AppendLine("    CASE WHEN L012T.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN   concat(L012T.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))");
                 sql.AppendLine("         WHEN L012T.MJ_RYUUI IS NOT NULL THEN L012T.MJ_RYUUI");
                 sql.AppendLine("         ELSE L012T2.MJ_RYUUI");
-                sql.AppendLine("         END MJ_RYUUI,");
-                sql.AppendLine("    L225T.CD_CSTMR AS VCL_CUSTOMR,");
-                sql.AppendLine("    L225T.CD_VCL   AS CD_VCL,");
-                sql.AppendLine("    L225T.MJ_SYASYU,");
-                sql.AppendLine("    L225T.MJ_COLOR,");
-                sql.AppendLine("    L225T.CD_UKEST,");
-                sql.AppendLine("    L225T.NO_NOSEIRI,");
-                sql.AppendLine("    CASE WHEN L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR");
-                sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
-                sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
-                sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
+                sql.AppendLine("         END MJ_RYUUI,");                   // 留意事項
+                sql.AppendLine("    L240V.MJ_UMOKUTEKI,");                  // 来店目的
+                sql.AppendLine("    L240V.MJ_MEM,");                        // メモ
+                sql.AppendLine("    L240V.CD_CSTMR AS VCL_CUSTOMR,");       // 名義人
+                // ----------------  DrinkInfo ----------------
+                sql.AppendLine("    L301T.DT_TJISSEKI DT_TJISSEKI,");       // 呈茶日時（最新）
+                sql.AppendLine("    L010T.MJ_RTMEMO MJ_RTMEMO,");           // 呈茶メモ
+                // ----------------  CarInfo ----------------
+                sql.AppendLine("    L240V.CD_VCL   AS CD_VCL,");            // 車両ID
+                sql.AppendLine("    L240V.MJ_SYASYU,");                     // 車両名
+                sql.AppendLine("    L240V.MJ_COLOR,");                      // 車両カラー名称
+                sql.AppendLine("    L240V.NO_NOSEIRI,");                    // 整理番号
+                sql.AppendLine("    L101T.DT_YOYAKU,");                     // 予約年月日
+                sql.AppendLine("    L101T.TM_YOTEI,");                      // 予約時間
+                sql.AppendLine("    CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR"); 
+                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");    
+                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
+                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
                 sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
-                sql.AppendLine("         END AS CD_STTSWORK,");
-                sql.AppendLine("    L306T.CD_PAREA,");
-                sql.AppendLine("    CASE L225T.CD_UMOKUTEKI WHEN :CD_UMOKUTEKI_SERVICE THEN L101T.DD_HKYOTEI ELSE L225T.DD_UMODORI END RECV_DATE,");
-                sql.AppendLine("    CASE L225T.CD_UMOKUTEKI WHEN :CD_UMOKUTEKI_SERVICE THEN L101T.TM_HKYOTEI ELSE L225T.TM_UMODORI END RECV_TIME");
+                sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
+                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
+                sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
+                sql.AppendLine("    L240V.DD_UMODORI,");                    // 戻日時（受付）
+                sql.AppendLine("    L240V.TM_UMODORI,");                    // 戻時間（受付）
+                sql.AppendLine("    L240V.DD_HKYOTEI DD_UHKYOTEI,");        // 引渡時間（受付）
+                sql.AppendLine("    L240V.TM_HKYOTEI TM_UHKYOTEI,");        // 引渡時間（受付）
+                sql.AppendLine("    L101T.DD_HKYOTEI DD_YHKYOTEI,");        // 引渡時間（予約）
+                sql.AppendLine("    L101T.TM_HKYOTEI TM_YHKYOTEI,");        // 引渡時間（予約）
+                sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
+                // ----------------  BusinessInfo ----------------
+                sql.AppendLine("    L240V.MJ_SNTAGYME ");                   // その他ご用命
+                // ----------------       END       ----------------
                 sql.AppendLine("FROM TVWL310T L310T");
                 sql.AppendLine("INNER JOIN TVWL301T L301T -- 来店者/同伴者ステータス");
                 sql.AppendLine("        ON L310T.CD_KAISYA  = L301T.CD_KAISYA");
                 sql.AppendLine("       AND L310T.CD_TENPO   = L301T.CD_TENPO");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L301T.CD_CSTMR");
                 sql.AppendLine("       AND L301T.DD_RAITEN  = :NOW_DATE");
-                sql.AppendLine("INNER JOIN TVWL225T L225T -- 来店通知");
-                sql.AppendLine("        ON L225T.CD_RTT     = L310T.CD_RTT"); 
+                sql.AppendLine("INNER JOIN TVWL240V L240V -- 来店通知");
+                sql.AppendLine("        ON L240V.CD_RTT     = L310T.CD_RTT"); 
                 sql.AppendLine("INNER JOIN TVWL227T L227T -- 来店_客リスト");
-                sql.AppendLine("        ON L225T.CD_RTT     =   L227T.CD_RTT");
+                sql.AppendLine("        ON L240V.CD_RTT     =   L227T.CD_RTT");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L227T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL226T L226T -- 顔通知履歴");
                 sql.AppendLine("       ON L227T.CD_KAOTUTI  = L226T.CD_KAOTUTI");
-                sql.AppendLine("      AND L225T.CD_KAISYA   = L226T.CD_KAISYA");
-                sql.AppendLine("      AND L225T.CD_TENPO    = L226T.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_KAISYA   = L226T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L226T.CD_TENPO");
                 sql.AppendLine("LEFT JOIN TVWL303M L303M -- 呈茶ドリンクマスタ");
                 sql.AppendLine("       ON L301T.CD_KAISYA   = L303M.CD_KAISYA");
                 sql.AppendLine("      AND L301T.CD_TENPO    = L303M.CD_TENPO");
@@ -123,20 +135,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
                 sql.AppendLine("       ON L310T.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL012T L012T -- 留意事項(店内)");
-                sql.AppendLine("       ON L225T.CD_KAISYA   = L012T.CD_KAISYA");
-                sql.AppendLine("      AND L225T.CD_TENPO    = L012T.CD_TENPO");
-                sql.AppendLine("      AND L225T.CD_CSTMR    = L012T.CD_CSTMR");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L012T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L012T.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_CSTMR    = L012T.CD_CSTMR");
                 sql.AppendLine("      AND L012T.CD_KOTEI    = :TENNAI");
                 sql.AppendLine("LEFT JOIN TVWL012T L012T2 -- 留意事項(共通)");
-                sql.AppendLine("       ON L225T.CD_KAISYA   = L012T2.CD_KAISYA");
-                sql.AppendLine("      AND L225T.CD_TENPO    = L012T2.CD_TENPO");
-                sql.AppendLine("      AND L225T.CD_CSTMR    = L012T2.CD_CSTMR");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L012T2.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L012T2.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_CSTMR    = L012T2.CD_CSTMR");
                 sql.AppendLine("      AND L012T2.CD_KOTEI   = :KYOTSU");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
-                sql.AppendLine("       ON L225T.CD_KAISYA   = L306T.CD_KAISYA");
-                sql.AppendLine("      AND L225T.CD_VCL      = L306T.CD_VCL");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L306T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
-                sql.AppendLine("       ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
@@ -152,7 +164,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
                 command.Add(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":FG_NEW", L2Constant.TVWL225TConst.FG_NEW.New);
                 command.Add(":CD_UMOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 command.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 command.Add(":CD_UMOKUTEKI_CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
@@ -188,43 +199,55 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
                 sql.AppendLine("-- 顧客情報取得(IC9L30329-2)");
                 sql.AppendLine("SELECT");
-                sql.AppendLine("    L310T.CD_CSTMR,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN '新規お客様' ELSE L225T.KN_OKYAKUSE  END KN_OKYAKUSE,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_OKYAKUME  END KN_OKYAKUME,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOSEI   END KN_SIYOSEI,");
-                sql.AppendLine("    CASE L225T.FG_NEW WHEN :FG_NEW THEN NULL        ELSE L225T.KN_SIYOMEI   END KN_SIYOMEI,");
-                sql.AppendLine("    L225T.TM_SGYOED,");
-                sql.AppendLine("    L225T.KJ_TANSCMEI KJ_TANSCMEI,");
-                sql.AppendLine("    L225T.KJ_TANSCPMEI KJ_TANSCPMEI,");
-                sql.AppendLine("    L225T.CD_UMOKUTEKI CD_UMOKUTEKI,");
-                sql.AppendLine("    L225T.MJ_UMOKUTEKI,");
-                sql.AppendLine("    L225T.KB_UMATIGAISYUTU,");
-                sql.AppendLine("    L225T.TM_UMODORI, -- 受付時戻り時刻");
-                sql.AppendLine("    L101T.TM_HKYOTEI, -- 引渡時間");
-                sql.AppendLine("    NULL MJ_SKAOIMG,");
-                sql.AppendLine("    L301T.DT_TJISSEKI DT_TJISSEKI,");
-                sql.AppendLine("    L010T.MJ_RTMEMO MJ_RTMEMO,");
-                sql.AppendLine("    L225T.MJ_MEM SYODAN_MEMO,");
-                sql.AppendLine("    L012T.CD_KOTEI CD_KOTEI,");
+                // ----------------  CustomerInfo ----------------
+                sql.AppendLine("    L310T.CD_CSTMR,");                      // 顧客ID
+                sql.AppendLine("    L240V.KN_SIYOSEI,");                    // 顧客表示名称（姓ｶﾅ）
+                sql.AppendLine("    L240V.KN_SIYOMEI,");                    // 顧客表示名称（名ｶﾅ）
+                sql.AppendLine("    L240V.KJ_SIYOM,");                      // 顧客表示名称（漢字）
+                sql.AppendLine("    L240V.FG_NEW,");                        // 様不要フラグ
+                sql.AppendLine("    L240V.KJ_TANSCMEI KJ_TANSCMEI,");       // 担当SC
+                sql.AppendLine("    L240V.KJ_TANSCPMEI KJ_TANSCPMEI,");     // 担当ペアSC
+                sql.AppendLine("    NULL MJ_SKAOIMG,");                     // 顔画像
+                sql.AppendLine("    CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)");
+                sql.AppendLine("         WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)");
+                sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
+                sql.AppendLine("    ELSE NULL END TOKKIJIKO,");             // 特記事項
                 sql.AppendLine("    CASE WHEN L012T.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN   concat(L012T.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))");
                 sql.AppendLine("         WHEN L012T.MJ_RYUUI IS NOT NULL THEN L012T.MJ_RYUUI");
                 sql.AppendLine("         ELSE L012T2.MJ_RYUUI");
-                sql.AppendLine("         END MJ_RYUUI,");
-                sql.AppendLine("    L225T.CD_CSTMR AS VCL_CUSTOMR,");
-                sql.AppendLine("    L225T.CD_VCL   AS CD_VCL,");
-                sql.AppendLine("    L225T.MJ_SYASYU,");
-                sql.AppendLine("    L225T.MJ_COLOR,");
-                sql.AppendLine("    L225T.CD_UKEST,");
-                sql.AppendLine("    L225T.NO_NOSEIRI,");
-                sql.AppendLine("    CASE WHEN L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR");
-                sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
-                sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
-                sql.AppendLine("              L225T.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
+                sql.AppendLine("         END MJ_RYUUI,");                   // 留意事項
+                sql.AppendLine("    L240V.MJ_UMOKUTEKI,");                  // 来店目的
+                sql.AppendLine("    L240V.MJ_MEM,");                        // メモ
+                sql.AppendLine("    L240V.CD_CSTMR AS VCL_CUSTOMR,");       // 名義人
+                // ----------------  DrinkInfo ----------------
+                sql.AppendLine("    L301T.DT_TJISSEKI DT_TJISSEKI,");       // 呈茶日時（最新）
+                sql.AppendLine("    L010T.MJ_RTMEMO MJ_RTMEMO,");           // 呈茶メモ
+                // ----------------  CarInfo ----------------
+                sql.AppendLine("    L240V.CD_VCL   AS CD_VCL,");            // 車両ID
+                sql.AppendLine("    L240V.MJ_SYASYU,");                     // 車両名
+                sql.AppendLine("    L240V.MJ_COLOR,");                      // 車両カラー名称
+                sql.AppendLine("    L240V.NO_NOSEIRI,");                    // 整理番号
+                sql.AppendLine("    L101T.DT_YOYAKU,");                     // 予約年月日
+                sql.AppendLine("    L101T.TM_YOTEI,");                      // 予約時間
+                sql.AppendLine("    CASE WHEN L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE OR");
+                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
+                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
+                sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
                 sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
-                sql.AppendLine("         END AS CD_STTSWORK,");
-                sql.AppendLine("    L306T.CD_PAREA,");
-                sql.AppendLine("    CASE L225T.CD_UMOKUTEKI WHEN :CD_UMOKUTEKI_SERVICE THEN L101T.DD_HKYOTEI ELSE L225T.DD_UMODORI END RECV_DATE,");
-                sql.AppendLine("    CASE L225T.CD_UMOKUTEKI WHEN :CD_UMOKUTEKI_SERVICE THEN L101T.TM_HKYOTEI ELSE L225T.TM_UMODORI END RECV_TIME");
+                sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
+                sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
+                sql.AppendLine("    L240V.TM_SGYOED,");                     // 作業完了時間
+                sql.AppendLine("    L240V.KB_UMATIGAISYUTU,");              // 待ち外出区分
+                sql.AppendLine("    L240V.DD_UMODORI,");                    // 戻日時（受付）
+                sql.AppendLine("    L240V.TM_UMODORI,");                    // 戻時間（受付）
+                sql.AppendLine("    L240V.DD_HKYOTEI DD_UHKYOTEI,");        // 引渡時間（受付）
+                sql.AppendLine("    L240V.TM_HKYOTEI TM_UHKYOTEI,");        // 引渡時間（受付）
+                sql.AppendLine("    L101T.DD_HKYOTEI DD_YHKYOTEI,");        // 引渡時間（予約）
+                sql.AppendLine("    L101T.TM_HKYOTEI TM_YHKYOTEI,");        // 引渡時間（予約）
+                sql.AppendLine("    L306T.CD_PAREA, ");                     // 駐車エリア
+                // ----------------  BusinessInfo ----------------
+                sql.AppendLine("    L240V.MJ_SNTAGYME ");                   // その他ご用命
+                // ----------------       END       ----------------
                 sql.AppendLine("FROM TVWL310T L310T");
                 sql.AppendLine("INNER JOIN TVWL301T L301T -- 来店者/同伴者ステータス");
                 sql.AppendLine("        ON L310T.CD_KAISYA  = L301T.CD_KAISYA");
@@ -237,23 +260,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L301T.CD_DRINK    = L303M.CD_DRINK");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
                 sql.AppendLine("       ON L301T.CD_CSTMR    = L010T.CD_CSTMR");
-                sql.AppendLine("LEFT JOIN TVWL225T L225T -- 来店通知");
-                sql.AppendLine("       ON L310T.CD_RTT = L225T.CD_RTT");
+                sql.AppendLine("LEFT JOIN TVWL240V L240V -- 来店通知");
+                sql.AppendLine("       ON L310T.CD_RTT = L240V.CD_RTT");
                 sql.AppendLine("LEFT JOIN TVWL012T L012T -- 留意事項");
-                sql.AppendLine("       ON L225T.CD_KAISYA   = L012T.CD_KAISYA");
-                sql.AppendLine("      AND L225T.CD_TENPO    = L012T.CD_TENPO");
-                sql.AppendLine("      AND L225T.CD_CSTMR    = L012T.CD_CSTMR");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L012T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L012T.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_CSTMR    = L012T.CD_CSTMR");
                 sql.AppendLine("      AND L012T.CD_KOTEI    = :TENNAI");
                 sql.AppendLine("LEFT JOIN TVWL012T L012T2 -- 留意事項");
-                sql.AppendLine("       ON L225T.CD_KAISYA   = L012T2.CD_KAISYA");
-                sql.AppendLine("      AND L225T.CD_TENPO    = L012T2.CD_TENPO");
-                sql.AppendLine("      AND L225T.CD_CSTMR    = L012T2.CD_CSTMR");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L012T2.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L012T2.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_CSTMR    = L012T2.CD_CSTMR");
                 sql.AppendLine("      AND L012T2.CD_KOTEI   = :KYOTSU");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
-                sql.AppendLine("       ON L225T.CD_KAISYA   = L306T.CD_KAISYA");
-                sql.AppendLine("      AND L225T.CD_VCL      = L306T.CD_VCL");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L306T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
-                sql.AppendLine("       ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
@@ -269,7 +292,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
                 command.Add(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU);
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":FG_NEW", L2Constant.TVWL225TConst.FG_NEW.New);
                 command.Add(":CD_UMOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 command.Add(":CD_UMOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
                 command.Add(":CD_UMOKUTEKI_CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
@@ -278,7 +300,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
                 // 実行
                 this.Fill(dt, command);
-            }
+            }   
 
             // データの領域確保
             IC9L30329CustomerInfoDataDTO custmerInfo = new IC9L30329CustomerInfoDataDTO();

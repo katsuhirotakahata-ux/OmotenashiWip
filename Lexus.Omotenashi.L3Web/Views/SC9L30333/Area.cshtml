@@ -21,7 +21,7 @@
     {
         <div class="area-title ellipsis">@Model.Name</div>
     }
-    <div class="area-title-grad"></div>
+    <div class="area-title-grad" style='background-image: url("@Url.Content("~/image/SC9L30333/title_grad.png")");'></div>
     <div class="area-body">
         @if (Model.DispCapaMode == L3Constant.DB.KB_DISPCAPA.NONE)
         {
@@ -31,8 +31,8 @@
                     @Html.Partial("_SC9L30337", chip)
                 }
             </div>
-            <div class="scrollArrowUp"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
-            <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
+            <div class="scrollArrowUp"><img class="ImgArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")"></div>
+            <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")"></div>
         }
         else
         {

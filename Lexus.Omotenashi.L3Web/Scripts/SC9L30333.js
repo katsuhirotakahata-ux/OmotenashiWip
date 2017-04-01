@@ -445,8 +445,8 @@ var L30333Const
          * 設定した要素のスクロールボタン表示を確認
          */
         checkAllScrollButton:function () {
-            $.each(L30333.SCROLL_LIST, function () {
-                L30333.checkScrollBtn(this);
+            $.each(L30333.SCROLL_LIST, function (index, elm) {
+                L30333.checkScrollBtn(elm);
             });
         },
 
@@ -456,8 +456,8 @@ var L30333Const
          */
         checkScrollBtn: function (aTargets) {
             var $targets = $(aTargets);
-            $.each($targets, function () {
-                L30333.dispScrollBtn(this);
+            $.each($targets, function (index, elm) {
+                L30333.dispScrollBtn(elm);
             });
         },
 

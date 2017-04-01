@@ -342,7 +342,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 戻り時間を登録する
             string date = outTime.ToString("yyyyMMdd");
             string time = outTime.ToString("HHmm");
-            string ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rtt, date, time, null, null);
+            string ret = l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rtt, "2", date, time);
+            //string ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rtt, date, time, null, null);
             if (int.Parse(ret) != ReturnCode.SUCCESS)
             {
                 throw new ApplicationException(string.Format("Set OutReturnTime Update, rtt:{0}, day:{1}, time:{2}", rtt, date, time));
