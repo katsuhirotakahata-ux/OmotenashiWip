@@ -99,11 +99,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             CommonUtil.SetDTOListValueFromDataTable(omtns, omtnsDt);
             foreach (var item in omtns)
             {
-                if (!allInOne.Exists(
+                //重複削除して登録
+                //※新規登録の場合は整理番号しか登録しないのでそれらは出す
+                if (
+                    (
+                            string.IsNullOrWhiteSpace(item.KjRikusim)
+                        ||  string.IsNullOrWhiteSpace(item.CdNogyotai)
+                        || string.IsNullOrWhiteSpace(item.KbNosyasyu)
+                    )
+                    ||
+                    !allInOne.Exists(
                     t => t.KjRikusim == item.KjRikusim
                     && t.CdNogyotai == item.CdNogyotai
                     && t.KbNosyasyu == item.KbNosyasyu
-                    && t.NoNoseiri == item.NoNoseiri))
+                    && t.NoNoseiri == item.NoNoseiri)
+                    )
                 {
                     allInOne.Add(item);
                 }
