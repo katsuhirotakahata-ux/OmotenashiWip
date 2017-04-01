@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
             sql.AppendLine("SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID               ");
             sql.AppendLine("     , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人) ");
-            sql.AppendLine("     , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像           ");
+            sql.AppendLine("     , L240V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像           ");
             sql.AppendLine("     , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名                 ");
             sql.AppendLine("     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ               ");
             sql.AppendLine("     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     ");
@@ -263,9 +263,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     ON L240V.CD_KAISYA = L306T.CD_KAISYA ");
             sql.AppendLine("     AND L240V.CD_VCL = L306T.CD_VCL");
             sql.AppendLine("     AND L240V.CD_RTT = L306T.CD_RTT");
-            sql.AppendLine("LEFT JOIN TVWL241V L241V");
-            sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
-            sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
+            //sql.AppendLine("LEFT JOIN TVWL241V L241V");
+            //sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
+            //sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
             sql.AppendLine("LEFT JOIN TVWL315T L315T");
             sql.AppendLine("     ON L240V.CD_RTT = L315T.CD_RTT");
             sql.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE");
