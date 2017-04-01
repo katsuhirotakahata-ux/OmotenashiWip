@@ -8,6 +8,7 @@
 
 @section css {
     @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/SC9L00243")
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30332")
@@ -39,6 +40,7 @@
 
         /* 画面url */
         L30332Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")';     // スタッフ在店登録
+        SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
 
         /* 取得アクション */
         L30332Model.Setting.Action.GetAllCstmr = '@Url.Action("GetAllCstmrInfo")',
@@ -178,7 +180,7 @@
             <div class="TFloorArea8">
                 <div class="TFloorAreaBody8">
                     <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
-                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea"></div>
+                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style ="height:91.5%;"></div>
                     <div class="scrollArrowUp"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
                     <div class="scrollArrowDown"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                 </div>

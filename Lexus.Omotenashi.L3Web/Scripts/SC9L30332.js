@@ -550,6 +550,7 @@ var L30332Const;
                         var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
                             images.draggable({
+                                appendTo : 'body',
                                 cursor: 'copy',
                                 helper: 'clone',
                                 scroll: false,
@@ -887,6 +888,11 @@ var L30332Const;
 
         // スクロールバーの制御
         dispScroll: function (obj, up, down) {
+
+            if (scroll == undefined || scroll == null) {
+                return;
+            }
+
             // スクロールされたピクセル数
             var scroll = obj.scrollTop;
             // スクロール範囲の最大のピクセル数
@@ -1300,6 +1306,7 @@ $(function () {
     /* 退店エリアへドロップ */
     $("#btnTaiten").droppable({
         accept: ".L30337-divChip",
+        greedy : true,
         drop: function (event, ui) {
 
             var id = L30337Model.draggingData.rttId;
