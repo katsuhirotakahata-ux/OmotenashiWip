@@ -36,7 +36,6 @@ var app = {
             L3Common.closePopup(L30334Const.POPUP);
             gPushQueue.StartMonitor();
         },
-
     },
 
     /////////
@@ -232,6 +231,43 @@ var app = {
             trID.find('td').addClass('select');
         },
 
+
+        //------------------------------
+        // 詳細画面のロードが終わった時の処理
+        //------------------------------
+        detailLoadComp: function () {
+        },
+
+        //------------------------------
+        // 詳細画面の登録ボタンが押された時の処理
+        //------------------------------
+        detailRegist: function () {
+            L30334Biz.detailReStart();
+        },
+
+        //------------------------------
+        // 詳細画面のキャンセルボタンが押された時の処理
+        //------------------------------
+        detailCancel: function () {
+            L30334Biz.detailReStart();
+        },
+
+        //------------------------------
+        // 詳細画面の復帰処理
+        //------------------------------
+        detailReStart: function () {
+
+            // お客様情報取得
+            L30334Biz.GetData();
+
+            // キューをクリアする
+            gPushQueue.queueClear();
+
+            // キューの監視を再開する
+            gPushQueue.StartMonitor();
+
+        },
+
         /**
          * 詳細画面
          * @param {string} cdKaisya - 会社コード
@@ -242,7 +278,7 @@ var app = {
             来店詳細画面を開くときのパラメータ
             来店通知：rttId
             チップNO：chipNo
-            戻りURL（クエリ付き）：backUrl        //var href = window.location.href;
+            戻りURL（クエリ付き）：backUrl
             目的動作モード（1:参照、2:編集）：modeM
             同伴者動作モード（1:参照、2:編集）：modeD
             ご用命動作モード（1:参照、2:編集）：modeG
@@ -252,26 +288,16 @@ var app = {
          */
         dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
 
+            // PUSH通知キュー監視停止
             gPushQueue.StopMonitor();
 
-            var url = L30334Model.Setting.Action.Detail +
-                '?rttId=' + encodeURIComponent(cdRtt) +
-                '&chipNo=' + encodeURIComponent(chipNo) +
-                '&backUrl=' + window.location.href +
-                '&modeM=' + encodeURIComponent("1") +
-                '&modeD=' + encodeURIComponent("1") +
-                '&modeG=' + encodeURIComponent("1") +
-                '&modeT=' + encodeURIComponent("1") +
-                '&modeC=' + encodeURIComponent("1") +
-                '&modeR=' + encodeURIComponent("1");
-
-                L3Common.openPopup({
-                    id: L30334Const.POPUP,
-                    size: [1080, 1920],
-                    posi: ['0', '0'],
-                    src: url,
-                    zidx: 999
-                });
+            // 詳細画面を表示する
+            SC9L00243.Show(cdRtt, chipNo,
+                location.href,
+                "1", "1", "1", "1", "1", "1",
+                L30334Biz.detailLoadComp,
+                L30334Biz.detailRegist,
+                L30334Biz.detailCancel);
         }
     }
 })();

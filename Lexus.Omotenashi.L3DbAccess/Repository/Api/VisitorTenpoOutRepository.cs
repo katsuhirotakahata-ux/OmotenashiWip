@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         TVWL310T
                       SET
                         DD_TAITEN  = NULL,
-                        CD_TAREA   = (SELECT CD_TAREA FROM TVWL301M WHERE KB_TAREA = :KB_TAREA),
+                        CD_TAREA   = (SELECT CD_TAREA FROM TVWL301M WHERE CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND KB_TAREA = :KB_TAREA),
                         DT_KOSIN   = SYSTIMESTAMP,
                         CD_KSNSYA  = :CD_KSNSYA,
                         CD_KSNKINO = :CD_KSNKINO

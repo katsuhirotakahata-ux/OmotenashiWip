@@ -516,7 +516,7 @@ SC9L00228.setPurposeDataTo = function(purposeClass, purposeData) {
       break;
 
     case SC9L00228.SERVICE_CLASS:
-      SC9L00228.setPurposeDataServic(purposeData);
+      SC9L00228.setPurposeDataService(purposeData);
       break;
   }
 };
