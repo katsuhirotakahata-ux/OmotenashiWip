@@ -1331,6 +1331,8 @@ SC9L00228.getPurposeDataService = function() {
   data.CdMokuteki = SC9L00228.SERVICE_CD;
   data.MjMem = $('#' + SC9L00228.SERVICE_CLASS + '-memo').val();
   data.KbMatigaisyutu = '1'
+  data.MjMokua = SC9L00228.getPurposeName(SC9L00228.SERVICE_CD);
+  data.MjMokup = SC9L00228.getPurposeName(SC9L00228.SERVICE_CD);
   return data;
 };
 
