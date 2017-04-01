@@ -646,7 +646,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      INNER JOIN TVWL226T T5 ");
                 sql.AppendLine("         ON T5.CD_KAOTUTI = T4.CD_KAOTUTI ");
                 sql.AppendLine("      WHERE T3.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
-                sql.AppendLine("        AND T3.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30, :CD_UKEST_60) ");
+                sql.AppendLine("        AND T3.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30) ");
                 sql.AppendLine("        AND T1.CD_GROUP = T5.CD_GROUP ");
                 sql.AppendLine("  ) ");
                 sql.AppendLine(CreateConditionsFaceCamera(excludedCameraList, "T1"));
@@ -670,7 +670,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                 command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
                 command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
-                command.Add(":CD_UKEST_60", L2Constant.TVWL225TConst.CD_UKEST.Leaving);
                 
                 // 実行
                 this.Fill(dt, command);
