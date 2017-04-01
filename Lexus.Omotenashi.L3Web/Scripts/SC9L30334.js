@@ -236,6 +236,9 @@ var app = {
         // 詳細画面のロードが終わった時の処理
         //------------------------------
         detailLoadComp: function () {
+
+            // ロードパネルを消す
+            L3Common.LoadComplete();
         },
 
         //------------------------------
@@ -294,6 +297,9 @@ var app = {
 
             // PUSH通知キュー監視停止
             gPushQueue.StopMonitor();
+
+            // ロードパネルを出す
+            L3Common.Loading();
 
             // 詳細画面を表示する
             SC9L00243.Show(cdRtt, chipNo,

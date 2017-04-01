@@ -75,6 +75,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string KB_YOTEI = "KB_YOTEI";
         /// <summary>カラム名：作業報告完了フラグ</summary>
         public const string KB_KANRYO = "KB_KANRYO";
+        /// <summary>カラム名：作業完了フラグ</summary>
+        public const string FL_WORK = "FL_WORK";
         #endregion カラム名
 
         /// <summary>
@@ -194,6 +196,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(COMPANION_CNT)]
         public decimal CompanionCnt { get; set; }
+
+        /// <summary>
+        /// サービス/洗車ありフラグ
+        /// </summary>
+        [Column(FL_WORK)]
+        public string FlWork { get; set; }
 
         #endregion 列定義
     }
