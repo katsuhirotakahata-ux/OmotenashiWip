@@ -6,18 +6,36 @@ body {
     box-sizing: border-box;
 }
 
+.ellipsis {
+    /* 3点リーダーでの省略用 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
 .move-btn {
+    align-items: center;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     flex: 0 0 146px;
     border-radius: 5px;
     text-align: center;
     vertical-align: middle;
     margin: 5px;
     width: 100%;
-    background: #036600;
-    font-size: 32px;
-    justify-content: center;
+    background-image: url("/image/SC9L30333/button_green1.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+.move-btn > img {
+    flex: 0 0 auto;
+}
+
+.move-btn > div {
+    flex: 0 0 auto;
+    text-shadow: -1px 1px 2px #1a681b;    
 }
 
 .main {
@@ -114,10 +132,13 @@ body {
 }
 
 .area-title-grad {
+    height: 37.5px;
+    width: 100%;
     position: absolute;
     top: 0;
     left: 0;
     background-image: url("/image/SC9L30333/title_grad.png");
+    background-repeat: no-repeat;
 }
 
 .table {
@@ -146,6 +167,7 @@ body {
     padding-left: 6px;
     padding-right: 6px;
     z-index: 10;
+    cursor: default;
 }
 
 #out-btn {
@@ -166,6 +188,7 @@ body {
 
 #out-btn > div {
     flex: 0 0 auto;
+    text-shadow: -1px 1px 3px #336;
 }
 
 .area-chips {
@@ -175,11 +198,38 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    overflow-y: auto;
+    overflow-y: hidden;
     overflow-x: hidden;
     height: 100%;
     width: 100%;
+    justify-content: center;
 }
+
+/************************************************
+ *                  一行結合
+ ************************************************/
+
+/************ 1カラム *************/
+.right td[rowspan = "1"][colspan = "1"] .area-chips {
+    justify-content: space-around;
+    align-items: center;
+}
+    /* チップ */
+    .right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
+        margin-top: 4px;
+    }
+/************ 2カラム *************/
+.right td[rowspan = "1"][colspan = "2"] .area-chips {
+    justify-content: flex-start;
+}
+    /* チップ */
+    .right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip{
+        margin-top: 4px;
+        margin-left: 32px;
+    }
+
+
+
 
 .area-table {
     display: flex;
@@ -191,11 +241,19 @@ body {
     height: 100%;
 }
 
+.area-table > div {
+    position: relative;
+    flex-wrap: wrap;
+}
+.area-table  .scrollArrowUp {
+    top: 0;
+}
+
 /******************************
     テーブルレイアウト Start
 *****************************/
 
-/** マージンキャンセル **/
+/** マージン上書き **/
 .layout-table > tbody > tr:nth-child(n+2) > td > div.area {
     margin-top: -1px;
 }
@@ -249,10 +307,47 @@ body {
 /*    テーブルレイアウト End
 /******************************/
 
+/*******************************
+/*    スクロールボタン Start
+/******************************/
+.scrollArrowUp {
+    float:left;
+    display:none;
+    position:absolute;
+    width: 100%;
+    height:40px;
+    background-color: #000;
+    opacity: 0.6;
+    text-align: center;
+    z-index:100;
+    top: 37px;
+    cursor: pointer;
+}
+.scrollArrowDown {
+    float: left;
+    display:none;
+    position: absolute;
+    width: 100%;
+    height:40px;
+    background-color: #000;
+    opacity: 0.6;
+    text-align: center;
+    z-index:100;
+    bottom: 0;
+    border-bottom-left-radius:4px;
+    border-bottom-right-radius:4px;
+    cursor: pointer;
+
+}
+/*******************************
+/*    スクロールボタン  End
+/******************************/
+
 .L30337-divChip {
     flex: 0 0 auto;
     position: relative;
     z-index: 1;
+    cursor: pointer;
 }
 
 .L30337-divCompanionList {

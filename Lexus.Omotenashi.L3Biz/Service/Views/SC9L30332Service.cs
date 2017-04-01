@@ -88,12 +88,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             for (int i = 0; i < tFloorDto.Count; i++)
                 model.setTFloorInfo(tFloorDto[i]);
 
-            // エリア設定取得
-            //param.TraceProgress("SC9L30332:GetTAreaInfo");
-            //List<TAREA_DTO> tAreaDto = this.DbContext.SC9L30332.GetTAreaInfo(param.cdKaisya, param.cdTenpo);
-            //for (int i = 0; i < tAreaDto.Count; i++)
-            //    model.setTAreaInfo(tAreaDto[i]);
-
             // タブ情報取得
             param.TraceProgress("SC9L30332:GetTabMaster");
             model.Tab = this.ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, param);
@@ -116,10 +110,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             cp.TraceProgress("GetCustmrInfo(All)");
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo);
-
-            // 同伴者の情報を取得
-            //cp.TraceProgress("GetCompanionInfo(All)");
-            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
 
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
@@ -144,14 +134,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             cp.TraceProgress(string.Format("GetCustmrInfo(cdTFloor:{0})", cdTFloor));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo, cdTFloor);
 
-            // 同伴者の情報を取得
-            //cp.TraceProgress(string.Format("GetCompanionInfo(cdTFloor:{0})", cdTFloor));
-            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
-
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
             {
-                //ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.rttId == cstmr[i].rttId).ToList()));
                 ret.Add(SetCstmrInfo(cstmr[i]));
             }
 
@@ -171,14 +156,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             cp.TraceProgress(string.Format("GetCustmrInfo(rtt:{0})", rttId));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo, rttId);
 
-            // 同伴者の情報を取得
-            //cp.TraceProgress(string.Format("GetCompanionInfo(rtt:{0})", rttId));
-            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo);
-
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
             {
-                //ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.rttId == cstmr[i].rttId).ToList()));
                 ret.Add(SetCstmrInfo(cstmr[i]));
             }
 
@@ -199,14 +179,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             cp.TraceProgress(string.Format("GetCustmrInfo(rtt:{0}, chip:{1})", rttId, chipNo));
             List<CSTMR_DTO> cstmr = this.DbContext.SC9L30332.GetCustmrInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
 
-            // 同伴者の情報を取得
-            //cp.TraceProgress(string.Format("GetCompanionInfo(rtt:{0}, chip:{1})", rttId, chipNo));
-            //List<COMPANION_DTO> cmpn = this.DbContext.SC9L30332.GetCompanionInfo(cp.cdKaisya, cp.cdTenpo, rttId);
-
             // チップ情報を作成する
             if (cstmr.Count > 0) 
             {
-                //ret = SetCstmrInfo(cstmr[0], cmpn);
                 ret = SetCstmrInfo(cstmr[0]);
             }
 
@@ -286,17 +261,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 同伴者リストを作成
             List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();
-
-            // 同伴者リスト作成
-            //for (int i = 0; i < cmpn.Count; i++) 
-            //{
-            //    // 同伴者リスト
-            //    SC9L30337Companion oneCmpn = new SC9L30337Companion();
-            //    oneCmpn.CustomerNo = cmpn[i].cstmrId;
-            //    oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].kaoImagePath) ? PgConst.NO_IMAGE : cmpn[i].kaoImagePath);
-            //    cmpnList.Add(oneCmpn);
-            //}
-
             if (cstmr.companion > 1)
             {
                 SC9L30337Companion oneCmpn = new SC9L30337Companion();
@@ -413,17 +377,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        public List<STAFF> GetStaffDataList(CommonParameter cp)
+        public List<STAFF> GetStaffData(CommonParameter cp, string scCode = null)
         {
 
             List<STAFF> list = new List<STAFF>();
 
             // 設定値追加
-            string ScStaff = cp.GetDbSettingVal(L3Constant.L00, L3Constant.CD_SETTING.SC_STAFF_KB);
+            string ScStaff = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SCAREA_DISP_KB);
 
             // スタッフリスト取得
             cp.TraceProgress("GetStaffData");
-            var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
+            var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff, scCode);
 
             foreach (var s in staffs)
             {
@@ -442,41 +406,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 list.Add(wStaff);
             }
 
-            
             return list;
-
-            //var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
-
-        }
-
-        /// <summary>
-        /// スタッフスケジュール取得
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
-        public IEnumerable<STAFF> GetStaffData(CommonParameter cp)
-        {
-            string ScStaff = cp.GetDbSettingVal(L3Constant.L00, L3Constant.CD_SETTING.SC_STAFF_KB);
-
-            cp.TraceProgress("GetStaffData");
-            var staffs = DbContext.SC9L30332.GetStaffData(cp.cdKaisya, cp.cdTenpo, ScStaff);
-
-            foreach (var s in staffs)
-            {
-                var endDate = s.DtScheEnd ?? DateTime.MinValue;
-                var endStr = endDate == DateTime.MinValue ? string.Empty : endDate.ToString("HH:mm");
-
-                yield return new STAFF()
-                {
-                    id = s.CdSyain ?? string.Empty,
-                    name = s.KjSyainMei ?? string.Empty,
-                    category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim(),
-                    backGroundColor = s.kbColor,
-                    categoryName = s.MjAction,
-                    detail = s.MjSchedule ?? string.Empty,
-                    end = endStr
-                };
-            }
         }
 
         /// <summary>
@@ -513,11 +443,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, syainCd);
 
                 // ステータスを応対中に更新
-                var staffData = GetStaffData(cp);
-                if (staffData.Where(s => s.id == syainCd).Count() > 0)
+                var staffData = GetStaffData(cp, syainCd);
+                if (staffData.Count() > 0)
                 {
                     // 既に応対中で無い時のみ更新
-                    if (staffData.Single(s => s.id == syainCd).category != L3Constant.DB.KB_SCHEDULE.SERVING)
+                    if (staffData[0].category != L3Constant.DB.KB_SCHEDULE.SERVING)
                     {
                         RegistStaffSchedule(cp, syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
                     }

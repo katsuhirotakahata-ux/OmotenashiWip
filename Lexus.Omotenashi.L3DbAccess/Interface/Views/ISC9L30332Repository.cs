@@ -97,7 +97,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="scCode"></param>
         /// <returns></returns>
-        IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scCode);
+        IEnumerable<STAFF_DTO> GetStaffData(string kaisyaCd, string tenpoCd, string scPstCode, string scCode = null);
 
         /// <summary>
         /// SCの応対人数を取得

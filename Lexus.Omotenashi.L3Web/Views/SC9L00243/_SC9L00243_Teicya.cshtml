@@ -1,0 +1,27 @@
+﻿@*来店詳細(SC9L00243) 呈茶*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00243Teicya
+<div class="tit">呈茶情報</div>
+@{
+    string cssName = "titBtnDisable";
+    if (Model.ModeC == "2")
+    {
+        cssName = "titBtn";
+    }
+    <div class="@cssName" id="btnRegistTeicya">呈茶登録</div>
+}
+<div class="inner">
+    <div class="textBox">
+        <div class="editBtn" id="btnFavorite">お好み</div>
+        <div id="okonomiView" class="okonomi view">@Model.Okonomi</div>
+        <input id="okonomiEdit" class="okonomi edit" value="@Model.Okonomi" style="display:none"></input>
+    </div>
+    <div class="tableBox">
+        <table id="teicyaBox" border="0" cellpadding="0" cellspacing="0">
+            <tbody id="teicyaContent">
+                <tr>
+                    <th class="teicha">呈茶時刻</th>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

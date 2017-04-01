@@ -20,6 +20,9 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// <summary>カラム名：店舗コード</summary>
         public const string CD_TENPO = "CD_TENPO";
 
+        /// <summary>カラム名：ボタンイメージパス</summary>
+        public const string MJ_IMGBTN = "MJ_IMGBTN";
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -86,5 +89,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// </summary>
         [Column("NO_DISPORDR")]
         public int NoDispOrdr { get; set; }
+
+        /// <summary>
+        /// ボタンイメージパス
+        /// </summary>
+        [Column(MJ_IMGBTN)]
+        public string MjImgBtn { get; set; }
     }
 }

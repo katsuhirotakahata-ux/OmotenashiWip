@@ -62,7 +62,10 @@
                     <p>@Model.Name</p>
                 </td>
                 <td class="L30337-tdMrMs">
-                    <p>様</p>
+                    @if(!Model.IsNew)
+                    {
+                        <p>様</p>
+                    }
                 </td>
             </tr>
             <tr>

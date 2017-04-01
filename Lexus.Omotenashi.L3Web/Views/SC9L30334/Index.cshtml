@@ -20,9 +20,13 @@
     <script src="@Url.Content("~/Scripts/Common.js")"></script>
     <script src="@Url.Content("~/Scripts/L3Common2.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30334.js")"></script>
+
+    <script src="@Url.Content("~/Scripts/SC9L00243.js")"></script>
+
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
 
     @Scripts.Render("~/bundles/PushNotify")
+    @Scripts.Render("~/bundles/SC9L00243") 
     @Scripts.Render("~/bundles/SC9L30336")
 
 
@@ -37,8 +41,7 @@
         L30334Model.Setting.Action.GetClosedCustomerData = '@Url.Action("GetClosedCustomerData")'
         L30334Model.Setting.Action.RegistInside = '@Url.Action("RegistInside")'
         L30334Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
-        L30334Model.Setting.Action.Detail = '@Url.Content(WebUtil.PathPrefix + "/SC9L00149")';  // 来店詳細画面
-        //L30334Model.Setting.Action.Detail = '@Url.Content(WebUtil.PathPrefix + "/OC9L00206")';  // test画面
+
         
     </script>
 }

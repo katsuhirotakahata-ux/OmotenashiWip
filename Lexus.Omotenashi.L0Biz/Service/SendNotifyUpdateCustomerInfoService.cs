@@ -60,13 +60,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private const string TABLE = "TABLE";
         /// <summary>
-        /// お客様姓
+        /// 顧客表示名称(カナ)
         /// </summary>
-        private const string OKYAKUSEI = "OKYAKUSEI";
+        private const string KANAMEI = "KANAMEI";
         /// <summary>
-        /// お客様名
+        /// 顧客表示名称(漢字)
         /// </summary>
-        private const string OKYAKUMEI = "OKYAKUMEI";
+        private const string KANJIMEI = "KANJIMEI";
+        /// <summary>
+        /// 様不要フラグ
+        /// </summary>
+        private const string FGSAMA = "FGSAMA";
         /// <summary>
         /// 顔画像URL
         /// </summary>
@@ -277,8 +281,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var param = new Dictionary<string, string>();
             param[RTT] = rttId.ToString();                  // 来店通知ID
             param[CUSTOMER] = dto.CustomerID.ToString();    // 顧客ID
-            param[OKYAKUSEI] = dto.OkyakuSei;               // お客様姓(カナ)
-            param[OKYAKUMEI] = dto.OkyakuMei;               // お客様名(カナ)
+            param[KANAMEI] = dto.SiyosyaSei;                // 顧客表示名称(ｶﾅ)
+            if (!string.IsNullOrEmpty(dto.SiyosyaMei))
+            {
+                param[KANAMEI] += " " + dto.SiyosyaMei;
+            }
+            param[KANJIMEI] = dto.SiyosyaKanji;             // 顧客表示名称(漢字)
+            param[FGSAMA] = dto.newFlag;                    // 様不要フラグ
             param[RYUI] = dto.RyuiFlag;                     // 留意事項フラグ
             // 顔画像パス
             if (!string.IsNullOrEmpty(dto.KaoImag))

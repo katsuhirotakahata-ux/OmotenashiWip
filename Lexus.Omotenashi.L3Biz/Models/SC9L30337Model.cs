@@ -136,6 +136,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public bool IsOuted { get; set; }
 
         /// <summary>
+        /// 新規お客様フラグ
+        /// </summary>
+        public bool IsNew { get; set; }
+
+        /// <summary>
         /// 同伴者画像リスト
         /// </summary>
         public IEnumerable<SC9L30337Companion> Companions { get; set; }

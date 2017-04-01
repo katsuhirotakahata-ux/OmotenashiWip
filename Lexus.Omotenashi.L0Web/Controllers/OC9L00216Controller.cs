@@ -72,7 +72,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return Json(Model.DrinkData);
+            return Json(Model.DrinkData, JsonRequestBehavior.AllowGet);
         }
     }
 }
