@@ -405,6 +405,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+            sb.AppendLine("  , KB_SYRYSKBT = :KB_SYRYSKBT");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT (");
             sb.AppendLine("  CD_VCL");
@@ -430,6 +431,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
             sb.AppendLine("  , KB_SYUTOKU");
+            sb.AppendLine("  , KB_SYRYSKBT");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_VCL");
@@ -455,6 +457,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
             sb.AppendLine("  , :KB_SYUTOKU");
+            sb.AppendLine("  , :KB_SYRYSKBT");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -475,6 +478,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_HANKAISY", ChangeNulltoDBNull(dto.CdHankaisy));        // 販売会社 
             command.Add(":CD_HANTENPO", ChangeNulltoDBNull(dto.CdHantenpo));        // 販売店舗コード 
             command.Add(":MJ_FRAMEKAT", ChangeNulltoDBNull(dto.MjFramekat));        // フレーム型式 
+            command.Add(":KB_SYRYSKBT", ChangeNulltoDBNull(dto.KbSyryskbt));        // 車両識別区分 
 
             if (!string.IsNullOrEmpty(dto.NoFrame))
             {

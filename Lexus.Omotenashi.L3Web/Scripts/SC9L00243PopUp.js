@@ -108,7 +108,7 @@ SC9L00243.Hide = function () {
 
 SC9L00243.SetCss = function () {
     frame.css("position", "absolute");
-    frame.css("z-index", "501");
+    frame.css("z-index", "50");
     frame.css("width", "1920px");
     frame.css("height", "1080px");
     frame.css("top", "0px");

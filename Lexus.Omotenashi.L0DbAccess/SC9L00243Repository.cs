@@ -83,6 +83,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             DataTable dt = new DataTable();
 
+            string result = string.Empty;
+
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
@@ -103,8 +105,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 実行
                 this.Fill(dt, command);
             }
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0][0].ToString();
+            }
 
-            return dt.Rows[0][0].ToString();
+            return result;
         }
 
         /// <summary>

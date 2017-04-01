@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , T04.NO_TEL");
             sql.AppendLine("      , T08.NO_KEITAI");
             sql.AppendLine("      , T08.KB_SEIBETU AS KB_SEX");
-            sql.AppendLine("      , TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM");
+            sql.AppendLine("      , LTRIM(RTRIM(T04.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(T04.KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM ");
             sql.AppendLine("      , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE");
             sql.AppendLine("      , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME");
             sql.AppendLine("      , M018.CD_HANTENPO AS CD_HANTENPO");
@@ -179,7 +179,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   , T04.NO_TEL ");
             sql.AppendLine("   , NVL(T008.NO_KEITAI, T08.NO_KEITAI) AS NO_KEITAI ");
             sql.AppendLine("   , T08.KB_SEIBETU AS KB_SEX ");
-            sql.AppendLine("   , TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM ");
+            sql.AppendLine("   , LTRIM(RTRIM(T04.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(T04.KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM  AS KJ_OKYAKUM ");
             sql.AppendLine("   , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE ");
             sql.AppendLine("   , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME ");
             sql.AppendLine("   , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1 ");
@@ -416,7 +416,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , T04.NO_TEL");
             sql.AppendLine("  , T08.NO_KEITAI");
             sql.AppendLine("  , T08.KB_SEIBETU AS KB_SEX");
-            sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM");
+            sql.AppendLine("  , LTRIM(RTRIM(T04.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(T04.KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM ");
             sql.AppendLine("  , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE");
             sql.AppendLine("  , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME");
             sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1");
@@ -586,7 +586,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   , T04.NO_TEL ");
             sql.AppendLine("   , NVL(T008.NO_KEITAI, T08.NO_KEITAI) AS NO_KEITAI ");
             sql.AppendLine("   , T08.KB_SEIBETU AS KB_SEX ");
-            sql.AppendLine("   , TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM ");
+            sql.AppendLine("   , LTRIM(RTRIM(T04.KJ_OKYAKUM1,' 　'),' 　') || LTRIM(RTRIM(T04.KJ_OKYAKUM2,' 　'),' 　') AS KJ_OKYAKUM ");
             sql.AppendLine("   , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE ");
             sql.AppendLine("   , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME ");
             sql.AppendLine("   , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1 ");

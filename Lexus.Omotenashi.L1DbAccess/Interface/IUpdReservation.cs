@@ -15,5 +15,6 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         void UpdateReservationMeka(ReservationCheckMekaDTO dto);
         void DeleteReservation(string kaisya, string tenpo, string smbyoyaku);
         void SetWalkInService(ReservationDTO dto);
+        void UpdateReservationStatus(ReservationDTO dto);
     }
 }

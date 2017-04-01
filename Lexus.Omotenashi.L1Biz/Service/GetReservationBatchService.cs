@@ -757,15 +757,22 @@ namespace Lexus.Omotenashi.L1Biz.Service
             l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
 
             //その他ご用命登録
-            l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
-
-            // サービス飛び込みとの紐付け
-            update.CdRtt = this.DbContext.GetReservationBatch.GetWalkInServiceId(update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl);
-            if (!string.IsNullOrEmpty(update.CdRtt))
+            update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
+            if (!string.IsNullOrEmpty(update.CdYoyaku))
             {
-                update.CdStatus = "02";
-                this.DbContext.Updreservation.SetWalkInService(update);
-                this.DbContext.Updreservation.UpdReservation(update);
+                l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+            }
+            
+            // サービス飛び込みとの紐付け
+            if (update.DtYoyaku == DateTime.Now.ToString("yyyyMMdd"))
+            {
+                update.CdRtt = this.DbContext.GetReservationBatch.GetWalkInServiceId(update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl);
+                if (!string.IsNullOrEmpty(update.CdRtt))
+                {
+                    update.CdStatus = "02";
+                    this.DbContext.Updreservation.SetWalkInService(update);
+                    this.DbContext.Updreservation.UpdateReservationStatus(update);
+                }
             }
         }
 
@@ -944,6 +951,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 dto.KNOKYAKUME = string.Empty;
                 dto.KJOKYAKUM1 = dto.MJICHKKKJ ?? string.Empty;
                 dto.KJOKYAKUM2 = string.Empty;
+            }
+            else if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            {
+                return;
             }
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
