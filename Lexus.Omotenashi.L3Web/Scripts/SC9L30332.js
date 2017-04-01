@@ -887,6 +887,11 @@ var L30332Const;
 
         // スクロールバーの制御
         dispScroll: function (obj, up, down) {
+
+            if (scroll == undefined || scroll == null) {
+                return;
+            }
+
             // スクロールされたピクセル数
             var scroll = obj.scrollTop;
             // スクロール範囲の最大のピクセル数

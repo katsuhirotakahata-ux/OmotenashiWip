@@ -8,6 +8,7 @@
 
 @section css {
     @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/SC9L00243")
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30332")
@@ -39,6 +40,7 @@
 
         /* 画面url */
         L30332Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")';     // スタッフ在店登録
+        SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
 
         /* 取得アクション */
         L30332Model.Setting.Action.GetAllCstmr = '@Url.Action("GetAllCstmrInfo")',

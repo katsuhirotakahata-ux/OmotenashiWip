@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 using Lexus.Omotenashi.Common.Util;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -208,7 +209,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 // 同伴者リスト
                 SC9L30337Companion oneCmpn = new SC9L30337Companion();
                 oneCmpn.CustomerNo = cmpn[i].cdCstmr;
-                oneCmpn.ImagePath = (string.IsNullOrEmpty(cmpn[i].MjSkaoImg) ? PgConst.NO_IMAGE : cmpn[i].MjSkaoImg);
+                oneCmpn.ImagePath = GetImagePath(cmpn[i].MjSkaoImg);
                 cmpnList.Add(oneCmpn);
             }
 
@@ -234,7 +235,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.FloorCode = cstmr.cdTFloor;                                     // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                       // エリアコード
             ret.TableNo = cstmr.cdTableNo;                                      // テーブルNo
-            ret.ImagePath = cstmr.mjKaoImage;                                   // 顔イメージ
+            ret.ImagePath = GetImagePath(cstmr.mjKaoImage);                     // 顔イメージ
             ret.Name = cstmr.mjOkyaku;                                          // お客様名称
             ret.Vehicle = cstmr.mjSyasyu;                                       // 車種
             ret.Number = cstmr.noSeiri;                                         // 登録番号
@@ -273,6 +274,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Companions = cmpnList.AsEnumerable<SC9L30337Companion>();
 
             return ret;
+        }
+
+        public string GetImagePath(string aImg) 
+        {
+            string rImg = PgConst.NO_IMAGE;
+            if (aImg != null && 
+                ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] != null)
+            {
+                rImg = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + aImg;
+            }
+            return rImg;
         }
 
         /// <summary>
