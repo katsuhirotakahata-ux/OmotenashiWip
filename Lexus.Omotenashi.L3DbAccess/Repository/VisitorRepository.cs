@@ -292,7 +292,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         L318M.MJ_MVBTN,
                         L318M.KB_MVBTN,
                         L318M.CD_MVTFAREA,
-                        L318M.NO_DISPORDR
+                        L318M.NO_DISPORDR,
+                        L318M.MJ_IMGBTN
                       FROM
                         TVWL318M L318M
                       WHERE

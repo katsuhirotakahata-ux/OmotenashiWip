@@ -25,6 +25,7 @@
 
 @section css {
     @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/SC9L00243")
     @Styles.Render("~/Content/SC9L30333")
     @Styles.Render("~/Content/SC9L30336")
     @Styles.Render("~/Content/SC9L30337")
@@ -42,6 +43,8 @@
     @Scripts.Render("~/bundles/SC9L30339")
 
     <script>
+        SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
+
         L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
         L30333Model.Setting.Floor = "@Model.FloorCd";
@@ -98,7 +101,7 @@
                             {
                                 <td rowspan="1" colspan="1">
                                     <div id="out-btn">
-                                        <div><img src="/Image/SC9L30333/taiten1.png" /></div>
+                                        <div><img src="~/Image/SC9L30333/taiten1.png" /></div>
                                         <div>退店</div>
                                     </div>
                                 </td>

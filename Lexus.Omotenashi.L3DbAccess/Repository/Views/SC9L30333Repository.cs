@@ -33,6 +33,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID
                     , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人)
                     , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
+                    , L240V.KN_OKYAKUSE        --お客様名カナ姓
+                    , L240V.KN_OKYAKUME        --お客様名カナ名
                     , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
                     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ
                     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種
@@ -89,7 +91,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                    ON L310T.CD_KAISYA = L301T.CD_KAISYA
                   AND L310T.CD_TENPO  = L301T.CD_TENPO
                   AND L310T.CD_CSTMR  = L301T.CD_CSTMR
-                  AND DD_RAITEN       = :NOW_DATE
+                  AND L301T.DD_RAITEN = :NOW_DATE
                  LEFT JOIN TVWL224V L224V 
                    ON L240V.CD_KAISYA  = L224V.CD_KAISYA
                   AND L240V.CD_TENPO   = L224V.CD_TENPO
@@ -103,6 +105,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                   AND L241V.CD_CSTMR  = L301T.CD_CSTMR
                  LEFT JOIN TVWL315T L315T
                    ON L240V.CD_RTT    = L315T.CD_RTT
+                  AND L315T.KB_DELETE = '0'
                  LEFT JOIN TVWL307T L307T
                    ON L240V.CD_KAISYA = L307T.CD_KAISYA
                   AND L240V.CD_TENPO  = L307T.CD_TENPO
