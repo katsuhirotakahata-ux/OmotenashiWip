@@ -747,11 +747,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
-            //使用者登録
-            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
-            {
-                l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
-            }
             
             //お客様属性登録
             l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
@@ -943,16 +938,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
-            // お客様コードがなく、一見顧客名がある場合、一見顧客名を入れる
-            if (string.IsNullOrEmpty(dto.CDOKYAKU) &&
-                (!string.IsNullOrEmpty(dto.MJICHKKKN) || !string.IsNullOrEmpty(dto.MJICHKKKJ)))
-            {
-                dto.KNOKYAKUSE = dto.MJICHKKKN ?? string.Empty;
-                dto.KNOKYAKUME = string.Empty;
-                dto.KJOKYAKUM1 = dto.MJICHKKKJ ?? string.Empty;
-                dto.KJOKYAKUM2 = string.Empty;
-            }
-            else if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
             {
                 return;
             }
@@ -1016,6 +1002,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
+            //使用者登録
+            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(dto.CDOKYAKU))
+            {
+                dto.MJSIYOSYA = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(dto.CdKaisya, dto.CDVCL.Value, dto.CDCSTMR.Value, dto.CDOKYAKU, dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI, dto.KJOKYAKUM1, dto.KJOKYAKUM2, dto.MJSIYOSYA).KjOkyakum;
+            }
             dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
 
