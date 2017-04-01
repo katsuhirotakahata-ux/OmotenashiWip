@@ -25,7 +25,6 @@ body {
     vertical-align: middle;
     margin: 5px;
     width: 100%;
-    background-image: url("/image/SC9L30333/button_green1.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
 }
@@ -180,7 +179,6 @@ body {
     justify-content: center;
     vertical-align: middle;
     margin: 5px;
-    background-image: url("/image/SC9L30333/button_blue1.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
 }
