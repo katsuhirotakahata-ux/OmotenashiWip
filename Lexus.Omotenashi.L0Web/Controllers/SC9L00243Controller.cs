@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 foreach (SC9L00243KyakuData kyaku in data.Json.KyakuList)
                 {
                     // 呈茶情報
-                    if (kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
+                    if (kyaku.DrinkCdList !=null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
                     {
                         if (kyaku.KokyakuId == 0)
                         {
@@ -258,6 +258,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
+
                 Log.Error(ex);
                 return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + ex.Message + "\"" + "})";
             }
