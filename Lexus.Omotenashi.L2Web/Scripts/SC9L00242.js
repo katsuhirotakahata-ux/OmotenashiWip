@@ -125,7 +125,7 @@ $(function () {
                     ZokugaraKb: $(this).find("#KbZokugara").val(),
                     ZokugaraMj: $(this).find(".button").text(),
                     KaoPath: $(this).find("#MjSkaoimg").val(),
-                    DrinkCdList: $(this).find("#DrinkCdList").val(),
+                    DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
                     TFuyoFlag: $(this).find("#TFuyoFlag").val()
                 }
                 data["KyakuList"].push(detailInfo);
@@ -140,7 +140,7 @@ $(function () {
                         ZokugaraKb: $(this).find("#KbZokugara").val(),
                         ZokugaraMj: $(this).find(".button").text(),
                         KaoPath: $(this).find("#MjSkaoimg").val(),
-                        DrinkCdList: $(this).find("#DrinkCdList").val(),
+                        DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
                         TFuyoFlag: $(this).find("#TFuyoFlag").val()
                     }
                     data["KyakuList"].push(detailInfo);
