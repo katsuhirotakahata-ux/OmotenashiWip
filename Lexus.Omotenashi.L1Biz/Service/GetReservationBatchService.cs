@@ -938,16 +938,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
-            // お客様コードがなく、一見顧客名がある場合、一見顧客名を入れる
-            if (string.IsNullOrEmpty(dto.CDOKYAKU) &&
-                (!string.IsNullOrEmpty(dto.MJICHKKKN) || !string.IsNullOrEmpty(dto.MJICHKKKJ)))
-            {
-                dto.KNOKYAKUSE = dto.MJICHKKKN ?? string.Empty;
-                dto.KNOKYAKUME = string.Empty;
-                dto.KJOKYAKUM1 = dto.MJICHKKKJ ?? string.Empty;
-                dto.KJOKYAKUM2 = string.Empty;
-            }
-            else if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
             {
                 return;
             }
