@@ -99,6 +99,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         string UpdateWorkEndDateTime(decimal NotifyVisitID, string DdUmodori , string TmUmodori, string DdSgyoed, string TmSgyoed);
 
         /// <summary>
+        /// 待ち/外出（戻り時間）変更用
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="KbMatiGaisyutu">待ち外出区分（１：待ち、２：外出）</param>
+        /// <param name="DdUmodori">受付時戻り予定日(YYYYMMDD形式)</param>
+        /// <param name="TmUmodori">受付時戻り予定時間(HHMM形式)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateMatiGaisyutu(decimal NotifyVisitID,string KbMatiGaisyutu ,string DdUmodori, string TmUmodori);
+
+        /// <summary>
         /// 来店通知テーブルの洗車予約情報をキャンセルする
         /// </summary>
         /// <param name="NotifyVisitID">来店通知ID</param>
