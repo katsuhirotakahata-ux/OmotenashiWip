@@ -33,6 +33,7 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
+    cursor:pointer;
 }
 .L30337-divChip td {
     padding: 0px;
@@ -97,6 +98,7 @@
 .L30337-imgCompanionIcon {
     height: 88px;
     width: 88px;
+    cursor:pointer;
 }
 
 /* 同伴者 */

@@ -70,6 +70,7 @@
 /* 選択タブ */
 .L30336-tab-item-active {
     color: white;
+    cursor:default;
 }
 
 /* コンテンツ */
