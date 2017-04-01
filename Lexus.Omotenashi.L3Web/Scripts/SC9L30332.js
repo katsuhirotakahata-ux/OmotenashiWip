@@ -1306,6 +1306,7 @@ $(function () {
     /* 退店エリアへドロップ */
     $("#btnTaiten").droppable({
         accept: ".L30337-divChip",
+        greedy : true,
         drop: function (event, ui) {
 
             var id = L30337Model.draggingData.rttId;
