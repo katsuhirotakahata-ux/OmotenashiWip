@@ -108,6 +108,14 @@ $(function () {
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
+                    data = eval(data);
+                    if (data.ResultCode != 'OK') {
+                        alert(data.Message);
+                    }
+                    CloseLoading();
+                    ClosePopUp(true);
+                },
+                error: function (data) {
                     CloseLoading();
                     ClosePopUp(true);
                 }
