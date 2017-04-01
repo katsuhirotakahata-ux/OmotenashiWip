@@ -4,7 +4,8 @@
 @{
     ViewBag.Title = "_SC9L30337";
     var isMain = (Model.ChipType.Equals(Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT));
-    var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? Url.Content("~" + Lexus.Omotenashi.L3Biz.Common.PgConst.NO_IMAGE) : Model.ImagePath;
+
+    var imagePath = (string.IsNullOrEmpty(Model.ImagePath)) ? Url.Content("~/" + Lexus.Omotenashi.L3Biz.Common.PgConst.NO_IMAGE) : Model.ImagePath;
 
     string oTime = GetDispDate(Model.OutTime);
     string rTime = GetDispDate(Model.RetTime);

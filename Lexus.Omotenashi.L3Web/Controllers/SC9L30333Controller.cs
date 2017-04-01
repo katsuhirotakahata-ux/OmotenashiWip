@@ -492,7 +492,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId)
+        public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId, string chipType)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -507,7 +507,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ro.CstmrCd = cstmrId;
                 ro.ExistKbn = "1";
 
-                var ret = Context.SC9L30333.RegistOutside(cp, ro);
+                var ret = Context.SC9L30333.RegistOutside(cp, ro, chipType);
 
                 Context.Success();
 

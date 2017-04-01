@@ -174,14 +174,7 @@ var L30333Const
                 var aOutTime = a.getAttribute('data-out-time')
                 var bOutTime = b.getAttribute('data-out-time')
                 if (aOutTime != bOutTime) {
-                    if ("" == aOutTime && "" == bOutTime) {
-                        // 両方引渡が空の場合は受付日時を比較
-                        var aInTime = a.getAttribute('data-in-time')
-                        var bInTime = b.getAttribute('data-in-time')
-                        return (new Date(aInTime)).getTime() -
-                               (new Date(bInTime)).getTime()
-                    }
-                    else if ("" == bOutTime)
+                    if ("" == bOutTime)
                         return -1
                     else if ("" == aOutTime)
                         return 1
@@ -190,6 +183,14 @@ var L30333Const
                            (new Date(bOutTime)).getTime()
                 }
 
+                // 受付日時を比較
+                var aInTime = a.getAttribute('data-in-time')
+                var bInTime = b.getAttribute('data-in-time')
+                if (aInTime != bInTime) {
+                    return (new Date(aInTime)).getTime() -
+                           (new Date(bInTime)).getTime()
+                }
+                
                 // チップ区分比較
                 var aChipType = a.getAttribute('data-chip-type')
                 var bChipType = b.getAttribute('data-chip-type')
@@ -496,7 +497,7 @@ var L30333Const
                 //チップ1つをキャッシュ
                 var aChip = $(elm).find("." + L30333Const.C_CLASS_CHIP)[0];
                 //チップ1つの高さを確認
-                var aChipHgt = $(aChip).outerHeight();
+                var aChipHgt = $(aChip).outerHeight(true);
                 aChipHgt = (hasChips) ? aChipHgt : 0;
                 //カラムの結合数を確認
                 //var spanedCols = (L30333.isColSpan(elm)) ? L30333.isColSpan(elm) : 1;
@@ -901,10 +902,10 @@ $(function () {
                 {
                     rttId: L30337Model.draggingData.id,
                     chipNo: L30337Model.draggingData.chipNo,
-                    cstmrId: L30337Model.draggingData.customerNo
+                    cstmrId: L30337Model.draggingData.customerNo,
+                    chipType: L30337Model.draggingData.chipType
                 })
             p.done(function (response) {
-                console.log(response)
             })
 
             event.stopPropagation()

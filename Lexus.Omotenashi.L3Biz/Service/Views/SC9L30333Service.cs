@@ -269,11 +269,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        public int RegistOutside(CommonParameter cp, RegistOutside ro)
+        public int RegistOutside(CommonParameter cp, RegistOutside ro, string chipType)
         {
             Log.Trace(cp.TraceProgress("RegistOutside"));
 
             var ret = ServiceContext.visitorTenpoOut.Set(cp.ToCommonKey(), ro);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            l0context.NotifyVisitInfomationService.Leave(ro.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
 
             return ret;
         }
@@ -505,14 +507,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.InTime = dto.DtUketsike;                          // 受付時間
             ret.IsNew = dto.FgNew == "1";                         // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);   // 外出フラグ
-            if (dto.FlReturn == "1")                              // 引渡時間/戻り時間
-            {
-                ret.OutTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
-            }
-            else
-            {
-                ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
-            }
+            // 戻り時間
+            ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
+            // 引き渡し予定時間
+            ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
+
             // 作業完了フラグ
             ret.IsCompleted = dto.WorkComp == L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE;
             ret.IsNameColorChanged = dto.CstmrColor == "1";  // お客様文字色

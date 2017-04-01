@@ -222,25 +222,28 @@ var L30337Const;
                         var top = chip.offset().top;
                         var left = chip.offset().left;
 
-                        var y = $(window).height() - top;
-                        var x = $(window).width() - left;
+                        if (list.find('.L30337-imgCompanionIcon').length > 3) {
 
-                        if (y < L30337Const.C_NO_MIN_TOP_OFFSET) {
+                            var y = $(window).height() - top;
+                            var x = $(window).width() - left;
 
-                            list.addClass('L30337-bottom');
+                            if (y < L30337Const.C_NO_MIN_TOP_OFFSET) {
 
-                        } else {
+                                list.addClass('L30337-bottom');
 
-                            list.addClass('L30337-top');
-                        }
+                            } else {
 
-                        if (x < L30337Const.C_NO_MIN_LEFT_OFFSET) {
+                                list.addClass('L30337-top');
+                            }
 
-                            list.addClass('L30337-right');
+                            if (x < L30337Const.C_NO_MIN_LEFT_OFFSET) {
 
-                        } else {
+                                list.addClass('L30337-right');
 
-                            list.addClass('L30337-left');
+                            } else {
+
+                                list.addClass('L30337-left');
+                            }
                         }
 
                         // 同伴者一覧を表示.

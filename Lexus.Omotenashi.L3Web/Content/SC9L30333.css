@@ -142,6 +142,7 @@ body {
 
 .table {
     align-items: center;
+    align-content: center;
     display: flex;
     justify-content: center;
     box-sizing: border-box;
@@ -152,7 +153,7 @@ body {
     margin: 0;
     height: 100%;
     overflow: hidden;
-    flex-wrap: wrap;
+    flex-direction: column;
 }
 
 .table-id {
@@ -192,6 +193,7 @@ body {
 
 .area-chips {
     box-sizing: border-box;
+    align-items: flex-start;
     align-content: flex-start;
     display: flex;
     flex-direction: row;
@@ -201,7 +203,6 @@ body {
     overflow-x: hidden;
     height: 100%;
     width: 100%;
-    justify-content: center;
 }
 
 /************************************************
@@ -210,25 +211,27 @@ body {
 
 /************ 1カラム *************/
 .right td[rowspan = "1"][colspan = "1"] .area-chips {
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
 }
-    /* チップ */
-    .right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
-        margin-top: 4px;
-    }
+/* チップ */
+.right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
+    margin-top: 4px;
+}
+
 /************ 2カラム *************/
 .right td[rowspan = "1"][colspan = "2"] .area-chips {
     justify-content: flex-start;
 }
-    /* チップ */
-    .right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip{
-        margin-top: 4px;
-        margin-left: 32px;
-    }
+/* チップ */
+.right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip {
+    margin-top: 4px;
+    margin-left: 32px;
+}
 
-
-
+.table > .L30337-divChip {
+    margin: 1px;
+}
 
 .area-table {
     display: flex;
@@ -341,6 +344,7 @@ body {
     position: relative;
     z-index: 1;
     cursor: pointer;
+    margin: 2px;
 }
 
 .L30337-divCompanionList {
