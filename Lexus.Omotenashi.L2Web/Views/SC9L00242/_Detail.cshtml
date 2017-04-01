@@ -54,6 +54,8 @@
         <input type="hidden" id="GroupCd" value="@item.GroupCd" />
         <input type="hidden" id="KbZokugara" value="@item.KbZokugara" />
         <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
+        <input type="hidden" id="DrinkCdList" value="" />
+        <input type="hidden" id="TFuyoFlag" value="0" />
         <div class="photo">
             @if (Model.HasFaceGroup(item.GroupCd))
             {
@@ -94,14 +96,14 @@
         var chip = $(obj).closest("li");
         var groupId = $("#GroupCd", chip).val();
         var KaoTutiId = $("#KaoTutiId", chip).val();
-        var MjSkaoimg = $("#MjSkaoimg", chip).val();
+        var mjSkaoimg = $("#MjSkaoimg", chip).val();
         var errorImg = "@Url.Content("~/Image/Common/FaceNoImage.jpg")";
             var html = $("<li class=\"UnLinkFaceChip\">" +
                             "<input type=\"hidden\" id=\"KaoTutiId\"/>" +
                             "<input type=\"hidden\" id=\"KaoTourokuId\" />" +
                             "<input type=\"hidden\" id=\"KaoKokyakuId\" />" +
                             "<input type=\"hidden\" id=\"GroupCd\" />" +
-                            "<input type=\"hidden\" id=\"MjSkaoimg\" value=\"" + MjSkaoimg + "\" />" +
+                            "<input type=\"hidden\" id=\"MjSkaoimg\" value=\"" + mjSkaoimg + "\" />" +
                             "<img onerror='this.src = \"" + errorImg + "\"' class=\"faceimg\">" +
                         "</li>");
             $("#GroupCd", html).val(groupId);
