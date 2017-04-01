@@ -459,7 +459,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // お客様行先管理へのPush通知
                     l3context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, cp, rttId, decimal.ToInt32(ret), tFloor, areaCd, tableNo, "0");
 
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
                 Log.Trace(cp.TraceEnd());

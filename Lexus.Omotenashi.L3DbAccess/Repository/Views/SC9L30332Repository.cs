@@ -223,6 +223,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間 ");
             sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK     ");
             sql.AppendLine("     , CASE WHEN L306T.CD_STTSWORK = '32' THEN '1' ELSE '0' END AS WORK_COMP          -- 作業完了フラグ      ");
+            sql.AppendLine("     , CASE WHEN L306T.CD_STTSWORK =  '32' THEN 2             -- 作業完了   ");
+            sql.AppendLine("            WHEN L306T.CD_STTSWORK <> '01'                 ");
+            sql.AppendLine("             AND L306T.CD_STTSWORK <> '10'                 ");
+            sql.AppendLine("             AND L306T.CD_STTSWORK IS NOT NULL THEN 1             -- 作業中 ");
+            sql.AppendLine("            ELSE 0                                            -- 待ち       ");
+            sql.AppendLine("            END AS WORK_STATUS          -- 作業完了フラグ  ");
             sql.AppendLine("     , CASE WHEN L240V.FG_RYUUI = '1' OR L240V.FG_TANJYOBI = '1' OR L240V.FG_EKEA = '1' OR                   ");
             sql.AppendLine("                 ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR                                  ");
             sql.AppendLine("                 L240V.MJ_SNTAGYME IS NOT NULL THEN '1' ELSE '0' END AS CSTMR_COLOR   -- お客様名色変更フラグ");
@@ -308,12 +314,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Add(":NO_RCHIP", chipNo);
             }
 
-            sql.AppendLine("");
-            sql.AppendLine("ORDER BY L301M.CD_TFLOOR");
-            sql.AppendLine("       , L306T.CD_STTSWORK");
-            sql.AppendLine("       , NVL(DD_HKYOTEI,'999999')");
-            sql.AppendLine("       , NVL(TM_HKYOTEI,'9999')");
+            sql.AppendLine("  ORDER BY L301M.CD_TFLOOR     ");
+            sql.AppendLine("       , WORK_STATUS DESC");
+            sql.AppendLine("       , DD_HKYOTEI");
+            sql.AppendLine("       , TM_HKYOTEI");
+            sql.AppendLine("       , L240V.DT_UKETSIKE");
             sql.AppendLine("       , L310T.NO_RCHIP");
+            sql.AppendLine("");
+            //sql.AppendLine("ORDER BY L301M.CD_TFLOOR");
+            //sql.AppendLine("       , L306T.CD_STTSWORK");
+            //sql.AppendLine("       , NVL(DD_HKYOTEI,'999999')");
+            //sql.AppendLine("       , NVL(TM_HKYOTEI,'9999')");
+            //sql.AppendLine("       , L310T.NO_RCHIP");
             cmd.CommandText = sql.ToString();
 
             cmd.Add(":CD_KAISYA", cdKaisya);
