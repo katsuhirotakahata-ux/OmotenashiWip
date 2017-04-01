@@ -22,6 +22,10 @@ var L30333Const
 (function () {
     L30333Const = {
         C_CLASS_CHIP: 'L30337-divChip',
+        /**
+         * スクロール可能要素クラス名
+         */
+        C_CLASS_SCROLLABLE: 'chip-scrollable',
 
         C_CHIP_MAIN: 1,
         C_CHIP_COPY: 2
@@ -140,6 +144,7 @@ var L30333Const
         removeChip: function (rttId, chipNo) {
             var item = L30333.getChipElement(rttId, chipNo)
             item.remove()
+            L30333.resetChipEvent(item)
         },
 
         /**
@@ -269,15 +274,16 @@ var L30333Const
                     chipNo: no
                 },
                 function (response) {
-                    if (/L30337-imgCompanion/.test(response)) {
-                        var list = $(L3Common.formatString('body > .L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', id, no))
+                    var elm = $($.parseHTML($.trim(response)))
+                    if (elm.hasClass('L30337-divCompanionList')) {
+                        var list = $(L3Common.formatString('.L30337-divCompanionList[data-id="{0}"][data-chip-no="{1}"]', id, no))
 
                         // 存在チェック
                         if (list.length == 0) {
-                            list = $('body').append(response)
+                            list = $('body').append(elm)
                         }
                         else {
-                            list.load(response)
+                            list.load(elm)
                         }
 
                         var images = list.find('img.L30337-imgCompanionIcon')
@@ -348,8 +354,10 @@ var L30333Const
         setDraggable: function (selector) {
             var attr = L30337.getChipCustomAttributes(selector)
             selector.draggable({
+                appendTo: 'body',
                 cursor: 'move',
                 helper: 'clone',
+                containment: 'window',
                 scroll: false,
                 zIndex: 200,
                 start: function (event, ui) {
@@ -435,35 +443,17 @@ var L30333Const
         moveY : 25,
 
         /**
-         * スクロール確認先リスト
-         */
-        SCROLL_LIST : [
-            ".area-chips"
-        ],
-
-        /**
          * 設定した要素のスクロールボタン表示を確認
          */
         checkAllScrollButton:function () {
-            $.each(L30333.SCROLL_LIST, function (index, elm) {
-                L30333.checkScrollBtn(elm);
-            });
-        },
-
-        /**
-         * スクロールボタン表示確認
-         * @param {String} aTargets - スクロール確認対象のセレクタ(ボタンと同一階層のもの)
-         */
-        checkScrollBtn: function (aTargets) {
-            var $targets = $(aTargets);
-            $.each($targets, function (index, elm) {
+            $.each($('.' + L30333Const.C_CLASS_SCROLLABLE), function (index, elm) {
                 L30333.dispScrollBtn(elm);
             });
         },
 
         /**
          * スクロールボタン確認・表示処理
-         * @param {String or Object} elm - スクロール確認対象(ボタンと同一階層のもの)
+         * @param {String or Object} elm - スクロール確認対象(ボタンを持つ要素)
          *                                 jQueryのセレクタになるもの
          */
         dispScrollBtn: function (elm) {
@@ -473,14 +463,14 @@ var L30333Const
             //現在のスクロール量
             var isY = $elm.scrollTop();
             //スクロール分を含めたの高さ
-            var selfHgt = L30333.getChipsHgt(elm);
+            var selfHgt = L30333.getChipsHgt(elm)
             //ボタンの削除
-            $elm.siblings(".scrollArrowDown").css("display", "none");
-            $elm.siblings(".scrollArrowUp").css("display", "none");
+            $elm.find(".scrollArrowDown").hide()
+            $elm.find(".scrollArrowUp").hide()
 
             //条件を満たしたボタンを表示
-            if (isY) $elm.siblings(".scrollArrowUp").css("display", "block");
-            if ((isY + limitHgt) <= selfHgt) $elm.siblings(".scrollArrowDown").css("display", "block");
+            if (isY != 0) $elm.find(".scrollArrowUp").show()
+            if ((isY + limitHgt) <= selfHgt) $elm.find(".scrollArrowDown").show()
         },
 
         /**
@@ -501,16 +491,22 @@ var L30333Const
          */
         getChipsHgt: function (elm) {
             //チップの数を取得
-            var hasChips = $(elm).find(".L30337-divChip").length;
-            //チップ1つをキャッシュ
-            var aChip = $(elm).find(".L30337-divChip")[0];
-            //チップ1つの高さを確認
-            var aChipHgt = $(aChip).outerHeight();
-            aChipHgt = (hasChips) ? aChipHgt : 0;
-            //カラムの結合数を確認
-            var spanedCols = (L30333.isColSpan(elm)) ? L30333.isColSpan(elm) : 1;
+            var hasChips = $(elm).find("." + L30333Const.C_CLASS_CHIP).length;
+            if (hasChips > 0) {
+                //チップ1つをキャッシュ
+                var aChip = $(elm).find("." + L30333Const.C_CLASS_CHIP)[0];
+                //チップ1つの高さを確認
+                var aChipHgt = $(aChip).outerHeight();
+                aChipHgt = (hasChips) ? aChipHgt : 0;
+                //カラムの結合数を確認
+                //var spanedCols = (L30333.isColSpan(elm)) ? L30333.isColSpan(elm) : 1;
+                var spanedCols = Math.floor($(elm).width() / $(aChip).outerWidth())
 
-            return aChipHgt * Math.ceil(hasChips / spanedCols);
+                return aChipHgt * Math.ceil(hasChips / spanedCols);
+            }
+            else {
+                return 0
+            }
         }
 
         /**
@@ -824,7 +820,7 @@ $(function () {
     // 来店情報取得
     var p = L30333.loadAllVisitor()
     p.done(function () {
-        L30333.checkScrollBtn(".area-chips")
+        L30333.checkAllScrollButton()
     })
 
     // 自動リフレッシュ有効
@@ -986,13 +982,13 @@ $(function () {
         //クリック要素をキャッシュ
         var $self = $(this);
         //現在のスクロール量を取得
-        var isY = $self.siblings(".area-chips").scrollTop();
+        var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
         var doneY = ((isY - L30333.moveY) > 0) ? isY - L30333.moveY : 0;
         //スクロール処理
-        $self.siblings(".area-chips").scrollTop(doneY);
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
         //スクロールボタン表示確認
-        L30333.dispScrollBtn($self.siblings(".area-chips"));
+        L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE));
 
         e.stopPropagation()
     });
@@ -1002,13 +998,13 @@ $(function () {
         //クリック要素をキャッシュ
         var $self = $(this);
         //現在のスクロール量を取得
-        var isY = $self.siblings(".area-chips").scrollTop();
+        var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
         var doneY = isY + L30333.moveY;
         //スクロール処理
-        $self.siblings(".area-chips").scrollTop(doneY);
+        $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
         //スクロールボタン表示確認
-        L30333.dispScrollBtn($self.siblings(".area-chips"));
+        L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE));
 
         e.stopPropagation()
     });

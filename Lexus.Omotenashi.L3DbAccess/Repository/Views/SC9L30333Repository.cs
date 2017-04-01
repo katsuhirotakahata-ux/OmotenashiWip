@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
              @"-- 来店者情報取得(SC9L30333)
                SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID
                     , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人)
-                    , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
+                    , L240V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
                     , L240V.KN_OKYAKUSE        --お客様名カナ姓
                     , L240V.KN_OKYAKUME        --お客様名カナ名
                     , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
@@ -100,9 +100,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                    ON L240V.CD_KAISYA = L306T.CD_KAISYA 
                   AND L240V.CD_VCL    = L306T.CD_VCL
                   AND L240V.CD_RTT    = L306T.CD_RTT
-                 LEFT JOIN TVWL241V L241V
-                   ON L241V.CD_RTT    = L310T.CD_RTT
-                  AND L241V.CD_CSTMR  = L301T.CD_CSTMR
                  LEFT JOIN TVWL315T L315T
                    ON L240V.CD_RTT    = L315T.CD_RTT
                   AND L315T.KB_DELETE = '0'
