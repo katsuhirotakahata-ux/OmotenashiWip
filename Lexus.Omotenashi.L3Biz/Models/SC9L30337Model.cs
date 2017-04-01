@@ -96,7 +96,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime InTime { get; set; }
 
         /// <summary>
-        /// 引渡予定・戻り時間
+        /// 戻り時間
+        /// </summary>
+        public DateTime? RetTime { get; set; }
+
+        /// <summary>
+        /// 引渡予定
         /// </summary>
         public DateTime? OutTime { get; set; }
 
@@ -114,6 +119,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 次回呈茶時間
         /// </summary>
         public DateTime? NextTeaTime { get; set; }
+
+        /// <summary>
+        /// 作業チェックフラグ
+        /// </summary>
+        public bool IsWork { get; set; }
 
         /// <summary>
         /// 作業完了チェックフラグ
