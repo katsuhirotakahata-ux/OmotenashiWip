@@ -221,9 +221,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <returns></returns>
         public string Update(SC9L00242Model data)
         {
+            var watch = Stopwatch.StartNew();
             try
             {
-                var watch = Stopwatch.StartNew();
                 if (data == null)
                 {
                     Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -261,6 +261,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return "";
+            }
+            catch (ApplicationException appEx)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                return "({" + "\"ResultCode\":" + "\"7000\"" + ",\"Message\":\"" + Message[Msg.MSG20115001] + "\"" + "})";
             }
             catch (Exception e)
             {
