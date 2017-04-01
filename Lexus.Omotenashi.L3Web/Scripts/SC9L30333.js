@@ -464,24 +464,19 @@ var L30333Const
             //現在のスクロール量
             var isY = $elm.scrollTop();
             //スクロール分を含めたの高さ
-            var selfHgt = L30333.getChipsHgt(elm)
-            //ボタンの削除
-            $elm.find(".scrollArrowDown").hide()
-            $elm.find(".scrollArrowUp").hide()
+            //var selfHgt = L30333.getChipsHgt(elm)
+            var selfHgt = elm.scrollHeight
 
             //条件を満たしたボタンを表示
-            if (isY != 0) $elm.find(".scrollArrowUp").show()
-            if ((isY + limitHgt) <= selfHgt) $elm.find(".scrollArrowDown").show()
-        },
+            if (isY != 0)
+                $elm.find(".scrollArrowUp").show()
+            else
+                $elm.find(".scrollArrowUp").hide()
 
-        /**
-         * テーブルカラムの結合数を算出
-         * @param  {String or Object} elm - チップの先祖要素
-         *                                 jQueryのセレクタになるもの
-         * @return {Number} カラムの結合数
-         */
-        isColSpan: function (elm) {
-            return $(elm).closest("td").attr("colspan");
+            if ((isY + limitHgt) < selfHgt)
+                $elm.find(".scrollArrowDown").show()
+            else
+                $elm.find(".scrollArrowDown").hide()
         },
 
         /**
@@ -498,7 +493,6 @@ var L30333Const
                 var aChip = $(elm).find("." + L30333Const.C_CLASS_CHIP)[0];
                 //チップ1つの高さを確認
                 var aChipHgt = $(aChip).outerHeight(true);
-                aChipHgt = (hasChips) ? aChipHgt : 0;
                 //カラムの結合数を確認
                 //var spanedCols = (L30333.isColSpan(elm)) ? L30333.isColSpan(elm) : 1;
                 var spanedCols = Math.floor($(elm).width() / $(aChip).outerWidth())
@@ -882,8 +876,10 @@ $(function () {
             if (areaCd == '02') {
                 var p = L30333.openReturnTimeInputDlg()
                 p.done(function () {
-                    L30333Biz.setReturnTime(id, L30333.time)
-                    L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                    var d = L30333Biz.setReturnTime(id, L30333.time)
+                    d.done(function () {
+                        L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                    })
                 })
             }
             else {
@@ -981,7 +977,7 @@ $(function () {
     //スクロール上ボタン　押下時処理
     $(".scrollArrowUp").on("click", function (e) {
         //クリック要素をキャッシュ
-        var $self = $(this);
+        var $self = $(e.target);
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
@@ -989,7 +985,8 @@ $(function () {
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
         //スクロールボタン表示確認
-        L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE));
+        //L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE))
+        L30333.checkAllScrollButton()
 
         e.stopPropagation()
     });
@@ -997,7 +994,7 @@ $(function () {
     //スクロール下ボタン　押下時処理
     $(".scrollArrowDown").on("click", function (e) {
         //クリック要素をキャッシュ
-        var $self = $(this);
+        var $self = $(e.target);
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
@@ -1005,7 +1002,8 @@ $(function () {
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
         //スクロールボタン表示確認
-        L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE));
+        //L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE))
+        L30333.checkAllScrollButton()
 
         e.stopPropagation()
     });
