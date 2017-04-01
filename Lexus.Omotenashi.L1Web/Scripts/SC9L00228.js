@@ -61,6 +61,12 @@ SC9L00228.purposeSmb = null;
 SC9L00228.washWaitTime = 0;
 
 /**
+ * 変更前来店目的コード
+ */
+SC9L00228.oldMokutekiCd = '';
+
+
+/**
  * データを一括で読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -387,6 +393,9 @@ SC9L00228.setData = function(data) {
   SC9L00228.mokutekiMasterList = data.MokutekiMasterList;
   SC9L00228.timeInterval = data.TimeInterval;
   SC9L00228.washWaitTime = data.WashWaitTime;
+  if (data.PurposeList.length > 0) {
+    SC9L00228.oldMokutekiCd = data.PurposeList[0].CdMokutekiOld;
+  }
   SC9L00228.initPurposeButton(data);
   SC9L00228.initOtherButtons(data.OtherMokutekiMasterList);
 
@@ -814,6 +823,7 @@ SC9L00228.getCommonPurposeData = function() {
   data.CdTenpo = SC9L00228.tenpoCd;
   data.CdCstmr = SC9L00228.cstmrCd ? SC9L00228.cstmrCd : 0;
   data.CdVcl = SC9L00228.vclCd ? SC9L00228.vclCd : 0;
+  data.CdMokutekiOld = SC9L00228.oldMokutekiCd;
 
   // 来店日取得
   SC9L00228.getRaitenDateTime(data);

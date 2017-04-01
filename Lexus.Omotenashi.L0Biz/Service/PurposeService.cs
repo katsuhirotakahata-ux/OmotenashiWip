@@ -136,6 +136,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             purpose.DdRaiten = dto.DtYoyaku;
             purpose.TmRaiten = dto.TmYotei;
             purpose.CdMokuteki = dto.CdMokuteki;
+            purpose.CdMokutekiOld = dto.CdMokuteki;
             purpose.MjMokua = dto.MjMokua;
             purpose.MjMokup = dto.MjMokup;
             purpose.DdModori = dto.DdHkyotei;
@@ -174,6 +175,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             purpose.DdRaiten = dto.DtKenti.ToString("yyyyMMdd");
             purpose.TmRaiten = dto.DtKenti.ToString("HHmm");
             purpose.CdMokuteki = dto.CdUmokuteki;
+            purpose.CdMokutekiOld = dto.CdUmokuteki;
             purpose.MjMokua = dto.MjUmokuteki;
             purpose.MjMokup = dto.MjUmokuteki;
             purpose.KbMatigaisyutu = dto.KbUmatigaisyutu;
@@ -316,6 +318,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.TmUmodori = purpose.TmModori;
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
+
+            if (purpose.CdMokuteki != purpose.CdMokutekiOld)
+            {
+                ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
+            }
         }
     }
 }
