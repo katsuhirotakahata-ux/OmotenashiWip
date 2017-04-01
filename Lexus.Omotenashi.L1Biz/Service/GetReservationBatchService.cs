@@ -683,6 +683,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.TM_SGYOED = dto.DT_SIYOED.Value.ToString("HHmm");
             }
 
+            //使用者登録
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            OmotenashiKokyakuModel siyosya = new OmotenashiKokyakuModel(); 
+            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
+            {
+                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
+            }
+            if (siyosya != null){
+                update.MjSiyosya = siyosya.KjOkyakum;
+            }
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             this.DbContext.Updreservation.UpdReservation(update);
 
@@ -745,8 +755,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         break;
                 }
             }
-
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             
             //お客様属性登録
             l0Context.OmotenashiKokyakuService.SetKyakuzokusei(update.CdKaisya, update.CdTenpo, dto.CDSRCSYS.ToString(), dto.KBSYRYSKBT, dto.CDHANKAISY, dto.CDHANTENPO, dto.CDSTAFFTEN, update.MjSyamei, decimal.Parse(update.CdCstmr));
@@ -1002,11 +1010,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
-            //使用者登録
-            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(dto.CDOKYAKU))
-            {
-                dto.MJSIYOSYA = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(dto.CdKaisya, dto.CDVCL.Value, dto.CDCSTMR.Value, dto.CDOKYAKU, dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI, dto.KJOKYAKUM1, dto.KJOKYAKUM2, dto.MJSIYOSYA).KjOkyakum;
-            }
             dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
 
