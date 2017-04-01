@@ -108,6 +108,14 @@ $(function () {
                 contentType: 'application/json',
                 data: JSON.stringify(data),
                 success: function (data) {
+                    data = eval(data);
+                    if (data.ResultCode != 'OK') {
+                        alert(data.Message);
+                    }
+                    CloseLoading();
+                    ClosePopUp(true);
+                },
+                error: function (data) {
                     CloseLoading();
                     ClosePopUp(true);
                 }
@@ -315,6 +323,15 @@ function LoadLinkedFaceChipData(displayMode) {
         data: postParam,
         success: function (data) {
             $(".features-listbox").html(data);
+            if (customerList != null) {
+                for (var i = 0; i < customerList.KyakuList.length; i++) {
+                    $(".features-listbox li").each(function () {
+                        if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[i].KaoTutiId.toString()) {
+                            $(this).find("#DrinkCdList").val(customerList.KyakuList[i].DrinkCdList);
+                        }
+                    });
+                }
+            }
             $("#LinkedListLoading").hide();
             SetZokugaraKubun();
         }

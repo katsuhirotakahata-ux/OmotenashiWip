@@ -762,14 +762,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
             }
-
+            
             // サービス飛び込みとの紐付け
-            update.CdRtt = this.DbContext.GetReservationBatch.GetWalkInServiceId(update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl);
-            if (!string.IsNullOrEmpty(update.CdRtt))
+            if (update.DtYoyaku == DateTime.Now.ToString("yyyyMMdd"))
             {
-                update.CdStatus = "02";
-                this.DbContext.Updreservation.SetWalkInService(update);
-                this.DbContext.Updreservation.UpdReservation(update);
+                update.CdRtt = this.DbContext.GetReservationBatch.GetWalkInServiceId(update.CdKaisya, update.CdTenpo, update.CdCstmr, update.CdVcl);
+                if (!string.IsNullOrEmpty(update.CdRtt))
+                {
+                    update.CdStatus = "02";
+                    this.DbContext.Updreservation.SetWalkInService(update);
+                    this.DbContext.Updreservation.UpdateReservationStatus(update);
+                }
             }
         }
 
