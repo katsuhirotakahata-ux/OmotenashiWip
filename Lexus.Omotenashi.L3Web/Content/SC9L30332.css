@@ -10,7 +10,7 @@
 .TFloorHeader {
     text-align:center;
     height:40px;
-    background-image:url(/Image/SC9L30332/AreaHeader1.png);
+    background-image:url(../Image/SC9L30332/AreaHeader1.png);
     background-size: cover;
     border-radius:1px;
     cursor:default;
