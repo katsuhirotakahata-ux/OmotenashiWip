@@ -511,7 +511,7 @@ var L30332Const;
                                 });
                                 break;
                             case 3:  // 再呈茶指示
-                                L30337.SetTeicyaResponce(rtt, ChipNo);
+                                L30337.setCheckWarning(rtt, ChipNo, reportKb);
                                 break;
                         }
                         break;
@@ -615,12 +615,12 @@ var L30332Const;
 
                 case L30337Const.WARNING_TYPE.C_COMPLETED:
                     // 作業完了報告
-                    L30332Biz.SetWorkStatus(id, "0", "1");
+                    L30332Biz.SetWorkStatus(id, "0", "1", chipno);
                     break;
 
                 case L30337Const.WARNING_TYPE.C_DELAYED:
                     // 作業遅延報告
-                    L30332Biz.SetWorkStatus(id, "1", "0");
+                    L30332Biz.SetWorkStatus(id, "1", "0", chipno);
                     break;
 
                 case L30337Const.WARNING_TYPE.C_TEA_TIME:
@@ -1167,13 +1167,14 @@ var L30332Const;
         },
 
         /* 作業報告登録 */
-        SetWorkStatus: function (arttId, adelay, acomp) {
+        SetWorkStatus: function (arttId, adelay, acomp, achipno) {
 
             L3Common.post(L30332Model.Setting.Action.SetWorkStatus,
                           {
                               rttId: arttId,
                               delay: adelay,
-                              comp: acomp
+                              comp: acomp,
+                              chipno: achipno
                           },
                           function (data, textStatus, xhr) {
                               if (data != "0") {
