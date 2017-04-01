@@ -636,6 +636,9 @@ var L30332Const;
          */
         onbtnChipClickDeatail: function (id, chipno, type) {
 
+            // ロードパネルを出す
+            L3Common.Loading();
+
             // 詳細画面を表示する
             SC9L00243.Show(id, chipno,
                 location.href,
@@ -649,6 +652,9 @@ var L30332Const;
          * 詳細画面のロードが終わった時の処理
          */
         detailLoadComp: function () {
+
+            // ロードパネルを消す
+            L3Common.LoadComplete();
         },
 
         /**
