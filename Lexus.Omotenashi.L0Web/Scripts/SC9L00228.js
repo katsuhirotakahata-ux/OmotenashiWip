@@ -1071,7 +1071,7 @@ SC9L00228.getPurposeDataCarwash = function() {
     if ($('#carwash-gaisyutu').hasClass(SC9L00228.ACTIVE_CLASS)) {
       // 外出
       data.KbMatigaisyutu = '2'
-      var datetime = $('#pusereturntime-value').val();
+      var datetime = $('#carwashreturntime-value').val();
       data.DdModori = datetime.substr(0, 4) + datetime.substr(5, 2) + datetime.substr(8, 2);
       data.TmModori = datetime.substr(11, 2) + datetime.substr(14, 2);
     }
