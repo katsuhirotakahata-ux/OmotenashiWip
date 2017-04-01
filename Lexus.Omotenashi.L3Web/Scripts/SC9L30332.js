@@ -635,7 +635,7 @@ var L30332Const;
             // 詳細画面を表示する
             SC9L00243.Show(id, chipno,
                 location.href,
-                "1", "1", "1", "1", "1", "1",
+                "1", "2", "1", "1", "1", "2",
                 L30332.detailLoadComp,
                 L30332.detailRegist,
                 L30332.detailCancel);
