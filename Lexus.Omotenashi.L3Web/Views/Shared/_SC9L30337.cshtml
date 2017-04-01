@@ -45,7 +45,8 @@
     data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-customer-no="@Model.CustomerNo" data-chip-type="@Model.ChipType"
     data-floor-code="@Model.FloorCode" data-area-code="@Model.AreaCode" data-table-no="@Model.TableNo"
     data-completed="@Model.IsCompleted" data-in-time="@inTime" data-out-time="@outTime" data-tea-time="@teaTime" data-sc-code="@Model.ScCode"
-    data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime" data-companion-count="@Model.Companions.Count()">
+    data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime" data-companion-count="@Model.Companions.Count()"
+    data-isWork="@Model.IsWork">
     <div class="L30337-divChipSub">
         <table class="L30337-tblChip">
             <tr>
@@ -101,38 +102,9 @@
         </div>
     </div>
     <img class="L30337-imgCheck@((Model.IsCompleted && Model.IsCheckCompleted) ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
-    <div class="L30337-divWarning@((0 < warningType) ? "" : " L30337-hidden")">
+    <div class="L30337-divWarning@((0 < warningType && Model.IsWork) ? "" : " L30337-hidden")">
         <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
         <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>
         <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
     </div>
-
-@*    @if (1 < Model.Companions.Count())
-    {
-        <div class="L30337-divCompanionList L30337-displayNone">
-            <table>
-                <tr>
-                    <td>
-                        <div class="L30337-divSubCompanionList">
-                            <table class="L30337-tblCompanionList">
-                                <tr>
-
-                                    @foreach (var companion in Model.Companions)
-                                    {
-                                        var path = (string.IsNullOrEmpty(companion.ImagePath)) ? Lexus.Omotenashi.L3Biz.Common.PgConst.NO_IMAGE : companion.ImagePath;
-                                        <td>
-                                            <img class="L30337-imgCompanionIcon" src="@path" alt="顔写真" data-customer-no="@companion.CustomerNo" />
-                                        </td>
-                                    }
-                                </tr>
-                            </table>
-                        </div>
-                    </td>
-                    <td class="L30337-tdCompanionClose">
-                        <img class="L30337-imgClose" src="/Image/SC9L30337/close.png" draggable="false" />
-                    </td>
-                </tr>
-            </table>
-        </div>   
-    }*@
 </div>
