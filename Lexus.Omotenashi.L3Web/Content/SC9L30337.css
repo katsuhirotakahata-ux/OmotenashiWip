@@ -242,6 +242,7 @@
     border-radius: 5px;
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
+    z-index: 30;
 }
 .L30337-divSubCompanionList {
     flex: 0 1 auto;

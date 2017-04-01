@@ -114,7 +114,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                                FROM TVWL241V L241V
                                LEFT JOIN TVWL301T L301T
                                  ON L241V.CD_CSTMR = L301T.CD_CSTMR
-                                AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN
+                                AND TO_CHAR(L301T.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN
                                 AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN
                               GROUP BY L241V.CD_RTT ) COMPANION
                    ON L240V.CD_RTT = COMPANION.CD_RTT

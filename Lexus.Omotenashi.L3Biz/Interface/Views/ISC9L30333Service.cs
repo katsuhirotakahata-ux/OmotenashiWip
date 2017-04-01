@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        int RegistOutside(CommonParameter cp, RegistOutside ro);
+        int RegistOutside(CommonParameter cp, RegistOutside ro, string chipType);
 
         /// <summary>
         /// チップコピー
