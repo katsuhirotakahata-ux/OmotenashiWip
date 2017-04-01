@@ -550,6 +550,7 @@ var L30332Const;
                         var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
                             images.draggable({
+                                appendTo : 'body',
                                 cursor: 'copy',
                                 helper: 'clone',
                                 scroll: false,
