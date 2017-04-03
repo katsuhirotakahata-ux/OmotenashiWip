@@ -24,6 +24,33 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 受付ステータスを取得します。
+        /// </summary>
+        /// <param name="cdRtt"></param>
+        /// <returns></returns>
+        private string GetUketukeStatus(decimal cdRtt)
+        {
+            string sql =
+                "SELECT CD_UKEST "
+              + "FROM TVWL225T "
+              + "WHERE CD_RTT = :CD_RTT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_RTT", cdRtt);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 1)
+            {
+                return dt.Rows[0].Field<string>(0);
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// ご用命リストを取得します
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
@@ -32,10 +59,18 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
-        /// <param name="dispMode">予約画面:1, 退店後の受付画面:2</param>
         /// <returns>ご用命リスト</returns>
-        public List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, int dispMode)
+        public List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl)
         {
+            bool taiten = false;
+            if (cdRtuke != 0)
+            {
+                if (GetUketukeStatus(cdRtuke) == "60")
+                {
+                    taiten = true;
+                }
+            }
+
             StringBuilder sql = new StringBuilder();
             sql.AppendLine("SELECT CD_GYMELIST");
             sql.AppendLine("     , CD_RTUKE");
@@ -44,48 +79,60 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , CD_STATUS");
             sql.AppendLine("     , CD_SKSIKINO");
             sql.AppendLine("  FROM TVWL021T");
-
-            DbCommand command = this.Connection.CreateCommand();
-
-            // 開いた画面で取得する条件を変更する
-            if (dispMode == 1)
+            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
+            sql.AppendLine("   AND CD_VCL = :CD_VCL");
+            if (taiten)
             {
-                sql.AppendLine("WHERE CD_YOYAKU = :CD_YOYAKU");
-                command.Add(":CD_YOYAKU", cdYoyaku);
+                // 退店済み
+                sql.AppendLine("   AND CD_RTUKE = :CD_RTUKE");
             }
-            else if (dispMode == 2)
+            else if (cdYoyaku != 0 && cdRtuke == 0)
             {
-                sql.AppendLine("WHERE CD_RTUKE = :CD_RTUKE");
-                command.Add(":CD_RTUKE", cdRtuke);
+                // 予約画面
+                sql.AppendLine("   AND CD_YOYAKU = :CD_YOYAKU");
+            }
+            else if (cdYoyaku == 0 && cdRtuke != 0)
+            {
+                // 予約の無い来店
+                sql.AppendLine("   AND CD_YOYAKU IS NULL AND CD_RTUKE IS NULL");
             }
             else
             {
-                sql.AppendLine("WHERE (   CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("      AND CD_TENPO = :CD_TENPO");
-                sql.AppendLine("      AND CD_CSTMR = :CD_CSTMR");
-                sql.AppendLine("      AND CD_VCL = :CD_VCL");
-                sql.AppendLine("      AND CD_RTUKE IS NULL)");
-                command.Add(":CD_KAISYA", cdKaisya);
-                command.Add(":CD_TENPO", cdTenpo);
-                command.Add(":CD_CSTMR", cdCstmr);
-                command.Add(":CD_VCL", cdVcl);
-                if (cdYoyaku != 0)
-                {
-                    sql.AppendLine("   OR CD_YOYAKU = :CD_YOYAKU");
-                    command.Add(":CD_YOYAKU", cdYoyaku);
-                }
-                if (cdRtuke != 0)
-                {
-                    sql.AppendLine("   OR CD_RTUKE = :CD_RTUKE");
-                    command.Add(":CD_RTUKE", cdRtuke);
-                }
+                // 予約の有る来店
+                sql.AppendLine("   AND ((CD_YOYAKU = :CD_YOYAKU)");
+                sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL))");
             }
-
             sql.AppendLine("  AND CD_STATUS = :CD_STATUS");
             sql.AppendLine("ORDER BY CD_GYMELIST");
-            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
 
+            DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":CD_VCL", cdVcl);
+            if (taiten)
+            {
+                // 退店済み
+                command.Add(":CD_RTUKE", cdRtuke);
+            }
+            else if (cdYoyaku != 0 && cdRtuke == 0)
+            {
+                // 予約画面
+                command.Add(":CD_YOYAKU", cdYoyaku);
+            }
+            else if (cdYoyaku == 0 && cdRtuke != 0)
+            {
+                // 予約の無い来店
+            }
+            else
+            {
+                // 予約の有る来店
+                command.Add(":CD_YOYAKU", cdYoyaku);
+            }
+            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
 
             var dt = new DataTable();
             this.Fill(dt, command);
@@ -148,8 +195,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
-            command.Add(":CD_YOYAKU", cdYoyaku);
-            command.Add(":CD_RTUKE", cdRtuke);
+            command.Add(":CD_YOYAKU", cdYoyaku == 0 ? DBNull.Value : (object)cdYoyaku);
+            command.Add(":CD_RTUKE", cdRtuke == 0 ? DBNull.Value : (object)cdRtuke);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
@@ -175,8 +222,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "UPDATE TVWL021T "
-              + "   SET CD_RTUKE = :CD_RTUKE "
-              + "     , CD_STATUS = :CD_STATUS "
+              + "   SET CD_STATUS = :CD_STATUS "
               + "     , DT_KOSIN = SYSDATE "
               + "     , CD_KSNSYA = :CD_KSNSYA "
               + "     , CD_KSNKINO = :CD_KSNKINO "
@@ -184,7 +230,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
-            command.Add(":CD_RTUKE", cdRtuke);
             command.Add(":CD_STATUS", cdStatus);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
