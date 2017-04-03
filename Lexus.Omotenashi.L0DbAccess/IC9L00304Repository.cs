@@ -32,6 +32,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql = "SELECT TRIM(CD_PROCESS) AS CD_PROCESS "
                        + "     , MJ_PROCESS "
                        + "     , NO_DISPODR "
+                       + "     , KB_NOTICE "
                        + "  FROM TVWL019M "
                        + " WHERE CD_KAISYA = :CD_KAISYA "
                        + "   AND CD_TENPO = :CD_TENPO "

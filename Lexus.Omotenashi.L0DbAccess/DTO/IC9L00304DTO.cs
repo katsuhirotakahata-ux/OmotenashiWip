@@ -26,5 +26,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("NO_DISPODR")]
         public string NoDispodr { get; set; }
+
+        /// <summary>
+        /// 通知フラグ
+        /// </summary>
+        [Column("KB_NOTICE")]
+        public string KbNotice { get; set; }
     }
 }
