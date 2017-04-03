@@ -90,8 +90,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", vclCd);
             command.Add(":CD_CSTMR", cstmrCd);
             command.Add(":KB_ZOKUGARA", "0"); // ご本人
-            command.Add(":CD_TENPO", tenpoCd);
-   
+            command.Add(":CD_TENPO", tenpoCd.PadRight(3));
+
             this.Fill(dt, command);
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
@@ -243,7 +243,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, command);
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
-            
+
             // 前回来店情報を取得
             dto = GetLastRaitenInfo(dto);
 
