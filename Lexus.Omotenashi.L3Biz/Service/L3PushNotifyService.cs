@@ -577,12 +577,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.RTT_CD] = rtt.ToString();
             param[PushNotify.CHIP_NO] = noChip.ToString();
 
-            // 駐車エリア管理へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
-            wPush = SendNotify(pushId, funcId, cmnKey, param);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
             // お客様行先管理へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
             wPush = SendNotify(pushId, funcId, cmnKey, param);
@@ -600,12 +594,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
             #endregion お見送り通知
-
-            // 来店受付管理画面へ通知送信
-            pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
-            wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
 
             return ret;
         }
