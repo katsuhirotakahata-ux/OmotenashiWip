@@ -234,12 +234,9 @@ SC9L00243.callOC9L00216 = function () {
 closePopup = function () {
     $('#SC9L00243_Teicya_popup').fadeOut('fast');
     setTimeout(function () {
-        $('body').append('<div id="work-text-parent" style="position:absolute;top:9000px;"><input id="work-text" style="height:1px;width:1px;font-size:1pt;" type="text" /></div>');
-        $('#work-text').focus();
-        $('#work-text-parent').remove("");
         $('#SC9L00243_Teicya_panel').remove("");
         $('#SC9L00243_Teicya_popup').remove("");
-    }, 200);
+    }, 10);
 
     $('#overlay').hide();
 
@@ -419,6 +416,8 @@ $(function () {
         } else {
             $('#okonomiView').css('display', 'none');
             $('#okonomiEdit').css('display', '');
+            $('#okonomiEdit').focus();
+            document.getElementById("okonomiEdit").value += '';
         }
     });
 

@@ -416,6 +416,8 @@ $(function () {
         } else {
             $('#okonomiView').css('display', 'none');
             $('#okonomiEdit').css('display', '');
+            $('#okonomiEdit').focus();
+            document.getElementById("okonomiEdit").value += '';
         }
     });
 
