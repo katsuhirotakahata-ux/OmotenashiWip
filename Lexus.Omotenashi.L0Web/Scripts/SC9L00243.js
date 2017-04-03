@@ -120,6 +120,12 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
                     SC9L00242.Hide();
                 }
 
+                // 呈茶実績登録
+                if ($('#SC9L00243_Teicya_popup').is(':visible')) {
+                    // 表示中の場合は閉じる
+                    closePopup();
+                }
+
                 // オーバーレイ表示中の場合は非表示へ
                 if ($('#overlay').is(':visible')) {
                     $('#overlay').hide();
