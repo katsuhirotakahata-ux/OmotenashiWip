@@ -228,19 +228,7 @@ var L30333Const
          * 警告表示切替
          */
         setWarning: function (id, no, state) {
-            var chip = L30333.getChipElement(id, no)
-            switch (state) {
-                case '0':   // 作業完了
-                    chip.data('check-completed', 'True')
-                    break;
-                case '1':   // 作業遅延
-                    chip.data('check-delayed', 'True')
-                    break;
-                case '2':   // 再呈茶
-                    chip.data('check-tea-time', 'True')
-                    break;
-            }
-            L30337.setWarning(chip)
+            L30337.setCheckWarning(id, no, parseInt(state) + 1)
         },
 
         /**
