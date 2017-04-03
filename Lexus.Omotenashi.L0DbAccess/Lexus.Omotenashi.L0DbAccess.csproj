@@ -54,6 +54,7 @@
     <Compile Include="DTO\ReceptionCompletionDTO.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="DTO\CarColorMasterDTO.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
@@ -70,6 +71,7 @@
     <Compile Include="Interface\ISC9L00242Repository.cs" />
     <Compile Include="Interface\ITransferOfRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
+    <Compile Include="Interface\IChangeUtilityRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
     <Compile Include="PurposeRepository.cs" />
@@ -171,6 +173,7 @@
     <Compile Include="VisitorRepository.cs" />
     <Compile Include="SC9L00225Repository.cs" />
     <Compile Include="DetailCommonHeaderRepository.cs" />
+    <Compile Include="ChangeUtilityRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
