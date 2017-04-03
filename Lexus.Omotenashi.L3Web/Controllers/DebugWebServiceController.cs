@@ -55,7 +55,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult SendPush(string tutiId, string kaisya, string tenpo, 
                                      string rtt, string scset, 
                                      string befArea, string aftrArea, string chip, string floor,string area,
-                                     string kbchip, string acptCounter, string reportkb, string scName, string scdiv)
+                                     string kbchip, string acptCounter, string reportkb, string scName, string scdiv,
+            string bfloor, string afloor, string table)
         {
             string ret = "OK";
             try 
@@ -94,6 +95,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     param[PushNotify.MJ_SCNAME] = scName;
                 if (scdiv != null)
                     param[PushNotify.KB_SETSC] = scdiv;
+                if (bfloor != null)
+                    param[PushNotify.MOVE_PREV_TENPO_FLOOR] = bfloor;
+                if (afloor != null)
+                    param[PushNotify.MOVE_NEXT_TENPO_FLOOR] = afloor;
+                if (table != null)
+                    param[PushNotify.TABLE_NO] = table;
                 
                 
                 var context = new L0ServiceContext("Debug", this.Context);

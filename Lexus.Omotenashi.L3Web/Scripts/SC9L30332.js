@@ -158,6 +158,10 @@ var L30332Const;
         DragChipData: {
         },
 
+        /* ドラッグデータ(L337Model) */
+        drgData: {
+        },
+
         /* 外出戻り時間 */
         outTime: ""
 
@@ -475,7 +479,7 @@ var L30332Const;
                         var targetTFloor = [];
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                            var target = this.getAttribute('floor-code');
+                            var target = this.getAttribute('data-floor-code');
 
                             if ($.inArray(target, targetTFloor) == -1) {
                                 targetTFloor.push(target);
@@ -507,7 +511,7 @@ var L30332Const;
                                 });
                                 break;
                             case 3:  // 再呈茶指示
-                                L30337.SetTeicyaResponce(rtt, ChipNo);
+                                L30337.setCheckWarning(rtt, ChipNo, reportKb);
                                 break;
                         }
                         break;
@@ -611,12 +615,12 @@ var L30332Const;
 
                 case L30337Const.WARNING_TYPE.C_COMPLETED:
                     // 作業完了報告
-                    L30332Biz.SetWorkStatus(id, "0", "1");
+                    L30332Biz.SetWorkStatus(id, "0", "1", chipno);
                     break;
 
                 case L30337Const.WARNING_TYPE.C_DELAYED:
                     // 作業遅延報告
-                    L30332Biz.SetWorkStatus(id, "1", "0");
+                    L30332Biz.SetWorkStatus(id, "1", "0", chipno);
                     break;
 
                 case L30337Const.WARNING_TYPE.C_TEA_TIME:
@@ -632,6 +636,9 @@ var L30332Const;
          */
         onbtnChipClickDeatail: function (id, chipno, type) {
 
+            // ロードパネルを出す
+            L3Common.Loading();
+
             // 詳細画面を表示する
             SC9L00243.Show(id, chipno,
                 location.href,
@@ -645,6 +652,9 @@ var L30332Const;
          * 詳細画面のロードが終わった時の処理
          */
         detailLoadComp: function () {
+
+            // ロードパネルを消す
+            L3Common.LoadComplete();
         },
 
         /**
@@ -758,25 +768,8 @@ var L30332Const;
                 greeedy: false,
                 drop: function (event, ui) {
 
-                    var id = event.target.getAttribute('data-id');
-                    if (ui.helper.hasClass('L30337-divChip')) {
-
-                        var chip = $(event.target)
-                        var attr = L30337.getChipCustomAttributes(chip)
-
-                        if (L30332Model.DragMode == 'Merge' &&
-                            attr.chipType == '1' &&
-                            L30337Model.draggingData.chipkb == '2' &&
-                            attr.id == L30337Model.draggingData.rttId) {
-                            L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.floorCode, attr.areaCode)
-                        }
-
-                    } else {
-                        // SC紐づけ
-                        var scCode = L30332Model.DragScData.ScCode;
-                        L30332Biz.SetStaffBind(id, scCode);
-                        L30332Model.DragScData.ScCode = "";
-                    }
+                    // お客様チップにドロップされた時の処理
+                    L30332.setChipDroped(event, ui);
 
                     event.stopPropagation();
                 },
@@ -792,8 +785,76 @@ var L30332Const;
             });
         },
 
+        // お客様チップにドロップされた時の処理
+        setChipDroped: function (event, ui) {
+
+            // ターゲット
+            var attr = L30337.getChipCustomAttributes($(event.target))
+
+            if (ui.helper.hasClass('L30337-divChip')) {
+
+                var wId = L30337Model.draggingData.rttId;                         // 来店通知
+                var wNo = L30337Model.draggingData.chipNo;                        // チップNo
+                var wOrgTFloor = L30337Model.draggingData.floorCd;                // 移動前フロアコード
+                var wOrgTArea = L30337Model.draggingData.areaCd;                  // 移動前エリアコード
+
+                // 一時保存
+                L30332Model.DragChipData = {
+                    id: wId, no: wNo,
+                    orgTFloor: wOrgTFloor, orgTArea: wOrgTArea,
+                    dstTFloor: attr.floorCode, dstTArea: attr.areaCode,
+                }
+
+                // ドロップされた側がメインで同じ来店通知IDの時
+                if (L30332Model.DragMode == 'Merge' &&
+                    attr.chipType == '1' &&
+                    L30337Model.draggingData.chipkb == '2' &&
+                    attr.id == L30337Model.draggingData.rttId) {
+
+
+                    var dlg = $('#L30332-confirm-dialog').dialog({
+                        dialogClass: 'L30332-dialog-frame',
+                        title: 'Confirm',
+                        resizable: false,
+                        height: 'auto',
+                        width: 400,
+                        modal: true,
+                        buttons: {
+                            'いいえ': function () {
+                                if (L30332Model.DragChipData.orgTFloor != L30332Model.DragChipData.dstTFloor) {
+                                    // チップを移動する
+                                    L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
+                                                             L30332Model.DragChipData.no,
+                                                             L30332Model.DragChipData.orgTFloor,
+                                                             L30332Model.DragChipData.orgTArea,
+                                                             L30332Model.DragChipData.dstTFloor,
+                                                             L30332Model.DragChipData.dstTArea,
+                                                             "0", null);
+                                }
+                                $(this).dialog('close');
+                            },
+                            'はい': function () {
+                                // チップを統合する
+                                L30332Biz.SetMergeChip(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo, attr.cutomerNo, attr.floorCode, attr.areaCode)
+                                $(this).dialog('close');
+                            }
+                        }
+                    });
+
+                }
+            } else {
+                // SC紐づけ
+                var scCode = L30332Model.DragScData.ScCode;
+                L30332Biz.SetStaffBind(attr.id, scCode);
+                L30332Model.DragScData.ScCode = "";
+            }
+        },
+
         // ドラッグスタートした時に337Modelに入れ込む
         memChipDragStart: function (target) {
+
+            //L337のモデルをセット
+            L30332Model.drgData = L30337.getChipCustomAttributes($(target));
 
             L30337Model.draggingData.chipkb = L30332.GetChipParameter(target, 'data-chip-type');
             L30337Model.draggingData.rttId = L30332.GetChipParameter(target, 'data-id');
@@ -802,6 +863,7 @@ var L30332Const;
             L30337Model.draggingData.areaCd = L30332.GetChipParameter(target, 'data-area-code');
             L30337Model.draggingData.cstmrId = L30332.GetChipParameter(target, 'data-customer-no');
             L30337Model.draggingData.scCd = L30332.GetChipParameter(target, 'data-sc-code');
+
         },
 
         GetChipParameter: function (selector, targetId) {
@@ -1111,13 +1173,14 @@ var L30332Const;
         },
 
         /* 作業報告登録 */
-        SetWorkStatus: function (arttId, adelay, acomp) {
+        SetWorkStatus: function (arttId, adelay, acomp, achipno) {
 
             L3Common.post(L30332Model.Setting.Action.SetWorkStatus,
                           {
                               rttId: arttId,
                               delay: adelay,
-                              comp: acomp
+                              comp: acomp,
+                              chipno: achipno
                           },
                           function (data, textStatus, xhr) {
                               if (data != "0") {

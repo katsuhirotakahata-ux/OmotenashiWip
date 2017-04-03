@@ -1028,10 +1028,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             CHIP_INFO_DTO chipInfo = this.DbContext.L3PushNotify.GetChipInfo(cp.cdKaisya, cp.cdTenpo, rtt, noChip);
 
             // 駐車エリア管理へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
-            wPush = SendNotifyCommon(pushId, funcId, cp, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
+            //pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
+            //wPush = SendNotifyCommon(pushId, funcId, cp, rtt);
+            //if (wPush.Result == PushNotify.ERR)
+            //    ret.SetErrId(pushId);
 
             // お客様行先管理へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
