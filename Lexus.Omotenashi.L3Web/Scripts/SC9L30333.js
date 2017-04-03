@@ -174,14 +174,7 @@ var L30333Const
                 var aOutTime = a.getAttribute('data-out-time')
                 var bOutTime = b.getAttribute('data-out-time')
                 if (aOutTime != bOutTime) {
-                    if ("" == aOutTime && "" == bOutTime) {
-                        // 両方引渡が空の場合は受付日時を比較
-                        var aInTime = a.getAttribute('data-in-time')
-                        var bInTime = b.getAttribute('data-in-time')
-                        return (new Date(aInTime)).getTime() -
-                               (new Date(bInTime)).getTime()
-                    }
-                    else if ("" == bOutTime)
+                    if ("" == bOutTime)
                         return -1
                     else if ("" == aOutTime)
                         return 1
@@ -190,6 +183,14 @@ var L30333Const
                            (new Date(bOutTime)).getTime()
                 }
 
+                // 受付日時を比較
+                var aInTime = a.getAttribute('data-in-time')
+                var bInTime = b.getAttribute('data-in-time')
+                if (aInTime != bInTime) {
+                    return (new Date(aInTime)).getTime() -
+                           (new Date(bInTime)).getTime()
+                }
+                
                 // チップ区分比較
                 var aChipType = a.getAttribute('data-chip-type')
                 var bChipType = b.getAttribute('data-chip-type')
@@ -383,7 +384,40 @@ var L30333Const
                     var attr = L30337.getChipCustomAttributes(chip)
 
                     if (L30333Model.DragMode == 'Merge') {
-                        L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                        var dlg = $('#L30333-confirm-dialog').dialog({
+                            dialogClass: 'L30333-dialog-frame',
+                            title: 'Confirm',
+                            resizable: false,
+                            height: 'auto',
+                            width: 400,
+                            modal: true,
+                            buttons: {
+                                'いいえ': function () {
+                                    var target = $(event.target)
+                                    var id = L30337Model.draggingData.id
+                                    var no = L30337Model.draggingData.chipNo
+                                    var fromArea = L30337Model.draggingData.areaCode
+                                    var fromTable = L30337Model.draggingData.tableNo
+                                    var toArea = L30333.getAreaCd(target.parents('.area'))
+
+                                    // お客様位置登録API実行
+                                    var tbl = chip.parents('.table')
+                                    if (tbl.length > 0) {
+                                        var toTable = L30333.getTableNo(tbl)
+                                        L30333Biz.moveTable(id, no, toArea, toTable, fromArea, fromTable)
+                                    }
+                                    else {
+                                        L30333Biz.moveArea(id, no, toArea, fromArea)
+                                    }
+                                    $(this).dialog('close');
+                                },
+                                'はい': function () {
+                                    L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                                    $(this).dialog('close');
+                                }
+                            }
+                        });
+                        L30333Model.DragMode = 'Move'
                     }
 
                     event.stopPropagation()
@@ -463,24 +497,19 @@ var L30333Const
             //現在のスクロール量
             var isY = $elm.scrollTop();
             //スクロール分を含めたの高さ
-            var selfHgt = L30333.getChipsHgt(elm)
-            //ボタンの削除
-            $elm.find(".scrollArrowDown").hide()
-            $elm.find(".scrollArrowUp").hide()
+            //var selfHgt = L30333.getChipsHgt(elm)
+            var selfHgt = elm.scrollHeight
 
             //条件を満たしたボタンを表示
-            if (isY != 0) $elm.find(".scrollArrowUp").show()
-            if ((isY + limitHgt) <= selfHgt) $elm.find(".scrollArrowDown").show()
-        },
+            if (isY != 0)
+                $elm.find(".scrollArrowUp").show()
+            else
+                $elm.find(".scrollArrowUp").hide()
 
-        /**
-         * テーブルカラムの結合数を算出
-         * @param  {String or Object} elm - チップの先祖要素
-         *                                 jQueryのセレクタになるもの
-         * @return {Number} カラムの結合数
-         */
-        isColSpan: function (elm) {
-            return $(elm).closest("td").attr("colspan");
+            if ((isY + limitHgt) < selfHgt)
+                $elm.find(".scrollArrowDown").show()
+            else
+                $elm.find(".scrollArrowDown").hide()
         },
 
         /**
@@ -496,8 +525,7 @@ var L30333Const
                 //チップ1つをキャッシュ
                 var aChip = $(elm).find("." + L30333Const.C_CLASS_CHIP)[0];
                 //チップ1つの高さを確認
-                var aChipHgt = $(aChip).outerHeight();
-                aChipHgt = (hasChips) ? aChipHgt : 0;
+                var aChipHgt = $(aChip).outerHeight(true);
                 //カラムの結合数を確認
                 //var spanedCols = (L30333.isColSpan(elm)) ? L30333.isColSpan(elm) : 1;
                 var spanedCols = Math.floor($(elm).width() / $(aChip).outerWidth())
@@ -830,10 +858,13 @@ $(function () {
     L30337.ShowDetailView = function (id, chipNo) {
         L30333.toggleAutoRefresh()
 
+        $('#L3-divLoadingIcon').show()
+
         // TODO: 詳細表示
-        SC9L00243.Show(id, chipNo, window.location, '1', '1', '1', '1', '1', '1',
+        SC9L00243.Show(id, chipNo, window.location, '1', '2', '1', '1', '1', '2',
             // callBackLoadComplete
             function () {
+                $('#L3-divLoadingIcon').hide()
             },
             // callBackRegist
             function () {
@@ -881,8 +912,10 @@ $(function () {
             if (areaCd == '02') {
                 var p = L30333.openReturnTimeInputDlg()
                 p.done(function () {
-                    L30333Biz.setReturnTime(id, L30333.time)
-                    L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                    var d = L30333Biz.setReturnTime(id, L30333.time)
+                    d.done(function () {
+                        L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                    })
                 })
             }
             else {
@@ -901,10 +934,10 @@ $(function () {
                 {
                     rttId: L30337Model.draggingData.id,
                     chipNo: L30337Model.draggingData.chipNo,
-                    cstmrId: L30337Model.draggingData.customerNo
+                    cstmrId: L30337Model.draggingData.customerNo,
+                    chipType: L30337Model.draggingData.chipType
                 })
             p.done(function (response) {
-                console.log(response)
             })
 
             event.stopPropagation()
@@ -980,7 +1013,7 @@ $(function () {
     //スクロール上ボタン　押下時処理
     $(".scrollArrowUp").on("click", function (e) {
         //クリック要素をキャッシュ
-        var $self = $(this);
+        var $self = $(e.target);
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
@@ -988,7 +1021,10 @@ $(function () {
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
         //スクロールボタン表示確認
-        L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE));
+        //L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE))
+        L30333.checkAllScrollButton()
+
+        L30333.closePopup($self.parents('.area').data('area-id'))
 
         e.stopPropagation()
     });
@@ -996,7 +1032,7 @@ $(function () {
     //スクロール下ボタン　押下時処理
     $(".scrollArrowDown").on("click", function (e) {
         //クリック要素をキャッシュ
-        var $self = $(this);
+        var $self = $(e.target);
         //現在のスクロール量を取得
         var isY = $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop();
         //スクロール計算
@@ -1004,7 +1040,10 @@ $(function () {
         //スクロール処理
         $self.parents('.' + L30333Const.C_CLASS_SCROLLABLE).scrollTop(doneY);
         //スクロールボタン表示確認
-        L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE));
+        //L30333.dispScrollBtn($self.parents('.' + L30333Const.C_CLASS_SCROLLABLE))
+        L30333.checkAllScrollButton()
+
+        L30333.closePopup($self.parents('.area').data('area-id'))
 
         e.stopPropagation()
     });

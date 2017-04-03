@@ -157,6 +157,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Mokuteki { get; set; }
 
         /// <summary>
+        /// 作業完了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string ddSgyoend { get; set; }
+
+        /// <summary>
         /// 作業完了時間
         /// </summary>
         [Column("TM_SGYOED")]

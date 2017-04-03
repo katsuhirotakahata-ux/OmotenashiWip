@@ -407,7 +407,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 変更前の来店客リストを取得
-            List<decimal> befRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+            List<FaceChipData> befRaitenList = GetRaitenKyakuList(data.CdRtt);
+            List<decimal> befRaitenKaoIdList = new List<decimal>();
+            List<decimal> befRaitenCastIdList = new List<decimal>();
+            foreach (var item in befRaitenList)
+            {
+                befRaitenKaoIdList.Add(item.CdKaotuti);
+                befRaitenCastIdList.Add(item.CdCstmr);
+            }
 
             // 来店通知に紐づく来店_客リストを削除する
             this.DbContext.FaceAuthenticationRepository.AllDeleteVisitCustomerList(data.CdRtt);
@@ -426,13 +433,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 変更後の来店客リストを取得
-            List<decimal> aftRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+            List<FaceChipData> aftRaitenList = GetRaitenKyakuList(data.CdRtt);
+            List<decimal> aftRaitenKaoIdList = new List<decimal>();
+            List<decimal> aftRaitenCastIdList = new List<decimal>();
+            foreach (var item in aftRaitenList)
+            {
+                aftRaitenKaoIdList.Add(item.CdKaotuti);
+                aftRaitenCastIdList.Add(item.CdCstmr);
+            }
 
             // 紐付け解除された顔情報を絞り込む
-            var delList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
+            var KaoDelList = befRaitenKaoIdList.Except<decimal>(aftRaitenKaoIdList);
 
             // 顔通知履歴を更新
-            foreach (var id in delList)
+            foreach (var id in KaoDelList)
             {
                 this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
             }
@@ -444,16 +458,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
             {
                 // 新規で紐付けられた顔情報を絞り込む
-                var newList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
-                if (newList.Any())
+                var cstNewList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
+                var cstDelList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
+                if (cstNewList.Any())
                 {
                     //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
-                    this.ServiceContext.VisitorService.CreateVisitor(notifyData.CdKaisya, notifyData.CdTenpo, newList.ToArray());
+                    this.ServiceContext.VisitorService.CreateVisitor(notifyData.CdKaisya, notifyData.CdTenpo, cstNewList.ToArray());
                 }
-                if (delList.Any())
+                if (cstDelList.Any())
                 {
                     //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
-                    this.ServiceContext.VisitorService.DelVisitor(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt, delList.ToArray());
+                    this.ServiceContext.VisitorService.DelVisitor(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt, cstDelList.ToArray());
                 }
 
                 this.ServiceContext.VisitorService.SetMainChipCustomer(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt);
@@ -556,24 +571,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        private List<decimal> GetRaitenKyakuList(decimal rttCd)
+        private List<FaceChipData> GetRaitenKyakuList(decimal rttCd)
         {
-            List<decimal> ret = new List<decimal>();
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
 
             // 来店客リストを取得
             DataTable dt = this.DbContext.FaceAuthenticationRepository.GetLinkedFaceInfoList(rttCd);
 
             if (dt == null || dt.Rows.Count == 0)
             {
-                return ret;
+                return faceChipList;
             }
 
-            List<FaceChipData> faceChipList = new List<FaceChipData>();
             CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
 
-            ret.AddRange(faceChipList.Select(item => item.CdKaotuti));
-
-            return ret;
+            return faceChipList;
         }
         #endregion
     }
