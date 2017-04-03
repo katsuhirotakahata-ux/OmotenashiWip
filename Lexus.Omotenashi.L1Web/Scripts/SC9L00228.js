@@ -400,10 +400,14 @@ SC9L00228.setData = function(data) {
   SC9L00228.initOtherButtons(data.OtherMokutekiMasterList);
 
   // ドラムロール初期化
-  // ※表示されている状態で初期化しないと、ドラム位置がずれる
+  // ※表示されている状態で初期化しないと、ドラム位置がずれやすい？
 
   // 来店日時ドラムロール初期化
-  initDatetimeDrumroll('visitdatetime-ctl', null, SC9L00228.timeInterval, 0, false);
+  if (data.PurposeList.length > 0) {
+    SC9L00228.setRaitenDateTime(data.PurposeList[0]);
+  } else {
+    initDatetimeDrumroll('visitdatetime-ctl', null, SC9L00228.timeInterval, 0, false);
+  }
 
   // P利用の戻り時間ドラムロール初期化
   var panel = SC9L00228.getPurposePanel(SC9L00228.PUSE_CLASS);
@@ -490,7 +494,6 @@ SC9L00228.setPurposeData = function(purposeList) {
  * @param {Object} purposeData - 来店目的情報
  */
 SC9L00228.setPurposeDataTo = function(purposeClass, purposeData) {
-  SC9L00228.setRaitenDateTime(purposeData);
   switch (purposeClass) {
     case SC9L00228.SMB_CLASS:
       SC9L00228.setPurposeDataSMB(purposeData);
@@ -804,7 +807,7 @@ SC9L00228.checkInputData = function() {
   }
 
   if (SC9L00228.purposeSmb) {
-    return;
+    return true;
   }
 
   SC9L00228.confirmDialog('確認', '来店目的を選択してください。');

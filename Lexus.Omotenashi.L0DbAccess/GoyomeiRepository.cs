@@ -83,17 +83,26 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sql.AppendLine("   AND CD_VCL = :CD_VCL");
-            if (cdYoyaku != 0)
+            if (taiten)
             {
+                // 退店済み
+                sql.AppendLine("   AND CD_RTUKE = :CD_RTUKE");
+            }
+            else if (cdYoyaku != 0 && cdRtuke == 0)
+            {
+                // 予約画面
                 sql.AppendLine("   AND CD_YOYAKU = :CD_YOYAKU");
             }
-            else if (taiten)
+            else if (cdYoyaku == 0 && cdRtuke != 0)
             {
-                sql.AppendLine("   AND CD_RTUKE = :CD_RTUKE");
+                // 予約の無い来店
+                sql.AppendLine("   AND CD_YOYAKU IS NULL AND CD_RTUKE IS NULL");
             }
             else
             {
-                sql.AppendLine("   AND CD_RTUKE IS NULL");
+                // 予約の有る来店
+                sql.AppendLine("   AND ((CD_YOYAKU = :CD_YOYAKU)");
+                sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL))");
             }
             sql.AppendLine("  AND CD_STATUS = :CD_STATUS");
             sql.AppendLine("ORDER BY CD_GYMELIST");
@@ -104,13 +113,24 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":CD_VCL", cdVcl);
-            if (cdYoyaku != 0)
+            if (taiten)
             {
+                // 退店済み
+                command.Add(":CD_RTUKE", cdRtuke);
+            }
+            else if (cdYoyaku != 0 && cdRtuke == 0)
+            {
+                // 予約画面
                 command.Add(":CD_YOYAKU", cdYoyaku);
             }
-            else if (taiten)
+            else if (cdYoyaku == 0 && cdRtuke != 0)
             {
-                command.Add(":CD_RTUKE", cdRtuke);
+                // 予約の無い来店
+            }
+            else
+            {
+                // 予約の有る来店
+                command.Add(":CD_YOYAKU", cdYoyaku);
             }
             command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
 
