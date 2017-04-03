@@ -242,6 +242,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔画像のステータスチェック(既に削除されているかチェックする)
             if (this.DbContext.FaceAuthenticationRepository.KaoTutiRirekiStatusCheck(kaoTutiId, new string[] { L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete }))
             {
+                Log.Info(string.Format("KaoHimodukeExclusiveCheck Pram=kaoTutiId [{0}] Is Delete or NonNotify", kaoTutiId));
+
                 // 既に削除済み
                 return false;
             }
@@ -249,6 +251,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔画像の紐づけチェック
             if (this.DbContext.FaceAuthenticationRepository.KaoInfoAssignCheck(kaoTutiId))
             {
+                Log.Info(string.Format("KaoHimodukeExclusiveCheck Pram=kaoTutiId [{0}] Linked Other VisitChips", kaoTutiId));
+
                 // 既に画像の紐づけ済み
                 return false;
             }
