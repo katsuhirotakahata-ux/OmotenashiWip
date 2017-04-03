@@ -425,7 +425,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , M018.CD_HANTENPO AS CD_HANTENPO");
             sql.AppendLine("  , M018.KB_SYRYSKBT AS KB_SYRYSKBT");
             sql.AppendLine("  , M018.MJ_SIYOSYA");
-            sql.AppendLine("  , M201.KJ_TENPOMEI");
+            sql.AppendLine("  , M201.KJ_TENTANMS KJ_TENPOMEI");
             sql.AppendLine("FROM");
             sql.AppendLine("  TBAZ000M@ai21j T04 /* 顧客基本ＤＢ */");
             sql.AppendLine("  LEFT JOIN TBAZ017M@ai21j T05 /*車両基本ＤＢ*/");
@@ -592,7 +592,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1 ");
             sql.AppendLine("   , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2 ");
             sql.AppendLine("   , M018.CD_HANTENPO AS CD_HANTENPO ");
-            sql.AppendLine("   , NVL(M201.KJ_TENTANMS, '') AS KJ_TENPOMEI ");
+            sql.AppendLine("   , NVL(M201.KJ_TENTANMS, M201J.KJ_TENTANMS) AS KJ_TENPOMEI ");
             sql.AppendLine(" FROM ");
             sql.AppendLine("   TBTEC04G@ai21j T04 /* 顧客管理ＤＢ */ ");
             sql.AppendLine("   LEFT JOIN TBTEC05G@ai21j T05 /*車両管理ＤＢ*/ ");
@@ -626,9 +626,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("     ON P008.CD_KAISYA = M201.CD_KAISYA ");
             sql.AppendLine("     AND P008.CD_STAFFTEN = M201.CD_TENPO ");
-            //sql.AppendLine("   LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */ ");
-            //sql.AppendLine("     ON T08.CD_KAISYA = M201J.CD_KAISYA ");
-            //sql.AppendLine("     AND T08.CD_JTTENPO = M201J.CD_TENPO ");
+            sql.AppendLine("   LEFT JOIN TBV0201M@AI21J M201J /* 共通店舗DB */ ");
+            sql.AppendLine("     ON T08.CD_KAISYA = M201J.CD_KAISYA ");
+            sql.AppendLine("     AND T08.CD_JTTENPO = M201J.CD_TENPO ");
             sql.AppendLine(" WHERE ");
             sql.AppendLine("   T05.CD_KAISYA = :CD_KAISYA ");
             //sql.AppendLine("  AND P044.KJ_RIKUSIM = :KJ_RIKUSIM");
@@ -767,7 +767,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , T10.KJ_OKYAKUM");
             sql.AppendLine("      , TRIM(T10.KN_OKYAKUSE) AS KN_OKYAKUSE");
             sql.AppendLine("      , TRIM(T10.KN_OKYAKUME) AS KN_OKYAKUME");
-            sql.AppendLine("      , M201.KJ_TENPOMEI");
+            sql.AppendLine("      , M201.KJ_TENTANMS");
             sql.AppendLine("  , 3 AS KB_DB");
             sql.AppendLine("    FROM");
             sql.AppendLine("      TVWL011T T11");
