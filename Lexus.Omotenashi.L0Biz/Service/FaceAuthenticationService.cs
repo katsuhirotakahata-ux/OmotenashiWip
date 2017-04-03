@@ -434,6 +434,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 来店_客リストを作成する
                 this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+
+                // 顔通知履歴のStatus修正
+                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
+
+                var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(item.CdKaotuti);
+
+                // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
+                this.DbContext.FaceAuthenticationRepository.DeleteFacePicSameGroupId(item.CdKaotuti, facedata.CdGroup);
             }
 
             // 変更後の来店客リストを取得
