@@ -176,7 +176,7 @@
     height:40px;
     width: 260px;
     z-index:10;
-    /*background-image:url(/Image/SC9L30332/SCtitle.png);*/
+    background-image:url(../Image/SC9L30332/SCtitle.png);
     background-size: cover;
     background-color:blue;
     text-align:center;
