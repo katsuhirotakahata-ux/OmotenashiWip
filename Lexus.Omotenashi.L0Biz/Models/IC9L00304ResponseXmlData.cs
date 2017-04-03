@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -190,6 +191,20 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public class ProcessList
         {
+            #region コンストラクタ
+            public ProcessList()
+            {
+            }
+
+            public ProcessList(IC9L00304DTO dto)
+            {
+                ProcessCode = dto.CdProcess;
+                ProcessName = dto.MjProcess;
+                DisplayOrder = dto.NoDispodr ?? string.Empty;
+                NoticeFlag = dto.KbNotice;
+            }
+            #endregion
+
             #region 変数
             /// <summary>
             /// ProcessCodeタグの定義
@@ -208,6 +223,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "DisplayOrder", IsNullable = false)]
             private string outDisplayOrder;
+
+            /// <summary>
+            /// NoticeFlagタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "NoticeFlag", IsNullable = false)]
+            private string outNoticeFlag;
             #endregion
 
             #region プロパティ
@@ -239,6 +260,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 get { return outDisplayOrder; }
                 set { outDisplayOrder = value; }
+            }
+
+            /// <summary>
+            /// NoticeFlagタグ用のプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "NoticeFlag", IsNullable = false)]
+            public string NoticeFlag
+            {
+                get { return outNoticeFlag; }
+                set { outNoticeFlag = value; }
             }
             #endregion
         }
