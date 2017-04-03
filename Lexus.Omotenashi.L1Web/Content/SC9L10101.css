@@ -324,7 +324,7 @@
 }
 .chip-okyakusama-name {
     height: 90px;
-	padding-top: 10px;
+	padding-top: 6px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 #chip-list-border.twoColumn .chip-okyakusama-name {
@@ -345,7 +345,7 @@
 	width: 244px;
 }
 .chip-kana {
-	height: 20px;
+	height: 24px;
 	font-size: 21px;
 	line-height: 1;
   width: 100%;
