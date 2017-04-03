@@ -39,9 +39,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private const string FUNC_ID = "SC9L00243";
 
         /// <summary>
-        /// 呈茶情報最大出力行数
+        /// 業務ブロックコード
         /// </summary>
-        private const int TEICYA_MAX_ROW = 2;
+        private const string CD_GMBLOCK_L0 = "L00";
+
+        /// <summary>
+        /// 設定値コード
+        /// </summary>
+        private const string CD_SETTING_TEICYA_MAX_ROW = "0009";
 
         #endregion
 
@@ -100,7 +105,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Model.Teicya.ModeC = this.Model.ModeC;
 
                 // 呈茶実績リスト取得
-                this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, TEICYA_MAX_ROW);
+
+                // 呈茶実績の最大出力行数を設定値マスタから取得
+                SettingMasterModel setting = l0Context.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CD_GMBLOCK_L0, CD_SETTING_TEICYA_MAX_ROW);
+                int maxRow = 0;
+                if (setting != null)
+                {
+                    int.TryParse(setting.SettingValue, out maxRow);
+                }
+
+                this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, maxRow);
 
                 // 呈茶実績リストをClientで利用するためJsonで保存
                 this.Model.InitTeicyaJsonData = JsonConvert.SerializeObject(this.Model.Teicya.TeicyaList);
@@ -198,7 +212,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 foreach (SC9L00243KyakuData kyaku in data.Json.KyakuList)
                 {
                     // 呈茶情報
-                    if (kyaku.DrinkCdList !=null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
+                    if (kyaku.DrinkCdList != null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
                     {
                         if (kyaku.KokyakuId == 0)
                         {
