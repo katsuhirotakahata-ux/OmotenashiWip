@@ -499,7 +499,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Name = dto.KjSiyom;                                 // お客様名称
             ret.Vehicle = dto.MjSyasyu;                             // 車種
             ret.Number = dto.NoNoseiri;                             // 登録番号
-            ret.NextTeaTime = new DateTime();                       // 次回呈茶時間
             ret.ScCode = dto.CdOutaisc;                             // SC応対コード
             ret.ScName = dto.KjSyainmei;                            // SC応対社員名称
             ret.Note = dto.Note;                                    // 特記事項
@@ -507,10 +506,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.InTime = dto.DtUketsike;                            // 受付時間
             ret.IsNew = dto.FgNew == "1";                           // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);     // 外出フラグ
-            ret.IsWork = (dto.WorkComp == "1" ? true : false);      // サービス/洗車フラグ
-            ret.IsCompleted = dto.WorkComp == "1";                  // 作業完了フラグ
+            ret.IsWork = (dto.FlWork == "1" ? true : false);        // サービス/洗車フラグ
+            ret.IsCompleted = dto.WorkComp == "1";                // 作業完了フラグ
             ret.IsNameColorChanged = dto.CstmrColor == "1";         // お客様文字色
-            ret.NextTeaTime = dto.DtNextTeicya;                     // 次回呈茶時間
             ret.IsCheckCompleted = dto.KbKanryo == "1";             // 作業完了チェックフラグ
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
             // 戻り時間
@@ -519,6 +517,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
             // 呈茶チェックフラグ
             ret.IsCheckTeaTime = dto.KbTeicyaSiji == L3Constant.DB.KB_TSIJI.CHECKED;
+            // 次回呈茶時間
+            ret.NextTeaTime = dto.TeicyaHuyo == "0" ? null : dto.DtNextTeicya;
 
             // 同伴者リストを作成
             var list = new List<SC9L30337Companion>();

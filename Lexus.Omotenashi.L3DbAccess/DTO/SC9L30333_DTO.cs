@@ -49,6 +49,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string TM_HIKIWATSHI = "TM_HKYOTEI";
         /// <summary>カラム名：作業完了フラグ</summary>
         public const string WORK_COMP = "WORK_COMP";
+        /// <summary>カラム名：作業完了フラグ</summary>
+        public const string WORK_STATUS = "WORK_STATUS";
         /// <summary>カラム名：顧客名変更フラグ</summary>
         public const string CSTMR_COLOR = "CSTMR_COLOR";
         /// <summary>カラム名：チップの顧客ID</summary>
@@ -168,6 +170,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string NoTable { get; set; }
 
         /// <summary>
+        /// 呈茶不要
+        /// </summary>
+        [Column(TEICYA_HUYO)]
+        public string TeicyaHuyo { get; set; }
+
+        /// <summary>
         /// 呈茶指示フラグ
         /// </summary>
         [Column(KB_TEICYA_SIJI)]
@@ -190,6 +198,9 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
 
         [Column(WORK_COMP)]
         public string WorkComp { get; set; }
+
+        [Column(WORK_STATUS)]
+        public string WorkStatus { get; set; }
 
         /// <summary>
         /// 同伴者人数
