@@ -479,7 +479,7 @@ var L30332Const;
                         var targetTFloor = [];
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                            var target = this.getAttribute('floor-code');
+                            var target = this.getAttribute('data-floor-code');
 
                             if ($.inArray(target, targetTFloor) == -1) {
                                 targetTFloor.push(target);
