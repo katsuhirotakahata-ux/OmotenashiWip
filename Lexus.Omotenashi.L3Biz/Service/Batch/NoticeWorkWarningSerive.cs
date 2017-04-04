@@ -18,10 +18,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
     #region サービスコンテキスト
     public partial class L3ServiceContext : BaseServiceContext
     {
-        private IWorkWarningNoticeSerive _workWarningNotice = null;
-        public IWorkWarningNoticeSerive WorkWarningNotice
+        private INoticeWorkWarningSerive _NoticeWorkWarning = null;
+        public INoticeWorkWarningSerive NoticeWorkWarning
         {
-            get { return _workWarningNotice ?? (_workWarningNotice = new WorkWarningNoticeSerive(this)); }
+            get { return _NoticeWorkWarning ?? (_NoticeWorkWarning = new NoticeWorkWarningSerive(this)); }
         }
     }
     #endregion
@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
 namespace Lexus.Omotenashi.L3Biz.Service.Api
 {
-    public class WorkWarningNoticeSerive : BaseService<L3ServiceContext, L3DbAccessContext>, IWorkWarningNoticeSerive
+    public class NoticeWorkWarningSerive : BaseService<L3ServiceContext, L3DbAccessContext>, INoticeWorkWarningSerive
     {
         #region 変数
         /// <summary>
@@ -40,8 +40,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private readonly string FUNC_ID = "MC9L30340";
 
-        // 来店通知IDリスト（更新有）
-        private List<string> m_UpdateCdRttList;
+        // 作業警告リスト
+        private List<string> m_WorkWarningList;
 
         public enum LogDiv
         {
@@ -56,44 +56,54 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// コンストラクタ
         /// </summary>
         /// <param name="context"></param>
-        public WorkWarningNoticeSerive(L3ServiceContext context)
+        public NoticeWorkWarningSerive(L3ServiceContext context)
             : base(context)
         {
-            m_UpdateCdRttList = new List<string>();
+            m_WorkWarningList = new List<string>();
         }
         #endregion
 
         #region メソッド
+
         /// <summary>
-        /// 作業状況登録メイン関数
+        /// 再呈茶対象取得
+        /// </summary>
+        private void SelectTeicyaWarning(CommonKey ck)
+        {
+            // 再呈茶対象取得
+            List<MC9L30340DTO> teicyaWarningList = DbContext.NoticeWorkWarning.SelectTeicyaWarning("02", "108");
+        }
+
+        /// <summary>
+        /// 作業警告通知メイン関数
         /// </summary>
         /// <param name="ck">共通キークラス</param>
         /// <param name="registOutside">退店登録クラス</param>
         /// <returns>終了コード</returns>
-        public int SetWorkStatus(CommonKey ck)
+        public int Notice(CommonKey ck)
         {
             var watch = Stopwatch.StartNew();
+
+            this.SelectTeicyaWarning(ck);
 
             return ReturnCode.SUCCESS;
         }
 
 
         /// <summary>
-        /// 作業状況登録メイン関数
+        /// 作業警告一覧取得
         /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="registOutside">退店登録クラス</param>
         /// <returns>終了コード</returns>
         public List<string> GetUpdateCdRttList()
         {
-            List<string> l = new List<string>(m_UpdateCdRttList);
+            List<string> l = new List<string>(m_WorkWarningList);
             l.Sort();
             string[] data_fix = l.Distinct().ToArray();
 
-            m_UpdateCdRttList.Clear();
-            m_UpdateCdRttList.AddRange(data_fix);
+            m_WorkWarningList.Clear();
+            m_WorkWarningList.AddRange(data_fix);
 
-            return m_UpdateCdRttList;
+            return m_WorkWarningList;
         }
         #endregion
 

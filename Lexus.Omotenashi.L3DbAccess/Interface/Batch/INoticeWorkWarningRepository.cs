@@ -8,17 +8,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
     /// <summary>
     /// 作業状況APIリポジトリ
     /// </summary>
-    public interface IWorkWarningNoticeRepository : IL3BaseRepository
+    public interface INoticeWorkWarningRepository : IL3BaseRepository
     {
 
         #region 作業状況登録
+
         /// <summary>
-        /// 引渡予定日時変更取得
+        /// 再呈茶対象取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt);
+        List<MC9L30340DTO> SelectTeicyaWarning(string kaisyaCd, string tenpoCd);
+
         #endregion
     }
 }

@@ -53,7 +53,7 @@
     <Compile Include="Interface\Batch\IVehicleWorkStatusSerive.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiService.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutService.cs" />
-    <Compile Include="Interface\Batch\IWorkWarningNoticeSerive.cs" />
+    <Compile Include="Interface\Batch\INoticeWorkWarningSerive.cs" />
     <Compile Include="Interface\IL3PushNotifyService.cs" />
     <Compile Include="Interface\IL3VisitorService.cs" />
     <Compile Include="Interface\Views\ISC9L30332Service.cs" />
@@ -115,7 +115,7 @@
     <Compile Include="Service\Batch\VehicleWorkStatusSerive.cs" />
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
     <Compile Include="Service\Api\VisitorTenpoOutService.cs" />
-    <Compile Include="Service\Batch\WorkWarningNoticeSerive.cs" />
+    <Compile Include="Service\Batch\NoticeWorkWarningSerive.cs" />
     <Compile Include="Service\L3VisitorService.cs" />
     <Compile Include="Service\Views\SC9L30332Service.cs" />
     <Compile Include="Service\Views\SC9L30333Service.cs" />

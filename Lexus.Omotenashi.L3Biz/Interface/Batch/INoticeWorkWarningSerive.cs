@@ -3,14 +3,14 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
-    public interface IWorkWarningNoticeSerive
+    public interface INoticeWorkWarningSerive
     {
         /// <summary>
-        /// 作業状況登録
+        /// 作業警告通知メイン関数
         /// </summary>
         /// <param name="commonKey">共通キークラス</param>
         /// <returns></returns>
-        int SetWorkStatus(CommonKey commonKey);
+        int Notice(CommonKey commonKey);
 
         List<string> GetUpdateCdRttList();
     }

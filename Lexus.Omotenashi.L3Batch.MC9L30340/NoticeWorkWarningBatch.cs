@@ -17,7 +17,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Batch
 {
-    class WorkWarningNoticeBatch
+    class NoticeWorkWarningBatch
     {
         static void Main(string[] args)
         {
@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L3Batch
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Start batch MC9L30340", DateTime.Now);
 
             //バッチ処理開始時間をログ出力
-            Log.Info(string.Format("WorkWarningNoticeBatchStart. "));
+            Log.Info(string.Format("NoticeWorkWarningBatchStart. "));
 
             //サービスコンテキスト生成
             L3ServiceContext cont = new L3ServiceContext("MC9L30340");
@@ -50,13 +50,13 @@ namespace Lexus.Omotenashi.L3Batch
                 };
 
                 // SMB洗車予約登録
-                cont.WorkWarningNotice.SetWorkStatus(commonKey);
+                cont.NoticeWorkWarning.Notice(commonKey);
                 
                 // コミット
                 cont.Success();
 
                 // 更新された通知IDを取得する
-                List<string> rttIdList = cont.WorkWarningNotice.GetUpdateCdRttList();
+                List<string> rttIdList = cont.NoticeWorkWarning.GetUpdateCdRttList();
 
                 // 通知対象有無判定を行う
                 if (0 < rttIdList.Count)
@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L3Batch
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30340", DateTime.Now);
 
             //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("WorkWarningNoticeBatchEnd. "));
+            Log.Info(string.Format("NoticeWorkWarningBatchEnd. "));
         }
     }
 }
