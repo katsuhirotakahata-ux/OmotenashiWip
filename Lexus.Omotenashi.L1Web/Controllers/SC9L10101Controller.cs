@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using System.Text;
+using Lexus.Omotenashi.L0Biz.Service;
 
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -117,6 +118,33 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 this.Context.Start();
                 this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, yoyakuCd);
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                message = ex.Message;
+            }
+
+            return message;
+        }
+
+        [HttpPost]
+        public string Raiten(string yoyakuCd)
+        {
+            string message = string.Empty;
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
+
+            try
+            {
+                this.Context.Start();
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
+                l0Context.ReservationService.CreateNotifyVisit(decimal.Parse(yoyakuCd));
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

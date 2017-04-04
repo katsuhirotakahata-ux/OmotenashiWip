@@ -136,6 +136,7 @@
     <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
+    <Compile Include="Service\Interface\IReservationService.cs" />
     <Compile Include="Service\Interface\ITenpoFloorService.cs" />
     <Compile Include="Service\Interface\ISC9L00149Service.cs" />
     <Compile Include="Service\Interface\ISC9L00225Service.cs" />
@@ -154,6 +155,7 @@
     <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\PurposeService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
+    <Compile Include="Service\ReservationService.cs" />
     <Compile Include="Service\SC9L00243Service.cs" />
     <Compile Include="Service\SC9L00242Service.cs" />
     <Compile Include="Service\TenpoFloorService.cs" />
