@@ -1117,6 +1117,7 @@ SC9L00228.isInputedPurposeDataCarwash = function() {
 SC9L00228.carwashMatiClick = function() {
   $('#carwash-mati').addClass(SC9L00228.ACTIVE_CLASS);
   $('#carwash-gaisyutu').removeClass(SC9L00228.ACTIVE_CLASS);
+  SC9L00228.getCarWashReservation();
 };
 
 /**
@@ -1125,6 +1126,44 @@ SC9L00228.carwashMatiClick = function() {
 SC9L00228.carwashGaisyutuClick = function() {
   $('#carwash-mati').removeClass(SC9L00228.ACTIVE_CLASS);
   $('#carwash-gaisyutu').addClass(SC9L00228.ACTIVE_CLASS);
+  SC9L00228.getCarWashReservation();
+};
+
+/**
+ * 洗車予約を取得
+ */
+SC9L00228.getCarWashReservation = function() {
+  if (!SC9L00228.rttCd || SC9L00228.rttCd == 0) {
+    return;
+  }
+
+  SC9L00228.showLoading();
+
+  $.ajax({
+    type: 'POST',
+    url: SC9L00228.controllerPath + '/GetCarWashReservation',
+    data: {
+      'kaisyaCd': SC9L00228.kaisyaCd,
+      'tenpoCd': SC9L00228.tenpoCd,
+      'rttCd': SC9L00228.rttCd,
+    },
+    success: function(msg) {
+      if (msg == 'OK') {
+        // 正常終了
+        SC9L00228.hideLoading();
+      } else {
+        // エラー
+        SC9L00228.confirmDialog('洗車予約に失敗', msg);
+        SC9L00228.hideLoading();
+      }
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      SC9L00228.confirmDialog('洗車予約に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L00228.hideLoading();
+    }
+  });
 };
 
 // ========================================================
