@@ -260,7 +260,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
-                return "";
+                return "({" + "\"ResultCode\":" + "\"OK\"" + "})";
             }
             catch (ApplicationException appEx)
             {
