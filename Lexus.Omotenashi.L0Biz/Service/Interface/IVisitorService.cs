@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Visitor;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -43,9 +44,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="WorkCompDate">洗車計画日</param>
         /// <param name="WorkNo">洗車No</param>
         /// <returns></returns>
-        int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
-                        , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd, string tAreaCd
-                        , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null);
+        SetinitStatusAcceptCompResult SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
+                                                            , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd, string tAreaCd
+                                                            , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null);
 
         /// <summary>
         /// ステータス初期化処理(詳細画面用)
