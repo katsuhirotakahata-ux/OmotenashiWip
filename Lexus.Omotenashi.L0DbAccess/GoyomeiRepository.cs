@@ -213,26 +213,18 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// ご用命リストを更新します
+        /// ご用命リストを削除します
         /// </summary>
-        /// <param name="cdRtuke">来店通知ID</param>
-        /// <param name="cdStatus">ステータス</param>
         /// <param name="cdGymelist">ご用命リストID</param>
-        public void UpdateGoyomeiList(decimal cdRtuke, string cdStatus, decimal cdGymelist)
+        public void DeleteGoyomeiList(decimal cdGymelist)
         {
             string sql =
-                "UPDATE TVWL021T "
-              + "   SET CD_STATUS = :CD_STATUS "
-              + "     , DT_KOSIN = SYSDATE "
-              + "     , CD_KSNSYA = :CD_KSNSYA "
-              + "     , CD_KSNKINO = :CD_KSNKINO "
+                "DELETE "
+              + "  FROM TVWL021T "
               + " WHERE CD_GYMELIST = :CD_GYMELIST ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
-            command.Add(":CD_STATUS", cdStatus);
-            command.Add(":CD_KSNSYA", this.UserId);
-            command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_GYMELIST", cdGymelist);
 
             this.ExecuteNonQuery(command);
