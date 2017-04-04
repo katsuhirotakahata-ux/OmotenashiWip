@@ -1740,6 +1740,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     if (string.Equals("XX", xmlData.Detail.CdRaitenMokuteki))
                     {
                         // 退店の場合
+                        // 洗車予約をキャンセル
+                        l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty, true);
+
                         // 同一顧客車両の来店通知情報を全て削除する
                         var raitenTutiList = l0ServiceContent.ReceptionService.GetRaitenTutiInfoToSameCustVcl(dto.CdCstmr, dto.CdVcl);
                         List<decimal> delRttId = new List<decimal>();
@@ -1747,12 +1750,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(p.CdUkest) || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(p.CdUkest)))
                         {
                             // 受付ステータスを更新
-                            l0ServiceContent.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.Delete);
+                            l0ServiceContent.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.Leaving);
                             delRttId.Add(item.CdRtt);
                         }
-
-                        // 洗車予約をキャンセル
-                        l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty);
 
                         // トランザクション終了[コミット]
                         l2ServiceContext.Success();
