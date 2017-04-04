@@ -1272,7 +1272,9 @@ SC9L00228.addPurposeDataOther = function(value) {
     mem = mem + ' ';
   }
   mem = mem + value;
+  $('#' + SC9L00228.OTHER_CLASS + '-memo').focus();
   $('#' + SC9L00228.OTHER_CLASS + '-memo').val(mem);
+  $('#' + SC9L00228.OTHER_CLASS + '-memo').focus();
 };
 
 /**
