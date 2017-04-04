@@ -535,12 +535,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (ReturnCode.SUCCESS == ret)
                 {
                     var l3context = new L3ServiceContext(FUNC_ID);
-                    string kbn = "1";
+                    string kbn = "0";
                     if (delay == "1")
                     {
-                        kbn = "2";
-                    }
-                    else {
                         kbn = "1";
                     }
 
@@ -588,7 +585,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Success();
 
                 L3ServiceContext l3Context = new L3ServiceContext(FUNC_ID);
-                l3Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "3");
+                l3Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
 
                 return Json(ret);
             }
