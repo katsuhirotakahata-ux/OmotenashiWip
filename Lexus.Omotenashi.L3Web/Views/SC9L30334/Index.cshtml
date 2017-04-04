@@ -16,14 +16,11 @@
 }
 
 @section scripts {
-    SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
     
     <script src="@Url.Content("~/Scripts/Common.js")"></script>
     <script src="@Url.Content("~/Scripts/L3Common2.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30334.js")"></script>
-
     <script src="@Url.Content("~/Scripts/SC9L00243.js")"></script>
-
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
 
     @Scripts.Render("~/bundles/PushNotify")
@@ -33,6 +30,8 @@
 
 
     <script type="text/javascript">
+
+        SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
         // 変数
         L30334Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
         L30334Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
