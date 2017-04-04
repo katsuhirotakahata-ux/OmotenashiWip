@@ -1025,7 +1025,9 @@ SC9L00228.clearPurposeDataCarwash = function() {
   $('#carwash-mati').removeClass(SC9L00228.ACTIVE_CLASS);
   $('#carwash-gaisyutu').removeClass(SC9L00228.ACTIVE_CLASS);
 
-  initDatetimeDrumroll('carwashreturntime-ctrl', null, SC9L00228.timeInterval);
+  if ($('#carwashreturntime-ctrl').is(':visible')) {
+    initDatetimeDrumroll('carwashreturntime-ctrl', null, SC9L00228.timeInterval);
+  }
 };
 
 /**
@@ -1059,7 +1061,9 @@ SC9L00228.setPurposeDataCarwash = function(data) {
         + ':' + data.TmModori.substr(2, 2);
     }
   }
-  initDatetimeDrumroll('pusereturntime-ctrl', datetime, SC9L00228.timeInterval);
+  if ($('#pusereturntime-ctrl').is(':visible')) {
+    initDatetimeDrumroll('pusereturntime-ctrl', datetime, SC9L00228.timeInterval);
+  }
 };
 
 /**
@@ -1181,7 +1185,9 @@ SC9L00228.puseDataExists = false;
  * P利用のデータを消去します。
  */
 SC9L00228.clearPurposeDataPuse = function() {
-  initDatetimeDrumroll('pusereturntime-ctrl', null, SC9L00228.timeInterval);
+  if ($('#pusereturntime-ctrl').is(':visible')) {
+    initDatetimeDrumroll('pusereturntime-ctrl', null, SC9L00228.timeInterval);
+  }
   SC9L00228.puseDataExists = false;
 };
 
