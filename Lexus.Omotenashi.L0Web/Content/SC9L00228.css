@@ -199,6 +199,7 @@ body {
     padding: 62px 33px 0 33px;
     height: 770px;
     overflow-y: auto;
+    position: relative;
   }
 
   .detailsbox-info table {
@@ -233,6 +234,9 @@ body {
 
 .purpose-info {
   display: none;
+  position: absolute;
+  top: 62px;
+  left: 33px;
 }
 
 .purpose-info-title {

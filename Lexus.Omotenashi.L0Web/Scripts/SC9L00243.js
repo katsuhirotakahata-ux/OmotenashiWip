@@ -347,6 +347,8 @@ SC9L00243.reloadReservation = function (cdRtt) {
  */
 SC9L00243.commit = function () {
 
+    SC9L00243.showLoading();
+
     var dfd = jQuery.Deferred();
     var data = {
         CdRtt: SC9L00243.rttId,
@@ -378,7 +380,7 @@ SC9L00243.commit = function () {
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            dfd.reject('来店詳細情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            dfd.reject('来店詳細情報の保存に失敗: ' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
         }
     });
     return dfd.promise();
@@ -458,3 +460,19 @@ SC9L00243.SetCustomerList = function (obj) {
 SetCustomerList = function (obj) {
     SC9L00243.jsonObj = obj;
 }
+
+/**
+  * Ajax の通信で発生したエラーメッセージを取得します。
+  * @param {Object} XMLHttpRequest - Httpリクエスト
+  * @param {string} textStatus - エラーステータス
+  * @param {Object} errorThrown - 例外情報
+  * @return {string} エラーメッセージ
+  */
+SC9L00243.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrown) {
+    if (errorThrown && errorThrown.message) {
+        return errorThrown.message;
+    }
+    if (XMLHttpRequest.statusText) {
+        return XMLHttpRequest.statusText;
+    }
+};

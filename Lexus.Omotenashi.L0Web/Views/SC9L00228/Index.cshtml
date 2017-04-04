@@ -33,8 +33,14 @@
   <script>
     $(function() {
       SC9L00228.controllerPath = '@Url.Content("~/SC9L00228")';
-        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt');
-      });
+      SC9L00228.showLoading();
+    });
+
+    $(window).load(function() {
+      // 日時ドラムコントロールはスタイルシート・画像の読込が完了してから初期化しないと位置がずれるので
+      // $(function() {}); ではなく $(window).load(function() {}); のタイミングで行う
+      SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt');
+    });
   </script>
 </head>
 <body>
