@@ -1751,6 +1751,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             delRttId.Add(item.CdRtt);
                         }
 
+                        // 洗車予約をキャンセル
+                        l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty);
+
                         // トランザクション終了[コミット]
                         l2ServiceContext.Success();
 
