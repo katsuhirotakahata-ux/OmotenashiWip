@@ -786,7 +786,7 @@ $(function () {
                             chipNo: 1
                         },
                         function (model) {
-                            L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
+                            L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
                             L30333.closePopup(model.AreaCode)
                         });
                     break
