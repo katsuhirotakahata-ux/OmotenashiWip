@@ -241,7 +241,8 @@ body {
 }
 
 .purpose-memo {
-  font-size: 22px;
+  ime-mode: active;
+  font-size: 34px;
 }
 
 .carwashreturntime-box {
