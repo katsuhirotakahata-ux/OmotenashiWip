@@ -12,11 +12,13 @@
 }
 .detailsbox-order02 ul {
 	height: 110px;
-	padding-top: 20px;
+	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
-.detailsbox-order02 ul li { font-size: 24px;}
+.detailsbox-order02 ul li {
+   font-size: 23px;
+}
 
 /*申し送り*/
 .detailsbox-acceptance02 {
@@ -32,7 +34,7 @@
 }
 .detailsbox-acceptance02 ul {
 	height: 110px;
-	padding-top: 20px;
+	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
@@ -60,7 +62,7 @@
 }
 .detailsbox-attention03 ul {
 	height: 348px;
-	padding-top: 20px;
+	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
@@ -118,7 +120,7 @@
 	overflow-y: auto;
 }
 .OC9L00230-pop li {
-  font-size: 20.99px;
+  font-size: 23px;
 }
 .OC9L00230-pop .edit {
   height: 185px;
@@ -139,18 +141,19 @@
   margin-top: 8.5px;
   margin-left: 87px;
   float: left;
-  font-size: 20.99px;
+  font-size: 21px;
   padding-left: 8px;
 }
 .OC9L00230-pop .edit-text {
   width: 389px;
   height: 35px;
+  ime-mode: active;
   border-radius: 4px;
   border-style: solid;
   border-width: 1px;
   border-color:  rgba(0, 0, 0, 30);
   background-color:  rgba(255, 255, 255, 0.85);
-  font-size: 20.99px;
+  font-size: 23px;
   padding-left: 8px;
 }
 .OC9L00230-pop .edit .next {

@@ -125,7 +125,7 @@
                 <tr>
                   <th>メモ</th>
                   <td>
-                    <textarea class="purpose-memo" id="opportunity-memo" rows="4" cols="50"></textarea>
+                    <textarea class="purpose-memo" id="opportunity-memo" rows="3" cols="28"></textarea>
                   </td>
                 </tr>
               </table>
@@ -138,7 +138,7 @@
                 <tr>
                   <th>メモ</th>
                   <td>
-                    <textarea class="purpose-memo" id="testdrive-memo" rows="4" cols="50"></textarea>
+                    <textarea class="purpose-memo" id="testdrive-memo" rows="3" cols="28"></textarea>
                   </td>
                 </tr>
               </table>
@@ -151,7 +151,7 @@
                 <tr>
                   <th>メモ</th>
                   <td>
-                    <textarea class="purpose-memo" id="deliverycar-memo" rows="4" cols="50"></textarea>
+                    <textarea class="purpose-memo" id="deliverycar-memo" rows="3" cols="28"></textarea>
                   </td>
                 </tr>
               </table>
@@ -197,7 +197,7 @@
                 <tr>
                   <th>メモ</th>
                   <td>
-                    <textarea class="purpose-memo" id="luse-memo" rows="4" cols="50"></textarea>
+                    <textarea class="purpose-memo" id="luse-memo" rows="3" cols="28"></textarea>
                   </td>
                 </tr>
               </table>
@@ -206,25 +206,39 @@
             <!-- P利用 -->
             <div class="purpose-info puse-panel">
               <div class="purpose-info-title">駐車場利用</div>
-              戻り時間
-              <div class="pusereturntime-out">
-                <div class="pusereturntime-box">
-                  <div id="pusereturntime-ctrl" class="drumroll">
-                    <ul class="day"></ul>
-                    <ul class="hour"></ul>
-                    <ul class="min"></ul>
-                    <div class="ans">
-                      <input id="pusereturntime-value" type="hidden"></div>
-                  </div>
-                </div>
-              </div>
+              <table>
+                <tr>
+                  <th>戻り時間</th><td></td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+                    <div class="pusereturntime-out">
+                      <div class="pusereturntime-box">
+                        <div id="pusereturntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="pusereturntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
             </div>
 
             <!-- その他 -->
             <div class="purpose-info other-panel">
               <div class="purpose-info-title">その他</div>
-              <div class="other-buttons"></div>
-              <textarea class="purpose-memo" id="other-memo" rows="3" cols="50"></textarea>
+              <table>
+                <tr>
+                  <td><div class="other-buttons"></div></td>
+                </tr>
+                <tr>
+                  <td><textarea class="purpose-memo" id="other-memo" rows="3" cols="28"></textarea></td>
+                </tr>
+              </table>
             </div>
 
             <!-- サービス飛び込み -->
@@ -234,7 +248,7 @@
                 <tr>
                   <th>メモ</th>
                   <td>
-                    <textarea class="purpose-memo" id="service-memo" rows="4" cols="50"></textarea>
+                    <textarea class="purpose-memo" id="service-memo" rows="3" cols="28"></textarea>
                   </td>
                 </tr>
               </table>
