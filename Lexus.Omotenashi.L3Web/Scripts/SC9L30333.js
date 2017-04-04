@@ -889,7 +889,7 @@ $(function () {
         L3Common.Loading()
 
         // TODO: 詳細表示
-        SC9L00243.Show(id, chipNo, window.location, '1', '2', '1', '1', '1', '2',
+        SC9L00243.Show(id, chipNo, window.location, '2', '2', '2', '2', '2', '2',
             // callBackLoadComplete
             function () {
                 L3Common.LoadComplete()
