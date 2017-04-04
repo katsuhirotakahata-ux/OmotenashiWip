@@ -504,14 +504,14 @@ var L30332Const;
                         var reportKb = parseInt(elm.para.reportKb);
 
                         switch (reportKb) {
-                            case 1:  // 作業完了
-                            case 2:  // 作業遅延
+                            case 0:  // 作業完了
+                            case 1:  // 作業遅延
                                 $.each(L30332.GetChipElementRtt(rtt), function (elm) {
-                                    L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb);
+                                    L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb + 1);
                                 });
                                 break;
-                            case 3:  // 再呈茶指示
-                                L30337.setCheckWarning(rtt, ChipNo, reportKb);
+                            case 2:  // 再呈茶指示
+                                L30337.setCheckWarning(rtt, ChipNo, reportKb + 1);
                                 break;
                         }
                         break;

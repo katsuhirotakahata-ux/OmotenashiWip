@@ -418,7 +418,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     // 人エリア移動通知
                     var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, fromArea, va.TAreaCd);
+                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, FloorCd, fromArea, FloorCd, va.TAreaCd, null);
                     // 顧客情報更新通知
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
@@ -516,7 +516,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // コンテキスト再生成
                     var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
