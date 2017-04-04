@@ -395,7 +395,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea)
+        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea, string fromTable)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -421,7 +421,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, FloorCd, fromArea, FloorCd, va.TAreaCd, null);
                     // 顧客情報更新通知
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, fromTable);
                 }
 
                 return Json(ret);
@@ -470,6 +470,57 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // 顧客情報更新通知
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId, chipNo, fromArea, fromTable);
+                }
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// フロア移動
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="floorCd"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string toTable, string fromArea)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+
+                var va = new VisitorAreaInfo();
+                va.RttCd = rttId;
+                va.ChipNo = chipNo;
+                va.TAreaCd = toArea;
+                va.TSijiFlag = false;
+
+                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
+
+                Context.Success();
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // 人エリア移動通知
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, FloorCd, fromArea, toFloor, va.TAreaCd, null);
+                    // 顧客情報更新通知
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
                 }
 
                 return Json(ret);
