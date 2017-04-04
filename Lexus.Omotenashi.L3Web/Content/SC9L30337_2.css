@@ -92,13 +92,14 @@
     position: relative;
     height: 65px;
     width: 65px;
+    overflow: hidden;
 }
 .L30337-imgUserIcon {
-    height: 65px;
+    height: auto;
     width: 65px;
 }
 .L30337-imgCompanionIcon {
-    height: 65px;
+    height: auto;
     width: 65px;
     cursor:pointer;
 }
@@ -248,7 +249,8 @@
 }
 .L30337-divSubCompanionList {
     flex: 0 1 auto;
-    overflow-y: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 .L30337-tdCompanionClose {
     flex: 0 0 auto;
