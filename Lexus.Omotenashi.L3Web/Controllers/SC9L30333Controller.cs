@@ -701,7 +701,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Success();
 
                 string kbn = null;
-                if (delayCheck == "1" && compCheck == "1")
+                if (delayCheck == "0" && compCheck == "1")
                 {
                     kbn = "0";
                 }

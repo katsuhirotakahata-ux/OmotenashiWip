@@ -910,7 +910,7 @@ $(function () {
             case L30337Const.WARNING_TYPE.C_NONE:
                 break;
             case L30337Const.WARNING_TYPE.C_COMPLETED:
-                L30333Biz.setWorkStat(id, chipNo, '1', '1')
+                L30333Biz.setWorkStat(id, chipNo, '0', '1')
                 break;
             case L30337Const.WARNING_TYPE.C_DELAYED:
                 L30333Biz.setWorkStat(id, chipNo, '1', '0')
