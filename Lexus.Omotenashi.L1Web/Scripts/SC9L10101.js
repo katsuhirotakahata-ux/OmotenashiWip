@@ -144,7 +144,11 @@ SC9L10101.setReservationList = function(data) {
     // 車両情報
     var car = '<div class="chip-carinfo"><div class="chip-carinfo-model-box">';
     car += '<div class="chip-carinfo-model">' + (item.MjSyamei || '') + '</div>';
-    car += '<div class="chip-carinfo-color">' + (item.KjColor || '') + '</div>';
+    if (item.KjColor) {
+      car += '<div class="chip-carinfo-color">（' + item.KjColor + '）</div>';
+    } else {
+      car += '<div class="chip-carinfo-color"></div>';
+    }
     car += '</div><div class="chip-carinfo-number-box">';
     car += '<div class="chip-carinfo-number01">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + ($.trim(item.CdNogyotaid) || '') + '</div>';
     car += '<div class="chip-carinfo-number02">' + (item.NoNoseiri || '') + '</div>';
