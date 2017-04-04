@@ -4,14 +4,20 @@
 			<div class="reservation-information-okyakusama-name width400">
 			    @if (string.IsNullOrWhiteSpace(Model.KjKyayobi))
 			    {
-                    <div class="reservation-information-kana Ellipsis" style="width: 680px">@Model.KnOkyaku</div>
-			        <div class="reservation-information-shimei" style="width: 680px">
-			            <div class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">@Model.KjOkyaku</div>
-                        <span>様</span>
-			        </div>
-			    }
-			    else
-			    {
+    			    if (string.IsNullOrWhiteSpace(Model.KjOkyaku))
+	    		    {
+                        <div class="reservation-information-kana Ellipsis" style="width: 680px"></div>
+			            <div class="reservation-information-shimei" style="width: 680px">
+			                <div class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">新規お客様</div>
+    			        </div>
+	    		    }else{
+                        <div class="reservation-information-kana Ellipsis" style="width: 680px">@Model.KnOkyaku</div>
+			            <div class="reservation-information-shimei" style="width: 680px">
+			                <div class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">@Model.KjOkyaku</div>
+                            <span>様</span>
+    			        </div>
+                   }
+                }else{
                     <div class="reservation-information-kana Ellipsis">@Model.KnOkyaku</div>
 			        <div class="reservation-information-shimei">
 			            <div class="reservation-information-shimei-val Ellipsis" style="max-width: 315px">@Model.KjOkyaku</div>
