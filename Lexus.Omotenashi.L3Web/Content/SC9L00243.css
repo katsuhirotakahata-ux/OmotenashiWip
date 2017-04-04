@@ -345,6 +345,7 @@
     background-color: white;
     border: 3px solid rgba(172, 172, 172, 1);
     font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    ime-mode: active;
 }
 .detailsbox-tea .textBox .okonomi.view {
 	padding-left: 30px;
