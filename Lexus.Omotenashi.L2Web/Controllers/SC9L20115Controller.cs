@@ -515,6 +515,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
                     }
 
+                    // 来店客リスト生成処理
+                    var visitCustlist = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(RaitenTutiId);
+                    if (!visitCustlist.Any())
+                    {
+                        // 受付完了時に来店客リストが一件も存在しない場合は、ご本人として１件ついかする
+                        var faceListData = new VisitNoticeLinkedFaceData
+                        {
+                            CdRtt = RaitenTutiId,
+                            FaceChipList = new List<FaceChipData>()
+                        };
+
+                        var faceChip = new FaceChipData
+                        {
+                            CdKaotuti = 0,
+                            CdCstmr = 0,
+                            KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal
+                        };
+                        faceListData.FaceChipList.Add(faceChip);
+                        l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceListData);
+                    }
+
                     // 同一顧客車両の来店通知情報を取得
                     var raitenTutiList = l0SvcCon.ReceptionService.GetRaitenTutiInfoToSameCustVcl(KokyakuId, SyaryoId);
 
