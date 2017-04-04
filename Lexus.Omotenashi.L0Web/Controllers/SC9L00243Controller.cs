@@ -271,14 +271,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Context.Success();
 
                 // PUSH送信
-                Dictionary<string, string> Params = new Dictionary<string, string>();
-                if (data.ModeC != "2")
+                Dictionary<string, string> pushParams = new Dictionary<string, string>();
+                if (data.ModeC != MODE_EDIT)
                 {
-                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
                 }
                 else
                 {
-                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+                    pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                    pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                    pushParams.Add("rttCd", data.CdRtt.ToString());
+                    pushParams.Add("vclId", data.VclCd.ToString());
+
+                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

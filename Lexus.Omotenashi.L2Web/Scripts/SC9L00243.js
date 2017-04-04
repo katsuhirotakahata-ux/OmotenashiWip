@@ -355,6 +355,7 @@ SC9L00243.commit = function () {
         ChipNo: SC9L00243.chipNo,
         ModeC: SC9L00243.modeC,
         CstmrCd: SC9L00243.cstmrCd,
+        VclCd: SC9L00243.vclCd,
         Teicya: {
             Okonomi: $('#okonomiEdit').val()
         },
