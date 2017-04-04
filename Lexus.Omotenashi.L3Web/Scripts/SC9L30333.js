@@ -828,7 +828,7 @@ $(function () {
                     L30333.closePopup(elm.para.moveNextTenpoArea)
                     break
                 case 4040:  // 作業状況通知
-                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
                 case 4120:  // 退店通知
                     if (elm.para.chipKb == '1') {
