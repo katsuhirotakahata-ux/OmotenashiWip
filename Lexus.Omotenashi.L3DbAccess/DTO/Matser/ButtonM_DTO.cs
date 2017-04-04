@@ -23,6 +23,9 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// <summary>カラム名：ボタンイメージパス</summary>
         public const string MJ_IMGBTN = "MJ_IMGBTN";
 
+        /// <summary>カラム名：移動先フロアコード</summary>
+        public const string CD_MOVE_TO_FLOOR = "CD_MOVE_TO_FLOOR";
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -77,6 +80,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// </summary>
         [Column("KB_MVBTN")]
         public string KbMVBtn { get; set; }
+
+        /// <summary>
+        /// 移動先店内フロアコード
+        /// </summary>
+        [Column(CD_MOVE_TO_FLOOR)]
+        public string CdMoveToFloor { get; set; }
 
         /// <summary>
         /// 移動先店内エリアコード
