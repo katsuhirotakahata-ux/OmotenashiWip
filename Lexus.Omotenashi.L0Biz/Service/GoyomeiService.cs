@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (cdYoyaku != 0 || cdRtuke != 0)
             {
-                List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl, dispMode);
+                List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl);
 
                 foreach (GoyomeiDTO dto in dtoList)
                 {
