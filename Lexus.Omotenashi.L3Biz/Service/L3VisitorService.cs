@@ -105,11 +105,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         public IEnumerable<Button> GetButtons(string funcId, CommonParameter cp, string floor)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+            Log.Trace(cp.TraceProgress("L3Visitor"));
 
             foreach (ButtonM_DTO row in DbContext.Visitor.GetButtonMaster(funcId, cp.cdKaisya, cp.cdTenpo, floor))
             {
-                yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMVTFArea, row.KbMVBtn, row.MjImgBtn);
+                yield return new Button(row.CdMVBtn, row.MjMVBtn, row.CdMoveToFloor, row.CdMVTFArea, row.KbMVBtn, row.MjImgBtn);
             }
         }
 
