@@ -141,7 +141,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.DD_SYKNMANR = SMB.DD_SYKNMANR,");
                         sb.AppendLine("  TVWL101T.DD_SYODOTOR = SMB.DD_SYODOTOR,");
                         sb.AppendLine("  TVWL101T.NU_SOUKOUKM = SMB.NU_SOUKOUKM,");
-                        sb.AppendLine("  TVWL101T.MJ_SIYOSYA = SMB.MJ_SIYOSYA,");
+                        sb.AppendLine("  TVWL101T.MJ_SIYOSYA = SUBSTRB(SMB.MJ_SIYOSYA, 0, 60),");
                         sb.AppendLine("  TVWL101T.CD_VCL = SMB.CD_VCL,");
                         sb.AppendLine("  TVWL101T.CD_CSTMR = SMB.CD_CSTMR,");
                         sb.AppendLine("  TVWL101T.CD_TODOID = SMB.CD_TODOID,");
@@ -245,7 +245,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.DD_SYKNMANR,");
                         sb.AppendLine(" SMB.DD_SYODOTOR,");
                         sb.AppendLine(" SMB.NU_SOUKOUKM,");
-                        sb.AppendLine(" SMB.MJ_SIYOSYA,");
+                        sb.AppendLine(" SUBSTRB(SMB.MJ_SIYOSYA, 0, 60),");
                         sb.AppendLine(" SMB.CD_STATUS,");
                         sb.AppendLine(" SMB.CD_VCL,");
                         sb.AppendLine(" SMB.CD_CSTMR,");
