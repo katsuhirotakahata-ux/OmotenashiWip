@@ -179,6 +179,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("  , CD_TENPO");
                 sb.AppendLine("  , CD_MOKUTEKI");
                 sb.AppendLine("  , KB_MOKUTEKI");
+                sb.AppendLine("  , MJ_MOKUTEKI");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL221M");
                 sb.AppendLine("WHERE");
