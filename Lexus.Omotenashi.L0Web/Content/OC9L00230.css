@@ -17,7 +17,10 @@
 	overflow-y: auto;
 }
 .detailsbox-order02 ul li {
-   font-size: 23px;
+  font-size: 23px;
+  padding-left: 1em;
+  text-indent: -1em;
+  word-break: break-all;
 }
 
 /*申し送り*/
@@ -42,6 +45,9 @@
   float: left;
   width: 270px;
   font-size: 23px;
+  padding-left: 1em;
+  text-indent: -1em;
+  word-break: break-all;
 }
 .detailsbox-acceptance02 li:nth-child(even){
   float: left;
@@ -70,6 +76,9 @@
   float: left;
   width: 270px;
   font-size: 23px;
+  padding-left: 1em;
+  text-indent: -1em;
+  word-break: break-all;
 }
 .detailsbox-attention03 li:nth-child(even) {
   float: left;
@@ -121,6 +130,12 @@
 }
 .OC9L00230-pop li {
   font-size: 23px;
+  padding-left: 27px;
+  text-indent: -27px;
+  word-break: break-all;
+}
+.OC9L00230-pop li select {
+  margin-left: 60px;
 }
 .OC9L00230-pop .edit {
   height: 185px;
