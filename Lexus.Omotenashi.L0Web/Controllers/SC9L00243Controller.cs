@@ -36,7 +36,18 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// 機能ID
         /// </summary>
-        private const string FuncId = "SC9L00243";
+        private const string FUNC_ID = "SC9L00243";
+
+        /// <summary>
+        /// 業務ブロックコード
+        /// </summary>
+        private const string CD_GMBLOCK_L0 = "L00";
+
+        /// <summary>
+        /// 設定値コード
+        /// </summary>
+        private const string CD_SETTING_TEICYA_MAX_ROW = "0009";
+
         #endregion
 
         #region 公開関数
@@ -52,7 +63,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // プッシュID登録
                 if (this.Model != null)
                 {
-                    this.Model.PushUserId = FuncId + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 }
 
                 // パラメータ取得
@@ -71,7 +82,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.CdTenpo = UserInfo.CdSyozoTen;
 
                 // サービスコンテキスト
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // 詳細共通ヘッダー作成処理
                 this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen);
@@ -94,8 +105,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.Teicya.ModeC = this.Model.ModeC;
 
                 // 呈茶実績リスト取得
-                int cnt = 0;
-                this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, cnt);
+
+                // 呈茶実績の最大出力行数を設定値マスタから取得
+                SettingMasterModel setting = l0Context.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CD_GMBLOCK_L0, CD_SETTING_TEICYA_MAX_ROW);
+                int maxRow = 0;
+                if (setting != null)
+                {
+                    int.TryParse(setting.SettingValue, out maxRow);
+                }
+
+                this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, maxRow);
 
                 // 呈茶実績リストをClientで利用するためJsonで保存
                 this.Model.InitTeicyaJsonData = JsonConvert.SerializeObject(this.Model.Teicya.TeicyaList);
@@ -159,7 +178,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 }
 
                 // サービスコンテキスト
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // トランザクション開始
                 this.Context.Start();
@@ -193,7 +212,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 foreach (SC9L00243KyakuData kyaku in data.Json.KyakuList)
                 {
                     // 呈茶情報
-                    if (kyaku.DrinkCdList !=null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
+                    if (kyaku.DrinkCdList != null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
                     {
                         if (kyaku.KokyakuId == 0)
                         {
@@ -214,7 +233,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // 呈茶実績登録
                 if (customerTeicyaInfoList.Count > 0)
                 {
-                    CommonParameter cp = new CommonParameter(FuncId)
+                    CommonParameter cp = new CommonParameter(FUNC_ID)
                     {
                         cdKaisya = UserInfo.CdKaisya,
                         cdTenpo = UserInfo.CdSyozoTen
@@ -279,7 +298,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 string param = string.Format("()");
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(cdRtt);
 
@@ -313,7 +332,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR));
 
             // データ取得
-            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
@@ -354,13 +373,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             try
             {
                 // 通知送信
-                L0ServiceContext context = new L0ServiceContext(FuncId);
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
                 context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
                 Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
             }
             catch (Exception ex)
             {
-                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
         }
 
