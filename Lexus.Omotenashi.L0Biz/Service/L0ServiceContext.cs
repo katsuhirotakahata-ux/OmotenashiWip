@@ -27,6 +27,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ITeicyaService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
         private IReservationsCustomerService _ReservationsCustomerService;
+        private IReservationService _ReservationService;
         private IVisitorService _visitorService;
         private IVisitorChipService _visitorChipService;
         private IFaceAuthenticationService _FaceAuthenticationService;
@@ -132,6 +133,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IReservationsCustomerService ReservationsCustomer
         {
             get { return _ReservationsCustomerService ?? (_ReservationsCustomerService = new ReservationsCustomerService(this)); }
+        }
+
+        public IReservationService ReservationService
+        {
+            get { return _ReservationService ?? (_ReservationService = new ReservationService(this)); }
         }
         
         /// <summary>

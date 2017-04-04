@@ -293,9 +293,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         L318M.KB_MVBTN,
                         L318M.CD_MVTFAREA,
                         L318M.NO_DISPORDR,
-                        L318M.MJ_IMGBTN
+                        L318M.MJ_IMGBTN,
+
+                        L301M.CD_TFLOOR AS CD_MOVE_TO_FLOOR
                       FROM
                         TVWL318M L318M
+                      LEFT JOIN TVWL301M L301M
+                        ON  L318M.CD_KAISYA   = L301M.CD_KAISYA
+                        AND L318M.CD_TENPO    = L301M.CD_TENPO
+                        AND L318M.CD_MVTFAREA = L301M.CD_TAREA
                       WHERE
                             L318M.CD_KAISYA = :kaisya
                         AND L318M.CD_TENPO  = :tenpo
@@ -384,7 +390,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         TVWL302M L302M
                       WHERE
                             L302M.CD_KAISYA = :kaisya
-                        AND L302M.CD_TENPO  = :tenpo";
+                        AND L302M.CD_TENPO  = :tenpo
+                      ORDER BY NO_LDISPORDR";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 Fill(dt, cmd);

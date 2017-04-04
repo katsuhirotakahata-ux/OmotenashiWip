@@ -10,6 +10,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Visitor;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -96,7 +97,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 外出優先
                 if (raitenInfo.kbMatiGaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
                 {
-                    tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
+                    //tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
                 }
                 // 外出以外は目的毎
                 else
@@ -236,7 +237,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 外出優先
             if (raitenInfo.kbMatiGaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
             {
-                tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
+                //tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
             }
             // 外出以外は目的毎
             else
@@ -375,13 +376,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="WorkCompDate">洗車計画日</param>
         /// <param name="WorkNo">洗車No</param>
         /// <returns></returns>
-        public int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
-                                         , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd, string tAreaCd
-                                         , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null)
+        public SetinitStatusAcceptCompResult SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
+                                                                   , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd, string tAreaCd
+                                                                   , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("SetInitStatusAcceptComp(行先指定) Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}", kaisyaCd, tenpoCd, rttCd, cstmrCd));
-            var ret = (int)ErrCode.OK;
+
+            SetinitStatusAcceptCompResult SetinitStatuResult = new SetinitStatusAcceptCompResult();
+            SetinitStatuResult.Result = (int)ErrCode.OK;
 
             // 必須項目エラー
             string paramErr = CheckCommonParameter(kaisyaCd, tenpoCd);
@@ -389,30 +392,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (" + paramErr + ")");
 
             //初期店内エリアCDを取得
-            string tareaCd = null;
+            TAreaDTO TAreaDTO = new TAreaDTO();
             VisitorRaitenInfoDTO raitenInfo = GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
 
             if (!string.IsNullOrEmpty(tAreaCd) && !string.IsNullOrWhiteSpace(tAreaCd))   // 行先の選択が有る場合
             {
                 // 行先は指定エリアの入口エリアとする
-                tareaCd = GetEntranceTAreaCode(kaisyaCd, tenpoCd, tAreaCd);
+                TAreaDTO = GetEntranceTAreaCode(kaisyaCd, tenpoCd, tAreaCd);
             }
             else    // 行先の選択が無い場合
             {
                 // 行先は外出中エリアとする
-                tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
+                TAreaDTO = GetOutTAreaCode(kaisyaCd, tenpoCd);
             }
 
-            if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
+            if (TAreaDTO != null)
             {
-                //お客様チップ登録APIを呼び出す
-                var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
-                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, tareaCd);
+                if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
+                {
+                    //お客様チップ登録APIを呼び出す
+                    var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
+                    SetinitStatuResult.Result = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, TAreaDTO.cdTArea);
+                }
+                else
+                {
+                    //既存のメインチップを更新
+                    UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, TAreaDTO.cdTArea);
+                }
             }
-            else
+            else 
             {
-                //既存のメインチップを更新
-                UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, tareaCd);
+                Log.Trace(string.Format("SetInitStatusAcceptComp *** TAreaDTO==null *** elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             }
 
             //同伴者ステータステーブルに未登録の顧客IDを取得
@@ -428,7 +438,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 車両ID:0は何も処理をしない
                 if (vehicleId == 0)
-                    return ret;
+                    return SetinitStatuResult;
 
                 decimal vclid = (decimal)vehicleId;
 
@@ -439,7 +449,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (raitenInfo.cdNyusyukko != null && AzukariDiv.Contains(raitenInfo.cdNyusyukko))
                 {
                     // 車両ステータス、車両作業実績、洗車リストの来店通知IDを紐づけ直す
-                    ret = ChangeRttVehicle(kaisyaCd, tenpoCd, rttCd, vclid);
+                    SetinitStatuResult.Result = ChangeRttVehicle(kaisyaCd, tenpoCd, rttCd, vclid);
                 }
                 // 新規入庫
                 else
@@ -496,7 +506,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Trace(string.Format("SetInitStatusAcceptComp End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return ret;
+
+            SetinitStatuResult.resultDetailData = new ResultDetailData();
+            SetinitStatuResult.resultDetailData.FloorCd = TAreaDTO != null ? TAreaDTO.cdTFloor : "";
+            return SetinitStatuResult;
         }
 
         /// <summary>
@@ -793,10 +806,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public string GetOutTAreaCode(string kaisyaCd, string tenpoCd)
+        public TAreaDTO GetOutTAreaCode(string kaisyaCd, string tenpoCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "GetTAreaCode");
-            var ret = this.DbContext.VisitorRepository.GetOutTAreaCode(kaisyaCd, tenpoCd);
+            TAreaDTO ret = new TAreaDTO();
+            ret = this.DbContext.VisitorRepository.GetOutTAreaCode(kaisyaCd, tenpoCd);
 
             return ret;
         }
@@ -808,10 +822,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public string GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd)
+        public TAreaDTO GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "GetEntranceTAreaCode");
-            var ret = this.DbContext.VisitorRepository.GetEntranceTAreaCode(kaisyaCd, tenpoCd, tAreaCd);
+            TAreaDTO ret = new TAreaDTO();
+            ret = this.DbContext.VisitorRepository.GetEntranceTAreaCode(kaisyaCd, tenpoCd, tAreaCd);
 
             return ret;
         }

@@ -130,9 +130,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
 
-                // 車名を短縮する処理
-                dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
-
                 // 担当SCまたは担当店舗を設定する処理
                 dto.KjTantoOrTenpo = GetTantoOrTenpo(dto, tenpoCd);
             }

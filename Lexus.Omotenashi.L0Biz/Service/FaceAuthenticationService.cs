@@ -242,6 +242,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔画像のステータスチェック(既に削除されているかチェックする)
             if (this.DbContext.FaceAuthenticationRepository.KaoTutiRirekiStatusCheck(kaoTutiId, new string[] { L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete }))
             {
+                Log.Info(string.Format("KaoHimodukeExclusiveCheck Pram=kaoTutiId [{0}] Is Delete or NonNotify", kaoTutiId));
+
                 // 既に削除済み
                 return false;
             }
@@ -249,6 +251,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔画像の紐づけチェック
             if (this.DbContext.FaceAuthenticationRepository.KaoInfoAssignCheck(kaoTutiId))
             {
+                Log.Info(string.Format("KaoHimodukeExclusiveCheck Pram=kaoTutiId [{0}] Linked Other VisitChips", kaoTutiId));
+
                 // 既に画像の紐づけ済み
                 return false;
             }
@@ -407,7 +411,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 変更前の来店客リストを取得
-            List<decimal> befRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+            List<FaceChipData> befRaitenList = GetRaitenKyakuList(data.CdRtt);
+            List<decimal> befRaitenKaoIdList = new List<decimal>();
+            List<decimal> befRaitenCastIdList = new List<decimal>();
+            foreach (var item in befRaitenList)
+            {
+                befRaitenKaoIdList.Add(item.CdKaotuti);
+                befRaitenCastIdList.Add(item.CdCstmr);
+            }
 
             // 来店通知に紐づく来店_客リストを削除する
             this.DbContext.FaceAuthenticationRepository.AllDeleteVisitCustomerList(data.CdRtt);
@@ -423,18 +434,56 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 来店_客リストを作成する
                 this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+
+                // 顔通知履歴のStatus修正
+                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
+
+                var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(item.CdKaotuti);
+
+                // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
+                this.DbContext.FaceAuthenticationRepository.DeleteFacePicSameGroupId(item.CdKaotuti, facedata.CdGroup);
             }
 
             // 変更後の来店客リストを取得
-            List<decimal> aftRaitenCastIdList = GetRaitenKyakuList(data.CdRtt);
+            List<FaceChipData> aftRaitenList = GetRaitenKyakuList(data.CdRtt);
+            List<decimal> aftRaitenKaoIdList = new List<decimal>();
+            List<decimal> aftRaitenCastIdList = new List<decimal>();
+            foreach (var item in aftRaitenList)
+            {
+                aftRaitenKaoIdList.Add(item.CdKaotuti);
+                aftRaitenCastIdList.Add(item.CdCstmr);
+            }
 
             // 紐付け解除された顔情報を絞り込む
-            var delList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
+            var KaoDelList = befRaitenKaoIdList.Except<decimal>(aftRaitenKaoIdList);
 
             // 顔通知履歴を更新
-            foreach (var id in delList)
+            foreach (var id in KaoDelList)
             {
                 this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+            }
+
+            // 来店通知情報を取得
+            NotifyVisitModel notifyData = this.ServiceContext.ReceptionService.GetRaitenTuti(data.CdRtt);
+
+            // 受付完了の場合
+            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
+            {
+                // 新規で紐付けられた顔情報を絞り込む
+                var cstNewList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
+                var cstDelList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
+                if (cstNewList.Any())
+                {
+                    //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
+                    this.ServiceContext.VisitorService.CreateVisitor(notifyData.CdKaisya, notifyData.CdTenpo, cstNewList.ToArray());
+                }
+                if (cstDelList.Any())
+                {
+                    //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
+                    this.ServiceContext.VisitorService.DelVisitor(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt, cstDelList.ToArray());
+                }
+
+                this.ServiceContext.VisitorService.SetMainChipCustomer(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -534,24 +583,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        private List<decimal> GetRaitenKyakuList(decimal rttCd)
+        private List<FaceChipData> GetRaitenKyakuList(decimal rttCd)
         {
-            List<decimal> ret = new List<decimal>();
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
 
             // 来店客リストを取得
             DataTable dt = this.DbContext.FaceAuthenticationRepository.GetLinkedFaceInfoList(rttCd);
 
             if (dt == null || dt.Rows.Count == 0)
             {
-                return ret;
+                return faceChipList;
             }
 
-            List<FaceChipData> faceChipList = new List<FaceChipData>();
             CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
 
-            ret.AddRange(faceChipList.Select(item => item.CdKaotuti));
-
-            return ret;
+            return faceChipList;
         }
         #endregion
     }

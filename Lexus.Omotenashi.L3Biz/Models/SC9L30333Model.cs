@@ -129,6 +129,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string Label { get; set; }
             /// <summary>
+            /// フロアコード
+            /// </summary>
+            public string FloorCd { get; set; }
+            /// <summary>
             /// 移動先店内エリアコード
             /// </summary>
             public string AreaCd { get; set; }
@@ -148,10 +152,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <param name="label"></param>
             /// <param name="area"></param>
             /// <param name="cate"></param>
-            public Button(int id, string label, string area, string cate, string img)
+            public Button(int id, string label, string floor, string area, string cate, string img)
             {
                 Id = id;
                 Label = label;
+                FloorCd = floor;
                 AreaCd = area;
                 Category = cate;
                 ImagePath = img;

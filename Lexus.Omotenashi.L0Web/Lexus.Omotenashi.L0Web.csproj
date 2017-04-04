@@ -175,6 +175,7 @@
     <Content Include="Content\SC9L00228.css" />
     <Content Include="Content\SC9L00243.css" />
     <Content Include="Content\SC9L00242.css" />
+    <Content Include="Image\arrow.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendarButton3.png" />
@@ -310,6 +311,7 @@
     <Content Include="Image\Common\pop_m3.png" />
     <Content Include="Image\Common\pop_m4.png" />
     <Content Include="Image\e_care.png" />
+    <Content Include="Image\header.png" />
     <Content Include="Image\infoIconBirthday_m.png" />
     <Content Include="Image\infoIconBirthday_xs.png" />
     <Content Include="Image\infoIconDaisya_m.png" />
@@ -343,11 +345,17 @@
     <Content Include="Image\OC9L00230_pop_gray.png" />
     <Content Include="Image\OC9L00230_pop_tit.png" />
     <Content Include="Image\OC9L00230_selectBox.png" />
+    <Content Include="Image\pop_bg001.png" />
+    <Content Include="Image\pop_bg002.png" />
     <Content Include="Image\pop_bg004.png" />
     <Content Include="Image\pop_bg006.png" />
     <Content Include="Image\pop_bg007.png" />
     <Content Include="Image\pop_bg008.png" />
     <Content Include="Image\pop_bg009.png" />
+    <Content Include="Image\pop_bg_info.png" />
+    <Content Include="Image\pop_bg_purpose.png" />
+    <Content Include="Image\purpose_button_bg01.png" />
+    <Content Include="Image\purpose_button_bg02.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\textbox_tea_active.png" />
     <Content Include="Image\todo.png" />
@@ -503,7 +511,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>50178</DevelopmentServerPort>
+          <DevelopmentServerPort>54324</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:62347/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

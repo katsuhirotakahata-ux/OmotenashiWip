@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 var cp = new CommonParameter(FUNC_ID)
                 {
                     cdKaisya = cdKaisya,
-                    cdTenpo = cdTenpo
+                    cdTenpo = cdTenpo.PadRight(3, ' ')
                 };
                 // 呈茶マスタ情報を取得する
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.Context);

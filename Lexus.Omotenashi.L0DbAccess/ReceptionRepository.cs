@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("   FROM TVWL240V ");
                 sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
 
                 command.CommandText = sql.ToString();
@@ -406,7 +406,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 var sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("   FROM TVWL240V ");
                 sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine("    AND CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");

@@ -114,6 +114,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , TM_SGYOED");
             sb.AppendLine("  , NO_WASH");
             sb.AppendLine("  , KB_WASHMOTO");
+            sb.AppendLine("  , MJ_MEM");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_RTT");
@@ -179,6 +180,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :TM_SGYOED");
             sb.AppendLine("  , :NO_WASH");
             sb.AppendLine("  , :KB_WASHMOTO");
+            sb.AppendLine("  , :MJ_MEM");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -241,6 +243,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":TM_UMODORI", ChangeNulltoDBNull(dto.TmUmodori));// 受付時戻り予定時間
             command.Add(":NO_WASH", ChangeNulltoDBNull(dto.NoWash));// 洗車No
             command.Add(":KB_WASHMOTO", ChangeNulltoDBNull(dto.KbUmatigaisyutu));// 洗車予約取得元区分
+            command.Add(":MJ_MEM", ChangeNulltoDBNull(dto.MjMem));// メモ
             command.Add(":CD_SKSISYA", this.ProgramId);// データ作成ユーザーID
             command.Add(":CD_KSNSYA", this.ProgramId);// データ更新ユーザーID
             command.Add(":CD_SKSIKINO", this.ProgramId);// データ作成アプリＩＤ

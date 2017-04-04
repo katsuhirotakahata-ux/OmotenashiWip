@@ -90,8 +90,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", vclCd);
             command.Add(":CD_CSTMR", cstmrCd);
             command.Add(":KB_ZOKUGARA", "0"); // ご本人
-            command.Add(":CD_TENPO", tenpoCd);
-   
+            command.Add(":CD_TENPO", tenpoCd.PadRight(3));
+
             this.Fill(dt, command);
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T10.KJ_KYAYOBI2,");               // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");             // 担当SC
             sb.AppendLine("  M201.KJ_TENTANMS,");              // 担当店舗
-            sb.AppendLine("  V240.MJ_KYAKUZOKUSEI,");          // 属性名
+            sb.AppendLine("  M023.MJ_KYAKUZOKUSEI,");          // 属性名
             sb.AppendLine("  T21.CD_GYMELIST MJ_SNTAGYME");    // 受付時その他ご用命
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL101T T101 /* 来店予定リスト */");
@@ -229,8 +229,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("          ON T10.CD_STAFF = V224.CD_SYAIN");
             sb.AppendLine("        LEFT OUTER JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sb.AppendLine("          ON T10.CD_KAISYA = M201.CD_KAISYA AND T10.CD_STAFFTEN = M201.CD_TENPO");
-            sb.AppendLine("    LEFT JOIN TVWL240V V240 /* 来店リストView */");
-            sb.AppendLine("      ON T101.CD_RTT = V240.CD_RTT");
+            sb.AppendLine("    LEFT JOIN TVWL023M M023 /* 客属性マスタ */");
+            sb.AppendLine("      ON T101.CD_KAISYA = M023.CD_KAISYA AND T101.CD_TENPO = M023.CD_TENPO AND T10.KB_KYAKUZOKUSEI = M023.KB_KYAKUZOKUSEI");
             sb.AppendLine("    LEFT JOIN TVWL021T T21 /* ご用命リスト */");
             sb.AppendLine("      ON T101.CD_YOYAKU = T21.CD_YOYAKU");
             sb.AppendLine("WHERE");
@@ -243,7 +243,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, command);
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
-            
+
             // 前回来店情報を取得
             dto = GetLastRaitenInfo(dto);
 

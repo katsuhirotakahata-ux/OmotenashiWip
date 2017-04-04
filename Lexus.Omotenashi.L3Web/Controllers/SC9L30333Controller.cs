@@ -395,7 +395,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea)
+        public ActionResult MoveArea(decimal rttId, int chipNo, string toArea, string fromArea, string fromTable)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -418,10 +418,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     // 人エリア移動通知
                     var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, fromArea, va.TAreaCd);
+                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, FloorCd, fromArea, FloorCd, va.TAreaCd, null);
                     // 顧客情報更新通知
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, fromTable);
                 }
 
                 return Json(ret);
@@ -487,6 +487,57 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// フロア移動
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="floorCd"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string toTable, string fromArea)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+
+                var va = new VisitorAreaInfo();
+                va.RttCd = rttId;
+                va.ChipNo = chipNo;
+                va.TAreaCd = toArea;
+                va.TSijiFlag = false;
+
+                var ret = Context.SC9L30333.MoveArea(cp, va, fromArea);
+
+                Context.Success();
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // 人エリア移動通知
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, cp.ToCommonKey(), va.RttCd, va.ChipNo, FloorCd, fromArea, toFloor, va.TAreaCd, null);
+                    // 顧客情報更新通知
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, va.RttCd, va.ChipNo, fromArea, null);
+                }
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
         /// 退店登録
         /// </summary>
         /// <param name="rttId"></param>
@@ -516,7 +567,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // コンテキスト再生成
                     var l3context = new L3ServiceContext(FUNC_ID);
                     l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                    var l0context = new L0ServiceContext(FUNC_ID, Context);
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
                 }
 
@@ -650,7 +701,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Success();
 
                 string kbn = null;
-                if (delayCheck == "1" && compCheck == "1")
+                if (delayCheck == "0" && compCheck == "1")
                 {
                     kbn = "0";
                 }
