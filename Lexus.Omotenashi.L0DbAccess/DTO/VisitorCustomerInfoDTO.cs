@@ -110,6 +110,42 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         public decimal rttId { get; set; }
     }
+
+    /// <summary>
+    /// 店内エリアマスタDTO
+    /// </summary>
+    public class TAreaDTO
+    {
+        /// <summary>
+        /// 会社エリア
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        [Column("KB_TAREA")]
+        public string kbTArea { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        [Column("CD_TFLOOR")]
+        public string cdTFloor { get; set; }
+    }
     
 }
 
