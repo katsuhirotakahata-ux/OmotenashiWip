@@ -301,11 +301,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public string GetOutTAreaCode(string kaisyaCd, string tenpoCd)
+        public TAreaDTO GetOutTAreaCode(string kaisyaCd, string tenpoCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 外出エリアコード(AC9L30312) ");
-            sb.AppendLine("    SELECT L301M.CD_TAREA                        ");
+            sb.AppendLine("    SELECT L301M.CD_TAREA,                       ");
+            sb.AppendLine("           L301M.CD_TFLOOR                       ");
             sb.AppendLine("      FROM TVWL301M L301M                        ");
             sb.AppendLine("  WHERE                                          ");
             sb.AppendLine("        L301M.CD_KAISYA = :CD_KAISYA             ");
@@ -323,10 +324,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     Fill(dt, cmd);
 
+                    if (0 == dt.Rows.Count)
+                        return null;
+
                     if (dt.Rows[0][0] == DBNull.Value)
                         return null;
 
-                    return dt.Rows[0][0].ToString();
+                    TAreaDTO data = new TAreaDTO();
+                    CommonUtil.SetDTOValueFromDataTable(data, dt);
+                    return data;
                 }
             }
         }
@@ -338,11 +344,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="tAreaCd"></param>
         /// <returns></returns>
-        public string GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd)
+        public TAreaDTO GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 入口エリアコード(AC9L30312)                               ");
-            sb.AppendLine("SELECT L301M.CD_TAREA                                         ");
+            sb.AppendLine("SELECT L301M.CD_TAREA,                                        ");
+            sb.AppendLine("       L301M.CD_TFLOOR                                        ");
             sb.AppendLine("  FROM TVWL301M L301M                                         ");
             sb.AppendLine(" WHERE L301M.CD_KAISYA = :CD_KAISYA                           ");
             sb.AppendLine("   AND L301M.CD_TENPO  = :CD_TENPO                            ");
@@ -371,7 +378,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                     if (dt.Rows[0][0] == DBNull.Value)
                         return null;
 
-                    return dt.Rows[0][0].ToString();
+                    TAreaDTO data = new TAreaDTO();
+                    CommonUtil.SetDTOValueFromDataTable(data, dt);
+                    return data;
+                    // return dt.Rows[0][0].ToString();
                 }
             }
         }

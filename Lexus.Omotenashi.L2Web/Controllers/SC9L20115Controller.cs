@@ -505,11 +505,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     if (raitenTuti.NoWash == null || raitenTuti.NoWash == 0)
                     {
-                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, null, null);
+                        //rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, null, null);
                     }
                     else
                     {
-                        rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
+                        //rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
                     }
 
                     // 同一顧客車両の来店通知情報を取得
