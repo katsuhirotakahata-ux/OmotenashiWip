@@ -38,6 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 KbEdit = 0;
             }
+            KbDelete = 0;
         }
 
         /// <summary>
@@ -79,5 +80,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 編集フラグ
         /// </summary>
         public int KbEdit { get; set; }
+
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        public int KbDelete { get; set; }
     }
 }
