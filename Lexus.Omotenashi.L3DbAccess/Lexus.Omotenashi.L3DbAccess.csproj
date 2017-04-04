@@ -83,6 +83,7 @@
     <Compile Include="Interface\Batch\IVehicleWorkStatusRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
+    <Compile Include="Interface\Batch\IWorkWarningNoticeRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\IL3PushNotifyRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
@@ -109,6 +110,7 @@
     <Compile Include="Repository\Batch\VehicleWorkStatusRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
+    <Compile Include="Repository\Batch\WorkWarningNoticeRepository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />
     <Compile Include="Repository\Views\SC9L30303Repository.cs" />
