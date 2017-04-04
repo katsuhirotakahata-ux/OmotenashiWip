@@ -238,6 +238,8 @@ closePopup = function () {
         $('#SC9L00243_Teicya_popup').remove("");
     }, 10);
 
+    Common.traceLog("CommitTeicyaActual: " + SC9L00243.FormatCustomerInfo(SC9L00243.jsonObj));
+
     $('#overlay').hide();
 
 }
@@ -476,4 +478,51 @@ SC9L00243.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
     if (XMLHttpRequest.statusText) {
         return XMLHttpRequest.statusText;
     }
+};
+
+/*
+ * 顧客情報のログ出力用整形
+ */
+SC9L00243.FormatCustomerInfo = function (customerInfo) {
+    if (customerInfo == null) {
+        return "CustomerInfo is Null";
+    }
+
+    var formatText = SC9L00243.formatString("{RttId:{0}, {", customerInfo.RttId);
+    for (var i = 0; i < customerInfo.KyakuList.length; i++) {
+        var ci = customerInfo.KyakuList[i];
+        formatText += SC9L00243.formatString("[KokyakuId:{0}, KokyakuId:{1}, ZokugaraKb:{2}, DrinkCdList:{3}, TFuyoFlag:{4}] "
+            , ci.KaoTutiId, ci.KokyakuId, ci.ZokugaraKb, ci.DrinkCdList, ci.TFuyoFlag);
+    }
+    formatText += "}";
+    return formatText;
+};
+
+/**
+ * 文字整形
+ * @param {string} text - ベースとなる文字列
+ */
+SC9L00243.formatString = function (text) {
+    // 可変長引数を順番に取り出す
+    for (var i = 0; i < arguments.length; i++) {
+        var arg = arguments[i];
+
+        // 配列は内部を展開して表示
+        if (Array.isArray(arg)) {
+            var tmp = "['";
+            for (var j = 0; j < arg.length; j++) {
+                tmp += arg[j];
+                if (j != arg.length - 1) {
+                    tmp += "', '";
+                }
+            }
+            tmp += "']";
+            arg = tmp;
+        }
+
+        // "{*}"部分(*: 数字)をi番目の引数で置換
+        var pattern = new RegExp('\\{' + (i - 1) + '\\}', 'g');
+        text = text.replace(pattern, arg);
+    }
+    return text;
 };

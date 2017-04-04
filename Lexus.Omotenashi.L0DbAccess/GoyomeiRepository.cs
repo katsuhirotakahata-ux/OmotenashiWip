@@ -83,16 +83,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sql.AppendLine("   AND CD_VCL = :CD_VCL");
-            sql.AppendLine("   AND CD_STATUS = :CD_STATUS");
             if (taiten)
             {
                 // 退店済み
-                sql.AppendLine("    OR CD_RTUKE = :CD_RTUKE");
+                sql.AppendLine("   AND CD_RTUKE = :CD_RTUKE");
             }
             else if (cdYoyaku != 0 && cdRtuke == 0)
             {
                 // 予約画面
-                sql.AppendLine("    OR CD_YOYAKU = :CD_YOYAKU");
+                sql.AppendLine("   AND CD_YOYAKU = :CD_YOYAKU");
             }
             else if (cdYoyaku == 0 && cdRtuke != 0)
             {
@@ -113,7 +112,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cdCstmr);
             command.Add(":CD_VCL", cdVcl);
-            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
             if (taiten)
             {
                 // 退店済み

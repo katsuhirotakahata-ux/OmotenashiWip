@@ -173,6 +173,7 @@ body {
   background-repeat: no-repeat;
   border: none;
   color: #fff;
+  cursor: pointer;
   letter-spacing: 4px;
   font-size: 26px;
   font-weight: bold;
@@ -264,6 +265,7 @@ body {
 }
 
 .carwash-button {
+  cursor: pointer;
   font-size: 32px;
   width: 300px;
 }
@@ -282,6 +284,10 @@ body {
   margin: 0 auto;
 }
 
+.other-buttons {
+  width: 832px;
+}
+
 .other-button {
   background: none;
   background-image: url(../Image/purpose_button_bg01.png);
@@ -289,6 +295,7 @@ body {
   background-repeat: no-repeat;
   border: none;
   color: #fff;
+  cursor: pointer;
   letter-spacing: 4px;
   font-size: 26px;
   font-weight: bold;
@@ -341,6 +348,7 @@ body {
     font-weight: bold;
     background-image: url(../Image/calendarButton2.png);
     background-repeat: no-repeat;
+    cursor: pointer;
     text-align: center;
     text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
   }
@@ -354,6 +362,7 @@ body {
     font-weight: bold;
     background-image: url(../Image/calendarButton2.png);
     background-repeat: no-repeat;
+    cursor: pointer;
     text-align: center;
     text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
   }

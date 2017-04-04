@@ -261,6 +261,7 @@ OC9L00230.showPop = function () {
   $('.detailsbox-acceptance02').hide();
   $('.detailsbox-attention03').hide();
   $('.OC9L00230-pop').show();
+  $('.edit-text').focus();
 }
 
 /**
@@ -303,6 +304,7 @@ $(function () {
     $('.next').click(function () {
       OC9L00230.createGoyomei();
       OC9L00230.setUpCheckbox();
+      $('.edit-text').focus();
     });
     // 登録
     $('.OC9L00230-commit').unbind('click');
@@ -347,6 +349,7 @@ $(function () {
     $('.next').click(function () {
       OC9L00230.createTransferOf();
       OC9L00230.setUpCheckbox();
+      $('.edit-text').focus();
     });
     // 登録
     $('.OC9L00230-commit').unbind('click');
@@ -386,6 +389,7 @@ $(function () {
     $('.next').click(function () {
       OC9L00230.createCaution();
       OC9L00230.setUpCheckbox();
+      $('.edit-text').focus();
     });
     // 登録
     $('.OC9L00230-commit').unbind('click');
