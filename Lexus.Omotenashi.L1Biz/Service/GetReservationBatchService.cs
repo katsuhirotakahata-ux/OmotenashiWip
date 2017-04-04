@@ -683,6 +683,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.TM_SGYOED = dto.DT_SIYOED.Value.ToString("HHmm");
             }
 
+            //使用者登録
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            OmotenashiKokyakuModel siyosya = new OmotenashiKokyakuModel(); 
+            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
+            {
+                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
+            }
+            if (siyosya != null){
+                update.MjSiyosya = siyosya.KjOkyakum;
+            }
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             this.DbContext.Updreservation.UpdReservation(update);
 
@@ -744,13 +754,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     default:
                         break;
                 }
-            }
-
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
-            //使用者登録
-            if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
-            {
-                l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
             }
             
             //お客様属性登録
@@ -943,16 +946,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="codeKubunList">コード区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
-            // お客様コードがなく、一見顧客名がある場合、一見顧客名を入れる
-            if (string.IsNullOrEmpty(dto.CDOKYAKU) &&
-                (!string.IsNullOrEmpty(dto.MJICHKKKN) || !string.IsNullOrEmpty(dto.MJICHKKKJ)))
-            {
-                dto.KNOKYAKUSE = dto.MJICHKKKN ?? string.Empty;
-                dto.KNOKYAKUME = string.Empty;
-                dto.KJOKYAKUM1 = dto.MJICHKKKJ ?? string.Empty;
-                dto.KJOKYAKUM2 = string.Empty;
-            }
-            else if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
             {
                 return;
             }

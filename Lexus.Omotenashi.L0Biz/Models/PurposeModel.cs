@@ -64,6 +64,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string CdMokuteki { get; set; }
 
         /// <summary>
+        /// 変更前来店目的コード
+        /// </summary>
+        public string CdMokutekiOld { get; set; }
+
+        /// <summary>
         /// 来店目的名称(AppleWatch用)
         /// </summary>
         public string MjMokua { get; set; }
