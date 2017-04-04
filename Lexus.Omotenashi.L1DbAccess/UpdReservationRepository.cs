@@ -640,6 +640,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("UPDATE TVWL101T");
             sb.AppendLine("  SET CD_STATUS = :CD_STATUS");
+            sb.AppendLine("    , CD_RTT = :CD_RTT");
             sb.AppendLine("    , DT_KOSIN = SYSDATE");
             sb.AppendLine("    , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
@@ -648,6 +649,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_STATUS", dto.CdStatus);
+            command.Add(":CD_RTT", dto.CdRtt);
             command.Add(":CD_KSNSYA", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
