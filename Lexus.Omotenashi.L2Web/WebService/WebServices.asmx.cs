@@ -1361,7 +1361,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == "20")
+                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                             {
                                 // 来店予約がない場合、洗車予約取得処理実行
                                 WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
@@ -1387,7 +1387,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0)
+                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                             {
                                 // 来店予約がない場合、洗車予約キャンセル処理を実施
                                 l0ServiceContext.ReceptionService.CarWashReservationCancel(
