@@ -412,14 +412,17 @@ var L30337Const;
                         
                         case L30337Const.WARNING_TYPE.C_COMPLETED:
                             chip.data('check-completed', 'True');
+                            chip.attr('data-check-completed', 'True');
                             break;
 
                         case L30337Const.WARNING_TYPE.C_DELAYED:
                             chip.data('check-delayed', 'True');
+                            chip.attr('data-check-delayed', 'True');
                             break;
 
                         case L30337Const.WARNING_TYPE.C_TEA_TIME:
                             chip.data('check-tea-time', 'True');
+                            chip.attr('data-tea-time', 'True');
                             break;
                     }
 

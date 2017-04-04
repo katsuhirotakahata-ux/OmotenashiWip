@@ -384,7 +384,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         TVWL302M L302M
                       WHERE
                             L302M.CD_KAISYA = :kaisya
-                        AND L302M.CD_TENPO  = :tenpo";
+                        AND L302M.CD_TENPO  = :tenpo
+                      ORDER BY NO_LDISPORDR";
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 Fill(dt, cmd);
