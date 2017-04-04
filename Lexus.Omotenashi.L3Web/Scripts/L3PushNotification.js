@@ -74,6 +74,7 @@ function ReceiveXML(aXmlDocument) {
         
         // キューを全て破棄する
         queueClear: function () {
+            var ret = [];
             while (gPushQueue._IsPopCombine()) {
                 ret[ret.length] = gPushQueue._Pop();
             }
