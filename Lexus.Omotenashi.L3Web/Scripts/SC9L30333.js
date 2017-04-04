@@ -606,7 +606,7 @@ var L30333Const
 
 
             var newParent = null
-            if (L3Common.isNullOrEmpty(tableNo)) {
+            if (L3Common.isNullOrEmpty(tableNo) || tableNo == '') {
                 newParent = L30333.getAreaElement(areaCd).find('.area-chips')
             }
             else {
