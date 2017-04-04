@@ -487,33 +487,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     if (TeicyaInfoList.Count != 0)
                     {
-                        //呈茶なしの場合はハイフン
-                        if (TeicyaInfoList.Count != dicCustomer.Count)
-                        {
-                            foreach (decimal key in dicCustomer.Keys)
-                            {
-                                blnChange = false;
-                                foreach (TeicyaInfo Nonetarget in TeicyaInfoList)
-                                {
-                                    if (Nonetarget.cstmrId == key)
-                                    {
-                                        blnChange = true;
-                                        break;
-                                    }
-                                }
-                                //dictionaryに存在しない場合はハイフンを追加
-                                if (!blnChange)
-                                {
-                                    TeicyaInfo tiNone = new TeicyaInfo();
-                                    tiNone.cstmrId = key;
-                                    tiNone.mjDrink = "-";
-                                    tiNone.mjZokugara = dicCustomer[key];
-                                    TeicyaInfoList.Add(tiNone);
-                                }
-                            }
-                        }
-                        data.teicyaInfo = TeicyaInfoList;
-                        TeicyaList.Add(data);
+                        CheckDrinkRireki(ref TeicyaInfoList, dicCustomer, ref data, ref TeicyaList);
                     }
 
                     intCnt += 1;
@@ -533,23 +507,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 intJisseki += 1;
                 if (intJisseki == retJisseki.Count)
                 {
-                    //呈茶なしの場合はハイフン
-                    if (TeicyaInfoList.Count != dicCustomer.Count)
-                    {
-                        foreach (TeicyaInfo Nonetarget in data.teicyaInfo)
-                        {
-                            if (!dicCustomer.ContainsKey(Nonetarget.cstmrId))
-                            {
-                                TeicyaInfo tiNone = new TeicyaInfo();
-                                tiNone.cstmrId = tj.CdCstmr;
-                                tiNone.mjDrink = "-";
-                                tiNone.mjZokugara = dicCustomer[tj.CdCstmr];
-                                TeicyaInfoList.Add(tiNone);
-                            }
-                        }
-                    }
-                    data.teicyaInfo = TeicyaInfoList;
-                    TeicyaList.Add(data);
+                    CheckDrinkRireki(ref TeicyaInfoList, dicCustomer, ref data, ref TeicyaList);
                 }
             }
 
@@ -576,6 +534,50 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return TeicyaList;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="TeicyaInfoList"></param>
+        /// <param name="dicCustomer"></param>
+        /// <param name="data"></param>
+        /// <param name="TeicyaList"></param>
+        private void CheckDrinkRireki(ref List<TeicyaInfo> TeicyaInfoList
+                                        , Dictionary<decimal, string> dicCustomer
+                                        , ref TeicyaActual data
+                                        , ref List<TeicyaActual> TeicyaList)
+        {
+            bool blnChange = false;
+            //呈茶なしの場合はハイフン
+            if (TeicyaInfoList.Count != dicCustomer.Count)
+            {
+                foreach (decimal key in dicCustomer.Keys)
+                {
+                    blnChange = false;
+                    foreach (TeicyaInfo Nonetarget in TeicyaInfoList)
+                    {
+                        if (Nonetarget.cstmrId == key)
+                        {
+                            blnChange = true;
+                            break;
+                        }
+                    }
+                    //dictionaryに存在しない場合はハイフンを追加
+                    if (!blnChange)
+                    {
+                        TeicyaInfo tiNone = new TeicyaInfo();
+                        tiNone.cstmrId = key;
+                        tiNone.mjDrink = "-";
+                        tiNone.mjZokugara = dicCustomer[key];
+                        TeicyaInfoList.Add(tiNone);
+                    }
+                }
+            }
+            data.teicyaInfo = TeicyaInfoList;
+            TeicyaList.Add(data);
+        }
+        
+        
         #endregion
 
         /// <summary>
