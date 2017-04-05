@@ -127,7 +127,7 @@ OC9L00216.Show = function (customerInfo) {
 
         tableList.push('<tr class="OC9L00216-tblRow-' + eo + ' OC9L00216-Table-Row" id="OC9L00216-Tr-' + customerInfo.KyakuList[i].KokyakuId + '">');
         tableList.push('    <td class="OC9L00216-tblCell OC9L00216-Table-Column-Left">');
-        tableList.push('        <input id="OC9L00216-Table-Image" type="image" src="' + kaoPath + '" />');
+        tableList.push('        <input id="OC9L00216-Table-Image" type="image" src="' + kaoPath + '" onerror=\"this.src = \'' + OC9L00216.noImagePath + '\'" />');
         tableList.push('    </td>');
         tableList.push('    <td class="OC9L00216-tblCell OC9L00216-Table-Column-Right">');
         tableList.push('        ' + customerInfo.KyakuList[i].ZokugaraMj);
