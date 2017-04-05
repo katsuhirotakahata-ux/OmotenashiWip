@@ -348,6 +348,8 @@ var L30332Const;
 
             pushData.forEach(function (elm) {
 
+                log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
+
                 switch (elm.id) {
                     case 2030:  // 来店受付通知
                         var tFloor = elm.para.tFloorCd;
