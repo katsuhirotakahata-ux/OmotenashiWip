@@ -46,6 +46,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sb = new StringBuilder();
 
                 sb.AppendLine("SELECT");
+                sb.AppendLine("  T225.CD_KAISYA,");
+                sb.AppendLine("  T225.CD_TENPO,");
                 sb.AppendLine("  TO_CHAR(T225.DT_KENTI, 'HH24:MI') DT_KENTI,");
                 sb.AppendLine("  T225.CD_YOYAKU,");
                 sb.AppendLine("  T225.CD_UMOKUTEKI,");
@@ -53,6 +55,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  T225.MJ_MEM,");
                 sb.AppendLine("  NVL(T101.DT_YOYAKU,TO_CHAR(SYSDATE, 'YYYYMMDD')) DT_YOYAKU,");
                 sb.AppendLine("  NVL(T101.TM_YOTEI, TO_CHAR(T225.DT_KENTI, 'HH24MI')) TM_YOTEI,");
+                sb.AppendLine("  T225.KB_UMATIGAISYUTU,");
                 sb.AppendLine("  T225.DD_UMODORI,");
                 sb.AppendLine("  T225.TM_UMODORI,");
                 sb.AppendLine("  T101.KJ_MEKA,");
