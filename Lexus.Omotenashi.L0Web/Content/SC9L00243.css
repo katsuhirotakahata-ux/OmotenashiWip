@@ -339,7 +339,7 @@
 	margin-left: 10px;
 }
 .detailsbox-tea .textBox .okonomi.edit {
-	padding-top: 3px;
+/*	padding-top: 3px; */
 	padding-left: 27px;
     border-radius: 7px;
     background-color: white;
@@ -349,8 +349,9 @@
 }
 .detailsbox-tea .textBox .okonomi.view {
 	padding-left: 30px;
-    line-height: 46px;
+    line-height: 45px;
 	background-image: url(../Image/textbox_tea_active.png);
+	overflow-y: auto;
 }
 .detailsbox-tea .textBox .okonomi span {
 	color: #b5b5b5;
