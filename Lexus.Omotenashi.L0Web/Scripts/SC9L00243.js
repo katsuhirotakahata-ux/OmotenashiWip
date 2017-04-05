@@ -373,7 +373,6 @@ SC9L00243.commit = function () {
         contentType: 'application/json',
         data: JSON.stringify(data),
         success: function (msg) {
-            msg = eval(msg);
             if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
                 dfd.resolve();
             } else {
