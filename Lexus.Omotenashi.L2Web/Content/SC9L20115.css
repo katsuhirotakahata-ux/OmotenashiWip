@@ -876,18 +876,27 @@ visitNotifyList */
 }
 
 .resvDeliveryTitle {
-    width: 190px;
+    width: 100px;
     height: 75px;
     line-height: 75px;
     text-align: right;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 .resvDelivery {
-    width: 190px;
+    width: 150px;
     height: 75px;
     line-height: 75px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
+
+.resvMatiGaisyutu {
+    width: 60px;
+    height: 75px;
+    line-height: 75px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 28px;
+}
+
 
 .loanerName {
     width: 300px;
