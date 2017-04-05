@@ -171,9 +171,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         {
                             //更新0件の場合はError
                             throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetTaiten "
-                                                                + " visitor.CdKaisya:" + visitor.CdKaisya
-                                                                + " visitor.CdTenpo:"  + visitor.CdTenpo
-                                                                + " visitor.CdRtt:"    + visitor.CdRtt.ToString());
+                                                                + " CdKaisya:" + visitor.CdKaisya
+                                                                + " CdTenpo:"  + visitor.CdTenpo
+                                                                + " CdRtt:" + visitor.CdRtt.ToString()
+                                                                + " ChipNo:" + registOutside.ChipNo.ToString());
                         }
                         break;
                     default:

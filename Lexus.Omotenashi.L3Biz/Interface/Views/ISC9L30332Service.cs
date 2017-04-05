@@ -122,5 +122,22 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <returns></returns>
         int SetStaffBindInfo(CommonParameter cp, decimal rttCd, string syainCd, bool Set);
 
+        /// <summary>
+        /// 洗車No取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        decimal GetFreeWash(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 予約キャンセル
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        int CancelWash(CommonParameter cp, decimal noWash);
     }
 }

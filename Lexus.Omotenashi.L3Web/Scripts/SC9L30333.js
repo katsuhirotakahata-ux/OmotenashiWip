@@ -358,6 +358,40 @@ var L30333Const
         },
 
         /**
+         * 来店単位情報取得
+         */
+        loadVisitorGroup: function (rttId) {
+            var p = new $.Deferred();
+
+            // 部分ビュー取得
+            L3Common.getPartialView(L30333Model.Setting.Action.GET_VISITOR_GROUP,
+                {
+                    rttId: rttId
+                },
+                function (data) {
+                    var chips = $.parseHTML(data)
+                    // 各チップを更新
+                    $.each(chips, function (index, element) {
+                        var attr = L30337.getChipCustomAttributes($(element))
+                        var chip = L30333.getChipElement(attr.id, attr.chipNo)
+                        if (chip.length > 0) {
+                            chip[0].outerHTML = element.outerHTML
+                        }
+                    })
+                    $('.area').each(function (index, element) {
+                        var a = L30333.getAreaCd($(element))
+                        L30333.sortLocalChip(a)
+                    })
+                    // ドラッグイベント初期化
+                    L30333.resetChipEvent($('.' + L30333Const.C_CLASS_CHIP))
+
+                    // 全チップを配置したら完了とする
+                    p.resolve()
+                })
+            return p
+        },
+
+        /**
          * ドラッグイベント設定
          */
         setDraggable: function (selector) {
@@ -392,15 +426,12 @@ var L30333Const
                     var attr = L30337.getChipCustomAttributes(chip)
 
                     if (L30333Model.DragMode == 'Merge') {
-                        var dlg = $('#L30333-confirm-dialog').dialog({
-                            dialogClass: 'L30333-dialog-frame',
-                            title: 'Confirm',
-                            resizable: false,
-                            height: 'auto',
-                            width: 400,
-                            modal: true,
-                            buttons: {
-                                'いいえ': function () {
+                        L3Common.openDialog('Confirm',
+                                'コピーチップを統合しますか？',
+                                function () {
+                                    L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                                },
+                                function () {
                                     var target = $(event.target)
                                     var id = L30337Model.draggingData.id
                                     var no = L30337Model.draggingData.chipNo
@@ -417,14 +448,8 @@ var L30333Const
                                     else {
                                         L30333Biz.moveArea(id, no, toArea, fromArea)
                                     }
-                                    $(this).dialog('close');
                                 },
-                                'はい': function () {
-                                    L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
-                                    $(this).dialog('close');
-                                }
-                            }
-                        });
+                                true)
                         L30333Model.DragMode = 'Move'
                     }
 
@@ -543,12 +568,11 @@ var L30333Const
             else {
                 return 0
             }
-        }
+        },
 
         /**
          * ADD: 北中　スクロール追加部分　END <=
          */
-
     }
 
 
@@ -594,9 +618,18 @@ var L30333Const
                 })
             p.done(function (ret) {
                 var chip = L30333.getChipElement(rttId, chipNo);
-                chip.html(ret)
-                L30333.resetChipEvent(chip)
-                L30333.sortLocalChip(chip.parents('.area').data('area-id'))
+                if (chip.length > 0) {
+                    chip[0].outerHTML = ret
+                    L30333.resetChipEvent(chip)
+                    L30333.sortLocalChip(chip.parents('.area').data('area-id'))
+                }
+            })
+        },
+
+        updateChips: function (rttId) {
+            L30333.getChipElements(rttId).each(function (index, element) {
+                var attr = L30337.getChipCustomAttributes($(element))
+                L30333Biz.updateChip(rttId, attr.chipNo)
             })
         },
 
@@ -774,6 +807,38 @@ var L30333Const
                 })
             p.fail(L30333.aJaxErr)
             return p
+        },
+        
+        /**
+         * 無料洗車情報取得
+         */
+        getFreeWash: function (id) {
+            var p = L3Common.post(L30333Model.Setting.Action.GET_FREE_WASH,
+                {
+                    rttId: id
+                })
+            return p
+        },
+
+        /**
+         * 洗車キャンセル
+         */
+        cancelWash: function (washNo) {
+            var p = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
+                {
+                    washNo: washNo
+                })
+            return p
+        },
+
+        registOutside: function (id, no, cstmr, chipType) {
+            return L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
+                {
+                    rttId: id,
+                    chipNo: no,
+                    cstmrId: cstmr,
+                    chipType: chipType
+                })
         }
     }
 })()
@@ -811,7 +876,9 @@ $(function () {
                         });
                     break
                 case 3460:  // 拭上完了通知
-                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333.getChipElements(elm.para.rttCd).each(function (index, elm) {
+                        L30337.setCheckWarning(rtt, elm.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
+                    });
                     break
                 case 4010:  // 担当通知
                     L30333Biz.updateChip(elm.para.rttCd, 1)
@@ -850,7 +917,7 @@ $(function () {
                     }
                     break
                 case 4240:  // 受付詳細情報変更通知
-                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333.loadVisitorGroup(elm.para.rttCd)
                     break
                 case 4270:  // 作業報告通知
                     L30333.setWarning(elm.para.rttCd, elm.para.ChipNo, elm.para.reportKb)
@@ -962,14 +1029,33 @@ $(function () {
     $('#out-btn').droppable({
         accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
-            var p = L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
-                {
-                    rttId: L30337Model.draggingData.id,
-                    chipNo: L30337Model.draggingData.chipNo,
-                    cstmrId: L30337Model.draggingData.customerNo,
-                    chipType: L30337Model.draggingData.chipType
-                })
-            p.done(function (response) {
+            var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
+            d.done(function (washNo) {
+                if (washNo < 0) {
+                     L30333Biz.registOutside(
+                        L30337Model.draggingData.id,
+                        L30337Model.draggingData.chipNo,
+                        L30337Model.draggingData.customerNo,
+                        L30337Model.draggingData.chipType)
+                }
+                else {
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                        function () {
+                            var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
+                                {
+                                    washNo: washNo
+                                })
+                            cancel.done(function () {
+                                L30333Biz.registOutside(
+                                    L30337Model.draggingData.id,
+                                    L30337Model.draggingData.chipNo,
+                                    L30337Model.draggingData.customerNo,
+                                    L30337Model.draggingData.chipType)
+                            },
+                            null,
+                            true)
+                    })
+                }
             })
 
             event.stopPropagation()

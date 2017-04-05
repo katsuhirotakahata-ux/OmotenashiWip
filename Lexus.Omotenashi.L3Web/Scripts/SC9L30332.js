@@ -348,6 +348,8 @@ var L30332Const;
 
             pushData.forEach(function (elm) {
 
+                log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
+
                 switch (elm.id) {
                     case 2030:  // 来店受付通知
                         var tFloor = elm.para.tFloorCd;
@@ -864,6 +866,9 @@ var L30332Const;
             L30337Model.draggingData.cstmrId = L30332.GetChipParameter(target, 'data-customer-no');
             L30337Model.draggingData.scCd = L30332.GetChipParameter(target, 'data-sc-code');
 
+            // コピーチップ表示を消す
+            L30332.delCompanion(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo);
+
         },
 
         GetChipParameter: function (selector, targetId) {
@@ -1118,22 +1123,47 @@ var L30332Const;
 
         /* お客様を退店登録する */
         SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId) {
-
-            L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
-                          {
-                              rttid: aRttid,
-                              chipNo: aChipNo,
-                              chipkb: aChipKb,
-                              cstmrId: aCstmrId
-                          },
-                          function (data, textStatus, xhr) {
-                              if (data != "0") {
-                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
-                              }
-                          },
-                          function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[3], XMLHttpRequest, textStatus, errorThrown);
-                          });
+            var postFunc = function () {
+                L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
+                    {
+                        rttid: aRttid,
+                        chipNo: aChipNo,
+                        chipkb: aChipKb,
+                        cstmrId: aCstmrId
+                    },
+                    function (data, textStatus, xhr) {
+                        if (data != "0") {
+                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
+                        }
+                    },
+                    function (XMLHttpRequest, textStatus, errorThrown) {
+                        L30332Biz.aJaxErr(L30332Model.ErrMsg[3], XMLHttpRequest, textStatus, errorThrown);
+                    });
+            }
+            var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
+                {
+                    rttId: aRttid
+                })
+            p.done(function (washNo) {
+                if (washNo < 0) {
+                    postFunc()
+                }
+                else {
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                        function () {
+                            L3Common.post(L30332Model.Setting.Action.SetCancelWash,
+                                {
+                                    washNo: washNo
+                                },
+                                function () {
+                                    postFunc()
+                                })
+                        },
+                        function () {
+                        },
+                        true)
+                }
+            })
         },
 
         /* SCをお客様に紐づける */

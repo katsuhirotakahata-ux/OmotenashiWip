@@ -719,5 +719,65 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return ret;
         }
         #endregion
+
+        #region 洗車予約キャンセル
+
+        /// <summary>
+        /// 洗車No取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetFreeWash(decimal rttId)
+        {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30332.GetFreeWash(cp, rttId);
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 予約キャンセル実行
+        /// </summary>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetCancelWash(decimal washNo)
+        {
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30332.CancelWash(cp, washNo);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+        #endregion
     }
 }

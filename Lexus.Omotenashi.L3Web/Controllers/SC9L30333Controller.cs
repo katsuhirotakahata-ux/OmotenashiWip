@@ -314,6 +314,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 来店単位データ取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetVisitorGroup(decimal rttId)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                // 来店者情報取得
+                var visitors = Context.SC9L30333.GetVisitorGroup(cp, rttId);
+
+                var model = new Chips();
+
+                model.List = visitors.ToList();
+
+                return PartialView("Chips", model);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return new EmptyResult();
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
         /// 同伴者リスト取得
         /// </summary>
         /// <param name="rttId"></param>
@@ -784,6 +817,53 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Context.Start();
                 var ret = Context.SC9L30333.SetReturnTime(cp, rttId, time);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult GetFreeWash(decimal rttId)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.GetFreeWash(cp, rttId);
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult CancelWash(decimal washNo)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30333.CancelWash(cp, washNo);
                 Context.Success();
                 return Json(ret);
             }
