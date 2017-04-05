@@ -219,7 +219,7 @@ OC9L00216.CommitTeicyaActual = function () {
     })
 
     // 登録確認ログ
-    Common.traceLog("CommitTeicyaActual: " + OC9L00216.FormatCustomerInfo(OC9L00216.customerInfo));
+    //Common.traceLog("CommitTeicyaActual: " + OC9L00216.FormatCustomerInfo(OC9L00216.customerInfo));
 
     /* 親画面へ顧客の呈茶情報を提供 */
     parent.SetCustomerList(OC9L00216.customerInfo);

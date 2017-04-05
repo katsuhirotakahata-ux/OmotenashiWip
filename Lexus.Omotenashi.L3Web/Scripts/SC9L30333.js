@@ -145,6 +145,12 @@ var L30333Const
             return btn.data('area-id')
         },
 
+        getButtonFloorCd: function (btn) {
+            if (L3Common.isNullOrEmpty(btn))
+                return ''
+            return btn.data('floor-id')
+        },
+
         /**
          * チップ削除
          * @param {number} rttId - 来店通知ID
@@ -386,15 +392,12 @@ var L30333Const
                     var attr = L30337.getChipCustomAttributes(chip)
 
                     if (L30333Model.DragMode == 'Merge') {
-                        var dlg = $('#L30333-confirm-dialog').dialog({
-                            dialogClass: 'L30333-dialog-frame',
-                            title: 'Confirm',
-                            resizable: false,
-                            height: 'auto',
-                            width: 400,
-                            modal: true,
-                            buttons: {
-                                'いいえ': function () {
+                        L3Common.openDialog('Confirm',
+                                'コピーチップを統合しますか？',
+                                function () {
+                                    L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
+                                },
+                                function () {
                                     var target = $(event.target)
                                     var id = L30337Model.draggingData.id
                                     var no = L30337Model.draggingData.chipNo
@@ -411,14 +414,8 @@ var L30333Const
                                     else {
                                         L30333Biz.moveArea(id, no, toArea, fromArea)
                                     }
-                                    $(this).dialog('close');
                                 },
-                                'はい': function () {
-                                    L30333Biz.mergeChip(L30337Model.draggingData.id, L30337Model.draggingData.chipNo, attr.customerNo, attr.areaCode)
-                                    $(this).dialog('close');
-                                }
-                            }
-                        });
+                                true)
                         L30333Model.DragMode = 'Move'
                     }
 
@@ -537,12 +534,11 @@ var L30333Const
             else {
                 return 0
             }
-        }
+        },
 
         /**
          * ADD: 北中　スクロール追加部分　END <=
          */
-
     }
 
 
@@ -628,6 +624,19 @@ var L30333Const
         // POST処理
         /////////////
 
+        moveFloor: function (rttId, chipNo, floorCd, areaCd, fromArea, fromTable) {
+            var p = L3Common.post(L30333Model.Setting.Action.MOVE_FLOOR,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo,
+                    toFloor: floorCd,
+                    toArea: areaCd,
+                    fromArea: fromArea,
+                    fromTable: fromTable
+                })
+            p.fail(L30333.aJaxErr)
+        },
+
         /**
          * チップ移動(エリア)
          * @param {number} rttId - 来店通知ID
@@ -635,13 +644,14 @@ var L30333Const
          * @param {string} areaCd - エリアコード
          * @param {string} tableNo - テーブルNo
          */
-        moveArea: function (rttId, chipNo, areaCd, fromArea) {
+        moveArea: function (rttId, chipNo, areaCd, fromArea, fromTable) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_AREA,
                 {
                     rttId: rttId,
                     chipNo: chipNo,
                     toArea: areaCd,
-                    fromArea: fromArea
+                    fromArea: fromArea,
+                    fromTable: fromTable
                 })
             p.fail(L30333.aJaxErr)
         },
@@ -754,6 +764,38 @@ var L30333Const
                 })
             p.fail(L30333.aJaxErr)
             return p
+        },
+        
+        /**
+         * 無料洗車情報取得
+         */
+        getFreeWash: function (id) {
+            var p = L3Common.post(L30333Model.Setting.Action.GET_FREE_WASH,
+                {
+                    rttId: id
+                })
+            return p
+        },
+
+        /**
+         * 洗車キャンセル
+         */
+        cancelWash: function (washNo) {
+            var p = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
+                {
+                    washNo: washNo
+                })
+            return p
+        },
+
+        registOutside: function (id, no, cstmr, chipType) {
+            return L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
+                {
+                    rttId: id,
+                    chipNo: no,
+                    cstmrId: cstmr,
+                    chipType: chipType
+                })
         }
     }
 })()
@@ -808,7 +850,7 @@ $(function () {
                     L30333.closePopup(elm.para.moveNextTenpoArea)
                     break
                 case 4040:  // 作業状況通知
-                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
                 case 4120:  // 退店通知
                     if (elm.para.chipKb == '1') {
@@ -869,7 +911,7 @@ $(function () {
         L3Common.Loading()
 
         // TODO: 詳細表示
-        SC9L00243.Show(id, chipNo, window.location, '1', '2', '1', '1', '1', '2',
+        SC9L00243.Show(id, chipNo, window.location, '2', '2', '2', '2', '2', '2',
             // callBackLoadComplete
             function () {
                 L3Common.LoadComplete()
@@ -890,7 +932,7 @@ $(function () {
             case L30337Const.WARNING_TYPE.C_NONE:
                 break;
             case L30337Const.WARNING_TYPE.C_COMPLETED:
-                L30333Biz.setWorkStat(id, chipNo, '1', '1')
+                L30333Biz.setWorkStat(id, chipNo, '0', '1')
                 break;
             case L30337Const.WARNING_TYPE.C_DELAYED:
                 L30333Biz.setWorkStat(id, chipNo, '1', '0')
@@ -913,21 +955,25 @@ $(function () {
     $('.move-btn').droppable({
         accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
+            var target = $(event.target)
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
-            var areaCd = L30333.getButtonAreaCd($(event.target))
+            var tableNo = L30337Model.draggingData.tableNo
+            var areaCd = L30333.getButtonAreaCd(target)
+            var floorCd = L30333.getButtonFloorCd(target)
+            var btnKb = target.data('btn-kb')
 
-            if (areaCd == '02') {
+            if (btnKb == '1') {
                 var p = L30333.openReturnTimeInputDlg()
                 p.done(function () {
                     var d = L30333Biz.setReturnTime(id, L30333.time)
                     d.done(function () {
-                        L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                        L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo)
                     })
                 })
             }
             else {
-                L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo)
             }
 
             event.stopPropagation()
@@ -938,14 +984,33 @@ $(function () {
     $('#out-btn').droppable({
         accept: '.' + L30333Const.C_CLASS_CHIP,
         drop: function (event, ui) {
-            var p = L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
-                {
-                    rttId: L30337Model.draggingData.id,
-                    chipNo: L30337Model.draggingData.chipNo,
-                    cstmrId: L30337Model.draggingData.customerNo,
-                    chipType: L30337Model.draggingData.chipType
-                })
-            p.done(function (response) {
+            var d = L30333Biz.getFreeWash(L30337Model.draggingData.id)
+            d.done(function (washNo) {
+                if (washNo < 0) {
+                     L30333Biz.registOutside(
+                        L30337Model.draggingData.id,
+                        L30337Model.draggingData.chipNo,
+                        L30337Model.draggingData.customerNo,
+                        L30337Model.draggingData.chipType)
+                }
+                else {
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                        function () {
+                            var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
+                                {
+                                    washNo: washNo
+                                })
+                            cancel.done(function () {
+                                L30333Biz.registOutside(
+                                    L30337Model.draggingData.id,
+                                    L30337Model.draggingData.chipNo,
+                                    L30337Model.draggingData.customerNo,
+                                    L30337Model.draggingData.chipType)
+                            },
+                            null,
+                            true)
+                    })
+                }
             })
 
             event.stopPropagation()
@@ -991,6 +1056,7 @@ $(function () {
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
             var areaCd = L30333.getAreaCd(target.parents('.area'))
+            var tableNo = L30337Model.draggingData.tableNo
 
             if (ui.helper.hasClass(L30333Const.C_CLASS_CHIP)) {
                 // コピーチップが親チップへドロップされた場合はチップ本体のイベントに任せる
@@ -998,7 +1064,7 @@ $(function () {
 
                     // チップなら移動
                     if (areaCd != L30337Model.draggingData.areaCode)
-                        L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode)
+                        L30333Biz.moveArea(id, no, areaCd, L30337Model.draggingData.areaCode, tableNo)
                 }
             }
             else {

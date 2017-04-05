@@ -222,6 +222,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return DbContext.SC9L30333.GetCompanionList(cp.cdKaisya, cp.cdTenpo, rttId).Select(r => r.ToModel());
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public decimal GetFreeWash(CommonParameter cp, decimal rttId)
+        {
+            var dto = DbContext.SC9L30333.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            if (dto == null) {
+                return -1;
+            }
+            else {
+                return dto.NoWash;
+            }
+        }
+
         #endregion 取得系
 
         #region API呼び出し
@@ -371,6 +389,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm")));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        public int CancelWash(CommonParameter cp, decimal noWash)
+        {
+            return DbContext.SC9L30333.CancelWash(cp.cdKaisya, cp.cdTenpo, noWash);
         }
 
         #endregion API呼び出し
