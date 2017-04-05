@@ -314,6 +314,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 来店単位データ取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetVisitorGroup(decimal rttId)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                // 来店者情報取得
+                var visitors = Context.SC9L30333.GetVisitorGroup(cp, rttId);
+
+                var model = new Chips();
+
+                model.List = visitors.ToList();
+
+                return PartialView("Chips", model);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return new EmptyResult();
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
         /// 同伴者リスト取得
         /// </summary>
         /// <param name="rttId"></param>
