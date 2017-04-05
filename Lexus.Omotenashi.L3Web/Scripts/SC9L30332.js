@@ -866,6 +866,9 @@ var L30332Const;
             L30337Model.draggingData.cstmrId = L30332.GetChipParameter(target, 'data-customer-no');
             L30337Model.draggingData.scCd = L30332.GetChipParameter(target, 'data-sc-code');
 
+            // コピーチップ表示を消す
+            L30332.delCompanion(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo);
+
         },
 
         GetChipParameter: function (selector, targetId) {
