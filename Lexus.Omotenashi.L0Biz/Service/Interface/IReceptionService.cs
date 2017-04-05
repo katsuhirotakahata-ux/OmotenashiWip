@@ -87,8 +87,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="KbWashMoto">洗車予約取得元区分</param>
+        /// <param name="isForced">強制キャンセル</param>
         /// <returns>処理結果</returns>
-        int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto);
+        int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto, bool isForced = false);
         
         /// <summary>
         /// 来店通知情報削除・非通知時の受付情報のクリア処理

@@ -58,7 +58,7 @@
                     else if (@Model.Detail[0].CdUmokuteki == "42")
                     {   // P利用
                     <td class="column-box">P利用</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    <td class="content-box"><table><tr><td>@Html.Raw(@Model.DtYoyaku) ～</td><td></td></tr><tr><td></td><td>@Html.Raw(@Model.Detail[0].DtHkyotei)</td></tr></table></td>
                     }
                     else if (@Model.Detail[0].CdUmokuteki == "41")
                     {   // 納車

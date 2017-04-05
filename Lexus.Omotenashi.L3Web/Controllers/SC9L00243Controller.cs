@@ -48,6 +48,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         private const string CD_SETTING_TEICYA_MAX_ROW = "0009";
 
+        /// <summary>
+        /// 編集モード
+        /// </summary>
+        private const string MODE_EDIT = "2";
+
+        /// <summary>
+        /// 参照モード
+        /// </summary>
+        private const string MODE_VIEW = "1";
+
         #endregion
 
         #region 公開関数
@@ -261,14 +271,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Success();
 
                 // PUSH送信
-                Dictionary<string, string> Params = new Dictionary<string, string>();
-                if (data.ModeC != "2")
+                Dictionary<string, string> pushParams = new Dictionary<string, string>();
+                if (data.ModeC != MODE_EDIT)
                 {
-                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
                 }
                 else
                 {
-                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, Params);
+                    pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                    pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                    pushParams.Add("rttCd", data.CdRtt.ToString());
+                    pushParams.Add("vclId", data.VclCd.ToString());
+
+                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -301,6 +316,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
                 // 予約情報取得
                 this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(cdRtt);
+
+                // 目的動作モード:編集モード
+                this.Model.Reservation.ModeM = MODE_EDIT;
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 

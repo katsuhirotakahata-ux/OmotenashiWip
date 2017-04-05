@@ -58,19 +58,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // P利用のみ引渡予定時刻を取得
                     if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
                     {
-                        string ddHkyotei = row["DD_HKYOTEI"].ToString();
-                        string tmHkyotei = row["TM_HKYOTEI"].ToString();
+                        string ddHkyotei = row["DD_UMODORI"].ToString();
+                        string tmHkyotei = row["TM_UMODORI"].ToString();
 
                         if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
                         {
-                            var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
-                            detail.DtHkyotei = dtHkyotei.ToString("yyyy/M/d HH:mm");
+                            string dtYoyaku = row["DT_YOYAKU"].ToString();
+                            if (dtYoyaku == ddHkyotei)
+                            {
+                                // 予約日（現在日）と引き取り予定日が同じ場合、時刻のみ表示
+                                detail.DtHkyotei = tmHkyotei.Substring(0, 2) + ":" + tmHkyotei.Substring(2, 2);
+                            }
+                            else
+                            {
+                                // 予約日（現在日）と引き取り予定日が異なる場合、日付と時刻を表示
+                                var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
+                                detail.DtHkyotei = dtHkyotei.ToString("M/d HH:mm");
+                            }
                         }
                     }
-
                     detailList.Add(detail);
                 }
-
                 reservation.Detail = detailList;
             }
 

@@ -12,11 +12,16 @@
 }
 .detailsbox-order02 ul {
 	height: 110px;
-	padding-top: 20px;
+	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
-.detailsbox-order02 ul li { font-size: 24px;}
+.detailsbox-order02 ul li {
+  font-size: 23px;
+  padding-left: 1em;
+  text-indent: -1em;
+  word-break: break-all;
+}
 
 /*申し送り*/
 .detailsbox-acceptance02 {
@@ -32,7 +37,7 @@
 }
 .detailsbox-acceptance02 ul {
 	height: 110px;
-	padding-top: 20px;
+	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
@@ -40,6 +45,9 @@
   float: left;
   width: 270px;
   font-size: 23px;
+  padding-left: 1em;
+  text-indent: -1em;
+  word-break: break-all;
 }
 .detailsbox-acceptance02 li:nth-child(even){
   float: left;
@@ -60,7 +68,7 @@
 }
 .detailsbox-attention03 ul {
 	height: 348px;
-	padding-top: 20px;
+	padding-top: 15px;
 	padding-left: 20px;
 	overflow-y: auto;
 }
@@ -68,6 +76,9 @@
   float: left;
   width: 270px;
   font-size: 23px;
+  padding-left: 1em;
+  text-indent: -1em;
+  word-break: break-all;
 }
 .detailsbox-attention03 li:nth-child(even) {
   float: left;
@@ -118,7 +129,13 @@
 	overflow-y: auto;
 }
 .OC9L00230-pop li {
-  font-size: 20.99px;
+  font-size: 23px;
+  padding-left: 27px;
+  text-indent: -27px;
+  word-break: break-all;
+}
+.OC9L00230-pop li select {
+  margin-left: 60px;
 }
 .OC9L00230-pop .edit {
   height: 185px;
@@ -139,18 +156,19 @@
   margin-top: 8.5px;
   margin-left: 87px;
   float: left;
-  font-size: 20.99px;
+  font-size: 21px;
   padding-left: 8px;
 }
 .OC9L00230-pop .edit-text {
   width: 389px;
   height: 35px;
+  ime-mode: active;
   border-radius: 4px;
   border-style: solid;
   border-width: 1px;
   border-color:  rgba(0, 0, 0, 30);
   background-color:  rgba(255, 255, 255, 0.85);
-  font-size: 20.99px;
+  font-size: 23px;
   padding-left: 8px;
 }
 .OC9L00230-pop .edit .next {
@@ -158,6 +176,7 @@
   background: none;
 	background-image: url(../Image/OC9L00230_plus.png);
 	background-repeat: no-repeat;
+  cursor: pointer;
   width: 38px;
   height: 38px;
   margin-top: 20px;
@@ -171,6 +190,7 @@
   border: none;
   background: none;
 	background-image: url(../Image/OC9L00230_button.png);
+  cursor: pointer;
   width: 200px;
   height: 40px;
   float: left;
@@ -182,6 +202,7 @@
   border: none;
   background: none;
 	background-image: url(../Image/OC9L00230_button.png);
+  cursor: pointer;
   width: 200px;
   height: 40px;
   float: right;
@@ -199,4 +220,5 @@
   margin-top: 5px;
   margin-left: 20px;
   float: left;
+  cursor: pointer;
 }

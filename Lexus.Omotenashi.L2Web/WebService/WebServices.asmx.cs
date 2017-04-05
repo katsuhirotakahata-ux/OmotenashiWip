@@ -1361,7 +1361,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == "20")
+                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                             {
                                 // 来店予約がない場合、洗車予約取得処理実行
                                 WashWaitInfo washInfo = l0ServiceContext.ReceptionService.GetCarWashReservation(
@@ -1387,7 +1387,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            if (dto.CdYoyaku == 0)
+                            if (dto.CdYoyaku == 0 || dto.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                             {
                                 // 来店予約がない場合、洗車予約キャンセル処理を実施
                                 l0ServiceContext.ReceptionService.CarWashReservationCancel(
@@ -1740,6 +1740,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     if (string.Equals("XX", xmlData.Detail.CdRaitenMokuteki))
                     {
                         // 退店の場合
+                        // 洗車予約をキャンセル
+                        l0ServiceContent.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty, true);
+
                         // 同一顧客車両の来店通知情報を全て削除する
                         var raitenTutiList = l0ServiceContent.ReceptionService.GetRaitenTutiInfoToSameCustVcl(dto.CdCstmr, dto.CdVcl);
                         List<decimal> delRttId = new List<decimal>();
@@ -1747,7 +1750,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(p.CdUkest) || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(p.CdUkest)))
                         {
                             // 受付ステータスを更新
-                            l0ServiceContent.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.Delete);
+                            l0ServiceContent.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.Leaving);
                             delRttId.Add(item.CdRtt);
                         }
 

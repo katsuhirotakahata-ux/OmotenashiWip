@@ -359,6 +359,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     }
                 }
 
+                // 来店目的が「22:洗車来店」の場合、洗車へ変更
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(cdMokuteki))
+                {
+                    // 来店目的情報を取得
+                    DataTable dt = this.DbContext.IC9L20141Repository.GetKbRaitenMokuteki(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash);
+                    cdMokuteki = L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
+                    if (dt != null && dt.Rows.Count != 0)
+                    {
+                        mjMokuteki = dt.Rows[0]["MJ_MOKUTEKI"].ToString();
+                    }
+                }
+
                 var loSvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
                 var rttDto = loSvcCon.ReceptionService.GetRaitenTuti(decimal.Parse(xmlData.Detail.CdNotifyVisit));
 
