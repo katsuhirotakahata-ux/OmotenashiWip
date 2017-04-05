@@ -648,14 +648,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 留意事項有無フラグ
+        /// 留意事項取得
         /// </summary>
         /// <param name="kaisyaCd">会社ID</param>
         /// <param name="tenpoCd">店舗ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdKotei">工程コード</param>
-        /// <returns>留意事項有無フラグ</returns>
+        /// <returns>留意事項</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         public string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal cdCstmr, string[] cdKotei)
         {
@@ -671,12 +671,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 引数チェック 車両ID
             if (cdVcl == 0)
             {
-                throw new ArgumentException("Invalid value of argument [CdVcl]");
+                throw new ArgumentException("Invalid value of argument [cdVcl]");
             }
-            // 引数チェック 工程コード
-            if (cdKotei.Length == 0)
+            // 引数チェック 顧客コード
+            if (cdCstmr == 0)
             {
-                throw new ArgumentException("Invalid value of argument [CdVcl]");
+                throw new ArgumentException("Invalid value of argument [cdCstmr]");
             }
             string fgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(kaisyaCd, tenpoCd, cdVcl, cdCstmr, cdKotei);
 
