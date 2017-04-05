@@ -584,9 +584,11 @@ var L30333Const
                 })
             p.done(function (ret) {
                 var chip = L30333.getChipElement(rttId, chipNo);
-                chip.html(ret)
-                L30333.resetChipEvent(chip)
-                L30333.sortLocalChip(chip.parents('.area').data('area-id'))
+                if (chip.length > 0) {
+                    chip[0].outerHTML = ret
+                    L30333.resetChipEvent(chip)
+                    L30333.sortLocalChip(chip.parents('.area').data('area-id'))
+                }
             })
         },
 
@@ -872,7 +874,7 @@ $(function () {
                     }
                     break
                 case 4240:  // 受付詳細情報変更通知
-                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
                 case 4270:  // 作業報告通知
                     L30333.setWarning(elm.para.rttCd, elm.para.ChipNo, elm.para.reportKb)
