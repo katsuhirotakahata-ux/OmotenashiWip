@@ -69,6 +69,21 @@ SC9L00243.hideLoading = function () {
     $('#divLoadingIcon').hide();
 };
 
+/**
+ * ローディングアイコン表示
+ */
+SC9L00243.showLoadingRightInfo = function () {
+    $('#rightInfoLoading').show();
+};
+
+/**
+ * ローディングアイコン非表示
+ */
+SC9L00243.hideLoadingRightInfo = function () {
+    $('#rightInfoLoading').hide();
+};
+
+
 /////////////////////////////////////////////////////////////////////////
 // 初期表示
 /////////////////////////////////////////////////////////////////////////
@@ -135,7 +150,7 @@ SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, mod
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             // エラーが発生
             console.error(XMLHttpRequest);
-            SC9L00243.confirmDialog('読込に失敗', SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
             SC9L00243.hideLoading();
         }
     });
@@ -159,9 +174,12 @@ SC9L00243.callSC9L00228 = function () {
             $('#overlay').show();
         },
         function () {
+            SC9L00243.showLoadingRightInfo();
             $('#overlay').hide();
             // 予約情報リロード
             SC9L00243.reloadReservation(SC9L00243.rttId);
+            // ご用命、申送り、留意事項リロード
+            SC9L00243.reloadRightInfo();
         },
         function () {
             $('#overlay').hide();
@@ -261,6 +279,39 @@ SC9L00243.reloadComsotore = function () {
 
         $('#kaoListTr').append(tag);
     }
+}
+
+/**
+ * ご用命、申し送り留意事項リロード
+ */
+SC9L00243.reloadRightInfo = function () {
+
+    // 一括で読み込み
+    $.ajax({
+        type: 'POST',
+        url: SC9L00243.controllerPath + '/LoadAll',
+        data: {
+            'cstmrCd': SC9L00243.cstmrCd,
+            'vclCd': SC9L00243.vclCd,
+            'yoyakuId': SC9L00243.yoyakuCd,
+            'rttCd': SC9L00243.rttId,
+            'modeG': SC9L00243.modeG,
+            'modeT': SC9L00243.modeT,
+            'modeR': SC9L00243.modeR
+        },
+        success: function (data) {
+            // 全データの読み込みが完了
+            OC9L00230.setData(data);
+            SC9L00243.hideLoadingRightInfo();
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            // エラーが発生
+            console.error(XMLHttpRequest);
+            alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            SC9L00243.hideLoadingRightInfo();
+            SC9L00243.hideLoading();
+        }
+    });
 }
 
 /**
@@ -373,7 +424,6 @@ SC9L00243.commit = function () {
         contentType: 'application/json',
         data: JSON.stringify(data),
         success: function (msg) {
-            msg = eval(msg);
             if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
                 dfd.resolve();
             } else {

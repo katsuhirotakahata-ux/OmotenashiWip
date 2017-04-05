@@ -46,15 +46,19 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sb = new StringBuilder();
 
                 sb.AppendLine("SELECT");
+                sb.AppendLine("  TO_CHAR(T225.DT_KENTI, 'HH24:MI') DT_KENTI,");
                 sb.AppendLine("  T225.CD_YOYAKU,");
                 sb.AppendLine("  T225.CD_UMOKUTEKI,");
                 sb.AppendLine("  T225.MJ_UMOKUTEKI,");
                 sb.AppendLine("  T225.MJ_MEM,");
                 sb.AppendLine("  NVL(T101.DT_YOYAKU,TO_CHAR(SYSDATE, 'YYYYMMDD')) DT_YOYAKU,");
                 sb.AppendLine("  NVL(T101.TM_YOTEI, TO_CHAR(T225.DT_KENTI, 'HH24MI')) TM_YOTEI,");
-                sb.AppendLine("  T101.KJ_MEKA,");
                 sb.AppendLine("  T225.DD_UMODORI,");
-                sb.AppendLine("  T225.TM_UMODORI");
+                sb.AppendLine("  T225.TM_UMODORI,");
+                sb.AppendLine("  T101.KJ_MEKA,");
+                sb.AppendLine("  T101.MJ_DAISYAME,");
+                sb.AppendLine("  T101.DD_HKYOTEI,");
+                sb.AppendLine("  T101.TM_HKYOTEI");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL225T T225");
                 sb.AppendLine("    LEFT OUTER JOIN TVWL101T T101");

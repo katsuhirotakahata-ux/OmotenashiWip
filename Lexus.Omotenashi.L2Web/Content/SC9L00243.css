@@ -1,4 +1,20 @@
-﻿/*中部box*/
+﻿/*LoadingIcon */
+.SC9L00243_Loading{
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 5000;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+}
+.SC9L00243_LoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 50%; top: 50%; width: 75px; height: 75px; position: absolute;
+}
+
+/*中部box*/
 #reservation-information-details {
 	width: 1900px;
 	height: 726px;
@@ -339,7 +355,7 @@
 	margin-left: 10px;
 }
 .detailsbox-tea .textBox .okonomi.edit {
-	padding-top: 3px;
+/*	padding-top: 3px; */
 	padding-left: 27px;
     border-radius: 7px;
     background-color: white;
@@ -349,8 +365,10 @@
 }
 .detailsbox-tea .textBox .okonomi.view {
 	padding-left: 30px;
-    line-height: 46px;
+    line-height: 45px;
 	background-image: url(../Image/textbox_tea_active.png);
+	overflow-y: auto;
+	overflow-x: hidden;
 }
 .detailsbox-tea .textBox .okonomi span {
 	color: #b5b5b5;
@@ -447,4 +465,12 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+#rightInfoLoading {
+    position:absolute;
+    top: 197px;
+    left: 1444px;
+	width: 465px;
+	height: 814px;
 }

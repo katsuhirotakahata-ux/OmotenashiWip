@@ -40,6 +40,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         private const string FUNC_ID = "SC9L00242";
 
+        /// <summary>
+        /// 来店表示(管理モニター)
+        /// </summary>
+        private const string PARENT_RAITENHYOJI = "1";
+
+        /// <summary>
+        /// 来店詳細
+        /// </summary>
+        private const string PARENT_RAITENSHOSAI = "2";
+
         #endregion
 
         #region 公開関数
@@ -91,9 +101,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// 顔認識エリアのリロード処理
         /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="displayMode">ディスプレイモード</param>
         /// <param name="cameraList">取得除外顔カメラコード</param>
+        /// <param name="kaoTutiIdList">顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult ReloadFaceArea(string[] cameraList, decimal[] kaoTutiIdList)
+        public ActionResult ReloadFaceArea(decimal cdRtt, string displayMode, string[] cameraList, decimal[] kaoTutiIdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -107,6 +120,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             try
             {
+                // 来店通知へ未紐付けの顔データを取得
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 var facelist = l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
 
@@ -119,6 +133,43 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     FaceChipList = facelist
                 };
+
+                if (displayMode == PARENT_RAITENSHOSAI)
+                {
+                    // 来店詳細画面の場合
+
+                    List<FaceChipData> linkedFaceList = new List<FaceChipData>();
+                    linkedFaceList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+
+                    // 来店詳細から通知される顔通知リストを確認し、来店通知に紐付いていた顔が
+                    // 紐付け解除されたかを確認する
+                    // 紐付が解除されていた顔は、顔通知リストへ表示する
+                    if (kaoTutiIdList != null && linkedFaceList != null)
+                    {
+                        foreach (var faceChip in linkedFaceList)
+                        {
+                            bool addFlag = true;
+                            foreach (var kaoTutiId in kaoTutiIdList)
+                            {
+                                if (kaoTutiId == faceChip.CdKaotuti)
+                                {
+                                    addFlag = false;
+                                    break;
+                                }
+                            }
+                            if (addFlag == true)
+                            {
+                                data.FaceChipList.Add(faceChip);
+                            }
+                        }
+                    }
+                    else if (kaoTutiIdList == null && linkedFaceList != null)
+                    {
+                        // 来店詳細から通知される顔通知リストが空の場合は、
+                        // 来店通知に紐付く顔を全て顔通知リストに表示する
+                        data.FaceChipList.AddRange(linkedFaceList);
+                    }
+                }
 
                 this.Model.FaceAreaData = data;
             }
@@ -149,11 +200,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+
                 // 来店通知IDに紐付くデータを設定
                 this.Model.LinkedFaceChipDataList = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
-                // D&Dにて受け取った顔通知IDに紐付くデータを設定
-                if (displayMode == "1")
+
+                // 来店表示(管理モニター)
+                if (displayMode == PARENT_RAITENHYOJI)
                 {
+                    // D&Dにて受け取った顔通知IDに紐付くデータを追加
                     if (kaoTutiIdList != null)
                     {
                         if (this.Model.LinkedFaceChipDataList == null)
@@ -163,6 +217,57 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         }
                         List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
                         this.Model.LinkedFaceChipDataList.AddRange(ddFaceChipData);
+                    }
+                }
+                // 来店詳細
+                else if (displayMode == PARENT_RAITENSHOSAI)
+                {
+                    bool addFlag = false;
+                    if (kaoTutiIdList != null)
+                    {
+                        // 来店通知IDに紐付くデータを取得
+                        List<FaceChipData> dataList = new List<FaceChipData>();
+                        List<FaceChipData> ddFaceChipData = l0SvcCon.SC9L00242Service.GetKaotutiIdData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, kaoTutiIdList);
+
+                        // 来店詳細から受け取った顔通知リストの順に顔データを特徴エリアに追加する
+                        foreach (var kaoTutiId in kaoTutiIdList)
+                        {
+                            // 来店通知に紐付け済みデータの中に、指定の顔通知IDのデータがある場合、追加する
+                            foreach (var faceChip in this.Model.LinkedFaceChipDataList)
+                            {
+                                if (faceChip.CdKaotuti == kaoTutiId)
+                                {
+                                    dataList.Add(faceChip);
+                                    addFlag = true;
+                                    break;
+                                }
+                            }
+                            if (addFlag == false)
+                            {
+                                // 紐付け済みデータに無い場合、来店通知に未紐付けのデータを追加する
+                                // (データは顔通知IDを元に取得したデータを利用する)
+                                FaceChipData addFaceChip = new FaceChipData();
+
+                                foreach (var faceChip in ddFaceChipData)
+                                {
+                                    if (faceChip.CdKaotuti == kaoTutiId)
+                                    {
+                                        addFaceChip = faceChip;
+                                        break;
+                                    }
+                                }
+
+                                dataList.Add(addFaceChip);
+                            }
+                            addFlag = false;
+                        }
+                        this.Model.LinkedFaceChipDataList = dataList;
+                    }
+                    else
+                    {
+                        // 来店詳細から受け取った顔通知リストが空の場合は、
+                        // 特徴エリアは何も表示しない
+                        this.Model.LinkedFaceChipDataList = new List<FaceChipData>();
                     }
                 }
 

@@ -271,6 +271,8 @@ function LoadFaceArea(isDispLoading) {
 
     // 顔情報エリア情報取得        
     var postParam = {
+        cdRtt: customerList.ctRtt,
+        displayMode: $("#displayMode").val(),
         cameraList: GetDispFaceCameraInfo(),
         kaoTutiIdList: kaoTutiIdList
     };
@@ -323,11 +325,24 @@ function LoadLinkedFaceChipData(displayMode) {
         data: postParam,
         success: function (data) {
             $(".features-listbox").html(data);
-            if (customerList != null) {
+
+            if (displayMode == "2" && customerList != null) {
                 for (var i = 0; i < customerList.KyakuList.length; i++) {
                     $(".features-listbox li").each(function () {
                         if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[i].KaoTutiId.toString()) {
+                            $(this).find("#KaoKokyakuId").val(customerList.KyakuList[i].KokyakuId);
+                            $(this).find("#KbZokugara").val(customerList.KyakuList[i].ZokugaraKb);
+                            if(customerList.KyakuList[i].ZokugaraKb == SC9L00242.CONST.KB_ZOKUGARA_HONNIN)
+                            {
+                                $(this).find(".button").addClass('active');
+                            }
+                            else
+                            {
+                                $(this).find(".button").removeClass('active');
+                            }
+                            $(this).find(".button").text(customerList.KyakuList[i].ZokugaraMj);
                             $(this).find("#DrinkCdList").val(customerList.KyakuList[i].DrinkCdList);
+                            $(this).find("#TFuyoFlag").val(customerList.KyakuList[i].TFuyoFlag);
                         }
                     });
                 }
