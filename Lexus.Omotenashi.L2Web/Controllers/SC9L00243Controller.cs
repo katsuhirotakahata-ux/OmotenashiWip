@@ -2,14 +2,12 @@
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L2Web.Controllers;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
 using System.Text;
-using System.Threading.Tasks;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
@@ -174,8 +172,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <returns>正常終了時は"OK"</returns>
         [HttpPost]
-        public object Commit()
+        public ActionResult Commit()
         {
+            string resultCode = "9999";
+            string message = string.Empty;
+
             try
             {
                 var watch = Stopwatch.StartNew();
@@ -184,7 +185,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.Teicya.Okonomi) > 230)
                 {
-                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG00243001] + "\"" + "})";
+                    return Json(new { ResultCode = "9999", Message = Message[Msg.MSG00243001] });
                 }
 
                 // サービスコンテキスト
@@ -288,15 +289,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "({" + "\"ResultCode\":" + "\"OK\"" + "})";
+                resultCode = "OK";
+                message = string.Empty;
             }
             catch (Exception ex)
             {
                 this.Context.Abort();
 
                 Log.Error(ex);
-                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + ex.Message + "\"" + "})";
+                resultCode = "9999";
+                message = ex.Message;
             }
+
+            return Json(new { ResultCode = resultCode, Message = message });
+
         }
 
         /// <summary>
