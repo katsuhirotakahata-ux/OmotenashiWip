@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("  AND MJ_WRSIYO = '1'/*１：使用する*/");
                 sb.AppendLine("  AND MJ_SIYO = '1'/*１：使用する*/");
                 sb.AppendLine("ORDER BY");
-                sb.AppendLine("  CD_MOKUTEKI");
+                sb.AppendLine("  NO_DISPODR");
                 command.CommandText = sb.ToString();
 
                 // パラメータ構築
