@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
@@ -10,7 +11,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="commonKey">共通キークラス</param>
         /// <returns></returns>
-        int Notice(CommonKey commonKey);
+        int Notice(CommonParameter commonParam);
 
         List<string> GetUpdateCdRttList();
     }

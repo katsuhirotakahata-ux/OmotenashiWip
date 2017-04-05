@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -43,6 +44,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         // 作業警告リスト
         private List<string> m_WorkWarningList;
 
+        List<MC9L30340DTO> m_WarningList;
+
         public enum LogDiv
         {
             SQL_START = 0,
@@ -68,10 +71,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 再呈茶対象取得
         /// </summary>
-        private void SelectTeicyaWarning(CommonKey ck)
+        private void SelectTeicyaWarning(CommonParameter commonParam)
         {
             // 再呈茶対象取得
             List<MC9L30340DTO> teicyaWarningList = DbContext.NoticeWorkWarning.SelectTeicyaWarning("02", "108");
+
+            // 呈茶不要の場合は通知対象外
         }
 
         /// <summary>
@@ -80,11 +85,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck">共通キークラス</param>
         /// <param name="registOutside">退店登録クラス</param>
         /// <returns>終了コード</returns>
-        public int Notice(CommonKey ck)
+        public int Notice(CommonParameter commonParam)
         {
             var watch = Stopwatch.StartNew();
 
-            this.SelectTeicyaWarning(ck);
+            // 再呈茶警告対象を取得する
+            this.SelectTeicyaWarning(commonParam);
+
+            // 警告対象を取得する
+            this.SelectTeicyaWarning(commonParam);
 
             return ReturnCode.SUCCESS;
         }

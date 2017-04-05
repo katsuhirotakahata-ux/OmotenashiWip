@@ -7,11 +7,11 @@ using System.Text;
 using System.Data;
 using System.Data.Common;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.Common.Util;
-
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
@@ -19,6 +19,9 @@ namespace Lexus.Omotenashi.L3Batch
 {
     class NoticeWorkWarningBatch
     {
+
+        private const string FUNC_ID = "MC9L30340";
+
         static void Main(string[] args)
         {
             //バッチ開始メッセージ、コンソール出力
@@ -45,12 +48,18 @@ namespace Lexus.Omotenashi.L3Batch
                 // トランザクション
                 cont.Start();
 
+                CommonParameter commonParam = new CommonParameter(FUNC_ID)
+                {
+                    cdKaisya = kaisyaCode,
+                    cdTenpo = tenpoCode
+                };
+
                 CommonKey commonKey = new CommonKey() {
                     KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
                 };
 
-                // SMB洗車予約登録
-                cont.NoticeWorkWarning.Notice(commonKey);
+                // 警告通知処理
+                cont.NoticeWorkWarning.Notice(commonParam);
                 
                 // コミット
                 cont.Success();
