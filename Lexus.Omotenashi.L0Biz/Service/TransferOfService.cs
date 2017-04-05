@@ -82,15 +82,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 申し送りの内容がない場合は次の処理に移る
                             continue;
                         }
-                        else if (model.CdMsoklist == 0 && model.CdStatus == L0Constant.TVWL022TConst.CD_STATUS.Effectiveness)
+                        else if (model.CdMsoklist == 0 && model.KbDelete == 0)
                         {
-                            // 申し送りリストIDが0、ステータスが有効の場合は作成
+                            // 申し送りリストIDが0、削除フラグが0の場合は作成
                             this.DbContext.TransferOf.CreateTransferOfList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.MjValue, model.KbTuti, model.DdTutied);
                         }
                         else if (model.CdMsoklist != 0 && model.KbEdit == 1)
                         {
-                            // 申し送りリストIDが0以外で、編集可能状態の場合は更新
-                            this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, model.CdStatus, model.CdRtuke, model.CdMsoklist);
+                            // 申し送りリストIDが0以外で、編集可能状態で
+                            if (model.KbDelete == 1)
+                            {
+                                // 削除フラグが1の場合は削除
+                                this.DbContext.TransferOf.DeleteTransferOfList(model.CdMsoklist);
+                            }
+                            else if (model.KbDelete == 0)
+                            {
+                                // 削除フラグが0の場合は更新
+                                this.DbContext.TransferOf.UpdateTransferOfList(model.KbTuti, model.DdTutied, model.CdRtuke, model.CdMsoklist);
+                            }
                         }
                     }
                 }

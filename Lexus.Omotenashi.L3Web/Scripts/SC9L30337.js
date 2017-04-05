@@ -161,26 +161,26 @@ var L30337Const;
             if (!spnCompleted.hasClass('L30337-hidden')) {
 
                 // 作業完了.
-                chip.data('check-completed', 'True');
+                //chip.data('check-completed', 'True');
                 type = L30337Const.WARNING_TYPE.C_COMPLETED;
 
             } else if (!spnDelayed.hasClass('L30337-hidden')) {
 
                 // 作業遅延.
-                chip.data('check-delayed', 'True');
+                //chip.data('check-delayed', 'True');
                 type = L30337Const.WARNING_TYPE.C_DELAYED;
 
             } else {
 
                 // 再呈茶.
-                chip.data('check-tea-time', 'True');
+                //chip.data('check-tea-time', 'True');
                 type = L30337Const.WARNING_TYPE.C_TEA_TIME;
             }
 
             if (type != L30337Const.WARNING_TYPE.C_NONE) {
 
                 // 警告を設定.
-                L30337.setWarning(chip);
+                //L30337.setWarning(chip);
 
                 // 警告確認通知.
                 if (L30337.RecognizeWarning && attr.id != '' && attr.chipNo != '') {
@@ -412,14 +412,17 @@ var L30337Const;
                         
                         case L30337Const.WARNING_TYPE.C_COMPLETED:
                             chip.data('check-completed', 'True');
+                            chip.attr('data-check-completed', 'True');
                             break;
 
                         case L30337Const.WARNING_TYPE.C_DELAYED:
                             chip.data('check-delayed', 'True');
+                            chip.attr('data-check-delayed', 'True');
                             break;
 
                         case L30337Const.WARNING_TYPE.C_TEA_TIME:
                             chip.data('check-tea-time', 'True');
+                            chip.attr('data-tea-time', 'True');
                             break;
                     }
 

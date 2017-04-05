@@ -510,7 +510,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 作業状況報告登録
         /// </summary>
         [HttpPost]
-        public ActionResult SetWorkStatus(string rttid, string delay, string comp)
+        public ActionResult SetWorkStatus(string rttid, string delay, string comp, decimal chipno)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -531,6 +531,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ret = ReturnCode.SUCCESS;
 
                 this.Context.Success();
+
+                if (ReturnCode.SUCCESS == ret)
+                {
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    string kbn = "0";
+                    if (delay == "1")
+                    {
+                        kbn = "1";
+                    }
+
+                    l3context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rtt, chipno, kbn);
+                }
 
             }
             catch (Exception ex)
@@ -565,13 +577,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 sevInfo.chipNo = chipNo;
                 sevInfo.instructKbn = L3Constant.DB.KB_TSIJI.CHECKED;
 
+                this.Context.Start();
+
                 // 再呈茶応答
                 var ret = l0context.TeicyaService.SetSiji(cp.cdKaisya, cp.cdTenpo, new ServingInstructInfo[] { sevInfo });
+
+                this.Context.Success();
+
+                L3ServiceContext l3Context = new L3ServiceContext(FUNC_ID);
+                l3Context.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, rttId, chipNo, "2");
 
                 return Json(ret);
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, Context.UserId, ex));
                 return Json(-1);
             }

@@ -49,6 +49,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string TM_HIKIWATSHI = "TM_HKYOTEI";
         /// <summary>カラム名：作業完了フラグ</summary>
         public const string WORK_COMP = "WORK_COMP";
+        /// <summary>カラム名：作業完了フラグ</summary>
+        public const string WORK_STATUS = "WORK_STATUS";
         /// <summary>カラム名：顧客名変更フラグ</summary>
         public const string CSTMR_COLOR = "CSTMR_COLOR";
         /// <summary>カラム名：チップの顧客ID</summary>
@@ -75,6 +77,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string KB_YOTEI = "KB_YOTEI";
         /// <summary>カラム名：作業報告完了フラグ</summary>
         public const string KB_KANRYO = "KB_KANRYO";
+        /// <summary>カラム名：作業完了フラグ</summary>
+        public const string FL_WORK = "FL_WORK";
         #endregion カラム名
 
         /// <summary>
@@ -166,6 +170,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string NoTable { get; set; }
 
         /// <summary>
+        /// 呈茶不要
+        /// </summary>
+        [Column(TEICYA_HUYO)]
+        public string TeicyaHuyo { get; set; }
+
+        /// <summary>
         /// 呈茶指示フラグ
         /// </summary>
         [Column(KB_TEICYA_SIJI)]
@@ -189,11 +199,20 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column(WORK_COMP)]
         public string WorkComp { get; set; }
 
+        [Column(WORK_STATUS)]
+        public string WorkStatus { get; set; }
+
         /// <summary>
         /// 同伴者人数
         /// </summary>
         [Column(COMPANION_CNT)]
         public decimal CompanionCnt { get; set; }
+
+        /// <summary>
+        /// サービス/洗車ありフラグ
+        /// </summary>
+        [Column(FL_WORK)]
+        public string FlWork { get; set; }
 
         #endregion 列定義
     }

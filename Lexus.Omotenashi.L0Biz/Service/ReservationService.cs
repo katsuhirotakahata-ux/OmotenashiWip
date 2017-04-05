@@ -1,0 +1,82 @@
+﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    public class ReservationService : BaseService<L0ServiceContext, L0DbAccessContext>, IReservationService
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
+        public ReservationService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+
+        /// <summary>
+        /// 予約を元に来店通知を作成します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        public void CreateNotifyVisit(decimal yoyakuCd)
+        {
+            var reservation = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+            if (!string.IsNullOrEmpty(reservation.CdNogyotai))
+            {
+                reservation.CdNogyotai = reservation.CdNogyotai.Trim();
+            }
+            if (!string.IsNullOrEmpty(reservation.CdNogyotaid))
+            {
+                reservation.CdNogyotaid = reservation.CdNogyotaid.Trim();
+            }
+            var reservationEntityList = new List<TVWL101TDTO>();
+            reservationEntityList.Add(reservation);
+
+            var carEntity = DbContext.ReservationRepository.GetVehicleInfo(reservation.CdVcl, reservation.CdCstmr);
+            var customerEntity = DbContext.ReservationRepository.GetCustomerInfo(reservation.CdCstmr);
+
+            TVWL225TDTO notifyEntity = new TVWL225TDTO()
+            {
+                CdKaisya = reservation.CdKaisya,
+                CdTenpo = reservation.CdTenpo,
+                DtKenti = DateTime.Now,
+                KjRikusim = reservation.KjRikusim,
+                KbNosyasyu = reservation.KbNosyasyu,
+                CdNogyotai = reservation.CdNogyotaid,
+                NoNoseiri = reservation.NoNoseiri,
+                CdGcamera = null,
+                KbSyasyu = null,
+                MjVclpicnm = null,
+                KbInout = null,
+                KbRtt = "0"
+            };
+
+            NotifyVisitInfo info = new NotifyVisitInfo()
+            {
+                Notification = notifyEntity,
+                VehicleInfo = carEntity,
+                CustomerInfo = customerEntity,
+                PlanInfoList = reservationEntityList,
+                FgToho = (reservation.CdVcl != 0) ? "0" : "1",
+                FgSraiten = "0",
+                DtZraiten = null,
+                TutiIds = new string[] { "2110", "4200" }
+            };
+
+            var resultCd = ServiceContext.NotifyVisitService.Notify(info);
+            if (resultCd != "0")
+            {
+                throw new InvalidOperationException("Notify result = " + resultCd);
+            }
+        }
+    }
+}

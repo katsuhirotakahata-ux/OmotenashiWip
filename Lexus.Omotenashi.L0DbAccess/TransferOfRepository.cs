@@ -153,16 +153,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kbTuti">通知区分</param>
         /// <param name="ddTutied">通知終了日</param>
-        /// <param name="cdStatus">ステータス</param>
-        /// <param name="cdMsoklist">申し送りリストID</param>
         /// <param name="cdRtuke">完了来店受付ID</param>
-        public void UpdateTransferOfList(string kbTuti, string ddTutied, string cdStatus, decimal cdRtuke, decimal cdMsoklist)
+        /// <param name="cdMsoklist">申し送りリストID</param>
+        public void UpdateTransferOfList(string kbTuti, string ddTutied, decimal cdRtuke, decimal cdMsoklist)
         {
             string sql =
                 "UPDATE TVWL022T "
               + "   SET KB_TUTI = :KB_TUTI "
               + "     , DD_TUTIED = :DD_TUTIED "
-              + "     , CD_STATUS = :CD_STATUS "
               + "     , CD_RTUKE = :CD_RTUKE "
               + "     , DT_KOSIN = SYSDATE "
               + "     , CD_KSNSYA = :CD_KSNSYA "
@@ -173,7 +171,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sql;
             command.Add(":KB_TUTI", kbTuti);
             command.Add(":DD_TUTIED", ddTutied ?? string.Empty);
-            command.Add(":CD_STATUS", cdStatus);
             if (cdRtuke == 0)
             {
                 command.Add(":CD_RTUKE", string.Empty);
@@ -184,6 +181,24 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_MSOKLIST", cdMsoklist);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 申し送りリストを削除します
+        /// </summary>
+        /// <param name="cdMsoklist">申し送りリストID</param>
+        public void DeleteTransferOfList(decimal cdMsoklist)
+        {
+            string sql =
+                "DELETE "
+              + "  FROM TVWL022T "
+              + " WHERE CD_MSOKLIST = :CD_MSOKLIST ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
             command.Add(":CD_MSOKLIST", cdMsoklist);
 
             this.ExecuteNonQuery(command);

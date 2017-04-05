@@ -113,12 +113,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             createRespDetail.ProcessList = new List<IC9L00304ResponseXmlData.ProcessList>();
             foreach (IC9L00304DTO dto in list)
             {
-                createRespDetail.ProcessList.Add(new IC9L00304ResponseXmlData.ProcessList()
-                {
-                    ProcessCode = dto.CdProcess,
-                    ProcessName = dto.MjProcess,
-                    DisplayOrder = dto.NoDispodr ?? string.Empty
-                });
+                createRespDetail.ProcessList.Add(new IC9L00304ResponseXmlData.ProcessList(dto));
             }
 
             //Header,Detailにセットした値をResponseに反映

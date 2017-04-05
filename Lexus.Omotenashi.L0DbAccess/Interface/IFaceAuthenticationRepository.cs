@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
@@ -136,8 +137,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 顔通知履歴を更新する。
         /// </summary>
         /// <param name="cdKaoTuti">顔通知ID</param>
-        /// <param name="kbZokugara">続柄区分</param>
+        /// <param name="kbZyoutai">続柄区分</param>
         /// <returns></returns>
-        int UpdateFaceNotificationHistory(decimal cdKaoTuti, string kbZokugara);
+        int UpdateFaceNotificationHistory(decimal cdKaoTuti, string kbZyoutai);
+        
+        /// <summary>
+        /// 同一グループIDの顔画像を削除(非表示)する
+        /// </summary>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns></returns>
+        int DeleteFacePicSameGroupId(decimal cdKaotuti, decimal cdGroup);
+        
+        /// <summary>
+        /// 顔通知履歴情報を取得
+        /// </summary>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <returns></returns>
+        TVWL226TDTO GetFaceNotificationHistory(decimal cdKaotuti);
     }
 }

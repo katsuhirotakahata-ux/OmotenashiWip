@@ -1002,6 +1002,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     notifyEntity.DdUmodori = plan.DdHkyotei;
                     notifyEntity.TmUmodori = plan.TmHkyotei;
                     notifyEntity.MjSntagyme = "";
+                    notifyEntity.MjMem = plan.MjMem;
                     // 「作業終了年月日」、「作業終了時間」
                     notifyEntity.DdSgyoed = plan.DdSgyoed;
                     notifyEntity.TmSgyoed = plan.TmSgyoed;

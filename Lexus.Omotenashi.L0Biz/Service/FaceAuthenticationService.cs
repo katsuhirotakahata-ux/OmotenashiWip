@@ -242,6 +242,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔画像のステータスチェック(既に削除されているかチェックする)
             if (this.DbContext.FaceAuthenticationRepository.KaoTutiRirekiStatusCheck(kaoTutiId, new string[] { L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete }))
             {
+                Log.Info(string.Format("KaoHimodukeExclusiveCheck Pram=kaoTutiId [{0}] Is Delete or NonNotify", kaoTutiId));
+
                 // 既に削除済み
                 return false;
             }
@@ -249,6 +251,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔画像の紐づけチェック
             if (this.DbContext.FaceAuthenticationRepository.KaoInfoAssignCheck(kaoTutiId))
             {
+                Log.Info(string.Format("KaoHimodukeExclusiveCheck Pram=kaoTutiId [{0}] Linked Other VisitChips", kaoTutiId));
+
                 // 既に画像の紐づけ済み
                 return false;
             }
@@ -421,15 +425,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (var item in data.FaceChipList)
             {
-                // 排他チェック
-                if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
+                if (item.CdKaotuti != 0)
                 {
-                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                    throw new ApplicationException(ResultCode.ExclusiveError);
+                    // 排他チェック
+                    if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
+                    {
+                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        throw new ApplicationException(ResultCode.ExclusiveError);
+                    }
                 }
 
                 // 来店_客リストを作成する
                 this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
+
+                // 顔通知履歴のStatus修正
+                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
+
+                var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(item.CdKaotuti);
+
+                // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
+                this.DbContext.FaceAuthenticationRepository.DeleteFacePicSameGroupId(item.CdKaotuti, facedata.CdGroup);
             }
 
             // 変更後の来店客リストを取得

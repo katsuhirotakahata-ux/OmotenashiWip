@@ -141,7 +141,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.DD_SYKNMANR = SMB.DD_SYKNMANR,");
                         sb.AppendLine("  TVWL101T.DD_SYODOTOR = SMB.DD_SYODOTOR,");
                         sb.AppendLine("  TVWL101T.NU_SOUKOUKM = SMB.NU_SOUKOUKM,");
-                        sb.AppendLine("  TVWL101T.MJ_SIYOSYA = SMB.MJ_SIYOSYA,");
+                        sb.AppendLine("  TVWL101T.MJ_SIYOSYA = SUBSTRB(SMB.MJ_SIYOSYA, 0, 60),");
                         sb.AppendLine("  TVWL101T.CD_VCL = SMB.CD_VCL,");
                         sb.AppendLine("  TVWL101T.CD_CSTMR = SMB.CD_CSTMR,");
                         sb.AppendLine("  TVWL101T.CD_TODOID = SMB.CD_TODOID,");
@@ -245,7 +245,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.DD_SYKNMANR,");
                         sb.AppendLine(" SMB.DD_SYODOTOR,");
                         sb.AppendLine(" SMB.NU_SOUKOUKM,");
-                        sb.AppendLine(" SMB.MJ_SIYOSYA,");
+                        sb.AppendLine(" SUBSTRB(SMB.MJ_SIYOSYA, 0, 60),");
                         sb.AppendLine(" SMB.CD_STATUS,");
                         sb.AppendLine(" SMB.CD_VCL,");
                         sb.AppendLine(" SMB.CD_CSTMR,");
@@ -640,6 +640,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("UPDATE TVWL101T");
             sb.AppendLine("  SET CD_STATUS = :CD_STATUS");
+            sb.AppendLine("    , CD_RTT = :CD_RTT");
             sb.AppendLine("    , DT_KOSIN = SYSDATE");
             sb.AppendLine("    , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("    , CD_KSNKINO = :CD_KSNKINO");
@@ -648,6 +649,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_STATUS", dto.CdStatus);
+            command.Add(":CD_RTT", dto.CdRtt);
             command.Add(":CD_KSNSYA", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
