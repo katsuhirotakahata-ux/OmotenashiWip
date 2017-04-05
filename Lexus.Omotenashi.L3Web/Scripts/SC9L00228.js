@@ -808,6 +808,7 @@ SC9L00228.checkInputData = function() {
     if (btn && btn.hasClass(SC9L00228.ACTIVE_CLASS)) {
       if (SC9L00228.rttCd > 0 &&
         purposeClass != SC9L00228.OPPORTUNITY_CLASS &&
+        purposeClass != SC9L00228.TESTDRIVE_CLASS &&
         purposeClass != SC9L00228.LUSE_CLASS) {
         if (!SC9L00228.getMatiGaisyutu(purposeClass)) {
           SC9L00228.confirmDialog('確認', '待ち・外出を選択してください。');
@@ -1061,10 +1062,6 @@ SC9L00228.isInputedPurposeDataOpportunity = function() {
  */
 SC9L00228.clearPurposeDataTestdrive = function() {
   $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val('');
-  if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.TESTDRIVE_CLASS, '');
-    SC9L00228.setReturnDateTime(SC9L00228.TESTDRIVE_CLASS, '', '');
-  }
 };
 
 /**
@@ -1073,10 +1070,6 @@ SC9L00228.clearPurposeDataTestdrive = function() {
  */
 SC9L00228.setPurposeDataTestdrive = function(data) {
   $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val(data.MjMem);
-  if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.TESTDRIVE_CLASS, data.KbMatigaisyutu);
-    SC9L00228.setReturnDateTime(SC9L00228.TESTDRIVE_CLASS, data.DdModori, data.TmModori);
-  }
 };
 
 /**
@@ -1089,13 +1082,7 @@ SC9L00228.getPurposeDataTestdrive = function() {
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
   data.MjMem = $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val();
-  if (SC9L00228.rttCd > 0) {
-    data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.TESTDRIVE_CLASS);
-    if (data.KbMatigaisyutu == '2') {
-      data.DdModori = SC9L00228.getReturnDate(SC9L00228.TESTDRIVE_CLASS);
-      data.TmModori = SC9L00228.getReturnTime(SC9L00228.TESTDRIVE_CLASS);
-    }
-  }
+  data.KbMatigaisyutu = '1'
   return data;
 };
 
@@ -1107,11 +1094,6 @@ SC9L00228.isInputedPurposeDataTestdrive = function() {
   // メモ入力判定
   if ($('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val()) {
     return true;
-  }
-  if (SC9L00228.rttCd > 0) {
-    if (SC9L00228.getMatiGaisyutu(SC9L00228.TESTDRIVE_CLASS)) {
-      return true;
-    }
   }
   return false;
 };
@@ -1721,16 +1703,6 @@ $(function() {
   // SMB：外出を選択
   $('#' + SC9L00228.SMB_CLASS + '-gaisyutu').click(function() {
     SC9L00228.clickGaisyutu(SC9L00228.SMB_CLASS);
-  });
-
-  // 試乗：待ちを選択
-  $('#' + SC9L00228.TESTDRIVE_CLASS + '-mati').click(function() {
-    SC9L00228.clickMati(SC9L00228.TESTDRIVE_CLASS);
-  });
-
-  // 試乗：外出を選択
-  $('#' + SC9L00228.TESTDRIVE_CLASS + '-gaisyutu').click(function() {
-    SC9L00228.clickGaisyutu(SC9L00228.TESTDRIVE_CLASS);
   });
 
   // 納車：待ちを選択
