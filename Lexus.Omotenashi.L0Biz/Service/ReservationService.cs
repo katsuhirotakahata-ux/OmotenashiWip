@@ -30,6 +30,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public void CreateNotifyVisit(decimal yoyakuCd)
         {
             var reservation = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+            if (!string.IsNullOrEmpty(reservation.CdNogyotai))
+            {
+                reservation.CdNogyotai = reservation.CdNogyotai.Trim();
+            }
+            if (!string.IsNullOrEmpty(reservation.CdNogyotaid))
+            {
+                reservation.CdNogyotaid = reservation.CdNogyotaid.Trim();
+            }
             var reservationEntityList = new List<TVWL101TDTO>();
             reservationEntityList.Add(reservation);
 
@@ -43,7 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 DtKenti = DateTime.Now,
                 KjRikusim = reservation.KjRikusim,
                 KbNosyasyu = reservation.KbNosyasyu,
-                CdNogyotai = reservation.CdNogyotai,
+                CdNogyotai = reservation.CdNogyotaid,
                 NoNoseiri = reservation.NoNoseiri,
                 CdGcamera = null,
                 KbSyasyu = null,
