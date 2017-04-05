@@ -1120,22 +1120,47 @@ var L30332Const;
 
         /* お客様を退店登録する */
         SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId) {
-
-            L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
-                          {
-                              rttid: aRttid,
-                              chipNo: aChipNo,
-                              chipkb: aChipKb,
-                              cstmrId: aCstmrId
-                          },
-                          function (data, textStatus, xhr) {
-                              if (data != "0") {
-                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
-                              }
-                          },
-                          function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[3], XMLHttpRequest, textStatus, errorThrown);
-                          });
+            var postFunc = function () {
+                L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
+                    {
+                        rttid: aRttid,
+                        chipNo: aChipNo,
+                        chipkb: aChipKb,
+                        cstmrId: aCstmrId
+                    },
+                    function (data, textStatus, xhr) {
+                        if (data != "0") {
+                            L30332Biz.aJaxErrData(L30332Model.ErrMsg[3]);
+                        }
+                    },
+                    function (XMLHttpRequest, textStatus, errorThrown) {
+                        L30332Biz.aJaxErr(L30332Model.ErrMsg[3], XMLHttpRequest, textStatus, errorThrown);
+                    });
+            }
+            var p = L3Common.post(L30332Model.Setting.Action.GetFreeWash,
+                {
+                    rttId: aRttid
+                })
+            p.done(function (washNo) {
+                if (washNo < 0) {
+                    postFunc()
+                }
+                else {
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                        function () {
+                            L3Common.post(L30332Model.Setting.Action.SetCancelWash,
+                                {
+                                    washNo: washNo
+                                },
+                                function () {
+                                    postFunc()
+                                })
+                        },
+                        function () {
+                        },
+                        true)
+                }
+            })
         },
 
         /* SCをお客様に紐づける */

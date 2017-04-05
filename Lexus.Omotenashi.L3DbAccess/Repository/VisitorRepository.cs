@@ -403,5 +403,99 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return result;
             }
         }
+
+        /// <summary>
+        /// 無料洗車予約有無確認
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- 洗車予約有無確認
+                      SELECT
+                        L315T.CD_VCL,
+                        L315T.DD_WASHPLAN,
+                        L315T.NO_WASH
+                      FROM
+                        TVWL240V L240V
+                      LEFT JOIN
+                        TVWL315T L315T
+                      ON
+                            L315T.CD_KAISYA   = L240V.CD_KAISYA
+                        AND L315T.CD_TENPO    = L240V.CD_TENPO
+                        AND L315T.CD_RTT      = L240V.CD_RTT
+                      LEFT JOIN
+                        TVWL313T L313T
+                      ON
+                            L313T.CD_KAISYA  = L240V.CD_KAISYA
+                        AND L313T.CD_TENPO   = L240V.CD_TENPO
+                        AND L313T.CD_RTT     = L240V.CD_RTT
+                      WHERE
+                            L240V.CD_KAISYA    = :kaisya
+                        AND L240V.CD_TENPO     = :tenpo
+                        AND L240V.CD_RTT       = :rtt
+                        AND L315T.DD_WASHPLAN  = :today
+                        AND L315T.KB_RESERV    = :free  -- 無料洗車予約のみを対象
+                        AND L315T.KB_DELETE    = :noDel
+                        AND L313T.CD_WASHSTAT  = :wait";
+                cmd.Add(":kaisya", kaisyaCd);
+                cmd.Add(":tenpo", tenpoCd);
+                cmd.Add(":rtt", rttId);
+                cmd.Add(":free", L3Constant.DB.KB_RESERV.FREE);
+                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":wait", L3Constant.DB.CD_WASHSTAT.WAIT);
+                cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));
+
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0)
+                {
+                    var dto = new WashReserv_DTO();
+                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                    return dto;
+                }
+                else
+                    return null;
+            }
+        }
+
+        /// <summary>
+        /// 洗車予約キャンセル
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        public int CancelWash(string kaisyaCd, string tenpoCd, decimal noWash)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 洗車予約キャンセル
+                      UPDATE
+                        TVWL315T L315T
+                      SET
+                        KB_DELETE = :del
+                      WHERE
+                            L315T.CD_KAISYA   = :kaisya
+                        AND L315T.CD_TENPO    = :tenpo
+                        AND L315T.DD_WASHPLAN = :today
+                        AND L315T.NO_WASH     = :noWash";
+                cmd.Add(":kaisya", kaisyaCd);
+                cmd.Add(":tenpo", tenpoCd);
+                cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));
+                cmd.Add(":noWash", noWash);
+                cmd.Add(":del", L3Constant.DB.KB_DELETE.DELETE);
+
+                var ret = ExecuteNonQuery(cmd);
+
+                return ret;
+            }
+        }
     }
 }

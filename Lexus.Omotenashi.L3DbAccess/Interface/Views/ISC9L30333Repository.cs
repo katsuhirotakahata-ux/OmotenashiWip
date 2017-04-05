@@ -73,23 +73,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="includeOut"></param>
         /// <returns></returns>
         SC9L30333_DTO GetAreaCode(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="noWash"></param>
-        /// <returns></returns>
-        int CancelWash(string kaisyaCd, string tenpoCd, decimal noWash);
     }
 }
