@@ -624,7 +624,7 @@ ul {
 
 /*特長・行先ポップアップ*/
 #features-destination-popup {
-	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
 	/*position: absolute;
 	top: 272px;
 	left: 0px;
@@ -862,7 +862,7 @@ ul {
 #features-destination-popup .destination-listbox li {
 	float: left;
 	height: 82px;
-	font-size: 24px;
+	font-size: 20px;
 	/*line-height: 90px;*/
 	font-weight: bold;
 	color: #fff;
