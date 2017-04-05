@@ -35,6 +35,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 KbSmb = 0;
             }
+            KbDelete = 0;
         }
 
         /// <summary>
@@ -67,5 +68,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// SMBご用命フラグ
         /// </summary>
         public int KbSmb { get; set; }
+
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        public int KbDelete { get; set; }
     }
 }

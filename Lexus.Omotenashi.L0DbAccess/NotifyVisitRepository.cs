@@ -685,7 +685,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine(" SELECT LISTAGG(MJ_RYUUI,',') WITHIN GROUP(order by CD_KOTEI) MJ_RYUUI ");
+            sb.AppendLine(" SELECT LISTAGG(MJ_RYUUI,',') WITHIN GROUP(order by CD_RYUI) MJ_RYUUI ");
             sb.AppendLine(" FROM");
             sb.AppendLine("   TVWL012T ");
             sb.AppendLine(" WHERE");
@@ -697,7 +697,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sb.AppendLine("  AND CD_KOTEI IN('" + string.Join("','", CdKotei) + "')");
             }
-
             command.CommandText = sb.ToString();
 
             // パラメータ構築

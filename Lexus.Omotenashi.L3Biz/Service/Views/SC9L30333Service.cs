@@ -215,6 +215,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
         }
 
+        /// <summary>
+        /// 来店者情報取得(グループ単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorGroup(CommonParameter cp, decimal rttId)
+        {
+            Log.Trace(cp.TraceProgress("GetVisitorGroup"));
+        
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorGroup(cp.cdKaisya, cp.cdTenpo, rttId).Distinct())
+            {
+                yield return row.ToChipModel();
+            }
+        }
+
         public IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo)
         {
             Log.Trace(cp.TraceProgress("GetCompanions"));

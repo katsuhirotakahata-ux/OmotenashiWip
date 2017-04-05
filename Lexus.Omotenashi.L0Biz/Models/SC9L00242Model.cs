@@ -58,6 +58,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public bool HasFaceGroup(string GroupId)
         {
+            if (string.IsNullOrWhiteSpace(GroupId))
+            {
+                return false;
+            }
+
             L0ServiceContext l0SvcCon = new L0ServiceContext(this.PushUserId);
             return l0SvcCon.SC9L00242Service.HasGroupFace(CdKaisya, CdTenpo, GroupId);
         }

@@ -47,6 +47,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         IEnumerable<SC9L30333_DTO> GetVisitorInArea(string cdKaisya, string cdTenpo, string cdArea);
 
         /// <summary>
+        /// 来店者情報取得(グループ単位)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30333_DTO> GetVisitorGroup(string cdKaisya, string cdTenpo, decimal rttId);
+
+        /// <summary>
         /// 同伴者リスト取得
         /// </summary>
         /// <param name="cdKaisya"></param>

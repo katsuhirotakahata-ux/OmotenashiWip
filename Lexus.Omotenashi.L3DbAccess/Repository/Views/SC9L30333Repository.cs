@@ -276,6 +276,38 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         }
 
         /// <summary>
+        /// 来店者情報取得(グループ単位)
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30333_DTO> GetVisitorGroup(string cdKaisya, string cdTenpo, decimal rttId)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText = _sqlBase +
+                    @"WHERE
+                            L310T.CD_KAISYA = :kaisya
+                        AND L310T.CD_TENPO  = :tenpo
+                        AND L310T.CD_RTT    = :rttId";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":rttId", rttId);
+                cmd.Add(":TENPO_OUT", L3Constant.DB.KB_TAREA.TENPO_OUT);
+                cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                Fill(dt, cmd);
+
+                var result = new List<SC9L30333_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="cdKaisya"></param>

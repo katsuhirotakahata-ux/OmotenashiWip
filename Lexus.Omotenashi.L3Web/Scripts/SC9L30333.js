@@ -358,6 +358,40 @@ var L30333Const
         },
 
         /**
+         * 来店単位情報取得
+         */
+        loadVisitorGroup: function (rttId) {
+            var p = new $.Deferred();
+
+            // 部分ビュー取得
+            L3Common.getPartialView(L30333Model.Setting.Action.GET_VISITOR_GROUP,
+                {
+                    rttId: rttId
+                },
+                function (data) {
+                    var chips = $.parseHTML(data)
+                    // 各チップを更新
+                    $.each(chips, function (index, element) {
+                        var attr = L30337.getChipCustomAttributes($(element))
+                        var chip = L30333.getChipElement(attr.id, attr.chipNo)
+                        if (chip.length > 0) {
+                            chip[0].outerHTML = element.outerHTML
+                        }
+                    })
+                    $('.area').each(function (index, element) {
+                        var a = L30333.getAreaCd($(element))
+                        L30333.sortLocalChip(a)
+                    })
+                    // ドラッグイベント初期化
+                    L30333.resetChipEvent($('.' + L30333Const.C_CLASS_CHIP))
+
+                    // 全チップを配置したら完了とする
+                    p.resolve()
+                })
+            return p
+        },
+
+        /**
          * ドラッグイベント設定
          */
         setDraggable: function (selector) {
@@ -584,9 +618,18 @@ var L30333Const
                 })
             p.done(function (ret) {
                 var chip = L30333.getChipElement(rttId, chipNo);
-                chip.html(ret)
-                L30333.resetChipEvent(chip)
-                L30333.sortLocalChip(chip.parents('.area').data('area-id'))
+                if (chip.length > 0) {
+                    chip[0].outerHTML = ret
+                    L30333.resetChipEvent(chip)
+                    L30333.sortLocalChip(chip.parents('.area').data('area-id'))
+                }
+            })
+        },
+
+        updateChips: function (rttId) {
+            L30333.getChipElements(rttId).each(function (index, element) {
+                var attr = L30337.getChipCustomAttributes($(element))
+                L30333Biz.updateChip(rttId, attr.chipNo)
             })
         },
 
@@ -872,7 +915,7 @@ $(function () {
                     }
                     break
                 case 4240:  // 受付詳細情報変更通知
-                    L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                    L30333.loadVisitorGroup(elm.para.rttCd)
                     break
                 case 4270:  // 作業報告通知
                     L30333.setWarning(elm.para.rttCd, elm.para.ChipNo, elm.para.reportKb)
