@@ -84,14 +84,24 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KbMatigaisyutu { get; set; }
 
         /// <summary>
-        /// 戻り予定日(yyyyMMdd)
+        /// 外出の戻り予定日(yyyyMMdd)
         /// </summary>
         public string DdModori { get; set; }
 
         /// <summary>
-        /// 戻り予定時間(HHmm)
+        /// 外出の戻り予定時間(HHmm)
         /// </summary>
         public string TmModori { get; set; }
+
+        /// <summary>
+        /// 駐車場利用の戻り予定日(yyyyMMdd)
+        /// </summary>
+        public string DdPModori { get; set; }
+
+        /// <summary>
+        /// 駐車場利用の戻り予定時間(HHmm)
+        /// </summary>
+        public string TmPModori { get; set; }
 
         /// <summary>
         /// メモ

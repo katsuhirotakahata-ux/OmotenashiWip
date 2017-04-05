@@ -498,7 +498,7 @@ SC9L00227.setPurposeDataLuse = function(data) {
  */
 SC9L00227.setPurposeDataPuse = function(data) {
   var st = SC9L00227.parseDate(data.DdRaiten, data.TmRaiten);
-  var ed = SC9L00227.parseDate(data.DdModori, data.TmModori);
+  var ed = SC9L00227.parseDate(data.DdPModori, data.TmPModori);
   var s;
   if (ed) {
     if (st.getFullYear() == ed.getFullYear() &&
