@@ -614,6 +614,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 車両ステータス
             TVWL306TDTO dto = this.DbContext.VisitorRepository.GetVehicleStatusInfo(kaisyaCd, vclid);
+
+            // 車両ステータスに紐づけ対象の情報が存在しない場合
+            if (dto.rttId == null)
+                return result;
+
             // 車両IDが変わってなかったら何もしない
             if (dto.rttId == rttId)
                 return result;
