@@ -70,6 +70,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CdKanrencstmr">関連顧客ID</param>
         /// <returns></returns>
         int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr);
-        
+
+        /// <summary>
+        /// 留意事項有無フラグ
+        /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdKotei">工程コード</param>
+        /// <returns></returns>
+        string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr, string[] CdKotei);
+
     }
 }

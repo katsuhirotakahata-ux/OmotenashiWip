@@ -15,6 +15,7 @@ using System.Net;
 using System.IO;
 using System.Runtime.Serialization.Json;
 using System.Data;
+using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -646,6 +647,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ct;
         }
 
+        /// <summary>
+        /// 留意事項有無フラグ
+        /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdKotei">工程コード</param>
+        /// <returns>留意事項有無フラグ</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        public string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal cdCstmr, string[] cdKotei)
+        {
+            // ログ記録開始
+            Log.Trace(string.Format("GetFgRyuui Begin. kaisyaCd:{0}, tenpoCd:{1}, cdVcl{2}, cdCstmr{3}, cdKotei{4}", kaisyaCd, tenpoCd, cdVcl, cdCstmr, cdKotei));
+            var watch = Stopwatch.StartNew();
+
+            // 引数チェック 会社ID
+            if (string.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("Invalid value of argument [kaisyaCd]");
+            }
+            // 引数チェック 車両ID
+            if (cdVcl == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [CdVcl]");
+            }
+            // 引数チェック 工程コード
+            if (cdKotei.Length == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [CdVcl]");
+            }
+            string fgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(kaisyaCd, tenpoCd, cdVcl, cdCstmr, cdKotei);
+
+            Log.Trace(string.Format("GetFgRyuui End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
+
+            return fgRyuui;
+        }
         #endregion
 
         #region 非公開関数
