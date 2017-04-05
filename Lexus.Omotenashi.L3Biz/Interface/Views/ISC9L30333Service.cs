@@ -150,6 +150,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area);
 
         /// <summary>
+        /// 来店者情報取得(グループ単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Model> GetVisitorGroup(CommonParameter cp, decimal rttId);
+
+        /// <summary>
         /// 同伴者情報取得
         /// </summary>
         /// <param name="cp"></param>
