@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 全フロアのお客様情報を取得
         /// </summary>
-        [HttpGet]
+        [HttpPost]
         public ActionResult GetAllCstmrInfo()
         {
             // 共通パラメータ
@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 各フロアのお客様情報を取得
         /// </summary>
-        [HttpGet]
+        [HttpPost]
         public ActionResult GetTFloorCstmrInfo(string cdTFloor)
         {
             // 共通パラメータ
@@ -172,7 +172,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 来店毎のお客様情報を取得
         /// </summary>
-        [HttpGet]
+        [HttpPost]
         public ActionResult GetRttCstmrInfo(decimal rttId)
         {
             // 共通パラメータ
@@ -201,7 +201,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// チップ毎のお客様情報を取得
         /// </summary>
-        [HttpGet]
+        [HttpPost]
         public ActionResult GetChipCstmrInfo(decimal rttId, decimal noChip)
         {
             // 共通パラメータ
@@ -606,7 +606,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// SC情報取得
         /// </summary>
-        [HttpGet]
+        [HttpPost]
         public ActionResult GetScInfo()
         {
             // 共通パラメータ

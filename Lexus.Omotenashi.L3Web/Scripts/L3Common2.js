@@ -667,3 +667,8 @@ if (!Array.prototype.findIndex) {
         return -1;
     };
 }
+
+// AJAXキャッシュ無効化
+$.ajaxSetup({
+    cache: false
+})
