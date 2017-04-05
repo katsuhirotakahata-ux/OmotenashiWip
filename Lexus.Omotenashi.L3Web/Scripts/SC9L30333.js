@@ -880,8 +880,8 @@ $(function () {
                         });
                     break
                 case 3460:  // 拭上完了通知
-                    L30333.getChipElements(elm.para.rttCd).each(function (index, elm) {
-                        L30337.setCheckWarning(rtt, elm.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
+                    L30333.getChipElements(elm.para.rttCd).each(function (index, chip) {
+                        L30337.setCheckWarning(elm.para.rttCd, chip.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
                     });
                     break
                 case 4010:  // 担当通知
