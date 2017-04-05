@@ -41,10 +41,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 reservation.CdYoyaku = decimal.Parse(dt.Rows[0]["CD_YOYAKU"].ToString());
                 reservation.TantoTs = dt.Rows[0]["KJ_MEKA"].ToString();
+                reservation.TmComstore = dt.Rows[0]["DT_KENTI"].ToString();
                 string time = dt.Rows[0]["TM_YOTEI"].ToString();
                 if (!string.IsNullOrWhiteSpace(time))
                 {
-                    reservation.DtYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
+                    reservation.TmYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
                 }
                 var detailList = new List<SC9L00243ReservationDetail>();
 
@@ -54,8 +55,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     detail.CdUmokuteki = row["CD_UMOKUTEKI"].ToString();
                     detail.MjUmokuteki = row["MJ_UMOKUTEKI"].ToString();
                     detail.Content = row["MJ_MEM"].ToString();
+                    detail.MjDaisyame = row["MJ_DAISYAME"].ToString();
 
-                    // P利用のみ引渡予定時刻を取得
+                    // サービスとP利用のみ引渡予定時刻を取得
                     if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
                     {
                         string ddHkyotei = row["DD_UMODORI"].ToString();
@@ -75,6 +77,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
                                 detail.DtHkyotei = dtHkyotei.ToString("M/d HH:mm");
                             }
+                        }
+                    }
+                    else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
+                    {
+                        string ddHkyotei = row["DD_HKYOTEI"].ToString();
+                        string tmHkyotei = row["TM_HKYOTEI"].ToString();
+
+                        if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
+                        {
+                            var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
+                            detail.DtHkyotei = dtHkyotei.ToString("yy\"'\"MM/dd HH:mm");
                         }
                     }
                     detailList.Add(detail);
