@@ -798,5 +798,52 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(cp.TraceEnd());
             }
         }
+
+        [HttpPost]
+        public ActionResult GetFreeWash(decimal rttId)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.GetFreeWash(cp, rttId);
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult CancelWash(decimal washNo)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30333.CancelWash(cp, washNo);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
     }
 }

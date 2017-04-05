@@ -226,4 +226,16 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("MJ_SKAOIMG")]
         public string MjSkaoImg { get; set; }
     }
+
+    public class WashReserv_DTO
+    {
+        [Column("CD_VCL")]
+        public decimal CdVcl { get; set; }
+
+        [Column("DD_WASHPLAN")]
+        public string DdWashPlan { get; set; }
+
+        [Column("NO_WASH")]
+        public decimal NoWash { get; set; }
+    }
 }

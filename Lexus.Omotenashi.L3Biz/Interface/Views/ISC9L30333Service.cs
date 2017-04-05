@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Interface.Views
 {
@@ -185,5 +186,23 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="rtDate"></param>
         /// <returns></returns>
         int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        decimal GetFreeWash(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        int CancelWash(CommonParameter cp, decimal noWash);
     }
 }
