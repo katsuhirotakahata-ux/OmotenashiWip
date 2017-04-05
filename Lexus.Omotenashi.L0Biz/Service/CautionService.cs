@@ -82,9 +82,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // 留意事項IDが0、削除フラグが0の場合は作成
                             this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui);
                         }
-                        else if (model.KbDelete == 1)
+                        else if (model.CdRyui != 0 && model.KbDelete == 1)
                         {
-                            // 削除フラグが1の場合は削除
+                            // 留意事項IDが0以外で、削除フラグが1の場合は削除
                             this.DbContext.Caution.DeleteCautionList(model.CdRyui);
                         }
                     }

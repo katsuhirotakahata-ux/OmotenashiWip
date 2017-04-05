@@ -448,6 +448,8 @@ $(function () {
 
         isOperation = false;
 
+        selectFaceChipList = [];
+
         // 顔認証更新
         ReloadFaceArea(false);
     });
@@ -700,7 +702,6 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
     SC9L20115.SetCustomerList(info);
 
     // 特徴・行先登録ポップアップ表示
-    // TODO:仮実装
     SC9L00242.Show("1", raitenTutiId,
         function () {
             CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
@@ -710,16 +711,12 @@ function FaceDragVisitChip(raitenTutiId, cameraCode) {
             isOperation = false;
             $('#SC9L20115-MainOverlay').hide();
 
-            selectFaceChipList = [];
-
             // エリア更新
             ReloadAll();
         },
         function () {
             isOperation = false;
             $('#SC9L20115-MainOverlay').hide();
-
-            selectFaceChipList = [];
 
             // エリア更新
             ReloadAll();
@@ -748,6 +745,8 @@ function FaceDragDeleteBtn(kaoTutiId) {
 
         // 顔エリア更新
         ReloadFaceArea(false);
+
+        selectFaceChipList = [];
     }).fail(function (data) {
     }).always(function (data) {
     });
@@ -1000,6 +999,9 @@ function ReloadAll()
 
     // 洗車待ち時間更新
     ReloadCarWaitTime();
+
+    // 顔選択情報を解除する
+    selectFaceChipList = [];
 }
 
 // cookieに保持している表示対象のゲートカメラ情報を取得する

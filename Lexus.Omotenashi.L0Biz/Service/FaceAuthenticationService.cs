@@ -425,11 +425,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (var item in data.FaceChipList)
             {
-                // 排他チェック
-                if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
+                if (item.CdKaotuti != 0)
                 {
-                    Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                    throw new ApplicationException(ResultCode.ExclusiveError);
+                    // 排他チェック
+                    if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
+                    {
+                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        throw new ApplicationException(ResultCode.ExclusiveError);
+                    }
                 }
 
                 // 来店_客リストを作成する

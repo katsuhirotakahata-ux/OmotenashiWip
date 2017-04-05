@@ -104,7 +104,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   AND ((CD_YOYAKU = :CD_YOYAKU)");
                 sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL))");
             }
-            sql.AppendLine("  AND CD_STATUS = :CD_STATUS");
             sql.AppendLine("ORDER BY CD_GYMELIST");
 
             DbCommand command = this.Connection.CreateCommand();
@@ -132,7 +131,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 予約の有る来店
                 command.Add(":CD_YOYAKU", cdYoyaku);
             }
-            command.Add(":CD_STATUS", L0Constant.TVWL021TConst.CD_STATUS.Effectiveness);
 
             var dt = new DataTable();
             this.Fill(dt, command);
@@ -213,26 +211,18 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// ご用命リストを更新します
+        /// ご用命リストを削除します
         /// </summary>
-        /// <param name="cdRtuke">来店通知ID</param>
-        /// <param name="cdStatus">ステータス</param>
         /// <param name="cdGymelist">ご用命リストID</param>
-        public void UpdateGoyomeiList(decimal cdRtuke, string cdStatus, decimal cdGymelist)
+        public void DeleteGoyomeiList(decimal cdGymelist)
         {
             string sql =
-                "UPDATE TVWL021T "
-              + "   SET CD_STATUS = :CD_STATUS "
-              + "     , DT_KOSIN = SYSDATE "
-              + "     , CD_KSNSYA = :CD_KSNSYA "
-              + "     , CD_KSNKINO = :CD_KSNKINO "
+                "DELETE "
+              + "  FROM TVWL021T "
               + " WHERE CD_GYMELIST = :CD_GYMELIST ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
-            command.Add(":CD_STATUS", cdStatus);
-            command.Add(":CD_KSNSYA", this.UserId);
-            command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_GYMELIST", cdGymelist);
 
             this.ExecuteNonQuery(command);
@@ -270,7 +260,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "   AND TRIM(TVWL021T.CD_SKSIKINO) = SMB.CD_SKSIKINO) "
                  + "  WHEN MATCHED THEN "
                  + "UPDATE SET "
-                 + "       TVWL021T.MJ_VALUE = TRIM(SMB.MJ_VALUE) "
+                 + "       TVWL021T.MJ_VALUE = SUBSTRB(TRIM(SMB.MJ_VALUE), 0, 40) "
                  + "     , TVWL021T.DT_KOSIN = SYSDATE "
                  + "     , TVWL021T.CD_KSNSYA = SMB.CD_KSNSYA "
                  + "     , TVWL021T.CD_KSNKINO = SMB.CD_KSNKINO "
@@ -299,7 +289,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "     , SMB.CD_CSTMR "
                  + "     , SMB.CD_VCL "
                  + "     , SMB.CD_GOYOMEI "
-                 + "     , TRIM(SMB.MJ_VALUE) "
+                 + "     , SUBSTRB(TRIM(SMB.MJ_VALUE), 0, 40) "
                  + "     , SMB.CD_STATUS "
                  + "     , SYSDATE "
                  + "     , SYSDATE "
