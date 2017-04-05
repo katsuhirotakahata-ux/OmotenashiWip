@@ -48,27 +48,9 @@
                 else if (@Model.Detail[0].CdUmokuteki == "20")
                 {   // 洗車来店
                 <tr>
-                    <td class="column-box">待ち時間</td>
-                    <td class="content-box">@Model.Detail[0].WashWaitTime</td>
-                </tr>
-                <tr>
                     <td class="column-box"></td>
-                    @if (Model.Detail[0].KbUmatigaisyutu == Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-                    {
-                        <td class="content-box">外出</td>
-                    }
-                    else
-                    {
-                        <td class="content-box">待ち</td>
-                    }
+                    <td class="content-box"></td>
                 </tr>
-                    if (Model.Detail[0].KbUmatigaisyutu == Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-                    {
-                <tr>
-                    <td class="column-box">戻り時間</td>
-                    <td class="content-box">@Model.Detail[0].DtHkyotei</td>
-                </tr>
-                    }
                 }
                 else if (@Model.Detail[0].CdUmokuteki == "30")
                 {   // 商談
