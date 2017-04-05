@@ -320,7 +320,7 @@ body {
     position: absolute;
     text-align: center;
     width: 100%;
-    z-index:100;
+    z-index:50;
 }
 
 .scrollArrowUp {
@@ -354,12 +354,12 @@ body {
 }
 
 /* ダイアログ */
-#L30333-confirm-dialog {
+#L3-confirm-dialog {
     color: white;
     text-align:center;
 }
 
-.L30333-dialog-frame {
+.L3-dialog-frame {
     border: solid 2px white;
     background: rgba(114,114,114,1);
     background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
@@ -367,7 +367,7 @@ body {
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
 }
 
-.L30333-dialog-frame .ui-dialog-titlebar {
+.L3-dialog-frame .ui-dialog-titlebar {
     border: none;
     color: white;
 
@@ -377,18 +377,18 @@ body {
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
 }
 
-.L30333-dialog-frame .ui-dialog-content {
+.L3-dialog-frame .ui-dialog-content {
     margin-top: 20px;
 }
 
 
-.L30333-dialog-frame .ui-dialog-buttonpane {
+.L3-dialog-frame .ui-dialog-buttonpane {
     background: rgba(0,0,0,0);
     border: none;
 }
 
-.L30333-dialog-frame .ui-dialog-buttonset .ui-button,
-.L30333-dialog-frame .ui-dialog-buttonset .ui-button:hover {
+.L3-dialog-frame .ui-dialog-buttonset .ui-button,
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:hover {
     border: solid 1px rgba(0,121,196,1);
     color: white;
     background: radial-gradient(farthest-side ellipse at center top, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
@@ -398,13 +398,13 @@ body {
 
 }
 
-.L30333-dialog-frame .ui-dialog-buttonset .ui-button:hover,
-.L30333-dialog-frame .ui-dialog-buttonset .ui-button:active {
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:hover,
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:active {
     color: #f99;
     cursor:pointer;
 }
 
-.L30333-dialog-frame .ui-dialog-titlebar-close {
+.L3-dialog-frame .ui-dialog-titlebar-close {
     overflow: hidden;
     text-indent: 100%;
     white-space: nowrap;
@@ -415,6 +415,6 @@ body {
     height: 28px;
 }
 
-.L30333-dialog-frame .ui-button .ui-icon {
+.L3-dialog-frame .ui-button .ui-icon {
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
 }
