@@ -48,6 +48,7 @@ var L30332Const;
 
         CHIP_SIZE: 80,
 
+        DRAG_DISTANCE: 10                       // ドラッグ開始と判定するまでの移動量
     },
 
     /**
@@ -591,6 +592,7 @@ var L30332Const;
                 cursor: 'move',
                 helper: 'clone',
                 scroll: false,
+                distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 zIndex: 20,
                 start: function (event, ui) {
 
@@ -702,6 +704,7 @@ var L30332Const;
                 helper: 'clone',
                 scroll: false,
                 zIndex: 20,
+                distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 stack: ".ScStaffChip",
                 start: function (event, ui) {
 
