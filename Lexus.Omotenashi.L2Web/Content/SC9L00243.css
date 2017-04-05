@@ -352,6 +352,7 @@
     line-height: 45px;
 	background-image: url(../Image/textbox_tea_active.png);
 	overflow-y: auto;
+	overflow-x: hidden;
 }
 .detailsbox-tea .textBox .okonomi span {
 	color: #b5b5b5;
