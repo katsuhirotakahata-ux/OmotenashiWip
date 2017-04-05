@@ -287,8 +287,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="KbWashMoto">洗車予約取得元区分</param>
+        /// <param name="isForced">強制キャンセル</param>
         /// <returns>処理結果</returns>
-        public int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto)
+        public int CarWashReservationCancel(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto, bool isForced = false)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("CarWashReservationCancel Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}, KbWashMoto:{3}", cdKaisya, cdTenpo, raitenTutiId, KbWashMoto));
@@ -323,15 +324,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 同一顧客車両の来店通知情報を取得
             var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
 
-            // 削除対象の来店通知情報以外に同一顧客車両の来店通知情報が存在しない場合
-            if (douituRttList.Count() == 1)
+            // 洗車予約の強制キャンセル 又は 削除対象の来店通知情報以外に同一顧客車両の来店通知情報が存在しない場合
+            if (isForced || douituRttList.Count() == 1)
             {
                 // 洗車予約のキャンセルを行う
                 ret = this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
-            }
 
-            // 来店通知テーブルの洗車予約情報をクリアする
-            ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
+                // 同一顧客車両の来店通知テーブルの洗車予約情報をクリアする
+                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty);
+            }
+            else
+            {
+                // 対象の来店通知テーブルの洗車予約情報をクリアする
+                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
+            }
 
             Log.Trace(string.Format("CarWashReservationCancel End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;

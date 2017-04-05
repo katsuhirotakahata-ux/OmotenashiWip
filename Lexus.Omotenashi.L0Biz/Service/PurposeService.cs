@@ -280,6 +280,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.MjMem = purpose.MjMem;
             dto.CdVcl = purpose.CdVcl.ToString();
             dto.CdCstmr = purpose.CdCstmr.ToString();
+
+            var eCareList = ServiceContext.ECareService.GetECareList(purpose.CdKaisya, purpose.CdTenpo, purpose.CdVcl, purpose.CdCstmr);
+            dto.KbExtecare = (eCareList.Count == 0) ? "0" : "1";
+
+            dto.KbExtbirth = "0";
+            var yoyakuDate = DateTime.Parse(string.Format("{0}/{1}/{2}",
+                dto.DtYoyaku.Substring(0, 4), dto.DtYoyaku.Substring(4, 2), dto.DtYoyaku.Substring(6, 2)));
+            var cstmr = this.DbContext.CustomerDetails.GetCustomer(purpose.CdCstmr);
+            if (cstmr != null && !string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
+            {
+                var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(cstmr.CdKaisya, cstmr.CdDcstmr);
+                if (birth != null && IsBirthdayWithinOneWeek(birth, yoyakuDate))
+                {
+                    dto.KbExtbirth = "1";
+                }
+                else
+                {
+                    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
+                    foreach (var fbirth in list)
+                    {
+                        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
+                        {
+                            dto.KbExtbirth = "1";
+                            break;
+                        }
+                    }
+                }
+            }
+            
             DbContext.PurposeRepository.InsertReservation(dto);
             return cdYoyaku;
         }
@@ -323,6 +352,55 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
             }
+        }
+
+        /// <summary>
+        /// 誕生日が予約日から一週間以内か判定します。
+        /// </summary>
+        /// <param name="birthday"></param>
+        /// <param name="yoyaku"></param>
+        /// <returns></returns>
+        private bool IsBirthdayWithinOneWeek(FamilyBirthdayDTO birthday, DateTime yoyaku)
+        {
+            DateTime date;
+            if (DateTime.TryParse(FormatBirthday(birthday), out date))
+            {
+                DateTime check = new DateTime(yoyaku.Year, date.Month, date.Day);
+                if (yoyaku.Month == 1 && check.Month == 12)
+                {
+                    check = check.AddYears(-1);
+                }
+                else if (yoyaku.Month == 12 && check.Month == 1)
+                {
+                    check = check.AddYears(1);
+                }
+                DateTime begin = yoyaku.AddDays(-7);
+                DateTime end = yoyaku.AddDays(7);
+                if (begin <= check && check <= end)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 誕生日を yyyy/MM/dd 形式に整形します。
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        private string FormatBirthday(FamilyBirthdayDTO dto)
+        {
+            if (dto != null && dto.DdSeinen != null)
+            {
+                var ymd = dto.DdSeinen.Trim();
+                if (ymd.Length == 8 && ymd != "00000000")
+                {
+                    return string.Format("{0}/{1}/{2}",
+                        ymd.Substring(0, 4), ymd.Substring(4, 2), ymd.Substring(6, 2));
+                }
+            }
+            return null;
         }
     }
 }

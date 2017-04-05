@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+using Lexus.Omotenashi.L0Biz.Models.Visitor;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 
@@ -488,7 +489,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
                     var mainCstId = l0SvcCon.ReceptionService.GetRaitenKyakuMeinKyakuId(RaitenTutiId);
-                    var rnt = 0;
                     if (mainCstId == 0)
                     {
                         // 取得できない場合は、名義人の顧客IDを指定
@@ -503,13 +503,37 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         tAreaCd = raitenTuti.CdTArea;
                     }
 
+                    SetinitStatusAcceptCompResult result = new SetinitStatusAcceptCompResult();
                     if (raitenTuti.NoWash == null || raitenTuti.NoWash == 0)
                     {
-                        //rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, null, null);
+                        // 無料洗車予約 無
+                        result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, null, null);
                     }
                     else
                     {
-                        //rnt = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
+                        // 無料洗車予約 有
+                        result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
+                    }
+
+                    // 来店客リスト生成処理
+                    var visitCustlist = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(RaitenTutiId);
+                    if (!visitCustlist.Any())
+                    {
+                        // 受付完了時に来店客リストが一件も存在しない場合は、ご本人として１件ついかする
+                        var faceListData = new VisitNoticeLinkedFaceData
+                        {
+                            CdRtt = RaitenTutiId,
+                            FaceChipList = new List<FaceChipData>()
+                        };
+
+                        var faceChip = new FaceChipData
+                        {
+                            CdKaotuti = 0,
+                            CdCstmr = 0,
+                            KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal
+                        };
+                        faceListData.FaceChipList.Add(faceChip);
+                        l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceListData);
                     }
 
                     // 同一顧客車両の来店通知情報を取得
@@ -525,7 +549,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         delRttId.Add(item.CdRtt);
                     }
 
-                    if (rnt == 0)
+                    if (result.Result == 0)
                     {
                         //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
                         l0SvcCon.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
@@ -535,7 +559,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.Success();
 
                     // Push通知(受付完了)
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipUketukeComplete, raitenTuti.CdTFloor);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipUketukeComplete, result.resultDetailData.FloorCd);
 
                     // Push通知(受付チップ削除)
                     foreach (var id in delRttId)

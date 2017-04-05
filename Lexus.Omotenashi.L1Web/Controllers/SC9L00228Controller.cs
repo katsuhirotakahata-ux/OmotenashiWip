@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Newtonsoft.Json;
@@ -174,6 +175,36 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                return ex.Message;
+            }
+        }
+
+        /// <summary>
+        /// 洗車予約を取得します。
+        /// </summary>s
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public object GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+
+            try
+            {
+                Context.Start();
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                l0Context.ReceptionService.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return "OK";
             }
             catch (Exception ex)
