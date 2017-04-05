@@ -282,7 +282,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DT_UKETSIKE", dto.DtKenti);
             command.Add(":CD_CSTMR", dto.CdCstmr);
             command.Add(":CD_VCL", dto.CdVcl);
-            command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete); // 受付完了
+            command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.Leaving); // 退店
             this.Fill(dt, command);
 
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
