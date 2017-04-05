@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public List<MC9L30340DTO> SelectTeicyaWarning(string kaisyaCd, string tenpoCd)
+        public List<MC9L30340DTO> SelectWarning(string kaisyaCd, string tenpoCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -62,25 +62,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L240V.NO_NOSEIRI,
                             L240V.MJ_UMOKUTEKI,
                             L240V.KJ_TANSCMEI,
-                            
-                            L240V.DD_SGYOED,
-                            L240V.TM_SGYOED,
+                            L240V.DD_HKYOTEI,
+                            L240V.TM_HKYOTEI,
                             L310T.CD_TAREA,
                             L301M.MJ_TANAMEA,
-                            L310T.CD_TABLENO
-                          , CASE WHEN COMPANION.HISSU_SUM IS NULL OR 
+                            L310T.CD_TABLENO,
+                            L310T.DT_NTEICYA,
+                            CASE WHEN COMPANION.HISSU_SUM IS NULL OR 
                                       COMPANION.HISSU_SUM > 0 THEN 1          
-                                 ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ
-
-                          , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れ報告フラグ
-                          , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告フラグ
-                           
-                          , L240V.DD_UMODORI AS DD_UMODORI  -- 戻り日      
-                          , L240V.TM_UMODORI AS TM_UMODORI  -- 戻り時間
-                          
-                          , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日
-                          , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
-
+                                 ELSE 0 END TEICYA_HUYO,
+                            NVL(L307T.KB_YOTEI, '0') TIEN_HOKOKU,
+                            NVL(L307T.KB_KANRYO, '0') KANRYO_HOKOKU
                        FROM TVWL240V L240V
                       INNER JOIN TVWL310T L310T
                          ON L240V.CD_RTT = L310T.CD_RTT
@@ -95,7 +87,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND L240V.CD_TENPO  = L307T.CD_TENPO
                         AND L240V.CD_RTT    = L307T.CD_RTT
                        LEFT JOIN ( SELECT L241V.CD_RTT
-                                        , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 
+                                        , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 --呈茶必要者の総数
                                                     ELSE 0 END) AS HISSU_SUM 
                                      FROM TVWL241V L241V
                                      LEFT JOIN TVWL301T L301T

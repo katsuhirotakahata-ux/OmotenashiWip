@@ -13,6 +13,8 @@ using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3Biz.Models;
+
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -41,10 +43,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private readonly string FUNC_ID = "MC9L30340";
 
-        // 作業警告リスト
-        private List<string> m_WorkWarningList;
+        private readonly string TEITYA_HUYO = "1";
 
-        List<MC9L30340DTO> m_WarningList;
+
+        // 警告通知
+        List<MC9L30340Model> m_TeityaList;
+        List<MC9L30340Model> m_DelayList;
 
         public enum LogDiv
         {
@@ -62,21 +66,53 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public NoticeWorkWarningSerive(L3ServiceContext context)
             : base(context)
         {
-            m_WorkWarningList = new List<string>();
+            m_TeityaList = new List<MC9L30340Model>();
+            m_DelayList = new List<MC9L30340Model>();
         }
         #endregion
 
         #region メソッド
 
-        /// <summary>
-        /// 再呈茶対象取得
-        /// </summary>
-        private void SelectTeicyaWarning(CommonParameter commonParam)
-        {
-            // 再呈茶対象取得
-            List<MC9L30340DTO> teicyaWarningList = DbContext.NoticeWorkWarning.SelectTeicyaWarning("02", "108");
 
-            // 呈茶不要の場合は通知対象外
+        private List<MC9L30340Model> ConvertDtoToModel(List<MC9L30340DTO> dtoList)
+        {
+            List<MC9L30340Model> modelList = null;
+
+            if (dtoList != null)
+            {
+                modelList = new List<MC9L30340Model>();
+
+                // リクエストの件数だけ結果をセットする
+                foreach (MC9L30340DTO info in dtoList)
+                {
+                    modelList.Add(new MC9L30340Model()
+                    {
+                        CdKaisya = info.CdKaisya != null ? info.CdKaisya : "",
+                        CdTenpo = info.CdTenpo != null ? info.CdTenpo : "",
+                        CdRtt = info.CdRtt,
+                        CdVcl = info.CdVcl,
+                        CdCstmr = info.CdCstmr,
+                        KnSiyoSei = info.KnSiyoSei != null ? info.KnSiyoSei : "",
+                        KnSiyoMei = info.KnSiyoMei != null ? info.KnSiyoMei : "",
+                        KjSiyoM = info.KjSiyoM != null ? info.KjSiyoM : "",
+                        MjSyasyu = info.MjSyasyu != null ? info.MjSyasyu : "",
+                        NoNoSeiri = info.NoNoSeiri != null ? info.NoNoSeiri : "",
+                        MjUMokuteki = info.MjUMokuteki != null ? info.MjUMokuteki : "",
+                        KjTanSCMei = info.KjTanSCMei != null ? info.KjTanSCMei : "",
+                        DdSagyoEnd = info.DdSagyoEnd != null ? info.DdSagyoEnd : "",
+                        TmSagyoEnd = info.TmSagyoEnd != null ? info.TmSagyoEnd : "",
+                        CdTArea = info.CdTArea != null ? info.CdTArea : "",
+                        MjTANameAW = info.MjTANameAW != null ? info.MjTANameAW : "",
+                        CdTableNo = info.CdTableNo != null ? info.CdTableNo : "",
+                        DtNTeicya = info.DtNTeicya != null ? info.DtNTeicya : "",
+                        KbTeicyaHuyo = info.KbTeicyaHuyo != null ? info.KbTeicyaHuyo : "",
+                        KbTienHokoku = info.KbTienHokoku != null ? info.KbTienHokoku : "",
+                        KbKanryoHokoku = info.KbKanryoHokoku != null ? info.KbKanryoHokoku : "",
+                    });
+                }
+            }
+
+            return modelList;
         }
 
         /// <summary>
@@ -89,30 +125,47 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             var watch = Stopwatch.StartNew();
 
-            // 再呈茶警告対象を取得する
-            this.SelectTeicyaWarning(commonParam);
+            try
+            {
+                // 警告対象取得
+                List<MC9L30340DTO> warningList = DbContext.NoticeWorkWarning.SelectWarning(commonParam.cdKaisya, commonParam.cdTenpo);
 
-            // 警告対象を取得する
-            this.SelectTeicyaWarning(commonParam);
+                // 再呈茶対象抽出
+                List<MC9L30340DTO> teityaList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&
+                                                                                             warning.KbTeicyaHuyo == TEITYA_HUYO).ToList();
+
+                // 作業遅延対象抽出
+                List<MC9L30340DTO> delayList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&
+                                                                                            warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU && 
+                                                                                            warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();
+
+                m_TeityaList = ConvertDtoToModel(teityaList);
+                m_DelayList = ConvertDtoToModel(delayList);
+            }
+            catch(Exception e)
+            {
+                string a = e.Message;
+            }
 
             return ReturnCode.SUCCESS;
         }
 
-
         /// <summary>
-        /// 作業警告一覧取得
+        /// 呈茶警告一覧
         /// </summary>
         /// <returns>終了コード</returns>
-        public List<string> GetUpdateCdRttList()
+        public List<MC9L30340Model> GetTeityaList()
         {
-            List<string> l = new List<string>(m_WorkWarningList);
-            l.Sort();
-            string[] data_fix = l.Distinct().ToArray();
+            return m_TeityaList;
+        }
 
-            m_WorkWarningList.Clear();
-            m_WorkWarningList.AddRange(data_fix);
-
-            return m_WorkWarningList;
+        /// <summary>
+        /// 呈茶警告一覧
+        /// </summary>
+        /// <returns>終了コード</returns>
+        public List<MC9L30340Model> GetDelayList()
+        {
+            return m_DelayList;
         }
         #endregion
 

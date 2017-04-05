@@ -75,6 +75,7 @@
     <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
+    <Compile Include="Models\MC9L30340Model.cs" />
     <Compile Include="Models\SC9L30336Model.cs" />
     <Compile Include="Models\IC9L30326AreaInfoData.cs" />
     <Compile Include="Models\IC9L30326RequestXmlData.cs" />

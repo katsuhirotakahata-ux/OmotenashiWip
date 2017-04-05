@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -13,6 +14,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <returns></returns>
         int Notice(CommonParameter commonParam);
 
-        List<string> GetUpdateCdRttList();
+        List<MC9L30340Model> GetTeityaList();
+
+        List<MC9L30340Model> GetDelayList();
     }
 }

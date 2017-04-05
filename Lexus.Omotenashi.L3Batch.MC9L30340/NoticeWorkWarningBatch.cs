@@ -14,6 +14,8 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Models;
+
 
 namespace Lexus.Omotenashi.L3Batch
 {
@@ -64,8 +66,18 @@ namespace Lexus.Omotenashi.L3Batch
                 // コミット
                 cont.Success();
 
-                // 更新された通知IDを取得する
-                List<string> rttIdList = cont.NoticeWorkWarning.GetUpdateCdRttList();
+                // 呈茶警告を取得する
+                List<MC9L30340Model> rttIdList = cont.NoticeWorkWarning.GetTeityaList();
+
+                // 通知対象有無判定を行う
+                if (0 < rttIdList.Count)
+                {   // 通知対象が有る場合
+                    // 作業状況通知を行う
+                    cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey);
+                }
+
+                // 作業遅延警告取得する
+                List<MC9L30340Model> rttIdList2 = cont.NoticeWorkWarning.GetDelayList();
 
                 // 通知対象有無判定を行う
                 if (0 < rttIdList.Count)

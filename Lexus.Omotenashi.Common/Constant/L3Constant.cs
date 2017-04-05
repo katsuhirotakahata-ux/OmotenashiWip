@@ -937,6 +937,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string OUT = "1";
             }
             #endregion
+
+            #region 作業遅延/完了報告
+            public static class KB_HOKOKU
+            {
+                /// <summary>
+                /// 報告未応対
+                /// </summary>
+                public const string NOT_HOKOKU = "0";
+
+                /// <summary>
+                /// 報告応対済
+                /// </summary>
+                public const string COMP_HOUKOKU = "1";
+            }
+            #endregion
         }
 
         public static class DB_SMB

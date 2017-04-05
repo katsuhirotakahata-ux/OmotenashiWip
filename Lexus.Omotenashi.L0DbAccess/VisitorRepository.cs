@@ -53,11 +53,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" 	   , CD_KSNSYA            ");
             sb.AppendLine(" 	   , CD_SKSIKINO          ");
             sb.AppendLine(" 	   , CD_KSNKINO           ");
-            sb.AppendLine(" 	   , DT_LASTWASH          ");
-            sb.AppendLine(" 	   , DT_SERVCEND          ");
-            sb.AppendLine(" 	   , KB_SMBLINK           ");
-            sb.AppendLine(" 	   , DT_DELIVERY          ");
-            sb.AppendLine(" 	   , CD_PANOUSYA          ");
+//            sb.AppendLine(" 	   , DT_LASTWASH          ");
+//            sb.AppendLine(" 	   , DT_SERVCEND          ");
+//            sb.AppendLine(" 	   , KB_SMBLINK           ");
+//            sb.AppendLine(" 	   , DT_DELIVERY          ");
+//            sb.AppendLine(" 	   , CD_PANOUSYA          ");
             sb.AppendLine(" 	   , DD_WASHPLAN          ");
             sb.AppendLine("      , NO_WASH                ");
             sb.AppendLine("      , NO_WORKACT             ");

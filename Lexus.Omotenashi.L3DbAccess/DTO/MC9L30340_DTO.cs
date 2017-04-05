@@ -81,15 +81,15 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string KjTanSCMei { get; set; }
 
         /// <summary>
-        /// 作業完了年月日
+        /// 引渡予定年月日
         /// </summary>
-        [Column("DD_SGYOED")]
+        [Column("DD_HKYOTEI")]
         public string DdSagyoEnd { get; set; }
 
         /// <summary>
-        /// 作業完了時間
+        /// 引渡予定日時
         /// </summary>
-        [Column("TM_SGYOED")]
+        [Column("TM_HKYOTEI")]
         public string TmSagyoEnd { get; set; }
 
         /// <summary>
@@ -109,6 +109,30 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_TABLENO")]
         public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 次回呈茶日時
+        /// </summary>
+        [Column("DT_NTEICYA")]
+        public string DtNTeicya { get; set; }
+
+        /// <summary>
+        /// 呈茶要否
+        /// </summary>
+        [Column("TEICYA_HUYO")]
+        public string KbTeicyaHuyo { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告
+        /// </summary>
+        [Column("TIEN_HOKOKU")]
+        public string KbTienHokoku { get; set; }
+
+        /// <summary>
+        /// 作業完了報告
+        /// </summary>
+        [Column("KANRYO_HOKOKU")]
+        public string KbKanryoHokoku { get; set; }
     }
 
 

@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        List<MC9L30340DTO> SelectTeicyaWarning(string kaisyaCd, string tenpoCd);
+        List<MC9L30340DTO> SelectWarning(string kaisyaCd, string tenpoCd);
 
         #endregion
     }

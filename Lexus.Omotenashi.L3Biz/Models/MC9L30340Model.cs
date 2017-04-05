@@ -1,0 +1,125 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
+namespace Lexus.Omotenashi.L3Biz.Models
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public class MC9L30340Model
+    {
+        #region プロパティ
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal? CdRtt { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 使用者姓（ｶﾅ）
+        /// </summary>
+        public string KnSiyoSei { get; set; }
+
+        /// <summary>
+        /// 使用者姓（ﾒｲ）
+        /// </summary>
+        public string KnSiyoMei { get; set; }
+
+        /// <summary>
+        /// 使用者名（漢字）
+        /// </summary>
+        public string KjSiyoM { get; set; }
+
+        /// <summary>
+        /// 車種
+        /// </summary>
+        public string MjSyasyu { get; set; }
+
+        /// <summary>
+        /// 整理番号
+        /// </summary>
+        public string NoNoSeiri { get; set; }
+
+        /// <summary>
+        /// 来店目的名称
+        /// </summary>
+        public string MjUMokuteki { get; set; }
+
+        /// <summary>
+        /// 担当SC名
+        /// </summary>
+        public string KjTanSCMei { get; set; }
+
+        /// <summary>
+        /// 引渡予定年月日
+        /// </summary>
+        public string DdSagyoEnd { get; set; }
+
+        /// <summary>
+        /// 引渡予定日時
+        /// </summary>
+        public string TmSagyoEnd { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名称（AppleWatch）
+        /// </summary>
+        public string MjTANameAW { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 次回呈茶日時
+        /// </summary>
+        public string DtNTeicya { get; set; }
+
+        /// <summary>
+        /// 呈茶要否
+        /// </summary>
+        public string KbTeicyaHuyo { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告
+        /// </summary>
+        public string KbTienHokoku { get; set; }
+
+        /// <summary>
+        /// 作業完了報告
+        /// </summary>
+        public string KbKanryoHokoku { get; set; }
+
+        #endregion
+
+        #region メソッド
+        #endregion
+    }
+
+}
