@@ -104,14 +104,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="rttId"></param>
         /// <returns></returns>
         WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
-
-        /// <summary>
-        /// 洗車キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="noWash"></param>
-        /// <returns></returns>
-        int CancelWash(string kaisyaCd, string tenpoCd, decimal noWash);
     }
 }
