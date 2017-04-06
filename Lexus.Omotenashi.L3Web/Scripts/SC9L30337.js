@@ -352,18 +352,23 @@ var L30337Const;
         },
 
         /**
-         * 応対SCの名称を切りカル.
+         * 応対SCの名称を切り替える.
          *
          * @param  {Number} aId     ID
          */
-        setScName: function (aId, set ,scName) {
+        setScName: function (aId, set, scCode, scName) {
+            var parent = $('#L30337_TagName_' + aId).parents('.L30337-divChip')
 
             if (set == true) {
                 $('#L30337_TagName_' + aId).removeClass("L30337-hidden");
                 $('#L30337_ScName_' + aId).text(scName);
+                parent.data('sc-code', scCode)
+                parent.attr('data-sc-code', scCode)
             } else {
                 $('#L30337_TagName_' + aId).addClass("L30337-hidden");
                 $('#L30337_ScName_' + aId).text("");
+                parent.attr('data-sc-code', scCode)
+                parent.removeData('sc-code')
             }
         },
 

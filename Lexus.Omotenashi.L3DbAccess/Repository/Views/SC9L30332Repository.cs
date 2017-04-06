@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
             sql.AppendLine("SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID               ");
             sql.AppendLine("     , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人) ");
-            sql.AppendLine("     , L240V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像           ");
+            sql.AppendLine("     , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像           ");
             sql.AppendLine("     , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名                 ");
             sql.AppendLine("     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ               ");
             sql.AppendLine("     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     ");
@@ -222,7 +222,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日   ");
             sql.AppendLine("     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間 ");
             sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK     ");
-            sql.AppendLine("     , CASE WHEN L306T.CD_STTSWORK = '32' THEN '1' ELSE '0' END AS WORK_COMP          -- 作業完了フラグ      ");
+            sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN '1'      ");
+            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '20' AND L306T.CD_STTSWORK = '32' THEN '1'      ");
+            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '21' AND L306T.CD_STTSWORK = '32' THEN '1'      ");
+            sql.AppendLine("            ELSE '0'                                                                  ");
+            sql.AppendLine("       END AS WORK_COMP          -- 作業完了フラグ                                    ");
             sql.AppendLine("     , CASE WHEN L306T.CD_STTSWORK =  '32' THEN 2             -- 作業完了   ");
             sql.AppendLine("            WHEN L306T.CD_STTSWORK <> '01'                 ");
             sql.AppendLine("             AND L306T.CD_STTSWORK <> '10'                 ");
@@ -290,6 +294,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN");
             sql.AppendLine("          GROUP BY L241V.CD_RTT  ) COMPANION");
             sql.AppendLine("     ON L240V.CD_RTT = COMPANION.CD_RTT");
+            sql.AppendLine("LEFT JOIN TVWL241V L241V");
+            sql.AppendLine("     ON L310T.CD_RTT   = L241V.CD_RTT");
+            sql.AppendLine("    AND L310T.CD_CSTMR = L241V.CD_CSTMR");
             sql.AppendLine(" WHERE L240V.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine(" 　AND L240V.CD_TENPO  = :CD_TENPO");
 

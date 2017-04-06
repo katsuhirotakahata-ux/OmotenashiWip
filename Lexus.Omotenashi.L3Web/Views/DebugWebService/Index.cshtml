@@ -88,6 +88,9 @@
                     case "btn04":
                         $("#url").val("WebService/WebServices.asmx/IC9L30329");
                         break;
+                    case "btn05":
+                        $("#url").val("WebService/WebServices.asmx/IC9L30909");
+                        break;
                 }
 
                 if ("btn99" == selectbtn) {
@@ -117,6 +120,9 @@
                         break;
                     case "btn04":
                         btn04Send();
+                        break;
+                    case "btn05":
+                        btn05Send();
                         break;
                 }
             });
@@ -207,6 +213,17 @@
                 xml.push("    <CdTenpo>" + $("#tenpo").val() + "</CdTenpo>");
                 xml.push("    <CdNotifyVisit>" + $("#NotifyVisit04").val() + "</CdNotifyVisit>");
                 xml.push("    <CustomerId>" + $("#Customer04").val() + "</CustomerId>");
+                post(header(xml));
+                return;
+            }
+            function btn05Send() {
+                var xml = [];
+                xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
+                xml.push("    <CdTenpo>" + $("#tenpo").val() + "</CdTenpo>");
+                xml.push("    <CdVehicle>" + $("#vclId05").val() + "</CdVehicle>");
+                xml.push("    <CdNotifyVisit>" + $("#NotifyVisit05").val() + "</CdNotifyVisit>");
+                xml.push("    <CdStatus>" + $("#Status05").val() + "</CdStatus>");
+                xml.push("    <CdSyain>" + $("#Syain05").val() + "</CdSyain>");
                 post(header(xml));
                 return;
             }
@@ -465,7 +482,7 @@
                   <td><div id="btn02" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア情報<br />一覧取得</div></div></td>
                   <td><div id="btn03" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア内顧客<br />情報一覧取得</div></div></td>
                   <td><div id="btn04" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>顧客詳細<br />情報取得</div></td>
-                  <td><div id="" class="mbtn"><div style=""></div></div></td>
+                  <td><div id="btn05" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車実績<br />登録</div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
@@ -539,6 +556,28 @@
                                   <div style="display: inline-block;">顧客ID</div>
                                   <div style="display: inline-block; margin-left: 89px;">
                                       <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Customer04" value="" /></div>
+                              </div>
+                          </div>
+                          <div id="Panel05" style="height: 95%; width: 100%;display:none;">
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:5px;">
+                                  <div style="display: inline-block;">車両ID</div>
+                                  <div style="display: inline-block; margin-left: 41px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="vclId05" value="" /></div>
+                              </div>
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:5px;">
+                                  <div style="display: inline-block;">来店通知ID</div>
+                                  <div style="display: inline-block; margin-left: 41px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="NotifyVisit05" value="" /></div>
+                              </div>
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:15px;">
+                                  <div style="display: inline-block;">ステータス</div>
+                                  <div style="display: inline-block; margin-left: 89px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Status05" value="" /></div>
+                              </div>
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:15px;">
+                                  <div style="display: inline-block;">社員コード</div>
+                                  <div style="display: inline-block; margin-left: 89px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Syain05" value="" /></div>
                               </div>
                           </div>
                       </div>

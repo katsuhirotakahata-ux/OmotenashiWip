@@ -403,6 +403,7 @@
     <Content Include="Scripts\SC9L00225.js" />
     <Content Include="Scripts\SC9L00225PopUp.js" />
     <Content Include="Scripts\SC9L00243PopUp.js" />
+    <Content Include="Scripts\OC9L00229.js" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
     <Content Include="Views\ColorPickerTest\index.html" />

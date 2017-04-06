@@ -478,10 +478,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 switch (statusFlg)
                 {
                     case "2":
-                        sb.AppendLine("   AND (CD_WASHSYAIN IS NULL OR Trim(CD_WASHSYAIN) = :CD_SYAIN)");
+                        sb.AppendLine("   AND (CD_WASHSYAIN IS NULL OR CD_WASHSYAIN = :CD_SYAIN)");
                         break;
                     case "3":
-                        sb.AppendLine("   AND (CD_WIPESYAIN IS NULL OR Trim(CD_WIPESYAIN) = :CD_SYAIN)");
+                        sb.AppendLine("   AND (CD_WIPESYAIN IS NULL OR CD_WIPESYAIN = :CD_SYAIN)");
                         break;
                 }
 
@@ -493,7 +493,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_STATUS", cdStatus);
                 if (statusFlg == "2" || statusFlg == "3")
                 {
-                    cmd.Add(":CD_SYAIN", cdSyain);
+                    cmd.Add(":CD_SYAIN", cdSyain.PadRight(6,' '));
                 }
 
                 int count = ExecuteNonQuery(cmd);

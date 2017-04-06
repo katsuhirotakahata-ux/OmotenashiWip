@@ -414,9 +414,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="tenpoCd"></param>
         /// <param name="noWash"></param>
         /// <returns></returns>
-        public int CancelWash(CommonParameter cp, decimal noWash)
+        public int CancelWash(CommonParameter cp, decimal rttId)
         {
-            return DbContext.Visitor.CancelWash(cp.cdKaisya, cp.cdTenpo, noWash);
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
 
         #endregion API呼び出し

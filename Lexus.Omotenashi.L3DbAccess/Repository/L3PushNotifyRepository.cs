@@ -254,14 +254,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// <param name="rttId"></param>
         /// <param name="cstmrId"></param>
         /// <returns></returns>
-        public string GetSCName(decimal rttId)
+        public PUSH_STAFF_DTO GetSCName(decimal rttId)
         {
-            string ret = "";
+            PUSH_STAFF_DTO dto = new PUSH_STAFF_DTO();
+
             using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- SC名取得
-                        SELECT L224V.KJ_SYAINMEI
+                        SELECT L240V.CD_OUTAISC AS CD_SYAIN
+                             , L224V.KJ_SYAINMEI
                           FROM TVWL240V L240V
                      LEFT JOIN TVWL224V L224V
                             ON L240V.CD_KAISYA   = L224V.CD_KAISYA 
@@ -272,12 +274,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
-                if (dt.Rows.Count > 0)
-                {
-                    ret = dt.Rows[0][0].ToString();
-                }
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
             }
-            return ret;
+            return dto;
         }
 
 

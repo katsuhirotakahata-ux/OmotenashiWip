@@ -755,7 +755,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="washNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetCancelWash(decimal washNo)
+        public ActionResult SetCancelWash(decimal rttId)
         {
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
@@ -763,7 +763,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Context.Start();
-                var ret = Context.SC9L30332.CancelWash(cp, washNo);
+                var ret = Context.SC9L30332.CancelWash(cp, rttId);
                 Context.Success();
                 return Json(ret);
             }
