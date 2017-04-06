@@ -124,7 +124,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_YOYAKU, CD_RTT, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
               + " DT_KENTI, CD_UMOKUTEKI, MJ_UMOKUTEKI, KB_UMATIGAISYUTU, "
-              + " DD_UMODORI, TM_UMODORI, MJ_MEM "
+              + " DD_UMODORI, TM_UMODORI, MJ_MEM, DD_SGYOED, TM_SGYOED "
               + "FROM TVWL225T "
               + "WHERE CD_RTT = :CD_RTT ";
 
@@ -398,6 +398,60 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DD_UMODORI", dto.DdUmodori ?? string.Empty);
             command.Add(":TM_UMODORI", dto.TmUmodori ?? string.Empty);
             command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", dto.CdRtt);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// SMB予約の来店通知の待ち・外出情報を更新します。
+        /// </summary>
+        /// <param name="dto"></param>
+        public void UpdateRaitenSmb(TVWL225TDTO dto)
+        {
+            string sql =
+                "UPDATE TVWL225T SET "
+              + " KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU, "
+              + " DD_UMODORI = :DD_UMODORI, "
+              + " TM_UMODORI = :TM_UMODORI, "
+              + " DT_KOSIN = SYSDATE, "
+              + " CD_KSNSYA = :CD_KSNSYA, "
+              + " CD_KSNKINO = :CD_KSNKINO "
+              + "WHERE CD_RTT = :CD_RTT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":KB_UMATIGAISYUTU", dto.KbUmatigaisyutu ?? string.Empty);
+            command.Add(":DD_UMODORI", dto.DdUmodori ?? string.Empty);
+            command.Add(":TM_UMODORI", dto.TmUmodori ?? string.Empty);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", dto.CdRtt);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// P利用の来店通知の作業終了日時を更新します。
+        /// </summary>
+        /// <param name="dto"></param>
+        public void UpdateRaitenPuse(TVWL225TDTO dto)
+        {
+            string sql =
+                "UPDATE TVWL225T SET "
+              + " DD_SGYOED = :DD_SGYOED, "
+              + " TM_SGYOED = :TM_SGYOED, "
+              + " DT_KOSIN = SYSDATE, "
+              + " CD_KSNSYA = :CD_KSNSYA, "
+              + " CD_KSNKINO = :CD_KSNKINO "
+              + "WHERE CD_RTT = :CD_RTT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DD_SGYOED", dto.DdSgyoed ?? string.Empty);
+            command.Add(":TM_SGYOED", dto.TmSgyoed ?? string.Empty);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_RTT", dto.CdRtt);

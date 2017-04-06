@@ -375,7 +375,9 @@ L3Common = {
         $('html body').append("<div id='" + dlgId + "'><p>" + msg + "</p></div>");
         var wrap = function (f) {
             return function () {
-                f();
+                if ($.isFunction(f)) {
+                    f();
+                }
                 $(this).dialog('close');
                 $('#' + dlgId).remove();
             };
@@ -665,3 +667,8 @@ if (!Array.prototype.findIndex) {
         return -1;
     };
 }
+
+// AJAXキャッシュ無効化
+$.ajaxSetup({
+    cache: false
+})

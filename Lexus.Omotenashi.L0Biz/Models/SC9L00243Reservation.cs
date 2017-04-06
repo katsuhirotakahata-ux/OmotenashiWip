@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L0Biz.Models;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,11 +15,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予約ID
         /// </summary>
         public decimal CdYoyaku { get; set; }
-        
+
         /// <summary>
-        /// 来店予約時刻(mm:dd)
+        /// 予約時刻(hh:mm)
         /// </summary>
-        public string DtYoyaku { get; set; }
+        public string TmYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店時刻(hh:mm)
+        /// </summary>
+        public string TmComstore { get; set; }
 
         /// <summary>
         /// 担当TS
@@ -51,7 +57,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
                     {
                         sb.Append("/");
                     }
-                    sb.Append(detail.MjUmokuteki);
+                    if (detail.CdUmokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
+                    {
+                        sb.Append(detail.MjUmokuteki);
+                    }
+                    else
+                    {
+                        // その他だけは来店目的名称ではなく「その他」固定
+                        sb.Append("その他");
+                    }
                 }
             }
 

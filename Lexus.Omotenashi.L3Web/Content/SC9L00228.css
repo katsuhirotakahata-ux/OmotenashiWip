@@ -240,6 +240,14 @@ body {
   left: 33px;
 }
 
+.puse-panel {
+  top: 30px;
+}
+
+.other-panel {
+  top: 20px;
+}
+
 .purpose-info-title {
   font-size: 32px;
   margin-bottom: 10px;
@@ -249,6 +257,35 @@ body {
   ime-mode: active;
   font-size: 34px;
 }
+
+/* 待ち・外出関連 */
+
+.mati-gaisyutu {
+  display: none;
+}
+
+.mati-gaisyutu table td {
+  text-align: center;
+  width: 420px;
+}
+
+.mati-gaisyutu-button {
+  cursor: pointer;
+  font-size: 32px;
+  width: 300px;
+}
+
+  .mati-gaisyutu-button.active {
+    background-color: #39f;
+  }
+
+.returntime-box {
+  width: 420px;
+  height: 270px;
+  margin: 0 auto;
+}
+
+
 
 .carwashreturntime-box {
   width: 420px;
@@ -273,6 +310,16 @@ body {
   .carwash-button.active {
     background-color: #39f;
   }
+
+.puse-panel table td {
+  text-align: center;
+  width: 420px;
+}
+
+.puse-panel table th {
+  text-align: center;
+  width: 420px;
+}
 
 .pusereturntime-out {
   width: 100%;

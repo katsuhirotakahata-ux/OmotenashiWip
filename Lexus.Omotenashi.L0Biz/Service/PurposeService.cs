@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
@@ -139,8 +140,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             purpose.CdMokutekiOld = dto.CdMokuteki;
             purpose.MjMokua = dto.MjMokua;
             purpose.MjMokup = dto.MjMokup;
-            purpose.DdModori = dto.DdHkyotei;
-            purpose.TmModori = dto.TmHkyotei;
+            purpose.DdPModori = dto.DdHkyotei;
+            purpose.TmPModori = dto.TmHkyotei;
             purpose.MjMem = dto.MjMem;
 
             if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
@@ -181,6 +182,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             purpose.KbMatigaisyutu = dto.KbUmatigaisyutu;
             purpose.DdModori = dto.DdUmodori;
             purpose.TmModori = dto.TmUmodori;
+            purpose.DdPModori = dto.DdSgyoed;
+            purpose.TmPModori = dto.TmSgyoed;
             purpose.MjMem = dto.MjMem;
 
             if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE && purpose.CdYoyaku != 0)
@@ -235,7 +238,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
                 {
-                    // サービスの場合は更新しない
+                    if (purpose.CdRtt != 0)
+                    {
+                        // 待ち・外出・戻り日時のみ更新
+                        UpdateRaitenSmb(purpose);
+                    }
                     continue;
                 }
 
@@ -275,8 +282,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.CdMokuteki = purpose.CdMokuteki;
             dto.MjMokua = purpose.MjMokua;
             dto.MjMokup = purpose.MjMokup;
-            dto.DdHkyotei = purpose.DdModori;
-            dto.TmHkyotei = purpose.TmModori;
+            dto.DdHkyotei = purpose.DdPModori;
+            dto.TmHkyotei = purpose.TmPModori;
             dto.MjMem = purpose.MjMem;
             dto.CdVcl = purpose.CdVcl.ToString();
             dto.CdCstmr = purpose.CdCstmr.ToString();
@@ -326,8 +333,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.CdMokuteki = purpose.CdMokuteki;
             dto.MjMokua = purpose.MjMokua;
             dto.MjMokup = purpose.MjMokup;
-            dto.DdHkyotei = purpose.DdModori;
-            dto.TmHkyotei = purpose.TmModori;
+            dto.DdHkyotei = purpose.DdPModori;
+            dto.TmHkyotei = purpose.TmPModori;
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateReservationPurpose(dto);
         }
@@ -348,10 +355,42 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
 
+            if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
+            {
+                UpdateRaitenPuse(purpose);
+            }
+
             if (purpose.CdMokuteki != purpose.CdMokutekiOld)
             {
                 ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
             }
+        }
+
+        /// <summary>
+        /// SMB予約の来店通知を更新します。
+        /// </summary>
+        /// <param name="purpose"></param>
+        private void UpdateRaitenSmb(PurposeModel purpose)
+        {
+            TVWL225TDTO dto = new TVWL225TDTO();
+            dto.CdRtt = purpose.CdRtt;
+            dto.KbUmatigaisyutu = purpose.KbMatigaisyutu;
+            dto.DdUmodori = purpose.DdModori;
+            dto.TmUmodori = purpose.TmModori;
+            DbContext.PurposeRepository.UpdateRaitenSmb(dto);
+        }
+
+        /// <summary>
+        /// P利用の来店通知を更新します。
+        /// </summary>
+        /// <param name="purpose"></param>
+        private void UpdateRaitenPuse(PurposeModel purpose)
+        {
+            TVWL225TDTO dto = new TVWL225TDTO();
+            dto.CdRtt = purpose.CdRtt;
+            dto.DdSgyoed = purpose.DdPModori;
+            dto.TmSgyoed = purpose.TmPModori;
+            DbContext.PurposeRepository.UpdateRaitenPuse(dto);
         }
 
         /// <summary>

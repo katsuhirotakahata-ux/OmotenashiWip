@@ -122,6 +122,28 @@
             <div class="purpose-info smb-panel">
               <div class="purpose-info-title smb-info-title"></div>
               <div class="smb-info-box"></div>
+              <div class="mati-gaisyutu">
+                <table>
+                  <tr>
+                    <td><button id="smb-mati" class="mati-gaisyutu-button">待ち</button></td>
+                    <td><button id="smb-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <div class="returntime-box">
+                        <div id="smb-returntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="smb-returntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
             </div>
 
             <!-- 商談 -->
@@ -161,6 +183,28 @@
                   </td>
                 </tr>
               </table>
+              <div class="mati-gaisyutu">
+                <table>
+                  <tr>
+                    <td><button id="deliverycar-mati" class="mati-gaisyutu-button">待ち</button></td>
+                    <td><button id="deliverycar-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <div class="returntime-box">
+                        <div id="deliverycar-returntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="deliverycar-returntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
             </div>
 
             <!-- 洗車来店 -->
@@ -172,22 +216,22 @@
                   <td id="carwash-waittime"></td>
                 </tr>
               </table>
-              <div class="carwash-return">
+              <div class="mati-gaisyutu">
                 <table>
                   <tr>
-                    <td><button id="carwash-mati" class="carwash-button">待ち</button></td>
-                    <td><button id="carwash-gaisyutu" class="carwash-button">外出</button></td>
+                    <td><button id="carwash-mati" class="mati-gaisyutu-button">待ち</button></td>
+                    <td><button id="carwash-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
                   </tr>
                   <tr>
                     <td></td>
                     <td>
-                      <div class="carwashreturntime-box">
-                        <div id="carwashreturntime-ctrl" class="drumroll">
+                      <div class="returntime-box">
+                        <div id="carwash-returntime-ctrl" class="drumroll">
                           <ul class="day"></ul>
                           <ul class="hour"></ul>
                           <ul class="min"></ul>
                           <div class="ans">
-                            <input id="carwashreturntime-value" type="hidden"></div>
+                            <input id="carwash-returntime-value" type="hidden"></div>
                         </div>
                       </div>
                     </td>
@@ -211,13 +255,10 @@
 
             <!-- P利用 -->
             <div class="purpose-info puse-panel">
-              <div class="purpose-info-title">駐車場利用</div>
               <table>
                 <tr>
-                  <th>戻り時間</th><td></td>
-                </tr>
-                <tr>
-                  <td colspan="2">
+                  <th>駐車場利用<br>戻り時間</th>
+                  <td>
                     <div class="pusereturntime-out">
                       <div class="pusereturntime-box">
                         <div id="pusereturntime-ctrl" class="drumroll">
@@ -232,6 +273,28 @@
                   </td>
                 </tr>
               </table>
+              <div class="mati-gaisyutu">
+                <table>
+                  <tr>
+                    <td><button id="puse-mati" class="mati-gaisyutu-button">待ち</button></td>
+                    <td><button id="puse-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <div class="returntime-box">
+                        <div id="puse-returntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="puse-returntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
             </div>
 
             <!-- その他 -->
@@ -245,6 +308,28 @@
                   <td><textarea class="purpose-memo" id="other-memo" rows="3" cols="28"></textarea></td>
                 </tr>
               </table>
+              <div class="mati-gaisyutu">
+                <table>
+                  <tr>
+                    <td><button id="other-mati" class="mati-gaisyutu-button">待ち</button></td>
+                    <td><button id="other-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <div class="returntime-box">
+                        <div id="other-returntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="other-returntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
             </div>
 
             <!-- サービス飛び込み -->
@@ -258,6 +343,28 @@
                   </td>
                 </tr>
               </table>
+              <div class="mati-gaisyutu">
+                <table>
+                  <tr>
+                    <td><button id="service-mati" class="mati-gaisyutu-button">待ち</button></td>
+                    <td><button id="service-gaisyutu" class="mati-gaisyutu-button">外出</button></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <div class="returntime-box">
+                        <div id="service-returntime-ctrl" class="drumroll">
+                          <ul class="day"></ul>
+                          <ul class="hour"></ul>
+                          <ul class="min"></ul>
+                          <div class="ans">
+                            <input id="service-returntime-value" type="hidden"></div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
             </div>
 
           </div>

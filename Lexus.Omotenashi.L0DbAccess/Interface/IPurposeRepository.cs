@@ -66,5 +66,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="dto"></param>
         void UpdateRaitenPurpose(TVWL225TDTO dto);
+
+        /// <summary>
+        /// SMB予約の来店通知の待ち・外出情報を更新します。
+        /// </summary>
+        /// <param name="dto"></param>
+        void UpdateRaitenSmb(TVWL225TDTO dto);
+
+        /// <summary>
+        /// P利用の来店通知の作業終了日時を更新します。
+        /// </summary>
+        /// <param name="dto"></param>
+        void UpdateRaitenPuse(TVWL225TDTO dto);
     }
 }

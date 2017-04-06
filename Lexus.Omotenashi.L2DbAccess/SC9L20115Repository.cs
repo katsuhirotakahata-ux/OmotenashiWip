@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("        END AS DAISYAME_FLG ");
                 sql.AppendLine("      , T1.CD_UMOKUTEKI AS CD_UMOKUTEKI ");
                 sql.AppendLine("      , T1.MJ_UMOKUTEKI AS MJ_UMOKUTEKI ");
-                sql.AppendLine("      , T1.KB_UMATIGAISYUTU AS KB_UMATIAZUKARI ");
+                sql.AppendLine("      , T1.KB_UMATIGAISYUTU");
                 sql.AppendLine("      , T1.DD_UMODORI ");
                 sql.AppendLine("      , T1.TM_UMODORI ");
                 sql.AppendLine("      , T1.FG_SRAITEN ");

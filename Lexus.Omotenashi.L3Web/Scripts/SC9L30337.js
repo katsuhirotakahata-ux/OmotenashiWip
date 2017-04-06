@@ -191,6 +191,16 @@ var L30337Const;
         },
 
         /**
+         * 顔写真ダブルクリックイベント.
+         *
+         * @param  {Object} aEvent イベント要素
+         */
+        onDblClickImage: function (aEvent) {
+
+            aEvent.stopPropagation();
+        },
+
+        /**
          * 同伴者一覧ダブルクリックイベント.
          *
          * @param  {Object} aEvent イベント要素
@@ -541,6 +551,7 @@ var L30337Const;
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
+            $('.L30337-imgUserIcon').on('dblclick', L30337.onDblClickImage);
             $('.L30337-divCompanionList').on('dblclick', L30337.onDblClickCompanionList);
         },
 
