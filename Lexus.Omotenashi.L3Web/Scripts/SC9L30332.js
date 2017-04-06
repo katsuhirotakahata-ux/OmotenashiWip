@@ -406,21 +406,27 @@ var L30332Const;
                         }
                         break;
                     case 4040:  // 作業状況通知
-                        var rtt = elm.para.rttCd;
-                        var targetTFloor = [];
-                        $.each(L30332.GetChipElementRtt(rtt), function (elm) {
 
-                            //var attr = L30337.getChipCustomAttributes(this);
-                            var target = this.getAttribute('data-floor-code');
+                        var i = 1;
+                        while ('rttCd' + i in elm.para) {
+                            var rtt = elm.para['rttCd' + i]
 
-                            if ($.inArray(target, targetTFloor) == -1) {
-                                targetTFloor.push(target);
+                            var targetTFloor = [];
+                            $.each(L30332.GetChipElementRtt(rtt), function (elm) {
+
+                                //var attr = L30337.getChipCustomAttributes(this);
+                                var target = this.getAttribute('data-floor-code');
+
+                                if ($.inArray(target, targetTFloor) == -1) {
+                                    targetTFloor.push(target);
+                                }
+                            });
+                            // 各フロアを更新する
+                            for (var i = 0; i < targetTFloor.length ; i++) {
+                                // フロアを更新
+                                L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
                             }
-                        });
-                        // 各フロアを更新する
-                        for (var i = 0; i < targetTFloor.length ; i++) {
-                            // フロアを更新
-                            L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
+                            i++;
                         }
                         break;
                     case 4120:  // 退店通知

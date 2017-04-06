@@ -222,7 +222,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日   ");
             sql.AppendLine("     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間 ");
             sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK     ");
-            sql.AppendLine("     , CASE WHEN L306T.CD_STTSWORK = '32' THEN '1' ELSE '0' END AS WORK_COMP          -- 作業完了フラグ      ");
+            sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN '1'      ");
+            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '20' AND L306T.CD_STTSWORK = '32' THEN '1'      ");
+            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '21' AND L306T.CD_STTSWORK = '32' THEN '1'      ");
+            sql.AppendLine("            ELSE '0'                                                                  ");
+            sql.AppendLine("       END AS WORK_COMP          -- 作業完了フラグ                                    ");
             sql.AppendLine("     , CASE WHEN L306T.CD_STTSWORK =  '32' THEN 2             -- 作業完了   ");
             sql.AppendLine("            WHEN L306T.CD_STTSWORK <> '01'                 ");
             sql.AppendLine("             AND L306T.CD_STTSWORK <> '10'                 ");
