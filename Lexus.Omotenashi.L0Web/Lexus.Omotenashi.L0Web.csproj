@@ -474,6 +474,7 @@
     <Content Include="Views\SC9L00242\_FaceGroup.cshtml" />
     <Content Include="Views\SC9L00242\_Ikisaki.cshtml" />
     <Content Include="Views\Shared\_OC9L00230.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
