@@ -398,6 +398,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         public const string MJ_SCNAME = "mjScName";
 
         /// <summary>
+        /// SC社員コード
+        /// </summary>
+        public const string CD_SCNAME = "cdSc";
+
+        /// <summary>
         /// テーブル番号
         /// </summary>
         public const string TABLE_NO = "tableNo";
@@ -1126,12 +1131,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (SetSc == true)
             {
                 param[PushNotify.KB_SETSC] = "0";  // 登録
-                param[PushNotify.MJ_SCNAME] = DbContext.L3PushNotify.GetSCName(rttId);
+                PUSH_STAFF_DTO dto =  DbContext.L3PushNotify.GetSCName(rttId);
+                param[PushNotify.MJ_SCNAME] = dto.kbSyainmei;
+                param[PushNotify.CD_SCNAME] = dto.cdSyain;
             }
             else
             {
                 param[PushNotify.KB_SETSC] = "1";  // 解除    
                 param[PushNotify.MJ_SCNAME] = "";
+                param[PushNotify.CD_SCNAME] = "";
             }
             return SendNotify(PushNotify.ID.VISITOR_SET_SC_VISITOR, funcId, cp, param);
         }

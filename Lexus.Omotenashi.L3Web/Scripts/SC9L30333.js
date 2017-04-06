@@ -899,7 +899,12 @@ $(function () {
                     L30333.closePopup(elm.para.moveNextTenpoArea)
                     break
                 case 4040:  // 作業状況通知
-                    L30333Biz.updateChip(elm.para.rttCd, 1)
+                    var i = 1;
+                    while ('rttCd' + i in elm.para) {
+                        var rtt = elm.para['rttCd' + i]
+                        L30333Biz.updateChip(rtt, 1)
+                        i++;
+                    }
                     break
                 case 4120:  // 退店通知
                     if (elm.para.chipKb == '1') {
@@ -1047,7 +1052,7 @@ $(function () {
                         function () {
                             var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
                                 {
-                                    washNo: washNo
+                                    rttId: L30337Model.draggingData.id
                                 })
                             cancel.done(function () {
                                 L30333Biz.registOutside(
