@@ -36,6 +36,14 @@ body {
     height: 170px;
 }
 
+#InStoreInformationAndonArea{
+    position: absolute;
+    left: 800px;
+    top: 10px;
+    width: 760px;
+    height: 150px;
+}
+
 #ReservationListArea{
     position: absolute;
     top: 170px;
@@ -92,6 +100,91 @@ andon */
     left: 10px;
     width: 450px;
     height: 150px;
+}
+
+
+.inStoreInfoAndon{
+    background-image:url("../Image/SC9L20115/inStoreInfoAndonBox.png"); 
+    background-repeat: no-repeat;
+    background-size: 760px 150px;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    max-width: 760px;
+    height: 150px;
+}
+
+.inStoreInfoAndonHeader{
+    width: 210px;
+    height: 150px; 
+    margin-bottom: 0px;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    float: left;
+}
+
+.inStoreInfoAndonHeaderTitle {
+    width:210px;
+    height: 40px; 
+    line-height: 40px;
+    text-align: center;
+    margin-top: 20px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 22px;
+}
+
+.inStoreInfoAndonHeaderVal {
+    width:210px;
+    height: 27px; 
+    line-height: 27px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 20px;
+}
+
+.inStoreInfoAndonBody {
+    width: 135px;
+    height: 150px; 
+    margin-bottom: 0px;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    background-image:url("../Image/SC9L20115/CarWashWaitTime.png"); 
+    background-repeat: no-repeat;
+    background-size: 132px 122px;
+    margin-top: 20px;
+    float: left;
+}
+
+.inStoreInfoAndonBody:last-child {
+  margin-right: 10px;
+}
+
+.inStoreInfoAndonBodyTitle {
+    width: 135px;
+    height: 40px; 
+    line-height: 43px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 22px;
+}
+
+.inStoreInfoAndonBodyVal {
+    width: 135px;
+    height: 27px; 
+    line-height: 27px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 20px;
+}
+
+.inStoreInfoAndonBodyFull {
+    color: red;
 }
 
 .visitNotifyAndon{
@@ -335,7 +428,7 @@ visitNotifyList */
 .visitNotifyList{
     position: absolute;
     left: 10px;
-    top: 14px;
+    top: 10px;
     height: 71px;
 }
 
@@ -1204,7 +1297,7 @@ andon */
 }
 
 .faceList{
-    height: 730px;
+    height: 645px;
     overflow-x:hidden;
     -webkit-box-flex: 1;
     -ms-flex: 1;
@@ -1453,6 +1546,30 @@ andon */
                 display: -webkit-flex;
                 display: -ms-flexbox;
             }
+            
+.chip-comstore-btnbox {
+	width: 270px;
+    height: 90px;
+	padding: 1px 0 0 4px;
+}
+.chip-comstore-btnbox ul {}
+.chip-comstore-btnbox li {
+	float: left;
+	height: 84px;
+	margin: 0 1px 1px 0;
+}
+
+.addCompanion {
+	width: 87px;
+    height: 87px;
+    border-style: solid;
+    border-width: 3px;
+    border-radius: 3px;
+    border-color: rgb(0, 0, 0);
+    -ms-touch-action: none;
+    touch-action: none;
+    float: left;
+}
 
 .dragChipSelected
 {
@@ -1462,6 +1579,7 @@ andon */
 #dragChips
 {
     height: 150px;
+    background-color: red;
 }
 
 .faceChipDouble {
@@ -1764,7 +1882,7 @@ LoadingIcon */
 #faceListLoading {
     position:absolute;
     width:270px;
-    height:728px;
+    height:791px;
 }
 
 .siyomei {

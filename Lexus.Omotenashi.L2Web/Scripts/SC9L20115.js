@@ -630,7 +630,7 @@ $(function () {
     /////////////////////////////////////////////////////////////////////////
     //顔非通知設定ボタンへの顔画像チップdroppableイベント
     $(".faceChipNonNotifyBtn").droppable({
-        accept: ".faceChip",
+        accept: ".faceDragChip",
         tolerance: "touch",
         classes: {
             "ui-droppable-hover": "draggableIn"

@@ -101,6 +101,11 @@
                 @Html.Partial("_AndonArea", Model)
             </div>
             <!-- End AndonArea -->
+            <!-- InStoreInfoAndonArea -->
+            <div id="InStoreInformationAndonArea">
+                @Html.Partial("_InStoreInfoAndonArea", Model)
+            </div>
+            <!-- End InStoreInfoAndonArea -->
             
             <!-- ContorlerArea -->
             <div id="VisitContorlerArea">
@@ -117,18 +122,37 @@
 
             <!-- FaceAuthenticationArea -->
             <div id="FaceAuthenticationArea">
-                <div class="faceAuthentication">    
-                    <div id="faceListLoading" class="SC9L20115_Loading">
-                        <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
-                    </div>
-                    <div id="FaceListArea" class="faceList">
-                        @Html.Partial("_FaceList", Model)
-                    </div>
-                    <div class="faceListRightArrow">
-                        <input type="button" class="faceChipNonNotifyBtn"/>
-                        <input type="button" class="faceChipNonNotifyListBtn"/>
-                    </div>
+              <div class="faceAuthentication">    
+                <div id="faceListLoading" class="SC9L20115_Loading">
+                  <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
                 </div>
+                <div id="FaceListArea" class="faceList">
+                  @Html.Partial("_FaceList", Model)
+                </div>
+                <div id="AddCompanionArea" class="chip-comstore-btnbox">
+						      <ul>
+						        <li>
+						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionMale">
+						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton1.png")"  style="width: 81px; height: 81px" alt="">
+                      </div>
+						        </li>
+						        <li>
+						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionFemale">
+						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton2.png")" style="width: 81px; height: 81px" alt="">
+                      </div>
+						        </li>
+						        <li>
+						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionChildren">
+						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton3.png")" style="width: 81px; height: 81px" alt="">
+                      </div>
+						        </li>
+						      </ul>
+                </div>
+                <div class="faceListRightArrow">
+                  <input type="button" class="faceChipNonNotifyBtn"/>
+                  <input type="button" class="faceChipNonNotifyListBtn"/>
+                </div>
+              </div>
             </div>
             <!-- End FaceAuthenticationArea -->
             

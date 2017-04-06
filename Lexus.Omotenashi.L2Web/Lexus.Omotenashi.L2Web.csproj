@@ -751,6 +751,7 @@
     <Content Include="Image\SC9L20115\infoIconTodo.png" />
     <Content Include="Image\SC9L20115\infoIconToku.png" />
     <Content Include="Image\SC9L20115\infoicon_s2.png" />
+    <Content Include="Image\SC9L20115\inStoreInfoAndonBox.png" />
     <Content Include="Image\SC9L20115\MenuList.png" />
     <Content Include="Image\SC9L20115\newNotified.png" />
     <Content Include="Image\SC9L20115\NonNotifyList.png" />
@@ -990,6 +991,7 @@
     </Content>
     <Content Include="Views\SC9L20117\Index.cshtml" />
     <Content Include="Views\SC9L20117\Detail.cshtml" />
+    <Content Include="Views\SC9L20115\_InStoreInfoAndonArea.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

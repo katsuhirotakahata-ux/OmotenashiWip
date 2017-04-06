@@ -3,7 +3,7 @@
 {
     foreach (var item in Model.FaceAreaData.FaceChipList)
     {
-        <div class="faceChip">
+        <div class="faceChip faceDragChip">
             <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
             <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
             <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
@@ -19,39 +19,42 @@
 <script type="text/javascript">
     $(function () {
 
-        //$(".faceChip").each(function (i, elem) {
-        //    var cdKaotuti = $("#KaoTutiId", elem).val();
-
-        //    var index = selectFaceChipList.indexOf(cdKaotuti);
-
-        //    if (index >= 0) {
-        //        $(elem).addClass("dragChipSelected");
-        //    }
-        //});
+      $(".addCompanion").each(function(i, elem) {
+        if ($(elem).hasClass("dragChipSelected")) {
+          $(elem).removeClass("dragChipSelected");
+        }
+      });
 
         // 顔画像チップ複数選択対応
-        $("div.faceList").multisortable({
-            items: "div.faceChip",
+      $("div.faceAuthentication").multisortable({
+          items: "div.faceDragChip",
             selectedClass: "dragChipSelected",
             click: function (e, item) {
-                var cdKaotuti = $("#KaoTutiId", item).val();
-                if (item.hasClass("dragChipSelected")) {
-                    selectFaceChipList.push(cdKaotuti);
-                } else {
-                    var index = selectFaceChipList.indexOf(cdKaotuti);
-                    selectFaceChipList.splice(index, 1);
-                }
+              var cdKaotuti;
+              if ($(item).hasClass("addCompanion")) {
+                cdKaotuti = $(item).data("companiontype");
+              } else {
+                cdKaotuti = $("#KaoTutiId", item).val();
+              }
+
+              if (item.hasClass("dragChipSelected")) {
+                selectFaceChipList.push(cdKaotuti);
+              } else {
+                var index = selectFaceChipList.indexOf(cdKaotuti);
+                selectFaceChipList.splice(index, 1);
+              }
             }
         });
 
         //顧客チップdraggableイベント
-        $(".faceChip").draggable({
+        $(".faceDragChip").draggable({
             helper: "clone",
             containment: "document",
             delay: 100,
             scroll: false,
             helper: function (event, ui) {
-                var selectChipCount = 0;
+              var selectFaceChipCount = 0;
+              var selectCompanionCount = 0;
 
                 if (!$(this).hasClass("dragChipSelected")) {
                     $(this).addClass("dragChipSelected");
@@ -60,10 +63,18 @@
                 }
 
                 $(".dragChipSelected").each(function () {
-                    selectChipCount = selectChipCount + 1;
+
+                  if ($(this).hasClass("faceChip")) {
+                    selectFaceChipCount = selectFaceChipCount + 1;
+                  }
+
+                  if ($(this).hasClass("addCompanion")) {
+                    selectCompanionCount = selectCompanionCount + 1;
+                  }
+
                 });
 
-                var width = selectChipCount * 130;
+                var width = (selectFaceChipCount * 130) + (selectCompanionCount * 88);
                 return $('<div>').attr('id', 'dragChips').append($(".dragChipSelected").clone()).css('width', width + 'px');
             },
             start: function (event, ui) {
