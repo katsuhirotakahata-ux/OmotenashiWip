@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// </summary>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        string GetSCName(decimal rttId);
+        PUSH_STAFF_DTO GetSCName(decimal rttId);
     }
     #endregion
 }

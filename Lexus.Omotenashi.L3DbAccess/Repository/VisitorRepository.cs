@@ -463,39 +463,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     return null;
             }
         }
-
-        /// <summary>
-        /// 洗車予約キャンセル
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="noWash"></param>
-        /// <returns></returns>
-        public int CancelWash(string kaisyaCd, string tenpoCd, decimal noWash)
-        {
-            using (DbCommand cmd = Connection.CreateCommand())
-            {
-                cmd.CommandText =
-                    @"-- 洗車予約キャンセル
-                      UPDATE
-                        TVWL315T L315T
-                      SET
-                        KB_DELETE = :del
-                      WHERE
-                            L315T.CD_KAISYA   = :kaisya
-                        AND L315T.CD_TENPO    = :tenpo
-                        AND L315T.DD_WASHPLAN = :today
-                        AND L315T.NO_WASH     = :noWash";
-                cmd.Add(":kaisya", kaisyaCd);
-                cmd.Add(":tenpo", tenpoCd);
-                cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));
-                cmd.Add(":noWash", noWash);
-                cmd.Add(":del", L3Constant.DB.KB_DELETE.DELETE);
-
-                var ret = ExecuteNonQuery(cmd);
-
-                return ret;
-            }
-        }
     }
 }
