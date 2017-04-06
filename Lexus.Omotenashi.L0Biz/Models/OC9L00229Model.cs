@@ -1,4 +1,5 @@
-﻿
+﻿using System.Collections.Generic;
+
 namespace Lexus.Omotenashi.L0Biz.Models
 {
     /// <summary>
@@ -119,6 +120,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 車両ID
         /// </summary>
         public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 誕生日リスト
+        /// </summary>
+        public string BirthdayList { get; set; }
 
     }
 
