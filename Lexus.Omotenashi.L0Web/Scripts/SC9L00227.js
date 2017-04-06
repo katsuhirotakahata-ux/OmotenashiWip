@@ -343,7 +343,11 @@ SC9L00227.setPurposeDataTo = function(purposeClass, purposeData) {
   SC9L00227.setRaitenDateTime(purposeData);
 
   // 来店目的設定
-  $('.SC9L00227-purpose-box').text(purposeData.MjMokup);
+  if (purposeClass == SC9L00227.OTHER_CLASS) {
+    $('.SC9L00227-purpose-box').text('その他');
+  } else {
+    $('.SC9L00227-purpose-box').text(purposeData.MjMokup);
+  }
 
   // 情報設定
   switch (purposeClass) {

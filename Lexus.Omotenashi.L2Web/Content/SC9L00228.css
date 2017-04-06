@@ -311,6 +311,16 @@ body {
     background-color: #39f;
   }
 
+.puse-panel table td {
+  text-align: center;
+  width: 420px;
+}
+
+.puse-panel table th {
+  text-align: center;
+  width: 420px;
+}
+
 .pusereturntime-out {
   width: 100%;
 }
