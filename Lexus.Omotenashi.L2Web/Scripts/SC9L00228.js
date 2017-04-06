@@ -1753,11 +1753,13 @@ $(function() {
   // サービス飛び込み：待ちを選択
   $('#' + SC9L00228.SERVICE_CLASS + '-mati').click(function() {
     SC9L00228.clickMati(SC9L00228.SERVICE_CLASS);
+    SC9L00228.getCarWashReservation();
   });
 
   // サービス飛び込み：外出を選択
   $('#' + SC9L00228.SERVICE_CLASS + '-gaisyutu').click(function() {
     SC9L00228.clickGaisyutu(SC9L00228.SERVICE_CLASS);
+    SC9L00228.getCarWashReservation();
   });
 
   // 登録

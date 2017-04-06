@@ -355,8 +355,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
 
-            if (purpose.CdMokutekiOld == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash &&
-                purpose.CdMokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
+            if (IsCarWashReservation(purpose.CdMokutekiOld) &&
+                !IsCarWashReservation(purpose.CdMokuteki))
             {
                 // 洗車予約のキャンセル
                 ServiceContext.ReceptionService.CarWashReservationCancel(
@@ -373,6 +373,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
             }
+        }
+
+        /// <summary>
+        /// 洗車予約を行う来店目的コードか判定します。
+        /// </summary>
+        /// <param name="mokutekiCd"></param>
+        /// <returns>洗車予約を行う来店目的コードの場合は true。</returns>
+        private bool IsCarWashReservation(string mokutekiCd)
+        {
+            if (mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash ||
+                mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
+            {
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
