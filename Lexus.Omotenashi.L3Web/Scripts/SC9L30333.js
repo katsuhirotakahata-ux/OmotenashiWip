@@ -30,7 +30,7 @@ var L30333Const
         C_CHIP_MAIN: 1,
         C_CHIP_COPY: 2,
 
-        DRAG_DISTANCE: 10,  // ドラッグ開始と判定するまでの移動量
+        DRAG_DISTANCE: 30,  // ドラッグ開始と判定するまでの移動量
     }
 
     //

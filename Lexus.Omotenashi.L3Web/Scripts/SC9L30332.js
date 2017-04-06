@@ -48,7 +48,7 @@ var L30332Const;
 
         CHIP_SIZE: 80,
 
-        DRAG_DISTANCE: 10                       // ドラッグ開始と判定するまでの移動量
+        DRAG_DISTANCE: 30                       // ドラッグ開始と判定するまでの移動量
     },
 
     /**
