@@ -215,6 +215,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
         }
 
+        /// <summary>
+        /// 来店者情報取得(グループ単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30337Model> GetVisitorGroup(CommonParameter cp, decimal rttId)
+        {
+            Log.Trace(cp.TraceProgress("GetVisitorGroup"));
+        
+            foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorGroup(cp.cdKaisya, cp.cdTenpo, rttId).Distinct())
+            {
+                yield return row.ToChipModel();
+            }
+        }
+
         public IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo)
         {
             Log.Trace(cp.TraceProgress("GetCompanions"));
@@ -228,10 +244,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <returns></returns>
+        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
         public decimal GetFreeWash(CommonParameter cp, decimal rttId)
         {
-            var dto = DbContext.SC9L30333.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
             if (dto == null) {
                 return -1;
             }
@@ -398,9 +414,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="tenpoCd"></param>
         /// <param name="noWash"></param>
         /// <returns></returns>
-        public int CancelWash(CommonParameter cp, decimal noWash)
+        public int CancelWash(CommonParameter cp, decimal rttId)
         {
-            return DbContext.SC9L30333.CancelWash(cp.cdKaisya, cp.cdTenpo, noWash);
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
 
         #endregion API呼び出し

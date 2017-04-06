@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L0Biz.Models;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -56,7 +57,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
                     {
                         sb.Append("/");
                     }
-                    sb.Append(detail.MjUmokuteki);
+                    if (detail.CdUmokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
+                    {
+                        sb.Append(detail.MjUmokuteki);
+                    }
+                    else
+                    {
+                        // その他だけは来店目的名称ではなく「その他」固定
+                        sb.Append("その他");
+                    }
                 }
             }
 

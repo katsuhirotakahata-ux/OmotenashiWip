@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                 if (strchipKbn.Equals(L3Constant.DB.KB_RCHIP.PARENT))
                 {
-                    cmd.CommandText += "   AND DD_TAITEN IS NULL";
+                    //cmd.CommandText += "   AND DD_TAITEN IS NULL";
                     //cmd.CommandText += "   AND DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')";
                     //cmd.CommandText += "   AND DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
 

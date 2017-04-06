@@ -191,6 +191,16 @@ var L30337Const;
         },
 
         /**
+         * 顔写真ダブルクリックイベント.
+         *
+         * @param  {Object} aEvent イベント要素
+         */
+        onDblClickImage: function (aEvent) {
+
+            aEvent.stopPropagation();
+        },
+
+        /**
          * 同伴者一覧ダブルクリックイベント.
          *
          * @param  {Object} aEvent イベント要素
@@ -342,18 +352,23 @@ var L30337Const;
         },
 
         /**
-         * 応対SCの名称を切りカル.
+         * 応対SCの名称を切り替える.
          *
          * @param  {Number} aId     ID
          */
-        setScName: function (aId, set ,scName) {
+        setScName: function (aId, set, scCode, scName) {
+            var parent = $('#L30337_TagName_' + aId).parents('.L30337-divChip')
 
             if (set == true) {
                 $('#L30337_TagName_' + aId).removeClass("L30337-hidden");
                 $('#L30337_ScName_' + aId).text(scName);
+                parent.data('sc-code', scCode)
+                parent.attr('data-sc-code', scCode)
             } else {
                 $('#L30337_TagName_' + aId).addClass("L30337-hidden");
                 $('#L30337_ScName_' + aId).text("");
+                parent.attr('data-sc-code', scCode)
+                parent.removeData('sc-code')
             }
         },
 
@@ -541,6 +556,7 @@ var L30337Const;
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
+            $('.L30337-imgUserIcon').on('dblclick', L30337.onDblClickImage);
             $('.L30337-divCompanionList').on('dblclick', L30337.onDblClickCompanionList);
         },
 

@@ -239,9 +239,20 @@
                                     }
                                     
                                     @:<!-- 来店目的が「ﾗｳﾝｼﾞ利用」「商談」の以外場合のみ待ち外出区分を表示 -->
-                                    if (!L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdUmokuteki) && !L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdUmokuteki))
+                                    if (!L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdUmokuteki) && !L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdUmokuteki) && !L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdUmokuteki))
                                     {
-                                        resvMatiGaishutu = L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu) ? "外出" : "待ち";
+                                        if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
+                                        {
+                                            resvMatiGaishutu = "外出";
+                                        }
+                                        else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
+                                        {
+                                            resvMatiGaishutu = "待ち";
+                                        }
+                                        else
+                                        {
+                                            resvMatiGaishutu = "";
+                                        }
                                     }
                                     break;
                             }

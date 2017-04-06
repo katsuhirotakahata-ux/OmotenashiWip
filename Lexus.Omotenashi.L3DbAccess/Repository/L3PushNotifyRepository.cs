@@ -83,14 +83,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       L240V.KJ_SIYOM,     -- 使用者名漢字
                       L240V.FG_NEW,       -- 新規フラグ
                       L226T.MJ_SSKAOIMG MJ_LKAOIMG,
-                      L103M.MJ_MOKUA,
                       L240V.MJ_SYASYU,
                       L240V.MJ_COLOR,
                       L240V.NO_NOSEIRI,
-                      CASE WHEN L012T1.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN concat(L012T1.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  
-                           WHEN L012T1.MJ_RYUUI IS NOT NULL THEN L012T1.MJ_RYUUI
-                           ELSE L012T2.MJ_RYUUI
-                      END MJ_RYUUI,
+                      L240V.MJ_RYUUI,
                       CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)    
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
@@ -108,9 +104,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     LEFT JOIN
                       TVWL226T L226T
                       ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
-                    LEFT JOIN
-                      TVWL103M L103M
-                      ON L240V.MJ_UMOKUTEKI = L103M.MJ_MOKUP
                     LEFT JOIN
                       TVWL012T L012T1
                       ON L240V.CD_CSTMR = L012T1.CD_CSTMR
@@ -143,7 +136,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.Number = dt.Rows[0]["NO_NOSEIRI"].ToString();
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
-                    result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
+                    result.Purpose = dt.Rows[0]["MJ_UMOKUTEKI"].ToString();
                     result.Note = dt.Rows[0]["MJ_RYUUI"].ToString();
                     result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
                     result.siyoMeiKana = dt.Rows[0]["KN_SIYOSEI"].ToString();
@@ -261,14 +254,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// <param name="rttId"></param>
         /// <param name="cstmrId"></param>
         /// <returns></returns>
-        public string GetSCName(decimal rttId)
+        public PUSH_STAFF_DTO GetSCName(decimal rttId)
         {
-            string ret = "";
+            PUSH_STAFF_DTO dto = new PUSH_STAFF_DTO();
+
             using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- SC名取得
-                        SELECT L224V.KJ_SYAINMEI
+                        SELECT L240V.CD_OUTAISC AS CD_SYAIN
+                             , L224V.KJ_SYAINMEI
                           FROM TVWL240V L240V
                      LEFT JOIN TVWL224V L224V
                             ON L240V.CD_KAISYA   = L224V.CD_KAISYA 
@@ -279,12 +274,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
-                if (dt.Rows.Count > 0)
-                {
-                    ret = dt.Rows[0][0].ToString();
-                }
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
             }
-            return ret;
+            return dto;
         }
 
 
