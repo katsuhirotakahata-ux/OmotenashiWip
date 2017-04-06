@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
              @"-- 来店者情報取得(SC9L30333)
                SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID
                     , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人)
-                    , L240V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
+                    , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
                     , L240V.KN_OKYAKUSE        --お客様名カナ姓
                     , L240V.KN_OKYAKUME        --お客様名カナ名
                     , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
@@ -116,7 +116,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                  LEFT JOIN ( SELECT L241V.CD_RTT
                                   , COUNT(1) AS CNT
                                   , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 
-                                    ELSE 0 END) AS HISSU_SUM 
+                                    ELSE 0 END) AS HISSU_SUM
                                FROM TVWL241V L241V
                                LEFT JOIN TVWL301T L301T
                                  ON L241V.CD_CSTMR = L301T.CD_CSTMR
@@ -124,6 +124,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                                 AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN
                               GROUP BY L241V.CD_RTT ) COMPANION
                    ON L240V.CD_RTT = COMPANION.CD_RTT
+                 LEFT JOIN TVWL241V L241V
+                   ON L310T.CD_RTT   = L241V.CD_RTT
+                  AND L310T.CD_CSTMR = L241V.CD_CSTMR
 ";
 
         #region コンストラクタ
