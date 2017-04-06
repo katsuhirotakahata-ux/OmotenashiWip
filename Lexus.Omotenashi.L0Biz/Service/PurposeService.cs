@@ -355,6 +355,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
 
+            if (purpose.CdMokutekiOld == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash &&
+                purpose.CdMokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
+            {
+                // 洗車予約のキャンセル
+                ServiceContext.ReceptionService.CarWashReservationCancel(
+                    purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt,
+                    L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
+            }
+
             if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
             {
                 UpdateRaitenPuse(purpose);

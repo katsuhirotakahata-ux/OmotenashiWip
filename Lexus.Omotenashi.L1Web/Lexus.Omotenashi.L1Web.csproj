@@ -261,8 +261,14 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconBirthday_m.png">
       <Link>Image\infoIconBirthday_m.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconBirthday_xs.png">
+      <Link>Image\infoIconBirthday_xs.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconDaisya_m.png">
       <Link>Image\infoIconDaisya_m.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconDaisya_xs.png">
+      <Link>Image\infoIconDaisya_xs.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconEcare.png">
       <Link>Image\infoIconEcare.png</Link>
@@ -270,17 +276,26 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconEcare_m.png">
       <Link>Image\infoIconEcare_m.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconEcare_xs.png">
+      <Link>Image\infoIconEcare_xs.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconMaintenance_m.png">
       <Link>Image\infoIconMaintenance_m.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconMaintenance_ss.png">
       <Link>Image\infoIconMaintenance_ss.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconMaintenance_xs.png">
+      <Link>Image\infoIconMaintenance_xs.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconShin_m.png">
       <Link>Image\infoIconShin_m.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconShin_ss.png">
       <Link>Image\infoIconShin_ss.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconShin_xs.png">
+      <Link>Image\infoIconShin_xs.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconTodo.png">
       <Link>Image\infoIconTodo.png</Link>
@@ -392,6 +407,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
       <Link>Scripts\OC9L00221.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00229.js">
+      <Link>Scripts\OC9L00229.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00230.js">
       <Link>Scripts\OC9L00230.js</Link>
