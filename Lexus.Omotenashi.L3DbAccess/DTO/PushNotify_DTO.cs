@@ -106,5 +106,23 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
 
     }
 
+    /// <summary>
+    /// 応対スタッフ情報
+    /// </summary>
+    public class PUSH_STAFF_DTO
+    {
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        [Column("CD_SYAIN")]
+        public string cdSyain { get; set; }
+
+        /// <summary>
+        /// 社員名
+        /// </summary>
+        [Column("KJ_SYAINMEI")]
+        public string kbSyainmei { get; set; }
+
+    }
 
 }
