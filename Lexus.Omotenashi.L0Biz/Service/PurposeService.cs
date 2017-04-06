@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
@@ -351,10 +352,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.KbUmatigaisyutu = purpose.KbMatigaisyutu;
             dto.DdUmodori = purpose.DdModori;
             dto.TmUmodori = purpose.TmModori;
-            dto.DdSgyoed = purpose.DdPModori;
-            dto.TmSgyoed = purpose.TmPModori;
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
+
+            if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
+            {
+                UpdateRaitenPuse(purpose);
+            }
 
             if (purpose.CdMokuteki != purpose.CdMokutekiOld)
             {
@@ -374,6 +378,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.DdUmodori = purpose.DdModori;
             dto.TmUmodori = purpose.TmModori;
             DbContext.PurposeRepository.UpdateRaitenSmb(dto);
+        }
+
+        /// <summary>
+        /// P利用の来店通知を更新します。
+        /// </summary>
+        /// <param name="purpose"></param>
+        private void UpdateRaitenPuse(PurposeModel purpose)
+        {
+            TVWL225TDTO dto = new TVWL225TDTO();
+            dto.CdRtt = purpose.CdRtt;
+            dto.DdSgyoed = purpose.DdPModori;
+            dto.TmSgyoed = purpose.TmPModori;
+            DbContext.PurposeRepository.UpdateRaitenPuse(dto);
         }
 
         /// <summary>
