@@ -58,6 +58,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  T225.KB_UMATIGAISYUTU,");
                 sb.AppendLine("  T225.DD_UMODORI,");
                 sb.AppendLine("  T225.TM_UMODORI,");
+                sb.AppendLine("  T225.DD_SGYOED,");
+                sb.AppendLine("  T225.TM_SGYOED,");
                 sb.AppendLine("  T101.KJ_MEKA,");
                 sb.AppendLine("  T101.MJ_DAISYAME,");
                 sb.AppendLine("  T101.DD_HKYOTEI,");
