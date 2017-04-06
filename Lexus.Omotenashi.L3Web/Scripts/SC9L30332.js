@@ -1157,7 +1157,7 @@ var L30332Const;
                         function () {
                             L3Common.post(L30332Model.Setting.Action.SetCancelWash,
                                 {
-                                    washNo: washNo
+                                    rttId: aRttid
                                 },
                                 function () {
                                     postFunc()
