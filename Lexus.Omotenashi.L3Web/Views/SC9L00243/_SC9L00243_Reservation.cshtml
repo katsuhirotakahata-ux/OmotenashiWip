@@ -43,7 +43,7 @@
                     <td class="column-box">引渡予定時刻</td>
                     <td class="content-box">@Html.Raw(@Model.Detail[0].DtHkyotei)</td>
                 </tr>
-
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
                 }
                 else if (@Model.Detail[0].CdUmokuteki == "20")
                 {   // 洗車来店
@@ -51,24 +51,7 @@
                     <td class="column-box">待ち時間</td>
                     <td class="content-box">@Model.Detail[0].WashWaitTime</td>
                 </tr>
-                <tr>
-                    <td class="column-box"></td>
-                    @if (Model.Detail[0].KbUmatigaisyutu == Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-                    {
-                        <td class="content-box">外出</td>
-                    }
-                    else
-                    {
-                        <td class="content-box">待ち</td>
-                    }
-                </tr>
-                    if (Model.Detail[0].KbUmatigaisyutu == Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-                    {
-                <tr>
-                    <td class="column-box">戻り時間</td>
-                    <td class="content-box">@Model.Detail[0].DtHkyotei</td>
-                </tr>
-                    }
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
                 }
                 else if (@Model.Detail[0].CdUmokuteki == "30")
                 {   // 商談
@@ -103,11 +86,12 @@
                             </tr>
                             <tr>
                                 <td></td>
-                                <td>@Html.Raw(@Model.Detail[0].DtHkyotei)</td>
+                                <td>@Html.Raw(@Model.Detail[0].DtSgyoed)</td>
                             </tr>
                         </table>
                     </td>
                 </tr>
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
                 }
                 else if (@Model.Detail[0].CdUmokuteki == "41")
                 {   // 納車
@@ -115,13 +99,15 @@
                     <td class="column-box">納車</td>
                     <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
                 </tr>
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
                 }
                 else if (@Model.Detail[0].CdUmokuteki == "40")
                 {   // ｻｰﾋﾞｽ飛込
                 <tr>
-                    <td class="column-box"></td>
-                    <td class="content-box"></td>
+                    <td class="column-box">ｻｰﾋﾞｽ飛び込み</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
                 </tr>
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
                 }
                 else if (@Model.Detail[0].CdUmokuteki == "99")
                 {   // その他
@@ -129,6 +115,7 @@
                     <td class="column-box">その他</td>
                     <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
                 </tr>
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
                 }
             }
             else
