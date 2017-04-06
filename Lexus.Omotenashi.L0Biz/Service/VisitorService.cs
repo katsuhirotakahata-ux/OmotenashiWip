@@ -464,8 +464,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 予約ID取得
                     decimal? cdYoyaku = DbContext.VisitorRepository.GetRaitenYoyakuInfo(kaisyaCd, rttCd);
 
-                    // 予約がある時
-                    if (cdYoyaku != null && cdYoyaku != 0)
+                    // 受付時の通知ＩＤがあれば
+                    if (WorkCompDate != null && WorkNo != null)
+                    {
+                        // 洗車情報を紐づける
+                        VehicleWashReservDTO plan = new VehicleWashReservDTO();
+                        plan.cdYoyaku = cdYoyaku;
+                        plan.rttId = rttCd;
+                        plan.ddWashplan = WorkCompDate;
+                        plan.noWash = (int)WorkNo;
+                        SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
+
+                    }
+                    else if (cdYoyaku != null && cdYoyaku != 0)
                     {
                         // 当日洗車予約があるか
                         VehicleWashReservDTO plan = this.DbContext.VisitorRepository.GetWashPlanForYoyaku(kaisyaCd, vclid, (decimal)cdYoyaku);
@@ -482,25 +493,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
                         }
                     }
-                    // 予約がない時
                     else
                     {
-                        if (WorkCompDate != null && WorkNo != null)
-                        {
-                            // 洗車情報を紐づける
-                            VehicleWashReservDTO plan = new VehicleWashReservDTO();
-                            plan.cdYoyaku = cdYoyaku;
-                            plan.rttId = rttCd;
-                            plan.ddWashplan = WorkCompDate;
-                            plan.noWash = (int)WorkNo;
-                            SetLinkVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd, plan);
-
-                        }
-                        else
-                        {
-                            // 車両ステータスを初期化
-                            ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
-                        }
+                        // 車両ステータスを初期化
+                        ResetVehicleStatus(kaisyaCd, tenpoCd, rttCd, vclid, cdYoyaku, initWorkStatusCd);
                     }
                 }
             }

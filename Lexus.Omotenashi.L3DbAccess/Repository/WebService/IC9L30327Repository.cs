@@ -71,31 +71,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             
                 cmd.CommandText += @"
 
-                    SELECT ROWNUM ROW_ID, 
-                           L310T.CD_RTT,
-                           L310T.CD_CSTMR,
-                           L240V.KN_SIYOSEI SEI,
-                           L240V.KN_SIYOMEI MEI,
-                           L240V.KJ_SIYOM SEIMEI,
-                           NVL(L226T.MJ_SSKAOIMG, '') MJ_SKAOIMG,
-                           L240V.FG_RYUUI 
-                      FROM TVWL310T L310T 
-                     INNER JOIN TVWL240V L240V 
-                        ON L310T.CD_RTT = L240V.CD_RTT
-                      LEFT JOIN TVWL227T L227T 
-                        ON L227T.CD_RTT = L310T.CD_RTT 
-                       AND L227T.CD_CSTMR = L310T.CD_CSTMR 
-                      LEFT JOIN TVWL226T L226T 
-                        ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
-                     WHERE L310T.CD_KAISYA = :CD_KAISYA
-                       AND L310T.CD_TENPO  = :CD_TENPO
-                       AND L310T.DD_TAITEN IS NULL 
-                       AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                       AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
-                       AND L310T.CD_TAREA  = :CD_TAREA
-                       AND L310T.KB_DELETE = :KB_DELETE
-                    ORDER BY 
-                      L310T.CD_RTT DESC ";
+                    SELECT
+                      ROWNUM ROW_ID,
+                      L310T.CD_RTT,
+                      L310T.CD_CSTMR,
+                      L240V.KN_SIYOMEI MEI,
+                      L240V.KN_SIYOSEI SEI,
+                      L240V.KJ_SIYOM SEIMEI,
+                      NVL(L241V.MJ_SSKAOIMG, '') MJ_SKAOIMG,
+                      L240V.FG_RYUUI
+                    FROM
+                      TVWL310T L310T
+                    INNER JOIN TVWL240V L240V
+                            ON L310T.CD_RTT = L240V.CD_RTT
+                    LEFT  JOIN TVWL241V L241V
+                            ON L240V.CD_RTT = L241V.CD_RTT
+                    WHERE
+                          L310T.CD_KAISYA   = :CD_KAISYA
+                      AND L310T.CD_TENPO    = :CD_TENPO
+                      AND L310T.DD_TAITEN  IS NULL
+                      AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                      AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                      AND L310T.CD_TAREA    = :CD_TAREA
+                      AND L310T.KB_DELETE   = :KB_DELETE
+                    ORDER BY
+                      L310T.CD_RTT DESC";
 
                 cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :decStart AND :decEnd " : string.Empty;
 

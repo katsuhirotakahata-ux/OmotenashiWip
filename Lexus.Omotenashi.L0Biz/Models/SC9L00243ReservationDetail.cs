@@ -34,6 +34,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string DtHkyotei { get; set; }
 
         /// <summary>
+        /// 代車名
+        /// </summary>
+        public string MjDaisyame { get; set; }
+
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        public string KbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 洗車待ち時間
+        /// </summary>
+        public string WashWaitTime { get; set; }
+
+        /// <summary>
         /// 改行コードを表示用に修正した予約内容を返す
         /// </summary>
         /// <returns>改行コードを表示用に修正した予約内容</returns>

@@ -96,13 +96,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             else if (cdYoyaku == 0 && cdRtuke != 0)
             {
                 // 予約の無い来店
-                sql.AppendLine("   AND CD_YOYAKU IS NULL AND CD_RTUKE IS NULL");
+                sql.AppendLine("   AND CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)");
             }
             else
             {
                 // 予約の有る来店
                 sql.AppendLine("   AND ((CD_YOYAKU = :CD_YOYAKU)");
-                sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL))");
+                sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)))");
             }
             sql.AppendLine("ORDER BY CD_GYMELIST");
 

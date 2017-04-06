@@ -28,7 +28,9 @@ var L30333Const
         C_CLASS_SCROLLABLE: 'chip-scrollable',
 
         C_CHIP_MAIN: 1,
-        C_CHIP_COPY: 2
+        C_CHIP_COPY: 2,
+
+        DRAG_DISTANCE: 10,  // ドラッグ開始と判定するまでの移動量
     }
 
     //
@@ -302,6 +304,7 @@ var L30333Const
                                 helper: 'clone',
                                 scroll: false,
                                 zIndex: 20,
+                                distance: L30333Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                                 start: function (event, ui) {
                                     L30337Model.draggingData.id = id
                                     L30337Model.draggingData.chipNo = no
@@ -401,6 +404,7 @@ var L30333Const
                 cursor: 'move',
                 helper: 'clone',
                 containment: 'window',
+                distance: L30333Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 scroll: false,
                 zIndex: 200,
                 start: function (event, ui) {
@@ -876,8 +880,8 @@ $(function () {
                         });
                     break
                 case 3460:  // 拭上完了通知
-                    L30333.getChipElements(elm.para.rttCd).each(function (index, elm) {
-                        L30337.setCheckWarning(rtt, elm.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
+                    L30333.getChipElements(elm.para.rttCd).each(function (index, chip) {
+                        L30337.setCheckWarning(elm.para.rttCd, chip.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
                     });
                     break
                 case 4010:  // 担当通知

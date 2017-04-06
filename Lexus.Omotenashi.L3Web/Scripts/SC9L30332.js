@@ -48,6 +48,7 @@ var L30332Const;
 
         CHIP_SIZE: 80,
 
+        DRAG_DISTANCE: 10                       // ドラッグ開始と判定するまでの移動量
     },
 
     /**
@@ -591,6 +592,7 @@ var L30332Const;
                 cursor: 'move',
                 helper: 'clone',
                 scroll: false,
+                distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 zIndex: 20,
                 start: function (event, ui) {
 
@@ -702,6 +704,7 @@ var L30332Const;
                 helper: 'clone',
                 scroll: false,
                 zIndex: 20,
+                distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 stack: ".ScStaffChip",
                 start: function (event, ui) {
 
@@ -772,6 +775,7 @@ var L30332Const;
 
                     // お客様チップにドロップされた時の処理
                     L30332.setChipDroped(event, ui);
+                    L30332Model.DragMode = 'Move'
 
                     event.stopPropagation();
                 },
@@ -1010,10 +1014,10 @@ var L30332Const;
         /* 全顧客情報を取得する */
         GetAllCstmrInfo: function (callback) {
 
-            L3Common.get(L30332Model.Setting.Action.GetAllCstmr,
+            L3Common.getPartialView(L30332Model.Setting.Action.GetAllCstmr, { },
                          function (data, textStatus, xhr) {
                              try {
-                                 var xml = $.parseXML(data.trim());
+                                 var xml = $.parseHTML(data.trim());
                                  if (xml != null) {
                                      $(xml).find(".TFloorChipArea").each(function (index, elm) {
                                          L30332.TFloorRefresh(this);
@@ -1038,10 +1042,10 @@ var L30332Const;
         /* フロア単位の顧客情報を取得する */
         GetTFloorCstmrInfo: function (aTFloor) {
 
-            L3Common.get(L30332Model.Setting.Action.GetTFloorCstmr + "?cdTFloor=" + aTFloor,
+            L3Common.getPartialView(L30332Model.Setting.Action.GetTFloorCstmr, { cdTFloor: aTFloor },
                           function (data, textStatus, xhr) {
                               try {
-                                  var xml = $.parseXML(data.trim());
+                                  var xml = $.parseHTML(data.trim());
                                   if (xml != null) {
                                       $(xml).find(".TFloorChipArea").each(function (index, elm) {
                                           L30332.TFloorRefresh(this);
@@ -1063,7 +1067,7 @@ var L30332Const;
         /* 来店単位の顧客情報を取得する */
         GetRttCstmrInfo: function (aRtt) {
 
-            L3Common.get(L30332Model.Setting.Action.GetRttCstmr + "?rttId=" + rtt,
+            L3Common.getPartialView(L30332Model.Setting.Action.GetRttCstmr, { rttId: rtt },
                           function (data, textStatus, xhr) {
 
                           },
@@ -1075,7 +1079,7 @@ var L30332Const;
         /* チップ単位の顧客情報を取得する */
         GetChipCstmrInfo: function (aRtt, aNoChip) {
 
-            L3Common.get(L30332Model.Setting.Action.GetChipCstmr + "?rttId=" + rtt + "&noChip=" + aNoChip,
+            L3Common.getPartialView(L30332Model.Setting.Action.GetChipCstmr, { rttId: rtt, noChip: aNoChip },
                           function (data, textStatus, xhr) {
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
@@ -1086,7 +1090,7 @@ var L30332Const;
         /* スタッフの情報を取得する */
         GetScInfo: function () {
 
-            L3Common.get(L30332Model.Setting.Action.GetSc,
+            L3Common.getPartialView(L30332Model.Setting.Action.GetSc, { },
                           function (data, textStatus, xhr) {
                               L30332.SCRefresh(data);
                               L30332.setScChipDraggable($(L30332Const.SC_CHIP));

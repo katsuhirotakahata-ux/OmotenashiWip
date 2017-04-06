@@ -14,11 +14,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予約ID
         /// </summary>
         public decimal CdYoyaku { get; set; }
-        
+
         /// <summary>
-        /// 来店予約時刻(mm:dd)
+        /// 予約時刻(hh:mm)
         /// </summary>
-        public string DtYoyaku { get; set; }
+        public string TmYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店時刻(hh:mm)
+        /// </summary>
+        public string TmComstore { get; set; }
 
         /// <summary>
         /// 担当TS
