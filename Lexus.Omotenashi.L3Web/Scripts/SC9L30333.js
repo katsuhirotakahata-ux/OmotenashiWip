@@ -1047,7 +1047,7 @@ $(function () {
                         function () {
                             var cancel = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
                                 {
-                                    washNo: washNo
+                                    rttId: L30337Model.draggingData.id
                                 })
                             cancel.done(function () {
                                 L30333Biz.registOutside(
