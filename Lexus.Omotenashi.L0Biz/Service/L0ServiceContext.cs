@@ -56,6 +56,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGoyomeiService _GoyomeiService;
         private ICautionService _CautionService;
         private ITransferOfService _TransferOfService;
+        private ISyameiService _SyameiService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -394,6 +395,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ICautionService CautionService
         {
             get { return _CautionService ?? (_CautionService = new CautionService(this)); }
+        }
+
+        /// <summary>
+        /// 車名サービスを取得する
+        /// </summary>
+        public ISyameiService SyameiService
+        {
+            get { return _SyameiService ?? (_SyameiService = new SyameiService(this)); }
         }
         #endregion
     }

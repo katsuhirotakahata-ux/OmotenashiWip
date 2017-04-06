@@ -70,6 +70,7 @@
     <Compile Include="Interface\ISC9L00225Repository.cs" />
     <Compile Include="Interface\ISC9L00242Repository.cs" />
     <Compile Include="Interface\ITransferOfRepository.cs" />
+    <Compile Include="Interface\ISyameiRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
@@ -174,6 +175,7 @@
     <Compile Include="SC9L00225Repository.cs" />
     <Compile Include="DetailCommonHeaderRepository.cs" />
     <Compile Include="ChangeUtilityRepository.cs" />
+    <Compile Include="SyameiRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

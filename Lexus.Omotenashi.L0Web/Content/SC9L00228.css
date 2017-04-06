@@ -449,3 +449,192 @@ body {
   color: #fff;
   background-color: #66f;
   }
+.infoCar {
+    margin-left:30px;
+    max-height: 215px;
+    overflow-y: auto;
+    overflow-x: hidden;
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
+}
+/*.infoCar::-webkit-scrollbar{
+    width:auto;
+    height:auto;
+}
+.infoCar::-webkit-scrollbar-button{
+    background:#3d3d3d; 
+    border-right:#1c1c1c 1px solid;
+    border-bottom:#1c1c1c 1px solid;
+    -webkit-box-shadow:inset 1px 1px 0px rgba(255, 255, 255, 0.3);
+}
+.infoCar::-webkit-scrollbar-track{
+    background:#303030;
+}
+.infoCar::-webkit-scrollbar-track-piece{
+    background:#303030;
+}
+.infoCar::-webkit-scrollbar-track:horizontal,
+.infoCar::-webkit-scrollbar-track-piece:horizontal{
+    -webkit-box-shadow:inset 0 1px 0 #252525, inset 3px 6px 6px rgba(0, 0, 0, 0.4), inset 0 -1px 0 #4a4a4a;
+}
+.infoCar::-webkit-scrollbar-track:vertical,
+.infoCar::-webkit-scrollbar-track-piece:vertical{
+    -webkit-box-shadow:inset 1px 0 0 #252525, inset 3px 6px 6px rgba(0, 0, 0, 0.4), inset -1px 0 0 #4a4a4a;
+}
+.infoCar::-webkit-scrollbar-thumb{
+    background:#3d3d3d;
+    border-right:#1c1c1c 1px solid;
+    border-bottom:#1c1c1c 1px solid;
+    -webkit-box-shadow:inset 1px 1px 0px rgba(255, 255, 255, 0.3);
+}
+.infoCar::-webkit-scrollbar-corner{
+    position:relative;
+    background:#3f3f3f;
+    -webkit-box-shadow:inset 3px 6px 6px rgba(0, 0, 0, 0.7);
+    background-image:-webkit-gradient(linear, 0 100%,100% 0, color-stop(0.25, #1f1f1f),
+                                                     color-stop(0.25, transparent),
+                                                     color-stop(0.75, transparent),
+                                                     color-stop(0.75, #1f1f1f),
+                                                     to(#111)),
+                     -webkit-gradient(linear, 100% 0, 0 100%, color-stop(0.25, #1f1f1f),
+                                                     color-stop(0.25, transparent),
+                                                     color-stop(0.75, transparent),
+                                                     color-stop(0.75, #1f1f1f),
+                                                     to(#000));
+    background-size:2px 2px;
+    background-position:0 0, 1px 1px;
+}
+.infoCar::-webkit-resizer{
+    -webkit-box-shadow:inset 6px 6px 6px rgba(34, 34, 34, 1);
+    background:#1f1f1f;
+}*/
+    .infoCar table {
+        width:815px;
+    }
+.infoArea {
+    font-size: 20px;
+    text-align: center;
+    width: 100%;
+    height: 290px;
+    margin-top:20px;
+}
+
+.infoAreaContent {
+    margin:0px auto;
+    width:820px;
+}
+
+.btnArea {
+    /*position: absolute;*/
+    margin-top: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+.carName, .carGrade, .carColor {
+    float: left;
+    border-radius: 10px;
+    background-color: #003366;
+    width: 250px;
+    height: 270px;
+    color: #bfbfbf;
+    margin-left: 20px;
+}
+.carGrade, .carColor {
+    background-color: #ffffff;
+}
+
+.carNameInfo,.carGradeInfo, .carColorInfo {
+    height: 230px;
+    margin-top:20px;
+}
+
+    .carName ul li,
+    .carGrade ul li,
+    .carColor ul li {
+        text-align: center;
+        width: 230px;
+        height: 38px;
+        line-height: 38px;
+        background-color: #ccd3db;
+        margin: 5px 10px 5px 10px;
+        border: 2px solid #ffffff;
+	    white-space: nowrap;
+	    overflow: hidden;
+	    text-overflow: ellipsis;
+    }
+
+.selected {
+    color: #00cc00;
+    background-color: #ffffff !important;
+    font-weight:bolder;
+}
+.carColor ul li.selected,
+.carGrade ul li.selected {
+    -moz-box-shadow: 5px 5px 5px #a5a5a5;
+    box-shadow: 5px 5px 5px #a5a5a5;
+}
+.carColor ul li.selected {
+    color: #000000;
+}
+
+.addBtn {
+    color: white;
+    width: 200px;
+    height: 50px;
+    background-color: #0094ff;
+    border-radius: 5px;
+    font-size: 20px;
+    cursor:pointer;
+}
+
+.addBtn[disabled] {
+    background-color: gray;
+}
+
+.opportunity-panel table {
+    border:0;
+}
+
+.opportunity-panel table tr {
+    border:0;
+}
+
+.opportunity-panel table td {
+    font-size:30px;
+    padding-top:5px;
+    padding-bottom:5px;
+}
+
+.DisCarName {
+    width:300px !important;
+}
+
+.DisCarGrade {
+    width:500px !important;
+}
+
+.DisCsarColor {
+    width:500px !important;
+}
+
+.DisDelBtn {
+    width:90px !important;
+}
+
+.delete {
+    cursor:pointer;
+    width:37px;
+    height:37px;
+}
+
+    .delete img {
+        position:relative;
+        top:5px
+    }
