@@ -385,8 +385,6 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " DD_UMODORI = :DD_UMODORI, "
               + " TM_UMODORI = :TM_UMODORI, "
               + " MJ_MEM = :MJ_MEM, "
-              + " DD_SGYOED = :DD_SGYOED, "
-              + " TM_SGYOED = :TM_SGYOED, "
               + " DT_KOSIN = SYSDATE, "
               + " CD_KSNSYA = :CD_KSNSYA, "
               + " CD_KSNKINO = :CD_KSNKINO "
@@ -400,8 +398,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DD_UMODORI", dto.DdUmodori ?? string.Empty);
             command.Add(":TM_UMODORI", dto.TmUmodori ?? string.Empty);
             command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
-            command.Add(":DD_SGYOED", dto.DdSgyoed ?? string.Empty);
-            command.Add(":TM_SGYOED", dto.TmSgyoed ?? string.Empty);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_RTT", dto.CdRtt);
@@ -430,6 +426,32 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":KB_UMATIGAISYUTU", dto.KbUmatigaisyutu ?? string.Empty);
             command.Add(":DD_UMODORI", dto.DdUmodori ?? string.Empty);
             command.Add(":TM_UMODORI", dto.TmUmodori ?? string.Empty);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", dto.CdRtt);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// P利用の来店通知の作業終了日時を更新します。
+        /// </summary>
+        /// <param name="dto"></param>
+        public void UpdateRaitenPuse(TVWL225TDTO dto)
+        {
+            string sql =
+                "UPDATE TVWL225T SET "
+              + " DD_SGYOED = :DD_SGYOED, "
+              + " TM_SGYOED = :TM_SGYOED, "
+              + " DT_KOSIN = SYSDATE, "
+              + " CD_KSNSYA = :CD_KSNSYA, "
+              + " CD_KSNKINO = :CD_KSNKINO "
+              + "WHERE CD_RTT = :CD_RTT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DD_SGYOED", dto.DdSgyoed ?? string.Empty);
+            command.Add(":TM_SGYOED", dto.TmSgyoed ?? string.Empty);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_RTT", dto.CdRtt);
