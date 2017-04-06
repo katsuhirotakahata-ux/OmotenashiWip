@@ -33,16 +33,17 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 渡されたカラーコードを色の和名に変えて返します。
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
         /// <param name="colorCode">カラーコード</param>
         /// <returns>色の和名</returns>
-        static public string ChangeColorName(string colorCode)
+        static public string ChangeColorName(string kaisyaCd, string colorCode)
         {
             if (string.IsNullOrWhiteSpace(colorCode))
             {
                 return string.Empty;
             }
             L0DbAccessContext db = new L0DbAccessContext("ChangeUtility");
-            DataTable dt = db.ChangeUtility.GetColorName(colorCode);
+            DataTable dt = db.ChangeUtility.GetColorName(kaisyaCd, colorCode);
 
             if (dt.Rows.Count == 0)
             {

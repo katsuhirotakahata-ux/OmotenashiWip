@@ -16,8 +16,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// カラー表示名を取得
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
         /// <param name="colorCd">カラーコード</param>
         /// <returns>ご用命入力補助マスタ</returns>
-        DataTable GetColorName(string colorCd);
+        DataTable GetColorName(string kaisyaCd, string colorCd);
     }
 }

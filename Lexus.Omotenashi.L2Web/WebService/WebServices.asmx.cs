@@ -683,7 +683,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdCstmr = customerEntity.CdCstmr;
                                     carEntity.KjRikusim = NoRikush;
                                     carEntity.CdNogyotaid = NoGyotai;
-                                    carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
+                                    carEntity.MjColor = ChangeUtility.ChangeColorName(CdKaisya, carEntity.MjColor);
                                     //車両情報を保持
                                     carEntity.DtSakusei = DateTime.Now;
                                     carEntity.DtKosin = DateTime.Now;
@@ -892,7 +892,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                             //AI21J車両情報
                                             carEntity.MjSyamei = carEntityAi21j.MjSyamei;
-                                            carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
+                                            carEntity.MjColor = ChangeUtility.ChangeColorName(CdKaisya, carEntityAi21j.MjColor);
                                             carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
                                             carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
                                             carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
@@ -972,7 +972,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                         //AI21J車両情報
                                         carEntity.MjSyamei = carEntityAi21j.MjSyamei;
-                                        carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
+                                        carEntity.MjColor = ChangeUtility.ChangeColorName(CdKaisya, carEntityAi21j.MjColor);
                                         carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
                                         carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
                                         carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
