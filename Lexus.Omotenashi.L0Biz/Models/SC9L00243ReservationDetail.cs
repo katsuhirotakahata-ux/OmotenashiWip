@@ -29,9 +29,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// 引渡予定時刻
+        /// 引渡予定日時
         /// </summary>
         public string DtHkyotei { get; set; }
+
+        /// <summary>
+        /// 作業終了日時
+        /// </summary>
+        public string DtSgyoed { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定日時
+        /// </summary>
+        public string DtUmodori { get; set; }
 
         /// <summary>
         /// 代車名
