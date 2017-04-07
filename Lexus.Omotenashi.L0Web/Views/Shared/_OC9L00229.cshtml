@@ -1,10 +1,8 @@
 ﻿@*詳細共通ヘッダー(OC9L00229)*@
 @model Lexus.Omotenashi.L0Biz.Models.OC9L00229Model
-@* // TODO:誕生日フラグ表示非表示機能停止中
 <script>
     OC9L00229.birthdayList = OC9L00229.setValue(@Html.Raw(@Model.BirthdayList));
 </script>
-*@
 <div class="reservation-information-okyakusama">
     <div class="reservation-information-okyakusama-name width400">
         @if (string.IsNullOrWhiteSpace(Model.KjKyayobi))
