@@ -18,6 +18,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
+        private IChangeUtilityRepository _ChangeUtility;
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
@@ -54,6 +55,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGoyomeiRepository _Goyomei;
         private ICautionRepository _Caution;
         private ITransferOfRepository _TransferOf;
+        private ISyameiRepository _Syamei;
         #endregion
 
         #region コンストラクタ
@@ -92,6 +94,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IGetSettingMasterRepository GetSettingMaster
         {
             get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(this)); }
+        }
+        public IChangeUtilityRepository ChangeUtility
+        {
+            get { return _ChangeUtility ?? (_ChangeUtility = new ChangeUtilityRepository(this)); }
         }
         public ICustomerDetailsRepository CustomerDetails
         {
@@ -235,6 +241,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ITransferOfRepository TransferOf
         {
             get { return _TransferOf ?? (_TransferOf = new TransferOfRepository(this)); }
+        }
+        public ISyameiRepository Syamei
+        {
+            get { return _Syamei ?? (_Syamei = new SyameiRepository(this)); }
         }
         #endregion
     }

@@ -408,6 +408,11 @@ SC9L00228.setData = function(data) {
   } else {
     initDatetimeDrumroll('visitdatetime-ctl', null, SC9L00228.timeInterval, 0, false);
   }
+  // 商談予約初期化
+  var panel = SC9L00228.getPurposePanel(SC9L00228.OPPORTUNITY_CLASS);
+  panel.show();
+  SC9L00228.initDataOpportunity(data.CatNameList);
+  panel.hide();
 
   SC9L00228.setPurposeData(data.PurposeList);
 };
@@ -1012,18 +1017,136 @@ SC9L00228.getPurposeDataSMB = function() {
 // ========================================================
 
 /**
+ * 商談のデータを初期化。
+ */
+SC9L00228.initDataOpportunity = function (data) {
+    var carNameInfoDivs = "";
+    var carName = "";
+    var initInfo = "<li>指定なし</li>"
+    var carData = eval(data);
+    for (var i in carData) {
+        if (carData[i].carName != carName) {
+            carNameInfoDivs = carNameInfoDivs + "<li>" + carData[i].carName + "</li>";
+            carName = carData[i].carName;
+        }
+    }
+
+    $('.carNameInfo ul').html(carNameInfoDivs);
+
+
+    $('.carNameInfo').flickEndless({
+        vertical: true,
+        increment: 3,
+        vSize: "10px"
+    });
+
+    $('.carGradeInfo ul').html(initInfo);
+    $('.carColorInfo ul').html(initInfo);
+
+
+    $(".carName ul li").click(function () {
+        SC9L00228.liClick($(this));
+    });
+
+    $(".carName ul li").click(function () {
+
+        var carGradeInfoDivs = "";
+        var carGrade = "";
+
+        $('.carColorInfo').flickEndless('destroy');
+        $('.carGradeInfo').flickEndless('destroy');
+
+        $('.carColorInfo ul').html(initInfo);
+
+        carName = $(this).html();
+        carGradeInfoDivs = "<li class='selected'>指定なし</li>";
+        if (carName == "指定なし") {
+            $('.carGradeInfo ul').html(carGradeInfoDivs);
+        } else {
+            var count = 1;
+            for (var i in carData) {
+                if (carData[i].carName == carName && carData[i].carGrade != carGrade) {
+                    carGradeInfoDivs = carGradeInfoDivs + "<li>" + carData[i].carGrade + "</li>";
+                    carGrade = carData[i].carGrade;
+                    count++;
+                }
+            }
+
+            $('.carGradeInfo ul').html(carGradeInfoDivs);
+
+            if (count > 5) {
+                $('.carGradeInfo').flickEndless({
+                    vertical: true
+                });
+            }
+        }
+
+        $("#opportunity-addBtn").prop('disabled', true);
+
+        $(".carGrade ul li").click(function () {
+            SC9L00228.liClick($(this));
+        });
+
+        $(".carGrade ul li").click(function () {
+
+            var carColorInfoDivs = "";
+            var carColor = "";
+
+            $('.carColorInfo').flickEndless('destroy');
+
+            carGrade = $(this).html();
+            carColorInfoDivs = "<li class='selected'>指定なし</li>";
+            if (carGrade == "指定なし") {
+                $('.carColorInfo ul').html(carColorInfoDivs);
+            } else {
+                var count = 1;
+                for (var i in carData) {
+                    if (carData[i].carName == carName && carData[i].carGrade == carGrade && carData[i].carColor != carColor) {
+                        carColorInfoDivs = carColorInfoDivs + "<li>" + carData[i].carColor + "</li>";
+                        carColor = carData[i].carColor;
+                        count++;
+                    }
+                }
+
+                $('.carColorInfo ul').html(carColorInfoDivs);
+                
+                if (count > 5) {
+                    $('.carColorInfo').flickEndless({
+                        vertical: true
+                    });
+                }
+            }
+
+            $("#opportunity-addBtn").prop('disabled', true);
+
+            $(".carColor ul li").click(function () {
+                SC9L00228.liClick($(this));
+                $("#opportunity-addBtn").prop('disabled', false);
+            });
+        });
+
+    });
+};
+
+/**
  * 商談のデータを消去します。
  */
-SC9L00228.clearPurposeDataOpportunity = function() {
-  $('#' + SC9L00228.OPPORTUNITY_CLASS + '-memo').val('');
-};
+SC9L00228.clearPurposeDataOpportunity = function (data) {
+    $('.carNameInfo li,.carGradeInfo li,.carColorInfo li').removeClass("selected");
+    $(".opportunity-panel .infoCar table").html("");
+    $("#opportunity-addBtn").prop('disabled', true);
+    $('.carGradeInfo ul').html("<li>指定なし</li>");
+    $('.carColorInfo ul').html("<li>指定なし</li>");
+    $('.carColorInfo').flickEndless('destroy');
+    $('.carGradeInfo').flickEndless('destroy');
+}
 
 /**
  * 商談にデータを設定します。
  * @param {Object} data - 商談データ
  */
-SC9L00228.setPurposeDataOpportunity = function(data) {
-  $('#' + SC9L00228.OPPORTUNITY_CLASS + '-memo').val(data.MjMem);
+SC9L00228.setPurposeDataOpportunity = function (carData) {
+
 };
 
 /**
@@ -1035,7 +1158,7 @@ SC9L00228.getPurposeDataOpportunity = function() {
   data.CdMokuteki = SC9L00228.OPPORTUNITY_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.OPPORTUNITY_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.OPPORTUNITY_CD);
-  data.MjMem = $('#' + SC9L00228.OPPORTUNITY_CLASS + '-memo').val();
+  //data.MjMem = $('#' + SC9L00228.OPPORTUNITY_CLASS + '-memo').val();
   data.KbMatigaisyutu = '1'
   return data;
 };
@@ -1046,11 +1169,31 @@ SC9L00228.getPurposeDataOpportunity = function() {
  */
 SC9L00228.isInputedPurposeDataOpportunity = function() {
   // メモ入力判定
-  if ($('#' + SC9L00228.OPPORTUNITY_CLASS + '-memo').val()) {
+    if ($('.carNameInfo li,.carGradeInfo li,.carColorInfo li').hasClass("selected")) {
     return true;
   }
   return false;
 };
+
+SC9L00228.liClick = function (obj) {
+    $(obj).parent().children("li").each(function () {
+        $(this).removeClass("selected");
+    });
+    $(obj).addClass("selected");
+}
+
+SC9L00228.opportunityAddBtnClick = function () {
+    var tr = "<tr><td class='DisCarName'>" + $(".carNameInfo li.selected").text() + "</td><td class='DisCarGrade'>" + $(".carGradeInfo li.selected").text() + "</td><td class='DisCsarColor'>" + $(".carColorInfo li.selected").text() + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
+    $(".opportunity-panel .infoCar table").append(tr);
+    //$(".opportunity-panel table td.DisCarName").text($(".carNameInfo li.selected").text());
+    //$(".opportunity-panel table td.DisCarGrade").text($(".carGradeInfo li.selected").text());
+    //$(".opportunity-panel table td.DisCsarColor").text($(".carColorInfo li.selected").text());
+    $('.infoCar').scrollTop($('.infoCar')[0].scrollHeight);
+}
+
+function deleteTr(obj) {
+    $(".opportunity-panel .infoCar table").find(obj).parents("tr").remove();
+}
 
 
 // ========================================================

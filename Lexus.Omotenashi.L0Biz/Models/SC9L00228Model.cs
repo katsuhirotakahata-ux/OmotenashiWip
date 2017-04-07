@@ -94,5 +94,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 留意事項リスト
         /// </summary>
         public CautionListModel CautionList { get; set; }
+
+        /// <summary>
+        /// 車種リスト
+        /// </summary>
+        public List<SyameiModel> CatNameList { get; set; }
     }
 }
