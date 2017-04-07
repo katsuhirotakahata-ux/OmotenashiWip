@@ -355,9 +355,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
-
-            //TODO: 定数をL3Constantに登録する
-            cmd.Add(":FL_RANDON", "1");
+            cmd.Add(":FL_RANDON", L3Constant.DB.FL_RANDON.SHOW);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
             var list = new List<TenpoEmptyAreaDTO>();

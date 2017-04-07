@@ -957,6 +957,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string COMP_HOUKOKU = "1";
             }
             #endregion
+
+            #region 受付アンドン表示区分
+            public static class FL_RANDON
+            {
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string SHOW = "1";
+
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+            }
+
         }
 
         public static class DB_SMB
