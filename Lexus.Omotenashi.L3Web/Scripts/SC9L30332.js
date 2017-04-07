@@ -1319,7 +1319,7 @@ var L30332Const;
                 msg = msg + ":";
             }
             Common.errorLog(msg + err); // サーバーにエラーlog送信
-            L3Common.ErrDailog(msg + err);
+            //L3Common.ErrDailog(msg + err);
         }
     };
 
