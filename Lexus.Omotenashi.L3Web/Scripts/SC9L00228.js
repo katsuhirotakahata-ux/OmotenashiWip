@@ -627,6 +627,19 @@ SC9L00228.getRaitenDateTime = function(purposeData) {
 };
 
 /**
+ * 来店日時が変更された時の処理
+ */
+SC9L00228.changeRaitenDateTime = function() {
+  if (SC9L00228.rttCd == 0) {
+    var visitDate = $('#visitdatetime-value').val();
+    visitDate = visitDate.substr(0, 4) + visitDate.substr(5, 2) + visitDate.substr(8, 2);
+    if (OC9L00229 && typeof (OC9L00229.updateBirthdayMark) == 'function') {
+      OC9L00229.updateBirthdayMark(visitDate);
+    }
+  }
+};
+
+/**
  * 来店目的を選択
  * @param {string} purposeClass - 来店目的クラス
  */
@@ -1658,6 +1671,11 @@ SC9L00228.formatTime = function(dateTime) {
 
 
 $(function() {
+  // 来店日時を変更
+  $('#visitdatetime-value').change(function() {
+    SC9L00228.changeRaitenDateTime();
+  });
+
   // 商談を選択
   $('.' + SC9L00228.OPPORTUNITY_CLASS).click(function() {
     SC9L00228.selectPurpose(SC9L00228.OPPORTUNITY_CLASS);
