@@ -4,6 +4,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -96,7 +97,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 recall = this.ServiceContext.OmotenashiSyaryoService.HasRecallSC(dto.CdVcl, dto.CdCstmr);
             }
 
-            SetModel(headerInfo, dto, ryuuiList, recall);
+            // 誕生日リストの取得
+            List<string> birthdayList = new List<string>();
+            if (!string.IsNullOrEmpty(dto.CdDcstmr) && dto.CdDcstmr != "0")
+            {
+                // 基幹顧客IDがある場合のみ、家族と本人の誕生日を取得する
+                List<FamilyBirthdayDTO> birthdayDtoList = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(dto.CdKaisya, dto.CdDcstmr, true);
+
+                foreach (FamilyBirthdayDTO birthdayDto in birthdayDtoList)
+                {
+                    if (!string.IsNullOrEmpty(birthdayDto.DdSeinen) && birthdayDto.DdSeinen != "00000000")
+                    {
+                        birthdayList.Add(birthdayDto.DdSeinen);
+                    }
+                }
+            }
+
+            SetModel(headerInfo, dto, ryuuiList, recall, birthdayList);
 
             return headerInfo;
         }
@@ -106,7 +123,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="model">詳細画面共通ヘッダモデル</param>
         /// <param name="dto">検索結果</param>
-        private void SetModel(OC9L00229Model model, DetailCommonHeaderDTO dto, List<CautionDTO> ryuuiList, bool HasRecallSC)
+        /// <param name="ryuuiList">留意事項リスト</param>
+        /// <param name="HasRecallSC">リコールキャンペーンフラグ</param>
+        /// <param name="birthdayList">誕生日リスト</param>
+        private void SetModel(OC9L00229Model model, DetailCommonHeaderDTO dto, List<CautionDTO> ryuuiList, bool HasRecallSC, List<string> birthdayList)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -177,6 +197,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             model.CdCstmr = dto.CdCstmr;
             model.CdVcl = dto.CdVcl;
+
+            // 誕生日リスト
+            model.BirthdayList = JsonConvert.SerializeObject(birthdayList);
         }
 
         /// <summary>

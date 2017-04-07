@@ -820,7 +820,7 @@ SC9L00228.checkInputData = function() {
   }
 
   if (SC9L00228.purposeSmb) {
-    if (!SC9L00228.getMatiGaisyutu(SC9L00228.SMB_CLASS)) {
+    if (SC9L00228.rttCd > 0 && !SC9L00228.getMatiGaisyutu(SC9L00228.SMB_CLASS)) {
       SC9L00228.confirmDialog('確認', '待ち・外出を選択してください。');
       return false;
     }

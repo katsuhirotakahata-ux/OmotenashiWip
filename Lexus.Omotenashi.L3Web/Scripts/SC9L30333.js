@@ -875,17 +875,25 @@ $(function () {
                             chipNo: 1
                         },
                         function (model) {
-                            L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
+                            var chip = L30333.getChipElement(elm.para.rttCd, 1)
+                            if (chip.length > 0) {
+                                L30333Biz.updateChip(elm.para.rttCd, 1)
+                            }
+                            else {
+                                L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
+                            }
                             L30333.closePopup(model.AreaCode)
                         });
                     break
                 case 3460:  // 拭上完了通知
-                    L30333.getChipElements(elm.para.rttCd).each(function (index, chip) {
-                        L30337.setCheckWarning(elm.para.rttCd, chip.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
-                    });
+                    var chip = L30333.getChipElement(elm.para.rttCd, 1)
+                    if (chip.length > 0)
+                        L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
                 case 4010:  // 担当通知
-                    L30333Biz.updateChip(elm.para.rttCd, 1)
+                    var chip = L30333.getChipElement(elm.para.rttCd, 1)
+                    if (chip.length > 0)
+                        L30333Biz.updateChip(elm.para.rttCd, 1)
                     break
                 case 4030:  // 人エリア移動
                     var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
@@ -918,7 +926,13 @@ $(function () {
                     break
                 case 4150:  // チップコピー通知
                     if (elm.para.copyKb == '0') {
-                        L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                        var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
+                        if (chip.length > 0) {
+                            L30333Biz.updateChip(elm.para.rttCd, elm.para.ChipNo)
+                        }
+                        else {
+                            L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
+                        }
                         L30333.closePopup(elm.para.tAreaCd)
                     }
                     else if (elm.para.copyKb == '1') {
