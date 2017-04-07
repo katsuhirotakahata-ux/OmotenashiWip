@@ -277,7 +277,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (setting == null)
             {
-                throw new ArgumentException("InvalidSetting Err (AC9L30311  SettingMaster)");
+                throw new InvalidOperationException("InvalidOperation Err (AC9L30311  SettingMaster)");
             }
 
             //設定値の格納
