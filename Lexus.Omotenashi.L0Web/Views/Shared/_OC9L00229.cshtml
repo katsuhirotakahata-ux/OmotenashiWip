@@ -45,15 +45,36 @@
         <ul>
             <li>担当店：</li>
             <li>
-                <div class="Ellipsis" style="width: 110px;">@Model.GetDisplayValue(@Model.KjTantoTenpo)</div>
+                @{  // 5文字以上はフォントサイズ縮小
+                    string tenpoStyle = "width: 110px;";
+                    if (Model.GetDisplayValue(Model.KjTantoTenpo).Length >= 5)
+                    {
+                        tenpoStyle += " font-size: 22px;";
+                    }
+                    <div class="Ellipsis" style="@tenpoStyle">@Model.GetDisplayValue(@Model.KjTantoTenpo)</div>
+                }
             </li>
             <li>属性：</li>
             <li>
-                <div class="Ellipsis" style="width: 110px;">@Model.GetDisplayValue(@Model.KjZokusei)</div>
+                @{  // 5文字以上はフォントサイズ縮小
+                    string zokuseiStyle = "width: 110px;";
+                    if (Model.GetDisplayValue(Model.KjZokusei).Length >= 5)
+                    {
+                        zokuseiStyle += " font-size: 22px;";
+                    }
+                    <div class="Ellipsis" style="@zokuseiStyle">@Model.GetDisplayValue(@Model.KjZokusei)</div>
+                }
             </li>
             <li>担当：</li>
             <li>
-                <div class="Ellipsis" style="width: 110px;">@Model.GetDisplayValue(@Model.KjStaff)</div>
+                @{  // 5文字以上はフォントサイズ縮小
+                    string staffStyle = "width: 110px;";
+                    if (Model.GetDisplayValue(Model.KjStaff).Length >= 5)
+                    {
+                        staffStyle += " font-size: 22px;";
+                    }
+                    <div class="Ellipsis" style="@staffStyle">@Model.GetDisplayValue(@Model.KjStaff)</div>
+                }
             </li>
         </ul>
     </div>
