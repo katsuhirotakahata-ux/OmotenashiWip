@@ -960,6 +960,9 @@ SC9L00228.clickGaisyutu = function(purposeClass) {
  */
 SC9L00228.setPurposeDataSMB = function(data) {
   SC9L00228.purposeSmb = data;
+
+  $('.purpose-box').text(data.MjMokup);
+
   $('.smb-info-title').text(data.MjMokup);
   if (data.Service) {
     var table = SC9L00228.createInfoTable();
