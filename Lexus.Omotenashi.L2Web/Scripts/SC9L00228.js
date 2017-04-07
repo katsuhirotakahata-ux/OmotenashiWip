@@ -1900,6 +1900,11 @@ $(function() {
     SC9L00228.clickGaisyutu(SC9L00228.SERVICE_CLASS);
   });
 
+    // 商談：追加を選択
+  $('#opportunity-addBtn').click(function () {
+      SC9L00228.opportunityAddBtnClick();
+  });
+
   // 登録
   $('.SC9L00228-commit').click(function() {
     if (SC9L00228.checkInputData()) {
