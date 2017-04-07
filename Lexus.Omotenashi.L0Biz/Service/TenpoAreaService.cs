@@ -261,7 +261,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("GetTableCapacity TenpoAreaService Begin. kaisyaCd:{0}, tenpoCd:{1}"
                         , kaisyaCd, tenpoCd));
 
-
             // 入力チェック
             if (string.IsNullOrEmpty(kaisyaCd))
             {
@@ -275,6 +274,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //受付アンドンの設定値を取得
             SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.SEAT_NUMBERS);
 
+            //取得設定値チェック
             if (setting == null)
             {
                 throw new InvalidOperationException("InvalidOperation Err (AC9L30311  SettingMaster)");
@@ -290,15 +290,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var sortData = new TenpoAreaModel.SortData();
                 sortData.Seats = Int32.Parse(str);
 
+                //戻り値用
                 sortDataList.Add(sortData);
+                //GetAreaEmpty引数用
                 settingSeats.Add(sortData.Seats);
             }
 
             // 店内エリアの空き情報を取得
             List<TenpoEmptyAreaDTO> list = new List<TenpoEmptyAreaDTO>();
             list = this.DbContext.VisitorTable.GetAreaEmpty(kaisyaCd, tenpoCd, settingSeats);
-
-
 
             // 取得情報の格納
             List<TenpoAreaModel.AreaEmptyData> areaEmptyDataList = new List<TenpoAreaModel.AreaEmptyData>();
@@ -316,7 +316,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //最大収容組数で分岐
                 switch (areaTableList[0].KbDispcapa)
                 {
-                    case "1":
+                    case L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE:
                         //最大収容組数が"1"(:テーブル数)のとき
                         tableData = new TenpoAreaModel.TableEmptyData
                         {
@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         tableDataList.Add(tableData);
                         break;
 
-                    case "2":
+                    case L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE_PEOPLE:
                         //最大収容組数が"2"(:テーブル数 人数)のとき
 
                         //設定された人掛数のテーブルを探索
