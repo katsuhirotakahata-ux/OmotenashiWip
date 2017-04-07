@@ -370,7 +370,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="KaoTutiIdList">非通知対象の顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult FaceChipNonNotifySetting(decimal[] KaoTutiIdList)
+        public ActionResult FaceChipNonNotifySetting(string[] KaoTutiIdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -393,9 +393,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 更新処理
                 bool isSuccess = true;
+                decimal kaoTutiId = 0;
                 foreach (var id in KaoTutiIdList)
                 {
-                    resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(id);
+                    if (!decimal.TryParse(id, out kaoTutiId)) continue;
+
+                    resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(kaoTutiId);
                     if (!FaceAuthenticationService.ResultCode.Success.Equals(resultCode))
                     {
                         isSuccess = false;
