@@ -273,11 +273,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // PUSH送信
                 Dictionary<string, string> pushParams = new Dictionary<string, string>();
-                if (data.ModeC != MODE_EDIT)
-                {
-                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
-                }
-                else
+                SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+
+                if (data.ModeC == MODE_EDIT)
                 {
                     pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
                     pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
