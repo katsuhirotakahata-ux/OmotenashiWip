@@ -645,7 +645,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND (     L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT -- 01:待ち                                             ");
             sb.AppendLine("        OR ( L313T.CD_WASHSTAT = :CD_WASHSTAT_WORK AND L313T.CD_WASHSYAIN = :CD_WASHSYAIN) ) -- 10:作業中 ");
             sb.AppendLine("   AND L315T.CD_RTT IS NOT NULL                                                                           ");
-            sb.AppendLine("   AND L240V.CD_UKEST          = :CD_UKEST -- 30:受付完了                                                 ");
+            sb.AppendLine("   AND ( L240V.CD_UKEST        = :CD_UKEST -- 30:受付完了                                                 ");
+            sb.AppendLine("        OR   TRUNC(SYSDATE)    > TRUNC(L240V.DT_UKETSIKE))                                                ");
             sb.AppendLine(" ORDER BY L315T.DT_WORKCOMP ASC                                                                           ");
 
             using (DbCommand cmd = Connection.CreateCommand())

@@ -91,6 +91,9 @@
                     case "btn05":
                         $("#url").val("WebService/WebServices.asmx/IC9L30909");
                         break;
+                    case "btn06":
+                        $("#url").val("WebService/WebServices.asmx/IC9L30907");
+                        break;
                 }
 
                 if ("btn99" == selectbtn) {
@@ -123,6 +126,9 @@
                         break;
                     case "btn05":
                         btn05Send();
+                        break;
+                    case "btn06":
+                        btn06Send();
                         break;
                 }
             });
@@ -224,6 +230,14 @@
                 xml.push("    <CdNotifyVisit>" + $("#NotifyVisit05").val() + "</CdNotifyVisit>");
                 xml.push("    <CdStatus>" + $("#Status05").val() + "</CdStatus>");
                 xml.push("    <CdSyain>" + $("#Syain05").val() + "</CdSyain>");
+                post(header(xml));
+                return;
+            }
+            function btn06Send() {
+                var xml = [];
+                xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
+                xml.push("    <CdTenpo>" + $("#tenpo").val() + "</CdTenpo>");
+                xml.push("    <CdSyain>" + $("#Syain06").val() + "</CdSyain>");
                 post(header(xml));
                 return;
             }
@@ -483,6 +497,7 @@
                   <td><div id="btn03" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア内顧客<br />情報一覧取得</div></div></td>
                   <td><div id="btn04" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>顧客詳細<br />情報取得</div></td>
                   <td><div id="btn05" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車実績<br />登録</div></td>
+                  <td><div id="btn06" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車リスト<br />取得</div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
@@ -580,6 +595,13 @@
                                       <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Syain05" value="" /></div>
                               </div>
                           </div>
+                          <div id="Panel06" style="height: 95%; width: 100%;display:none;">
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:15px;">
+                                  <div style="display: inline-block;">社員コード</div>
+                                  <div style="display: inline-block; margin-left: 89px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Syain06" value="" /></div>
+                              </div>
+                          </div>
                       </div>
                   </td>
                   <td style="height: 100%; width: 48%; background-color: #B0B0B0;">
@@ -640,8 +662,8 @@
                               <option value="4190">4190:退店取消操作</option>
 
                           </select>
-                          <div id="PushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
-                              送信(L3受信)
+                          <div id="PushSend" style="display: inline-block;height:35px;width:150px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
+                              L3受信
                           </div>
                       </div>
                       <div style="height:15%;margin-top:20px;margin-left:10px;">
@@ -755,8 +777,8 @@
                           <select style="height:45px;width:500px;font-size:18pt;">
                               <option id=""></option>
                           </select>
-                          <div id="anPushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
-                              送信(L3送信)
+                          <div id="anPushSend" style="display: inline-block;height:35px;width:150px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
+                              L3送信
                           </div>
                       </div>
                       <div style="height:15%;margin-top:20px;margin-left:10px;">

@@ -594,7 +594,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (result != 0)
             {
                 throw new ApplicationException(string.Format("Vehicle Wash Link Error Code:{0} param={kaisya:{1},tempo:{2},rtt:{3},vcl:{4},yoyaku:{5},plan:{6},noWash:{7}"
-                                                                                          , setCnt, kaisyaCd, TenpoCd, rttId, vclId, cdYoyaku, plan.ddWashplan, plan.noWash));
+                                                                                          , setCnt, kaisyaCd, TenpoCd, rttId, vclId, (cdYoyaku == null ? "<null>" : cdYoyaku.ToString()), plan.ddWashplan, plan.noWash));
             }
 
             return result;
