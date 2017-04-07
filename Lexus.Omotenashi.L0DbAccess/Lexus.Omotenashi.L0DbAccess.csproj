@@ -55,7 +55,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="DTO\CarColorMasterDTO.cs" />
+    <Compile Include="DTO\CautionMasterDTO.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
+    <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
     <Compile Include="Interface\ICautionRepository.cs" />
@@ -176,6 +178,7 @@
     <Compile Include="DetailCommonHeaderRepository.cs" />
     <Compile Include="ChangeUtilityRepository.cs" />
     <Compile Include="SyameiRepository.cs" />
+    <Compile Include="CautionMasterRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

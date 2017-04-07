@@ -7,6 +7,9 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
+    /// <summary>
+    /// 留意事項統合モデル
+    /// </summary>
     public class CautionListModel
     {
         /// <summary>
@@ -33,6 +36,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 編集モード(0:編集不可, 1:編集可)
         /// </summary>
         public int EditMode { get; set; }
+
+        /// <summary>
+        /// 留意事項入力マスタリスト
+        /// </summary>
+        public List<CautionMasterModel> CautionMasterList { get; set; }
 
         /// <summary>
         /// 留意事項リスト

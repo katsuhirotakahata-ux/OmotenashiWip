@@ -13,6 +13,9 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
+    /// <summary>
+    /// 留意事項
+    /// </summary>
     public class CautionService : BaseService<L0ServiceContext, L0DbAccessContext>, ICautionService
     {
         public CautionService(L0ServiceContext serviceContext)
@@ -34,14 +37,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, cdCstmr:{3}, editMode:{4}", cdKaisya, cdTenpo, cdVcl, cdCstmr, editMode));
 
-            CautionListModel modelList = new CautionListModel() {
+            CautionListModel modelList = new CautionListModel()
+            {
                 CdKaisya = cdKaisya,
                 CdTenpo = cdTenpo,
                 CdVcl = cdVcl,
                 CdCstmr = cdCstmr,
                 EditMode = editMode,
+                CautionMasterList = new List<CautionMasterModel>(),
                 CautionList = new List<CautionModel>()
             };
+
+            List<CautionMasterDTO> masterDtoList = this.DbContext.CautionMaster.GetCautionMasterList(cdKaisya, cdTenpo);
+
+            foreach (CautionMasterDTO dto in masterDtoList)
+            {
+                modelList.CautionMasterList.Add(new CautionMasterModel(dto));
+            }
 
             List<CautionDTO> dtoList = this.DbContext.Caution.GetCautionList(cdKaisya, cdTenpo, cdVcl, cdCstmr);
 
@@ -54,7 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return modelList;
         }
-        
+
         /// <summary>
         /// 留意事項を保存する
         /// </summary>
