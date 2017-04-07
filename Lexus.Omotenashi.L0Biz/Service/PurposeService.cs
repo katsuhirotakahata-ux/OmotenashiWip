@@ -336,6 +336,32 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.DdHkyotei = purpose.DdPModori;
             dto.TmHkyotei = purpose.TmPModori;
             dto.MjMem = purpose.MjMem;
+
+            dto.KbExtbirth = "0";
+            var yoyakuDate = DateTime.Parse(string.Format("{0}/{1}/{2}",
+                dto.DtYoyaku.Substring(0, 4), dto.DtYoyaku.Substring(4, 2), dto.DtYoyaku.Substring(6, 2)));
+            var cstmr = this.DbContext.CustomerDetails.GetCustomer(purpose.CdCstmr);
+            if (cstmr != null && !string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
+            {
+                var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(cstmr.CdKaisya, cstmr.CdDcstmr);
+                if (birth != null && IsBirthdayWithinOneWeek(birth, yoyakuDate))
+                {
+                    dto.KbExtbirth = "1";
+                }
+                else
+                {
+                    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
+                    foreach (var fbirth in list)
+                    {
+                        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
+                        {
+                            dto.KbExtbirth = "1";
+                            break;
+                        }
+                    }
+                }
+            }
+
             DbContext.PurposeRepository.UpdateReservationPurpose(dto);
         }
 
@@ -355,8 +381,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
 
-            if (purpose.CdMokutekiOld == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash &&
-                purpose.CdMokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
+            if (IsCarWashReservation(purpose.CdMokutekiOld) &&
+                !IsCarWashReservation(purpose.CdMokuteki))
             {
                 // 洗車予約のキャンセル
                 ServiceContext.ReceptionService.CarWashReservationCancel(
@@ -373,6 +399,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
             }
+        }
+
+        /// <summary>
+        /// 洗車予約を行う来店目的コードか判定します。
+        /// </summary>
+        /// <param name="mokutekiCd"></param>
+        /// <returns>洗車予約を行う来店目的コードの場合は true。</returns>
+        private bool IsCarWashReservation(string mokutekiCd)
+        {
+            if (mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash ||
+                mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
+            {
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -444,8 +485,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var ymd = dto.DdSeinen.Trim();
                 if (ymd.Length == 8 && ymd != "00000000")
                 {
-                    return string.Format("{0}/{1}/{2}",
-                        ymd.Substring(0, 4), ymd.Substring(4, 2), ymd.Substring(6, 2));
+                    if (ymd.Substring(0, 4) == "0000")
+                    {
+                        return string.Format("2000/{0}/{1}",
+                            ymd.Substring(4, 2), ymd.Substring(6, 2));
+                    }
+                    else
+                    {
+                        return string.Format("{0}/{1}/{2}",
+                            ymd.Substring(0, 4), ymd.Substring(4, 2), ymd.Substring(6, 2));
+                    }
                 }
             }
             return null;
