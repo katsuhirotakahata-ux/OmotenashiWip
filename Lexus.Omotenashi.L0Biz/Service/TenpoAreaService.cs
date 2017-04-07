@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -161,7 +162,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Argment Err (AC9L30311  tenpoCd)");
             }
-            
+
 
             // 店内エリアの空き情報を取得
             List<TenpoAreaDTO> list = new List<TenpoAreaDTO>();
@@ -244,6 +245,175 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             Log.Trace(string.Format("GetTableCapacity End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return tableCapacity;
+        }
+        #endregion
+
+        #region 店内空き情報取得（設定対象テーブル単位）
+        /// <summary>
+        /// 店内エリアの空き情報を取得して返却する（設定対象テーブル単位）
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>店内空きテーブルクラス</returns>
+        public TenpoAreaModel.AreaEmpty GetAreaEmpty(string kaisyaCd, string tenpoCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("GetTableCapacity TenpoAreaService Begin. kaisyaCd:{0}, tenpoCd:{1}"
+                        , kaisyaCd, tenpoCd));
+
+
+            // 入力チェック
+            if (string.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("Argment Err (AC9L30311  kaisyaCd)");
+            }
+            if (string.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("Argment Err (AC9L30311  tenpoCd)");
+            }
+
+            //受付アンドンの設定値を取得
+            SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.SEAT_NUMBERS);
+
+            if (setting == null)
+            {
+                //設定値取得エラー
+            }
+
+            //設定値の格納
+            var sortDataList = new List<TenpoAreaModel.SortData>();
+            String settingValue = setting.SettingValue;
+            var settingSeats = new List<int>();
+            string[] settingSeatAry = settingValue.Split(',');
+            foreach (string str in settingSeatAry)
+            {
+                var sortData = new TenpoAreaModel.SortData();
+                sortData.Seats = Int32.Parse(str);
+
+                sortDataList.Add(sortData);
+                settingSeats.Add(sortData.Seats);
+            }
+
+            // 店内エリアの空き情報を取得
+            List<TenpoEmptyAreaDTO> list = new List<TenpoEmptyAreaDTO>();
+            SqlTraceLog(LogDiv.SQL_START, "GetAreaEmpty");
+            list = this.DbContext.VisitorTable.GetAreaEmpty(kaisyaCd, tenpoCd, settingSeats);
+
+            //エリアコード毎に抽出されたテーブルの席数を保持する配列
+            var saveNoSeats = new Dictionary<string, List<int>>();
+
+            // 取得情報の格納
+            List<TenpoAreaModel.AreaEmptyData> areaEmptyDataList = new List<TenpoAreaModel.AreaEmptyData>();
+            foreach (TenpoEmptyAreaDTO dto in list)
+            {
+                // 要素数を取得
+                int count = areaEmptyDataList.Count;
+
+                //レコードの人掛数をエリア別にキャッシュ(人掛数が判別できるエリアのみ)
+                if (dto.NoPeople != 0)
+                {
+                    var seatsAry = new List<int>();
+                    if (!saveNoSeats.ContainsKey(dto.CdTarea))
+                    {
+                        saveNoSeats[dto.CdTarea] = seatsAry;
+                    }
+                    seatsAry = saveNoSeats[dto.CdTarea];
+                    seatsAry.Add(dto.NoPeople);
+                }
+
+                // 要素数が０の場合
+                if (count == 0)
+                {
+                    // 店内エリア情報クラスを新規に追加
+                    var tableData = new TenpoAreaModel.TableEmptyData
+                    {
+                        EmptyTable = dto.EmptyTable
+                    };
+                    var tableDataList = new List<TenpoAreaModel.TableEmptyData>();
+                    tableDataList.Add(tableData);
+                    var areaData = new TenpoAreaModel.AreaEmptyData
+                    {
+                        Cd = dto.CdTarea,
+                        Name = dto.MjTanameA,
+                        TableEmptyData = tableDataList.ToArray()
+                    };
+                    areaEmptyDataList.Add(areaData);
+                }
+                else
+                {
+                    var beforeData = areaEmptyDataList[count - 1];
+                    // 格納済みリストの末尾とデータが同じか判定
+                    if (beforeData.Cd == dto.CdTarea)
+                    {
+                        // テーブル情報クラスのみ格納
+                        var tableData = new TenpoAreaModel.TableEmptyData
+                        {
+                            EmptyTable = dto.EmptyTable
+                        };
+                        var tableDataToList = new List<TenpoAreaModel.TableEmptyData>();
+                        // 格納済みのテーブル情報クラスをリストに格納
+                        tableDataToList.AddRange(beforeData.TableEmptyData);
+                        // 追加テーブル情報をリストに格納
+                        tableDataToList.Add(tableData);
+                        // 店内エリア情報クラスへテーブル情報クラスを格納
+                        areaEmptyDataList[count - 1].TableEmptyData = tableDataToList.ToArray();
+                    }
+                    else
+                    {
+                        // 店内エリア情報クラスを新規に追加
+                        var tableData = new TenpoAreaModel.TableEmptyData
+                        {
+                            EmptyTable = dto.EmptyTable
+                        };
+                        var tableDataToList = new List<TenpoAreaModel.TableEmptyData>();
+                        tableDataToList.Add(tableData);
+                        var areaData = new TenpoAreaModel.AreaEmptyData
+                        {
+                            Cd = dto.CdTarea,
+                            Name = dto.MjTanameA,
+                            TableEmptyData = tableDataToList.ToArray()
+                        };
+                        areaEmptyDataList.Add(areaData);
+                    }
+                }
+
+            }
+
+            //エリア別に存在しない人掛数のテーブルを検知、nullを挿入
+            for (int i = 0; i < areaEmptyDataList.Count; i++)
+            {
+                var dataCache = areaEmptyDataList[i];
+                foreach (KeyValuePair<string, List<int>> pair in saveNoSeats)
+                {
+                    if (dataCache.Cd == pair.Key
+                        && dataCache.TableEmptyData.Length != sortDataList.Count)
+                    {
+                        var tableDataCache = dataCache.TableEmptyData;
+                        var replaceTableData = new List<TenpoAreaModel.TableEmptyData>();
+
+                        for (int j = 0; j < sortDataList.Count; j++)
+                        {
+                            if (sortDataList[j].Seats != pair.Value[j])
+                            {
+                                replaceTableData.Add(null);
+                                continue;
+                            }
+                            replaceTableData.Add(tableDataCache[0]);
+                            Array.Clear(tableDataCache, 1, 1);
+                        }
+                        areaEmptyDataList[i].TableEmptyData = replaceTableData.ToArray();
+                    }
+                }
+            }
+
+
+            var areaEmpty = new TenpoAreaModel.AreaEmpty();
+            areaEmpty.AreaEmptyData = areaEmptyDataList.ToArray();
+            areaEmpty.Result = (int)ErrCode.OK;
+            areaEmpty.SortData = sortDataList.ToArray();
+
+            Log.Trace(string.Format("GetAreaEmpty End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return areaEmpty;
         }
         #endregion
 
