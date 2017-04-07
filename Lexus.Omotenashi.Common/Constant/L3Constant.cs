@@ -971,6 +971,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string NONE = "0";
             }
+            #endregion
 
         }
 

@@ -349,7 +349,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("GROUP BY");
             sb.AppendLine("  T1.CD_TAREA, T1.MJ_TANAMEA, T1.NO_PEOPLE, T1.NO_RANDON, T1.KB_DISPCAPA");
             sb.AppendLine("ORDER BY");
-            sb.AppendLine("  NO_RANDON, NO_PEOPLE");
+            sb.AppendLine("  NO_RANDON, CD_TAREA, NO_PEOPLE");
 
 
             cmd.CommandText = sb.ToString();
