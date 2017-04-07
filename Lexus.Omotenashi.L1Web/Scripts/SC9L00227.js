@@ -404,6 +404,9 @@ SC9L00227.setRaitenDateTime = function(purposeData) {
       var minuts = purposeData.TmRaiten.substr(2, 4);
       $('.raitendatetime-time').text(hour + ':' + minuts);
     }
+    if (OC9L00229 && typeof (OC9L00229.updateBirthdayMark) == 'function') {
+      OC9L00229.updateBirthdayMark(purposeData.DdRaiten);
+    }
   }
 };
 

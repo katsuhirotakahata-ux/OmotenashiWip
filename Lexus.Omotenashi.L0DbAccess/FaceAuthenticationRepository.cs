@@ -624,7 +624,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("                AND CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("                AND KB_ZYOUTAI IN (:KB_ZYOUTAI_0, :KB_ZYOUTAI_4) ");
                 sql.AppendLine("                AND KB_SAKUJYO = :KB_SAKUJYO ");
-                sql.AppendLine("                AND DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
+                sql.AppendLine("                AND DT_KAOTUTI >= :DT_KAOTUTI_ST ");
                 sql.AppendLine("          ) T2 ");
                 sql.AppendLine("         ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
                 sql.AppendLine("      WHERE T2.SORT_ODR = 1  ");
@@ -661,7 +661,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
                 command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
                 command.Add(":DT_KAOTUTI_ST", stData);
-                command.Add(":DT_KAOTUTI_ED", edDate);
                 command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
 
                 command.Add(":DT_KENTI_ST", DateTime.Today);

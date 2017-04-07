@@ -349,6 +349,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " DD_HKYOTEI = :DD_HKYOTEI, "
               + " TM_HKYOTEI = :TM_HKYOTEI, "
               + " MJ_MEM = :MJ_MEM, "
+              + " KB_EXTBIRTH = :KB_EXTBIRTH, "
               + " DT_KOSIN = SYSDATE, "
               + " CD_KSNSYA = :CD_KSNSYA, "
               + " CD_KSNKINO = :CD_KSNKINO "
@@ -364,6 +365,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DD_HKYOTEI", dto.DdHkyotei ?? string.Empty);
             command.Add(":TM_HKYOTEI", dto.TmHkyotei ?? string.Empty);
             command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
+            command.Add(":KB_EXTBIRTH", dto.KbExtbirth ?? string.Empty);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
