@@ -39,24 +39,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string DtSgyoed { get; set; }
 
         /// <summary>
-        /// 受付時戻り予定日時
-        /// </summary>
-        public string DtUmodori { get; set; }
-
-        /// <summary>
         /// 代車名
         /// </summary>
         public string MjDaisyame { get; set; }
 
         /// <summary>
-        /// 受付時待ち外出区分
-        /// </summary>
-        public string KbUmatigaisyutu { get; set; }
-
-        /// <summary>
         /// 洗車待ち時間
         /// </summary>
         public string WashWaitTime { get; set; }
+
+        /// <summary>
+        /// 予約時刻(hh:mm)
+        /// </summary>
+        public string TmYoyaku { get; set; }
 
         /// <summary>
         /// 改行コードを表示用に修正した予約内容を返す

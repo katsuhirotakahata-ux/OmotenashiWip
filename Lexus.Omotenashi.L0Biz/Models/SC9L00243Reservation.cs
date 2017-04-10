@@ -17,9 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdYoyaku { get; set; }
 
         /// <summary>
-        /// 予約時刻(hh:mm)
+        /// 来店通知来店目的名称
         /// </summary>
-        public string TmYoyaku { get; set; }
+        public string MjUmokuteki { get; set; }
 
         /// <summary>
         /// 来店時刻(hh:mm)
@@ -37,6 +37,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string ModeM { get; set; }
 
         /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        public string KbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定日時
+        /// </summary>
+        public string DtUmodori { get; set; }
+
+        /// <summary>
+        /// 待ち外出表示有無
+        /// </summary>
+        public bool IsWaitOutView { get; set; }
+
+        /// <summary>
         /// 明細部
         /// </summary>
         public List<SC9L00243ReservationDetail> Detail { get; set; }
@@ -44,32 +59,52 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 明細部から予約内容を取得する
         /// </summary>
+        /// <returns>予約内容</returns>
         public string GetYoyakuNaiyou()
         {
 
+            // TODO:Oike-予約内容はVIEWから取得する
+
             StringBuilder sb = new StringBuilder();
 
-            if (Detail != null)
+            foreach (SC9L00243ReservationDetail detail in Detail)
             {
-                foreach (SC9L00243ReservationDetail detail in Detail)
+                if (sb.Length > 0)
                 {
-                    if (sb.Length > 0)
-                    {
-                        sb.Append("/");
-                    }
-                    if (detail.CdUmokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
-                    {
-                        sb.Append(detail.MjUmokuteki);
-                    }
-                    else
-                    {
-                        // その他だけは来店目的名称ではなく「その他」固定
-                        sb.Append("その他");
-                    }
+                    sb.Append("/");
+                }
+                if (detail.CdUmokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
+                {
+                    sb.Append(detail.MjUmokuteki);
+                }
+                else
+                {
+                    // その他だけは来店目的名称ではなく「その他」固定
+                    sb.Append("その他");
                 }
             }
 
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// 来店目的にサービスが含まれるかどうかを判定する
+        /// </summary>
+        /// <returns>true/false</returns>
+        public bool ConteintsService()
+        {
+
+            bool result = false;
+            foreach (SC9L00243ReservationDetail detail in Detail)
+            {
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(detail.CdUmokuteki))
+                {
+                    result = true;
+                    break;
+                }
+            }
+
+            return result;
         }
     }
 }
