@@ -40,7 +40,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CautionRepository.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
+    <Compile Include="DTO\TenpoFloorDTO.cs" />
+    <Compile Include="DTO\TecyaServiceDTO.cs" />
+    <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
+    <Compile Include="DTO\GoyomeiDTO.cs" />
+    <Compile Include="DTO\TransferOfDTO.cs" />
+    <Compile Include="DTO\OtherMokutekiMasterDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
@@ -48,11 +55,28 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
+    <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
+    <Compile Include="GoyomeiRepository.cs" />
+    <Compile Include="Interface\ICautionRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
+    <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
+    <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
+    <Compile Include="Interface\IReservationRepository.cs" />
+    <Compile Include="Interface\ITenpoFloorRepository.cs" />
+    <Compile Include="Interface\SC9L00243Repository.cs" />
+    <Compile Include="Interface\ISC9L00225Repository.cs" />
+    <Compile Include="Interface\ISC9L00242Repository.cs" />
+    <Compile Include="Interface\ITransferOfRepository.cs" />
+    <Compile Include="ReservationRepository.cs" />
+    <Compile Include="TransferOfRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
+    <Compile Include="PurposeRepository.cs" />
     <Compile Include="ReceptionRepository.cs" />
+    <Compile Include="TenpoFloorRepository.cs" />
+    <Compile Include="SC9L00243Repository.cs" />
+    <Compile Include="SC9L00242Repository.cs" />
     <Compile Include="VehicleWashRepository.cs" />
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="VehicleWashReservationRepository.cs" />
@@ -145,6 +169,8 @@
     <Compile Include="TenpoAreaRepository.cs" />
     <Compile Include="VisitorChipRepository.cs" />
     <Compile Include="VisitorRepository.cs" />
+    <Compile Include="SC9L00225Repository.cs" />
+    <Compile Include="DetailCommonHeaderRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

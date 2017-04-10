@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -24,10 +25,33 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// 呈茶実績登録
         /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        int SetJisseki(CommonParameter cp, ServingResultInfo arg);
+
+        /// <summary>
+        /// 呈茶実績登録(変更前)
+        /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="arg"></param>
         /// <returns></returns>
         int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
+
+
+        /// <summary>
+        /// 呈茶実績取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="getCnt"></param>
+        /// <returns></returns>
+        //TeicyaActual[] GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt);
+        List<TeicyaActual> GetTeicyaActual(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, int getCnt);
+
+
     }
 }

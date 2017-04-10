@@ -58,6 +58,8 @@
     <Compile Include="Models\UserInfoUnitTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\CreateReservationServiceUnitTest.cs" />
+    <Compile Include="Service\NotifyVisitService.cs" />
+    <Compile Include="Service\TenpoFloorServiceUnitTest.cs" />
     <Compile Include="Service\GeneralNotificationServiceUnitTest.cs" />
     <Compile Include="Service\GetCustomerDisplayNameServiceUnitTest.cs" />
     <Compile Include="Service\GetReservationListServiceUnitTest.cs" />
@@ -70,6 +72,7 @@
     <Compile Include="Service\LoginServiceUnitTest.cs" />
     <Compile Include="Service\NotificationHistoryServiceUnitTest.cs" />
     <Compile Include="Service\ReservationsCustomerServiceUnitTest.cs" />
+    <Compile Include="Service\IC9L20101UnitTest.cs" />
     <Compile Include="Service\VehicleWashServiceUnitTest.cs" />
     <Compile Include="Util\ConvUtilTest.cs" />
   </ItemGroup>

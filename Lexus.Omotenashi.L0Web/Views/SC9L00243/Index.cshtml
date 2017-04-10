@@ -1,0 +1,125 @@
+﻿@*来店詳細(SC9L00243)*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00243Model
+@using Lexus.Omotenashi.L0Biz.Models;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>来店詳細</title>
+
+    <!-- CSS -->
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00243.css?201704041200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css")" />
+
+    <!-- script -->
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243.js?201704041200")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703271000")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201703271000")"></script>
+    <script>
+        // 引数退避
+        SC9L00243.rttId = @Model.CdRtt;
+        SC9L00243.chipNo = @Model.ChipNo;
+        SC9L00243.backUrl = '@Model.BackUrl';
+        SC9L00243.modeM = '@Model.ModeM';
+        SC9L00243.modeD ='@Model.ModeD';
+        SC9L00243.modeG = '@Model.ModeG';
+        SC9L00243.modeT = '@Model.ModeT';
+        SC9L00243.modeR = '@Model.ModeR';
+        SC9L00243.modeC = '@Model.ModeC';
+
+        // 予約ID
+        SC9L00243.yoyakuCd = @Model.Reservation.CdYoyaku;
+        // 顧客ID
+        SC9L00243.cstmrCd = @Model.CstmrCd;
+        // 車両ID
+        SC9L00243.vclCd = @Model.VclCd;
+        // 会社ID
+        SC9L00243.kaisyaCd = '@Model.CdKaisya';
+        // 店舗ID
+        SC9L00243.tenpoCd = '@Model.CdTenpo';
+
+        // パス
+        SC9L00228.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00228")';
+        SC9L00242.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00242")');
+        SC9L00243.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00243")';
+        SC9L00243.teicyaControllerPath = '@Url.Content(WebUtil.PathPrefix + "/OC9L00216")';
+        SC9L00243.noPhotoPath = '@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")';
+
+        // 呈茶実績
+        SC9L00243.teicyaJsonObj = @Html.Raw(@Model.InitTeicyaJsonData)
+
+        // 来店者情報、呈茶情報やり取り用
+        SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
+        
+        // ご用命、申し送り、留意事項読み込み
+        SC9L00243.loadAll(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.modeG, SC9L00243.modeT, SC9L00243.modeR);
+
+    </script>
+
+    <style>
+        body {
+            background-image: url(../Image/background1.png);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- Overlay -->
+    <div id="overlay"></div>
+    <!-- End Overlay -->
+
+    <!-- MainArea -->
+    <div id="mainArea" class="main">
+
+        <!-- 詳細画面共通ヘッダ -->
+        <div id="reservation-information">
+            @Html.Partial("_OC9L00229", Model.DetailCommonHeader)
+        </div>
+
+        <div id="reservation-information-details" class="height810">
+            <div id="reservation-information-detailsbox04">
+                <div class="detailsbox-reservation">
+                    @Html.Partial("_SC9L00243_Reservation", Model.Reservation)
+                </div>
+                <div class="detailsbox-comstore">
+                    @Html.Partial("_SC9L00243_Comstore", Model.Comstore)
+                </div>
+                <div class="detailsbox-tea">
+                    @Html.Partial("_SC9L00243_Teicya", Model.Teicya)
+                </div>
+            </div>
+            <div id="reservation-information-detailsbox03">
+                <!-- ご用命・申送り・留意事項 ローディング-->
+                <div id="rightInfoLoading" class="SC9L00243_Loading">
+                    <img class="SC9L00243_LoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+                </div>
+                @Html.Partial("_OC9L00230")
+            </div>
+        </div>
+        <div id="detailsbox-btn">
+            <div id="btnCancel" class="btn-box-left">キャンセル</div>
+            <div id="btnRegist" class="btn-box-right">登　録</div>
+        </div>
+    </div>
+</body>
+</html>

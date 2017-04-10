@@ -237,6 +237,17 @@
   height: 160px;
   padding-top: 10px;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.reservation-chip-swipe-area {
+  position: absolute;
+  top: 0px;
+  left: 19px;
+  width: 1808px;
+  height: 160px;
+  -ms-touch-action: none;
+  touch-action: none;
 }
 .schedule-chip {
   border-color: rgb(0, 0, 0);
@@ -260,154 +271,256 @@
   box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
+/*リスト*/
+#chip-list-border{
+	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-weight: 500;
+}
+.schedule-chip.active {
+	background-image: url(../Image/chipList_active.jpg);
+	background-repeat: no-repeat;
+	background-color: #665326;
+}
+#chip-list-border .fCYellow {
+	color: #fed100;
+}
+
+/*時刻*/
 .chip-date {
   border-style: solid;
-  border-right-width: 2px;
-  border-color: rgba(255, 255, 255, 0.302);
-  float: left;
-  width: 134px;
-  height: 134px;
-  text-align: center;
+  border-color: rgba(255, 255, 255, 0.3);
+	float: left;
+	width: 180px;
+	height: 134px;
+	text-align: center;
+	border-right-width: 1px;
+	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
 .chip-time {
-  color: rgb(255, 255, 255);
-  font-size: 32px;
-  padding-top: 43px;
+	font-size: 48px;
+	padding-top: 38px;
+	letter-spacing: 5px;
 }
 
+/*お客様情報*/
 .chip-okyakusama {
   border-style: solid;
-  border-right-width: 2px;
-  border-color: rgba(255, 255, 255, 0.302);
-  float: left;
-  width: 600px;
-  height: 134px;
-  padding-left: 10px;
-}
-.chip-meiginin-name {
-  font-size: 32px;
-}
-.chip-siyosya-name {
-  font-size: 22px;
+  border-color: rgba(255, 255, 255, 0.3);
+	float: left;
+	width: 618px;
+	height: 134px;
+	padding: 0 40px;
+	border-right-width: 1px;
+	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
 .chip-okyakusama-name {
-  color: rgb(255, 255, 255);
-  text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
-  height: 91px;
+    height: 90px;
+	padding-top: 6px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
-.chip-okyakusama-numberPlate {
-  height: 43px;
-  font-size: 22px;
-  float: left;
+.chip-meiginin-name {
+	float: left;
+	width: 284px;
 }
-.chip-car-syamei {
-  padding-top: 16px;
-  width: 287px;
+  .chip-meiginin-name .chip-kana {
+    width: 284px;
+  }
+  .chip-meiginin-name .chip-shimei {
+    width: 284px;
+  }
+  .chip-meiginin-name .chip-shimei-name {
+    max-width: 243px;
+  }
+.chip-meiginin-name-side {
+	float: left;
+	width: 251px;
+}
+  .chip-meiginin-name-side .chip-kana {
+    width: 251px;
+  }
+  .chip-meiginin-name-side .chip-shimei {
+    width: 251px;
+  }
+  .chip-meiginin-name-side .chip-shimei-name {
+    max-width: 220px;
+  }
+.chip-meiginin-name-full {
+	float: left;
+	width: 535px;
+}
+  .chip-meiginin-name-full .chip-kana {
+    width: 535px;
+  }
+  .chip-meiginin-name-full .chip-shimei {
+    width: 535px;
+  }
+  .chip-meiginin-name-full .chip-shimei-name {
+    max-width: 504px;
+  }
+.chip-kana {
+	height: 24px;
+	font-size: 21px;
+	line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-shimei {
+	height: 53px;
+	line-height: 53px;
+}
+.chip-shimei-name {
+	font-size: 39px;
+	height: 53px;
+	line-height: 53px;
+	letter-spacing: 2px;
   float: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-shimei span {
+	font-size: 20px;
+	padding-left: 10px;
+}
+.chip-car-position {
+	float: left;
+	width: 284px;
+	height: 43px;
+	font-size: 31px;
+	color: #daba24;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .chip-car-number {
-  float: left;
-  padding-top: 16px;
-  width: 188px;
-}
-.car-number {
-  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-  font-size: 38px;
-  width: 113px;
-  height: 43px;
-  font-weight: 600;
+	float: left;
+	width: 251px;
+	height: 43px;
+	font-size: 25px;
+	padding-top: 8px;
+	text-align: right;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 
+/*車情報*/
+.chip-carinfo {
+	float: left;
+	width: 380px;
+	height: 134px;
+	padding: 0 15px 0 35px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+.chip-carinfo-model-box{
+	height: 74px;
+}
+.chip-carinfo-model {
+	float: left;
+	width: 244px;
+	height: 70px;
+	font-size: 48px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-carinfo-color {
+	float: left;
+	width: 84px;
+	height: 70px;
+	font-size: 34px;
+	text-align: right;
+	padding-top: 10px;
+  white-space: nowrap;
+}
+.chip-carinfo-number-box {
+	float: left;
+	width: 328px;
+	height: 60px;
+	font-size: 26px;
+}
+.chip-carinfo-number01 {
+	float: left;
+	width: 184px;
+	height: 60px;
+	padding-top: 22px;
+	letter-spacing: 1px;
+  white-space: nowrap;
+}
+.chip-carinfo-number02 {
+	float: left;
+	width: 144px;
+	height: 60px;
+	font-size: 50px;
+	letter-spacing: 5px;
+	text-align: right;
+	padding-right: 5px;
+}
+
+/*車状況*/
 .chip-content {
   border-style: solid;
-  border-right-width: 2px;
-  border-color: rgba(255, 255, 255, 0.302);
-  width: 440px;
-  height: 134px;
-  float: left;
-  padding-left: 10px;
-  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.3);
+	width: 380px;
+	height: 134px;
+	float: left;
+	padding: 0 30px 0 15px;
+	overflow: hidden;
+	border-right-width: 1px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
 .chip-work {
-  font-size: 22px;
-  height: 91px;
+	height: 74px;
 }
-  .chip-work div {
-    float: left;
-  }
+.chip-work-state {
+	float: left;
+	width: 270px;
+	height: 70px;
+	font-size: 48px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-work-state-side {
+	float: left;
+	width: 64px;
+	height: 70px;
+	font-size: 28px;
+	padding-top: 20px;
+}
 .chip-loaner {
-  height: 43px;
-  font-size: 17px;
+	float: left;
+	width: 335px;
+	height: 60px;
+	font-size: 20px;
+	padding-top: 16px;
 }
-.chip-title {
-  margin-top: 15px;
-  font-size: 17px;
-  float: left;
-  height: 85px;
-}
-.chip-daisya {
-  margin-top: 50px;
-  float: left;
-  height: 85px;
-}
-.chip-responsible-title {
-  float: left;
-  width: 142px;
-  height: 134px;
-  padding-left: 10px;
-}
-.chip-tenpo-name {
-  font-size: 22px;
-  height: 46px;
-  text-align: left;
-}
-.chip-sc {
-  height: 44px;
-  font-size: 22px;
+.chip-loaner span {
+	font-size: 32px;
 }
 
-.chip-responsible {
-  border-style: solid;
-  border-right-width: 2px;
-  border-color: rgba(255, 255, 255, 0.302);
-  float: left;
-  width: 301px;
-  height: 134px;
-}
-.chip-service {
-  height: 44px;
-  font-size: 22px;
-}
-
+/*アイコン*/
 .chip-icons {
-  margin-left: 10px;
-  float: left;
-  width: 26px;
-  height: 134px;
+	float: left;
+	width: 284px;
+	height: 134px;
+	margin-left: 0;
+	padding: 0 36px 0 40px;
 }
-.chip-consideration {
-  width: 26px;
-  height: 26px;
-  margin-bottom: 1px;
+.chip-icons .chip-icons-list {}
+.chip-icons .chip-icons-list li {
+	float: left;
+	width: 65px;
+	height: 65px;
+	margin: 0 4px 4px 0;
 }
-.chip-vip {
-  width: 26px;
-  height: 26px;
-  margin-bottom: 1px;
-}
-.chip-eCare {
-  width: 26px;
-  height: 26px;
-  margin-bottom: 1px;
-}
-.chip-todo {
-  width: 26px;
-  height: 26px;
-  margin-bottom: 1px;
-}
-.chip-anniversary {
-  width: 26px;
-  height: 26px;
+.chip-icons .chip-icons-list li img {
+	border-radius: 4px;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	box-shadow: 0px 1px 2px 1px #555;
+	-moz-box-shadow: 0px 1px 2px 1px #555;
+	-webkit-box-shadow: 0px 1px 2px 1px #555;
 }
 
 .chip-button {
@@ -638,6 +751,19 @@
     clear: both;
   }
 
+#graph-data-button {
+  float: left;
+  background-image: url("../Image/data.png");
+  background-size: 100% 100%;
+  width: 150px;
+  height: 88px;
+  margin-top: 29px;
+  margin-left: 125px;
+  padding-top: 12px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
 /* 予約詳細画面固有スタイル */
 .details-dialog-popup {
   display: none;
@@ -696,3 +822,65 @@
 #del-cancel {
   float: left;
 }
+
+.chip-reaction-red {
+	position: absolute;
+	top: 0px;
+	left: -111px;
+	width: 130px;
+}
+  .chip-reaction-red .chip-reaction-red-delete {
+    float: left;
+    width: 111px;
+    height: 160px;
+    font-size: 29px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    padding-top: 66px;
+    background-image: url(../Image/reaction_button_red_bg02.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    text-shadow: 1px 2px 2px rgba(85, 9, 6, 0.9);
+  }
+  .chip-reaction-red .chip-reaction-red-button {
+    float: left;
+    width: 19px;
+    height: 160px;
+    background-image: url("../Image/reaction_button_red.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+.chip-reaction-blue {
+  position: absolute;
+  top: 0px;
+  right: -900px;
+}
+  .chip-reaction-blue .chip-reaction-blue-button {
+    float: left;
+    width: 19px;
+    height: 160px;
+    background-image: url("../Image/reaction_button_blue.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+  .chip-reaction-blue .chip-reaction-blue-raiten {
+    float: left;
+    width: 900px;
+    height: 160px;
+    font-size: 29px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    background-image: url(../Image/reaction_button_blue_bg01.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    text-shadow: 1px 2px 2px rgba(32, 49, 109, 0.9);
+    cursor: pointer;
+  }
+  .chip-reaction-blue .chip-reaction-blue-raitentext {
+    width: 110px;
+    height: 160px;
+    line-height: 160px;
+  }

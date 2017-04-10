@@ -1,0 +1,114 @@
+﻿using System;
+using System.Text;
+using System.Collections.Generic;
+using System.Security;
+using System.IO;
+using System.Xml.Serialization;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Lexus.Omotenashi;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models;
+
+namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
+{
+
+
+    [TestClass]
+    public class IC9L20101UnitTest
+    {
+        //送信XMLのテンプレート
+        string paraxml = @"<?xml version=""1.0"" encoding=""utf-16""?>
+<Request xmlns:xsd=""http://www.w3.org/2001/XMLSchema"" xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"">
+  <Head>
+    <TransmissionDate>{4}</TransmissionDate>
+  </Head>
+  <Detail>
+    <DdKenchi>{4}</DdKenchi>
+    <CdKaisya>02</CdKaisya>
+    <CdTenpo>108</CdTenpo>
+    <CdHanbaitn>24765</CdHanbaitn>
+    <CdKamera>A</CdKamera>
+    <NoRikush>{0}</NoRikush>
+    <NoSyasyu>{1}</NoSyasyu>
+    <NoGyotai>{2}</NoGyotai>
+    <NoSeiri>{3}</NoSeiri>
+    <KbSyasyu>1</KbSyasyu>
+    <KbInOut>1</KbInOut>
+    <VclPicNm>a.jpg</VclPicNm>
+  </Detail>
+</Request>";
+
+
+        [TestMethod]
+        public void TestKyakuzokusei()
+        {
+            var srv = new Lexus.Omotenashi.L2Web.WebService.WebServices();
+
+            srv.FUNC_ID_RECV_NUMBER = "UNIT_TEST";
+
+            var target = new List<string[]>();
+            target.Add(new string[] { "1", "060700072", "尾張小牧", "335", "ち", "0707" });
+            target.Add(new string[] { "2", "090600030", "名古屋", "333", "ね", "0414" });
+            target.Add(new string[] { "3", "140500106", "名古屋", "330", "ゆ", "9630" });
+            target.Add(new string[] { "4", "120100116", "岡崎", "330", "さ", "4345" });
+            target.Add(new string[] { "5", "100300044", "名古屋", "336", "ひ", "0617" });
+            target.Add(new string[] { "6", "091100090", "名古屋", "330", "ち", "1895" });
+            target.Add(new string[] { "7", "100300098", "豊田", "330", "の", "1222" });
+            target.Add(new string[] { "8", "060700013", "三河", "332", "の", "5050" });
+            target.Add(new string[] { "9", "080300046", "名古屋", "334", "そ", "2112" });
+            target.Add(new string[] { "10", "080700001", "大阪", "330", "る", "3993" });
+            target.Add(new string[] { "11", "050800017", "名古屋", "346", "さ", "0345" });
+            target.Add(new string[] { "12", "050900029", "品川", "339", "ら", "1031" });
+            target.Add(new string[] { "13", "050800009", "名古屋", "337", "り", "0020" });
+            target.Add(new string[] { "14", "050400919", "名古屋", "333", "ぬ", "8888" });
+            target.Add(new string[] { "15", "050800002", "名古屋", "331", "て", "8998" });  //  ai客だけど車がJのみ
+            target.Add(new string[] { "151", "J01193624", "名古屋", "539", "せ", "0118" }); //　Jのみ担当無し
+            target.Add(new string[] { "152", "J00405219", "名古屋", "300", "め", "2515" }); //　Jのみ担当あり
+            target.Add(new string[] { "17", "", "名古屋", "333", "あ", "0817" });           //　新規
+            target.Add(new string[] { "12", "050900033", "名古屋", "342", "り", "0919" });
+            target.Add(new string[] { "12", "050900042", "春日井", "310", "さ", "0291" });
+            target.Add(new string[] { "12", "050900043", "春日井", "310", "す", "0755" });
+            target.Add(new string[] { "12", "051000031", "名古屋", "304", "つ", "4821" });
+            target.Add(new string[] { "12", "051000033", "名古屋", "335", "さ", "0529" });
+            target.Add(new string[] { "12", "051000044", "名古屋", "339", "も", "1129" });
+            target.Add(new string[] { "12", "051000048", "尾張小牧", "363", "と", "0011" });
+            target.Add(new string[] { "12", "051000008", "名古屋", "349", "ら", "1211" });
+
+            foreach (var t in target)
+            {
+                Assert.IsNotNull(srv.IC9L20101(string.Format(paraxml, t[2], t[3], t[4], t[5], DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))));
+            }
+
+        }
+
+        [TestMethod]
+        public void TestKyakuzokusei2()
+        {
+            var srv = new Lexus.Omotenashi.L2Web.WebService.WebServices();
+
+            srv.FUNC_ID_RECV_NUMBER = "UNIT_TEST";
+
+            var target = new List<string[]>();
+            target.Add(new string[] { "12", "051000008", "名古屋", "349", "ら", "1211" });
+
+            foreach (var t in target)
+            {
+                Assert.IsNotNull(srv.IC9L20101(string.Format(paraxml, t[2], t[3], t[4], t[5], DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))));
+            }
+
+        }
+
+
+        [TestMethod]
+        public void TestKyakuzokusei3()
+        {
+            var context = new L0ServiceContext("UNIT_TEST2");
+            var srv = new Lexus.Omotenashi.L0Biz.Service.NotifyVisitInfomationService(context);
+
+            Assert.IsNotNull( srv.Leave(699,DateTime.Now,"0" ));
+
+        }        
+    
+    }
+}

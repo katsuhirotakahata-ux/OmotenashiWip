@@ -282,6 +282,62 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// お客様チップを作成、削除、復元する（作成時の行先指定）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="operationKb"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="CstmrCd"></param>
+        public int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal RttCd, decimal CstmrCd, string tAreaCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("SetVisitorChip Begin. kaisyaCd:{0}, tenpoCd:{1}, operationKb:{2}, RttCd:{3}, CstmrCd:{4}, tAreaCd:{5}"
+                                    , kaisyaCd, tenpoCd, operationKb, RttCd, CstmrCd, tAreaCd));
+
+            var ret = (int)ErrCode.OK;
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+            if (String.IsNullOrEmpty(operationKb))
+                throw new ArgumentException("Argment Err (operationKb)");
+
+            switch (operationKb)
+            {
+                case OPERATION.CREATE:  //作成
+                    if (!GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd))
+                    { //存在確認
+                        SetChipCre_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd, tAreaCd);
+                    }
+                    if (!GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd))
+                    { //存在確認
+                        SetChipCre_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                    }
+                    break;
+                case OPERATION.DELETE:  //削除
+                    var KbDelete = "2";
+                    SetUpdateChip(kaisyaCd, tenpoCd, RttCd, KbDelete);
+                    break;
+                case OPERATION.RESTORE: //復元
+                    var KbRestore = "0";
+                    SetUpdateChip(kaisyaCd, tenpoCd, RttCd, KbRestore);
+                    break;
+                default:
+                    // 設定エラー
+                    throw new ArgumentException("Argment Err (oparationKb:" + operationKb + ")");
+            }
+
+            Log.Trace(string.Format("SetVisitorChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+
+        /// <summary>
         /// お客様チップ作成 来店者_店内情報テーブル
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -297,6 +353,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                                " tenpoCd:" + tenpoCd +
                                                                " RttCd:" + RttCd.ToString() + 
+                                                               " CstmrCd:" + CstmrCd.ToString());
+        }
+
+        /// <summary>
+        /// お客様チップ作成 来店者_店内情報テーブル(行先指定）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="CstmrCd"></param>
+        /// <param name="tAreaCd"></param>
+        private void SetChipCre_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd, string tAreaCd)
+        {
+            // チップデータを作成する
+            var cnt = this.DbContext.VisitorChipRepository.SetCreateChip_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd, tAreaCd);
+            if (cnt <= 0)
+                throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L310T " +
+                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                               " tenpoCd:" + tenpoCd +
+                                                               " RttCd:" + RttCd.ToString() +
+                                                               " tAreaCd:" + tAreaCd +
                                                                " CstmrCd:" + CstmrCd.ToString());
         }
 
@@ -363,6 +440,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             bool ret = this.DbContext.VisitorChipRepository.GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd);
             return ret;
         }
+
+
+        /// <summary>
+        /// コピーチップを削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipno"></param>
+        /// <returns></returns>
+        public int DelVisitorCopyChip(CommonParameter cp, decimal rttCd, decimal chipno) 
+        { 
+            Log.Trace(cp.TraceProgress("SetChipDataMerge"));
+            int cnt = DbContext.VisitorChipRepository.DeleteChildChip(cp.cdKaisya, cp.cdTenpo, rttCd, chipno);
+            if (cnt == 0) 
+            {
+                throw new ApplicationException(string.Format("CopyChip Delete Err pram=[rtt:{0}, chipno:{1}]", rttCd, chipno));
+            }
+            return 0;
+        }
+
 
         #region "ログ出力"
         /// <summary>

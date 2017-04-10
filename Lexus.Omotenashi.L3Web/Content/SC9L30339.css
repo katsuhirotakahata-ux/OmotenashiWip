@@ -1,0 +1,117 @@
+﻿.timeDlg {
+    padding: 1px;
+    background-color: silver;
+    font-size: 30px;
+}
+
+.timeDlg .dlgContent * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.timeDlg .ui-dialog-titlebar {
+    padding: .35em 1em .2em 1em;
+    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    border-radius: 0;
+    border: 0; 
+    color: #FFF;
+}
+
+.timeDlg .ui-dialog-title {
+    width: 100%;
+    text-align: center;
+    text-shadow: 1px 1px 2px #999;
+}
+
+.timeDlg .ui-dialog-titlebar-close {
+    display: none;
+}
+
+.timeDlg .ui-dialog-content {
+    padding: .3em 1em .7em 1em;
+    background-color: #888;
+}
+
+.timeDlg .drumroll{
+    width: 400px;
+    height: 300px;
+    margin: 9px auto;
+    position: relative;
+    box-sizing: content-box;
+    background-color: #DDD;
+    background-image: url(../Image/SC9L30339/visitdate_select.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    border: 3px solid #DDD;
+    border-radius: 20px;
+    color: #000;
+    overflow: hidden;
+    -ms-user-select: none;
+}
+
+.timeDlg ul.day {
+    width:200px;
+    left: 30px;
+}
+.timeDlg ul.hour {
+    width:70px;
+    left: 230px;
+}
+.timeDlg ul.min {
+    width:70px;
+    left: 300px;
+}
+
+.timeDlg .drumroll .ans {
+    width: 100%;
+    height: 60px;
+    z-index: 1;
+    position: absolute;
+    top: 120px;
+    background-image: url(../Image/SC9L30339/visitdate_select_check.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.timeDlg .ui-dialog-buttonpane{
+    margin: 0;
+    padding: 0;
+    padding-bottom: .3em;
+    background-color: #888;
+    border: 0;
+}
+
+.timeDlg .ui-dialog-buttonset {
+    width: 100%;
+    margin: 0;
+}
+
+.timeDlg .ui-dialog-buttonset .ui-button{
+    width: 40%;
+    margin-left: 5%;
+    margin-right: 5%;
+    line-height: 30px;
+    padding: .4em 1em;
+    background-color: #888;
+    background-image: url(../Image/button_blue.png);
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: 100% 100%;
+    border-radius: 10px;
+    border: 0;
+    color: #FFF;
+    text-shadow: 1px 1px 2px #999;
+}
+
+.timeDlg .ui-dialog-buttonset .ui-button:first-child {
+    float:left;
+}
+.timeDlg .ui-dialog-buttonset .ui-button:nth-child(2) {
+    float:right;
+}
+
+.ui-widget-overlay {
+    background-color:rgba(0,0,0,0.7); 
+    opacity:1;
+}

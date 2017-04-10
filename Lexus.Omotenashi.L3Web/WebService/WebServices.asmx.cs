@@ -171,6 +171,18 @@ namespace Lexus.Omotenashi.L3Web.WebService
                                                                                   xmlData.Detail.Index,
                                                                                   xmlData.Detail.Size,
                                                                                   xmlData.Head.TransmissionDate);
+
+                // ResponseXML生成
+                resData = l3ServiceContext.IC9L30327Service.CreateResponseXml(resultCode, message, tCustomerList, rcvTime, xmlData);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30327ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                    //Log.Info(writer.ToString());
+                }
             }
             catch (WebServiceException wex)     // 引数エラー
             {
@@ -189,19 +201,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 resultCode = WebServiceUtil.SystemError;
                 message = e.Message;
                 Log.Error(e.Message);
-            }
-
-
-            // ResponseXML生成
-            resData = l3ServiceContext.IC9L30327Service.CreateResponseXml(resultCode, message, tCustomerList, rcvTime, xmlData);
-
-            using (StringWriter writer = new StringWriter())
-            {
-                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30327ResponseXmlData));
-                outXml.Serialize(writer, resData);
-                // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                //Log.Info(writer.ToString());
             }
 
             Log.Trace("エリア内顧客情報一覧取得 終了");

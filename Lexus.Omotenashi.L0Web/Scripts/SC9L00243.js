@@ -1,0 +1,578 @@
+﻿/**
+ * @fileoverview 来店詳細画面で利用するJavaScript
+ */
+SC9L00243 = function () {
+}
+
+$.ajaxSetup({
+    cache: false, // こいつを追加
+});
+
+/////////////////////////////////////////////////////////////////////////
+// 変数
+/////////////////////////////////////////////////////////////////////////
+
+/**
+ * 来店詳細画面呼び出しパラメータ
+ */
+SC9L00243.rttId = 0;
+SC9L00243.chipNo = 0;
+SC9L00243.backUrl = '';
+SC9L00243.modeM = '';
+SC9L00243.modeD = '';
+SC9L00243.modeG = '';
+SC9L00243.modeT = '';
+SC9L00243.modeR = '';
+SC9L00243.modeC = '';
+
+/**
+ * その他退避変数
+ */
+// 予約ID
+SC9L00243.yoyakuCd = 0;
+// 顧客ID
+SC9L00243.cstmrCd = 0;
+// 車両ID
+SC9L00243.vclCd = 0;
+// 会社ID
+SC9L00243.kaisyaCd = '';
+// 店舗ID
+SC9L00243.tenpoCd = '';
+
+/**
+ * 来店者紐付用呈茶実績
+ */
+SC9L00243.teicyaJsonObj = {};
+
+/**
+ * 来店詳細画面と他画面とのやり取りに使用するJSON
+ */
+SC9L00243.jsonObj = {};
+
+/**
+ * 来店詳細画面を管理するコントローラへのパス
+ */
+SC9L00243.controllerPath = 'SC9L00243';
+SC9L00243.teicyaControllerPath = 'OC9L00216';
+SC9L00243.noPhotoPath = '/Image/Common/FaceNoImage.jpg';
+/**
+ * ローディングアイコン表示
+ */
+SC9L00243.showLoading = function () {
+    $('#divLoadingIcon').show();
+};
+
+/**
+ * ローディングアイコン非表示
+ */
+SC9L00243.hideLoading = function () {
+    $('#divLoadingIcon').hide();
+};
+
+/**
+ * ローディングアイコン表示
+ */
+SC9L00243.showLoadingRightInfo = function () {
+    $('#rightInfoLoading').show();
+};
+
+/**
+ * ローディングアイコン非表示
+ */
+SC9L00243.hideLoadingRightInfo = function () {
+    $('#rightInfoLoading').hide();
+};
+
+
+/////////////////////////////////////////////////////////////////////////
+// 初期表示
+/////////////////////////////////////////////////////////////////////////
+/**
+ * データを一括で読み込みます。
+ * @param {number} cstmrCd - 顧客ID
+ * @param {number} vclCd - 車両ID
+ * @param {number} yoyakuId - 予約ID
+ * @param {number} rttCd - 来店通知ID
+ * @param {string} modeG - ご用命動作モード（1: 参照、2: 編集）
+ * @param {string} modeT - 申し送り作モード（1: 参照、2: 編集）
+ * @param {string} modeR - 留意事項動作モード（1: 参照、2: 編集）
+ */
+SC9L00243.loadAll = function (cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR) {
+
+    SC9L00243.showLoading();
+
+    // 一括で読み込み
+    $.ajax({
+        type: 'POST',
+        url: SC9L00243.controllerPath + '/LoadAll',
+        data: {
+            'cstmrCd': cstmrCd,
+            'vclCd': vclCd,
+            'yoyakuId': yoyakuId,
+            'rttCd': rttCd,
+            'modeG': modeG,
+            'modeT': modeT,
+            'modeR': modeR
+        },
+        success: function (data) {
+            // 全データの読み込みが完了
+            OC9L00230.setData(data);
+
+            // 呈茶も再描写(横幅)
+            SC9L00243.reloadTeicya();
+
+            SC9L00243.hideLoading();
+
+            /////////////////////////////////////////////////////////////////////////
+            // オーバーレイイベント
+            /////////////////////////////////////////////////////////////////////////
+            // オーバーレイ押下
+            $("#overlay").on("click", function () {
+
+                // 特徴・行先登録
+                if ($('#POPUP_SC9L00242').is(':visible')) {
+                    // 表示中の場合は閉じる
+                    SC9L00242.Hide();
+                }
+
+                // 呈茶実績登録
+                if ($('#SC9L00243_Teicya_popup').is(':visible')) {
+                    // 表示中の場合は閉じる
+                    closePopup();
+                }
+
+                // オーバーレイ表示中の場合は非表示へ
+                if ($('#overlay').is(':visible')) {
+                    $('#overlay').hide();
+                }
+            });
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            // エラーが発生
+            console.error(XMLHttpRequest);
+            alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            SC9L00243.hideLoading();
+        }
+    });
+};
+
+/////////////////////////////////////////////////////////////////////////
+// 画面操作関連
+/////////////////////////////////////////////////////////////////////////
+/**
+ * 目的編集呼び出し
+ */
+SC9L00243.callSC9L00228 = function () {
+
+    // ロードアイコン表示
+    SC9L00243.showLoading();
+
+    // 予約登録ポップアップ表示
+    SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId,
+        function () {
+            SC9L00243.hideLoading();
+            $('#overlay').show();
+        },
+        function () {
+            SC9L00243.showLoadingRightInfo();
+            $('#overlay').hide();
+            // 予約情報リロード
+            SC9L00243.reloadReservation(SC9L00243.rttId);
+            // ご用命、申送り、留意事項リロード
+            SC9L00243.reloadRightInfo();
+        },
+        function () {
+            $('#overlay').hide();
+            // キャンセル時処理なし
+        });
+}
+
+/**
+ * 来店者編集呼び出し
+ */
+SC9L00243.callSC9L00242 = function () {
+
+    // ロードアイコン表示
+    SC9L00243.showLoading();
+
+    // Jsonをセット
+    SC9L00243.SetCustomerList(SC9L00243.jsonObj);
+
+    // 特徴・行先登録ポップアップ表示
+    SC9L00242.Show("2", SC9L00243.rttId,
+        function () {
+            SC9L00243.hideLoading();
+            $('#overlay').show();
+        },
+        function () {
+            $('#overlay').hide();
+            // 更新後Json取得
+            SC9L00243.jsonObj = SC9L00243.GetCustomerList();
+            // 来店者情報リロード
+            SC9L00243.reloadComsotore();
+            // 呈茶情報リロード
+            SC9L00243.reloadTeicya();
+        },
+        function () {
+            $('#overlay').hide();
+            // キャンセル時処理なし
+        });
+}
+
+/**
+ * 呈茶実績呼び出し
+ */
+SC9L00243.callOC9L00216 = function () {
+
+    // ロードアイコン表示
+    $('#overlay').show();
+
+    var html = [];
+    html.push('<div id = "SC9L00243_Teicya_popup" ');
+    html.push('  style = "position: absolute;');
+    html.push('           top:15%; left:30%;');
+    html.push('           z-index:2000;"');
+    html.push('  >');
+    html.push('  <iframe id = "SC9L00243_Teicya_popupFrame"  ');
+    html.push('         src = "' + SC9L00243.teicyaControllerPath + '?cdkaisya=' + SC9L00243.kaisyaCd + '&cdtenpo=' + SC9L00243.tenpoCd + '" ');
+    html.push('       style = "height:780px;');
+    html.push('                width: 650px;');
+    html.push('                top: 0; left: 0;');
+    html.push('                border: 0; margin: 0; padding: 0; border-radius: 5px;');
+    html.push('                overflow: hidden;"');
+    html.push('  />');
+    html.push('</div>');
+    html.push('<div id="SC9L00243_Teicya_panel" class="L3-WaitPanel" style="z-index:1999"></div>');
+    $('body').append(html.join(''));
+}
+
+/**
+ * 呈茶実績終了処理
+ */
+closePopup = function () {
+    $('#SC9L00243_Teicya_popup').fadeOut('fast');
+    setTimeout(function () {
+        $('#SC9L00243_Teicya_panel').remove("");
+        $('#SC9L00243_Teicya_popup').remove("");
+    }, 10);
+
+    Common.traceLog("CommitTeicyaActual: " + SC9L00243.FormatCustomerInfo(SC9L00243.jsonObj));
+
+    $('#overlay').hide();
+
+}
+
+/**
+ * 来店者情報リロード（Json情報反映）
+ */
+SC9L00243.reloadComsotore = function () {
+
+    // 消去
+    $("#kaoListTr").empty();
+
+    // タグ新規作成
+    for (var i in SC9L00243.jsonObj.KyakuList) {
+
+        var tag = "<td><div><img class='faceImg' id='" + SC9L00243.jsonObj.KyakuList[i].KaoTutiId
+            + "' src='" + SC9L00243.jsonObj.KyakuList[i].KaoPath + "' onerror=\'this.src = \"" + SC9L00243.noPhotoPath + "\"' /></div>"
+            + "<div>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</div></td>";
+
+        $('#kaoListTr').append(tag);
+    }
+}
+
+/**
+ * ご用命、申し送り留意事項リロード
+ */
+SC9L00243.reloadRightInfo = function () {
+
+    // 一括で読み込み
+    $.ajax({
+        type: 'POST',
+        url: SC9L00243.controllerPath + '/LoadAll',
+        data: {
+            'cstmrCd': SC9L00243.cstmrCd,
+            'vclCd': SC9L00243.vclCd,
+            'yoyakuId': SC9L00243.yoyakuCd,
+            'rttCd': SC9L00243.rttId,
+            'modeG': SC9L00243.modeG,
+            'modeT': SC9L00243.modeT,
+            'modeR': SC9L00243.modeR
+        },
+        success: function (data) {
+            // 全データの読み込みが完了
+            OC9L00230.setData(data);
+            SC9L00243.hideLoadingRightInfo();
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            // エラーが発生
+            console.error(XMLHttpRequest);
+            alert('読込に失敗' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            SC9L00243.hideLoadingRightInfo();
+            SC9L00243.hideLoading();
+        }
+    });
+}
+
+/**
+ * 呈茶情報リロード（Json情報反映）
+ */
+SC9L00243.reloadTeicya = function () {
+
+    // 消去
+    $("#teicyaContent").empty();
+
+    // タグ新規作成
+
+    // ヘッダー
+    var tag = "<tr><th class='teicha'>呈茶時刻</th>";
+    var width = 196;
+    for (var i in SC9L00243.jsonObj.KyakuList) {
+
+        if (SC9L00243.jsonObj.KyakuList[i].ZokugaraKb == "0") {
+            tag += "<th class='honnin'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
+            width += 130;
+        } else {
+            tag += "<th class='douhan01'>" + SC9L00243.jsonObj.KyakuList[i].ZokugaraMj + "</th>";
+            width += 170;
+        }
+    }
+    tag += "</tr>";
+    $("#teicyaBox").width(width);
+
+    // 呈茶実績
+    var output = false;
+    for (var i in SC9L00243.teicyaJsonObj) {
+        if (SC9L00243.teicyaJsonObj[i].dtTeicyaActual == "") {
+            SC9L00243.teicyaJsonObj[i].dtTeicyaActual = "--:--";
+        }
+        tag += "<tr><td>" + SC9L00243.teicyaJsonObj[i].dtTeicyaActual + "</td>";
+        for (var j in SC9L00243.jsonObj.KyakuList) {
+            for (var k in SC9L00243.teicyaJsonObj[i].teicyaInfo) {
+                // 顧客IDが同じ人の飲み物を出力
+                if (SC9L00243.jsonObj.KyakuList[j].KokyakuId == SC9L00243.teicyaJsonObj[i].teicyaInfo[k].cstmrId) {
+                    var className = '';
+                    if (SC9L00243.jsonObj.KyakuList[j].ZokugaraKb == "0") {
+                        className = 'honnin Ellipsis';
+                    } else {
+                        className = 'douhan01 Ellipsis';
+                    }
+                    tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                    output = true;
+                }
+            }
+            if (output == false) {
+                tag += "<td>-</td>";
+            }
+            output = false;
+        }
+        tag += "</tr>";
+    }
+    $('#teicyaContent').append(tag);
+}
+
+/**
+ * 予約情報リロード
+ */
+SC9L00243.reloadReservation = function (cdRtt) {
+    // ローディングアイコン
+    $("#LinkedListLoading").show();
+
+    var postParam = {
+        cdRtt: cdRtt
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: SC9L00243.controllerPath + '/ReloadReservation',
+        data: postParam,
+        success: function (data) {
+            $(".detailsbox-reservation").html(data);
+            $("#LinkedListLoading").hide();
+        }
+    });
+}
+
+/**
+ * 来店詳細情報を保存します。
+ * @return {Object} jQuery.Deferred の promise オブジェクト
+ */
+SC9L00243.commit = function () {
+
+    SC9L00243.showLoading();
+
+    var dfd = jQuery.Deferred();
+    var data = {
+        CdRtt: SC9L00243.rttId,
+        ChipNo: SC9L00243.chipNo,
+        ModeC: SC9L00243.modeC,
+        CstmrCd: SC9L00243.cstmrCd,
+        VclCd: SC9L00243.vclCd,
+        Teicya: {
+            Okonomi: $('#okonomiEdit').val()
+        },
+        Json: SC9L00243.jsonObj,
+        GoyomeiList: OC9L00230.goyomeiList,
+        TransferOfList: OC9L00230.transferOfList,
+        CautionList: OC9L00230.cautionList
+    };
+
+    var result = $.ajax({
+        type: 'POST',
+        url: SC9L00243.controllerPath + '/Commit',
+        contentType: 'application/json',
+        data: JSON.stringify(data),
+        success: function (msg) {
+            if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
+                dfd.resolve();
+            } else {
+                console.error(msg);
+                dfd.reject('来店詳細情報の保存に失敗: ' + msg.Message);
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+            dfd.reject('来店詳細情報の保存に失敗: ' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        }
+    });
+    return dfd.promise();
+}
+
+$(function () {
+
+    // 目的編集ボタン押下
+    $(document).on("click", "#btnEditPurpose", function () {
+        if (SC9L00243.modeM == "2") {
+            SC9L00243.callSC9L00228();
+        }
+    });
+
+    // 来店者編集ボタン押下
+    $(document).on("click", "#btnEditComstore", function () {
+        if (SC9L00243.modeD == "2") {
+            SC9L00243.callSC9L00242();
+        }
+    });
+
+    // 呈茶登録ボタン押下
+    $(document).on("click", "#btnRegistTeicya", function () {
+        if (SC9L00243.modeC == "2") {
+            SC9L00243.callOC9L00216();
+        }
+    });
+
+    // お好みボタン押下
+    $(document).on("click", "#btnFavorite", function () {
+        if ($('#okonomiView').css('display') == 'none') {
+            $('#okonomiView').text($('#okonomiEdit').val());
+            $('#okonomiView').css('display', '');
+            $('#okonomiEdit').css('display', 'none');
+        } else {
+            $('#okonomiView').css('display', 'none');
+            $('#okonomiEdit').css('display', '');
+            $('#okonomiEdit').focus();
+            document.getElementById("okonomiEdit").value += '';
+        }
+    });
+
+    // キャンセルボタン押下
+    $(document).on("click", "#btnCancel", function () {
+        window.parent.SC9L00243.Cancel();
+    });
+
+    // 登録ボタン押下
+    $(document).on("click", "#btnRegist", function () {
+        SC9L00243.commit()
+        .done(function () {
+            // 全データの保存が完了
+            window.parent.SC9L00243.Regist();
+        })
+        .fail(function (msg) {
+            // エラーが発生
+            alert(msg);
+            SC9L00243.hideLoading();
+        });
+    });
+});
+
+// 来店通知に紐づく顧客リスト取得関数
+SC9L00243.GetCustomerList = function () {
+    return SC9L00243.jsonObj;
+}
+
+GetCustomerList = function () {
+    return SC9L00243.jsonObj;
+}
+
+// 来店通知に紐づく顧客リスト設定関数
+SC9L00243.SetCustomerList = function (obj) {
+    SC9L00243.jsonObj = obj;
+}
+
+SetCustomerList = function (obj) {
+    SC9L00243.jsonObj = obj;
+}
+
+/**
+  * Ajax の通信で発生したエラーメッセージを取得します。
+  * @param {Object} XMLHttpRequest - Httpリクエスト
+  * @param {string} textStatus - エラーステータス
+  * @param {Object} errorThrown - 例外情報
+  * @return {string} エラーメッセージ
+  */
+SC9L00243.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrown) {
+    if (errorThrown && errorThrown.message) {
+        return errorThrown.message;
+    }
+    if (XMLHttpRequest.statusText) {
+        return XMLHttpRequest.statusText;
+    }
+};
+
+/*
+ * 顧客情報のログ出力用整形
+ */
+SC9L00243.FormatCustomerInfo = function (customerInfo) {
+    if (customerInfo == null) {
+        return "CustomerInfo is Null";
+    }
+
+    var formatText = SC9L00243.formatString("{RttId:{0}, {", customerInfo.RttId);
+    for (var i = 0; i < customerInfo.KyakuList.length; i++) {
+        var ci = customerInfo.KyakuList[i];
+        formatText += SC9L00243.formatString("[KokyakuId:{0}, KokyakuId:{1}, ZokugaraKb:{2}, DrinkCdList:{3}, TFuyoFlag:{4}] "
+            , ci.KaoTutiId, ci.KokyakuId, ci.ZokugaraKb, ci.DrinkCdList, ci.TFuyoFlag);
+    }
+    formatText += "}";
+    return formatText;
+};
+
+/**
+ * 文字整形
+ * @param {string} text - ベースとなる文字列
+ */
+SC9L00243.formatString = function (text) {
+    // 可変長引数を順番に取り出す
+    for (var i = 0; i < arguments.length; i++) {
+        var arg = arguments[i];
+
+        // 配列は内部を展開して表示
+        if (Array.isArray(arg)) {
+            var tmp = "['";
+            for (var j = 0; j < arg.length; j++) {
+                tmp += arg[j];
+                if (j != arg.length - 1) {
+                    tmp += "', '";
+                }
+            }
+            tmp += "']";
+            arg = tmp;
+        }
+
+        // "{*}"部分(*: 数字)をi番目の引数で置換
+        var pattern = new RegExp('\\{' + (i - 1) + '\\}', 'g');
+        text = text.replace(pattern, arg);
+    }
+    return text;
+};

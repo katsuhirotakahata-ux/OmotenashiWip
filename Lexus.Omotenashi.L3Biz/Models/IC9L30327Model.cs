@@ -121,6 +121,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string KnOkyakume { get; set; }
 
         /// <summary>
+        /// お客様名漢字
+        /// </summary>
+        [Column("SEIMEI")]
+        public string KjOkyaku { get; set; }
+
+        /// <summary>
         /// 顔画像URL
         /// </summary>
         [Column("MJ_SKAOIMG")]

@@ -1,0 +1,216 @@
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L3Biz.Interface.Views
+{
+    /// <summary>
+    /// お客様行先管理画面(フロア管理タブ)
+    /// </summary>
+    public interface ISC9L30333Service
+    {
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        SC9L30336Model GetTabMaster(CommonParameter cp);
+
+        /// <summary>
+        /// レイアウト取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <param name="layoutId"></param>
+        /// <returns></returns>
+        Layout GetLayout(CommonParameter cp, string floor, string layoutId);
+
+        /// <summary>
+        /// レイアウトID取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        string GetLayoutId(CommonParameter cp, string syainCd);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        SC9L30337Model GetChipArea(CommonParameter cp, decimal rttId, int chipNo);
+
+        /// <summary>
+        /// チップ移動
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <param name="prevTAreaCd"></param>
+        /// <returns></returns>
+        int MoveArea(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
+
+        /// <summary>
+        /// テーブル移動
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="floor"></param>
+        /// <param name="fromArea"></param>
+        /// <param name="fromTable"></param>
+        /// <param name="toArea"></param>
+        /// <param name="toTable"></param>
+        /// <returns></returns>
+        int MoveTable(CommonParameter cp, decimal rttId, int chipNo, string floor, string fromArea, string fromTable, string toArea, string toTable);
+
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="ro"></param>
+        /// <returns></returns>
+        int RegistOutside(CommonParameter cp, RegistOutside ro, string chipType);
+
+        /// <summary>
+        /// チップコピー
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        int CopyChip(CommonParameter cp, decimal rttId, int chipNo, decimal cstmrId, string floorCd, string areaCd, string tableNo);
+
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        int MergeChip(CommonParameter cp, decimal rttId, int chipNo, string floorCd, string areaCd);
+
+        /// <summary>
+        /// 移動ボタン取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        IEnumerable<Button> GetButtons(CommonParameter cp, string floor);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="layoutId"></param>
+        /// <returns></returns>
+        IEnumerable<Lexus.Omotenashi.L3Biz.Models.SC9L30333.Area> GetAreaData(CommonParameter cp, string layoutId);
+
+        /// <summary>
+        /// フロア情報取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        Floor GetFloorData(CommonParameter cp, string cdFloor);
+
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        SC9L30337Model GetVisitor(CommonParameter cp, decimal rttId, int chipNo);
+
+        /// <summary>
+        /// 来店者情報取得(フロア単位)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Model> GetVisitorInFloor(CommonParameter cp, string floor);
+
+        /// <summary>
+        /// 来店者情報取得(エリア単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Model> GetVisitorInArea(CommonParameter cp, string area);
+
+        /// <summary>
+        /// 来店者情報取得(グループ単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Model> GetVisitorGroup(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 同伴者情報取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30337Companion> GetCompanions(CommonParameter cp, decimal rttId, int chipNo);
+
+        /// <summary>
+        /// 作業報告完了
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="delayCheck"></param>
+        /// <param name="compCheck"></param>
+        /// <returns></returns>
+        int SetWorkCompleteStatus(CommonParameter cp, decimal rttId, int chipNo, string delayCheck, string compCheck);
+
+        /// <summary>
+        /// 再呈茶
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsiji"></param>
+        /// <returns></returns>
+        int SetTsiji(CommonParameter cp, decimal rttId, int chipNo, string tsiji);
+
+        /// <summary>
+        /// 戻り時間設定
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="rtDate"></param>
+        /// <returns></returns>
+        int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        decimal GetFreeWash(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        int CancelWash(CommonParameter cp, decimal noWash);
+    }
+}

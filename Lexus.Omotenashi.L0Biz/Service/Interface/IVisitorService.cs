@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Visitor;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -28,6 +29,24 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
                         , decimal rttCd, decimal cstmrCd, decimal? vehicleId
                         , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null);
+
+
+        /// <summary>
+        /// ステータス初期化処理(受付完了用)
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vehicleId">車両ID</param>
+        /// <param name="floorCd">移動先フロアコード</param>
+        /// <param name="pAreaCd">初期駐車エリアコード</param>
+        /// <param name="WorkCompDate">洗車計画日</param>
+        /// <param name="WorkNo">洗車No</param>
+        /// <returns></returns>
+        SetinitStatusAcceptCompResult SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
+                                                            , decimal rttCd, decimal cstmrCd, decimal? vehicleId, string floorCd, string tAreaCd
+                                                            , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null);
 
         /// <summary>
         /// ステータス初期化処理(詳細画面用)

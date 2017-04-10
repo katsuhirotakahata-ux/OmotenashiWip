@@ -226,20 +226,14 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "JIKOKU":
                             JIKOKU = WebServiceUtil.Track(node, "value").Value;
                             break;
-                        case "IMAGEURL":
-                            IMAGEURL = WebServiceUtil.Track(node, "value").Value;
+                        case "KANAMEI":
+                            KANAMEI = WebServiceUtil.Track(node, "value").Value;
                             break;
-                        case "OKAKUSEI":
-                            OKAKUSEI = WebServiceUtil.Track(node, "value").Value;
+                        case "KANJIMEI":
+                            KANJIMEI = WebServiceUtil.Track(node, "value").Value;
                             break;
-                        case "OKAKUMEI":
-                            OKAKUMEI = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "SHIYOUSYASEI":
-                            SHIYOUSYASEI = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "SHIYOUSYAMEI":
-                            SHIYOUSYAMEI = WebServiceUtil.Track(node, "value").Value;
+                        case "FGSAMA":
+                            FGSAMA = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "SYASYU":
                             SYASYU = WebServiceUtil.Track(node, "value").Value;
@@ -253,20 +247,20 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "RYUI":
                             RYUI = WebServiceUtil.Track(node, "value").Value;
                             break;
+                        case "TOKKI":
+                            TOKKI = WebServiceUtil.Track(node, "value").Value;
+                            break;
                         case "KONYUTEMPO":
                             KONYUTEMPO = WebServiceUtil.Track(node, "value").Value;
+                            break;
+                        case "TANTO":
+                            TANTO = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "TANTOCODE":
                             TANTOCODE = WebServiceUtil.Track(node, "value").Value;
                             break;
-                        case "TANTOMEI":
-                            TANTOMEI = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "OTAICODE":
-                            OTAICODE = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "OTAI":
-                            OTAI = WebServiceUtil.Track(node, "value").Value;
+                        case "FGOWN":
+                            FGOWN = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "FGCANCEL":
                             FGCANCEL = WebServiceUtil.Track(node, "value").Value;
@@ -277,9 +271,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "FGMOSI":
                             FGMOSI = WebServiceUtil.Track(node, "value").Value;
                             break;
-                        case "MAXYOTEI":
-                            MAXYOTEI = WebServiceUtil.Track(node, "value").Value;
-                            break;
                         case "MOKUTEKI":
                             MOKUTEKI = WebServiceUtil.Track(node, "value").Value;
                             break;
@@ -289,6 +280,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "YOTEI":
                             YOTEI = WebServiceUtil.Track(node, "value").Value;
                             break;
+                        case "NYUKO":
+                            NYUKO = WebServiceUtil.Track(node, "value").Value;
+                            break;
+                        case "KANRYO":
+                            KANRYO = WebServiceUtil.Track(node, "value").Value;
+                            break;
                         case "HIKYOTEI":
                             HIKYOTEI = WebServiceUtil.Track(node, "value").Value;
                             break;
@@ -297,42 +294,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
                             break;
                         case "DAISYA":
                             DAISYA = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "MOKUTEKI2":
-                            MOKUTEKI2 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "KATUDO2":
-                            KATUDO2 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "YOTEI2":
-                            YOTEI2 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "HIKYOTEI2":
-                            HIKYOTEI2 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "MEM2":
-                            MEM2 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "DAISYA2":
-                            DAISYA2 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "MOKUTEKI3":
-                            MOKUTEKI3 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "KATUDO3":
-                            KATUDO3 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "YOTEI3":
-                            YOTEI3 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "HIKYOTEI3":
-                            HIKYOTEI3 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "MEM3":
-                            MEM3 = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "DAISYA3":
-                            DAISYA3 = WebServiceUtil.Track(node, "value").Value;
                             break;
                         default:
                             break;
@@ -422,83 +383,51 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
-            /// 画像URL(IMAGEURL)タグの定義
+            /// 顧客表示名称(ｶﾅ)(KANAMEI)タグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IMAGEURL", IsNullable = false)]
-            private String outIMAGEURL;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KANAMEI", IsNullable = false)]
+            private String outKANAMEI;
 
             /// <summary>
-            /// 画像URL(IMAGEURL)タグのプロパティ
+            /// 顧客表示名称(ｶﾅ)(KANAMEI)タグのプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IMAGEURL", IsNullable = false)]
-            public String IMAGEURL
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KANAMEI", IsNullable = false)]
+            public String KANAMEI
             {
-                get { return outIMAGEURL; }
-                set { outIMAGEURL = value; }
+                get { return outKANAMEI; }
+                set { outKANAMEI = value; }
             }
 
             /// <summary>
-            /// お客様姓(カナ)(OKAKUSEI)タグの定義
+            /// 顧客表示名称(漢字)(KANJIMEI)タグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OKAKUSEI", IsNullable = false)]
-            private String outOKAKUSEI;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KANJIMEI", IsNullable = false)]
+            private String outKANJIMEI;
 
             /// <summary>
-            /// お客様姓(カナ)(OKAKUSEI)タグのプロパティ
+            /// 顧客表示名称(漢字)(KANJIMEI)タグのプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OKAKUSEI", IsNullable = false)]
-            public String OKAKUSEI
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KANJIMEI", IsNullable = false)]
+            public String KANJIMEI
             {
-                get { return outOKAKUSEI; }
-                set { outOKAKUSEI = value; }
+                get { return outKANJIMEI; }
+                set { outKANJIMEI = value; }
             }
 
             /// <summary>
-            /// お客様名(カナ)(OKAKUMEI)タグの定義
+            /// 様不要フラグ(FGSAMA)タグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OKAKUMEI", IsNullable = false)]
-            private String outOKAKUMEI;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FGSAMA", IsNullable = false)]
+            private String outFGSAMA;
 
             /// <summary>
-            /// お客様名(カナ)(OKAKUMEI)タグのプロパティ
+            /// 様不要フラグ(FGSAMA)タグのプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OKAKUMEI", IsNullable = false)]
-            public String OKAKUMEI
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FGSAMA", IsNullable = false)]
+            public String FGSAMA
             {
-                get { return outOKAKUMEI; }
-                set { outOKAKUMEI = value; }
-            }
-
-            /// <summary>
-            /// 使用者姓(カナ)(SHIYOUSYASEI)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "SHIYOUSYASEI", IsNullable = false)]
-            private String outSHIYOUSYASEI;
-
-            /// <summary>
-            /// 使用者姓(カナ)(SHIYOUSYASEI)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "SHIYOUSYASEI", IsNullable = false)]
-            public String SHIYOUSYASEI
-            {
-                get { return outSHIYOUSYASEI; }
-                set { outSHIYOUSYASEI = value; }
-            }
-
-            /// <summary>
-            /// 使用者名(カナ)(SHIYOUSYAMEI)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "SHIYOUSYAMEI", IsNullable = false)]
-            private String outSHIYOUSYAMEI;
-
-            /// <summary>
-            /// 使用者名(カナ)(SHIYOUSYAMEI)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "SHIYOUSYAMEI", IsNullable = false)]
-            public String SHIYOUSYAMEI
-            {
-                get { return outSHIYOUSYAMEI; }
-                set { outSHIYOUSYAMEI = value; }
+                get { return outFGSAMA; }
+                set { outFGSAMA = value; }
             }
 
             /// <summary>
@@ -566,6 +495,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
+            /// 特記事項(TOKKI)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TOKKI", IsNullable = false)]
+            private String outTOKKI;
+
+            /// <summary>
+            /// 特記事項(TOKKI)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TOKKI", IsNullable = false)]
+            public String TOKKI
+            {
+                get { return outTOKKI; }
+                set { outTOKKI = value; }
+            }
+
+            /// <summary>
             /// 購入店舗(KONYUTEMPO)タグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "KONYUTEMPO", IsNullable = false)]
@@ -579,6 +524,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outKONYUTEMPO; }
                 set { outKONYUTEMPO = value; }
+            }
+
+            /// <summary>
+            /// 担当(TANTO)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TANTO", IsNullable = false)]
+            private String outTANTO;
+
+            /// <summary>
+            /// 担当(TANTO)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TANTO", IsNullable = false)]
+            public String TANTO
+            {
+                get { return outTANTO; }
+                set { outTANTO = value; }
             }
 
             /// <summary>
@@ -598,51 +559,19 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
-            /// 担当SC名(TANTOMEI)タグの定義
+            /// 自店顧客フラグ(FGOWN)タグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TANTOMEI", IsNullable = false)]
-            private String outTANTOMEI;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FGOWN", IsNullable = false)]
+            private String outFGOWN;
 
             /// <summary>
-            /// 担当SC名(TANTOMEI)タグのプロパティ
+            /// 自店顧客フラグ(FGOWN)タグのプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TANTOMEI", IsNullable = false)]
-            public String TANTOMEI
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FGOWN", IsNullable = false)]
+            public String FGOWN
             {
-                get { return outTANTOMEI; }
-                set { outTANTOMEI = value; }
-            }
-
-            /// <summary>
-            /// 応対スタッフコード(OTAICODE)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OTAICODE", IsNullable = false)]
-            private String outOTAICODE;
-
-            /// <summary>
-            /// 応対スタッフコード(OTAICODE)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OTAICODE", IsNullable = false)]
-            public String OTAICODE
-            {
-                get { return outOTAICODE; }
-                set { outOTAICODE = value; }
-            }
-
-            /// <summary>
-            /// 応対スタッフ名(OTAI)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OTAI", IsNullable = false)]
-            private String outOTAI;
-
-            /// <summary>
-            /// 応対スタッフ名(OTAI)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "OTAI", IsNullable = false)]
-            public String OTAI
-            {
-                get { return outOTAI; }
-                set { outOTAI = value; }
+                get { return outFGOWN; }
+                set { outFGOWN = value; }
             }
 
             /// <summary>
@@ -694,22 +623,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
-            /// 複数来店の最大値(MAXYOTEI)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MAXYOTEI", IsNullable = false)]
-            private String outMAXYOTEI;
-
-            /// <summary>
-            /// 複数来店の最大値(MAXYOTEI)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MAXYOTEI", IsNullable = false)]
-            public String MAXYOTEI
-            {
-                get { return outMAXYOTEI; }
-                set { outMAXYOTEI = value; }
-            }
-
-            /// <summary>
             /// 来店目的(MOKUTEKI)タグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKI", IsNullable = false)]
@@ -758,6 +671,38 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
+            /// 入庫時間(NYUKO)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "NYUKO", IsNullable = false)]
+            private String outNYUKO;
+
+            /// <summary>
+            /// 入庫時間(NYUKO)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "NYUKO", IsNullable = false)]
+            public String NYUKO
+            {
+                get { return outNYUKO; }
+                set { outNYUKO = value; }
+            }
+
+            /// <summary>
+            /// 作業完了時間(KANRYO)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KANRYO", IsNullable = false)]
+            private String outKANRYO;
+
+            /// <summary>
+            /// 作業完了時間(KANRYO)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KANRYO", IsNullable = false)]
+            public String KANRYO
+            {
+                get { return outKANRYO; }
+                set { outKANRYO = value; }
+            }
+
+            /// <summary>
             /// 引渡時間(HIKYOTEI)タグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "HIKYOTEI", IsNullable = false)]
@@ -803,198 +748,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outDAISYA; }
                 set { outDAISYA = value; }
-            }
-
-            /// <summary>
-            /// 来店目的2(MOKUTEKI2)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKI2", IsNullable = false)]
-            private String outMOKUTEKI2;
-
-            /// <summary>
-            /// 来店目的2(MOKUTEKI2)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKI2", IsNullable = false)]
-            public String MOKUTEKI2
-            {
-                get { return outMOKUTEKI2; }
-                set { outMOKUTEKI2 = value; }
-            }
-
-            /// <summary>
-            /// 活動名称2(KATUDO2)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KATUDO2", IsNullable = false)]
-            private String outKATUDO2;
-
-            /// <summary>
-            /// 活動名称2(KATUDO2)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KATUDO2", IsNullable = false)]
-            public String KATUDO2
-            {
-                get { return outKATUDO2; }
-                set { outKATUDO2 = value; }
-            }
-
-            /// <summary>
-            /// 予定時間2(YOTEI2)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "YOTEI2", IsNullable = false)]
-            private String outYOTEI2;
-
-            /// <summary>
-            /// 予定時間2(YOTEI2)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "YOTEI2", IsNullable = false)]
-            public String YOTEI2
-            {
-                get { return outYOTEI2; }
-                set { outYOTEI2 = value; }
-            }
-
-            /// <summary>
-            /// 引渡時間2(HIKYOTEI2)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "HIKYOTEI2", IsNullable = false)]
-            private String outHIKYOTEI2;
-
-            /// <summary>
-            /// 引渡時間2(HIKYOTEI2)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "HIKYOTEI2", IsNullable = false)]
-            public String HIKYOTEI2
-            {
-                get { return outHIKYOTEI2; }
-                set { outHIKYOTEI2 = value; }
-            }
-
-            /// <summary>
-            /// メモ2(MEM2)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MEM2", IsNullable = false)]
-            private String outMEM2;
-
-            /// <summary>
-            /// メモ2(MEM2)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MEM2", IsNullable = false)]
-            public String MEM2
-            {
-                get { return outMEM2; }
-                set { outMEM2 = value; }
-            }
-
-            /// <summary>
-            /// 代車/試乗車2(DAISYA2)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DAISYA2", IsNullable = false)]
-            private String outDAISYA2;
-
-            /// <summary>
-            /// 代車/試乗車2(DAISYA2)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DAISYA2", IsNullable = false)]
-            public String DAISYA2
-            {
-                get { return outDAISYA2; }
-                set { outDAISYA2 = value; }
-            }
-
-            /// <summary>
-            /// 来店目的3(MOKUTEKI3)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKI3", IsNullable = false)]
-            private String outMOKUTEKI3;
-
-            /// <summary>
-            /// 来店目的3(MOKUTEKI3)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKI3", IsNullable = false)]
-            public String MOKUTEKI3
-            {
-                get { return outMOKUTEKI3; }
-                set { outMOKUTEKI3 = value; }
-            }
-
-            /// <summary>
-            /// 活動名称3(KATUDO3)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KATUDO3", IsNullable = false)]
-            private String outKATUDO3;
-
-            /// <summary>
-            /// 活動名称3(KATUDO3)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KATUDO3", IsNullable = false)]
-            public String KATUDO3
-            {
-                get { return outKATUDO3; }
-                set { outKATUDO3 = value; }
-            }
-
-            /// <summary>
-            /// 予定時間3(YOTEI3)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "YOTEI3", IsNullable = false)]
-            private String outYOTEI3;
-
-            /// <summary>
-            /// 予定時間3(YOTEI3)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "YOTEI3", IsNullable = false)]
-            public String YOTEI3
-            {
-                get { return outYOTEI3; }
-                set { outYOTEI3 = value; }
-            }
-
-            /// <summary>
-            /// 引渡時間3(HIKYOTEI3)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "HIKYOTEI3", IsNullable = false)]
-            private String outHIKYOTEI3;
-
-            /// <summary>
-            /// 引渡時間3(HIKYOTEI3)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "HIKYOTEI3", IsNullable = false)]
-            public String HIKYOTEI3
-            {
-                get { return outHIKYOTEI3; }
-                set { outHIKYOTEI3 = value; }
-            }
-
-            /// <summary>
-            /// メモ3(MEM3)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MEM3", IsNullable = false)]
-            private String outMEM3;
-
-            /// <summary>
-            /// メモ3(MEM3)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MEM3", IsNullable = false)]
-            public String MEM3
-            {
-                get { return outMEM3; }
-                set { outMEM3 = value; }
-            }
-
-            /// <summary>
-            /// 代車/試乗車3(DAISYA3)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DAISYA3", IsNullable = false)]
-            private String outDAISYA3;
-
-            /// <summary>
-            /// 代車/試乗車3(DAISYA3)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DAISYA3", IsNullable = false)]
-            public String DAISYA3
-            {
-                get { return outDAISYA3; }
-                set { outDAISYA3 = value; }
             }
         }
     }

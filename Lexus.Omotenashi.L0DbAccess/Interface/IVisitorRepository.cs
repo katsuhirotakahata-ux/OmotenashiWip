@@ -69,7 +69,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        string GetOutTAreaCode(string kaisyaCd, string tenpoCd);
+        TAreaDTO GetOutTAreaCode(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 入口エリアコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="tAreaCd"></param>
+        /// <returns></returns>
+        TAreaDTO GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd);
 
         /// <summary>
         /// 来店目的コードを取得

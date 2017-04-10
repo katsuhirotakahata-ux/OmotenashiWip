@@ -17,6 +17,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public const string L03 = "L03";
 
+        /// <summary>
+        /// 顔写真ない時のImagePath
+        /// </summary>
+        public const string NO_IMAGE = "Image/Common/FaceNoImage.jpg";
+
         #endregion
 
         #region アプリケーション設定
@@ -34,6 +39,74 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
         #endregion
 
+        #region WebService用定数
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのサイズ
+        /// </summary>
+        public static class ItemSize
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly int TRANSMISSION_DATE = 19;
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly int KAISYA_CODE = 2;
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly int TENPO_CODE = 3;
+
+            /// <summary>
+            /// 来店通知ID
+            /// </summary>
+            public static readonly int NOTIFY_VISIT_CODE = 10;
+
+            /// <summary>
+            /// 顧客ID
+            /// </summary>
+            public static readonly int CUSTOMER_ID = 10;
+
+            /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            public static readonly int TAREA_CODE = 2;
+
+            /// <summary>
+            /// 車両ID
+            /// </summary>
+            public static readonly int VEHICLE_ID = 10;
+
+            /// <summary>
+            /// 洗車拭上ステータスコード
+            /// </summary>
+            public static readonly int WASH_WIPE_STATUS_CODE = 2;
+
+            /// <summary>
+            /// 回送応対区分
+            /// </summary>
+            public static readonly int OPERATION_KBN = 1;
+
+            /// <summary>
+            /// スタッフコード
+            /// </summary>
+            public static readonly int STAFF_CODE = 6;
+
+            /// <summary>
+            /// 顧客リストの取得開始位置
+            /// </summary>
+            public static readonly int CUSTOMER_LIST_INDEX = 10;
+
+            /// <summary>
+            /// 顧客リスト要求数
+            /// </summary>
+            public static readonly int CUSTOMER_LIST_SIZE = 10;
+        }
+
+        #region 変更前
         /// <summary>
         /// 入力XML共通の属性項目ごとのサイズ
         /// </summary>
@@ -79,6 +152,22 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             public static readonly int VehicleCode = 10;
         }
+
+        #endregion
+
+        #region 他社向けAPI定義値
+        /// <summary>
+        /// 受付用退店キャンセルAPI 定義値
+        /// </summary>
+        public static class UketsukeTaitenCalcel
+        {
+            //キャンセルフラグ(0:退店、1:退店キャンセル)
+            public const string TAITEN = "0";
+            public const string TAITEN_CANCEL = "1";
+        }
+        #endregion
+
+        #endregion
 
     }
 }

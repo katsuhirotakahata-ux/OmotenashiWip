@@ -1,0 +1,16 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Table
+
+<div class="table chip-scrollable" data-table-id="@Model.Id">
+    <div class="table-id">@Model.Name</div>
+
+    @foreach (var chip in Model.Chips)
+    {
+        @Html.Partial("_SC9L30337", chip)
+    }
+    <div class="scrollArrow  scrollArrowUp">
+        <img class="ImgArrowUp" draggable="false" src="@Url.Content("~/Image/UpArrow2.png")">
+    </div>
+    <div class="scrollArrow scrollArrowDown">
+        <img class="ImgArrowDown" draggable="false" src="@Url.Content("~/Image/DownArrow2.png")">
+    </div>
+</div>

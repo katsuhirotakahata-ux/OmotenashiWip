@@ -1,0 +1,476 @@
+﻿/*LoadingIcon */
+.SC9L00243_Loading{
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 5000;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+}
+.SC9L00243_LoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 50%; top: 50%; width: 75px; height: 75px; position: absolute;
+}
+
+/*中部box*/
+#reservation-information-details {
+	width: 1900px;
+	height: 726px;
+	margin: 0 10px 20px 10px;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+#reservation-information-details.height810 {
+	height: 810px;
+}
+#reservation-information-details .tit{
+	width: 100%;
+	height: 40px;
+	font-size: 21px;
+	font-weight: bold;
+	line-height: 43px;
+	text-align: center;
+	letter-spacing: 2px;
+}
+#reservation-information-details .tit.infoIcon{
+	text-align: left;
+	padding-left: 58px;
+	background-image: url(../Image/infoicon_ss.png);
+	background-repeat: no-repeat;
+	background-position: 12px 6px;
+}
+#reservation-information-details .tit.infoIconMaintenance{
+	text-align: left;
+	padding-left: 58px;
+	background-image: url(../Image/infoIconMaintenance_ss.png);
+	background-repeat: no-repeat;
+	background-position: 12px 6px;
+}
+#reservation-information-details .tit.infoIconShin{
+	text-align: left;
+	padding-left: 58px;
+	background-image: url(../Image/infoIconShin_ss.png);
+	background-repeat: no-repeat;
+	background-position: 12px 6px;
+}
+#reservation-information-detailsbox01 {
+	float: left;
+	width: 465px;
+	height: 726px;
+}
+#reservation-information-detailsbox02 {
+	float: left;
+	width: 930px;
+	height: 726px;
+	margin: 0 20px;
+}
+#reservation-information-detailsbox03 {
+	float: left;
+	width: 465px;
+	height: 726px;
+}
+#reservation-information-detailsbox04 {
+	float: left;
+	width: 1414px;
+	height: 726px;
+	margin: 0 20px 0 0;
+}
+
+/*予約情報*/
+.detailsbox-reservation {
+	position: relative;
+	width: 1414px;
+	height: 526px;
+	background-image: url(../Image/pop_bg007.png);
+	background-repeat: no-repeat;
+	margin-bottom: 20px;
+	line-height: 1.3;
+}
+#reservation-information-details .detailsbox-reservation .tit {
+    text-align: left;
+	padding-left: 15px;
+}
+.detailsbox-reservation .titBtn {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3.png);
+	background-repeat: no-repeat;
+	letter-spacing: 2px;
+	cursor: pointer;
+}
+
+.detailsbox-reservation .titBtnDisable {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3_gray.png);
+	background-repeat: no-repeat;
+	letter-spacing: 2px;
+}
+
+.detailsbox-reservation .inner {
+	padding: 20px 30px 30px 30px;
+}
+.detailsbox-reservation .plus {
+	margin: 0 0 0 20px;
+}
+.detailsbox-reservation .reservation-bigbox01 {}
+.detailsbox-reservation .reservation-bigbox01 .reservation-box01 {
+	float: left;
+	min-width: 407px;
+	font-size: 44px;
+}
+.detailsbox-reservation .reservation-bigbox01 .reservation-box02 {
+	float: left;
+	min-width: 56px;
+	padding: 10px 10px 0px 10px;
+}
+.detailsbox-reservation .reservation-bigbox01 .reservation-box03 {
+	float: left;
+	font-size: 30px;
+	padding-top: 9px;
+}
+.detailsbox-reservation .reservation-bigbox01 .reservation-box01 span,
+.detailsbox-reservation .reservation-bigbox01 .reservation-box03 span {
+	font-size: 20px;
+	color: #b5b5b5;
+	vertical-align: middle;
+}
+.detailsbox-reservation .reservation-bigbox02 {}
+.detailsbox-reservation .reservation-bigbox02 .reservation-box01 {
+	float: left;
+	min-width: 407px;
+	font-size: 30px;
+}
+.detailsbox-reservation .reservation-bigbox02 .reservation-box02 {
+	float: left;
+	min-width: 56px;
+	padding: 12px 10px 0px 10px;
+}
+.detailsbox-reservation .reservation-bigbox02 .reservation-box03 {
+	float: left;
+	font-size: 22px;
+}
+.detailsbox-reservation .reservation-bigbox02 .reservation-box01 span {
+	font-size: 20px;
+	color: #b5b5b5;
+	vertical-align: middle;
+}
+.detailsbox-reservation .reservation-bigbox02 .reservation-box03 span {
+	font-size: 30px;
+	vertical-align: middle;
+}
+.detailsbox-reservation .reservation-leftbox {
+	float: left;
+	width: 518px;
+	height: 436px;
+}
+.detailsbox-reservation .reservation-leftbox .reservation-box01 {
+	font-size: 44px;
+}
+.detailsbox-reservation .reservation-leftbox .reservation-box01 span {
+	font-size: 20px;
+	color: #b5b5b5;
+	vertical-align: middle;
+}
+.detailsbox-reservation .reservation-rightbox {
+	float: left;
+	width: 836px;
+	height: 436px;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+.detailsbox-reservation .reservation-rightbox ui {}
+.detailsbox-reservation .reservation-rightbox li {
+	float: left;
+	padding: 5px 0;
+}
+.detailsbox-reservation .reservation-rightbox .column-box {
+	width: 150px;
+	font-size: 20px;
+	color: #b5b5b5;
+    vertical-align:top;
+	padding-top: 10px;
+	padding-right: 10px;
+	text-align: right;
+}
+.detailsbox-reservation .reservation-rightbox .content-box {
+	width: 669px;
+	font-size: 32px;
+}
+
+/*来店者情報*/
+.detailsbox-comstore {
+	position: relative;
+	float: left;
+	width: 528px;
+	height: 264px;
+	background-image: url(../Image/pop_bg008.png);
+	background-repeat: no-repeat;
+	margin-right: 20px;
+}
+#reservation-information-details .detailsbox-comstore .tit {
+    text-align: left;
+	padding-left: 15px;
+}
+.detailsbox-comstore .titBtn {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3.png);
+	background-repeat: no-repeat;
+	letter-spacing: 2px;
+	cursor: pointer;
+}
+
+.detailsbox-comstore .titBtnDisable {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3_gray.png);
+	background-repeat: no-repeat;
+	letter-spacing: 2px;
+}
+
+.detailsbox-comstore .inner {
+	padding: 13px 14px 0px 15px;
+}
+.detailsbox-comstore .listBox{
+	width: 499px;
+	height: 199px;
+	overflow-x: auto;
+}
+.detailsbox-comstore table {
+	overflow-x: auto;
+	white-space: nowrap;
+}
+.detailsbox-comstore td {
+	position: relative;
+	width: 122px;
+	font-size: 20px;
+	text-align: center;
+    padding: 11px 6px 1px 5px;
+	/* padding: 11px 6px 5px 5px; */
+}
+.detailsbox-comstore td .close {
+	position: absolute;
+	top: 13px;
+	right: 8px;
+	width: 25px;
+	height: 25px;
+}
+
+.detailsbox-comstore .faceImg {
+    width: 110px;
+    height: auto;
+}
+/*呈茶情報*/
+.detailsbox-tea {
+	position: relative;
+	float: left;
+	width: 866px;
+	height: 264px;
+	background-image: url(../Image/pop_bg009.png);
+	background-repeat: no-repeat;
+}
+#reservation-information-details .detailsbox-tea .tit {
+    text-align: left;
+	padding-left: 15px;
+}
+.detailsbox-tea .titBtn {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3.png);
+	background-repeat: no-repeat;
+	letter-spacing: 2px;
+	cursor: pointer;
+}
+.detailsbox-tea .titBtnDisable {
+	position: absolute;
+	top: 2px;
+	right: 12px;
+	width: 143px;
+	height: 36px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton3_gray.png);
+    background-repeat: no-repeat;
+	letter-spacing: 2px;
+}
+.detailsbox-tea .inner {
+	padding: 23px 24px 0px 23px;
+}
+.detailsbox-tea .textBox {
+	height: 45px;
+}
+.detailsbox-tea .textBox .okonomi {
+	float: left;
+	width: 716px;
+	height: 45px;
+	font-size: 21px;
+	color: #000;
+	text-shadow: none;
+	background-repeat: no-repeat;
+	margin-left: 10px;
+}
+.detailsbox-tea .textBox .okonomi.edit {
+/*	padding-top: 3px; */
+	padding-left: 27px;
+    border-radius: 7px;
+    background-color: white;
+    border: 3px solid rgba(172, 172, 172, 1);
+    font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    ime-mode: active;
+}
+.detailsbox-tea .textBox .okonomi.view {
+	padding-left: 30px;
+    line-height: 45px;
+	background-image: url(../Image/textbox_tea_active.png);
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.detailsbox-tea .textBox .okonomi span {
+	color: #b5b5b5;
+}
+.detailsbox-tea .textBox .editBtn {
+	float: left;
+	width: 92px;
+	height: 41px;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 41px;
+	color: #fff;
+	text-align: center;
+	background-image: url(../Image/calendarButton4.png);
+	background-repeat: no-repeat;
+	margin: 2px 0;
+	cursor: pointer;
+}
+.detailsbox-tea .tableBox {
+	width: 819px;
+	height: 145px;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+.detailsbox-tea .tableBox table{
+	padding-top: 11px;
+	text-shadow: none;
+	border-spacing: 0;
+	border-collapse: separate;
+}
+.detailsbox-tea .tableBox table .teicha { width: 196px; padding-left: 25px;}
+.detailsbox-tea .tableBox table .honnin { width: 130px; max-width: 130px;}
+.detailsbox-tea .tableBox table .douhan01 { width: 170px; max-width: 170px;}
+.detailsbox-tea .tableBox table .douhan02 { width: 170px;}
+.detailsbox-tea .tableBox table .douhan03 { width: 153px;}
+.detailsbox-tea .tableBox table th{
+	font-size: 21px;
+	font-weight: normal;
+	color: #fff;
+	background: #000;
+	padding: 6px 0 2px 0;
+	text-align: left;
+}
+.detailsbox-tea .tableBox table tr:nth-child(even) th{}
+.detailsbox-tea .tableBox table td{
+	font-size: 20px;
+	color: #000;
+	padding: 6px 0 2px 0;
+	background: #fff;
+}
+.detailsbox-tea .tableBox table tr td:first-child {
+	padding: 6px 0 2px 25px;
+}
+.detailsbox-tea .tableBox table tr:nth-child(even) td{ background: #ebebeb;}
+.detailsbox-tea .tableBox table tr:first-child :first-child{ border-top-left-radius: 6px;}
+.detailsbox-tea .tableBox table tr:first-child :last-child{ border-top-right-radius: 6px;}
+.detailsbox-tea .tableBox table tr:last-child :first-child{ border-bottom-left-radius: 6px;}
+.detailsbox-tea .tableBox table tr:last-child :last-child{ border-bottom-right-radius: 6px;}
+
+/*下部box*/
+#detailsbox-btn {
+	width: 565px;
+	height: 47px;
+	margin: 0 auto;
+}
+#detailsbox-btn .btn-box-left {
+	float: left;
+	width: 274px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 50px;
+	font-weight: bold;
+	background-image: url(../Image/calendarButton2.png);
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+	cursor: pointer;
+}
+#detailsbox-btn .btn-box-right {
+	float: right;
+	width: 274px;
+	height: 47px;
+	font-size: 21px;
+	line-height: 50px;
+	font-weight: bold;
+	background-image: url(../Image/calendarButton2.png);
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+	cursor: pointer;
+}
+
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#rightInfoLoading {
+    position:absolute;
+    top: 197px;
+    left: 1444px;
+	width: 465px;
+	height: 814px;
+}

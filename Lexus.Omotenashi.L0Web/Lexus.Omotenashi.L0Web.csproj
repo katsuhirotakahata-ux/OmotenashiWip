@@ -149,8 +149,14 @@
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
+    <Compile Include="Controllers\OC9L00229Controller.cs" />
+    <Compile Include="Controllers\SC9L00227Controller.cs" />
+    <Compile Include="Controllers\SC9L00228Controller.cs" />
+    <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
+    <Compile Include="Controllers\SC9L00225Controller.cs" />
+    <Compile Include="Controllers\SC9L00243Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -161,7 +167,20 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\OC9L00406.css" />
+    <Content Include="Content\OC9L00230.css" />
+    <Content Include="Content\SC9L00225.css" />
+    <Content Include="Content\OC9L00229.css" />
+    <Content Include="Content\SC9L00227.css" />
+    <Content Include="Content\SC9L00228.css" />
+    <Content Include="Content\SC9L00243.css" />
+    <Content Include="Content\SC9L00242.css" />
+    <Content Include="Image\arrow.png" />
     <Content Include="Image\button_blue.png" />
+    <Content Include="Image\button_gray.png" />
+    <Content Include="Image\calendarButton3.png" />
+    <Content Include="Image\calendarButton3_gray.png" />
+    <Content Include="Image\calendarButton4.png" />
     <Content Include="Image\calendarDayButton.png" />
     <Content Include="Image\calendarDayButton2.png" />
     <Content Include="Image\calendarDayButton3.png" />
@@ -251,16 +270,63 @@
     <Content Include="Image\Common\button_blue.png" />
     <Content Include="Image\Common\button_gray.png" />
     <Content Include="Image\Common\button_yellow.png" />
+    <Content Include="Image\Common\chipComstoreButton1.png" />
+    <Content Include="Image\Common\chipComstoreButton2.png" />
+    <Content Include="Image\Common\chipComstoreButton3.png" />
+    <Content Include="Image\Common\chipComstoreButton4.png" />
+    <Content Include="Image\Common\chipComstoreButton5.png" />
+    <Content Include="Image\Common\chipComstorePhoto001.jpg" />
+    <Content Include="Image\Common\chipComstorePhoto002.jpg" />
+    <Content Include="Image\Common\chipComstorePhoto003.jpg" />
+    <Content Include="Image\Common\chipComstorePhoto004.jpg" />
+    <Content Include="Image\Common\chipComstorePhotoBg.png" />
+    <Content Include="Image\Common\chipComstorePhotoBg_active.png" />
+    <Content Include="Image\Common\chipComstorePhoto_s001.jpg" />
     <Content Include="Image\Common\ChipIcon01.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
+    <Content Include="Image\Common\close_button.png" />
+    <Content Include="Image\Common\close_button2.png" />
+    <Content Include="Image\Common\companionIcon.png" />
+    <Content Include="Image\Common\destination_button_bg01.png" />
+    <Content Include="Image\Common\destination_button_bg02.png" />
     <Content Include="Image\Common\dropdown2.png" />
     <Content Include="Image\Common\Facebook.png" />
     <Content Include="Image\Common\faceDel.png" />
     <Content Include="Image\Common\facelist.png" />
     <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\Common\FaceReset.png" />
+    <Content Include="Image\Common\featuresListBg.png" />
+    <Content Include="Image\Common\featuresListButton.png" />
+    <Content Include="Image\Common\featuresListButton_active.png" />
+    <Content Include="Image\Common\featuresListIcon.png" />
+    <Content Include="Image\Common\featuresListPhoto001.jpg" />
+    <Content Include="Image\Common\featuresListPhoto002.jpg" />
+    <Content Include="Image\Common\featuresListPhoto003.jpg" />
+    <Content Include="Image\Common\featuresListPhoto004.jpg" />
+    <Content Include="Image\Common\featuresListPhoto005.jpg" />
+    <Content Include="Image\Common\greenButton.png" />
+    <Content Include="Image\Common\pop_button.png" />
+    <Content Include="Image\Common\pop_m2.png" />
+    <Content Include="Image\Common\pop_m3.png" />
+    <Content Include="Image\Common\pop_m4.png" />
     <Content Include="Image\e_care.png" />
+    <Content Include="Image\header.png" />
+    <Content Include="Image\infoIconBirthday_m.png" />
+    <Content Include="Image\infoIconBirthday_xs.png" />
+    <Content Include="Image\infoIconDaisya_m.png" />
+    <Content Include="Image\infoIconDaisya_xs.png" />
+    <Content Include="Image\infoIconEcare_m.png" />
+    <Content Include="Image\infoIconEcare_xs.png" />
+    <Content Include="Image\infoIconMaintenance_m.png" />
+    <Content Include="Image\infoIconMaintenance_ss.png" />
+    <Content Include="Image\infoIconMaintenance_xs.png" />
+    <Content Include="Image\infoIconShin_m.png" />
+    <Content Include="Image\infoIconShin_ss.png" />
+    <Content Include="Image\infoIconShin_xs.png" />
+    <Content Include="Image\infoicon_m.png" />
+    <Content Include="Image\infoicon_ss.png" />
+    <Content Include="Image\infoicon_xs.png" />
     <Content Include="Image\lexus_e-crb_logo.png" />
     <Content Include="Image\infoicon.png" />
     <Content Include="Image\infoIconBirthday.png" />
@@ -272,10 +338,32 @@
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
     <Content Include="Image\no_image.png" />
+    <Content Include="Image\OC9L00230_button.png" />
+    <Content Include="Image\OC9L00230_calendar.png" />
+    <Content Include="Image\OC9L00230_plus.png" />
+    <Content Include="Image\OC9L00230_pop_black.png" />
+    <Content Include="Image\OC9L00230_pop_gray.png" />
+    <Content Include="Image\OC9L00230_pop_tit.png" />
+    <Content Include="Image\OC9L00230_selectBox.png" />
+    <Content Include="Image\pop_bg001.png" />
+    <Content Include="Image\pop_bg002.png" />
+    <Content Include="Image\pop_bg004.png" />
+    <Content Include="Image\pop_bg006.png" />
+    <Content Include="Image\pop_bg007.png" />
+    <Content Include="Image\pop_bg008.png" />
+    <Content Include="Image\pop_bg009.png" />
+    <Content Include="Image\pop_bg_info.png" />
+    <Content Include="Image\pop_bg_purpose.png" />
+    <Content Include="Image\purpose_button_bg01.png" />
+    <Content Include="Image\purpose_button_bg02.png" />
     <Content Include="Image\setting.png" />
+    <Content Include="Image\textbox_tea_active.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Image\visitdate_select.png" />
+    <Content Include="Image\visitdate_select_check.png" />
     <Content Include="Scripts\Common.js" />
+    <Content Include="Scripts\jquery.cookie.js" />
     <Content Include="Scripts\OC9L00203.js" />
     <Content Include="Scripts\OC9L00204.js" />
     <Content Include="Scripts\OC9L00205.js" />
@@ -292,6 +380,15 @@
     <Content Include="Scripts\OC9L00216.js" />
     <Content Include="Scripts\OC9L00217.js" />
     <Content Include="Scripts\OC9L00221.js" />
+    <Content Include="Scripts\OC9L00406.js" />
+    <Content Include="Scripts\OC9L00230.js" />
+    <Content Include="Scripts\SC9L00227.js" />
+    <Content Include="Scripts\SC9L00227Popup.js" />
+    <Content Include="Scripts\SC9L00228.js" />
+    <Content Include="Scripts\SC9L00228Popup.js" />
+    <Content Include="Scripts\SC9L00242.js" />
+    <Content Include="Scripts\SC9L00242PopUp.js" />
+    <Content Include="Scripts\SC9L00243.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -303,6 +400,10 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\SC9L00402.js" />
     <Content Include="Scripts\SC9L00402PopUp.js" />
+    <Content Include="Scripts\SC9L00225.js" />
+    <Content Include="Scripts\SC9L00225PopUp.js" />
+    <Content Include="Scripts\SC9L00243PopUp.js" />
+    <Content Include="Scripts\OC9L00229.js" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
     <Content Include="Views\ColorPickerTest\index.html" />
@@ -359,6 +460,22 @@
     <Content Include="Views\OC9L00102\Index.cshtml" />
     <Content Include="Views\Shared\_OC9L00213_FaceAddList.cshtml" />
     <Content Include="Views\Shared\_OC9L00213_FacePopup.cshtml" />
+    <Content Include="Views\SC9L00225\_Detail.cshtml" />
+    <Content Include="Views\SC9L00225\Index.cshtml" />
+    <Content Include="Views\Shared\_OC9L00229.cshtml" />
+    <Content Include="Views\SC9L00228\Index.cshtml" />
+    <Content Include="Views\SC9L00227\Index.cshtml" />
+    <Content Include="Views\SC9L00243\Index.cshtml" />
+    <Content Include="Views\SC9L00242\Index.cshtml" />
+    <Content Include="Views\SC9L00242\_Detail.cshtml" />
+    <Content Include="Views\SC9L00242\_FaceList.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_Reservation.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_Comstore.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_Teicya.cshtml" />
+    <Content Include="Views\SC9L00242\_FaceGroup.cshtml" />
+    <Content Include="Views\SC9L00242\_Ikisaki.cshtml" />
+    <Content Include="Views\Shared\_OC9L00230.cshtml" />
+    <Content Include="Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -396,7 +513,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>50178</DevelopmentServerPort>
+          <DevelopmentServerPort>50642</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:62347/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

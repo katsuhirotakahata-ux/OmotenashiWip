@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                 if (strchipKbn.Equals(L3Constant.DB.KB_RCHIP.PARENT))
                 {
-                    cmd.CommandText += "   AND DD_TAITEN IS NULL";
+                    //cmd.CommandText += "   AND DD_TAITEN IS NULL";
                     //cmd.CommandText += "   AND DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')";
                     //cmd.CommandText += "   AND DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
 
@@ -134,7 +134,49 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
         #region 退店取消
         /// <summary>
-        /// 来店者/店内情報テーブルの更新
+        /// 来店者/店内情報テーブルの更新 [AF対応]
+        /// </summary>
+        /// <param name="dto">アップデートデータ</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <returns></returns>
+        public int SetCancelTaitenToRC(VisitorStatusT_DTO dto, decimal chipNo)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"--来店者/店内情報テーブルの更新(退店取消)(AC9L30703)
+                      UPDATE 
+                        TVWL310T
+                      SET
+                        DD_TAITEN  = NULL,
+                        CD_TAREA   = (SELECT CD_TAREA FROM TVWL301M WHERE CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND KB_TAREA = :KB_TAREA),
+                        DT_KOSIN   = SYSTIMESTAMP,
+                        CD_KSNSYA  = :CD_KSNSYA,
+                        CD_KSNKINO = :CD_KSNKINO
+                      WHERE
+                            CD_KAISYA   = :CD_KAISYA
+                        AND CD_TENPO    = :CD_TENPO
+                        AND CD_RTT      = :CD_RTT
+                        AND NO_RCHIP    = :NO_RCHIP";
+
+                // パラメータ設定
+                cmd.Add(":KB_TAREA", L3Constant.DB.KB_TAREA.RECEPTION_COUNTER);
+                cmd.Add(":CD_KAISYA", dto.CdKaisya);
+                cmd.Add(":CD_TENPO", dto.CdTenpo);
+                cmd.Add(":CD_RTT", dto.CdRtt);
+                cmd.Add(":NO_RCHIP", chipNo);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+
+                // コマンド実行
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+
+        /// <summary>
+        /// 来店者/店内情報テーブルの更新 [AF対応変更前 ]
         /// </summary>
         /// <param name="dto">アップデートデータ</param>
         /// <param name="chipNo">チップNo</param>
@@ -172,6 +214,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 return count;
             }
         }
+        
+        
         #endregion
     }
 }

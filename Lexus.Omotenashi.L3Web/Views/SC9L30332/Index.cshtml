@@ -1,0 +1,225 @@
+﻿
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30332Model
+
+@{
+    ViewBag.Title = "Customer Info Board";
+    Layout = "~/Views/Shared/_SC9L30336.cshtml";   // タブ
+}
+
+@section css {
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/SC9L00243")
+    @Styles.Render("~/Content/SC9L30336")
+    @Styles.Render("~/Content/SC9L30337")
+    @Styles.Render("~/Content/SC9L30332")
+    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30339.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30337_2.css")" />
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/SC9L30336")
+    @Scripts.Render("~/bundles/SC9L30337")
+    @Scripts.Render("~/bundles/SC9L30332")
+    @Scripts.Render("~/bundles/SC9L00243") 
+
+    @Scripts.Render("~/bundles/jqueryui")
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
+    @Scripts.Render("~/bundles/PushNotify")
+
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30339.js")"></script>
+
+    <script>
+        /* 基本パラメータ */
+        L30332Model.CdKaisya = "@Model.cdKaisya";
+        L30332Model.CdTenpo = "@Model.cdTenpo";
+
+        /* 設定値 */
+        L30332Model.AutoRefresh = "@ViewBag.Setting0005";
+
+        /* 画面url */
+        L30332Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")';     // スタッフ在店登録
+        SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
+
+        /* 取得アクション */
+        L30332Model.Setting.Action.GetAllCstmr = '@Url.Action("GetAllCstmrInfo")',
+        L30332Model.Setting.Action.GetTFloorCstmr = '@Url.Action("GetTFloorCstmrInfo")',
+        L30332Model.Setting.Action.GetRttCstmr = '@Url.Action("GetRttCstmrInfo")',
+        L30332Model.Setting.Action.GetChipCstmr = '@Url.Action("GetChipCstmrInfo")',
+        L30332Model.Setting.Action.GetSc = '@Url.Action("GetScInfo")',
+        L30332Model.Setting.Action.GetCompanionData = '@Url.Action("GetCompanionData")';
+        L30332Model.Setting.Action.GetFreeWash = '@Url.Action("GetFreeWash")';
+
+        /* 登録アクション */
+        L30332Model.Setting.Action.SetVisitorMove = '@Url.Action("SetMoveVisitor")',
+        L30332Model.Setting.Action.SetVisitorTaiten = '@Url.Action("SetTaitenVisitor")',
+        L30332Model.Setting.Action.SetScStaffBind = '@Url.Action("SetStaffBind")',
+        L30332Model.Setting.Action.SetScStaffUnBind = '@Url.Action("SetStaffUnbind")'
+        L30332Model.Setting.Action.SetWorkStatus = '@Url.Action("SetWorkStatus")'
+        L30332Model.Setting.Action.SetCopyChip = '@Url.Action("SetCopyChip")';
+        L30332Model.Setting.Action.SetMergeChip = '@Url.Action("SetMergeChip")';
+        L30332Model.Setting.Action.SetTeicyaResponce = '@Url.Action("SetTeicyaResponce")';
+        L30332Model.Setting.Action.SetCancelWash = '@Url.Action("SetCancelWash")';
+
+        /* エラーメッセージ */
+        L30332Model.ErrMsg[0] = "お客様情報の取得に失敗しました";
+        L30332Model.ErrMsg[1] = "スタッフ情報の取得に失敗しました";
+        L30332Model.ErrMsg[2] = "お客様位置情報の登録に失敗しました";
+        L30332Model.ErrMsg[3] = "お客様の退店登録に失敗しました";
+        L30332Model.ErrMsg[4] = "ＳＣ紐づけに失敗しました";
+        L30332Model.ErrMsg[5] = "ＳＣ紐づけ解除に失敗しました";
+        L30332Model.ErrMsg[6] = "作業報告の登録に失敗しました";
+        L30332Model.ErrMsg[7] = "コピーチップの作成に失敗しました";
+        L30332Model.ErrMsg[8] = "チップの統合に失敗しました";
+        L30332Model.ErrMsg[9] = "再呈茶応答に失敗しました";
+
+    </script>
+}
+
+<div class="L30332_body">
+    @{
+        
+        const int MaxAreaCnt = 8;
+
+        bool initFlg = false;
+        int cnt = 0;
+        int eightAreaIdx = 0;
+        string selTFloor = "";              // 表示するフロア
+
+        if (Model.Layout.Count > 0)
+        {      // レイアウト設定
+            selTFloor = Model.Layout[0].cdTFloor;
+        }
+
+        // 汎用エリア 1～7を割り当てる
+        for (int i = 0; i < Model.Layout.Count; i++)
+        {
+            bool crtHtml = false;
+            if (Model.Layout[i].setNo == MaxAreaCnt) { eightAreaIdx = i; }
+            if (i > MaxAreaCnt) { continue; }
+
+            // 同一フロア
+            if (selTFloor == Model.Layout[i].cdTFloor)
+            {
+                cnt += 1;
+            }
+            // 違うフロア
+            else
+            {
+                crtHtml = true;
+            }
+
+            if (crtHtml == true)
+            {
+                int iWidth = (int)(cnt * 12.4);
+
+                string sWidth = iWidth.ToString() + "%;";
+                if (initFlg == false)
+                {
+                    sWidth = sWidth + " margin-left:0.5%;";
+                    initFlg = true;
+                }
+                int j = 0;
+                for (j = 0; j < Model.tFloor.Count; j++)
+                {
+                    if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
+                }
+
+                int maxchip = cnt * 9;
+                
+                <!-- フロアエリア情報 -->
+                <div id="TFloor_@Model.tFloor[j].cdTFloor" 
+                    class="TFloorArea"   
+                    data-tFloor ="@Model.tFloor[j].cdTFloor"
+                    data-tArea="@Model.tFloor[j].cdTArea"
+                    data-Area-last="false" 
+                    data-kbtFloor="@Model.tFloor[j].kbTFloor" 
+                    data-maxchipcnt="@maxchip"
+                    style="width:@sWidth">
+                    <div class="TFloorAreaBody">
+                        <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
+                        <div id="TFloorChip_@Model.tFloor[j].cdTFloor" 
+                            data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
+                        <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowUp" style="display:none;">
+                            <img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
+                        </div>
+                        <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowDown" style="display:none;">
+                            <img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
+                        </div>
+                    </div>
+                </div>
+                selTFloor = Model.Layout[i].cdTFloor;
+                cnt = 1;
+            }
+        }
+
+        string cdtFloor = "";
+        string mjtFloor = "";
+        string tArea = "";
+        string kbtFloor = "";
+        for (int k = 0; k < Model.tFloor.Count; k++)
+        {
+            if (Model.tFloor[k].cdTFloor == Model.Layout[eightAreaIdx].cdTFloor)
+            {
+                cdtFloor = Model.tFloor[k].cdTFloor;
+                mjtFloor = Model.tFloor[k].mjTFloor;
+                tArea = Model.tFloor[k].cdTArea;
+                kbtFloor = Model.tFloor[k].kbTFloor;
+                break;
+            }
+        }
+        <!-- フロアエリア情報 --> 
+        <div id="TFloor_@cdtFloor" 
+            class="TFloorArea TFloor8" 
+            data-tFloor ="@cdtFloor" 
+            data-tArea="@tArea" 
+            data-Area-last="true" 
+            data-kbtFloor="@kbtFloor"
+            data-maxchipcnt="7"
+            >
+
+            <div class="TFloorArea8">
+                <div class="TFloorAreaBody8">
+                    <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
+                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style ="height:91.5%;"></div>
+                    <div class="scrollArrowUp" data-tFloor ="@cdtFloor"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
+                    <div class="scrollArrowDown" data-tFloor ="@cdtFloor"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
+                </div>
+            </div>
+
+            @{
+                string str = "退店 ";
+            <div id="btnTaiten" class="TaitenArea">
+                <div class="BtnTaiten">
+                    <div class="BtnTaiten_Title">@str</div>
+
+                    <div>
+                        <img class="BtnTaiten_img" draggable="false" src="~/Image/SC9L30332/Taiten1.png"/>
+                    </div>
+                    <img class="BtnTaiten_bkimg" draggable="false" src="~/Image/button_blue.png"/>
+                </div>
+            </div>
+                }
+
+        </div>
+        }
+</div>
+
+<!-- SCエリア -->
+<div id="scArea">
+    <div id="btnScArea">
+        <!-- ボタン表示部 -->
+        <img id="BtnOpnerScArea" src="~/Image/SC9L30332/ScOpnerBtn1.png"  />
+    </div>
+    <div style="display:inline-block;">
+        <div id="ScTitle" >SC</div>
+        <div id="ScAreaList" style="display:none;"></div>
+        <div class="ScScrollUp"><img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
+        <div class="ScScrollDown"><img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
+    </div>
+</div>
+
+<div id="L30332-confirm-dialog" style="display: none; z-index: 999;">
+    <p>コピーチップを統合しますか？</p>
+</div>

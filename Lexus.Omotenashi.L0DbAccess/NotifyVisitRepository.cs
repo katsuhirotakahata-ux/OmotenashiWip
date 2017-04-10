@@ -114,6 +114,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , TM_SGYOED");
             sb.AppendLine("  , NO_WASH");
             sb.AppendLine("  , KB_WASHMOTO");
+            sb.AppendLine("  , MJ_MEM");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_RTT");
@@ -179,6 +180,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :TM_SGYOED");
             sb.AppendLine("  , :NO_WASH");
             sb.AppendLine("  , :KB_WASHMOTO");
+            sb.AppendLine("  , :MJ_MEM");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -241,6 +243,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":TM_UMODORI", ChangeNulltoDBNull(dto.TmUmodori));// 受付時戻り予定時間
             command.Add(":NO_WASH", ChangeNulltoDBNull(dto.NoWash));// 洗車No
             command.Add(":KB_WASHMOTO", ChangeNulltoDBNull(dto.KbUmatigaisyutu));// 洗車予約取得元区分
+            command.Add(":MJ_MEM", ChangeNulltoDBNull(dto.MjMem));// メモ
             command.Add(":CD_SKSISYA", this.ProgramId);// データ作成ユーザーID
             command.Add(":CD_KSNSYA", this.ProgramId);// データ更新ユーザーID
             command.Add(":CD_SKSIKINO", this.ProgramId);// データ作成アプリＩＤ
@@ -405,6 +408,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+            sb.AppendLine("  , KB_SYRYSKBT = :KB_SYRYSKBT");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT (");
             sb.AppendLine("  CD_VCL");
@@ -430,6 +434,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
             sb.AppendLine("  , KB_SYUTOKU");
+            sb.AppendLine("  , KB_SYRYSKBT");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_VCL");
@@ -455,6 +460,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
             sb.AppendLine("  , :KB_SYUTOKU");
+            sb.AppendLine("  , :KB_SYRYSKBT");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -475,6 +481,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_HANKAISY", ChangeNulltoDBNull(dto.CdHankaisy));        // 販売会社 
             command.Add(":CD_HANTENPO", ChangeNulltoDBNull(dto.CdHantenpo));        // 販売店舗コード 
             command.Add(":MJ_FRAMEKAT", ChangeNulltoDBNull(dto.MjFramekat));        // フレーム型式 
+            command.Add(":KB_SYRYSKBT", ChangeNulltoDBNull(dto.KbSyryskbt));        // 車両識別区分 
 
             if (!string.IsNullOrEmpty(dto.NoFrame))
             {
@@ -678,7 +685,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine(" SELECT LISTAGG(MJ_RYUUI,',') WITHIN GROUP(order by CD_KOTEI) MJ_RYUUI ");
+            sb.AppendLine(" SELECT LISTAGG(MJ_RYUUI,',') WITHIN GROUP(order by CD_RYUI) MJ_RYUUI ");
             sb.AppendLine(" FROM");
             sb.AppendLine("   TVWL012T ");
             sb.AppendLine(" WHERE");
@@ -690,7 +697,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sb.AppendLine("  AND CD_KOTEI IN('" + string.Join("','", CdKotei) + "')");
             }
-
             command.CommandText = sb.ToString();
 
             // パラメータ構築

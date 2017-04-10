@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30333;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Interface
@@ -16,5 +18,61 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="ck"></param>
         /// <returns></returns>
         IEnumerable<SC9L30321Model.WorkCategory> GetStaffActions(string funcId, CommonKey ck);
+
+        /// <summary>
+        /// 顧客タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        SC9L30336Model GetTabMaster(string funcId, CommonParameter ck);
+
+        /// <summary>
+        /// レイアウトマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <param name="layout"></param>
+        /// <returns></returns>
+        IEnumerable<LayoutRaw> GetLayout(string funcId, CommonParameter ck, string floor, string layout);
+
+        /// <summary>
+        /// 店内フロア移動ボタンマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        IEnumerable<Button> GetButtons(string funcId, CommonParameter ck, string floor);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="floor"></param>
+        /// <returns></returns>
+        IEnumerable<Area> GetAreas(string funcId, CommonParameter ck, string floor);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="area"></param>
+        /// <returns></returns>
+        IEnumerable<Table> GetAreaTableMaster(string funcId, CommonParameter cp);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="delay"></param>
+        /// <param name="report"></param>
+        /// <returns></returns>
+        int SetWorkCompleteStatus(string funcId, CommonParameter cp, decimal rttId, string delay, string report);
     }
 }

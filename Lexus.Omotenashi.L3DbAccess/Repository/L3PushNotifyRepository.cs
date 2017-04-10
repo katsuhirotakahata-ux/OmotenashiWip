@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 this.Fill(dt, cmd);
 
                 // ゲートカメラコードを取得する
-                if (dt != null && dt.Rows.Count > 0) 
+                if (dt != null && dt.Rows.Count > 0)
                 {
                     ret = dt.Rows[0][0].ToString();
                 }
@@ -77,59 +77,49 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             {
                 cmd.CommandText =
                     @"-- 退店通知情報取得
-　　　　　　　　　　　   SELECT 
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN '新規お客様'
-　　　　　　　　　　　           ELSE L225T.KN_OKYAKUSE 
-　　　　　　　　　　　           END KN_OKYAKUSE,
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  
-　　　　　　　　　　　           THEN NULL
-　　　　　　　　　　　           ELSE L225T.KN_OKYAKUME END KN_OKYAKUME,
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN NULL
-　　　　　　　　　　　           ELSE L225T.KN_SIYOSEI  
-　　　　　　　　　　　           END KN_SIYOSEI,
-　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN NULL
-　　　　　　　　　　　           ELSE L225T.KN_SIYOMEI 
-　　　　　　　　　　　           END KN_SIYOMEI,
-　　　　　　　　　　　      L226T.MJ_SSKAOIMG MJ_LKAOIMG,
-　　　　　　　　　　　      L103M.MJ_MOKUA,
-　　　　　　　　　　　      L225T.MJ_SYASYU,
-　　　　　　　　　　　      L225T.MJ_COLOR,
-　　　　　　　　　　　      L225T.NO_NOSEIRI,
-                            CASE WHEN L012T1.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN concat(L012T1.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  
-                                 WHEN L012T1.MJ_RYUUI IS NOT NULL THEN L012T1.MJ_RYUUI
-                                 ELSE L012T2.MJ_RYUUI
-                                 END MJ_RYUUI   
-　　　　　　　　　　　   FROM 
-　　　　　　　　　　　      TVWL310T L310T
-　　　　　　　　　　　   LEFT JOIN 
-　　　　　　　　　　　      TVWL225T L225T
-　　　　　　　　　　　      ON L310T.CD_RTT  = L225T.CD_RTT
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL227T L227T
-　　　　　　　　　　　      ON L310T.CD_RTT   = L227T.CD_RTT
-　　　　　　　　　　　     AND L310T.CD_CSTMR = L227T.CD_CSTMR
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL226T L226T
-　　　　　　　　　　　      ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL103M L103M
-　　　　　　　　　　　      ON L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL012T L012T1
-　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T1.CD_CSTMR
-　　　　　　　　　　　      AND L012T1.CD_KAISYA = :kaisyaCd
-　　　　　　　　　　　　　  AND L012T1.CD_KOTEI = :HIKIWATASHI
-　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL012T L012T2
-　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T2.CD_CSTMR
-　　　　　　　　　　　      AND L012T2.CD_KAISYA = :kaisyaCd
-　　　　　　　　　　　　　  AND L012T2.CD_KOTEI = :KYOTSU
-　　　　　　　　　　　   WHERE 
-　　　　　　　　　　　      L310T.CD_KAISYA    = :kaisyaCd
-　　　　　　　　　　　      AND L310T.CD_TENPO = :tenpoCd
-　　　　　　　　　　　      AND L310T.CD_RTT   = :rttId
-　　　　　　　　　　　      AND L310T.NO_RCHIP = :noChip　　　　　
-　　　　　　　　　　　";
+                    SELECT
+                      L240V.KN_SIYOSEI,   -- 使用者名カナ性
+                      L240V.KN_SIYOMEI,   -- 使用者名カナ名
+                      L240V.KJ_SIYOM,     -- 使用者名漢字
+                      L240V.FG_NEW,       -- 新規フラグ
+                      L226T.MJ_SSKAOIMG MJ_LKAOIMG,
+                      L240V.MJ_SYASYU,
+                      L240V.MJ_COLOR,
+                      L240V.NO_NOSEIRI,
+                      L240V.MJ_RYUUI,
+                      CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)    
+                           WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
+                           WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
+                      ELSE NULL END TOKKI, -- 特記事項
+                      L240V.MJ_UMOKUTEKI  -- 来店目的
+                    FROM 
+                      TVWL310T L310T
+                    LEFT JOIN 
+                      TVWL240V L240V
+                      ON L310T.CD_RTT  = L240V.CD_RTT
+                    LEFT JOIN
+                      TVWL227T L227T
+                      ON L310T.CD_RTT   = L227T.CD_RTT
+                      AND L310T.CD_CSTMR = L227T.CD_CSTMR
+                    LEFT JOIN
+                      TVWL226T L226T
+                      ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                    LEFT JOIN
+                      TVWL012T L012T1
+                      ON L240V.CD_CSTMR = L012T1.CD_CSTMR
+                      AND L012T1.CD_KAISYA = :kaisyaCd
+                     AND L012T1.CD_KOTEI = :HIKIWATASHI
+                    LEFT JOIN
+                      TVWL012T L012T2
+                      ON L240V.CD_CSTMR = L012T2.CD_CSTMR
+                      AND L012T2.CD_KAISYA = :kaisyaCd
+                     AND L012T2.CD_KOTEI = :KYOTSU
+                    WHERE 
+                           L310T.CD_KAISYA    = :kaisyaCd
+                       AND L310T.CD_TENPO = :tenpoCd
+                       AND L310T.CD_RTT   = :rttId
+                       AND L310T.NO_RCHIP = :noChip";
+
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -143,16 +133,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 
                 if (dt.Rows.Count > 0)
                 {
-                    result.okyakuMei = dt.Rows[0]["KN_OKYAKUME"].ToString();
-                    result.okyakuSei = dt.Rows[0]["KN_OKYAKUSE"].ToString();
-                    result.siyoMei = dt.Rows[0]["KN_SIYOMEI"].ToString();
-                    result.siyoSei = dt.Rows[0]["KN_SIYOSEI"].ToString();
                     result.Number = dt.Rows[0]["NO_NOSEIRI"].ToString();
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
-                    result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
+                    result.Purpose = dt.Rows[0]["MJ_UMOKUTEKI"].ToString();
                     result.Note = dt.Rows[0]["MJ_RYUUI"].ToString();
                     result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
+                    result.siyoMeiKana = dt.Rows[0]["KN_SIYOSEI"].ToString();
+                    if (!string.IsNullOrEmpty(dt.Rows[0]["KN_SIYOMEI"].ToString()))
+                    {
+                        result.siyoMeiKana += " " + dt.Rows[0]["KN_SIYOMEI"].ToString();
+                    }
+                    result.siyoMeiKanji = dt.Rows[0]["KJ_SIYOM"].ToString();
+                    result.newFlag = dt.Rows[0]["FG_NEW"].ToString();
+                    result.Tokki = dt.Rows[0]["TOKKI"].ToString();
                 }
 
                 return result;
@@ -181,6 +175,48 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             }
         }
 
+        /// <summary>
+        /// チップの情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public CHIP_INFO_DTO GetChipInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- チップ区分取得
+                      SELECT 
+                         NO_RCHIP
+                       , CD_CSTMR
+                       , KB_RCHIP
+                       , CD_TAREA
+                       , CD_TAREA
+                       , KB_TSIJI
+                       , DT_NTEICYA
+                      FROM TVWL310T L310T
+                      WHERE L310T.CD_KAISYA = :CD_KAISYA
+                      AND L310T.CD_TENPO    = :CD_TENPO
+                      AND L310T.CD_RTT      = :CD_RTT
+                      AND L310T.NO_RCHIP    = :NO_RCHIP ";
+
+                cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttId));
+                cmd.Parameters.Add(new OracleParameter(":NO_RCHIP", chipNo));
+
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+                CHIP_INFO_DTO dto = new CHIP_INFO_DTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
+
         public decimal CountCustomer(string kaisyaCd, string tenpoCd, decimal rttId)
         {
             using (var cmd = Connection.CreateCommand())
@@ -197,8 +233,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         AND L310T.CD_RTT    = :rttId
                         AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDelete";
-                        // AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                        // AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                // AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                // AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -209,5 +245,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return (decimal)dt.Rows[0][0];
             }
         }
+
+        /// <summary>
+        /// 応対SCの名前を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cstmrId"></param>
+        /// <returns></returns>
+        public PUSH_STAFF_DTO GetSCName(decimal rttId)
+        {
+            PUSH_STAFF_DTO dto = new PUSH_STAFF_DTO();
+
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- SC名取得
+                        SELECT L240V.CD_OUTAISC AS CD_SYAIN
+                             , L224V.KJ_SYAINMEI
+                          FROM TVWL240V L240V
+                     LEFT JOIN TVWL224V L224V
+                            ON L240V.CD_KAISYA   = L224V.CD_KAISYA 
+                           AND L240V.CD_TENPO    = L224V.CD_TENPO
+                           AND L240V.CD_OUTAISC  = L224V.CD_SYAIN
+                         WHERE L240V.CD_RTT      = :CD_RTT ";
+                cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttId));
+
+                var dt = new DataTable();
+                Fill(dt, cmd);
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            }
+            return dto;
+        }
+
+
     }
 }

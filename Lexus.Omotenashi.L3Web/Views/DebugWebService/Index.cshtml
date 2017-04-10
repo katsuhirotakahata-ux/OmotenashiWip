@@ -88,6 +88,12 @@
                     case "btn04":
                         $("#url").val("WebService/WebServices.asmx/IC9L30329");
                         break;
+                    case "btn05":
+                        $("#url").val("WebService/WebServices.asmx/IC9L30909");
+                        break;
+                    case "btn06":
+                        $("#url").val("WebService/WebServices.asmx/IC9L30907");
+                        break;
                 }
 
                 if ("btn99" == selectbtn) {
@@ -118,8 +124,72 @@
                     case "btn04":
                         btn04Send();
                         break;
+                    case "btn05":
+                        btn05Send();
+                        break;
+                    case "btn06":
+                        btn06Send();
+                        break;
                 }
             });
+
+
+            //$("#PushSend").on("click", function () {
+            //    //L3Common.post("SC9L30332/GetAllCstmrInfo",
+            //    //    {},
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    });
+
+
+            //    //L3Common.post("SC9L30332/GetTFloorCstmrInfo",
+            //    //    {
+            //    //        cdTFloor: "02"
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    });
+
+            //    L3Common.post("SC9L30332/GetRttCstmrInfo",
+            //        {
+            //            rttId: "6632700001"
+            //        },
+            //        function (data) {
+            //            var a = data;
+            //            var b = data;
+            //        },
+            //        function (data) {
+            //            var a = data;
+            //            var b = data;
+            //        });
+
+            //    //L3Common.post("SC9L30332/GetChipCstmrInfo",
+            //    //    {
+            //    //        rttId: "6632700001",
+            //    //        noChip: 1
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    },
+            //    //    function (data) {
+            //    //        var a = data;
+            //    //        var b = data;
+            //    //    });
+
+            //});
+
+
             function btn01Send() {
                 var xml = [];
                 xml.push(txtfreeText.textContent);
@@ -149,6 +219,25 @@
                 xml.push("    <CdTenpo>" + $("#tenpo").val() + "</CdTenpo>");
                 xml.push("    <CdNotifyVisit>" + $("#NotifyVisit04").val() + "</CdNotifyVisit>");
                 xml.push("    <CustomerId>" + $("#Customer04").val() + "</CustomerId>");
+                post(header(xml));
+                return;
+            }
+            function btn05Send() {
+                var xml = [];
+                xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
+                xml.push("    <CdTenpo>" + $("#tenpo").val() + "</CdTenpo>");
+                xml.push("    <CdVehicle>" + $("#vclId05").val() + "</CdVehicle>");
+                xml.push("    <CdNotifyVisit>" + $("#NotifyVisit05").val() + "</CdNotifyVisit>");
+                xml.push("    <CdStatus>" + $("#Status05").val() + "</CdStatus>");
+                xml.push("    <CdSyain>" + $("#Syain05").val() + "</CdSyain>");
+                post(header(xml));
+                return;
+            }
+            function btn06Send() {
+                var xml = [];
+                xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
+                xml.push("    <CdTenpo>" + $("#tenpo").val() + "</CdTenpo>");
+                xml.push("    <CdSyain>" + $("#Syain06").val() + "</CdSyain>");
                 post(header(xml));
                 return;
             }
@@ -294,27 +383,36 @@
             // Push通知処理                                                                                                  //
             //---------------------------------------------------------------------------------------------------------------//
             $("#PushId").on("change", function () {
-                for (var i = 3 ; i < 8 ; i++) {
-                    $("#Push" + i).attr("disabled", "disabled");
+                for (var i = 3 ; i < 13 ; i++) {
+                    $("#Push" + i).removeAttr("disabled", "disabled");
                 }
-                var val = $("#PushId").val();
-                var list =[]
-                switch (val) {
-                    case "":
-                        break;
-                    case "4030":
-                        list = ["1", "2", "3", "5", "6"];
-                        break;
-                    case "4010":
-                        list = ["1", "2", "3", "4"];
-                        break;
-                    case "4160":
-                        list = ["1", "2", "3", "7"];
-                        break;
-                    default:
-                        list = ["1", "2", "3"];
-                }
-                pushInputEnable(list);
+                //var val = $("#PushId").val();
+                //var list =[]
+                //switch (val) {
+                //    case "":
+                //        break;
+                //    case "2030":
+                //        list = ["1", "2", "3", "8"];
+                //        break;
+                //    case "3460":
+                //        list = ["1", "2", "3"];
+                //        break;
+                //    case "4030":
+                //        list = ["1", "2", "3", "5", "6"];
+                //        break;
+                //    case "4010":
+                //        list = ["1", "2", "3", "4"];
+                //        break;
+                //    case "4160":
+                //        list = ["1", "2", "3", "7", "12"];
+                //        break;
+                //    case "4270":
+                //        list = ["1", "2", "3", "7"];
+                //        break;
+                //    default:
+                //        list = ["1", "2", "3"];
+                //}
+                //pushInputEnable(list);
             });
             function pushInputEnable(list) {
                 for (var i = 2 ; i < list.length ; i++) {
@@ -333,6 +431,16 @@
                     befArea: getPushVal("Push5"),
                     aftrArea: getPushVal("Push6"),
                     chip: getPushVal("Push7"),
+                    floor: getPushVal("Push8"),
+                    area: getPushVal("Push9"),
+                    kbchip: getPushVal("Push10"),
+                    acptCounter: getPushVal("Push11"),
+                    reportkb: getPushVal("Push12"),
+                    scName: getPushVal("Push13"),
+                    scdiv: getPushVal("Push14"),
+                    bfloor: getPushVal("Push15"),
+                    afloor: getPushVal("Push16"),
+                    table: getPushVal("Push17"),
                 }
 
                 var ajaxDo = $.ajax({
@@ -388,7 +496,8 @@
                   <td><div id="btn02" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア情報<br />一覧取得</div></div></td>
                   <td><div id="btn03" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア内顧客<br />情報一覧取得</div></div></td>
                   <td><div id="btn04" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>顧客詳細<br />情報取得</div></td>
-                  <td><div id="" class="mbtn"><div style=""></div></div></td>
+                  <td><div id="btn05" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車実績<br />登録</div></td>
+                  <td><div id="btn06" class="mbtn"><div style="padding-top:10px;font-size:16pt;"></div>洗車リスト<br />取得</div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
@@ -464,6 +573,35 @@
                                       <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Customer04" value="" /></div>
                               </div>
                           </div>
+                          <div id="Panel05" style="height: 95%; width: 100%;display:none;">
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:5px;">
+                                  <div style="display: inline-block;">車両ID</div>
+                                  <div style="display: inline-block; margin-left: 41px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="vclId05" value="" /></div>
+                              </div>
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:5px;">
+                                  <div style="display: inline-block;">来店通知ID</div>
+                                  <div style="display: inline-block; margin-left: 41px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="NotifyVisit05" value="" /></div>
+                              </div>
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:15px;">
+                                  <div style="display: inline-block;">ステータス</div>
+                                  <div style="display: inline-block; margin-left: 89px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Status05" value="" /></div>
+                              </div>
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:15px;">
+                                  <div style="display: inline-block;">社員コード</div>
+                                  <div style="display: inline-block; margin-left: 89px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Syain05" value="" /></div>
+                              </div>
+                          </div>
+                          <div id="Panel06" style="height: 95%; width: 100%;display:none;">
+                              <div style="font-size: 18pt;margin-left:10px;padding-top:15px;">
+                                  <div style="display: inline-block;">社員コード</div>
+                                  <div style="display: inline-block; margin-left: 89px;">
+                                      <input type="text" style="font-size: 18pt; height: 28px; width: 180px;" id="Syain06" value="" /></div>
+                              </div>
+                          </div>
                       </div>
                   </td>
                   <td style="height: 100%; width: 48%; background-color: #B0B0B0;">
@@ -485,6 +623,10 @@
                       <div style="height: 5%; margin-top: 20px;font-size:18pt; margin-left: 10px;">
                           <select style="height:45px;width:500px;font-size:18pt;" id="PushId">
                               <option id=""></option>
+                              <option value="2030">2030:受付完了</option>
+                              <option value="3460">3460:拭上完了</option>
+                              <option value="4040">4040:作業状況通知</option>
+                              <option value="4270">4270:作業報告完了操作（チップ上の赤枠タップ）</option>
                               <option value="4200">4200:ゲートカメラ読取(人)</option>
                               <option value="4200">4200:来店通知の削除操作</option>
                               <option value="4200">4200:来店通知の削除の取り消し操作</option>
@@ -520,18 +662,18 @@
                               <option value="4190">4190:退店取消操作</option>
 
                           </select>
-                          <div id="PushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
-                              送信(L3受信)
+                          <div id="PushSend" style="display: inline-block;height:35px;width:150px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
+                              L3受信
                           </div>
                       </div>
                       <div style="height:15%;margin-top:20px;margin-left:10px;">
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">会社コード</div>
-                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push1" value=""/></div>
+                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push1" value="02"/></div>
                           </div>
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">店舗コード</div>
-                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push2" value=""/></div>
+                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push2" value="108"/></div>
                           </div>
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">来店通知ID</div>
@@ -559,13 +701,47 @@
                               <div style="display:inline-block;">チップID</div>
                               <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push7" value=""/></div>
                           </div>
-                          <!--
                           <div style="font-size:18pt;margin-top:10px;">
-                              <div style="display:inline-block;">汎用エリア</div>
-                              <div style="display:inline-block;margin-left:58px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn1"/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName1" value=""/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue1" value=""/></div>
+                              <div style="display:inline-block;">チップ区分</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push10" value=""/></div>
                           </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">フロアコード</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push8" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">エリアコード</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push9" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">受付カウンターエリアコード</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push11" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">報告区分</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push12" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">紐づけ担当者名</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push13" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">紐づけ区分</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push14" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">移動前フロアコード</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push15" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">移動後フロアコード</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push16" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">テーブルNo</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push17" value=""/></div>
+                          </div>
+                          <!--
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn2"/></div>
                               <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName2" value=""/></div>
@@ -601,8 +777,8 @@
                           <select style="height:45px;width:500px;font-size:18pt;">
                               <option id=""></option>
                           </select>
-                          <div id="anPushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
-                              送信(L3送信)
+                          <div id="anPushSend" style="display: inline-block;height:35px;width:150px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
+                              L3送信
                           </div>
                       </div>
                       <div style="height:15%;margin-top:20px;margin-left:10px;">

@@ -51,7 +51,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 
         #endregion
 
-
         #region 呈茶実績登録
 
         /// <summary>
@@ -65,7 +64,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="nextTeicyaTime"></param>
         /// <param name="isTeicyaTime"></param>
         /// <returns></returns>
-        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip, string tableNo, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
+        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
 
         /// <summary>
         /// 来店者/同伴者ステータスを更新する
@@ -82,6 +81,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 呈茶実績履歴を追加する
         /// </summary>
+        /// <param name="seq"></param>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
@@ -90,9 +90,47 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tareaCd"></param>
         /// <param name="tableNo"></param>
         /// <returns></returns>
-        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo);
+        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo);
+
+        /// <summary>
+        /// TVWL303Sの次の値を取得
+        /// </summary>
+        /// <returns></returns>
+        int GetNextSeq();
+
+        /// <summary>
+        /// 店内エリアコード、テーブルNoの取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="noChip"></param>
+        /// <returns></returns>
+        TeicyaAreaDTO GetVisitorTenpoAreaInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip);
 
         #endregion
 
+        #region 呈茶実績取得
+
+        /// <summary>
+        /// 来店通知IDより来店者リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<TeicyaServiceCustomerDTO> GetTeicyaCustomer(string kaisyaCd, string tenpoCd, decimal rttId);
+
+
+        /// <summary>
+        /// 来店通知IDより呈茶実績を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<TeicyaServiceJissekiDTO> GetTeicyaJisseki(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        #endregion
     }
 }

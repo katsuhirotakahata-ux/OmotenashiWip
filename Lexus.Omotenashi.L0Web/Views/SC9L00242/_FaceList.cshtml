@@ -1,0 +1,50 @@
+﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00242Model
+<ul>
+    @*<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto001.jpg" alt=""></li>
+							<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto002.jpg" alt=""></li>
+							<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto003.jpg" alt=""></li>
+							<li class="active"><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto001.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto002.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto003.jpg" alt=""></li>
+							<li class=""><img src="../Image/Common/close_button.png" class="close" alt="閉じる"><img src="../Image/Common/featuresListPhoto004.jpg" alt=""></li>*@
+    @if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
+    {
+        int i = 0;
+        foreach (var item in Model.FaceAreaData.FaceChipList)
+        {
+        <li class="UnLinkFaceChip">
+            <input type="hidden" id="UnLinkFaceChipId" value="@i" />
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+            <input type="hidden" id="GroupCd" value="@item.GroupCd" />
+            <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
+            @*<img src="../Image/Common/close_button.png" class="close" alt="閉じる">*@
+            <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+        </li>
+        }
+    }
+</ul>
+<script>
+    $(function () {
+        //drag&drop
+        $('.UnLinkFaceChip').draggable({
+            helper: "clone",
+            containment: "document",
+            scroll: false,
+            start: function (event, ui) {
+                // ﾄﾞﾗｯｸﾞ対象を半透明へ
+                $(this).css({ opacity: 0.3 });
+                $(this).parent().css('z-index', '5002');
+                $(ui.helper).css('z-index', '999999');
+            },
+            stop: function (event, ui) {
+                // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+                $(this).css({ opacity: 1 });
+                $(this).parent().css('z-index', '4999');
+            }
+        }
+        );
+    });
+</script>

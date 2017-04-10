@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
@@ -12,34 +13,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
     public interface IVisitorRepository
     {
         #region シーケンス情報取得
-        /// <summary>
-        /// 車両移動履歴テーブルの移動SEQ_NOの最大値を取得
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="txn"></param>
-        /// <returns>移動SEQ_NOの最大値</returns>
-        int GetMaxTeicyaJissekiRirekiSeqNo(string funcId, string kaisyaCd, string tenpoCd, int rttCd, DbTransaction txn);
-
-         /// <summary>
-        /// 呈茶指示履歴テーブルの指示SEQ_NOの最大値を取得
-        /// </summary>
-        /// <param name="funcId"></param> 
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="seqNo"></param>
-        /// <param name="txn"></param>
-        /// <returns>指示SEQ_NOの最大値</returns>
-        int GetMaxSeqNoSiji(string funcId,
-                            string kaisyaCd,
-                            string tenpoCd,
-                               int rttCd,
-                               int seqNo,
-                     DbTransaction txn);
-
         /// <summary>
         /// 
         /// </summary>
@@ -75,5 +48,61 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="dto"></param>
         /// <returns></returns>
         int InsertStaffSchedule(string kaisyaCd, string tenpoCd, StaffScheduleT_DTO dto);
+
+        /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        IEnumerable<TabM_DTO> GetTabMaster(string funcId, string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// レイアウトマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        IEnumerable<VisitorDispAreaM_DTO> GetLayoutMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor, string cdLayout);
+
+        /// <summary>
+        /// 店内フロア移動マスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdFloor"></param>
+        /// <returns></returns>
+        IEnumerable<ButtonM_DTO> GetButtonMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
+
+        /// <summary>
+        /// 店内エリアマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        IEnumerable<TenpoAreaM_DTO> GetAreaMaster(string funcId, string cdKaisya, string cdTenpo, string cdFloor);
+
+        /// <summary>
+        /// テーブルマスタ取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdArea"></param>
+        /// <returns></returns>
+        IEnumerable<TenpoAreaTableM_DTO> GetAreaTableMaster(string funcId, string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 未着手無料洗車枠取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
     }
 }

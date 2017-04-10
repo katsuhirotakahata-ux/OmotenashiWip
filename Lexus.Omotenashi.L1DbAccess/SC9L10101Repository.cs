@@ -64,11 +64,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.CD_NYUSYUKKO");
                 sql.AppendLine("     , TVWL105M.MJ_NYUSYUKKO");
                 sql.AppendLine("     , TVWL101T.MJ_DAISYAME");
+                sql.AppendLine("     , TVWL011T.CD_HANTENPO");
                 sql.AppendLine("     , TVWL101T.KJ_HANTENPO");
                 sql.AppendLine("     , TVWL101T.CD_TNTSC");
                 sql.AppendLine("     , TVWL101T.KJ_TANTO");
                 sql.AppendLine("     , SUBSTR(PAIR.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(PAIR.KJ_SYAINMEI), '　')) AS KJ_SYAINMEI");
                 sql.AppendLine("     , TVWL101T.KJ_MEKA");
+
+                // 留意事項フラグ
                 sql.AppendLine("     , (");
                 sql.AppendLine("SELECT COUNT(*)");
                 sql.AppendLine("  FROM TVWL012T");
@@ -77,22 +80,31 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   AND TVWL012T.CD_VCL = TVWL101T.CD_VCL");
                 sql.AppendLine("   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR)");
                 sql.AppendLine("    AS KB_RYUI");
-                sql.AppendLine("     , CASE");
-                sql.AppendLine("  WHEN TRIM(MEIGI.KJ_KYAYOBI1) IS NULL");
-                sql.AppendLine("   AND TRIM(MEIGI.KJ_KYAYOBI2) IS NULL");
-                sql.AppendLine("  THEN '0'");
-                sql.AppendLine("  ELSE '1'");
-                sql.AppendLine("   END KB_EXTVIP");
+
+                // ご用命フラグ
+                sql.AppendLine("     , (");
+                sql.AppendLine("SELECT COUNT(*)");
+                sql.AppendLine("  FROM TVWL021T");
+                sql.AppendLine(" WHERE TVWL021T.CD_YOYAKU = TVWL101T.CD_YOYAKU)");
+                sql.AppendLine("    AS KB_GOYOMEI");
+                
+                // 申し送りフラグ
+                sql.AppendLine("     , (");
+                sql.AppendLine("SELECT COUNT(*)");
+                sql.AppendLine("  FROM TVWL022T");
+                sql.AppendLine(" WHERE TVWL022T.CD_KAISYA = TVWL101T.CD_KAISYA");
+                sql.AppendLine("   AND TVWL022T.CD_TENPO = TVWL101T.CD_TENPO");
+                sql.AppendLine("   AND TVWL022T.CD_VCL = TVWL101T.CD_VCL");
+                sql.AppendLine("   AND TVWL022T.CD_CSTMR = TVWL101T.CD_CSTMR");
+                sql.AppendLine("   AND (((TVWL022T.KB_TUTI = '10' OR TVWL022T.KB_TUTI = '30') AND TVWL022T.CD_STATUS = '00')");
+                sql.AppendLine("      OR (TVWL022T.KB_TUTI = '20' AND (TVWL022T.DD_TUTIED IS NULL OR TVWL022T.DD_TUTIED >= TVWL101T.DT_YOYAKU))))");
+                sql.AppendLine("    AS KB_TRANSFER");
+
                 sql.AppendLine("     , TVWL101T.KB_EXTECARE");
                 sql.AppendLine("     , TVWL101T.CD_VCL");
                 sql.AppendLine("     , TVWL101T.CD_CSTMR");
                 sql.AppendLine("     , TVWL101T.CD_RTT");
                 sql.AppendLine("     , TVWL101T.CD_TODOID");
-                sql.AppendLine("     , (");
-                sql.AppendLine("SELECT COUNT(*)");
-                sql.AppendLine("  FROM TVWL014T");
-                sql.AppendLine(" WHERE TVWL014T.CD_TODOID = TVWL101T.CD_TODOID)");
-                sql.AppendLine("    AS KB_TODO");
                 sql.AppendLine("     , TVWL101T.KB_EXTBIRTH");
                 sql.AppendLine("     , TVWL101T.KB_LYOYAKU");
                 sql.AppendLine("     , TVWL101T.CD_STATUS");
@@ -101,6 +113,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.NO_TEL");
                 sql.AppendLine("     , TVWL101T.DD_HKYOTEI");
                 sql.AppendLine("     , TVWL101T.TM_HKYOTEI");
+                sql.AppendLine("     , MEIGI.KJ_KYAYOBI1");
+                sql.AppendLine("     , MEIGI.KJ_KYAYOBI2");
+                sql.AppendLine("     , MEIGI.KB_KYAKUZOKUSEI");
+                sql.AppendLine("     , MEIGI.CD_STAFFTEN CD_TANTENPO");
+                sql.AppendLine("     , BV201.KJ_TENTANMS KJ_TANTENPO");
                 sql.AppendLine("     , TVWL101T.DT_KOSIN");
                 sql.AppendLine("  FROM TVWL101T");
                 sql.AppendLine("  LEFT JOIN TVWL013T");
@@ -111,6 +128,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    ON MEIGI.CD_CSTMR = TVWL013T.CD_CSTMR");
                 sql.AppendLine("  LEFT JOIN TVWL010T SIYOSYA");
                 sql.AppendLine("    ON SIYOSYA.CD_CSTMR = TVWL013T.CD_KANRENCSTMR");
+                sql.AppendLine("  LEFT JOIN TVWL011T");
+                sql.AppendLine("    ON TVWL011T.CD_VCL = TVWL101T.CD_VCL");
+                sql.AppendLine("   AND TVWL011T.CD_CSTMR = TVWL101T.CD_CSTMR");
                 sql.AppendLine("  LEFT JOIN TVWL221M");
                 sql.AppendLine("    ON TVWL101T.CD_KAISYA = TVWL221M.CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = TVWL221M.CD_TENPO");
@@ -127,6 +147,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    ON TVWL224V.CD_KAISYA = PAIR.CD_KAISYA");
                 sql.AppendLine("   AND TVWL224V.CD_TENPO = PAIR.CD_TENPO");
                 sql.AppendLine("   AND TVWL224V.CD_PEASYAIN = PAIR.CD_SYAIN");
+                sql.AppendLine("  LEFT JOIN TBV0201M@ai21j BV201");
+                sql.AppendLine("    ON BV201.CD_KAISYA = MEIGI.CD_KAISYA");
+                sql.AppendLine("   AND BV201.CD_TENPO = MEIGI.CD_STAFFTEN");
                 sql.AppendLine(" WHERE TVWL101T.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");

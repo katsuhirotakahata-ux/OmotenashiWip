@@ -55,7 +55,7 @@
 .faceAuthentication {
     position: absolute;
     top: 110px;
-    bottom: 20px;
+    bottom: 60px;
     left: 20px;
     right: 20px;
     width: auto;
@@ -175,6 +175,10 @@
     height: 130px;
 }
 
+.faceSelected {
+    border: 3px solid #09c302;
+}
+
 .faceChipCancelImg{
     position: absolute;
     top: 0px;
@@ -255,4 +259,29 @@
 
 .inputRowBox1, .closebtn, .faceChip {
     cursor:pointer;
+}
+
+.popupResetButton{
+    position: absolute;
+    top: 732px;
+    left: 430px;
+    font-size: 20px;
+    display: -ms-flexbox;
+    padding-left: 55px;
+    border-radius: 5px;
+    border:none;
+    background: url('../Image/Common/button_blue.png') no-repeat;
+    background-size: 102% 102%;
+    width: 150px;
+    height: 44px;
+    text-align: center; 
+    color: #ffffff;
+    line-height:50px;
+    cursor:pointer;
+}
+
+.inactive {
+    background: url('../Image/Common/button_gray.png') no-repeat;
+    background-size: 102% 102%;
+    cursor:default;
 }

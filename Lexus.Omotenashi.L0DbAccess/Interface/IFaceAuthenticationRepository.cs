@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
@@ -38,7 +39,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="zokugaraKbn">続柄区分</param>
         /// <returns>更新した顧客ID</returns>
         decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
-
 
         /// <summary>
         /// 来店チップに紐づく顔画像の紐づけ解除処理
@@ -97,5 +97,63 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdKaoTuti">顔通知ID</param>
         /// <returns></returns>
         void FacePicNonNotification(decimal cdKaoTuti);
+
+        /// <summary>
+        /// 未紐付け顔画像情報取得リスト
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="stData">取得開始日時</param>
+        /// <param name="edDate">取得終了日時</param>
+        /// <param name="excludedCameraList">除外カメラコードリスト</param>
+        /// <returns></returns>
+        DataTable GetUnLinkedFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate, string[] excludedCameraList);
+
+        /// <summary>
+        /// 来店通知に紐づく来店_客リストを削除する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        int AllDeleteVisitCustomerList(decimal cdRtt);
+
+        /// <summary>
+        /// 来店客リストを作成する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="kbZokugara">続柄区分</param>
+        /// <returns></returns>
+        int CreateVisitCustomer(decimal cdRtt, decimal cdKaoTuti, decimal cdCstmr, string kbZokugara);
+
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        DataTable GetLinkedFaceInfoList(decimal cdRtt);
+
+        /// <summary>
+        /// 顔通知履歴を更新する。
+        /// </summary>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <param name="kbZyoutai">続柄区分</param>
+        /// <returns></returns>
+        int UpdateFaceNotificationHistory(decimal cdKaoTuti, string kbZyoutai);
+        
+        /// <summary>
+        /// 同一グループIDの顔画像を削除(非表示)する
+        /// </summary>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns></returns>
+        int DeleteFacePicSameGroupId(decimal cdKaotuti, decimal cdGroup);
+        
+        /// <summary>
+        /// 顔通知履歴情報を取得
+        /// </summary>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <returns></returns>
+        TVWL226TDTO GetFaceNotificationHistory(decimal cdKaotuti);
     }
 }

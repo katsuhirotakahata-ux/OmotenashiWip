@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -97,5 +98,28 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdKaoTuti">顔通知ID</param>
         /// <returns></returns>
         string FacePicNonNotification(decimal cdKaoTuti);
+
+        /// <summary>
+        /// 未紐付け顔画像情報取得リスト
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="excludedCameraList">除外カメラコードリスト</param>
+        /// <returns>未紐付け顔画像情報リスト</returns>
+        List<FaceChipData> GetUnLinkedFaceInfoList(string kaisyaCd, string tenpoCd, string[] excludedCameraList);
+
+        /// <summary>
+        /// 来店通知の紐付け済顔情報の更新処理
+        /// </summary>
+        /// <param name="data">来店通知に紐づく顔画像データ</param>
+        /// <returns></returns>
+        string UpdateLinkedFaceInfo(VisitNoticeLinkedFaceData data);
+
+        /// <summary>
+        /// 来店通知に紐づく顔画像情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知に紐づく顔画像情報</returns>
+        List<FaceChipData> GetLinkedFaceInfoList(decimal cdRtt);
     }
 }

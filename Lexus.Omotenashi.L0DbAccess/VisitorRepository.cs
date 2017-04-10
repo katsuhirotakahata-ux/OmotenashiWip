@@ -35,32 +35,32 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             var sb = new StringBuilder();
 
-            sb.AppendLine(" -- 汎用車両ステータス情報　 ");
-            sb.AppendLine(" SELECT CD_KAISYA              ");
-            sb.AppendLine(" 	   , CD_TENPO             ");
-            sb.AppendLine("      , CD_VCL                 ");
+            sb.AppendLine(" -- 汎用車両ステータス情報　   ");
+            sb.AppendLine("   SELECT CD_KAISYA            ");
+            sb.AppendLine(" 	   , CD_VCL               ");
+            sb.AppendLine("        , CD_TENPO             ");
             sb.AppendLine(" 	   , CD_RTT               ");
             sb.AppendLine(" 	   , CD_PAREA             ");
             sb.AppendLine(" 	   , CD_STTSWORK          ");
             sb.AppendLine(" 	   , KB_KAISOST           ");
+            sb.AppendLine(" 	   , CD_PANOUSYA          ");
+            sb.AppendLine(" 	   , DT_DELIVERY          ");
             sb.AppendLine(" 	   , DT_KSIJI             ");
             sb.AppendLine(" 	   , CD_ORGPAREA          ");
             sb.AppendLine(" 	   , CD_DSTPAREA          ");
             sb.AppendLine(" 	   , CD_KASYAIN           ");
+            sb.AppendLine(" 	   , KB_SMBLINK           ");
+            sb.AppendLine(" 	   , NO_WORKACT           ");
+            sb.AppendLine(" 	   , DD_WASHPLAN          ");
+            sb.AppendLine(" 	   , NO_WASH              ");
             sb.AppendLine(" 	   , DT_SAKUSEI           ");
             sb.AppendLine(" 	   , DT_KOSIN             ");
+            sb.AppendLine(" 	   , KB_SMBLINK           ");
             sb.AppendLine(" 	   , CD_SKSISYA           ");
             sb.AppendLine(" 	   , CD_KSNSYA            ");
+            sb.AppendLine(" 	   , DD_WASHPLAN          ");
             sb.AppendLine(" 	   , CD_SKSIKINO          ");
             sb.AppendLine(" 	   , CD_KSNKINO           ");
-            sb.AppendLine(" 	   , DT_LASTWASH          ");
-            sb.AppendLine(" 	   , DT_SERVCEND          ");
-            sb.AppendLine(" 	   , KB_SMBLINK           ");
-            sb.AppendLine(" 	   , DT_DELIVERY          ");
-            sb.AppendLine(" 	   , CD_PANOUSYA          ");
-            sb.AppendLine(" 	   , DD_WASHPLAN          ");
-            sb.AppendLine("      , NO_WASH                ");
-            sb.AppendLine("      , NO_WORKACT             ");
             sb.AppendLine("   FROM TVWL306T L306T         ");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("    AND CD_VCL    = :CD_VCL    ");
@@ -301,11 +301,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public string GetOutTAreaCode(string kaisyaCd, string tenpoCd)
+        public TAreaDTO GetOutTAreaCode(string kaisyaCd, string tenpoCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 外出エリアコード(AC9L30312) ");
-            sb.AppendLine("    SELECT L301M.CD_TAREA                        ");
+            sb.AppendLine("    SELECT L301M.CD_TAREA,                       ");
+            sb.AppendLine("           L301M.CD_TFLOOR                       ");
             sb.AppendLine("      FROM TVWL301M L301M                        ");
             sb.AppendLine("  WHERE                                          ");
             sb.AppendLine("        L301M.CD_KAISYA = :CD_KAISYA             ");
@@ -323,14 +324,67 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     Fill(dt, cmd);
 
+                    if (0 == dt.Rows.Count)
+                        return null;
+
                     if (dt.Rows[0][0] == DBNull.Value)
                         return null;
 
-                    return dt.Rows[0][0].ToString();
+                    TAreaDTO data = new TAreaDTO();
+                    CommonUtil.SetDTOValueFromDataTable(data, dt);
+                    return data;
                 }
             }
         }
 
+        /// <summary>
+        /// 入口のエリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="tAreaCd"></param>
+        /// <returns></returns>
+        public TAreaDTO GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 入口エリアコード(AC9L30312)                               ");
+            sb.AppendLine("SELECT L301M.CD_TAREA,                                        ");
+            sb.AppendLine("       L301M.CD_TFLOOR                                        ");
+            sb.AppendLine("  FROM TVWL301M L301M                                         ");
+            sb.AppendLine(" WHERE L301M.CD_KAISYA = :CD_KAISYA                           ");
+            sb.AppendLine("   AND L301M.CD_TENPO  = :CD_TENPO                            ");
+            sb.AppendLine("   AND L301M.KB_TAREA  = :ENTRANCE                            ");
+            sb.AppendLine("   AND L301M.CD_TFLOOR = (SELECT L301M.CD_TFLOOR              ");
+            sb.AppendLine("                            FROM TVWL301M L301M               ");
+            sb.AppendLine("                           WHERE L301M.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("                             AND L301M.CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("                             AND L301M.CD_TAREA  = :CD_TAREA) ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":ENTRANCE", L3Constant.DB.KB_TAREA.ENTRANCE);
+                cmd.Add(":CD_TAREA", tAreaCd);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (0 == dt.Rows.Count) 
+                        return null;
+
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return null;
+
+                    TAreaDTO data = new TAreaDTO();
+                    CommonUtil.SetDTOValueFromDataTable(data, dt);
+                    return data;
+                    // return dt.Rows[0][0].ToString();
+                }
+            }
+        }
 
         /// <summary>
         /// 来店情報を取得する

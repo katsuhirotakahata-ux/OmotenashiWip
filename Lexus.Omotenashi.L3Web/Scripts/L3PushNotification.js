@@ -71,6 +71,14 @@ function ReceiveXML(aXmlDocument) {
             gPushQueue.isPopflg = false;
             clearTimeout(gPushQueue.pushInterval);
         },
+        
+        // キューを全て破棄する
+        queueClear: function () {
+            var ret = [];
+            while (gPushQueue._IsPopCombine()) {
+                ret[ret.length] = gPushQueue._Pop();
+            }
+        },
 
         // -- メイン処理 ------------------------------->
         _Main: function () {

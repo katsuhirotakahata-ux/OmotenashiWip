@@ -2,6 +2,8 @@
 
 @if (Model.FaceCameraList != null)
 {
+    <div id="FaceCameraClosebtn" class="popupCloseBtn"></div>
+    <div class="popupHeaderArea">エントランスカメラ設定</div>
     <div class="popupInputArea">
         <ul class="inputRow">
             @foreach (var item in Model.FaceCameraList)
@@ -20,9 +22,9 @@
                     <div class="settingWord">@item.MjGcameranm</div>
                 </li>
             }
-            <li class="">
-                <input id="FaceCameraRegistBtn" type="button" class="resButton" value="登録" />
-            </li>
         </ul>
+    </div>
+    <div class="popupFooterArea">
+        <input id="FaceCameraRegistBtn" type="button" class="resButton" value="登録" />
     </div>
 }

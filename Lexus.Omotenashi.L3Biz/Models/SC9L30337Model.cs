@@ -1,0 +1,198 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L3Biz.Common.Enums;
+
+namespace Lexus.Omotenashi.L3Biz.Models
+{
+    /// <summary>
+    /// チップデータ
+    /// </summary>
+    public class SC9L30337Model
+    {
+        #region 主キー
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal Id { get; set; }
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal ChipNo { get; set; }
+
+        #endregion 主キー
+
+        /// <summary>
+        /// カスタマーNO
+        /// </summary>
+        public decimal CustomerNo { get; set; }
+
+        /// <summary>
+        /// チップ種別
+        /// </summary>
+        public string ChipType { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string FloorCode { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string AreaCode { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        public string TableNo { get; set; }
+
+        /// <summary>
+        /// 顔画像パス
+        /// </summary>
+        public string ImagePath { get; set; }
+
+        /// <summary>
+        /// 名前
+        /// </summary>
+        public string Name { get; set; }
+        
+        /// <summary>
+        /// 車名
+        /// </summary>
+        public string Vehicle { get; set; }
+
+        /// <summary>
+        /// 整理番号
+        /// </summary>
+        public string Number { get; set; }
+
+        /// <summary>
+        /// 応対SC社員コード
+        /// </summary>
+        public string ScCode { get; set; }
+
+        /// <summary>
+        /// 応対SC社員名
+        /// </summary>
+        public string ScName { get; set; }
+
+        /// <summary>
+        /// 特記事項
+        /// </summary>
+        public string Note { get; set; }
+
+        /// <summary>
+        /// 来店目的
+        /// </summary>
+        public string Purpose { get; set; }
+
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        public DateTime InTime { get; set; }
+
+        /// <summary>
+        /// 戻り時間
+        /// </summary>
+        public DateTime? RetTime { get; set; }
+
+        /// <summary>
+        /// 引渡予定
+        /// </summary>
+        public DateTime? OutTime { get; set; }
+
+        /// <summary>
+        /// 作業完了フラグ
+        /// </summary>
+        public bool IsCompleted { get; set; }
+
+        /// <summary>
+        /// お客様名色変更フラグ
+        /// </summary>
+        public bool IsNameColorChanged { get; set; }
+
+        /// <summary>
+        /// 次回呈茶時間
+        /// </summary>
+        public DateTime? NextTeaTime { get; set; }
+
+        /// <summary>
+        /// 作業チェックフラグ
+        /// </summary>
+        public bool IsWork { get; set; }
+
+        /// <summary>
+        /// 作業完了チェックフラグ
+        /// </summary>
+        public bool IsCheckCompleted { get; set; }
+
+        /// <summary>
+        /// 作業遅延チェックフラグ
+        /// </summary>
+        public bool IsCheckDelayed { get; set; }
+
+        /// <summary>
+        /// 呈茶チェックフラグ
+        /// </summary>
+        public bool IsCheckTeaTime { get; set; }
+
+        /// <summary>
+        /// 外出フラグ
+        /// </summary>
+        public bool IsOuted { get; set; }
+
+        /// <summary>
+        /// 新規お客様フラグ
+        /// </summary>
+        public bool IsNew { get; set; }
+
+        /// <summary>
+        /// 同伴者画像リスト
+        /// </summary>
+        public IEnumerable<SC9L30337Companion> Companions { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30337Model()
+        {
+            Companions = new List<SC9L30337Companion>();
+        }
+    }
+
+    /// <summary>
+    /// 同伴者データ
+    /// </summary>
+    public class SC9L30337Companion
+    {
+        /// <summary>
+        /// カスタマーNO
+        /// </summary>
+        public decimal CustomerNo { get; set; }
+
+        /// <summary>
+        /// 顔画像パス
+        /// </summary>
+        public string ImagePath { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30337Companion()
+        {
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30337Companion(decimal CustomerNo, string ImagePath)
+        {
+            this.CustomerNo = CustomerNo;
+            this.ImagePath = ImagePath;
+        }
+    }
+}

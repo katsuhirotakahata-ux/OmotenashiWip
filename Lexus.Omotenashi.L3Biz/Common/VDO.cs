@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
+    #region CommonParameterをL0に作成したのでこっちは使用しない
     /// <summary>
     /// 共通キークラス
     /// </summary>
@@ -122,4 +123,5 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         #endregion
 
     }
+    #endregion
 }

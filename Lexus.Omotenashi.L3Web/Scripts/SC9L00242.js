@@ -1,0 +1,487 @@
+/**
+ * @fileoverview 特徴、行先登録で利用するJavaScript
+ */
+SC9L00242 = {
+    CONST: {
+        // SC9L20115からの呼び出し
+        PARENT_SC9L20115: '1',
+        
+        // SC9L00149からの呼び出し
+        PARENT_SC9L00243: '2',
+
+        // 続柄(本人)
+        KB_ZOKUGARA_HONNIN: '0',
+        
+        // 続柄(お連れ様)
+        KB_ZOKUGARA_OTURE: '9',
+        
+        // 続柄(本人)表示名称
+        KB_ZOKUGARA_HONNIN_NAME: 'ご本人様',
+        
+        // 続柄(お連れ様)表示名称
+        KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
+    }
+}
+
+var isLoadedFace = false;
+var isLoadedLinked = false;
+var isLoadedFloor = false;
+
+$(function () {
+    
+    LoadFaceArea(false);
+
+    LoadLinkedFaceChipData($("#displayMode").val());
+
+    LoadTenpoFloorData();
+     
+    if ($("#displayMode").val() == "2") {
+        $(".destination-box").hide();
+        $(".tit_destination").hide();
+        $("#features-destination-popup .tit_features").css("border-right", "0");
+        $("#features-destination-popup.popup02").css("width", "735px");
+        $("#features-destination-popup.popup02").css("background-size", "100% 100%");
+        $(".inner").css("margin-left", "10px");
+        $("#POPUP_SC9L00242", window.parent).css("left", "600px");
+        $("#POPUP_SC9L00242", window.parent).css("width", "735px");
+    }
+    // キャンセルボタン押下
+    $('.btn-box-left').on('click', function (e) {
+
+        // ローディングアイコン表示
+        ShowLoading();
+        ClosePopUp(false);
+        CloseLoading();
+
+    });
+
+    // 登録ボタン押下
+    $('.btn-box-right').on('click', function (e) {
+
+        // ローディングアイコン表示
+        ShowLoading();
+
+        if ($("#displayMode").val() == "1") {
+            var selected = $(".destination-listbox li.active");
+            var tAreaCd = selected.find(".TAreaCd").val();
+            var tFloorCd = selected.find(".TFloorCd").val();
+        
+            var data = {
+                LinkedFaceChipDataList: new Array(0),
+                CdRtt: $("#CdRtt").val(),
+                tAreaCd: tAreaCd,
+                tFloorCd: tFloorCd
+            };
+            var honninFlg = false;
+            $(".features-list li div.active").parent().each(function () {
+                var detailInfo = {
+                    CdKaotuti: $(this).find("#KaoTutiId").val(),
+                    CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                    MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                    CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                    KbZokugara: $(this).find("#KbZokugara").val()
+                }
+                data["LinkedFaceChipDataList"].push(detailInfo);
+                honninFlg = true;
+            });
+
+            $(".features-list li").each(function () {
+                var KbZokugara = $(this).find("#KbZokugara").val();
+                if (KbZokugara != "0") {
+                    if (!honninFlg) {
+                        KbZokugara = "0"
+                        honninFlg = true;
+                    } else {
+                        KbZokugara = "9"
+                    }
+                    var detailInfo = {
+                        CdKaotuti: $(this).find("#KaoTutiId").val(),
+                        CdKaotoroku: $(this).find("#KaoTourokuId").val(),
+                        MjSkaoimg: $(this).find("#MjSkaoimg").val(),
+                        CdCstmr: $(this).find("#KaoKokyakuId").val(),
+                        KbZokugara: KbZokugara
+                    }
+                    data["LinkedFaceChipDataList"].push(detailInfo);
+                }
+            });
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: window.parent.SC9L00242.controllerPath + "/Update",
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (data) {
+                    data = eval(data);
+                    if (data.ResultCode != 'OK') {
+                        alert(data.Message);
+                    }
+                    CloseLoading();
+                    ClosePopUp(true);
+                },
+                error: function (data) {
+                    CloseLoading();
+                    ClosePopUp(true);
+                }
+            });
+        } else if ($("#displayMode").val() == "2") {
+            var data = {
+                RttId: $("#CdRtt").val(),
+                KyakuList: new Array(0)
+            };
+
+            $(".features-list li div.active").parent().each(function () {
+                var detailInfo = {
+                    KaoTutiId: $(this).find("#KaoTutiId").val(),
+                    KokyakuId: $(this).find("#KaoKokyakuId").val(),
+                    ZokugaraKb: $(this).find("#KbZokugara").val(),
+                    ZokugaraMj: $(this).find(".button").text(),
+                    KaoPath: $(this).find("#MjSkaoimg").val(),
+                    DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
+                    TFuyoFlag: $(this).find("#TFuyoFlag").val()
+                }
+                data["KyakuList"].push(detailInfo);
+            });
+
+            $(".features-list li").each(function () {
+                var KbZokugara = $(this).find("#KbZokugara").val();
+                if (KbZokugara != "0") {
+                    var detailInfo = {
+                        KaoTutiId: $(this).find("#KaoTutiId").val(),
+                        KokyakuId: $(this).find("#KaoKokyakuId").val(),
+                        ZokugaraKb: $(this).find("#KbZokugara").val(),
+                        ZokugaraMj: $(this).find(".button").text(),
+                        KaoPath: $(this).find("#MjSkaoimg").val(),
+                        DrinkCdList: $(this).find("#DrinkCdList").val().split(','),
+                        TFuyoFlag: $(this).find("#TFuyoFlag").val()
+                    }
+                    data["KyakuList"].push(detailInfo);
+                }
+            });
+            parent.SC9L00243.SetCustomerList(data);
+            CloseLoading();
+            ClosePopUp(true);
+        }
+
+    });
+
+    // ご本人/お連れ様切り替えボタン押下
+    $(document).on('click', '.button', function (e) {
+        
+        var list = $('.features-listbox').find('li');
+        list.each(function () {
+            $(this).find('#KbZokugara').val(SC9L00242.CONST.KB_ZOKUGARA_HONNIN);
+            $(this).find('.button').text('');
+            $(this).find('.button').removeClass('active');
+        });
+
+        $(this).text(SC9L00242.CONST.KB_ZOKUGARA_HONNIN_NAME);
+        $(this).addClass('active');
+
+        var count = 1;
+        list.each(function () {
+            if ($(this).find('.button').text() == '') {
+                $(this).find('#KbZokugara').val(SC9L00242.CONST.KB_ZOKUGARA_OTURE);
+                $(this).find('.button').text(SC9L00242.CONST.KB_ZOKUGARA_OTURE_NAME + count);
+                count++;
+            }
+        });
+    });
+
+    $('.closebtn').on('click', function (e) {
+        // popUpクローズ処理
+        ClosePopUp(null);
+    });
+
+    //顔認識エリアから紐付け済みエリアにdrag&drop
+    $('.features-listbox').droppable({
+        accept: ".UnLinkFaceChip",
+        tolerance: 'intersect',
+        hoverClass: 'dropTarget',
+        drop: function (event, ui) {
+            var draggableChip = ui.draggable;
+
+            var kaoTutiId = $("#KaoTutiId", draggableChip).val();
+            var kaoTourokuId = $("#KaoTourokuId", draggableChip).val();
+            var kaoKokyakuId = $("#KaoKokyakuId", draggableChip).val();
+            var groupCd = $("#GroupCd", draggableChip).val();
+            var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
+
+            AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, SC9L00242.CONST.KB_ZOKUGARA_OTURE, mjSkaoimg, "", "0");
+
+            draggableChip.remove();
+            SetZokugaraKubun();
+        }
+    });
+});
+
+
+// popUpクローズ処理
+function ClosePopUp(regist) {
+    if (regist == false) {
+        if (window.parent.SC9L00242 == undefined || (typeof window.parent.SC9L00242.Cancel) !== "function") {
+            return;
+        }
+        window.parent.SC9L00242.Cancel();
+    }
+    else {
+        if (window.parent.SC9L00242 == undefined || (typeof window.parent.SC9L00242.SelectCustomer) !== "function") {
+            return;
+        }
+        window.parent.SC9L00242.SelectCustomer();
+    }
+}
+
+// ローディングアイコン表示
+function ShowLoading() {
+    $("#SC9L00242_Loading").show();
+
+    setTimeout(function () {
+        $("#SC9L00242_Loading").css("z-index", "5000");
+    }, 100);
+}
+
+// ローディングアイコン非表示
+function CloseLoading() {
+    $("#SC9L00242_Loading").hide();
+
+    setTimeout(function () {
+        $("#SC9L00242_Loading").css("z-index", "0");
+    }, 100);
+}
+
+// 顔情報エリア非同期更新
+function LoadFaceArea(isDispLoading) {
+
+    // ローディングアイコン
+    if (!isDispLoading) {
+        $("#faceListLoading").show();
+    }
+
+    var customerList;
+    if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L20115) {
+        customerList = parent.SC9L20115.GetCustomerList();
+    } else if ($("#displayMode").val() == SC9L00242.CONST.PARENT_SC9L00243) {
+        customerList = parent.SC9L00243.GetCustomerList();
+        customerList.ctRtt = customerList.RttId;
+    }
+
+    var kaoTutiIdList = [];
+    if (customerList != null) {
+        for (var i = 0; i < customerList.KyakuList.length; i++) {
+            kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
+        }
+    }
+
+    // 顔情報エリア情報取得        
+    var postParam = {
+        cdRtt: customerList.ctRtt,
+        displayMode: $("#displayMode").val(),
+        cameraList: GetDispFaceCameraInfo(),
+        kaoTutiIdList: kaoTutiIdList
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: window.parent.SC9L00242.controllerPath + "/ReloadFaceArea",
+        data: postParam,
+        traditional: true,
+        success: function (data) {
+            $(".popup-comstore-listbox").html(data);
+            $("#faceListLoading").hide();
+            isLoadedFace = true;
+            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                CloseLoading();
+            }
+        }
+    });
+}
+
+
+// 紐付済みの顔画像情報をロード
+function LoadLinkedFaceChipData(displayMode) {
+    // ローディングアイコン
+    $("#LinkedListLoading").show();
+
+    var customerList;
+    if (displayMode == "1") {
+        customerList = parent.SC9L20115.GetCustomerList();
+    } else if (displayMode == "2") {
+        customerList = parent.SC9L00243.GetCustomerList();
+        customerList.ctRtt = customerList.RttId;
+    }
+
+    var kaoTutiIdList = [];
+    if(customerList != null){
+        for (var i = 0; i < customerList.KyakuList.length; i++) {
+            kaoTutiIdList.push(customerList.KyakuList[i].KaoTutiId);
+        }
+    }
+
+    var postParam = {
+        cdRtt: customerList.ctRtt,
+        displayMode: displayMode,
+        kaoTutiIdList: kaoTutiIdList
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: window.parent.SC9L00242.controllerPath + "/ReloadLinkedFaceInfo",
+        traditional: true,
+        data: postParam,
+        success: function (data) {
+            $(".features-listbox").html(data);
+
+            if (displayMode == "2" && customerList != null) {
+                for (var i = 0; i < customerList.KyakuList.length; i++) {
+                    $(".features-listbox li").each(function () {
+                        if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[i].KaoTutiId.toString()) {
+                            $(this).find("#KaoKokyakuId").val(customerList.KyakuList[i].KokyakuId);
+                            $(this).find("#KbZokugara").val(customerList.KyakuList[i].ZokugaraKb);
+                            if(customerList.KyakuList[i].ZokugaraKb == SC9L00242.CONST.KB_ZOKUGARA_HONNIN)
+                            {
+                                $(this).find(".button").addClass('active');
+                            }
+                            else
+                            {
+                                $(this).find(".button").removeClass('active');
+                            }
+                            $(this).find(".button").text(customerList.KyakuList[i].ZokugaraMj);
+                            $(this).find("#DrinkCdList").val(customerList.KyakuList[i].DrinkCdList);
+                            $(this).find("#TFuyoFlag").val(customerList.KyakuList[i].TFuyoFlag);
+                        }
+                    });
+                }
+            }
+            $("#LinkedListLoading").hide();
+            SetZokugaraKubun();
+            isLoadedLinked = true;
+            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                CloseLoading();
+            }
+        }
+    });
+}
+
+
+// 店内フロア一覧をロード
+function LoadTenpoFloorData() {
+
+    // 顔情報エリア情報取得        
+    var postParam = {
+        cdRtt: $("#CdRtt").val()
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: window.parent.SC9L00242.controllerPath + "/ReloadTenpoFloorInfo",
+        data: postParam,
+        success: function (data) {
+            $(".destination-listbox").html(data);
+            isLoadedFloor = true;
+            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                CloseLoading();
+            }
+        }
+    });
+}
+
+function clickTenpoFloor(obj) {
+    $(obj).parent().children().each(function () {
+        $(this).removeClass("active");
+    });
+    $(obj).addClass("active");
+}
+
+// cookieに保持している表示対象の顔カメラ情報を取得する
+function GetDispFaceCameraInfo() {
+
+    var camera = getCookie("EXCLUDED_FACE_CAMERA_LIST");
+
+    if (camera == null || camera == "") {
+        return [];
+    }
+
+    return camera.split(",");
+}
+
+function getCookie(name) {
+    var value = "; " + window.parent.document.cookie;
+    var parts = value.split("; " + name + "=");
+    if (parts.length == 2) return parts.pop().split(";").shift();
+}
+
+
+// 特徴表示エリアにチップを追加する
+function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, kbZokugara, mjSkaoimg, drinkCdList, tFuyoFlag) {
+    var html = "";
+    var list = $('.features-listbox').find('li');
+    var otureCount = list.length + 1;
+    list.each(function () {
+        if ($(this).find('#KbZokugara').val() == SC9L00242.CONST.KB_ZOKUGARA_HONNIN) {
+            otureCount--;
+        }
+    });
+
+    html = $('<li data-group="' + groupCd + '">'
+         + '<input type="hidden" id="KaoTutiId" value="' + kaoTutiId + '" />'
+         + '<input type="hidden" id="KaoTourokuId" value="' + kaoTourokuId + '" />'
+         + '<input type="hidden" id="KaoKokyakuId" value="' + kaoKokyakuId + '" />'
+         + '<input type="hidden" id="GroupCd" value="' + groupCd + '" />'
+         + '<input type="hidden" id="KbZokugara" value="' + kbZokugara + '" />'
+         + '<input type="hidden" id="MjSkaoimg" value="' + mjSkaoimg + '" />'
+         + '<input type="hidden" id="DrinkCdList" value="' + drinkCdList + '" />'
+         + '<input type="hidden" id="TFuyoFlag" value="' + tFuyoFlag + '" />'
+         + '<div class="photo">'
+         + '    <img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">'
+         + '    <img src=\'' + mjSkaoimg + '\' class="faceimg" onerror=\'this.src = "../Image/Common/FaceNoImage.jpg"\' alt="">'
+         + '</div>'
+         + '<div class="button">' + SC9L00242.CONST.KB_ZOKUGARA_OTURE_NAME + otureCount + '</div>'
+         + '<div class="close" onclick=\"FaceCancel(this);\">'
+         + '    <img src="../Image/Common/close_button2.png" alt="">'
+         + '</div>'
+         + '</li>');
+
+    $('.features-list').append(html);
+
+    var postParam = {
+        GroupId: groupCd
+    };
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: window.parent.SC9L00242.controllerPath + "/HasFaceGroup",
+        data: postParam,
+        success: function (data) {
+            if (data == "True") {
+                $(".icon", html).show();
+                $(".icon", html).bind("click", function () {
+                    OpenFaceGroup(this);
+                });
+            } else {
+                $(".icon", html).remove();
+            }
+        }
+    });
+}
+
+function SetZokugaraKubun() {
+    if ($(".button").length != 0 && $(".features-list li div.active").length == 0) {
+        $(".button").eq(0).addClass("active");
+        $(".button").eq(0).html("ご本人様");
+        var li = $(".button").eq(0).closest("li");
+        $("#KbZokugara", li).val(SC9L00242.CONST.KB_ZOKUGARA_HONNIN);
+        var i = 1;
+        $(".button").each(function () {
+            if (!$(this).hasClass("active")) {
+                $(this).html("お連れ様" + i);
+                $(this).find("#KbZokugara").val(SC9L00242.CONST.KB_ZOKUGARA_OTURE);
+                i++;
+            }
+        });
+    }
+}

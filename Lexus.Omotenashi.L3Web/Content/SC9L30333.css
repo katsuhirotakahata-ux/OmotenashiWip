@@ -1,0 +1,420 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    box-sizing: border-box;
+}
+
+.ellipsis {
+    /* 3点リーダーでの省略用 */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.move-btn {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 0 146px;
+    border-radius: 5px;
+    text-align: center;
+    vertical-align: middle;
+    margin: 5px;
+    width: 100%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+.move-btn > img {
+    flex: 0 0 auto;
+}
+
+.move-btn > div {
+    flex: 0 0 auto;
+    text-shadow: -1px 1px 2px #1a681b;    
+}
+
+.main {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+}
+
+.left {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 320px;
+    flex-direction: column;
+}
+
+.right {
+    box-sizing: border-box;
+    flex: 1 1 1640px;
+    margin: 0;
+    margin-top: -2px;
+    padding: 0;
+    padding-right: 8px;
+    padding-bottom: 5px;
+    height: 100%;
+}
+
+.layout-table {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.layout-table {
+    height: 100%;
+    table-layout: fixed;
+}
+
+.layout-table > tbody > tr {
+    box-sizing: border-box;
+    max-height: 150px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.layout-table > tbody > tr > td {
+    box-sizing: border-box;
+    vertical-align: top;
+}
+
+.area {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    flex: 1 0;
+    margin-left: 5px;
+    margin-top: 5px;
+    position: relative;
+    height: 100%;
+    width: 100%;
+    vertical-align: top !important;
+    background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+}
+
+.area-body {
+    height: 100%;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-color: rgba(0,0,0, 0.3);
+    border-style: solid;
+    position: relative;
+}
+
+.area-title {
+    flex: 0 0 auto;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    text-align: center;
+}
+
+.area-title-in {
+    flex: 0 0 auto;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    background-image: -ms-linear-gradient( -90deg, rgb(6,204,0) 0%, rgb(6,132,0) 12%, rgb(03,102,0) 100%);
+    text-align: center;
+}
+
+.area-title-grad {
+    height: 37.5px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-repeat: no-repeat;
+}
+
+.table {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 1px;
+    border-color: dimgray;
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.table-id {
+    box-sizing: border-box;
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+    padding-left: 6px;
+    padding-right: 6px;
+    z-index: 10;
+    cursor: default;
+}
+
+#out-btn {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 5px;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+#out-btn > div {
+    flex: 0 0 auto;
+    text-shadow: -1px 1px 3px #336;
+}
+
+.area-chips {
+    box-sizing: border-box;
+    align-items: flex-start;
+    align-content: flex-start;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    height: 100%;
+    width: 100%;
+}
+
+/************************************************
+ *                  一行結合
+ ************************************************/
+
+/************ 1カラム *************/
+.right td[rowspan = "1"][colspan = "1"] .area-chips {
+    justify-content: center;
+    align-items: center;
+}
+/* チップ */
+.right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
+    margin-top: 4px;
+}
+
+/************ 2カラム *************/
+.right td[rowspan = "1"][colspan = "2"] .area-chips {
+    justify-content: flex-start;
+}
+/* チップ */
+.right td[rowspan = "1"][colspan = "2"] .area-chips .L30337-divChip {
+    margin-top: 4px;
+    margin-left: 32px;
+}
+
+.table > .L30337-divChip {
+    margin: 1px;
+}
+
+.area-table {
+    display: flex;
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+}
+
+.area-table > div {
+    position: relative;
+    flex-wrap: wrap;
+}
+.area-table  .scrollArrowUp {
+    top: 0;
+}
+
+/******************************
+    テーブルレイアウト Start
+*****************************/
+
+/** マージン上書き **/
+.layout-table > tbody > tr:nth-child(n+2) > td > div.area {
+    margin-top: -1px;
+}
+
+.layout-table > tbody > tr > td[rowspan = "1"] > div.area {
+    max-height: 150px;
+    min-height: 150px;
+}
+.layout-table > tbody > tr > td[rowspan = "1"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "1"] .area-chips {
+    height: 112.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "2"] > div.area{
+    max-height: 298px;
+    min-height: 298px;
+}
+.layout-table > tbody > tr > td[rowspan = "2"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "2"] .area-chips{
+    height: 260.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "3"] > div.area {
+    max-height: 458px;
+    min-height: 458px;
+}
+.layout-table > tbody > tr > td[rowspan = "3"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "3"] .area-chips{
+    height: 421.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "4"] > div.area {
+    max-height: 605px;
+    min-height: 605px;
+}
+.layout-table > tbody > tr > td[rowspan = "4"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "4"] .area-chips {
+    height: 567.5px;
+}
+.layout-table > tbody > tr > td[rowspan = "5"] > div.area {
+    max-height: 759px;
+    min-height: 759px;
+}
+.layout-table > tbody > tr > td[rowspan = "5"] .area-table,
+.layout-table > tbody > tr > td[rowspan = "5"] .area-chips {
+    height: 721.5px;
+}
+/*   退店   */
+.layout-table > tbody > tr:nth-child(6) > td:nth-child(3) > div#out-btn {
+    margin-top: -1px;
+}
+
+/*******************************
+/*    テーブルレイアウト End
+/******************************/
+
+/*******************************
+/*    スクロールボタン Start
+/******************************/
+
+.scrollArrow {
+    background-color: #000;
+    cursor: pointer;
+    height:40px;
+    left: 0;
+    opacity: 0.6;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    z-index:50;
+}
+
+.scrollArrowUp {
+    display:none;
+    top: 0px;
+}
+.scrollArrowDown {
+    display:none;
+    bottom: 0;
+    border-bottom-left-radius:4px;
+    border-bottom-right-radius:4px;
+}
+/*******************************
+/*    スクロールボタン  End
+/******************************/
+
+.L30337-divChip {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.L30337-divCompanionList {
+    z-index: 15;
+}
+
+.timeDlg  {
+    z-index: 999;
+}
+
+/* ダイアログ */
+#L3-confirm-dialog {
+    color: white;
+    text-align:center;
+}
+
+.L3-dialog-frame {
+    border: solid 2px white;
+    background: rgba(114,114,114,1);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.L3-dialog-frame .ui-dialog-titlebar {
+    border: none;
+    color: white;
+
+    background: rgba(114,114,114,1);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.L3-dialog-frame .ui-dialog-content {
+    margin-top: 20px;
+}
+
+
+.L3-dialog-frame .ui-dialog-buttonpane {
+    background: rgba(0,0,0,0);
+    border: none;
+}
+
+.L3-dialog-frame .ui-dialog-buttonset .ui-button,
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:hover {
+    border: solid 1px rgba(0,121,196,1);
+    color: white;
+    background: radial-gradient(farthest-side ellipse at center top, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+    font-size: 15px;
+    width: 100px;
+    height: 45px;
+
+}
+
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:hover,
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:active {
+    color: #f99;
+    cursor:pointer;
+}
+
+.L3-dialog-frame .ui-dialog-titlebar-close {
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+    background: rgba(64,64,64,1);
+    border: 2px solid #fff;
+    border-radius: 25px;
+    width: 28px;
+    height: 28px;
+}
+
+.L3-dialog-frame .ui-button .ui-icon {
+    background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}

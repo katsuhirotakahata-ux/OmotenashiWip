@@ -1,0 +1,410 @@
+﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection;
+using System.Text;
+using System.Web.Mvc;
+
+namespace Lexus.Omotenashi.L0Web.Controllers
+{
+    /// <summary>
+    /// 来店詳細コントローラ
+    /// </summary>
+    public class SC9L00243Controller : BaseController<SC9L00243Model>
+    {
+
+        #region コンストラクタ
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L00243Controller()
+            : base(new SC9L00243Model())
+        {
+        }
+        #endregion
+
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "SC9L00243";
+
+        /// <summary>
+        /// 業務ブロックコード
+        /// </summary>
+        private const string CD_GMBLOCK_L0 = "L00";
+
+        /// <summary>
+        /// 設定値コード
+        /// </summary>
+        private const string CD_SETTING_TEICYA_MAX_ROW = "0009";
+
+        /// <summary>
+        /// 編集モード
+        /// </summary>
+        private const string MODE_EDIT = "2";
+
+        /// <summary>
+        /// 参照モード
+        /// </summary>
+        private const string MODE_VIEW = "1";
+
+        #endregion
+
+        #region 公開関数
+
+        public ActionResult Index()
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+                // モデル作成
+                // プッシュID登録
+                if (this.Model != null)
+                {
+                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                }
+
+                // パラメータ取得
+                this.Model.CdRtt = GetId("rttId");
+                this.Model.ChipNo = GetId("chipNo");
+                this.Model.BackUrl = Request["backUrl"];
+                this.Model.ModeM = Request["modeM"];
+                this.Model.ModeD = Request["modeD"];
+                this.Model.ModeG = Request["modeG"];
+                this.Model.ModeT = Request["modeT"];
+                this.Model.ModeR = Request["modeR"];
+                this.Model.ModeC = Request["modeC"];
+
+                // ユーザ情報(呈茶実績呼出用)
+                this.Model.CdKaisya = UserInfo.CdKaisya;
+                this.Model.CdTenpo = UserInfo.CdSyozoTen;
+
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                // 詳細共通ヘッダー作成処理
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, this.Model.CdRtt, null, null, UserInfo.CdSyozoTen);
+                this.Model.CstmrCd = this.Model.DetailCommonHeader.CdCstmr;
+                this.Model.VclCd = this.Model.DetailCommonHeader.CdVcl;
+
+                // 予約情報取得
+                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(this.Model.CdRtt);
+                this.Model.Reservation.ModeM = this.Model.ModeM;
+
+                // 来店者情報取得
+                this.Model.Comstore = new SC9L00243Comstore();
+                this.Model.Comstore.FaceList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(this.Model.CdRtt);
+                this.Model.Comstore.ModeD = this.Model.ModeD;
+
+                // 呈茶情報取得
+                this.Model.Teicya = new SC9L00243Teicya();
+                // お好み取得
+                this.Model.Teicya.Okonomi = l0Context.SC9L00243Service.GetOkonomiJoho(this.Model.CstmrCd);
+                this.Model.Teicya.ModeC = this.Model.ModeC;
+
+                // 呈茶実績リスト取得
+
+                // 呈茶実績の最大出力行数を設定値マスタから取得
+                SettingMasterModel setting = l0Context.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CD_GMBLOCK_L0, CD_SETTING_TEICYA_MAX_ROW);
+                int maxRow = 0;
+                if (setting != null)
+                {
+                    int.TryParse(setting.SettingValue, out maxRow);
+                }
+
+                this.Model.Teicya.TeicyaList = l0Context.TeicyaService.GetTeicyaActual(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt, this.Model.ChipNo, maxRow);
+
+                // 呈茶実績リストをClientで利用するためJsonで保存
+                this.Model.InitTeicyaJsonData = JsonConvert.SerializeObject(this.Model.Teicya.TeicyaList);
+
+                // 画面でやり取りするJsonを初期状態で作成する
+                SC9L00243JsonData jsonData = new SC9L00243JsonData();
+                jsonData.RttId = this.Model.CdRtt;
+                jsonData.KyakuList = new List<SC9L00243KyakuData>();
+                int tureCnt = 1; // お連れ様人数
+                foreach (FaceChipData faceChipData in this.Model.Comstore.FaceList)
+                {
+                    SC9L00243KyakuData kyaku = new SC9L00243KyakuData();
+                    kyaku.KaoTutiId = faceChipData.CdKaotuti;
+                    kyaku.KokyakuId = faceChipData.CdCstmr;
+                    kyaku.ZokugaraKb = faceChipData.KbZokugara;
+                    if (faceChipData.KbZokugara == "0")
+                    {
+                        kyaku.ZokugaraMj = "ご本人様";
+                    }
+                    else if (faceChipData.KbZokugara == "9")
+                    {
+                        kyaku.ZokugaraMj = "お連れ様" + tureCnt++;
+                    }
+                    kyaku.KaoPath = faceChipData.MjSkaoimg;
+                    kyaku.DrinkCdList = new string[] { "" };
+                    kyaku.TFuyoFlag = string.Empty;
+
+                    jsonData.KyakuList.Add(kyaku);
+                }
+
+                this.Model.InitJsonData = JsonConvert.SerializeObject(jsonData);
+
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+                return View(this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 登録処理
+        /// </summary>
+        /// <returns>正常終了時は"OK"</returns>
+        [HttpPost]
+        public ActionResult Commit()
+        {
+            string resultCode = "9999";
+            string message = string.Empty;
+
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var data = JsonConvert.DeserializeObject<SC9L00243Model>(str);
+
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.Teicya.Okonomi) > 250)
+                {
+                    return Json(new { ResultCode = "9999", Message = Message[Msg.MSG00243001] });
+                }
+
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
+
+                // 来店者情報
+                VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
+                faceData.CdRtt = data.Json.RttId;
+                List<FaceChipData> faceChipDataList = new List<FaceChipData>();
+
+                foreach (SC9L00243KyakuData kyaku in data.Json.KyakuList)
+                {
+                    // 来店者情報
+                    FaceChipData faceChipData = new FaceChipData()
+                    {
+                        CdCstmr = kyaku.KokyakuId,
+                        CdKaotuti = kyaku.KaoTutiId,
+                        KbZokugara = kyaku.ZokugaraKb
+                    };
+
+                    faceChipDataList.Add(faceChipData);
+
+                }
+
+                // 来店者情報登録
+                faceData.FaceChipList = faceChipDataList;
+                l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(faceData);
+
+                // 呈茶情報
+                List<CustomerTeicyaInfo> customerTeicyaInfoList = new List<CustomerTeicyaInfo>();
+
+                foreach (SC9L00243KyakuData kyaku in data.Json.KyakuList)
+                {
+                    // 呈茶情報
+                    if (kyaku.DrinkCdList != null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
+                    {
+                        if (kyaku.KokyakuId == 0)
+                        {
+                            // 顧客IDが設定されていない場合、来店客リストから顧客IDを取得する
+                            kyaku.KokyakuId = l0Context.SC9L00243Service.GetCstmrCd(data.Json.RttId, kyaku.KaoTutiId);
+                        }
+
+                        CustomerTeicyaInfo customerTeicyaInfo = new CustomerTeicyaInfo()
+                        {
+                            CstmrCd = kyaku.KokyakuId,
+                            DrinkId = kyaku.DrinkCdList[0],
+                            HuyoKbn = kyaku.TFuyoFlag
+                        };
+                        customerTeicyaInfoList.Add(customerTeicyaInfo);
+                    }
+                }
+
+                // 呈茶実績登録
+                if (customerTeicyaInfoList.Count > 0)
+                {
+                    CommonParameter cp = new CommonParameter(FUNC_ID)
+                    {
+                        cdKaisya = UserInfo.CdKaisya,
+                        cdTenpo = UserInfo.CdSyozoTen
+                    };
+
+                    ServingResultInfo servingResultInfo = new ServingResultInfo()
+                    {
+                        RttCd = data.Json.RttId,
+                        RchipNo = data.ChipNo,
+                        TAreaCd = string.Empty,
+                        TableNo = string.Empty,
+                        CustomerTeicyaInfoArray = customerTeicyaInfoList.ToArray()
+                    };
+
+                    l0Context.TeicyaService.SetJisseki(cp, servingResultInfo);
+                }
+
+                // お好み更新
+                l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
+
+                l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
+                l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
+                l0Context.CautionService.CommitCautionList(data.CautionList);
+
+                this.Context.Success();
+
+                // PUSH送信
+                Dictionary<string, string> pushParams = new Dictionary<string, string>();
+                SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+
+                if (data.ModeC == MODE_EDIT)
+                {
+                    pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                    pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                    pushParams.Add("rttCd", data.CdRtt.ToString());
+                    pushParams.Add("vclId", data.VclCd.ToString());
+
+                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+                }
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                resultCode = "OK";
+                message = string.Empty;
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+
+                Log.Error(ex);
+                resultCode = "9999";
+                message = ex.Message;
+            }
+
+            return Json(new { ResultCode = resultCode, Message = message });
+
+        }
+
+        /// <summary>
+        /// 予約情報画面再描画処理
+        /// </summary>
+        /// <param name=""></param>
+        /// <returns></returns>
+        public ActionResult ReloadReservation(decimal cdRtt)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                // 予約情報取得
+                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(cdRtt);
+
+                // 目的動作モード:編集モード
+                this.Model.Reservation.ModeM = MODE_EDIT;
+
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+                return PartialView("_SC9L00243_Reservation", Model.Reservation);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// データを読み込みます。
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="modeG">ご用命動作モード（1:参照、2:編集）</param>
+        /// <param name="modeT">申し送り作モード（1:参照、2:編集）</param>
+        /// <param name="modeR">留意事項動作モード（1:参照、2:編集）</param>
+        /// <returns>Jsonデータ</returns>
+        public ActionResult LoadAll(decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd, string modeG, string modeT, string modeR)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cstmrCd:{0}, vclCd:{1}, yoyakuId:{2}, rttCd:{3}, modeG:{4}, modeT:{5}, modeR:{6}",
+                cstmrCd, vclCd, yoyakuId, rttCd, modeG, modeT, modeR));
+
+            // データ取得
+            L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+            var model = new SC9L00243Model();
+            string kaisyaCd = UserInfo.CdKaisya;
+            string tenpoCd = UserInfo.CdSyozoTen;
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
+            model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
+
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+        #endregion
+
+        #region 非公開関数
+
+        /// <summary>
+        /// リクエストの各種IDを数値で取得します。
+        /// </summary>
+        /// <param name="name">パラメータ名</param>
+        /// <returns></returns>
+        private decimal GetId(string name)
+        {
+            decimal result = 0;
+            if (decimal.TryParse(Request[name], out result))
+            {
+                return result;
+            }
+            return 0;
+        }
+
+        /// <summary>
+        /// 通知送信処理
+        /// </summary>
+        private void SendNotify(string pushId, string KaisyaCd, string TenpoCd, Dictionary<string, string> param)
+        {
+            try
+            {
+                // 通知送信
+                L0ServiceContext context = new L0ServiceContext(FUNC_ID);
+                context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
+                Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+        }
+
+        #endregion
+    }
+}

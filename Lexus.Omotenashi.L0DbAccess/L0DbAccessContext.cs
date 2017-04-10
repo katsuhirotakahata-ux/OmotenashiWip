@@ -23,9 +23,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IOC9L00213Repository _OC9L00213;
         private IFaceAuthenticationRepository _FaceAuthenticationRepository;
         private IReservationsCustomerRepository _ReservationsCustomer;
+        private IReservationRepository _ReservationRepository;
         private IOC9L00214Repository _OC9L00214;
         private IOC9L00215Repository _OC9L00215;
         private IOC9L00216Repository _OC9L00216;
+        private ITenpoFloorRepository _TenpoFloorRepository;
         private ITenpoAreaRepository _VisitorTable;
         private ITeicyaRepository _TeicyaRepository;
         private IVisitorRepository _VisitorRepository;
@@ -34,6 +36,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IOmotenashiSyaryoRepository _OmotenashiSyaryoRepository;
         private INotifyVisitInfomationRepository _NotifyVisitInfomationRepository;
         private ISC9L00402Repository _SC9L00402Repository;
+        private ISC9L00242Repository _SC9L00242Repository;
+        private ISC9L00225Repository _SC9L00225Repository;
         private INotifyVisitRepository _NotifyVisitRepository;
         private ISendNotifyUpdateCustomerInfoRepository _sendNotifyUpdateCustomerInfo;
         private IIC9L00303Repository _IC9L00303Repository;
@@ -44,6 +48,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ICreateReservationRepository _CreateReservation;
         private INotificationHistoryRepository _NotificationHistory;
         private IGetCustomerDisplayNameRepository _GetCustomerDisplayName;
+        private IDetailCommonHeaderRepository _DetailCommonHeader;
+        private ISC9L00243Repository _SC9L00243Repository;
+        private IPurposeRepository _PurposeRepository;
+        private IGoyomeiRepository _Goyomei;
+        private ICautionRepository _Caution;
+        private ITransferOfRepository _TransferOf;
         #endregion
 
         #region コンストラクタ
@@ -111,6 +121,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _ReservationsCustomer ?? (_ReservationsCustomer = new ReservationsCustomerRepository(this)); }
         }
+        public IReservationRepository ReservationRepository
+        {
+            get { return _ReservationRepository ?? (_ReservationRepository = new ReservationRepository(this)); }
+        }
         public IOC9L00216Repository OC9L00216
         {
             get { return _OC9L00216 ?? (_OC9L00216 = new OC9L00216Repository(this)); }
@@ -146,6 +160,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ISC9L00402Repository SC9L00402
         {
             get { return _SC9L00402Repository ?? (_SC9L00402Repository = new SC9L00402Repository(this)); }
+        }
+        public ISC9L00242Repository SC9L00242
+        {
+            get { return _SC9L00242Repository ?? (_SC9L00242Repository = new SC9L00242Repository(this)); }
+        }
+        public ISC9L00225Repository SC9L00225
+        {
+            get { return _SC9L00225Repository ?? (_SC9L00225Repository = new SC9L00225Repository(this)); }
         }
         public INotifyVisitRepository NotifyVisitRepository
         {
@@ -186,6 +208,33 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IGetCustomerDisplayNameRepository GetCustomerDisplayName
         {
             get { return _GetCustomerDisplayName ?? (_GetCustomerDisplayName = new GetCustomerDisplayNameRepository(this)); }
+        }
+        public ITenpoFloorRepository TenpoFloorRepository
+        {
+            get { return _TenpoFloorRepository ?? (_TenpoFloorRepository = new TenpoFloorRepository(this)); }
+        }        public IDetailCommonHeaderRepository DetailCommonHeader
+        {
+            get { return _DetailCommonHeader ?? (_DetailCommonHeader = new DetailCommonHeaderRepository(this)); }
+        }
+        public ISC9L00243Repository SC9L00243Repository
+        {
+            get { return _SC9L00243Repository ?? (_SC9L00243Repository = new SC9L00243Repository(this)); }
+        }
+        public IPurposeRepository PurposeRepository
+        {
+            get { return _PurposeRepository ?? (_PurposeRepository = new PurposeRepository(this)); }
+        }
+        public IGoyomeiRepository Goyomei
+        {
+            get { return _Goyomei ?? (_Goyomei = new GoyomeiRepository(this)); }
+        }
+        public ICautionRepository Caution
+        {
+            get { return _Caution ?? (_Caution = new CautionRepository(this)); }
+        }
+        public ITransferOfRepository TransferOf
+        {
+            get { return _TransferOf ?? (_TransferOf = new TransferOfRepository(this)); }
         }
         #endregion
     }

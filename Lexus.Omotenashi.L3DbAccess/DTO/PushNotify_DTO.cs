@@ -9,4 +9,120 @@ using System.Data;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
+
+    /// <summary>
+    /// お見送り表示用情報
+    /// </summary>
+    public class SendOffInfo_DTO
+    {
+        /// <summary>
+        /// 使用者名カナ
+        /// </summary>
+        public string siyoMeiKana { get; set; }
+        /// <summary>
+        /// 使用者名漢字
+        /// </summary>
+        public string siyoMeiKanji { get; set; }
+        /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        public string newFlag { get; set; }
+        /// <summary>
+        /// 目的
+        /// </summary>
+        public string Purpose { get; set; }
+        /// <summary>
+        /// 車色
+        /// </summary>
+        public string Color { get; set; }
+        /// <summary>
+        /// 車名
+        /// </summary>
+        public string CarName { get; set; }
+        /// <summary>
+        /// 整理番号
+        /// </summary>
+        public string Number { get; set; }
+        /// <summary>
+        /// 写真URL
+        /// </summary>
+        public string ImageUrl { get; set; }
+        /// <summary>
+        /// 留意事項
+        /// </summary>
+        public string Note { get; set; }
+        /// <summary>
+        /// 特記事項
+        /// </summary>
+        public string Tokki { get; set; }
+    }
+
+    /// <summary>
+    /// チップ情報
+    /// </summary>
+    public class CHIP_INFO_DTO
+    {
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public decimal NoRaitenChip { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCustomer { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        [Column("KB_RCHIP")]
+        public string KbChip { get; set; }
+
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string NoTable { get; set; }
+
+        /// <summary>
+        /// 呈茶指示フラグ
+        /// </summary>
+        [Column("KB_TSIJI")]
+        public string KbTeicyaSiji { get; set; }
+
+        /// <summary>
+        /// 次回呈茶予定日時
+        /// </summary>
+        [Column("DT_NTEICYA")]
+        public DateTime? DtNextTeicya { get; set; }
+
+    }
+
+    /// <summary>
+    /// 応対スタッフ情報
+    /// </summary>
+    public class PUSH_STAFF_DTO
+    {
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        [Column("CD_SYAIN")]
+        public string cdSyain { get; set; }
+
+        /// <summary>
+        /// 社員名
+        /// </summary>
+        [Column("KJ_SYAINMEI")]
+        public string kbSyainmei { get; set; }
+
+    }
+
 }

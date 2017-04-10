@@ -103,7 +103,16 @@ var L30321Const;
         onbtnClose: function (e) {
 
             // 親画面にクローズの依頼
-            parent.L30302.closePopup(false);
+            if (parent.L30302 != undefined) {
+                if ($.isFunction(parent.L30302.closePopup) == true) {
+                    parent.L30302.closePopup(false);
+                }
+            } else {
+                if ($.isFunction(parent.L30332.closePopup) == true) {
+                    parent.L30332.closePopup(false);
+                }
+            }
+
             return false;
         },
 
@@ -153,7 +162,7 @@ var L30321Const;
                     alert(L30321Model.errMsg[0]);
                 } else {
                     setTimeout(function () {
-                        parent.L30302.closePopup(false)
+                        L30321.onbtnClose(false);
                     }, 1);
                 }
 
@@ -186,7 +195,7 @@ $(function () {
         });
 
         // 行先
-        if (!L3Common.isNullOrEmpty(a) && a.Detail1 == '1') {
+        if (!L3Common.isNullOrEmpty(a) && a.detail1 == '1') {
             $('#L30321-destination').removeAttr('disabled');
         }
         else {
@@ -194,7 +203,7 @@ $(function () {
         }
 
         // 戻り時間
-        if (!L3Common.isNullOrEmpty(a) && a.Detail2 == '1') {
+        if (!L3Common.isNullOrEmpty(a) && a.detail2 == '1') {
             $('#L30321-back-time').removeAttr('disabled');
         }
         else {

@@ -238,8 +238,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         {
             // DBカラムに対応するプロパティを取得
             IEnumerable<PropertyInfo> props = dto.GetType().GetProperties(BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public)
-                .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null &&
-                            p.GetValue(dto) != null);
+                .Where(p => p.GetCustomAttribute(typeof(ColumnAttribute), true) != null);
             // プロパティの対応カラム名を取得
             var insColumns = props
             .Where(p => p.GetCustomAttribute(typeof(SequenceAttribute), true) == null)
@@ -275,7 +274,7 @@ namespace Lexus.Omotenashi.L3DbAccess
                 param.SourceColumn = c.Name;
                 param.SourceVersion = DataRowVersion.Current;
                 param.Direction = ParameterDirection.Input;
-                param.Value = c.Value;
+                param.Value = c.Value == null ? DBNull.Value : c.Value;
                 cmd.Parameters.Add(param);
             }
 

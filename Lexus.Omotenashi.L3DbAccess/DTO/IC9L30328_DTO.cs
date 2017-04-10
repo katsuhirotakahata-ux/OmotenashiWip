@@ -21,29 +21,29 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string CustomerID { get; set; }
 
         /// <summary>
-        /// お客様姓カナ
-        /// </summary>
-        [Column("KN_OKYAKUSE")]
-        public string OkyakuSei { get; set; }
-
-        /// <summary>
-        /// お客様名カナ
-        /// </summary>
-        [Column("KN_OKYAKUME")]
-        public string OkyakuMei { get; set; }
-
-        /// <summary>
-        /// 使用者姓カナ
+        /// 顧客表示名称（姓ｶﾅ）
         /// </summary>
         [Column("KN_SIYOSEI")]
-        public string SiyosyaSei { get; set; }
+        public string DispNameKanaSei { get; set; }
 
         /// <summary>
-        /// 使用者名カナ
+        /// 顧客表示名称（名ｶﾅ）
         /// </summary>
         [Column("KN_SIYOMEI")]
-        public string SiyosyaMei { get; set; }
+        public string DispNameKanaMei { get; set; }
 
+        /// <summary>
+        /// 顧客表示名称（漢字）
+        /// </summary>
+        [Column("KJ_SIYOM")]
+        public string DispNameKanji { get; set; }
+
+        /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        [Column("FG_NEW")]
+        public string NewFlg { get; set; }
+        
         /// <summary>
         /// 担当SC名
         /// </summary>
@@ -57,52 +57,45 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string TantoSCPMei { get; set; }
 
         /// <summary>
-        /// 受付ステータス
-        /// </summary>
-        [Column("CD_UKEST")]
-        public string UketsukeStatus { get; set; }
-
-        /// <summary>
-        /// 受付時来店目的コード
-        /// </summary>
-        [Column("CD_UMOKUTEKI")]
-        public string Mokuteki { get; set; }
-
-        /// <summary>
-        /// 受付時来店目的名称
-        /// </summary>
-        [Column("MJ_UMOKUTEKI")]
-        public string MokutekiMei { get; set; }
-
-        /// <summary>
-        /// 受付時待ち外出区分
-        /// </summary>
-        [Column("KB_UMATIGAISYUTU")]
-        public string kbUmatigaisyutu { get; set; }
-
-        /// <summary>
-        /// 受付時戻り予定時間
-        /// </summary>
-        [Column("TM_UMODORI")]
-        public string tmUmodori { get; set; }
-
-        /// <summary>
-        /// 引渡時間
-        /// </summary>
-        [Column("TM_HKYOTEI")]
-        public string tmHkyotei { get; set; }
-
-        /// <summary>
         /// 顔画像
         /// </summary>
         [Column("MJ_SKAOIMG")]
         public string KaoImag { get; set; }
 
         /// <summary>
+        /// 特記事項
+        /// </summary>
+        [Column("TOKKIJIKO")]
+        public string TokkiJiko { get; set; }
+
+        /// <summary>
         /// 留意事項
         /// </summary>
         [Column("MJ_RYUUI")]
         public string Ryui { get; set; }
+
+        /// <summary>
+        /// 来店目的
+        /// </summary>
+        [Column("MJ_UMOKUTEKI")]
+        public string MokutekiMei { get; set; }
+
+        /// <summary>
+        /// メモ
+        /// </summary>
+        [Column("MJ_MEM")]
+        public string MjMemo { get; set; }
+
+        /// <summary>
+        /// 名義人
+        /// </summary>
+        [Column("VCL_CUSTOMR")]
+        public decimal vclCustomr { get; set; }
+
+        /// <summary>
+        /// 試乗車/代車
+        /// </summary>
+        public string Shijosha { get; set; }
 
         /// <summary>
         /// 呈茶日時（最新）
@@ -117,25 +110,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string RTMemo { get; set; }
 
         /// <summary>
-        /// 商談メモ
-        /// </summary>
-        [Column("SYODAN_MEMO")]
-        public string SDMemo { get; set; }
-
-        /// <summary>
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
         public decimal cdVcl { get; set; }
 
         /// <summary>
-        /// 車両の名義人の顧客ID
-        /// </summary>
-        [Column("VCL_CUSTOMR")]
-        public decimal vclCustomr { get; set; }
-
-        /// <summary>
-        /// 車種
+        /// 車両名
         /// </summary>
         [Column("MJ_SYASYU")]
         public string mjSyasyu { get; set; }
@@ -147,10 +128,88 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string mjColor { get; set; }
 
         /// <summary>
+        /// 登録ＮＯ整理番号
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string noNoseiri { get; set; }
+
+        /// <summary>
+        /// 予約年月日
+        /// </summary>
+        [Column("DT_YOYAKU")]
+        public string DtYoyaku { get; set; }
+
+        /// <summary>
+        /// 予約時間
+        /// </summary>
+        [Column("TM_YOTEI")]
+        public string TmYoyaku { get; set; }
+
+        /// <summary>
         /// 車両ステータス
         /// </summary>
         [Column("CD_STTSWORK")]
         public string cdSttswork { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的コード
+        /// </summary>
+        [Column("CD_UMOKUTEKI")]
+        public string Mokuteki { get; set; }
+
+        /// <summary>
+        /// 作業完了年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string ddSgyoend { get; set; }
+
+        /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string tmSgyoend { get; set; }
+
+        /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        [Column("KB_UMATIGAISYUTU")]
+        public string kbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 戻り予定年月日
+        /// </summary>
+        [Column("DD_UMODORI")]
+        public string ddUmodori { get; set; }
+
+        /// <summary>
+        /// 戻り予定時間
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string tmUmodori { get; set; }
+
+        /// <summary>
+        /// 引渡日時(受付)
+        /// </summary>
+        [Column("DD_UHKYOTEI")]
+        public string ddUHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡時間(受付)
+        /// </summary>
+        [Column("TM_UHKYOTEI")]
+        public string tmHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡日時(予約)
+        /// </summary>
+        [Column("DD_YHKYOTEI")]
+        public string ddYHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡時間(予約)
+        /// </summary>
+        [Column("TM_YHKYOTEI")]
+        public string tmYHkyotei { get; set; }
 
         /// <summary>
         /// 駐車エリアコード
@@ -159,28 +218,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string cdPArea { get; set; }
 
         /// <summary>
-        /// 登録ＮＯ整理番号
+        /// その他ご用命
         /// </summary>
-        [Column("NO_NOSEIRI")]
-        public string noNoseiri { get; set; }
-
-        /// <summary>
-        /// 引渡日
-        /// </summary>
-        [Column("RECV_DATE")]
-        public string recvDate { get; set; }
-
-        /// <summary>
-        /// 引渡時間
-        /// </summary>
-        [Column("RECV_TIME")]
-        public string recvTime { get; set; }
-
-        /// <summary>
-        /// 作業終了日時
-        /// </summary>
-        [Column("TM_SGYOED")]
-        public string tmSgyoend { get; set; }
+        [Column("MJ_SNTAGYME")]
+        public string MjGoyomei { get; set; }
 
         /// <summary>
         /// 呈茶実績

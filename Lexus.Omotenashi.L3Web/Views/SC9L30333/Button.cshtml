@@ -1,0 +1,6 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30333.Button
+
+<div class="move-btn" data-floor-id="@Model.FloorCd" data-area-id="@Model.AreaCd" data-btn-kb="@Model.Category" style='background-image: url("@Url.Content("~/image/SC9L30333/button_green1.png")");'>
+    <img src="@Url.Content(Model.ImagePath)" draggable="false" />
+    <div class="ellipsis">@Html.Raw(Model.Label)</div>
+</div>

@@ -130,8 +130,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
 
-                // 車名を短縮する処理
-                dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
+                // 担当SCまたは担当店舗を設定する処理
+                dto.KjTantoOrTenpo = GetTantoOrTenpo(dto, tenpoCd);
             }
             return model;
         }
@@ -267,6 +267,78 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
                 return sb.ToString();
+        }
+
+        /// <summary>
+        /// 担当SCまたは担当店を取得します。
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        private string GetTantoOrTenpo(SC9L10101DTO dto, string tenpoCd)
+        {
+            switch (dto.KbKyakuzokusei)
+            {
+                case "01":
+                case "02":
+                case "05":
+                case "06":
+                case "09":
+                case "11":
+                case "12":
+                    if (string.IsNullOrEmpty(dto.KjTanto))
+                    {
+                        return string.Empty;
+                    }
+                    else
+                    {
+                        return dto.KjTanto + "SC";
+                    }
+
+                case "03":
+                case "04":
+                case "07":
+                case "08":
+                case "10":
+                case "13":
+                    return dto.KjTantenpo;
+
+                case "14":
+                    return "他社オーナー";
+
+                case "15":
+                case "16":
+                    if (dto.CdTantenpo == tenpoCd)
+                    {
+                        if (string.IsNullOrEmpty(dto.KjTanto))
+                        {
+                            return string.Empty;
+                        }
+                        else
+                        {
+                            return dto.KjTanto + "SC";
+                        }
+                    }
+                    else
+                    {
+                        return dto.KjTantenpo;
+                    }
+
+                case "17":
+                case "18":
+                case "19":
+                    return string.Empty;
+
+                default:
+                    if (!string.IsNullOrEmpty(dto.KjTanto))
+                    {
+                        return dto.KjTanto + "SC";
+                    }
+                    else
+                    {
+                        return dto.KjTantenpo;
+                    }
+            }
         }
 
         /// <summary>
@@ -440,16 +512,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 現在の予約情報を取得
             SC9L10101DTO dto = this.DbContext.SC9L10101Repository.GetReservationList(yoyakuCd);
             
-            // ToDoリストを削除
-            this.DbContext.SC9L10101Repository.DeleteTVWL014T(yoyakuCd);
-
-            // 洗車予約キャンセル
-            if (dto.KbMokuteki == MokutekiSensya)
-            {
-                L0ServiceContext l0Context = new L0ServiceContext(this.ProgramId);
-                l0Context.VehicleWash.SetReservWashCancel(kaisyaCd, tenpoCd, "1", decimal.Parse(dto.CdVcl), decimal.Parse(yoyakuCd), null);
-            }
-
             // 来店予定リストを削除
             int del101tCount = this.DbContext.SC9L10101Repository.DeleteTVWL101T(yoyakuCd);
             // 削除出来なかった場合はエラーを返します

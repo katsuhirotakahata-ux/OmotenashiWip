@@ -101,6 +101,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return ResultCode.Success;
         }
+
+        /// <summary>
+        /// リコール・キャンペーン有無を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns>TRUE/FALSE</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        public bool HasRecallSC(decimal CdVcl, decimal CdCstmr)
+        {
+            // 引数チェック
+            // 車両ID
+            if (CdVcl == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [CdVcl]");
+            }
+
+            // 顧客ID
+            if (CdCstmr == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [CdCstmr]");
+            }
+
+            bool ret = this.DbContext.OmotenashiSyaryo.GetRecallSC(CdVcl, CdCstmr);
+
+            return ret;
+        }
         #endregion
 
         #region 非公開関数
@@ -130,7 +157,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdHantenpo = target.CdHantenpo,
                 MjFramekat = target.MjFramekat,
                 NoFrame = target.NoFrame,
-                KbSyutoku = target.KbSyutoku
+                KbSyutoku = target.KbSyutoku,
+                KbSyryskbt = target.KbSyryskbt
             };
         }
 

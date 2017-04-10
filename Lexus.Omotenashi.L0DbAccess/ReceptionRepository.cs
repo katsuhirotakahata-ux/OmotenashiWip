@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("   FROM TVWL240V ");
                 sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
 
                 command.CommandText = sql.ToString();
@@ -406,7 +406,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 var sql = new StringBuilder();
                 sql.AppendLine(" SELECT * ");
-                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("   FROM TVWL240V ");
                 sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine("    AND CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
@@ -652,38 +652,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    SET CD_UKEST = :CD_UKEST "); 
                 sql.AppendLine("      , DT_UKETSIKE = SYSDATE "); 
                 sql.AppendLine("      , CD_UKESYA = :CD_UKESYA ");
-                sql.AppendLine("      , CD_UMOKUTEKI = :CD_MOKUTEKI ");
-                sql.AppendLine("      , MJ_UMOKUTEKI = :MJ_MOKUTEKI ");
-                sql.AppendLine("      , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
-
-                // 受付時戻り予定日
-                if (!string.IsNullOrEmpty(dto.ModoriDate))
-                {
-                    sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
-                    command.Add(":DD_MODORI", dto.ModoriDate);
-                }
-
-                // 受付時戻り予定時間
-                if (!string.IsNullOrEmpty(dto.ModoriTime))
-                {
-                    sql.AppendLine("      , TM_UMODORI = :TM_MODORI ");
-                    command.Add(":TM_MODORI", dto.ModoriTime);
-                }
-
-                // 作業終了年月日
-                if (!string.IsNullOrEmpty(dto.WorkEndDate))
-                {
-                    sql.AppendLine("      , DD_SGYOED = :DD_SGYOED ");
-                    command.Add(":DD_SGYOED", dto.WorkEndDate);
-                }
-
-                // 作業終了時間
-                if (!string.IsNullOrEmpty(dto.WorkEndTime))
-                {
-                    sql.AppendLine("      , TM_SGYOED = :TM_SGYOED ");
-                    command.Add(":TM_SGYOED", dto.WorkEndTime);
-                }
-
                 sql.AppendLine("      , DT_KOSIN = SYSDATE "); 
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA "); 
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -694,9 +662,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
                 command.Add(":CD_UKESYA", dto.UketukeId.Split('@')[0]);
-                command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
-                command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
-                command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_RTT", dto.RaitenTutiId);
