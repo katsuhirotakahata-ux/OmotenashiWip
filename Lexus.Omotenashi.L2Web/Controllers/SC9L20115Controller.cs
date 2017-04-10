@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// アンドンエリアのリロード処理
+        /// 店内アンドンエリアのリロード処理
         /// </summary>
         /// <returns></returns>
         public ActionResult ReloadInStoreAndonArea()
