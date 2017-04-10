@@ -235,6 +235,32 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region ご用命入力補助マスタ(TVWL220M) 定数値
+
+        /// <summary>
+        /// ご用命入力補助マスタクラス
+        /// </summary>
+        public static class TVWL220MConst
+        {
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class MJ_SIYOU
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+        }
+
+        #endregion
+
         #region 留意事項入力マスタ(TVWL024M) 定数値
 
         /// <summary>

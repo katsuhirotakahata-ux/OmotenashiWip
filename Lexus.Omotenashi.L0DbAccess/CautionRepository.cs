@@ -37,6 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT CD_RYUI "
               + "     , MJ_RYUUI "
               + "     , DT_SAKUSEI "
+              + "     , CD_RYUUI "
               + "  FROM TVWL012T "
               + " WHERE CD_KAISYA = :CD_KAISYA "
               + "   AND CD_TENPO = :CD_TENPO "
@@ -67,7 +68,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdVcl"></param>
         /// <param name="cdCstmr"></param>
         /// <param name="mjRyuui"></param>
-        public void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui)
+        /// <param name="cdRyuui"></param>
+        public void CreateCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string mjRyuui, string cdRyuui)
         {
             string sql =
                 "INSERT INTO TVWL012T( "
@@ -84,6 +86,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_KSNSYA "
               + "     , CD_SKSIKINO "
               + "     , CD_KSNKINO "
+              + "     , CD_RYUUI "
               + ") "
               + "VALUES ( "
               + "       TVWL012S.NEXTVAL "
@@ -98,8 +101,15 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , :CD_SKSISYA "
               + "     , :CD_KSNSYA "
               + "     , :CD_SKSIKINO "
-              + "     , :CD_KSNKINO "
-              + ") ";
+              + "     , :CD_KSNKINO ";
+            if (string.IsNullOrEmpty(cdRyuui))
+            {
+                sql = sql + " , null) ";
+            }
+            else
+            {
+                sql = sql + " , :CD_RYUUI) ";
+            }
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -113,6 +123,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            if (!string.IsNullOrEmpty(cdRyuui))
+            {
+                command.Add(":CD_RYUUI", cdRyuui);
+            }
 
             this.ExecuteNonQuery(command);
         }
