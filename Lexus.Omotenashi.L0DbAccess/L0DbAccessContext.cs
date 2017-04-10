@@ -58,6 +58,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISyameiRepository _Syamei;
         private ICautionMasterRepository _CautionMaster;
         private IGoyomeiMasterRepository _GoyomeiMaster;
+        private ITransferOfMasterRepository _TransferOfMaster;
         #endregion
 
         #region コンストラクタ
@@ -255,6 +256,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IGoyomeiMasterRepository GoyomeiMaster
         {
             get { return _GoyomeiMaster ?? (_GoyomeiMaster = new GoyomeiMasterRepository(this)); }
+        }
+        public ITransferOfMasterRepository TransferOfMaster
+        {
+            get { return _TransferOfMaster ?? (_TransferOfMaster = new TransferOfMasterRepository(this)); }
         }
 
         #endregion

@@ -801,7 +801,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.MJ_LKAOIMG ");
                 sql.AppendLine("      , T1.CD_GROUP ");
                 sql.AppendLine("      , T3.KB_THUYO ");
-                sql.AppendLine("      , T1.FG_ICON ");
+                //sql.AppendLine("      , T1.FG_ICON ");
                 sql.AppendLine("   FROM TVWL241V T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL301T T3 ");
                 sql.AppendLine("     ON T1.CD_CSTMR = T3.CD_CSTMR ");
