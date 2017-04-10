@@ -294,6 +294,9 @@ function LoadFaceArea(isDispLoading) {
             if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
                 CloseLoading();
             }
+        },
+        error: function (data) {
+            CloseLoading();
         }
     });
 }
@@ -361,6 +364,12 @@ function LoadLinkedFaceChipData(displayMode) {
             if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
                 CloseLoading();
             }
+
+            //顔画像差し替え
+            SetChangeFeaturesFaceChipEvent();
+        },
+        error: function (data) {
+            CloseLoading();
         }
     });
 }
@@ -385,6 +394,9 @@ function LoadTenpoFloorData() {
             if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
                 CloseLoading();
             }
+        },
+        error: function (data) {
+            CloseLoading();
         }
     });
 }
@@ -426,7 +438,7 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, kbZo
         }
     });
 
-    html = $('<li data-group="' + groupCd + '">'
+    html = $('<li class="FeatureFaceChip" data-group="' + groupCd + '">'
          + '<input type="hidden" id="KaoTutiId" value="' + kaoTutiId + '" />'
          + '<input type="hidden" id="KaoTourokuId" value="' + kaoTourokuId + '" />'
          + '<input type="hidden" id="KaoKokyakuId" value="' + kaoKokyakuId + '" />'
@@ -467,6 +479,9 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, kbZo
             }
         }
     });
+
+    //顔画像差し替え
+    SetChangeFeaturesFaceChipEvent();
 }
 
 function SetZokugaraKubun() {
@@ -484,4 +499,88 @@ function SetZokugaraKubun() {
             }
         });
     }
+}
+// 特徴表示エリアの顔をD&Dした顔に差し替える
+function ChangeFeaturesFaceChip(event, ui, thisobj) {
+    var chip = $(thisobj).closest("li");
+    var KaoTutiId = $("#KaoTutiId", chip).val();
+    var groupCd = $("#GroupCd", chip).val();
+    var mjSkaoimg = $("#MjSkaoimg", chip).val();
+
+    //元々、特徴表示エリアに表示されていた顔を顔紐付けエリアに戻す
+    if (KaoTutiId != 0) {
+        var errorImg = "@Url.Content(\"~/Image/Common/FaceNoImage.jpg\")";
+        var html = $("<li class=\"UnLinkFaceChip\">" +
+                        "<input type=\"hidden\" id=\"KaoTutiId\"/>" +
+                        "<input type=\"hidden\" id=\"KaoTourokuId\" />" +
+                        "<input type=\"hidden\" id=\"KaoKokyakuId\" />" +
+                        "<input type=\"hidden\" id=\"GroupCd\" />" +
+                        "<input type=\"hidden\" id=\"MjSkaoimg\" value=\"" + mjSkaoimg + "\" />" +
+                        "<img onerror='this.src = \"" + errorImg + "\"' class=\"faceimg\">" +
+                    "</li>");
+        $("#GroupCd", html).val(groupCd);
+        $("#KaoTutiId", html).val(KaoTutiId);
+        $(".faceimg", html).attr("src", mjSkaoimg);
+        html.draggable({
+            helper: "clone",
+            containment: "document",
+            scroll: false,
+            start: function (event, ui) {
+                // ﾄﾞﾗｯｸﾞ対象を半透明へ
+                $(this).css({ opacity: 0.3 });
+                $(this).parent().css('z-index', '5002');
+                $(ui.helper).css('z-index', '999999');
+            },
+            stop: function (event, ui) {
+                // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+                $(this).css({ opacity: 1 });
+                $(this).parent().css('z-index', '4999');
+            }
+        }
+        );
+        $(".popup-comstore-listbox ul").append(html);
+    }
+
+    // 顔画像、通知ID、グループコードを差し替える
+    var draggableChip = ui.draggable;
+
+    var kaoTutiId = $("#KaoTutiId", draggableChip).val();
+    var groupCd = $("#GroupCd", draggableChip).val();
+    var mjSkaoimg = $("#MjSkaoimg", draggableChip).val();
+
+    $("#KaoTutiId", chip).val(kaoTutiId);
+    $("#GroupCd", chip).val(groupCd);
+    $("#MjSkaoimg", chip).val(mjSkaoimg);
+    $(thisobj).find(".faceimg").attr("src", mjSkaoimg);
+
+    // ドラッグ&ドロップしたチップを顔紐付けエリアから削除
+    draggableChip.remove();
+}
+
+function SetChangeFeaturesFaceChipEvent() {
+    //顔画像差し替え
+    $('.FeatureFaceChip .photo').droppable({
+        accept: ".UnLinkFaceChip",
+        tolerance: 'intersect',
+        //hoverClass: 'dropTarget',
+        greedy: true,
+        over: function (event, ui) {
+            var chip = $(this).closest("li");
+            var KaoTutiId = $("#KaoTutiId", chip).val();
+            if (KaoTutiId == 0) {
+                $(this).addClass('dropTarget');
+            }
+        },
+        out: function (event, ui) {
+            $(this).removeClass('dropTarget');
+        },
+        drop: function (event, ui) {
+            var chip = $(this).closest("li");
+            var KaoTutiId = $("#KaoTutiId", chip).val();
+            if (KaoTutiId == 0) {
+                ChangeFeaturesFaceChip(event, ui, this);
+            }
+            $(this).removeClass('dropTarget');
+        }
+    });
 }
