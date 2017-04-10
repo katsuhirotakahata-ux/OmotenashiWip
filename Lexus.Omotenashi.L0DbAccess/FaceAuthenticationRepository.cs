@@ -796,21 +796,20 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.CD_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_CSTMR ");
                 sql.AppendLine("      , T1.KB_ZOKUGARA ");
-                sql.AppendLine("      , T2.MJ_SSKAOIMG ");
-                sql.AppendLine("      , T2.MJ_SKAOIMG ");
-                sql.AppendLine("      , T2.MJ_LKAOIMG ");
-                sql.AppendLine("      , T2.CD_GROUP ");
+                sql.AppendLine("      , T1.MJ_SSKAOIMG ");
+                sql.AppendLine("      , T1.MJ_SKAOIMG ");
+                sql.AppendLine("      , T1.MJ_LKAOIMG ");
+                sql.AppendLine("      , T1.CD_GROUP ");
                 sql.AppendLine("      , T3.KB_THUYO ");
-                sql.AppendLine("   FROM TVWL227T T1 ");
-                sql.AppendLine("   LEFT JOIN TVWL226T T2 ");
-                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                sql.AppendLine("      , T1.FG_ICON ");
+                sql.AppendLine("   FROM TVWL241V T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL301T T3 ");
                 sql.AppendLine("     ON T1.CD_CSTMR = T3.CD_CSTMR ");
                 sql.AppendLine("    AND T3.DD_RAITEN = TO_CHAR(SYSDATE, 'yyyy-mm-dd') ");
                 sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
                 sql.AppendLine("  ORDER BY ");
                 sql.AppendLine("        T1.KB_ZOKUGARA ");
-                sql.AppendLine("      , T2.DT_SAKUSEI "); 
+                sql.AppendLine("      , T1.CD_CSTMR ");  
 
                 command.CommandText = sql.ToString();
 
@@ -938,7 +937,87 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dto;
         }
-        
+
+        /// <summary>
+        /// アバター用の固定アイコンを取得します
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public DataTable GetAvatarIconList(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL233M T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.FG_AVAICON = :FG_AVAICON ");
+                sql.AppendLine("    AND T1.FG_SIYOU = :FG_SIYOU ");
+                sql.AppendLine("  ORDER BY T1.NO_DISPODR "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":FG_AVAICON", L2Constant.TVWL233MConst.FG_AVAICON.Use);
+                command.Add(":FG_SIYOU", L2Constant.TVWL233MConst.FG_SIYOU.Use);
+
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// 顔通知情報の紐づけチェック
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <returns>
+        /// 引数[KaoTutiId]に該当する顔アイコンマスタに
+        /// 存在する場合 Ture
+        /// 上記以外の場合 False
+        /// </returns>
+        public bool IsAvatarIcon(string kaisyaCd, string tenpoCd, decimal cdKaotuti)
+        {
+            bool ret = false;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL233M T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_KAOTUTI = :CD_KAOTUTI "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":CD_KAOTUTI", cdKaotuti);
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    ret = true;
+                }
+            }
+
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数

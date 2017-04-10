@@ -315,10 +315,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 顔画像の非通知処理
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdKaoTuti">顔通知ID</param>
         /// <returns>終了コード</returns>
-        public string FacePicNonNotification(decimal cdKaoTuti)
+        public string FacePicNonNotification(string kaisyaCd, string tenpoCd, decimal cdKaoTuti)
         {
+            // アバターアイコンの場合は処理しない
+            if (this.DbContext.FaceAuthenticationRepository.IsAvatarIcon(kaisyaCd, tenpoCd, cdKaoTuti))
+            {
+                return ResultCode.Success;
+            }
+
             // 顔画像の排他チェック
             if (!KaoHimodukeExclusiveCheck(cdKaoTuti))
             {
@@ -410,6 +418,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Invalid value of argument [data.CdRtt]");
             }
 
+            // 来店通知情報を取得
+            NotifyVisitModel notifyData = this.ServiceContext.ReceptionService.GetRaitenTuti(data.CdRtt);
+
             // 変更前の来店客リストを取得
             List<FaceChipData> befRaitenList = GetRaitenKyakuList(data.CdRtt);
             List<decimal> befRaitenKaoIdList = new List<decimal>();
@@ -425,7 +436,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             foreach (var item in data.FaceChipList)
             {
-                if (item.CdKaotuti != 0)
+                bool isAvatar = this.DbContext.FaceAuthenticationRepository.IsAvatarIcon(notifyData.CdKaisya,
+                    notifyData.CdTenpo, item.CdKaotuti);
+
+                // 紐付け対象の画像がアバターアイコンかどうか判定し、アバターアイコンでない場合のみ排他チェックを行なう
+                if (!isAvatar)
                 {
                     // 排他チェック
                     if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
@@ -438,13 +453,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 来店_客リストを作成する
                 this.DbContext.FaceAuthenticationRepository.CreateVisitCustomer(data.CdRtt, item.CdKaotuti, item.CdCstmr, item.KbZokugara);
 
-                // 顔通知履歴のStatus修正
-                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
+                if (!isAvatar)
+                {
+                    // 顔通知履歴のStatus修正
+                    this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(item.CdKaotuti, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
 
-                var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(item.CdKaotuti);
+                    var facedata = this.DbContext.FaceAuthenticationRepository.GetFaceNotificationHistory(item.CdKaotuti);
 
-                // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
-                this.DbContext.FaceAuthenticationRepository.DeleteFacePicSameGroupId(item.CdKaotuti, facedata.CdGroup);
+                    // 顔通知履歴の更新(同一グループIDの顔画像を非表示する)
+                    this.DbContext.FaceAuthenticationRepository.DeleteFacePicSameGroupId(item.CdKaotuti, facedata.CdGroup);
+                }
             }
 
             // 変更後の来店客リストを取得
@@ -465,9 +483,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
             }
-
-            // 来店通知情報を取得
-            NotifyVisitModel notifyData = this.ServiceContext.ReceptionService.GetRaitenTuti(data.CdRtt);
 
             // 受付完了の場合
             if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
@@ -501,7 +516,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<FaceChipData> GetLinkedFaceInfoList(decimal cdRtt)
         {
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("{0} Begin. ", MethodBase.GetCurrentMethod().Name));
+            string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
             // 引数チェック
             if (cdRtt == 0)
@@ -511,6 +527,52 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             DataTable dt = this.DbContext.FaceAuthenticationRepository.GetLinkedFaceInfoList(cdRtt);
+
+            List<FaceChipData> faceChipList = new List<FaceChipData>();
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+            }
+
+            // 顔画像パス構築
+            var facePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+            foreach (var item in faceChipList)
+            {
+                item.MjSSkaoimg = facePicPath + item.MjSSkaoimg;
+                item.MjSkaoimg = facePicPath + item.MjSkaoimg;
+                item.MjLkaoimg = facePicPath + item.MjLkaoimg;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return faceChipList;
+        }
+
+        /// <summary>
+        /// アバター用の固定アイコンを取得します
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public List<FaceChipData> GetAvatarIconList(string kaisyaCd, string tenpoCd)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}])", kaisyaCd, tenpoCd);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            // 引数チェック
+            if (string.IsNullOrWhiteSpace(kaisyaCd))
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [kaisyaCd]");
+            }
+
+            if (string.IsNullOrWhiteSpace(tenpoCd))
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [tenpoCd]");
+            }
+
+            DataTable dt = this.DbContext.FaceAuthenticationRepository.GetAvatarIconList(kaisyaCd, tenpoCd);
 
             List<FaceChipData> faceChipList = new List<FaceChipData>();
             if (dt.Rows.Count > 0)
