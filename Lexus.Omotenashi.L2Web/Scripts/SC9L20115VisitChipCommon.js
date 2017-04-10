@@ -158,14 +158,14 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
                     }
 
                     var absMove = Math.abs(moveX) - $(rightTarget).width() - options.swipeIntervalX + dispWidth + 17;
-                    if (absMove >= 0 || (absMove < 0 && absMove > -400)) {
+                    if (absMove >= 0) {
                         isRightSwipeComp = true;
                         isRightHalfSwipeComp = false;
                         if (absMove >= 0) {
                             absMove = 0;
                         }
                     }
-                    else if (absMove < 0 && absMove > -640) {
+                    else if (absMove < 0 && absMove > -190) {
                         isRightSwipeComp = false;
                         isRightHalfSwipeComp = true;
                     }
@@ -214,7 +214,7 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
 
                 init();
 
-                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).animate({ right: '-640px' }, { queue: false, duration: 500 });
+                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).animate({ right: '-190px' }, { queue: false, duration: 500 });
                 $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).addClass("active");
                 return;
             }

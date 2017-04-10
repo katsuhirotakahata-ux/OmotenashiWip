@@ -78,5 +78,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("KB_THUYO")]
         public string KbThuyo { get; set; }
+
+        /// <summary>
+        /// アイコンフラグ
+        /// </summary>
+        [Column("FG_ICON")]
+        public string FgIcon { get; set; }
     }
 }

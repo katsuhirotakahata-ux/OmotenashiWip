@@ -23,7 +23,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdRyuui = dto.CdRyuui;
             MjText = dto.MjText;
             MjValue = dto.MjValue;
+            KbSelect = 0;
         }
+
+        /// <summary>
+        /// 留意事項ID
+        /// </summary>
+        public decimal CdRyui { get; set; }
 
         /// <summary>
         /// 留意事項コード
@@ -39,6 +45,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 登録文字列
         /// </summary>
         public string MjValue { get; set; }
+
+        /// <summary>
+        /// データ作成日時
+        /// </summary>
+        public string DtSakusei { get; set; }
+
+        /// <summary>
+        /// 選択フラグ
+        /// </summary>
+        public int KbSelect { get; set; }
 
 
     }

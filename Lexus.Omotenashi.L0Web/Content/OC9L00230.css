@@ -113,6 +113,7 @@
 /*  padding-left: 20px; */
   text-align: left;
   float:left;
+  border-top: 4px dashed rgb(222, 225, 227);
 }
 .OC9L00230-pop .inner {
 	background-image: url(../Image/OC9L00230_pop_black.png);
@@ -154,6 +155,12 @@
 .OC9L00230-pop #OC9L00230-pop-choice-ul li:nth-child(even){
   float: left;
   width: 200px;
+}
+
+.OC9L00230-pop #OC9L00230-pop-choice-ul li.TransferOfMasterLi {
+    width: auto !important;
+  padding-left: 27px !important;
+  text-indent: -27px !important;
 }
 
 .OC9L00230-pop .edit {

@@ -65,6 +65,7 @@
         SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
         SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
         SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
+        SC9L20115.ACTIONS.RELOAD_INSTORE_AREA = '@Url.Action("ReloadInStoreAndonArea")';
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
@@ -103,7 +104,7 @@
             <!-- End AndonArea -->
             <!-- InStoreInfoAndonArea -->
             <div id="InStoreInformationAndonArea">
-                @Html.Partial("_InStoreInfoAndonArea", Model)
+                @*@Html.Partial("_InStoreInfoAndonArea", Model)*@
             </div>
             <!-- End InStoreInfoAndonArea -->
             
@@ -130,23 +131,19 @@
                   @Html.Partial("_FaceList", Model)
                 </div>
                 <div id="AddCompanionArea" class="chip-comstore-btnbox">
-						      <ul>
-						        <li>
-						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionMale">
-						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton1.png")"  style="width: 81px; height: 81px" alt="">
-                      </div>
-						        </li>
-						        <li>
-						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionFemale">
-						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton2.png")" style="width: 81px; height: 81px" alt="">
-                      </div>
-						        </li>
-						        <li>
-						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionChildren">
-						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton3.png")" style="width: 81px; height: 81px" alt="">
-                      </div>
-						        </li>
-						      </ul>
+                  <ul>
+                    @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
+                    {
+                      foreach (var avaIcon in Model.AvatarIconList)
+                      {
+                        <li>
+                          <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
+                            <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 81px; height: 81px" alt="">
+                          </div>
+                        </li>
+                      }
+                    }
+                  </ul>
                 </div>
                 <div class="faceListRightArrow">
                   <input type="button" class="faceChipNonNotifyBtn"/>

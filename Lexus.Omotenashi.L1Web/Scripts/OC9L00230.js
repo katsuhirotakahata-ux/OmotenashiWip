@@ -25,6 +25,11 @@ OC9L00230.cautionList = new Array();
 OC9L00230.editList = new Array();
 
 /**
+ * マスタ編集用のリスト
+ */
+OC9L00230.editMasterList = new Array();
+
+/**
  * 今日の日付
  */
 OC9L00230.today = '';
@@ -65,16 +70,18 @@ OC9L00230.DateFormat = function (date) {
  * @param {Object} data - データ
  */
 OC9L00230.setData = function (data) {
+    var date = new Date();
+    OC9L00230.today = date.getFullYear() + '/' +
+               ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
+               ('0' + date.getDate()).slice(-2);
   OC9L00230.goyomeiList = data.GoyomeiList;
   OC9L00230.transferOfList = data.TransferOfList;
   OC9L00230.cautionList = data.CautionList;
+  OC9L00230.setGoyomeiMaster(OC9L00230.goyomeiList.GoyomeiMasterList);
   OC9L00230.setGoyomei(OC9L00230.goyomeiList.GoyomeiList);
   OC9L00230.setTransferOf(OC9L00230.transferOfList.TransferOfList);
+  OC9L00230.setCautionMaster(OC9L00230.cautionList.CautionMasterList);
   OC9L00230.setCaution(OC9L00230.cautionList.CautionList);
-  var date = new Date();
-  OC9L00230.today = date.getFullYear() + '/' +
-             ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
-             ('0' + date.getDate()).slice(-2);
 };
 
 /**
@@ -84,7 +91,7 @@ OC9L00230.createGoyomei = function () {
   var text = $.trim($('.edit-text').val());
   if (text && text.length <= 20) {
     var model = new Object();
-    var index = $('.OC9L00230-pop li').length;
+    var index = $('.OC9L00230-pop #OC9L00230-pop-free-ul li').length;
     var text = $('.edit-text').val();
     $('.edit-text').val('');
     model.CdGymelist = '0';
@@ -94,7 +101,7 @@ OC9L00230.createGoyomei = function () {
     model.KbDelete = '0';
     model.KbSmb = '0';
     OC9L00230.editList.push(model);
-    $('.OC9L00230-pop ul').append('<li></li>');
+    $('#OC9L00230-pop-free-ul').append('<li></li>');
     $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text);
   }
 }
@@ -122,7 +129,7 @@ OC9L00230.createTransferOf = function () {
     model.KbEdit = '1';
     model.DtSakusei = OC9L00230.today;
     OC9L00230.editList.push(model);
-    $('.OC9L00230-pop ul').append('<li></li>');
+    $('#OC9L00230-pop-free-ul').append('<li></li>');
     $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text).append($('.OC9L00230-pop .edit .period'));
     $('.OC9L00230-pop .edit .edit-text').after(OC9L00230.Calendar);
     OC9L00230.setUpCalendar();
@@ -136,14 +143,14 @@ OC9L00230.createCaution = function () {
   var text = $.trim($('.edit-text').val());
   if (text && text.length <= 20) {
     var model = new Object();
-    var index = $('.OC9L00230-pop li').length;
+    var index = $('.OC9L00230-pop #OC9L00230-pop-free-ul li').length;
     $('.edit-text').val('');
     model.CdRyui = '0';
     model.MjRyuui = text;
     model.DtSakusei = '';
     model.KbDelete = '0';
     OC9L00230.editList.push(model);
-    $('.OC9L00230-pop ul').append('<li></li>');
+    $('#OC9L00230-pop-free-ul').append('<li></li>');
     $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '" checked="checked"/>' + text);
   }
 }
@@ -194,10 +201,19 @@ OC9L00230.setUpCheckbox = function () {
   $('.OC9L00230-pop li input[type="checkbox"]').unbind('change');
   $('.OC9L00230-pop li input[type="checkbox"]').change(function () {
     var index = $(this).val();
+    var id = $(this).parents("ul")[0].id;
     if ($(this).prop('checked')) {
-      OC9L00230.editList[index].KbDelete = '0';
+        if (id == "OC9L00230-pop-free-ul") {
+            OC9L00230.editList[index].KbDelete = '0';
+        } else {
+            OC9L00230.editMasterList[index].KbSelect = '1';
+        }
     } else {
-      OC9L00230.editList[index].KbDelete = '1';
+        if (id == "OC9L00230-pop-free-ul") {
+            OC9L00230.editList[index].KbDelete = '1';
+        } else {
+            OC9L00230.editMasterList[index].KbSelect = '0';
+        }
     }
   });
 }
@@ -206,12 +222,24 @@ OC9L00230.setUpCheckbox = function () {
  * ご用命リストを表示部分にセットします
  * @param {Array} modelList - ご用命リスト
  */
-OC9L00230.setGoyomei = function (modelList) {
+OC9L00230.setGoyomeiMaster = function (modelList) {
   $('.detailsbox-order02 li').remove();
   $.each(modelList, function (index, model) {
-    if (model.KbDelete == '0' && model.MjValue) {
-      $('.detailsbox-order02 ul').append('<li>・' + model.MjValue + '</li>');
-    }
+      if (model.KbSelect == '1' && model.MjText) {
+          $('.detailsbox-order02 ul').append('<li>・' + model.MjText + '</li>');
+      }
+  });
+}
+
+/**
+ * ご用命リストを表示部分にセットします
+ * @param {Array} modelList - ご用命リスト
+ */
+OC9L00230.setGoyomei = function (modelList) {
+  $.each(modelList, function (index, model) {
+      if (model.KbDelete == '0' && model.MjValue) {
+          $('.detailsbox-order02 ul').append('<li>・' + model.MjValue + '</li>');
+      }
   });
 }
 
@@ -239,8 +267,26 @@ OC9L00230.setTransferOf = function (modelList) {
  * 留意事項リストを表示部分にセットします
  * @param {Array} modelList - 留意事項リスト
  */
+OC9L00230.setCautionMaster = function (modelList) {
+    $('.detailsbox-attention03 li').remove();
+    $.each(modelList, function (index, model) {
+        if (model.KbSelect == '1' && model.MjText) {
+            $('.detailsbox-attention03 ul').append('<li>・' + model.MjText + '</li>');
+            if (model.DtSakusei) {
+                $('.detailsbox-attention03 ul').append('<li>' + OC9L00230.DateFormat(model.DtSakusei) + '</li>');
+            } else {
+                $('.detailsbox-attention03 ul').append('<li>' + OC9L00230.DateFormat(OC9L00230.today) + '</li>');
+            }
+        }
+    });
+}
+
+/**
+ * 留意事項リストを表示部分にセットします
+ * @param {Array} modelList - 留意事項リスト
+ */
 OC9L00230.setCaution = function (modelList) {
-  $('.detailsbox-attention03 li').remove();
+  //$('.detailsbox-attention03 li').remove();
   $.each(modelList, function (index, model) {
     if (model.KbDelete == '0' && model.MjRyuui) {
       $('.detailsbox-attention03 ul').append('<li>・' + model.MjRyuui + '</li>');
@@ -284,13 +330,23 @@ $(function () {
     OC9L00230.editList = OC9L00230.goyomeiList.GoyomeiList.concat();
     $('.OC9L00230-pop li').remove();
     $('.edit-text').val('');
+      // マスターの内容を表示
+    OC9L00230.editMasterList = OC9L00230.goyomeiList.GoyomeiMasterList.concat();
+    $.each(OC9L00230.editMasterList, function (index, model) {
+        var checked = '';
+        if (model.KbSelect == '1') {
+            checked = ' checked="checked"';
+        }
+        $('#OC9L00230-pop-choice-ul').append('<li></li>');
+        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || ''));
+    });
     // リストの内容を表示
     $.each(OC9L00230.editList, function (index, model) {
       var checked = '';
       if (model.KbDelete == '0') {
         checked = ' checked="checked"';
       }
-      $('.OC9L00230-pop ul').append('<li></li>');
+      $('#OC9L00230-pop-free-ul').append('<li></li>');
       $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || ''));
     });
     OC9L00230.setUpCheckbox();
@@ -309,6 +365,8 @@ $(function () {
     // 登録
     $('.OC9L00230-commit').unbind('click');
     $('.OC9L00230-commit').click(function () {
+      OC9L00230.goyomeiList.GoyomeiMasterList = OC9L00230.editMasterList.concat();
+      OC9L00230.setGoyomeiMaster(OC9L00230.goyomeiList.GoyomeiMasterList);
       OC9L00230.goyomeiList.GoyomeiList = OC9L00230.editList.concat();
       OC9L00230.setGoyomei(OC9L00230.goyomeiList.GoyomeiList);
       OC9L00230.hidePop();
@@ -324,13 +382,27 @@ $(function () {
     OC9L00230.editList = OC9L00230.transferOfList.TransferOfList.concat();
     $('.OC9L00230-pop li').remove();
     $('.edit-text').val('');
+      // マスターの内容を表示
+    OC9L00230.editMasterList = OC9L00230.transferOfList.TransferOfMasterList.concat();
+    $.each(OC9L00230.editMasterList, function (index, model) {
+        var checked = '';
+        if (model.KbSelect == '1') {
+            checked = ' checked="checked"';
+        }
+        $('#OC9L00230-pop-choice-ul').append('<li clsss="TransferOfMasterLi"></li>');
+        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || '')).append(OC9L00230.Calendar);
+        if (model.KbTuti == '20') {
+            $('.OC9L00230-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
+        }
+        $('.OC9L00230-pop li').filter(':last').find('select').val(model.KbTuti);
+    });
     // リストの内容を表示
     $.each(OC9L00230.editList, function (index, model) {
       var checked = '';
       if (model.KbDelete == '0') {
         checked = ' checked="checked"';
       }
-      $('.OC9L00230-pop ul').append('<li></li>');
+      $('#OC9L00230-pop-free-ul').append('<li></li>');
       $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || '')).append(OC9L00230.Calendar);
       if (model.KbTuti == '20') {
         $('.OC9L00230-pop li').filter(':last').find('select').append($('<option>').val('20').text(OC9L00230.DateFormat(model.DdTutied)));
@@ -369,13 +441,24 @@ $(function () {
     OC9L00230.editList = OC9L00230.cautionList.CautionList.concat();
     $('.OC9L00230-pop li').remove();
     $('.edit-text').val('');
+
+    // マスターの内容を表示
+    OC9L00230.editMasterList = OC9L00230.cautionList.CautionMasterList.concat();
+    $.each(OC9L00230.editMasterList, function (index, model) {
+        var checked = '';
+        if (model.KbSelect == '1') {
+            checked = ' checked="checked"';
+        }
+        $('#OC9L00230-pop-choice-ul').append('<li></li>');
+        $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || ''));
+    });
     // リストの内容を表示
     $.each(OC9L00230.editList, function (index, model) {
       var checked = '';
       if (model.KbDelete == '0') {
         checked = ' checked="checked"';
       }
-      $('.OC9L00230-pop ul').append('<li></li>');
+      $('#OC9L00230-pop-free-ul').append('<li></li>');
       $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjRyuui || ''));
     });
     OC9L00230.setUpCheckbox();
@@ -394,6 +477,8 @@ $(function () {
     // 登録
     $('.OC9L00230-commit').unbind('click');
     $('.OC9L00230-commit').click(function () {
+      OC9L00230.cautionList.CautionMasterList = OC9L00230.editMasterList.concat();
+      OC9L00230.setCautionMaster(OC9L00230.cautionList.CautionMasterList);
       OC9L00230.cautionList.CautionList = OC9L00230.editList.concat();
       OC9L00230.setCaution(OC9L00230.cautionList.CautionList);
       OC9L00230.hidePop();

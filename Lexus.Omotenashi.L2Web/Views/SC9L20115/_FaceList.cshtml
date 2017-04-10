@@ -1,95 +1,100 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 @if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
 {
-    foreach (var item in Model.FaceAreaData.FaceChipList)
-    {
-        <div class="faceChip faceDragChip">
-            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
-            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
-            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
-            <input type="hidden" id="GroupCd" value="@item.GroupCd" />
-            <div class="faceChipDelImg"></div>
-            <div class="faceChipOverlay"></div>
-            <div class="faceChipImg">
-                <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
-            </div>
-        </div>
-    }
+  foreach (var item in Model.FaceAreaData.FaceChipList)
+  {
+    <div class="faceChip faceDragChip">
+      <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti"/>
+      <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku"/>
+      <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr"/>
+      <input type="hidden" id="GroupCd" value="@item.GroupCd"/>
+      <div class="faceChipDelImg"></div>
+      <div class="faceChipOverlay"></div>
+      <div class="faceChipImg">
+        <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+      </div>
+    </div>
+  }
 }
 <script type="text/javascript">
-    $(function () {
+  $(function() {
 
-      $(".addCompanion").each(function(i, elem) {
-        if ($(elem).hasClass("dragChipSelected")) {
-          $(elem).removeClass("dragChipSelected");
-        }
-      });
-
-        // 顔画像チップ複数選択対応
-      $("div.faceAuthentication").multisortable({
-          items: "div.faceDragChip",
-            selectedClass: "dragChipSelected",
-            click: function (e, item) {
-              var cdKaotuti;
-              if ($(item).hasClass("addCompanion")) {
-                cdKaotuti = $(item).data("companiontype");
-              } else {
-                cdKaotuti = $("#KaoTutiId", item).val();
-              }
-
-              if (item.hasClass("dragChipSelected")) {
-                selectFaceChipList.push(cdKaotuti);
-              } else {
-                var index = selectFaceChipList.indexOf(cdKaotuti);
-                selectFaceChipList.splice(index, 1);
-              }
-            }
-        });
-
-        //顧客チップdraggableイベント
-        $(".faceDragChip").draggable({
-            helper: "clone",
-            containment: "document",
-            delay: 100,
-            scroll: false,
-            helper: function (event, ui) {
-              var selectFaceChipCount = 0;
-              var selectCompanionCount = 0;
-
-                if (!$(this).hasClass("dragChipSelected")) {
-                    $(this).addClass("dragChipSelected");
-                    var cdKaotuti = $("#KaoTutiId", this).val();
-                    selectFaceChipList.push(cdKaotuti);
-                }
-
-                $(".dragChipSelected").each(function () {
-
-                  if ($(this).hasClass("faceChip")) {
-                    selectFaceChipCount = selectFaceChipCount + 1;
-                  }
-
-                  if ($(this).hasClass("addCompanion")) {
-                    selectCompanionCount = selectCompanionCount + 1;
-                  }
-
-                });
-
-                var width = (selectFaceChipCount * 130) + (selectCompanionCount * 88);
-                return $('<div>').attr('id', 'dragChips').append($(".dragChipSelected").clone()).css('width', width + 'px');
-            },
-            start: function (event, ui) {
-                isOperation = true;
-                // ﾄﾞﾗｯｸﾞ対象を半透明へ
-                $(".dragChipSelected").css({ opacity: 0.3 });
-                $(this).parent().css('z-index', '502');
-                $(ui.helper).css('z-index', '999999');
-            },
-            stop: function (event, ui) {
-                isOperation = false;
-                // ﾄﾞﾗｯｸﾞ対象を半透明から解除
-                $(".dragChipSelected").css({ opacity: 1 });
-                $(this).parent().css('z-index', '499');
-            }
-        });
+    $(".addCompanion").each(function(i, elem) {
+      if ($(elem).hasClass("dragChipSelected")) {
+        $(elem).removeClass("dragChipSelected");
+      }
     });
+
+    // 顔画像チップ複数選択対応
+    $("div.faceAuthentication").multisortable({
+      items: "div.faceDragChip, div.AvatarDragChip",
+      selectedClass: "dragChipSelected",
+      click: function(e, item) {
+        var cdKaotuti;
+        if ($(item).hasClass("addCompanion")) {
+          cdKaotuti = $(item).data("cdkaotuti");
+        } else {
+          cdKaotuti = $("#KaoTutiId", item).val();
+        }
+
+        if (item.hasClass("dragChipSelected")) {
+          selectFaceChipList.push(cdKaotuti);
+        } else {
+          var index = selectFaceChipList.indexOf(cdKaotuti);
+          selectFaceChipList.splice(index, 1);
+        }
+      }
+    });
+
+    //顧客チップdraggableイベント
+    $("div.faceDragChip, div.AvatarDragChip").draggable({
+      helper: "clone",
+      containment: "document",
+      delay: 100,
+      scroll: false,
+      helper: function(event, ui) {
+        var selectFaceChipCount = 0;
+        var selectCompanionCount = 0;
+
+        if (!$(this).hasClass("dragChipSelected")) {
+          $(this).addClass("dragChipSelected");
+          var cdKaotuti;
+          if ($(this).hasClass("addCompanion")) {
+            cdKaotuti = $(this).data("cdkaotuti");
+          } else {
+            cdKaotuti = $("#KaoTutiId", this).val();
+          }
+          selectFaceChipList.push(cdKaotuti);
+        }
+
+        $(".dragChipSelected").each(function() {
+
+          if ($(this).hasClass("faceChip")) {
+            selectFaceChipCount = selectFaceChipCount + 1;
+          }
+
+          if ($(this).hasClass("addCompanion")) {
+            selectCompanionCount = selectCompanionCount + 1;
+          }
+
+        });
+
+        var width = (selectFaceChipCount * 130) + (selectCompanionCount * 88);
+        return $('<div>').attr('id', 'dragChips').append($(".dragChipSelected").clone()).css('width', width + 'px');
+      },
+      start: function(event, ui) {
+        isOperation = true;
+        // ﾄﾞﾗｯｸﾞ対象を半透明へ
+        $(".dragChipSelected").css({ opacity: 0.3 });
+        $(this).parent().css('z-index', '502');
+        $(ui.helper).css('z-index', '999999');
+      },
+      stop: function(event, ui) {
+        isOperation = false;
+        // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+        $(".dragChipSelected").css({ opacity: 1 });
+        $(this).parent().css('z-index', '499');
+      }
+    });
+  });
 </script>
