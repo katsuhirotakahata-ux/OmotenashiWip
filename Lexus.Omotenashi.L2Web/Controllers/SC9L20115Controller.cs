@@ -267,6 +267,36 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 店内アンドンエリアのリロード処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult ReloadInStoreAndonArea()
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+            try
+            {
+                //this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return PartialView("_InStoreInfoAndonArea", this.Model);
+        }
+
+        /// <summary>
         /// 顔認識エリアのリロード処理
         /// </summary>
         /// <param name="cameraList">取得除外顔カメラコード</param>

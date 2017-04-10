@@ -1585,7 +1585,7 @@ andon */
 #dragChips
 {
     min-height: 80px;
-    background-color: red;
+    /*background-color: red;*/
 }
 
 .faceChipDouble {
