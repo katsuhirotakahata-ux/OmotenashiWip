@@ -130,23 +130,19 @@
                   @Html.Partial("_FaceList", Model)
                 </div>
                 <div id="AddCompanionArea" class="chip-comstore-btnbox">
-						      <ul>
-						        <li>
-						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionMale">
-						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton1.png")"  style="width: 81px; height: 81px" alt="">
-                      </div>
-						        </li>
-						        <li>
-						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionFemale">
-						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton2.png")" style="width: 81px; height: 81px" alt="">
-                      </div>
-						        </li>
-						        <li>
-						          <div class="addCompanion faceDragChip" data-companiontype="AddCompanionChildren">
-						            <img src="@Url.Content("~/Image/SC9L20115/chipComstoreButton3.png")" style="width: 81px; height: 81px" alt="">
-                      </div>
-						        </li>
-						      </ul>
+                  <ul>
+                    @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
+                    {
+                      foreach (var avaIcon in Model.AvatarIconList)
+                      {
+                        <li>
+                          <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
+                            <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 81px; height: 81px" alt="">
+                          </div>
+                        </li>
+                      }
+                    }
+                  </ul>
                 </div>
                 <div class="faceListRightArrow">
                   <input type="button" class="faceChipNonNotifyBtn"/>

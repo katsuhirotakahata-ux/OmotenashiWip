@@ -253,7 +253,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             {
                 // 元の予約をキャンセルする
                 if (washNo.HasValue)
-                    SetReservWashCancel(cdKaisya, cdTenpo, cdVcl, washCompTimeStr, washNo.Value);
+                    SetReservWashCancel(cdKaisya, cdTenpo, CANCEL_RAITEN, cdVcl, cdYoyaku, rttId);
                 // 新たに枠を取得し返却
                 return GetFixedWashFrame(washWaitList.TimeTable, WashListType.WashReservKeep, RESERV_RAITEN, vehicleWashReservInfoData);
             }

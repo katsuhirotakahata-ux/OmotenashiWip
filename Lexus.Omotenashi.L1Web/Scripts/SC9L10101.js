@@ -119,13 +119,13 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
     if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
         item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
         item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
+      okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
       okyaku += SC9L10101.getNameElement('chip-meiginin-name-side', item.SiyosyaKnOkyakuse, item.SiyosyaKnOkyakume, item.SiyosyaKjOkyakum);
     } else {
-      okyaku += SC9L10101.getNameElement('chip-meiginin-name-side', '', '', '');
+      okyaku += SC9L10101.getNameElement('chip-meiginin-name-full', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
     }
     okyaku += '</div><div class="chip-okyakusama-numberPlate">';
     // 顧客情報予備区分
@@ -295,7 +295,7 @@ SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName) {
 
   // 漢字
   if (kanjiName) {
-    nameElement += '<div class="chip-shimei">' + kanjiName + '<span>様</span></div>'
+    nameElement += '<div class="chip-shimei"><div class="chip-shimei-name">' + kanjiName + '</div><span class="chip-shimei-sama">様</span></div>'
   } else {
     nameElement += '<div class="chip-shimei"></div>'
   }

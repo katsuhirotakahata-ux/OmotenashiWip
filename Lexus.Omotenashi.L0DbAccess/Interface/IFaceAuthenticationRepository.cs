@@ -155,5 +155,26 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdKaotuti">顔通知ID</param>
         /// <returns></returns>
         TVWL226TDTO GetFaceNotificationHistory(decimal cdKaotuti);
+
+        /// <summary>
+        /// アバター用の固定アイコンを取得します
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        DataTable GetAvatarIconList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 顔通知情報の紐づけチェック
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <returns>
+        /// 引数[KaoTutiId]に該当する顔アイコンマスタに
+        /// 存在する場合 Ture
+        /// 上記以外の場合 False
+        /// </returns>
+        bool IsAvatarIcon(string kaisyaCd, string tenpoCd, decimal cdKaotuti);
     }
 }

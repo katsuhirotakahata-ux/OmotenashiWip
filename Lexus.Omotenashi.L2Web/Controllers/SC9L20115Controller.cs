@@ -153,6 +153,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Model.MSG20115011 = Message[Msg.MSG20115011];
                 this.Model.MSG20115012 = Message[Msg.MSG20115012];
 
+                // アバターアイコン情報取得
+                this.Model.AvatarIconList = l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
 
                 return View(this.Model);
@@ -393,12 +396,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 更新処理
                 bool isSuccess = true;
-                decimal kaoTutiId = 0;
+                decimal cdKaoTuti = 0;
                 foreach (var id in KaoTutiIdList)
                 {
-                    if (!decimal.TryParse(id, out kaoTutiId)) continue;
+                    if (!decimal.TryParse(id, out cdKaoTuti)) continue;
 
-                    resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(kaoTutiId);
+                    resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdKaoTuti);
                     if (!FaceAuthenticationService.ResultCode.Success.Equals(resultCode))
                     {
                         isSuccess = false;

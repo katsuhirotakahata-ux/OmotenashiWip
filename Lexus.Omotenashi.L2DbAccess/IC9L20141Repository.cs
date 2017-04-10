@@ -44,59 +44,122 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <returns>処理結果</returns>
         public int UpdateIC9L20141(decimal rttCd, decimal cdCstmr, decimal cdVcl, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
         {
-           int ret = 0;
+            int ret = 0;
 
-           using (DbCommand command = this.Connection.CreateCommand())
-           {
-               // SQL構築
-               StringBuilder sql = new StringBuilder();
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
 
-               sql.AppendLine("UPDATE TVWL225T");
-               sql.AppendLine("SET");
-               sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
-               sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
-               sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+                sql.AppendLine("UPDATE TVWL225T");
+                sql.AppendLine("SET");
+                sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
+                sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+                sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
 
-               if (!string.IsNullOrWhiteSpace(modoriDd))
-               {
-                   sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
-                   command.Add(":DD_UMODORI", modoriDd);
-               }
+                if (!string.IsNullOrWhiteSpace(modoriDd))
+                {
+                    sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
+                    command.Add(":DD_UMODORI", modoriDd);
+                }
 
-               if (!string.IsNullOrWhiteSpace(modoriDd))
-               {
-                   sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
-                   command.Add(":TM_UMODORI", modoriTm);
-               }
+                if (!string.IsNullOrWhiteSpace(modoriDd))
+                {
+                    sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
+                    command.Add(":TM_UMODORI", modoriTm);
+                }
 
-               sql.AppendLine("  , DT_KOSIN = SYSDATE");
-               sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
-               sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
-               sql.AppendLine("  , CD_UKEST = CASE WHEN CD_RTT = :CD_RTT THEN '20'");
-               sql.AppendLine("                    ELSE CD_UKEST");
-               sql.AppendLine("               END");
-               sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
-               sql.AppendLine("    AND CD_VCL = :CD_VCL ");
-               sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
-               sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                sql.AppendLine("  , CD_UKEST = :CD_UKEST_20");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+                sql.AppendLine("    AND CD_UKEST = :CD_UKEST_10");
+                sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
 
-               command.CommandText = sql.ToString();
+                command.CommandText = sql.ToString();
 
-               // パラメータ構築
-               command.Add(":CD_RTT", rttCd);
-               command.Add(":CD_CSTMR", cdCstmr);
-               command.Add(":CD_VCL", cdVcl);
-               command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
-               command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
-               command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
-               command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
-               command.Add(":MJ_UMOKUTEKI", matiazukariMj ?? "");
-               command.Add(":KB_UMATIGAISYUTU", matiazukariKb ?? "");
-               command.Add(":CD_KSNSYA", this.UserId);
-               command.Add(":CD_KSNKINO", this.ProgramId);
+                // パラメータ構築
+                command.Add(":CD_RTT", rttCd);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
+                command.Add(":MJ_UMOKUTEKI", matiazukariMj ?? "");
+                command.Add(":KB_UMATIGAISYUTU", matiazukariKb ?? "");
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
 
-               ret = this.ExecuteNonQuery(command);
-           }
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店目的以外の情報を更新
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="matiazukariMj">来店目的名称</param>
+        /// <param name="matiazukariKb">待ち/外出区分</param>
+        /// <param name="modoriDd">戻り予定日</param>
+        /// <param name="modoriTm">戻り予定日時</param>
+        /// <returns>処理結果</returns>
+        public int UpdateRtt(decimal rttCd, decimal cdCstmr, decimal cdVcl, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("UPDATE TVWL225T");
+                sql.AppendLine("SET");
+                sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
+                sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+                sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+
+                if (!string.IsNullOrWhiteSpace(modoriDd))
+                {
+                    sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
+                    command.Add(":DD_UMODORI", modoriDd);
+                }
+
+                if (!string.IsNullOrWhiteSpace(modoriDd))
+                {
+                    sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
+                    command.Add(":TM_UMODORI", modoriTm);
+                }
+
+                sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND NOT CD_RTT = :CD_RTT ");
+                sql.AppendLine("    AND CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20)");
+                sql.AppendLine("    AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", rttCd);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
+                command.Add(":MJ_UMOKUTEKI", matiazukariMj ?? "");
+                command.Add(":KB_UMATIGAISYUTU", matiazukariKb ?? "");
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
 
             return ret;
         }

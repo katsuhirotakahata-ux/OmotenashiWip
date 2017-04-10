@@ -23,6 +23,10 @@ SC9L00242 = {
     }
 }
 
+var isLoadedFace = false;
+var isLoadedLinked = false;
+var isLoadedFloor = false;
+
 $(function () {
     
     LoadFaceArea(false);
@@ -286,6 +290,10 @@ function LoadFaceArea(isDispLoading) {
         success: function (data) {
             $(".popup-comstore-listbox").html(data);
             $("#faceListLoading").hide();
+            isLoadedFace = true;
+            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                CloseLoading();
+            }
         }
     });
 }
@@ -349,6 +357,10 @@ function LoadLinkedFaceChipData(displayMode) {
             }
             $("#LinkedListLoading").hide();
             SetZokugaraKubun();
+            isLoadedLinked = true;
+            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                CloseLoading();
+            }
         }
     });
 }
@@ -369,6 +381,10 @@ function LoadTenpoFloorData() {
         data: postParam,
         success: function (data) {
             $(".destination-listbox").html(data);
+            isLoadedFloor = true;
+            if (isLoadedFace && isLoadedLinked && isLoadedFloor) {
+                CloseLoading();
+            }
         }
     });
 }

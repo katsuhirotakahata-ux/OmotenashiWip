@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -85,6 +86,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 顔カメラ情報リスト
         /// </summary>
         public List<SC9L20115GateCameraData> FaceCameraList { get; set; }
+
+        /// <summary>
+        /// アバターアイコンリスト
+        /// </summary>
+        public List<FaceChipData> AvatarIconList { get; set; }
 
         /// <summary>
         /// カメラ設定画面表示フラグ

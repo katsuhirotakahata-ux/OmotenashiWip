@@ -428,9 +428,13 @@ $(function () {
     OC9L00230.cautionMasterList = OC9L00230.cautionList.CautionMasterList.concat();
     $.each(OC9L00230.cautionMasterList, function (index, model) {
         var checked = '';
+<<<<<<< HEAD
         if (model.KbSelect == '1') {
             checked = ' checked="checked"';
         }
+=======
+        checked = ' checked="checked"';
+>>>>>>> dba04e413af49fe56b4a3f5c5f1769ca3c7ea188
         $('#OC9L00230-pop-choice-ul').append('<li></li>');
         $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjText || ''));
     });
