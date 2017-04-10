@@ -350,10 +350,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         break;
 
+                    case L3Constant.DB.KB_DISPCAPA.NONE:
+                        //最大収容組数が"0"(:無)のとき
+                        //１行のみNullを格納
+                        tableData = new TenpoAreaModel.TableEmptyData
+                        {
+                            EmptyTable = null
+                        };
+                        tableDataList.Add(tableData);
+                        break;
+
                     default:
                         break;
                 }
 
+                //処理したデータをリストに格納
                 var areaData = new TenpoAreaModel.AreaEmptyData
                 {
                     Cd = areaTableList[0].CdTarea,

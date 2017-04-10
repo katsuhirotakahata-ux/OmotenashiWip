@@ -312,19 +312,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      L301M.KB_DISPCAPA");
             sb.AppendLine("    FROM");
             sb.AppendLine("      TVWL301M L301M");
-            sb.AppendLine("    INNER JOIN TVWL302M L302M");
+            sb.AppendLine("    LEFT JOIN TVWL302M L302M");
             sb.AppendLine("      ON  L301M.CD_KAISYA   = L302M.CD_KAISYA");
             sb.AppendLine("      AND L301M.CD_TENPO    = L302M.CD_TENPO");
             sb.AppendLine("      AND L301M.CD_TAREA    = L302M.CD_TAREA");
+            if (NoPeopleText != "")
+            {
+                sb.AppendLine("  AND (L302M.NO_PEOPLE IN (" + NoPeopleText + ")");
+                sb.AppendLine("       OR L302M.NO_PEOPLE IS NULL)");
+            }
             sb.AppendLine("    WHERE");
             sb.AppendLine("          L301M.CD_KAISYA   = :CD_KAISYA");
             sb.AppendLine("      AND L301M.CD_TENPO    = :CD_TENPO");
             sb.AppendLine("      AND L301M.FL_RANDON = :FL_RANDON");
-            if (NoPeopleText != "")
-            {
-                sb.AppendLine("      AND (L302M.NO_PEOPLE IN (" + NoPeopleText + ")");
-                sb.AppendLine("      OR L302M.NO_PEOPLE IS NULL)");
-            }
             sb.AppendLine("  ) T1");
             sb.AppendLine("  LEFT JOIN ( SELECT");
             sb.AppendLine("                L310T.CD_KAISYA,");
