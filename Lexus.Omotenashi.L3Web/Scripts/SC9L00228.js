@@ -1923,7 +1923,7 @@ $(function() {
     SC9L00228.getCarWashReservation();
   });
 
-    // 商談：追加を選択
+  // 商談：追加を選択
   $('#opportunity-addBtn').click(function () {
       SC9L00228.opportunityAddBtnClick();
   });
