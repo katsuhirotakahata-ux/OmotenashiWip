@@ -391,9 +391,19 @@ var L30332Const;
                         }
 
                         var rtt = elm.para.rttCd;
+                        var targetTFloor = [];
                         $.each(L30332.GetChipElementRtt(rtt), function (elm) {
-                            L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), L30337Const.WARNING_TYPE.C_COMPLETED);
+                            var target = this.getAttribute('data-floor-code');
+
+                            if ($.inArray(target, targetTFloor) == -1) {
+                                targetTFloor.push(target);
+                            }
                         });
+                        // 各フロアを更新する
+                        for (var i = 0; i < targetTFloor.length ; i++) {
+                            // フロアを更新
+                            L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
+                        }
 
                         break;
                     case 4010:  // 担当通知
