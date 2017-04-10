@@ -524,7 +524,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 cdVcl = row.CD_VCL,
                 color = row.cstmrInfo.mjColor,
                 mjSensya = row.cstmrInfo.mjSensya,    // 洗車名称
-                mjMatigaisyutsu = row.cstmrInfo.mjMatigaisyutsu, // 待ち外出名称
+                mjMatigaisyutsu = (row.cstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り") , // 待ち外出名称
                 Hikiwatasi = row.cstmrInfo.tmHikiYotei, // 引渡時間
                 custmrMei = row.cstmrInfo.knOkyakume,
                 custmrSei = row.cstmrInfo.knOkyakuse,
@@ -574,7 +574,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 cdVcl = row.CD_VCL,
                 color = row.cstmrInfo.mjColor,
                 mjSensya = row.cstmrInfo.mjSensya,    // 目的名称
-                mjMatigaisyutsu = row.cstmrInfo.mjMatigaisyutsu, // 入出庫区分名称
+                mjMatigaisyutsu = (row.cstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 入出庫区分名称
                 Hikiwatasi = row.cstmrInfo.tmHikiYotei, // 引渡時間
                 custmrMei = row.cstmrInfo.knOkyakume,
                 custmrSei = row.cstmrInfo.knOkyakuse,

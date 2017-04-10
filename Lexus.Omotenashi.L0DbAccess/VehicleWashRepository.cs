@@ -444,6 +444,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                         {
                             sb.AppendLine("    DT_WASH" + DT_TIME + " = SYSDATE,");
                         }
+                        else
+                        {
+                            sb.AppendLine("    DT_WASHST = NULL,");
+                        }
                         break;
                     case "3":
                         sb.AppendLine("    CD_WIPESTAT   = :CD_STATUS,");
@@ -462,6 +466,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                         if (!string.IsNullOrEmpty(DT_TIME))
                         {
                             sb.AppendLine("    DT_WIPE" + DT_TIME + " = SYSDATE,");
+                        }
+                        else
+                        {
+                            sb.AppendLine("    DT_WIPEST = NULL,");
                         }
                         break;
                 }
