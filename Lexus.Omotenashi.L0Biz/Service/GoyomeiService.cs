@@ -47,11 +47,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdCstmr = cdCstmr,
                 CdVcl = cdVcl,
                 EditMode = editMode,
+                GoyomeiMasterList = new List<GoyomeiMasterModel>(),
                 GoyomeiList = new List<GoyomeiModel>()
             };
 
             if (cdYoyaku != 0 || cdRtuke != 0)
             {
+                List<GoyomeiMasterDTO> masterDtoList = this.DbContext.GoyomeiMaster.GetGoyomeiMasterList(cdKaisya, cdTenpo);
+
+                foreach (GoyomeiMasterDTO dto in masterDtoList)
+                {
+                    modelList.GoyomeiMasterList.Add(new GoyomeiMasterModel(dto));
+                }
+
                 List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl);
 
                 foreach (GoyomeiDTO dto in dtoList)
@@ -80,6 +88,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 編集可能モードの場合に保存処理を行う
                 if (modelList.EditMode == 1)
                 {
+                    foreach (GoyomeiMasterModel model in modelList.GoyomeiMasterList)
+                    {
+                        if (model.CdGymeList == 0 && model.KbSelect == 1) {
+                            // ご用命リストIDが0、選択フラグが1の場合は作成
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, modelList.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjText);
+                        }
+                        else if (model.CdGymeList != 0 && model.KbSelect == 0)
+                        {
+                            // ご用命リストIDが0以外で、選択フラグが0の場合は削除
+                            this.DbContext.Goyomei.DeleteGoyomeiList(model.CdGymeList);
+
+                        }
+                    }
                     foreach (GoyomeiModel model in modelList.GoyomeiList)
                     {
                         if (string.IsNullOrEmpty(model.MjValue))

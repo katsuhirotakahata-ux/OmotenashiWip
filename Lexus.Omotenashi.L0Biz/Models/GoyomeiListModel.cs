@@ -45,6 +45,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public int EditMode { get; set; }
 
         /// <summary>
+        /// ご用命入力補助マスタリスト
+        /// </summary>
+        public List<GoyomeiMasterModel> GoyomeiMasterList { get; set; }
+
+        /// <summary>
         /// ご用命リスト
         /// </summary>
         public List<GoyomeiModel> GoyomeiList { get; set; }
