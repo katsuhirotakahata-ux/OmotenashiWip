@@ -261,7 +261,7 @@ var L30332Const;
                     interval = setting * minute;
                 }
 
-                if (interval < (1 * minute)) {
+                if (interval < (5 * minute)) {
                     interval = 10 * minute;
                 }
             }
