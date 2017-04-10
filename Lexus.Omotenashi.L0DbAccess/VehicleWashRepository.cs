@@ -393,11 +393,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="rttId">来店通知ID</param>
-        /// <param name="cdStatus">ステータスコード</param>
+        /// <param name="cdStatusDB">ステータスコード</param>
         /// <param name="cdSyain">社員コード</param>
         /// <param name="statusFlg">ステータスフラグ</param>
+        /// <param name="cdStatus">ステータスコード</param>
         /// <returns></returns>
-        public int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain, string statusFlg)
+        public int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus)
         {
             var sb = new StringBuilder();
             using (DbCommand cmd = this.Connection.CreateCommand())
@@ -406,7 +407,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" UPDATE TVWL313T");
                 sb.AppendLine("   SET");
                 string DT_TIME = string.Empty;
-                switch (cdStatus)
+                switch (cdStatusDB)
                 {
                     case "01":
                         break;
@@ -420,17 +421,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 switch (statusFlg)
                 {
                     case "1":
-                        sb.AppendLine("    CD_MAINTSTAT   = :CD_STATUS,");
+                        sb.AppendLine("    CD_MAINTSTAT   = :CD_STATUSDB,");
                         if (!string.IsNullOrEmpty(DT_TIME))
                         {
                             sb.AppendLine("    DT_MAINT" + DT_TIME + " = SYSDATE,");
                         }
                         break;
                     case "2":
-                        sb.AppendLine("    CD_WASHSTAT   = :CD_STATUS,");
+                        sb.AppendLine("    CD_WASHSTAT   = :CD_STATUSDB,");
 
                         // 洗車ステータスが"待ち"に変わる場合
-                        if (cdStatus == "01")
+                        if (cdStatusDB == "01")
                         {
                             // 社員コードをNULLとする
                             sb.AppendLine("    CD_WASHSYAIN   = NULL,");
@@ -446,10 +447,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                         }
                         break;
                     case "3":
-                        sb.AppendLine("    CD_WIPESTAT   = :CD_STATUS,");
+                        sb.AppendLine("    CD_WIPESTAT   = :CD_STATUSDB,");
 
                         // 拭上ステータスが"待ち"に変わる場合
-                        if (cdStatus == "01")
+                        if (cdStatusDB == "01")
                         {
                             // 社員コードをNULLとする
                             sb.AppendLine("    CD_WIPESYAIN   = NULL,");
@@ -466,6 +467,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                         break;
                 }
 
+                sb.AppendLine("    CD_STTSWORK   = :CD_STATUS,");
                 sb.AppendLine("    DT_KOSIN = SYSDATE,");
                 sb.AppendLine("    CD_KSNSYA = 'AC9L30909',");
                 sb.AppendLine("    CD_KSNKINO = 'AC9L30909'");
@@ -490,6 +492,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_VCL", cdVcl);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_RTT", rttId);
+                cmd.Add(":CD_STATUSDB", cdStatusDB);
                 cmd.Add(":CD_STATUS", cdStatus);
                 if (statusFlg == "2" || statusFlg == "3")
                 {
@@ -516,7 +519,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" -- 車両ステータスを登録する(IC9L30909) --");
             sb.AppendLine(" UPDATE TVWL306T");
             sb.AppendLine("   SET");
-            sb.AppendLine("    CD_STTSWORK   = :CD_STATUS,");
             sb.AppendLine("    DT_KOSIN = SYSDATE,");
             sb.AppendLine("    CD_KSNSYA = 'IC9L30909',");
             sb.AppendLine("    CD_KSNKINO = 'IC9L30909'");
@@ -532,7 +534,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_VCL", cdVcl);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":CD_RTT", rttId);
-                cmd.Add(":CD_STATUS", cdStatus);
 
                 int count = ExecuteNonQuery(cmd);
                 return count;

@@ -599,7 +599,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                     break;
             }
 
-            cnt = DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatusDB, cdSyain, statusFlg);
+            cnt = DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatusDB, cdSyain, statusFlg, cdStatus);
             if (cnt == 0)
             {
                 Log.Error("データ存在ない (IC9L30909 UpdateCarWashWipeUp " +
@@ -611,8 +611,6 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                                                                " cdSyain:" + cdSyain +
                                                                " statusFlg:" + statusFlg);
             }
-
-            DbContext.VehicleWash.UpdateCarStatusWork(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus);
 
             return cnt;
         }
