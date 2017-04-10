@@ -148,6 +148,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         foreach (var faceChip in linkedFaceList)
                         {
+                            if (faceChip.CdKaotuti == 0)
+                            {
+                                continue;
+                            }
+
                             bool addFlag = true;
                             foreach (var kaoTutiId in kaoTutiIdList)
                             {
@@ -167,7 +172,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         // 来店詳細から通知される顔通知リストが空の場合は、
                         // 来店通知に紐付く顔を全て顔通知リストに表示する
-                        data.FaceChipList.AddRange(linkedFaceList);
+                        foreach (var faceChip in linkedFaceList)
+                        {
+                            if (faceChip.CdKaotuti != 0)
+                            {
+                                data.FaceChipList.Add(faceChip);
+                            }
+                        }
                     }
                 }
 
