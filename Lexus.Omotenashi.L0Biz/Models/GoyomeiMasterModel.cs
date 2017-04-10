@@ -44,11 +44,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjValue { get; set; }
 
         /// <summary>
-        /// データ作成日時
-        /// </summary>
-        public string DtSakusei { get; set; }
-
-        /// <summary>
         /// 選択フラグ
         /// </summary>
         public int KbSelect { get; set; }

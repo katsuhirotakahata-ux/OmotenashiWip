@@ -64,7 +64,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 foreach (GoyomeiDTO dto in dtoList)
                 {
-                    modelList.GoyomeiList.Add(new GoyomeiModel(dto));
+                    if (string.IsNullOrEmpty(dto.CdGoyomei) || dto.CdGoyomei.Trim() == "0")
+                    {
+                        modelList.GoyomeiList.Add(new GoyomeiModel(dto));
+                    }
+                    else
+                    {
+                        foreach (GoyomeiMasterModel item in modelList.GoyomeiMasterList)
+                        {
+                            if (item.CdGoyomei == dto.CdGoyomei)
+                            {
+                                item.CdGymeList = dto.CdGymelist;
+                                item.KbSelect = 1;
+                                break;
+                            }
+                        }
+                    }
                 }
             }
 
@@ -92,7 +107,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         if (model.CdGymeList == 0 && model.KbSelect == 1) {
                             // ご用命リストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, modelList.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjText);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjText);
                         }
                         else if (model.CdGymeList != 0 && model.KbSelect == 0)
                         {
