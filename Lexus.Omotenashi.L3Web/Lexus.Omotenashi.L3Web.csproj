@@ -849,7 +849,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>56213</DevelopmentServerPort>
+          <DevelopmentServerPort>50647</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:54388/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

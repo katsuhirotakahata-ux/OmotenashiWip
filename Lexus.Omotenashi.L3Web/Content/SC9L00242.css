@@ -353,10 +353,11 @@ ul {
     top: 0px;
     width: 100%;
     height: 100%;
-    display: none;
+    display: block;
     opacity: 0.6;
     background-color: black;
     -webkit-tap-highlight-color: #000000;
+    z-index:5000;
 }
 
 #imgLoadingIcon,.imgLoadingIcon {
@@ -483,7 +484,8 @@ ul {
     position: absolute;
     width: 385px;
     height: 463px;
-    left:30px
+    left:30px;
+    z-index:500;
 }
     #LinkedListLoading .imgLoadingIcon {
         left: 42%;

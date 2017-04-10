@@ -632,6 +632,19 @@ SC9L00228.getRaitenDateTime = function(purposeData) {
 };
 
 /**
+ * 来店日時が変更された時の処理
+ */
+SC9L00228.changeRaitenDateTime = function() {
+  if (SC9L00228.rttCd == 0) {
+    var visitDate = $('#visitdatetime-value').val();
+    visitDate = visitDate.substr(0, 4) + visitDate.substr(5, 2) + visitDate.substr(8, 2);
+    if (OC9L00229 && typeof (OC9L00229.updateBirthdayMark) == 'function') {
+      OC9L00229.updateBirthdayMark(visitDate);
+    }
+  }
+};
+
+/**
  * 来店目的を選択
  * @param {string} purposeClass - 来店目的クラス
  */
@@ -965,6 +978,9 @@ SC9L00228.clickGaisyutu = function(purposeClass) {
  */
 SC9L00228.setPurposeDataSMB = function(data) {
   SC9L00228.purposeSmb = data;
+
+  $('.purpose-box').text(data.MjMokup);
+
   $('.smb-info-title').text(data.MjMokup);
   if (data.Service) {
     var table = SC9L00228.createInfoTable();
@@ -1798,6 +1814,11 @@ SC9L00228.formatTime = function(dateTime) {
 
 
 $(function() {
+  // 来店日時を変更
+  $('#visitdatetime-value').change(function() {
+    SC9L00228.changeRaitenDateTime();
+  });
+
   // 商談を選択
   $('.' + SC9L00228.OPPORTUNITY_CLASS).click(function() {
     SC9L00228.selectPurpose(SC9L00228.OPPORTUNITY_CLASS);
@@ -1893,11 +1914,13 @@ $(function() {
   // サービス飛び込み：待ちを選択
   $('#' + SC9L00228.SERVICE_CLASS + '-mati').click(function() {
     SC9L00228.clickMati(SC9L00228.SERVICE_CLASS);
+    SC9L00228.getCarWashReservation();
   });
 
   // サービス飛び込み：外出を選択
   $('#' + SC9L00228.SERVICE_CLASS + '-gaisyutu').click(function() {
     SC9L00228.clickGaisyutu(SC9L00228.SERVICE_CLASS);
+    SC9L00228.getCarWashReservation();
   });
 
     // 商談：追加を選択

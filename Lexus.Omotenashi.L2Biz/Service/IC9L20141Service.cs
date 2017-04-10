@@ -379,6 +379,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     rttDto.CdCstmr, rttDto.CdVcl, cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu,
                     xmlData.Detail.DdModori, xmlData.Detail.TmModori);
 
+                // 対象0件の場合
+                if (ret == 0)
+                {
+                    throw new WebServiceException("5001", "排他チェックエラー");
+                }
+            
+                this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
+                    rttDto.CdCstmr, rttDto.CdVcl, cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu,
+                    xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
                 // その他ご用命情報の登録
                 if (!string.IsNullOrWhiteSpace(xmlData.Detail.CdSntagyme))
                 {
@@ -400,6 +410,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                     }
                 }
+            }
+            catch (WebServiceException web)
+            {
+                throw web;
             }
             catch (Exception)
             {
