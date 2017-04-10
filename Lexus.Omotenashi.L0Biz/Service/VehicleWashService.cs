@@ -125,6 +125,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         /// </summary>
         public WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
         {
+            // 現在の待ち時間を取得する
+            int washWaitTime = this.GetWashWaitTime(cdKaisya, cdTenpo);
+
             // 洗車日
             var washDate = DateTime.Now.ToWashPlan();
 
@@ -144,6 +147,13 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             // 洗車計画を作成する
             WashWaitInfo ret = GetFreeWashFrame(WashListType.WashWaitTimeAndGetFreeFrame, data.TimeTable, reserv);
 
+            // 洗車待ち時間を加算する
+            TimeSpan ts = ret.WashEndTime - ret.WashStartTime;
+            ret.WashStartTime = DateTime.Now.AddMinutes(washWaitTime);
+
+            ret.WashEndTime = DateTime.Now.AddMinutes(washWaitTime);
+            ret.WashEndTime = ret.WashEndTime.Add(ts); 
+            
             return ret;
 
         }
