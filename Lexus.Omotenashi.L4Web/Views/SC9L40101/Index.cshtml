@@ -3,6 +3,7 @@
     ViewBag.Title = "洗車管理ボード";
     Layout = null;
 }
+<!DOCTYPE html>
 <meta name="viewport" content="width=1536, maximum-scale=1, user-scalable=0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -12,13 +13,13 @@
 @Scripts.Render("~/bundles/modernizr")
 @Scripts.Render("~/bundles/jquery")
 @Scripts.Render("~/bundles/jqueryui")
-<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
-<script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js"></script>
-<script type="text/javascript" src="~/Scripts/jquery.multisortable.js"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-2.2.4.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-ui-1.12.1.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery.multisortable.js")"></script>
 <script>
     var PUSH_SERVER_IP = "@WebUtil.PushServer";
 </script>
-<script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js")"></script>
 
 <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L00401.js")"></script>
 <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L40101.js")"></script>
@@ -90,7 +91,7 @@
   <!-- End Overlay -->
 
   <div id="popup">
-    <a id="btn-pop-close" href="#"><img src="../Image/btn_pop_close.png" /></a>
+    <a id="btn-pop-close" href="#"><img src="@Url.Content("~/Image/btn_pop_close.png")" /></a>
     <div class="detail">
       <div class="chip-carinfo">
         <div class="chip-carinfo-model-box">
@@ -129,4 +130,4 @@
     <div id="chip-list">
     </div>
   </div>
-<//div>
+</div>
