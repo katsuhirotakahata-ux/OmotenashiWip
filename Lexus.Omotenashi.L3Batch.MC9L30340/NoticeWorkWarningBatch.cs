@@ -50,14 +50,19 @@ namespace Lexus.Omotenashi.L3Batch
                 // トランザクション
                 cont.Start();
 
+                if (string.IsNullOrWhiteSpace(kaisyaCode))
+                {
+                    throw new Exception("*** 会社コードは必須です ***");
+                }
+                if (string.IsNullOrWhiteSpace(tenpoCode))
+                {
+                    throw new Exception("*** 店舗コードは必須です ***");
+                }
+
                 CommonParameter commonParam = new CommonParameter(FUNC_ID)
                 {
                     cdKaisya = kaisyaCode,
                     cdTenpo = tenpoCode
-                };
-
-                CommonKey commonKey = new CommonKey() {
-                    KaisyaCd = kaisyaCode, TenpoCd = tenpoCode
                 };
 
                 // 警告通知処理
@@ -65,25 +70,31 @@ namespace Lexus.Omotenashi.L3Batch
                 
                 // コミット
                 cont.Success();
+                //cont.Abort();
 
                 // 呈茶警告を取得する
-                List<MC9L30340Model> rttIdList = cont.NoticeWorkWarning.GetTeityaList();
+                List<MC9L30340Model> teicyaList = cont.NoticeWorkWarning.GetTeityaList();
 
                 // 通知対象有無判定を行う
-                if (0 < rttIdList.Count)
+                if (0 < teicyaList.Count)
                 {   // 通知対象が有る場合
-                    // 作業状況通知を行う
-                    cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey);
+                    //cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey);
                 }
 
-                // 作業遅延警告取得する
-                List<MC9L30340Model> rttIdList2 = cont.NoticeWorkWarning.GetDelayList();
+                // 作業完了警告取得する
+                List<MC9L30340Model> workCompList = cont.NoticeWorkWarning.GetWorkCompList();
 
                 // 通知対象有無判定を行う
-                if (0 < rttIdList.Count)
+                if (0 < workCompList.Count)
                 {   // 通知対象が有る場合
-                    // 作業状況通知を行う
-                    cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey);
+                }
+                
+                // 作業遅延警告取得する
+                List<MC9L30340Model> workTienList = cont.NoticeWorkWarning.GetWorkTienList();
+
+                // 通知対象有無判定を行う
+                if (0 < workTienList.Count)
+                {   // 通知対象が有る場合
                 }
             }
             catch(Exception ex)

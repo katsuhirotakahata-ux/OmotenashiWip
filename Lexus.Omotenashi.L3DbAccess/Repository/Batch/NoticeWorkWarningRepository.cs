@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         #region 作業警告通知
 
         /// <summary>
-        /// 再呈茶時刻超過取得
+        /// 警告通知取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"-- 車両ステータス（車両：店内/来店目的：サービス）
+                    @"-- 作業警告通知取得
                      SELECT L240V.CD_KAISYA,
                             L240V.CD_TENPO,
                             L240V.CD_RTT,
@@ -60,6 +60,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L240V.KJ_SIYOM,
                             L240V.MJ_SYASYU,
                             L240V.NO_NOSEIRI,
+                            L240V.CD_UMOKUTEKI,
                             L240V.MJ_UMOKUTEKI,
                             L240V.KJ_TANSCMEI,
                             L240V.DD_HKYOTEI,
@@ -67,17 +68,27 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L310T.CD_TAREA,
                             L301M.MJ_TANAMEA,
                             L310T.CD_TABLENO,
+                            L310T.NO_RCHIP,
                             L310T.DT_NTEICYA,
+                            L310T.FL_TSIJI,
+                            L301M.KB_TAREA,
+                            L306T.CD_STTSWORK,
                             CASE WHEN COMPANION.HISSU_SUM IS NULL OR 
                                       COMPANION.HISSU_SUM > 0 THEN 1          
                                  ELSE 0 END TEICYA_HUYO,
                             NVL(L307T.KB_YOTEI, '0') TIEN_HOKOKU,
-                            NVL(L307T.KB_KANRYO, '0') KANRYO_HOKOKU
+                            L307T.FL_WDELAYPH,
+                            NVL(L307T.KB_KANRYO, '0') KANRYO_HOKOKU,
+                            L307T.FL_WCOMPPH
                        FROM TVWL240V L240V
                       INNER JOIN TVWL310T L310T
                          ON L240V.CD_RTT = L310T.CD_RTT
                         AND L240V.CD_KAISYA = L310T.CD_KAISYA
                         AND L240V.CD_TENPO = L310T.CD_TENPO
+                       LEFT JOIN TVWL306T L306T
+                         ON L240V.CD_RTT = L306T.CD_RTT
+                        AND L240V.CD_KAISYA = L306T.CD_KAISYA
+                        AND L240V.CD_TENPO = L306T.CD_TENPO
                        LEFT JOIN TVWL301M L301M
                          ON L310T.CD_KAISYA = L301M.CD_KAISYA
                         AND L310T.CD_TENPO = L301M.CD_TENPO
@@ -92,26 +103,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                      FROM TVWL241V L241V
                                      LEFT JOIN TVWL301T L301T
                                        ON L241V.CD_CSTMR = L301T.CD_CSTMR
-                                      AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN
-                                      AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN
+                                      AND TO_CHAR(L241V.DT_SAKUSEI, :FORMAT) = DD_RAITEN
+                                      AND TO_CHAR(SYSTIMESTAMP, :FORMAT) = DD_RAITEN
                                     GROUP BY L241V.CD_RTT ) COMPANION
                          ON L240V.CD_RTT = COMPANION.CD_RTT
-                      WHERE L301M.CD_KAISYA = '02'
-                        AND L301M.CD_TENPO = '108'
-                        AND L301M.KB_TAREA = 01
-                        AND L310T.KB_DELETE = '0'          
-                        AND L310T.DD_TAITEN IS NULL        
-                        AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                      WHERE L301M.CD_KAISYA = :CD_KAISYA
+                        AND L301M.CD_TENPO = :CD_TENPO
+                        AND L310T.KB_DELETE = :NOT_DELETE
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   :FORMAT), :FORMAT)
                     ";
 
                 // パラメータ設定
-                /*
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
-                cmd.Add(":NOT_DELETE", L3Constant.DB_SMB.DELETE_FLG.NOT_DELETE);
-                cmd.Add(":FORMAT", L3Constant.Format.DD_KOSIN);
-                */ 
+                cmd.Add(":NOT_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":FORMAT", L3Constant.Format.DD_RAITEN_SQL);
 
                 // コマンド実行
                 var dt = new DataTable();
@@ -127,6 +134,97 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 CommonUtil.SetDTOListValueFromDataTable(teicyaWarningList, dt);
 
                 return teicyaWarningList;
+            }
+        }
+
+        /// <summary>
+        /// 警告通知取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public int UpdateNoticedTeicyaFlg(MC9L30340DTO updateData, DateTime now)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 
+                        UPDATE TVWL310T
+                           SET FL_TSIJI  = :COMP_NOTICE,
+                               DT_KOSIN  = :DT_KOSIN, 
+                               CD_KSNSYA = :CD_KSNSYA,
+                               CD_KSNKINO= :CD_KSNKINO
+                         WHERE CD_KAISYA = :CD_KAISYA 
+                           AND CD_TENPO  = :CD_TENPO  
+                           AND CD_RTT    = :CD_RTT    
+                           AND NO_RCHIP  = :NO_RCHIP  
+                    ";
+
+                // パラメータ設定
+                cmd.Add(":COMP_NOTICE", L3Constant.DB.FLG_HOKOKU_NOTICE.COMP_NOTICE);
+                cmd.Add(":DT_KOSIN", now);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_KAISYA", updateData.CdKaisya);
+                cmd.Add(":CD_TENPO", updateData.CdTenpo);
+                cmd.Add(":CD_RTT", updateData.CdRtt);
+                cmd.Add(":NO_RCHIP", updateData.NoRChip);
+
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+
+        /// <summary>
+        /// 作業状況通知フラグ更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public int UpdateNoticedWorkFlg(MC9L30340DTO updateData, DateTime now, string kbnUpdate)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                if (kbnUpdate == "1") 
+                {
+                    cmd.CommandText =
+                        @"-- 
+                        UPDATE TVWL307T
+                           SET FL_WCOMPPH  = :COMP_NOTICE, 
+                               DT_KOSIN  = :DT_KOSIN, 
+                               CD_KSNSYA = :CD_KSNSYA,
+                               CD_KSNKINO= :CD_KSNKINO
+                         WHERE CD_KAISYA = :CD_KAISYA 
+                           AND CD_TENPO  = :CD_TENPO  
+                           AND CD_RTT    = :CD_RTT    
+                    ";
+                }
+                else if (kbnUpdate == "2")
+                {
+                    cmd.CommandText =
+                        @"-- 
+                        UPDATE TVWL307T
+                           SET FL_WDELAYPH  = :COMP_NOTICE, 
+                               DT_KOSIN  = :DT_KOSIN, 
+                               CD_KSNSYA = :CD_KSNSYA,
+                               CD_KSNKINO= :CD_KSNKINO
+                         WHERE CD_KAISYA = :CD_KAISYA 
+                           AND CD_TENPO  = :CD_TENPO  
+                           AND CD_RTT    = :CD_RTT    
+                    ";
+                }
+
+                // パラメータ設定
+                cmd.Add(":COMP_NOTICE", L3Constant.DB.FLG_HOKOKU_NOTICE.COMP_NOTICE);
+                cmd.Add(":DT_KOSIN", now);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_KAISYA", updateData.CdKaisya);
+                cmd.Add(":CD_TENPO", updateData.CdTenpo);
+                cmd.Add(":CD_RTT", updateData.CdRtt);
+
+                int count = this.ExecuteNonQuery(cmd);
+                return count;
             }
         }
 

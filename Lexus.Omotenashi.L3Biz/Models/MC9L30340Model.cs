@@ -62,6 +62,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string NoNoSeiri { get; set; }
 
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        public string CdUMokuteki { get; set; }
+
+        /// <summary>
         /// 来店目的名称
         /// </summary>
         public string MjUMokuteki { get; set; }
@@ -87,6 +92,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string CdTArea { get; set; }
 
         /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        public string KbTArea { get; set; }
+
+        /// <summary>
+        /// 作業ステータス
+        /// </summary>
+        public string CdSttsWork { get; set; }
+
+        /// <summary>
         /// 店内エリア名称（AppleWatch）
         /// </summary>
         public string MjTANameAW { get; set; }
@@ -97,9 +112,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string CdTableNo { get; set; }
 
         /// <summary>
+        /// チップNO
+        /// </summary>
+        public string NoRChip { get; set; }
+
+        /// <summary>
         /// 次回呈茶日時
         /// </summary>
-        public string DtNTeicya { get; set; }
+        public DateTime? DtNTeicya { get; set; }
 
         /// <summary>
         /// 呈茶要否

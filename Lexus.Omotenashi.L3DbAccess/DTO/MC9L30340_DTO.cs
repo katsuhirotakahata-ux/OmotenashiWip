@@ -69,6 +69,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string NoNoSeiri { get; set; }
 
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        [Column("CD_UMOKUTEKI")]
+        public string CdUMokuteki { get; set; }
+        
+        /// <summary>
         /// 来店目的名称
         /// </summary>
         [Column("MJ_UMOKUTEKI")]
@@ -99,6 +105,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdTArea { get; set; }
 
         /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        [Column("KB_TAREA")]
+        public string KbTArea { get; set; }
+
+        /// <summary>
+        /// 作業ステータス
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string CdSttsWork { get; set; }
+
+        /// <summary>
         /// 店内エリア名称（AppleWatch）
         /// </summary>
         [Column("MJ_TANAMEA")]
@@ -111,10 +129,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string CdTableNo { get; set; }
 
         /// <summary>
+        /// チップNO
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public string NoRChip { get; set; }
+
+        /// <summary>
         /// 次回呈茶日時
         /// </summary>
+        [Column("FL_TSIJI")]
+        public string FlgTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延通知フラグ
+        /// </summary>
         [Column("DT_NTEICYA")]
-        public string DtNTeicya { get; set; }
+        public DateTime? DtNTeicya { get; set; }
 
         /// <summary>
         /// 呈茶要否
@@ -129,10 +159,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string KbTienHokoku { get; set; }
 
         /// <summary>
+        /// 作業遅延報告通知フラグ
+        /// </summary>
+        [Column("FL_WDELAYPH")]
+        public string FlgWDelayph { get; set; }
+
+        /// <summary>
         /// 作業完了報告
         /// </summary>
         [Column("KANRYO_HOKOKU")]
         public string KbKanryoHokoku { get; set; }
+
+        /// <summary>
+        /// 作業完了報告報告通知フラグ
+        /// </summary>
+        [Column("FL_WCOMPPH")]
+        public string FlgWCompph { get; set; }
     }
 
 

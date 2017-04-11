@@ -16,6 +16,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
 
         List<MC9L30340Model> GetTeityaList();
 
-        List<MC9L30340Model> GetDelayList();
+        List<MC9L30340Model> GetWorkTienList();
+
+        List<MC9L30340Model> GetWorkCompList();
     }
 }

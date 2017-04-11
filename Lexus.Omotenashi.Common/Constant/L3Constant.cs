@@ -958,6 +958,21 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 作業遅延/完了・再呈茶通知フラグ
+            public static class FLG_HOKOKU_NOTICE
+            {
+                /// <summary>
+                /// 報告未応対
+                /// </summary>
+                public const string NOT_NOTICE = "0";
+
+                /// <summary>
+                /// 報告応対済
+                /// </summary>
+                public const string COMP_NOTICE = "1";
+            }
+            #endregion
+
             #region 受付アンドン表示区分
             public static class FL_RANDON
             {

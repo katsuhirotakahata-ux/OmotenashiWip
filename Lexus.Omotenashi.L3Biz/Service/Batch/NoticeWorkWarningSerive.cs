@@ -43,12 +43,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private readonly string FUNC_ID = "MC9L30340";
 
-        private readonly string TEITYA_HUYO = "1";
+        private readonly string TEITYA_HITSUYO = "1";
 
 
         // 警告通知
         List<MC9L30340Model> m_TeityaList;
-        List<MC9L30340Model> m_DelayList;
+        List<MC9L30340Model> m_WorkTienList;
+        List<MC9L30340Model> m_WorkCompList;
 
         public enum LogDiv
         {
@@ -67,7 +68,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             : base(context)
         {
             m_TeityaList = new List<MC9L30340Model>();
-            m_DelayList = new List<MC9L30340Model>();
+            m_WorkTienList = new List<MC9L30340Model>();
+            m_WorkCompList = new List<MC9L30340Model>();
         }
         #endregion
 
@@ -102,9 +104,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         DdSagyoEnd = info.DdSagyoEnd != null ? info.DdSagyoEnd : "",
                         TmSagyoEnd = info.TmSagyoEnd != null ? info.TmSagyoEnd : "",
                         CdTArea = info.CdTArea != null ? info.CdTArea : "",
+                        KbTArea = info.KbTArea != null ? info.KbTArea : "",
+                        CdSttsWork = info.CdSttsWork != null ? info.CdSttsWork : "",
                         MjTANameAW = info.MjTANameAW != null ? info.MjTANameAW : "",
                         CdTableNo = info.CdTableNo != null ? info.CdTableNo : "",
-                        DtNTeicya = info.DtNTeicya != null ? info.DtNTeicya : "",
+                        DtNTeicya = info.DtNTeicya != null ? info.DtNTeicya : null,
                         KbTeicyaHuyo = info.KbTeicyaHuyo != null ? info.KbTeicyaHuyo : "",
                         KbTienHokoku = info.KbTienHokoku != null ? info.KbTienHokoku : "",
                         KbKanryoHokoku = info.KbKanryoHokoku != null ? info.KbKanryoHokoku : "",
@@ -125,30 +129,115 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             var watch = Stopwatch.StartNew();
 
-            try
+            // 警告対象取得
+            List<MC9L30340DTO> warningList = DbContext.NoticeWorkWarning.SelectWarning(commonParam.cdKaisya, commonParam.cdTenpo);
+
+            if (warningList == null) return ReturnCode.SUCCESS;
+
+            // 再呈茶対象抽出
+            List<MC9L30340DTO> teityaList = warningList.Where(warning => warning.DtNTeicya < DateTime.Now &&                                                        // 再呈茶日時が現在日時より過去日時
+                                                                         warning.FlgTSiji == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&                          // 再呈茶通知が未実施
+                                                                         warning.KbTeicyaHuyo == TEITYA_HITSUYO &&                                                  // 再呈茶が必要
+                                                                         (warning.KbTArea == L3Constant.DB.KB_TAREA.TENPO_AREA ||                                   // 店内エリア区分が店内エリア
+                                                                          warning.KbTArea == L3Constant.DB.KB_TAREA.ENTRANCE ||                                     // 店内エリア区分が入口
+                                                                          warning.KbTArea == L3Constant.DB.KB_TAREA.RECEPTION_COUNTER)).ToList();                   // 店内エリア区分が受付カウンタ
+
+            foreach (MC9L30340DTO data in teityaList) 
             {
-                // 警告対象取得
-                List<MC9L30340DTO> warningList = DbContext.NoticeWorkWarning.SelectWarning(commonParam.cdKaisya, commonParam.cdTenpo);
-
-                // 再呈茶対象抽出
-                List<MC9L30340DTO> teityaList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&
-                                                                                             warning.KbTeicyaHuyo == TEITYA_HUYO).ToList();
-
-                // 作業遅延対象抽出
-                List<MC9L30340DTO> delayList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&
-                                                                                            warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU && 
-                                                                                            warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();
-
-                m_TeityaList = ConvertDtoToModel(teityaList);
-                m_DelayList = ConvertDtoToModel(delayList);
+                // リスト件数分、更新処理を行う
+                DbContext.NoticeWorkWarning.UpdateNoticedTeicyaFlg(data, DateTime.Now);
             }
-            catch(Exception e)
+
+            // 作業完了対象抽出
+            List<MC9L30340DTO> workCompList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去日
+                                                                                           warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
+                                                                                           IsWorkComped(warning) == true &&                                         // 作業完了している
+                                                                                           warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
+            foreach (MC9L30340DTO data in workCompList) 
             {
-                string a = e.Message;
+                // リスト件数分、更新処理を行う
+                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, "1");
             }
+
+            // 作業遅延対象抽出
+            List<MC9L30340DTO> workTienList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去
+                                                                                           warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
+                                                                                           IsCheckWorkComped(warning) == true &&                                    // 作業報告対象で有る
+                                                                                           IsWorkComped(warning) == false &&                                        // 作業完了していない
+                                                                                           warning.KbTienHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();    // 作業遅延報告が未実施
+
+            foreach (MC9L30340DTO data in workTienList)
+            {
+                // リスト件数分、更新処理を行う
+                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, "2");
+            }
+
+            m_TeityaList   = ConvertDtoToModel(teityaList);
+            m_WorkTienList = ConvertDtoToModel(workTienList);
+            m_WorkCompList = ConvertDtoToModel(workCompList);
 
             return ReturnCode.SUCCESS;
         }
+
+        /// <summary>
+        /// 作業完了取得
+        /// </summary>
+        /// <param name="checkData"></param>
+        /// <returns>true:作業完了  false:作業未完了</returns>
+        private bool IsWorkComped(MC9L30340DTO checkData) 
+        {
+            bool isWorkComped = false;
+
+            if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH && 
+               checkData.CdSttsWork == L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE)
+            {
+                // 来店目的が「洗車」かつ作業ステータスが「拭上完了」 
+                isWorkComped = true;
+            }
+            else if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE && 
+                    checkData.CdSttsWork == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
+            {
+                // 来店目的が「サービス」かつ作業ステータスが「整備完了」
+                isWorkComped = true;
+            }
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT && 
+                     checkData.CdSttsWork == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
+            {
+                // 来店目的が「サービス飛込み」かつ作業ステータスが「整備完了」
+                isWorkComped = true;
+            }
+
+            return isWorkComped;
+        }
+
+        /// <summary>
+        /// 作業報告対象チェック
+        /// </summary>
+        /// <param name="checkData"></param>
+        /// <returns>true:作業完了有  false:作業完了無</returns>
+        private bool IsCheckWorkComped(MC9L30340DTO checkData)
+        {
+            bool isCheckWorkComped = false;
+
+            if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+            {
+                // 来店目的が「洗車」
+                isCheckWorkComped = true;
+            }
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+            {
+                // 来店目的が「サービス」
+                isCheckWorkComped = true;
+            }
+            else if (checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT)
+            {
+                // 来店目的が「サービス飛込み」
+                isCheckWorkComped = true;
+            }
+
+            return isCheckWorkComped;
+        }
+
 
         /// <summary>
         /// 呈茶警告一覧
@@ -160,13 +249,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
-        /// 呈茶警告一覧
+        /// 作業完了一覧
         /// </summary>
         /// <returns>終了コード</returns>
-        public List<MC9L30340Model> GetDelayList()
+        public List<MC9L30340Model> GetWorkCompList()
         {
-            return m_DelayList;
+            return m_WorkCompList;
         }
+
+        /// <summary>
+        /// 作業遅延一覧
+        /// </summary>
+        /// <returns>終了コード</returns>
+        public List<MC9L30340Model> GetWorkTienList()
+        {
+            return m_WorkTienList;
+        }
+
         #endregion
 
         #region "ログ出力"
