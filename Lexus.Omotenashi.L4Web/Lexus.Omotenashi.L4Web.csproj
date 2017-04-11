@@ -143,6 +143,7 @@
     <Compile Include="Controllers\OC9L00210Controller.cs" />
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L40101Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -276,6 +277,7 @@
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
     <Content Include="Content\Common.css" />
+    <Content Include="Content\SC9L40101.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -355,13 +357,28 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00206\Index.cshtml">
       <Link>Views\OC9L00206\Index.cshtml</Link>
     </Content>
+    <None Include="Properties\PublishProfiles\L4.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
+    <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\background.png" />
+    <Content Include="Image\bg_chip_blue.png" />
+    <Content Include="Image\bg_chip_num.png" />
+    <Content Include="Image\bg_chip_yellow.png" />
+    <Content Include="Image\btn_pop_close.png" />
+    <Content Include="Image\pop_button.png" />
+    <Content Include="Image\pop_button_blue.png" />
+    <Content Include="Image\scheduleBox.png" />
+    <Content Include="Image\scheduleNumber.png" />
+    <Content Include="Image\ttl_pop.png" />
+    <Content Include="Image\ttl_pop_red.png" />
+    <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
+    <Content Include="Scripts\jquery.multisortable.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\jquery.validate.js" />
@@ -371,6 +388,7 @@
     <Content Include="Scripts\knockout-2.2.0.debug.js" />
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\SC9L40101.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -387,6 +405,7 @@
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
+    <Content Include="Views\SC9L40101\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

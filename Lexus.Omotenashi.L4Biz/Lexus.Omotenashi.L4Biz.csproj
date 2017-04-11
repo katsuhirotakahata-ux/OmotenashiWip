@@ -39,6 +39,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\SC9L40101Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\L4ServiceContext.cs" />
   </ItemGroup>
@@ -47,6 +48,10 @@
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
+      <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
+      <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L4DbAccess\Lexus.Omotenashi.L4DbAccess.csproj">
       <Project>{b0868276-6aac-4793-8b51-a583b8fd3ad2}</Project>
       <Name>Lexus.Omotenashi.L4DbAccess</Name>
@@ -54,7 +59,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="DTO\" />
-    <Folder Include="Models\" />
     <Folder Include="Service\Interface\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
