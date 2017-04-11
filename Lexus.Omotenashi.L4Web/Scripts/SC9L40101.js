@@ -88,8 +88,9 @@ SC9L40101.Commit = function (cdVcl, rttId, cdStatus) {
       'cdSyain': SC9L40101.cdSyain,
     },
     success: function (data) {
-      if (data == 1) {
-        SC9L40101.Load();
+      // 更新していない場合
+      if (data == 0) {
+        // 何もしない
       }
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
