@@ -1335,9 +1335,13 @@ var L30332Const;
         },
         
         /* aJaxエラー時の処理 */
-        aJaxErrDataNoDialog: function (msg) {
-            console.error(msg);
-            Common.errorLog(msg); // サーバーにエラーlog送信
+        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
+            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
+            if (msg != undefined && msg != "") {
+                msg = msg + ":";
+            }
+            console.error(msg + err);
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
         },
 
         /* aJaxエラー時の処理 */
@@ -1350,7 +1354,7 @@ var L30332Const;
         /* aJaxエラー時の処理 */
         aJaxErr: function (msg, XMLHttpRequest, textStatus, errorThrown) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-            if (msg == undefined || msg == "") {
+            if (msg != undefined && msg!= "") {
                 msg = msg + ":";
             }
             console.error(XMLHttpRequest);
