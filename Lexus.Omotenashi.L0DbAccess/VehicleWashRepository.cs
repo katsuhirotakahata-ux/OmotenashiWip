@@ -627,8 +627,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("FROM                                                                                                      ");
             sb.AppendLine("    TVWL315T L315T  -- 洗車リスト                                                                         ");
             sb.AppendLine("LEFT JOIN TVWL313T L313T  -- 車両作業実績                                                                 ");
-            sb.AppendLine("    ON  L315T.CD_KAISYA     = L315T.CD_KAISYA                                                             ");
-            sb.AppendLine("    AND L315T.CD_TENPO      = L315T.CD_TENPO                                                              ");
+            sb.AppendLine("    ON  L315T.CD_KAISYA     = L313T.CD_KAISYA                                                             ");
+            sb.AppendLine("    AND L315T.CD_TENPO      = L313T.CD_TENPO                                                              ");
             sb.AppendLine("    AND L315T.CD_VCL        = L313T.CD_VCL                                                                ");
             sb.AppendLine("    AND L315T.DD_WASHPLAN   = L313T.DD_WASHPLAN                                                           ");
             sb.AppendLine("    AND L315T.NO_WASH       = L313T.NO_WASH                                                               ");
