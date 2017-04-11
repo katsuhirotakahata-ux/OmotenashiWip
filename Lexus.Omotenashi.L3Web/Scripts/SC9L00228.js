@@ -664,17 +664,17 @@ SC9L00228.selectPurpose = function(purposeClass) {
     SC9L00228.showPurposePanel('');
   } else {
     // 対象の選択
-    if (SC9L00228.isInputedPurposeDataAnother(purposeClass)) {
-      SC9L00228.confirmDialog('削除確認', '入力されているデータを削除しますか？',
-        function() {
-          SC9L00228.clearPurposeCheckAnother(purposeClass);
-          btn.addClass(SC9L00228.ACTIVE_CLASS);
-          SC9L00228.showPurposePanel(purposeClass);
-          SC9L00228.clearPurposeData(purposeClass);
-        });
-      return;
-    }
-    SC9L00228.clearPurposeCheckAnother(purposeClass);
+    //if (SC9L00228.isInputedPurposeDataAnother(purposeClass)) {
+    //  SC9L00228.confirmDialog('削除確認', '入力されているデータを削除しますか？',
+    //    function() {
+    //      SC9L00228.clearPurposeCheckAnother(purposeClass);
+    //      btn.addClass(SC9L00228.ACTIVE_CLASS);
+    //      SC9L00228.showPurposePanel(purposeClass);
+    //      SC9L00228.clearPurposeData(purposeClass);
+    //    });
+    //  return;
+    //}
+    //SC9L00228.clearPurposeCheckAnother(purposeClass);
     btn.addClass(SC9L00228.ACTIVE_CLASS);
     SC9L00228.showPurposePanel(purposeClass);
     SC9L00228.clearPurposeData(purposeClass);
@@ -808,9 +808,62 @@ SC9L00228.showPurposePanel = function(purposeClass) {
   for (var i = 0; i < SC9L00228.purposeClassList.length; i++) {
     var panel = SC9L00228.getPurposePanel(SC9L00228.purposeClassList[i]);
     if (SC9L00228.purposeClassList[i] == purposeClass) {
+      // Page遷移制御
+      SC9L00228.setPager(purposeClass, panel);
       panel.show();
     } else {
       panel.hide();
+    }
+  }
+};
+
+/**
+ * 指定された来店目的のページ遷移制御を設定します
+ * @param {string} targetPurposeClass - 対象来店目的クラス
+ * @param {object} panel - 来店目的パネル
+ */
+SC9L00228.setPager = function (targetPurposeClass, panel) {
+  // 活性化されたボタンの存在をチェック
+  var alivePrev = false;
+  var aliveNext = false;
+  var targetThrew = false;
+
+  for (var i = 0; i < SC9L00228.purposeClassList.length; i++) {
+    var purposeClass = SC9L00228.purposeClassList[i];
+    if (purposeClass === targetPurposeClass) {
+      targetThrew = true;
+      continue;
+    }
+    var btn = SC9L00228.getPurposeButton(purposeClass);
+    if (btn && btn.hasClass(SC9L00228.ACTIVE_CLASS)) {
+      if (targetThrew === false && alivePrev === false) {
+        alivePrev = true;
+      } else if (targetThrew === true && alivePrev === false) {
+        aliveNext = true;
+        break; // ループから抜ける
+      }
+    }
+  }
+  // 前へボタン制御
+  var prevBtn = panel.children('.purpose-info-button-prev');
+  if (alivePrev === true) {
+    if (prevBtn && !prevBtn.hasClass(SC9L00228.ACTIVE_CLASS)) {
+      prevBtn.addClass(SC9L00228.ACTIVE_CLASS);
+    }
+  } else {
+    if (prevBtn && prevBtn.hasClass(SC9L00228.ACTIVE_CLASS)) {
+      prevBtn.removeClass(SC9L00228.ACTIVE_CLASS);
+    }
+  }
+  // 次へボタン制御
+  var nextBtn = panel.children('.purpose-info-button-next');
+  if (aliveNext === true) {
+    if (nextBtn && !nextBtn.hasClass(SC9L00228.ACTIVE_CLASS)) {
+      nextBtn.addClass(SC9L00228.ACTIVE_CLASS);
+    }
+  } else {
+    if (nextBtn && nextBtn.hasClass(SC9L00228.ACTIVE_CLASS)) {
+      nextBtn.removeClass(SC9L00228.ACTIVE_CLASS);
     }
   }
 };
