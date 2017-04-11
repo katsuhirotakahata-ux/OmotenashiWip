@@ -65,6 +65,11 @@ SC9L00228.washWaitTime = 0;
  */
 SC9L00228.oldMokutekiCd = '';
 
+/**
+ * 来店目的順番リスト
+ */
+SC9L00228.mokutekiSortList = new Array();
+
 
 /**
  * データを一括で読み込みます。
@@ -661,6 +666,8 @@ SC9L00228.selectPurpose = function(purposeClass) {
       return;
     }
     btn.removeClass(SC9L00228.ACTIVE_CLASS);
+    SC9L00228.DelMokutekiSortList(SC9L00228.getPurposeIndex(purposeClass));
+    SC9L00228.setPurposeButton(purposeClass, btn);
     SC9L00228.showPurposePanel('');
   } else {
     // 対象の選択
@@ -675,11 +682,57 @@ SC9L00228.selectPurpose = function(purposeClass) {
     //  return;
     //}
     //SC9L00228.clearPurposeCheckAnother(purposeClass);
-    btn.addClass(SC9L00228.ACTIVE_CLASS);
+      btn.addClass(SC9L00228.ACTIVE_CLASS);
+      var purposeLength = btn.parents("table").find(".active").length;
+      if (purposeLength > 1) {
+          SC9L00228.setPurposeButton(purposeClass, btn);
+      }
+      SC9L00228.mokutekiSortList.push(SC9L00228.getPurposeIndex(purposeClass));
+      
     SC9L00228.showPurposePanel(purposeClass);
     SC9L00228.clearPurposeData(purposeClass);
   }
 };
+
+SC9L00228.setPurposeButton = function (purposeClass, btn) {
+    var prevBtn = false;
+    var nextBtn = false;
+    var index = SC9L00228.getPurposeIndex(purposeClass);
+    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
+        if (index > SC9L00228.mokutekiSortList[i]) {
+            prevBtn = true;
+        } else if (index < SC9L00228.mokutekiSortList[i]) {
+            nextBtn = true;
+        }
+    }
+    if (prevBtn) {
+        $(".purpose-info-button-prev").show();
+    } else {
+        $(".purpose-info-button-prev").hide();
+    }
+    if (nextBtn) {
+        $(".purpose-info-button-next").show();
+    } else {
+        $(".purpose-info-button-next").hide();
+    }
+}
+
+SC9L00228.getPurposeIndex = function (purposeClass) {
+    for (var i = 0; i < SC9L00228.purposeClassList.length; i++) {
+        if (SC9L00228.purposeClassList[i] == purposeClass) {
+            return i;
+        }
+    }
+}
+
+SC9L00228.DelMokutekiSortList = function (sort) {
+    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
+        if (SC9L00228.mokutekiSortList[i] == sort) {
+            SC9L00228.mokutekiSortList.splice(i, 1);
+            break;
+        }
+    }
+}
 
 /**
  * 来店目的データが入力されているか判定します。
