@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         if (model.CdGymeList == 0 && model.KbSelect == 1) {
                             // ご用命リストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjText);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue);
                         }
                         else if (model.CdGymeList != 0 && model.KbSelect == 0)
                         {

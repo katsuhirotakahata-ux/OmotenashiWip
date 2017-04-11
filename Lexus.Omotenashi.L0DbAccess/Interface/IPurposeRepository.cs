@@ -36,6 +36,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         ReservationDTO GetPurposeFromReservation(decimal cdYoyaku);
 
         /// <summary>
+        /// 来店予約から来店目的情報を取得します。(数件目的の場合)
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="DtYoyaku">来店予定年月日</param>
+        /// <param name="TmYotei">来店予定時間</param>
+        /// <returns></returns>
+        List<ReservationDTO> GetPurposeFromReservation(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl, string DtYoyaku, string TmYotei);
+        
+        /// <summary>
         /// 来店通知から来店目的情報を取得します。
         /// </summary>
         /// <param name="cdRtt"></param>
