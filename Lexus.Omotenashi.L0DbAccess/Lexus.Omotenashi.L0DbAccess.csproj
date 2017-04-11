@@ -70,6 +70,7 @@
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\IReservationRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
+    <Compile Include="Interface\IVisitPurposeInfoRepository.cs" />
     <Compile Include="Interface\SC9L00243Repository.cs" />
     <Compile Include="Interface\ISC9L00225Repository.cs" />
     <Compile Include="Interface\ISC9L00242Repository.cs" />
@@ -185,6 +186,7 @@
     <Compile Include="CautionMasterRepository.cs" />
     <Compile Include="GoyomeiMasterRepository.cs" />
     <Compile Include="TransferOfMasterRepository.cs" />
+    <Compile Include="VisitPurposeInfoRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

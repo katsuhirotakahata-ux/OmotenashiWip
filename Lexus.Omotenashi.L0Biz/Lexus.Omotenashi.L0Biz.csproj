@@ -151,6 +151,7 @@
     <Compile Include="Service\Interface\IGoyomeiService.cs" />
     <Compile Include="Service\Interface\ITransferOfService.cs" />
     <Compile Include="Service\Interface\ISyameiService.cs" />
+    <Compile Include="Service\Interface\IVisitPurposeInfoService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -229,6 +230,7 @@
     <Compile Include="Service\OmotenashiSyaryoService.cs" />
     <Compile Include="Service\SC9L00225Service.cs" />
     <Compile Include="Service\SyameiService.cs" />
+    <Compile Include="Service\VisitPurposeInfoService.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
