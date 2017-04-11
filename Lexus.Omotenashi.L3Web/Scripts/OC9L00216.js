@@ -125,13 +125,13 @@ OC9L00216.Show = function (customerInfo) {
             kaoPath = customerInfo.KyakuList[i].KaoPath;
         }
 
-        tableList.push('<tr class="OC9L00216-tblRow-' + eo + ' OC9L00216-Table-Row" id="OC9L00216-Tr-' + customerInfo.KyakuList[i].KokyakuId + '">');
+        tableList.push('<tr class="OC9L00216-tblRow-' + eo + ' OC9L00216-Table-Row" id="OC9L00216-Tr-' + i + '">');
         tableList.push('    <td class="OC9L00216-tblCell OC9L00216-Table-Column-Left">');
         tableList.push('        <input id="OC9L00216-Table-Image" type="image" src="' + kaoPath + '" onerror=\"this.src = \'' + OC9L00216.noImagePath + '\'" />');
         tableList.push('    </td>');
         tableList.push('    <td class="OC9L00216-tblCell OC9L00216-Table-Column-Right">');
         tableList.push('        ' + customerInfo.KyakuList[i].ZokugaraMj);
-        tableList.push('        <select id="OC9L00216-Select-' + customerInfo.KyakuList[i].KokyakuId + '" name="drink" TeicyaNone="' + customerInfo.KyakuList[i].TFuyoFlag + '">');
+        tableList.push('        <select id="OC9L00216-Select-' + i + '" name="drink" TeicyaNone="' + customerInfo.KyakuList[i].TFuyoFlag + '">');
         tableList.push('            <option value="">―</option>');
         for (var j = 0; j < OC9L00216.teityaInfo.length; j++) {
             if ((customerInfo.KyakuList[i].TFuyoFlag === OC9L00216.KB_THUYO_NONE && tFuyoFlag === true) ||

@@ -205,10 +205,16 @@ var L30332Const;
             // PUSH通知キュー監視開始
             gPushQueue.StartMonitor();
 
+            // 自動リフレッシュ時間を取得
+            var Interval = L30332.GetAutoRefreshInterval();
+            if (Interval == undefined || Interval == null) {
+                return;
+            }
+
             // 自動リフレッシュ開始
             setTimeout(function () {
                 L30332.AutoRefreshStart();
-            }, L30332Model.AutoRefresh * (60 * 1000));
+            }, Interval);
         },
 
         // 自動リフレッシュ開始
@@ -232,12 +238,34 @@ var L30332Const;
         AutoRefreshComp: function () {
 
             L30332Model.AutoRefreshFlag = false;
+            
+            // 自動リフレッシュ時間を取得
+            var Interval = L30332.GetAutoRefreshInterval();
+            if (Interval == undefined || Interval == null) {
+                return;
+            }
 
             // 自動リフレッシュ開始
             setTimeout(function () {
                 L30332.AutoRefreshStart();
-            }, L30332Model.AutoRefresh * (60 * 1000));
+            }, Interval);
 
+        },
+
+        GetAutoRefreshInterval: function () {
+            var minute = (60 * 1000)
+            var interval = 10 * minute;
+            if (L30332Model.AutoRefresh != undefined && L30332Model.AutoRefresh != null) {
+                var setting = parseInt(L30332Model.AutoRefresh);
+                if (setting != 0) {
+                    interval = setting * minute;
+                }
+
+                if (interval < (5 * minute)) {
+                    interval = 10 * minute;
+                }
+            }
+            return interval;
         },
 
         GetChipElementChip: function (rttId, chipNo) {
@@ -1054,7 +1082,7 @@ var L30332Const;
                              if ($.isFunction(callback)) {
                                  callback();
                              }
-                             L30332Biz.aJaxErr(L30332Model.ErrMsg[0], XMLHttpRequest, textStatus, errorThrown);
+                             L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(All)", XMLHttpRequest, textStatus, errorThrown);
                          });
         },
 
@@ -1079,7 +1107,7 @@ var L30332Const;
                           },
 
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[0], XMLHttpRequest, textStatus, errorThrown);
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aTFloor + ")", XMLHttpRequest, textStatus, errorThrown);
                           });
         },
 
@@ -1091,7 +1119,7 @@ var L30332Const;
 
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[0], XMLHttpRequest, textStatus, errorThrown);
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aRtt + ")", XMLHttpRequest, textStatus, errorThrown);
                           });
         },
 
@@ -1102,7 +1130,7 @@ var L30332Const;
                           function (data, textStatus, xhr) {
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
-                              L30332Biz.aJaxErr(L30332Model.ErrMsg[0], XMLHttpRequest, textStatus, errorThrown);
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aRtt + "," + aNoChip + ")", XMLHttpRequest, textStatus, errorThrown);
                           });
         },
 
@@ -1305,9 +1333,20 @@ var L30332Const;
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
+        
+        /* aJaxエラー時の処理 */
+        aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
+            var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
+            if (msg != undefined && msg != "") {
+                msg = msg + ":";
+            }
+            console.error(msg + err);
+            Common.errorLog(msg + err); // サーバーにエラーlog送信
+        },
 
         /* aJaxエラー時の処理 */
         aJaxErrData: function (msg) {
+            console.error(msg);
             Common.errorLog(msg); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg);
         },
@@ -1315,9 +1354,10 @@ var L30332Const;
         /* aJaxエラー時の処理 */
         aJaxErr: function (msg, XMLHttpRequest, textStatus, errorThrown) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-            if (msg == undefined || msg == "") {
+            if (msg != undefined && msg!= "") {
                 msg = msg + ":";
             }
+            console.error(XMLHttpRequest);
             Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg + err);
         }
