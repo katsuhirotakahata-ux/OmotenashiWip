@@ -77,7 +77,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="KbWashMoto">洗車予約取得元区分</param>
-        /// <returns></returns>
+        /// <returns>洗車待ち時間情報</returns>
+        /// <exception cref="ArgumentException">引数必須入力エラー時に送出</exception>
         WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto);
 
         /// <summary>

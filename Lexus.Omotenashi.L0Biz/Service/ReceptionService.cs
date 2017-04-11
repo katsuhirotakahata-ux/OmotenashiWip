@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Data;
 using System.Data.Common;
+using System.Reflection;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
@@ -217,11 +218,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="KbWashMoto">洗車予約取得元区分</param>
-        /// <returns></returns>
+        /// <returns>洗車待ち時間情報</returns>
+        /// <exception cref="ArgumentException">引数必須入力エラー時に送出</exception>
         public WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("GetCarWashReservation Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}, KbWashMoto:{3}", cdKaisya, cdTenpo, raitenTutiId, KbWashMoto));
+
+            // 引数チェック
+            if (string.IsNullOrWhiteSpace(cdKaisya))
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdKaisya]");
+            }
+            if (string.IsNullOrWhiteSpace(cdTenpo))
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdTenpo]");
+            }
+            if (raitenTutiId == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [raitenTutiId]");
+            }
 
             // 来店通知テーブルを取得
             NotifyVisitModel raitenTutiDto = this.GetRaitenTuti(raitenTutiId);
@@ -242,28 +261,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     WashEndTime = dtWorkEnd
                 };
 
-                Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
                 return washWaitInfo;
             }
 
             // 同一顧客車両の来店通知情報を取得
-            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            //var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
 
-            foreach (var item in douituRttList.Where(p => p.CdRtt != raitenTutiDto.CdRtt))
-            {
-                if (item.NoWash == null || item.NoWash == 0) continue;
+            //foreach (var item in douituRttList.Where(p => p.CdRtt != raitenTutiDto.CdRtt))
+            //{
+            //    if (item.NoWash == null || item.NoWash == 0) continue;
 
-                // 対象の来店通知情報以外の同一顧客車両の来店通知で既に洗車予約が取得されている場合
-                string workEnd = item.DdSgyoed + item.TmSgyoed;
-                DateTime dtWorkEnd;
-                DateTime.TryParseExact(workEnd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None,
-                    out dtWorkEnd);
-                washWaitInfo = new WashWaitInfo()
-                {
-                    WashNo = (int) item.NoWash,
-                    WashEndTime = dtWorkEnd
-                };
-            }
+            //    // 対象の来店通知情報以外の同一顧客車両の来店通知で既に洗車予約が取得されている場合
+            //    string workEnd = item.DdSgyoed + item.TmSgyoed;
+            //    DateTime dtWorkEnd;
+            //    DateTime.TryParseExact(workEnd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None,
+            //        out dtWorkEnd);
+            //    washWaitInfo = new WashWaitInfo()
+            //    {
+            //        WashNo = (int) item.NoWash,
+            //        WashEndTime = dtWorkEnd
+            //    };
+            //}
 
             if (washWaitInfo == null)
             {
