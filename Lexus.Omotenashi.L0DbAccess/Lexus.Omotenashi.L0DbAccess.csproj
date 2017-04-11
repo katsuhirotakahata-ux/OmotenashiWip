@@ -48,6 +48,7 @@
     <Compile Include="DTO\GoyomeiDTO.cs" />
     <Compile Include="DTO\TransferOfDTO.cs" />
     <Compile Include="DTO\OtherMokutekiMasterDTO.cs" />
+    <Compile Include="DTO\TVWL106TDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />

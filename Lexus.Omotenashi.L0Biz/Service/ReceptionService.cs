@@ -266,23 +266,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 同一顧客車両の来店通知情報を取得
-            //var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
+            var douituRttList = this.GetRaitenTutiInfoToSameCustVcl(raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl);
 
-            //foreach (var item in douituRttList.Where(p => p.CdRtt != raitenTutiDto.CdRtt))
-            //{
-            //    if (item.NoWash == null || item.NoWash == 0) continue;
+            foreach (var item in douituRttList.Where(p => p.CdRtt != raitenTutiDto.CdRtt))
+            {
+                if (item.NoWash == null || item.NoWash == 0) continue;
 
-            //    // 対象の来店通知情報以外の同一顧客車両の来店通知で既に洗車予約が取得されている場合
-            //    string workEnd = item.DdSgyoed + item.TmSgyoed;
-            //    DateTime dtWorkEnd;
-            //    DateTime.TryParseExact(workEnd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None,
-            //        out dtWorkEnd);
-            //    washWaitInfo = new WashWaitInfo()
-            //    {
-            //        WashNo = (int) item.NoWash,
-            //        WashEndTime = dtWorkEnd
-            //    };
-            //}
+                // 対象の来店通知情報以外の同一顧客車両の来店通知で既に洗車予約が取得されている場合
+                string workEnd = item.DdSgyoed + item.TmSgyoed;
+                DateTime dtWorkEnd;
+                DateTime.TryParseExact(workEnd, "yyyyMMddHHmm", null, System.Globalization.DateTimeStyles.None,
+                    out dtWorkEnd);
+                washWaitInfo = new WashWaitInfo()
+                {
+                    WashNo = (int) item.NoWash,
+                    WashEndTime = dtWorkEnd
+                };
+            }
 
             if (washWaitInfo == null)
             {

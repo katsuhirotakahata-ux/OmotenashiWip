@@ -134,6 +134,7 @@
     <Compile Include="Models\CautionMasterModel.cs" />
     <Compile Include="Models\GoyomeiMasterModel.cs" />
     <Compile Include="Models\TransferOfMasterModel.cs" />
+    <Compile Include="Models\VisitPurposeModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />

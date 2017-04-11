@@ -1,5 +1,14 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 
@@ -26,25 +35,146 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region 公開関数
 
         /// <summary>
-        /// 洗車予約情報の更新関数
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>来店目的情報</returns>
+        public VisitPurposeModel GetVisitPurposeData(decimal cdYoyaku)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} Begin. Param:([cdYoyaku:{1}])", MethodBase.GetCurrentMethod().Name, cdYoyaku));
+
+            // 引数チェック
+            if (cdYoyaku == 0)
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdYoyaku]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdYoyaku]");
+            }
+
+            DataTable dt = DbContext.VisitPurposeInfo.GetVisitPurposeData(cdYoyaku);
+
+            VisitPurposeModel model = new VisitPurposeModel();
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return model;
+            }
+
+            CommonUtil.SetDTOValueFromDataTable(model, dt);
+            Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return model;
+        }
+
+        /// <summary>
+        /// 来店目的情報を取得する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="ddRaiten">来店年月日(YYYYMMDD)</param>
-        /// <param name="washWaitInfo">洗車待ち時間情報</param>
-        /// <returns></returns>
-        public int UpdateCarWashReservInfo(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string ddRaiten, WashWaitInfo washWaitInfo)
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
+        /// <returns>来店目的情報</returns>
+        public List<VisitPurposeModel> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
         {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} Begin. Param:([cdKaisya:{1}], [cdTenpo:{2}], [cdVcl:{3}], [cdCstmr:{4}], [dtRaiten:{5}])",
+                MethodBase.GetCurrentMethod().Name, cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten));
 
+            // 引数チェック
+            if (string.IsNullOrWhiteSpace(cdKaisya))
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdKaisya]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdKaisya]");
+            }
+            if (string.IsNullOrWhiteSpace(cdTenpo))
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdTenpo]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdTenpo]");
+            }
+            if (cdVcl == 0)
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdVcl]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdVcl]");
+            }
+            if (cdCstmr == 0)
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdCstmr]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdCstmr]");
+            }
+            if (string.IsNullOrWhiteSpace(dtRaiten))
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [dtRaiten]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [dtRaiten]");
+            }
 
+            DataTable dt = DbContext.VisitPurposeInfo.GetVisitPurposeData(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
 
-            return 0;
+            List<VisitPurposeModel> model = new List<VisitPurposeModel>();
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return model;
+            }
+
+            CommonUtil.SetDTOListValueFromDataTable(model, dt);
+            Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return model;
         }
 
+        /// <summary>
+        /// 来店通知情報から洗車情報の作成/更新を実施する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public int UpdateCarWashInfo(decimal cdRtt)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} Begin. Param:([cdRtt:{1}])", MethodBase.GetCurrentMethod().Name, cdRtt));
 
+            // 引数チェック
+            if (cdRtt == 0)
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdRtt]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+            
+            // 来店通知情報を取得する
+            var visitData = ServiceContext.ReceptionService.GetRaitenTuti(cdRtt);
+            if (visitData == null || visitData.CdRtt == 0)
+            {
+                Log.Error(string.Format("{0} End. TVWL240V does not exist. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("TVWL240V does not exist");
+            }
 
+            // 無料洗車枠が取得されている場合
+            if (visitData.NoWash != null && visitData.NoWash != 0)
+            {
+                int result = 0;
+                // 来店通知に紐づく来店目的が洗車のデータを取得
+                var purposeList = GetVisitPurposeData(visitData.CdKaisya, visitData.CdTenpo, visitData.CdVcl, visitData.CdCstmr, visitData.DtKenti.ToString("yyyyMMdd"));
+                var carWashData = purposeList.Where(p => p.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash);
+                var visitPurposeModels = carWashData as IList<VisitPurposeModel> ?? carWashData.ToList();
+                if (visitPurposeModels.Any())
+                {
+                    // 来店目的[洗車]が存在する場合は、更新する
+                    result = DbContext.VisitPurposeInfo.UpdateVisitPurposeCarWash(visitPurposeModels[0].CdYoyaku, visitData.NoWash.ToString(), visitData.DdSgyoed, visitData.TmSgyoed);
+                }
+                else
+                {
+                    // 来店目的[洗車]が存在しない場合は、作成する
+                    result = DbContext.VisitPurposeInfo.CreateVisitPurposeCarWash(cdRtt);
+                }
+
+                if (result != 0)
+                {
+                    Log.Error(string.Format("{0} End. TVWL106T DB Update Error. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                    throw new ApplicationException("TVWL106T DB Update Error");
+                }
+            }
+
+            Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return 0;
+        }
 
         #endregion
 

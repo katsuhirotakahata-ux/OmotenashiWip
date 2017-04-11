@@ -110,6 +110,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 来店目的情報リストを取得します。
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="DtYoyaku">来店予定年月日</param>
+        /// <param name="TmYotei">来店予定時間</param>
+        /// <returns></returns>
+        public List<PurposeModel> GetPurposeList(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl, string DtYoyaku, string TmYotei)
+        {
+            var list = CreatePurposeFromReservation(CdKaisya, CdTenpo, CdCstmr, CdVcl, DtYoyaku, TmYotei);
+
+            if (!list.Any())
+            {
+                // 新規予定作成
+                list.Add(CreateNewPurpose());
+            }
+
+            return list;
+        }
+
+        /// <summary>
         /// 来店予定から来店目的情報を生成します。
         /// </summary>
         /// <param name="cdYoyaku"></param>
@@ -151,6 +174,60 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return purpose;
+        }
+
+        /// <summary>
+        /// 来店予定から来店目的情報を生成します。(数件目的の場合)
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="DtYoyaku">来店予定年月日</param>
+        /// <param name="TmYotei">来店予定時間</param>
+        /// <returns></returns>
+        private List<PurposeModel> CreatePurposeFromReservation(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl, string DtYoyaku, string TmYotei)
+        {
+            var list = DbContext.PurposeRepository.GetPurposeFromReservation(CdKaisya, CdTenpo, CdCstmr, CdVcl, DtYoyaku, TmYotei);
+            if (list == null)
+            {
+                throw new ArgumentException("cdYoyaku");
+            }
+            List<PurposeModel> purposeList = new List<PurposeModel>();
+            foreach (var dto in list)
+            {
+
+                PurposeModel purpose = new PurposeModel();
+                purpose.CdYoyaku = decimal.Parse(dto.CdYoyaku);
+                purpose.CdKaisya = dto.CdKaisya;
+                purpose.CdTenpo = dto.CdTenpo;
+                if (!string.IsNullOrEmpty(dto.CdCstmr))
+                {
+                    purpose.CdCstmr = decimal.Parse(dto.CdCstmr);
+                }
+                if (!string.IsNullOrEmpty(dto.CdVcl))
+                {
+                    purpose.CdVcl = decimal.Parse(dto.CdVcl);
+                }
+                purpose.DdRaiten = dto.DtYoyaku;
+                purpose.TmRaiten = dto.TmYotei;
+                purpose.CdMokuteki = dto.CdMokuteki;
+                purpose.CdMokutekiOld = dto.CdMokuteki;
+                purpose.MjMokua = dto.MjMokua;
+                purpose.MjMokup = dto.MjMokup;
+                purpose.DdPModori = dto.DdHkyotei;
+                purpose.TmPModori = dto.TmHkyotei;
+                purpose.MjMem = dto.MjMem;
+
+                if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
+                {
+                    // サービスの情報を取得
+                    purpose.Service = CreateService(purpose.CdYoyaku);
+                }
+                purposeList.Add(purpose);
+            }
+
+            return purposeList;
         }
 
         /// <summary>

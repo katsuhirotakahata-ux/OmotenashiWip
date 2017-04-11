@@ -115,6 +115,51 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店予約から来店目的情報を取得します。(数件目的の場合)
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="DtYoyaku">来店予定年月日</param>
+        /// <param name="TmYotei">来店予定時間</param>
+        /// <returns></returns>
+        public List<ReservationDTO> GetPurposeFromReservation(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl, string DtYoyaku, string TmYotei)
+        {
+            string sql =
+                "SELECT CD_YOYAKU, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
+              + " DT_YOYAKU, TM_YOTEI, CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, "
+              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM "
+              + "FROM TVWL101T "
+              + "WHERE CD_KAISYA = :CD_KAISYA "
+            + "AND CD_TENPO = :CD_TENPO "
+            + "AND CD_CSTMR = :CD_CSTMR "
+            + "AND CD_VCL = :CD_VCL "
+            + "AND DT_YOYAKU = :DT_YOYAKU "
+            + "AND TM_YOTEI = :TM_YOTEI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", CdKaisya ?? string.Empty);
+            command.Add(":CD_TENPO", CdTenpo ?? string.Empty);
+            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":DT_YOYAKU", DtYoyaku ?? string.Empty);
+            command.Add(":TM_YOTEI", TmYotei ?? string.Empty);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count == 0)
+            {
+                return null;
+            }
+
+            var dto = new List<ReservationDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
         /// 来店通知から来店目的情報を取得します。
         /// </summary>
         /// <param name="cdRtt"></param>

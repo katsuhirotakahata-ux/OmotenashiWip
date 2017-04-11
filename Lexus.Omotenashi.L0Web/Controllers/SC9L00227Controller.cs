@@ -52,7 +52,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Model.CdTenpo = UserInfo.CdSyozoTen;
                 Model.CdCstmr = GetId("CdCstmr");
                 Model.CdVcl = GetId("CdVcl");
-                Model.CdYoyaku = GetId("CdYoyaku");
+                Model.DtYoyaku = Request["DtYoyaku"];
+                Model.TmYotei = Request["TmYotei"];
 
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku));
@@ -116,14 +117,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="vclCd"></param>
         /// <param name="yoyakuId"></param>
         /// <returns></returns>
-        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, decimal yoyakuId)
+        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt,string yoteiTm)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}",
-                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuDt:{4}, yoteiTm:{5}",
+                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm));
 
             var model = new SC9L00227Model();
-            model.PurposeList = Context.PurposeService.GetPurposeList(yoyakuId, null);
+            model.PurposeList = Context.PurposeService.GetPurposeList(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
             // 対象日の確認
             var date = DateTime.Now.ToString("yyyyMMdd");
             foreach (var purpose in model.PurposeList)
@@ -135,7 +136,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 }
             }
             model.WashWaitTime =  Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(yoyakuId, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, 0, 1);
+            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(0, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, 0, 1);
             model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, 0, 0);
             model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 
