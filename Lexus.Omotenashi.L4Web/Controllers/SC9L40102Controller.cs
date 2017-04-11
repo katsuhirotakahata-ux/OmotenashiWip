@@ -40,6 +40,36 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         /// 機能ID
         /// </summary>
         private const string FuncId = "SC9L40102";
+
+        /// <summary>
+        /// 通知ID：拭上待ち
+        /// </summary>
+        private const string CARWASH_WAIT = "3450";
+
+        /// <summary>
+        /// 通知ID：拭上中
+        /// </summary>
+        private const string CARWASH_START = "3440";
+
+        /// <summary>
+        /// 通知ID：拭上完了
+        /// </summary>
+        private const string CARWASH_COMPLETE = "3460";
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        private const string KAISYA_CD = "kaisyaCd";
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        private const string TENPO_CD = "tenpoCd";
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        private const string RTT_CD = "rttCd";
         #endregion
 
         /// <summary>
@@ -104,6 +134,41 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId);
             int code = l0Context.VehicleWash.SetResultWash(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus, cdSyain);
+
+            // 通知送信
+            if (code > 0)
+            {
+                // 通知IDの判定
+                string tutiCd = "0";
+                switch (cdStatus)
+                {
+                    case "30":
+                        tutiCd = CARWASH_WAIT;
+                        break;
+                    case "31":
+                        tutiCd = CARWASH_START;
+                        break;
+                    case "32":
+                        tutiCd = CARWASH_COMPLETE;
+                        break;
+                    default:
+                        break;
+                }
+
+                // 通知の内容を作成
+                Dictionary<string, string> parameters = new Dictionary<string, string>();
+                parameters[KAISYA_CD] = cdKaisya;
+                parameters[TENPO_CD] = cdTenpo;
+                if (rttId.HasValue)
+                {
+                    parameters[RTT_CD] = rttId.Value.ToString();
+                }
+
+                Log.Trace("通知送信 開始");
+                // 通知送信
+                l0Context.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, tutiCd, parameters);
+                Log.Trace("通知送信 終了");
+            }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return code;
