@@ -273,25 +273,13 @@
 
 /*リスト*/
 #chip-list-border{
-	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
 	font-weight: 500;
-}
-#chip-list-border.twoColumn {
-	float: left;
-	width: 1611px;
 }
 .schedule-chip.active {
 	background-image: url(../Image/chipList_active.jpg);
 	background-repeat: no-repeat;
 	background-color: #665326;
-}
-#chip-list-border.twoColumn #chip-list {
-	width: 1587px;
-}
-#chip-list-border.twoColumn .reservation-chip {
-	position: relative;
-    width: 1553px;
-	padding-top: 0px;
 }
 #chip-list-border .fCYellow {
 	color: #fed100;
@@ -325,64 +313,73 @@
 	border-right-width: 1px;
 	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
-#chip-list-border.twoColumn .chip-okyakusama {
-	width: 491px;
-	height: 134px;
-	margin-top: 10px;
-	padding: 0 20px 0 0;
-}
 .chip-okyakusama-name {
     height: 90px;
 	padding-top: 6px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
-#chip-list-border.twoColumn .chip-okyakusama-name {
-    height: 86px;
-}
 .chip-meiginin-name {
 	float: left;
 	width: 284px;
 }
-#chip-list-border.twoColumn .chip-meiginin-name {
-	width: 225px;
-}
+  .chip-meiginin-name .chip-kana {
+    width: 284px;
+  }
+  .chip-meiginin-name .chip-shimei {
+    width: 284px;
+  }
+  .chip-meiginin-name .chip-shimei-name {
+    max-width: 243px;
+  }
 .chip-meiginin-name-side {
 	float: left;
 	width: 251px;
 }
-#chip-list-border.twoColumn .chip-meiginin-name-side {
-	width: 244px;
+  .chip-meiginin-name-side .chip-kana {
+    width: 251px;
+  }
+  .chip-meiginin-name-side .chip-shimei {
+    width: 251px;
+  }
+  .chip-meiginin-name-side .chip-shimei-name {
+    max-width: 220px;
+  }
+.chip-meiginin-name-full {
+	float: left;
+	width: 535px;
 }
+  .chip-meiginin-name-full .chip-kana {
+    width: 535px;
+  }
+  .chip-meiginin-name-full .chip-shimei {
+    width: 535px;
+  }
+  .chip-meiginin-name-full .chip-shimei-name {
+    max-width: 504px;
+  }
 .chip-kana {
 	height: 24px;
 	font-size: 21px;
 	line-height: 1;
-  width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 .chip-shimei {
 	height: 53px;
+	line-height: 53px;
+}
+.chip-shimei-name {
 	font-size: 39px;
-	line-height: 1.4;
+	height: 53px;
+	line-height: 53px;
 	letter-spacing: 2px;
-  width: 100%;
+  float: left;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#chip-list-border.twoColumn .chip-shimei {
-	letter-spacing: 0px;
-	line-height: 1.2;
-}
-.chip-company {
-	height: 53px;
-	font-size: 28px;
-	padding-top: 9px;
-}
-.chip-shimei span,
-.chip-company span {
+.chip-shimei span {
 	font-size: 20px;
 	padding-left: 10px;
 }
@@ -397,9 +394,6 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#chip-list-border.twoColumn .chip-car-position {
-	width: 225px;
-}
 .chip-car-number {
 	float: left;
 	width: 251px;
@@ -408,9 +402,6 @@
 	padding-top: 8px;
 	text-align: right;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
-}
-#chip-list-border.twoColumn .chip-car-number {
-	width: 244px;
 }
 
 /*車情報*/
@@ -421,17 +412,8 @@
 	padding: 0 15px 0 35px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
-#chip-list-border.twoColumn .chip-carinfo {
-	width: 320px;
-	margin-top: 10px;
-	padding: 0 10px 0 20px;
-}
 .chip-carinfo-model-box{
 	height: 74px;
-}
-#chip-list-border.twoColumn .chip-carinfo-model-box{
-	height: 70px;
-	line-height: 1.5;
 }
 .chip-carinfo-model {
 	float: left;
@@ -442,10 +424,6 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#chip-list-border.twoColumn .chip-carinfo-model {
-	width: 200px;
-	height: 66px;
-}
 .chip-carinfo-color {
 	float: left;
 	width: 84px;
@@ -455,29 +433,19 @@
 	padding-top: 10px;
   white-space: nowrap;
 }
-#chip-list-border.twoColumn .chip-carinfo-color {
-	width: 90px;
-	height: 66px;
-}
 .chip-carinfo-number-box {
 	float: left;
 	width: 328px;
 	height: 60px;
 	font-size: 26px;
 }
-#chip-list-border.twoColumn .chip-carinfo-number-box {
-	width: 290px;
-}
 .chip-carinfo-number01 {
 	float: left;
 	width: 184px;
 	height: 60px;
 	padding-top: 22px;
-	letter-spacing: 2px;
-}
-#chip-list-border.twoColumn .chip-carinfo-number01 {
-	width: 170px;
-	letter-spacing: 0px;
+	letter-spacing: 1px;
+  white-space: nowrap;
 }
 .chip-carinfo-number02 {
 	float: left;
@@ -487,11 +455,6 @@
 	letter-spacing: 5px;
 	text-align: right;
 	padding-right: 5px;
-}
-#chip-list-border.twoColumn .chip-carinfo-number02 {
-	width: 120px;
-	letter-spacing: 0px;
-	padding-right: 0px;
 }
 
 /*車状況*/
@@ -506,17 +469,8 @@
 	border-right-width: 1px;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
-#chip-list-border.twoColumn .chip-content {
-	width: 335px;
-	margin-top: 10px;
-	padding: 0 15px 0 0px;
-}
 .chip-work {
 	height: 74px;
-}
-#chip-list-border.twoColumn .chip-work {
-	height: 74px;
-	line-height: 1.5;
 }
 .chip-work-state {
 	float: left;
@@ -527,20 +481,12 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#chip-list-border.twoColumn .chip-work-state {
-	width: 250px;
-	font-size: 46px;
-}
 .chip-work-state-side {
 	float: left;
 	width: 64px;
 	height: 70px;
 	font-size: 28px;
 	padding-top: 20px;
-}
-#chip-list-border.twoColumn .chip-work-state-side {
-	width: 68px;
-	text-align: right;
 }
 .chip-loaner {
 	float: left;
@@ -549,15 +495,8 @@
 	font-size: 20px;
 	padding-top: 16px;
 }
-#chip-list-border.twoColumn .chip-loaner {
-	width: 319px;
-	text-align: right;
-}
 .chip-loaner span {
 	font-size: 32px;
-}
-#chip-list-border.twoColumn .chip-loaner span {
-	font-size: 28px;
 }
 
 /*アイコン*/
@@ -568,23 +507,12 @@
 	margin-left: 0;
 	padding: 0 36px 0 40px;
 }
-#chip-list-border.twoColumn .chip-icons {
-	width: 128px;
-	margin-top: 9px;
-	padding: 0 15px 0 19px;
-}
 .chip-icons .chip-icons-list {}
 .chip-icons .chip-icons-list li {
 	float: left;
 	width: 65px;
 	height: 65px;
 	margin: 0 4px 4px 0;
-}
-#chip-list-border.twoColumn .chip-icons .chip-icons-list li {
-	float: left;
-	width: 43px;
-	height: 43px;
-	margin: 1px 1px 1px 1px;
 }
 .chip-icons .chip-icons-list li img {
 	border-radius: 4px;
