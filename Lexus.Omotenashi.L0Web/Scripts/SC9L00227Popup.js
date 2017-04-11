@@ -24,19 +24,21 @@ SC9L00227.frame = null;
  * 予約登録画面を開きます。
  * @param {number} cstmrCd - 顧客ID
  * @param {number} vclCd - 車両ID
- * @param {number} yoyakuCd - 予約ID
+ * @param {string} yoyakuDt - 予約年月日
+ * @param {string} yoteiTm - 予定時間
  * @param {Object} callBackLoadComplete - 画面表示完了時のコールバック関数
  * @param {Object} callBackClose - 閉じる時のコールバック関数
  */
-SC9L00227.show = function(cstmrCd, vclCd, yoyakuCd, callBackLoadComplete, callBackClose) {
-  // callback関数を保持
+SC9L00227.show = function (cstmrCd, vclCd, yoyakuDt, yoteiTm, callBackLoadComplete, callBackClose) {
+    // callback関数を保持
   SC9L00227.callBackClose = callBackClose;
 
   // iFrame生成
   SC9L00227.frame = $('<iframe id="POPUP_SC9L00227" src="' + SC9L00227.controllerPath
     + '?CdCstmr=' + cstmrCd
     + '&CdVcl=' + vclCd
-    + '&CdYoyaku=' + yoyakuCd
+    + '&DtYoyaku=' + yoyakuDt
+    + '&TmYotei=' + yoteiTm
     + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
   // スタイル指定
