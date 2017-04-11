@@ -323,8 +323,14 @@ function setHeaderDateTime() {
 }
 
 // jQuery
-$(function () {
-    $(document).ready(function () {
+    $(function () {
+    // 画面表示時の処理
+        $(document).ready(function () {
+        // スクロールを無効にする
+        $(window).on('touchmove.noScroll', function (e) {
+            e.preventDefault();
+        });
+        // データ取得
         SC9L40102.Load();
     });
     // ポップアップの黒背景
