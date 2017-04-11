@@ -263,6 +263,40 @@ body {
   margin-bottom: 10px;
 }
 
+.purpose-info-button-prev {
+  display: none;
+  background: none;
+  background-image: url(../Image/arrow.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  transform: rotate( -90deg );
+}
+
+.purpose-info-button-prev .active {
+    display: normal;
+}
+
+.purpose-info-button-next {
+  display: none;
+  background: none;
+  background-image: url(../Image/arrow.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  transform: rotate( 90deg );
+}
+
+.purpose-info-button-next .active {
+    display: normal;
+}
+
 .purpose-memo {
   ime-mode: active;
   font-size: 34px;

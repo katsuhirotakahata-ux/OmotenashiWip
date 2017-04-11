@@ -23,6 +23,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdMousi = dto.CdMousi;
             MjText = dto.MjText;
             MjValue = dto.MjValue;
+            KbTuti = "10";
             KbSelect = 0;
         }
 
