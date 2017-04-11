@@ -1,15 +1,51 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     /// <summary>
-    /// 来店通知情報操作データアクセスのインターフェース
+    /// 来店目的情報操作データアクセスのインターフェース
     /// </summary>
     public interface IVisitPurposeInfoRepository
     {
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>来店目的情報</returns>
+        DataTable GetVisitPurposeData(decimal cdYoyaku);
+
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
+        /// <returns>来店目的情報</returns>
+        DataTable GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
+
+        /// <summary>
+        /// 来店目的[洗車]を作成
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        int CreateVisitPurposeCarWash(decimal cdRtt);
+
+        /// <summary>
+        /// 来店目的[洗車]情報を更新
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="noWash">洗車No</param>
+        /// <param name="ddSgyoed">作業終了年月日(YYYYMMDD形式)</param>
+        /// <param name="tmSgyoed">作業終了時間(HHmm形式)</param>
+        /// <returns>処理結果</returns>
+        int UpdateVisitPurposeCarWash(decimal cdYoyaku, string noWash, string ddSgyoed, string tmSgyoed);
     }
 }
