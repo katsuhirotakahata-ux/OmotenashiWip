@@ -4,7 +4,7 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
     /// <summary>
-    /// MC9L30901DTO
+    /// MC9L30340DTO
     /// </summary>
     public class MC9L30340DTO
     {
@@ -176,6 +176,5 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("FL_WCOMPPH")]
         public string FlgWCompph { get; set; }
     }
-
 
 }

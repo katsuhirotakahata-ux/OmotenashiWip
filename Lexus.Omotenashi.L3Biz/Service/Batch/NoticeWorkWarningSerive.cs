@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 DbContext.NoticeWorkWarning.UpdateNoticedTeicyaFlg(data, DateTime.Now);
             }
 
+
             // 作業完了対象抽出
             List<MC9L30340DTO> workCompList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去日
                                                                                            warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
@@ -156,8 +157,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             foreach (MC9L30340DTO data in workCompList) 
             {
                 // リスト件数分、更新処理を行う
-                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, "1");
+                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMP);
             }
+
 
             // 作業遅延対象抽出
             List<MC9L30340DTO> workTienList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去
@@ -169,7 +171,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             foreach (MC9L30340DTO data in workTienList)
             {
                 // リスト件数分、更新処理を行う
-                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, "2");
+                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_DELAY);
             }
 
             m_TeityaList   = ConvertDtoToModel(teityaList);

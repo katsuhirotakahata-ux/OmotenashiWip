@@ -61,6 +61,23 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const int RECORD = 2;
 
             }
+
+            /// <summary>
+            /// 作業通知フラグ更新区分
+            /// </summary>
+            public static class KB_NOTICE_FLG
+            {
+                /// <summary>
+                /// 1:作業完了通知
+                /// </summary>
+                public const string WORK_COMP = "1";
+
+                /// <summary>
+                /// 2:作業遅延通知
+                /// </summary>
+                public const string WORK_DELAY = "2";
+            }
+
         }
         #endregion
 

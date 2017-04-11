@@ -185,33 +185,33 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                if (kbnUpdate == "1") 
+                if (kbnUpdate == L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMP) 
                 {
                     cmd.CommandText =
                         @"-- 
                         UPDATE TVWL307T
                            SET FL_WCOMPPH  = :COMP_NOTICE, 
-                               DT_KOSIN  = :DT_KOSIN, 
-                               CD_KSNSYA = :CD_KSNSYA,
-                               CD_KSNKINO= :CD_KSNKINO
-                         WHERE CD_KAISYA = :CD_KAISYA 
-                           AND CD_TENPO  = :CD_TENPO  
-                           AND CD_RTT    = :CD_RTT    
-                    ";
+                               DT_KOSIN    = :DT_KOSIN, 
+                               CD_KSNSYA   = :CD_KSNSYA,
+                               CD_KSNKINO  = :CD_KSNKINO
+                         WHERE CD_KAISYA   = :CD_KAISYA 
+                           AND CD_TENPO    = :CD_TENPO  
+                           AND CD_RTT      = :CD_RTT    
+                        ";
                 }
-                else if (kbnUpdate == "2")
+                else if (kbnUpdate == L3Constant.API_CONST.KB_NOTICE_FLG.WORK_DELAY)
                 {
                     cmd.CommandText =
                         @"-- 
                         UPDATE TVWL307T
-                           SET FL_WDELAYPH  = :COMP_NOTICE, 
-                               DT_KOSIN  = :DT_KOSIN, 
-                               CD_KSNSYA = :CD_KSNSYA,
-                               CD_KSNKINO= :CD_KSNKINO
-                         WHERE CD_KAISYA = :CD_KAISYA 
-                           AND CD_TENPO  = :CD_TENPO  
-                           AND CD_RTT    = :CD_RTT    
-                    ";
+                           SET FL_WDELAYPH = :COMP_NOTICE, 
+                               DT_KOSIN    = :DT_KOSIN, 
+                               CD_KSNSYA   = :CD_KSNSYA,
+                               CD_KSNKINO  = :CD_KSNKINO
+                         WHERE CD_KAISYA   = :CD_KAISYA 
+                           AND CD_TENPO    = :CD_TENPO  
+                           AND CD_RTT      = :CD_RTT    
+                        ";
                 }
 
                 // パラメータ設定
