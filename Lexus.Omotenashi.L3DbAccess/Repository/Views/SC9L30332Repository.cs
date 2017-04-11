@@ -222,15 +222,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日   ");
             sql.AppendLine("     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間 ");
             sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK     ");
-            sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN '1'      ");
-            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '20' AND L306T.CD_STTSWORK = '32' THEN '1'      ");
-            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '21' AND L306T.CD_STTSWORK = '32' THEN '1'      ");
+            sql.AppendLine("     , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN '1'      ");
+            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '20' AND L313T.CD_STTSWORK = '32' THEN '1'      ");
+            sql.AppendLine("            WHEN L240V.CD_UMOKUTEKI = '21' AND L313T.CD_STTSWORK = '32' THEN '1'      ");
             sql.AppendLine("            ELSE '0'                                                                  ");
             sql.AppendLine("       END AS WORK_COMP          -- 作業完了フラグ                                    ");
-            sql.AppendLine("     , CASE WHEN L306T.CD_STTSWORK =  '32' THEN 2             -- 作業完了   ");
-            sql.AppendLine("            WHEN L306T.CD_STTSWORK <> '01'                 ");
-            sql.AppendLine("             AND L306T.CD_STTSWORK <> '10'                 ");
-            sql.AppendLine("             AND L306T.CD_STTSWORK IS NOT NULL THEN 1             -- 作業中 ");
+            sql.AppendLine("     , CASE WHEN L313T.CD_STTSWORK =  '32' THEN 2             -- 作業完了   ");
+            sql.AppendLine("            WHEN L313T.CD_STTSWORK <> '01'                 ");
+            sql.AppendLine("             AND L313T.CD_STTSWORK <> '10'                 ");
+            sql.AppendLine("             AND L313T.CD_STTSWORK IS NOT NULL THEN 1             -- 作業中 ");
             sql.AppendLine("            ELSE 0                                            -- 待ち       ");
             sql.AppendLine("            END AS WORK_STATUS          -- 作業完了フラグ  ");
             sql.AppendLine("     , CASE WHEN L240V.FG_RYUUI = '1' OR L240V.FG_TANJYOBI = '1' OR L240V.FG_EKEA = '1' OR                   ");
@@ -269,10 +269,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     ON L240V.CD_KAISYA = L224V.CD_KAISYA");
             sql.AppendLine("     AND L240V.CD_TENPO = L224V.CD_TENPO");
             sql.AppendLine("     AND L240V.CD_OUTAISC = L224V.CD_SYAIN");
-            sql.AppendLine("LEFT JOIN TVWL306T L306T");
-            sql.AppendLine("     ON L240V.CD_KAISYA = L306T.CD_KAISYA ");
-            sql.AppendLine("     AND L240V.CD_VCL = L306T.CD_VCL");
-            sql.AppendLine("     AND L240V.CD_RTT = L306T.CD_RTT");
+            sql.AppendLine("LEFT JOIN TVWL313T L313T");
+            sql.AppendLine("     ON L240V.CD_KAISYA = L313T.CD_KAISYA ");
+            sql.AppendLine("     AND L240V.CD_VCL = L313T.CD_VCL");
+            sql.AppendLine("     AND L240V.CD_RTT = L313T.CD_RTT");
             //sql.AppendLine("LEFT JOIN TVWL241V L241V");
             //sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
             //sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
@@ -297,25 +297,25 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("LEFT JOIN TVWL241V L241V");
             sql.AppendLine("     ON L310T.CD_RTT   = L241V.CD_RTT");
             sql.AppendLine("    AND L310T.CD_CSTMR = L241V.CD_CSTMR");
-            sql.AppendLine(" WHERE L240V.CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine(" 　AND L240V.CD_TENPO  = :CD_TENPO");
+            sql.AppendLine("  WHERE L240V.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  　AND L240V.CD_TENPO  = :CD_TENPO");
 
             // フロアコード
-            if (cdTFloor != null) 
+            if (cdTFloor != null)
             {
                 sql.AppendLine(" AND L301M.CD_TFLOOR = :CD_TFLOOR");
                 cmd.Add(":CD_TFLOOR", cdTFloor);
             }
 
             // 来店通知ID
-            if (rttId != null) 
+            if (rttId != null)
             {
                 sql.AppendLine(" AND L240V.CD_RTT = :CD_RTT");
                 cmd.Add(":CD_RTT", rttId);
             }
 
             // チップNo
-            if (rttId != null && chipNo != null) 
+            if (rttId != null && chipNo != null)
             {
                 sql.AppendLine(" AND L310T.NO_RCHIP = :NO_RCHIP");
                 cmd.Add(":NO_RCHIP", chipNo);
@@ -327,7 +327,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("       , TM_HKYOTEI");
             sql.AppendLine("       , L240V.DT_UKETSIKE");
             sql.AppendLine("       , L310T.NO_RCHIP");
-            sql.AppendLine("");
+
             //sql.AppendLine("ORDER BY L301M.CD_TFLOOR");
             //sql.AppendLine("       , L306T.CD_STTSWORK");
             //sql.AppendLine("       , NVL(DD_HKYOTEI,'999999')");
