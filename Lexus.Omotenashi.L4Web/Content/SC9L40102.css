@@ -1,0 +1,537 @@
+﻿html {
+  position: relative;
+  width: 1536px;
+  height: 2048px;
+  overflow: hidden;
+}
+body {
+  background-color: #000;
+  background-image: url("../image/background.png");
+  background-repeat: no-repeat;
+  overflow: hidden;
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
+  cursor: default;
+}
+
+.header {
+  background: transparent;
+  height: 200px;
+  width: 1460px;
+  margin-top: 40px;
+  margin-left: 35px;
+  position: relative;
+  overflow: hidden;
+}
+#titleArea {
+  float: left;
+  display: inline-block;
+  padding: 0;
+  text-align: center;
+}
+.log {
+  font-weight: bold;
+  left: auto;
+  margin: 0;
+  padding-top: 12px;
+  position: static;
+  text-align: center;
+  top: auto;
+}
+.header-logo {
+  width: 337px;
+  height: 48px;
+}
+.title {
+  font-size: 38px;
+  font-weight: bold;
+  left: auto;
+  margin: 0;
+  position: static;
+  text-align: center;
+  text-shadow: 2px 2px 0 #000;
+  top: auto;
+  width: auto;
+}
+#menu {
+  float: left;
+  display: inline-block;
+  margin-top: 10px;
+  margin-left: 20px;
+  border-radius: 8px 8px;
+  overflow: hidden;
+}
+
+.main {
+  width: 1536px; /* あとで消す */
+}
+
+
+.schedule-number-box {
+  background-image: url("../image/scheduleBox.png");
+  background-size: 100% 100%;
+  margin-left: 10px;
+  width: 540px;
+  height: 150px;
+  float: left;
+  overflow: hidden;
+}
+.schedule-total {
+  margin-top: 8px;
+  float: left;
+  width: 120px;
+  height: 135px;
+  margin-left: 10px;
+  font-size: 25px;
+  text-align: center;
+}
+
+.schedule-number {
+  background-image: url("../image/scheduleNumber.png");
+  background-size: 100% 100%;
+  margin-top: 18px;
+  padding-top: 7px;
+  margin-left: 15px;
+  float: left;
+  width: 115px;
+  height: 125px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.schedule-number-name {
+  height: 30px;
+  text-align: center;
+}
+#wait-num,
+#finish-num {
+  margin-top: 17px;
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+#sensya-num,
+#sensya-num2 {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+#seibi-num,
+#seibi-num2 {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+#sonota-num,
+#sonota-num2 {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+.schedule-threeDigit-numbar {
+  position: relative;
+  transform:scaleX(0.8);
+  left: -5px;
+}
+
+#chip-list-border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: rgb(255, 255, 255);
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  margin-top: 0;
+  margin-left: 35px;
+  width: 1460px;
+  height: 1773px;
+}
+#chip-list {
+  background-color: rgb(30, 30, 30);
+  position: absolute;
+  margin-left: 10px;
+  margin-top: 10px;
+  width: 1436px;
+  height: 1748px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#chip-list::-webkit-scrollbar {
+  background:#303030;
+  width:20px;
+}
+#chip-list::-webkit-scrollbar-thumb {
+  background:#4a4a4a;
+}
+
+.reservation-chip {
+  border-style: solid;
+  border-width: 3px;
+  border-radius: 3px;
+  margin-left: 35px;
+  margin-bottom: 15px;
+  width: 1350px;
+  height: 230px;
+  padding-top: 20px;
+  cursor: pointer;
+}
+.reservation-chip:first-of-type {
+  margin-top: 35px;
+}
+.reservation-chip:last-of-type {
+  margin-bottom: 35px;
+}
+.schedule-chip {
+  border-color: rgb(0, 0, 0);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+.urgent-chip {
+  border-color: rgb(0, 0, 0);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+.working-chip {
+  border-color: rgb(0, 0, 0);
+  background-image: -moz-linear-gradient( -98.13deg, #61abd6 0%, #4890b9 49%, #3177a0 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, #61abd6 0%, #4890b9 49%, #3177a0 100%);
+  background-image: -ms-linear-gradient( -98.13deg, #61abd6 0%, #4890b9 49%, #3177a0 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+
+.chip-num {
+  float: left;
+  width: 85px;
+  height: 224px;
+  margin-top: -20px;
+  padding-top: 94px;
+  font-size: 42px;
+  line-height: 100%;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(74, 74, 74, 0.75);
+  vertical-align: middle;
+  background: url(../image/bg_chip_num.png) 0 0 no-repeat;
+  background-size: contain;
+}
+
+.working-chip .chip-num {
+  padding: 50px 15px 0; 
+  background: url(../image/bg_chip_blue.png) 0 0 no-repeat;
+  background-size: contain;
+}
+
+.urgent-chip .chip-num {
+  padding: 70px 15px 0; 
+  background: url(../image/bg_chip_yellow.png) 0 0 no-repeat;
+  background-size: contain;
+}
+
+.chip-okyakusama {
+  border-right-width: 1px;
+  float: left;
+  height: 190px;
+  padding: 0 15px;
+  text-shadow: 0 1px 1px rgba(74, 74, 74, 0.75);
+  width: 270px;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+.chip-meiginin-name {
+  padding-top: 50px;
+  font-size: 36px;
+}
+.chip-kana {
+  height: 36px;
+  text-align: left;
+  font-size: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip-shimei {
+  max-width: 200px;
+  float: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip-shimei >span {
+  margin-left: 5px;
+  font-size: 28px;
+}
+.chip-okyakusama-name {
+  color: rgb(255, 255, 255);
+  text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+  height: 91px;
+  font-weight: normal;
+}
+
+.chip-status {
+  float: left;
+  width: 255px;
+  height: 190px;
+  padding-left: 30px;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+}
+.chip-status-state {
+  height: 97px;
+  padding-top: 40px;
+  font-size: 38px;
+}
+.chip-status-time {
+  font-size: 23px;
+  font-weight: normal;
+  vertical-align: middle;
+}
+.chip-status-time >span {
+  font-size: 32px;
+  vertical-align: middle;
+}
+.chip-carinfo {
+  float: left;
+  width: 440px;
+  height: 190px;
+  padding: 0 25px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+}
+.chip-carinfo-model-box {
+  width: 440px;
+  height: 110px;
+}
+.chip-carinfo-model {
+  float: left;
+  height: 70px;
+  max-width: 260px;
+  margin-bottom: 20px;
+  font-size: 56px;
+  font-weight: bold;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip-carinfo-color {
+  float: left;
+  width: 0px;
+  height: 70px;
+  padding-top: 5px;
+  font-size: 48px;
+  font-weight: bold;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.chip-carinfo-number-box {
+  float: left;
+  height: 60px;
+  width: 440px;
+  font-size: 27px;
+}
+.chip-carinfo-number01 {
+  display: inline-block;
+  width: 235px;
+  height: 70px;
+  letter-spacing: 2px;
+  padding-top: 22px;
+}
+.chip-carinfo-number02 {
+  display: inline-block;
+  font-size: 64px;
+  height: 70px;
+  letter-spacing: 2px;
+  line-height: 100%;
+  font-weight: bold;
+}
+.chip-carinfo-number02 > span {
+  font-size: 27px;
+}
+
+
+.chip-schedule {
+  float: left;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.302);
+  text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+  float: left;
+  width: 293px;
+  height: 190px;
+  margin: 0;
+  padding: 0 18px;
+  text-align: center;
+}
+.chip-start,
+.chip-finish {
+  color: rgb(255, 255, 255);
+  font-size: 24px;
+  padding: 18px 10px;
+  line-height: 100%;
+  vertical-align: middle;
+}
+.chip-start {
+  margin-bottom: 10px;
+}
+.chip-start > span,
+.chip-finish > span {
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 100%;
+  vertical-align: middle;
+}
+.chip-over-time {
+  background-image: -moz-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);
+  background-image: -webkit-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);
+  background-image: -ms-linear-gradient(#840f04 0%, #af1406 49%, #840f04 100%);
+}
+
+/* ポップアップ */
+#popup {
+  display: none;
+  left: 0;
+  margin: 0 auto;
+  position: absolute;
+  right: 0;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  top: 272px;
+  width: 960px;
+  padding: 50px 25px;
+  z-index: 999;
+  border: 4px solid #969696;
+  border-radius: 5px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+
+#btn-pop-close {
+  display: inline-block;
+  position: absolute;
+  top: -66px;
+  right: -66px;
+}
+
+#popup > div {
+  clear: both;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+#popup .chip-carinfo {
+  width: 525px;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+#popup .chip-status {
+  width: 370px;
+  padding: 0 35px;
+  border-right: none;
+}
+#popup .chip-status-state {
+  padding-top: 10px;
+  font-size: 46px;
+  font-weight: bold;
+}
+#popup .chip-status-time >span {
+  font-size: 46px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+.ttl-consideration {
+  font-size: 48px;
+  line-height: 107px;
+  text-align: center;
+  background-image: url("../image/ttl_pop_red.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.ttl-order {
+  font-size: 48px;
+  line-height: 107px;
+  text-align: center;
+  background-image: url("../image/ttl_pop.png");
+  background-repeat: no-repeat;  
+  background-size: cover;
+}
+
+
+.list-border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #a4a4a4;
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  margin: 0 auto;
+  width: 100%;
+}
+.list-border > div {
+  height: 315px;
+  margin: 15px;
+  padding: 15px;
+  font-size: 46px;
+  color: #fccf44;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  border-radius: 5px;
+  background-image: -moz-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  background-image: -ms-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  word-break: break-all;
+}
+.list-border > div::-webkit-scrollbar {
+  background:#303030;
+  width:20px;
+}
+.list-border > div::-webkit-scrollbar-thumb {
+  background:#4a4a4a;
+}
+
+.bottom-buttons {
+  width: 93%;
+  margin: 40px auto 0;
+}
+.btn:hover {
+  color: #fff;
+}
+.bottom-buttons #popup-start {
+    background-image: url("../image/pop_button_blue.png");
+    background-repeat: no-repeat;
+    float: left;
+    font-size: 98px;
+    letter-spacing: 0.4em;
+    font-weight: bold;
+    text-align: center;
+    width: 402px;
+    height: 292px;
+    padding-left: 0.4em;
+}
+.bottom-buttons #popup-complete {
+    background-repeat: no-repeat;
+    float: right;
+    font-size: 98px;
+    letter-spacing: 0.4em;
+    font-weight: bold;
+    text-align: center;
+    width: 402px;
+    height: 292px;
+    padding-left: 0.4em;
+}
+.button-blue {
+    background-image: url("../image/pop_button_blue.png");
+}
+.button-gray {
+    background-image: url("../image/pop_button.png");
+}
