@@ -582,6 +582,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00221.js">
       <Link>Scripts\OC9L00221.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00229.js">
+      <Link>Scripts\OC9L00229.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00230.js">
       <Link>Scripts\OC9L00230.js</Link>
     </Content>
@@ -915,6 +918,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00216\Index.cshtml">
       <Link>Views\OC9L00216\Index.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml">
+      <Link>Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml</Link>
+    </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
@@ -1035,7 +1041,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>54335</DevelopmentServerPort>
+          <DevelopmentServerPort>51498</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>
