@@ -51,6 +51,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string TmYotei { get; set; }
 
         /// <summary>
+        /// 予約年月日（画面初期表示時）
+        /// </summary>
+        public string OldDtYoyaku { get; set; }
+
+        /// <summary>
+        /// 予約時間（画面初期表示時）
+        /// </summary>
+        public string OldTmYotei { get; set; }
+
+        /// <summary>
         /// 予約ID
         /// </summary>
         public decimal CdYoyaku { get; set; }

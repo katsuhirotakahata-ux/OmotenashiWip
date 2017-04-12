@@ -506,5 +506,55 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             this.ExecuteNonQuery(command);
         }
+
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtYoyaku">予約年月日(YYYYMMDD形式)</param>
+        /// <param name="tmYotei">予約時刻(HH24MI形式)</param>
+        /// <returns>来店目的情報リスト</returns>
+        public List<ReservationDTO> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtYoyaku, string tmYotei)
+        {
+            DataTable dt = new DataTable();
+            List<ReservationDTO> list = new List<ReservationDTO>();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.* ");
+                sql.AppendLine("   FROM TVWL107V T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.DT_YOYAKU = :DT_YOYAKU ");
+                sql.AppendLine("    AND T1.TM_YOTEI = :TM_YOTEI ");
+                sql.AppendLine("    AND T1.KB_DELETE = :KB_DELETE ");
+                sql.AppendLine("  ORDER BY T1.CD_MOKUTEKI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":DT_YOYAKU", dtYoyaku);
+                command.Add(":TM_YOTEI", tmYotei);
+                command.Add(":KB_DELETE", "0");
+
+                this.Fill(dt, command);
+
+                CommonUtil.SetDTOValueFromDataTable(list, dt);
+            }
+
+            return list;
+
+        }
     }
 }
