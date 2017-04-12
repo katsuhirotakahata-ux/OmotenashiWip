@@ -68,5 +68,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdYoyaku">予約ID</param>
         /// <returns>処理結果</returns>
         int DeleteVisitPurpose(decimal cdYoyaku);
+
     }
 }
