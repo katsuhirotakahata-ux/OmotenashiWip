@@ -263,6 +263,13 @@ body {
   margin-bottom: 10px;
 }
 
+.purpose-info-button {
+    position: absolute;
+    top: 300px;
+    right: 550px;
+    z-index:1;
+}
+
 .purpose-info-button-prev {
   display: none;
   background: none;
@@ -274,6 +281,7 @@ body {
   width: 40px;
   height: 40px;
   transform: rotate( -90deg );
+  margin:6px;
 }
 
 .purpose-info-button-prev .active {
@@ -291,6 +299,7 @@ body {
   width: 40px;
   height: 40px;
   transform: rotate( 90deg );
+  margin:6px;
 }
 
 .purpose-info-button-next .active {

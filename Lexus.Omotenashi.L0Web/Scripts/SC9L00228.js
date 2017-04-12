@@ -1307,6 +1307,10 @@ SC9L00228.initDataOpportunity = function (data) {
         $(".carGrade ul li").click(function () {
             SC9L00228.liClick($(this));
         });
+        $(".carColor ul li").click(function () {
+            SC9L00228.liClick($(this));
+            $("#opportunity-addBtn").prop('disabled', false);
+        });
 
         $(".carGrade ul li").click(function () {
 
@@ -1338,11 +1342,11 @@ SC9L00228.initDataOpportunity = function (data) {
                 }
             }
 
-            $("#opportunity-addBtn").prop('disabled', true);
+            $("#opportunity-addBtn").prop('disabled', false);
 
             $(".carColor ul li").click(function () {
                 SC9L00228.liClick($(this));
-                $("#opportunity-addBtn").prop('disabled', false);
+                //$("#opportunity-addBtn").prop('disabled', false);
             });
         });
 
