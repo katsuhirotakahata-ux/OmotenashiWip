@@ -176,7 +176,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 l0Context.Start();
                 // データ登録
                 var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, model.PurposeList);
-                // TODO:ご用命の登録時の予約IDについて、要件等
+                // TODO:ご用命の登録時の予約IDについて、要検討
                 if (newCdYoyaku != 0)
                 {
                     model.GoyomeiList.CdYoyaku = newCdYoyaku;
