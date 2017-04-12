@@ -290,11 +290,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   , :MJ_MEM ");
                 sql.AppendLine("   , :CD_STATUS ");
                 sql.AppendLine("   , T1.CD_RTT ");
-                sql.AppendLine("   , DECODE(:CD_MOKUTEKI = :CD_MOKUTEKI_WASH, T1.DD_SGYOED, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
-                sql.AppendLine("   , DECODE(:CD_MOKUTEKI = :CD_MOKUTEKI_WASH, T1.TM_SGYOED, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, :CD_MOKUTEKI_WASH, T1.DD_SGYOED, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, :CD_MOKUTEKI_WASH, T1.TM_SGYOED, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
                 sql.AppendLine("   , :DD_HKYOTEI ");
                 sql.AppendLine("   , :TM_HKYOTEI ");
-                sql.AppendLine("   , DECODE(:CD_MOKUTEKI = :CD_MOKUTEKI_WASH, T1.NO_WASH, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, :CD_MOKUTEKI_WASH, T1.NO_WASH, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
                 sql.AppendLine("   , :KB_LYOYAKU ");
                 sql.AppendLine("   , :KB_DELETE ");
                 sql.AppendLine("   , SYSDATE ");
