@@ -136,7 +136,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND CD_CSTMR = :CD_CSTMR "
             + "AND CD_VCL = :CD_VCL "
             + "AND DT_YOYAKU = :DT_YOYAKU "
-            + "AND TM_YOTEI = :TM_YOTEI ";
+            + "AND TM_YOTEI = :TM_YOTEI "
+            + "ORDER BY CD_MOKUTEKI ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
