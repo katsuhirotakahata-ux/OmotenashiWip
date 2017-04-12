@@ -176,6 +176,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return 0;
         }
 
+        /// <summary>
+        /// 来店目的ワークの情報を来店予定リストに反映する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
+        /// <returns>処理結果</returns>
+        public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
+        {
+            return 0;
+        }
+
         #endregion
 
         #region 非公開関数

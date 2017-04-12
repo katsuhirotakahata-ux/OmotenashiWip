@@ -40,10 +40,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="dtYoyaku">予約年月日(YYYYMMDD)形式</param>
-        /// <param name="ddYotei">予約時刻(HH24MI)形式</param>
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
         /// <returns>処理結果</returns>
-        //int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
+        int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
 
     }
 }
