@@ -345,6 +345,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // お客様コード
             update.CdOkyaku = dto.CDOKYAKU ?? string.Empty;
+            if (string.IsNullOrEmpty(update.CdOkyaku))
+            {
+                // お客様コードがnullの場合は処理を中断
+                // TODO: 一見顧客対応時に修正
+                return;
+            }
 
             // 電話番号
             update.NoTel = dto.NOTEL ?? string.Empty;
