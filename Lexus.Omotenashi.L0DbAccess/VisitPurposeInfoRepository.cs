@@ -399,6 +399,155 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 来店目的ワークを削除します
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>処理結果</returns>
+        public int DeleteVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" DELETE TVWL106T T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
+        /// <returns>来店目的情報</returns>
+        public DataTable GetVisitPurposeDataFromView(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.* ");
+                sql.AppendLine("   FROM TVWL107V T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.DT_RAITEN = :DT_RAITEN ");
+                sql.AppendLine("    AND T1.KB_DELETE = '0' ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":DT_RAITEN", dtRaiten);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店目的[洗車来店]を作成
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int CreateVisitPurposeCarWashVisit(decimal cdRtt)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" INSERT INTO TVWL106T ( ");
+                sql.AppendLine("     CD_YOYAKU ");
+                sql.AppendLine("   , CD_KAISYA ");
+                sql.AppendLine("   , CD_TENPO ");
+                sql.AppendLine("   , CD_VCL ");
+                sql.AppendLine("   , CD_CSTMR ");
+                sql.AppendLine("   , DT_RAITEN ");
+                sql.AppendLine("   , TM_RAITEN ");
+                sql.AppendLine("   , CD_MOKUTEKI ");
+                sql.AppendLine("   , MJ_MOKUA ");
+                sql.AppendLine("   , MJ_MOKUP ");
+                sql.AppendLine("   , DD_SGYOED ");
+                sql.AppendLine("   , TM_SGYOED ");
+                sql.AppendLine("   , NO_WASH ");
+                sql.AppendLine("   , KB_DELETE ");
+                sql.AppendLine("   , DT_SAKUSEI ");
+                sql.AppendLine("   , DT_KOSIN ");
+                sql.AppendLine("   , CD_SKSISYA ");
+                sql.AppendLine("   , CD_KSNSYA ");
+                sql.AppendLine("   , CD_SKSIKINO ");
+                sql.AppendLine("   , CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+                sql.AppendLine(" SELECT  ");
+                sql.AppendLine("     TVWL101S.NEXTVAL ");
+                sql.AppendLine("   , T1.CD_KAISYA ");
+                sql.AppendLine("   , T1.CD_TENPO ");
+                sql.AppendLine("   , T1.CD_VCL ");
+                sql.AppendLine("   , T1.CD_CSTMR ");
+                sql.AppendLine("   , TO_CHAR(T1.DT_KENTI, 'YYYYMMDD') ");
+                sql.AppendLine("   , TO_CHAR(T1.DT_KENTI, 'HH24mm') ");
+                sql.AppendLine("   , :CD_MOKUTEKI ");
+                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
+                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
+                sql.AppendLine("   , T1.DD_SGYOED ");
+                sql.AppendLine("   , T1.TM_SGYOED ");
+                sql.AppendLine("   , T1.NO_WASH ");
+                sql.AppendLine("   , :KB_DELETE ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , :CD_SKSISYA ");
+                sql.AppendLine("   , :CD_KSNSYA ");
+                sql.AppendLine("   , :CD_SKSIKINO ");
+                sql.AppendLine("   , :CD_KSNKINO ");
+                sql.AppendLine("   FROM TVWL225T T1 ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_MOKUTEKI", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit);
+                command.Add(":KB_DELETE", "1");
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", cdRtt);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数

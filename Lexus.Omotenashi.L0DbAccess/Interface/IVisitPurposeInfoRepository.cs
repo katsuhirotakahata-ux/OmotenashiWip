@@ -68,5 +68,33 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdYoyaku">予約ID</param>
         /// <returns>処理結果</returns>
         int DeleteVisitPurpose(decimal cdYoyaku);
+
+        /// <summary>
+        /// 来店目的情報を削除します
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>処理結果</returns>
+        int DeleteVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
+
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
+        /// <returns>来店目的情報</returns>
+        DataTable GetVisitPurposeDataFromView(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
+
+        /// <summary>
+        /// 来店目的[洗車来店]を作成
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        int CreateVisitPurposeCarWashVisit(decimal cdRtt);
     }
 }
