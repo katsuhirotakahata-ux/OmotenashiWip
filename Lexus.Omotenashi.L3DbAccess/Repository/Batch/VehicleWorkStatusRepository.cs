@@ -196,7 +196,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                     @"-- 車両ステータス（車両：店内/来店目的：サービス）
                       SELECT L306T.CD_RTT,
                              L306T.CD_VCL,
-                             L306T.CD_STTSWORK,
+                             L313T.CD_STTSWORK,
                              TBSA005G.KB_KOUTEI,
                              TBSA005G.CD_JISEKIST,
                              TBSA005G.DT_KOSIN,
@@ -214,6 +214,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                           ON L225T.CD_YOYAKU = L101T.CD_YOYAKU
                          AND L225T.CD_KAISYA = L101T.CD_KAISYA
                          AND L225T.CD_TENPO = L101T.CD_TENPO
+                       INNER JOIN TVWL240V L240V
+                          ON L306T.CD_RTT = L240V.CD_RTT
+                       INNER JOIN TVWL313T L313T
+                          ON L240V.CD_RTT = L313T.CD_RTT
                        INNER JOIN TBSA001G@ai21j TBSA001G
                           ON L101T.CD_SMBYOYAKU = TBSA001G.NO_YOYAKUID
                          AND L101T.CD_KAISYA = TBSA001G.CD_KAISYA
@@ -232,7 +236,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          AND TBSA005G.NO_YOYAKUID = TBSA010G.NO_YOYAKUID
                          AND TBSA005G.CD_YOYKMSAI = TBSA010G.CD_YOYKMSAI
                          AND TBSA010G.MJ_SAKUJYO = :NOT_DELETE
-                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L306T.CD_STTSWORK, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN
+                       GROUP BY L306T.CD_RTT, L306T.CD_VCL, L313T.CD_STTSWORK, TBSA005G.KB_KOUTEI, TBSA005G.CD_JISEKIST, TBSA005G.DT_KOSIN
                     ";
 
                 // パラメータ設定
@@ -418,20 +422,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                   L313T.DT_MAINTED M_DT_MAINTED,
                                   L313T.CD_MAINTSTAT M_CD_MAINTSTAT,
                                    CASE :WORK_JISEKI
-                                      WHEN '10' THEN NULL
-                                      WHEN '11' THEN SYSDATE
-                                      WHEN '12' THEN L313T.DT_MAINTST 
+                                      WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
+                                      WHEN :JISEKI_MAINTENANCE_IN       THEN SYSDATE
+                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN L313T.DT_MAINTST 
                                       END  N_DT_MAINTST,
                                    CASE :WORK_JISEKI 
-                                      WHEN '10' THEN NULL
-                                      WHEN '11' THEN NULL
-                                      WHEN '12' THEN SYSDATE
+                                      WHEN :JISEKI_MAINTENANCE_WAIT     THEN NULL
+                                      WHEN :JISEKI_MAINTENANCE_IN       THEN NULL
+                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN SYSDATE
                                       END N_DT_MAINTED ,
                                    CASE :WORK_JISEKI
-                                      WHEN '10' THEN '01'
-                                      WHEN '11' THEN '10'
-                                      WHEN '12' THEN '30'
+                                      WHEN :JISEKI_MAINTENANCE_WAIT     THEN :MAINTENANCE_WAIT
+                                      WHEN :JISEKI_MAINTENANCE_IN       THEN :MAINTENANCE_WORKING
+                                      WHEN :JISEKI_MAINTENANCE_COMPLETE THEN :MAINTENANCE_COMPLETE
                                       END N_CD_MAINTSTAT ,
+                                  L313T.CD_STTSWORK M_CD_STTSWORK,
                                   L313T.DT_KOSIN M_DT_KOSIN,
                                   L313T.CD_KSNSYA M_CD_KSNSYA,
                                   L313T.CD_KSNKINO M_CD_KSNKINO
@@ -447,6 +452,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                            SET M_DT_MAINTST = N_DT_MAINTST,
                                M_DT_MAINTED = N_DT_MAINTED,
                                M_CD_MAINTSTAT = N_CD_MAINTSTAT,
+                               M_CD_STTSWORK = :WORK_JISEKI,
                                M_DT_KOSIN = SYSDATE,
                                M_CD_KSNSYA = :CD_KSNSYA,
                                M_CD_KSNKINO = :CD_KSNKINO
@@ -461,6 +467,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":WORK_JISEKI", workJiseki);
                 cmd.Add(":CD_KSNSYA", this.UserId);
                 cmd.Add(":CD_KSNKINO", this.ProgramId);
+
+                cmd.Add(":JISEKI_MAINTENANCE_WAIT", L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT);
+                cmd.Add(":JISEKI_MAINTENANCE_IN", L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN);
+                cmd.Add(":JISEKI_MAINTENANCE_COMPLETE", L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE);
+
+                cmd.Add(":MAINTENANCE_WAIT", L3Constant.DB.CD_MNTSTAT.WAIT);
+                cmd.Add(":MAINTENANCE_WORKING", L3Constant.DB.CD_MNTSTAT.WORKING);
+                cmd.Add(":MAINTENANCE_COMPLETE", L3Constant.DB.CD_MNTSTAT.COMPLETE);
 
                 // コマンド実行
                 var dt = new DataTable();
