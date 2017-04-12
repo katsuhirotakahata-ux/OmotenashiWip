@@ -876,6 +876,101 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #endregion
 
+        #region 作業応対登録
+        /// <summary>
+        /// 作業応対登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30505ResponseXmlData IC9L30505(string paraXml)
+        {
+            Log.Trace("作業応対登録 開始");
+            const string FUNC_ID = "IC9L30505";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30505RequestXmlData xmlData = null;         // RequestXML
+            IC9L30505ResponseXmlData resData = null;        // ResponseXML
+
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            const string EXCLUSIVE_ERROR = "001";           // 排他制御によるステータス更新失敗エラーコード
+            string message = string.Empty;                  // Message
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30505RequestXmlData));
+                    xmlData = (IC9L30505RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30505Service.CheckXmlData(xmlData);
+
+                // 作業応対登録
+                int result = l3ServiceContext.IC9L30505Service.UpdateWorkOtai(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdNotifyVisit, xmlData.Detail.CdChip, xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
+                //int result = 0;
+
+                // 通知送信
+                if (result > 0)
+                {
+                    CommonKey cmnKey = new CommonKey();
+                    cmnKey.KaisyaCd = xmlData.Detail.CdKaisya;
+                    cmnKey.TenpoCd = xmlData.Detail.CdTenpo;
+                    L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
+                    Log.Trace("通知送信 開始");
+                    //l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus, decimal.Parse(xmlData.Detail.CdNotifyVisit));
+                    Log.Trace("通知送信 終了");
+                }
+                else
+                {
+                    resultCode = EXCLUSIVE_ERROR;
+                    message = "";
+                }
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30505Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30505ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+            Log.Trace("作業応対登録 終了");
+            return resData;
+        }
+        #endregion
+
+
+
         #region Private Method
 
         #region XML Controller
