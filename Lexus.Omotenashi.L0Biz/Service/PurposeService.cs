@@ -32,6 +32,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string MOKUTEKI_CD_SERVICE = "10";
 
         /// <summary>
+        /// 削除フラグ:削除
+        /// </summary>
+        private const string KB_DELETE_DEL = "1";
+
+        /// <summary>
         /// 来店目的マスタリストを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -398,6 +403,46 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 来店目的ワークを更新します。
+        /// </summary>
+        /// <param name="purpose">来店目的モデル</param>
+        /// <param name="rttCd">来店通知ID</param>
+        private void UpdateVisitPurposeWork(PurposeModel purpose, decimal rttCd)
+        {
+            TVWL106TDTO dto = new TVWL106TDTO();
+            dto.DtYoyaku = purpose.DdRaiten;
+            dto.TmYotei = purpose.TmRaiten;
+            dto.CdMokuteki = purpose.CdMokuteki;
+            dto.DdHkyotei = purpose.DdPModori;
+            dto.TmHkyotei = purpose.TmPModori;
+            dto.MjMem = purpose.MjMem;
+            dto.KbDelete = purpose.KbDelete;
+            dto.CdRtt = rttCd;
+
+            if (purpose.CdYoyaku == 0)
+            {
+                // 予約ID採番
+                dto.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+                // 新規作成
+                DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(dto);
+            }
+            else
+            {
+                dto.CdYoyaku = purpose.CdYoyaku;
+                if (KB_DELETE_DEL.Equals(dto.KbDelete))
+                {
+                    // 削除
+                    DbContext.VisitPurposeInfo.DeleteVisitPurpose(dto.CdYoyaku);
+                }
+                else
+                {
+                    // 更新
+                    DbContext.VisitPurposeInfo.UpdatetVisitPurposeForEdit(dto);
+                }
+            }
+        }
+
+        /// <summary>
         /// 来店予定を更新します。
         /// </summary>
         /// <param name="purpose"></param>
@@ -456,8 +501,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.DdUmodori = purpose.DdModori;
             dto.TmUmodori = purpose.TmModori;
             dto.MjMem = purpose.MjMem;
+
+            // 来店通知の更新は行わない
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
 
+            // 洗車・サービス飛込み
+            // TODO:洗車・サービス飛込みが全体で1件もなかったらに、更新条件を変更
             if (IsCarWashReservation(purpose.CdMokutekiOld) &&
                 !IsCarWashReservation(purpose.CdMokuteki))
             {
@@ -472,6 +521,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 UpdateRaitenPuse(purpose);
             }
 
+            // TODO:全体で来店目的に変更があったらに、PUSH条件を変更
             if (purpose.CdMokuteki != purpose.CdMokutekiOld)
             {
                 ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");

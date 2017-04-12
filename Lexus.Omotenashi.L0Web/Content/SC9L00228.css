@@ -267,6 +267,7 @@ body {
     position: absolute;
     top: 300px;
     right: 550px;
+    z-index:1;
 }
 
 .purpose-info-button-prev {

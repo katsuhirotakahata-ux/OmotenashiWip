@@ -232,6 +232,173 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 来店目的ワークを新規作成します（目的編集用）
+        /// </summary>
+        /// <param name="dto">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int InsertVisitPurposeForEdit(TVWL106TDTO dto)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" INSERT INTO TVWL106T ( ");
+                sql.AppendLine("     CD_YOYAKU ");
+                sql.AppendLine("   , CD_KAISYA ");
+                sql.AppendLine("   , CD_TENPO ");
+                sql.AppendLine("   , CD_VCL ");
+                sql.AppendLine("   , CD_CSTMR ");
+                sql.AppendLine("   , DT_RAITEN ");
+                sql.AppendLine("   , TM_RAITEN ");
+                sql.AppendLine("   , DT_YOYAKU ");
+                sql.AppendLine("   , TM_YOTEI ");
+                sql.AppendLine("   , CD_MOKUTEKI ");
+                sql.AppendLine("   , MJ_MOKUA ");
+                sql.AppendLine("   , MJ_MOKUP ");
+                sql.AppendLine("   , MJ_MEM ");
+                sql.AppendLine("   , CD_STATUS ");
+                sql.AppendLine("   , CD_RTT ");
+                sql.AppendLine("   , DD_SGYOED ");
+                sql.AppendLine("   , TM_SGYOED ");
+                sql.AppendLine("   , DD_HKYOTEI ");
+                sql.AppendLine("   , TM_HKYOTEI ");
+                sql.AppendLine("   , NO_WASH ");
+                sql.AppendLine("   , KB_LYOYAKU ");
+                sql.AppendLine("   , KB_DELETE ");
+                sql.AppendLine("   , DT_SAKUSEI ");
+                sql.AppendLine("   , DT_KOSIN ");
+                sql.AppendLine("   , CD_SKSISYA ");
+                sql.AppendLine("   , CD_KSNSYA ");
+                sql.AppendLine("   , CD_SKSIKINO ");
+                sql.AppendLine("   , CD_KSNKINO "); 
+                sql.AppendLine(" ) ");
+                sql.AppendLine(" SELECT  ");
+                sql.AppendLine("     :CD_YOYAKU ");
+                sql.AppendLine("   , T1.CD_KAISYA ");
+                sql.AppendLine("   , T1.CD_TENPO ");
+                sql.AppendLine("   , T1.CD_VCL ");
+                sql.AppendLine("   , T1.CD_CSTMR ");
+                sql.AppendLine("   , TO_CHAR(T1.DT_KENTI, 'YYYYMMDD') ");
+                sql.AppendLine("   , TO_CHAR(T1.DT_KENTI, 'HH24mm') ");
+                sql.AppendLine("   , :DT_YOYAKU ");
+                sql.AppendLine("   , :TM_YOTEI ");
+                sql.AppendLine("   , :CD_MOKUTEKI ");
+                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
+                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
+                sql.AppendLine("   , :MJ_MEM ");
+                sql.AppendLine("   , :CD_STATUS ");
+                sql.AppendLine("   , T1.CD_RTT ");
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, :CD_MOKUTEKI_WASH, T1.DD_SGYOED, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, :CD_MOKUTEKI_WASH, T1.TM_SGYOED, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
+                sql.AppendLine("   , :DD_HKYOTEI ");
+                sql.AppendLine("   , :TM_HKYOTEI ");
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, :CD_MOKUTEKI_WASH, T1.NO_WASH, NULL) "); // 洗車の時のみ入る項目。来店通知から取得
+                sql.AppendLine("   , :KB_LYOYAKU ");
+                sql.AppendLine("   , :KB_DELETE ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , SYSDATE ");
+                sql.AppendLine("   , :CD_SKSISYA ");
+                sql.AppendLine("   , :CD_KSNSYA ");
+                sql.AppendLine("   , :CD_SKSIKINO ");
+                sql.AppendLine("   , :CD_KSNKINO ");
+                sql.AppendLine("   FROM TVWL225T T1 ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", dto.CdYoyaku);
+                command.Add(":DT_YOYAKU", dto.DtYoyaku);
+                command.Add(":TM_YOTEI", dto.TmYotei);
+                command.Add(":CD_MOKUTEKI", dto.CdMokuteki);
+                command.Add(":MJ_MEM", dto.MjMem);
+                command.Add(":CD_STATUS", "01"); // 来店予定
+                command.Add(":CD_MOKUTEKI_WASH", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit);
+                command.Add(":DD_HKYOTEI", dto.DdHkyotei);
+                command.Add(":TM_HKYOTEI", dto.TmHkyotei);
+                command.Add(":KB_LYOYAKU", "1"); // おもてなし予約
+                command.Add(":KB_DELETE", "0"); // 使用
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", dto.CdRtt);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店目的情報を更新します（目的編集用）
+        /// </summary>
+        /// <param name="dto">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int UpdatetVisitPurposeForEdit(TVWL106TDTO dto)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL106T T1 ");
+                sql.AppendLine("    SET T1.MJ_MEM = :MJ_MEM ");
+                sql.AppendLine("      , T1.DD_HKYOTEI = :DD_HKYOTEI ");
+                sql.AppendLine("      , T1.TM_HKYOTEI = :TM_HKYOTEI ");
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_YOYAKU = :CD_YOYAKU ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", dto.CdYoyaku);
+                command.Add(":MJ_MEM", dto.MjMem);
+                command.Add(":DD_HKYOTEI", dto.DdHkyotei);
+                command.Add(":TM_HKYOTEI", dto.TmHkyotei);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店目的ワークを削除します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>処理結果</returns>
+        public int DeleteVisitPurpose(decimal cdYoyaku)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL106T T1 ");
+                sql.AppendLine("    SET T1.KB_DELETE = :KB_DELETE ");
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_YOYAKU = :CD_YOYAKU ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", cdYoyaku);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":KB_DELETE", "1");
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数

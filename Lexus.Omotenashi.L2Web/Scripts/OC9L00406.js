@@ -75,8 +75,8 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
     }
   }
   $('#' + id + ' ul.hour').empty();
-  for (var x = 0; x < 24; x++) {
-    $('#' + id + ' ul.hour').append('<li>' + ('0' + x).substr(-2) + '</li>');
+  for (var x = 0; x < (24*3); x++) {
+    $('#' + id + ' ul.hour').append('<li>' + ('0' + x%24).substr(-2) + '</li>');
   }
   $('#' + id + ' ul.min').empty();
   if (srk_min <= 0 || 60 < srk_min) srk_min = 10;
@@ -87,6 +87,7 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
   //ドラム初期位置
   if (frs_day < 0 || 365 < frs_day) frs_day = 0;
   if (frs_hour < 0 || 23 < frs_hour) frs_hour = 0;
+  frs_hour = frs_hour+24;
   if (frs_min <= 0 || 60 / srk_min < frs_min) frs_min = 1;
   $('#' + id + ' ul.day').css({ 'top': dr_cen - (dr_ans_h * frs_day) + 'px' });
   $('#' + id + ' ul.hour').css({ 'top': dr_cen - (dr_ans_h * frs_hour) + 'px' });
@@ -105,14 +106,10 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
   var _move = _ua.Pointer ? 'pointermove' : _ua.MSPointer ? 'MSPointerMove' : _ua.Touch ? 'touchmove' : 'mousemove';
   var _end = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _ua.Touch ? 'touchend' : 'mouseup';
 
-  var tD;
-  var Du;
-  var sY;
-  var sT;
-  var mY;
+  var tD, Du, sY, sT, mY, Fs, Ft, At;
 
-  $('#' + id + ' ul').off(_start);
   if (!readOnly) {
+    $('#' + id + ' ul').off(_start);
     $('#' + id + ' ul').on(_start, function(e) {
       tD = $(this).closest('.drumroll');
       Du = $(this);
@@ -120,7 +117,22 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
       if (!tD.hasClass('on')) {
         sY = (isTouch ? event.changedTouches[0].pageY : e.pageY);
         sT = Du.position().top;
+        //時間のループ
+        if(Du.hasClass('hour')){
+          if(sT > dr_cen - (dr_ans_h * 24)){
+            sT = sT - (dr_ans_h * 24);
+            Du.css({ 'top': sT + 'px' });
+          }
+          if(dr_cen - (dr_ans_h * 48) > sT){
+            sT = sT + (dr_ans_h * 24);
+            Du.css({ 'top': sT + 'px' });
+          }
+        }
         tD.addClass('on');
+        Ft = 1;
+        Fs = setTimeout(function(){
+          Ft = 0;
+        }, 100);
       }
 
       Du.on(_move, function(e) {
@@ -137,6 +149,22 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
           mT = Du.position().top;
           pP = Math.round((sT - mT) / dr_ans_h);
           pT = (sT - mT) % dr_ans_h;
+          At = 2;
+
+          //スクロールスキップ
+          if(Ft == 1){
+            Fm = Math.abs(sT - mT);
+            if(Fm > 50){
+              if(pP < 0){
+                mT = mT + dr_ans_h*Math.round(Fm/10);
+              }
+              if(0 < pP){
+                mT = mT - dr_ans_h*Math.round(Fm/10);
+              }
+              At = 200 + 200*Math.round(Fm/100);
+            }
+          }
+
           //下
           if (pP < 1) {
             if (0 < pT && pT <= dr_ans_h / 2) {
@@ -165,7 +193,7 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
           if (mT <= dr_cen - (Du.find('li').length * dr_ans_h)) {
             mT = dr_cen - ((Du.find('li').length - 1) * dr_ans_h)
           }
-          Du.animate({ 'top': mT + 'px' }, 200, function() {
+          Du.animate({ 'top': mT + 'px' }, At, function() {
             resultCalc(tD);
           });
           tD.removeClass('on');

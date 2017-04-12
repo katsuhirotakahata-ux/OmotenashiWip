@@ -47,5 +47,26 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tmSgyoed">作業終了時間(HHmm形式)</param>
         /// <returns>処理結果</returns>
         int UpdateVisitPurposeCarWash(decimal cdYoyaku, string noWash, string ddSgyoed, string tmSgyoed);
+
+        /// <summary>
+        /// 来店目的情報を新規作成します（目的編集用）
+        /// </summary>
+        /// <param name="dto">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        int InsertVisitPurposeForEdit(TVWL106TDTO dto);
+
+        /// <summary>
+        /// 来店目的情報を更新します（目的編集用）
+        /// </summary>
+        /// <param name="dto">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        int UpdatetVisitPurposeForEdit(TVWL106TDTO dto);
+
+        /// <summary>
+        /// 来店目的情報を削除します
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>処理結果</returns>
+        int DeleteVisitPurpose(decimal cdYoyaku);
     }
 }

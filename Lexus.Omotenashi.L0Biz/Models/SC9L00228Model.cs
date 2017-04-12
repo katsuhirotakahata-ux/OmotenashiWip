@@ -41,6 +41,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdVcl { get; set; }
 
         /// <summary>
+        /// 予約年月日
+        /// </summary>
+        public string DtYoyaku { get; set; }
+
+        /// <summary>
+        /// 予約時間
+        /// </summary>
+        public string TmYotei { get; set; }
+
+        /// <summary>
         /// 予約ID
         /// </summary>
         public decimal CdYoyaku { get; set; }
