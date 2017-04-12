@@ -868,7 +868,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      THEN 1  ELSE 2 END ODR_STATUS       -- (追加)                    ");
             sb.AppendLine("FROM                                                                   ");
             sb.AppendLine("  TVWL315T L315T                                                       ");
-            sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View                             ");
+            sb.AppendLine(" INNER JOIN  TVWL240V L240V -- 来店通知View                             ");
             sb.AppendLine("        ON L315T.CD_RTT        = L240V.CD_RTT                          ");
             sb.AppendLine(" LEFT JOIN TVWL313T L313T  -- 車両作業実績                             ");
             sb.AppendLine("        ON L315T.CD_KAISYA   = L313T.CD_KAISYA                         ");
