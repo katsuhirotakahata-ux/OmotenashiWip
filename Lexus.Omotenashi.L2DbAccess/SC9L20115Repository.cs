@@ -315,21 +315,32 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine(" SELECT COUNT(*) AS NO_CNTVIS "); 
-                sql.AppendLine("      , SUM(CASE WHEN T2.KB_MOKUTEKI = '1' THEN 1 ELSE 0 END) AS NO_CNTSVC "); 
-                sql.AppendLine("      , SUM(CASE WHEN T2.KB_MOKUTEKI = '2' THEN 1 ELSE 0 END) AS NO_CNTCW "); 
-                sql.AppendLine("      , SUM(CASE WHEN T2.KB_MOKUTEKI = '3' THEN 1 ELSE 0 END) AS NO_CNTNEW "); 
-                sql.AppendLine("      , SUM(CASE WHEN T2.KB_MOKUTEKI = '4' THEN 1 ELSE 0 END) AS NO_CNTOTH "); 
-                sql.AppendLine("   FROM TVWL225T T1 "); 
-                sql.AppendLine("  INNER JOIN TVWL221M T2 ");
-                sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
-                sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
-                sql.AppendLine("    AND T1.CD_UMOKUTEKI = T2.CD_MOKUTEKI "); 
-                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA "); 
-                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
-                sql.AppendLine("    AND T1.KB_RTT = :KB_RTT ");
-                sql.AppendLine("    AND T1.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
-                sql.AppendLine("    AND T1.CD_UKEST IN('" + L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete + "', '" + L2Constant.TVWL225TConst.CD_UKEST.Leaving + "') ");
+                sql.AppendLine(" SELECT COUNT(*) ");
+                sql.AppendLine("      , SUM(T3.NO_CNTSVC) AS NO_CNTSVC ");
+                sql.AppendLine("      , SUM(T3.NO_CNTCW) AS NO_CNTCW ");
+                sql.AppendLine("      , SUM(T3.NO_CNTNEW) AS NO_CNTNEW ");
+                sql.AppendLine("      , SUM(T3.NO_CNTOTH) AS NO_CNTOTH ");
+                sql.AppendLine("   FROM ( ");
+                sql.AppendLine("     SELECT T1.CD_RTT ");
+                sql.AppendLine("          , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_1 THEN 1 ELSE 0 END) AS NO_CNTSVC ");
+                sql.AppendLine("          , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_2 THEN 1 ELSE 0 END) AS NO_CNTCW ");
+                sql.AppendLine("          , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_3 THEN 1 ELSE 0 END) AS NO_CNTNEW ");
+                sql.AppendLine("          , SUM(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_4 THEN 1 ELSE 0 END) AS NO_CNTOTH ");
+                sql.AppendLine("       FROM TVWL225T T1 ");
+                sql.AppendLine("      INNER JOIN TVWL101T T2 ");
+                sql.AppendLine("         ON T2.CD_RTT = T1.CD_RTT ");
+                sql.AppendLine("      INNER JOIN TVWL221M T3 ");
+                sql.AppendLine("         ON T2.CD_KAISYA = T3.CD_KAISYA ");
+                sql.AppendLine("        AND T2.CD_TENPO = T3.CD_TENPO ");
+                sql.AppendLine("        AND T2.CD_MOKUTEKI = T3.CD_MOKUTEKI ");
+                sql.AppendLine("      WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("        AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("        AND T1.KB_RTT = :KB_RTT ");
+                sql.AppendLine("        AND T1.DT_KENTI BETWEEN :DT_KENTI_ST AND :DT_KENTI_ED ");
+                sql.AppendLine("        AND T1.CD_UKEST IN (:CD_UKEST_30, :CD_UKEST_60) ");
+                sql.AppendLine("      GROUP BY ");
+                sql.AppendLine("            T1.CD_RTT ");
+                sql.AppendLine("   ) T3 "); 
 
                 command.CommandText = sql.ToString();
 
@@ -339,6 +350,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotificationTarget);
                 command.Add(":DT_KENTI_ST", DateTime.Today);
                 command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+                command.Add(":CD_UKEST_60", L2Constant.TVWL225TConst.CD_UKEST.Leaving);
+                command.Add(":KB_MOKUTEKI_1", L2Constant.TVWL221MConst.KB_MOKUTEKI.Service);
+                command.Add(":KB_MOKUTEKI_2", L2Constant.TVWL221MConst.KB_MOKUTEKI.CarWash);
+                command.Add(":KB_MOKUTEKI_3", L2Constant.TVWL221MConst.KB_MOKUTEKI.Negotiation);
+                command.Add(":KB_MOKUTEKI_4", L2Constant.TVWL221MConst.KB_MOKUTEKI.Other);
 
                 // 実行
                 this.Fill(dt, command);
