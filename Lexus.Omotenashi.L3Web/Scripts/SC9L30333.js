@@ -497,7 +497,7 @@ var L30333Const
          */
         aJaxErr: function (msg, XMLHttpRequest, textStatus, errorThrown) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-            if (msg == undefined || msg == "") {
+            if (msg != undefined && msg != "") {
                 msg = msg + ":";
             }
             Common.errorLog(msg + err); // サーバーにエラーlog送信
