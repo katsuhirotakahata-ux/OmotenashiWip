@@ -469,20 +469,25 @@ SC9L00228.initPurposeButton = function(data) {
  * @param {Object} purposeList - 来店目的情報リスト
  */
 SC9L00228.setPurposeData = function(purposeList) {
-  var firstClass = null;
+    var firstClass = null;
+    var firstIndex = null;
   for (var i = 0; i < purposeList.length; i++) {
     var purposeClass = SC9L00228.getPurposeClass(purposeList[i].CdMokuteki);
     if (purposeClass) {
       SC9L00228.showPurposePanel(purposeClass);
       SC9L00228.setPurposeDataTo(purposeClass, purposeList[i]);
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.ACTIVE_CLASS);
+      var index = SC9L00228.getPurposeIndex(purposeClass);
+      SC9L00228.mokutekiSortList.push(index);
       if (!firstClass) {
-        firstClass = purposeClass;
+          firstClass = purposeClass;
+          firstIndex = index;
       }
     }
   }
   if (firstClass) {
-    SC9L00228.showPurposePanel(purposeClass);
+      SC9L00228.showPurposePanel(firstClass);
+      SC9L00228.setPurposeButton(firstIndex);
   }
 };
 
@@ -660,7 +665,6 @@ SC9L00228.selectPurpose = function(purposeClass) {
     if (SC9L00228.isInputedPurposeData(purposeClass)) {
       SC9L00228.confirmDialog('削除確認', '入力されているデータを削除しますか？',
         function() {
-            SC9L00228.clearPurposeData(purposeClass);
             btn.removeClass(SC9L00228.ACTIVE_CLASS);
             var index = SC9L00228.getPurposeIndex(purposeClass);
             SC9L00228.DelMokutekiSortList(index);
@@ -708,6 +712,7 @@ SC9L00228.selectPurpose = function(purposeClass) {
       SC9L00228.mokutekiSortList.push(index);
       
       SC9L00228.showPurposePanel(purposeClass);
+      SC9L00228.clearPurposeData(purposeClass);
   }
 };
 
