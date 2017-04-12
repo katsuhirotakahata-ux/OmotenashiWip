@@ -314,7 +314,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":TM_YOTEI", dto.TmYotei);
                 command.Add(":CD_MOKUTEKI", dto.CdMokuteki);
                 command.Add(":MJ_MEM", dto.MjMem);
-                command.Add(":CD_STATUS", "02"); // 来店中
+                command.Add(":CD_STATUS", "01"); // 来店予定
                 command.Add(":CD_MOKUTEKI_WASH", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit);
                 command.Add(":DD_HKYOTEI", dto.DdHkyotei);
                 command.Add(":TM_HKYOTEI", dto.TmHkyotei);
