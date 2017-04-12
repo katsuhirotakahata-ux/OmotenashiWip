@@ -64,11 +64,17 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         decimal UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdRtt, List<PurposeModel> purposeList);
 
         /// <summary>
-        /// 予約情報を取得します。
+        /// 予約年月日を取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        /// <returns>来店予定リストDTO</returns>
-        TVWL101TDTO GetReservationInfo(decimal yoyakuCd);
+        /// <returns>予約年月日</returns>
+        string GetDtYoyaku(decimal yoyakuCd);
 
+        /// <summary>
+        /// 予約時刻を取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>予約時刻</returns>
+        string GetTmYotei(decimal yoyakuCd);
     }
 }

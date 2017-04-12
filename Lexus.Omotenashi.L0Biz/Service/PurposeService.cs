@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (cdYoyaku != 0)
             {
 
-                TVWL101TDTO reservDto = ServiceContext.PurposeService.GetReservationInfo(cdYoyaku);
+                TVWL101TDTO reservDto = DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
                 if (cdRtt == 0)
                 {
                     // 予約登録
@@ -175,13 +175,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 予約情報を取得します。
+        /// 予約年月日を取得します。
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        /// <returns>来店予定リストDTO</returns>
-        public TVWL101TDTO GetReservationInfo(decimal yoyakuCd)
+        /// <returns>予約年月日</returns>
+        public string GetDtYoyaku(decimal yoyakuCd)
         {
-            return DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+            var dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+
+            return dto.DtYoyaku;
+        }
+
+        /// <summary>
+        /// 予約時刻を取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>予約時刻</returns>
+        public string GetTmYotei(decimal yoyakuCd)
+        {
+            var dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+
+            return dto.TmYotei;
         }
         #endregion
 

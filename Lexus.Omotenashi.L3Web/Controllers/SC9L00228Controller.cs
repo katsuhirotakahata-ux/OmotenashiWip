@@ -6,9 +6,6 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -134,6 +131,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // データ取得
             var model = new SC9L00228Model();
+
+            if (yoyakuId != 0)
+            {
+                // 予約時間取得
+                model.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(yoyakuId);
+                model.TmYotei = l0Context.PurposeService.GetTmYotei(yoyakuId);
+                model.OldDtYoyaku = model.DtYoyaku;
+                model.OldTmYotei = model.TmYotei;
+            }
+
             model.MokutekiMasterList = l0Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
             model.OtherMokutekiMasterList = l0Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
             model.TimeInterval = l0Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
@@ -167,13 +174,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
-                this.Context.Start();
+                l0Context.Start();
                 // データ登録
-                l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
+                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, model.PurposeList);
+                // TODO:ご用命の登録時の予約IDについて、要件等
+                if (newCdYoyaku != 0)
+                {
+                    model.GoyomeiList.CdYoyaku = newCdYoyaku;
+                }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
-                this.Context.Success();
+
+                l0Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -201,10 +214,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                Context.Start();
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                l0Context.Start();
                 l0Context.ReceptionService.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
-                Context.Success();
+                l0Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return "OK";

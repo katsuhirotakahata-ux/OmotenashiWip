@@ -2,7 +2,6 @@
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 using Newtonsoft.Json;
 using System;
 using System.Diagnostics;
@@ -135,12 +134,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             if (yoyakuId != 0)
             {
                 // 予約時間取得
-                TVWL101TDTO dto = l0Context.PurposeService.GetReservationInfo(yoyakuId);
-
-                model.DtYoyaku = dto.DtYoyaku;
-                model.TmYotei = dto.TmYotei;
-                model.OldDtYoyaku = dto.DtYoyaku;
-                model.OldTmYotei = dto.TmYotei;
+                model.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(yoyakuId);
+                model.TmYotei = l0Context.PurposeService.GetTmYotei(yoyakuId);
+                model.OldDtYoyaku = model.DtYoyaku;
+                model.OldTmYotei = model.TmYotei;
             }
 
             model.MokutekiMasterList = l0Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
