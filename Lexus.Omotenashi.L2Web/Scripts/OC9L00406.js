@@ -149,7 +149,7 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
           mT = Du.position().top;
           pP = Math.round((sT - mT) / dr_ans_h);
           pT = (sT - mT) % dr_ans_h;
-          At = 2;
+          At = 200;
 
           //スクロールスキップ
           if(Ft == 1){
