@@ -637,7 +637,7 @@ namespace Lexus.Omotenashi.L0DbAccess
            sb.AppendLine("     AND L315T.CD_TENPO    = :CD_TENPO              ");
            sb.AppendLine("     AND L315T.DD_WASHPLAN = :DD_WASHPLAN           ");
            sb.AppendLine("     AND L315T.KB_DELETE   = :KB_DELETE             ");
-           sb.AppendLine("     AND L240V.CD_UKEST    = :CD_UKEST              ");
+           sb.AppendLine("     AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN  ) ");
            sb.AppendLine("   GROUP BY L315T.CD_KAISYA , L315T.CD_TENPO        ");
 
            using (DbCommand cmd = Connection.CreateCommand())
@@ -649,6 +649,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                cmd.Add(":DD_WASHPLAN", ddTarget);
                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                cmd.Add(":CD_UKEST", L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE);
+               cmd.Add(":CD_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
                cmd.Add(":KB_LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
                cmd.Add(":KB_LINK_SMB", L3Constant.DB.KB_LINK.SMB);
 
