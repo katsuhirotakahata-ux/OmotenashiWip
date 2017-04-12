@@ -477,6 +477,13 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         public VehicleWashNumberModel GetVehicleWashNumber(string cdKaisya, string cdTenpo)
         {
 
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
             var ret = new VehicleWashNumberModel();
 
             WASH_ANDON_DTO andon = this.DbContext.VehicleWash.GetWashAndon(cdKaisya, cdTenpo, DateTime.Now.ToString("yyyyMMdd"));
