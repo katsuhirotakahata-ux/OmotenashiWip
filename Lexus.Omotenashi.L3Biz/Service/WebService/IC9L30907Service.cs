@@ -126,19 +126,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<IC9L30907CarWashInfoData> list = new List<IC9L30907CarWashInfoData>();
             foreach(var item in dto){
                 IC9L30907CarWashInfoData newItem = new IC9L30907CarWashInfoData();
-                newItem.CD_VCL = item.CdVcl.ToString();
-                newItem.CD_RTT = item.RttId.ToString();
+                newItem.CD_VCL = item.cdVcl.ToString();
+                newItem.CD_RTT = item.rttId.ToString();
                 newItem.CD_STATUS = "";
-                newItem.KN_OKYAKUSE = item.CustmrSei;
-                newItem.KN_OKYAKUME = item.CustmrMei;
-                newItem.KN_SIYOSEI = item.UserSei;
-                newItem.KN_SIYOMEI = item.UserMei;
-                newItem.DT_SAGYOKAISI = item.WorkStartTime.ToString("HHmm");
-                newItem.DT_SAGYOKANRYO = item.WorkEndTime.ToString("HHmm");
-                newItem.MJ_SYAMEI = item.Model;
-                newItem.MJ_COLOR = item.Color;
-                newItem.NO_NOSEIRI = item.AddNumber;
-                newItem.MJ_RYUUI = item.Ryui;
+                newItem.KN_OKYAKUSE = item.custmrSei;
+                newItem.KN_OKYAKUME = item.custmrMei;
+                newItem.KN_SIYOSEI = item.userSei;
+                newItem.KN_SIYOMEI = item.userMei;
+                newItem.DT_SAGYOKAISI = item.workStartTime.ToString("HHmm");
+                newItem.DT_SAGYOKANRYO = item.workEndTime.ToString("HHmm");
+                newItem.MJ_SYAMEI = item.model;
+                newItem.MJ_COLOR = item.color;
+                newItem.NO_NOSEIRI = item.addNumber;
+                newItem.MJ_RYUUI = item.ryui;
                 newItem.MJ_SNTAGYME = item.Sntagyme;    // 受付時その他ご用命
                 newItem.FG_SITSUSEISO = item.InteriorOnly;
                 newItem.FG_SERVICE = item.FgService;    // サービス判断フラグ
@@ -176,19 +176,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
             foreach (var item in dto)
             {
                 IC9L30907WipeUpInfoData newItem = new IC9L30907WipeUpInfoData();
-                newItem.CD_VCL = item.CdVcl.ToString();
-                newItem.CD_RTT = item.RttId.ToString();
+                newItem.CD_VCL = item.cdVcl.ToString();
+                newItem.CD_RTT = item.rttId.ToString();
                 newItem.CD_STATUS = "";
-                newItem.KN_OKYAKUSE = item.CustmrSei;
-                newItem.KN_OKYAKUME = item.CustmrMei;
-                newItem.KN_SIYOSEI = item.UserSei;
-                newItem.KN_SIYOMEI = item.UserMei;
-                newItem.DT_SAGYOKAISI = item.WorkStartTime.ToString("HHmm");
-                newItem.DT_SAGYOKANRYO = item.WorkEndTime.ToString("HHmm");
-                newItem.MJ_SYAMEI = item.Model;
-                newItem.MJ_COLOR = item.Color;
-                newItem.NO_NOSEIRI = item.AddNumber;
-                newItem.MJ_RYUUI = item.Ryui;
+                newItem.KN_OKYAKUSE = item.custmrSei;
+                newItem.KN_OKYAKUME = item.custmrMei;
+                newItem.KN_SIYOSEI = item.userSei;
+                newItem.KN_SIYOMEI = item.userMei;
+                newItem.DT_SAGYOKAISI = item.workStartTime.ToString("HHmm");
+                newItem.DT_SAGYOKANRYO = item.workEndTime.ToString("HHmm");
+                newItem.MJ_SYAMEI = item.model;
+                newItem.MJ_COLOR = item.color;
+                newItem.NO_NOSEIRI = item.addNumber;
+                newItem.MJ_RYUUI = item.ryui;
                 newItem.MJ_SNTAGYME = item.Sntagyme;    // 受付時その他ご用命
                 newItem.FG_SERVICE = item.FgService;    // サービス判断フラグ
                 list.Add(newItem);
