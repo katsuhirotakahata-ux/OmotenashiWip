@@ -730,7 +730,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND (     L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT -- 01:待ち           ");
             sb.AppendLine("        OR ( L313T.CD_WASHSTAT = :CD_WASHSTAT_WORK AND L313T.CD_WASHSYAIN = :CD_WASHSYAIN) ) -- 10:作業中 ");
             sb.AppendLine("   AND L315T.CD_RTT IS NOT NULL                                                                           ");
-            sb.AppendLine("   AND L240V.CD_UKEST          = :CD_UKEST -- 30:受付完了                                                 ");
+            sb.AppendLine("   AND L240V.CD_UKEST IN (:CD_UKEST , :CD_TAITEN  )  -- 30:受付完了 or 60:退店                                                 ");
             switch (kbTanmatsu)
             {
                 case "0":
@@ -753,6 +753,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_WASHSTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
                 cmd.Add(":CD_WASHSYAIN", syainCd);
                 cmd.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+                cmd.Add(":CD_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
                 cmd.Add(":CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
                 cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
                 cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
