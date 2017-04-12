@@ -103,14 +103,15 @@ $(function () {
         // アンドン更新
         ReloadAndonArea();
 
+        // 店内アンドン更新
+        ReloadInStoreArea();
+
         // 顔認証更新
         ReloadFaceArea(false);
 
         // 洗車待ち時間更新
         ReloadCarWaitTime();
 
-        // 店内アンドン更新
-        ReloadInStoreArea();
 
         // 通知ID毎の各エリアのリロード有無を設定
         tutiSetting['2100'] = "0,0,1,0,0,0,1,0";

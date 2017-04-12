@@ -743,6 +743,9 @@
     <Content Include="Image\SC9L20115\hituchi.png" />
     <Content Include="Image\SC9L20115\hituchiDisable.png" />
     <Content Include="Image\SC9L20115\hurryup.png" />
+    <Content Include="Image\SC9L20115\ico_lounge1.png" />
+    <Content Include="Image\SC9L20115\ico_lounge2.png" />
+    <Content Include="Image\SC9L20115\ico_lounge4.png" />
     <Content Include="Image\SC9L20115\infoicon.png" />
     <Content Include="Image\SC9L20115\infoIconBirthday.png" />
     <Content Include="Image\SC9L20115\infoIconBirthday_s2.png" />

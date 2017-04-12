@@ -38,9 +38,9 @@ body {
 
 #InStoreInformationAndonArea{
     position: absolute;
-    left: 800px;
+    left: 780px;
     top: 10px;
-    width: 760px;
+    width: 800px;
     height: 150px;
 }
 
@@ -106,16 +106,17 @@ andon */
 .inStoreInfoAndon{
     background-image:url("../Image/SC9L20115/inStoreInfoAndonBox.png"); 
     background-repeat: no-repeat;
-    background-size: 760px 150px;
+    background-size: 800px 150px;
     position: absolute;
     left: 0px;
     top: 0px;
-    max-width: 760px;
+    max-width: 800px;
     height: 150px;
+    border-radius: 5px;
 }
 
 .inStoreInfoAndonHeader{
-    width: 210px;
+    width: 195px;
     height: 150px; 
     margin-bottom: 0px;
     display: -ms-flexbox;
@@ -127,26 +128,41 @@ andon */
 }
 
 .inStoreInfoAndonHeaderTitle {
-    width:210px;
+    width: 195px;
     height: 40px; 
     line-height: 40px;
     text-align: center;
-    margin-top: 20px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
     font-size: 22px;
 }
 
 .inStoreInfoAndonHeaderVal {
-    width:210px;
-    height: 27px; 
-    line-height: 27px;
+    width:195px;
+    height: 36px; 
+    line-height: 36px;
     text-align: center;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-    font-size: 20px;
+    font-size: 24px;
+    padding-top: 3px;
+}
+
+.inStoreInfoAndonHeaderValLine{
+    width:185px;
+    height: 36px; 
+    line-height: 36px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 24px;
+    border-top-width: 1px;
+    border-top-color: #646464;
+    border-top-style: solid;
+    margin-left: 5px;
+    margin-right: 5px;
+    padding-top: 3px;
 }
 
 .inStoreInfoAndonBody {
-    width: 135px;
+    width: 150px;
     height: 150px; 
     margin-bottom: 0px;
     display: -ms-flexbox;
@@ -154,33 +170,38 @@ andon */
     -ms-flex-direction: column;
     -webkit-flex-direction: column;
     flex-direction: column;
-    background-image:url("../Image/SC9L20115/CarWashWaitTime.png"); 
-    background-repeat: no-repeat;
-    background-size: 132px 122px;
-    margin-top: 20px;
     float: left;
 }
 
-.inStoreInfoAndonBody:last-child {
-  margin-right: 10px;
-}
 
 .inStoreInfoAndonBodyTitle {
-    width: 135px;
+    width: 155px;
     height: 40px; 
-    line-height: 43px;
+    line-height: 40px;
     text-align: center;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-    font-size: 22px;
+    font-size: 24px;
 }
 
 .inStoreInfoAndonBodyVal {
-    width: 135px;
-    height: 27px; 
-    line-height: 27px;
+    width: 155px;
+    height: 36px; 
+    line-height: 36px;
     text-align: center;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-    font-size: 20px;
+    font-size: 24px;
+}
+
+.inStoreInfoAndonBodyValLine{
+    width: 155px;
+    height: 36px; 
+    line-height: 36px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 24px;
+    border-top-width: 1px;
+    border-top-color: #646464;
+    border-top-style: solid;
 }
 
 .inStoreInfoAndonBodyFull {
@@ -188,9 +209,10 @@ andon */
 }
 
 .inStoreInfoAndonBodyRow1 {
-    height: 80px;
-    line-height: 80px;
-    font-size: 40px;
+    height: 110px;
+    line-height: 110px;
+    font-size: 60px;
+    font-weight: bold;
 }
 
 .visitNotifyAndon{

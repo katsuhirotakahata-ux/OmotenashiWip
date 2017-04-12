@@ -557,7 +557,7 @@ $(function() {
       $('.reservation-chip').hide();
       for (var i = 0; i < SC9L10101.reservationList.length; i++) {
         var item = SC9L10101.reservationList[i];
-        if (item.CdMokuteki == optionText) {
+        if (item.CdMokutekis.indexOf(optionText) != -1) {
           $('#' + item.CdYoyaku).show();
         }
       }

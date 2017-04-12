@@ -320,5 +320,17 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("DT_KOSIN")]
         public DateTime DtKosin { get; set; }
+
+        /// <summary>
+        /// 来店目的分類_複数
+        /// </summary>
+        [Column("CD_MOKUTEKIS")]
+        public string CdMokutekis { get; set; }
+
+        /// <summary>
+        /// 来店目的分類_複数
+        /// </summary>
+        [Column("KB_MOKUTEKIS")]
+        public string KbMokutekis { get; set; }
     }
 }
