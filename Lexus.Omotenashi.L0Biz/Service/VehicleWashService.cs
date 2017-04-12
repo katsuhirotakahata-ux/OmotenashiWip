@@ -152,7 +152,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             ret.WashStartTime = DateTime.Now.AddMinutes(washWaitTime);
 
             ret.WashEndTime = DateTime.Now.AddMinutes(washWaitTime);
-            ret.WashEndTime = ret.WashEndTime.Add(ts); 
+            ret.WashEndTime = ret.WashEndTime.Add(ts);
+
+            ret.WashEndTime = (ret.WashEndTime.Day == DateTime.Now.Day) ? ret.WashEndTime : DateTime.Today.AddDays(1).AddSeconds(-1);
             
             return ret;
 
