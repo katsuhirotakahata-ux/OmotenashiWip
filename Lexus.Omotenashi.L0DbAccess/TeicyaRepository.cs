@@ -296,14 +296,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_THUYO", thuyoKb);
             cmd.Add(":CD_DRINK", drinkCd);
             cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
-            //if (string.IsNullOrEmpty(drinkCd2))
-            //{
-            //    cmd.Add(":CD_DRINK2", DBNull.Value);
-            //}
-            //else
-            //{
-            //    cmd.Add(":CD_DRINK2", drinkCd2);
-            //}
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
