@@ -88,6 +88,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// ドリンクID
         /// </summary>
         public string DrinkId { get; set; }
+
+        /// <summary>
+        /// ドリンクID2(呈茶2個目)
+        /// </summary>
+        public string DrinkId2 { get; set; }
     }
 
     /// <summary>
@@ -311,11 +316,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (UpdateVisitorStatus(cp.cdKaisya, cp.cdTenpo, arg, arg.CustomerTeicyaInfoArray[i]) == 0)
                 {
                     throw new ApplicationException(
-                        string.Format("DB  Update Err (AC9L30310 UpdateVisitorStatus kaisyaCd:'{0}' tenpoCd:'{1}' rttCd:'{2}' cstmrCd:'{3}' drinkCd:'{4}'"
-                                         , cp.cdKaisya, cp.cdTenpo, arg.RttCd, arg.CustomerTeicyaInfoArray[i].CstmrCd, arg.CustomerTeicyaInfoArray[i].DrinkId));
+                        string.Format("DB  Update Err (AC9L30310 UpdateVisitorStatus kaisyaCd:'{0}' tenpoCd:'{1}' rttCd:'{2}' cstmrCd:'{3}' drinkCd:'{4}' drinkCd2:'{5}'"
+                                         , cp.cdKaisya, cp.cdTenpo, arg.RttCd, arg.CustomerTeicyaInfoArray[i].CstmrCd, arg.CustomerTeicyaInfoArray[i].DrinkId, arg.CustomerTeicyaInfoArray[i].DrinkId2));
                 }
 
                 // 呈茶実績履歴を追加する
+                Log.Trace(string.Format("CstmrCd:'{0}' DrinkId:'{1}' DrinkId2:'{2}'", arg.CustomerTeicyaInfoArray[i].CstmrCd, arg.CustomerTeicyaInfoArray[i].DrinkId, arg.CustomerTeicyaInfoArray[i].DrinkId2));
                 InsertTeicyaActualHistory(cp.cdKaisya, cp.cdTenpo, arg, arg.CustomerTeicyaInfoArray[i], nextSeq, tAreaCd, tableNoCd);
             }
 
@@ -403,7 +409,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ServingResultInfo sr, CustomerTeicyaInfo ci)
         {
             int ret = this.DbContext.TeicyaRepository.UpdateVisitorStatus(kaisyaCd, tenpoCd,
-                sr.RttCd, ci.CstmrCd, ci.HuyoKbn, ci.DrinkId);
+                sr.RttCd, ci.CstmrCd, ci.HuyoKbn, ci.DrinkId, ci.DrinkId2);
 
             return ret;
         }
@@ -419,7 +425,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ServingResultInfo sr, CustomerTeicyaInfo ci, int nextSeq, string tAreaCd, string tableNoCd)
         {
             int ret = this.DbContext.TeicyaRepository.InsertTeicyaActualHistory(kaisyaCd, tenpoCd,
-                sr.RttCd, ci.CstmrCd, ci.DrinkId, tAreaCd, tableNoCd, nextSeq, sr.RchipNo);
+                sr.RttCd, ci.CstmrCd, ci.DrinkId, tAreaCd, tableNoCd, nextSeq, sr.RchipNo, ci.DrinkId2);
         }
 
         /// <summary>
