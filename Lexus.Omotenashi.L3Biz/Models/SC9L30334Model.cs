@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.FgNew = visitor.FgNew;
                     data.DispName = this.GetDispName(visitor.KnOkyakuse, visitor.KnOkyakume, visitor.KjOkyaku, visitor.KnSiyosei, visitor.KnSiyomei, visitor.KjSiyo, visitor.FgNew, visitor.KbOnaji);
                     data.KjTanscmei = visitor.KjTanscmei;
-                    data.MJSyamei = Util.GetShortenVehicleModelName(visitor.MjSyasyu);
+                    data.MJSyamei = visitor.MjSyasyu;
                     data.MJColor = visitor.MjColor;
                     data.MJSyasyu = !string.IsNullOrEmpty(data.MJSyamei) && !string.IsNullOrEmpty(data.MJColor) ? data.MJSyamei + " " + "(" + data.MJColor + ")" : "" ;
                     data.KjRikusim = visitor.KjRikusim;

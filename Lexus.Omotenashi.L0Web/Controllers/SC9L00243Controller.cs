@@ -183,7 +183,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
                 var data = JsonConvert.DeserializeObject<SC9L00243Model>(str);
 
-                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.Teicya.Okonomi) > 230)
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(data.Teicya.Okonomi) > 250)
                 {
                     return Json(new { ResultCode = "9999", Message = Message[Msg.MSG00243001] });
                 }
@@ -273,11 +273,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // PUSH送信
                 Dictionary<string, string> pushParams = new Dictionary<string, string>();
-                if (data.ModeC != MODE_EDIT)
-                {
-                    SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
-                }
-                else
+                SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+
+                if (data.ModeC == MODE_EDIT)
                 {
                     pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
                     pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);

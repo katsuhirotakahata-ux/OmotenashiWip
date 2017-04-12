@@ -54,27 +54,27 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                   @"-- 退店客リスト画面(SC9L30334)
                   SELECT
-                    L310T.CD_RTT,       -- 来店通知ID
-                    L310T.NO_RCHIP,     -- チップNO
-                    L310T.CD_CSTMR,     -- 顧客ID
-                    L240V.DT_UKETSIKE,  -- 受付日時
-                    L240V.KB_ONAJI,     -- お名前（同じフラグ）
-                    L240V.KN_OKYAKUSE,  -- お名前（お客様姓)
-                    L240V.KN_OKYAKUME,  -- お名前（お客様名)
-                    L240V.KJ_OKYAKUM,   -- お名前（お客様名漢字)
-                    L240V.KN_SIYOSEI,   -- お名前（使用者姓)
-                    L240V.KN_SIYOMEI,   -- お名前（使用者名)
-                    L240V.KJ_SIYOM,     -- お名前（使用者名漢字)
-                    L240V.FG_NEW,       -- お名前（新規フラグ）
-                    L240V.KJ_TANSCMEI,  -- 担当SC名
-                    L240V.MJ_SYASYU,    -- 車名
-                    L240V.MJ_COLOR,     -- カラー名称
-                    L240V.KJ_RIKUSIM,   -- 登録NO（陸支名称）
-                    L240V.KB_NOSYASYU,  -- 登録NO（車種区分）
-                    L240V.CD_NOGYOTAI,  -- 登録NO（業態コード）
-                    L240V.NO_NOSEIRI,   -- 登録NO（整理番号）
-                    L240V.MJ_UMOKUTEKI, -- 受付時来店目的名称
-                    L310T.DD_TAITEN     -- 退店時間
+                    L310T.CD_RTT,                       -- 来店通知ID
+                    L310T.NO_RCHIP,                     -- チップNO
+                    L310T.CD_CSTMR,                     -- 顧客ID
+                    L240V.DT_UKETSIKE,                  -- 受付日時
+                    L240V.KB_ONAJI,                     -- お名前（同じフラグ）
+                    L240V.KN_OKYAKUSE,                  -- お名前（お客様姓)
+                    L240V.KN_OKYAKUME,                  -- お名前（お客様名)
+                    L240V.KJ_OKYAKUM,                   -- お名前（お客様名漢字)
+                    L240V.KN_SIYOSEI,                   -- お名前（使用者姓)
+                    L240V.KN_SIYOMEI,                   -- お名前（使用者名)
+                    L240V.KJ_SIYOM,                     -- お名前（使用者名漢字)
+                    L240V.FG_NEW,                       -- お名前（新規フラグ）
+                    L240V.KJ_TANSCMEI,                  -- 担当SC名
+                    TRIM(L240V.MJ_SYASYU) MJ_SYASYU,    -- 車種
+                    L240V.MJ_COLOR,                     -- カラー名称
+                    L240V.KJ_RIKUSIM,                   -- 登録NO（陸支名称）
+                    L240V.KB_NOSYASYU,                  -- 登録NO（車種区分）
+                    L240V.CD_NOGYOTAI,                  -- 登録NO（業態コード）
+                    L240V.NO_NOSEIRI,                   -- 登録NO（整理番号）
+                    L240V.MJ_UMOKUTEKI,                 -- 受付時来店目的名称
+                    L310T.DD_TAITEN                     -- 退店時間
                   FROM
                     TVWL310T L310T
                   LEFT JOIN TVWL240V L240V
