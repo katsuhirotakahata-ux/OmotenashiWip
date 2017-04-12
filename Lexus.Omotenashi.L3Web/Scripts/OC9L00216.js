@@ -79,7 +79,7 @@ OC9L00216.Get = function () {
     var customerInfo = parent.GetCustomerList();
 
     // 取得確認ログ
-    Common.traceLog("Load: " + OC9L00216.FormatCustomerInfo(customerInfo));
+    //Common.traceLog("Load: " + OC9L00216.FormatCustomerInfo(customerInfo));
 
     return customerInfo;
 };
@@ -91,7 +91,7 @@ OC9L00216.GetTeitya = function () {
     var t = $.ajax({
         url: OC9L00216.controllerPath + '/GetTeityaMasterInfo?cdkaisya=' + OC9L00216.kaisyaCd + '&cdtenpo=' + OC9L00216.tenpoCd,
         type: 'GET',
-        async: true,
+        async: false,
         success: function (data) {
             // 呈茶リストをセット
             OC9L00216.teityaInfo = data;
