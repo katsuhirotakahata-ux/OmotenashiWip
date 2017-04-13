@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 }
             }
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(0, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, 0, 1);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(0, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm, 0, 1);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, 0, 0);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 

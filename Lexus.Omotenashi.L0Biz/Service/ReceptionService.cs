@@ -431,7 +431,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 来店目的が洗車/サービス以外の場合
                 // 無料洗車をキャンセルする
-                this.CarWashReservationCancel(cdKaisya, cdTenpo, raitenTutiId, string.Empty);
+                this.CarWashReservationCancel(cdKaisya, cdTenpo, raitenTutiId, string.Empty, true);
             }
             else
             {

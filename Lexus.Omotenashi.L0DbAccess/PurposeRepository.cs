@@ -540,11 +540,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_VCL", cdVcl);
                 command.Add(":CD_CSTMR", cdCstmr);
                 command.Add(":DT_RAITEN", dtRaiten);
-                command.Add(":KB_DELETE", "0");
 
                 this.Fill(dt, command);
 
-                CommonUtil.SetDTOValueFromDataTable(list, dt);
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
             }
 
             return list;

@@ -147,7 +147,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             model.TimeInterval = l0Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
             model.PurposeList = l0Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 1, 1);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, model.DtYoyaku, model.TmYotei, 1, 1);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
 
@@ -179,9 +179,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // データ登録
                 var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, model.PurposeList);
                 // TODO:ご用命の登録時の予約IDについて、要件等
-                if (newCdYoyaku != 0)
+                if (model.PurposeList != null)
                 {
-                    model.GoyomeiList.CdYoyaku = newCdYoyaku;
+                    model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
+                    model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
                 }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);

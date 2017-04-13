@@ -253,6 +253,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
             companyName = companyName.Replace("(ｷ)", "");
             companyName = companyName.Replace("(ｷｮｳ)", "");
 
+            // 全角半角スペースを削除
+            companyName = companyName.TrimStart();
+            companyName = companyName.TrimEnd();
             return companyName;
         }
     }

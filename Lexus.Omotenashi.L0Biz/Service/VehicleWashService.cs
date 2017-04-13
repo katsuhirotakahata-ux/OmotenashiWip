@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L0Biz.Service {
     /// <summary>
@@ -152,7 +153,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             ret.WashStartTime = DateTime.Now.AddMinutes(washWaitTime);
 
             ret.WashEndTime = DateTime.Now.AddMinutes(washWaitTime);
-            ret.WashEndTime = ret.WashEndTime.Add(ts); 
+            ret.WashEndTime = ret.WashEndTime.Add(ts);
+
+            ret.WashEndTime = (ret.WashEndTime.Day == DateTime.Now.Day) ? ret.WashEndTime : DateTime.Today.AddDays(1).AddSeconds(-1);
             
             return ret;
 
@@ -519,6 +522,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
         {
 
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
+
             string targetDate = DateTime.Now.ToWashPlan();
             List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
 
@@ -561,6 +567,8 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 CdStatus = row.cstmrInfo.cdWashStat,
                 FgExpress = row.cstmrInfo.fgExpress
             }).ToList();
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         /// <summary>
@@ -568,6 +576,9 @@ namespace Lexus.Omotenashi.L0Biz.Service {
         /// </summary>
         public List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
         {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
+
             string targetDate = DateTime.Now.ToWashPlan();
             List<WashInfoDTO> list = DbContext.VehicleWash.GetWipeInfoList(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
             
@@ -611,6 +622,8 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 CdStatus = row.cstmrInfo.cdWashStat,
                 FgExpress = row.cstmrInfo.fgExpress
             }).ToList();
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         #endregion

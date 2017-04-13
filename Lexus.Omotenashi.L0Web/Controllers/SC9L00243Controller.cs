@@ -358,7 +358,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
-            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, null, null, (modeG == "2") ? 1 : 0);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
 

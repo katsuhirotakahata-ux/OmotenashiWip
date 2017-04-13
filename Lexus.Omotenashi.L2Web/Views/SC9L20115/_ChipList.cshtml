@@ -355,9 +355,10 @@
       OpenDetail($(this).parents(".visitChip"));
     });
 
-    visitChips.on('RightSwipeComp', function () {
-      ReceptionComplete($(this).parents(".visitChip"));
-    });
+        // UT-197：暫定対応
+        //visitChips.on('RightSwipeComp', function () {
+        //    ReceptionComplete($(this).parents(".visitChip"));
+        //});
   });
 
   function carPicReload(e, p) {

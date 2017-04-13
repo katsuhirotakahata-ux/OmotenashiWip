@@ -127,7 +127,9 @@ SC9L00227.callBackSC9L00228Regist = function() {
     SC9L00227.tenpoCd,
     SC9L00227.cstmrCd,
     SC9L00227.vclCd,
-    SC9L00227.yoyakuId);
+    SC9L00227.yoyakuDt,
+    SC9L00227.yoteiTm
+    );
 };
 
 /**
