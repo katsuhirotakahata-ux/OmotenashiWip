@@ -629,6 +629,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL106TDTO dto = new TVWL106TDTO();
             dto.DtYoyaku = purpose.DdRaiten;
             dto.TmYotei = purpose.TmRaiten;
+            dto.DtRaiten = purpose.DdRaiten;
             dto.CdMokuteki = purpose.CdMokuteki;
             dto.DdHkyotei = purpose.DdPModori;
             dto.TmHkyotei = purpose.TmPModori;
@@ -655,12 +656,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (KB_DELETE_DEL.Equals(dto.KbDelete))
                 {
                     // 削除
-                    DbContext.VisitPurposeInfo.DeleteVisitPurpose(dto.CdYoyaku);
+                    int ret = DbContext.VisitPurposeInfo.DeleteVisitPurpose(dto.CdYoyaku);
+                    if (ret == 0)
+                    {
+                        // 更新件数が0件であれば、予約予定リストからコピー
+                        DbContext.VisitPurposeInfo.CopyVisitPurpose(dto.CdYoyaku, dto.DtRaiten);
+                        // 再更新
+                        DbContext.VisitPurposeInfo.DeleteVisitPurpose(dto.CdYoyaku);
+                    }
                 }
                 else
                 {
                     // 更新
-                    DbContext.VisitPurposeInfo.UpdatetVisitPurposeForEdit(dto);
+                    int ret = DbContext.VisitPurposeInfo.UpdatetVisitPurposeForEdit(dto);
+                    if (ret == 0)
+                    {
+                        // 更新件数が0件であれば、予約予定リストからコピー
+                        DbContext.VisitPurposeInfo.CopyVisitPurpose(dto.CdYoyaku, dto.DtRaiten);
+                        // 再更新
+                        DbContext.VisitPurposeInfo.UpdatetVisitPurposeForEdit(dto);
+                    }
                 }
             }
         }

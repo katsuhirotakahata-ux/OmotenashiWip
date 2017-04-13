@@ -187,6 +187,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>処理結果</returns>
         public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
         {
+            DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
+
             return 0;
         }
 
