@@ -195,7 +195,7 @@ SC9L40102.SetPop = function (index) {
     $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));
     $('#popup .chip-carinfo-number02').text(item.addNumber || '');
     $('#popup .chip-status-state').text((item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || ''));
-    $('#popup .chip-status-time span').text(SC9L40102.GetTime(item.Hikiwatasi));
+    $('#popup .chip-status-time span').text(SC9L40102.FormatTime(item.Hikiwatasi));
     $('#popup .chip-consideration').html(SC9L40102.CommaToNewLine(item.ryui));
     $('#popup .chip-order').html(SC9L40102.CommaToNewLine(item.Sntagyme));
     if (item.CdStatus == '01') {
