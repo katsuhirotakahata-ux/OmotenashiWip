@@ -44,5 +44,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>処理結果</returns>
         int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
 
+        /// <summary>
+        /// 洗車来店から洗車へ
+        /// </summary>
+        /// <param name="CdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        int ChangePurposeCarWashVisit(decimal CdYoyaku, decimal cdRtt);
     }
 }

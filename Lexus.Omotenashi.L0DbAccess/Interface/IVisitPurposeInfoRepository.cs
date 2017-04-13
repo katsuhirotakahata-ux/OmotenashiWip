@@ -91,11 +91,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         DataTable GetVisitPurposeDataFromView(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
 
         /// <summary>
-        /// 来店目的[洗車来店]を作成
+        /// 洗車来店の来店予定リストから来店目的情報ワークへコピー
         /// </summary>
-        /// <param name="cdRtt">来店通知ID</param>
-        /// <returns>処理結果</returns>
-        int CreateVisitPurposeCarWashVisit(decimal cdRtt);
+        /// <param name="cdYoyaku">予約コード</param>
+        /// <returns>来店目的情報</returns>
+        int CopyBookToVisitPurposeData(decimal cdYoyaku);
+
 
         /// <summary>
         /// 来店目的ワークを来店予定リストにマージする
