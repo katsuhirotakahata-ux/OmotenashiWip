@@ -1384,12 +1384,15 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             if (!Directory.Exists(folderPath))
                 Directory.CreateDirectory(@folderPath);
 
+
+
+
             // ファイル名
-            string fileName = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd_HH") + "_WashPlan.txt");
+            string fileName = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd_HH00") + "_WashPlan.txt");
             try
             {
-                // ファイルに書き込む
-                using (var evidence = new StreamWriter(fileName, true))
+                 // ファイルに書き込む
+                using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                 {
                     evidence.WriteLine(string.Format("----{0} {1}--------------------------------------------------------------"
                                        , "WashPlan Log Output Start", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.ffff")));
