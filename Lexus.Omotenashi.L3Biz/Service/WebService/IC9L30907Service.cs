@@ -140,8 +140,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 newItem.NO_NOSEIRI = item.addNumber;
                 newItem.MJ_RYUUI = item.ryui;
                 newItem.MJ_SNTAGYME = item.Sntagyme;    // 受付時その他ご用命
-                newItem.FG_SITSUSEISO = item.InteriorOnly;
-                newItem.FG_SERVICE = item.FgService;    // サービス判断フラグ
+                newItem.FG_SITSUSEISO = item.interiorOnly;
+                newItem.FG_SERVICE = item.fgService;    // サービス判断フラグ
                 list.Add(newItem);
             }
 
@@ -190,7 +190,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 newItem.NO_NOSEIRI = item.addNumber;
                 newItem.MJ_RYUUI = item.ryui;
                 newItem.MJ_SNTAGYME = item.Sntagyme;    // 受付時その他ご用命
-                newItem.FG_SERVICE = item.FgService;    // サービス判断フラグ
+                newItem.FG_SERVICE = item.fgService;    // サービス判断フラグ
                 list.Add(newItem);
             }
 
