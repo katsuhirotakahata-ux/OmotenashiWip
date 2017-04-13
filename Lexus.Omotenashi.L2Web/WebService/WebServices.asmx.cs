@@ -1754,6 +1754,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             delRttId.Add(item.CdRtt);
                         }
 
+                        //来店目的ワークテーブルの物理削除
+                        l2ServiceContext.IC9L20141Service.DeleteVisitPurpose(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
+
                         // トランザクション終了[コミット]
                         l2ServiceContext.Success();
 
@@ -1774,9 +1777,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 退店以外の場合
                         // 来店目的の登録処理
                         l2ServiceContext.IC9L20141Service.ResistVisitPurpose(xmlData);
-
-                        //来店目的分類を確認し、洗車でもサービスでもない場合、洗車予約をキャンセル
-                        l2ServiceContext.IC9L20141Service.CheckCarWashCancel(xmlData);
 
                         // トランザクション終了[コミット]
                         l2ServiceContext.Success();
