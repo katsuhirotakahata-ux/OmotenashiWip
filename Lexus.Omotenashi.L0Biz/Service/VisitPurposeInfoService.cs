@@ -188,7 +188,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>処理結果</returns>
         public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
         {
+            // 来店目的ワークから、来店予定リストにマージ
             DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
+
+            // ワークテーブルの削除
+            DbContext.VisitPurposeInfo.DeleteVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr);
 
             return 0;
         }

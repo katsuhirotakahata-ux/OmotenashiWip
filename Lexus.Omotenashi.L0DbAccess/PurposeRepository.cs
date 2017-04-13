@@ -137,6 +137,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND CD_VCL = :CD_VCL "
             + "AND DT_YOYAKU = :DT_YOYAKU "
             + "AND TM_YOTEI = :TM_YOTEI "
+            + "AND KB_DELETE = :KB_DELETE "
             + "ORDER BY CD_MOKUTEKI ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -147,6 +148,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", CdVcl);
             command.Add(":DT_YOYAKU", DtYoyaku ?? string.Empty);
             command.Add(":TM_YOTEI", TmYotei ?? string.Empty);
+            command.Add(":KB_DELETE", "0");
 
             var dt = new DataTable();
             this.Fill(dt, command);
@@ -260,6 +262,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "KB_EXTECARE, "
               + "KB_EXTVIP, "
               + "KB_LYOYAKU, "
+              + "KB_DELETE, "
               + "DT_SAKUSEI, "
               + "DT_KOSIN, "
               + "CD_SKSISYA, "
@@ -304,6 +307,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t101.KB_EXTECARE, "
               + "t101.KB_EXTVIP, "
               + "t101.KB_LYOYAKU, "
+              + "t101.KB_DELETE, "
               + "t101.DT_SAKUSEI, "
               + "t101.DT_SAKUSEI, "
               + "t101.CD_SKSISYA, "
@@ -331,6 +335,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + ":KB_EXTECARE KB_EXTECARE, "
               + ":KB_EXTVIP KB_EXTVIP, "
               + "'1' KB_LYOYAKU, "
+              + "'0' KB_DELETE, "
               + "SYSDATE DT_SAKUSEI, "
               + ":CD_SKSISYA CD_SKSISYA, "
               + ":CD_SKSIKINO CD_SKSIKINO "
@@ -360,7 +365,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":TM_YOTEI", dto.TmYotei ?? string.Empty);
             command.Add(":CD_MOKUTEKI", dto.CdMokuteki ?? string.Empty);
             command.Add(":MJ_MOKUP", dto.MjMokup ?? string.Empty);
-            command.Add(":CD_NYUSYUKKO", dto.CdNyushukko ?? string.Empty); // TODO: 要確認
+            command.Add(":CD_NYUSYUKKO", DBNull.Value);
             command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
             command.Add(":CD_STATUS", "01");
             command.Add(":CD_VCL", dto.CdVcl ?? string.Empty);
@@ -415,6 +420,37 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
 
             this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 来店予定リストを論理削除します。
+        /// </summary>
+        /// <param name="dto">予約予定リストDTO</param>
+        public void DeleteReservation(ReservationDTO dto)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.Append("UPDATE TVWL101T SET ");
+                sql.Append(" DT_YOYAKU = :DT_YOYAKU, ");
+                sql.Append(" TM_YOTEI = :TM_YOTEI, ");
+                sql.Append(" KB_DELETE = :KB_DELETE, ");
+                sql.Append(" DT_KOSIN = SYSDATE, ");
+                sql.Append(" CD_KSNSYA = :CD_KSNSYA, ");
+                sql.Append(" CD_KSNKINO = :CD_KSNKINO ");
+                sql.Append("WHERE CD_YOYAKU = :CD_YOYAKU ");
+
+                command.CommandText = sql.ToString();
+
+                command.Add(":DT_YOYAKU", dto.DtYoyaku ?? string.Empty);
+                command.Add(":TM_YOTEI", dto.TmYotei ?? string.Empty);
+                command.Add(":KB_DELETE", dto.KbDelete);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_YOYAKU", dto.CdYoyaku);
+
+                this.ExecuteNonQuery(command);
+            }
         }
 
         /// <summary>

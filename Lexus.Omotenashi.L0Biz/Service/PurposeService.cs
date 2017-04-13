@@ -203,9 +203,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>予約年月日</returns>
         public string GetDtYoyaku(decimal yoyakuCd)
         {
+            string result = string.Empty;
+            
             var dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
 
-            return dto.DtYoyaku;
+            if (dto != null)
+            {
+                result = dto.DtYoyaku;
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -215,9 +222,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>予約時刻</returns>
         public string GetTmYotei(decimal yoyakuCd)
         {
+            string result = string.Empty;
+
             var dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
 
-            return dto.TmYotei;
+            if (dto != null)
+            {
+                result = dto.TmYotei;
+            }
+
+            return result;
         }
         #endregion
 
@@ -512,15 +526,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (purpose.CdRtt != 0)
                 {
                     // 目的編集
-
-                    // TODO:洗車来店→洗車は、削除と追加を一度に行う
-
-
                     if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
                     {
-                        // 受付完了以前
-                        // 来店目的ワーク更新
-                        UpdateVisitPurposeWork(purpose, cdRtt);
+                        // 洗車来店→洗車は、削除と追加を一度に行う
+                        if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(purpose.CdMokuteki))
+                        {
+                            ServiceContext.VisitPurposeInfo.ChangePurposeCarWashVisit(purpose.CdYoyaku, cdRtt);
+                        }
+                        else
+                        {
+                            // 受付完了以前
+                            // 来店目的ワーク更新
+                            UpdateVisitPurposeWork(purpose, cdRtt);
+                        }
                     }
                     else
                     {
@@ -704,6 +722,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.DdHkyotei = purpose.DdPModori;
             dto.TmHkyotei = purpose.TmPModori;
             dto.MjMem = purpose.MjMem;
+            dto.KbDelete = purpose.KbDelete;
+
+            if (KB_DELETE_DEL.Equals(dto.KbDelete))
+            {
+                // 削除の場合は削除のみ行う
+                DbContext.PurposeRepository.DeleteReservation(dto);
+                return;
+            }
 
             dto.KbExtbirth = "0";
             var yoyakuDate = DateTime.Parse(string.Format("{0}/{1}/{2}",
