@@ -144,6 +144,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 }
                                 purpose.KbDelete = "0";
 
+                                // 待ち外出、戻り時間は来店通知から取得
+                                purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
+                                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                                {
+                                    purpose.DdModori = notifyVisitDto.DdUmodori;
+                                    purpose.TmModori = notifyVisitDto.TmUmodori;
+                                }
+
                                 list.Add(purpose);
                             }
                         }
@@ -477,10 +485,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var purpose in purposeList)
             {
                 // 待ち外出処理（商談、試乗、L利用以外 かつ 削除フラグOFF で実施）
-                if ((L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
+                if (!((L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
                     L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
                     L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
-                    && KB_DELETE_DEL.Equals(purpose.KbDelete))
+                    && KB_DELETE_DEL.Equals(purpose.KbDelete)))
                 {
                     if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                     {
