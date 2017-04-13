@@ -75,6 +75,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateReservationPurpose(ReservationDTO dto);
 
         /// <summary>
+        /// 来店予定リストを論理削除します。
+        /// </summary>
+        /// <param name="dto">予約予定リストDTO</param>
+        void DeleteReservation(ReservationDTO dto);
+
+        /// <summary>
         /// 来店通知の来店目的情報を更新します。
         /// </summary>
         /// <param name="dto"></param>
