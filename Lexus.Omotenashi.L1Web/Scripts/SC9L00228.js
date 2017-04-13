@@ -469,20 +469,25 @@ SC9L00228.initPurposeButton = function(data) {
  * @param {Object} purposeList - 来店目的情報リスト
  */
 SC9L00228.setPurposeData = function(purposeList) {
-  var firstClass = null;
+    var firstClass = null;
+    var firstIndex = null;
   for (var i = 0; i < purposeList.length; i++) {
     var purposeClass = SC9L00228.getPurposeClass(purposeList[i].CdMokuteki);
     if (purposeClass) {
       SC9L00228.showPurposePanel(purposeClass);
       SC9L00228.setPurposeDataTo(purposeClass, purposeList[i]);
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.ACTIVE_CLASS);
+      var index = SC9L00228.getPurposeIndex(purposeClass);
+      SC9L00228.mokutekiSortList.push(index);
       if (!firstClass) {
-        firstClass = purposeClass;
+          firstClass = purposeClass;
+          firstIndex = index;
       }
     }
   }
   if (firstClass) {
-    SC9L00228.showPurposePanel(purposeClass);
+      SC9L00228.showPurposePanel(firstClass);
+      SC9L00228.setPurposeButton(firstIndex);
   }
 };
 
@@ -660,15 +665,31 @@ SC9L00228.selectPurpose = function(purposeClass) {
     if (SC9L00228.isInputedPurposeData(purposeClass)) {
       SC9L00228.confirmDialog('削除確認', '入力されているデータを削除しますか？',
         function() {
-          btn.removeClass(SC9L00228.ACTIVE_CLASS);
-          SC9L00228.showPurposePanel('');
+            btn.removeClass(SC9L00228.ACTIVE_CLASS);
+            var index = SC9L00228.getPurposeIndex(purposeClass);
+            SC9L00228.DelMokutekiSortList(index);
+            if (SC9L00228.getPurposePanel(purposeClass).is(":hidden")) {
+                var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
+                SC9L00228.setPurposeButton(displayIndex);
+            } else {
+                var changetPurposeClass = SC9L00228.GetChangePurposeClass(index);
+                SC9L00228.setPurposeButton(SC9L00228.getPurposeIndex(changetPurposeClass));
+                SC9L00228.showPurposePanel(changetPurposeClass);
+            }
         });
       return;
     }
     btn.removeClass(SC9L00228.ACTIVE_CLASS);
-    SC9L00228.DelMokutekiSortList(SC9L00228.getPurposeIndex(purposeClass));
-    SC9L00228.setPurposeButton(purposeClass, btn);
-    SC9L00228.showPurposePanel('');
+    var index = SC9L00228.getPurposeIndex(purposeClass);
+    SC9L00228.DelMokutekiSortList(index);
+    if (SC9L00228.getPurposePanel(purposeClass).is(":hidden")) {
+        var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
+        SC9L00228.setPurposeButton(displayIndex);
+    }else{
+        var changetPurposeClass = SC9L00228.GetChangePurposeClass(index);
+        SC9L00228.setPurposeButton(SC9L00228.getPurposeIndex(changetPurposeClass));
+        SC9L00228.showPurposePanel(changetPurposeClass);
+    }
   } else {
     // 対象の選択
     //if (SC9L00228.isInputedPurposeDataAnother(purposeClass)) {
@@ -684,20 +705,23 @@ SC9L00228.selectPurpose = function(purposeClass) {
     //SC9L00228.clearPurposeCheckAnother(purposeClass);
       btn.addClass(SC9L00228.ACTIVE_CLASS);
       var purposeLength = btn.parents("table").find(".active").length;
+      var index = SC9L00228.getPurposeIndex(purposeClass);
       if (purposeLength > 1) {
-          SC9L00228.setPurposeButton(purposeClass, btn);
+          SC9L00228.setPurposeButton(index);
       }
-      SC9L00228.mokutekiSortList.push(SC9L00228.getPurposeIndex(purposeClass));
+      SC9L00228.mokutekiSortList.push(index);
       
-    SC9L00228.showPurposePanel(purposeClass);
-    SC9L00228.clearPurposeData(purposeClass);
+      SC9L00228.showPurposePanel(purposeClass);
+      SC9L00228.clearPurposeData(purposeClass);
   }
 };
 
-SC9L00228.setPurposeButton = function (purposeClass, btn) {
+/**
+ * ボタンの設定
+ */
+SC9L00228.setPurposeButton = function (index) {
     var prevBtn = false;
     var nextBtn = false;
-    var index = SC9L00228.getPurposeIndex(purposeClass);
     for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
         if (index > SC9L00228.mokutekiSortList[i]) {
             prevBtn = true;
@@ -717,6 +741,9 @@ SC9L00228.setPurposeButton = function (purposeClass, btn) {
     }
 }
 
+/**
+ * 来店目的順番リストにindexを取得
+ */
 SC9L00228.getPurposeIndex = function (purposeClass) {
     for (var i = 0; i < SC9L00228.purposeClassList.length; i++) {
         if (SC9L00228.purposeClassList[i] == purposeClass) {
@@ -725,6 +752,9 @@ SC9L00228.getPurposeIndex = function (purposeClass) {
     }
 }
 
+/**
+ * 来店目的順番リスト削除
+ */
 SC9L00228.DelMokutekiSortList = function (sort) {
     for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
         if (SC9L00228.mokutekiSortList[i] == sort) {
@@ -733,6 +763,75 @@ SC9L00228.DelMokutekiSortList = function (sort) {
         }
     }
 }
+
+/**
+ * 表示中の来店目的を削除の場合、表示の来店目的
+ */
+SC9L00228.GetChangePurposeClass = function (index) {
+    var prevIndex = index;
+    var nextIndex = index;
+    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
+        if (index > SC9L00228.mokutekiSortList[i]) {
+            if (prevIndex < SC9L00228.mokutekiSortList[i] || prevIndex == index) {
+                prevIndex = SC9L00228.mokutekiSortList[i];
+            }
+        } else if (index < SC9L00228.mokutekiSortList[i]) {
+            if (nextIndex > SC9L00228.mokutekiSortList[i] || nextIndex == index) {
+                nextIndex = SC9L00228.mokutekiSortList[i];
+            }
+        }
+    }
+    if (prevIndex == index && nextIndex == index) {
+        return "";
+    } else if (prevIndex < nextIndex && prevIndex != index) {
+        return SC9L00228.purposeClassList[prevIndex];
+    } else {
+        return SC9L00228.purposeClassList[nextIndex];
+    }
+}
+
+/**
+ * 表示中の来店目的
+ */
+SC9L00228.GetDisplayPurposeClass = function () {
+    for (var i = 0; i < SC9L00228.purposeClassList.length; i++) {
+        var panel = SC9L00228.getPurposePanel(SC9L00228.purposeClassList[i]);
+        if (!panel.is(":hidden")) {
+            return SC9L00228.purposeClassList[i];
+        }
+    }
+}
+
+
+// 左ボタン押下
+SC9L00228.purposePrevClick = function () {
+    var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
+    var prevIndex = displayIndex;
+    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
+        if (displayIndex > SC9L00228.mokutekiSortList[i]) {
+            if (prevIndex < SC9L00228.mokutekiSortList[i] || prevIndex == displayIndex) {
+                prevIndex = SC9L00228.mokutekiSortList[i];
+            }
+        }
+    }
+    SC9L00228.setPurposeButton(prevIndex);
+    SC9L00228.showPurposePanel(SC9L00228.purposeClassList[prevIndex]);
+};
+
+// 右ボタン押下
+SC9L00228.purposeNextClick = function () {
+    var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
+    var nextIndex = displayIndex;
+    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
+        if (displayIndex < SC9L00228.mokutekiSortList[i]) {
+            if (nextIndex > SC9L00228.mokutekiSortList[i] || nextIndex == displayIndex) {
+                nextIndex = SC9L00228.mokutekiSortList[i];
+            }
+        }
+    }
+    SC9L00228.setPurposeButton(nextIndex);
+    SC9L00228.showPurposePanel(SC9L00228.purposeClassList[nextIndex]);
+};
 
 /**
  * 来店目的データが入力されているか判定します。
@@ -1208,6 +1307,10 @@ SC9L00228.initDataOpportunity = function (data) {
         $(".carGrade ul li").click(function () {
             SC9L00228.liClick($(this));
         });
+        $(".carColor ul li").click(function () {
+            SC9L00228.liClick($(this));
+            $("#opportunity-addBtn").prop('disabled', false);
+        });
 
         $(".carGrade ul li").click(function () {
 
@@ -1239,11 +1342,11 @@ SC9L00228.initDataOpportunity = function (data) {
                 }
             }
 
-            $("#opportunity-addBtn").prop('disabled', true);
+            $("#opportunity-addBtn").prop('disabled', false);
 
             $(".carColor ul li").click(function () {
                 SC9L00228.liClick($(this));
-                $("#opportunity-addBtn").prop('disabled', false);
+                //$("#opportunity-addBtn").prop('disabled', false);
             });
         });
 
@@ -2032,6 +2135,16 @@ $(function() {
   // 商談：追加を選択
   $('#opportunity-addBtn').click(function () {
       SC9L00228.opportunityAddBtnClick();
+  });
+
+    // 左ボタン押下
+  $('.purpose-info-button-prev').click(function () {
+      SC9L00228.purposePrevClick();
+  });
+
+    // 右ボタン押下
+  $('.purpose-info-button-next').click(function () {
+      SC9L00228.purposeNextClick();
   });
 
   // 登録

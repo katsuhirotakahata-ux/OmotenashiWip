@@ -219,7 +219,8 @@ SC9L10101.setReservationList = function(data) {
     var parameter =
       (item.CdCstmr || '0') + ',' +
       (item.CdVcl || '0') + ',' +
-      (item.CdYoyaku || '0');
+      (data.DtYoyaku.replace(/\//g, "") || '0') + ',' +
+      (item.TmYotei || '0');
     chipMain.append('<div class="chip-parameter">' + parameter + '</div>');
   }
   $('#chip-list').append(rearArray);
@@ -798,6 +799,7 @@ SC9L10101.openDetailsDialog = function(parameter) {
     params[0],
     params[1],
     params[2],
+    params[3],
     function() {
       // 画面読込完了
       $('#divLoadingIcon').hide();

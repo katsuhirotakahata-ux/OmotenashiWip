@@ -267,6 +267,12 @@ body {
     position: absolute;
     top: 300px;
     right: 550px;
+    z-index:5;
+}
+.purpose-info-button div{
+    float:left;
+    width: 46px;
+    height: 46px;
 }
 
 .purpose-info-button-prev {

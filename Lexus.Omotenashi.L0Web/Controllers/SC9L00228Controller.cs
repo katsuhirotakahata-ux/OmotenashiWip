@@ -4,11 +4,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
@@ -62,12 +58,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
-
-                if (Model.CdYoyaku != 0)
-                {
-                    Model.DtYoyaku = string.Empty;
-                    Model.TmYotei = string.Empty;
-                }
 
                 Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     GetNullableId(Model.CdYoyaku),
@@ -140,6 +130,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             // データ取得
             var model = new SC9L00228Model();
+
+            if (yoyakuId != 0)
+            {
+                // 予約時間取得
+                model.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(yoyakuId);
+                model.TmYotei = l0Context.PurposeService.GetTmYotei(yoyakuId);
+                model.OldDtYoyaku = model.DtYoyaku;
+                model.OldTmYotei = model.TmYotei;
+            }
+
             model.MokutekiMasterList = l0Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
             model.OtherMokutekiMasterList = l0Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
             model.TimeInterval = l0Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
@@ -175,7 +175,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 l0Context.Start();
                 // データ登録
-                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
+                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, model.PurposeList);
+                // TODO:ご用命の登録時の予約IDについて、要検討
                 if (newCdYoyaku != 0)
                 {
                     model.GoyomeiList.CdYoyaku = newCdYoyaku;

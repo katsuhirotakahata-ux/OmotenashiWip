@@ -591,6 +591,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         l0SvcCon.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
                     }
 
+                    // 来店目的の確定処理
+                    l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"));
+
                     // トランザクション終了[コミット]
                     this.Context.Success();
 

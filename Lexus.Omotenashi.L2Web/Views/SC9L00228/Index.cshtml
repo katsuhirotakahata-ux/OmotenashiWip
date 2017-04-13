@@ -34,7 +34,7 @@
 
   <script>
     $(function() {
-      SC9L00228.controllerPath = '@Url.Content("~/SC9L00228")';
+      SC9L00228.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00228")';
       SC9L00228.showLoading();
     });
 
@@ -120,7 +120,14 @@
         <!-- 情報 -->
         <div class="detailsbox-info">
           <div class="tit">情　報</div>
-            <div class="purpose-info-button"><button class="purpose-info-button-prev"></button><button class="purpose-info-button-next" /></div>
+            <div class="purpose-info-button">
+                <div>
+                    <button class="purpose-info-button-prev" />
+                </div>
+                <div>
+                    <button class="purpose-info-button-next" />
+                </div>
+            </div>
           <div class="inner">
 
             <!-- SMB -->

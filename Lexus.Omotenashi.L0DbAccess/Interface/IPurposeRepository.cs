@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -90,5 +91,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="dto"></param>
         void UpdateRaitenPuse(TVWL225TDTO dto);
+
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">予約年月日(YYYYMMDD形式)</param>
+        /// <returns>来店目的情報リスト</returns>
+        List<ReservationDTO> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
     }
 }

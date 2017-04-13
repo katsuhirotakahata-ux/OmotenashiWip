@@ -38,7 +38,7 @@ body {
 
 #InStoreInformationAndonArea{
     position: absolute;
-    left: 780px;
+    left: 784px;
     top: 10px;
     width: 800px;
     height: 150px;
@@ -273,6 +273,7 @@ andon */
     height: 100px; 
     line-height: 100px;
     text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .andonValUnit {
@@ -370,11 +371,11 @@ andon */
 #MngBtnCarWash{
   background-image: url("../Image/SC9L20115/CarWashWaitTime.png");
   position: absolute;
-  left: 1590px;
-  top: 30px;
-  width: 145px;
-  height: 112px;
-  cursor: default;
+  left: 1594px;
+  top: 10px;
+  width: 150px;
+  height: 150px;
+  /*cursor: default;*/
 }
 
 #MngBtnNofSet{
@@ -398,19 +399,19 @@ andon */
   background-size:100% 100%;
   position: absolute;
   left: 1756px;
-  top: 40px;
+  top: 10px;
   width: 150px;
-  height: 88px;
+  height: 150px;
 }
 
 .MngChipTitle{
     color: rgb(255, 255, 255);
-    line-height:88px;
+    line-height:150px;
     text-align: center;
     text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.004);
-    font-size: 27px;
-    width: 105px;
-    height: inherit;
+    font-size: 25px;
+    width: 110px;
+    height: 150px;
 }
 
 .MngChip {
@@ -423,31 +424,35 @@ andon */
 
 .CarWashTxt{
     color: rgb(255, 255, 255);
-    font-size: 50px;
+    font-size: 55px;
     left:20px;
     top:22px;   
-    width: 145px;
-    height: 73px; 
-    line-height: 73px;
+    width: 110px;
+    height: 102px; 
+    line-height: 102px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .CarWashTxt2{
     color: rgb(255, 255, 255);
     font-size: 22px;    
     left: 113px;
-    top:82px;
+    top: 105px;
     position: absolute;
     width: 30px;
     height: 30px;
     line-height: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .CarWashTitle{
     color: rgb(255, 255, 255);
-    font-size: 20px;
-    width: 145px;
-    height: 39px;
-    line-height: 39px;
+    font-size: 25px;
+    width: 150px;
+    height: 48px;
+    line-height: 48px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 /*=======================================================
@@ -695,6 +700,7 @@ visitNotifyList */
     height: 36px;
     line-height: 45px;
     text-indent: 2px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 #answering{

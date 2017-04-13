@@ -136,7 +136,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND CD_CSTMR = :CD_CSTMR "
             + "AND CD_VCL = :CD_VCL "
             + "AND DT_YOYAKU = :DT_YOYAKU "
-            + "AND TM_YOTEI = :TM_YOTEI ";
+            + "AND TM_YOTEI = :TM_YOTEI "
+            + "ORDER BY CD_MOKUTEKI ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -167,9 +168,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public TVWL225TDTO GetPurposeFromRaiten(decimal cdRtt)
         {
             string sql =
-                "SELECT CD_YOYAKU, CD_RTT, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
-              + " DT_KENTI, CD_UMOKUTEKI, MJ_UMOKUTEKI, KB_UMATIGAISYUTU, "
-              + " DD_UMODORI, TM_UMODORI, MJ_MEM, DD_SGYOED, TM_SGYOED "
+                "SELECT * "
               + "FROM TVWL225T "
               + "WHERE CD_RTT = :CD_RTT ";
 
@@ -504,6 +503,52 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_RTT", dto.CdRtt);
 
             this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">予約年月日(YYYYMMDD形式)</param>
+        /// <returns>来店目的情報リスト</returns>
+        public List<ReservationDTO> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
+        {
+            DataTable dt = new DataTable();
+            List<ReservationDTO> list = new List<ReservationDTO>();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.* ");
+                sql.AppendLine("   FROM TVWL107V T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("    AND T1.DT_RAITEN = :DT_RAITEN ");
+                sql.AppendLine("  ORDER BY T1.CD_MOKUTEKI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":DT_RAITEN", dtRaiten);
+                command.Add(":KB_DELETE", "0");
+
+                this.Fill(dt, command);
+
+                CommonUtil.SetDTOValueFromDataTable(list, dt);
+            }
+
+            return list;
+
         }
     }
 }

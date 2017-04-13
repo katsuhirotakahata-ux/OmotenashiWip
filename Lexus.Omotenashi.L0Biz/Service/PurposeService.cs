@@ -6,6 +6,7 @@ using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,6 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     /// </summary>
     public class PurposeService : BaseService<L0ServiceContext, L0DbAccessContext>, IPurposeService
     {
+        #region コンストラクタ
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -25,17 +27,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+        #endregion
 
-        /// <summary>
-        /// サービスの来店目的コード
-        /// </summary>
-        private const string MOKUTEKI_CD_SERVICE = "10";
-
+        #region 定数
         /// <summary>
         /// 削除フラグ:削除
         /// </summary>
         private const string KB_DELETE_DEL = "1";
+        #endregion
 
+        #region 公開関数
         /// <summary>
         /// 来店目的マスタリストを取得します。
         /// </summary>
@@ -84,26 +85,74 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店目的情報リストを取得します。
         /// </summary>
-        /// <remarks>
-        /// 複数来店目的対応を考慮して List を戻しているが、
-        /// 現在は必ず 1 件のデータになっている。
-        /// </remarks>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="cdRtt">来店通知ID</param>
-        /// <returns></returns>
-        public List<PurposeModel> GetPurposeList(decimal? cdYoyaku, decimal? cdRtt)
+        /// <returns>来店目的リスト</returns>
+        public List<PurposeModel> GetPurposeList(decimal cdYoyaku, decimal cdRtt)
         {
             var list = new List<PurposeModel>();
 
-            if (cdRtt.HasValue && cdRtt.Value != 0)
+            if (cdYoyaku != 0)
             {
-                // 来店通知からデータ取得
-                list.Add(CreatePurposeFromRaiten(cdRtt.Value));
-            }
-            else if (cdYoyaku.HasValue && cdYoyaku.Value != 0)
-            {
-                // 来店予定からデータ取得
-                list.Add(CreatePurposeFromReservation(cdYoyaku.Value));
+
+                if (cdRtt == 0)
+                {
+                    // 予約登録
+                    TVWL101TDTO dto = DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
+                    list = CreatePurposeFromReservationView(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
+                }
+                else
+                {
+                    TVWL225TDTO notifyVisitDto = DbContext.PurposeRepository.GetPurposeFromRaiten(cdRtt);
+
+                    if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitDto.DtUketsike))
+                    {
+                        // 目的編集（受付完了以前）
+                        List<ReservationDTO> reservationList
+                            = DbContext.PurposeRepository.GetVisitPurposeData(notifyVisitDto.CdKaisya, notifyVisitDto.CdTenpo, notifyVisitDto.CdVcl, notifyVisitDto.CdCstmr, notifyVisitDto.DtKenti.ToString("yyyyMMdd"));
+
+                        if (reservationList.Count > 0)
+                        {
+                            foreach (ReservationDTO dto in reservationList)
+                            {
+                                PurposeModel purpose = new PurposeModel();
+                                purpose.CdYoyaku = decimal.Parse(dto.CdYoyaku);
+                                purpose.CdKaisya = dto.CdKaisya;
+                                purpose.CdTenpo = dto.CdTenpo;
+                                if (!string.IsNullOrEmpty(dto.CdCstmr))
+                                {
+                                    purpose.CdCstmr = decimal.Parse(dto.CdCstmr);
+                                }
+                                if (!string.IsNullOrEmpty(dto.CdVcl))
+                                {
+                                    purpose.CdVcl = decimal.Parse(dto.CdVcl);
+                                }
+                                purpose.DdRaiten = dto.DtYoyaku;
+                                purpose.TmRaiten = dto.TmYotei;
+                                purpose.CdMokuteki = dto.CdMokuteki;
+                                purpose.CdMokutekiOld = dto.CdMokuteki;
+                                purpose.MjMokua = dto.MjMokua;
+                                purpose.MjMokup = dto.MjMokup;
+                                purpose.DdPModori = dto.DdHkyotei;
+                                purpose.TmPModori = dto.TmHkyotei;
+                                purpose.MjMem = dto.MjMem;
+
+                                if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
+                                {
+                                    // サービスの情報を取得
+                                    purpose.Service = CreateService(purpose.CdYoyaku);
+                                }
+                                purpose.KbDelete = "0";
+                            }
+                        }
+                    }
+                    else
+                    {
+                        // 目的編集（受付完了以降）
+                        TVWL101TDTO dto = DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
+                        list = CreatePurposeFromReservationView(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
+                    }
+                }
             }
             else
             {
@@ -123,7 +172,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CdVcl">車両ID</param>
         /// <param name="DtYoyaku">来店予定年月日</param>
         /// <param name="TmYotei">来店予定時間</param>
-        /// <returns></returns>
+        /// <returns>来店目的リスト</returns>
         public List<PurposeModel> GetPurposeList(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl, string DtYoyaku, string TmYotei)
         {
             var list = CreatePurposeFromReservation(CdKaisya, CdTenpo, CdCstmr, CdVcl, DtYoyaku, TmYotei);
@@ -136,6 +185,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return list;
         }
+
+        /// <summary>
+        /// 予約年月日を取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>予約年月日</returns>
+        public string GetDtYoyaku(decimal yoyakuCd)
+        {
+            var dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+
+            return dto.DtYoyaku;
+        }
+
+        /// <summary>
+        /// 予約時刻を取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns>予約時刻</returns>
+        public string GetTmYotei(decimal yoyakuCd)
+        {
+            var dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
+
+            return dto.TmYotei;
+        }
+        #endregion
+
+        #region 非公開関数
 
         /// <summary>
         /// 来店予定から来店目的情報を生成します。
@@ -172,13 +248,67 @@ namespace Lexus.Omotenashi.L0Biz.Service
             purpose.TmPModori = dto.TmHkyotei;
             purpose.MjMem = dto.MjMem;
 
-            if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
+            if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
             {
                 // サービスの情報を取得
                 purpose.Service = CreateService(purpose.CdYoyaku);
             }
 
             return purpose;
+        }
+
+        /// <summary>
+        /// 来店予定から来店目的情報を生成します。(数件目的の場合)
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="DtYoyaku">来店予定年月日</param>
+        /// <param name="TmYotei">来店予定時間</param>
+        /// <returns></returns>
+        private List<PurposeModel> CreatePurposeFromReservationView(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl, string DtYoyaku, string TmYotei)
+        {
+            var list = DbContext.PurposeRepository.GetPurposeFromReservation(CdKaisya, CdTenpo, CdCstmr, CdVcl, DtYoyaku, TmYotei);
+            if (list == null)
+            {
+                throw new ArgumentException("cdYoyaku");
+            }
+            List<PurposeModel> purposeList = new List<PurposeModel>();
+            foreach (var dto in list)
+            {
+
+                PurposeModel purpose = new PurposeModel();
+                purpose.CdYoyaku = decimal.Parse(dto.CdYoyaku);
+                purpose.CdKaisya = dto.CdKaisya;
+                purpose.CdTenpo = dto.CdTenpo;
+                if (!string.IsNullOrEmpty(dto.CdCstmr))
+                {
+                    purpose.CdCstmr = decimal.Parse(dto.CdCstmr);
+                }
+                if (!string.IsNullOrEmpty(dto.CdVcl))
+                {
+                    purpose.CdVcl = decimal.Parse(dto.CdVcl);
+                }
+                purpose.DdRaiten = dto.DtYoyaku;
+                purpose.TmRaiten = dto.TmYotei;
+                purpose.CdMokuteki = dto.CdMokuteki;
+                purpose.CdMokutekiOld = dto.CdMokuteki;
+                purpose.MjMokua = dto.MjMokua;
+                purpose.MjMokup = dto.MjMokup;
+                purpose.DdPModori = dto.DdHkyotei;
+                purpose.TmPModori = dto.TmHkyotei;
+                purpose.MjMem = dto.MjMem;
+
+                if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
+                {
+                    // サービスの情報を取得
+                    purpose.Service = CreateService(purpose.CdYoyaku);
+                }
+                purposeList.Add(purpose);
+            }
+
+            return purposeList;
         }
 
         /// <summary>
@@ -224,7 +354,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 purpose.TmPModori = dto.TmHkyotei;
                 purpose.MjMem = dto.MjMem;
 
-                if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
+                if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
                 {
                     // サービスの情報を取得
                     purpose.Service = CreateService(purpose.CdYoyaku);
@@ -268,7 +398,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             purpose.TmPModori = dto.TmSgyoed;
             purpose.MjMem = dto.MjMem;
 
-            if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE && purpose.CdYoyaku != 0)
+            if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service && purpose.CdYoyaku != 0)
             {
                 // サービスの情報を取得
                 purpose.Service = CreateService(purpose.CdYoyaku);
@@ -290,7 +420,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// サービスを生成します。
         /// </summary>
-        /// <param name="cdYoyaku"></param>
+        /// <param name="cdYoyaku">予約コード</param>
         /// <returns></returns>
         private PurposeServiceModel CreateService(decimal cdYoyaku)
         {
@@ -311,46 +441,129 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店目的情報を更新します。
         /// </summary>
-        /// <param name="purposeList"></param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="purposeList">来店目的リスト</param>
         /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
-        public decimal UpdatePurposeList(List<PurposeModel> purposeList)
+        public decimal UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdRtt, List<PurposeModel> purposeList)
         {
             decimal re = 0;
+
+            // 外出待ち区分変数
+            string kbMatigaisyutu = L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait; // 待ち
+            string ddModori = string.Empty;
+            string tmModori = string.Empty;
+
+            // 来店通知IDがある場合、受付ステータスを取得
+            string cdUkest = string.Empty;
+            if (cdRtt != 0)
+            {
+                DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(cdRtt);
+
+                // TODO:要検討
+                if (dt.Rows.Count == 0)
+                {
+                    return 0;
+                }
+                cdUkest = dt.Rows[0]["CD_UKEST"].ToString();
+            }
+
+            // 洗車フラグ
+            bool washCarFlg = false;
+
             foreach (var purpose in purposeList)
             {
-                if (purpose.CdMokuteki == MOKUTEKI_CD_SERVICE)
+                // 待ち外出処理（商談、試乗、L利用以外 かつ 削除フラグOFF で実施）
+                if ((L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
+                    L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
+                    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
+                    && KB_DELETE_DEL.Equals(purpose.KbDelete))
                 {
-                    if (purpose.CdRtt != 0)
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                     {
-                        // 待ち・外出・戻り日時のみ更新
-                        UpdateRaitenSmb(purpose);
+                        kbMatigaisyutu = purpose.KbMatigaisyutu;
+                        ddModori = purpose.DdModori;
+                        tmModori = purpose.TmModori;
                     }
+                }
+
+                // サービスの場合、更新処理を行わない(SMBによる更新のみ可）
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(purpose.CdMokuteki))
+                {
                     continue;
+                }
+
+                if (!washCarFlg)
+                {
+                    washCarFlg = IsCarWashReservation(purpose.CdMokuteki);
                 }
 
                 if (purpose.CdRtt != 0)
                 {
-                    // 来店通知を更新
-                    UpdateRaiten(purpose);
+                    // 目的編集
+
+                    // TODO:洗車来店→洗車は、削除と追加を一度に行う
+
+
+                    if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
+                    {
+                        // 来店目的ワーク更新
+                        UpdateVisitPurposeWork(purpose, cdRtt);
+                    }
+                    else
+                    {
+                        // 来店予定リスト更新
+                        UpdateReservation(purpose);
+                    }
                 }
                 else if (purpose.CdYoyaku != 0)
                 {
-                    // 来店予定を更新
+                    // 予約登録（更新）
                     UpdateReservation(purpose);
                 }
                 else
                 {
+                    // 予約登録（新規）
                     // 来店予定を新規作成
                     re = InsertReservation(purpose);
                 }
             }
+
+            // 来店通知が存在した場合
+            if (cdRtt != 0)
+            {
+                // 待ち外出処理更新を実施
+                PurposeModel purpose = new PurposeModel();
+                purpose.CdRtt = cdRtt;
+                purpose.KbMatigaisyutu = kbMatigaisyutu;
+                purpose.DdModori = ddModori;
+                purpose.TmModori = tmModori;
+
+                UpdateRaiten(purpose);
+
+                // 洗車予約のキャンセル
+                if (!washCarFlg)
+                {
+                    ServiceContext.ReceptionService.CarWashReservationCancel(
+                        cdKaisya, cdTenpo, cdRtt,
+                        L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
+                }
+
+                // 受付が完了していなければ、来店受付画面にPUSH通知
+                if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
+                {
+                    ServiceContext.GeneralPurposeNotification.Notify(cdKaisya, cdTenpo, "2210");
+                }
+            }
+
             return re;
         }
 
         /// <summary>
         /// 来店予定を新規作成します。
         /// </summary>
-        /// <param name="purpose"></param>
+        /// <param name="purpose">来店目的DTO</param>
         /// <returns>予約ID</returns>
         private decimal InsertReservation(PurposeModel purpose)
         {
@@ -397,7 +610,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
             }
-            
+
             DbContext.PurposeRepository.InsertReservation(dto);
             return cdYoyaku;
         }
@@ -445,7 +658,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店予定を更新します。
         /// </summary>
-        /// <param name="purpose"></param>
+        /// <param name="purpose">来店目的情報</param>
         private void UpdateReservation(PurposeModel purpose)
         {
             ReservationDTO dto = new ReservationDTO();
@@ -488,50 +701,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 来店通知を更新します。
-        /// </summary>
-        /// <param name="purpose"></param>
-        private void UpdateRaiten(PurposeModel purpose)
-        {
-            TVWL225TDTO dto = new TVWL225TDTO();
-            dto.CdRtt = purpose.CdRtt;
-            dto.CdUmokuteki = purpose.CdMokuteki;
-            dto.MjUmokuteki = purpose.MjMokup;
-            dto.KbUmatigaisyutu = purpose.KbMatigaisyutu;
-            dto.DdUmodori = purpose.DdModori;
-            dto.TmUmodori = purpose.TmModori;
-            dto.MjMem = purpose.MjMem;
-
-            // 来店通知の更新は行わない
-            DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
-
-            // 洗車・サービス飛込み
-            // TODO:洗車・サービス飛込みが全体で1件もなかったらに、更新条件を変更
-            if (IsCarWashReservation(purpose.CdMokutekiOld) &&
-                !IsCarWashReservation(purpose.CdMokuteki))
-            {
-                // 洗車予約のキャンセル
-                ServiceContext.ReceptionService.CarWashReservationCancel(
-                    purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt,
-                    L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
-            }
-
-            if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
-            {
-                UpdateRaitenPuse(purpose);
-            }
-
-            // TODO:全体で来店目的に変更があったらに、PUSH条件を変更
-            if (purpose.CdMokuteki != purpose.CdMokutekiOld)
-            {
-                ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
-            }
-        }
-
-        /// <summary>
         /// 洗車予約を行う来店目的コードか判定します。
         /// </summary>
-        /// <param name="mokutekiCd"></param>
+        /// <param name="mokutekiCd">来店目的コード</param>
         /// <returns>洗車予約を行う来店目的コードの場合は true。</returns>
         private bool IsCarWashReservation(string mokutekiCd)
         {
@@ -544,10 +716,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// SMB予約の来店通知を更新します。
+        ///来店通知を更新します。
         /// </summary>
-        /// <param name="purpose"></param>
-        private void UpdateRaitenSmb(PurposeModel purpose)
+        /// <param name="purpose">来店目的情報</param>
+        private void UpdateRaiten(PurposeModel purpose)
         {
             TVWL225TDTO dto = new TVWL225TDTO();
             dto.CdRtt = purpose.CdRtt;
@@ -558,24 +730,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// P利用の来店通知を更新します。
-        /// </summary>
-        /// <param name="purpose"></param>
-        private void UpdateRaitenPuse(PurposeModel purpose)
-        {
-            TVWL225TDTO dto = new TVWL225TDTO();
-            dto.CdRtt = purpose.CdRtt;
-            dto.DdSgyoed = purpose.DdPModori;
-            dto.TmSgyoed = purpose.TmPModori;
-            DbContext.PurposeRepository.UpdateRaitenPuse(dto);
-        }
-
-        /// <summary>
         /// 誕生日が予約日から一週間以内か判定します。
         /// </summary>
-        /// <param name="birthday"></param>
-        /// <param name="yoyaku"></param>
-        /// <returns></returns>
+        /// <param name="birthday">誕生日DTO</param>
+        /// <param name="yoyaku">予約日</param>
+        /// <returns>true/false</returns>
         private bool IsBirthdayWithinOneWeek(FamilyBirthdayDTO birthday, DateTime yoyaku)
         {
             DateTime date;
@@ -603,8 +762,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 誕生日を yyyy/MM/dd 形式に整形します。
         /// </summary>
-        /// <param name="dto"></param>
-        /// <returns></returns>
+        /// <param name="dto">誕生日DTO</param>
+        /// <returns>yyyy/MM/dd 形式にした誕生日</returns>
         private string FormatBirthday(FamilyBirthdayDTO dto)
         {
             if (dto != null && dto.DdSeinen != null)
@@ -626,5 +785,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return null;
         }
+        #endregion
     }
 }
