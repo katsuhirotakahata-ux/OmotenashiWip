@@ -338,7 +338,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             var ret = 0;
             TVWL106TDTO dto = new TVWL106TDTO();
-            var l0DbAc = new L0DbAccessContext("IC9L20141");
+            L0DbAccessContext l0DbAc = new L0DbAccessContext("IC9L20141");
             L0ServiceContext l0SvcCon = new L0ServiceContext("IC9L20141", this.ServiceContext);
 
             try
@@ -403,6 +403,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     }
                 }
 
+                //来店通知情報を登録
+                this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
+                            dto.CdCstmr, dto.CdVcl, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
                 // その他ご用命情報の登録
                 if (!string.IsNullOrWhiteSpace(xmlData.Detail.CdSntagyme))
                 {
@@ -434,10 +438,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 throw new WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
             }
 
-            if (ret == 0)
-            {
-                throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
-            }
         }
 
         /// <summary>

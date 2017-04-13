@@ -207,18 +207,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var ret = 0;
 
-            //予定リストから来店目的情報ワークへコピー
-            ret = DbContext.VisitPurposeInfo.CopyBookToVisitPurposeData(CdYoyaku);
+            try
+            {
+                //予定リストから来店目的情報ワークへコピー
+                ret = DbContext.VisitPurposeInfo.CopyBookToVisitPurposeData(CdYoyaku);
 
-            //来店目的情報ワークに洗車情報を登録
-            TVWL106TDTO dtoN = new TVWL106TDTO();
+                if (ret > 0)
+                {
+                    //来店目的情報ワークに洗車情報を登録
+                    TVWL106TDTO dtoN = new TVWL106TDTO();
 
-            dtoN.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
-            dtoN.CdMokuteki = L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
-            dtoN.CdRtt = cdRtt;
+                    dtoN.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+                    dtoN.CdMokuteki = L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
+                    dtoN.CdRtt = cdRtt;
 
-            ret = DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(dtoN);
-
+                    ret = DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(dtoN);
+                }
+            }
+            catch (Exception)
+            { 
+            
+            }
             return ret;
         }
 
