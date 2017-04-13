@@ -92,82 +92,80 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var list = new List<PurposeModel>();
 
-            if (cdYoyaku != 0)
-            {
-
-                if (cdRtt == 0)
-                {
-                    // 予約登録
-                    TVWL101TDTO dto = DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
-                    list = CreatePurposeFromReservationView(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
-                }
-                else
-                {
-                    TVWL225TDTO notifyVisitDto = DbContext.PurposeRepository.GetPurposeFromRaiten(cdRtt);
-
-                    if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitDto.DtUketsike))
-                    {
-                        // 目的編集（受付完了以前）
-                        List<ReservationDTO> reservationList
-                            = DbContext.PurposeRepository.GetVisitPurposeData(notifyVisitDto.CdKaisya, notifyVisitDto.CdTenpo, notifyVisitDto.CdVcl, notifyVisitDto.CdCstmr, notifyVisitDto.DtKenti.ToString("yyyyMMdd"));
-
-                        if (reservationList.Count > 0)
-                        {
-                            foreach (ReservationDTO dto in reservationList)
-                            {
-                                PurposeModel purpose = new PurposeModel();
-                                purpose.CdYoyaku = decimal.Parse(dto.CdYoyaku);
-                                purpose.CdKaisya = dto.CdKaisya;
-                                purpose.CdTenpo = dto.CdTenpo;
-                                if (!string.IsNullOrEmpty(dto.CdCstmr))
-                                {
-                                    purpose.CdCstmr = decimal.Parse(dto.CdCstmr);
-                                }
-                                if (!string.IsNullOrEmpty(dto.CdVcl))
-                                {
-                                    purpose.CdVcl = decimal.Parse(dto.CdVcl);
-                                }
-                                purpose.DdRaiten = dto.DtYoyaku;
-                                purpose.TmRaiten = dto.TmYotei;
-                                purpose.CdMokuteki = dto.CdMokuteki;
-                                purpose.CdMokutekiOld = dto.CdMokuteki;
-                                purpose.MjMokua = dto.MjMokua;
-                                purpose.MjMokup = dto.MjMokup;
-                                purpose.DdPModori = dto.DdHkyotei;
-                                purpose.TmPModori = dto.TmHkyotei;
-                                purpose.MjMem = dto.MjMem;
-
-                                if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
-                                {
-                                    // サービスの情報を取得
-                                    purpose.Service = CreateService(purpose.CdYoyaku);
-                                }
-                                purpose.KbDelete = "0";
-
-                                // 待ち外出、戻り時間は来店通知から取得
-                                purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
-                                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
-                                {
-                                    purpose.DdModori = notifyVisitDto.DdUmodori;
-                                    purpose.TmModori = notifyVisitDto.TmUmodori;
-                                }
-
-                                list.Add(purpose);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        // 目的編集（受付完了以降）
-                        TVWL101TDTO dto = DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
-                        list = CreatePurposeFromReservationView(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
-                    }
-                }
-            }
-            else
+            if (cdYoyaku == 0 && cdRtt == 0)
             {
                 // 新規予定作成
                 list.Add(CreateNewPurpose());
+            }
+            else if (cdYoyaku != 0 && cdRtt == 0)
+            {
+                // 予約登録
+                TVWL101TDTO dto = DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
+                list = CreatePurposeFromReservationView(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
+            }
+            else
+            {
+                // 目的編集
+                TVWL225TDTO notifyVisitDto = DbContext.PurposeRepository.GetPurposeFromRaiten(cdRtt);
+
+                if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitDto.DtUketsike))
+                {
+                    // 目的編集（受付完了以前）
+                    List<ReservationDTO> reservationList
+                        = DbContext.PurposeRepository.GetVisitPurposeData(notifyVisitDto.CdKaisya, notifyVisitDto.CdTenpo,
+                        notifyVisitDto.CdVcl, notifyVisitDto.CdCstmr, notifyVisitDto.DtKenti.ToString("yyyyMMdd"));
+
+                    if (reservationList.Count > 0)
+                    {
+                        foreach (ReservationDTO dto in reservationList)
+                        {
+                            PurposeModel purpose = new PurposeModel();
+                            purpose.CdYoyaku = decimal.Parse(dto.CdYoyaku);
+                            purpose.CdKaisya = dto.CdKaisya;
+                            purpose.CdTenpo = dto.CdTenpo;
+                            if (!string.IsNullOrEmpty(dto.CdCstmr))
+                            {
+                                purpose.CdCstmr = decimal.Parse(dto.CdCstmr);
+                            }
+                            if (!string.IsNullOrEmpty(dto.CdVcl))
+                            {
+                                purpose.CdVcl = decimal.Parse(dto.CdVcl);
+                            }
+                            purpose.DdRaiten = dto.DtYoyaku;
+                            purpose.TmRaiten = dto.TmYotei;
+                            purpose.CdMokuteki = dto.CdMokuteki;
+                            purpose.CdMokutekiOld = dto.CdMokuteki;
+                            purpose.MjMokua = dto.MjMokua;
+                            purpose.MjMokup = dto.MjMokup;
+                            purpose.DdPModori = dto.DdHkyotei;
+                            purpose.TmPModori = dto.TmHkyotei;
+                            purpose.MjMem = dto.MjMem;
+
+                            if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
+                            {
+                                // サービスの情報を取得
+                                purpose.Service = CreateService(purpose.CdYoyaku);
+                            }
+                            purpose.KbDelete = "0";
+
+                            // 待ち外出、戻り時間は来店通知から取得
+                            purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
+                            if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                            {
+                                purpose.DdModori = notifyVisitDto.DdUmodori;
+                                purpose.TmModori = notifyVisitDto.TmUmodori;
+                            }
+
+                            list.Add(purpose);
+                        }
+                    }
+                }
+                else
+                {
+                    // 目的編集（受付完了以降）
+                    TVWL101TDTO dto = DbContext.ReservationRepository.GetReservationInfo(cdYoyaku);
+                    list = CreatePurposeFromReservationView(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, dto.DtYoyaku, dto.TmYotei);
+                }
             }
 
             return list;
@@ -204,7 +202,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string GetDtYoyaku(decimal yoyakuCd)
         {
             string result = string.Empty;
-            
+
             var dto = DbContext.ReservationRepository.GetReservationInfo(yoyakuCd);
 
             if (dto != null)
@@ -653,8 +651,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void UpdateVisitPurposeWork(PurposeModel purpose, decimal rttCd)
         {
             TVWL106TDTO dto = new TVWL106TDTO();
-            dto.DtYoyaku = purpose.DdRaiten;
-            dto.TmYotei = purpose.TmRaiten;
             dto.DtRaiten = purpose.DdRaiten;
             dto.CdMokuteki = purpose.CdMokuteki;
             dto.DdHkyotei = purpose.DdPModori;
