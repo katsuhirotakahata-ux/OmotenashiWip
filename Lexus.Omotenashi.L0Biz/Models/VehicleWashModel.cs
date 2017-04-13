@@ -225,12 +225,22 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string UserMei { get; set; }
 
         /// <summary>
-        /// 作業開始時間 
+        /// 使用者 
+        /// </summary>
+        public string user { get; set; }
+
+        /// <summary>
+        /// 作業開始予定時間 
         /// </summary>
         public DateTime WorkStartTime { get; set; }
 
         /// <summary>
-        /// 作業終了時間 
+        /// 作業開始時間 
+        /// </summary>
+        public DateTime? workActStartTime { get; set; }
+
+        /// <summary>
+        /// 作業終了予定時間 
         /// </summary>
         public DateTime WorkEndTime { get; set; }
 
@@ -245,9 +255,39 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string Color { get; set; }
 
         /// <summary>
+        /// 陸支コード
+        /// </summary>
+        public string riksim { get; set; }
+
+        /// <summary>
+        /// 車種コード
+        /// </summary>
+        public string kbsyasyu { get; set; }
+
+        /// <summary>
+        /// 業態コード
+        /// </summary>
+        public string gyotai { get; set; }
+
+        /// <summary>
         /// 登録番号
         /// </summary>
         public string AddNumber { get; set; }
+
+        /// <summary>
+        /// 洗車名称
+        /// </summary>
+        public string mjSensya { get; set; }
+
+        /// <summary>
+        /// 待ち外出名称
+        /// </summary>
+        public string mjMatigaisyutsu { get; set; }
+
+        /// <summary>
+        /// 引き渡し日時
+        /// </summary>
+        public string Hikiwatasi { get; set; }
 
         /// <summary>
         /// 留意事項
@@ -273,6 +313,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// サービス判断フラグ
         /// </summary>
         public string FgService { get; set; }
+
+        /// <summary>
+        /// 特急フラグ
+        /// </summary>
+        public string FgExpress { get; set; }
 
         /// <summary>
         /// 作業ステータス
@@ -400,4 +445,84 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         }
     }
 
+
+    #region "アンドン"
+
+    /// <summary>
+    /// 洗車件数
+    /// </summary>
+    public class VehicleWashNumberModel
+    {
+        /// <summary>
+        /// 洗車待ち情報
+        /// </summary>
+        public VehicleWashWait wait { get; set; }
+
+        /// <summary>
+        /// 洗車完了情報
+        /// </summary>
+        public VehicleWashComp comp { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public VehicleWashNumberModel() 
+        { 
+            wait = new VehicleWashWait();
+            comp = new VehicleWashComp();
+        }
+    }
+
+    /// <summary>
+    /// 洗車の件数
+    /// </summary>
+    public class VehicleWashWait
+    {
+        /// <summary>
+        /// 総計
+        /// </summary>
+        public int TotalNumber { get; set; }
+
+        /// <summary>
+        /// 無料洗車の待ち件数
+        /// </summary>
+        public int FreeNumber { get; set; }
+
+        /// <summary>
+        /// サービス洗車の待ち件数
+        /// </summary>
+        public int MaintNumber { get; set; }
+
+        /// <summary>
+        /// その他の待ち件数
+        /// </summary>
+        public int OtherNumber { get; set; }
+    }
+
+    /// <summary>
+    /// 洗車待ちの件数
+    /// </summary>
+    public class VehicleWashComp
+    {
+        /// <summary>
+        /// 総計
+        /// </summary>
+        public int TotalNumber { get; set; }
+
+        /// <summary>
+        /// 無料洗車の待ち件数
+        /// </summary>
+        public int FreeNumber { get; set; }
+
+        /// <summary>
+        /// サービス洗車の待ち件数
+        /// </summary>
+        public int MaintNumber { get; set; }
+
+        /// <summary>
+        /// その他の待ち件数
+        /// </summary>
+        public int OtherNumber { get; set; }
+    }
+    #endregion
 }

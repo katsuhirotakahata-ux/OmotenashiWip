@@ -218,19 +218,19 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         /// <returns></returns>
         public double SpecTime
-        {
+        { 
             get
             {
                 if (NoHourSpec == 0)
                 {
-                    return 60;
-                }
-                else
-                {
+                return 60;
+            }
+            else
+            {
                     return 60.0 / this.NoHourSpec;
-                }
             }
         }
+    }
     }
 
     /// <summary>
@@ -289,6 +289,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("DT_WORKCOMP")]
         public DateTime DtWorkComp { get; set; }
+
+        /// <summary>
+        /// 洗車開始時間(実績)
+        /// </summary>
+        [Column("DT_WASHST")]
+        public DateTime? DT_WASH_START { get; set; }
 
         /// <summary>
         /// SC応援区分
@@ -352,16 +358,22 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KnOkyakume { get; set; }
 
         /// <summary>
-        /// 使用者姓
+        /// 使用者姓(カナ)
         /// </summary>
         [Column("KN_SIYOSEI")]
         public string KnSiyosei { get; set; }
 
         /// <summary>
-        /// 使用者名
+        /// 使用者名(カナ)
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string KnSiyomei { get; set; }
+
+        /// <summary>
+        /// 使用者名
+        /// </summary>
+        [Column("KJ_SIYOM")]
+        public string knSiyosya { get; set; }
 
         /// <summary>
         /// 作業開始時間
@@ -374,6 +386,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("DT_WORKCOMP")]
         public string DtWorkcomp { get; set; }
 
+        /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        //[Column("DT_WORKCOMP")]
+        //public string dtWorkStat { get; set; }
 
         /// <summary>
         /// 車種
@@ -388,6 +405,24 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string MjColor { get; set; }
 
         /// <summary>
+        /// 登録ＮＯ陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string kjRikusim { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ陸支名称
+        /// </summary>
+        [Column("KB_NOSYASYU")]
+        public string kbNosyasyu { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ陸支名称
+        /// </summary>
+        [Column("CD_NOGYOTAI")]
+        public string cdNogyotai { get; set; }
+
+        /// <summary>
         /// 車番
         /// </summary>
         [Column("NO_NOSEIRI")]
@@ -398,6 +433,30 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_RYUUI")]
         public string FgRyuui { get; set; }
+
+        /// <summary>
+        /// 来店目的
+        /// </summary>
+        [Column("MJ_UMOKUTEKI")]
+        public string mjSensya { get; set; }
+
+        /// <summary>
+        /// 入出庫名称
+        /// </summary>
+        [Column("MJ_NYUSYUKKO")]
+        public string mjMatigaisyutsu { get; set; }
+
+        /// <summary>
+        /// 引き渡し予定日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string ddHikiYotei { get; set; }
+
+        /// <summary>
+        /// 引き渡し予定時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string tmHikiYotei { get; set; }
 
         /// <summary>
         /// 受付時その他ご用命
@@ -416,6 +475,67 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("FG_SERVICE")]
         public string FgService { get; set; }
+
+        /// <summary>
+        /// サービス判断フラグ
+        /// </summary>
+        [Column("FG_SERVICE")]
+        public string FgExpress { get; set; }
+    }
+
+
+    /// <summary>
+    /// アンドン情報
+    /// </summary>
+    public class WASH_ANDON_DTO
+    {
+        /// <summary>
+        /// 洗車待ち合計
+        /// </summary>
+        [Column("WAIT_TOTAL")]
+        public int WAIT_TOTAL { get; set; }
+
+        /// <summary>
+        /// 洗車待ち：無料
+        /// </summary>
+        [Column("WAIT_OMOTENASHI")]
+        public int WAIT_OMOTENASHI { get; set; }
+
+        /// <summary>
+        /// 洗車待ち：SMB
+        /// </summary>
+        [Column("WAIT_SMB")]
+        public int WAIT_SMB { get; set; }
+
+        /// <summary>
+        /// 洗車待ち：その他
+        /// </summary>
+        [Column("WAIT_OTHER")]
+        public int WAIT_OTHER { get; set; }
+
+        /// <summary>
+        /// 洗車完了合計
+        /// </summary>
+        [Column("COMP_TOTAL")]
+        public int COMP_TOTAL { get; set; }
+
+        /// <summary>
+        /// 洗車完了：無料
+        /// </summary>
+        [Column("COMP_OMOTENASHI")]
+        public int COMP_OMOTENASHI { get; set; }
+
+        /// <summary>
+        /// 洗車完了：SMB
+        /// </summary>
+        [Column("COMP_SMB")]
+        public int COMP_SMB { get; set; }
+
+        /// <summary>
+        /// 洗車完了：その他
+        /// </summary>
+        [Column("COMP_OTHER")]
+        public int COMP_OTHER { get; set; }
     }
 }
 
