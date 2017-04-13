@@ -2,9 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -673,45 +671,45 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     // 洗車リスト並び替え情報
                     var work = new WashInfoDTO();
-                    work.DD_WASHPLAN = dt.Rows[i]["DD_WASHPLAN"].ToString();
-                    work.NO_WASH = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CD_VCL = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
+                    work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
+                    work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
+                    work.CcVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
                     if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value) 
                     {
-                        work.CD_YOYAKU = (decimal?)dt.Rows[i]["CD_YOYAKU"];
+                        work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
                     }
                     if (dt.Rows[i]["CD_RTT"] != DBNull.Value)
                     {
-                        work.CD_RTT = (decimal?)dt.Rows[i]["CD_RTT"];
+                        work.CdRtt = (decimal?)dt.Rows[i]["CD_RTT"];
                     }
-                    work.KB_RESERV = dt.Rows[i]["KB_RESERV"].ToString();
-                    work.DT_WORKCOMP = (DateTime)dt.Rows[i]["DT_WORKCOMP"];
+                    work.KbReserv = dt.Rows[i]["KB_RESERV"].ToString();
+                    work.DtWorkComp = (DateTime)dt.Rows[i]["DT_WORKCOMP"];
 
                     var wCstmr = new WashCustomerInfo();
-                    wCstmr.cdVcl = work.CD_VCL;
-                    wCstmr.cdRtt = (decimal)work.CD_RTT;
-                    wCstmr.cdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
-                    wCstmr.knOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
-                    wCstmr.knOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
-                    wCstmr.knSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
-                    wCstmr.knSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
-                    wCstmr.mjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
-                    wCstmr.mjColor = dt.Rows[i]["MJ_COLOR"].ToString();
-                    wCstmr.noNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
-                    wCstmr.fgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
-                    wCstmr.mjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
+                    wCstmr.CdVcl = work.CcVcl;
+                    wCstmr.CdRtt = (decimal)work.CdRtt;
+                    wCstmr.CdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
+                    wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
+                    wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
+                    wCstmr.KnSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
+                    wCstmr.MjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
+                    wCstmr.MjColor = dt.Rows[i]["MJ_COLOR"].ToString();
+                    wCstmr.NoNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
+                    wCstmr.FgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
+                    wCstmr.MjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
 
                     if (dt.Rows[i]["DD_SGYOED"] != DBNull.Value) 
                     {
-                        wCstmr.dtWorkStat = dt.Rows[i]["DD_SGYOED"].ToString().Substring(0, 4) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(4, 2) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(6, 2);
+                        wCstmr.DtWorkStat = dt.Rows[i]["DD_SGYOED"].ToString().Substring(0, 4) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(4, 2) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(6, 2);
                     }
                     if (dt.Rows[i]["TM_SGYOED"] != DBNull.Value)
                     {
-                        wCstmr.dtWorkStat += " " + dt.Rows[i]["TM_SGYOED"].ToString().Substring(0, 2) + ":" + dt.Rows[i]["TM_SGYOED"].ToString().Substring(2, 2);
+                        wCstmr.DtWorkStat += " " + dt.Rows[i]["TM_SGYOED"].ToString().Substring(0, 2) + ":" + dt.Rows[i]["TM_SGYOED"].ToString().Substring(2, 2);
                     }
-                    wCstmr.fgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
-                    wCstmr.fgService = dt.Rows[i]["FG_SERVICE"].ToString();
-                    work.cstmrInfo = wCstmr;
+                    wCstmr.FgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
+                    wCstmr.FgService = dt.Rows[i]["FG_SERVICE"].ToString();
+                    work.CstmrInfo = wCstmr;
                     dtoList.Add(work);
                 }
                  
@@ -806,48 +804,48 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     // 洗車リスト並び替え情報
                     var work = new WashInfoDTO();
-                    work.DD_WASHPLAN = dt.Rows[i]["DD_WASHPLAN"].ToString();
-                    work.NO_WASH = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
-                    work.CD_VCL = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
+                    work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
+                    work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
+                    work.CcVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
                     if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
                     {
-                        work.CD_YOYAKU = (decimal?)dt.Rows[i]["CD_YOYAKU"];
+                        work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
                     }
                     if (dt.Rows[i]["CD_RTT"] != DBNull.Value)
                     {
-                        work.CD_RTT = (decimal?)dt.Rows[i]["CD_RTT"];
+                        work.CdRtt = (decimal?)dt.Rows[i]["CD_RTT"];
                     }
-                    work.KB_RESERV = dt.Rows[i]["KB_RESERV"].ToString();
-                    work.DT_WORKCOMP = (DateTime)dt.Rows[i]["DT_WORKCOMP"];
+                    work.KbReserv = dt.Rows[i]["KB_RESERV"].ToString();
+                    work.DtWorkComp = (DateTime)dt.Rows[i]["DT_WORKCOMP"];
 
                     var wCstmr = new WashCustomerInfo();
-                    wCstmr.cdVcl = work.CD_VCL;
-                    if (work.CD_RTT != null) 
+                    wCstmr.CdVcl = work.CcVcl;
+                    if (work.CdRtt != null) 
                     {
-                        wCstmr.cdRtt = (decimal)work.CD_RTT;
+                        wCstmr.CdRtt = (decimal)work.CdRtt;
                     }
-                    wCstmr.cdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
-                    wCstmr.knOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
-                    wCstmr.knOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
-                    wCstmr.knSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
-                    wCstmr.knSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
-                    wCstmr.mjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
-                    wCstmr.mjColor = dt.Rows[i]["MJ_COLOR"].ToString();
-                    wCstmr.noNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
-                    wCstmr.fgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
-                    wCstmr.mjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
+                    wCstmr.CdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
+                    wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
+                    wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
+                    wCstmr.KnSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
+                    wCstmr.MjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
+                    wCstmr.MjColor = dt.Rows[i]["MJ_COLOR"].ToString();
+                    wCstmr.NoNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
+                    wCstmr.FgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
+                    wCstmr.MjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
 
                     if (dt.Rows[i]["DD_SGYOED"] != DBNull.Value)
                     {
-                        wCstmr.dtWorkStat = dt.Rows[i]["DD_SGYOED"].ToString().Substring(0, 4) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(4, 2) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(6, 2);
+                        wCstmr.DtWorkStat = dt.Rows[i]["DD_SGYOED"].ToString().Substring(0, 4) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(4, 2) + "/" + dt.Rows[i]["DD_SGYOED"].ToString().Substring(6, 2);
                     }
                     if (dt.Rows[i]["TM_SGYOED"] != DBNull.Value)
                     {
-                        wCstmr.dtWorkStat += " " + dt.Rows[i]["TM_SGYOED"].ToString().Substring(0, 2) + ":" + dt.Rows[i]["TM_SGYOED"].ToString().Substring(2, 2);
+                        wCstmr.DtWorkStat += " " + dt.Rows[i]["TM_SGYOED"].ToString().Substring(0, 2) + ":" + dt.Rows[i]["TM_SGYOED"].ToString().Substring(2, 2);
                     }
-                    wCstmr.fgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
-                    wCstmr.fgService = dt.Rows[i]["FG_SERVICE"].ToString();
-                    work.cstmrInfo = wCstmr;
+                    wCstmr.FgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
+                    wCstmr.FgService = dt.Rows[i]["FG_SERVICE"].ToString();
+                    work.CstmrInfo = wCstmr;
                     dtoList.Add(work);
                 }
 
