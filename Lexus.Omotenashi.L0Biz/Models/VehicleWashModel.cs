@@ -287,7 +287,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 引き渡し日時
         /// </summary>
-        public string hikiwatasi { get; set; }
+        public string Hikiwatasi { get; set; }
 
         /// <summary>
         /// 留意事項
@@ -307,7 +307,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// その他ご用命
         /// </summary>
-        public string sntagyme { get; set; }
+        public string Sntagyme { get; set; }
 
         /// <summary>
         /// サービス判断フラグ
