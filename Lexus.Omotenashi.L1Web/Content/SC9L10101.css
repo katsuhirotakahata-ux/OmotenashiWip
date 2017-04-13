@@ -297,7 +297,7 @@
 	text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
 }
 .chip-time {
-	font-size: 48px;
+	font-size: 38px;
 	padding-top: 38px;
 	letter-spacing: 5px;
 }
@@ -398,8 +398,8 @@
 	float: left;
 	width: 251px;
 	height: 43px;
-	font-size: 25px;
-	padding-top: 8px;
+	font-size: 22px;
+	padding-top: 12px;
 	text-align: right;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
@@ -437,13 +437,13 @@
 	float: left;
 	width: 328px;
 	height: 60px;
-	font-size: 26px;
+	font-size: 22px;
 }
 .chip-carinfo-number01 {
 	float: left;
 	width: 184px;
 	height: 60px;
-	padding-top: 22px;
+	padding-top: 28px;
 	letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -451,10 +451,11 @@
 	float: left;
 	width: 144px;
 	height: 60px;
-	font-size: 50px;
+	font-size: 40px;
 	letter-spacing: 5px;
 	text-align: right;
 	padding-right: 5px;
+    padding-top: 10px;
 }
 
 /*車状況*/
