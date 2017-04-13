@@ -488,6 +488,7 @@ SC9L00228.setPurposeData = function(purposeList) {
       SC9L00228.setPurposeDataTo(purposeClass, purposeList[i]);
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.ACTIVE_CLASS);
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.SYOKI_CLASS);
+      SC9L00228.getPurposeButton(purposeClass).val(purposeList[i].CdYoyaku);
       var index = SC9L00228.getPurposeIndex(purposeClass);
       SC9L00228.mokutekiSortList.push(index);
       if (!firstClass) {
@@ -562,12 +563,16 @@ SC9L00228.getPurposeData = function() {
     if (btn.hasClass(SC9L00228.ACTIVE_CLASS)) {
       var purposeData = SC9L00228.getPurposeDataFrom(SC9L00228.purposeClassList[i]);
       if (purposeData) {
+          var yoyakuCd = SC9L00228.getPurposeButton(SC9L00228.purposeClassList[i]).val();
+          purposeData.CdYoyaku = yoyakuCd ? yoyakuCd : 0;
         purposeList.push(purposeData);
       }
     }
     if (btn.hasClass(SC9L00228.SAKUJYO_CLASS)) {
         var purposeData = SC9L00228.getPurposeDataFrom(SC9L00228.purposeClassList[i]);
         if (purposeData) {
+            var yoyakuCd = SC9L00228.getPurposeButton(SC9L00228.purposeClassList[i]).val();
+            purposeData.CdYoyaku = yoyakuCd ? yoyakuCd : 0;
             purposeData.KbDelete = "1";
             purposeList.push(purposeData);
         }
@@ -684,6 +689,9 @@ SC9L00228.selectPurpose = function(purposeClass) {
       SC9L00228.confirmDialog('削除確認', '入力されているデータを削除しますか？',
         function() {
             btn.removeClass(SC9L00228.ACTIVE_CLASS);
+            if (btn.hasClass(SC9L00228.SYOKI_CLASS)) {
+                btn.addClass(SC9L00228.SAKUJYO_CLASS);
+            }
             var index = SC9L00228.getPurposeIndex(purposeClass);
             SC9L00228.DelMokutekiSortList(index);
             if (SC9L00228.getPurposePanel(purposeClass).is(":hidden")) {
@@ -1081,7 +1089,7 @@ SC9L00228.checkInputData = function() {
  */
 SC9L00228.getCommonPurposeData = function() {
   var data = new Object();
-  data.CdYoyaku = SC9L00228.yoyakuId ? SC9L00228.yoyakuId : 0;
+  //data.CdYoyaku = SC9L00228.yoyakuId ? SC9L00228.yoyakuId : 0;
   data.CdRtt = SC9L00228.rttCd ? SC9L00228.rttCd : 0;
   data.CdKaisya = SC9L00228.kaisyaCd;
   data.CdTenpo = SC9L00228.tenpoCd;
