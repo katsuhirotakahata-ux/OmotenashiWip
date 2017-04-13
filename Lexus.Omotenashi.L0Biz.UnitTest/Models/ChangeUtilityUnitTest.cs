@@ -1923,5 +1923,12 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
             string companyName = ChangeUtility.RemoveCompanyName("ｼﾝｷﾝ「ｼｬﾒｲ」ｼﾝｷﾝ");
             Assert.AreEqual("ｼﾝｷﾝ「ｼｬﾒｲ」ｼﾝｷﾝ", companyName);
         }
+
+        [TestMethod]
+        public void RemoveCompanyNameUnitTest158()
+        {
+            string companyName = ChangeUtility.RemoveCompanyName("(株)　会社名　(株)");
+            Assert.AreEqual("会社名", companyName);
+        }
     }
 }
