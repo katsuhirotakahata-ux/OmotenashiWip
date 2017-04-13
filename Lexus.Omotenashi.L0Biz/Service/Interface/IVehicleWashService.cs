@@ -97,13 +97,21 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int SetReservWashCancel(string cdKaisya, string cdTenpo, string div, decimal cdVcl, decimal? cdYoyaku, decimal? rttId);
 
         /// <summary>
+        /// 洗車アンドン情報取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        VehicleWashNumberModel GetVehicleWashNumber(string cdKaisya, string cdTenpo);
+
+        /// <summary>
         /// 洗車待ち車両リスト
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <param name="cdSyain"></param>
         /// <returns></returns>
-        List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain);
+        List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
 
         /// <summary>
         /// 拭き上げ待ち車両リスト
@@ -112,7 +120,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="cdSyain"></param>
         /// <returns></returns>
-        List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain);
+        List<WashWaitVehicleInfo> GetVehicleWipeList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0");
 
         /// <summary>
         /// 洗車拭上実績登録
