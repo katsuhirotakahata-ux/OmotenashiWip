@@ -161,6 +161,7 @@
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Controllers\SC9L20145Controller.cs" />
     <Compile Include="Controllers\SC9L20117Controller.cs" />
+    <Compile Include="Controllers\SC9L20218Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -637,6 +638,7 @@
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
     <Content Include="Content\SC9L20145.css" />
+    <Content Include="Content\SC9L20218.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -941,6 +943,8 @@
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Scripts\SC9L20117PopUp.js" />
     <Content Include="Scripts\SC9L20145.js" />
+    <Content Include="Scripts\SC9L20218.js" />
+    <Content Include="Scripts\SC9L20218PopUp.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
     <Content Include="Views\SC9L20115\_FacePopup.cshtml" />
@@ -996,6 +1000,8 @@
     </Content>
     <Content Include="Views\SC9L20117\Index.cshtml" />
     <Content Include="Views\SC9L20117\Detail.cshtml" />
+    <Content Include="Views\SC9L20218\Index.cshtml" />
+    <Content Include="Views\SC9L20218\_Detail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

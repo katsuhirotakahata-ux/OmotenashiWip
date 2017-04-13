@@ -1,0 +1,16 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
+
+<div class="searchResultHeader">
+</div>
+
+<div>
+  @{var i = 0;}
+  @foreach (var item in Model.Details)
+  {
+    i++;
+  }
+</div>
+@if (Model.Details == null || Model.Details.Count == 0)
+{
+    <span class="resultTblDetail" style="font-size: 25px;">該当する情報が存在しません</span>
+}
