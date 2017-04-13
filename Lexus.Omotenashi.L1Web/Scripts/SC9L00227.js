@@ -321,6 +321,7 @@ SC9L00227.getPurposeClass = function(mokutekiCd) {
  */
 SC9L00227.setData = function(data) {
   SC9L00227.washWaitTime = data.WashWaitTime;
+  SC9L00227.yoyakuId = data.CdYoyaku;
   SC9L00227.clearData();
   SC9L00227.setPurposeData(data.PurposeList);
 };
