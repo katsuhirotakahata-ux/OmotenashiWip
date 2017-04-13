@@ -197,32 +197,32 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 車両ID
         /// </summary>
-        public decimal CdVcl { get; set; }
+        public decimal cdVcl { get; set; }
 
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public decimal RttId { get; set; }
+        public decimal rttId { get; set; }
 
         /// <summary>
         /// お客様 - 性
         /// </summary>
-        public string CustmrSei { get; set; }
+        public string custmrSei { get; set; }
 
         /// <summary>
         /// お客様 - 名 
         /// </summary>
-        public string CustmrMei { get; set; }
+        public string custmrMei { get; set; }
 
         /// <summary>
         /// 使用者 - 性
         /// </summary>
-        public string UserSei { get; set; }
+        public string userSei { get; set; }
 
         /// <summary>
         /// 使用者 - 名 
         /// </summary>
-        public string UserMei { get; set; }
+        public string userMei { get; set; }
 
         /// <summary>
         /// 使用者 
@@ -232,7 +232,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 作業開始予定時間 
         /// </summary>
-        public DateTime WorkStartTime { get; set; }
+        public DateTime workStartTime { get; set; }
 
         /// <summary>
         /// 作業開始時間 
@@ -242,17 +242,17 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 作業終了予定時間 
         /// </summary>
-        public DateTime WorkEndTime { get; set; }
+        public DateTime workEndTime { get; set; }
 
         /// <summary>
         /// 車種
         /// </summary>
-        public string Model { get; set; }
+        public string model { get; set; }
 
         /// <summary>
         /// 車色
         /// </summary>
-        public string Color { get; set; }
+        public string color { get; set; }
 
         /// <summary>
         /// 陸支コード
@@ -272,7 +272,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 登録番号
         /// </summary>
-        public string AddNumber { get; set; }
+        public string addNumber { get; set; }
 
         /// <summary>
         /// 洗車名称
@@ -287,32 +287,32 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 引き渡し日時
         /// </summary>
-        public string Hikiwatasi { get; set; }
+        public string hikiwatasi { get; set; }
 
         /// <summary>
         /// 留意事項
         /// </summary>
-        public string Ryui { get; set; }
+        public string ryui { get; set; }
 
         /// <summary>
         /// 室内清掃のみフラグ
         /// </summary>
-        public string InteriorOnly { get; set; }
+        public string interiorOnly { get; set; }
 
         /// <summary>
         /// 整備フラグ
         /// </summary>
-        public string MainteFlg { get; set; }
+        public string mainteFlg { get; set; }
 
         /// <summary>
         /// その他ご用命
         /// </summary>
-        public string Sntagyme { get; set; }
+        public string sntagyme { get; set; }
 
         /// <summary>
         /// サービス判断フラグ
         /// </summary>
-        public string FgService { get; set; }
+        public string fgService { get; set; }
 
         /// <summary>
         /// 特急フラグ

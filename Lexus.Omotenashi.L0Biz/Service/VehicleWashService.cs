@@ -571,11 +571,11 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 color = row.CstmrInfo.MjColor,
                 mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
                 mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 待ち外出名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
+                hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
                 custmrMei = row.CstmrInfo.KnOkyakume,
                 custmrSei = row.CstmrInfo.KnOkyakuse,
-                InteriorOnly = row.CstmrInfo.FgSeiso,
-                MainteFlg = row.CstmrInfo.FgService,
+                interiorOnly = row.CstmrInfo.FgSeiso,
+                mainteFlg = row.CstmrInfo.FgService,
                 model = row.CstmrInfo.MjSyasyu,
                 rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
                 ryui = row.CstmrInfo.FgRyuui,
@@ -585,8 +585,8 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 workEndTime = row.DtWorkComp,
                 workStartTime = row.DtWorkStart,
                 workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                FgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
+                fgService = row.CstmrInfo.FgService,
+                sntagyme = row.CstmrInfo.MjSntagyme,
                 CdStatus = row.CstmrInfo.CdWashStat,
                 FgExpress = row.CstmrInfo.FgExpress
             }).ToList();
@@ -638,11 +638,11 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 color = row.CstmrInfo.MjColor,
                 mjSensya = row.CstmrInfo.mjSensya,    // 目的名称
                 mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 入出庫区分名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
+                hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
                 custmrMei = row.CstmrInfo.KnOkyakume,
                 custmrSei = row.CstmrInfo.KnOkyakuse,
-                InteriorOnly = row.CstmrInfo.FgSeiso,
-                MainteFlg = row.CstmrInfo.FgService,
+                interiorOnly = row.CstmrInfo.FgSeiso,
+                mainteFlg = row.CstmrInfo.FgService,
                 model = row.CstmrInfo.MjSyasyu,
                 rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
                 ryui = row.CstmrInfo.FgRyuui,
@@ -652,8 +652,8 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                 workEndTime = row.DtWorkComp,
                 workStartTime = row.DtWorkStart,
                 workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                FgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
+                fgService = row.CstmrInfo.FgService,
+                sntagyme = row.CstmrInfo.MjSntagyme,
                 CdStatus = row.CstmrInfo.CdWashStat,
                 FgExpress = row.CstmrInfo.FgExpress
             }).ToList();
