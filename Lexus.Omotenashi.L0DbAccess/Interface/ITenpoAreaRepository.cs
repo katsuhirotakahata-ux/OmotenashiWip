@@ -29,5 +29,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tAreaCd">店内エリアコード</param>
         /// <returns>取得情報</returns>
         List<TenpoAreaDTO> GetTableCapacity(string kaisyaCd, string tenpoCd, string[] tAreaCd);
+        
+        /// <summary>
+        /// 店内エリアの空き情報を取得して返却する(設定対象テーブル単位)
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="settingSeats">人掛数設定値</param>
+        /// <returns>取得情報</returns>
+        List<TenpoEmptyAreaDTO> GetAreaEmpty(string kaisyaCd, string tenpoCd, List<int> settingSeats);
     }
 }

@@ -143,6 +143,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                     purpose.Service = CreateService(purpose.CdYoyaku);
                                 }
                                 purpose.KbDelete = "0";
+
+                                list.Add(purpose);
                             }
                         }
                     }
@@ -508,11 +510,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
                     {
+                        // 受付完了以前
                         // 来店目的ワーク更新
                         UpdateVisitPurposeWork(purpose, cdRtt);
                     }
                     else
                     {
+                        // 受付完了以降
                         // 来店予定リスト更新
                         UpdateReservation(purpose);
                     }
@@ -634,6 +638,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (purpose.CdYoyaku == 0)
             {
+                // 削除フラグが立っていたら作成しない
+                if (KB_DELETE_DEL.Equals(dto.KbDelete))
+                {
+                    return;
+                }
+
                 // 予約ID採番
                 dto.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
                 // 新規作成

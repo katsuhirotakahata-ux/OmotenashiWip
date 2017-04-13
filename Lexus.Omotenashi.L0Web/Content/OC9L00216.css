@@ -4,7 +4,7 @@
 body {
     background-color: transparent;
     height: 790px;
-    width: 650px;
+    width: 1000px;
 }
 .OC9L00216-Popup {
     height: 100%;
@@ -141,7 +141,7 @@ body {
 }
 .OC9L00216-Table .OC9L00216-Table-Column-Left{
     height: 100%;
-    width: 30%;
+    width: 20%;
 }
 .OC9L00216-Table .OC9L00216-Table-Column-Left input {
     cursor: default;
@@ -152,6 +152,7 @@ body {
 .OC9L00216-Table .OC9L00216-Table-Column-Right {
     padding-left: 10px;
     font-size: 25px;
+    width: 40%;
 }
 .OC9L00216-Table .OC9L00216-Table-Column-Right select {
     height: 40px;
@@ -170,7 +171,7 @@ body {
     width: 44%;
 }
 .OC9L00216-Buttons .OC9L00216-btnCancel {
-    margin-right: 10%;
+    margin-right: 11%;
 }
 
 /********************/

@@ -34,6 +34,182 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             Assert.AreEqual(24, ret.Count);
         }
 
+        #region データ生成
+        /// <summary>
+        /// テストデータ
+        /// 無料枠が連続している
+        /// </summary>
+        /// <returns></returns>
+        private List<WashInfoDTO> CreateCase2()
+        {
+            string targetDate = "20170401";
+            var case2 = new List<WashInfoDTO>();
+            case2.Add(new WashInfoDTO()
+            {
+                NoWash = 2,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 0, 0),
+                KbReserv = L3Constant.DB.KB_RESERV.FREE,
+            });
+            case2.Add(new WashInfoDTO()
+            {
+                NoWash = 1,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 7, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.FREE,
+            });
+            return case2;
+        }
+
+        /// <summary>
+        /// テストデータ
+        /// 予約分のみ
+        /// </summary>
+        /// <returns></returns>
+        private List<WashInfoDTO> CreateCase3()
+        {
+            string targetDate = "20170401";
+            var case3 = new List<WashInfoDTO>();
+            case3.Add(new WashInfoDTO()
+            {
+                NoWash = 1,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 0, 0),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            case3.Add(new WashInfoDTO()
+            {
+                NoWash = 2,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 7, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            return case3;
+        }
+
+        /// <summary>
+        /// テストデータ
+        /// 無料・予約混在
+        /// </summary>
+        /// <returns></returns>
+        private List<WashInfoDTO> CreateCase4()
+        {
+            string targetDate = "20170401";
+            var case4 = new List<WashInfoDTO>();
+            case4.Add(new WashInfoDTO()
+            {
+                NoWash = 1,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 0, 0),
+                KbReserv = L3Constant.DB.KB_RESERV.FREE,
+            });
+            case4.Add(new WashInfoDTO()
+            {
+                NoWash = 2,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 7, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.FREE,
+            });
+            case4.Add(new WashInfoDTO()
+            {
+                NoWash = 3,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 11, 15, 0),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            case4.Add(new WashInfoDTO()
+            {
+                NoWash = 4,
+                CdRtt = 0,
+                CcVcl = 0,
+                CdYoyaku = 0,
+                DdWashplan = targetDate,
+                DtWorkComp = new DateTime(2017, 4, 1, 15, 7, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            return case4;
+        }
+
+        /// <summary>
+        /// 予約が連続しているケース
+        /// </summary>
+        /// <returns></returns>
+        private List<WashInfoDTO> CreateCase5()
+        {
+            var list = new List<WashInfoDTO>();
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 1,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 0, 0),
+                KbReserv = L3Constant.DB.KB_RESERV.FREE,
+            });
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 2,
+                DtWorkComp = new DateTime(2017, 4, 1, 10, 7, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.FREE,
+            });
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 3,
+                DtWorkComp = new DateTime(2017, 4, 1, 11, 15, 0),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 4,
+                DtWorkComp = new DateTime(2017, 4, 1, 15, 7, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 5,
+                DtWorkComp = new DateTime(2017, 4, 1, 15, 7, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 6,
+                DtWorkComp = new DateTime(2017, 4, 1, 15, 37, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 7,
+                DtWorkComp = new DateTime(2017, 4, 1, 15, 45, 0),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            list.Add(new WashInfoDTO()
+            {
+                NoWash = 8,
+                DtWorkComp = new DateTime(2017, 4, 1, 15, 52, 30),
+                KbReserv = L3Constant.DB.KB_RESERV.RESERV,
+            });
+            return list;
+        }
+        #endregion
+
         [TestMethod]
         public void CreateWashPlanTest()
         {
@@ -41,85 +217,142 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             var accessor = new PrivateObject(l0context.VehicleWash);
 
             // 引数
-            string targetDate = DateTime.Now.ToString("yyyyMMdd");
+            string targetDate = "20170401";
 
             // L0DbContextクラスでないと駄目
             //baseAccessor.SetField("_dbContext", new MockDbContext());
 
-            // 予定無し
-            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
-            List<WashInfoDTO> targetList = new List<WashInfoDTO>();
-            DateTime baseDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, DateTime.Now.Hour, 0, 0);
-            foreach (var i in Enumerable.Range(0, 10))
+            List<WashHourMasterDTO> tt = new List<WashHourMasterDTO>();
+            foreach (var i in Enumerable.Range(0, 24))
             {
-                targetList.Add(new WashInfoDTO()
-                {
-                    CD_RTT = 0,
-                    CD_VCL = 0,
-                    CD_YOYAKU = 0,
-                    DD_WASHPLAN = targetDate,
-                    delete = false,
-                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
-                    KB_RESERV = L3Constant.DB.KB_RESERV.FREE,
-                    NO_WASH = 1
-                });
+                tt.Add(new WashHourMasterDTO() { TmWashHour = i, DdWashplan = targetDate, NoHourSpec = 8 });
             }
-            foreach (var i in Enumerable.Range(11, 10))
-            {
-                targetList.Add(new WashInfoDTO()
-                {
-                    CD_RTT = 0,
-                    CD_VCL = 0,
-                    CD_YOYAKU = 0,
-                    DD_WASHPLAN = targetDate,
-                    delete = false,
-                    DT_WORKCOMP = baseDate.AddMinutes(-20 * i),
-                    KB_RESERV = L3Constant.DB.KB_RESERV.RESERV,
-                    NO_WASH = 1
-                });
-            }
-            VehicleWashReservInfo reserv = new VehicleWashReservInfo()
-                {
-                    cdKaisya = cdKaisya,
-                    cdTenpo = cdTenpo,
-                    cdVcl = 0,
-                    rttId = 0,
-                    WashCompleteTime = DateTime.Now,
-                    yoyakuId = 0
-                };
-            var ret = accessor.Invoke("CreateWashPlan", cdKaisya, cdTenpo, DateTime.Now, mode, targetList) as WashWaitList;
 
-            Assert.AreNotEqual(null, ret.data);
+            VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTimeAndGetFreeFrame;
+
+            // ケース1:予約0件
+            List<TimeTable> timeSchedule1 =
+                accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+            var case1 = new List<WashInfoDTO>();
+            var ret1 = accessor.Invoke("CreateWashPlan", timeSchedule1, new DateTime(2017, 4, 1, 11, 0, 0), mode, case1) as WashWaitList;
+            Assert.AreEqual(0, ret1.Data.Count);
+            
+            // ケース2:無料枠は現在時以降の空き枠に入れる & 受付順(洗車No)を維持する
+            List<TimeTable> timeSchedule2 =
+                accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+            var case2 = CreateCase2();
+            var ret2 = accessor.Invoke("CreateWashPlan", timeSchedule2, new DateTime(2017, 4, 1, 11, 0, 0), mode, case2) as WashWaitList;
+            Assert.AreEqual(1, ret2.TimeTable[11].Schedule[1].Data[0].NoWash);
+            Assert.AreEqual(2, ret2.TimeTable[11].Schedule[2].Data[0].NoWash);
+
+            // ケース3:遅れた予約枠は現在時以降の空き枠に入れる
+            List<TimeTable> timeSchedule3 =
+                accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+            var case3 = CreateCase3();
+            var ret3 = accessor.Invoke("CreateWashPlan", timeSchedule3, new DateTime(2017, 4, 1, 11, 0, 0), mode, case3) as WashWaitList;
+            Assert.AreEqual(1, ret3.TimeTable[11].Schedule[1].Data[0].NoWash);
+            Assert.AreEqual(2, ret3.TimeTable[11].Schedule[2].Data[0].NoWash);
+
+            // ケース4:予約枠は固定
+            List<TimeTable> timeSchedule4 =
+                accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+            var case4 = CreateCase4();
+            var ret4 = accessor.Invoke("CreateWashPlan", timeSchedule4, new DateTime(2017, 4, 1, 11, 0, 0), mode, case4) as WashWaitList;
+            Assert.AreEqual(3, ret4.TimeTable[11].Schedule[1].Data[0].NoWash);
+            Assert.AreEqual(1, ret4.TimeTable[11].Schedule[2].Data[0].NoWash);
+            Assert.AreEqual(2, ret4.TimeTable[11].Schedule[3].Data[0].NoWash);
+
+            // ケース5:遅れた予約枠は無料よりも先に空き枠に埋める
+            List<TimeTable> timeSchedule5 =
+                accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+            var case5 = CreateCase5();
+            var ret5 = accessor.Invoke("CreateWashPlan", timeSchedule5, new DateTime(2017, 4, 1, 14, 55, 0), mode, case5) as WashWaitList;
+            Assert.AreEqual(4, ret5.TimeTable[15].Schedule[0].Data[0].NoWash);
+            Assert.AreEqual(5, ret5.TimeTable[15].Schedule[0].Data[1].NoWash);
+            Assert.AreEqual(3, ret5.TimeTable[15].Schedule[1].Data[0].NoWash);
+            Assert.AreEqual(1, ret5.TimeTable[15].Schedule[2].Data[0].NoWash);
+            Assert.AreEqual(2, ret5.TimeTable[15].Schedule[3].Data[0].NoWash);
+            Assert.AreEqual(6, ret5.TimeTable[15].Schedule[4].Data[0].NoWash);
+            Assert.AreEqual(7, ret5.TimeTable[15].Schedule[5].Data[0].NoWash);
+            Assert.AreEqual(8, ret5.TimeTable[15].Schedule[6].Data[0].NoWash);
         }
 
+        /// <summary>
+        /// 待ち時間計算処理テスト
+        /// </summary>
         [TestMethod]
         public void GetFreeWashFrameTest()
         {
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
-            string targetDate = DateTime.Now.ToString("yyyyMMdd");
+            string targetDate = "20170401";
 
             // L0DbContextクラスでないと駄目
             //baseAccessor.SetField("_dbContext", new MockDbContext());
 
             // 引数
-            List<TimeTable> timeSchedule =
-                accessor.Invoke("CreateTimeSchedule", cdKaisya, cdTenpo, targetDate) as List<TimeTable>;
-            //timeSchedule[10].schedule.Last().data.Add(new WashInfoDTO());
-            //timeSchedule[11].schedule.First().data.Add(new WashInfoDTO());
+            List<WashHourMasterDTO> tt = new List<WashHourMasterDTO>();
+            foreach (var i in Enumerable.Range(0, 24))
+            {
+                tt.Add(new WashHourMasterDTO() { TmWashHour = i, DdWashplan = targetDate, NoHourSpec = 8 });
+            }
             VehicleWashService.WashListType mode = VehicleWashService.WashListType.WashWaitTime;
-            VehicleWashReservInfo reservData = new VehicleWashReservInfo()
-                {
-                    cdKaisya = cdKaisya,
-                    cdTenpo = cdTenpo,
-                    cdVcl = 6,
-                    rttId = 0,
-                    WashCompleteTime = new DateTime(2017, 2, 16, 12, 00, 00),
-                    yoyakuId = 0
-                };
+            var case4 = CreateCase4();
 
-            WashWaitInfo ret = accessor.Invoke("GetFreeWashFrame", mode, timeSchedule, reservData) as WashWaitInfo;
+            // ケース1
+            {
+                var date1 = new DateTime(2017, 4, 1, 11, 0, 0);
+                List<TimeTable> timeSchedule =
+                    accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+                var plan = accessor.Invoke("CreateWashPlan", timeSchedule, date1, mode, case4) as WashWaitList;
+                VehicleWashReservInfo reservData = new VehicleWashReservInfo()
+                    {
+                        CdKaisya = cdKaisya,
+                        CdTenpo = cdTenpo,
+                        CdVcl = 6,
+                        RttId = 0,
+                        WashCompleteTime = date1,
+                        YoyakuId = 0
+                    };
+                WashWaitInfo ret1 = accessor.Invoke("GetFreeWashFrame", mode, plan.TimeTable, reservData) as WashWaitInfo;
+                Assert.AreEqual(40, ret1.WaitTime);
+            }
+
+            // ケース2
+            {
+                var date2 = new DateTime(2017, 4, 1, 14, 55, 0);
+                List<TimeTable> timeSchedule2 =
+                    accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+                var plan2 = accessor.Invoke("CreateWashPlan", timeSchedule2, date2, mode, case4) as WashWaitList;
+                VehicleWashReservInfo reservData2 = new VehicleWashReservInfo()
+                {
+                    CdKaisya = cdKaisya,
+                    CdTenpo = cdTenpo,
+                    CdVcl = 6,
+                    RttId = 0,
+                    WashCompleteTime = date2,
+                    YoyakuId = 0
+                };
+                WashWaitInfo ret2 = accessor.Invoke("GetFreeWashFrame", mode, plan2.TimeTable, reservData2) as WashWaitInfo;
+                Assert.AreEqual(48, ret2.WaitTime);
+            }
+
+            // ケース3
+            {
+                var date3 = new DateTime(2017, 4, 1, 14, 55, 0);
+                List<TimeTable> timeSchedule3 =
+                    accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+                var plan3 = accessor.Invoke("CreateWashPlan", timeSchedule3, date3, mode, CreateCase5()) as WashWaitList;
+                VehicleWashReservInfo reservData3 = new VehicleWashReservInfo()
+                {
+                    CdKaisya = cdKaisya,
+                    CdTenpo = cdTenpo,
+                    WashCompleteTime = date3,
+                };
+                WashWaitInfo ret3 = accessor.Invoke("GetFreeWashFrame", mode, plan3.TimeTable, reservData3) as WashWaitInfo;
+                Assert.AreEqual(72, ret3.WaitTime);
+            }
         }
 
         [TestMethod]
@@ -137,13 +370,13 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             string div = "0";
             VehicleWashReservInfo reservData = new VehicleWashReservInfo()
                 {
-                    cdKaisya = cdKaisya,
-                    cdTenpo = cdTenpo,
-                    cdVcl = 1m,
-                    kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
-                    rttId = null,
+                    CdKaisya = cdKaisya,
+                    CdTenpo = cdTenpo,
+                    CdVcl = 1m,
+                    KbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                    RttId = null,
                     WashCompleteTime = DateTime.Now,
-                    yoyakuId = 0
+                    YoyakuId = 0
                 };
 
             WashWaitInfo ret =
@@ -163,19 +396,19 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             int washNo = (int)accessor.Invoke("GetNextWashNo", cdKaisya, cdTenpo, targetDate);
             SetReservWashInfo setData = new SetReservWashInfo()
                 {
-                    cdKaisya = cdKaisya,
-                    cdTenpo = cdTenpo,
-                    cdVcl = cdVcl,
-                    kbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
-                    kbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE,
+                    CdKaisya = cdKaisya,
+                    CdTenpo = cdTenpo,
+                    CdVcl = cdVcl,
+                    KbLink = L3Constant.DB.KB_LINK.OMOTENASHI,
+                    KbScSuport = L3Constant.DB.KB_SCSUPPORT.NONE,
                     Result = 0,
-                    rttId = null,
+                    RttId = null,
                     WaitTime = 90,
                     WashDate = DateTime.Now.ToString("yyyyMMdd"),
                     WashEndTime = DateTime.Now,
                     WashNo = washNo,
                     WashStartTime = DateTime.Now.AddMinutes(-20),
-                    yoyakuId = null
+                    YoyakuId = null
                 };
             string div = "1";
 
@@ -185,6 +418,9 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             ret = (int)accessor.Invoke("SetReservWashCancel", cdKaisya, cdTenpo, cdVcl, targetDate, washNo);
         }
 
+        /// <summary>
+        /// 洗車待ち時間取得テスト
+        /// </summary>
         [TestMethod]
         public void GetWashWaitTimeTest()
         {
@@ -207,14 +443,14 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
 
             var dto = new WashInfoDTO()
                 {
-                    CD_RTT = 1,
-                    CD_VCL = 1,
-                    CD_YOYAKU = 1,
-                    cstmrInfo = new WashCustomerInfo(),
-                    DD_WASHPLAN = targetDate,
-                    delete = false,
-                    DT_WORKCOMP = DateTime.Now,
-                    KB_RESERV = L3Constant.DB.KB_RESERV.FREE
+                    CdRtt = 1,
+                    CcVcl = 1,
+                    CdYoyaku = 1,
+                    CstmrInfo = new WashCustomerInfo(),
+                    DdWashplan = targetDate,
+                    Delete = false,
+                    DtWorkComp = DateTime.Now,
+                    KbReserv = L3Constant.DB.KB_RESERV.FREE
                 };
             var ret = (WashInfoDTO)accessor.Invoke("SetWorkStartTime", tt, dto);
         }

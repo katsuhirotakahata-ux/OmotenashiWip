@@ -151,7 +151,7 @@ SC9L40101.SetChipList = function (data) {
     chip += '</div>';
     chip += '<div class="chip-status">';
     chip += '<div class="chip-status-state">' + (item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || '') + '</div>';
-    chip += '<div class="chip-status-time">引渡：<span>' + SC9L40101.GetTime(item.Hikiwatasi) + '</span></div>';
+    chip += '<div class="chip-status-time">引渡：<span>' + SC9L40101.FormatTime(item.Hikiwatasi) + '</span></div>';
     chip += '</div>';
     chip += '<div class="chip-okyakusama">';
     chip += '<div class="chip-okyakusama-name">';
@@ -195,7 +195,7 @@ SC9L40101.SetPop = function (index) {
   $('#popup .chip-carinfo-number01').text((item.riksim || '') + ' ' + (item.kbsyasyu || '') + ' ' + (item.gyotai || ''));
   $('#popup .chip-carinfo-number02').text(item.addNumber || '');
   $('#popup .chip-status-state').text((item.mjSensya || '') + ' ' + (item.mjMatigaisyutsu || ''));
-  $('#popup .chip-status-time span').text(SC9L40101.GetTime(item.Hikiwatasi));
+  $('#popup .chip-status-time span').text(SC9L40101.FormatTime(item.Hikiwatasi));
   $('#popup .chip-consideration').html(SC9L40101.CommaToNewLine(item.ryui));
   $('#popup .chip-order').html(SC9L40101.CommaToNewLine(item.Sntagyme));
   if (item.CdStatus == '01') {
@@ -311,6 +311,19 @@ SC9L40101.FormatName = function (name) {
   } else {
     return name;
   }
+}
+/**
+ * HHmm形式の日付をHH：mm形式に変える
+ */
+SC9L40101.FormatTime = function (time) {
+  if (!time) {
+    return '';
+  }
+  // 4文字以内の場合、先頭を0で埋める
+  if (time.length < 4) {
+    time = ('0000' + time).slice(-4);
+  }
+  return time.substr(0, 2) + ':' + time.substr(2, 2);
 }
 /**
  * 現在時刻を設定する(上書き)
