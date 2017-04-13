@@ -122,6 +122,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string mjDrink;
 
         /// <summary>
+        /// ドリンク名称2(呈茶2個目)
+        /// </summary>
+        public string mjDrink2;
+
+        /// <summary>
         /// 続柄名称
         /// </summary>
         public string mjZokugara;
@@ -456,8 +461,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var watch = Stopwatch.StartNew();
 
-            Log.Trace(string.Format("Set GetTeicyaActual Begin. kaisyaCd:{0}, tenpoCd:{1}"
-                        , kaisyaCd, tenpoCd));
+            Log.Trace(string.Format("Set GetTeicyaActual Begin. kaisyaCd:'{0}', tenpoCd:'{1}', rttId:'{2}', chipNo:'{3}', getCnt:'{4}'"
+                        , kaisyaCd, tenpoCd, rttId, chipNo, getCnt));
             // 入力チェック
             IsParameter(kaisyaCd, tenpoCd);
 
@@ -507,6 +512,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 TeicyaInfo ti = new TeicyaInfo();
                 ti.cstmrId = tj.CdCstmr;
                 ti.mjDrink = tj.MjDnameA;
+                //ti.mjDrink2 = tj.MjDnameA2 ?? "";
+                ti.mjDrink2 = "";
                 ti.mjZokugara = dicCustomer[tj.CdCstmr];
                 TeicyaInfoList.Add(ti);
 
@@ -530,12 +537,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     TeicyaInfo tiNone = new TeicyaInfo();
                     tiNone.cstmrId = key;
                     tiNone.mjDrink = "-";
+                    tiNone.mjDrink2 = "";
                     tiNone.mjZokugara = dicCustomer[key];
                     TeicyaInfoList.Add(tiNone);
                 }
                 data.teicyaInfo = TeicyaInfoList;
                 TeicyaList.Add(data);
             }
+            Log.Info(string.Format("Number of TeicyaList: '{0}'", TeicyaList.Count));
             Log.Trace(string.Format("GetTeicyaActual End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return TeicyaList;
@@ -574,6 +583,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         TeicyaInfo tiNone = new TeicyaInfo();
                         tiNone.cstmrId = key;
                         tiNone.mjDrink = "-";
+                        tiNone.mjDrink2 = "";
                         tiNone.mjZokugara = dicCustomer[key];
                         TeicyaInfoList.Add(tiNone);
                     }
