@@ -1,2 +1,136 @@
-﻿body {
+﻿/*--------------------------------------------------
+  洗車一覧ボードで利用するスタイル
+---------------------------------------------------*/
+
+
+
+body {
+  background-color: #000;
+  background-image: url(../image/background1.png);
+  background-repeat: no-repeat;
+}
+
+.popupMain {
+}
+
+.andon {
+  background: transparent;
+  height: 200px;
+  width: 1850px;
+  margin-top: 40px;
+  margin-left: 35px;
+  position: relative;
+  overflow: hidden;
+}
+
+.andon-title {
+  float: left;
+  display: inline-block;
+  padding: 0;
+  text-align: center;
+  width: 360px;
+}
+
+.andon-title-logo {
+  position: static;
+  margin: 0 12px 0 0;
+  width: 337px;
+  height: 48px;
+}
+
+.schedule-number-box {
+  background-image: url("../image/SC9L20218/scheduleBox.png");
+  background-size: 100% 100%;
+  margin-left: 10px;
+  width: 540px;
+  height: 150px;
+  float: left;
+  overflow: hidden;
+}
+
+.schedule-total {
+  margin-top: 8px;
+  float: left;
+  width: 120px;
+  height: 135px;
+  margin-left: 10px;
+  font-size: 25px;
+  text-align: center;
+}
+
+.schedule-number {
+  background-image: url("../image/SC9L20218/scheduleNumber.png");
+  background-size: 100% 100%;
+  margin-top: 18px;
+  padding-top: 7px;
+  margin-left: 15px;
+  float: left;
+  width: 115px;
+  height: 125px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.schedule-number-name {
+  height: 30px;
+  text-align: center;
+}
+
+.schedule-number-num {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+
+.schedule-total .schedule-number-num {
+  margin-top: 17px;
+}
+
+.andon-datetime {
+  float: left;
+  display: inline-block;
+  font-size: 40px;
+  margin-left: 10px;
+}
+
+
+
+
+
+.popupFooter {
+  height: 50px;
+  width: 100%;
+  padding-bottom: 25px;
+  font-size: 25px;
+  text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+  clear: both;
+  display: block;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  vertical-align: middle;
+  -webkit-justify-content: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+}
+
+.popupFooterButton {
+  cursor: pointer;
+  width: 200px;
+  height: 50px;
+  line-height: 50px;
+  font-size: 22px;
+  text-align: center;
+  color: #ffffff;
+  margin-left: 10px;
+  margin-right: 10px;
+  border: 0;
+  border-radius: 10px;
+  background-image: url("../Image/button_blue.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
