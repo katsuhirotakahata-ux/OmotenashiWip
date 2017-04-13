@@ -77,7 +77,10 @@ namespace Lexus.Omotenashi.L3Batch
                 // 通知対象有無判定を行う
                 if (0 < teicyaList.Count)
                 {   // 通知対象が有る場合
-                    //cont.L3PushNotify.SendNotifySMBCarWashReservation(cont.UserId, commonKey);
+                    foreach(MC9L30340Model data in teicyaList)
+                    {
+                        cont.L3PushNotify.SendNotifyWorkWarning(cont.UserId, commonParam, data.CdRtt);
+                    }
                 }
 
                 // 作業完了警告取得する

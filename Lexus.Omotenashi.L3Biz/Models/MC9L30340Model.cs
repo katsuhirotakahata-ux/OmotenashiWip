@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public decimal? CdRtt { get; set; }
+        public decimal CdRtt { get; set; }
 
         /// <summary>
         /// 車両ID

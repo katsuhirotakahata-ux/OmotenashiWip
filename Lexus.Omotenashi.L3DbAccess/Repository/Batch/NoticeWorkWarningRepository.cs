@@ -78,9 +78,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                                       COMPANION.HISSU_SUM > 0 THEN 1          
                                  ELSE 0 END TEICYA_HUYO,
                             NVL(L307T.KB_YOTEI, '0') TIEN_HOKOKU,
-                            L307T.FL_WDELAYPH,
+                            NVL(L307T.FL_WDELAYPH, '0') FL_WDELAYPH,
                             NVL(L307T.KB_KANRYO, '0') KANRYO_HOKOKU,
-                            L307T.FL_WCOMPPH
+                            NVL(L307T.FL_WCOMPPH, '0') FL_WCOMPPH
                        FROM TVWL240V L240V
                       INNER JOIN TVWL310T L310T
                          ON L240V.CD_RTT = L310T.CD_RTT
@@ -205,8 +205,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 // パラメータ構築
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":CD_KSNSYA", this.UserId);
-                cmd.Add(":CD_KSNKINO", this.ProgramId);
                 cmd.Add(":CD_RTT", notifyVisitCd);
 
                 // 実行
@@ -223,14 +221,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <summary>
         /// 作業応対登録
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="notifyVisitCd">来店通知ID</param>
-        /// <param name="noChip">お客様チップNO</param>
-        /// <param name="cdOtai">応対区分</param>
-        /// <param name="syainCd">社員コード</param>
+        /// <param name="insertData">送信データ</param>
+        /// <param name="kbnInsert">挿入区分 1:作業完了通知 2:作業遅延通知</param>
         /// <returns></returns>
-        public int InsertWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string otaiCd)
+        public int InsertWorkHoukoku(MC9L30340DTO insertData, string kbnInsert)
         {
             int ret = 0;
 
@@ -264,14 +258,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 sql.AppendLine(" 	:CD_RTT,              ");
                 sql.AppendLine(" 	'0',                  ");
                 sql.AppendLine(" 	'0',                  ");
-                sql.AppendLine(" 	'0',                  ");
-                sql.AppendLine(" 	'0',                  ");
-                sql.AppendLine(" 	:CD_WCOMPSC,          ");
-                sql.AppendLine(" 	:CD_WCOMPSC,          ");
+                sql.AppendLine(" 	:FL_WDELAYPH,         ");
+                sql.AppendLine(" 	:FL_WCOMPPH,          ");
+                sql.AppendLine(" 	NULL,                 ");
+                sql.AppendLine(" 	NULL,                 ");
                 sql.AppendLine(" 	SYSDATE,              ");
                 sql.AppendLine(" 	SYSDATE,              ");
                 sql.AppendLine(" 	:CD_KSNKINO,          ");
-                sql.AppendLine(" 	:CD_KSNSYA            ");
+                sql.AppendLine(" 	:CD_KSNSYA,           ");
                 sql.AppendLine(" 	:CD_KSNKINO,          ");
                 sql.AppendLine(" 	:CD_KSNSYA            ");
                 sql.AppendLine(" )                        ");
@@ -279,18 +273,36 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_KAISYA", insertData.CdKaisya);
+                command.Add(":CD_TENPO", insertData.CdTenpo);
+                command.Add(":CD_RTT", insertData.CdRtt);
+
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", notifyVisitCd);
+
+                if (kbnInsert == L3Constant.API_CONST.KB_NOTICE_FLG.WORK_DELAY)
+                {
+                    command.Add(":FL_WDELAYPH", L3Constant.DB.FLG_HOKOKU_NOTICE.COMP_NOTICE);
+                }
+                else
+                {
+                    command.Add(":FL_WDELAYPH", L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE);
+                }
+
+                if (kbnInsert == L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMP)
+                {
+                    command.Add(":FL_WCOMPPH", L3Constant.DB.FLG_HOKOKU_NOTICE.COMP_NOTICE);
+                }
+                else
+                {
+                    command.Add(":FL_WCOMPPH", L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE);
+                }
 
                 ret = this.ExecuteNonQuery(command);
 
             }
             return ret;
         }
-
 
         /// <summary>
         /// 作業状況通知フラグ更新
@@ -344,8 +356,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 return count;
             }
         }
-
-
         #endregion
     }
 }

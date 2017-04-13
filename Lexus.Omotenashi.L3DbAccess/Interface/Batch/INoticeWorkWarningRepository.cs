@@ -37,18 +37,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
 
         /// <summary>
         /// 作業応対登録
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="notifyVisitCd">来店通知ID</param>
-        /// <param name="syainCd">社員コード</param>
+        /// <param name="insertData">送信データ</param>
+        /// <param name="kbnInsert">挿入区分 1:作業完了通知 2:作業遅延通知</param>
         /// <returns></returns>
-        int InsertWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string otaiCd);
+        int InsertWorkHoukoku(MC9L30340DTO insertData, string kbnInsert);
 
         /// <summary>
         /// 作業状況通知フラグ更新
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
+        /// <param name="updateData">更新データ</param>
+        /// <param name="now">現在日時</param>
+        /// <param name="kbnUpdate">更新区分 1:作業完了通知 2:作業遅延通知</param>
         /// <returns></returns>
         int UpdateNoticedWorkFlg(MC9L30340DTO updateData, DateTime now, string kbnUpdate);
         
