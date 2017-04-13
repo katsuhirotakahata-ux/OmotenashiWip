@@ -2081,7 +2081,7 @@ Add */
 .chip-reaction-blue {
 	position: absolute;
 	top: 0px;
-	right: -300px;
+	right: -110px;
     z-index: 15;
 }
 .chip-reaction-blue .chip-reaction-blue-box01 {
@@ -2092,7 +2092,7 @@ Add */
 }
 .chip-reaction-blue .chip-reaction-blue-box02 {
 	float: left;
-	width: 300px;
+	width: 110px;
 	height: 153px;
 	font-size: 29px;
 	font-weight: bold;
