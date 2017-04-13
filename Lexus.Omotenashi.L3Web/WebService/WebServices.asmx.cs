@@ -959,6 +959,15 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
                     Log.Trace("通知送信 開始");
 
+                    if (xmlData.Detail.KbnOtai == "12" || xmlData.Detail.KbnOtai == "22" || xmlData.Detail.KbnOtai == "32")
+                    {
+                        // 報告完了/応対キャンセル時
+                        // L0Biz\Service\NotifyVisitService.cs
+                        // Notify メソッド
+                        // 260行目に通知処理
+                    }
+
+
                     string kbn = "";
                     if (xmlData.Detail.KbnOtai == "11" || xmlData.Detail.KbnOtai == "12" || xmlData.Detail.KbnOtai == "13") 
                     {
@@ -973,6 +982,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                         kbn = "2";
                     }
 
+                    // 顧客画面へ作業完了報告通知を送信する
                     l3ServiceContent.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(xmlData.Detail.CdChip), kbn);
 
                     Log.Trace("通知送信 終了");

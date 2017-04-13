@@ -153,6 +153,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             m_WorkTienList = ConvertDtoToModel(workTienList);
             m_WorkCompList = ConvertDtoToModel(workCompList);
 
+            //
+            // 報告完了/応対キャンセル時
+            // L0Biz\Service\NotifyVisitService.cs
+            // Notify メソッド
+            // 260行目に通知処理
+
             return ReturnCode.SUCCESS;
         }
 

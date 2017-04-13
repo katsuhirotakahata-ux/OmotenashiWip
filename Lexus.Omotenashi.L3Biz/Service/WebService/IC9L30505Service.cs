@@ -109,19 +109,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
             public static readonly int TenpoCode = 3;
 
             /// <summary>
-            /// 車両ID
-            /// </summary>
-            public static readonly int VehicleCode = 10;
-
-            /// <summary>
             /// 来店通知ID
             /// </summary>
             public static readonly int NotifyVisitCode = 10;
 
             /// <summary>
-            /// ステータスコード
+            /// チップNO
             /// </summary>
-            public static readonly int StatusCode = 2;
+            public static readonly int ChipNo = 2;
+
+            /// <summary>
+            /// 応対くぶん
+            /// </summary>
+            public static readonly int OtaiKbn = 2;
 
             /// <summary>
             /// 社員コード
@@ -169,7 +169,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, noChip, cdOtai, syainCd);
                     break;
             }
-
 
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
 
@@ -240,14 +239,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 店舗コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
-            // 車両ID
-            // WebServiceUtil.CheckItemValue(xmlData.Detail.CdVehicle, ItemID.VehicleCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.VehicleCode, WebServiceUtil.ValueType.NUMERIC);
-
             // 来店通知ID
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.NotifyVisitCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.NotifyVisitCode, WebServiceUtil.ValueType.NUMERIC);
 
-            // ステータスコード
-            //WebServiceUtil.CheckItemValue(xmlData.Detail.CdStatus, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.StatusCode, WebServiceUtil.ValueType.OTHER);
+            // チップNO
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdChip, ItemID.VehicleCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.ChipNo, WebServiceUtil.ValueType.OTHER);
+
+            // 応対区分
+            WebServiceUtil.CheckItemValue(xmlData.Detail.KbnOtai, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.OtaiKbn, WebServiceUtil.ValueType.OTHER);
 
             // 社員コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdSyain, ItemID.SyainCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.SyainCode, WebServiceUtil.ValueType.OTHER);
