@@ -61,6 +61,23 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const int RECORD = 2;
 
             }
+
+            /// <summary>
+            /// 作業通知フラグ更新区分
+            /// </summary>
+            public static class KB_NOTICE_FLG
+            {
+                /// <summary>
+                /// 1:作業完了通知
+                /// </summary>
+                public const string WORK_COMP = "1";
+
+                /// <summary>
+                /// 2:作業遅延通知
+                /// </summary>
+                public const string WORK_DELAY = "2";
+            }
+
         }
         #endregion
 
@@ -139,6 +156,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 洗車終了時間
             /// </summary>
             public const string WASH_END = "0015";
+
+            /// <summary>
+            /// 受付表示アンドン対象人掛数
+            /// </summary>
+            public const string SEAT_NUMBERS = "0015";
         }
 
 
@@ -944,6 +966,52 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string OUT = "1";
             }
             #endregion
+
+            #region 作業遅延/完了報告
+            public static class KB_HOKOKU
+            {
+                /// <summary>
+                /// 報告未応対
+                /// </summary>
+                public const string NOT_HOKOKU = "0";
+
+                /// <summary>
+                /// 報告応対済
+                /// </summary>
+                public const string COMP_HOUKOKU = "1";
+            }
+            #endregion
+
+            #region 作業遅延/完了・再呈茶通知フラグ
+            public static class FLG_HOKOKU_NOTICE
+            {
+                /// <summary>
+                /// 報告未応対
+                /// </summary>
+                public const string NOT_NOTICE = "0";
+
+                /// <summary>
+                /// 報告応対済
+                /// </summary>
+                public const string COMP_NOTICE = "1";
+            }
+            #endregion
+
+            #region 受付アンドン表示区分
+            public static class FL_RANDON
+            {
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string SHOW = "1";
+
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+            }
+            #endregion
+
         }
 
         public static class DB_SMB
