@@ -19,7 +19,10 @@ SC9L00242 = {
         KB_ZOKUGARA_HONNIN_NAME: 'ご本人様',
         
         // 続柄(お連れ様)表示名称
-        KB_ZOKUGARA_OTURE_NAME: 'お連れ様'
+        KB_ZOKUGARA_OTURE_NAME: 'お連れ様',
+
+        // アバターアイコンの最大顔通知ID
+        AVATAR_ICON_MAX_ID: 99
     }
 }
 
@@ -195,7 +198,7 @@ $(function () {
 
     //顔認識エリアから紐付け済みエリアにdrag&drop
     $('.features-listbox').droppable({
-        accept: ".UnLinkFaceChip",
+        accept: ".UnLinkFaceChip, .AvaIconChip",
         tolerance: 'intersect',
         hoverClass: 'dropTarget',
         drop: function (event, ui) {
@@ -209,7 +212,10 @@ $(function () {
 
             AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, SC9L00242.CONST.KB_ZOKUGARA_OTURE, mjSkaoimg, "", "0");
 
-            draggableChip.remove();
+            // アバターアイコン以外であれば、ドラッグしたチップを削除する
+            if (kaoTutiId >= SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
+                draggableChip.remove();
+            }
             SetZokugaraKubun();
         }
     });
@@ -338,25 +344,25 @@ function LoadLinkedFaceChipData(displayMode) {
             $(".features-listbox").html(data);
 
             if (displayMode == "2" && customerList != null) {
-                for (var i = 0; i < customerList.KyakuList.length; i++) {
-                    $(".features-listbox li").each(function () {
-                        if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[i].KaoTutiId.toString()) {
-                            $(this).find("#KaoKokyakuId").val(customerList.KyakuList[i].KokyakuId);
-                            $(this).find("#KbZokugara").val(customerList.KyakuList[i].ZokugaraKb);
-                            if(customerList.KyakuList[i].ZokugaraKb == SC9L00242.CONST.KB_ZOKUGARA_HONNIN)
-                            {
-                                $(this).find(".button").addClass('active');
-                            }
-                            else
-                            {
-                                $(this).find(".button").removeClass('active');
-                            }
-                            $(this).find(".button").text(customerList.KyakuList[i].ZokugaraMj);
-                            $(this).find("#DrinkCdList").val(customerList.KyakuList[i].DrinkCdList);
-                            $(this).find("#TFuyoFlag").val(customerList.KyakuList[i].TFuyoFlag);
+                var kyakuCount = 0;
+                $(".features-listbox li").each(function () {
+                    if ($(this).find("#KaoTutiId").val() == customerList.KyakuList[kyakuCount].KaoTutiId.toString()) {
+                        $(this).find("#KaoKokyakuId").val(customerList.KyakuList[kyakuCount].KokyakuId);
+                        $(this).find("#KbZokugara").val(customerList.KyakuList[kyakuCount].ZokugaraKb);
+                        if (customerList.KyakuList[kyakuCount].ZokugaraKb == SC9L00242.CONST.KB_ZOKUGARA_HONNIN)
+                        {
+                            $(this).find(".button").addClass('active');
                         }
-                    });
-                }
+                        else
+                        {
+                            $(this).find(".button").removeClass('active');
+                        }
+                        $(this).find(".button").text(customerList.KyakuList[kyakuCount].ZokugaraMj);
+                        $(this).find("#DrinkCdList").val(customerList.KyakuList[kyakuCount].DrinkCdList);
+                        $(this).find("#TFuyoFlag").val(customerList.KyakuList[kyakuCount].TFuyoFlag);
+                        kyakuCount++;
+                    }
+                });
             }
             $("#LinkedListLoading").hide();
             SetZokugaraKubun();
@@ -507,8 +513,9 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
     var groupCd = $("#GroupCd", chip).val();
     var mjSkaoimg = $("#MjSkaoimg", chip).val();
 
-    //元々、特徴表示エリアに表示されていた顔を顔紐付けエリアに戻す
-    if (KaoTutiId != 0) {
+    // 元々、特徴表示エリアに表示されていた顔を顔紐付けエリアに戻す
+    // (NoImage、アバターアイコンは戻さない)
+    if (KaoTutiId >= SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
         var errorImg = "@Url.Content(\"~/Image/Common/FaceNoImage.jpg\")";
         var html = $("<li class=\"UnLinkFaceChip\">" +
                         "<input type=\"hidden\" id=\"KaoTutiId\"/>" +
@@ -562,25 +569,28 @@ function SetChangeFeaturesFaceChipEvent() {
     $('.FeatureFaceChip .photo').droppable({
         accept: ".UnLinkFaceChip",
         tolerance: 'intersect',
-        //hoverClass: 'dropTarget',
+        //hoverClass: 'dropTargetFace',
         greedy: true,
         over: function (event, ui) {
             var chip = $(this).closest("li");
             var KaoTutiId = $("#KaoTutiId", chip).val();
-            if (KaoTutiId == 0) {
-                $(this).addClass('dropTarget');
+            // NoImage、アバターアイコンであれば差し替え可能にする
+            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
+                $(this).addClass('dropTargetFace');
             }
         },
         out: function (event, ui) {
-            $(this).removeClass('dropTarget');
+            $(this).removeClass('dropTargetFace');
         },
         drop: function (event, ui) {
+            $(this).removeClass('dropTargetFace');
+
             var chip = $(this).closest("li");
             var KaoTutiId = $("#KaoTutiId", chip).val();
-            if (KaoTutiId == 0) {
+            // NoImage、アバターアイコンであれば差し替え可能にする
+            if (KaoTutiId < SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
                 ChangeFeaturesFaceChip(event, ui, this);
             }
-            $(this).removeClass('dropTarget');
         }
     });
 }

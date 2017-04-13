@@ -128,6 +128,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             var model = new SC9L00227Model();
             L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
             model.PurposeList = l0Context.PurposeService.GetPurposeList(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
+            model.CdYoyaku = model.PurposeList[0].CdYoyaku;
             // 対象日の確認
             var date = DateTime.Now.ToString("yyyyMMdd");
             foreach (var purpose in model.PurposeList)

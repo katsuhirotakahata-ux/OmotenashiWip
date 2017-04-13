@@ -388,7 +388,17 @@ SC9L00228.getPurposePanel = function(purposeClass) {
  */
 SC9L00228.ACTIVE_CLASS = 'active';
 
+/**
+ * 初期表示来店目的を示すクラス名
+ * @const {string}
+ */
+SC9L00228.SYOKI_CLASS = 'syoki';
 
+/**
+ * 削除来店目的を示すクラス名
+ * @const {string}
+ */
+SC9L00228.SAKUJYO_CLASS = 'sakujyo';
 
 /**
  * データを設定します。
@@ -477,6 +487,7 @@ SC9L00228.setPurposeData = function(purposeList) {
       SC9L00228.showPurposePanel(purposeClass);
       SC9L00228.setPurposeDataTo(purposeClass, purposeList[i]);
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.ACTIVE_CLASS);
+      SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.SYOKI_CLASS);
       var index = SC9L00228.getPurposeIndex(purposeClass);
       SC9L00228.mokutekiSortList.push(index);
       if (!firstClass) {
@@ -553,6 +564,13 @@ SC9L00228.getPurposeData = function() {
       if (purposeData) {
         purposeList.push(purposeData);
       }
+    }
+    if (btn.hasClass(SC9L00228.SAKUJYO_CLASS)) {
+        var purposeData = SC9L00228.getPurposeDataFrom(SC9L00228.purposeClassList[i]);
+        if (purposeData) {
+            purposeData.KbDelete = "1";
+            purposeList.push(purposeData);
+        }
     }
   }
   return purposeList;
@@ -680,6 +698,9 @@ SC9L00228.selectPurpose = function(purposeClass) {
       return;
     }
     btn.removeClass(SC9L00228.ACTIVE_CLASS);
+    if (btn.hasClass(SC9L00228.SYOKI_CLASS)) {
+        btn.addClass(SC9L00228.SAKUJYO_CLASS);
+    }
     var index = SC9L00228.getPurposeIndex(purposeClass);
     SC9L00228.DelMokutekiSortList(index);
     if (SC9L00228.getPurposePanel(purposeClass).is(":hidden")) {
