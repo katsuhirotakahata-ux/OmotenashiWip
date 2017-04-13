@@ -87,6 +87,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     jamaraList = parmaCamaraList.Split(',');
                 }
 
+                // アバターアイコン取得
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                this.Model.AvatarIconList = l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);
             }
@@ -181,7 +185,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         }
                     }
                 }
-
                 this.Model.FaceAreaData = data;
             }
             catch (Exception e)
