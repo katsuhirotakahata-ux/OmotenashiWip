@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         #region 作業状況登録
 
         /// <summary>
-        /// 再呈茶対象取得
+        /// 作業警告対象取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -27,6 +27,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
         int UpdateNoticedTeicyaFlg(MC9L30340DTO updateData, DateTime now);
+
+        /// <summary>
+        /// 作業報告実績データ存在チェック
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notifyVisitCd">来店通知ID</param>
+        bool ExistsWorkHoukokuOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd);
+
+        /// <summary>
+        /// 作業応対登録
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notifyVisitCd">来店通知ID</param>
+        /// <param name="syainCd">社員コード</param>
+        /// <returns></returns>
+        int InsertWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string otaiCd);
 
         /// <summary>
         /// 作業状況通知フラグ更新

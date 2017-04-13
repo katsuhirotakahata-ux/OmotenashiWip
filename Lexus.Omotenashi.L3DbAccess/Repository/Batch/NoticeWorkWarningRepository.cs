@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository.Api;
+using System.Text;
 
 namespace Lexus.Omotenashi.L3DbAccess
 {
@@ -138,7 +139,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         }
 
         /// <summary>
-        /// 警告通知取得
+        /// 再呈茶遅延通知フラグ更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -174,6 +175,122 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 return count;
             }
         }
+
+        /// <summary>
+        /// 作業完了応対登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notifyVisitCd">来店通知ID</param>
+        /// <param name="noChip">お客様チップNO</param>
+        /// <param name="cdOtai">応対区分</param>
+        /// <param name="syainCd">社員コード</param>
+        /// <returns></returns>
+        public bool ExistsWorkHoukokuOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd)
+        {
+            bool ret = false;
+            DataTable dt = new DataTable();
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 
+                     SELECT COUNT(1) COUNT            
+                       FROM TVWL307T                  
+                      WHERE CD_KAISYA  = :CD_KAISYA   
+                        AND CD_TENPO   = :CD_TENPO    
+                        AND CD_RTT     = :CD_RTT      
+                    ";
+
+                // パラメータ構築
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_KSNSYA", this.UserId);
+                cmd.Add(":CD_KSNKINO", this.ProgramId);
+                cmd.Add(":CD_RTT", notifyVisitCd);
+
+                // 実行
+                this.Fill(dt, cmd);
+
+                if (0 < (decimal)dt.Rows[0][0])
+                {
+                    ret = true;
+                }
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 作業応対登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notifyVisitCd">来店通知ID</param>
+        /// <param name="noChip">お客様チップNO</param>
+        /// <param name="cdOtai">応対区分</param>
+        /// <param name="syainCd">社員コード</param>
+        /// <returns></returns>
+        public int InsertWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string otaiCd)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" INSERT INTO TVWL307T     ");
+                sql.AppendLine(" (                        ");
+                sql.AppendLine(" 	CD_KAISYA,            ");
+                sql.AppendLine(" 	CD_TENPO,             ");
+                sql.AppendLine(" 	CD_RTT,               ");
+                sql.AppendLine(" 	KB_YOTEI,             ");
+                sql.AppendLine(" 	KB_KANRYO,            ");
+                sql.AppendLine(" 	FL_WDELAYPH,          ");
+                sql.AppendLine(" 	FL_WCOMPPH,           ");
+                sql.AppendLine(" 	CD_WDELAYSC,          ");
+                sql.AppendLine(" 	CD_WCOMPSC,           ");
+                sql.AppendLine(" 	DT_SAKUSEI,           ");
+                sql.AppendLine(" 	DT_KOSIN,             ");
+                sql.AppendLine(" 	CD_SKSISYA,           ");
+                sql.AppendLine(" 	CD_KSNSYA,            ");
+                sql.AppendLine(" 	CD_SKSIKINO,          ");
+                sql.AppendLine(" 	CD_KSNKINO            ");
+                sql.AppendLine(" )                        ");
+                sql.AppendLine(" VALUES                   ");
+                sql.AppendLine(" (                        ");
+                sql.AppendLine(" 	:CD_KAISYA,           ");
+                sql.AppendLine(" 	:CD_TENPO,            ");
+                sql.AppendLine(" 	:CD_RTT,              ");
+                sql.AppendLine(" 	'0',                  ");
+                sql.AppendLine(" 	'0',                  ");
+                sql.AppendLine(" 	'0',                  ");
+                sql.AppendLine(" 	'0',                  ");
+                sql.AppendLine(" 	:CD_WCOMPSC,          ");
+                sql.AppendLine(" 	:CD_WCOMPSC,          ");
+                sql.AppendLine(" 	SYSDATE,              ");
+                sql.AppendLine(" 	SYSDATE,              ");
+                sql.AppendLine(" 	:CD_KSNKINO,          ");
+                sql.AppendLine(" 	:CD_KSNSYA            ");
+                sql.AppendLine(" 	:CD_KSNKINO,          ");
+                sql.AppendLine(" 	:CD_KSNSYA            ");
+                sql.AppendLine(" )                        ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", notifyVisitCd);
+
+                ret = this.ExecuteNonQuery(command);
+
+            }
+            return ret;
+        }
+
 
         /// <summary>
         /// 作業状況通知フラグ更新

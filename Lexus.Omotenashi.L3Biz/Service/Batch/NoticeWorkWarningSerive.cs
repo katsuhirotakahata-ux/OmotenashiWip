@@ -144,7 +144,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             foreach (MC9L30340DTO data in teityaList) 
             {
-                // リスト件数分、更新処理を行う
                 DbContext.NoticeWorkWarning.UpdateNoticedTeicyaFlg(data, DateTime.Now);
             }
 
@@ -157,7 +156,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             foreach (MC9L30340DTO data in workCompList) 
             {
                 // リスト件数分、更新処理を行う
-                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMP);
+                if (DbContext.NoticeWorkWarning.ExistsWorkHoukokuOtai(data.CdKaisya, data.CdTenpo, data.CdRtt.ToString()))    // 作業報告実績のデータ存在チェック
+                {
+                    // リスト件数分、更新処理を行う
+                    DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMP);
+                }
+                else
+                {
+
+                }
             }
 
 
@@ -171,7 +178,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             foreach (MC9L30340DTO data in workTienList)
             {
                 // リスト件数分、更新処理を行う
-                DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_DELAY);
+                if (DbContext.NoticeWorkWarning.ExistsWorkHoukokuOtai(data.CdKaisya, data.CdTenpo, data.CdRtt.ToString()))    // 作業報告実績のデータ存在チェック
+                {
+                    // リスト件数分、更新処理を行う
+                    DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_DELAY);
+                }
+                else
+                {
+
+                }
             }
 
             m_TeityaList   = ConvertDtoToModel(teityaList);

@@ -896,8 +896,32 @@ namespace Lexus.Omotenashi.L3Web.WebService
             const string EXCLUSIVE_ERROR = "001";           // 排他制御によるステータス更新失敗エラーコード
             string message = string.Empty;                  // Message
 
+            //サービスコンテキスト生成
+            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+
             try
             {
+
+                // トランザクション処理の開始
+                cont.Start();
+
+#if false
+                paraXml =
+                "<?xml version=\"1.0\" encoding=\"utf-16\"?>" +
+                "<Request xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"> xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" " +
+                "  <Head>" +
+                "    <TransmissionDate>2017/04/12 22:30:00</TransmissionDate>" +
+                "  </Head> " +
+                "  <Detail> " +
+                "    <CdKaisya>02</CdKaisya> " +
+                "    <CdTenpo>108</CdTenpo> " +
+                "    <CdNotifyVisit>546</CdNotifyVisit> " +
+                "    <CdChip>1</CdChip> " +
+                "    <KbnOtai>33</KbnOtai> " +
+                "    <CdSyain>noda  </CdSyain> " +
+                "  </Detail> " +
+                "</Request> ";
+#endif
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
                 //Log.Trace(paraXml.ToString());
@@ -915,18 +939,42 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext.IC9L30505Service.CheckXmlData(xmlData);
 
                 // 作業応対登録
-                int result = l3ServiceContext.IC9L30505Service.UpdateWorkOtai(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdNotifyVisit, xmlData.Detail.CdChip, xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
+                int result = l3ServiceContext.IC9L30505Service.UpdateWorkOtai(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdNotifyVisit,
+                                                                              xmlData.Detail.CdChip, xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
+
+                // トランザクション処理の開始
+                cont.Success();
+
                 //int result = 0;
 
                 // 通知送信
                 if (result > 0)
                 {
-                    CommonKey cmnKey = new CommonKey();
-                    cmnKey.KaisyaCd = xmlData.Detail.CdKaisya;
-                    cmnKey.TenpoCd = xmlData.Detail.CdTenpo;
+                    CommonParameter cp = new CommonParameter(FUNC_ID)
+                    {
+                        cdKaisya = xmlData.Detail.CdKaisya,
+                        cdTenpo = xmlData.Detail.CdTenpo
+                    };
+
                     L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
                     Log.Trace("通知送信 開始");
-                    //l3ServiceContent.L3PushNotify.SendNotifyCarWashWipeUp(FUNC_ID, cmnKey, xmlData.Detail.CdStatus, decimal.Parse(xmlData.Detail.CdNotifyVisit));
+
+                    string kbn = "";
+                    if (xmlData.Detail.KbnOtai == "11" || xmlData.Detail.KbnOtai == "12" || xmlData.Detail.KbnOtai == "13") 
+                    {
+                        kbn = "0";
+                    }
+                    else if (xmlData.Detail.KbnOtai == "21" || xmlData.Detail.KbnOtai == "22" || xmlData.Detail.KbnOtai == "23") 
+                    {
+                        kbn = "1";
+                    }
+                    else // if (xmlData.Detail.KbnOtai == "31" || xmlData.Detail.KbnOtai == "32" || xmlData.Detail.KbnOtai == "33")
+                    {
+                        kbn = "2";
+                    }
+
+                    l3ServiceContent.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(xmlData.Detail.CdChip), kbn);
+
                     Log.Trace("通知送信 終了");
                 }
                 else
@@ -940,18 +988,27 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 resultCode = wex.ResultCode;
                 message = wex.Message;
                 Log.Error(wex.Message);
+
+                // ロールバック
+                cont.Abort();
             }
             catch (InvalidOperationException xmlEx) // XMLエラー
             {
                 Log.Error(xmlEx.Message);
                 resultCode = WebServiceUtil.XmlError;
                 message = xmlEx.Message;
+
+                // ロールバック
+                cont.Abort();
             }
             catch (Exception e)                 // DB例外エラー
             {
                 resultCode = WebServiceUtil.SystemError;
                 message = e.Message;
                 Log.Error(e.Message);
+
+                // ロールバック
+                cont.Abort();
             }
             // ResponseXML生成
             resData = l3ServiceContext.IC9L30505Service.CreateResponseXml(resultCode, message, rcvTime);

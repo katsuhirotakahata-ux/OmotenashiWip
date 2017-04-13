@@ -150,17 +150,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             switch (cdOtai)
             { 
-                case "0":
+                case "11":
+                case "12":
+                case "13":
+                case "21":
+                case "22":
+                case "23":
+
                     // 作業完了応対登録
-                    DbContext.IC9L30505.UpdateWorkCompOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
+                    DbContext.IC9L30505.UpdateWorkOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
 
-                case "1":
-                    // 作業遅延応対登録
-                    DbContext.IC9L30505.UpdateWorkDelayOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
-                    break;
+                case "31":
+                case "32":
+                case "33":
 
-                case "2":
                     // 再呈茶応対登録
                     DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, noChip, cdOtai, syainCd);
                     break;
@@ -169,7 +173,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
 
-            return 0;
+            return 1;
         }
 
         /// <summary>
