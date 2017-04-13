@@ -158,22 +158,34 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
                     }
 
                     var absMove = Math.abs(moveX) - $(rightTarget).width() - options.swipeIntervalX + dispWidth + 17;
-                    if (absMove >= 0 || (absMove < 0 && absMove > -400)) {
-                        isRightSwipeComp = true;
-                        isRightHalfSwipeComp = false;
-                        if (absMove >= 0) {
-                            absMove = 0;
-                        }
-                    }
-                    else if (absMove < 0 && absMove > -640) {
+
+                    // UT-197：暫定対応
+                    if (absMove < 0) {
                         isRightSwipeComp = false;
-                        isRightHalfSwipeComp = true;
+                        $(rightTarget).css({ right: absMove + 'px' });
                     }
                     else {
-                        isRightSwipeComp = false;
-                        isRightHalfSwipeComp = false;
+                        isRightSwipeComp = true;
+                        $(rightTarget).css({ right: '0px' });
                     }
-                    $(rightTarget).css({ right: absMove + 'px' });
+
+                    // UT-197：暫定対応
+                    //if (absMove >= 0 || (absMove < 0 && absMove > -400)) {
+                    //    isRightSwipeComp = true;
+                    //    isRightHalfSwipeComp = false;
+                    //    if (absMove >= 0) {
+                    //        absMove = 0;
+                    //    }
+                    //}
+                    //else if (absMove < 0 && absMove > -640) {
+                    //    isRightSwipeComp = false;
+                    //    isRightHalfSwipeComp = true;
+                    //}
+                    //else {
+                    //    isRightSwipeComp = false;
+                    //    isRightHalfSwipeComp = false;
+                    //}
+                    //$(rightTarget).css({ right: absMove + 'px' });
                 }
             }
         });
@@ -222,6 +234,9 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
             if (isRightSwipeComp) {
 
                 init();
+
+                // UT-197：暫定対応
+                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).addClass("active");
 
                 $(this).trigger('RightSwipeComp');
                 return;
