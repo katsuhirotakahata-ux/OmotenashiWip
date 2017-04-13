@@ -168,9 +168,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public TVWL225TDTO GetPurposeFromRaiten(decimal cdRtt)
         {
             string sql =
-                "SELECT CD_YOYAKU, CD_RTT, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
-              + " DT_KENTI, CD_UMOKUTEKI, MJ_UMOKUTEKI, KB_UMATIGAISYUTU, "
-              + " DD_UMODORI, TM_UMODORI, MJ_MEM, DD_SGYOED, TM_SGYOED "
+                "SELECT * "
               + "FROM TVWL225T "
               + "WHERE CD_RTT = :CD_RTT ";
 
@@ -514,10 +512,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="dtYoyaku">予約年月日(YYYYMMDD形式)</param>
-        /// <param name="tmYotei">予約時刻(HH24MI形式)</param>
+        /// <param name="dtRaiten">予約年月日(YYYYMMDD形式)</param>
         /// <returns>来店目的情報リスト</returns>
-        public List<ReservationDTO> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtYoyaku, string tmYotei)
+        public List<ReservationDTO> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
         {
             DataTable dt = new DataTable();
             List<ReservationDTO> list = new List<ReservationDTO>();
@@ -532,9 +529,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
-                sql.AppendLine("    AND T1.DT_YOYAKU = :DT_YOYAKU ");
-                sql.AppendLine("    AND T1.TM_YOTEI = :TM_YOTEI ");
-                sql.AppendLine("    AND T1.KB_DELETE = :KB_DELETE ");
+                sql.AppendLine("    AND T1.DT_RAITEN = :DT_RAITEN ");
                 sql.AppendLine("  ORDER BY T1.CD_MOKUTEKI ");
 
                 command.CommandText = sql.ToString();
@@ -544,8 +539,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_TENPO", cdTenpo);
                 command.Add(":CD_VCL", cdVcl);
                 command.Add(":CD_CSTMR", cdCstmr);
-                command.Add(":DT_YOYAKU", dtYoyaku);
-                command.Add(":TM_YOTEI", tmYotei);
+                command.Add(":DT_RAITEN", dtRaiten);
                 command.Add(":KB_DELETE", "0");
 
                 this.Fill(dt, command);
