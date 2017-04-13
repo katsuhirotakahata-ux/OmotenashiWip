@@ -337,15 +337,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public void ResistVisitPurpose(IC9L20141RequestXmlData xmlData)
         {
             var ret = 0;
+            TVWL106TDTO dto = new TVWL106TDTO();
             var l0DbAc = new L0DbAccessContext("IC9L20141");
+            L0ServiceContext l0SvcCon = new L0ServiceContext("IC9L20141", this.ServiceContext);
 
             try
             {
                 //来店リストView情報取得
                 DataTable dt240v = this.DbContext.IC9L20141Repository.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
-
-                TVWL106TDTO dto = new TVWL106TDTO();
-                CommonUtil.SetDTOValueFromDataTable(dto, dt240v);
+                if (dt240v.Rows.Count > 0) {
+                    dto.CdYoyaku = dt240v.Rows[0].Field<decimal>("CD_YOYAKU");
+                    dto.CdRtt = dt240v.Rows[0].Field<decimal>("CD_RTT");
+                    dto.CdKaisya = dt240v.Rows[0].Field<string>("CD_KAISYA");
+                    dto.CdTenpo = dt240v.Rows[0].Field<string>("CD_TENPO");
+                    dto.CdVcl = dt240v.Rows[0].Field<decimal>("CD_VCL");
+                    dto.CdCstmr = dt240v.Rows[0].Field<decimal>("CD_CSTMR");
+                    dto.DtRaiten = dt240v.Rows[0].Field<DateTime>("DT_KENTI").ToString("yyyyMMdd");
+                }
 
                 //予約なし来店の場合
                 if (dto.CdYoyaku == 0)
@@ -364,17 +372,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 carWashCancelflag = false;
                             }
 
+                            //予約ID採番
                             dto.CdYoyaku = l0DbAc.CustomerDetails.GetYoyakuId();
+                            //来店目的
                             dto.CdMokuteki = cdmokuteki;
-
+                            //来店目的ワーク登録
                             l0DbAc.VisitPurposeInfo.InsertVisitPurposeForEdit(dto);
                         }
 
                         //洗車予約キャンセルを行う
                         if (carWashCancelflag)
                         {
-                            L0ServiceContext l0SvcCon = new L0ServiceContext("IC9L20141", this.ServiceContext);
-                            l0SvcCon.ReceptionService.CarWashReservationCancel(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, decimal.Parse(xmlData.Detail.CdNotifyVisit), string.Empty);
+                            l0SvcCon.ReceptionService.CarWashReservationCancel(dto.CdKaisya, dto.CdTenpo, dto.CdRtt, string.Empty);
                         }
                     }
                 }
@@ -387,11 +396,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     for (var i = 0; i < dt107v.Rows.Count; i++)
                     {
                         //洗車来店がある場合
-                        if (dt107v.Rows[i]["CD_MOKUTEKI"].ToString() == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
+                        if (dt107v.Rows[i].Field<string>("CD_MOKUTEKI") == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                         {
-                            l0DbAc.VisitPurposeInfo.CreateVisitPurposeCarWashVisit(dto.CdRtt);
-                            l0DbAc.VisitPurposeInfo.CreateVisitPurposeCarWash(dto.CdRtt);
-                            break;
+                            l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(dt107v.Rows[i].Field<decimal>("CD_YOYAKU"), dt107v.Rows[i].Field<decimal>("CD_RTT"));
                         }
                     }
                 }

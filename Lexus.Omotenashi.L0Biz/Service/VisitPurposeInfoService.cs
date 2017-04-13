@@ -11,6 +11,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -188,6 +189,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
         {
             return 0;
+        }
+
+        /// <summary>
+        /// 洗車来店から洗車へ
+        /// </summary>
+        /// <param name="CdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int ChangePurposeCarWashVisit(decimal CdYoyaku, decimal cdRtt)
+        {
+            var ret = 0;
+
+            //予定リストから来店目的情報ワークへコピー
+            ret = DbContext.VisitPurposeInfo.CopyBookToVisitPurposeData(CdYoyaku);
+
+            //来店目的情報ワークに洗車情報を登録
+            TVWL106TDTO dtoN = new TVWL106TDTO();
+
+            dtoN.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+            dtoN.CdMokuteki = L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
+            dtoN.CdRtt = cdRtt;
+
+            ret = DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(dtoN);
+
+            return ret;
         }
 
         #endregion

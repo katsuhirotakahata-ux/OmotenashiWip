@@ -457,7 +457,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T1.CD_VCL = :CD_VCL ");
                 sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
                 sql.AppendLine("    AND T1.DT_RAITEN = :DT_RAITEN ");
-                sql.AppendLine("    AND T1.KB_DELETE = '0' ");
+                sql.AppendLine("    AND (T1.KB_DELETE IS NULL OR T1.KB_DELETE = '0') ");
 
                 command.CommandText = sql.ToString();
 
@@ -475,73 +475,84 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店目的[洗車来店]を作成
+        /// 洗車来店の来店予定リストから来店目的情報ワークへコピー
         /// </summary>
-        /// <param name="cdRtt">来店通知ID</param>
-        /// <returns>処理結果</returns>
-        public int CreateVisitPurposeCarWashVisit(decimal cdRtt)
-        {
+        /// <param name="cdYoyaku">予約コード</param>
+        /// <returns>来店目的情報</returns>
+        public int CopyBookToVisitPurposeData(decimal cdYoyaku) {
             int ret = 0;
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" INSERT INTO TVWL106T ( ");
-                sql.AppendLine("     CD_YOYAKU ");
-                sql.AppendLine("   , CD_KAISYA ");
-                sql.AppendLine("   , CD_TENPO ");
-                sql.AppendLine("   , CD_VCL ");
-                sql.AppendLine("   , CD_CSTMR ");
-                sql.AppendLine("   , DT_RAITEN ");
-                sql.AppendLine("   , TM_RAITEN ");
-                sql.AppendLine("   , CD_MOKUTEKI ");
-                sql.AppendLine("   , MJ_MOKUA ");
-                sql.AppendLine("   , MJ_MOKUP ");
-                sql.AppendLine("   , DD_SGYOED ");
-                sql.AppendLine("   , TM_SGYOED ");
-                sql.AppendLine("   , NO_WASH ");
-                sql.AppendLine("   , KB_DELETE ");
-                sql.AppendLine("   , DT_SAKUSEI ");
-                sql.AppendLine("   , DT_KOSIN ");
-                sql.AppendLine("   , CD_SKSISYA ");
-                sql.AppendLine("   , CD_KSNSYA ");
-                sql.AppendLine("   , CD_SKSIKINO ");
-                sql.AppendLine("   , CD_KSNKINO ");
-                sql.AppendLine(" ) ");
-                sql.AppendLine(" SELECT  ");
-                sql.AppendLine("     TVWL101S.NEXTVAL ");
-                sql.AppendLine("   , T1.CD_KAISYA ");
-                sql.AppendLine("   , T1.CD_TENPO ");
-                sql.AppendLine("   , T1.CD_VCL ");
-                sql.AppendLine("   , T1.CD_CSTMR ");
-                sql.AppendLine("   , TO_CHAR(T1.DT_KENTI, 'YYYYMMDD') ");
-                sql.AppendLine("   , TO_CHAR(T1.DT_KENTI, 'HH24mm') ");
-                sql.AppendLine("   , :CD_MOKUTEKI ");
-                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
-                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
-                sql.AppendLine("   , T1.DD_SGYOED ");
-                sql.AppendLine("   , T1.TM_SGYOED ");
-                sql.AppendLine("   , T1.NO_WASH ");
-                sql.AppendLine("   , :KB_DELETE ");
-                sql.AppendLine("   , SYSDATE ");
-                sql.AppendLine("   , SYSDATE ");
-                sql.AppendLine("   , :CD_SKSISYA ");
-                sql.AppendLine("   , :CD_KSNSYA ");
-                sql.AppendLine("   , :CD_SKSIKINO ");
-                sql.AppendLine("   , :CD_KSNKINO ");
-                sql.AppendLine("   FROM TVWL225T T1 ");
-                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                sql.AppendLine(" 	CD_YOYAKU, ");
+                sql.AppendLine(" 	CD_KAISYA, ");
+                sql.AppendLine(" 	CD_TENPO, ");
+                sql.AppendLine(" 	CD_VCL, ");
+                sql.AppendLine(" 	CD_CSTMR, ");
+                sql.AppendLine(" 	DT_YOYAKU, ");
+                sql.AppendLine(" 	TM_YOTEI, ");
+                sql.AppendLine(" 	CD_SMBYOYAKU, ");
+                sql.AppendLine(" 	CD_MOKUTEKI, ");
+                sql.AppendLine(" 	MJ_MOKUA, ");
+                sql.AppendLine(" 	MJ_MOKUP, ");
+                sql.AppendLine(" 	CD_NYUSYUKKO, ");
+                sql.AppendLine(" 	MJ_DAISYAME, ");
+                sql.AppendLine(" 	KJ_MEKA, ");
+                sql.AppendLine(" 	MJ_SNTAGYME, ");
+                sql.AppendLine(" 	MJ_MEM, ");
+                sql.AppendLine(" 	CD_STATUS, ");
+                sql.AppendLine(" 	CD_RTT, ");
+                sql.AppendLine(" 	DD_SGYOED, ");
+                sql.AppendLine(" 	TM_SGYOED, ");
+                sql.AppendLine(" 	DD_HKYOTEI, ");
+                sql.AppendLine(" 	TM_HKYOTEI, ");
+                sql.AppendLine(" 	KB_LYOYAKU, ");
+                sql.AppendLine(" 	KB_DELETE, ");
+                sql.AppendLine(" 	DT_SAKUSEI, ");
+                sql.AppendLine(" 	DT_KOSIN, ");
+                sql.AppendLine(" 	CD_SKSISYA, ");
+                sql.AppendLine(" 	CD_KSNSYA, ");
+                sql.AppendLine(" 	CD_SKSIKINO, ");
+                sql.AppendLine(" 	CD_KSNKINO) ");
+                sql.AppendLine(" SELECT CD_YOYAKU, ");
+                sql.AppendLine(" 	CD_KAISYA, ");
+                sql.AppendLine(" 	CD_TENPO, ");
+                sql.AppendLine(" 	CD_VCL, ");
+                sql.AppendLine(" 	CD_CSTMR, ");
+                sql.AppendLine(" 	DT_YOYAKU, ");
+                sql.AppendLine(" 	TM_YOTEI, ");
+                sql.AppendLine(" 	CD_SMBYOYAKU, ");
+                sql.AppendLine(" 	CD_MOKUTEKI, ");
+                sql.AppendLine(" 	MJ_MOKUA, ");
+                sql.AppendLine(" 	MJ_MOKUP, ");
+                sql.AppendLine(" 	CD_NYUSYUKKO, ");
+                sql.AppendLine(" 	MJ_DAISYAME, ");
+                sql.AppendLine(" 	KJ_MEKA, ");
+                sql.AppendLine(" 	MJ_SNTAGYME, ");
+                sql.AppendLine(" 	MJ_MEM, ");
+                sql.AppendLine(" 	CD_STATUS, ");
+                sql.AppendLine(" 	CD_RTT, ");
+                sql.AppendLine(" 	DD_SGYOED, ");
+                sql.AppendLine(" 	TM_SGYOED, ");
+                sql.AppendLine(" 	DD_HKYOTEI, ");
+                sql.AppendLine(" 	TM_HKYOTEI, ");
+                sql.AppendLine(" 	KB_LYOYAKU, ");
+                sql.AppendLine(" 	'1', ");
+                sql.AppendLine(" 	DT_SAKUSEI, ");
+                sql.AppendLine(" 	DT_KOSIN, ");
+                sql.AppendLine(" 	CD_SKSISYA, ");
+                sql.AppendLine(" 	CD_KSNSYA, ");
+                sql.AppendLine(" 	CD_SKSIKINO, ");
+                sql.AppendLine(" 	CD_KSNKINO ");
+                sql.AppendLine(" FROM TVWL101T T1 ");
+                sql.AppendLine(" WHERE T1.CD_YOYAKU = :CD_YOYAKU ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_MOKUTEKI", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit);
-                command.Add(":KB_DELETE", "1");
-                command.Add(":CD_SKSISYA", this.UserId);
-                command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_SKSIKINO", this.ProgramId);
-                command.Add(":CD_KSNKINO", this.ProgramId);
-                command.Add(":CD_RTT", cdRtt);
+                command.Add(":CD_YOYAKU", cdYoyaku);
 
                 ret = this.ExecuteNonQuery(command);
             }
