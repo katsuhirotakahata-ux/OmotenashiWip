@@ -156,6 +156,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // アバターアイコン情報取得
                 this.Model.AvatarIconList = l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
+                // アンドン
+                this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // 店内アンドン
+                this.Model.AreaAndonData = l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
 
                 return View(this.Model);
@@ -283,7 +289,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             try
             {
-                //this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+                this.Model.AreaAndonData = l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
             }
             catch (Exception e)
             {
