@@ -129,6 +129,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            // 商談内容を取得
+            if (cdYoyaku != 0)
+            {
+                foreach (var item in list)
+                {
+                    if (item.CdMokuteki == "30")
+                    {
+                        List<SyameiModel> syameiList = new List<SyameiModel>();
+                       List<TVWL108TDTO> dto = DbContext.PurposeRepository.GetSyoudanNaiyou(cdYoyaku);
+                       foreach (var naiyou in dto) {
+                           SyameiModel syamei = new SyameiModel();
+                           syamei.seqNo = naiyou.NoSeq;
+                           syamei.carName = naiyou.MjSyamei;
+                           syamei.carGrade = naiyou.KnMeisyou;
+                           syamei.carColor = naiyou.KnHinmei;
+                           syameiList.Add(syamei);
+                       }
+                       item.SyoudanList = syameiList;
+                       break;
+                    }
+                }
+            }
+
             return list;
         }
 

@@ -117,6 +117,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<ReservationDTO> GetPurposeFromReservationWhereCdRtt(decimal cdRtt);
 
         /// <summary>
+        /// 商談内容を取得
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        List<TVWL108TDTO> GetSyoudanNaiyou(decimal cdYoyaku);
+
+        /// <summary>
         /// 商談内容を新規作成します。
         /// </summary>
         /// <param name="dto"></param>

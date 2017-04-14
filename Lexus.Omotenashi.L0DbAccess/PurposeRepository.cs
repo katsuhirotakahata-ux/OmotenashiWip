@@ -619,9 +619,39 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 商談内容を取得
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        public List<TVWL108TDTO> GetSyoudanNaiyou(decimal cdYoyaku)
+        {
+            List<TVWL108TDTO> list = new List<TVWL108TDTO>();
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.* ");
+                sql.AppendLine("   FROM TVWL108T T1 ");
+                sql.AppendLine("  WHERE T1.CD_YOYAKU = :CD_YOYAKU ");
+                sql.AppendLine("  ORDER BY T1.NO_SEQ ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_YOYAKU", cdYoyaku);
+
+                this.Fill(dt, command);
+
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            }
+            return list;
+        }
+
+        /// <summary>
         /// 商談内容を新規作成します。
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="dto">商談内容</param>
         public void InsertSyoudanNaiyou(TVWL108TDTO dto)
         {
             // SQL構築

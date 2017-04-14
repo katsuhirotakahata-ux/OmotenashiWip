@@ -1401,7 +1401,10 @@ SC9L00228.clearPurposeDataOpportunity = function (data) {
  * @param {Object} data - 商談データ
  */
 SC9L00228.setPurposeDataOpportunity = function (carData) {
-
+    $.each(carData.SyoudanList, function () {
+        var tr = "<tr><td class='DisCarName'>" + this.carName + "</td><td class='DisCarGrade'>" + this.carGrade + "</td><td class='DisCsarColor'>" + this.carColor + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
+        $(".opportunity-panel .infoCar table").append(tr);
+    });
 };
 
 /**
