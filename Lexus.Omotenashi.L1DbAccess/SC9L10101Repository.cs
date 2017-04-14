@@ -277,11 +277,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , MEIGI.CD_STAFFTEN CD_TANTENPO ");
                 sql.AppendLine("      , BV201.KJ_TENTANMS KJ_TANTENPO ");
                 sql.AppendLine("      , TVWL101T.DT_KOSIN ");
+                sql.AppendLine("      , TVWL101TG.CD_YOYAKUS ");
                 sql.AppendLine("      , TVWL101TG.CD_MOKUTEKIS ");
                 sql.AppendLine("      , TVWL101TG.KB_MOKUTEKIS ");
                 sql.AppendLine("   FROM TVWL101T ");
                 sql.AppendLine("   INNER JOIN ( ");
                 sql.AppendLine(" 		SELECT MIN(TVWL101T.CD_YOYAKU) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_YOYAKU ");
+                sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_YOYAKU,',') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_YOYAKUS     --複数予約ID ");
                 sql.AppendLine(" 			  ,MIN(TVWL101T.CD_MOKUTEKI) CD_MOKUTEKI ");
                 sql.AppendLine(" 			  ,MIN(TVWL221M.KB_MOKUTEKI) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKI ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL101T.MJ_MOKUP,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) MJ_MOKUP     --予約目的 ");
