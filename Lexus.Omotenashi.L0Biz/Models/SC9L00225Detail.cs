@@ -157,20 +157,166 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 {
                     //AF対応：当日1件目の予約内容を表示する
                     //str = "有";
-                    var item = resInfoList.Where(model => (model.CdStatus == "01" || model.CdStatus == null)).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki).First();
+                   var resInfoListSorted = resInfoList.Where(model => (model.CdStatus == "01" || model.CdStatus == null)).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki);
+                   ReservationModel firstItem = resInfoList.First();
+
+                   //str = string.Format("{0} {1}\r\n{2}",
+                   //       item.DtYoyaku.Substring(4).Insert(2,"/")
+                   //       ,string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2,":") + "～" + (string.IsNullOrWhiteSpace(item.TmHkyotei) ? "" : item.TmHkyotei.Insert(2,":"))
+                   //    ,item.MjMokup
+                   //    );
+                   StringBuilder sbMoku = new StringBuilder();
+                   foreach (ReservationModel item in resInfoListSorted)
+                   {
+                       sbMoku.Append(item.MjMokup);
+                       sbMoku.Append("/");
+                   }
+                   sbMoku.Remove(sbMoku.Length - 1, 1);
+
+                   str = string.Format("{0}\r\n{1}"
+                          , string.IsNullOrWhiteSpace(firstItem.TmYotei) ? "" : firstItem.TmYotei.Insert(2, ":")
+                       , sbMoku.ToString()
+                       );
+                }
+
+                return str;
+            }
+        }
+
+        /// <summary>
+        /// 来店予定時刻
+        /// </summary>
+        public string FgYoteiTime
+        {
+            get
+            {
+
+                string str = "-";
+                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L00225");
+                List<ReservationModel> resInfoList = new List<ReservationModel>();
+                if (!string.IsNullOrEmpty(KjRikusim) && !string.IsNullOrEmpty(KbNosyasyu) && !string.IsNullOrEmpty(CdNogyotai) && !string.IsNullOrEmpty(NoNoseiri))
+                {
+                    // 登録番号が全て存在する場合は、登録番号で検索
+                    resInfoList =
+                        l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            KjRikusim.Trim(),
+                            KbNosyasyu.Trim(),
+                            CdNogyotai.Trim(),
+                            NoNoseiri.Trim(),
+                            0                       // PC用で取得
+                            );
+                }
+                else if ((CdVcl != null && CdVcl != 0) && (CdCstmr != null && CdCstmr != 0))
+                {
+                    // 車両ID、顧客IDが存在する場合は、車両ID、顧客IDで検索
+                    resInfoList =
+                        l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            (decimal)CdVcl,
+                            (decimal)CdCstmr,
+                            0                       // PC用で取得   
+                            );
+
+                }
+
+                // 予約来店済みの場合も取得できるので、未来店のものに絞る
+                if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null)) != 0)
+                {
+                    //AF対応：当日1件目の予約内容を表示する
+                    //str = "有";
+                    var resInfoListSorted = resInfoList.Where(model => (model.CdStatus == "01" || model.CdStatus == null)).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki);
+                    ReservationModel firstItem = resInfoList.First();
 
                     //str = string.Format("{0} {1}\r\n{2}",
                     //       item.DtYoyaku.Substring(4).Insert(2,"/")
                     //       ,string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2,":") + "～" + (string.IsNullOrWhiteSpace(item.TmHkyotei) ? "" : item.TmHkyotei.Insert(2,":"))
                     //    ,item.MjMokup
                     //    );
-                    str = string.Format("{0}\r\n{1}"
-                           , string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2, ":") 
-                        , item.MjMokup
+                    StringBuilder sbMoku = new StringBuilder();
+                    foreach (ReservationModel item in resInfoListSorted)
+                    {
+                        sbMoku.Append(item.MjMokup);
+                        sbMoku.Append("/");
+                    }
+                    sbMoku.Remove(sbMoku.Length - 1, 1);
+
+                    str = string.Format("{0}"
+                           , string.IsNullOrWhiteSpace(firstItem.TmYotei) ? "" : firstItem.TmYotei.Insert(2, ":")
                         );
+                }
+                return str;
+            }
+        }
+
+        /// <summary>
+        /// 来店予定目的
+        /// </summary>
+        public string FgYoteiMokuteki
+        {
+            get
+            {
+
+                string str = "-";
+                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L00225");
+                List<ReservationModel> resInfoList = new List<ReservationModel>();
+                if (!string.IsNullOrEmpty(KjRikusim) && !string.IsNullOrEmpty(KbNosyasyu) && !string.IsNullOrEmpty(CdNogyotai) && !string.IsNullOrEmpty(NoNoseiri))
+                {
+                    // 登録番号が全て存在する場合は、登録番号で検索
+                    resInfoList =
+                        l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            KjRikusim.Trim(),
+                            KbNosyasyu.Trim(),
+                            CdNogyotai.Trim(),
+                            NoNoseiri.Trim(),
+                            0                       // PC用で取得
+                            );
+                }
+                else if ((CdVcl != null && CdVcl != 0) && (CdCstmr != null && CdCstmr != 0))
+                {
+                    // 車両ID、顧客IDが存在する場合は、車両ID、顧客IDで検索
+                    resInfoList =
+                        l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            (decimal)CdVcl,
+                            (decimal)CdCstmr,
+                            0                       // PC用で取得   
+                            );
 
                 }
 
+                // 予約来店済みの場合も取得できるので、未来店のものに絞る
+                if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null)) != 0)
+                {
+                    //AF対応：当日1件目の予約内容を表示する
+                    //str = "有";
+                    var resInfoListSorted = resInfoList.Where(model => (model.CdStatus == "01" || model.CdStatus == null)).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki);
+                    ReservationModel firstItem = resInfoList.First();
+
+                    //str = string.Format("{0} {1}\r\n{2}",
+                    //       item.DtYoyaku.Substring(4).Insert(2,"/")
+                    //       ,string.IsNullOrWhiteSpace(item.TmYotei) ? "" : item.TmYotei.Insert(2,":") + "～" + (string.IsNullOrWhiteSpace(item.TmHkyotei) ? "" : item.TmHkyotei.Insert(2,":"))
+                    //    ,item.MjMokup
+                    //    );
+                    StringBuilder sbMoku = new StringBuilder();
+                    foreach (ReservationModel item in resInfoListSorted)
+                    {
+                        sbMoku.Append(item.MjMokup);
+                        sbMoku.Append("/");
+                    }
+                    sbMoku.Remove(sbMoku.Length - 1, 1);
+
+                    str = sbMoku.ToString();
+                }
                 return str;
             }
         }

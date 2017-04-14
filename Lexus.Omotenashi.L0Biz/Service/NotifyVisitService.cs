@@ -225,7 +225,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
 
                 //AF対応で来店リストViewから値を取得したいものを格納する用変数
-                string mem = string.Empty;              //メモ
                 string goyomei = string.Empty;          //ご用命
                 string knOkyakumei = string.Empty;      //お客様名カナ
                 string kjOkyakumei = string.Empty;      //お客様名漢字
@@ -244,7 +243,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
 
                     //情報更新
-                    mem = registRow["MJ_MEM"].ToString();
                     goyomei = registRow["MJ_SNTAGYME"].ToString();
                     //通知名称カナ
                     knOkyakumei = registRow["KN_OKYAKUSE"].ToString().Trim() + registRow["KN_OKYAKUME"].ToString().Trim();      //お客様名カナ
@@ -315,31 +313,76 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //予約情報有りの場合
                     if (info.PlanInfoList != null && info.PlanInfoList.Count > 0)
                     {
+                        // 来店目的
+                        StringBuilder sbMokuteki = new StringBuilder();
+                        // 活動目的
+                        StringBuilder sbKatudo = new StringBuilder();
+                        // 予定時間
+                        StringBuilder sbYotei = new StringBuilder();
+                        // 引渡時間
+                        StringBuilder sbHikyotei = new StringBuilder();
+                        // メモ
+                        StringBuilder sbMem = new StringBuilder();
+                        // 代車/試乗車
+                        StringBuilder sbDaisya = new StringBuilder();
+
+                        // 来店目的等の複数を文字列結合
+                        foreach (TVWL101TDTO value in info.PlanInfoList)
+                        {
+                            // 来店目的 /
+                            sbMokuteki.Append(value.KjTutimoku);
+                            sbMokuteki.Append("/");
+
+                            // 活動目的 /
+                            sbKatudo.Append(this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, value.CdNyusyukko));
+                            sbKatudo.Append("/");
+
+                            // 予定時間 /
+                            sbYotei.Append(value.DtYoyaku);
+                            sbYotei.Append(value.TmYotei);
+                            sbYotei.Append("/");
+                            
+                            // 引渡時間 /
+                            sbHikyotei.Append(value.DdHkyotei);
+                            sbHikyotei.Append(value.TmHkyotei);
+                            sbHikyotei.Append("/");
+                            
+                            // メモ　区切り文字は留意事項と同様
+                            sbMem.Append(value.MjMem);
+                            sbMem.Append(",");
+
+                            // 代車/試乗車　区切り文字は留意事項と同様
+                            sbDaisya.Append(value.MjDaisyame);
+                            sbDaisya.Append(",");
+                        }
+                        sbMokuteki.Remove(sbMokuteki.Length - 1, 1);
+                        sbKatudo.Remove(sbKatudo.Length - 1, 1);
+                        sbYotei.Remove(sbYotei.Length - 1, 1);
+                        sbHikyotei.Remove(sbHikyotei.Length - 1, 1);
+                        sbDaisya.Remove(sbDaisya.Length - 1, 1);
+
                         var planInfo = info.PlanInfoList[0];
 
                         //来店目的
-                        Parameter["MOKUTEKI"] = planInfo.KjTutimoku;
+                        Parameter["MOKUTEKI"] = sbMokuteki.ToString();
                         //活動目的
-                        Parameter["KATUDO"] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
+                        Parameter["KATUDO"] = sbKatudo.ToString();
                         //予定時間
-                        Parameter["YOTEI"] = planInfo.DtYoyaku + planInfo.TmYotei;
+                        Parameter["YOTEI"] = sbYotei.ToString();
                         //入庫時間
                         //Parameter["NYUKO"] = string.Empty;
                         //作業完了時間
                         //Parameter["KANRYO"] = string.Empty;
                         //引渡時間
-                        Parameter["HIKYOTEI"] = planInfo.DdHkyotei + planInfo.TmHkyotei;
+                        Parameter["HIKYOTEI"] = sbHikyotei.ToString();
                         //メモ 
-                        Parameter["MEM"] = mem;
+                        Parameter["MEM"] = sbMem.ToString();
                         //ご用命 
                         Parameter["GOYOMEI"] = goyomei;
-
                         //代車/試乗車
-                        Parameter["DAISYA"] = planInfo.MjDaisyame;
-
+                        Parameter["DAISYA"] = sbDaisya.ToString();
                     }
-
-
+                    
                     //3-1.	iPhone（AS用)へ来店通知する
                     Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
                     SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
