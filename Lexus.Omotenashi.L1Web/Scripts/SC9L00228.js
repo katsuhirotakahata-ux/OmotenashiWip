@@ -733,6 +733,7 @@ SC9L00228.selectPurpose = function(purposeClass) {
     //}
     //SC9L00228.clearPurposeCheckAnother(purposeClass);
       btn.addClass(SC9L00228.ACTIVE_CLASS);
+      btn.removeClass(SC9L00228.SAKUJYO_CLASS);
       var purposeLength = btn.parents("table").find(".active").length;
       var index = SC9L00228.getPurposeIndex(purposeClass);
       if (purposeLength > 1) {
