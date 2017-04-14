@@ -486,6 +486,28 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店予定リストを物理削除します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        public void DeleteReservation(decimal cdYoyaku)
+        {
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.Append("DELETE TVWL101T ");
+                sql.Append("WHERE CD_YOYAKU = :CD_YOYAKU ");
+                sql.Append("AND KB_LYOYAKU = :KB_LYOYAKU ");
+
+                command.CommandText = sql.ToString();
+
+                command.Add(":CD_YOYAKU", cdYoyaku);
+                command.Add(":KB_LYOYAKU", "1"); // おもてなし
+
+                this.ExecuteNonQuery(command);
+            }
+        }
+
+        /// <summary>
         /// 来店通知の来店目的情報を更新します。
         /// </summary>
         /// <param name="dto"></param>
