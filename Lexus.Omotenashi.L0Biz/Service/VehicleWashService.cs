@@ -609,7 +609,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             WashWaitList ret = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WipeAppleWatch, list);
 
             // 開始時間算出
-            for (int i = 0; i < list.Count; i++) 
+            for (int i = 0; i < list.Count; i++)
                 list[i] = SetWorkStartTime(ret.TimeTable, list[i]);
             //// 洗車計画を時間順に走査して予約を取得する
             //var result = new List<WashInfoDTO>();
@@ -934,6 +934,10 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                     if (res != 0)
                         result.Result = (int)ReservErr.FreeReservErr;
                 }
+            }
+            else
+            {
+                result.WaitTime = (int)waitTime;
             }
 
             return result;
