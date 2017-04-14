@@ -599,7 +599,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
 
                     // 来店目的の確定処理
-                    l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"));
+                    l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();

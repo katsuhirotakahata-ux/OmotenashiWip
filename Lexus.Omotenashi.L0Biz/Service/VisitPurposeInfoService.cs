@@ -178,18 +178,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 来店目的ワークの情報を来店予定リストに反映する
+        /// 来店目的ワークを来店予定リストにマージし、来店目的ワークの削除を行う
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
-        /// <returns>処理結果</returns>
-        public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
+        /// <param name="dtRaiten">来店日</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理件数</returns>
+        public int ReflectVistPurposeInReservation(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
         {
             // 来店目的ワークから、来店予定リストにマージ
-            DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
+            DbContext.VisitPurposeInfo.MergeVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten, cdRtt);
 
             // ワークテーブルの削除
             DbContext.VisitPurposeInfo.DeleteVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr);

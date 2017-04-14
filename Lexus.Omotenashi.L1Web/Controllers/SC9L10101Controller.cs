@@ -117,7 +117,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
 
                 this.Context.Start();
-                this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, yoyakuCd);
+
+                var cdyoyakus = yoyakuCd.Split(',');
+
+                foreach (var cdyoyaku in cdyoyakus)
+                {
+                    this.Context.SC9L10101Service.DeleteReservation(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, cdyoyaku);
+                }
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
