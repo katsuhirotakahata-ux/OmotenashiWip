@@ -126,8 +126,18 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
                         return;
                     }
 
+                    if ($(rightTarget).hasClass("active")) {
+                        resetRightArea(rightTarget);
+                    }
+
                     isSetLeftSwipe = true;
-                
+
+                    // 既に表示済みの場合は処理しない
+                    if ($(leftTarget).hasClass("active")) {
+                        isLeftSwipeComp = true;
+                        return;
+                    }
+
                     var absMove = Math.abs(moveX) - $(leftTarget).width() - options.swipeIntervalX + 17;
                     if (absMove < 0) {
                         isLeftSwipeComp = false;
@@ -150,7 +160,17 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
                         return;
                     }
 
+                    if ($(leftTarget).hasClass("active")) {
+                        resetLeftArea(leftTarget);
+                    }
+
                     isSetRightSwipe = true;
+
+                    // 既に表示済みの場合は処理しない
+                    if ($(rightTarget).hasClass("active")) {
+                        isRightSwipeComp = true;
+                        return;
+                    }
 
                     var dispWidth = 0;
                     if ($(rightTarget).hasClass("active")) {
@@ -261,6 +281,22 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
                 return;
             }
 
+            if (isLeftSwipeComp) {
+                init();
+                $(this).parents("div.visitChipInner").find("." + options.LSwipeTargetClassName).addClass("active");
+                $(this).trigger('LeftSwipeComp');
+                return;
+            }
+
+            if (isRightSwipeComp) {
+
+                init();
+                // UT-197：暫定対応
+                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).addClass("active");
+                $(this).trigger('RightSwipeComp');
+                return;
+            }
+
             init();
 
             resetLeftArea($(this).parents("div.visitChipInner").find("." + options.LSwipeTargetClassName));
@@ -292,6 +328,7 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
 
             var width = $(target).width() - 19;
             $(target).animate({ left: '-' + width + 'px' }, { queue: false, duration: 500 });
+            $(target).removeClass("active");
         }
 
         // 右スワイプエリアの表示リセット
@@ -303,6 +340,7 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
 
             var width = $(target).width() - 19;
             $(target).animate({ right: '-' + width + 'px' }, { queue: false, duration: 500 });
+            $(target).removeClass("active");
         }
 
         return this;
