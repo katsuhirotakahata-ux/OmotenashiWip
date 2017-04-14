@@ -22,5 +22,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 品名
         /// </summary>
         public string carColor { get; set; }
+
+        /// <summary>
+        /// 連番
+        /// </summary>
+        public string seqNo { get; set; }
     }
 }
