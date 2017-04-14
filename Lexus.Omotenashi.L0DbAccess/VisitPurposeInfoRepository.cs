@@ -422,7 +422,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店目的ワークを削除します
+        /// 来店目的ワークを論理削除します
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
         /// <returns>処理結果</returns>
@@ -750,9 +750,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  , T106.CD_KAISYA ");
                 sql.AppendLine("  , T106.CD_TENPO ");
                 sql.AppendLine("  , T106.CD_OKYAKU ");
-                sql.AppendLine("  , T106.DT_YOYAKU ");
                 sql.AppendLine("  , NULL ");
-                sql.AppendLine("  , T106.TM_YOTEI ");
+                sql.AppendLine("  , NULL ");
+                sql.AppendLine("  , NULL ");
                 sql.AppendLine("  , NULL ");
                 sql.AppendLine("  , NULL ");
                 sql.AppendLine("  , NULL ");

@@ -27,6 +27,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
 
         #endregion
 
+        #region 公開プロパティ
         /// <summary>
         /// 端末ID
         /// </summary>
@@ -131,5 +132,52 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 戻り予定時間の表示間隔
         /// </summary>
         public string ModoriTimeInterval { get; set; }
+
+        /// <summary>
+        /// 店内アンドンデータ
+        /// </summary>
+        public TenpoAreaModel.AreaEmpty AreaAndonData { get; set; }
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 座席人数を表す画像名を取得
+        /// </summary>
+        /// <param name="num">シート人数</param>
+        /// <returns>画面表示用文字</returns>
+        public string GetSeatPictureName(int num)
+        {
+            switch (num)
+            {
+                case 1:
+                    return "ico_lounge1.png";
+                case 2:
+                    return "ico_lounge2.png";
+                case 3:
+                    return "ico_lounge3.png";
+            }
+
+            return "ico_lounge4.png";
+        }
+
+        /// <summary>
+        /// 空座席人数を表す画像名を取得
+        /// </summary>
+        /// <param name="num">空き座席数</param>
+        /// <returns>画面表示用文字</returns>
+        public string GetTableEmptyString(int? num)
+        {
+            switch (num)
+            {
+                case null:
+                    return "-";
+                case 0:
+                    return "FULL";
+            }
+
+            return num.ToString();
+        }
+        #endregion
     }
 }
