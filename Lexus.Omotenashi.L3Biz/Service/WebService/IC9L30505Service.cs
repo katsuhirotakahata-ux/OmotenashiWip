@@ -148,24 +148,22 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 作業応対登録する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
 
-            L3ServiceContext l3ServiceContext = new L3ServiceContext("IC9L30505");
-
             switch (cdOtai)
             { 
-                case "11":
-                case "12":
-                case "13":
-                case "21":
-                case "22":
-                case "23":
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL:
 
                     // 作業完了応対登録
                     UpdateNum = DbContext.IC9L30505.UpdateWorkOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
 
-                case "31":
-                case "32":
-                case "33":
+                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL:
 
                     // 再呈茶応対登録
                     UpdateNum = DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);

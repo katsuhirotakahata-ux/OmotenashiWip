@@ -902,7 +902,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             try
             {
-
                 // トランザクション処理の開始
                 l3ServiceContext.Start();
 
@@ -946,15 +945,15 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     Parameter["OTAIKBN"] = xmlData.Detail.KbnOtai;
 
                     string tutiID = "";
-                    tutiID = xmlData.Detail.KbnOtai == "11" ? "4320" :    // 応対
-                             xmlData.Detail.KbnOtai == "12" ? "4330" :    // 応対完了
-                             xmlData.Detail.KbnOtai == "13" ? "4340" :    // 応対キャンセル
-                             xmlData.Detail.KbnOtai == "21" ? "4320" :    // 応対
-                             xmlData.Detail.KbnOtai == "22" ? "4330" :    // 応対完了
-                             xmlData.Detail.KbnOtai == "23" ? "4340" :    // 応対キャンセル
-                             xmlData.Detail.KbnOtai == "31" ? "4320" :    // 応対
-                             xmlData.Detail.KbnOtai == "32" ? "4330" :    // 応対完了
-                             xmlData.Detail.KbnOtai == "33" ? "4340" :    // 応対キャンセル
+                    tutiID = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS    ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP   ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS    ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP   ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS      ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP     ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL   ? "4340" :    // 応対キャンセル
                              "-1";
 
                     //3-1.	iPhone（AS用)へ来店通知する
@@ -964,9 +963,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
 
                     string kbn = "";
-                    kbn = xmlData.Detail.KbnOtai == "12" ? "0" :    // 作業完了
-                          xmlData.Detail.KbnOtai == "22" ? "1" :    // 作業遅延
-                          xmlData.Detail.KbnOtai == "32" ? "2" :    // 再呈茶
+                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP ? "0" :    // 作業完了
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP ? "1" :    // 作業遅延
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP ? "2" :    // 再呈茶
                           "-1";
 
                     if (kbn != "-1") 

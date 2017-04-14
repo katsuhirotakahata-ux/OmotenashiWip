@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          WHERE CD_KAISYA = :CD_KAISYA 
                            AND CD_TENPO  = :CD_TENPO  
                            AND CD_RTT    = :CD_RTT    
-                           --AND NO_RCHIP  = :NO_RCHIP  
+                           AND NO_RCHIP  = :NO_RCHIP  
                     ";
 
                 // パラメータ設定
@@ -181,7 +181,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KAISYA", updateData.CdKaisya);
                 cmd.Add(":CD_TENPO", updateData.CdTenpo);
                 cmd.Add(":CD_RTT", updateData.CdRtt);
-                //cmd.Add(":NO_RCHIP", updateData.NoRChip);
+                cmd.Add(":NO_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
 
                 int count = this.ExecuteNonQuery(cmd);
                 return count;
