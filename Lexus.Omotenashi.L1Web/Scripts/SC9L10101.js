@@ -28,6 +28,8 @@ SC9L10101.serviceFilter = new Array();
 SC9L10101.kensakuFlag = 0;
 SC9L10101.Flag = 0;
 
+SC9L10101.reservationTimeover = 60000;
+
 SC9L10101.load = function(date) {
   $('#divLoadingIcon').show();
   $.ajax({
@@ -52,6 +54,7 @@ SC9L10101.load = function(date) {
       if (data.KbService == '0') {
         $('[id=main] option[value=5]').remove();
       }
+      SC9L10101.checkReservationTimeover(SC9L10101.reservationTimeover);
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
@@ -1003,4 +1006,55 @@ SC9L10101.checkLatestUpdateDate = function() {
   if (SC9L10101.LatestUpdateDate > SC9L10101.kosinDt) {
     SC9L10101.load($('#SC9L10101-datepicker').val());
   }
+
+  // 予約日時の超過チェック
+  SC9L10101.checkReservationTimeover(SC9L10101.reservationTimeover);
 }
+
+/**
+ * 予約日時を超えているチップをチェックし、表示を更新します
+ * @param {number} minUnit - 比較に使用する最小単位(ミリ秒)
+ */
+SC9L10101.checkReservationTimeover = function (minUnit) {
+
+    // 表示中の予約日付
+    var displayedDate = new Date(Date.parse($('#SC9L10101-datepicker').val()));
+    // 現在日付
+    var currentDate = new Date();
+
+    // 各予約チップをループ
+    $.each($('.reservation-chip'), function (index, chip) {
+
+        // チップの時刻を取得
+        var chipTime = $(chip).find('.chip-time').text();
+        chipTime = chipTime.split(':');
+
+        // 年
+        var year = displayedDate.getYear();
+        // 月
+        var month = displayedDate.getMonth();
+        // 日
+        var date = displayedDate.getDate();
+        // 時
+        var hour = parseInt(chipTime[0]);
+        // 分
+        var minute = parseInt(chipTime[1]);
+
+        // 日付と時刻を結合
+        var reservationDate = new Date(1900 + year
+                                       , month
+                                       , date
+                                       , hour
+                                       , minute);
+
+        // 現在時刻との差分を取得(ミリ秒)
+        var diff = currentDate.getTime() - reservationDate.getTime();
+
+        // 最小単位以上超えている場合
+        if (minUnit <= diff) {
+
+            // 表示を変更する
+            $(chip).addClass('active');
+        }
+    });
+};
