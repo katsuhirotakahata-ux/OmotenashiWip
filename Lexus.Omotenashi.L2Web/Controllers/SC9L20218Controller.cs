@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Model.KnOkyakuseum = knOkyakuseum;
             Model.NoSeiriNo = noSeiriNo;
             Model.VehicleWashNumber = l0Context.VehicleWash.GetVehicleWashNumber(kaisyaCd, tenpoCd);
-            Model.Details = new List<SC9L20218Detail>();
+            Model.Details = Context.SC9L20218Service.GetWashCarList(kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

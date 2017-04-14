@@ -112,6 +112,7 @@
     <Compile Include="Service\Interface\ISC9L20145Service.cs" />
     <Compile Include="Service\Interface\ISC9L20117Service.cs" />
     <Compile Include="Service\Interface\IIC9L20153Service.cs" />
+    <Compile Include="Service\Interface\ISC9L20218Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\SC9L20115Service.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
@@ -124,6 +125,7 @@
     <Compile Include="Service\SC9L20145Service.cs" />
     <Compile Include="Service\SC9L20117Service.cs" />
     <Compile Include="Service\IC9L20153Service.cs" />
+    <Compile Include="Service\SC9L20218Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
