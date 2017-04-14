@@ -231,10 +231,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             kyaku.KokyakuId = l0Context.SC9L00243Service.GetCstmrCd(data.Json.RttId, kyaku.KaoTutiId);
                         }
 
+                        int drinkIndex = 0;
+
                         CustomerTeicyaInfo customerTeicyaInfo = new CustomerTeicyaInfo()
                         {
                             CstmrCd = kyaku.KokyakuId,
-                            DrinkId = kyaku.DrinkCdList[0],
+                            DrinkId = kyaku.DrinkCdList[drinkIndex++],
+                            DrinkId2 = GetDrink(kyaku.DrinkCdList, drinkIndex++), 
                             HuyoKbn = kyaku.TFuyoFlag
                         };
                         customerTeicyaInfoList.Add(customerTeicyaInfo);
@@ -407,6 +410,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
+        }
+
+        /// <summary>
+        /// 呈茶を取得
+        /// </summary>
+        /// <param name="drinkCdList">呈茶配列</param>
+        /// <param name="index">取得する呈茶のインデックス</param>
+        /// <returns>指定されたインデックスの呈茶(存在しない場合はnull)</returns>
+        private string GetDrink(string[] drinkCdList, int index)
+        {
+            if (drinkCdList.Length < index + 1)
+            {
+                return null;
+            }
+
+            if (string.IsNullOrEmpty(drinkCdList[index]))
+            {
+                return null;
+            }
+
+            return drinkCdList[index];
         }
 
         #endregion
