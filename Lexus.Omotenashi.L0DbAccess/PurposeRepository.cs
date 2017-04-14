@@ -115,6 +115,38 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店予約から来店目的情報を取得します。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>予約DTOリスト</returns>
+        public List<ReservationDTO> GetPurposeFromReservationWhereCdRtt(decimal cdRtt)
+        {
+            string sql =
+                "SELECT CD_YOYAKU, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
+              + " DT_YOYAKU, TM_YOTEI, CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, "
+              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM "
+              + "FROM TVWL101T "
+              + "WHERE CD_RTT = :CD_RTT "
+              + "  AND KB_DELETE = :KB_DELETE ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_RTT", cdRtt);
+            command.Add(":KB_DELETE", "0");
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            var list = new List<ReservationDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
         /// 来店予約から来店目的情報を取得します。(数件目的の場合)
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
@@ -171,7 +203,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "SELECT * "
-              + "FROM TVWL225T "
+              + "FROM TVWL240V "
               + "WHERE CD_RTT = :CD_RTT ";
 
             DbCommand command = this.Connection.CreateCommand();

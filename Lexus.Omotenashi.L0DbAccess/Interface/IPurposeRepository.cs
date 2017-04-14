@@ -108,5 +108,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dtRaiten">予約年月日(YYYYMMDD形式)</param>
         /// <returns>来店目的情報リスト</returns>
         List<ReservationDTO> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
+
+        /// <summary>
+        /// 来店予約から来店目的情報を取得します。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>予約DTOリスト</returns>
+        List<ReservationDTO> GetPurposeFromReservationWhereCdRtt(decimal cdRtt);
     }
 }
