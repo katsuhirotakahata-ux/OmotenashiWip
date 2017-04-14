@@ -97,7 +97,7 @@ SC9L10101.setReservationList = function(data) {
   var rearArray = new Array();
   for (var i = 0; i < data.reservationList.length; i++) {
     var item = data.reservationList[i];
-    var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip"></div>');
+    var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip" data-cdyoyakus="' + item.CdYoyakus + '"></div>');
     if (item.CdStatus == '01') {
       chip.addClass('schedule-chip');
       $('#chip-list').append(chip);
@@ -237,7 +237,7 @@ SC9L10101.setReservationList = function(data) {
 
   // 来店
   visitChips.on('RightSwipeComp', function() {
-    SC9L10101.raiten($(this).parent().parent().attr('id'));
+      SC9L10101.raiten($(this).parent().parent().attr('id'));
   });
 
 
@@ -251,7 +251,7 @@ SC9L10101.setReservationList = function(data) {
 
   // 削除ボタンを押した時の処理
   $('.chip-reaction-red-delete').click(function() {
-    SC9L10101.dispDeleteReservation($(this).parent().parent().attr('id'), false);
+      SC9L10101.dispDeleteReservation($(this).parent().parent().data('cdyoyakus'), false);
     return false;
   });
 
