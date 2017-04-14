@@ -353,7 +353,6 @@ SC9L00228.getPurposeName = function(mokutekiCd) {
  * 来店目的クラスリスト
  */
 SC9L00228.purposeClassList = new Array(
-  SC9L00228.SMB_CLASS,
   SC9L00228.OPPORTUNITY_CLASS,
   SC9L00228.TESTDRIVE_CLASS,
   SC9L00228.DELIVERYCAR_CLASS,
@@ -361,7 +360,8 @@ SC9L00228.purposeClassList = new Array(
   SC9L00228.LUSE_CLASS,
   SC9L00228.PUSE_CLASS,
   SC9L00228.OTHER_CLASS,
-  SC9L00228.SERVICE_CLASS
+  SC9L00228.SERVICE_CLASS,
+  SC9L00228.SMB_CLASS
 );
 
 /**
@@ -461,16 +461,22 @@ SC9L00228.initPurposeButton = function(data) {
 
   // 来店目的がサービスの場合、目的ボタンは全て非表示
   // TODO: 複数目的対応時に修正する
-  if (data.PurposeList.length == 1 &&
-    data.PurposeList[0].CdMokuteki == SC9L00228.SMB_CD) {
-    return;
+  var smbFlg = false;
+  if (data.PurposeList[0].CdMokuteki == SC9L00228.SMB_CD) {
+      smbFlg = true;
   }
-
   for (var i = 0; i < data.MokutekiMasterList.length; i++) {
-    var purposeClass = SC9L00228.getPurposeClass(data.MokutekiMasterList[i].CdMokuteki);
-    if (purposeClass && (purposeClass != SC9L00228.SERVICE_CLASS || SC9L00228.rttCd > 0)) {
-      SC9L00228.getPurposeButton(purposeClass).show();
-    }
+      var purposeClass = SC9L00228.getPurposeClass(data.MokutekiMasterList[i].CdMokuteki);
+
+      if (purposeClass) {
+          if (purposeClass != SC9L00228.SERVICE_CLASS && purposeClass != SC9L00228.CARWASH_CLASS && purposeClass != SC9L00228.SMB_CLASS) {
+              SC9L00228.getPurposeButton(purposeClass).show();
+          } else {
+              if ((purposeClass == SC9L00228.SERVICE_CLASS && SC9L00228.rttCd > 0 && !smbFlg) || (purposeClass == SC9L00228.CARWASH_CLASS && !smbFlg) || (purposeClass == SC9L00228.SMB_CLASS && smbFlg)) {
+                  SC9L00228.getPurposeButton(purposeClass).show();
+              }
+          }
+      }
   }
 };
 
@@ -489,9 +495,14 @@ SC9L00228.setPurposeData = function(purposeList) {
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.ACTIVE_CLASS);
       SC9L00228.getPurposeButton(purposeClass).addClass(SC9L00228.SYOKI_CLASS);
       SC9L00228.getPurposeButton(purposeClass).val(purposeList[i].CdYoyaku);
+      if (purposeClass == SC9L00228.CARWASH_CLASS) {
+          SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).attr("disabled", "disabled");
+      } else if (purposeClass == SC9L00228.SERVICE_CLASS) {
+          SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).attr("disabled", "disabled");
+      }
       var index = SC9L00228.getPurposeIndex(purposeClass);
       SC9L00228.mokutekiSortList.push(index);
-      if (!firstClass) {
+      if (firstIndex == null || firstIndex > index) {
           firstClass = purposeClass;
           firstIndex = index;
       }
@@ -689,6 +700,11 @@ SC9L00228.selectPurpose = function(purposeClass) {
       SC9L00228.confirmDialog('削除確認', '入力されているデータを削除しますか？',
         function() {
             btn.removeClass(SC9L00228.ACTIVE_CLASS);
+            if (purposeClass == SC9L00228.CARWASH_CLASS) {
+                SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).removeAttr("disabled");
+            } else if (purposeClass == SC9L00228.SERVICE_CLASS) {
+                SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).removeAttr("disabled");
+            }
             if (btn.hasClass(SC9L00228.SYOKI_CLASS)) {
                 btn.addClass(SC9L00228.SAKUJYO_CLASS);
             }
@@ -2087,8 +2103,15 @@ $(function() {
   });
 
   // 洗車来店を選択
-  $('.' + SC9L00228.CARWASH_CLASS).click(function() {
-    SC9L00228.selectPurpose(SC9L00228.CARWASH_CLASS);
+  $('.' + SC9L00228.CARWASH_CLASS).click(function () {
+      if (!SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
+          SC9L00228.selectPurpose(SC9L00228.CARWASH_CLASS);
+          if (SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
+              SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).attr("disabled", "disabled");
+          } else {
+              SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).removeAttr("disabled");
+          }
+      }
   });
 
   // L利用を選択
@@ -2108,7 +2131,14 @@ $(function() {
 
   // サービス飛び込みを選択
   $('.' + SC9L00228.SERVICE_CLASS).click(function() {
-    SC9L00228.selectPurpose(SC9L00228.SERVICE_CLASS);
+      if (!SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
+          SC9L00228.selectPurpose(SC9L00228.SERVICE_CLASS);
+          if (SC9L00228.getPurposeButton(SC9L00228.SERVICE_CLASS).hasClass(SC9L00228.ACTIVE_CLASS)) {
+              SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).attr("disabled", "disabled");
+          } else {
+              SC9L00228.getPurposeButton(SC9L00228.CARWASH_CLASS).removeAttr("disabled");
+          }
+      }
   });
 
   // SMB：待ちを選択

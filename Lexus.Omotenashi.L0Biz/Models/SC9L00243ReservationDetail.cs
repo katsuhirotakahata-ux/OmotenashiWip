@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.L0Biz.Models;
 using System;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -52,6 +53,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予約時刻(hh:mm)
         /// </summary>
         public string TmYoyaku { get; set; }
+
+        /// <summary>
+        /// 車名リスト（商談）
+        /// </summary>
+        public List<SyameiModel> SyameiList { get; set; }
 
         /// <summary>
         /// 改行コードを表示用に修正した予約内容を返す

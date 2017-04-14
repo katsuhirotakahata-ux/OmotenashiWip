@@ -61,7 +61,13 @@
                     {   // 商談
                 <tr>
                     <td class="column-box">検討車両</td>
-                    <td class="content-box">@Html.Raw(@detail.GetContent())</td>
+                    <td class="content-box">
+                        @if(detail.SyameiList.Count > 0) {
+                            foreach(SyameiModel car in detail.SyameiList){
+                                @car.carName @car.carGrade @car.carColor<br />
+                            }
+                        }
+                    </td>
                 </tr>
                     }
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive)
