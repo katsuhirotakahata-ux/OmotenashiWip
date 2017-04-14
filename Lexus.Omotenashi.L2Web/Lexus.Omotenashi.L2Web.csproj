@@ -946,7 +946,6 @@
     <Content Include="Scripts\SC9L20117PopUp.js" />
     <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Scripts\SC9L20218.js" />
-    <Content Include="Scripts\SC9L20218PopUp.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
     <Content Include="Views\SC9L20115\_FacePopup.cshtml" />

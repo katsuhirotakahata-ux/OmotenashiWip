@@ -31,15 +31,6 @@ SC9L20218.knOkyakuseum = '';
 SC9L20218.noSeiriNo = '';
 
 /**
- * 洗車一覧ボードを閉じます。
- */
-SC9L20218.close = function() {
-  if (window.parent.SC9L20218 && (typeof window.parent.SC9L20218.close) == 'function') {
-    window.parent.SC9L20218.close();
-  }
-};
-
-/**
  * CSVファイルを出力します。
  */
 SC9L20218.csv = function() {
@@ -87,13 +78,6 @@ SC9L20218.hideLoading = function() {
 
 $(function() {
   /**
-   * 閉じる
-   */
-  $('#popupCancel').click(function() {
-    SC9L20218.close();
-  });
-
-  /**
    * CSV出力
    */
   $('#popupCsv').click(function() {
@@ -107,6 +91,26 @@ $(function() {
     SC9L20218.reload();
   });
 
+  /**
+   * ロゴクリックによる遷移メニュー表示
+   */
+  $('.andon-title-logo').click(function() {
+    if ($('#SC9L20218-menu-overlay')[0]) {
+      return;
+    }
+    var overlay = $('<div id="SC9L20218-menu-overlay"></div>');
+    overlay.click(function() {
+      $('.SC9L20218-menu').hide();
+      $(this).hide();
+      $(this).remove();
+    });
+    $('body').append(overlay);
+    $('.SC9L20218-menu').show();
+  });
+
+  /**
+   * 時刻更新
+   */
   SC9L20218.setTitleTime();
   setInterval(SC9L20218.setTitleTime, 1000);
 

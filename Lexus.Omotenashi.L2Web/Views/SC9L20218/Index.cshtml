@@ -14,7 +14,8 @@
 
   <!-- Script -->
   <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
-  <script type="text/javascript" src="~/Scripts/Common.js"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00401.js")"></script>
   <script type="text/javascript" src="~/Scripts/SC9L20218.js"></script>
 
 </head>
@@ -33,6 +34,11 @@
     <div class="andon">
       <div class="andon-title">
         <img class="andon-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">
+        <ul class="SC9L20218-menu">
+          <script type="text/javascript">
+            writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
+          </script>
+        </ul>
       </div>
 
       <div>
@@ -92,7 +98,6 @@
       </div>
 
       <div class="popupFooter">
-        <div class="popupFooterButton" id="popupCancel">閉じる</div>
         <div class="popupFooterButton" id="popupCsv">CSV出力</div>
         <div class="popupFooterButton" id="popupReload">更新</div>
       </div>
