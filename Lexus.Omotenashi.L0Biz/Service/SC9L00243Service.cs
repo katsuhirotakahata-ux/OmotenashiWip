@@ -2,6 +2,7 @@
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -200,6 +201,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             detail.WashWaitTime = "0分";
                         }
+                    }
+                    else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)
+                    {
+                        // 商談
+                        
+                        // 車名リストの取得
+                        decimal cdYoyaku = Decimal.Parse(GetTableRowData(row, "CD_YOYAKU"));
+                        List<SyameiModel> syameiList = new List<SyameiModel>();
+                        List<TVWL108TDTO> dto = DbContext.PurposeRepository.GetSyoudanNaiyou(cdYoyaku);
+                        foreach (var naiyou in dto)
+                        {
+                            SyameiModel syamei = new SyameiModel();
+                            syamei.seqNo = naiyou.NoSeq;
+                            syamei.carName = naiyou.MjSyamei;
+                            syamei.carGrade = naiyou.KnMeisyou;
+                            syamei.carColor = naiyou.KnHinmei;
+                            syameiList.Add(syamei);
+                        }
+                        detail.SyameiList = syameiList;
                     }
                     detailList.Add(detail);
                 }
