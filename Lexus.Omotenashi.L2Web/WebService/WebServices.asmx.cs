@@ -721,7 +721,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdCstmr = CdCstmr;
                                     carEntity.KjRikusim = NoRikush;
                                     carEntity.CdNogyotai = NoGyotai;
-                                    carEntity.CdNorikusi = keyNoSeiriNo;
+                                    carEntity.CdNorikusi = string.Empty;
                                     carEntity.KbNosyasyu = NoSyasyu;
                                     carEntity.CdNogyotaid = NoGyotai;
                                     carEntity.CdNogyotai = keyNoGyotaiCd;
