@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.Common.Util
     /// 排他制御機能付きのStreamWriter。
     /// 他スレッドが使用中の場合は、開放されるまで待機する。
     /// </summary>
-    class LockStreamWriter : IDisposable
+    public class LockStreamWriter : IDisposable
     {
         StreamWriter writer;
         Mutex mutex;
