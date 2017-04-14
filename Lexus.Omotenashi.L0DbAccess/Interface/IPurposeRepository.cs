@@ -81,6 +81,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void DeleteReservation(ReservationDTO dto);
 
         /// <summary>
+        /// 来店予定リストを物理削除します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        void DeleteReservation(decimal cdYoyaku);
+
+        /// <summary>
         /// 来店通知の来店目的情報を更新します。
         /// </summary>
         /// <param name="dto"></param>

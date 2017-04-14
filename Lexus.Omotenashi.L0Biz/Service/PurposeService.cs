@@ -34,6 +34,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 削除フラグ:削除
         /// </summary>
         private const string KB_DELETE_DEL = "1";
+
+        /// <summary>
+        /// 論理削除
+        /// </summary>
+        private const string LOGICAL_DELETE = "0";
+
+        /// <summary>
+        /// 物理削除
+        /// </summary>
+        private const string PHYSICAL_DELETE = "1";
+
         #endregion
 
         #region 公開関数
@@ -134,7 +145,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 foreach (var item in list)
                 {
-                    if (item.CdMokuteki == "30")
+                    if (item.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)
                     {
                         List<SyameiModel> syameiList = new List<SyameiModel>();
                         List<TVWL108TDTO> dto = DbContext.PurposeRepository.GetSyoudanNaiyou(item.CdYoyaku);
@@ -585,13 +596,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         // 受付完了以降
                         // 来店予定リスト更新
-                        UpdateReservation(purpose);
+                        UpdateReservation(purpose, LOGICAL_DELETE);
                     }
                 }
                 else if (purpose.CdYoyaku != 0)
                 {
                     // 予約登録（更新）
-                    UpdateReservation(purpose);
+                    UpdateReservation(purpose, PHYSICAL_DELETE);
                 }
                 else
                 {
@@ -766,7 +777,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 来店予定を更新します。
         /// </summary>
         /// <param name="purpose">来店目的情報</param>
-        private void UpdateReservation(PurposeModel purpose)
+        /// <param name="deleteType">削除方法 "0":論理 "1":物理</param>
+        private void UpdateReservation(PurposeModel purpose, string deleteType)
         {
             ReservationDTO dto = new ReservationDTO();
             dto.CdYoyaku = purpose.CdYoyaku.ToString();
@@ -783,7 +795,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (KB_DELETE_DEL.Equals(dto.KbDelete))
             {
                 // 削除の場合は削除のみ行う
-                DbContext.PurposeRepository.DeleteReservation(dto);
+                if (LOGICAL_DELETE.Equals(deleteType))
+                {
+                    // 論理削除
+                    DbContext.PurposeRepository.DeleteReservation(dto);
+                }
+                else
+                {
+                    // 物理削除
+                    DbContext.PurposeRepository.DeleteReservation(purpose.CdYoyaku);
+                }
                 return;
             }
 
