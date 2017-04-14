@@ -334,7 +334,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":MJ_MEM", DBNull.Value);
                 }
                 command.Add(":CD_STATUS", "01"); // 来店予定
-                command.Add(":CD_MOKUTEKI_WASH", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit);
+                command.Add(":CD_MOKUTEKI_WASH", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash);
                 if (!string.IsNullOrWhiteSpace(dto.DdHkyotei))
                 {
                     command.Add(":DD_HKYOTEI", dto.DdHkyotei);
