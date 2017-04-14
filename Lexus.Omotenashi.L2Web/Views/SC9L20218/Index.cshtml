@@ -28,7 +28,7 @@
 <body>
 
   <!-- Loading -->
-  <div id="SC9L20218_Loading" class="divLoadingIcon">
+  <div id="divLoadingIcon">
     <img id="imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
   </div>
   <!-- End Loading -->
@@ -37,9 +37,9 @@
   <div class="popupMain">
 
     <!-- Header -->
-    <div class="andon">
-      <div class="andon-title">
-        <img class="andon-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">
+    <div class="page-header">
+      <div class="page-header-title">
+        <img class="page-header-title-logo" alt="LEXUS" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_e-crb_logo.png")">
         <ul class="SC9L20218-menu">
           <script type="text/javascript">
             writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
@@ -47,47 +47,11 @@
         </ul>
       </div>
 
-      <div>
-        <div class="schedule-number-box">
-          <div class="schedule-total">
-            <div class="schedule-number-name">洗車待ち</div>
-            <div class="schedule-number-num" id="wait-num">@Model.VehicleWashNumber.wait.TotalNumber</div>
-          </div>
-          <div class="schedule-number">
-            <div class="schedule-number-name">無洗</div>
-            <div class="schedule-number-num" id="sensya-num">@Model.VehicleWashNumber.wait.FreeNumber</div>
-          </div>
-          <div class="schedule-number">
-            <div class="schedule-number-name">整備</div>
-            <div class="schedule-number-num" id="seibi-num">@Model.VehicleWashNumber.wait.MaintNumber</div>
-          </div>
-          <div class="schedule-number">
-            <div class="schedule-number-name">その他</div>
-            <div class="schedule-number-num" id="sonota-num">@Model.VehicleWashNumber.wait.OtherNumber</div>
-          </div>
-        </div>
-
-        <div class="schedule-number-box">
-          <div class="schedule-total">
-            <div class="schedule-number-name">完了台数</div>
-            <div class="schedule-number-num" id="finish-num">@Model.VehicleWashNumber.comp.TotalNumber</div>
-          </div>
-          <div class="schedule-number">
-            <div class="schedule-number-name">無洗</div>
-            <div class="schedule-number-num" id="sensya-num2">@Model.VehicleWashNumber.comp.FreeNumber</div>
-          </div>
-          <div class="schedule-number">
-            <div class="schedule-number-name">整備</div>
-            <div class="schedule-number-num" id="seibi-num2">@Model.VehicleWashNumber.comp.MaintNumber</div>
-          </div>
-          <div class="schedule-number">
-            <div class="schedule-number-name">その他</div>
-            <div class="schedule-number-num" id="sonota-num2">@Model.VehicleWashNumber.comp.OtherNumber</div>
-          </div>
-        </div>
+      <div id="andon">
+        @Html.Partial("_Andon", Model)
       </div>
 
-      <div class="andon-datetime">
+      <div class="header-datetime">
         <span id="header-date"></span><br />
         <span id="header-time"></span>
       </div>

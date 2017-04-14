@@ -15,7 +15,7 @@ body {
   padding: 0;
 }
 
-.andon {
+.page-header {
   background: transparent;
   height: 160px;
   width: 1850px;
@@ -24,14 +24,14 @@ body {
   position: relative;
 }
 
-.andon-title {
+.page-header-title {
   float: left;
   display: inline-block;
   padding: 0;
   width: 360px;
 }
 
-.andon-title-logo {
+.page-header-title-logo {
   cursor: pointer;
   margin-left: 0;
   margin-top: 5.5px;
@@ -139,7 +139,7 @@ body {
   margin-top: 17px;
 }
 
-.andon-datetime {
+.header-datetime {
   float: left;
   display: inline-block;
   font-size: 40px;

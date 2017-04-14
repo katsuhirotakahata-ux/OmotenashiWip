@@ -1003,6 +1003,7 @@
     <Content Include="Views\SC9L20117\Detail.cshtml" />
     <Content Include="Views\SC9L20218\Index.cshtml" />
     <Content Include="Views\SC9L20218\_Detail.cshtml" />
+    <Content Include="Views\SC9L20218\_Andon.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

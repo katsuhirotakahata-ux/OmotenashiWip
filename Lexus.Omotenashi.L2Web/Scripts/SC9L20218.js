@@ -45,7 +45,69 @@ SC9L20218.csv = function() {
  * 更新します。
  */
 SC9L20218.reload = function() {
-  // TODO: 更新処理
+  SC9L20218.showLoading();
+  $.when(
+    SC9L20218.reloadAndon(),
+    SC9L20218.reloadList())
+  .done(function() {
+    SC9L20218.hideLoading();
+  })
+  .fail(function(msg) {
+    alert(msg);
+    SC9L20218.hideLoading();
+  });
+};
+
+/**
+ * アンドンを更新します。
+ */
+SC9L20218.reloadAndon = function() {
+  var dfd = new jQuery.Deferred();
+  $.ajax({
+    type: 'POST',
+    url: SC9L20218.controllerPath + '/ReloadAndon',
+    data: {
+      'kaisyaCd': SC9L20218.kaisyaCd,
+      'tenpoCd': SC9L20218.tenpoCd,
+      'knOkyakuseum': SC9L20218.knOkyakuseum,
+      'noSeiriNo': SC9L20218.noSeiriNo
+    },
+    success: function(data) {
+      $('#andon').html(data);
+      dfd.resolve();
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      dfd.reject('読み込みに失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+  return dfd.promise();
+};
+
+/**
+ * リストを更新します。
+ */
+SC9L20218.reloadList = function() {
+  var dfd = new jQuery.Deferred();
+  $.ajax({
+    type: 'POST',
+    url: SC9L20218.controllerPath + '/ReloadList',
+    data: {
+      'kaisyaCd': SC9L20218.kaisyaCd,
+      'tenpoCd': SC9L20218.tenpoCd,
+      'knOkyakuseum': SC9L20218.knOkyakuseum,
+      'noSeiriNo': SC9L20218.noSeiriNo
+    },
+    success: function(data) {
+      $('#Detail').html(data);
+      dfd.resolve();
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      dfd.reject('読み込みに失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+  return dfd.promise();
 };
 
 /**
@@ -70,14 +132,14 @@ SC9L20218.setTitleTime = function() {
  * ローディングアイコン表示
  */
 SC9L20218.showLoading = function() {
-  $('#SC9L20218_Loading').show();
+  $('#divLoadingIcon').show();
 };
 
 /**
  * ローディングアイコン非表示
  */
 SC9L20218.hideLoading = function() {
-  $('#SC9L20218_Loading').hide();
+  $('#divLoadingIcon').hide();
 };
 
 $(function() {
@@ -98,7 +160,7 @@ $(function() {
   /**
    * ロゴクリックによる遷移メニュー表示
    */
-  $('.andon-title-logo').click(function() {
+  $('.page-header-title-logo').click(function() {
     if ($('#SC9L20218-menu-overlay')[0]) {
       return;
     }
@@ -120,3 +182,19 @@ $(function() {
 
   SC9L20218.hideLoading();
 });
+
+/**
+  * Ajax の通信で発生したエラーメッセージを取得します。
+  * @param {Object} XMLHttpRequest - Httpリクエスト
+  * @param {string} textStatus - エラーステータス
+  * @param {Object} errorThrown - 例外情報
+  * @return {string} エラーメッセージ
+  */
+SC9L20218.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown) {
+  if (errorThrown && errorThrown.message) {
+    return errorThrown.message;
+  }
+  if (XMLHttpRequest.statusText) {
+    return XMLHttpRequest.statusText;
+  }
+};
