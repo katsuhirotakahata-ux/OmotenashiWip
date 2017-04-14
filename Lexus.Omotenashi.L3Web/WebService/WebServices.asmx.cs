@@ -18,6 +18,7 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.WebService;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -920,7 +921,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // 作業応対登録
                 int result = l3ServiceContext.IC9L30505Service.UpdateWorkOtai(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdNotifyVisit,
-                                                                              xmlData.Detail.CdChip, xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
+                                                                              xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
 
                 // トランザクション処理の開始
                 l3ServiceContext.Success();
@@ -960,7 +961,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     }
 
                     // 顧客画面へ作業完了報告通知を送信する
-                    l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(xmlData.Detail.CdChip), kbn);
+                    l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbn);
 
                     Log.Trace("通知送信 終了");
                 }

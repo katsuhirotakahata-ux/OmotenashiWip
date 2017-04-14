@@ -120,6 +120,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          ON L240V.CD_RTT = COMPANION.CD_RTT
                       WHERE L301M.CD_KAISYA = :CD_KAISYA
                         AND L301M.CD_TENPO = :CD_TENPO
+                        AND L310T.NO_RCHIP = :PARENT
                         AND L310T.KB_DELETE = :NOT_DELETE
                         AND L310T.DD_TAITEN IS NULL
                         AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   :FORMAT), :FORMAT)
@@ -128,6 +129,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":PARENT", L3Constant.DB.KB_RCHIP.PARENT);
                 cmd.Add(":NOT_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":FORMAT", L3Constant.Format.DD_RAITEN_SQL);
 
@@ -168,7 +170,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          WHERE CD_KAISYA = :CD_KAISYA 
                            AND CD_TENPO  = :CD_TENPO  
                            AND CD_RTT    = :CD_RTT    
-                           AND NO_RCHIP  = :NO_RCHIP  
+                           --AND NO_RCHIP  = :NO_RCHIP  
                     ";
 
                 // パラメータ設定
@@ -179,7 +181,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KAISYA", updateData.CdKaisya);
                 cmd.Add(":CD_TENPO", updateData.CdTenpo);
                 cmd.Add(":CD_RTT", updateData.CdRtt);
-                cmd.Add(":NO_RCHIP", updateData.NoRChip);
+                //cmd.Add(":NO_RCHIP", updateData.NoRChip);
 
                 int count = this.ExecuteNonQuery(cmd);
                 return count;

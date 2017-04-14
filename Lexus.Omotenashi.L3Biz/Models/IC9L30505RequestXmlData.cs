@@ -145,26 +145,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// CdChipタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdChip", IsNullable = false)]
-            private String outCdChip;
-
-            /// <summary>
-            /// CdChipタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdChip", IsNullable = false)]
-            public String CdChip
-            {
-                get { return outCdChip; }
-                set { outCdChip = value; }
-            }
-
-            /// <summary>
             /// KbnOtaiタグの定義
             /// </summary>
             /// <remarks></remarks>

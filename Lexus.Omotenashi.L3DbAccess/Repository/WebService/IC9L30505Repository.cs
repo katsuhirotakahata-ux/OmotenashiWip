@@ -145,7 +145,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="cdOtai">応対区分</param>
         /// <param name="syainCd">社員コード</param>
         /// <returns></returns>
-        public int UpdateTeityaOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string noChip, string otaiCd, string syainCd)
+        public int UpdateTeityaOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string otaiCd, string syainCd)
         {
             int ret = 0;
 
@@ -172,7 +172,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA          ");
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
-                sql.AppendLine("    AND NO_RCHIP   = :NO_RCHIP           ");
 
                 if (otaiCd == "31")
                 {
@@ -190,7 +189,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", notifyVisitCd);
-                command.Add(":NO_RCHIP", noChip);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 

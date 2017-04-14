@@ -141,7 +141,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="noChip">お客様チップNO</param>
         /// <param name="cdOtai">応対区分</param>
         /// <param name="syainCd">社員コード</param>
-        public int UpdateWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string noChip, string cdOtai, string syainCd)
+        public int UpdateWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string cdOtai, string syainCd)
         {
             // 作業応対登録する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
@@ -166,7 +166,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 case "33":
 
                     // 再呈茶応対登録
-                    DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, noChip, cdOtai, syainCd);
+                    DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
             }
 
@@ -241,9 +241,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 来店通知ID
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.NotifyVisitCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.NotifyVisitCode, WebServiceUtil.ValueType.NUMERIC);
-
-            // チップNO
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdChip, ItemID.VehicleCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.ChipNo, WebServiceUtil.ValueType.OTHER);
 
             // 応対区分
             WebServiceUtil.CheckItemValue(xmlData.Detail.KbnOtai, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.OtaiKbn, WebServiceUtil.ValueType.OTHER);
