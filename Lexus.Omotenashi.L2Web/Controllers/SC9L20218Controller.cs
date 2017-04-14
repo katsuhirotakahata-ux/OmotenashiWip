@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.Mvc;
 
@@ -22,10 +23,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
         public ActionResult Index(string kaisyaCd, string tenpoCd, string knOkyakuseum, string noSeiriNo)
         {
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, knOkyakuseum:{2}, noSeiriNo:{3}",
-                kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo));
-            var watch = Stopwatch.StartNew();
-
             if (string.IsNullOrEmpty(kaisyaCd))
             {
                 kaisyaCd = UserInfo.CdKaisya;
@@ -34,6 +31,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 tenpoCd = UserInfo.CdSyozoTen;
             }
+
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, knOkyakuseum:{2}, noSeiriNo:{3}",
+                kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo));
+            var watch = Stopwatch.StartNew();
 
             L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
 
@@ -47,6 +48,32 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return View(Model);
+        }
+
+
+        public ActionResult Csv(string kaisyaCd, string tenpoCd, string knOkyakuseum, string noSeiriNo)
+        {
+            if (string.IsNullOrEmpty(kaisyaCd))
+            {
+                kaisyaCd = UserInfo.CdKaisya;
+            }
+            if (string.IsNullOrEmpty(tenpoCd))
+            {
+                tenpoCd = UserInfo.CdSyozoTen;
+            }
+
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, knOkyakuseum:{2}, noSeiriNo:{3}",
+                kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo));
+            var watch = Stopwatch.StartNew();
+
+            var fileName = string.Format("{0:yyyyMMddHHmmssffff}.csv", DateTime.Now);
+            // TODO: NTPSのAPIを呼んでCSVデータを取得
+            var csv = "てすと";
+            var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return File(data, "text/csv", fileName);
         }
 
     }

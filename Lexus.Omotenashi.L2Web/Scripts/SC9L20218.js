@@ -34,7 +34,11 @@ SC9L20218.noSeiriNo = '';
  * CSVファイルを出力します。
  */
 SC9L20218.csv = function() {
-  // TODO: CSV出力
+  window.open(SC9L20218.controllerPath + '/Csv'
+    + '?kaisyaCd=' + SC9L20218.kaisyaCd
+    + '&tenpoCd=' + SC9L20218.tenpoCd
+    + '&knOkyakuseum=' + SC9L20218.knOkyakuseum
+    + '&noSeiriNo=' + SC9L20218.noSeiriNo);
 };
 
 /***
