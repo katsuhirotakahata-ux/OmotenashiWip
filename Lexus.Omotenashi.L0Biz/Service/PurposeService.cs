@@ -860,6 +860,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return null;
         }
+
+        /// <summary>
+        /// 商談内容を更新
+        /// </summary>
+        /// <param name="list">商談情報リスト</param>
+        /// <param name="yoyakuCd">予約コード</param>
+        private void UpdateSyoudanNaiyou(List<SyameiModel> list, decimal yoyakuCd)
+        {
+            // 商談内容を削除
+            DeleteSyoudanNaiyou(yoyakuCd);
+            // 商談内容を更新
+            if (list != null && list.Count > 0) { 
+                foreach(var item in list){
+                    TVWL108TDTO dto = new TVWL108TDTO();
+                    dto.CdYoyaku = yoyakuCd;
+                    dto.NoSeq = item.seqNo.Trim();
+                    dto.MjSyamei = item.carName.Trim();
+                    dto.KnMeisyou = item.carGrade.Trim();
+                    dto.KnHinmei = item.carColor;
+                    DbContext.PurposeRepository.InsertSyoudanNaiyou(dto);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 商談内容を削除
+        /// </summary>
+        /// <param name="yoyakuCd">予約コード</param>
+        private void DeleteSyoudanNaiyou(decimal yoyakuCd)
+        {
+            DbContext.PurposeRepository.DeleteSyoudanNaiyou(yoyakuCd);
+        }
         #endregion
     }
 }

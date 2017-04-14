@@ -617,5 +617,73 @@ namespace Lexus.Omotenashi.L0DbAccess
             return list;
 
         }
+
+        /// <summary>
+        /// 商談内容を新規作成します。
+        /// </summary>
+        /// <param name="dto"></param>
+        public void InsertSyoudanNaiyou(TVWL108TDTO dto)
+        {
+            // SQL構築
+            string sql =
+                "INSERT INTO TVWL108T ( "
+              + "CD_YOYAKU, "
+              + "NO_SEQ, "
+              + "MJ_SYAMEI, "
+              + "KN_MEISYOU, "
+              + "KN_HINMEI, "
+              + "DT_SAKUSEI, "
+              + "DT_KOSIN, "
+              + "CD_SKSISYA, "
+              + "CD_KSNSYA, "
+              + "CD_SKSIKINO, "
+              + "CD_KSNKINO "
+              + ") "
+              + "VALUES ("
+              + ":CD_YOYAKU, "
+              + ":NO_SEQ, "
+              + ":MJ_SYAMEI, "
+              + ":KN_MEISYOU, "
+              + ":KN_HINMEI, "
+              + ":DT_SAKUSEI, "
+              + ":DT_KOSIN, "
+              + ":CD_SKSISYA, "
+              + ":CD_KSNSYA, "
+              + ":CD_SKSIKINO, "
+              + ":CD_KSNKINO ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_YOYAKU", dto.CdYoyaku);
+            command.Add(":NO_SEQ", dto.NoSeq);
+            command.Add(":MJ_SYAMEI", dto.MjSyamei);
+            command.Add(":KN_MEISYOU", dto.KnMeisyou);
+            command.Add(":KN_HINMEI", dto.KnHinmei);
+            command.Add(":CD_SKSISYA", this.UserId);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_SKSIKINO", this.ProgramId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 商談内容の削除処理
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns></returns>
+        public void DeleteSyoudanNaiyou(decimal cdYoyaku)
+        {
+            // SQL構築
+            string sql = "DELETE  "
+            + "   FROM TVWL108T "
+            + "  WHERE T1.CD_YOYAKU = :CD_YOYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_YOYAKU", cdYoyaku);
+
+            this.ExecuteNonQuery(command);
+        }
     }
 }

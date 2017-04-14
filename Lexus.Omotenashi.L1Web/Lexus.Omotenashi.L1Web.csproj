@@ -558,6 +558,7 @@
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendar.png" />
     <Content Include="Image\ChipIcon01.png" />
+    <Content Include="Image\Common\close_button2.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
     <Content Include="Image\graphHeader.png" />
