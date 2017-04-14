@@ -427,17 +427,17 @@ andon */
     font-size: 55px;
     left:20px;
     top:22px;   
-    width: 115px;
+    width: 150px;
     height: 102px; 
     line-height: 102px;
-    text-align: right;
+    text-align: center;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .CarWashTxt2{
     color: rgb(255, 255, 255);
     font-size: 22px;    
-    left: 113px;
+    left: 120px;
     top: 105px;
     position: absolute;
     width: 30px;

@@ -150,6 +150,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, model.DtYoyaku, model.TmYotei, 1, 1);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
+            model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
