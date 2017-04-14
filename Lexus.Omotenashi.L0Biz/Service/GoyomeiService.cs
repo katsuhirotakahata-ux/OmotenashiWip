@@ -51,15 +51,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 GoyomeiList = new List<GoyomeiModel>()
             };
 
+            List<GoyomeiMasterDTO> masterDtoList = this.DbContext.GoyomeiMaster.GetGoyomeiMasterList(cdKaisya, cdTenpo);
+
+            foreach (GoyomeiMasterDTO dto in masterDtoList)
+            {
+                modelList.GoyomeiMasterList.Add(new GoyomeiMasterModel(dto));
+            }
+
             if ((!string.IsNullOrEmpty(yoyakuDt) && !string.IsNullOrEmpty(yoteiTm)) || cdRtuke != 0)
             {
-                List<GoyomeiMasterDTO> masterDtoList = this.DbContext.GoyomeiMaster.GetGoyomeiMasterList(cdKaisya, cdTenpo);
-
-                foreach (GoyomeiMasterDTO dto in masterDtoList)
-                {
-                    modelList.GoyomeiMasterList.Add(new GoyomeiMasterModel(dto));
-                }
-
                 List<GoyomeiDTO> dtoList = this.DbContext.Goyomei.GetGoyomeiList(cdYoyaku, cdRtuke, cdKaisya, cdTenpo, cdCstmr, cdVcl, yoyakuDt, yoteiTm);
 
                 foreach (GoyomeiDTO dto in dtoList)
