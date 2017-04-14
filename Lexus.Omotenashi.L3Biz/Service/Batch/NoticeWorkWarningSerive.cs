@@ -45,6 +45,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         private readonly string TEITYA_HITSUYO = "1";
 
+        CommonParameter m_commonParam;
 
         // 警告通知
         List<MC9L30340Model> m_TeityaList;
@@ -62,6 +63,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public NoticeWorkWarningSerive(L3ServiceContext context)
             : base(context)
         {
+            m_commonParam = new CommonParameter(FUNC_ID);
             m_TeityaList = new List<MC9L30340Model>();
             m_WorkTienList = new List<MC9L30340Model>();
             m_WorkCompList = new List<MC9L30340Model>();
@@ -84,29 +86,63 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             if (warningList == null) return ReturnCode.SUCCESS;
 
+            // 再呈茶警告通知フラグ更新
+            this.NoticeTeitya(warningList);
+
+            // 作業完了警告通知フラグ更新
+            this.NoticeWorkComp(warningList);
+
+            // 作業完了警告通知フラグ更新
+            this.NoticeWorkTien(warningList);
+
+            // 再呈茶警告通知
+            this.SendWorkWaningWatch(commonParam, "1", m_TeityaList);
+
+            // 作業完了警告通知
+            this.SendWorkWaningWatch(commonParam, "2", m_WorkCompList);
+
+            // 作業遅延警告通知
+            this.SendWorkWaningWatch(commonParam, "3", m_WorkTienList);
+
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
+        /// 再呈茶警告通知
+        /// </summary>
+        private void NoticeTeitya(List<MC9L30340DTO> warningList)
+        {
             // 再呈茶対象抽出
             List<MC9L30340DTO> teityaList = warningList.Where(warning => warning.DtNTeicya < DateTime.Now &&                                                        // 再呈茶日時が現在日時より過去日時
                                                                          warning.FlgTSiji == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&                          // 再呈茶通知が未実施
                                                                          warning.KbTeicyaHuyo == TEITYA_HITSUYO &&                                                  // 再呈茶が必要
                                                                          warning.KbTArea == L3Constant.DB.KB_TAREA.TENPO_AREA).ToList();                            // 店内エリア区分が店内エリア
 
-            foreach (MC9L30340DTO data in teityaList) 
+            foreach (MC9L30340DTO data in teityaList)
             {
                 DbContext.NoticeWorkWarning.UpdateNoticedTeicyaFlg(data, DateTime.Now);
 
                 this.OutputLog("*** 再呈茶フラグ更新 ***  UPDATE ", data);
             }
 
+            m_TeityaList = ConvertDtoToModel(teityaList);
+        }
 
+        /// <summary>
+        /// 作業完了警告通知
+        /// </summary>
+        private void NoticeWorkComp(List<MC9L30340DTO> warningList)
+        {
             // 作業完了対象抽出
             List<MC9L30340DTO> workCompList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去日
                                                                                            warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
                                                                                            IsWorkComped(warning) == true &&                                         // 作業完了している
                                                                                            warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
-            foreach (MC9L30340DTO data in workCompList) 
+
+            foreach (MC9L30340DTO data in workCompList)
             {
                 // 作業報告実績のデータ存在チェック
-                if (DbContext.NoticeWorkWarning.ExistsWorkHoukokuOtai(data.CdKaisya, data.CdTenpo, data.CdRtt.ToString()))    
+                if (DbContext.NoticeWorkWarning.ExistsWorkHoukokuOtai(data.CdKaisya, data.CdTenpo, data.CdRtt.ToString()))
                 {
                     // 作業報告実績を更新する
                     DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_COMP);
@@ -122,6 +158,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 }
             }
 
+            m_WorkCompList = ConvertDtoToModel(workCompList);
+        }
+
+        /// <summary>
+        /// 作業遅延警告通知
+        /// </summary>
+        private void NoticeWorkTien(List<MC9L30340DTO> warningList)
+        {
             // 作業遅延対象抽出
             List<MC9L30340DTO> workTienList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去
                                                                                            warning.FlgWDelayph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&     // 作業遅延通知が未実施
@@ -132,8 +176,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             foreach (MC9L30340DTO data in workTienList)
             {
                 // 作業報告実績のデータ存在チェック
-                if (DbContext.NoticeWorkWarning.ExistsWorkHoukokuOtai(data.CdKaisya, data.CdTenpo, data.CdRtt.ToString()))    
-                {   
+                if (DbContext.NoticeWorkWarning.ExistsWorkHoukokuOtai(data.CdKaisya, data.CdTenpo, data.CdRtt.ToString()))
+                {
                     // 作業報告実績を更新する
                     DbContext.NoticeWorkWarning.UpdateNoticedWorkFlg(data, DateTime.Now, L3Constant.API_CONST.KB_NOTICE_FLG.WORK_DELAY);
 
@@ -149,20 +193,81 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             }
 
-            m_TeityaList   = ConvertDtoToModel(teityaList);
             m_WorkTienList = ConvertDtoToModel(workTienList);
-            m_WorkCompList = ConvertDtoToModel(workCompList);
-
-            //
-            // 報告完了/応対キャンセル時
-            // L0Biz\Service\NotifyVisitService.cs
-            // Notify メソッド
-            // 260行目に通知処理
-
-            return ReturnCode.SUCCESS;
         }
 
+        /// <summary>
+        /// プッシュ送信
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知コード</param>
+        /// <param name="parameters">パラメータ</param>
+        private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
+        {
+            L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
 
+            L0cont.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
+            
+        }
+
+        private void SendWorkWaningWatch(CommonParameter commonParam, string kbnOtai, List<MC9L30340Model> sendData) 
+        {
+            // パラメータ配列
+            Dictionary<string, string> Parameter = new Dictionary<string, string>();
+
+            foreach (MC9L30340Model data in sendData) 
+            {
+                // 来店通知ID
+                Parameter["TUTI"] = data.CdRtt.ToString();
+                // 応対区分
+                Parameter["OTAIKBN"] = kbnOtai;
+                // 顧客表示名称(ｶﾅ)
+                Parameter["KANAMEI"] = data.KnSiyoSei+ data.KnSiyoMei;
+                // 顧客表示名称(漢字)
+                Parameter["KANJIMEI"] = data.KjSiyoM;
+                // 様不要フラグ
+                Parameter["FGSAMA"] = data.FlgNew;
+                // 車種
+                Parameter["SYASYU"] = data.MjSyasyu;
+                // 車色
+                Parameter["IRO"] = data.MjColor;
+                // 登録番号
+                Parameter["SYABAN"] = data.NoNoSeiri;
+                Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+                // 特記事項
+                Parameter["TOKKI"] = data.MjTokki;
+                //担当SCまたは店舗
+                Parameter["TANTO"] = data.MjWTanto;
+                //担当SCコード
+                Parameter["TANTOCODE"] = data.CdStaff;
+                //自店舗客フラグ
+                Parameter["FGOWN"] = (data.CdStaffTen == data.CdTenpo ? "1" : "0");
+                //来店目的
+                Parameter["MOKUTEKI"] = data.MjUMokuteki;
+                // 特記事項
+                Parameter["TOKKI"] = data.MjTokki;
+                // 留意事項
+                Parameter["RYUI"] = data.MjRyuui;
+                //予定時間
+                Parameter["YOTEI"] = data.DdNyuko + data.TmNyuko;
+                //入庫時間
+                Parameter["NYUKO"] = string.Empty;
+                //作業完了時間
+                Parameter["KANRYO"] = data.DdSagyoEnd + data.TmSagyoEnd;
+                //引渡時間
+                Parameter["HIKYOTEI"] = data.DdHYotei + data.TmHYotei;
+                //メモ 
+                Parameter["MEM"] = data.MjMem;
+
+                //3-1.	iPhone（AS用)へ来店通知する
+                Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
+                SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "必要な通知ID", Parameter);
+                Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
+            }
+
+            return;
+        }
 
         /// <summary>
         /// 呈茶警告一覧
@@ -258,22 +363,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         CdKaisya = info.CdKaisya != null ? info.CdKaisya : "",
                         CdTenpo = info.CdTenpo != null ? info.CdTenpo : "",
                         CdRtt = info.CdRtt,
-                        CdVcl = info.CdVcl,
-                        CdCstmr = info.CdCstmr,
                         KnSiyoSei = info.KnSiyoSei != null ? info.KnSiyoSei : "",
                         KnSiyoMei = info.KnSiyoMei != null ? info.KnSiyoMei : "",
                         KjSiyoM = info.KjSiyoM != null ? info.KjSiyoM : "",
+                        FlgNew = info.FlgNew != null ? info.FlgNew : "",
                         MjSyasyu = info.MjSyasyu != null ? info.MjSyasyu : "",
+                        MjColor = info.MjColor != null ? info.MjColor : "",
                         NoNoSeiri = info.NoNoSeiri != null ? info.NoNoSeiri : "",
+                        MjWTanto = info.MjWTanto != null ? info.MjWTanto : "",
+                        CdStaff = info.CdStaff != null ? info.CdStaff : "",
+                        CdStaffTen = info.CdStaffTen != null ? info.CdStaffTen : "",
                         MjUMokuteki = info.MjUMokuteki != null ? info.MjUMokuteki : "",
-                        KjTanSCMei = info.KjTanSCMei != null ? info.KjTanSCMei : "",
+                        MjRyuui = info.MjRyuui != null ? info.MjRyuui : "",
+                        MjTokki = info.MjTokki != null ? info.MjTokki : "",
+                        DdNyuko = info.DdNyuko != null ? info.DdNyuko : "",
+                        TmNyuko = info.TmNyuko != null ? info.TmNyuko : "",
                         DdSagyoEnd = info.DdSagyoEnd != null ? info.DdSagyoEnd : "",
                         TmSagyoEnd = info.TmSagyoEnd != null ? info.TmSagyoEnd : "",
+                        DdHYotei = info.DdHYotei != null ? info.DdHYotei : "",
+                        TmHYotei = info.TmHYotei != null ? info.TmHYotei : "",
                         CdTArea = info.CdTArea != null ? info.CdTArea : "",
                         KbTArea = info.KbTArea != null ? info.KbTArea : "",
                         CdSttsWork = info.CdSttsWork != null ? info.CdSttsWork : "",
-                        MjTANameAW = info.MjTANameAW != null ? info.MjTANameAW : "",
-                        CdTableNo = info.CdTableNo != null ? info.CdTableNo : "",
                         DtNTeicya = info.DtNTeicya != null ? info.DtNTeicya : null,
                         KbTeicyaHuyo = info.KbTeicyaHuyo != null ? info.KbTeicyaHuyo : "",
                         KbTienHokoku = info.KbTienHokoku != null ? info.KbTienHokoku : "",
@@ -288,8 +399,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void OutputLog(string message, MC9L30340DTO data) 
         {
 
-            Log.Info(string.Format(message + " " + "[cdRtt={0}][NoRChip={1}][CdCstmr={2}][CdVcl={3}][DdSagyoEnd={4}][TmSagyoEnd={5}]"
-                                                             , data.CdRtt, data.NoRChip, data.CdCstmr, data.CdVcl, data.DdSagyoEnd, data.TmSagyoEnd));
+            Log.Info(string.Format(message + " " + "[cdRtt={0}][NoRChip={1}][DdSagyoEnd={2}][TmSagyoEnd={3}]"
+                                                             , data.CdRtt, data.NoRChip, data.DdSagyoEnd, data.TmSagyoEnd));
         }
 
         #endregion
