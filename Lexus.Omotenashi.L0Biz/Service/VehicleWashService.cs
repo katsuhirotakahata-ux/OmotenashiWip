@@ -609,7 +609,7 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             WashWaitList ret = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WipeAppleWatch, list);
 
             // 開始時間算出
-            for (int i = 0; i < list.Count; i++) 
+            for (int i = 0; i < list.Count; i++)
                 list[i] = SetWorkStartTime(ret.TimeTable, list[i]);
             //// 洗車計画を時間順に走査して予約を取得する
             //var result = new List<WashInfoDTO>();
@@ -934,6 +934,10 @@ namespace Lexus.Omotenashi.L0Biz.Service {
                     if (res != 0)
                         result.Result = (int)ReservErr.FreeReservErr;
                 }
+            }
+            else
+            {
+                result.WaitTime = (int)waitTime;
             }
 
             return result;
@@ -1384,12 +1388,15 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             if (!Directory.Exists(folderPath))
                 Directory.CreateDirectory(@folderPath);
 
+
+
+
             // ファイル名
-            string fileName = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd_HH") + "_WashPlan.txt");
+            string fileName = Path.Combine(folderPath, rcvDate.ToString("yyyyMMdd_HH00") + "_WashPlan.txt");
             try
             {
-                // ファイルに書き込む
-                using (var evidence = new StreamWriter(fileName, true))
+                 // ファイルに書き込む
+                using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                 {
                     evidence.WriteLine(string.Format("----{0} {1}--------------------------------------------------------------"
                                        , "WashPlan Log Output Start", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.ffff")));

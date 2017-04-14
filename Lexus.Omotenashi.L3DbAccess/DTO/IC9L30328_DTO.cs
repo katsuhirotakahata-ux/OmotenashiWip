@@ -245,6 +245,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// </summary>
         [Column("MJ_DNAMEA")]
         public string DrinkName { get; set; }
+
+        /// <summary>
+        /// ドリンク名2(呈茶2個目)
+        /// </summary>
+        [Column("MJ_DNAMEA2")]
+        public string DrinkName2 { get; set; }
+
     }
 
     /// <summary>

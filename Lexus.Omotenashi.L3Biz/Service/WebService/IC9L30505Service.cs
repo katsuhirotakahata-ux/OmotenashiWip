@@ -109,19 +109,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
             public static readonly int TenpoCode = 3;
 
             /// <summary>
-            /// 車両ID
-            /// </summary>
-            public static readonly int VehicleCode = 10;
-
-            /// <summary>
             /// 来店通知ID
             /// </summary>
             public static readonly int NotifyVisitCode = 10;
 
             /// <summary>
-            /// ステータスコード
+            /// チップNO
             /// </summary>
-            public static readonly int StatusCode = 2;
+            public static readonly int ChipNo = 2;
+
+            /// <summary>
+            /// 応対くぶん
+            /// </summary>
+            public static readonly int OtaiKbn = 2;
 
             /// <summary>
             /// 社員コード
@@ -141,39 +141,38 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="noChip">お客様チップNO</param>
         /// <param name="cdOtai">応対区分</param>
         /// <param name="syainCd">社員コード</param>
-        public int UpdateWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string noChip, string cdOtai, string syainCd)
+        public int UpdateWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string cdOtai, string syainCd)
         {
+            int UpdateNum = 0;
+
             // 作業応対登録する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
 
-            L3ServiceContext l3ServiceContext = new L3ServiceContext("IC9L30505");
-
             switch (cdOtai)
             { 
-                case "11":
-                case "12":
-                case "13":
-                case "21":
-                case "22":
-                case "23":
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL:
 
                     // 作業完了応対登録
-                    DbContext.IC9L30505.UpdateWorkOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
+                    UpdateNum = DbContext.IC9L30505.UpdateWorkOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
 
-                case "31":
-                case "32":
-                case "33":
+                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL:
 
                     // 再呈茶応対登録
-                    DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, noChip, cdOtai, syainCd);
+                    UpdateNum = DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
             }
 
-
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
 
-            return 1;
+            return UpdateNum;
         }
 
         /// <summary>
@@ -240,14 +239,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 店舗コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
-            // 車両ID
-            // WebServiceUtil.CheckItemValue(xmlData.Detail.CdVehicle, ItemID.VehicleCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.VehicleCode, WebServiceUtil.ValueType.NUMERIC);
-
             // 来店通知ID
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.NotifyVisitCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.NotifyVisitCode, WebServiceUtil.ValueType.NUMERIC);
 
-            // ステータスコード
-            //WebServiceUtil.CheckItemValue(xmlData.Detail.CdStatus, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.StatusCode, WebServiceUtil.ValueType.OTHER);
+            // 応対区分
+            WebServiceUtil.CheckItemValue(xmlData.Detail.KbnOtai, ItemID.StatusCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.OtaiKbn, WebServiceUtil.ValueType.OTHER);
 
             // 社員コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdSyain, ItemID.SyainCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.SyainCode, WebServiceUtil.ValueType.OTHER);

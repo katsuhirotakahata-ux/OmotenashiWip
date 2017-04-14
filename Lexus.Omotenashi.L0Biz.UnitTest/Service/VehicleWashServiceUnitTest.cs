@@ -353,6 +353,38 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 WashWaitInfo ret3 = accessor.Invoke("GetFreeWashFrame", mode, plan3.TimeTable, reservData3) as WashWaitInfo;
                 Assert.AreEqual(72, ret3.WaitTime);
             }
+
+            // ケース4
+            {
+                var date3 = new DateTime(2017, 4, 1, 23, 45, 0);
+                List<TimeTable> timeSchedule3 =
+                    accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+                var plan3 = accessor.Invoke("CreateWashPlan", timeSchedule3, date3, mode, CreateCase5()) as WashWaitList;
+                VehicleWashReservInfo reservData3 = new VehicleWashReservInfo()
+                {
+                    CdKaisya = cdKaisya,
+                    CdTenpo = cdTenpo,
+                    WashCompleteTime = date3,
+                };
+                WashWaitInfo ret3 = accessor.Invoke("GetFreeWashFrame", mode, plan3.TimeTable, reservData3) as WashWaitInfo;
+                Assert.AreEqual(16, ret3.WaitTime);
+            }
+
+            // ケース5
+            {
+                var date3 = new DateTime(2017, 4, 1, 23, 53, 0);
+                List<TimeTable> timeSchedule3 =
+                    accessor.Invoke("CreateTimeSchedule", tt, targetDate) as List<TimeTable>;
+                var plan3 = accessor.Invoke("CreateWashPlan", timeSchedule3, date3, mode, CreateCase5()) as WashWaitList;
+                VehicleWashReservInfo reservData3 = new VehicleWashReservInfo()
+                {
+                    CdKaisya = cdKaisya,
+                    CdTenpo = cdTenpo,
+                    WashCompleteTime = date3,
+                };
+                WashWaitInfo ret3 = accessor.Invoke("GetFreeWashFrame", mode, plan3.TimeTable, reservData3) as WashWaitInfo;
+                Assert.AreEqual(8, ret3.WaitTime);
+            }
         }
 
         [TestMethod]

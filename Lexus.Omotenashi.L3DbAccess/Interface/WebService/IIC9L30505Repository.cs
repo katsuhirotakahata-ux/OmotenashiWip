@@ -27,11 +27,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="notifyVisitCd">来店通知ID</param>
-        /// <param name="noChip">お客様チップNO</param>
         /// <param name="cdOtai">応対区分</param>
         /// <param name="syainCd">社員コード</param>
         /// <returns></returns>
-        int UpdateTeityaOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string noChip, string otaiCd, string syainCd);
+        int UpdateTeityaOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string otaiCd, string syainCd);
     
     }
 }

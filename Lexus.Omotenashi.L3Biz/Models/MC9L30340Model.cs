@@ -24,17 +24,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public decimal? CdRtt { get; set; }
-
-        /// <summary>
-        /// 車両ID
-        /// </summary>
-        public decimal CdVcl { get; set; }
-
-        /// <summary>
-        /// 顧客ID
-        /// </summary>
-        public decimal CdCstmr { get; set; }
+        public decimal CdRtt { get; set; }
 
         /// <summary>
         /// 使用者姓（ｶﾅ）
@@ -52,14 +42,44 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string KjSiyoM { get; set; }
 
         /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        public string FlgNew { get; set; }
+
+        /// <summary>
         /// 車種
         /// </summary>
         public string MjSyasyu { get; set; }
 
         /// <summary>
+        /// 車色
+        /// </summary>
+        public string MjColor { get; set; }
+
+        /// <summary>
         /// 整理番号
         /// </summary>
         public string NoNoSeiri { get; set; }
+
+        /// <summary>
+        /// 担当スタッフコード
+        /// </summary>
+        public string CdStaff { get; set; }
+
+        /// <summary>
+        /// 担当店舗コード
+        /// </summary>
+        public string CdStaffTen { get; set; }
+
+        /// <summary>
+        /// ウォッチ用担当者/社
+        /// </summary>
+        public string MjWTanto { get; set; }
+
+        /// <summary>
+        /// 担当SC名
+        /// </summary>
+        public string KjTanSCMei { get; set; }
 
         /// <summary>
         /// 来店目的コード
@@ -72,19 +92,49 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjUMokuteki { get; set; }
 
         /// <summary>
-        /// 担当SC名
+        /// 特記事項
         /// </summary>
-        public string KjTanSCMei { get; set; }
+        public string MjRyuui { get; set; }
 
         /// <summary>
-        /// 引渡予定年月日
+        /// 特記事項
+        /// </summary>
+        public string MjTokki { get; set; }
+
+        /// <summary>
+        /// 入庫年月日
+        /// </summary>
+        public string DdNyuko { get; set; }
+
+        /// <summary>
+        /// 入庫時分
+        /// </summary>
+        public string TmNyuko { get; set; }
+
+        /// <summary>
+        /// 作業完了予定年月日
         /// </summary>
         public string DdSagyoEnd { get; set; }
 
         /// <summary>
-        /// 引渡予定日時
+        /// 作業完了予定時分
         /// </summary>
         public string TmSagyoEnd { get; set; }
+
+        /// <summary>
+        /// 引渡予定年月日
+        /// </summary>
+        public string DdHYotei { get; set; }
+
+        /// <summary>
+        /// 引渡予定日時
+        /// </summary>
+        public string TmHYotei { get; set; }
+
+        /// <summary>
+        /// メモ
+        /// </summary>
+        public string MjMem { get; set; }
 
         /// <summary>
         /// 店内エリアコード
@@ -100,16 +150,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業ステータス
         /// </summary>
         public string CdSttsWork { get; set; }
-
-        /// <summary>
-        /// 店内エリア名称（AppleWatch）
-        /// </summary>
-        public string MjTANameAW { get; set; }
-
-        /// <summary>
-        /// テーブルNO
-        /// </summary>
-        public string CdTableNo { get; set; }
 
         /// <summary>
         /// チップNO

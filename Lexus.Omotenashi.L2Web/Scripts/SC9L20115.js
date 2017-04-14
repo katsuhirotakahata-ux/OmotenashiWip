@@ -620,7 +620,7 @@ $(function () {
             $(target).removeClass("active");
         }
         else {
-            target.animate({ right: '-640px' }, { queue: false, duration: 500 });
+            target.animate({ right: '0px' }, { queue: false, duration: 500 });
             $(target).addClass("active");
         }
     });

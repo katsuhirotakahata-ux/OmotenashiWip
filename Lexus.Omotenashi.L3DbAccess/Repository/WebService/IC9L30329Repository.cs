@@ -122,10 +122,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("INNER JOIN TVWL241V L241V  -- 来店_客リスト");
                 sql.AppendLine("        ON L240V.CD_RTT     = L241V.CD_RTT");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L241V.CD_CSTMR");
-                sql.AppendLine("LEFT JOIN TVWL303M L303M -- 呈茶ドリンクマスタ");
-                sql.AppendLine("       ON L301T.CD_KAISYA   = L303M.CD_KAISYA");
-                sql.AppendLine("      AND L301T.CD_TENPO    = L303M.CD_TENPO");
-                sql.AppendLine("      AND L301T.CD_DRINK    = L303M.CD_DRINK");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
                 sql.AppendLine("       ON L310T.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
@@ -234,10 +230,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("       AND L310T.CD_TENPO   = L301T.CD_TENPO");
                 sql.AppendLine("       AND L310T.CD_CSTMR   = L301T.CD_CSTMR");
                 sql.AppendLine("       AND L301T.DD_RAITEN  = :NOW_DATE");
-                sql.AppendLine("LEFT JOIN TVWL303M L303M -- 呈茶ドリンクマスタ");
-                sql.AppendLine("       ON L301T.CD_KAISYA   = L303M.CD_KAISYA");
-                sql.AppendLine("      AND L301T.CD_TENPO    = L303M.CD_TENPO");
-                sql.AppendLine("      AND L301T.CD_DRINK    = L303M.CD_DRINK");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
                 sql.AppendLine("       ON L301T.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL240V L240V -- 来店通知");
@@ -295,22 +287,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
                 sql.AppendLine("-- 呈茶実績情報取得(IC9L30329-3)");
                 sql.AppendLine("SELECT L303T.DT_TEICYA, ");
-                sql.AppendLine("       L303M.MJ_DNAMEA ");
+                sql.AppendLine("       L303M.MJ_DNAMEA, ");
+                sql.AppendLine("       L303M2.MJ_DNAMEA MJ_DNAMEA2 ");
                 sql.AppendLine("  FROM TVWL303T L303T ");
                 sql.AppendLine("  LEFT JOIN TVWL303M L303M                -- 呈茶ドリンクマスタ ");
                 sql.AppendLine("    ON L303T.CD_KAISYA = L303M.CD_KAISYA ");
                 sql.AppendLine("   AND L303T.CD_TENPO  = L303M.CD_TENPO ");
                 sql.AppendLine("   AND L303T.CD_DRINK  = L303M.CD_DRINK ");
-                sql.AppendLine("   AND L303T.CD_KAISYA = :CD_KAISYA  ");
-                sql.AppendLine("   AND L303T.CD_TENPO  = :CD_TENPO  ");
-                sql.AppendLine("   AND L303T.CD_RTT    = :CD_RTT  ");
-                sql.AppendLine("   AND L303T.CD_CSTMR  = :CD_CSTMR ");
+                sql.AppendLine("  LEFT JOIN TVWL303M L303M2               -- 呈茶ドリンクマスタ2 ");
+                sql.AppendLine("    ON L303T.CD_KAISYA = L303M2.CD_KAISYA ");
+                sql.AppendLine("   AND L303T.CD_TENPO  = L303M2.CD_TENPO ");
+                sql.AppendLine("   AND L303T.CD_DRINK2 = L303M2.CD_DRINK ");
                 sql.AppendLine(" WHERE L303T.CD_KAISYA = :CD_KAISYA  ");
                 sql.AppendLine("   AND L303T.CD_TENPO  = :CD_TENPO  ");
                 sql.AppendLine("   AND L303T.CD_RTT    = :CD_RTT  ");
                 sql.AppendLine("   AND L303T.CD_CSTMR  = :CD_CSTMR ");
                 sql.AppendLine(" ORDER BY L303T.DT_TEICYA DESC ");
-                sql.AppendLine("  ");
 
                 command.CommandText = sql.ToString();
 

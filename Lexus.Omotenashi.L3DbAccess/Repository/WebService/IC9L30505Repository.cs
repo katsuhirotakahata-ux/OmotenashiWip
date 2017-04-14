@@ -69,31 +69,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA   ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
 
-                if (otaiCd == "11")
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS)
                 {
                     sql.AppendLine("      , CD_WCOMPSC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                else if (otaiCd == "21")
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS)
                 {
                     sql.AppendLine("      , CD_WDELAYSC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                if (otaiCd == "12")     // 完了報告完了
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP)
                 {
                     sql.AppendLine("      , KB_KANRYO = :COMP_HOUKOKU ");
                     command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU);
                 }
-                if (otaiCd == "22")     // 遅延報告完了
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP)
                 {
                     sql.AppendLine("      , KB_YOTEI = :COMP_HOUKOKU ");
                     command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU);
                 }
-                else if (otaiCd == "13")
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL)
                 {
                     sql.AppendLine("      , CD_WCOMPSC = NULL ");
                 }
-                else if (otaiCd == "23") 
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL) 
                 {
                     sql.AppendLine("      , CD_WDELAYSC = NULL ");
                 }
@@ -102,20 +102,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
 
-                if (otaiCd == "11")
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS)
                 {
                     sql.AppendLine("    AND CD_WCOMPSC IS NULL         ");
                 }
-                else if (otaiCd == "12" || otaiCd == "13")
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP || 
+                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL)
                 {
                     sql.AppendLine("    AND CD_WCOMPSC = :CD_OTAISC         ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                else if (otaiCd == "21")
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS)
                 {
                     sql.AppendLine("    AND CD_WDELAYSC IS NULL         ");
                 }
-                else if (otaiCd == "22" || otaiCd == "23")
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP || 
+                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL)
                 {
                     sql.AppendLine("    AND CD_WDELAYSC = :CD_OTAISC         ");
                     command.Add(":CD_OTAISC", syainCd);
@@ -145,7 +147,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="cdOtai">応対区分</param>
         /// <param name="syainCd">社員コード</param>
         /// <returns></returns>
-        public int UpdateTeityaOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string noChip, string otaiCd, string syainCd)
+        public int UpdateTeityaOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string otaiCd, string syainCd)
         {
             int ret = 0;
 
@@ -159,12 +161,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA   ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
 
-                if (otaiCd == "31")
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS)
                 {
                     sql.AppendLine("      , CD_TSIJISC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                else if (otaiCd == "33")
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP)
+                {
+                    sql.AppendLine("      , KB_TSIJI = :CHECKED ");
+                    command.Add(":CHECKED", L3Constant.DB.KB_TSIJI.CHECKED);
+                }
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL)
                 {
                     sql.AppendLine("      , CD_TSIJISC = NULL ");
                 }
@@ -172,13 +179,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA          ");
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
-                sql.AppendLine("    AND NO_RCHIP   = :NO_RCHIP           ");
+                sql.AppendLine("    AND NO_RCHIP   = :PARENT             ");
 
-                if (otaiCd == "31")
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS)
                 {
                     sql.AppendLine("    AND CD_TSIJISC IS NULL         ");
                 }
-                else if (otaiCd == "33")
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP || 
+                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL)
                 {
                     sql.AppendLine("    AND CD_TSIJISC = :CD_OTAISC         ");
                     command.Add(":CD_OTAISC", syainCd);
@@ -190,7 +198,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", notifyVisitCd);
-                command.Add(":NO_RCHIP", noChip);
+                command.Add(":PARENT", L3Constant.DB.KB_RCHIP.PARENT);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 

@@ -78,6 +78,57 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WORK_DELAY = "2";
             }
 
+            /// <summary>
+            /// 作業応対区分
+            /// </summary>
+            public static class KB_WORK_OTAI
+            {
+                /// <summary>
+                /// 11:作業報告応対
+                /// </summary>
+                public const string WORKCOMP_ANS = "11";
+
+                /// <summary>
+                /// 12:完了報告完了
+                /// </summary>
+                public const string WORKCOMP_COMP = "12";
+
+                /// <summary>
+                /// 13:完了報告応対キャンセル
+                /// </summary>
+                public const string WORKCOMP_CANCEL = "13";
+
+                /// <summary>
+                /// 21:遅延報告応対
+                /// </summary>
+                public const string WORKTIEN_ANS = "21";
+
+                /// <summary>
+                /// 22:遅延報告完了
+                /// </summary>
+                public const string WORKTIEN_COMP = "22";
+
+                /// <summary>
+                /// 23:遅延報告応対キャンセル
+                /// </summary>
+                public const string WORKTIEN_CANCEL = "23";
+
+                /// <summary>
+                /// 31:再呈茶応対
+                /// </summary>
+                public const string TEITYA_ANS = "31";
+
+                /// <summary>
+                /// 32:再呈茶完了
+                /// </summary>
+                public const string TEITYA_COMP = "32";
+
+                /// <summary>
+                /// 33:再呈茶応対完了
+                /// </summary>
+                public const string TEITYA_CANCEL = "33";
+            }
+
         }
         #endregion
 

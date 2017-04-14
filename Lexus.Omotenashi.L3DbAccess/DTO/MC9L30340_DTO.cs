@@ -27,18 +27,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public decimal CdRtt { get; set; }
 
         /// <summary>
-        /// 車両ID
-        /// </summary>
-        [Column("CD_VCL")]
-        public decimal CdVcl { get; set; }
-
-        /// <summary>
-        /// 顧客ID
-        /// </summary>
-        [Column("CD_CSTMR")]
-        public decimal CdCstmr { get; set; }
-
-        /// <summary>
         /// 使用者姓（ｶﾅ）
         /// </summary>
         [Column("KN_SIYOSEI")]
@@ -57,16 +45,46 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string KjSiyoM { get; set; }
 
         /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        [Column("FG_NEW")]
+        public string FlgNew { get; set; }
+
+        /// <summary>
         /// 車種
         /// </summary>
         [Column("MJ_SYASYU")]
         public string MjSyasyu { get; set; }
 
         /// <summary>
+        /// 車色
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string MjColor { get; set; }
+
+        /// <summary>
         /// 整理番号
         /// </summary>
         [Column("NO_NOSEIRI")]
         public string NoNoSeiri { get; set; }
+
+        /// <summary>
+        /// 担当スタッフコード
+        /// </summary>
+        [Column("CD_STAFF")]
+        public string CdStaff { get; set; }
+
+        /// <summary>
+        /// 担当店舗コード
+        /// </summary>
+        [Column("CD_STAFFTEN")]
+        public string CdStaffTen { get; set; }
+
+        /// <summary>
+        /// ウォッチ用担当者/社
+        /// </summary>
+        [Column("MJ_WTANTO")]
+        public string MjWTanto { get; set; }
 
         /// <summary>
         /// 来店目的コード
@@ -81,22 +99,58 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string MjUMokuteki { get; set; }
 
         /// <summary>
-        /// 担当SC名
+        /// 留意事項
         /// </summary>
-        [Column("KJ_TANSCMEI")]
-        public string KjTanSCMei { get; set; }
+        [Column("MJ_RYUUI")]
+        public string MjRyuui { get; set; }
+
+        /// <summary>
+        /// 特記事項
+        /// </summary>
+        [Column("TOKKI")]
+        public string MjTokki { get; set; }
+
+        /// <summary>
+        /// 入庫年月日
+        /// </summary>
+        [Column("DT_YOYAKU")]
+        public string DdNyuko { get; set; }
+
+        /// <summary>
+        /// 入庫時分
+        /// </summary>
+        [Column("TM_YOTEI")]
+        public string TmNyuko { get; set; }
+
+        /// <summary>
+        /// 作業完了予定年月日
+        /// </summary>
+        [Column("DD_SGYOED")]
+        public string DdSagyoEnd { get; set; }
+
+        /// <summary>
+        /// 作業完了予定時分
+        /// </summary>
+        [Column("TM_SGYOED")]
+        public string TmSagyoEnd { get; set; }
 
         /// <summary>
         /// 引渡予定年月日
         /// </summary>
         [Column("DD_HKYOTEI")]
-        public string DdSagyoEnd { get; set; }
+        public string DdHYotei { get; set; }
 
         /// <summary>
         /// 引渡予定日時
         /// </summary>
         [Column("TM_HKYOTEI")]
-        public string TmSagyoEnd { get; set; }
+        public string TmHYotei { get; set; }
+
+        /// <summary>
+        /// メモ
+        /// </summary>
+        [Column("MJ_MEM")]
+        public string MjMem { get; set; }
 
         /// <summary>
         /// 店内エリアコード
@@ -115,18 +169,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_STTSWORK")]
         public string CdSttsWork { get; set; }
-
-        /// <summary>
-        /// 店内エリア名称（AppleWatch）
-        /// </summary>
-        [Column("MJ_TANAMEA")]
-        public string MjTANameAW { get; set; }
-
-        /// <summary>
-        /// テーブルNO
-        /// </summary>
-        [Column("CD_TABLENO")]
-        public string CdTableNo { get; set; }
 
         /// <summary>
         /// チップNO

@@ -18,6 +18,7 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.WebService;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -893,41 +894,20 @@ namespace Lexus.Omotenashi.L3Web.WebService
             IC9L30505ResponseXmlData resData = null;        // ResponseXML
 
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
-            const string EXCLUSIVE_ERROR = "001";           // 排他制御によるステータス更新失敗エラーコード
+            const string EXCLUSIVE_ERROR = "5001";           // 排他制御によるステータス更新失敗エラーコード
             string message = string.Empty;                  // Message
 
             //サービスコンテキスト生成
-            L3ServiceContext cont = new L3ServiceContext("MC9L30501");
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
             try
             {
-
                 // トランザクション処理の開始
-                cont.Start();
+                l3ServiceContext.Start();
 
-#if false
-                paraXml =
-                "<?xml version=\"1.0\" encoding=\"utf-16\"?>" +
-                "<Request xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"> xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" " +
-                "  <Head>" +
-                "    <TransmissionDate>2017/04/12 22:30:00</TransmissionDate>" +
-                "  </Head> " +
-                "  <Detail> " +
-                "    <CdKaisya>02</CdKaisya> " +
-                "    <CdTenpo>108</CdTenpo> " +
-                "    <CdNotifyVisit>546</CdNotifyVisit> " +
-                "    <CdChip>1</CdChip> " +
-                "    <KbnOtai>33</KbnOtai> " +
-                "    <CdSyain>noda  </CdSyain> " +
-                "  </Detail> " +
-                "</Request> ";
-#endif
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
                 //Log.Trace(paraXml.ToString());
-
-                // サービスコンテキスト
-                l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
                 using (StringReader reader = new StringReader(paraXml))
                 {
@@ -940,15 +920,13 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // 作業応対登録
                 int result = l3ServiceContext.IC9L30505Service.UpdateWorkOtai(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdNotifyVisit,
-                                                                              xmlData.Detail.CdChip, xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
+                                                                              xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
 
                 // トランザクション処理の開始
-                cont.Success();
-
-                //int result = 0;
+                l3ServiceContext.Success();
 
                 // 通知送信
-                if (result > 0)
+                if (0 < result)
                 {
                     CommonParameter cp = new CommonParameter(FUNC_ID)
                     {
@@ -956,24 +934,47 @@ namespace Lexus.Omotenashi.L3Web.WebService
                         cdTenpo = xmlData.Detail.CdTenpo
                     };
 
-                    L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
                     Log.Trace("通知送信 開始");
 
-                    string kbn = "";
-                    if (xmlData.Detail.KbnOtai == "11" || xmlData.Detail.KbnOtai == "12" || xmlData.Detail.KbnOtai == "13") 
-                    {
-                        kbn = "0";
-                    }
-                    else if (xmlData.Detail.KbnOtai == "21" || xmlData.Detail.KbnOtai == "22" || xmlData.Detail.KbnOtai == "23") 
-                    {
-                        kbn = "1";
-                    }
-                    else // if (xmlData.Detail.KbnOtai == "31" || xmlData.Detail.KbnOtai == "32" || xmlData.Detail.KbnOtai == "33")
-                    {
-                        kbn = "2";
-                    }
+                    // パラメータ配列
+                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
 
-                    l3ServiceContent.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(xmlData.Detail.CdChip), kbn);
+                    // 来店通知ID
+                    Parameter["TUTI"] = xmlData.Detail.CdNotifyVisit;
+                    // 応対区分
+                    Parameter["OTAIKBN"] = xmlData.Detail.KbnOtai;
+
+                    string tutiID = "";
+                    tutiID = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS    ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP   ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS    ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP   ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS      ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP     ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL   ? "4340" :    // 応対キャンセル
+                             "-1";
+
+                    //3-1.	iPhone（AS用)へ来店通知する
+                    Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
+                    L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
+                    L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
+                    Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
+
+                    string kbn = "";
+                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP ? "0" :    // 作業完了
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP ? "1" :    // 作業遅延
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP ? "2" :    // 再呈茶
+                          "-1";
+
+                    if (kbn != "-1") 
+                    {
+                        // 顧客画面へ作業完了報告通知を送信する
+                        Log.Info(" 顧客画面へ作業完了報告通知 開始");
+                        l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbn);
+                        Log.Info(" 顧客画面へ作業完了報告通知 終了");
+                    }
 
                     Log.Trace("通知送信 終了");
                 }
@@ -990,7 +991,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 Log.Error(wex.Message);
 
                 // ロールバック
-                cont.Abort();
+                l3ServiceContext.Abort();
             }
             catch (InvalidOperationException xmlEx) // XMLエラー
             {
@@ -999,7 +1000,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 message = xmlEx.Message;
 
                 // ロールバック
-                cont.Abort();
+                l3ServiceContext.Abort();
             }
             catch (Exception e)                 // DB例外エラー
             {
@@ -1008,7 +1009,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 Log.Error(e.Message);
 
                 // ロールバック
-                cont.Abort();
+                l3ServiceContext.Abort();
             }
             // ResponseXML生成
             resData = l3ServiceContext.IC9L30505Service.CreateResponseXml(resultCode, message, rcvTime);

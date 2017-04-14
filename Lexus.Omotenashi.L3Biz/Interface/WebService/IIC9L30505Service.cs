@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdOtai">応対区分</param>
         /// <param name="syainCd">社員コード</param>
         /// <returns></returns>
-        int UpdateWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string noChip, string cdOtai, string syainCd);
+        int UpdateWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string cdOtai, string syainCd);
 
 
         /// <summary>
