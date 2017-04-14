@@ -74,30 +74,6 @@ namespace Lexus.Omotenashi.L3Batch
                 // 呈茶警告を取得する
                 List<MC9L30340Model> teicyaList = cont.NoticeWorkWarning.GetTeityaList();
 
-                // 通知対象有無判定を行う
-                if (0 < teicyaList.Count)
-                {   // 通知対象が有る場合
-                    foreach(MC9L30340Model data in teicyaList)
-                    {
-                        cont.L3PushNotify.SendNotifyWorkWarning(cont.UserId, commonParam, data.CdRtt);
-                    }
-                }
-
-                // 作業完了警告取得する
-                List<MC9L30340Model> workCompList = cont.NoticeWorkWarning.GetWorkCompList();
-
-                // 通知対象有無判定を行う
-                if (0 < workCompList.Count)
-                {   // 通知対象が有る場合
-                }
-                
-                // 作業遅延警告取得する
-                List<MC9L30340Model> workTienList = cont.NoticeWorkWarning.GetWorkTienList();
-
-                // 通知対象有無判定を行う
-                if (0 < workTienList.Count)
-                {   // 通知対象が有る場合
-                }
             }
             catch(Exception ex)
             {

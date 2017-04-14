@@ -927,7 +927,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext.Success();
 
                 // 通知送信
-                if (result > 0)
+                if (0 < result)
                 {
                     CommonParameter cp = new CommonParameter(FUNC_ID)
                     {
@@ -937,14 +937,19 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                     Log.Trace("通知送信 開始");
 
-                    if (xmlData.Detail.KbnOtai == "12" || xmlData.Detail.KbnOtai == "22" || xmlData.Detail.KbnOtai == "32")
-                    {
-                        // 報告完了/応対キャンセル時
-                        // L0Biz\Service\NotifyVisitService.cs
-                        // Notify メソッド
-                        // 260行目に通知処理
-                    }
+                    // パラメータ配列
+                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
 
+                    // 来店通知ID
+                    Parameter["TUTI"] = xmlData.Detail.CdNotifyVisit;
+                    // 応対区分
+                    Parameter["OTAIKBN"] = xmlData.Detail.KbnOtai;
+
+                    //3-1.	iPhone（AS用)へ来店通知する
+                    Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
+                    L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
+                    L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), "正しい通知ID", Parameter);
+                    Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
 
                     string kbn = "";
                     if (xmlData.Detail.KbnOtai == "11" || xmlData.Detail.KbnOtai == "12" || xmlData.Detail.KbnOtai == "13") 
@@ -961,7 +966,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     }
 
                     // 顧客画面へ作業完了報告通知を送信する
+                    Log.Info(" 顧客画面へ作業完了報告通知 開始");
                     l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbn);
+                    Log.Info(" 顧客画面へ作業完了報告通知 終了");
 
                     Log.Trace("通知送信 終了");
                 }

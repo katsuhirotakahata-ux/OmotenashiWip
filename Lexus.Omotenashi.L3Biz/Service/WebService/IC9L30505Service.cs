@@ -143,6 +143,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="syainCd">社員コード</param>
         public int UpdateWorkOtai(string kaisyaCd, string tenpoCd, string notifyVisitCd, string cdOtai, string syainCd)
         {
+            int UpdateNum = 0;
+
             // 作業応対登録する
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
 
@@ -158,7 +160,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 case "23":
 
                     // 作業完了応対登録
-                    DbContext.IC9L30505.UpdateWorkOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
+                    UpdateNum = DbContext.IC9L30505.UpdateWorkOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
 
                 case "31":
@@ -166,13 +168,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 case "33":
 
                     // 再呈茶応対登録
-                    DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
+                    UpdateNum = DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
             }
 
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateWorkOtai"));
 
-            return 1;
+            return UpdateNum;
         }
 
         /// <summary>
