@@ -894,7 +894,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             IC9L30505ResponseXmlData resData = null;        // ResponseXML
 
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
-            const string EXCLUSIVE_ERROR = "001";           // 排他制御によるステータス更新失敗エラーコード
+            const string EXCLUSIVE_ERROR = "5001";           // 排他制御によるステータス更新失敗エラーコード
             string message = string.Empty;                  // Message
 
             //サービスコンテキスト生成
@@ -951,24 +951,20 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), "正しい通知ID", Parameter);
                     Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
 
+                    // 
                     string kbn = "";
-                    if (xmlData.Detail.KbnOtai == "11" || xmlData.Detail.KbnOtai == "12" || xmlData.Detail.KbnOtai == "13") 
-                    {
-                        kbn = "0";
-                    }
-                    else if (xmlData.Detail.KbnOtai == "21" || xmlData.Detail.KbnOtai == "22" || xmlData.Detail.KbnOtai == "23") 
-                    {
-                        kbn = "1";
-                    }
-                    else // if (xmlData.Detail.KbnOtai == "31" || xmlData.Detail.KbnOtai == "32" || xmlData.Detail.KbnOtai == "33")
-                    {
-                        kbn = "2";
-                    }
+                    kbn = xmlData.Detail.KbnOtai == "12" ? "0" :
+                          xmlData.Detail.KbnOtai == "22" ? "1" :
+                          xmlData.Detail.KbnOtai == "32" ? "2" :
+                          "-1";
 
-                    // 顧客画面へ作業完了報告通知を送信する
-                    Log.Info(" 顧客画面へ作業完了報告通知 開始");
-                    l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbn);
-                    Log.Info(" 顧客画面へ作業完了報告通知 終了");
+                    if (kbn != "-1") 
+                    {
+                        // 顧客画面へ作業完了報告通知を送信する
+                        Log.Info(" 顧客画面へ作業完了報告通知 開始");
+                        l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbn);
+                        Log.Info(" 顧客画面へ作業完了報告通知 終了");
+                    }
 
                     Log.Trace("通知送信 終了");
                 }
