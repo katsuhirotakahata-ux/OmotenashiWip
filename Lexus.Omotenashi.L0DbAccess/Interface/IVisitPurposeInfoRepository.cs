@@ -100,14 +100,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 
         /// <summary>
         /// 来店目的ワークを来店予定リストにマージする
+        /// また、来店予定リストのステータス及び来店IDを更新する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="dtRaiten">来店</param>
+        /// <param name="dtRaiten">来店日</param>
+        /// <param name="cdRtt">来店通知ID</param>
         /// <returns>処理件数</returns>
-        int MergeVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
+        int MergeVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt);
 
         /// <summary>
         /// 来店予定リストから来店目的ワークにコピーを行う
