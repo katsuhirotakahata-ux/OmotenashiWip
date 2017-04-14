@@ -268,6 +268,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // お好み更新
                 l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
 
+                if (data.GoyomeiList != null)
+                {
+                    data.GoyomeiList.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(data.GoyomeiList.CdYoyaku);
+                    data.GoyomeiList.TmYotei = l0Context.PurposeService.GetTmYotei(data.GoyomeiList.CdYoyaku);
+                }
                 l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
                 l0Context.CautionService.CommitCautionList(data.CautionList);
