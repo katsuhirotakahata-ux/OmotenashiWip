@@ -59,6 +59,7 @@
     <Compile Include="DTO\CautionMasterDTO.cs" />
     <Compile Include="DTO\GoyomeiMasterDTO.cs" />
     <Compile Include="DTO\TransferOfMasterDTO.cs" />
+    <Compile Include="DTO\TVWL108TDTO.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />

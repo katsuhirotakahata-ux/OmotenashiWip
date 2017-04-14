@@ -115,5 +115,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>予約DTOリスト</returns>
         List<ReservationDTO> GetPurposeFromReservationWhereCdRtt(decimal cdRtt);
+
+        /// <summary>
+        /// 商談内容を新規作成します。
+        /// </summary>
+        /// <param name="dto"></param>
+        void InsertSyoudanNaiyou(TVWL108TDTO dto);
+
+        /// <summary>
+        /// 商談内容の削除処理
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns></returns>
+        void DeleteSyoudanNaiyou(decimal cdYoyaku);
     }
 }

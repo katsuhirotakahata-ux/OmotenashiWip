@@ -117,5 +117,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// サービスの情報
         /// </summary>
         public PurposeServiceModel Service { get; set; }
+
+        /// <summary>
+        /// 商談情報リスト
+        /// </summary>
+        public List<SyameiModel> SyoudanList { get; set; }
+
     }
 }

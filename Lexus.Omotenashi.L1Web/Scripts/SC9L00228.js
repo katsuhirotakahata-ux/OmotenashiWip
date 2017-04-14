@@ -1413,7 +1413,17 @@ SC9L00228.getPurposeDataOpportunity = function() {
   data.CdMokuteki = SC9L00228.OPPORTUNITY_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.OPPORTUNITY_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.OPPORTUNITY_CD);
-  //data.MjMem = $('#' + SC9L00228.OPPORTUNITY_CLASS + '-memo').val();
+  data.SyoudanList = new Array();
+  var i = 0;
+  $(".opportunity-panel .infoCar table tr").each(function () {
+      var syoudan = new Object();
+      i++;
+      syoudan.seqNo = i;
+      syoudan.CarName = $(this).find(".DisCarName").text();
+      syoudan.CarGrade = $(this).find(".DisCarGrade").text();
+      syoudan.CarColor = $(this).find(".DisCsarColor").text();
+      data.SyoudanList.push(syoudan);
+  });
   data.KbMatigaisyutu = '1'
   return data;
 };
@@ -1438,7 +1448,7 @@ SC9L00228.liClick = function (obj) {
 }
 
 SC9L00228.opportunityAddBtnClick = function () {
-    var tr = "<tr><td class='DisCarName'>" + $(".carNameInfo li.selected").text() + "</td><td class='DisCarGrade'>" + $(".carGradeInfo li.selected").text() + "</td><td class='DisCsarColor'>" + $(".carColorInfo li.selected").text() + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
+    var tr = "<tr><td class='DisCarName'>" + $(".carNameInfo li.selected")[0].innerText + "</td><td class='DisCarGrade'>" + $(".carGradeInfo li.selected")[0].innerText + "</td><td class='DisCsarColor'>" + $(".carColorInfo li.selected")[0].innerText + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
     $(".opportunity-panel .infoCar table").append(tr);
     //$(".opportunity-panel table td.DisCarName").text($(".carNameInfo li.selected").text());
     //$(".opportunity-panel table td.DisCarGrade").text($(".carGradeInfo li.selected").text());
