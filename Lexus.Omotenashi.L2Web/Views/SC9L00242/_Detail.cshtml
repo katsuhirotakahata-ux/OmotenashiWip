@@ -57,11 +57,11 @@
             <input type="hidden" id="DrinkCdList" value="" />
             <input type="hidden" id="TFuyoFlag" value="0" />
             <div class="photo">
+                <img src='@Url.Content(item.MjSkaoimg)' class="faceimg" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
                 @if (Model.HasFaceGroup(item.GroupCd))
                 {
                     <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">
                 }
-                <img src='@Url.Content(item.MjSkaoimg)' class="faceimg" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
             </div>
             @if (item.KbZokugara == "0")
             {

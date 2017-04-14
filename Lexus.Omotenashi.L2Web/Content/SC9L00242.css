@@ -816,8 +816,8 @@ ul {
 }
 #features-destination-popup .features-listbox .features-list li .photo .icon {
 	position: absolute;
-	bottom: 2px;
-	right: 2px;
+	margin-bottom: -1px;
+	margin-right: 0px;
 	width: 26px;
 	height: 26px;
     cursor:pointer;
