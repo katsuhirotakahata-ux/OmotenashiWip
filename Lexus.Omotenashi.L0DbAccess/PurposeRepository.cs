@@ -675,12 +675,12 @@ namespace Lexus.Omotenashi.L0DbAccess
               + ":MJ_SYAMEI, "
               + ":KN_MEISYOU, "
               + ":KN_HINMEI, "
-              + ":DT_SAKUSEI, "
-              + ":DT_KOSIN, "
+              + "SYSDATE, "
+              + "SYSDATE, "
               + ":CD_SKSISYA, "
               + ":CD_KSNSYA, "
               + ":CD_SKSIKINO, "
-              + ":CD_KSNKINO ";
+              + ":CD_KSNKINO) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -707,7 +707,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             string sql = "DELETE  "
             + "   FROM TVWL108T "
-            + "  WHERE T1.CD_YOYAKU = :CD_YOYAKU ";
+            + "  WHERE CD_YOYAKU = :CD_YOYAKU ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;

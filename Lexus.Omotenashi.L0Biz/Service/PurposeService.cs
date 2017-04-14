@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (item.CdMokuteki == "30")
                     {
                         List<SyameiModel> syameiList = new List<SyameiModel>();
-                       List<TVWL108TDTO> dto = DbContext.PurposeRepository.GetSyoudanNaiyou(cdYoyaku);
+                        List<TVWL108TDTO> dto = DbContext.PurposeRepository.GetSyoudanNaiyou(item.CdYoyaku);
                        foreach (var naiyou in dto) {
                            SyameiModel syamei = new SyameiModel();
                            syamei.seqNo = naiyou.NoSeq;
@@ -578,7 +578,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // 受付完了以前
                             // 来店目的ワーク更新
-                            UpdateVisitPurposeWork(purpose, cdRtt);
+                            re = UpdateVisitPurposeWork(purpose, cdRtt);
                         }
                     }
                     else
@@ -598,6 +598,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 予約登録（新規）
                     // 来店予定を新規作成
                     re = InsertReservation(purpose);
+                }
+
+                // 商談内容
+                if (purpose.CdMokuteki == "30") {
+                    decimal yoyakuCd = purpose.CdYoyaku;
+                    if (yoyakuCd == 0) {
+                        yoyakuCd = re;
+                    }
+                    if (KB_DELETE_DEL.Equals(purpose.KbDelete))
+                    {
+                        DeleteSyoudanNaiyou(yoyakuCd);
+                    }
+                    else {
+                        UpdateSyoudanNaiyou(purpose.SyoudanList, yoyakuCd);
+                    }
                 }
             }
 
@@ -691,7 +706,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="purpose">来店目的モデル</param>
         /// <param name="rttCd">来店通知ID</param>
-        private void UpdateVisitPurposeWork(PurposeModel purpose, decimal rttCd)
+        private decimal UpdateVisitPurposeWork(PurposeModel purpose, decimal rttCd)
         {
             TVWL106TDTO dto = new TVWL106TDTO();
             dto.DtRaiten = purpose.DdRaiten;
@@ -707,13 +722,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 削除フラグが立っていたら作成しない
                 if (KB_DELETE_DEL.Equals(dto.KbDelete))
                 {
-                    return;
+                    return 0;
                 }
 
                 // 予約ID採番
                 dto.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
                 // 新規作成
                 DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(dto);
+                return dto.CdYoyaku;
             }
             else
             {
@@ -742,6 +758,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         DbContext.VisitPurposeInfo.UpdatetVisitPurposeForEdit(dto);
                     }
                 }
+                return dto.CdYoyaku;
             }
         }
 
