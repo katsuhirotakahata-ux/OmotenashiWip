@@ -51,8 +51,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 GoyomeiList = new List<GoyomeiModel>()
             };
 
-            //if (cdYoyaku != 0 || cdRtuke != 0)
-            //{
+            if ((!string.IsNullOrEmpty(yoyakuDt) && !string.IsNullOrEmpty(yoteiTm)) || cdRtuke != 0)
+            {
                 List<GoyomeiMasterDTO> masterDtoList = this.DbContext.GoyomeiMaster.GetGoyomeiMasterList(cdKaisya, cdTenpo);
 
                 foreach (GoyomeiMasterDTO dto in masterDtoList)
@@ -81,7 +81,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                     }
                 }
-            //}
+            }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
