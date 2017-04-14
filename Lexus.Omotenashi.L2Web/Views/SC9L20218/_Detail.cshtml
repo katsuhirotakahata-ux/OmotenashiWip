@@ -1,16 +1,67 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
 
 <div class="searchResultHeader">
-</div>
+    <div class="resultTitle">
+        <div class="resultTitleName">洗車一覧ボード</div>
+        <div class="resultSearch">
+            <input id="resultSearchName" type="button" value="名前" />
+            <input id="resultSearchNumber" type="button" value="車番" />
+            <input id="resultSearchText" type="text"/>
+            <input id="resultSearchEnter" type="button" value="👓" />
+        </div>
+    </div>
+    <div class="resultHead">
+        <div class="resultStatus">ステータス</div>
+        <div class="resultOkyaku">お客様名</div>
+        <div class="resultSyasyu">車種</div>
+        <div class="resultSyaban">No.</div>
+        <div class="resultMokuteki">来店目的</div>
+        <div class="resultMatigaisyutsu">区分</div>
+        <div class="resultRyui">留意事項<br />ご用命</div>
+        <div class="resultWash">
+            <div>洗車</div>
+            <div class="resultStart">開始</div><div class="resultEnd">完了</div>
+        </div>
+        <div class="resultExpress">特急対応</div>
+    </div>
 
-<div>
-  @{var i = 0;}
-  @foreach (var item in Model.Details)
-  {
-    i++;
-  }
+    <div class="resultDetail">
+        @{var i = 0;}
+        @foreach (var item in Model.Details)
+        {
+            <div id="@i" class="灰色">
+                @if ("" == "作業中")
+                {
+                    <div class="resultStatus 緑">洗車中</div>
+                }else{
+                    <div class="resultStatus">着工待ち</div>
+                }
+                <div class="resultOkyaku">お客様名</div>
+                <div class="resultSyasyu">車種</div>
+                <div class="resultSyaban">
+                    <div>名古屋...</div>
+                    <div>車番</div>
+                </div>
+                <div class="resultMokuteki">来店目的</div>
+                <div class="resultMatigaisyutsu">区分<br />戻り時間</div>
+                <div class="resultRyui">
+                    @foreach (var ryui in Model.Details)
+                    {
+                        <div>留意事項</div>
+                    }
+                </div>
+                <div class="resultWash">
+                    <div><div class="resultStart">洗車開始</div><div class="resultEnd">洗車完了</div></div>
+                    <div><div class="resultStart">拭上開始</div><div class="resultEnd">拭上完了</div></div>
+                </div>
+                <div class="resultExpress"><input type="button" value="特急"/></div>
+            </div>
+            i++;
+        }
+    </div>
+    @if (Model.Details == null || Model.Details.Count == 0)
+    {
+        <span class="resultDetail" style="font-size: 25px;">該当する情報が存在しません</span>
+    }
+    
 </div>
-@if (Model.Details == null || Model.Details.Count == 0)
-{
-    <span class="resultTblDetail" style="font-size: 25px;">該当する情報が存在しません</span>
-}

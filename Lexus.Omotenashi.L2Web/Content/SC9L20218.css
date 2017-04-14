@@ -15,9 +15,9 @@ body {
 
 .andon {
   background: transparent;
-  height: 200px;
+  height: 160px;
   width: 1850px;
-  margin-top: 40px;
+  margin-top: 10px;
   margin-left: 35px;
   position: relative;
   overflow: hidden;
@@ -93,9 +93,82 @@ body {
   margin-left: 10px;
 }
 
+/*データ部分*/
+.searchResultHeader {
+  height: 850px;
+}
 
+/*タイトルバー*/
+.resultTitle {
+  height: 60px;
+  text-align: center;
+  background-color: #000;
+  color: #fff;
+}
+.resultTitleName {
+  width: 100%;
+  text-align: center;
+  font-size: 50px;
+  position: absolute;
+  cursor: default;
+}
+.resultSearch {
+  float: right;
+  position: relative;
+}
+#resultSearchName {
+  height: 30px;
+  cursor: pointer;
+}
+#resultSearchNumber {
+  height: 30px;
+  cursor: pointer;
+}
+#resultSearchText {
+  height: 20px;
+  cursor: pointer;
+}
+#resultSearchEnter {
+  width: 40px;
+  height: 40px;
+  margin: 10px;
+  cursor: pointer;
+}
 
+/*項目タイトル*/
+.resultHead{
+  width: 100%;
+  height: 90px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.resultHead > div {
+  float: left;
+  background-color: #000;
+  color: #fff;
+}
+.resultStatus {
+  width: 100px;
+}
 
+.resultStart {
+  float: left;
+}
+.resultEnd {
+  float: none;
+}
+
+/*項目*/
+.resultDetail{
+  width: 100%;
+  height: 90px;
+  border-collapse: collapse;
+  font-size: 20px;
+  text-align: left;
+}
+.resultDetail > div > div {
+  float: left;
+}
 
 .popupFooter {
   height: 50px;
