@@ -581,7 +581,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest))
                     {
                         // 洗車来店→洗車は、削除と追加を一度に行う
-                        if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(purpose.CdMokuteki))
+                        if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(purpose.CdMokuteki) && !KB_DELETE_DEL.Equals(purpose.KbDelete))
                         {
                             ServiceContext.VisitPurposeInfo.ChangePurposeCarWashVisit(purpose.CdYoyaku, cdRtt);
                         }
