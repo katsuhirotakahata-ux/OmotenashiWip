@@ -242,6 +242,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCode = cstmr.cdOutaiSc;                                       // SC応対コード
             ret.ScName = cstmr.mjOutaiSc;                                       // SC応対社員名称
             ret.Note = cstmr.mjNote;                                            // 特記事項
+            ret.PurposeCode = cstmr.cdUMokuteki;                                // 来店目的コード
             ret.Purpose = cstmr.mjUMokuteki;                                    // 来店目的
             ret.InTime = cstmr.dtUketuke;                                       // 受付時間
             ret.IsWork = (cstmr.flWork == "1" ? true : false);                  // 作業ステータスフラグ
@@ -257,6 +258,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckCompleted = (cstmr.kbWorkComp == "1" ? true : false);    // 作業完了チェックフラグ
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
             ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ
+
+            ret.IsCheckTeaTimeInfo = (cstmr.flTSiji == "1" ? true : false);     // 再呈茶遅延通知フラグ
+            ret.IsCheckDelayedInfo = (cstmr.flWDelayPh == "1" ? true : false);  // 作業遅延報告通知フラグ
+            ret.IsCheckCompletedInfo = (cstmr.flWCompPh == "1" ? true : false); // 作業完了報告通知フラグ
+            ret.ScCodeTea = cstmr.cdTSijiSc;                                    // 呈茶応対社員コード
+            ret.ScCodeDelayed = cstmr.cdWDelaySc;                               // 作業遅延報告社員コード
+            ret.ScCodeCompleted = cstmr.cdWCompSc;                              // 作業完了報告社員コード
+            ret.MaintEndTime = cstmr.dtMaintEd;                                 // 整備終了実績日時
+            ret.WipeEndTime = cstmr.dtWipeEd;                                   // 拭き上げ終了実績日時
 
             // 同伴者リストを作成
             List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();

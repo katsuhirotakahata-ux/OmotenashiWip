@@ -161,6 +161,21 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 受付表示アンドン対象人掛数
             /// </summary>
             public const string SEAT_NUMBERS = "0015";
+
+            /// <summary>
+            /// 再呈茶指示経過時間
+            /// </summary>
+            public const string TEA_WARNING = "0016";
+
+            /// <summary>
+            /// 作業遅延経過時間
+            /// </summary>
+            public const string DELAY_WARNING = "0017";
+
+            /// <summary>
+            /// 作業完了経過時間
+            /// </summary>
+            public const string COMPLETE_WARNING = "0018";
         }
 
 

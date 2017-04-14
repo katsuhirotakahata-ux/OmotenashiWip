@@ -86,6 +86,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Note { get; set; }
 
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        public string PurposeCode { get; set; }
+
+        /// <summary>
         /// 来店目的
         /// </summary>
         public string Purpose { get; set; }
@@ -139,6 +144,61 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 呈茶チェックフラグ
         /// </summary>
         public bool IsCheckTeaTime { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延通知フラグ
+        /// </summary>
+        public bool IsCheckTeaTimeInfo { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告通知フラグ
+        /// </summary>
+        public bool IsCheckDelayedInfo { get; set; }
+
+        /// <summary>
+        /// 作業完了報告通知フラグ
+        /// </summary>
+        public bool IsCheckCompletedInfo { get; set; }
+
+        /// <summary>
+        /// 再呈茶応対社員コード
+        /// </summary>
+        public string ScCodeTea { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告社員コード
+        /// </summary>
+        public string ScCodeDelayed { get; set; }
+
+        /// <summary>
+        /// 作業完了報告社員コード
+        /// </summary>
+        public string ScCodeCompleted { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        public DateTime? MaintEndTime { get; set; }
+
+        /// <summary>
+        /// 拭き上げ終了実績日時
+        /// </summary>
+        public DateTime? WipeEndTime { get; set; }
+
+        /// <summary>
+        /// 再呈茶指示経過時間
+        /// </summary>
+        public DateTime? ElapseTimeTea { get; set; }
+
+        /// <summary>
+        /// 作業遅延経過時間
+        /// </summary>
+        public DateTime? ElapseTimeDelay { get; set; }
+
+        /// <summary>
+        /// 作業完了経過時間
+        /// </summary>
+        public DateTime? ElapseTimeComplete { get; set; }
 
         /// <summary>
         /// 外出フラグ
