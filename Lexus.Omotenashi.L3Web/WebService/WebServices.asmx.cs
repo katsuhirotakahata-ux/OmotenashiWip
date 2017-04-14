@@ -951,11 +951,10 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), "正しい通知ID", Parameter);
                     Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
 
-                    // 
                     string kbn = "";
-                    kbn = xmlData.Detail.KbnOtai == "12" ? "0" :
-                          xmlData.Detail.KbnOtai == "22" ? "1" :
-                          xmlData.Detail.KbnOtai == "32" ? "2" :
+                    kbn = xmlData.Detail.KbnOtai == "12" ? "0" :    // 作業完了
+                          xmlData.Detail.KbnOtai == "22" ? "1" :    // 作業遅延
+                          xmlData.Detail.KbnOtai == "32" ? "2" :    // 再呈茶
                           "-1";
 
                     if (kbn != "-1") 

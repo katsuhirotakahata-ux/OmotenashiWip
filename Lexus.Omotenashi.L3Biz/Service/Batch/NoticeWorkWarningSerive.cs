@@ -261,9 +261,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Parameter["MEM"] = data.MjMem;
 
                 //3-1.	iPhone（AS用)へ来店通知する
-                Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
+                Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
                 SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "必要な通知ID", Parameter);
-                Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
+                Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
             }
 
             return;

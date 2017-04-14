@@ -164,6 +164,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     sql.AppendLine("      , CD_TSIJISC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
+                if (otaiCd == "32")
+                {
+                    sql.AppendLine("      , KB_TSIJI = :CHECKED ");
+                    command.Add(":CHECKED", L3Constant.DB.KB_TSIJI.CHECKED);
+                }
                 else if (otaiCd == "33")
                 {
                     sql.AppendLine("      , CD_TSIJISC = NULL ");
@@ -177,7 +182,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 {
                     sql.AppendLine("    AND CD_TSIJISC IS NULL         ");
                 }
-                else if (otaiCd == "33")
+                else if (otaiCd == "32" || otaiCd == "33")
                 {
                     sql.AppendLine("    AND CD_TSIJISC = :CD_OTAISC         ");
                     command.Add(":CD_OTAISC", syainCd);
