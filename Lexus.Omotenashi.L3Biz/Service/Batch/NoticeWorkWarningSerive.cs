@@ -262,7 +262,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                 //3-1.	iPhone（AS用)へ来店通知する
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
-                SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "必要な通知ID", Parameter);
+                SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4310", Parameter);
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
             }
 

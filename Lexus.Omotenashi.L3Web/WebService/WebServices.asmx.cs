@@ -945,10 +945,22 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     // 応対区分
                     Parameter["OTAIKBN"] = xmlData.Detail.KbnOtai;
 
+                    string tutiID = "";
+                    tutiID = xmlData.Detail.KbnOtai == "11" ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == "12" ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == "13" ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == "21" ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == "22" ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == "23" ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == "31" ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == "32" ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == "33" ? "4340" :    // 応対キャンセル
+                             "-1";
+
                     //3-1.	iPhone（AS用)へ来店通知する
                     Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
                     L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
-                    L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), "正しい通知ID", Parameter);
+                    L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
                     Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
 
                     string kbn = "";
