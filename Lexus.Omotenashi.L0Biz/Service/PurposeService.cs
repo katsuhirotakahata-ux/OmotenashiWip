@@ -119,7 +119,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 目的編集
                 TVWL225TDTO notifyVisitDto = DbContext.PurposeRepository.GetPurposeFromRaiten(cdRtt);
 
-                if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitDto.DtUketsike))
+                if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitDto.CdUkest))
                 {
                     // 目的編集（受付完了以前）
                     List<ReservationDTO> reservationList
