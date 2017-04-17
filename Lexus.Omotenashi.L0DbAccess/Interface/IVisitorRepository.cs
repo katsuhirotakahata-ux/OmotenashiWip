@@ -81,6 +81,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         TAreaDTO GetEntranceTAreaCode(string kaisyaCd, string tenpoCd, string tAreaCd);
 
         /// <summary>
+        /// 現在のエリアコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        TAreaDTO GetCurrentTAreaCode(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo);
+
+        /// <summary>
         /// 来店目的コードを取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
