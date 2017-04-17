@@ -464,11 +464,14 @@ SC9L00227.setPurposeDataSMB = function(data) {
  * @param {Object} data - 商談データ
  */
 SC9L00227.setPurposeDataOpportunity = function(data) {
-  if (data.MjMem) {
-    var table = SC9L00227.createInfoTable();
-    SC9L00227.addInfoRow(table, '商談メモ', data.MjMem);
-    $('.SC9L00227-info-box').append(table);
-  }
+    if (data.SyoudanList) {
+        var table = SC9L00227.createInfoTable();
+        $.each(data.SyoudanList, function () {
+            var tr = "<tr class='OpportunityCar'><td class='DisCarName'>" + this.carName + "</td><td class='DisCarGrade'>" + this.carGrade + "</td><td class='DisCsarColor'>" + this.carColor + "</td></tr>";
+            $(table).append(tr);
+        });
+        $('.SC9L00227-info-box').append(table);
+    }
 };
 
 /**

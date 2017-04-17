@@ -219,6 +219,10 @@ body {
     .detailsbox-info table td.puse-time {
       font-size: 45px;
     }
+    
+.OpportunityCar td {
+    font-size: 30px!important;
+}
 
 /* ご用命 */
 .detailsbox-order02 {
