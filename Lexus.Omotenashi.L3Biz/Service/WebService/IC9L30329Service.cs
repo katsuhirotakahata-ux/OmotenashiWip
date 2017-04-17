@@ -298,6 +298,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Mokuteki = cnvNullToString(cstmerInfoData.MokutekiMei);
             }
 
+
+            // 来店目的警告表示ﾌﾗｸﾞ
+            CstmrInfo.FgMokutekiColor = (cstmerInfoData.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
+                                         cstmerInfoData.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
+                                      ? "1"
+                                      : "0";
+
             return CstmrInfo;
         }
 

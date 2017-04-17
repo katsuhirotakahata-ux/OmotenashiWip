@@ -385,6 +385,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// FgMokutekiColorタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgMokutekiColor", IsNullable = false)]
+            private string outFgMokutekiColor;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "FgMokutekiColor", IsNullable = false)]
+            public string FgMokutekiColor
+            {
+                get { return outFgMokutekiColor; }
+                set { outFgMokutekiColor = value; }
+            }
+
+            /// <summary>
             /// Memoタグの定義
             /// </summary>
             /// <remarks></remarks>
