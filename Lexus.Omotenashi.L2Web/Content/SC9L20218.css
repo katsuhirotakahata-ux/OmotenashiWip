@@ -295,12 +295,20 @@ body {
   border-collapse: collapse;
 }
 .resultHead > div {
-  height: 100%;
+  height: 90px;
+  line-height: 90px;
   float: left;
   border: 2px solid #aaa;
   background-color: #000;
   color: #fff;
 }
+  .resultHead > div.resultRyuiGoyomei {
+    line-height: 45px;
+  }
+  .resultHead > div.resultWash {
+    line-height: 45px;
+  }
+
 .resultStatus {
   width: 200px;
 }
@@ -308,22 +316,22 @@ body {
   width: 300px;
 }
 .resultSyasyu {
-  width: 200px;
+  width: 150px;
 }
 .resultSyaban {
   width: 200px;
 }
 .resultMokuteki {
-  width: 200px;
+  width: 175px;
 }
 .resultMatigaisyutsu {
-  width: 200px;
+  width: 175px;
 }
-.resultRyui {
+.resultRyuiGoyomei {
   width: 200px;
 }
 .resultWash {
-  width: 200px;
+  width: 300px;
 }
 .resultWash .resultStart{
   border-color: #aaa;
@@ -378,48 +386,132 @@ body {
 
 /*枠部分*/
 .resultBody {
+  position: relative;
   width: 1900px;
   height: 648px;
   margin-left: 10px;
   overflow-x: hidden;
   overflow-y: auto;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+}
+
+/*背景*/
+.resultBack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1880px;
+  height: 648px;
 }
 
 /*項目*/
 .resultDetail{
   width: 1880px;
-  height: 648px;
+  height: 92.5px;
   border-collapse: collapse;
   font-size: 20px;
-  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-}
-.resultDetail div {
   background-color: rgb(235, 235, 235);
 }
-.resultDetail > div {
-  width: 1900px;
+
+.resultDetail.status-complete {
+  background-color: #888;
 }
-.resultDetail > div > div {
-  height: 92.5px;
+
+.resultDetail.status-working .resultStatus {
+  background-color: #9d5;
+}
+
+
+.resultDetail > div {
   float: left;
+  height: 92.5px;
+  line-height: 92.5px;
+  padding-left: 6px;
+  padding-right: 6px;
   border: 2px solid #aaa;
   color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.resultWash .detailGray,
-.resultDetail .detailGray div {
-  background-color: gray;
-}
-.resultDetail > div > .detailGreen {
-  background-color: lawngreen;
-}
-.resultDetail > div > .resultWash {
-  border: none;
-}
-.resultDetail > div > .resultWash > div {
-  border: 2px solid #aaa;
-}
+
+
+  .resultDetail .resultOkyaku {
+    font-size: 38px;
+  }
+
+  .resultDetail .resultSyaban1 {
+    height: 30px;
+    line-height: 30px;
+    font-size: 20px;
+  }
+
+  .resultDetail .resultSyaban2 {
+    height: 62px;
+    line-height: 62px;
+    font-size: 38px;
+  }
+
+  .resultDetail .resultMatigaisyutsuItem {
+    width: 100%;
+    height: 46px;
+    line-height: 46px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .resultDetail .resultRyuiGoyomei {
+    position: relative;
+  }
+
+  .resultDetail .resultRyuiGoyomeiItem {
+    text-align: left;
+    height: 30px;
+    line-height: 30px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .resultDetail .resultRyuiGoyomeiMore {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 30px;
+    line-height: 30px;
+  }
+
+  .resultDetail .resultRyui {
+    display: none;
+  }
+
+  .resultDetail .resultGoyomei {
+    display: none;
+  }
+
+  .resultDetail .resultWash {
+    border: none;
+    padding: 0px;
+    line-height: 46px;
+  }
+
+  .resultDetail .resultWash > div {
+    border: 2px solid #aaa;
+  }
+
+  .resultDetail .resultWashJiseki {
+    background-color: #ddd;
+  }
+
+  .resultDetail .resultWashComp {
+    background-color: #888;
+  }
+
+
 .resultDetail span {
   font-size: 25px;
   float: left;

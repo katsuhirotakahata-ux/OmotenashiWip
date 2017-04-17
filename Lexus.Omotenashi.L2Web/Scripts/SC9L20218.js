@@ -105,6 +105,28 @@ SC9L20218.reloadList = function() {
     },
     success: function(data) {
       $('#Detail').html(data);
+
+      // ポップアップ
+      $('.resultDetail div').click(function() {
+        SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
+      });
+      // オーバーレイ
+      $('#overlay').click(function() {
+        $('#popup').hide();
+        $('#overlay').hide();
+      });
+      // 特急
+      $('.expressBlue').click(function() {
+        // ダミー処理
+        if ($(this).prop('disabled')) {
+          return;
+        }
+        $(this).prop('disabled', true);
+        $(this).addClass('expressYellow');
+        $(this).removeClass('expressBlue');
+        return false;
+      });
+
       dfd.resolve();
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
@@ -119,6 +141,12 @@ SC9L20218.reloadList = function() {
  * タイトルの時刻を設定します。
  */
 SC9L20218.setTitleTime = function() {
+};
+
+/**
+ * タイトルの時刻を設定します。
+ */
+setHeaderDateTime = function() {
   var dateTime = new Date();
 
   var date = '';
@@ -131,7 +159,7 @@ SC9L20218.setTitleTime = function() {
   time += ('0' + dateTime.getHours()).slice(-2) + ':';
   time += ('0' + dateTime.getMinutes()).slice(-2);
   $('#header-time').text(time);
-};
+}
 
 /**
  * ローディングアイコン表示
@@ -154,12 +182,36 @@ SC9L20218.searchEnter = function() {
   // TODO: 更新処理
 };
 
-/***
- * 更新します。
+/**
+ * 選択された行の留意事項・ご用命を表示します。
+ * @param {Element} row - 選択された行
  */
-SC9L20218.reload = function() {
-  // TODO: 更新処理
+SC9L20218.popupRyuiGoyomei = function(row) {
+  var ryui = row.find(".resultRyui").text();
+  var goyomei = row.find(".resultGoyomei").text();
+  $('.chip-consideration').html(SC9L20218.CommaToNewLine(ryui));
+  $('.chip-consideration').scrollTop(0);
+  $('.chip-order').html(SC9L20218.CommaToNewLine(goyomei));
+  $('.chip-order').scrollTop(0);
+  $('#overlay').show();
+  $('#popup').show();
 };
+
+/**
+ * カンマ区切りの文字列を改行コードを入れた文字列に変換する
+ */
+SC9L20218.CommaToNewLine = function(str) {
+  var array = str.split(',');
+  // 1行ならそのまま返す
+  if (array.length == 1) {
+    return str;
+  }
+  var text = '';
+  for (var i = 0; i < array.length; i++) {
+    text += array[i] + '<br />';
+  }
+  return text;
+}
 
 $(function() {
   /**
@@ -212,12 +264,7 @@ $(function() {
   });
   // ポップアップ
   $('.resultDetail div').click(function() {
-    $('.chip-consideration').text($(this).html());
-    $('.chip-consideration').scrollTop(0);
-    $('.chip-order').text($(this).html());
-    $('.chip-order').scrollTop(0);
-    $('#overlay').show();
-    $('#popup').show();
+    SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
   });
   // オーバーレイ
   $('#overlay').click(function() {
@@ -272,12 +319,6 @@ $(function() {
     $('body').append(overlay);
     $('.SC9L20218-menu').show();
   });
-
-  /**
-   * 時刻更新
-   */
-  SC9L20218.setTitleTime();
-  setInterval(SC9L20218.setTitleTime, 1000);
 
   SC9L20218.hideLoading();
 });

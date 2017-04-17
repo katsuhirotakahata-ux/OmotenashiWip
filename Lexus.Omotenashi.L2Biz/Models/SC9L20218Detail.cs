@@ -13,43 +13,226 @@ namespace Lexus.Omotenashi.L2Biz.Models
     public class SC9L20218Detail : WashWaitVehicleInfo
     {
         /// <summary>
-        /// 洗車開始予定時間 
+        /// ステータス名を取得
         /// </summary>
-        public DateTime WashStartTime { get; set; }
+        public string StatusName
+        {
+            get
+            {
+                switch (CdStatus)
+                {
+                    case "10":
+                        return "整備待ち";
+
+                    case "11":
+                        return "整備中";
+
+                    case "12":
+                        return "整備完了";
+
+                    case "20":
+                        return "洗車待ち";
+
+                    case "21":
+                        return "洗車中";
+
+                    case "22":
+                        return "洗車完了";
+
+                    case "30":
+                        return "拭上待ち";
+
+                    case "31":
+                        return "拭上中";
+
+                    case "32":
+                        return "拭上完了";
+                }
+                return "着工待ち";
+            }
+        }
 
         /// <summary>
-        /// 洗車開始時間 
+        /// ステータスに応じたクラスを取得
         /// </summary>
-        public DateTime? WashActStartTime { get; set; }
+        public string StatusClass
+        {
+            get
+            {
+                switch (CdStatus)
+                {
+                    case "10":
+                    case "11":
+                    case "12":
+                    case "20":
+                    case "21":
+                    case "22":
+                    case "30":
+                    case "31":
+                        return "status-working";
+
+                    case "32":
+                        return "status-complete";
+                }
+                return "status-wait";
+            }
+        }
 
         /// <summary>
-        /// 洗車終了予定時間 
+        /// 陸支名＋車種コード＋業態コードを取得
         /// </summary>
-        public DateTime WashEndTime { get; set; }
+        public string syaban1
+        {
+            get
+            {
+                string re = string.Empty;
+                if (!string.IsNullOrEmpty(riksim))
+                {
+                    re += riksim + " ";
+                }
+                if (!string.IsNullOrEmpty(kbsyasyu))
+                {
+                    re += kbsyasyu + " ";
+                }
+                if (!string.IsNullOrEmpty(gyotai))
+                {
+                    re += gyotai;
+                }
+                return re;
+            }
+        }
 
         /// <summary>
-        /// 洗車終了時間 
+        /// 引渡し時間を文字列で取得
         /// </summary>
-        public DateTime? WashActEndTime { get; set; }
+        public string HikiwatasiText
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(Hikiwatasi))
+                {
+                    if (Hikiwatasi.Length == 4)
+                    {
+                        return Hikiwatasi.Substring(0, 2) + ":" + Hikiwatasi.Substring(2, 2);
+                    }
+                    else
+                    {
+                        return Hikiwatasi;
+                    }
+                }
+                return string.Empty;
+            }
+        }
 
         /// <summary>
-        /// 拭き上げ開始予定時間 
+        /// 留意事項・ご用命のリストを取得
         /// </summary>
-        public DateTime WipeStartTime { get; set; }
+        public List<string> RyuiGoyomeiList
+        {
+            get
+            {
+                List<string> list = new List<string>();
+
+                if (!string.IsNullOrEmpty(ryui))
+                {
+                    foreach (var s in ryui.Split(','))
+                    {
+                        if (!string.IsNullOrWhiteSpace(s))
+                        {
+                            list.Add(s);
+                        }
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(Sntagyme))
+                {
+                    foreach (var s in Sntagyme.Split(','))
+                    {
+                        if (!string.IsNullOrWhiteSpace(s))
+                        {
+                            list.Add(s);
+                        }
+                    }
+                }
+
+                return list;
+            }
+        }
 
         /// <summary>
-        /// 拭き上げ開始時間 
+        /// 留意事項・ご用命の先頭3項目を取得
         /// </summary>
-        public DateTime? WipeActStartTime { get; set; }
+        public List<string> RyuiGoyomeiFirst3
+        {
+            get
+            {
+                var list = RyuiGoyomeiList;
+                while (list.Count > 3)
+                {
+                    list.RemoveAt(3);
+                }
+                return list;
+            }
+        }
+
+
 
         /// <summary>
-        /// 拭き上げ終了予定時間 
+        /// 作業完了実績時間
         /// </summary>
-        public DateTime WipeEndTime { get; set; }
+        public DateTime? workActEndTime { get; set; }
 
         /// <summary>
-        /// 拭き上げ終了時間 
+        /// 時刻を文字列で取得します。
         /// </summary>
-        public DateTime? WipeActEndTime { get; set; }
+        /// <param name="time"></param>
+        /// <returns></returns>
+        public string GetTimeText(DateTime? time)
+        {
+            if (time == null)
+            {
+                return string.Empty;
+            }
+            else
+            {
+                return time.Value.ToString("HH:mm");
+            }
+        }
+
+        /// <summary>
+        /// 洗車開始時間のクラス名を取得
+        /// </summary>
+        public string WashStartClass
+        {
+            get
+            {
+                if (workActStartTime.HasValue)
+                {
+                    return "resultWashComp";
+                }
+                else
+                {
+                    return string.Empty;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 洗車終了時間のクラス名を取得
+        /// </summary>
+        public string WashEndClass
+        {
+            get
+            {
+                if (workActEndTime.HasValue)
+                {
+                    return "resultWashComp";
+                }
+                else
+                {
+                    return string.Empty;
+                }
+            }
+        }
     }
 }
