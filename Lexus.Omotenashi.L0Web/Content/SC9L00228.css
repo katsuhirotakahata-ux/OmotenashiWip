@@ -509,7 +509,7 @@ body {
   }
 .infoCar {
     margin-left:30px;
-    max-height: 215px;
+    max-height: 240px;
     overflow-y: auto;
     overflow-x: hidden;
 	scrollbar-base-color:#000;
@@ -574,13 +574,14 @@ body {
 }*/
     .infoCar table {
         width:815px;
+        line-height:normal;
     }
 .infoArea {
     font-size: 20px;
     text-align: center;
     width: 100%;
-    height: 290px;
-    margin-top:20px;
+    height: 280px;
+    margin-top:10px;
 }
 
 .infoAreaContent {
