@@ -786,9 +786,7 @@ function FaceDragNonNotifySettingBtn() {
 
 // 詳細表示
 function OpenDetail(targetChip) {
-
     var kbCtl = $(targetChip).find("#ControlKbn").val();
-
     // 処理タイプを判断
     if (kbCtl == "0" || kbCtl == "1") {
         // 来店目的未登録又は洗車来店時

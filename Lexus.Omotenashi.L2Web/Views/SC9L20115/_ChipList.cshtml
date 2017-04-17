@@ -86,9 +86,9 @@
                             }
 
                             <!-- お出迎え状況 -->
-                            @if (Model.dispAreaType != "4" && L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
+                            @if (Model.dispAreaType != "4" && L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho) && Model.IsEnableWatchWelcome == "1")
                             {
-                                <!-- 削除・非通知エリア以外で徒歩来店以外の場合表示 -->
+                                <!-- 削除エリア以外かつ徒歩来店以外かつウォッチお出迎え機能が有効の場合表示 -->
                                 if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(item.CdUkest))
                                 {
                                     <div id="hurryUp">Hurry Up !!</div>
@@ -217,19 +217,18 @@
                             {
                                 case "0":
                                     @:<!-- 予約なしの場合 -->
-                                    resvContents = "予約なし";
+                                    resvContents = string.IsNullOrEmpty(item.MjUmokuteki) ? "予約なし" : item.MjUmokuteki;
                                     resvContentsCss = "fCYellow";
                                     break;
                                 case "1":
                                     @:<!-- 洗車来店の場合 -->
-                                    resvContents = "洗車来店";
+                                    resvContents = item.MjUmokuteki;
                                     resvContentsCss = "fCYellow";
                                     break;
                                 default:
                                 
                                     resvContents = item.MjUmokuteki;
                                     resvState = item.MjKatudo;
-
 
                                     @:<!-- 来店目的がサービスの場合のみ引取予定日時を表示 -->
                                     if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(item.CdUmokuteki))
@@ -321,23 +320,23 @@
                 <!-- 右ボタンエリア -->
                 @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
                 {
-                    if (item.KbCtl == "2")
-                    {
-                        <div class="chip-reaction-blue visitChipCompArea">
-                            <div class="chip-reaction-blue-box01">
-                                <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_blue.png")">
-                            </div>
-                            <div class="chip-reaction-blue-box02 finshBtn">
-                                <div class="finshBtnText">受付<br>完了</div>
-                            </div>
+                  if (Model.IsEnableVisitPurposeNotSet == "1" || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
+                  {
+                    <div class="chip-reaction-blue visitChipCompArea">
+                        <div class="chip-reaction-blue-box01">
+                            <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_blue.png")">
                         </div>
-                    }
-                    else
-                    {
-                        <div class="chip-reaction-left">
-                            <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_gray.png")">
+                        <div class="chip-reaction-blue-box02 finshBtn">
+                            <div class="finshBtnText">受付<br>完了</div>
                         </div>
-                    }
+                    </div>
+                  }
+                  else
+                  {
+                    <div class="chip-reaction-left">
+                        <img alt="" src="@Url.Content("~/Image/SC9L20115/reaction_button_gray.png")">
+                    </div>
+                  }
                 }
                 <!-- 右ボタンエリア -->
             </div>
