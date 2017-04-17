@@ -685,6 +685,7 @@
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
+    <Content Include="Image\SC9L20218\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
     <Content Include="Image\Common\Facebook.png" />
@@ -822,6 +823,9 @@
     <Content Include="Image\SC9L20115\SettingIcon.png" />
     <Content Include="Image\SC9L20218\scheduleBox.png" />
     <Content Include="Image\SC9L20218\scheduleNumber.png" />
+    <Content Include="Image\SC9L20218\search.png" />
+    <Content Include="Image\SC9L20218\ttl_pop.png" />
+    <Content Include="Image\SC9L20218\ttl_pop_red.png" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>

@@ -30,6 +30,11 @@ SC9L20218.knOkyakuseum = '';
  */
 SC9L20218.noSeiriNo = '';
 
+/***
+ * 検索用のフラグ 1：名前, 2：車番
+ */
+SC9L20218.searchFlag = 1;
+
 /**
  * CSVファイルを出力します。
  */
@@ -142,7 +147,101 @@ SC9L20218.hideLoading = function() {
   $('#divLoadingIcon').hide();
 };
 
+/***
+ * 更新します。
+ */
+SC9L20218.searchEnter = function() {
+  // TODO: 更新処理
+};
+
+/***
+ * 更新します。
+ */
+SC9L20218.reload = function() {
+  // TODO: 更新処理
+};
+
 $(function() {
+  /**
+   * 名前
+   */
+  $('#resultSearchName').click(function() {
+    // ダミー処理
+    SC9L20218.searchFlag = 1;
+    $(this).prop('disabled', true);
+    $('#resultSearchNumber').prop('disabled', false);
+  });
+  /**
+   * 車番
+   */
+  $('#resultSearchNumber').click(function() {
+    // ダミー処理
+    SC9L20218.searchFlag = 2;
+    $(this).prop('disabled', true);
+    $('#resultSearchName').prop('disabled', false);
+  });
+  /**
+   * 検索
+   */
+  $('#resultSearchEnter').click(function() {
+    // ダミー処理
+    var text = $('#resultSearchText').val();
+    if (!text) {
+      return;
+    }
+    $('.resultDetail > div').hide();
+    if (SC9L20218.searchFlag == 1) {
+      // 名前検索
+      $('.resultDetail > div').each(function (index, element) {
+        if ($(element).find('.resultOkyaku').text().indexOf(text) != -1) {
+          $(this).show();
+        } else {
+          $(this).hide();
+        }
+      });
+    } else if (SC9L20218.searchFlag == 2) {
+      // 車番検索
+      $('.resultDetail > div').each(function (index, element) {
+        if ($(element).find('.resultSyaban').text().indexOf(text) != -1) {
+          $(this).show();
+        } else {
+          $(this).hide();
+        }
+      });
+    }
+  });
+  // ポップアップ
+  $('.resultDetail div').click(function() {
+    $('.chip-consideration').text($(this).html());
+    $('.chip-consideration').scrollTop(0);
+    $('.chip-order').text($(this).html());
+    $('.chip-order').scrollTop(0);
+    $('#overlay').show();
+    $('#popup').show();
+  });
+  // オーバーレイ
+  $('#overlay').click(function() {
+    $('#popup').hide();
+    $('#overlay').hide();
+  });
+  // 特急
+  $('.expressBlue').click(function() {
+    // ダミー処理
+    if ($(this).prop('disabled')) {
+      return;
+    }
+    $(this).prop('disabled', true);
+    $(this).addClass('expressYellow');
+    $(this).removeClass('expressBlue');
+    return false;
+  });
+  /**
+   * 閉じる
+   */
+  $('#popupCancel').click(function() {
+    SC9L20218.close();
+  });
+
   /**
    * CSV出力
    */
