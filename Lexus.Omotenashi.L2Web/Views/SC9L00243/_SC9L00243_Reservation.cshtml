@@ -11,16 +11,26 @@
 }
 <div class="inner">
     <div class="reservation-leftbox">
-        <div class="reservation-box01"><span>予約内容：</span>@Model.GetYoyakuNaiyou()</div>
+        <div class="reservation-box01"><span class="span-column">予約内容：</span>
+        @if (@Model.Detail != null && @Model.Detail.Count > 0)
+        {
+            if (@Model.Detail[0].CdUmokuteki == "98" || @Model.Detail[0].CdUmokuteki == "22")
+            {
+               <span class="span-content-yellow">@Model.GetYoyakuNaiyou()</span>
+            }else{
+               @Model.GetYoyakuNaiyou()
+            }
+        }
+        </div>
         @if (@Model.Detail != null && @Model.Detail.Count > 0)
         {
             if (@Model.Detail[0].CdUmokuteki == "10")
             {
-            <div class="reservation-box01"><span>担当TS：</span>@Model.TantoTs</div>
+            <div class="reservation-box01"><span class="span-column">担当TS：</span>@Model.TantoTs</div>
             }
             else
             {
-            <div class="reservation-box01"><span>来店時刻：</span>@Model.TmComstore</div>
+            <div class="reservation-box01"><span class="span-column">来店時刻：</span>@Model.TmComstore</div>
             }
         }
     </div>

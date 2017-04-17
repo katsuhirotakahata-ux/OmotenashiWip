@@ -431,7 +431,7 @@ SC9L00228.getData = function() {
   data.CdVcl = SC9L00228.vclCd ? SC9L00228.vclCd : 0;
   data.CdYoyaku = SC9L00228.yoyakuId ? SC9L00228.yoyakuId : 0;
   data.CdRtt = SC9L00228.rttCd ? SC9L00228.rttCd : 0;
-  data.ChipNo = SC9L00228.ChipNo ? SC9L00228.ChipNo : 0;
+  data.ChipNo = SC9L00228.chipNo ? SC9L00228.chipNo : 0;
 
   data.PurposeList = SC9L00228.getPurposeData();
   data.GoyomeiList = OC9L00230.goyomeiList;
@@ -865,6 +865,7 @@ SC9L00228.getCommonPurposeData = function() {
   data.CdCstmr = SC9L00228.cstmrCd ? SC9L00228.cstmrCd : 0;
   data.CdVcl = SC9L00228.vclCd ? SC9L00228.vclCd : 0;
   data.CdMokutekiOld = SC9L00228.oldMokutekiCd;
+  data.ChipNo = SC9L00228.chipNo ? SC9L00228.chipNo : 0;
 
   // 来店日取得
   SC9L00228.getRaitenDateTime(data);

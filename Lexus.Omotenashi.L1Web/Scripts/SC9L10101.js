@@ -824,6 +824,7 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
     vclId,
     0,
     0,
+    0,
     function() {
       // 画面読込完了
       $('#divLoadingIcon').hide();

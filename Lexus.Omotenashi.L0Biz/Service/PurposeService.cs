@@ -265,6 +265,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (purpose.CdRtt != 0)
                 {
+
                     // 来店通知を更新
                     UpdateRaiten(purpose);
                 }
@@ -332,7 +333,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
             }
-            
+
             DbContext.PurposeRepository.InsertReservation(dto);
             return cdYoyaku;
         }
@@ -398,18 +399,75 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.MjMem = purpose.MjMem;
             DbContext.PurposeRepository.UpdateRaitenPurpose(dto);
 
-            if (IsCarWashReservation(purpose.CdMokutekiOld) &&
-                !IsCarWashReservation(purpose.CdMokuteki))
+            // 来店目的情報取得
+            var notifyVisitModel = GetRaitenTuti(purpose.CdRtt);
+
+            // 洗車が伴わない目的に変更された場合
+            if (IsCarWashReservation(purpose.CdMokutekiOld) && !IsCarWashReservation(purpose.CdMokuteki))
             {
-                // 洗車予約のキャンセル
-                ServiceContext.ReceptionService.CarWashReservationCancel(
-                    purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt,
-                    L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
+                if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
+                {
+                    // 受付完了以降、洗車のキャンセル
+                    this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, false);
+                }
+                else
+                {
+                    // 洗車予約のキャンセル
+                    ServiceContext.ReceptionService.CarWashReservationCancel(
+                        purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt,
+                        L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
+                }
+            }
+
+            // 洗車が伴う目的に変更された場合
+            if (!IsCarWashReservation(purpose.CdMokutekiOld) && IsCarWashReservation(purpose.CdMokuteki))
+            {
+                if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
+                {
+                    // 受付完了以降、洗車実施
+                    this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, true);
+                }
             }
 
             if (purpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
             {
                 UpdateRaitenPuse(purpose);
+            }
+
+            // 待ち外出処理（商談、試乗、L利用以外）
+            if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
+                L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
+                L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki)))
+            {
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                {
+                    // 外出エリア移動API呼び出し
+                    CommonParameter cp = new CommonParameter("SC9L00228")
+                    {
+                        cdKaisya = purpose.CdKaisya,
+                        cdTenpo = purpose.CdTenpo
+                    };
+
+                    var ret = this.ServiceContext.VisitorService.SetOutArea(cp, purpose.CdRtt, purpose.ChipNo);
+
+                    // APIの実行結果が0:成功の場合
+                    if (ret.Result == 0)
+                    {
+                        Dictionary<string, string> param = new Dictionary<string, string>();
+                        param["kaisyaCd"] = purpose.CdKaisya;
+                        param["tenpoCd"] = purpose.CdTenpo;
+                        param["rttCd"] = ret.RttCd.ToString();
+                        param["ChipNo"] = ret.ChipNo.ToString();
+                        param["movePrevTenpoFloor"] = ret.prevTFloorCd;
+                        param["moveNextTenpoFloor"] = ret.nextTFloorCd;
+                        param["movePrevTenpoArea"] = ret.prevTAreaCd;
+                        param["moveNextTenpoArea"] = ret.nextTAreaCd;
+                        param["tableNo"] = null;
+
+                        // 顧客情報更新通知
+                        this.ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "4240", param);
+                    }
+                }
             }
 
             if (purpose.CdMokuteki != purpose.CdMokutekiOld)
@@ -550,7 +608,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
         }
-        
+
         /// <summary>
         /// 洗車予約情報更新処理（受付完了後）
         /// </summary>
