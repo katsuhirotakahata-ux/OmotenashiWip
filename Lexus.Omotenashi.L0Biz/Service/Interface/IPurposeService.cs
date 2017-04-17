@@ -21,6 +21,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         List<MokutekiMasterModel> GetMokutekiMasterList(string cdKaisya, string cdTenpo);
 
         /// <summary>
+        /// 指定された来店目的コードの来店目的情報を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdMokuteki">来店目的コード</param>
+        /// <returns>来店目的コードが一致する来店目的情報</returns>
+        MokutekiMasterModel GetMokutekiMaster(string cdKaisya, string cdTenpo, string cdMokuteki);
+
+        /// <summary>
         /// その他目的入力補助マスタを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
