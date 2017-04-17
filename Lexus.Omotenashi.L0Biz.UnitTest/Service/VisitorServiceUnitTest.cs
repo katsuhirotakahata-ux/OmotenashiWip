@@ -16,15 +16,15 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         };
 
         /// <summary>
-        /// 外出エリア登録テスト01
+        /// 外出エリア移動テスト01
         /// </summary>
         [TestMethod]
         public void SetOutAreaTest01()
         {
             var l0Context = new L0ServiceContext("TEST01");
 
-            var rttCd = 13031299;   // 来店通知ID
-            var chipNo = 1;         // チップNo
+            var rttCd = 1894;   // 来店通知ID
+            var chipNo = 1;     // チップNo
 
             var ret = new OutAreaModel();
 

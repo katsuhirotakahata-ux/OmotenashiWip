@@ -40,9 +40,9 @@ namespace Lexus.Omotenashi.L0Biz.Models.Visitor
 
     #endregion
 
-    #region 外出エリア登録
+    #region 外出エリア移動
     /// <summary>
-    /// 
+    /// 外出エリア情報クラス
     /// </summary>
     public class OutAreaModel
     {

@@ -97,7 +97,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         int CreateVisitor(string kaisyaCd, string tenpoCd, decimal[] cstmrCd);
 
         /// <summary>
-        /// 外出エリア登録
+        /// 外出エリア移動
         /// </summary>
         /// <param name="cp">共通キークラス</param>
         /// <param name="rttCd">来店通知ID</param>
