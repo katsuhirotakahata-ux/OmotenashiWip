@@ -364,8 +364,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                         var cdmokutekis = xmlData.Detail.CdRaitenMokuteki.Split(',');
                         foreach (var cdmokuteki in cdmokutekis) {
-                            //目的コードに「洗車」、「ｻｰﾋﾞｽ」、「ｻｰﾋﾞｽ飛込み」が含まれている場合
+                            //目的コードに「洗車」、「洗車来店」、「ｻｰﾋﾞｽ」、「ｻｰﾋﾞｽ飛込み」が含まれている場合
                             if (cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash || 
+                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit || 
                                 cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service || 
                                 cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
                             {
@@ -404,8 +405,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知情報を登録
-                this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
+                ret = this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
                             dto.CdCstmr, dto.CdVcl, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
+                // 対象0件の場合
+                if (ret == 0)
+                {
+                    throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
+                }
 
                 // その他ご用命情報の登録
                 if (!string.IsNullOrWhiteSpace(xmlData.Detail.CdSntagyme))
