@@ -29,12 +29,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine(" KJ_SYAMEKNJ, KN_MEISYOU, KN_HINMEI");
+            sb.AppendLine(" KJ_SYAMEKNJ, KN_MEISYOU, KN_HINMEI, MIN(SU_HYOJIJUN)");
             sb.AppendLine(" FROM TVWL109V");
             sb.AppendLine(" WHERE");
             sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" GROUP BY");
+            sb.AppendLine(" KJ_SYAMEKNJ,KN_MEISYOU,KN_HINMEI");
             sb.AppendLine(" ORDER BY");
-            sb.AppendLine(" SU_HYOJIJUN");
+            sb.AppendLine(" 4,1,2,3");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
