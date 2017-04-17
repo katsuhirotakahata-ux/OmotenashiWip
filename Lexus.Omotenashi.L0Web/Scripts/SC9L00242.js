@@ -558,7 +558,8 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
     $("#KaoTutiId", chip).val(kaoTutiId);
     $("#GroupCd", chip).val(groupCd);
     $("#MjSkaoimg", chip).val(mjSkaoimg);
-    $(thisobj).find(".faceimg").attr("src", mjSkaoimg);
+    $(".faceimg", chip).attr("src", mjSkaoimg);
+    $(chip).attr("data-group", groupCd);
 
     var postParam = {
         GroupId: groupCd
@@ -571,12 +572,15 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
         url: window.parent.SC9L00242.controllerPath + "/HasFaceGroup",
         data: postParam,
         success: function (data) {
+            var grouping_html = $('<img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">');
+            $(".photo", chip).append(grouping_html);
             if (data == "True") {
-                var grouping_html = $('<img src="../Image/Common/featuresListIcon.png" class="icon">');
-                $(".photo", chip).append(grouping_html);
-                $(".icon", chip).bind("click", function () {
+                $(".icon", html).show();
+                $(".icon", html).bind("click", function () {
                     OpenFaceGroup(this);
                 });
+            } else {
+                $(".icon", html).remove();
             }
         }
     });
