@@ -994,6 +994,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 外出エリア移動
+        /// <summary>
+        /// 外出エリア移動
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <returns></returns>
+        public OutAreaModel SetOutArea(CommonParameter cp, decimal rttCd, decimal chipNo)
+        {
+            Log.Trace(cp.TraceStart(string.Format(" RttCd:{0}, ChipNo:{1}", rttCd, chipNo)));
+
+            return new OutAreaModel
+            {
+                Result = 0,
+                RttCd = rttCd,
+                ChipNo = chipNo,
+                prevTFloorCd = "01",
+                prevTAreaCd = "04",
+                nextTFloorCd = "03",
+                nextTAreaCd = "02"
+            };
+        }
+        #endregion
+
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力
