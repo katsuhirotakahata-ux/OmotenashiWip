@@ -454,8 +454,8 @@ function AppendFeaturesChip(kaoTutiId, kaoTourokuId, kaoKokyakuId, groupCd, kbZo
          + '<input type="hidden" id="DrinkCdList" value="' + drinkCdList + '" />'
          + '<input type="hidden" id="TFuyoFlag" value="' + tFuyoFlag + '" />'
          + '<div class="photo">'
-         + '    <img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">'
          + '    <img src=\'' + mjSkaoimg + '\' class="faceimg" onerror=\'this.src = "../Image/Common/FaceNoImage.jpg"\' alt="">'
+         + '    <img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">'
          + '</div>'
          + '<div class="button">' + SC9L00242.CONST.KB_ZOKUGARA_OTURE_NAME + otureCount + '</div>'
          + '<div class="close" onclick=\"FaceCancel(this);\">'
@@ -558,7 +558,32 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
     $("#KaoTutiId", chip).val(kaoTutiId);
     $("#GroupCd", chip).val(groupCd);
     $("#MjSkaoimg", chip).val(mjSkaoimg);
-    $(thisobj).find(".faceimg").attr("src", mjSkaoimg);
+    $(".faceimg", chip).attr("src", mjSkaoimg);
+    $(chip).attr("data-group", groupCd);
+
+    var postParam = {
+        GroupId: groupCd
+    };
+    
+    // グルーピングボタン追加
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: window.parent.SC9L00242.controllerPath + "/HasFaceGroup",
+        data: postParam,
+        success: function (data) {
+            var grouping_html = $('<img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">');
+            $(".photo", chip).append(grouping_html);
+            if (data == "True") {
+                $(".icon", chip).show();
+                $(".icon", chip).bind("click", function () {
+                    OpenFaceGroup(this);
+                });
+            } else {
+                $(".icon", chip).remove();
+            }
+        }
+    });
 
     // ドラッグ&ドロップしたチップを顔紐付けエリアから削除
     draggableChip.remove();

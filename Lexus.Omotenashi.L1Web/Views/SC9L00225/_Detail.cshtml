@@ -30,7 +30,10 @@
             <td>@item.NoTel</td>
             <td class="Ellipsis">@item.KjTenpomei</td>
             <td class="Ellipsis">@item.KjTntsc</td>
-            <td>@item.FgYotei</td>
+            <td>
+                <div>@item.FgYoteiTime</div>
+                <div class="Ellipsis">@item.FgYoteiMokuteki</div>
+            </td>
             @Html.HiddenFor(model => item.KjRikusim)
             @Html.HiddenFor(model => item.KbNosyasyu)
             @Html.HiddenFor(model => item.CdNogyotai)
