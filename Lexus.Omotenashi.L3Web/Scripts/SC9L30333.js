@@ -254,11 +254,11 @@ var L30333Const
         /**
          * 戻り時間入力ダイアログを表示
          */
-        openReturnTimeInputDlg: function () {
+        openReturnTimeInputDlg: function (defaltDispDateTime) {
             var p = new $.Deferred()
             var dlg = SC9L30339.openTimeDialog(
                 '戻り時間入力',
-                new Date(),
+                defaltDispDateTime,
                 'キャンセル',
                 '決定',
                 function () {
@@ -1031,8 +1031,11 @@ $(function () {
             var floorCd = L30333.getButtonFloorCd(target)
             var btnKb = target.data('btn-kb')
 
-            if (btnKb == '1') {
-                var p = L30333.openReturnTimeInputDlg()
+            if (btnKb == '1 ') {
+
+                var defaltDispDateTime = L3Common.isNullOrEmpty(L30337Model.draggingData.outTime) ? new Date() : L30337Model.draggingData.outTime;
+
+                var p = L30333.openReturnTimeInputDlg(defaltDispDateTime)
                 p.done(function () {
                     var d = L30333Biz.setReturnTime(id, L30333.time)
                     d.done(function () {
