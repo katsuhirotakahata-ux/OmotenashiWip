@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)                ");
             sql.AppendLine("            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)");
             sql.AppendLine("       ELSE NULL END NOTE                                   -- 特記事項                 ");
-            sql.AppendLine("     , L240V.MJ_UMOKUTEKI AS MJ_UMOKUTEKI                   -- 来店目的                 ");
+            sql.AppendLine("     , L240V.MJ_MOKUP AS MJ_UMOKUTEKI                       -- 来店目的                 ");
             sql.AppendLine("     , L240V.CD_UMOKUTEKI AS CD_UMOKUTEKI                   -- 来店目的コード           ");
             sql.AppendLine("     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間                 ");
             sql.AppendLine("     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN       -- 外出フラグ          ");

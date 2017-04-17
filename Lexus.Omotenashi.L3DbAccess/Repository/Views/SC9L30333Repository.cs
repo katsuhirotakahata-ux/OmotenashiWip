@@ -45,7 +45,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
                       ELSE NULL END NOTE                                   -- 特記事項
-                    , L240V.MJ_UMOKUTEKI AS MJ_UMOKUTEKI                   -- 来店目的
+                    , L240V.MJ_MOKUP     AS MJ_UMOKUTEKI                   -- 来店目的
                     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間
                
                     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
