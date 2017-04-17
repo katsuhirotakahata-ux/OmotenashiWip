@@ -201,6 +201,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string SERVICE_INTERRUPT = "40";
 
                 /// <summary>
+                /// 来店目的CD 98:設定無し
+                /// </summary>
+                public const string NOTHING = "98";
+
+                /// <summary>
                 /// 来店目的CD 99:その他
                 /// </summary>
                 public const string OTHER = "99";

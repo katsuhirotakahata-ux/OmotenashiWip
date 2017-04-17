@@ -242,7 +242,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCode = cstmr.cdOutaiSc;                                       // SC応対コード
             ret.ScName = cstmr.mjOutaiSc;                                       // SC応対社員名称
             ret.Note = cstmr.mjNote;                                            // 特記事項
-            ret.Purpose = cstmr.mjUMokuteki;                                    // 来店目的
+            ret.MjPurpose = cstmr.mjUMokuteki;                                    // 来店目的
+
+            ret.MjPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : cstmr.mjUMokuteki;              // 来店目的名称
+
             ret.InTime = cstmr.dtUketuke;                                       // 受付時間
             ret.IsWork = (cstmr.flWork == "1" ? true : false);                  // 作業ステータスフラグ
             ret.IsOuted = (cstmr.flReturn == "1" ? true : false);               // 外出フラグ
@@ -257,6 +260,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckCompleted = (cstmr.kbWorkComp == "1" ? true : false);    // 作業完了チェックフラグ
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
             ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ
+
+            // 来店目的無フラグ
+            ret.IsUnKnownPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? true : false;
 
             // 同伴者リストを作成
             List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();

@@ -66,8 +66,8 @@
                     <div class="L30337-divImgWrap">
                         <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
                         <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
-                        <div class="L30337-divPorpaseWrap">
-                            <p>@Model.Purpose</p>
+                        <div class="L30337-divPorpaseWrap @((Model.IsUnKnownPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
+                            <p>@Model.MjPurpose</p>
                         </div>
                     </div>
                 </td>
