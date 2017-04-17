@@ -215,6 +215,13 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 受付完了
                 /// </summary>
                 public static readonly string RECEPTION_COMPLETE = "30";
+
+
+                /// <summary>
+                /// 受付完了
+                /// </summary>
+                public static readonly string CD_TAITEN = "60";
+
             }
 
             /// <summary>

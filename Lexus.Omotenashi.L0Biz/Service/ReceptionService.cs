@@ -328,17 +328,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (isForced || douituRttList.Count() == 1)
             {
                 // 洗車予約のキャンセルを行う
-                ret = this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
+                this.ServiceContext.VehicleWash.SetReservWashCancelRaiten(cdKaisya, cdTenpo, raitenTutiDto.CdVcl, raitenTutiDto.DdSgyoed, (int)raitenTutiDto.NoWash);
 
                 // 同一顧客車両の来店通知テーブルの洗車予約情報をクリアする
-                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty);
+                this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, raitenTutiDto.CdCstmr, raitenTutiDto.CdVcl, string.Empty, string.Empty, string.Empty, string.Empty);
             }
-            else
-            {
-                // 対象の来店通知テーブルの洗車予約情報をクリアする
-                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
-            }
-
+            
+            // 対象の来店通知テーブルの洗車予約情報をクリアする
+            ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(raitenTutiDto.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
+            
             Log.Trace(string.Format("CarWashReservationCancel End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
@@ -412,7 +410,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 来店目的が洗車/サービス以外の場合
                 // 無料洗車をキャンセルする
-                this.CarWashReservationCancel(cdKaisya, cdTenpo, raitenTutiId, string.Empty);
+                this.CarWashReservationCancel(cdKaisya, cdTenpo, raitenTutiId, string.Empty, true);
             }
             else
             {

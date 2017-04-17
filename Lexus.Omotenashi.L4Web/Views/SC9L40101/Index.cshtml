@@ -1,0 +1,133 @@
+﻿@model Lexus.Omotenashi.L4Biz.Models.SC9L40101Model
+@{
+    ViewBag.Title = "洗車管理ボード";
+    Layout = null;
+}
+<!DOCTYPE html>
+<meta name="viewport" content="width=1536, maximum-scale=1, user-scalable=0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="home.png">
+<link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
+<link rel="stylesheet" href="@Url.Content("~/Content/SC9L40101.css?201704131400")" />
+@Scripts.Render("~/bundles/modernizr")
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/jqueryui")
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-2.2.4.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-ui-1.12.1.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/jquery.multisortable.js")"></script>
+<script>
+    var PUSH_SERVER_IP = "@WebUtil.PushServer";
+</script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/icrop.push.Lexus.js")"></script>
+
+<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L00401.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L40101.js?201704131400")"></script>
+<script>
+    icrop.getUser = function () {
+        return '@Model.PushUserId';
+    };
+    SC9L40101.ControllerPath = '@Url.Content("~/SC9L40101")';
+    SC9L40101.cdKaisya = '@Model.CdKaisya';
+    SC9L40101.cdTenpo = '@Model.CdTenpo';
+    SC9L40101.cdSyain = '@Model.CdSyain';
+</script>
+<div class="header" id="headerArea">
+  <div id="titleArea">
+    <div class="log"><img class="header-logo" id="header-logo" alt="LEXUS" src="@Url.Content("~/Image/lexus_e-crb_logo.png")"></div>
+    <div class="title">洗車管理ボード</div>
+    <span id="header-time">XXXX年XX月XX日　XX:XX</span>
+  </div>
+
+  <div id="menu">
+    <div class="schedule-number-box">
+        <div class="schedule-total">
+            <div class="schedule-number-name">洗車待ち</div>
+            <div id="wait-num">0</div>
+        </div>
+        <div class="schedule-number">
+            <div class="schedule-number-name">無洗</div>
+            <div id="sensya-num">0</div>
+        </div>
+        <div class="schedule-number">
+            <div class="schedule-number-name">整備</div>
+            <div id="seibi-num">0</div>
+        </div>
+        <div class="schedule-number">
+            <div class="schedule-number-name">その他</div>
+            <div id="sonota-num">0</div>
+        </div>
+    </div>
+
+    <div class="schedule-number-box">
+        <div class="schedule-total">
+            <div class="schedule-number-name">完了台数</div>
+            <div id="finish-num">0</div>
+        </div>
+        <div class="schedule-number">
+            <div class="schedule-number-name">無洗</div>
+            <div id="sensya-num2">0</div>
+        </div>
+        <div class="schedule-number">
+            <div class="schedule-number-name">整備</div>
+            <div id="seibi-num2">0</div>
+        </div>
+        <div class="schedule-number">
+            <div class="schedule-number-name">その他</div>
+            <div id="sonota-num2">0</div>
+        </div>
+    </div> 
+  </div>
+</div>
+
+<div class="main" id="mainArea">
+  <!-- Loading -->
+  <div id="divLoadingIcon">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+  </div>
+  <!-- End Loading -->
+  <!-- Overlay -->
+  <div id="overlay"></div>
+  <!-- End Overlay -->
+
+  <div id="popup">
+    <a id="btn-pop-close" href="#"><img src="@Url.Content("~/Image/btn_pop_close.png")" /></a>
+    <div class="detail">
+      <div class="chip-carinfo">
+        <div class="chip-carinfo-model-box">
+          <div class="chip-carinfo-model"></div>
+          <div class="chip-carinfo-color"></div>
+        </div>
+      <div class="chip-carinfo-number-box">
+        <div class="chip-carinfo-number01"></div>
+        <div class="chip-carinfo-number02"></div>
+      </div>
+    </div>
+     <div class="chip-status">
+       <div class="chip-status-state"></div>
+       <div class="chip-status-time">引渡：<span></span></div>
+     </div>
+    </div>
+    <div class="consideration">
+     <h2 class="ttl-consideration">留意事項</h2>
+     <div class="list-border">
+       <div class="chip-consideration"></div>
+     </div>
+    </div>
+    <div class="order">
+     <h2 class="ttl-order">ご用命</h2>
+     <div class="list-border">
+       <div class="chip-order"></div>
+      </div>
+    </div>
+    <div class="bottom-buttons">
+      <button class="btn" id="popup-start">開始</button>
+     <button class="btn" id="popup-complete">完了</button>
+    </div>
+  </div>
+
+  <div id="chip-list-border">
+    <div id="chip-list">
+    </div>
+  </div>
+</div>
