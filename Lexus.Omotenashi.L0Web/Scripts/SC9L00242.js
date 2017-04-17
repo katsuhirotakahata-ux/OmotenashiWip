@@ -575,12 +575,12 @@ function ChangeFeaturesFaceChip(event, ui, thisobj) {
             var grouping_html = $('<img src="../Image/Common/featuresListIcon.png" class="icon" hidden alt="">');
             $(".photo", chip).append(grouping_html);
             if (data == "True") {
-                $(".icon", html).show();
-                $(".icon", html).bind("click", function () {
+                $(".icon", chip).show();
+                $(".icon", chip).bind("click", function () {
                     OpenFaceGroup(this);
                 });
             } else {
-                $(".icon", html).remove();
+                $(".icon", chip).remove();
             }
         }
     });
