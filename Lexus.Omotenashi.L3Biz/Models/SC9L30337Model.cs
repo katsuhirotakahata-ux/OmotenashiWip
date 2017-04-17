@@ -151,9 +151,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public bool IsNew { get; set; }
 
         /// <summary>
-        /// 来店目的無フラグ
+        /// 来店目的警告表示フラグ
         /// </summary>
-        public bool IsUnKnownPurpose { get; set; }
+        public bool IsWarningPurpose { get; set; }
 
         /// <summary>
         /// 同伴者画像リスト

@@ -191,6 +191,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string CLEANING = "21";
 
                 /// <summary>
+                /// 来店目的CD 22:洗車(洗車枠取得無し)
+                /// </summary>
+                public const string WASH_UNFIX = "22";
+
+                /// <summary>
                 /// 来店目的CD 30:商談
                 /// </summary>
                 public const string NEGOTIATION = "30";

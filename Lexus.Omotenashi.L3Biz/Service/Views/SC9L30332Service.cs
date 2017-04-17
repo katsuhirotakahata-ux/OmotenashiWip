@@ -261,8 +261,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
             ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ
 
-            // 来店目的無フラグ
-            ret.IsUnKnownPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? true : false;
+            // 来店目的警告表示フラグ
+            ret.IsWarningPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING || 
+                                    cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 
+                                 ? true 
+                                 : false;
 
             // 同伴者リストを作成
             List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();

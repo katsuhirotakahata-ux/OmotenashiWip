@@ -569,7 +569,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 次回呈茶時間
             ret.NextTeaTime = dto.TeicyaHuyo == "0" ? null : dto.DtNextTeicya;
             // 来店目的無フラグ
-            ret.IsUnKnownPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? true : false;
+            ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
+                                    dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 
+                                 ? true 
+                                 : false;
 
             // 同伴者リストを作成
             var list = new List<SC9L30337Companion>();
