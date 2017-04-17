@@ -196,7 +196,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             purpose.CdMokutekiOld = dto.CdUmokuteki;
             purpose.MjMokua = dto.MjUmokuteki;
             purpose.MjMokup = dto.MjUmokuteki;
-            purpose.KbMatigaisyutu = dto.KbUmatigaisyutu;
+            // 洗車来店、目的未設定の場合、待ち外出区分をnullにする
+            if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(dto.CdUmokuteki)
+                || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(dto.CdUmokuteki)))
+            {
+                purpose.KbMatigaisyutu = dto.KbUmatigaisyutu;
+            }
             purpose.DdModori = dto.DdUmodori;
             purpose.TmModori = dto.TmUmodori;
             purpose.DdPModori = dto.DdSgyoed;
