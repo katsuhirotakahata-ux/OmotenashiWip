@@ -95,5 +95,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns></returns>
         int CreateVisitor(string kaisyaCd, string tenpoCd, decimal[] cstmrCd);
+
+        /// <summary>
+        /// 外出エリア登録
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <returns></returns>
+        OutAreaModel SetOutArea(CommonParameter cp, decimal rttCd, decimal chipNo);
     }
 }
