@@ -99,6 +99,16 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             OK = 0,
             FreeReservErr = 1
         }
+
+        /// <summary>
+        /// 洗車紐づけエラー
+        /// </summary>
+        public enum LinkErr
+        {
+            OK = 0,
+            Err = -1,
+            WorkStart = -2
+        }
         #endregion
 
         #region コンストラクタ
@@ -488,6 +498,60 @@ namespace Lexus.Omotenashi.L0Biz.Service {
             return cnt;
         }
 
+        #endregion
+
+        #region 洗車情報紐づけ
+        /// <summary>
+        /// 洗車計画と実績テーブルを紐づける
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        public int SetVehicleWashPlanLink(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link)
+        {
+            int ret = (int)LinkErr.OK;
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            //// 来店情報を取得する
+            //TVWL240V_DTO dto240v = DbContext.VehicleWash.GetRttInfo(cdKaisya, cdTenpo, rttId);
+
+            //// 受付前は、紐づけ処理をしない
+            //if (dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE &&
+            //    dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.CD_TAITEN)
+            //{
+            //    Log.Info(string.Format("VehicleWashLink AcceptComp before rtt:{0}, link:{1}", rttId, link.ToString()));
+            //    return (int)LinkErr.OK;
+            //}
+
+            //// 洗車の実績を取得する
+            //TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cdKaisya, cdTenpo, cdVcl, rttId);
+
+            //// 洗車作業が開始していたらＮＧを返す
+            //if (dto313t.CdWashStatus != L3Constant.DB.CD_WASHSTAT.WAIT &&
+            //    dto313t.CdWashStatus != null)
+            //{
+            //    Log.Info(string.Format("We have already started car wash rtt:{0}, link:{1}, cdWashStatus:{2}", rttId, link.ToString(), dto313t.CdWashStatus));
+            //    return (int)LinkErr.WorkStart;   
+            //}
+
+            //// 洗車計画を紐づける
+            //int res = SetVehicleWashPlanLinkDB(cdKaisya, cdTenpo, rttId, cdVcl, link);
+            //if (res != 0)
+            //{
+            //    return (int)LinkErr.Err;
+            //}
+
+            return ret;
+
+        }
         #endregion
 
         #region データリスト取得
