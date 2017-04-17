@@ -900,22 +900,32 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             // 設定値マスタ取得APIを使用して「ウォッチお出迎え機能有効フラグ」を取得する
             L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
-            SettingMasterModel setWatchWelcome = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0010");
-            string isEnableWatchWelcome = "0";
+            SettingMasterModel setWatchWelcome =
+                l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.CdSetting);
+            string isEnableWatchWelcome = L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Off;
             if (setWatchWelcome == null || string.IsNullOrWhiteSpace(setWatchWelcome.SettingValue))
             {
-                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L00, CD_SETTING=0010]", MethodBase.GetCurrentMethod().Name));
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.CdSetting));
+            }
+            else if (!L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range.Contains(setWatchWelcome.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.CdSetting));
             }
             else
             {
                 isEnableWatchWelcome = setWatchWelcome.SettingValue.Trim();
             }
 
-            SettingMasterModel setVisitPurposeNotSet = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L00", "0011");
-            string isEnableVisitPurposeNotSet = "0";
+            // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
+            SettingMasterModel setVisitPurposeNotSet = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting);
+            string isEnableVisitPurposeNotSet = L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off;
             if (setVisitPurposeNotSet == null || string.IsNullOrWhiteSpace(setVisitPurposeNotSet.SettingValue))
             {
-                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L00, CD_SETTING=0010]", MethodBase.GetCurrentMethod().Name));
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
+            }
+            else if (!L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range.Contains(setVisitPurposeNotSet.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
             }
             else
             {
