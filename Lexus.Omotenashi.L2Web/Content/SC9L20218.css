@@ -8,6 +8,15 @@ body {
   background-color: #000;
   background-image: url(../image/background1.png);
   background-repeat: no-repeat;
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
+  cursor: default;
 }
 
 .popupMain {
@@ -148,78 +157,271 @@ body {
 
 /*データ部分*/
 .searchResultHeader {
-  height: 850px;
+  width: 1920px;
+  height: 820px;
+  margin-bottom: 30px;
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  text-align: center;
+}
+
+/* ポップアップ */
+#popup {
+  display: none;
+  left: 480px;
+  position: absolute;
+  right: 0;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  top: 63px;
+  width: 960px;
+  z-index: 999;
+  border: 4px solid #969696;
+  border-radius: 5px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+#popup > .consideration {
+  margin-bottom: 30px;
+}
+.ttl-consideration {
+  font-size: 48px;
+  line-height: 107px;
+  text-align: center;
+  background-image: url("../image/SC9L20218/ttl_pop_red.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.ttl-order {
+  font-size: 48px;
+  line-height: 107px;
+  text-align: center;
+  background-image: url("../image/SC9L20218/ttl_pop.png");
+  background-repeat: no-repeat;  
+  background-size: cover;
+}
+.list-border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #a4a4a4;
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  margin: 0 auto;
+  width: 100%;
+}
+.list-border > div {
+  height: 315px;
+  margin: 15px;
+  padding: 15px;
+  font-size: 46px;
+  color: #fccf44;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  border-radius: 5px;
+  background-image: -moz-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  background-image: -ms-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  word-break: break-all;
+}
+.list-border > div::-webkit-scrollbar {
+  background:#303030;
+  width:20px;
+}
+.list-border > div::-webkit-scrollbar-thumb {
+  background:#4a4a4a;
 }
 
 /*タイトルバー*/
 .resultTitle {
   height: 60px;
-  text-align: center;
-  background-color: #000;
+  background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+  background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+  background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
   color: #fff;
 }
 .resultTitleName {
   width: 100%;
-  text-align: center;
-  font-size: 50px;
+  font-size: 40px;
   position: absolute;
-  cursor: default;
 }
 .resultSearch {
   float: right;
   position: relative;
 }
-#resultSearchName {
-  height: 30px;
-  cursor: pointer;
-}
+#resultSearchName,
 #resultSearchNumber {
   height: 30px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  color: #fff;
   cursor: pointer;
 }
+  #resultSearchName:disabled,
+  #resultSearchNumber:disabled {
+    background-image: url("../image/button_blue.png");
+  }
 #resultSearchText {
   height: 20px;
-  cursor: pointer;
+  cursor: auto;
 }
 #resultSearchEnter {
   width: 40px;
   height: 40px;
   margin: 10px;
+  border-color: #aaa;
+  border-radius: 20px;
+  background: none;
+  background-color: royalBlue;
+  background-image: url("../image/SC9L20218/search.png");
+  background-size: 80% 80%;
+  background-position: 5px;
+  background-repeat: no-repeat;
   cursor: pointer;
 }
 
 /*項目タイトル*/
 .resultHead{
-  width: 100%;
+  width: 1900px;
   height: 90px;
+  margin-top: 10px;
+  margin-left: 10px;
   table-layout: fixed;
   border-collapse: collapse;
 }
 .resultHead > div {
+  height: 100%;
   float: left;
+  border: 2px solid #aaa;
   background-color: #000;
   color: #fff;
 }
 .resultStatus {
-  width: 100px;
+  width: 200px;
 }
-
+.resultOkyaku {
+  width: 300px;
+}
+.resultSyasyu {
+  width: 200px;
+}
+.resultSyaban {
+  width: 200px;
+}
+.resultMokuteki {
+  width: 200px;
+}
+.resultMatigaisyutsu {
+  width: 200px;
+}
+.resultRyui {
+  width: 200px;
+}
+.resultWash {
+  width: 200px;
+}
+.resultWash .resultStart{
+  border-color: #aaa;
+  border-style: solid;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}.resultWash .resultEnd{
+  border-color: #aaa;
+  border-style: solid;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.resultWashTitle {
+  width: 100%;
+  height: 50%;
+}
+.resultExpress {
+  width: 180px;
+}
+.expressBlue {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_blue.png");
+  background-size: 100% 100%;
+  color: #fff;
+  font-size: 35px;
+  font-weight: bold;
+}
+.expressYellow {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/SC9L20218/button_yellow.png");
+  background-size: 100% 100%;
+  color: #fff;
+  font-size: 35px;
+  font-weight: bold;
+}
 .resultStart {
+  width: 50%;
+  height: 50%;
   float: left;
 }
 .resultEnd {
-  float: none;
+  width: 50%;
+  height: 50%;
+  float: left;
+}
+
+/*枠部分*/
+.resultBody {
+  width: 1900px;
+  height: 648px;
+  margin-left: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /*項目*/
 .resultDetail{
-  width: 100%;
-  height: 90px;
+  width: 1880px;
+  height: 648px;
   border-collapse: collapse;
   font-size: 20px;
-  text-align: left;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+}
+.resultDetail div {
+  background-color: rgb(235, 235, 235);
+}
+.resultDetail > div {
+  width: 1900px;
 }
 .resultDetail > div > div {
+  height: 92.5px;
+  float: left;
+  border: 2px solid #aaa;
+  color: #000;
+}
+.resultWash .detailGray,
+.resultDetail .detailGray div {
+  background-color: gray;
+}
+.resultDetail > div > .detailGreen {
+  background-color: lawngreen;
+}
+.resultDetail > div > .resultWash {
+  border: none;
+}
+.resultDetail > div > .resultWash > div {
+  border: 2px solid #aaa;
+}
+.resultDetail span {
+  font-size: 25px;
   float: left;
 }
 
