@@ -364,8 +364,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                         var cdmokutekis = xmlData.Detail.CdRaitenMokuteki.Split(',');
                         foreach (var cdmokuteki in cdmokutekis) {
-                            //目的コードに「洗車」、「ｻｰﾋﾞｽ」、「ｻｰﾋﾞｽ飛込み」が含まれている場合
+                            //目的コードに「洗車」、「洗車来店」、「ｻｰﾋﾞｽ」、「ｻｰﾋﾞｽ飛込み」が含まれている場合
                             if (cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash || 
+                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit || 
                                 cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service || 
                                 cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
                             {
