@@ -41,6 +41,11 @@ SC9L00228.yoyakuId = 0;
 SC9L00228.rttCd = 0;
 
 /**
+ * 対象データのチップNo
+ */
+SC9L00228.chipNo = 0;
+
+/**
  * 来店目的マスタリスト
  */
 SC9L00228.mokutekiMasterList = new Array();
@@ -74,8 +79,9 @@ SC9L00228.oldMokutekiCd = '';
  * @param {number} vclCd - 車両ID
  * @param {number} yoyakuId - 予約ID
  * @param {number} rttCd - 来店通知ID
+ * @param {number} chipNo - チップNO
  */
-SC9L00228.loadAll = function(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd) {
+SC9L00228.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd, chipNo) {
   SC9L00228.showLoading();
 
   SC9L00228.kaisyaCd = kaisyaCd;
@@ -84,6 +90,7 @@ SC9L00228.loadAll = function(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd)
   SC9L00228.vclCd = vclCd;
   SC9L00228.yoyakuId = yoyakuId;
   SC9L00228.rttCd = rttCd;
+  SC9L00228.chipNo = chipNo;
 
   // 一括で読み込み
   $.ajax({
@@ -424,6 +431,7 @@ SC9L00228.getData = function() {
   data.CdVcl = SC9L00228.vclCd ? SC9L00228.vclCd : 0;
   data.CdYoyaku = SC9L00228.yoyakuId ? SC9L00228.yoyakuId : 0;
   data.CdRtt = SC9L00228.rttCd ? SC9L00228.rttCd : 0;
+  data.ChipNo = SC9L00228.ChipNo ? SC9L00228.ChipNo : 0;
 
   data.PurposeList = SC9L00228.getPurposeData();
   data.GoyomeiList = OC9L00230.goyomeiList;

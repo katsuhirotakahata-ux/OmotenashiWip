@@ -24,6 +24,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
     /// </summary>
     public class NotifyVisitService : BaseService<L0ServiceContext, L0DbAccessContext>, INotifyVisitService
     {
+        #region 定数
+        /// <summary>
+        /// 目的未設定機能有効フラグの設定値マスタ業務ブロックコード
+        /// </summary>
+        private const string PURPOSE_NOT_SET_BLOCK_CD = "L00";
+
+        /// <summary>
+        /// 目的未設定機能有効フラグの設定値マスタ設定値コード
+        /// </summary>
+        private const string PURPOSE_NOT_SET_SETTING_CD = "0011";
+
+        /// <summary>
+        /// 目的未設定機能有効フラグの設定値(有効)
+        /// </summary>
+        private const string PURPOSE_NOT_SET_ENABLE_VALUE = "1";
+
+        /// <summary>
+        /// 目的未設定の来店目的コード
+        /// </summary>
+        private const string PURPOSE_NOT_SET_MOKUTEKI_CD = "98";
+        #endregion
+
         #region コンストラクタ
 
         /// <summary>
@@ -986,6 +1008,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         notifyEntity.TmSgyoed = douituRttList[0].TmSgyoed;
                         notifyEntity.NoWash = douituRttList[0].NoWash;
                         notifyEntity.KbWashMoto = douituRttList[0].KbWashMoto;
+                    }
+                    else
+                    {
+                        SettingMasterModel model =
+                            ServiceContext.SettingMaster.GetSettingMaster(
+                                notifyEntity.CdKaisya,
+                                notifyEntity.CdTenpo,
+                                PURPOSE_NOT_SET_BLOCK_CD,
+                                PURPOSE_NOT_SET_SETTING_CD);
+
+                        if (model != null && model.SettingValue.Trim() == PURPOSE_NOT_SET_ENABLE_VALUE)
+                        {
+                            var mokuteki =
+                                ServiceContext.PurposeService.GetMokutekiMaster(
+                                    notifyEntity.CdKaisya,
+                                    notifyEntity.CdTenpo,
+                                    PURPOSE_NOT_SET_MOKUTEKI_CD);
+                            notifyEntity.MjRtmokuteki = mokuteki.MjMokuteki;
+                            notifyEntity.CdUmokuteki = mokuteki.CdMokuteki;
+                            notifyEntity.MjUmokuteki = mokuteki.MjMokuteki;
+                        }
                     }
                 }
                 else //#AF対応

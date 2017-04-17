@@ -1,11 +1,15 @@
 ﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -41,6 +45,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var dtoList = DbContext.PurposeRepository.GetMokutekiMasterList(cdKaisya, cdTenpo);
             return dtoList.Select(dto => new MokutekiMasterModel(dto)).ToList();
+        }
+
+        /// <summary>
+        /// 指定された来店目的コードの来店目的情報を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdMokuteki">来店目的コード</param>
+        /// <returns>来店目的コードが一致する来店目的情報</returns>
+        public MokutekiMasterModel GetMokutekiMaster(string cdKaisya, string cdTenpo, string cdMokuteki)
+        {
+            var dto = DbContext.PurposeRepository.GetMokutekiMaster(cdKaisya, cdTenpo, cdMokuteki);
+            return new MokutekiMasterModel(dto);
         }
 
         /// <summary>
@@ -498,6 +515,81 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
             return null;
+        }
+
+        /// <summary>
+        /// 洗車予約情報更新処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="KbWashMoto">洗車予約取得元区分</param>
+        public void UpdateCarWashInfo(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+
+            var watch = Stopwatch.StartNew();
+
+            // 来店通知テーブルを取得
+            NotifyVisitModel raitenTutiDto = this.GetRaitenTuti(cdRtt);
+
+            if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(raitenTutiDto.CdUkest)
+                && L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(raitenTutiDto.CdUkest)
+                && L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(raitenTutiDto.CdUkest))
+            {
+                // 受付完了前は、受付共通処理を呼び出す
+                this.ServiceContext.ReceptionService.GetCarWashReservation(cdKaisya, cdTenpo, cdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+            }
+            else if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(raitenTutiDto.CdUkest))
+            {
+                // 受付完了後処理
+                this.UpdateCarWashInfoAfterReceptionComplete(cdKaisya, cdTenpo, raitenTutiDto);
+            }
+            else
+            {
+                // 受付ステータス対象範囲外
+                return;
+            }
+        }
+        
+        /// <summary>
+        /// 洗車予約情報更新処理（受付完了後）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="model">来店通知情報</param>
+        private void UpdateCarWashInfoAfterReceptionComplete(string cdKaisya, string cdTenpo, NotifyVisitModel model)
+        {
+
+            // 洗車予約が取得済みであれば処理を抜ける
+            if (model.NoWash != null && model.NoWash != 0)
+            {
+                return;
+            }
+
+            // 洗車予約が未取得の場合洗車予約を作成する
+            WashWaitInfo washWaitInfo = this.ServiceContext.VehicleWash.SetFreeReservWash(cdKaisya, cdTenpo, model.CdRtt, model.CdVcl);
+
+            // 取得した値で来店通知テーブルの洗車予約情報を更新
+            this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(model.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
+                washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+        }
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        private NotifyVisitModel GetRaitenTuti(decimal cdRtt)
+        {
+            var raitenData = new NotifyVisitModel();
+            var dtRaitenTuti = this.DbContext.ReceptionRepository.GetRaitenTutiData(cdRtt);
+            if (dtRaitenTuti.Rows.Count == 0)
+            {
+                return raitenData;
+            }
+
+            CommonUtil.SetDTOValueFromDataTable(raitenData, dtRaitenTuti);
+            return raitenData;
         }
     }
 }
