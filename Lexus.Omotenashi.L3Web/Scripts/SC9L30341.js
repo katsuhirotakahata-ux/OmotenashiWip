@@ -1,0 +1,390 @@
+﻿//
+// Lexus おもてなし管理
+//
+// SRC_VERSION=00.01.00
+// 作成者：NTPS 野田
+// 作成日：2017/04/17
+// 更新履歴      更新日           担当者           内容
+// 00.01.00      2017/04/17       NTPS 野田        新規作成
+//
+
+/**
+ *グローバル変数
+ */
+
+// 画面処理
+var L30341;
+// 画面内定数
+var L30341Const;
+// ビジネスロジック
+var L30341Biz;
+// 画面データモデル
+var L30341Model;
+
+var app = {
+};
+
+
+(function () {
+
+    L30341 = {
+        /**
+         * 子ウインドウからクローズに呼び出される処理
+         * @param {bool} updated - 更新フラグ
+         */
+        closePopup: function (updated) {
+            L3Common.closePopup(L30341Const.POPUP);
+            gPushQueue.StartMonitor();
+        },
+    },
+
+    /////////
+    // 定数
+    /////////
+
+    L30341Const = {
+        /**
+         * 機能ID
+         */
+        FUNC_ID: 'SC9L30341',
+
+        /**
+         * 画面名
+         */
+        POPUP: 'SC9L30341',
+    }
+
+    /////////
+    // 画面データモデル
+    /////////
+    L30341Model = {
+
+        /**
+         * 設定
+        */
+        Setting: {
+            /**
+             * Action URL
+             */
+            Action: {
+                RegistInside: "",
+                NofityNo: "",
+                Detail: "",
+            },
+
+            /**
+             * 会社コード
+             */
+            CdKaisya: '',
+            /**
+             * 店舗コード
+             */
+            CdTenpo: '',
+
+            /**
+             * エラーメッセージ
+             */
+            ErrMsg: '',
+
+        },
+
+        /** PUSH通知No情報
+         * @type {string, string}
+         */
+        NofityNo: {},
+
+        /** 外出者情報
+        * @classdesc 外出者情報
+        */
+        SelectVisitor:{
+            /**
+             * 来店通知ID
+             * @type {number}
+             */
+            cdRtt: '',
+            /**
+             * チップNO
+             * @type {number}
+             */
+            chipNo:'',
+            /**
+             * 顧客ID
+             * @type {number}
+             */
+            cstmerCd: '',
+        },
+
+    }
+
+
+    /////////
+    // ビジネスロジック
+    /////////
+
+    L30341Biz = {
+
+        //--------------------------------
+        //初期データ取得
+        //--------------------------------
+        GetData: function () {
+
+            //初期データ取得
+            L3Common.get(L30341Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
+                function (response) {
+
+                    if (response != "" && !L3Common.isNullOrEmpty(response))
+                    {
+                        var updateTag = null;
+                        updateTag = $("#chip-customer-info-board-listbox");
+
+                        updateTag.html(response);
+                    }
+                    else
+                    {
+                        Common.errorLog("GetData 失敗");
+                    }
+
+                    $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
+                })
+        },
+
+        //------------------------------
+        //外出キャンセル処理
+        //------------------------------
+        CustomerCancel: function () {
+
+            // ボタン非活性(画像切替)
+            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            //外出キャンセル処理のAPI実行
+            var p = L3Common.post(L30341Model.Setting.Action.RegistInside,
+                    {
+                        id: L30341Model.SelectVisitor.cdRtt,
+                        chipNo: L30341Model.SelectVisitor.chipNo,
+                        cstmrId: L30341Model.SelectVisitor.cstmerCd
+                    });
+
+            //API実行成功の場合
+            p.done(function (response) {
+                if (response === L3Const2.ERR_CODE.SUCCESS) {
+                }
+                else {
+
+                    // リスト選択色解除
+                    L30341Biz.tr_default("#resultTblDetail");
+
+                    // エラー処理
+                    Common.errorLog('外出キャンセル処理API失敗');
+                    L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
+                }
+            });
+            p.fail(function (response) {
+
+                // リスト選択色解除
+                L30341Biz.tr_default("#resultTblDetail");
+
+                // エラー処理
+                Common.errorLog('外出キャンセル処理API失敗');
+                L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
+            });
+            p.always(function (response) {
+                /* 処理中パネル非表示 */
+                L3Common.LoadComplete();
+            });
+        },
+
+        //------------------------------
+        //外出リスト　クリック処理
+        //------------------------------
+        onclickList: function (e) {
+
+            L30341Biz.tr_default("#resultTblDetail");
+            L30341Biz.tr_click($(this));
+            L30341Model.SelectVisitor.cdRtt = $(this).attr("rttid");
+            L30341Model.SelectVisitor.chipNo = $(this).attr("chipNo");
+            L30341Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
+
+            $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+            $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+        },
+
+
+        //------------------------------
+        // 標準色に戻す
+        //------------------------------
+        tr_default: function (tblID) {
+
+            var vTR = tblID + " tr td";
+            $(vTR).removeClass('select');
+        },
+
+
+        //------------------------------
+        // 選択色を設定する
+        //------------------------------
+        tr_click: function (trID) {
+
+            trID.find('td').addClass('select');
+        },
+
+
+        //------------------------------
+        // 詳細画面のロードが終わった時の処理
+        //------------------------------
+        detailLoadComp: function () {
+
+            // ロードパネルを消す
+            L3Common.LoadComplete();
+        },
+
+        //------------------------------
+        // 詳細画面の登録ボタンが押された時の処理
+        //------------------------------
+        detailRegist: function () {
+            L30341Biz.detailReStart();
+        },
+
+        //------------------------------
+        // 詳細画面のキャンセルボタンが押された時の処理
+        //------------------------------
+        detailCancel: function () {
+            L30341Biz.detailReStart();
+        },
+
+        //------------------------------
+        // 詳細画面の復帰処理
+        //------------------------------
+        detailReStart: function () {
+
+            // お客様情報取得
+            L30341Biz.GetData();
+
+            // ボタン非活性(画像切替)
+            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+
+            // キューをクリアする
+            gPushQueue.queueClear();
+
+            // キューの監視を再開する
+            gPushQueue.StartMonitor();
+
+        },
+
+        /**
+         * 詳細画面
+         * @param {string} cdKaisya - 会社コード
+         * @param {string} cdTenpo - 店舗コード
+         * @param {string} cdRtt - 来店通知ID
+         * @param {string} chipNo - チップNo
+         ----------------------------------------------------
+            来店詳細画面を開くときのパラメータ
+            来店通知：rttId
+            チップNO：chipNo
+            戻りURL（クエリ付き）：backUrl
+            目的動作モード（1:参照、2:編集）：modeM
+            同伴者動作モード（1:参照、2:編集）：modeD
+            ご用命動作モード（1:参照、2:編集）：modeG
+            申し送り作モード（1:参照、2:編集）：modeT
+            留意事項動作モード（1:参照、2:編集）：modeR        
+         ----------------------------------------------------
+         */
+        dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+
+            // PUSH通知キュー監視停止
+            gPushQueue.StopMonitor();
+
+            // ロードパネルを出す
+            L3Common.Loading();
+
+            // 詳細画面を表示する
+            SC9L00243.Show(cdRtt, chipNo,
+                location.href,
+                "1", "1", "2", "2", "2", "1",
+                L30341Biz.detailLoadComp,
+                L30341Biz.detailRegist,
+                L30341Biz.detailCancel);
+        }
+    }
+})();
+
+
+// ログ出力初期化
+var log = new L3Log(L30341Const.FUNC_ID, L30341Model.Setting.PushUser);
+
+
+$(function () {
+
+    /* 処理中パネル表示 */
+    L3Common.Loading();
+
+    // PUSH通知処理初期化
+    if (!L3Common.isNullOrEmpty(icrop)) {
+        icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
+        // PUSH通知ログインユーザー名を設定
+        icrop.getUser = function () {
+            return L30341Const.FUNC_ID + '@' + L30341Model.Setting.CdKaisya + L30341Model.Setting.CdTenpo;
+        };
+    }
+    gPushQueue.pushIntervalTimer = 10;
+
+
+    // メッセージキューコールバックを設定
+    gPushQueue.SetPopCallBack(function (pushData) {
+        L30341Biz.GetData();
+    });
+
+
+    // PUSH通知番号の取得
+    L3Common.get(L30341Model.Setting.Action.NofityNo + '?' + (new Date().getTime()),
+        function (data) {
+            L30341Model.NofityNo = data;
+
+            // 監視対象IDを設定
+            var pushIds = [];   // IDリスト
+            for (var id in L30341Model.NofityNo) {
+                pushIds.push(Number(id));
+            }
+            // PUSH通知キュー監視へターゲットとなる通知IDをセット
+            gPushQueue.SetPushAbleId(pushIds);
+            // PUSH通知キュー監視開始
+            gPushQueue.StartMonitor();
+
+        });
+
+    //---------------------
+    //初期データ取得
+    //---------------------
+    L30341Biz.GetData();
+
+    ///////////////////
+    /// 初期化
+    ///////////////////
+    $(document).ready(function (e) {
+
+        //------------------------------
+        //復帰ボタン
+        //------------------------------
+        $('#hukki').on("click", function () {
+            L30341Biz.CustomerCancel();
+        });
+
+        //------------------------------
+        //詳細ボタン
+        //------------------------------
+        $('#shosai').on("click", function () {
+            L30341Biz.dispVisitorDetail(L30341Model.Setting.CdKaisya, L30341Model.Setting.CdTenpo, L30341Model.SelectVisitor.cdRtt, L30341Model.SelectVisitor.chipNo);
+        });
+
+        // ボタン非活性
+        $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+        $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+    })
+
+    /* 処理中パネル非表示 */
+    L3Common.LoadComplete();
+});
