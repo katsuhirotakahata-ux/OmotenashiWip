@@ -1289,23 +1289,25 @@ SC9L00228.getPurposeDataSMB = function() {
 SC9L00228.initDataOpportunity = function (data) {
     var carNameInfoDivs = "";
     var carName = "";
-    var initInfo = "<li>指定なし</li>"
+    var initInfo = "<li><div>指定なし</div></li>"
     var carData = eval(data);
+    var count = 1;
     for (var i in carData) {
         if (carData[i].carName != carName) {
-            carNameInfoDivs = carNameInfoDivs + "<li>" + carData[i].carName + "</li>";
+            carNameInfoDivs = carNameInfoDivs + "<li><div>" + carData[i].carName + "</div></li>";
             carName = carData[i].carName;
+            count++;
         }
     }
 
     $('.carNameInfo ul').html(carNameInfoDivs);
 
-
-    $('.carNameInfo').flickEndless({
-        vertical: true,
-        increment: 3,
-        vSize: "10px"
-    });
+    
+    if (count > 5) {
+        $('.carNameInfo').flickEndless({
+            vertical: true,
+        });
+    }
 
     $('.carGradeInfo ul').html(initInfo);
     $('.carColorInfo ul').html(initInfo);
@@ -1320,20 +1322,22 @@ SC9L00228.initDataOpportunity = function (data) {
         var carGradeInfoDivs = "";
         var carGrade = "";
 
-        $('.carColorInfo').flickEndless('destroy');
-        $('.carGradeInfo').flickEndless('destroy');
+        $('.carColor').html("");
+        $('.carColor').html("<div class='carColorInfo'><ul></ul></div>");
+        $('.carGrade').html("");
+        $('.carGrade').html("<div class='carGradeInfo'><ul></ul></div>");
 
         $('.carColorInfo ul').html(initInfo);
 
-        carName = $(this).html();
-        carGradeInfoDivs = "<li class='selected'>指定なし</li>";
+        carName = $(this).text();
+        carGradeInfoDivs = "<li class='selected'><div>指定なし</div></li>";
         if (carName == "指定なし") {
             $('.carGradeInfo ul').html(carGradeInfoDivs);
         } else {
             var count = 1;
             for (var i in carData) {
                 if (carData[i].carName == carName && carData[i].carGrade != carGrade) {
-                    carGradeInfoDivs = carGradeInfoDivs + "<li>" + carData[i].carGrade + "</li>";
+                    carGradeInfoDivs = carGradeInfoDivs + "<li><div>" + carData[i].carGrade + "</div></li>";
                     carGrade = carData[i].carGrade;
                     count++;
                 }
@@ -1363,17 +1367,18 @@ SC9L00228.initDataOpportunity = function (data) {
             var carColorInfoDivs = "";
             var carColor = "";
 
-            $('.carColorInfo').flickEndless('destroy');
+            $('.carColor').html("");
+            $('.carColor').html("<div class='carColorInfo'><ul></ul></div>");
 
-            carGrade = $(this).html();
-            carColorInfoDivs = "<li class='selected'>指定なし</li>";
+            carGrade = $(this).text();
+            carColorInfoDivs = "<li class='selected'><div>指定なし</div></li>";
             if (carGrade == "指定なし") {
                 $('.carColorInfo ul').html(carColorInfoDivs);
             } else {
                 var count = 1;
                 for (var i in carData) {
                     if (carData[i].carName == carName && carData[i].carGrade == carGrade && carData[i].carColor != carColor) {
-                        carColorInfoDivs = carColorInfoDivs + "<li>" + carData[i].carColor + "</li>";
+                        carColorInfoDivs = carColorInfoDivs + "<li><div>" + carData[i].carColor + "<div/></li>";
                         carColor = carData[i].carColor;
                         count++;
                     }
@@ -1406,10 +1411,12 @@ SC9L00228.clearPurposeDataOpportunity = function (data) {
     $('.carNameInfo li,.carGradeInfo li,.carColorInfo li').removeClass("selected");
     $(".opportunity-panel .infoCar table").html("");
     $("#opportunity-addBtn").prop('disabled', true);
-    $('.carGradeInfo ul').html("<li>指定なし</li>");
-    $('.carColorInfo ul').html("<li>指定なし</li>");
-    $('.carColorInfo').flickEndless('destroy');
-    $('.carGradeInfo').flickEndless('destroy');
+    $('.carColor').html("");
+    $('.carColor').html("<div class='carColorInfo'><ul></ul></div>");
+    $('.carGrade').html("");
+    $('.carGrade').html("<div class='carGradeInfo'><ul></ul></div>");
+    $('.carGradeInfo ul').html("<li><div>指定なし</div></li>");
+    $('.carColorInfo ul').html("<li><div>指定なし</div></li>");
 }
 
 /**
