@@ -86,7 +86,7 @@
                             }
 
                             <!-- お出迎え状況 -->
-                            @if (Model.dispAreaType != "4" && L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho) && Model.IsEnableWatchWelcome == "1")
+                            @if (Model.dispAreaType != "4" && L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
                             {
                                 <!-- 削除エリア以外かつ徒歩来店以外かつウォッチお出迎え機能が有効の場合表示 -->
                                 if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(item.CdUkest))

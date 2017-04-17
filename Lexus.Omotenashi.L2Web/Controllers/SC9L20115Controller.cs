@@ -898,23 +898,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             // 対象エリアのチップデータを取得する
             SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, cameraList);
 
-            // 設定値マスタ取得APIを使用して「ウォッチお出迎え機能有効フラグ」を取得する
             L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
-            SettingMasterModel setWatchWelcome =
-                l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.CdSetting);
-            string isEnableWatchWelcome = L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Off;
-            if (setWatchWelcome == null || string.IsNullOrWhiteSpace(setWatchWelcome.SettingValue))
-            {
-                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.CdSetting));
-            }
-            else if (!L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range.Contains(setWatchWelcome.SettingValue))
-            {
-                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.CdSetting));
-            }
-            else
-            {
-                isEnableWatchWelcome = setWatchWelcome.SettingValue.Trim();
-            }
 
             // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
             SettingMasterModel setVisitPurposeNotSet = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting);
@@ -936,13 +920,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 case "00":
                     this.Model.VisitAreaData = areaData;
-                    this.Model.VisitAreaData.IsEnableWatchWelcome = isEnableWatchWelcome;
                     this.Model.VisitAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
                     return PartialView("_NotifyVisitList", this.Model);
 
                 case "10":
                     this.Model.DeleteAreaData = areaData;
-                    this.Model.DeleteAreaData.IsEnableWatchWelcome = isEnableWatchWelcome;
                     this.Model.DeleteAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
                     return PartialView("_DeleteList", this.Model);
                 
