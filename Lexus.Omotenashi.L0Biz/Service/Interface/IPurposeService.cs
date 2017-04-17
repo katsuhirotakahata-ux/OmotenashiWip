@@ -50,5 +50,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="purposeList"></param>
         /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
         decimal UpdatePurposeList(List<PurposeModel> purposeList);
+
+        /// <summary>
+        /// 洗車予約情報更新処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        void UpdateCarWashInfo(string cdKaisya, string cdTenpo, decimal cdRtt);
     }
 }
