@@ -1414,7 +1414,7 @@ $(function () {
                     // 外出エリアの時はポップアップを表示時
                     if (wDstkbTFloor == "02") {
 
-                        var defaltDispDateTime = L30332Biz.isNullOrEmpty(L30332Model.drgData.outTime) ? new Date() : L30332Model.drgData.outTime;
+                        var defaltDispDateTime = L30332Biz.isNullOrEmpty(L30332Model.drgData.retTime) ? new Date() : L30332Model.drgData.retTime;
                         var p = L30332.openReturnTimeInputDlg(defaltDispDateTime)
                         p.done(function () {
                             L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,

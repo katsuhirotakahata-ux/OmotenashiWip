@@ -1033,7 +1033,7 @@ $(function () {
 
             if (btnKb == '1 ') {
 
-                var defaltDispDateTime = L3Common.isNullOrEmpty(L30337Model.draggingData.outTime) ? new Date() : L30337Model.draggingData.outTime;
+                var defaltDispDateTime = L3Common.isNullOrEmpty(L30337Model.draggingData.retTime) ? new Date() : L30337Model.draggingData.retTime;
 
                 var p = L30333.openReturnTimeInputDlg(defaltDispDateTime)
                 p.done(function () {
