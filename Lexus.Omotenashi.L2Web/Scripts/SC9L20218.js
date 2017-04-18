@@ -216,10 +216,6 @@ SC9L20218.CommaToNewLine = function(str) {
  */
 SC9L20218.search = function() {
   var text = $('#resultSearchText').val();
-  if (!text) {
-    return;
-  }
-  $('.resultDetail > div').hide();
   if (SC9L20218.searchFlag == 1) {
     // 名前検索
     SC9L20218.knOkyakuseum = text;
