@@ -939,6 +939,7 @@ $(function () {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     }
                     break
+                case 2040:  // 目的編集通知
                 case 4240:  // 受付詳細情報変更通知
                     L30333.loadVisitorGroup(elm.para.rttCd)
                     break
@@ -957,7 +958,8 @@ $(function () {
         4120,   // 退店通知
         4150,   // チップコピー通知
         4240,   // 受付詳細情報変更通知
-        4270    // 作業報告通知
+        4270,   // 作業報告通知
+        2040    // 来店目的登録通知
     ]
     gPushQueue.SetPushAbleId(pushIds)
     // PUSH通知キュー監視開始
