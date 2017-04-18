@@ -181,6 +181,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // TODO:ご用命の登録時の予約IDについて、要件等
                 if (model.PurposeList != null)
                 {
+                    model.GoyomeiList.CdYoyaku = newCdYoyaku;
                     model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
                     model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
                 }
