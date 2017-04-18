@@ -789,11 +789,11 @@ var L30332Const;
         /**
          * 外出戻り時間入力
          */
-        openReturnTimeInputDlg: function () {
+        openReturnTimeInputDlg: function (defaltDispDateTime) {
             var p = new $.Deferred()
             var dlg = SC9L30339.openTimeDialog(
                 '戻り時間入力',
-                new Date(),
+                defaltDispDateTime,
                 'キャンセル',
                 '決定',
                 function () {
@@ -1409,7 +1409,8 @@ $(function () {
                     // 外出エリアの時はポップアップを表示時
                     if (wDstkbTFloor == "02") {
 
-                        var p = L30332.openReturnTimeInputDlg()
+                        var defaltDispDateTime = L30332Biz.isNullOrEmpty(L30332Model.drgData.outTime) ? new Date() : L30332Model.drgData.outTime;
+                        var p = L30332.openReturnTimeInputDlg(defaltDispDateTime)
                         p.done(function () {
                             L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
                                                      L30332Model.DragChipData.no,
