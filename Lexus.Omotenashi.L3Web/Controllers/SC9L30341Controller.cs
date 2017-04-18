@@ -120,6 +120,33 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 外出客リストデータ取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult GetOutSideCustomerData()
+        {
+            Log.Trace(CommonParam.TraceStart("GetClosedCustomerData"));
+
+            var ret = new SC9L30341Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
+                ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo);
+                return PartialView("_TenpoOutList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+        /// <summary>
         /// 退店キャンセル
         /// </summary>
         /// <param name="id"></param>
@@ -161,6 +188,94 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 顧客情報更新通知
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(id), true);
+            }
+            catch (ArgumentException ex)
+            {
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                ret = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+            return Json(ret);
+        }
+
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult RegistTaiten(string id, string chipNo, string cstmrId)
+        {
+            Log.Trace(CommonParam.TraceStart("RegistInside"));
+
+            var ret = ReturnCode.SUCCESS;
+            try
+            {
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+
+                // トランザクション処理の開始
+                this.Context.Start();
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                ret = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+            return Json(ret);
+        }
+
+        /// <summary>
+        /// 外出キャンセル
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult CancelOutside(string id, string chipNo, string cstmrId)
+        {
+            Log.Trace(CommonParam.TraceStart("RegistInside"));
+
+            var ret = ReturnCode.SUCCESS;
+            try
+            {
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+
+                // トランザクション処理の開始
+                this.Context.Start();
+
+                // コミット
+                this.Context.Success();
             }
             catch (ArgumentException ex)
             {

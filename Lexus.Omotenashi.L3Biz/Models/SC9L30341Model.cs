@@ -64,10 +64,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public decimal CdCstmr { get; set; }
 
             /// <summary>
-            /// 来店時間
+            /// 戻時間
             /// </summary>
-            //public DateTime DtUketsike { get; set; }
-            public string DtUketsike { get; set; }
+            public string DtUModori { get; set; }
 
             /// <summary>
             /// お客様名同一フラグ
@@ -165,9 +164,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string MjUmokuteki { get; set; }
 
             /// <summary>
-            /// 退店日時
+            /// 作業状況
             /// </summary>
-            public string DdTaiten { get; set; }
+            public string MjSttsWork { get; set; }
         }
 
         /// <summary>
@@ -194,7 +193,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt = visitor.CdRtt;
                     data.NoRchip = visitor.NoRchip;
                     data.CdCstmr = visitor.CdCstmr;
-                    data.DtUketsike = visitor.DtUketsike.ToString("H:mm");
+                    data.DtUModori = visitor.DtUketsike.ToString("H:mm");
                     data.KbOnaji = visitor.KbOnaji;
                     data.KnMeigise = visitor.KnOkyakuse;
                     data.KnMeigime = visitor.KnOkyakume;
@@ -214,7 +213,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki = visitor.MjUmokuteki;
-                    data.DdTaiten = visitor.DdTaiten.ToString("H:mm");
+                    //data.MjSttsWork = visitor.DdTaiten.ToString("H:mm");
+                    data.MjSttsWork = "整備待ち";
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
