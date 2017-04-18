@@ -44,11 +44,11 @@ SC9L20218.selectedRow = null;
  * CSVファイルを出力します。
  */
 SC9L20218.csv = function() {
-  window.open(SC9L20218.controllerPath + '/Csv'
-    + '?kaisyaCd=' + SC9L20218.kaisyaCd
-    + '&tenpoCd=' + SC9L20218.tenpoCd
-    + '&knOkyakuseum=' + SC9L20218.knOkyakuseum
-    + '&noSeiriNo=' + SC9L20218.noSeiriNo);
+  window.open(SC9L20218.controllerPath + '/Csv' +
+    '?kaisyaCd=' + SC9L20218.kaisyaCd +
+    '&tenpoCd=' + SC9L20218.tenpoCd +
+    '&knOkyakuseum=' + SC9L20218.knOkyakuseum +
+    '&noSeiriNo=' + SC9L20218.noSeiriNo);
 };
 
 /***
@@ -70,6 +70,7 @@ SC9L20218.reload = function() {
 
 /**
  * アンドンを更新します。
+ * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 SC9L20218.reloadAndon = function() {
   var dfd = new jQuery.Deferred();
@@ -96,6 +97,7 @@ SC9L20218.reloadAndon = function() {
 
 /**
  * リストを更新します。
+ * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 SC9L20218.reloadList = function() {
   var dfd = new jQuery.Deferred();
@@ -147,12 +149,6 @@ SC9L20218.reloadList = function() {
 /**
  * タイトルの時刻を設定します。
  */
-SC9L20218.setTitleTime = function() {
-};
-
-/**
- * タイトルの時刻を設定します。
- */
 setHeaderDateTime = function() {
   var dateTime = new Date();
 
@@ -166,7 +162,7 @@ setHeaderDateTime = function() {
   time += ('0' + dateTime.getHours()).slice(-2) + ':';
   time += ('0' + dateTime.getMinutes()).slice(-2);
   $('#header-time').text(time);
-}
+};
 
 /**
  * ローディングアイコン表示
@@ -182,20 +178,13 @@ SC9L20218.hideLoading = function() {
   $('#divLoadingIcon').hide();
 };
 
-/***
- * 更新します。
- */
-SC9L20218.searchEnter = function() {
-  // TODO: 更新処理
-};
-
 /**
  * 選択された行の留意事項・ご用命を表示します。
  * @param {Element} row - 選択された行
  */
 SC9L20218.popupRyuiGoyomei = function(row) {
-  var ryui = row.find(".resultRyui").text();
-  var goyomei = row.find(".resultGoyomei").text();
+  var ryui = row.find('.resultRyui').text();
+  var goyomei = row.find('.resultGoyomei').text();
   $('.chip-consideration').html(SC9L20218.CommaToNewLine(ryui));
   $('.chip-consideration').scrollTop(0);
   $('.chip-order').html(SC9L20218.CommaToNewLine(goyomei));
@@ -205,7 +194,9 @@ SC9L20218.popupRyuiGoyomei = function(row) {
 };
 
 /**
- * カンマ区切りの文字列を改行コードを入れた文字列に変換する
+ * カンマ区切りの文字列を改行タグを入れた文字列に変換する
+ * @param {string} str - カンマ区切りの文字列
+ * @return {string} 改行タグ区切りの文字列
  */
 SC9L20218.CommaToNewLine = function(str) {
   var array = str.split(',');
@@ -218,7 +209,8 @@ SC9L20218.CommaToNewLine = function(str) {
     text += array[i] + '<br />';
   }
   return text;
-}
+};
+
 /***
  * 検索処理
  */
@@ -362,8 +354,8 @@ SC9L20218.popupExpressOk = function() {
   $('#overlay').hide();
   $('#pop-express').hide();
   SC9L20218.showLoading();
-  var cdVcl = SC9L20218.selectedRow.find(".resultCdVcl").text();
-  var rttId = SC9L20218.selectedRow.find(".resultRttId").text();
+  var cdVcl = SC9L20218.selectedRow.find('.resultCdVcl').text();
+  var rttId = SC9L20218.selectedRow.find('.resultRttId').text();
   $.ajax({
     type: 'POST',
     url: SC9L20218.controllerPath + '/Express',
@@ -426,12 +418,12 @@ $(function() {
   });
   // 留意事項・ご用命
   $('#Detail').on('click', '.resultDetail .resultRyuiGoyomei', function() {
-    SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
+    SC9L20218.popupRyuiGoyomei($(this).parents('.resultDetail'));
   });
 
   // 特急
   $('#Detail').on('click', '.expressBlue', function() {
-    SC9L20218.popupExpress($(this).parents(".resultDetail"));
+    SC9L20218.popupExpress($(this).parents('.resultDetail'));
     return false;
   });
   // 特急確認画面でキャンセル
