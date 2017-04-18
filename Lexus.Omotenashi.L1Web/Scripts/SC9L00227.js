@@ -93,6 +93,7 @@ SC9L00227.edit = function() {
     SC9L00227.vclCd,
     SC9L00227.yoyakuId,
     0,
+    0,
     SC9L00227.callBackSC9L00228LoadComplete,
     SC9L00227.callBackSC9L00228Regist,
     SC9L00227.callBackSC9L00228Cancel);
