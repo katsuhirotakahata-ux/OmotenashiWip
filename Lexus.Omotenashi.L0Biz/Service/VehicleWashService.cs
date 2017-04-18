@@ -123,8 +123,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public enum LinkErr
         {
             OK = 0,
-            Err = -1,
-            WorkStart = -2
+            WorkStart = -1,
+            Err = -99
         }
         #endregion
 
@@ -584,10 +584,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 来店通知に紐づく車両実績を取得する
             int actNo = DbContext.VehicleWash.GetVehicleMaxActual(cdKaisya, cdVcl, rttId);
-            if (actNo == 0) 
-            {
-                return -1;    // 作業実績なしエラー
-            }
 
             // 来店通知に紐づく洗車計画を取得する
             TVWL315T_DTO dto315t = DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rttId);
@@ -602,7 +598,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cnt == 0)
                 {
                     throw new ApplicationException(
-                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
+                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) Link:true (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
                                                                                         , cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash));
                 }
 
@@ -611,7 +607,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cnt == 0)
                 {
                     throw new ApplicationException(
-                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
+                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) Link:true (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
                                                                                         , cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash));
                 }
             }
@@ -622,7 +618,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cnt == 0)
                 {
                     throw new ApplicationException(
-                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
+                        string.Format("Update Err SetVehicleStatusLinkWashPlan(TVWL306T) Link:false (cdKaisya:{0}, cdVcl:{1}, ddWashPlan:{2}, NoWash:{3})"
                                                                                         , cdKaisya, cdVcl, dto315t.DdWashPlan, dto315t.NoWash));
                 }
 
@@ -631,7 +627,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cnt == 0)
                 {
                     throw new ApplicationException(
-                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
+                        string.Format("Update Err SetVehicleActualLinkWashPlan(TVWL306T) Link:false (cdKaisya:{0}, cdVcl:{1}, actNo:{2}, ddWashPlan:{3}, NoWash:{4})"
                                                                                         , cdKaisya, cdVcl, actNo, dto315t.DdWashPlan, dto315t.NoWash));
                 }
             }
