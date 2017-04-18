@@ -1,113 +1,76 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
 
-<div class="searchResultHeader">
-  <div class="resultTitle">
-    <div class="resultTitleName">洗車一覧ボード</div>
-    <div class="resultSearch">
-      @if (string.IsNullOrEmpty(Model.NoSeiriNo))
+<div class="resultBody">
+
+  @{var waitIndex = 0;}
+  @foreach (var item in Model.Details)
+  {
+    <div class="resultDetail @item.StatusClass">
+      @if (item.StatusClass == "status-wait")
       {
-        <input id="resultSearchName" type="button" value="名前" disabled="disabled" />
-        <input id="resultSearchNumber" type="button" value="車番" />
-        <input id="resultSearchText" type="text" value="@Model.KnOkyakuseum" />
+        waitIndex++;
+        <div class="resultStatus">@item.StatusName@waitIndex</div>
       }
       else
       {
-        <input id="resultSearchName" type="button" value="名前" />
-        <input id="resultSearchNumber" type="button" value="車番" disabled="disabled" />
-        <input id="resultSearchText" type="text" value="@Model.NoSeiriNo" />
+        <div class="resultStatus">@item.StatusName</div>
       }
-      <input id="resultSearchEnter" type="button" />
-    </div>
-  </div>
-  <div class="resultHead">
-    <div class="resultStatus">ステータス</div>
-    <div class="resultOkyaku">お客様名</div>
-    <div class="resultSyasyu">車種</div>
-    <div class="resultSyaban">No.</div>
-    <div class="resultMokuteki">　来店目的<samp class="resultMark">▼</samp></div>
-    <div class="resultMatigaisyutsu">　区分<samp class="resultMark">▼</samp></div>
-    <div class="resultRyuiGoyomei">留意事項<br />
-      ご用命</div>
-    <div class="resultWash">
-      <div>洗車</div>
-      <div class="resultStart">開始</div>
-      <div class="resultEnd">完了</div>
-    </div>
-    <div class="resultExpress">特急対応</div>
-  </div>
-
-  <div class="resultBody">
-
-    @{var waitIndex = 0;}
-    @foreach (var item in Model.Details)
-    {
-      <div class="resultDetail @item.StatusClass">
-        @if (item.StatusClass == "status-wait")
-        {
-          waitIndex++;
-          <div class="resultStatus">@item.StatusName@waitIndex</div>
-        }
-        else
-        {
-          <div class="resultStatus">@item.StatusName</div>
-        }
-        <div class="resultOkyaku">@item.user</div>
-        <div class="resultSyasyu">@item.model</div>
-        <div class="resultSyaban">
-          <div class="resultSyaban1">@item.syaban1</div>
-          <div class="resultSyaban2">@item.addNumber</div>
-        </div>
-        <div class="resultMokuteki">@item.mjSensya</div>
-        @if (string.IsNullOrEmpty(@item.Hikiwatasi))
-        {
-          <div class="resultMatigaisyutsu">@item.mjMatigaisyutsu</div>
-        }
-        else
-        {
-          <div class="resultMatigaisyutsu">
-            <div class="resultMatigaisyutsuItem">@item.mjMatigaisyutsu</div>
-            <div class="resultMatigaisyutsuItem">@item.HikiwatasiText</div>
-          </div>
-        }
-        <div class="resultRyuiGoyomei">
-          @foreach (var rg in item.RyuiGoyomeiFirst3)
-          {
-            <div class="resultRyuiGoyomeiItem">@rg</div>
-          }
-          @if (item.RyuiGoyomeiList.Count > 3)
-          {
-            <div class="resultRyuiGoyomeiMore">▼</div>
-          }
-        </div>
-        <div class="resultRyui">@item.ryui</div>
-        <div class="resultGoyomei">@item.Sntagyme</div>
-        <div class="resultWash">
-          <div class="resultStart resultWashYotei @item.WashStartClass">@item.GetTimeText(item.workStartTime)</div>
-          <div class="resultEnd resultWashYotei @item.WashEndClass">@item.GetTimeText(item.workEndTime)</div>
-          <div class="resultStart resultWashJiseki @item.WashStartClass">@item.GetTimeText(item.workActStartTime)</div>
-          <div class="resultEnd resultWashJiseki @item.WashEndClass">@item.GetTimeText(item.workActEndTime)</div>
-        </div>
-        <div class="resultExpress">
-          @if (item.mainteFlg != "1")
-          {
-            if (item.FgExpress == "1")
-            {
-              <input class="expressYellow" type="button" value="特急" />
-            }
-            else
-            {
-              <input class="expressBlue" type="button" value="特急" />
-            }
-          }
-        </div>
-        <div class="resultCdVcl">@item.cdVcl</div>
-        <div class="resultRttId">@item.rttId</div>
+      <div class="resultOkyaku">@item.user</div>
+      <div class="resultSyasyu">@item.model</div>
+      <div class="resultSyaban">
+        <div class="resultSyaban1">@item.syaban1</div>
+        <div class="resultSyaban2">@item.addNumber</div>
       </div>
-    }
+      <div class="resultMokuteki">@item.mjSensya</div>
+      @if (string.IsNullOrEmpty(@item.Hikiwatasi))
+      {
+        <div class="resultMatigaisyutsu">@item.mjMatigaisyutsu</div>
+      }
+      else
+      {
+        <div class="resultMatigaisyutsu">
+          <div class="resultMatigaisyutsuItem">@item.mjMatigaisyutsu</div>
+          <div class="resultMatigaisyutsuItem">@item.HikiwatasiText</div>
+        </div>
+      }
+      <div class="resultRyuiGoyomei">
+        @foreach (var rg in item.RyuiGoyomeiFirst3)
+        {
+          <div class="resultRyuiGoyomeiItem">@rg</div>
+        }
+        @if (item.RyuiGoyomeiList.Count > 3)
+        {
+          <div class="resultRyuiGoyomeiMore">▼</div>
+        }
+      </div>
+      <div class="resultRyui">@item.ryui</div>
+      <div class="resultGoyomei">@item.Sntagyme</div>
+      <div class="resultWash">
+        <div class="resultStart resultWashYotei @item.WashStartClass">@item.GetTimeText(item.workStartTime)</div>
+        <div class="resultEnd resultWashYotei @item.WashEndClass">@item.GetTimeText(item.workEndTime)</div>
+        <div class="resultStart resultWashJiseki @item.WashStartClass">@item.GetTimeText(item.workActStartTime)</div>
+        <div class="resultEnd resultWashJiseki @item.WashEndClass">@item.GetTimeText(item.workActEndTime)</div>
+      </div>
+      <div class="resultExpress">
+        @if (item.mainteFlg != "1")
+        {
+          if (item.FgExpress == "1")
+          {
+            <input class="expressYellow" type="button" value="特急" />
+          }
+          else
+          {
+            <input class="expressBlue" type="button" value="特急" />
+          }
+        }
+      </div>
+      <div class="resultCdVcl">@item.cdVcl</div>
+      <div class="resultRttId">@item.rttId</div>
+    </div>
+  }
 
-    @if (Model.Details == null || Model.Details.Count == 0)
-    {
-      <span>該当する情報が存在しません</span>
-    }
-  </div>
+  @if (Model.Details == null || Model.Details.Count == 0)
+  {
+    <span>該当する情報が存在しません</span>
+  }
 </div>

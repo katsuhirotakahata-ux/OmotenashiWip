@@ -62,11 +62,39 @@
     <!-- ContentsArea -->
     <div class="popupContentsArea">
       <div class="popupInputArea">
-        <ul class="searchResultRow">
-          <li id="Detail">
-            @Html.Partial("_Detail", Model)
-          </li>
-        </ul>
+        <div class="searchResultRow">
+
+          <div class="searchResultHeader">
+            <div class="resultTitle">
+              <div class="resultTitleName">洗車一覧ボード</div>
+              <div class="resultSearch">
+                <input id="resultSearchName" type="button" value="名前" disabled="disabled" />
+                <input id="resultSearchNumber" type="button" value="車番" />
+                <input id="resultSearchText" type="text" />
+                <input id="resultSearchEnter" type="button" />
+              </div>
+            </div>
+
+            <div class="resultHead">
+              <div class="resultStatus">ステータス</div>
+              <div class="resultOkyaku">お客様名</div>
+              <div class="resultSyasyu">車種</div>
+              <div class="resultSyaban">No.</div>
+              <div class="resultMokuteki">　来店目的<samp class="resultMark">▼</samp></div>
+              <div class="resultMatigaisyutsu">　区分<samp class="resultMark">▼</samp></div>
+              <div class="resultRyuiGoyomei">留意事項<br />ご用命</div>
+              <div class="resultWash">
+                <div>洗車</div>
+                <div class="resultStart">開始</div>
+                <div class="resultEnd">完了</div>
+              </div>
+              <div class="resultExpress">特急対応</div>
+            </div>
+            <div id="Detail">
+            @Html.Partial("_Detail", Model) 
+            </div>   
+          </div>
+        </div>
       </div>
 
       <div class="popupFooter">
