@@ -47,10 +47,10 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    , L225T.MJ_UMOKUTEKI AS MJ_UMOKUTEKI  ");
             sb.AppendLine("    , CASE WHEN L225T.DT_UKETSIKE IS NOT NULL THEN TO_CHAR(L225T.DT_UKETSIKE,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_UKETSIKE  ");
             sb.AppendLine("    , L315T.CD_VCL AS CD_VCL  ");
-            sb.AppendLine("    , L225T.KJ_RIKUSIM AS KJ_RIKUSIM  ");
-            sb.AppendLine("    , L225T.KB_NOSYASYU AS KB_NOSYASYU  ");
-            sb.AppendLine("    , L225T.CD_NOGYOTAI AS CD_NOGYOTAI  ");
-            sb.AppendLine("    , L225T.NO_NOSEIRI AS NO_NOSEIRI  ");
+            sb.AppendLine("    , L011T.KJ_RIKUSIM AS KJ_RIKUSIM  ");
+            sb.AppendLine("    , L011T.KB_NOSYASYU AS KB_NOSYASYU  ");
+            sb.AppendLine("    , L011T.CD_NOGYOTAI AS CD_NOGYOTAI  ");
+            sb.AppendLine("    , L011T.NO_NOSEIRI AS NO_NOSEIRI  ");
             sb.AppendLine("    , CASE WHEN L225T.DT_KENTI IS NOT NULL THEN TO_CHAR(L225T.DT_KENTI,'YYYY/MM/DD HH24:MI:SS') ELSE '' END AS DT_KENTI  ");
             sb.AppendLine("    , L315T.NO_WASH AS NO_WASH  ");
             sb.AppendLine("    , L315T.DD_WASHPLAN AS DD_WASHPLAN  ");
@@ -147,10 +147,12 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  LEFT JOIN TVWL224V L224VAWASH  ");
             sb.AppendLine("    ON L313T.CD_KAISYA = L224VAWASH.CD_KAISYA  ");
             sb.AppendLine("    AND L313T.CD_WASHSYAIN = L224VAWASH.CD_SYAIN  ");
+            sb.AppendLine("  LEFT JOIN TVWL011T L011T  ");
+            sb.AppendLine("    ON L315T.CD_VCL = L011T.CD_VCL  ");
             sb.AppendLine("  WHERE  ");
             sb.AppendLine("    L315T.DD_WASHPLAN = TO_CHAR(SYSDATE, 'yyyyMMdd')  ");
             sb.AppendLine("    AND L315T.KB_DELETE = '0'  ");
-            sb.AppendLine("    AND (L313T.CD_WASHSTAT = '01' or L313T.CD_WASHSTAT IS NULL)  ");
+            sb.AppendLine("    AND (L313T.CD_WIPESTAT in('01','10') or L313T.CD_WIPESTAT IS NULL)  ");
             sb.AppendLine("  ORDER BY  ");
             sb.AppendLine("    L315T.DT_WORKCOMP ASC  "); 
 
