@@ -31,6 +31,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 洗車紐付失敗エラーコード
+        /// </summary>
+        public const string ERR_CD_FAILED_WASH_PLAN_LINK = "1000";
+
+        /// <summary>
         /// サービスの来店目的コード
         /// </summary>
         private const string MOKUTEKI_CD_SERVICE = "10";
@@ -418,7 +423,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (ret == -1)
                     {
                         // キャンセル失敗
-                        throw new ApplicationException("洗車キャンセル失敗");
+                        throw new ApplicationException(ERR_CD_FAILED_WASH_PLAN_LINK);
+                    }
+                    else
+                    {
+                        // 対象の来店通知テーブルの洗車予約情報をクリアする
+                        ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
                     }
                 }
                 else
@@ -441,7 +451,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (ret == -1)
                     {
                         // 洗車実施失敗
-                        throw new ApplicationException("洗車実行失敗");
+                        throw new ApplicationException(ERR_CD_FAILED_WASH_PLAN_LINK);
                     }
                 }
             }
