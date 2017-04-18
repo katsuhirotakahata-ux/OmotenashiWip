@@ -185,7 +185,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (ApplicationException aex)
             {
                 Log.Error(aex);
-                string msg = Message[Msg.MSG00228001];
+                string msg = aex.Message;
+                if (PurposeService.ERR_CD_FAILED_WASH_PLAN_LINK.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228001];
+                }
                 this.Context.Abort();
                 return msg;
             }
