@@ -1783,10 +1783,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                         //関連機能への通知を行う
                         //来店表示（管理モニター）への通知
-                        pushParam = new Dictionary<string, string>
+                        if (string.IsNullOrEmpty(dto.CdGcamera))
                         {
-                            {"CAMERACODE", dto.CdGcamera.Trim()}
-                        };
+                            pushParam = new Dictionary<string, string>
+                            {
+                                {"CAMERACODE", ""}
+                            };
+                        }
+                        else
+                        {
+                            pushParam = new Dictionary<string, string>
+                            {
+                                {"CAMERACODE", dto.CdGcamera.Trim()}
+                            };
+                        }
 
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2210", pushParam);
 

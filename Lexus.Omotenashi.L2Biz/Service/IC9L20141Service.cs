@@ -399,7 +399,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //洗車来店がある場合
                         if (dt107v.Rows[i].Field<string>("CD_MOKUTEKI") == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
                         {
-                            l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(dt107v.Rows[i].Field<decimal>("CD_YOYAKU"), dt107v.Rows[i].Field<decimal>("CD_RTT"));
+                            l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(dt107v.Rows[i].Field<decimal>("CD_YOYAKU"), dto.CdRtt);
                         }
                     }
                 }
