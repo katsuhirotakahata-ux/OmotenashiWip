@@ -111,10 +111,6 @@ SC9L20218.reloadList = function() {
     success: function(data) {
       $('#Detail').html(data);
 
-      // ポップアップ
-      $('.resultDetail div').click(function() {
-        SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
-      });
       // 名前
       $('#resultSearchName').click(function() {
         SC9L20218.searchFlag = 1;
@@ -136,11 +132,6 @@ SC9L20218.reloadList = function() {
       // 区分
       $('.resultHead .resultMatigaisyutsu').click(function() {
         SC9L20218.createFilter('.resultMatigaisyutsu');
-      });
-      // 特急
-      $('.expressBlue').click(function() {
-        SC9L20218.popupExpress($(this).parents(".resultDetail"));
-        return false;
       });
 
       dfd.resolve();
@@ -433,13 +424,13 @@ $(function() {
   $('.resultHead .resultMatigaisyutsu').click(function() {
     SC9L20218.createFilter('.resultMatigaisyutsu');
   });
-  // ポップアップ
-  $('.resultDetail div').click(function() {
+  // 留意事項・ご用命
+  $('#Detail').on('click', '.resultDetail .resultRyuiGoyomei', function() {
     SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
   });
 
   // 特急
-  $('.expressBlue').click(function() {
+  $('#Detail').on('click', '.expressBlue', function() {
     SC9L20218.popupExpress($(this).parents(".resultDetail"));
     return false;
   });
