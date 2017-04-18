@@ -939,6 +939,7 @@ $(function () {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     }
                     break
+                case 2040:  // 目的編集通知
                 case 4240:  // 受付詳細情報変更通知
                     L30333.loadVisitorGroup(elm.para.rttCd)
                     break
