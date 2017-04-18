@@ -147,47 +147,47 @@ var L30337Const;
          */
         onClickWarning: function (aEvent) {
 
-            //var warning = $(aEvent.currentTarget);
-            //var spnCompleted = warning.find('.L30337-spnCompleted');
-            //var spnDelayed = warning.find('.L30337-spnDelayed');
-            //var spnTeaTime = warning.find('.L30337-spnTeaTime');
+            var warning = $(aEvent.currentTarget);
+            var spnCompleted = warning.find('.L30337-spnCompleted');
+            var spnDelayed = warning.find('.L30337-spnDelayed');
+            var spnTeaTime = warning.find('.L30337-spnTeaTime');
 
-            //// カスタム属性取得.
-            //var chip = warning.parents('.L30337-divChip');
-            //var attr = L30337.getChipCustomAttributes(chip);
+            // カスタム属性取得.
+            var chip = warning.parents('.L30337-divChip');
+            var attr = L30337.getChipCustomAttributes(chip);
             
-            //// 対象を判定.
-            //var type = L30337Const.WARNING_TYPE.C_NONE;
-            //if (!spnCompleted.hasClass('L30337-hidden')) {
+            // 対象を判定.
+            var type = L30337Const.WARNING_TYPE.C_NONE;
+            if (!spnCompleted.hasClass('L30337-hidden')) {
 
-            //    // 作業完了.
-            //    //chip.data('check-completed', 'True');
-            //    type = L30337Const.WARNING_TYPE.C_COMPLETED;
+                // 作業完了.
+                //chip.data('check-completed', 'True');
+                type = L30337Const.WARNING_TYPE.C_COMPLETED;
 
-            //} else if (!spnDelayed.hasClass('L30337-hidden')) {
+            } else if (!spnDelayed.hasClass('L30337-hidden')) {
 
-            //    // 作業遅延.
-            //    //chip.data('check-delayed', 'True');
-            //    type = L30337Const.WARNING_TYPE.C_DELAYED;
+                // 作業遅延.
+                //chip.data('check-delayed', 'True');
+                type = L30337Const.WARNING_TYPE.C_DELAYED;
 
-            //} else {
+            } else {
 
-            //    // 再呈茶.
-            //    //chip.data('check-tea-time', 'True');
-            //    type = L30337Const.WARNING_TYPE.C_TEA_TIME;
-            //}
+                // 再呈茶.
+                //chip.data('check-tea-time', 'True');
+                type = L30337Const.WARNING_TYPE.C_TEA_TIME;
+            }
 
-            //if (type != L30337Const.WARNING_TYPE.C_NONE) {
+            if (type != L30337Const.WARNING_TYPE.C_NONE) {
 
-            //    // 警告を設定.
-            //    //L30337.setWarning(chip);
+                // 警告を設定.
+                //L30337.setWarning(chip);
 
-            //    // 警告確認通知.
-            //    if (L30337.RecognizeWarning && attr.id != '' && attr.chipNo != '') {
+                // 警告確認通知.
+                if (L30337.RecognizeWarning && attr.id != '' && attr.chipNo != '') {
 
-            //        L30337.RecognizeWarning(attr.id, attr.chipNo, type);
-            //    }
-            //}
+                    L30337.RecognizeWarning(attr.id, attr.chipNo, type);
+                }
+            }
         },
 
         /**
@@ -303,10 +303,10 @@ var L30337Const;
             // 作業状況をチェックする
             if (attr.IsWork) {
                 // 作業完了.
-                //if (attr.completed) {
-                if (attr.isCheckCompletedInfo) {
+                if (attr.completed) {
+                //if (attr.isCheckCompletedInfo) {
 
-                    if ((attr.endTime != null) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime())) {
+                    if ((attr.endTime != null) && (!attr.checkCompleted) && (attr.scCodeCompleted == '') && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime())) {
 
                         // 作業完了を表示.
                         L30337.removeClass(warning, 'L30337-hidden');
@@ -322,7 +322,7 @@ var L30337Const;
                 } else {
 
                     // 作業遅延.
-                    if ((attr.outTime != null) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime())) {
+                    if ((attr.isCheckDelayedInfo) && (attr.outTime != null) && (!attr.checkDelayed) && (attr.scCodeDelayed == '') && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime())) {
 
                         // 作業遅延を表示.
                         L30337.removeClass(warning, 'L30337-hidden');
@@ -335,7 +335,7 @@ var L30337Const;
             }
 
             // 再呈茶.
-            if ((attr.teaTime != null) && (!attr.checkTeaTime) && (new Date(attr.elapsedTimeTea).getTime() < new Date(Date.now()).getTime())) {
+            if ((attr.isCheckTeaTimeInfo) && (attr.teaTime != null) && (!attr.checkTeaTime) && (attr.scCodeTea == '') && (new Date(attr.elapsedTimeTea).getTime() < new Date(Date.now()).getTime())) {
 
                 // 再呈茶を表示.
                 L30337.removeClass(warning, 'L30337-hidden');
@@ -438,7 +438,7 @@ var L30337Const;
 
                         case L30337Const.WARNING_TYPE.C_TEA_TIME:
                             chip.data('check-tea-time', 'True');
-                            chip.attr('data-tea-time', 'True');
+                            chip.attr('data-check-tea-time', 'True');
                             break;
                     }
 
