@@ -307,7 +307,7 @@ body {
   color: #fff;
 }
 .resultTitleName {
-  width: 100%;
+  width: 1920px;
   font-size: 40px;
   position: absolute;
 }
@@ -351,7 +351,7 @@ body {
   height: 40px;
   float: left;
   margin: 10px;
-  border-color: #aaa;
+  border-color: #000;
   border-radius: 20px;
   background: none;
   background-color: royalBlue;
@@ -490,7 +490,7 @@ body {
 }
 
 .filterDetail {
-  max-height: 505px;
+  max-height: 360px;
   text-align: left;
   overflow-x: hidden;
   overflow-y: auto;
@@ -499,7 +499,8 @@ body {
   text-align: left;
   border-color: #aaa;
   border-style: solid;
-  border-bottom-width: 2px;
+  border-top-width: 2px;
+  word-break: break-all;
   line-height: 70px;
 }
 .filterDetail input {
@@ -507,6 +508,9 @@ body {
   height: 20px;
 }
 .filterButton {
+  border-color: #aaa;
+  border-style: solid;
+  border-top-width: 2px;
   text-align: center;
 }
 .filterButton input {
@@ -527,17 +531,21 @@ body {
   float: right;
 
 }
+
+#Detail {
+  width: 1880px;
+  margin-left: 10px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+}
 /*枠部分*/
 .resultBody {
   position: relative;
   width: 1900px;
   height: 648px;
-  margin-left: 10px;
   overflow-x: hidden;
   overflow-y: auto;
-  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
 }
 
 /*背景*/
