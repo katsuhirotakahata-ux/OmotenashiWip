@@ -623,8 +623,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             NotifyVisitModel raitenTutiDto = this.GetRaitenTuti(cdRtt);
 
             if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(raitenTutiDto.CdUkest)
-                && L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(raitenTutiDto.CdUkest)
-                && L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(raitenTutiDto.CdUkest))
+                || L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(raitenTutiDto.CdUkest)
+                || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(raitenTutiDto.CdUkest))
             {
                 // 受付完了前は、受付共通処理を呼び出す
                 this.ServiceContext.ReceptionService.GetCarWashReservation(cdKaisya, cdTenpo, cdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
