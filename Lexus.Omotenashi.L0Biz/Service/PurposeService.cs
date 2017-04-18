@@ -514,10 +514,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     pushParams.Add("rttCd", purpose.CdRtt.ToString());
                     pushParams.Add("vclId", purpose.CdVcl.ToString());
 
-                    ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2040");
+                    ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2040", pushParams);
 
                     //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する 4260
                     ServiceContext.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, false);
+
+                    // 洗車ボード：3300
+                    // パラメータ作成
+                    Dictionary<string, string> param = new Dictionary<string, string>();
+                    param.Add("TUTI", purpose.CdRtt.ToString());
+                    ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "3300", param);
                 }
                 else
                 {
