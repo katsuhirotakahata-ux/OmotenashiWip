@@ -623,7 +623,8 @@ var L30333Const
             p.done(function (ret) {
                 var chip = L30333.getChipElement(rttId, chipNo);
                 if (chip.length > 0) {
-                    chip[0].outerHTML = ret
+                    chip.prop('outerHTML', ret)
+                    var chip = L30333.getChipElement(rttId, chipNo);    // HTMLが書き変えられたので要素を取り直す
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(chip.parents('.area').data('area-id'))
                 }
