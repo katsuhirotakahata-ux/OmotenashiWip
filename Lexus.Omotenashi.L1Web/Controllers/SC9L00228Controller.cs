@@ -2,6 +2,7 @@
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -180,6 +181,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return "OK";
+            }
+            catch (ApplicationException aex)
+            {
+                Log.Error(aex);
+                string msg = Message[Msg.MSG00228001];
+                this.Context.Abort();
+                return msg;
             }
             catch (Exception ex)
             {

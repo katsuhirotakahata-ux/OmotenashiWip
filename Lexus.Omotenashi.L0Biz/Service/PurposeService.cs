@@ -413,7 +413,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
                 {
                     // 受付完了以降、洗車のキャンセル
-                    this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, false);
+                    var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, false);
+
+                    if (ret == -1)
+                    {
+                        // キャンセル失敗
+                        throw new ApplicationException("洗車キャンセル失敗");
+                    }
                 }
                 else
                 {
@@ -430,7 +436,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
                 {
                     // 受付完了以降、洗車実施
-                    this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, true);
+                    var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, true);
+
+                    if (ret == -1)
+                    {
+                        // 洗車実施失敗
+                        throw new ApplicationException("洗車実行失敗");
+                    }
                 }
             }
 
