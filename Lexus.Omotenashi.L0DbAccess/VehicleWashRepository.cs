@@ -502,15 +502,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":DD_WASHPLAN", ddWashPlan);
 
                 Fill(dt, cmd);
-                if (dt.Rows[0][0] == DBNull.Value)
-                {
+                    if (dt.Rows[0][0] == DBNull.Value)
+                    {
                     return 1;
+                    }
+                    else
+                    {
+                        return int.Parse(dt.Rows[0][0].ToString());
+                    }
                 }
-                else
-                {
-                    return int.Parse(dt.Rows[0][0].ToString());
-                }
-            }
         }
 
         ///// <summary>
