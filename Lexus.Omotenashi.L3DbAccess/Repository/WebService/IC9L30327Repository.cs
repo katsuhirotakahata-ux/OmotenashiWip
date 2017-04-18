@@ -86,7 +86,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                             ON L310T.CD_RTT = L240V.CD_RTT
                     LEFT  JOIN TVWL241V L241V
                             ON L240V.CD_RTT   = L241V.CD_RTT
-                           AND L240V.CD_CSTMR = L241V.CD_CSTMR
+                           AND L310T.CD_CSTMR = L241V.CD_CSTMR
                     WHERE
                           L310T.CD_KAISYA   = :CD_KAISYA
                       AND L310T.CD_TENPO    = :CD_TENPO
