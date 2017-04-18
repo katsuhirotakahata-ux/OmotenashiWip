@@ -5,13 +5,13 @@
     <thead class="scrollHead">
         <tr>
             <!--<th style="width:100px;">チップNo</th>-->
-            <th class="visitingtime">来店時間</th>
+            <th class="returntime">戻り時間</th>
             <th class="name">お名前</th>
             <th class="responsibleperson">担当SC</th>
             <th class="model">車種</th>
             <th class="number">登録NO</th>
             <th class="purpose">来店目的</th>
-            <th class="leavingtime">退店時間</th>
+            <th class="workingcondition">作業状況</th>
         </tr>
     </thead>
 
@@ -24,13 +24,13 @@
             {
                 <tr rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr">
                     <!--<td >@item.NoRchip</td>-->
-                    <td class="visitingtime">@item.DtUModori</td>
+                    <td class="returntime">@item.DtUModori</td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
                     <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.KjTanscmei</td>
                     <td class="model Ellipsis Ellipsis_model">@item.MJSyasyu</td>
                     <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
                     <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
-                    <td class="leavingtime">@item.MjSttsWork</td>
+                    <td class="workingcondition">@item.MjSttsWork</td>
                 </tr>
             }
         }

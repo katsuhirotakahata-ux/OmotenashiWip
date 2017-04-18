@@ -154,7 +154,8 @@ var app = {
         CustomerCancel: function () {
 
             // ボタン非活性(画像切替)
-            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
             $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
 
             /* 処理中パネル表示 */
@@ -208,7 +209,8 @@ var app = {
             L30341Model.SelectVisitor.chipNo = $(this).attr("chipNo");
             L30341Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
 
-            $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+            $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+            $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
             $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
         },
 
@@ -264,7 +266,8 @@ var app = {
             L30341Biz.GetData();
 
             // ボタン非活性(画像切替)
-            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
             $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
 
             // キューをクリアする
@@ -367,9 +370,17 @@ $(function () {
     $(document).ready(function (e) {
 
         //------------------------------
-        //復帰ボタン
+        //休憩ボタン
         //------------------------------
-        $('#hukki').on("click", function () {
+        $('#kyuukei').on("click", function () {
+            L30341Biz.CustomerCancel();
+        });
+
+        //------------------------------
+        //退店ボタン
+        //------------------------------
+        $('#taiten').on("click", function () {
+            //TODO: 関数の設定
             L30341Biz.CustomerCancel();
         });
 
@@ -381,7 +392,8 @@ $(function () {
         });
 
         // ボタン非活性
-        $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+        $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+        $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
         $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
     })
 

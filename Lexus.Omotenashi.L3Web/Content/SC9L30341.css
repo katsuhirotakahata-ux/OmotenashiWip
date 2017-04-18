@@ -127,9 +127,15 @@ tbody.scrollBody {
 	border-radius: 4px;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table {
-	width: 100%;
+	/*
+        TODO: スクロールバーがテーブルの外に出る→出てもよいか確認
+        */
+    width: 1828px;
+	/**width: 100%;**/
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
+    
+    width: 1828px;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table th {
 	font-size: 26px;
@@ -146,13 +152,13 @@ tbody.scrollBody {
 	padding: 16px 0 9px 30px;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) td{ background: #ebebeb;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .visitingtime{ width: 230px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .returntime{ width: 230px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 265px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .responsibleperson{ width: 205px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .model{ width: 235px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 395px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 285px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .leavingtime{ width: 194px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .workingcondition{ width: 194px;}
 
 .select {
     background: #e49e61 !important;
@@ -191,7 +197,7 @@ tbody.scrollBody {
 
 
 #chip-customer-info-board-box02 #detailsbox-btn {
-    width: 624px;
+    width: 974px;
     height: 47px;
     margin: 0 auto;
 }
@@ -222,10 +228,42 @@ tbody.scrollBody {
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
 }
-#chip-customer-info-board-box02 #detailsbox-btn .btn-box-right {
-	float: right;
+
+#chip-customer-info-board-box02 #detailsbox-btn .btn-box-center {
+	float: left;
 	width: 274px;
 	height: 47px;
+    margin-left: 76px;
+	font-size: 21px;
+	line-height: 50px;
+	font-weight: bold;
+	background-image: url(../Image/button_gray.png);
+    background-size: 274px 47px;
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+}
+
+#chip-customer-info-board-box02 #detailsbox-btn .btn-box-center_active {
+	float: left;
+	width: 274px;
+	height: 47px;
+    margin-left: 76px;
+	font-size: 21px;
+	line-height: 50px;
+	font-weight: bold;
+	background-image: url(../Image/button_blue.png);
+    background-size: 274px 47px;
+	background-repeat: no-repeat;
+	text-align: center;
+	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+}
+
+#chip-customer-info-board-box02 #detailsbox-btn .btn-box-right {
+	float: left;
+	width: 274px;
+	height: 47px;
+    margin-left: 76px;
 	font-size: 21px;
 	line-height: 50px;
 	font-weight: bold;
@@ -236,9 +274,10 @@ tbody.scrollBody {
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
 }
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right_active {
-	float: right;
+	float: left;
 	width: 274px;
 	height: 47px;
+    margin-left: 76px;
 	font-size: 21px;
 	line-height: 50px;
 	font-weight: bold;
