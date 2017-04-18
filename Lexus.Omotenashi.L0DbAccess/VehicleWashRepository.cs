@@ -75,15 +75,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("     CD_UKEST                  ");
                 sb.AppendLine("   , CD_YOYAKU                 ");
                 sb.AppendLine("   FROM TVWL240V               ");
+                sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
                 if (rttId != null)
                 {
-                    sb.AppendLine("  WHERE CD_RTT    = :CD_RTT ");
+                    sb.AppendLine(" AND CD_RTT    = :CD_RTT ");
                     cmd.Add(":CD_RTT", rttId);
                 }
 
                 if (cdYoyaku != null)
                 {
-                    sb.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
+                    sb.AppendLine(" AND CD_YOYAKU = :CD_YOYAKU ");
                     cmd.Add(":CD_RTT", cdYoyaku);
                 }
 
@@ -270,7 +272,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public TVWL313T_DTO GetVehicleWashActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal rttId)
         {
-            return GetVehicleWashActual(kaisyaCd, tenpoCd, cdVcl, rttId);
+            return GetVehicleWashActualDB(kaisyaCd, tenpoCd, cdVcl, rttId);
         }
 
         /// <summary>
@@ -281,7 +283,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttId"></param>
         /// <param name="cdYoyaku"></param>
         /// <returns></returns>
-        private TVWL313T_DTO GetVehicleWashActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? rttId)
+        private TVWL313T_DTO GetVehicleWashActualDB(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal? rttId)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -324,7 +326,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_VCL", cdVcl);
                 Fill(dt, cmd);
 
@@ -350,7 +351,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine(" -- 作業実績Noの最大値を取得  ");
             sb.AppendLine(" SELECT                       ");
-            sb.AppendLine("   NO_WORKAC                  ");
+            sb.AppendLine("   NO_WORKACT                 ");
             sb.AppendLine(" FROM                         ");
             sb.AppendLine("   TVWL313T                   ");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
