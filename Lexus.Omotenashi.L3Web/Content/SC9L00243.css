@@ -189,6 +189,8 @@
 	color: #b5b5b5;
 	vertical-align: middle;
 }
+.detailsbox-reservation .reservation-leftbox .reservation-box01 .span-content {
+}
 .detailsbox-reservation .reservation-leftbox .reservation-box01 .span-content-yellow {
 	color: rgba(253, 208, 0, 1);
 }
