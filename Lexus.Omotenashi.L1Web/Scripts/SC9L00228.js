@@ -462,7 +462,7 @@ SC9L00228.initPurposeButton = function(data) {
   // 来店目的がサービスの場合、目的ボタンは全て非表示
   // TODO: 複数目的対応時に修正する
   var smbFlg = false;
-  if (data.PurposeList[0].CdMokuteki == SC9L00228.SMB_CD) {
+  if (data.PurposeList && data.PurposeList[0].CdMokuteki == SC9L00228.SMB_CD) {
       smbFlg = true;
   }
   for (var i = 0; i < data.MokutekiMasterList.length; i++) {
