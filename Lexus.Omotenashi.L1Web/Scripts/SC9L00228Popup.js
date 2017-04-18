@@ -31,11 +31,12 @@ SC9L00228.frame = null;
  * @param {number} vclCd - 車両ID
  * @param {number} yoyakuCd - 予約ID
  * @param {number} rttCd - 来店通知ID
+ * @param {number} chipNo - チップNO
  * @param {Object} callBackLoadComplete - 画面表示完了時のコールバック関数
  * @param {Object} callBackRegist - 登録時のコールバック関数
  * @param {Object} callBackCancel - キャンセル時のコールバック関数
  */
-SC9L00228.show = function(cstmrCd, vclCd, yoyakuCd, rttCd, callBackLoadComplete, callBackRegist, callBackCancel) {
+SC9L00228.show = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBackLoadComplete, callBackRegist, callBackCancel) {
   // callback関数を保持
   SC9L00228.callBackRegist = callBackRegist;
   SC9L00228.callBackCancel = callBackCancel;
@@ -46,6 +47,7 @@ SC9L00228.show = function(cstmrCd, vclCd, yoyakuCd, rttCd, callBackLoadComplete,
     + '&CdVcl=' + vclCd
     + '&CdYoyaku=' + yoyakuCd
     + '&CdRtt=' + rttCd
+    + '&ChipNo=' + chipNo
     + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
   // スタイル指定
