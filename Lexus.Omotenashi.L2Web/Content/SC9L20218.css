@@ -317,11 +317,16 @@ body {
 }
 #resultSearchName,
 #resultSearchNumber {
-  height: 30px;
+  width: 80px;
+  height: 40px;
+  float: left;
+  margin-top: 10px;
+  margin-right: 10px;
   border: none;
   background: none;
   background-image: url("../image/button_gray.png");
   background-size: 100% 100%;
+  font-size: 25px;
   color: #fff;
   cursor: pointer;
 }
@@ -330,12 +335,21 @@ body {
     background-image: url("../image/button_blue.png");
   }
 #resultSearchText {
-  height: 20px;
+  width: 10em;
+  height: 40px;
+  margin-top: 10px;
+  padding-left: 1em;
+  border: none;
+  border-radius: 20px;
+  opacity: 0.6;
+  font-size: 25px;
+  float: left;
   cursor: auto;
 }
 #resultSearchEnter {
   width: 40px;
   height: 40px;
+  float: left;
   margin: 10px;
   border-color: #aaa;
   border-radius: 20px;
@@ -461,7 +475,7 @@ body {
 }
 
 /*フィルター*/
-#resultFilter {
+.resultFilter {
   min-width: 350px;
   top: 330px;
   z-index: 999;
@@ -475,26 +489,27 @@ body {
   position: absolute;
 }
 
-#filterDetail {
-  max-height: 540px;
+.filterDetail {
+  max-height: 505px;
   text-align: left;
   overflow-x: hidden;
   overflow-y: auto;
 }
-#filterDetail div {
+.filterDetail div {
   text-align: left;
   border-color: #aaa;
   border-style: solid;
   border-bottom-width: 2px;
+  line-height: 70px;
 }
-#filterDetail input {
+.filterDetail input {
   width: 20px;
   height: 20px;
 }
-#filterButton {
+.filterButton {
   text-align: center;
 }
-#filterButton input {
+.filterButton input {
   width: 150px;
   height: 50px;
   margin: 10px;
@@ -505,10 +520,10 @@ body {
   color: #fff;
   font-size: 22px;
 }
-#filterCancel {
+.filterCancel {
   float: left;
 }
-#filterEnter {
+.filterEnter {
   float: right;
 
 }

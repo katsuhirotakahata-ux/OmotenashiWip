@@ -41,6 +41,11 @@ SC9L20218.searchFlag = 1;
 SC9L20218.selectedRow = null;
 
 /**
+ * フィルターのチェック状態保持用
+ */
+SC9L20218.filterCheck = new Array();
+
+/**
  * CSVファイルを出力します。
  */
 SC9L20218.csv = function() {
@@ -112,29 +117,9 @@ SC9L20218.reloadList = function() {
     },
     success: function(data) {
       $('#Detail').html(data);
-
-      // 名前
-      $('#resultSearchName').click(function() {
-        SC9L20218.searchFlag = 1;
-        SC9L20218.setSearch();
-      });
-      // 車番
-      $('#resultSearchNumber').click(function() {
-        SC9L20218.searchFlag = 2;
-        SC9L20218.setSearch();
-      });
-      // 検索
-      $('#resultSearchEnter').click(function() {
-        SC9L20218.search();
-      });
-      // 来店目的
-      $('.resultHead .resultMokuteki').click(function() {
-        SC9L20218.createFilter('.resultMokuteki');
-      });
-      // 区分
-      $('.resultHead .resultMatigaisyutsu').click(function() {
-        SC9L20218.createFilter('.resultMatigaisyutsu');
-      });
+      // フィルター更新
+      SC9L20218.reloadFilter('.resultMokuteki');
+      SC9L20218.reloadFilter('.resultMatigaisyutsu');
 
       dfd.resolve();
     },
@@ -227,7 +212,8 @@ SC9L20218.search = function() {
     SC9L20218.noSeiriNo = text;
     SC9L20218.reload();
   }
-}
+};
+
 /***
  * 検索表示
  */
@@ -245,16 +231,45 @@ SC9L20218.setSearch = function() {
     $('#resultSearchNumber').prop('disabled', true);
     $('#resultSearchName').prop('disabled', false);
   }
-}
+};
+
 /***
  * フィルター作成
  */
-SC9L20218.createFilter = function (target) {
-  if ($('#resultFilter').is(':visible')) {
-    return;
-  }
+SC9L20218.createFilter = function(target) {
   var filterList = new Array();
-  $('.resultDetail ' + target).each(function (index, element) {
+  $('.resultDetail ' + target).each(function(index, element) {
+    var text = $(element).find('.resultMatigaisyutsuItem').eq(0).text();
+    if (!text) {
+      text = $(element).text();
+    }
+    var flag = true;
+    var filter = '<div><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</div>';
+    $(filterList).each(function(index, element) {
+      if (element == filter) {
+        flag = false;
+      }
+    });
+    if (flag) {
+      filterList.push(filter);
+    }
+  });
+  // 作成
+  $('.resultHead ' + target).append('<div class="resultFilter"></div>');
+  $(target + ' .resultFilter').append('<div class="filterDetail"></div>');
+  $(target + ' .resultFilter').append('<div class="filterButton"></div>');
+  $(target + ' .filterDetail').append(filterList);
+  $(target + ' .filterButton').append('<input class="filterCancel" type="button" value="キャンセル" />');
+  $(target + ' .filterButton').append('<input class="filterEnter" type="button" value="OK" />');
+  $('.resultFilter').hide();
+};
+
+/***
+ * フィルター更新
+ */
+SC9L20218.reloadFilter = function(target) {
+  var filterList = new Array();
+  $('.resultDetail ' + target).each(function(index, element) {
     var text = $(element).text();
     var textList = text.split('\n');
     for (var i = 0; i < textList.length; i++) {
@@ -264,8 +279,8 @@ SC9L20218.createFilter = function (target) {
       }
     }
     var flag = true;
-    var filter = '<div><input type="checkbox" value="' + text + '" />' + text + '</div>';
-    $(filterList).each(function (index, element) {
+    var filter = '<div><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</div>';
+    $(filterList).each(function(index, element) {
       if (element == filter) {
         flag = false;
       }
@@ -274,42 +289,58 @@ SC9L20218.createFilter = function (target) {
       filterList.push(filter);
     }
   });
-  // 表示作成
-  $('.resultHead ' + target).append('<div id="resultFilter"></div>');
-  $('#resultFilter').append('<div id="filterDetail"></div>');
-  $('#resultFilter').append('<div id="filterButton"></div>');
-  $('#filterDetail').append(filterList);
-  $('#filterButton').append('<input id="filterCancel" type="button" value="キャンセル" />');
-  $('#filterButton').append('<input id="filterEnter" type="button" value="OK" />');
-  // ボタン
-  SC9L20218.filterEnter(target);
-  SC9L20218.filterCancel();
-}
+  // 削除
+  $(target + ' .filterDetail div').remove();
+  // 作成
+  $(target + ' .filterDetail').append(filterList);
+};
+
 /***
  * フィルター検索処理
  */
-SC9L20218.filterEnter = function (target) {
-  $('#filterEnter').click(function() {
+SC9L20218.filterEnter = function() {
+  $('.filterEnter').click(function() {
     $('.resultDetail').hide();
-    $('#filterDetail div').each(function (index, element) {
-      if ($(element).find('input').prop('checked')) {
-        var filter = $(element).find('input').val();
-        $('.resultDetail > div').each(function (index, element) {
-          var text = $(element).filter(target).text();
-          var textList = text.split('\n');
-          for (var i = 0; i < textList.length; i++) {
-            if (textList[i]) {
-              text = textList[i];
-              break;
-            }
+    // 1行ずつ確認
+    $('.resultDetail').each(function(index, element) {
+      var mokutekiText = $(element).find('.resultMokuteki').text();
+      var matigaisyutsuText = $(element).find('.resultMatigaisyutsu .resultMatigaisyutsuItem').eq(0).text();
+      if (!matigaisyutsuText) {
+        matigaisyutsuText = $(element).find('.resultMatigaisyutsu').text();
+      }
+      // 来店目的の条件と一致するか
+      var dispFlag = false;
+      $('.resultMokuteki .filterDetail div').each(function(index, element) {
+        if ($(element).find('input').prop('checked')) {
+          var filter = $(element).find('input').val();
+          if (filter == mokutekiText) {
+            dispFlag = true;
           }
-          if (text == filter) {
-            $(this).parent().show();
+        }
+      });
+
+      // 来店目的の条件と一致
+      if (dispFlag) {
+        // 区分の条件と一致するか
+        dispFlag = false;
+        $('.resultMatigaisyutsu .filterDetail div').each(function(index, element) {
+          if ($(element).find('input').prop('checked')) {
+            var filter = $(element).find('input').val();
+            if (filter == matigaisyutsuText) {
+              dispFlag = true;
+            }
           }
         });
       }
+
+      // 来店目的と区分に一致している場合に表示
+      if (dispFlag) {
+        $(element).show();
+      }
     });
-    $('#resultFilter').remove();
+
+    $('.resultFilter').hide();
+    $('#overlay').hide();
     return false;
   });
 };
@@ -318,9 +349,33 @@ SC9L20218.filterEnter = function (target) {
  * フィルターキャンセル処理
  */
 SC9L20218.filterCancel = function() {
-  $('#filterCancel').click(function() {
-    $('#resultFilter').remove();
+  $('.filterCancel').click(function() {
+    $('.resultFilter').hide();
+    $('#overlay').hide();
+    SC9L20218.loadFilterCheck();
     return false;
+  });
+};
+
+/***
+ * フィルターのチェック状態を保存
+ */
+SC9L20218.saveFilterCheck = function() {
+  if ($('.resultFilter').is(':visible')) {
+    return;
+  }
+  SC9L20218.filterCheck = new Array();
+  $('.filterDetail div').each(function(index, element) {
+    SC9L20218.filterCheck.push($(element).find('input').prop('checked'));
+  });
+};
+
+/***
+ * フィルターのチェック状態を読み込む
+ */
+SC9L20218.loadFilterCheck = function() {
+  $('.filterDetail div').each(function(index, element) {
+    $(element).find('input').prop('checked', SC9L20218.filterCheck[index])
   });
 };
 
@@ -381,37 +436,53 @@ SC9L20218.popupExpressOk = function() {
 
 $(function() {
   /**
+   * 画面読み込み時
+   */
+  $(window).load(function() {
+    // フィルター作成
+    SC9L20218.createFilter('.resultMokuteki');
+    SC9L20218.createFilter('.resultMatigaisyutsu');
+    SC9L20218.filterEnter();
+    SC9L20218.filterCancel();
+  });
+  /**
    * 名前
    */
-  $('#resultSearchName').click(function() {
+  $('#resultSearchName').on('click', function() {
     SC9L20218.searchFlag = 1;
     SC9L20218.setSearch();
   });
   /**
    * 車番
    */
-  $('#resultSearchNumber').click(function() {
+  $('#resultSearchNumber').on('click', function() {
     SC9L20218.searchFlag = 2;
     SC9L20218.setSearch();
   });
   /**
    * 検索
    */
-  $('#resultSearchEnter').click(function() {
+  $('#resultSearchEnter').on('click', function() {
     SC9L20218.search();
   });
+
   /**
    * 来店目的
    */
-  $('.resultHead .resultMokuteki').click(function() {
-    SC9L20218.createFilter('.resultMokuteki');
+  $('.resultHead .resultMokuteki').on('click', function() {
+    SC9L20218.saveFilterCheck();
+    $('#overlay').show();
+    $(this).find('.resultFilter').show();
   });
   /**
    * 区分
    */
-  $('.resultHead .resultMatigaisyutsu').click(function() {
-    SC9L20218.createFilter('.resultMatigaisyutsu');
+  $('.resultHead .resultMatigaisyutsu').on('click', function() {
+    SC9L20218.saveFilterCheck();
+    $('#overlay').show();
+    $(this).find('.resultFilter').show();
   });
+
   // 留意事項・ご用命
   $('#Detail').on('click', '.resultDetail .resultRyuiGoyomei', function() {
     SC9L20218.popupRyuiGoyomei($(this).parents('.resultDetail'));
@@ -433,9 +504,11 @@ $(function() {
 
   // オーバーレイ
   $('#overlay').click(function() {
+    $('.resultFilter').hide();
     $('#popup').hide();
     $('#pop-express').hide();
     $('#overlay').hide();
+    SC9L20218.loadFilterCheck();
   });
 
   /**
