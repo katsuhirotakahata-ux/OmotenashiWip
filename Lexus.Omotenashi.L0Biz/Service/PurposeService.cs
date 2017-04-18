@@ -415,10 +415,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車が伴わない目的に変更された場合
             if (IsCarWashReservation(purpose.CdMokutekiOld) && !IsCarWashReservation(purpose.CdMokuteki))
             {
+                // 洗車予約のキャンセル
+                ServiceContext.ReceptionService.CarWashReservationCancel(
+                    purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt,
+                    L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
+
                 if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
                 {
                     // 受付完了以降、洗車のキャンセル
+                    Log.Trace(string.Format("SetVehicleWashPlanLink Start. CdKaisya:{0} CdTenpo:{1} CdRtt:{2} CdVcl:{3} link:{4}", purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, false));
                     var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, false);
+                    Log.Trace(string.Format("SetVehicleWashPlanLink End. ret:{0}", ret));
 
                     if (ret == -1)
                     {
@@ -430,13 +437,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 対象の来店通知テーブルの洗車予約情報をクリアする
                         ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(purpose.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
                     }
-                }
-                else
-                {
-                    // 洗車予約のキャンセル
-                    ServiceContext.ReceptionService.CarWashReservationCancel(
-                        purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt,
-                        L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
                 }
             }
 
