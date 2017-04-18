@@ -881,7 +881,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND L315T.CD_TENPO     = :CD_TENPO       ");
             sb.AppendLine("    AND L315T.DD_WASHPLAN  = :DD_WASHPLAN       ");
             sb.AppendLine("    AND L315T.KB_DELETE    = :KB_DELETE       ");
-            sb.AppendLine("    AND (L313T.CD_WASHSTAT = :CD_WASHSTAT OR L313T.CD_WASHSTAT IS NULL)  ");
+            sb.AppendLine("    AND (L313T.CD_WIPESTAT IN (:WIPE_WAIT, :WIPE_IN) OR L313T.CD_WIPESTAT IS NULL)  ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -890,7 +890,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", cdKaisya);
                 cmd.Add(":CD_TENPO", cdTenpo);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.Add(":CD_WASHSTAT", L3Constant.DB.CD_WASHSTAT.WAIT);
+                cmd.Add(":WIPE_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
+                cmd.Add(":WIPE_IN", L3Constant.DB.CD_WIPESTAT.WORKING);
                 cmd.Add(":DD_WASHPLAN", ddWashPlan);
 
                 Fill(dt, cmd);

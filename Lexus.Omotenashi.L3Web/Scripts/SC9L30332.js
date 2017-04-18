@@ -321,6 +321,11 @@ var L30332Const;
             var tFloor = tFloorData.getAttribute('data-tFloor');
             var tFloorChipArea = L30332.GetTFloorChipId(tFloor);
 
+            // 該当フロアがなければ処理しない
+            if (tFloorChipArea.length == 0) {
+                return;
+            }
+
             // 同伴者の表示を消す
             L30332.delTFloorCompanion(tFloor);
 
