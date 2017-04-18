@@ -504,7 +504,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (purpose.CdMokuteki != purpose.CdMokutekiOld)
             {
-                ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
+
+                if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
+                {
+                    // 店内管理更新
+                    Dictionary<string, string> pushParams = new Dictionary<string, string>();
+                    pushParams.Add("kaisyaCd", purpose.CdKaisya);
+                    pushParams.Add("tenpoCd", purpose.CdTenpo);
+                    pushParams.Add("rttCd", purpose.CdRtt.ToString());
+                    pushParams.Add("vclId", purpose.CdVcl.ToString());
+
+                    ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2040");
+
+                    //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する 4260
+                    ServiceContext.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, false);
+                }
+                else
+                {
+                    // 管理モニター更新
+                    ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
+                }
             }
         }
 
@@ -663,6 +682,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
             this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(model.CdRtt, 0, 0, washWaitInfo.WashNo.ToString(),
                 washWaitInfo.WashEndTime.ToString("yyyyMMdd"), washWaitInfo.WashEndTime.ToString("HHmm"), L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
         }
+
+        /// <summary>
+        /// 洗車予約情報キャンセル処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        public void CancelCarWashInfo(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+            // 来店通知テーブルを取得
+            NotifyVisitModel notifyVisitModel = this.GetRaitenTuti(cdRtt);
+
+            if (IsCarWashReservation(notifyVisitModel.CdUmokuteki))
+            {
+                // 変更前の目的が洗車を含む場合、処理終了
+                return;
+            }
+
+            // 洗車予約のキャンセル
+            ServiceContext.ReceptionService.CarWashReservationCancel(
+                notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt,
+                L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
+
+            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
+            {
+                // 受付完了以降、洗車のキャンセル
+                Log.Trace(string.Format("SetVehicleWashPlanLink Start. CdKaisya:{0} CdTenpo:{1} CdRtt:{2} CdVcl:{3} link:{4}", notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt, notifyVisitModel.CdVcl, false));
+                var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt, notifyVisitModel.CdVcl, false);
+                Log.Trace(string.Format("SetVehicleWashPlanLink End. ret:{0}", ret));
+
+                if (ret == -1)
+                {
+                    // キャンセル失敗
+                    throw new ApplicationException(ERR_CD_FAILED_WASH_PLAN_LINK);
+                }
+                else
+                {
+                    // 対象の来店通知テーブルの洗車予約情報をクリアする
+                    ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(notifyVisitModel.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
+                }
+            }
+       }
 
         /// <summary>
         /// 来店通知情報を取得する

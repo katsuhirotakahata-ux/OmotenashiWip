@@ -230,6 +230,36 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 return ex.Message;
             }
         }
+
+        /// <summary>
+        /// 洗車予約をキャンセルします。
+        /// </summary>s
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public object CancelCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
+
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                l0Context.Start();
+                l0Context.PurposeService.CancelCarWashInfo(kaisyaCd, tenpoCd, rttCd);
+                l0Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return "OK";
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+                return ex.Message;
+            }
+        }
         #endregion
     }
 }
