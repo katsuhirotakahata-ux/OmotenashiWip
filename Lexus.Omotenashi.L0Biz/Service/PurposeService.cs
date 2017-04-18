@@ -495,7 +495,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             param["tableNo"] = null;
 
                             // 顧客情報更新通知
-                            this.ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "4240", param);
+                            this.ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "4030", param);
                         }
                     }
 
