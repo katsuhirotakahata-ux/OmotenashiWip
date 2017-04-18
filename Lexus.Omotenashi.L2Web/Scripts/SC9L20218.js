@@ -115,6 +115,22 @@ SC9L20218.reloadList = function() {
       $('.resultDetail div').click(function() {
         SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
       });
+      // 名前
+      $('#resultSearchName').click(function() {
+        SC9L20218.searchFlag = 1;
+        $(this).prop('disabled', true);
+        $('#resultSearchNumber').prop('disabled', false);
+      });
+      // 車番
+      $('#resultSearchNumber').click(function() {
+        SC9L20218.searchFlag = 2;
+        $(this).prop('disabled', true);
+        $('#resultSearchName').prop('disabled', false);
+      });
+      // 検索
+      $('#resultSearchEnter').click(function() {
+        SC9L20218.search();
+      });
       // 特急
       $('.expressBlue').click(function() {
         SC9L20218.popupExpress($(this).parents(".resultDetail"));
@@ -206,6 +222,25 @@ SC9L20218.CommaToNewLine = function(str) {
   }
   return text;
 }
+/***
+ * 検索処理
+ */
+SC9L20218.search = function() {
+  var text = $('#resultSearchText').val();
+  if (!text) {
+    return;
+  }
+  $('.resultDetail > div').hide();
+  if (SC9L20218.searchFlag == 1) {
+    // 名前検索
+    SC9L20218.knOkyakuseum = text;
+    SC9L20218.reload();
+  } else if (SC9L20218.searchFlag == 2) {
+    // 車番検索
+    SC9L20218.noSeiriNo = text;
+    SC9L20218.reload();
+  }
+}
 
 /**
  * 特急確認画面を表示します。
@@ -267,7 +302,6 @@ $(function() {
    * 名前
    */
   $('#resultSearchName').click(function() {
-    // ダミー処理
     SC9L20218.searchFlag = 1;
     $(this).prop('disabled', true);
     $('#resultSearchNumber').prop('disabled', false);
@@ -276,7 +310,6 @@ $(function() {
    * 車番
    */
   $('#resultSearchNumber').click(function() {
-    // ダミー処理
     SC9L20218.searchFlag = 2;
     $(this).prop('disabled', true);
     $('#resultSearchName').prop('disabled', false);
@@ -285,31 +318,8 @@ $(function() {
    * 検索
    */
   $('#resultSearchEnter').click(function() {
-    // ダミー処理
-    var text = $('#resultSearchText').val();
-    if (!text) {
-      return;
-    }
-    $('.resultDetail > div').hide();
-    if (SC9L20218.searchFlag == 1) {
-      // 名前検索
-      $('.resultDetail > div').each(function (index, element) {
-        if ($(element).find('.resultOkyaku').text().indexOf(text) != -1) {
-          $(this).show();
-        } else {
-          $(this).hide();
-        }
-      });
-    } else if (SC9L20218.searchFlag == 2) {
-      // 車番検索
-      $('.resultDetail > div').each(function (index, element) {
-        if ($(element).find('.resultSyaban').text().indexOf(text) != -1) {
-          $(this).show();
-        } else {
-          $(this).hide();
-        }
-      });
-    }
+    SC9L20218.search();
+  });
   });
   // ポップアップ
   $('.resultDetail div').click(function() {
