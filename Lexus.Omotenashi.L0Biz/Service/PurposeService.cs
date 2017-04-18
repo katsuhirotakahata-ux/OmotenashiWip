@@ -456,34 +456,39 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
                 L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki)))
             {
-                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                // 受付完了時のみ、外出エリア移動API呼び出し
+                if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
                 {
-                    // 外出エリア移動API呼び出し
-                    CommonParameter cp = new CommonParameter("SC9L00228")
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                     {
-                        cdKaisya = purpose.CdKaisya,
-                        cdTenpo = purpose.CdTenpo
-                    };
+                        // 外出エリア移動API呼び出し
+                        CommonParameter cp = new CommonParameter("SC9L00228")
+                        {
+                            cdKaisya = purpose.CdKaisya,
+                            cdTenpo = purpose.CdTenpo
+                        };
 
-                    var ret = this.ServiceContext.VisitorService.SetOutArea(cp, purpose.CdRtt, purpose.ChipNo);
+                        var ret = this.ServiceContext.VisitorService.SetOutArea(cp, purpose.CdRtt, purpose.ChipNo);
 
-                    // APIの実行結果が0:成功の場合
-                    if (ret.Result == 0)
-                    {
-                        Dictionary<string, string> param = new Dictionary<string, string>();
-                        param["kaisyaCd"] = purpose.CdKaisya;
-                        param["tenpoCd"] = purpose.CdTenpo;
-                        param["rttCd"] = ret.RttCd.ToString();
-                        param["ChipNo"] = ret.ChipNo.ToString();
-                        param["movePrevTenpoFloor"] = ret.prevTFloorCd;
-                        param["moveNextTenpoFloor"] = ret.nextTFloorCd;
-                        param["movePrevTenpoArea"] = ret.prevTAreaCd;
-                        param["moveNextTenpoArea"] = ret.nextTAreaCd;
-                        param["tableNo"] = null;
+                        // APIの実行結果が0:成功の場合
+                        if (ret.Result == 0)
+                        {
+                            Dictionary<string, string> param = new Dictionary<string, string>();
+                            param["kaisyaCd"] = purpose.CdKaisya;
+                            param["tenpoCd"] = purpose.CdTenpo;
+                            param["rttCd"] = ret.RttCd.ToString();
+                            param["ChipNo"] = ret.ChipNo.ToString();
+                            param["movePrevTenpoFloor"] = ret.prevTFloorCd;
+                            param["moveNextTenpoFloor"] = ret.nextTFloorCd;
+                            param["movePrevTenpoArea"] = ret.prevTAreaCd;
+                            param["moveNextTenpoArea"] = ret.nextTAreaCd;
+                            param["tableNo"] = null;
 
-                        // 顧客情報更新通知
-                        this.ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "4240", param);
+                            // 顧客情報更新通知
+                            this.ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "4240", param);
+                        }
                     }
+
                 }
             }
 
