@@ -67,5 +67,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdRtt">来店通知ID</param>
         void UpdateCarWashInfo(string cdKaisya, string cdTenpo, decimal cdRtt);
+
+        /// <summary>
+        /// 洗車予約情報キャンセル処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        void CancelCarWashInfo(string cdKaisya, string cdTenpo, decimal cdRtt);
     }
 }
