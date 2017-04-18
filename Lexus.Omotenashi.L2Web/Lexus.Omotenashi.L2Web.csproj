@@ -821,6 +821,7 @@
     <Content Include="Image\SC9L20115\ChipIcon01.png" />
     <Content Include="Image\SC9L20115\ChipIcon02.png" />
     <Content Include="Image\SC9L20115\SettingIcon.png" />
+    <Content Include="Image\SC9L20218\pop.png" />
     <Content Include="Image\SC9L20218\scheduleBox.png" />
     <Content Include="Image\SC9L20218\scheduleNumber.png" />
     <Content Include="Image\SC9L20218\search.png" />

@@ -22,6 +22,8 @@ body {
 .popupMain {
   margin: 0;
   padding: 0;
+  width: 1920px;
+  height: 1080px;
 }
 
 .page-header {
@@ -235,6 +237,67 @@ body {
   background:#4a4a4a;
 }
 
+
+/* 特急確認画面 */
+#pop-express {
+  background-image: url(../Image/SC9L20218/pop.png);
+  width:501px;
+  height:362px;
+  top:350px;
+  left:710px;
+  position:absolute;
+  z-index:600;
+  display:none;
+}
+.pop-express-header {
+  height: 34px;
+  width: 100%;
+}
+
+.pop-express-close {
+  position: absolute;
+  background-image: url("../Image/close.png");
+  background-size: 100% 100%;
+  width: 34px;
+  height: 34px;
+  margin-top: 7.5px;
+  margin-left: 459.5px;
+  cursor: pointer;
+}
+
+.pop-express-title {
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  width: 100%;
+}
+
+.pop-express-message {
+  text-align: center;
+  width: 100%;
+  height: 223px;
+  padding-top: 101px;
+  font-size: 32px;
+}
+.pop-express-button-frame {
+  position: absolute;
+  text-align: center;
+  height: 50px;
+  width: 100%;
+}
+.pop-express-button {
+  background: none;
+  border: none;
+  background-image: url(../Image/button_blue.png);
+  background-size: 100% 100%;
+  width: 203px;
+  height: 46px;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+}
+
+
 /*タイトルバー*/
 .resultTitle {
   height: 60px;
@@ -351,6 +414,12 @@ body {
 .resultExpress {
   width: 180px;
 }
+.resultCdVcl {
+  display: none;
+}
+.resultRttId {
+  display: none;
+}
 .expressBlue {
   width: 152px;
   height: 76px;
@@ -359,6 +428,7 @@ body {
   background-image: url("../image/button_blue.png");
   background-size: 100% 100%;
   color: #fff;
+  margin-top: 6px;
   font-size: 35px;
   font-weight: bold;
 }
@@ -370,6 +440,7 @@ body {
   background-image: url("../image/SC9L20218/button_yellow.png");
   background-size: 100% 100%;
   color: #fff;
+  margin-top: 6px;
   font-size: 35px;
   font-weight: bold;
 }

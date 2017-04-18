@@ -36,6 +36,11 @@ SC9L20218.noSeiriNo = '';
 SC9L20218.searchFlag = 1;
 
 /**
+ * 選択されている行
+ */
+SC9L20218.selectedRow = null;
+
+/**
  * CSVファイルを出力します。
  */
 SC9L20218.csv = function() {
@@ -110,20 +115,9 @@ SC9L20218.reloadList = function() {
       $('.resultDetail div').click(function() {
         SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
       });
-      // オーバーレイ
-      $('#overlay').click(function() {
-        $('#popup').hide();
-        $('#overlay').hide();
-      });
       // 特急
       $('.expressBlue').click(function() {
-        // ダミー処理
-        if ($(this).prop('disabled')) {
-          return;
-        }
-        $(this).prop('disabled', true);
-        $(this).addClass('expressYellow');
-        $(this).removeClass('expressBlue');
+        SC9L20218.popupExpress($(this).parents(".resultDetail"));
         return false;
       });
 
@@ -213,6 +207,61 @@ SC9L20218.CommaToNewLine = function(str) {
   return text;
 }
 
+/**
+ * 特急確認画面を表示します。
+ * @param {Element} row - 選択された行
+ */
+SC9L20218.popupExpress = function(row) {
+  SC9L20218.selectedRow = row;
+  $('#overlay').show();
+  $('#pop-express').show();
+};
+
+/**
+ * 特急確認画面でキャンセル
+ */
+SC9L20218.popupExpressCancel = function() {
+  SC9L20218.selectedRow = null;
+  $('#overlay').hide();
+  $('#pop-express').hide();
+};
+
+/**
+ * 特急確認画面でOK
+ */
+SC9L20218.popupExpressOk = function() {
+  $('#overlay').hide();
+  $('#pop-express').hide();
+  SC9L20218.showLoading();
+  var cdVcl = SC9L20218.selectedRow.find(".resultCdVcl").text();
+  var rttId = SC9L20218.selectedRow.find(".resultRttId").text();
+  $.ajax({
+    type: 'POST',
+    url: SC9L20218.controllerPath + '/Express',
+    data: {
+      'kaisyaCd': SC9L20218.kaisyaCd,
+      'tenpoCd': SC9L20218.tenpoCd,
+      'cdVcl': cdVcl,
+      'rttId': rttId
+    },
+    success: function(msg) {
+      if (msg == 'OK') {
+        SC9L20218.hideLoading();
+        SC9L20218.reload();
+      } else {
+        console.error(msg);
+        alert('特急対応に失敗: ' + msg);
+        SC9L20218.hideLoading();
+      }
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      alert('特急対応に失敗: ' + SC9L20218.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L20218.hideLoading();
+    }
+  });
+};
+
 $(function() {
   /**
    * 名前
@@ -266,27 +315,26 @@ $(function() {
   $('.resultDetail div').click(function() {
     SC9L20218.popupRyuiGoyomei($(this).parents(".resultDetail"));
   });
+
+  // 特急
+  $('.expressBlue').click(function() {
+    SC9L20218.popupExpress($(this).parents(".resultDetail"));
+    return false;
+  });
+  // 特急確認画面でキャンセル
+  $('.pop-express-cancel').click(function() {
+    SC9L20218.popupExpressCancel();
+  });
+  // 特急確認画面でOK
+  $('.pop-express-ok').click(function() {
+    SC9L20218.popupExpressOk();
+  });
+
   // オーバーレイ
   $('#overlay').click(function() {
     $('#popup').hide();
+    $('#pop-express').hide();
     $('#overlay').hide();
-  });
-  // 特急
-  $('.expressBlue').click(function() {
-    // ダミー処理
-    if ($(this).prop('disabled')) {
-      return;
-    }
-    $(this).prop('disabled', true);
-    $(this).addClass('expressYellow');
-    $(this).removeClass('expressBlue');
-    return false;
-  });
-  /**
-   * 閉じる
-   */
-  $('#popupCancel').click(function() {
-    SC9L20218.close();
   });
 
   /**

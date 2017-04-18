@@ -129,5 +129,32 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             return PartialView("_Detail", Model);
         }
+
+        public string Express(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal rttId)
+        {
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cdVcl:{2}, rttId:{3}",
+                kaisyaCd, tenpoCd, cdVcl, rttId));
+            var watch = Stopwatch.StartNew();
+
+            string message = "OK";
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20218");
+
+            try
+            {
+                l0Context.Start();
+                // TODO: 特急処理用APIを呼ぶ
+                l0Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex);
+                message = ex.Message;
+                l0Context.Abort();
+            }
+
+            return message;
+        }
     }
 }

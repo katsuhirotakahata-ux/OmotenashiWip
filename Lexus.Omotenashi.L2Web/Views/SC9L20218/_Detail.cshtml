@@ -1,22 +1,5 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20218Model
 
-<div id="overlay"></div>
-
-<div id="popup">
-  <div class="consideration">
-    <h2 class="ttl-consideration">留意事項</h2>
-    <div class="list-border">
-      <div class="chip-consideration"></div>
-    </div>
-  </div>
-  <div class="order">
-    <h2 class="ttl-order">ご用命</h2>
-    <div class="list-border">
-      <div class="chip-order"></div>
-    </div>
-  </div>
-</div>
-
 <div class="searchResultHeader">
   <div class="resultTitle">
     <div class="resultTitleName">洗車一覧ボード</div>
@@ -108,6 +91,8 @@
             }
           }
         </div>
+        <div class="resultCdVcl">@item.cdVcl</div>
+        <div class="resultRttId">@item.rttId</div>
       </div>
     }
 

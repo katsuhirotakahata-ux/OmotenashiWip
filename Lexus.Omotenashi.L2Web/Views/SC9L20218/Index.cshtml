@@ -21,6 +21,8 @@
   <script>
     $(function() {
       SC9L20218.controllerPath = "@Url.Content("~/SC9L20218")";
+      SC9L20218.kaisyaCd = "@Model.KaisyaCd";
+      SC9L20218.tenpoCd = "@Model.TenpoCd";
     });
   </script>
 
@@ -84,7 +86,35 @@
   </div>
   <!-- End MainArea -->
 
+  <!-- オーバーレイ -->
+  <div id="overlay"></div>
 
+  <!-- 留意事項・ご用命画面 -->
+  <div id="popup">
+    <div class="consideration">
+      <h2 class="ttl-consideration">留意事項</h2>
+      <div class="list-border">
+        <div class="chip-consideration"></div>
+      </div>
+    </div>
+    <div class="order">
+      <h2 class="ttl-order">ご用命</h2>
+      <div class="list-border">
+        <div class="chip-order"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 特急確認画面 -->
+  <div id="pop-express">
+    <div class="pop-express-close pop-express-cancel"></div>
+    <div class="pop-express-title">確認</div>
+    <div class="pop-express-message">特急にしてよろしいですか？</div>
+    <div class="pop-express-button-frame">
+      <button class="pop-express-button pop-express-cancel">キャンセル</button>
+      <button class="pop-express-button pop-express-ok">OK</button>
+    </div>
+  </div>
 
 </body>
 </html>
