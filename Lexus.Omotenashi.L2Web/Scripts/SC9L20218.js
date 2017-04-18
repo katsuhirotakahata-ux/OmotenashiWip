@@ -118,14 +118,12 @@ SC9L20218.reloadList = function() {
       // 名前
       $('#resultSearchName').click(function() {
         SC9L20218.searchFlag = 1;
-        $(this).prop('disabled', true);
-        $('#resultSearchNumber').prop('disabled', false);
+        SC9L20218.setSearch();
       });
       // 車番
       $('#resultSearchNumber').click(function() {
         SC9L20218.searchFlag = 2;
-        $(this).prop('disabled', true);
-        $('#resultSearchName').prop('disabled', false);
+        SC9L20218.setSearch();
       });
       // 検索
       $('#resultSearchEnter').click(function() {
@@ -242,11 +240,31 @@ SC9L20218.search = function() {
   if (SC9L20218.searchFlag == 1) {
     // 名前検索
     SC9L20218.knOkyakuseum = text;
+    SC9L20218.noSeiriNo = '';
     SC9L20218.reload();
   } else if (SC9L20218.searchFlag == 2) {
     // 車番検索
+    SC9L20218.knOkyakuseum = '';
     SC9L20218.noSeiriNo = text;
     SC9L20218.reload();
+  }
+}
+/***
+ * 検索表示
+ */
+SC9L20218.setSearch = function() {
+  if (SC9L20218.searchFlag == 1) {
+    // 名前
+    SC9L20218.noSeiriNo = '';
+    $('#resultSearchText').val('');
+    $('#resultSearchName').prop('disabled', true);
+    $('#resultSearchNumber').prop('disabled', false);
+  } else if (SC9L20218.searchFlag == 2) {
+    // 車番
+    SC9L20218.knOkyakuseum = '';
+    $('#resultSearchText').val('');
+    $('#resultSearchNumber').prop('disabled', true);
+    $('#resultSearchName').prop('disabled', false);
   }
 }
 /***
@@ -388,16 +406,14 @@ $(function() {
    */
   $('#resultSearchName').click(function() {
     SC9L20218.searchFlag = 1;
-    $(this).prop('disabled', true);
-    $('#resultSearchNumber').prop('disabled', false);
+    SC9L20218.setSearch();
   });
   /**
    * 車番
    */
   $('#resultSearchNumber').click(function() {
     SC9L20218.searchFlag = 2;
-    $(this).prop('disabled', true);
-    $('#resultSearchName').prop('disabled', false);
+    SC9L20218.setSearch();
   });
   /**
    * 検索
