@@ -123,35 +123,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
                     {
+
                         // 洗車
+                        // 引渡予定時間取得
+                        string ddSgyoed = row["DD_SGYOED"].ToString();
+                        string tmSgyoed = row["TM_SGYOED"].ToString();
 
-                        // 待ち時間取得
-                        int washWaitTime = this.ServiceContext.VehicleWash.GetWashWaitTime(row["CD_KAISYA"].ToString(), row["CD_TENPO"].ToString());
-
-                        if (washWaitTime > 0)
+                        if (!string.IsNullOrWhiteSpace(ddSgyoed) && !string.IsNullOrWhiteSpace(tmSgyoed))
                         {
-                            StringBuilder washWaitTimeStr = new StringBuilder();
-
-                            int hour = 0;
-                            if(washWaitTime >= 60){
-                                hour = washWaitTime / 60;
-                            }
-                            int min = washWaitTime - (hour * 60);
-
-                            if (hour > 0)
+                            string dtYoyaku = row["DT_YOYAKU"].ToString();
+                            if (dtYoyaku == ddSgyoed)
                             {
-                                washWaitTimeStr.Append(hour).Append("時間");
+                                // 予約日（現在日）と作業終了年月日が同じ場合、時刻のみ表示
+                                detail.DtHkyotei = tmSgyoed.Substring(0, 2) + ":" + tmSgyoed.Substring(2, 2);
                             }
-                            if (min > 0)
+                            else
                             {
-                                washWaitTimeStr.Append(min).Append("分");
+                                // 予約日（現在日）と作業終了年月日が異なる場合、日付と時刻を表示
+                                var dtSgyoed = DateTime.ParseExact(ddSgyoed + tmSgyoed, "yyyyMMddHHmm", null);
+                                detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
                             }
-
-                            detail.WashWaitTime = washWaitTimeStr.ToString();
-                        }
-                        else
-                        {
-                            detail.WashWaitTime = "0分";
                         }
                     }
                     detailList.Add(detail);
