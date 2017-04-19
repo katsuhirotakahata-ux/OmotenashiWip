@@ -80,12 +80,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 予約情報取得（受付完了前）
         /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="targetDate">対象日付(YYYYMMDD)</param>
         /// <param name="dtKenti">検知日時（予約がない場合用）(HH24:MI)</param>
         /// <returns>予約情報</returns>
-        public DataTable GetReservation(string vclCd, string cstmrCd, string targetDate, string dtKenti)
+        public DataTable GetReservation(string kaisyaCd, string tenpoCd, string vclCd, string cstmrCd, string targetDate, string dtKenti)
         {
             DataTable dt = new DataTable();
 
@@ -112,13 +114,17 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL107V");
                 sb.AppendLine("WHERE");
-                sb.AppendLine("      CD_VCL = :CD_VCL");
+                sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine("  AND CD_VCL = :CD_VCL");
                 sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
                 sb.AppendLine("  AND DT_RAITEN = :DT_RAITEN");
                 sb.AppendLine("ORDER BY");
                 sb.AppendLine("  CD_MOKUTEKI");
 
                 // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_VCL", vclCd);
                 command.Add(":CD_CSTMR", cstmrCd);
                 command.Add(":DT_RAITEN", targetDate);

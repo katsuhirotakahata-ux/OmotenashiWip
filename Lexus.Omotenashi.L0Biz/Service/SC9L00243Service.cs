@@ -31,9 +31,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 予約情報を取得する
         /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>予約情報モデル</returns>
-        public SC9L00243Reservation GetReservationInfo(decimal rttCd)
+        public SC9L00243Reservation GetReservationInfo(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
 
             SC9L00243Reservation reservation = new SC9L00243Reservation();
@@ -93,6 +95,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 未処理・お出迎え中（受付完了前）
                 reservationData = this.DbContext.SC9L00243Repository.GetReservation(
+                    kaisyaCd, tenpoCd,
                     GetTableData(notifyVisitData, "CD_VCL"),
                     GetTableData(notifyVisitData, "CD_CSTMR"),
                     DateTime.Now.ToString("yyyyMMdd"), reservation.TmComstore);

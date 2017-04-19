@@ -1401,6 +1401,8 @@ SC9L00228.initDataOpportunity = function (data) {
             });
         });
 
+        $(".carGrade ul li.selected").click();
+
     });
 };
 

@@ -16,12 +16,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 予約情報取得（受付完了前）
         /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="targetDate">対象日付(YYYYMMDD)</param>
         /// <param name="dtKenti">検知日時（予約がない場合用）(HH24:MI)</param>
         /// <returns>予約情報</returns>
-        DataTable GetReservation(string vclCd, string cstmrCd, string targetDate, string dtKenti);
+        DataTable GetReservation(string kaisyaCd, string tenpoCd, string vclCd, string cstmrCd, string targetDate, string dtKenti);
 
         /// <summary>
         /// 予約情報取得（受付完了後）

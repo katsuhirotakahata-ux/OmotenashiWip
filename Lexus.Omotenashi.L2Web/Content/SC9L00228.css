@@ -579,7 +579,7 @@ body {
 .infoArea {
     font-size: 20px;
     text-align: center;
-    width: 100%;
+    width: 865px;
     height: 280px;
     margin-top:10px;
 }
@@ -617,29 +617,37 @@ body {
     .carName ul li,
     .carGrade ul li,
     .carColor ul li {
+        width: 250px;
+        height: 43px;
+        float:left;
+    }
+
+    .carName ul li div,
+    .carGrade ul li div,
+    .carColor ul li div {
         text-align: center;
         width: 230px;
         height: 38px;
         line-height: 38px;
+        margin: 0 auto;
         background-color: #ccd3db;
-        margin: 5px 10px 5px 10px;
         border: 2px solid #ffffff;
 	    white-space: nowrap;
 	    overflow: hidden;
 	    text-overflow: ellipsis;
     }
 
-.selected {
+.selected div{
     color: #00cc00;
     background-color: #ffffff !important;
     font-weight:bolder;
 }
-.carColor ul li.selected,
-.carGrade ul li.selected {
+.carColor ul li.selected div,
+.carGrade ul li.selected div {
     -moz-box-shadow: 5px 5px 5px #a5a5a5;
     box-shadow: 5px 5px 5px #a5a5a5;
 }
-.carColor ul li.selected {
+.carColor ul li.selected div {
     color: #000000;
 }
 
@@ -672,15 +680,15 @@ body {
 }
 
 .DisCarName {
-    width:300px !important;
+    width:340px !important;
 }
 
 .DisCarGrade {
-    width:500px !important;
+    width:480px !important;
 }
 
 .DisCsarColor {
-    width:500px !important;
+    width:480px !important;
 }
 
 .DisDelBtn {

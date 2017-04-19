@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.VclCd = this.Model.DetailCommonHeader.CdVcl;
 
                 // 予約情報取得
-                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(this.Model.CdRtt);
+                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt);
                 this.Model.Reservation.ModeM = this.Model.ModeM;
 
                 // 来店者情報取得
@@ -327,7 +327,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
                 // 予約情報取得
-                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(cdRtt);
+                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
 
                 // 目的動作モード:編集モード
                 this.Model.Reservation.ModeM = MODE_EDIT;
