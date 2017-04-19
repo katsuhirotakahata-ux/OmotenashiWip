@@ -210,6 +210,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: default;
 }
 
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-left_active {
@@ -224,6 +225,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
 }
 
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-center {
@@ -239,6 +241,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: default;
 }
 
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-center_active {
@@ -254,6 +257,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
 }
 
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right {
@@ -269,6 +273,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: default;
 }
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right_active {
 	float: left;
@@ -283,6 +288,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
 }
 
 
