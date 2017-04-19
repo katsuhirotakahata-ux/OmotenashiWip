@@ -490,6 +490,7 @@ body {
   border-bottom-width: 2px;
   background-color: rgb(235, 235, 235);
   color: #000;
+  cursor: default;
   position: absolute;
 }
 
@@ -510,6 +511,10 @@ body {
 .filterDetail input {
   width: 20px;
   height: 20px;
+  cursor: pointer;
+}
+.filterDetail label {
+  cursor: pointer;
 }
 .filterButton {
   border-color: #aaa;
@@ -526,6 +531,7 @@ body {
   background-image: url("../image/button_blue.png");
   background-size: 100% 100%;
   color: #fff;
+  cursor: pointer;
   font-size: 22px;
 }
 .filterCancel {

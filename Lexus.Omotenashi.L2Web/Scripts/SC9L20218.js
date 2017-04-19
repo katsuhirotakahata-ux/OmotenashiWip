@@ -259,7 +259,7 @@ SC9L20218.reloadFilter = function(target) {
       text = $(element).text();
     }
     var flag = true;
-    var filter = '<div><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</div>';
+    var filter = '<div><label><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</label></div>';
     $(filterList).each(function(index, element) {
       if (element == filter) {
         flag = false;
