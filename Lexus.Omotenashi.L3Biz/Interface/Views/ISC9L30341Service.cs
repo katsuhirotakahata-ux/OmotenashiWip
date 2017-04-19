@@ -35,7 +35,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="prevTAreaCd">移動元エリアコード</param>
         /// <returns>処理結果</returns>
         int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va);
-        //int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
 
         /// <summary>
         /// PUSH通知番号の取得
@@ -60,5 +59,11 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
         int CancelWash(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 外出エリアのエリアコード、フロアコード取得
+        /// </summary>
+        /// <returns></returns>
+        OutTAreaCode GetOutTenpo(CommonParameter cp);
     }
 }

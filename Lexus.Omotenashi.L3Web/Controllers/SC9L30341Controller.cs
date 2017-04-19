@@ -193,37 +193,42 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="dstTArea">移動先エリアID</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetVisitorMove(string rttid, string chipNo, string dstTArea)
+        public ActionResult SetMoveVisitor(string rttid, string chipNo, string dstTArea, string dstTFloor)
         {
             Log.Trace(CommonParam.TraceStart("SetVisitorMove"));
 
             int ret = -ReturnCode.ERR_MODULE;
-
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-            
             decimal rtt = 0;
             decimal chipno = 0;
+
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            OutTAreaCode outTenpoData = null;
+            
 
             try
             {
                 rtt = decimal.Parse(rttid);
                 chipno = decimal.Parse(chipNo);
+
                 // トランザクション処理の開始
                 this.Context.Start();
 
-                var va = new VisitorAreaInfo();
-                va.RttCd = decimal.Parse(rttid);
-                va.ChipNo = Int32.Parse(chipNo);
-                va.TAreaCd = dstTArea;
-                va.TSijiFlag = false;
-                
+                var va = new VisitorAreaInfo()
+                {
+                    RttCd = decimal.Parse(rttid),
+                    ChipNo = Int32.Parse(chipNo),
+                    TAreaCd = dstTArea,
+                    TSijiFlag = false,
+                };
+
+                // 外出戻り客時のエリア移動処理
                 ret = Context.SC9L30341.ReturnVisitor(CommonParam, va);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Return prevTArea[{0}] -> nextTArea[{1}]", "外出", dstTArea)));
 
+                outTenpoData = Context.SC9L30341.GetOutTenpo(CommonParam);
 
                 // コミット
                 this.Context.Success();
-
             }
             catch (ArgumentException ex)
             {
@@ -234,6 +239,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 this.Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+            }
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // 人エリア移動通知
+                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.CommonParam, rtt, chipno, outTenpoData.CdTFloor, outTenpoData.CdTArea, dstTFloor, dstTArea, "");
+
+                // 顧客情報更新通知
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), dstTArea, "");
             }
 
             return Json(ret);

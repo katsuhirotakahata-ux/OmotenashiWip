@@ -132,9 +132,34 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string CdSttsWork { get; set; }
 
         /// <summary>
-        /// 初期行先エリアコード
+        /// 戻り時店内エリアコード
         /// </summary>
         [Column("CD_TAREA_SHOKI")]
         public string CdTAreaShoki { get; set; }
+
+        /// <summary>
+        /// 戻り時フロアコード
+        /// </summary>
+        [Column("CD_TFLOOR")]
+        public string CdTFloor { get; set; }
+    }
+
+
+    /// <summary>
+    /// 外出エリア情報
+    /// </summary>
+    public class SC9L30341_TENPO_OUT_DTO
+    {
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        [Column("CD_TFLOOR")]
+        public string CdTFloor { get; set; }
     }
 }

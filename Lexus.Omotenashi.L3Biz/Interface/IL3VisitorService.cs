@@ -75,14 +75,5 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <returns></returns>
         int SetWorkCompleteStatus(string funcId, CommonParameter cp, decimal rttId, string delay, string report);
 
-        /// <summary>
-        /// 外出エリアコード取得
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cp"></param>
-        /// <param name="area"></param>
-        /// <returns></returns>
-        Lexus.Omotenashi.L3Biz.Models.SC9L30341Model.OutTAreaCode GetOutTAreaCode(string funcId, CommonParameter cp);
-
     }
 }

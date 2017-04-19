@@ -149,7 +149,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ret;
         }
 
-
         /// <summary>
         /// 外出戻り客　エリア移動
         /// </summary>
@@ -158,10 +157,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns>処理結果</returns>
         public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va)
         {
-
-            //対象店舗の外出エリア情報を取得
-            var orgCodes = ServiceContext.L3Visitor.GetOutTAreaCode(FUNC_ID, cp);
-
             CommonKey ck = new CommonKey();
             ck.KaisyaCd = cp.cdKaisya;
             ck.TenpoCd = cp.cdTenpo;
@@ -171,17 +166,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             return ret;
         }
-        //public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
-        //{
-        //    CommonKey ck = new CommonKey();
-        //    ck.KaisyaCd = cp.cdKaisya;
-        //    ck.TenpoCd = cp.cdTenpo;
-        //
-        //    cp.TraceProgress("MoveVisitorSet");
-        //    var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
-        //
-        //    return ret;
-        //}
 
         /// <summary>
         /// PUSH通知番号の取得
@@ -198,6 +182,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
+        }
+
+        /// <summary>
+        /// 外出エリアのエリアコード、フロアコード取得
+        /// </summary>
+        /// <returns></returns>
+        public OutTAreaCode GetOutTenpo(CommonParameter cp) 
+        {
+            OutTAreaCode outTenpoData = new OutTAreaCode();
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetOutTenpo"));
+            SC9L30341_TENPO_OUT_DTO outTenpoDTO = this.DbContext.SC9L30341.GetOutTenpo(cp.cdKaisya, cp.cdTenpo);
+
+            outTenpoData.CdTArea = outTenpoDTO.CdTArea;
+            outTenpoData.CdTFloor = outTenpoDTO.CdTFloor;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+
+            return outTenpoData;
         }
 
         #endregion

@@ -151,38 +151,20 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string CdTAreaShoki { get; set; }
 
-        }
-
-        /// <summary>
-        /// 外出エリア情報
-        /// </summary>
-        public class OutTAreaCode
-        {
             /// <summary>
-            /// 会社エリア
-            /// </summary>
-            public string CdKaisya { get; set; }
-
-            /// <summary>
-            /// 店舗コード
-            /// </summary>
-            public string CdTenpo { get; set; }
-
-            /// <summary>
-            /// 店内エリアコード
-            /// </summary>
-            public string CdTArea { get; set; }
-
-            /// <summary>
-            /// 店内エリア区分
-            /// </summary>
-            public string KbTArea { get; set; }
-
-            /// <summary>
-            /// フロアコード
+            /// 戻り時フロアコード
             /// </summary>
             public string CdTFloor { get; set; }
 
+            ///// <summary>
+            ///// 外出エリアコード
+            ///// </summary>
+            //public string CdTAreaOut { get; set; }
+
+            ///// <summary>
+            ///// 外出フロアコード
+            ///// </summary>
+            //public string CdTFloorOut { get; set; }
         }
 
         /// <summary>
@@ -228,8 +210,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdNoGyotai   = visitor.CdNoGyotai;
                     data.NoNoseiri    = visitor.NoNoseiri;
                     data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
-                    data.MjUmokuteki = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
+                    data.MjUmokuteki  = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
                     data.CdTAreaShoki = visitor.CdTAreaShoki;
+                    data.CdTFloor     = visitor.CdTFloor;
 
                     DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
                     data.MjSttsWork    = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdSttsWork != CD_STTSWORK.MAINTENANCE_COMPLETE) ? "作業遅延"
@@ -237,14 +220,31 @@ namespace Lexus.Omotenashi.L3Biz.Models
                                        : ConvUtil.GetWorkStatusText(visitor.CdUmokuteki, visitor.CdSttsWork);
                     data.MjSttsWork    = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
 
+
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
             }
         }
-
         #endregion
 
     }
+
+    /// <summary>
+    /// 外出エリア情報
+    /// </summary>
+    public class OutTAreaCode
+    {
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string CdTFloor { get; set; }
+    }
+
 
 }

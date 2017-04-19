@@ -120,9 +120,13 @@ var app = {
              * 移動先エリアコード
              * @type {number}
              */
-            tAreaShokiCd: ''
-
-        },
+            tAreaShokiCd: '',
+            /**
+             * 移動先フロアコード
+             * @type {number}
+             */
+            tFloorShokiCd: '',
+},
 
     }
 
@@ -225,7 +229,8 @@ var app = {
             L30341Model.SelectVisitor.cdRtt = $(this).attr("rttid");
             L30341Model.SelectVisitor.chipNo = $(this).attr("chipNo");
             L30341Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
-            L30341Model.SelectVisitor.tAreaShokiCd = $(this).attr("tAreaShokiCd")
+            L30341Model.SelectVisitor.tAreaShokiCd = $(this).attr("tAreaShokiCd");
+            L30341Model.SelectVisitor.tFloorShokiCd = $(this).attr("tfloorCd");
 
             $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
             $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
@@ -375,7 +380,8 @@ var app = {
                 {
                     rttid: L30341Model.SelectVisitor.cdRtt,
                     chipNo: L30341Model.SelectVisitor.chipNo,
-                    dstTArea: L30341Model.SelectVisitor.tAreaShokiCd
+                    dstTArea: L30341Model.SelectVisitor.tAreaShokiCd,
+                    dstTFloor: L30341Model.SelectVisitor.tFloorShokiCd,
                 },
                 function (data, textStatus, xhr) {
                     if (data != "0") {
