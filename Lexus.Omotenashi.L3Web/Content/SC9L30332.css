@@ -155,7 +155,7 @@
 /**************/
 #scArea {
     height: 700px;
-    width: 260px;
+    width: 265px;
     position:absolute;
     top:165px;
     right: -240px;
@@ -175,7 +175,7 @@
     top: 0;
     left: 0;
     height:40px;
-    width: 260px;
+    width: 265px;
     z-index:10;
     background-image:url(../Image/SC9L30332/SCtitle.png);
     background-size: cover;
@@ -216,7 +216,7 @@
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     /*position:absolute;*/
     height:650px;
-    width:280px;
+    width:282px;
     padding-right: 5px;
     /*background-color:#575757;*/
     margin-top:-688px;
