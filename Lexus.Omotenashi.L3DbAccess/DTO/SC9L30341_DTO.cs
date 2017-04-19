@@ -42,6 +42,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string TMUmodori { get; set; }
 
         /// <summary>
+        /// 引渡予定年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHYotei { get; set; }
+
+        /// <summary>
+        /// 引渡予定時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmHYotei { get; set; }
+
+        /// <summary>
         /// 使用者カナ姓
         /// </summary>
         [Column("KN_SIYOSEI")]

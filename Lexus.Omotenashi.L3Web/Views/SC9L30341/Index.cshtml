@@ -18,9 +18,12 @@
 @section scripts {
     
     <script src="@Url.Content("~/Scripts/Common.js")"></script>
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/L3Common2.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30341.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L00243.js")"></script>
+
+    @Scripts.Render("~/bundles/jqueryui")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
 
     @Scripts.Render("~/bundles/PushNotify")

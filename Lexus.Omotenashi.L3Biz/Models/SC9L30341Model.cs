@@ -9,6 +9,8 @@ using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;
+using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
+using CD_STTSWORK = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_STTSWORK;
 
 
 namespace Lexus.Omotenashi.L3Biz.Models
@@ -226,10 +228,15 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdNoGyotai   = visitor.CdNoGyotai;
                     data.NoNoseiri    = visitor.NoNoseiri;
                     data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
-                    data.MjUmokuteki  = visitor.MjUmokuteki;
-                    data.MjSttsWork   = ConvUtil.GetWorkStatusText(visitor.CdUmokuteki, visitor.CdSttsWork);
-                    data.MjSttsWork   = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
+                    data.MjUmokuteki = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
                     data.CdTAreaShoki = visitor.CdTAreaShoki;
+
+                    DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
+                    data.MjSttsWork    = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdSttsWork != CD_STTSWORK.MAINTENANCE_COMPLETE) ? "作業遅延"
+                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdSttsWork != CD_STTSWORK.WASH_COMPLETE) ? "作業遅延"
+                                       : ConvUtil.GetWorkStatusText(visitor.CdUmokuteki, visitor.CdSttsWork);
+                    data.MjSttsWork    = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
+
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();

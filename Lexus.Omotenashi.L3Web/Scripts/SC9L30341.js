@@ -183,7 +183,7 @@ var app = {
                 else {
                     L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
-                            var cancel = L3Common.post(L30341Model.Setting.Action.CANCEL_WASH,
+                            var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
                                 {
                                     rttId: L30341Model.SelectVisitor.cdRtt
                                 })
