@@ -857,6 +857,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
             }
 
+            // TVWL313Tを更新
             cnt = DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatusDB, cdSyain, statusFlg);
             if (cnt == 0)
             {
@@ -870,7 +871,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                " statusFlg:" + statusFlg);
             }
 
-            DbContext.VehicleWash.UpdateCarStatusWork(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus);
+            var dto = DbContext.VehicleWash.GetWashReserv(cdKaisya, cdTenpo, cdVcl, rttId);
+            var isService = dto.KbReserv == L3Constant.DB.KB_RESERV.RESERV; // サービス予約フラグ
+            if (isService && cdStatus == L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE)
+            {
+                // サービス予約の場合は車両ステータスは作業完了にしない
+            }
+            else
+            {
+                // TVWL306Tを更新
+                DbContext.VehicleWash.UpdateCarStatusWork(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus);
+            }
 
             return cnt;
         }

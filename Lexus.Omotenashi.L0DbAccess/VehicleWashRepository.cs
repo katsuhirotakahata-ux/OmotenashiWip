@@ -1770,6 +1770,45 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
+        /// <summary>
+        /// 洗車予約情報取得
+        /// </summary>
+        public TVWL315T_DTO GetWashReserv(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
 
+                sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
+                sb.AppendLine(" SELECT NO_WASH                  ");
+                sb.AppendLine("   FROM TVWL315T                 ");
+                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO  ");
+                sb.AppendLine("    AND CD_VCL      = :CD_VCL    ");
+                if (rttId.HasValue)
+                {
+                    sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
+                    cmd.Add(":CD_RTT", rttId);
+                }
+                sb.AppendLine("    AND KB_DELETE   = :notDel    ");
+
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_VCL", cdVcl);
+                cmd.Add(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.CommandText = sb.ToString();
+                Fill(dt, cmd);
+
+                if (dt.Rows.Count > 0)
+                {
+                    var dto = new TVWL315T_DTO();
+                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                    return dto;
+                }
+
+                return null;
+            }
+        }
     }
 }
