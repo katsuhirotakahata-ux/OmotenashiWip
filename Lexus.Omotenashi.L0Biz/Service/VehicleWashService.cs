@@ -874,7 +874,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var dtoWorkActual = DbContext.VehicleWash.GetWashReserv(cdKaisya, cdTenpo, cdVcl, rttId);
             var isService = dtoWorkActual.KbReserv == L3Constant.DB.KB_RESERV.RESERV; // サービス予約フラグ
             var dtoVehicleStatus = DbContext.VehicleWash.GetVehicleStatus(cdKaisya, cdTenpo, cdVcl, rttId);
-            if (isService && dtoVehicleStatus.cdSagyoStatus == L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE)
+            if (isService && dtoVehicleStatus.cdSagyoStatus == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
             {
                 // サービス予約の場合に、既にSMBから完了されていた時
                 // 作業ステータスが巻き戻ってしまう為、更新しない
