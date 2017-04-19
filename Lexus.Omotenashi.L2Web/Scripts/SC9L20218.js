@@ -237,31 +237,15 @@ SC9L20218.setSearch = function() {
  * フィルター作成
  */
 SC9L20218.createFilter = function(target) {
-  var filterList = new Array();
-  $('.resultDetail ' + target).each(function(index, element) {
-    var text = $(element).find('.resultMatigaisyutsuItem').eq(0).text();
-    if (!text) {
-      text = $(element).text();
-    }
-    var flag = true;
-    var filter = '<div><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</div>';
-    $(filterList).each(function(index, element) {
-      if (element == filter) {
-        flag = false;
-      }
-    });
-    if (flag) {
-      filterList.push(filter);
-    }
-  });
-  // 作成
+  // フィルターの枠を作成
   $('.resultHead ' + target).append('<div class="resultFilter"></div>');
   $(target + ' .resultFilter').append('<div class="filterDetail"></div>');
   $(target + ' .resultFilter').append('<div class="filterButton"></div>');
-  $(target + ' .filterDetail').append(filterList);
   $(target + ' .filterButton').append('<input class="filterCancel" type="button" value="キャンセル" />');
   $(target + ' .filterButton').append('<input class="filterEnter" type="button" value="OK" />');
   $('.resultFilter').hide();
+  // フィルターの内容を作成
+  SC9L20218.reloadFilter(target);
 };
 
 /***
@@ -270,13 +254,9 @@ SC9L20218.createFilter = function(target) {
 SC9L20218.reloadFilter = function(target) {
   var filterList = new Array();
   $('.resultDetail ' + target).each(function(index, element) {
-    var text = $(element).text();
-    var textList = text.split('\n');
-    for (var i = 0; i < textList.length; i++) {
-      if (textList[i]) {
-        text = textList[i];
-        break;
-      }
+    var text = $(element).find('.resultMatigaisyutsuItem').eq(0).text();
+    if (!text) {
+      text = $(element).text();
     }
     var flag = true;
     var filter = '<div><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</div>';

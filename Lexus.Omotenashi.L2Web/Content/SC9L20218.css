@@ -379,6 +379,10 @@ body {
   background-color: #000;
   color: #fff;
 }
+  .resultHead > div.resultMokuteki,
+  .resultHead > div.resultMatigaisyutsu {
+    cursor: pointer;
+  }
   .resultHead > div.resultRyuiGoyomei {
     line-height: 45px;
   }
