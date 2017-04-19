@@ -197,5 +197,30 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Log.Trace(LogUtil.FuncTraceTimeEnd(funcId, UserId));
             return ReturnCode.SUCCESS;
         }
+
+
+        /// <summary>
+        /// 外出エリアコード取得
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public Lexus.Omotenashi.L3Biz.Models.SC9L30341Model.OutTAreaCode GetOutTAreaCode(string funcId, CommonParameter cp)
+        {
+            
+            var area = new Lexus.Omotenashi.L3Biz.Models.SC9L30341Model.OutTAreaCode();
+
+            foreach (TenpoAreaM_DTO row in DbContext.Visitor.GetOutTAreaCode(cp.cdKaisya, cp.cdTenpo))
+            {
+                area.CdKaisya = row.CdKaisya;
+                area.CdTenpo = row.CdTenpo;
+                area.CdTArea = row.CdTarea;
+                area.KbTArea = row.KbTarea;
+
+            }
+
+            return area;
+        }
+
     }
 }

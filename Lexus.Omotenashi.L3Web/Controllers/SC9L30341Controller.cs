@@ -186,6 +186,60 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 外出戻り客　店内エリア移動
+        /// </summary>
+        /// <param name="rttid">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <param name="dstTArea">移動先エリアID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetVisitorMove(string rttid, string chipNo, string dstTArea)
+        {
+            Log.Trace(CommonParam.TraceStart("SetVisitorMove"));
+
+            int ret = -ReturnCode.ERR_MODULE;
+
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            
+            decimal rtt = 0;
+            decimal chipno = 0;
+
+            try
+            {
+                rtt = decimal.Parse(rttid);
+                chipno = decimal.Parse(chipNo);
+                // トランザクション処理の開始
+                this.Context.Start();
+
+                var va = new VisitorAreaInfo();
+                va.RttCd = decimal.Parse(rttid);
+                va.ChipNo = Int32.Parse(chipNo);
+                va.TAreaCd = dstTArea;
+                va.TSijiFlag = false;
+                
+                ret = Context.SC9L30341.ReturnVisitor(CommonParam, va);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Return prevTArea[{0}] -> nextTArea[{1}]", "外出", dstTArea)));
+
+
+                // コミット
+                this.Context.Success();
+
+            }
+            catch (ArgumentException ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+            }
+
+            return Json(ret);
+        }
+
+        /// <summary>
         /// 退店登録
         /// </summary>
         /// <param name="id"></param>

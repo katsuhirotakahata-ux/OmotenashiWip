@@ -28,6 +28,16 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         int RegistOutside(CommonParameter cp, RegistOutside ro);
 
         /// <summary>
+        /// 外出戻り客　エリア移動
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="va">外出戻り客情報</param>
+        /// <param name="prevTAreaCd">移動元エリアコード</param>
+        /// <returns>処理結果</returns>
+        int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va);
+        //int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd);
+
+        /// <summary>
         /// PUSH通知番号の取得
         /// </summary>
         /// <returns></returns>

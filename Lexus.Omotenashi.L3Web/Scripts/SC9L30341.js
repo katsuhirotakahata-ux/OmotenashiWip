@@ -73,6 +73,7 @@ var app = {
                 GetFreeWash: "",
                 CancelWash:"",
                 RegistOutSide: "",
+                SetVisiterMove: ""
             },
 
             /**
@@ -84,12 +85,12 @@ var app = {
              */
             CdTenpo: '',
 
-            /**
-             * エラーメッセージ
-             */
-            ErrMsg: '',
-
         },
+
+        /**
+         * エラーメッセージ
+         */
+        ErrMsg: [],
 
         /** PUSH通知No情報
          * @type {string, string}
@@ -109,12 +110,18 @@ var app = {
              * チップNO
              * @type {number}
              */
-            chipNo:'',
+            chipNo: '',
             /**
              * 顧客ID
              * @type {number}
              */
             cstmerCd: '',
+            /**
+             * 移動先エリアコード
+             * @type {number}
+             */
+            tAreaShokiCd: ''
+
         },
 
     }
@@ -218,6 +225,7 @@ var app = {
             L30341Model.SelectVisitor.cdRtt = $(this).attr("rttid");
             L30341Model.SelectVisitor.chipNo = $(this).attr("chipNo");
             L30341Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
+            L30341Model.SelectVisitor.tAreaShokiCd = $(this).attr("tAreaShokiCd")
 
             $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
             $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
@@ -357,7 +365,40 @@ var app = {
                     cstmrId: cstmr,
                     chipType: chipType
                 })
+        },
+
+        /**
+         * 外出戻り顧客 店内移動処理
+         */
+        SetReturnVisiter: function () {
+            L3Common.post(L30341Model.Setting.Action.SetVisiterMove,
+                {
+                    rttid: L30341Model.SelectVisitor.cdRtt,
+                    chipNo: L30341Model.SelectVisitor.chipNo,
+                    dstTArea: L30341Model.SelectVisitor.tAreaShokiCd
+                },
+                function (data, textStatus, xhr) {
+                    if (data != "0") {
+                        L30341Biz.aJaxErrData(L30341Model.ErrMsg[0]);
+                    }
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30341Biz.aJaxErr(L30341Model.ErrMsg[0], XMLHttpRequest, textStatus, errorThrown);
+                });
+
+        },
+
+        /**
+         * aJaxエラー時の処理
+         * 
+         * @Param {string} エラーログ用メッセージ
+         */
+        aJaxErr: function (msg) {
+            console.error(msg);
+            Common.errorLog(msg); // サーバーにエラーlog送信
+            L3Common.ErrDailog(msg);
         }
+
     }
 })();
 
@@ -419,7 +460,7 @@ $(function () {
         //休憩ボタン
         //------------------------------
         $('#kyuukei').on("click", function () {
-            L30341Biz.CustomerCancel();
+            L30341Biz.SetReturnVisiter();
         });
 
         //------------------------------

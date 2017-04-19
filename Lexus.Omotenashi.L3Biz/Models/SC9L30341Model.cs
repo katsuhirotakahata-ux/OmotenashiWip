@@ -152,6 +152,38 @@ namespace Lexus.Omotenashi.L3Biz.Models
         }
 
         /// <summary>
+        /// 外出エリア情報
+        /// </summary>
+        public class OutTAreaCode
+        {
+            /// <summary>
+            /// 会社エリア
+            /// </summary>
+            public string CdKaisya { get; set; }
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public string CdTenpo { get; set; }
+
+            /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            public string CdTArea { get; set; }
+
+            /// <summary>
+            /// 店内エリア区分
+            /// </summary>
+            public string KbTArea { get; set; }
+
+            /// <summary>
+            /// フロアコード
+            /// </summary>
+            public string CdTFloor { get; set; }
+
+        }
+
+        /// <summary>
         /// エラーメッセージ(ローカル用)
         /// </summary>
         public Dictionary<string, string> errMsg { get; set; }

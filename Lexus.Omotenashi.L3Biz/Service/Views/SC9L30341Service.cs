@@ -98,24 +98,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
-        /// PUSH通知番号の取得
-        /// </summary>
-        /// <returns></returns>
-        public Dictionary<string, string> GetPushNofityNo()
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            Dictionary<string, string> ret = new Dictionary<string, string>();
-
-            // 要修正
-            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_TAITEN.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30341] 4190
-            ret.Add(PushNotify.ID.WASH_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
-            ret.Add(PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToString());
-            ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ret;
-        }
-
-        /// <summary>
         /// 洗車No取得処理
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -166,6 +148,58 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
+
+
+        /// <summary>
+        /// 外出戻り客　エリア移動
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="va">外出戻り客情報</param>
+        /// <returns>処理結果</returns>
+        public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va)
+        {
+
+            //対象店舗の外出エリア情報を取得
+            var orgCodes = ServiceContext.L3Visitor.GetOutTAreaCode(FUNC_ID, cp);
+
+            CommonKey ck = new CommonKey();
+            ck.KaisyaCd = cp.cdKaisya;
+            ck.TenpoCd = cp.cdTenpo;
+
+            cp.TraceProgress("MoveVisitorSet");
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+
+            return ret;
+        }
+        //public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va, string prevTAreaCd)
+        //{
+        //    CommonKey ck = new CommonKey();
+        //    ck.KaisyaCd = cp.cdKaisya;
+        //    ck.TenpoCd = cp.cdTenpo;
+        //
+        //    cp.TraceProgress("MoveVisitorSet");
+        //    var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+        //
+        //    return ret;
+        //}
+
+        /// <summary>
+        /// PUSH通知番号の取得
+        /// </summary>
+        /// <returns></returns>
+        public Dictionary<string, string> GetPushNofityNo()
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            Dictionary<string, string> ret = new Dictionary<string, string>();
+
+            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_TAITEN.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30341] 4190
+            ret.Add(PushNotify.ID.WASH_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
+            ret.Add(PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToString());
+            ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
         #endregion
     }
 }
