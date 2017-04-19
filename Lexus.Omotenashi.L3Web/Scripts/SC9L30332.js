@@ -346,13 +346,8 @@ var L30332Const;
                 $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
             }
 
-            // marginを切替
-            var floorSetCnt = L30332.GetTFloor(tFloor).attr("data-floor-cnt");
-            var target = $(L3Common.formatString('.L30337-divChip[data-floor-code="{0}"]', tFloor));
-            $.each(target, function (elm) {
-                $(this).addClass("L30337-floorLen" + floorSetCnt);
-            });
-
+            // チップ位置の調整
+            L30332.AdjustChip(tFloor);
 
             // htmlの再描画
             var el = $(tFloorChipArea).get(0);
@@ -363,6 +358,17 @@ var L30332Const;
                 L30332.changeDispDom($(tFloorChipArea).siblings(".scrollArrowDown"), true);
             }
 
+        },
+
+        // フロアの調整
+        AdjustChip: function(tfloor)
+        {
+            // chipの調整を切替
+            var floorSetCnt = L30332.GetTFloor(tfloor).attr("data-floor-cnt");
+            var target = $(L3Common.formatString('.L30337-divChip[data-floor-code="{0}"]', tfloor));
+            $.each(target, function (elm) {
+                $(this).addClass("L30337-floorLen" + floorSetCnt);
+            });
         },
 
         // フロア情報を更新する        

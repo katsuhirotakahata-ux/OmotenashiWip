@@ -82,20 +82,40 @@
         
         const int MaxAreaCnt = 8;
 
-        bool initFlg = false;
         int cnt = 0;
+        bool initFlg = false;
         int eightAreaIdx = 0;
-        string selTFloor = "";              // 表示するフロア
+        string selTFloor = "";                   // 表示するフロア
 
         if (Model.Layout.Count > 0)
         {      // レイアウト設定
             selTFloor = Model.Layout[0].cdTFloor;
         }
+        
+        // 余白件数を取得
+        string wTFloor = "";
+        int SetTFloorCnt = 0;
+        for (int j = 0; j < Model.Layout.Count -1; j++)
+        {
+            if (wTFloor != Model.Layout[j].cdTFloor) 
+            {
+                SetTFloorCnt += 1;
+                wTFloor = Model.Layout[j].cdTFloor;
+            }
+        }
+        
+        // 余白幅
+        int margin = (SetTFloorCnt -1) * 12;
 
+        // 1エリアに対して割り当てるmargin
+        int OneAreaMargin = (int)(margin / SetTFloorCnt);
+
+        // エリア結合幅パラメータ
+        int[] CmnAreaWidth = { 215, 450, 686, 922, 1152, 1392, 1630 };
+        
         // 汎用エリア 1～7を割り当てる
         for (int i = 0; i < Model.Layout.Count; i++)
         {
-            bool crtHtml = false;
             if (Model.Layout[i].setNo == MaxAreaCnt) { eightAreaIdx = i; }
             if (i > MaxAreaCnt) { continue; }
 
@@ -103,57 +123,54 @@
             if (selTFloor == Model.Layout[i].cdTFloor)
             {
                 cnt += 1;
-            }
-            // 違うフロア
-            else
-            {
-                crtHtml = true;
+                continue;
             }
 
-            if (crtHtml == true)
+            // エリア幅確定
+            int iWidth = CmnAreaWidth[(cnt - 1)];
+            if (SetTFloorCnt > 1)
             {
-                int iWidth = (int)(cnt * 12.4);
-
-                string sWidth = iWidth.ToString() + "%;";
-                if (initFlg == false)
-                {
-                    sWidth = sWidth + " margin-left:0.5%;";
-                    initFlg = true;
-                }
-                int j = 0;
-                for (j = 0; j < Model.tFloor.Count; j++)
-                {
-                    if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
-                }
-
-                int maxchip = cnt * 9;
-                
-                <!-- フロアエリア情報 -->
-                <div id="TFloor_@Model.tFloor[j].cdTFloor" 
-                    class="TFloorArea"   
-                    data-tFloor ="@Model.tFloor[j].cdTFloor"
-                    data-tArea="@Model.tFloor[j].cdTArea"
-                    data-Area-last="false" 
-                    data-kbtFloor="@Model.tFloor[j].kbTFloor" 
-                    data-maxchipcnt="@maxchip"
-                    data-floor-cnt="@cnt"
-                    style="width:@sWidth">
-                    <div class="TFloorAreaBody">
-                        <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
-                        <div id="TFloorChip_@Model.tFloor[j].cdTFloor" 
-                            data-tFloor ="@Model.tFloor[j].cdTFloor" 
-                            class="TFloorChipArea"></div>
-                        <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowUp" style="display:none;">
-                            <img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
-                        </div>
-                        <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowDown" style="display:none;">
-                            <img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
-                        </div>
+                // 余白分プラス
+                iWidth += OneAreaMargin;
+            }
+            
+            string sWidth = iWidth.ToString() + "px;";
+            if (initFlg == false)
+            {
+                sWidth = sWidth + " margin-left:0.5%;";
+                initFlg = true;
+            }
+            
+            int j = 0;
+            for (j = 0; j < Model.tFloor.Count; j++)
+            {
+                if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
+            }
+            
+            <!-- フロアエリア情報 -->
+            <div id="TFloor_@Model.tFloor[j].cdTFloor" 
+                class="TFloorArea"   
+                data-tFloor ="@Model.tFloor[j].cdTFloor"
+                data-tArea="@Model.tFloor[j].cdTArea"
+                data-Area-last="false" 
+                data-kbtFloor="@Model.tFloor[j].kbTFloor" 
+                data-floor-cnt="@cnt"
+                style="width:@sWidth">
+                <div class="TFloorAreaBody">
+                    <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
+                    <div id="TFloorChip_@Model.tFloor[j].cdTFloor" 
+                        data-tFloor ="@Model.tFloor[j].cdTFloor" 
+                        class="TFloorChipArea"></div>
+                    <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowUp" style="display:none;">
+                        <img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
+                    </div>
+                    <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowDown" style="display:none;">
+                        <img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
                     </div>
                 </div>
-                selTFloor = Model.Layout[i].cdTFloor;
-                cnt = 1;
-            }
+            </div>
+            selTFloor = Model.Layout[i].cdTFloor;
+            cnt = 1;
         }
 
         string cdtFloor = "";
