@@ -117,8 +117,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
                         {
-                            var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
-                            detail.DtHkyotei = dtHkyotei.ToString("yy\"'\"MM/dd HH:mm");
+                            string dtYoyaku = row["DT_YOYAKU"].ToString();
+                            if (dtYoyaku == ddHkyotei)
+                            {
+                                // 予約日（現在日）と引渡予定年月日が同じ場合、時刻のみ表示
+                                detail.DtHkyotei = tmHkyotei.Substring(0, 2) + ":" + tmHkyotei.Substring(2, 2);
+                            }
+                            else
+                            {
+                                // 予約日（現在日）と引渡予定年月日が異なる場合、日付と時刻を表示
+                                var dtSgyoed = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
+                                detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
+                            }
                         }
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
