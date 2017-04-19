@@ -480,6 +480,7 @@ var L30337Const;
             var completed = (aChip.data('completed') == 'True');
             var teaTime = (aChip.data('tea-time') != '') ? new Date(aChip.data('tea-time')) : null;
             var outTime = (aChip.data('out-time') != '') ? new Date(aChip.data('out-time')) : null;
+            var retTime = (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null;
             var scCode = aChip.data('sc-code');
             var checkCompleted = (aChip.data('check-completed') == 'True');
             var checkDelayed = (aChip.data('check-delayed') == 'True');
@@ -490,7 +491,7 @@ var L30337Const;
             return {
                 id: id, chipNo: chipNo, customerNo: customerNo, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
-                completed: completed, teaTime: teaTime, outTime: outTime, scCode: scCode,
+                completed: completed, teaTime: teaTime, outTime: outTime, retTime: retTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,
                 companionCount: companionCount,
                 IsWork :IsWork};

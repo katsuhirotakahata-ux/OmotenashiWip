@@ -31,107 +31,107 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         private readonly string _sqlBase =
              @"-- 来店者情報取得(SC9L30333)
                SELECT L240V.CD_RTT      AS CD_RTT                          -- 来店通知ID
-                   , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人)
-                   , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
-                   , L240V.KN_OKYAKUSE        --お客様名カナ姓
-                   , L240V.KN_OKYAKUME        --お客様名カナ名
-                   , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
-                   , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ
-                   , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種
-                   , L240V.NO_NOSEIRI  AS NO_NOSEIRI                      -- 登録番号
-                   , L240V.CD_OUTAISC  AS CD_OUTAISC                      -- 応対SC社員コード
-                   , L224V.KJ_SYAINMEI AS KJ_SYAINMEI                     -- 応対SC社員コード
-                   , CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2) 
+                    , L240V.CD_CSTMR    AS CD_MCSTMR                       -- 来店通知の顧客ID(名義人)
+                    , L241V.MJ_SKAOIMG  AS MJ_SKAOIMG                      -- チップの顔画像
+                    , L240V.KN_OKYAKUSE        --お客様名カナ姓
+                    , L240V.KN_OKYAKUME        --お客様名カナ名
+                    , NVL(L240V.KJ_SIYOM, L240V.KJ_OKYAKUM) AS KJ_OKYAKUM  -- お客様名
+                    , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ
+                    , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種
+                    , L240V.NO_NOSEIRI  AS NO_NOSEIRI                      -- 登録番号
+                    , L240V.CD_OUTAISC  AS CD_OUTAISC                      -- 応対SC社員コード
+                    , L224V.KJ_SYAINMEI AS KJ_SYAINMEI                     -- 応対SC社員コード
+                    , CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2) 
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
-                       ELSE NULL END NOTE                                   -- 特記事項
-                   , L240V.MJ_UMOKUTEKI AS MJ_UMOKUTEKI                   -- 来店目的
-                   , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間
-
-                   , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
-
-                   , L240V.DD_UMODORI AS DD_UMODORI  -- 戻り日      
-                   , L240V.TM_UMODORI AS TM_UMODORI  -- 戻り時間
-
-                   , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日
-                   , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
-
-                   , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK    -- サービスフラグ
+                      ELSE NULL END NOTE                                   -- 特記事項
+                    , L240V.MJ_UMOKUTEKI AS MJ_UMOKUTEKI                   -- 来店目的
+                    , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間
+               
+                    , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN                     -- 外出フラグ
+                    
+                    , L240V.DD_UMODORI AS DD_UMODORI  -- 戻り日      
+                    , L240V.TM_UMODORI AS TM_UMODORI  -- 戻り時間
+                    
+                    , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日
+                    , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
+                    , L240V.CD_UMOKUTEKI              -- 来店目的コード
+                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK    -- サービスフラグ
                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN '1'
                            WHEN L240V.CD_UMOKUTEKI = '20' AND L313T.CD_STTSWORK = '32' THEN '1'
                            WHEN L240V.CD_UMOKUTEKI = '21' AND L313T.CD_STTSWORK = '32' THEN '1'
-                       ELSE '0'
-                       END AS WORK_COMP          -- 作業完了フラグ     
+                      ELSE '0'
+                      END AS WORK_COMP          -- 作業完了フラグ     
 
-                   , CASE WHEN L240V.FG_RYUUI = '1' OR 
-                               L240V.FG_TANJYOBI = '1' OR 
-                               L240V.FG_EKEA = '1' OR 
-                               ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR 
-                               L240V.MJ_SNTAGYME IS NOT NULL THEN '1' ELSE '0' END AS CSTMR_COLOR           -- お客様名色変更フラグ
-
-                   , L310T.CD_CSTMR    AS CD_CCSTMR                       -- お客様チップの顧客ID
-                   , L310T.KB_RCHIP    AS KB_RCHIP                        -- チップ区分                                  
-                   , L310T.NO_RCHIP    AS NO_RCHIP                        -- チップ番号
-                   , L310T.KB_TSIJI    AS KB_TSIJI                        -- 呈茶指示
-                   , L310T.DT_NTEICYA  AS DT_NTEICYA                      -- 次回呈茶時間
-                   , L301M.CD_TFLOOR   AS CD_TFLOOR                       -- フロアコード
-                   , L310T.CD_TAREA    AS CD_TAREA                        -- エリアコード
-                   , L310T.CD_TABLENO  AS CD_TABLENO                      -- テーブルNo
-                   , CASE WHEN COMPANION.CNT IS NULL THEN 0
+                    , CASE WHEN L240V.FG_RYUUI = '1' OR 
+                                L240V.FG_TANJYOBI = '1' OR 
+                                L240V.FG_EKEA = '1' OR 
+                                ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR 
+                                L240V.MJ_SNTAGYME IS NOT NULL THEN '1' ELSE '0' END AS CSTMR_COLOR           -- お客様名色変更フラグ
+               
+                    , L310T.CD_CSTMR    AS CD_CCSTMR                       -- お客様チップの顧客ID
+                    , L310T.KB_RCHIP    AS KB_RCHIP                        -- チップ区分                                  
+                    , L310T.NO_RCHIP    AS NO_RCHIP                        -- チップ番号
+                    , L310T.KB_TSIJI    AS KB_TSIJI                        -- 呈茶指示
+                    , L310T.DT_NTEICYA  AS DT_NTEICYA                      -- 次回呈茶時間
+                    , L301M.CD_TFLOOR   AS CD_TFLOOR                       -- フロアコード
+                    , L310T.CD_TAREA    AS CD_TAREA                        -- エリアコード
+                    , L310T.CD_TABLENO  AS CD_TABLENO                      -- テーブルNo
+                    , CASE WHEN COMPANION.CNT IS NULL THEN 0
                            ELSE COMPANION.CNT END COMPANION_CNT　　　　　　-- 同伴者人数
-                   , CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1          
+                    , CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1          
                            ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ               
-                   , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れ報告フラグ
-                   , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告フラグ
+                    , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れ報告フラグ
+                    , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告フラグ
                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN 2                                     -- サービス時作業完了
                            WHEN (L240V.CD_UMOKUTEKI = '20' or L240V.CD_UMOKUTEKI = '21') AND L313T.CD_STTSWORK = '32' THEN 2      -- 洗車時作業完了
                            WHEN L313T.CD_STTSWORK <> '01' AND L313T.CD_STTSWORK <> '10' AND L313T.CD_STTSWORK IS NOT NULL THEN 1  -- 作業中
-                       ELSE 0                                               -- 待ち
-                       END AS WORK_STATUS                                   -- 作業完了フラグ
-                   FROM TVWL240V L240V
-               INNER JOIN TVWL310T L310T
+                      ELSE 0                                               -- 待ち
+                      END AS WORK_STATUS                                   -- 作業完了フラグ
+                 FROM TVWL240V L240V
+                INNER JOIN TVWL310T L310T
                    ON L240V.CD_RTT = L310T.CD_RTT      
-                   AND L310T.KB_DELETE = '0'          
-                   AND L310T.DD_TAITEN IS NULL        
-                   AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                   LEFT JOIN TVWL301M L301M
+                  AND L310T.KB_DELETE = '0'          
+                  AND L310T.DD_TAITEN IS NULL        
+                  AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                 LEFT JOIN TVWL301M L301M
                    ON L310T.CD_KAISYA = L301M.CD_KAISYA
-                   AND L310T.CD_TENPO  = L301M.CD_TENPO
-                   AND L310T.CD_TAREA  = L301M.CD_TAREA
+                  AND L310T.CD_TENPO  = L301M.CD_TENPO
+                  AND L310T.CD_TAREA  = L301M.CD_TAREA
                  LEFT JOIN TVWL301T L301T
                    ON L310T.CD_KAISYA = L301T.CD_KAISYA
-                   AND L310T.CD_TENPO  = L301T.CD_TENPO
-                   AND L310T.CD_CSTMR  = L301T.CD_CSTMR
-                   AND L301T.DD_RAITEN = :NOW_DATE
+                  AND L310T.CD_TENPO  = L301T.CD_TENPO
+                  AND L310T.CD_CSTMR  = L301T.CD_CSTMR
+                  AND L301T.DD_RAITEN = :NOW_DATE
                  LEFT JOIN TVWL224V L224V 
                    ON L240V.CD_KAISYA  = L224V.CD_KAISYA
-                   AND L240V.CD_TENPO   = L224V.CD_TENPO
-                   AND L240V.CD_OUTAISC = L224V.CD_SYAIN
+                  AND L240V.CD_TENPO   = L224V.CD_TENPO
+                  AND L240V.CD_OUTAISC = L224V.CD_SYAIN
                  LEFT JOIN TVWL313T L313T
                    ON L240V.CD_KAISYA = L313T.CD_KAISYA 
                    AND L240V.CD_VCL    = L313T.CD_VCL
                    AND L240V.CD_RTT    = L313T.CD_RTT
                  LEFT JOIN TVWL315T L315T
                    ON L240V.CD_RTT    = L315T.CD_RTT
-                   AND L315T.KB_DELETE = '0'
+                  AND L315T.KB_DELETE = '0'
                  LEFT JOIN TVWL307T L307T
                    ON L240V.CD_KAISYA = L307T.CD_KAISYA
-                   AND L240V.CD_TENPO  = L307T.CD_TENPO
-                   AND L240V.CD_RTT    = L307T.CD_RTT
+                  AND L240V.CD_TENPO  = L307T.CD_TENPO
+                  AND L240V.CD_RTT    = L307T.CD_RTT
                  LEFT JOIN ( SELECT L241V.CD_RTT
-                                   , COUNT(1) AS CNT
-                                   , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 
-                                   ELSE 0 END) AS HISSU_SUM
+                                  , COUNT(1) AS CNT
+                                  , SUM( CASE WHEN L301T.KB_THUYO = '0' THEN 1 
+                                    ELSE 0 END) AS HISSU_SUM
                                FROM TVWL241V L241V
                                LEFT JOIN TVWL301T L301T
-                                   ON L241V.CD_CSTMR = L301T.CD_CSTMR
-                               AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN
-                               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN
-                               GROUP BY L241V.CD_RTT ) COMPANION
+                                 ON L241V.CD_CSTMR = L301T.CD_CSTMR
+                                AND TO_CHAR(L241V.DT_SAKUSEI,'YYYY-MM-DD') = DD_RAITEN
+                                AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN
+                              GROUP BY L241V.CD_RTT ) COMPANION
                    ON L240V.CD_RTT = COMPANION.CD_RTT
                  LEFT JOIN TVWL241V L241V
                    ON L310T.CD_RTT   = L241V.CD_RTT
-                   AND L310T.CD_CSTMR = L241V.CD_CSTMR
+                  AND L310T.CD_CSTMR = L241V.CD_CSTMR
 ";
 
         #region コンストラクタ

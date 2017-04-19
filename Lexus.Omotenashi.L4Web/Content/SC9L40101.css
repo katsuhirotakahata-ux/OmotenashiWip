@@ -162,6 +162,7 @@ body {
   height: 1748px;
   overflow-x: hidden;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 #chip-list::-webkit-scrollbar {
@@ -491,6 +492,7 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
   word-break: break-all;
+  -webkit-overflow-scrolling: touch;
 }
 .list-border > div::-webkit-scrollbar {
   background:#303030;

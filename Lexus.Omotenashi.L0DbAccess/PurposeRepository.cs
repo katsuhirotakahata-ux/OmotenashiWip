@@ -56,6 +56,37 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 指定された来店目的コードの来店目的情報を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdMokuteki">検索する来店目的コード</param>
+        /// <returns>来店目的コードが一致する来店目的情報</returns>
+        public MokutekiDTO GetMokutekiMaster(string cdKaisya, string cdTenpo, string cdMokuteki)
+        {
+            string sql =
+                "SELECT CD_MOKUTEKI, KB_MOKUTEKI, MJ_MOKUTEKI "
+              + "FROM TVWL221M "
+              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "  AND CD_TENPO = :CD_TENPO "
+              + "  AND CD_MOKUTEKI = :CD_MOKUTEKI "
+              + "  AND MJ_SIYO = '1' ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_TENPO", cdTenpo.PadRight(3));
+            command.Add(":CD_MOKUTEKI", cdMokuteki.PadRight(2));
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var dto = new MokutekiDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
         /// その他目的入力補助マスタを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>

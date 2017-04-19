@@ -994,6 +994,91 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 外出エリア移動
+        /// <summary>
+        /// 外出エリア移動
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <returns></returns>
+        public OutAreaModel SetOutArea(CommonParameter cp, decimal rttCd, decimal chipNo)
+        {
+            Log.Trace(cp.TraceStart(string.Format(" RttCd:{0}, ChipNo:{1}", rttCd, chipNo)));
+
+            // 入力チェック
+            IsCommonParameter(cp);
+
+            // 現在の店内エリア情報を取得
+            var cTArea = GetCurrentTAreaCode(cp, rttCd, chipNo);
+            if (cTArea != null)
+            {
+                Log.Trace(string.Format("GetCurrentTAreaCode TFloorCd:{0}, TAreaCd:{1}", cTArea.cdTFloor, cTArea.cdTArea));
+            }
+            else
+            {
+                Log.Trace("GetCurrentTAreaCode TFloorCd:Null, TAreaCd:Null");
+            }
+
+            // 外出のエリアコードを取得
+            var oTArea = GetOutTAreaCode(cp.cdKaisya, cp.cdTenpo);
+            Log.Trace(string.Format("GetOutTAreaCode TFloorCd:{0} TAreaCd:{1}", oTArea.cdTFloor, oTArea.cdTArea));
+
+            // 店内エリア情報登録APIを実行
+            this.ServiceContext.TenpoAreaService.SetTenpoAreaInfo(cp.cdKaisya, cp.cdTenpo, rttCd, chipNo, oTArea.cdTArea, null);
+
+            Log.Trace(cp.TraceEnd());
+
+            // 外出エリア情報クラスを返す
+            return new OutAreaModel
+            {
+                Result = (int)ErrCode.OK,
+                RttCd = rttCd,
+                ChipNo = chipNo,
+                prevTFloorCd = cTArea.cdTFloor,
+                prevTAreaCd = cTArea.cdTArea,
+                nextTFloorCd = oTArea.cdTFloor,
+                nextTAreaCd = oTArea.cdTArea
+            };
+        }
+
+        #region 入力チェック
+        /// <summary>
+        /// 共通キークラスの入力チェック
+        /// </summary>
+        /// <param name="cp"></param>
+        private void IsCommonParameter(CommonParameter cp)
+        {
+            if (cp == null)
+            {
+                throw new ArgumentException("Argument Exception(AC9L30312) CommonParameter");
+            }
+            if (string.IsNullOrEmpty(cp.cdKaisya))
+            {
+                throw new ArgumentException("Argument Exception(AC9L30312) cdKaisya");
+            }
+            if (string.IsNullOrEmpty(cp.cdTenpo))
+            {
+                throw new ArgumentException("Argument Exception(AC9L30312) cdTenpo");
+            }
+        }
+        #endregion
+
+        /// <summary>
+        /// 現在の店内情報の取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        private TAreaDTO GetCurrentTAreaCode(CommonParameter cp, decimal rttCd, decimal chipNo)
+        {
+            Log.Trace(cp.TraceProgress());
+            return this.DbContext.VisitorRepository.GetCurrentTAreaCode(cp.cdKaisya, cp.cdTenpo, rttCd, chipNo);
+        }
+
+        #endregion
+
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力

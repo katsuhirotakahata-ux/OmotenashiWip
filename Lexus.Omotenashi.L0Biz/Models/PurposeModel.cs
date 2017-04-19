@@ -49,6 +49,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdVcl { get; set; }
 
         /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal ChipNo { get; set; }
+
+        /// <summary>
         /// 来店日(yyyyMMdd)
         /// </summary>
         public string DdRaiten { get; set; }

@@ -71,7 +71,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030,
                   3460,
-                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270],
+                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270, 2040],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -528,6 +528,7 @@ var L30332Const;
                         // SC情報取得
                         L30332Biz.GetScInfo();
                         break;
+                    case 2040:  // 目的編集通知
                     case 4240:  // 受付詳細情報変更通知
 
                         var rtt = elm.para.rttCd;
@@ -794,11 +795,11 @@ var L30332Const;
         /**
          * 外出戻り時間入力
          */
-        openReturnTimeInputDlg: function () {
+        openReturnTimeInputDlg: function (defaltDispDateTime) {
             var p = new $.Deferred()
             var dlg = SC9L30339.openTimeDialog(
                 '戻り時間入力',
-                new Date(),
+                defaltDispDateTime,
                 'キャンセル',
                 '決定',
                 function () {
@@ -1414,7 +1415,8 @@ $(function () {
                     // 外出エリアの時はポップアップを表示時
                     if (wDstkbTFloor == "02") {
 
-                        var p = L30332.openReturnTimeInputDlg()
+                        var defaltDispDateTime = L30332Biz.isNullOrEmpty(L30332Model.drgData.retTime) ? new Date() : L30332Model.drgData.retTime;
+                        var p = L30332.openReturnTimeInputDlg(defaltDispDateTime)
                         p.done(function () {
                             L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
                                                      L30332Model.DragChipData.no,
