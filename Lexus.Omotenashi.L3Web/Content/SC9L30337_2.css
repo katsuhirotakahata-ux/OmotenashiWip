@@ -18,6 +18,35 @@
     left: -2px;
 }
 
+/* フロアの割り当て具合でleftサイズを変更する */
+.L30337-floorLen1 {
+    margin-left:2% !important;
+}
+
+.L30337-floorLen2 {
+    margin-left:1.4% !important;
+}
+
+.L30337-floorLen3 {
+    margin-left:1.8% !important;
+}
+
+.L30337-floorLen4 {
+    margin-left:1.4% !important;
+}
+
+.L30337-floorLen5 {
+    margin-left:1.35% !important;
+}
+
+.L30337-floorLen6 {
+    margin-left:1.1% !important;
+}
+
+.L30337-floorLen7 {
+    margin-left:0.9% !important;
+}
+
 
 /* 全体 */
 .L30337-divChip {
@@ -34,7 +63,7 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
-    margin-left:1.9%;
+    margin-left:1.4%;
     margin-top:8px;
 }
 .L30337-divChip td {

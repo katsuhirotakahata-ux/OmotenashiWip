@@ -136,11 +136,13 @@
                     data-Area-last="false" 
                     data-kbtFloor="@Model.tFloor[j].kbTFloor" 
                     data-maxchipcnt="@maxchip"
+                    data-floor-cnt="@cnt"
                     style="width:@sWidth">
                     <div class="TFloorAreaBody">
                         <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
                         <div id="TFloorChip_@Model.tFloor[j].cdTFloor" 
-                            data-tFloor ="@Model.tFloor[j].cdTFloor" class="TFloorChipArea"></div>
+                            data-tFloor ="@Model.tFloor[j].cdTFloor" 
+                            class="TFloorChipArea"></div>
                         <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowUp" style="display:none;">
                             <img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
                         </div>
@@ -177,12 +179,13 @@
             data-Area-last="true" 
             data-kbtFloor="@kbtFloor"
             data-maxchipcnt="7"
+            data-floor-cnt="1"
             >
 
             <div class="TFloorArea8">
                 <div class="TFloorAreaBody8">
                     <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
-                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style ="height:91.5%;"></div>
+                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style="height:91.5%;"></div>
                     <div class="scrollArrowUp" data-tFloor ="@cdtFloor"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
                     <div class="scrollArrowDown" data-tFloor ="@cdtFloor"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                 </div>

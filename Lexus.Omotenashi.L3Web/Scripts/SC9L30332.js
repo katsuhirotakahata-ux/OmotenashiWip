@@ -42,7 +42,7 @@ var L30332Const;
         C_CHIP_MAIN: 1,
         C_CHIP_COPY: 2,
 
-        FLOOR_HEIGHT: '855px',                   // フロアの表示域（高さ）の指定
+        FLOOR_HEIGHT: '861px',                   // フロアの表示域（高さ）の指定
 
         FLOOR8_HEIGHT: '660px',                  // 画面右端の表示域（高さ）の指定
 
@@ -346,8 +346,14 @@ var L30332Const;
                 $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
             }
 
-            // チップの最大数
-            var maxchip = tFloorData.getAttribute('data-maxchipcnt');
+            // marginを切替
+            var floorSetCnt = L30332.GetTFloor(tFloor).attr("data-floor-cnt");
+            var target = $(L3Common.formatString('.L30337-divChip[data-floor-code="{0}"]', tFloor));
+            $.each(target, function (elm) {
+                $(this).addClass("L30337-floorLen" + floorSetCnt);
+            });
+
+
             // htmlの再描画
             var el = $(tFloorChipArea).get(0);
             el.innerHTML = el.innerHTML;
