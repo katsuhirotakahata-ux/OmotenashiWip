@@ -70,6 +70,43 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateReservWorkComp(string kaisyaCd, string tenpoCd, string washPlan, int washNo, DateTime workComp, string SCSupport, string ddWashPlan, int noWash);
         #endregion
 
+        #region 洗車実績取得
+        /// <summary>
+        /// 来店通知から洗車実績を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL313T_DTO GetVehicleWashActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal rttId);
+        #endregion
+
+        #region 洗車計画紐づけ
+        /// <summary>
+        /// 車両ステータスに洗車計画を紐づける
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="noWash"></param>
+        /// <param name="rttId"></param>
+        /// <param name="Link"></param>
+        /// <returns></returns>
+        int SetVehicleStatusLinkWashPlan(string kaisyaCd, decimal vclCd, string washPlan, int? noWash, bool Link);
+
+        /// <summary>
+        /// 車両実績に洗車計画を紐づける
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="noWorkAct"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="noWash"></param>
+        /// <param name="Link"></param>
+        /// <returns></returns>
+        int SetVehicleActualLinkWashPlan(string kaisyaCd, decimal vclCd, int noWorkAct, string washPlan, int? noWash, bool Link);
+        #endregion
+
         /// <summary>
         /// 予約IDを採番する
         /// </summary>
@@ -83,7 +120,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="cdVcl"></param>
         /// <returns></returns>
-        int? GetNowWorkActNo(string kaisyaCd, decimal cdVcl);
+        //int? GetNowWorkActNo(string kaisyaCd, decimal cdVcl);
+        int GetVehicleMaxActual(string kaisyaCd, decimal cdVcl, decimal rttId);
+
 
         /// <summary>
         /// 予約が車両実績と紐づいているか確認し作業実績番号を取得する

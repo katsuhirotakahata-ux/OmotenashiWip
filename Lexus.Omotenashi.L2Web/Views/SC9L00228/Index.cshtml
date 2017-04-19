@@ -28,7 +28,7 @@
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201704061700")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201703221200")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201704181700")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703221200")"></script>
 
   <script>
@@ -40,7 +40,7 @@
     $(window).load(function() {
       // 日時ドラムコントロールはスタイルシート・画像の読込が完了してから初期化しないと位置がずれるので
       // $(function() {}); ではなく $(window).load(function() {}); のタイミングで行う
-      SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt');
+        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt', '@Model.ChipNo');
     });
   </script>
 </head>

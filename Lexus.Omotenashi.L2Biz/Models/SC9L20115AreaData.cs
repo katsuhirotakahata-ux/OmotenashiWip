@@ -32,6 +32,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string tenpoCode { get; set; }
 
         /// <summary>
+        /// ウォッチお出迎え機能有効フラグ
+        /// </summary>
+        public string IsEnableWatchWelcome { get; set; }
+
+        /// <summary>
+        /// 来店目的未設定機能有効フラグ
+        /// </summary>
+        public string IsEnableVisitPurposeNotSet { get; set; }
+
+        /// <summary>
         /// 来店通知情報リスト
         /// </summary>
         public List<SC9L20115VisitChipData> VisitChipList { get; set; }

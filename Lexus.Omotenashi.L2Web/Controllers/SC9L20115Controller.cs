@@ -128,7 +128,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (setFace == null || string.IsNullOrWhiteSpace(setFace.SettingValue))
                 {
-                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0004]", MethodBase.GetCurrentMethod().Name));
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0004]", MethodBase.GetCurrentMethod().Name));
                     this.Model.isDispKCSetting = "0";
                 }
                 else
@@ -141,13 +141,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (setDelay == null || string.IsNullOrWhiteSpace(setDelay.SettingValue))
                 {
-                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0005]", MethodBase.GetCurrentMethod().Name));
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0005]", MethodBase.GetCurrentMethod().Name));
                     this.Model.DelayTime = "300";
                 }
                 else
                 {
                     this.Model.DelayTime = setDelay.SettingValue.Trim();
                 }
+
                 this.Model.MSG20115009 = Message[Msg.MSG20115009];
                 this.Model.MSG20115010 = Message[Msg.MSG20115010];
                 this.Model.MSG20115011 = Message[Msg.MSG20115011];
@@ -495,24 +496,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         mainCstId = KokyakuId;
                     }
 
-                    string tFloorCd = string.Empty;
-                    string tAreaCd = string.Empty;
-
-                    if (!string.IsNullOrWhiteSpace(raitenTuti.CdTFloor))
-                    {
-                        tAreaCd = raitenTuti.CdTArea;
-                    }
-
+                    var tAreaCd = GetTAreaCd(raitenTuti.CdTFloor, raitenTuti.CdTArea);
                     SetinitStatusAcceptCompResult result = new SetinitStatusAcceptCompResult();
                     if (raitenTuti.NoWash == null || raitenTuti.NoWash == 0)
                     {
                         // 無料洗車予約 無
-                        result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, null, null);
+                        result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, string.Empty, tAreaCd, null, null, null);
                     }
                     else
                     {
                         // 無料洗車予約 有
-                        result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, tFloorCd, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
+                        result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, string.Empty, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
                     }
 
                     // 来店客リスト生成処理
@@ -904,19 +898,51 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             // 対象エリアのチップデータを取得する
             SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, cameraList);
 
+            L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
+
+            // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
+            SettingMasterModel setVisitPurposeNotSet = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting);
+            string isEnableVisitPurposeNotSet = L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off;
+            if (setVisitPurposeNotSet == null || string.IsNullOrWhiteSpace(setVisitPurposeNotSet.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
+            }
+            else if (!L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range.Contains(setVisitPurposeNotSet.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
+            }
+            else
+            {
+                isEnableVisitPurposeNotSet = setVisitPurposeNotSet.SettingValue.Trim();
+            }
+
             switch (areaCode)
             {
                 case "00":
                     this.Model.VisitAreaData = areaData;
+                    this.Model.VisitAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
                     return PartialView("_NotifyVisitList", this.Model);
 
                 case "10":
                     this.Model.DeleteAreaData = areaData;
+                    this.Model.DeleteAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
                     return PartialView("_DeleteList", this.Model);
                 
                 default:
                     return new EmptyResult();
             }
+        }
+
+        /// <summary>
+        /// 来店目的に基づき行先店内エリアコードを取得します。
+        /// </summary>
+        /// <param name="cdTFloor">来店通知の店内フロアコード</param>
+        /// <param name="cdTArea">来店通知の店内エリアコード</param>
+        /// <returns></returns>
+        private string GetTAreaCd(string cdTFloor, string cdTArea)
+        {
+            // 来店通知に設定されている店内フロアコードが未設定の場合は空文字を返却
+            return string.IsNullOrWhiteSpace(cdTFloor) ? string.Empty : cdTArea;
         }
 
         #endregion

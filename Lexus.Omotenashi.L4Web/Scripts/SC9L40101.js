@@ -343,6 +343,11 @@ $(function () {
     // データ取得
     SC9L40101.Load();
   });
+  // ロゴ
+  $('#titleArea').click(function () {
+    // 再読み込み
+    location.reload();
+  });
   // ポップアップの黒背景
   $('#overlay').click(function () {
     if (SC9L40101.isReception) {

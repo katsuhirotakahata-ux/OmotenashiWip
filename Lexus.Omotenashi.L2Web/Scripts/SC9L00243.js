@@ -168,7 +168,7 @@ SC9L00243.callSC9L00228 = function () {
     SC9L00243.showLoading();
 
     // 予約登録ポップアップ表示
-    SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId,
+    SC9L00228.show(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.chipNo,
         function () {
             SC9L00243.hideLoading();
             $('#overlay').show();

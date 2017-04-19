@@ -392,7 +392,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 予約有無
             if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(raitenTutiDto.FgYotei))
             {
-                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
+                return ret;
+            }
+
+            if (string.IsNullOrWhiteSpace(raitenTutiDto.CdUmokuteki))
+            {
+                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
                 return ret;
             }
 
@@ -401,7 +407,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (dt.Rows.Count == 0)
             {
-                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
                 return ret;
             }
 
@@ -430,7 +436,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
-            Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("CarWashReservComplete End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
             return ret;
         }
 

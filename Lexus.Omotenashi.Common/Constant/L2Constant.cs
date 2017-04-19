@@ -99,6 +99,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string UseLounge = "43";
 
                 /// <summary>
+                /// 目的未設定
+                /// </summary>
+                public static readonly string VisitPurposeNotSet = "98";
+
+                /// <summary>
                 /// その他
                 /// </summary>
                 public static readonly string Other = "99";

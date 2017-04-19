@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     
                     , L240V.DD_HKYOTEI AS DD_HKYOTEI  -- 引き渡し予定日
                     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
-                    
+                    , L240V.CD_UMOKUTEKI              -- 来店目的コード
                     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK    -- サービスフラグ
                     , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN '1'
                            WHEN L240V.CD_UMOKUTEKI = '20' AND L306T.CD_STTSWORK = '32' THEN '1'
