@@ -234,5 +234,112 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region 設定値マスタ(TVWL010T) 定数値
+
+        /// <summary>
+        /// 設定値マスタクラス
+        /// </summary>
+        public static class TVWL003MConst
+        {
+            /// <summary>
+            /// L0関連設定値
+            /// </summary>
+            public static class L0
+            {
+                /// <summary>
+                /// 業務ブロックコード
+                /// </summary>
+                public static readonly string CdGmBlock = "L00";
+
+                /// <summary>
+                /// ウォッチお出迎え機能有効フラグ
+                /// </summary>
+                public static class EnableWatchWelcomeFlg
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0010";
+
+                    /// <summary>
+                    /// 有効
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 無効
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// ウォッチお出迎え機能有効フラグの取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// 目的未設定機能有効フラグ
+                /// </summary>
+                public static class EnableVisitPurposeNotSetFlg
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0011";
+
+                    /// <summary>
+                    /// 有効
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 無効
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 目的未設定機能有効フラグの取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+            }
+
+            /// <summary>
+            /// L1関連設定値
+            /// </summary>
+            public static class L1
+            {
+                /// <summary>
+                /// 業務ブロックコード
+                /// </summary>
+                public static readonly string CdGmBlock = "L01";
+            }
+
+            /// <summary>
+            /// L2関連設定値
+            /// </summary>
+            public static class L2
+            {
+                /// <summary>
+                /// 業務ブロックコード
+                /// </summary>
+                public static readonly string CdGmBlock = "L02";
+            }
+        }
+
+        #endregion
     }
 }

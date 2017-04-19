@@ -269,8 +269,13 @@ namespace Lexus.Omotenashi.Common.DbUtil
         {
             // コマンドテキスト
             string cmdText = cmd.CommandText;
+            
+            // パラメーター
+            string param = "Parameter";
+            try { foreach (DbParameter a in cmd.Parameters) { param += "[" + a.ParameterName + "=" + a.Value + "]"; } }
+            catch (Exception e) { param = ""; }
 
-            Log.TraceSQL(cmdText + ";");
+            Log.TraceSQL(cmdText + ";\r\n" + param);
         }
 
         /// <summary>

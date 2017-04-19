@@ -12,6 +12,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// </summary>
     public class TVWL313T_DTO
     {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public int RecordCount { get; set; }
+
         /// <summary>会社コード</summary>
         [Column("CD_KAISYA")]
         public string CdKaisya { get; set; }
@@ -103,6 +108,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// </summary>
     public class TVWL315T_DTO
     {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public int RecordCount { get; set; }
+
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -537,5 +547,32 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("COMP_OTHER")]
         public int COMP_OTHER { get; set; }
     }
+
+
+    /// <summary>
+    /// 洗車受付情報取得
+    /// </summary>
+    public class TVWL240V_DTO
+    {
+
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public int RecodeCount { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("CD_YOYAKU")]
+        public decimal? CD_YOYAKU { get; set; }
+
+        /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        [Column("CD_UKEST")]
+        public string CD_UKEST { get; set; }
+
+    }
+
 }
 
