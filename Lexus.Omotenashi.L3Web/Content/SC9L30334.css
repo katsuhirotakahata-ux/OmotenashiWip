@@ -13,6 +13,7 @@ thead.scrollHead,tbody.scrollBody {
 
 tbody.scrollBody {
     overflow-y: auto;
+    overflow-x: hidden;
     height: 744px;
 }
 
@@ -130,6 +131,8 @@ tbody.scrollBody {
 	width: 100%;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
+    width: 1828px;
+    display: block;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table th {
 	font-size: 26px;
@@ -207,6 +210,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: default;
 }
 
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-left_active {
@@ -221,6 +225,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
 }
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right {
 	float: right;
@@ -234,6 +239,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: default;
 }
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right_active {
 	float: right;
@@ -247,6 +253,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
 }
 
 
