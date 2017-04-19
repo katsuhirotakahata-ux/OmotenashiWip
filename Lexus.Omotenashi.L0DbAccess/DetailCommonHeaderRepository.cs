@@ -261,8 +261,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  TO_CHAR(T225.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
-            sb.AppendLine("  T225.MJ_UMOKUTEKI");
+            sb.AppendLine("  TO_CHAR(V240.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
+            sb.AppendLine("  V240.MJ_UMOKUTEKI");
             sb.AppendLine("FROM");
             sb.AppendLine("  (");
             sb.AppendLine("    SELECT");
@@ -275,8 +275,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      AND CD_VCL = :CD_VCL");
             sb.AppendLine("      AND CD_UKEST = :CD_UKEST");
             sb.AppendLine("  ) A");
-            sb.AppendLine("    INNER JOIN TVWL225T T225 /* 来店通知 */");
-            sb.AppendLine("      ON T225.CD_RTT = A.CD_RTT");
+            sb.AppendLine("    INNER JOIN TVWL240V V240 /* 来店通知 */");
+            sb.AppendLine("      ON V240.CD_RTT = A.CD_RTT");
 
             command.CommandText = sb.ToString();
             command.Add(":DT_UKETSIKE", dto.DtKenti);
