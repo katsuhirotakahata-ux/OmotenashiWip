@@ -164,7 +164,7 @@ SC9L00228.closeRegist = function() {
 /**
  * キャンセルで閉じる
  */
-SC9L00228.closeCancel = function() {
+SC9L00228.closeCancel = function () {
   if (window.parent.SC9L00228 && (typeof window.parent.SC9L00228.cancel) == 'function') {
     window.parent.SC9L00228.cancel();
   }
@@ -1301,6 +1301,46 @@ SC9L00228.getCarWashReservation = function() {
   });
 };
 
+/**
+ * 洗車予約をキャンセル
+ */
+SC9L00228.cancelCarWashReservation = function () {
+
+  if (!SC9L00228.rttCd || SC9L00228.rttCd == 0) {
+    SC9L00228.closeCancel();
+    return;
+  }
+
+  SC9L00228.showLoading();
+
+  $.ajax({
+    type: 'POST',
+    url: SC9L00228.controllerPath + '/CancelCarWashReservation',
+    data: {
+      'kaisyaCd': SC9L00228.kaisyaCd,
+      'tenpoCd': SC9L00228.tenpoCd,
+      'rttCd': SC9L00228.rttCd,
+    },
+    success: function (msg) {
+      if (msg == 'OK') {
+        // 正常終了
+        SC9L00228.hideLoading();
+        SC9L00228.closeCancel();
+      } else {
+        // エラー
+        SC9L00228.confirmDialog('洗車予約キャンセルに失敗', msg);
+        SC9L00228.hideLoading();
+      }
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      SC9L00228.confirmDialog('洗車予約キャンセルに失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L00228.hideLoading();
+    }
+  });
+};
+
 // ========================================================
 // L利用関連処理
 // ========================================================
@@ -1797,8 +1837,8 @@ $(function() {
   });
 
   // キャンセル
-  $('.SC9L00228-cancel').click(function() {
-    SC9L00228.closeCancel();
+  $('.SC9L00228-cancel').click(function () {
+    SC9L00228.cancelCarWashReservation();
   });
 });
 
