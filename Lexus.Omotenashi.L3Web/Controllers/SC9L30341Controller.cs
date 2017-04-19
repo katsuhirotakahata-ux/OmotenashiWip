@@ -93,33 +93,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 退店客リストデータ取得
-        /// </summary>
-        /// <returns></returns>
-        [HttpGet]
-        public ActionResult GetClosedCustomerData()
-        {
-            Log.Trace(CommonParam.TraceStart("GetClosedCustomerData"));
-
-            var ret = new SC9L30341Model();
-
-            try
-            {
-                Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
-                ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo);
-                return PartialView("_CustomerList", ret);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-            }
-
-            Log.Trace(CommonParam.TraceEnd());
-
-            return null;
-        }
-
-        /// <summary>
         /// 外出客リストデータ取得
         /// </summary>
         /// <returns></returns>
@@ -316,5 +289,111 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
+
+        #region 洗車予約キャンセル
+
+        /// <summary>
+        /// 洗車No取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetFreeWash(decimal rttId)
+        {
+            Log.Trace(CommonParam.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30341.GetFreeWash(_cp, rttId);
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(_cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(_cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 予約キャンセル実行
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetCancelWash(decimal rttId)
+        {
+            Log.Trace(CommonParam.TraceStart());
+
+            try
+            {
+                Context.Start();
+                var ret = Context.SC9L30332.CancelWash(_cp, rttId);
+                Context.Success();
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(_cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(_cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+
+                Context.Start();
+                var ro = new RegistOutside();
+                ro.RttCd = rttId;
+                ro.ChipNo = chipNo;
+                ro.CstmrCd = cstmrId;
+                ro.ExistKbn = "1";
+
+                var ret = Context.SC9L30341.RegistOutside(cp, ro);
+
+                Context.Success();
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // コンテキスト再生成
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                }
+
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+        #endregion
     }
 }

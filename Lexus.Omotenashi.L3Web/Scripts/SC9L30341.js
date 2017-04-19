@@ -70,6 +70,9 @@ var app = {
                 RegistInside: "",
                 NofityNo: "",
                 Detail: "",
+                GetFreeWash: "",
+                CancelWash:"",
+                RegistOutSide: "",
             },
 
             /**
@@ -146,6 +149,7 @@ var app = {
 
                     $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
                 })
+
         },
 
         //------------------------------
@@ -161,29 +165,33 @@ var app = {
             /* 処理中パネル表示 */
             L3Common.Loading();
 
-            //外出キャンセル処理のAPI実行
-            var p = L3Common.post(L30341Model.Setting.Action.RegistInside,
-                    {
-                        id: L30341Model.SelectVisitor.cdRtt,
-                        chipNo: L30341Model.SelectVisitor.chipNo,
-                        cstmrId: L30341Model.SelectVisitor.cstmerCd
-                    });
-
-            //API実行成功の場合
-            p.done(function (response) {
-                if (response === L3Const2.ERR_CODE.SUCCESS) {
+            var d = L30341Biz.getFreeWash(L30341Model.SelectVisitor.cdRtt)
+            d.done(function (washNo) {
+                if (washNo < 0) {
+                    L30341Biz.registOutside(
+                        L30341Model.SelectVisitor.cdRtt,
+                        L30341Model.SelectVisitor.chipNo,
+                        L30341Model.SelectVisitor.cstmerCd)
                 }
                 else {
-
-                    // リスト選択色解除
-                    L30341Biz.tr_default("#resultTblDetail");
-
-                    // エラー処理
-                    Common.errorLog('外出キャンセル処理API失敗');
-                    L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                        function () {
+                            var cancel = L3Common.post(L30341Model.Setting.Action.CANCEL_WASH,
+                                {
+                                    rttId: L30341Model.SelectVisitor.cdRtt
+                                })
+                            cancel.done(function () {
+                                L30341Biz.registOutside(
+                                    L30341Model.SelectVisitor.cdRtt,
+                                    L30341Model.SelectVisitor.chipNo,
+                                    L30341Model.SelectVisitor.cstmerCd)
+                            },
+                            null,
+                            true)
+                        })
                 }
             });
-            p.fail(function (response) {
+            d.fail(function (response) {
 
                 // リスト選択色解除
                 L30341Biz.tr_default("#resultTblDetail");
@@ -192,10 +200,12 @@ var app = {
                 Common.errorLog('外出キャンセル処理API失敗');
                 L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
             });
-            p.always(function (response) {
-                /* 処理中パネル非表示 */
+            d.always(function (response) {
+                // 処理中パネル非表示 
                 L3Common.LoadComplete();
             });
+
+            //event.stopPropagation()
         },
 
         //------------------------------
@@ -311,6 +321,42 @@ var app = {
                 L30341Biz.detailLoadComp,
                 L30341Biz.detailRegist,
                 L30341Biz.detailCancel);
+        },
+
+
+        /**
+         * 無料洗車情報取得
+         */
+        getFreeWash: function (id) {
+            var p = L3Common.post(L30341Model.Setting.Action.GetFreeWash,
+                {
+                    rttId: id
+                })
+            return p
+        },
+
+        /**
+         * 洗車キャンセル
+         */
+        cancelWash: function (washNo) {
+            var p = L3Common.post(L30341Model.Setting.Action.CancelWash,
+                {
+                    washNo: washNo
+                })
+            return p
+        },
+
+        /**
+         * 退店登録
+         */
+        registOutside: function (id, no, cstmr, chipType) {
+            return L3Common.post(L30341Model.Setting.Action.RegistOutSide,
+                {
+                    rttId: id,
+                    chipNo: no,
+                    cstmrId: cstmr,
+                    chipType: chipType
+                })
         }
     }
 })();

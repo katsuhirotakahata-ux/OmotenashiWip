@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -86,7 +87,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllClosedCustomer(cdKaisya, cdTenpo);
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo);
 
             SC9L30341Model ResultData = new SC9L30341Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
@@ -97,22 +98,55 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
-        /// 退店登録API呼び出し
+        /// PUSH通知番号の取得
         /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="ro">退店登録クラス</param>
-        /// <returns>処理結果</returns>
-        public int RegistOutside(CommonKey ck, RegistOutside ro)
+        /// <returns></returns>
+        public Dictionary<string, string> GetPushNofityNo()
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
-            if (ret == ReturnCode.SUCCESS)
-            {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, ck, ro.RttCd, ro.CstmrCd, ro.ExistKbn);
-                return ReturnCode.SUCCESS;
-            }
+            Dictionary<string, string> ret = new Dictionary<string, string>();
+
+            // 要修正
+            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_TAITEN.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30341] 4190
+            ret.Add(PushNotify.ID.WASH_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
+            ret.Add(PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToString());
+            ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
+        }
+
+        /// <summary>
+        /// 洗車No取得処理
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
+        public decimal GetFreeWash(CommonParameter cp, decimal rttId)
+        {
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            if (dto == null)
+            {
+                return -1;
+            }
+            else
+            {
+                return dto.NoWash;
+            }
+        }
+
+        /// <summary>
+        /// 洗車枠キャンセル
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns></returns>
+        public int CancelWash(CommonParameter cp, decimal rttId)
+        {
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
 
         /// <summary>
@@ -132,24 +166,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
-
-        /// <summary>
-        /// PUSH通知番号の取得
-        /// </summary>
-        /// <returns></returns>
-        public Dictionary<string, string> GetPushNofityNo()
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            Dictionary<string, string> ret = new Dictionary<string, string>();
-
-            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_TAITEN.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30341] 4190
-            ret.Add(PushNotify.ID.WASH_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
-            ret.Add(PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToInt32().ToString(), PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToString());
-            ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ret;
-        }
-
         #endregion
     }
 }

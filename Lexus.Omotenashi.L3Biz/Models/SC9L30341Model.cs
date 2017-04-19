@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L0Biz.Util;
 
 
 namespace Lexus.Omotenashi.L3Biz.Models
@@ -64,7 +65,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public decimal CdCstmr { get; set; }
 
             /// <summary>
-            /// 戻時間
+            /// 戻り年月日
             /// </summary>
             public string DtUModori { get; set; }
 
@@ -82,11 +83,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 使用者カナ名
             /// </summary>
             public string KnSiyomei { get; set; }
-
-            /// <summary>
-            /// 新規フラグ
-            /// </summary>
-            public string FgNew { get; set; }
 
             /// <summary>
             /// 表示用お名前
@@ -176,72 +172,36 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 foreach (var visitor in visitorDTO)
                 {
                     TaitenCustomers data = new TaitenCustomers();
-                    data.CdRtt = visitor.CdRtt;
-                    data.NoRchip = visitor.NoRchip;
-                    data.CdCstmr = visitor.CdCstmr;
-                    //data.DtUModori = visitor.TMUmodori.ToString("H:mm");
-                    data.DtUModori = visitor.TMUmodori;
-                    //data.KbOnaji = visitor.KbOnaji;
-                    //data.KnMeigise = visitor.KnOkyakuse;
-                    //data.KnMeigime = visitor.KnOkyakume;
-                    //data.KjMeigi = visitor.KjOkyaku;
-                    data.KnSiyosei = visitor.KnSiyosei;
-                    data.KnSiyomei = visitor.KnSiyomei;
-                    data.KjSiyo = visitor.KjSiyo;
-                    data.FgNew = visitor.FgNew;
-                    data.DispName = this.GetDispName("", "", "", visitor.KnSiyosei, visitor.KnSiyomei, visitor.KjSiyo, visitor.FgNew, "");
-                    data.KjTanscmei = visitor.KjTanscmei;
-                    data.MJSyamei = visitor.MjSyasyu;
-                    data.MJColor = visitor.MjColor;
-                    data.MJSyasyu = !string.IsNullOrEmpty(data.MJSyamei) && !string.IsNullOrEmpty(data.MJColor) ? data.MJSyamei + " " + "(" + data.MJColor + ")" : "" ;
-                    data.KjRikusim = visitor.KjRikusim;
+
+                    // 退店客リストにも同様の修正を行う 車種名に色が無いと表示されない・表示名の表示順
+                    data.CdRtt        = visitor.CdRtt;
+                    data.NoRchip      = visitor.NoRchip;
+                    data.CdCstmr      = visitor.CdCstmr;
+                    data.DtUModori    = (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) 
+                                      ? Util.CnvDBTimeToString(visitor.TMUmodori).TrimStart('0') 
+                                      : Util.CnvDBDateToString(visitor.DdUModori.Substring(4));
+                    data.KnSiyosei    = visitor.KnSiyosei;
+                    data.KnSiyomei    = visitor.KnSiyomei;
+                    data.KjSiyo       = visitor.KjSiyo;
+                    data.DispName     = visitor.KjSiyo;
+                    data.KjTanscmei   = visitor.KjTanscmei;
+                    data.MJSyamei     = visitor.MjSyasyu;
+                    data.MJColor      = visitor.MjColor;
+                    data.MJSyasyu     = data.MJSyamei;
+                    data.MJSyasyu     = !string.IsNullOrEmpty(data.MJColor) ? data.MJSyasyu + " " + "(" + data.MJColor + ")" : data.MJSyasyu;
+                    data.KjRikusim    = visitor.KjRikusim;
                     data.KbnNouSyasyu = visitor.KbnNouSyasyu;
-                    data.CdNoGyotai = visitor.CdNoGyotai;
-                    data.NoNoseiri = visitor.NoNoseiri;
-                    data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
-                    data.MjUmokuteki = visitor.MjUmokuteki;
-                    //data.MjSttsWork = visitor.DdTaiten.ToString("H:mm");
-                    data.MjSttsWork = visitor.CdSttsWork;
+                    data.CdNoGyotai   = visitor.CdNoGyotai;
+                    data.NoNoseiri    = visitor.NoNoseiri;
+                    data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
+                    data.MjUmokuteki  = visitor.MjUmokuteki;
+                    data.MjSttsWork   = ConvUtil.GetWorkStatusText(visitor.CdUmokuteki, visitor.CdSttsWork);
+                    data.MjSttsWork   = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
                     data.CdTAreaShoki = visitor.CdTAreaShoki;
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
             }
-        }
-
-        private string GetDispName(string KnMeigise, string KnMeigime, string KjMeigi, string KnSiyosei, string KnSiyomei, string KjSiyo, string FgNew, string KbOnaji)
-        {
-            string dispName = "";
-
-            // 新規フラグが1：新規の場合
-            if (FgNew == "1")
-            {
-                dispName = KjMeigi;
-            }
-            else if (!String.IsNullOrEmpty(KjSiyo))   // 使用者漢字名が入力有
-            {
-                dispName = KjSiyo;
-            }
-            else if (!String.IsNullOrEmpty(KnSiyosei) || !String.IsNullOrEmpty(KnSiyomei))   // 使用者名カナが入力有
-            {
-                dispName = KnSiyosei;
-                dispName = !string.IsNullOrEmpty(KnSiyosei) ? dispName + " " + KnSiyomei : KnSiyomei;
-            }
-            else if (!String.IsNullOrEmpty(KjMeigi))  // お客様名漢字が入力有
-            {
-                dispName = KjMeigi;
-            }
-            else if (!String.IsNullOrEmpty(KnMeigise) || !String.IsNullOrEmpty(KnMeigime))   // お客様名カナが入力有
-            {
-                dispName = KnMeigise;
-                dispName = !string.IsNullOrEmpty(KnMeigise) ? dispName + " " + KnMeigime : KnMeigime;
-            }
-            else // その他
-            {
-                dispName = "";
-            }
-
-            return dispName;
         }
 
         #endregion

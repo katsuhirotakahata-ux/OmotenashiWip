@@ -25,14 +25,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="ro">退店登録クラス</param>
         /// <returns>処理結果</returns>        
-        int RegistOutside(CommonKey ck, RegistOutside ro);
-
-        /// <summary>
-        /// 退店登録API呼び出し
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="ro">退店登録クラス</param>
-        /// <returns>処理結果</returns>        
         int RegistOutside(CommonParameter cp, RegistOutside ro);
 
         /// <summary>
@@ -40,5 +32,23 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// </summary>
         /// <returns></returns>
         Dictionary<string, string> GetPushNofityNo();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
+        decimal GetFreeWash(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 洗車枠キャンセル
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns></returns>
+        int CancelWash(CommonParameter cp, decimal rttId);
     }
 }

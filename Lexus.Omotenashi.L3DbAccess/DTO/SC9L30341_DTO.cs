@@ -60,12 +60,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string KjSiyo { get; set; }
 
         /// <summary>
-        /// 新規フラグ
-        /// </summary>
-        [Column("FG_NEW")]
-        public string FgNew { get; set; }
-
-        /// <summary>
         /// 担当SC社員名
         /// </summary>
         [Column("KJ_TANSCMEI")]
