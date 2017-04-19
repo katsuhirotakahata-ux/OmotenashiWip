@@ -22,21 +22,17 @@
             }
         }
         </div>
+        <div class="reservation-box01">
+            <span class="span-column">来店時刻：</span>
+            <span class="span-content">@Model.TmComstore</span>
+        </div>
         @if (@Model.Detail != null && @Model.Detail.Count > 0)
         {
             if (@Model.Detail[0].CdUmokuteki == "10")
             {
             <div class="reservation-box01">
                 <span class="span-column">担当TS：</span>
-                <span class="span-content">@Model.TantoTs</span>
-            </div>
-            }
-            else
-            {
-            <div class="reservation-box01">
-                <span class="span-column">来店時刻：</span>
-                <span class="span-content">@Model.TmComstore</span>
-
+                <span class="span-content" style="margin-left:13px;">@Model.TantoTs</span>
             </div>
             }
         }
@@ -46,7 +42,12 @@
             @if (@Model.Detail != null && @Model.Detail.Count > 0)
             {
                 if (@Model.Detail[0].CdUmokuteki == "10")
-                {   // L6ケア
+                {   // サービス
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
+                <tr>
+                    <td class="column-box">引渡予定時刻：</td>
+                    <td class="content-box">@Html.Raw(@Model.Detail[0].DtHkyotei)</td>
+                </tr>
                     if (!string.IsNullOrEmpty(Model.Detail[0].MjDaisyame))
                     {
                 <tr>
@@ -56,11 +57,6 @@
                     <td class="content-box">@Html.Raw(@Model.Detail[0].MjDaisyame)</td>
                 </tr>
                     }
-                <tr>
-                    <td class="column-box">引渡予定時刻：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].DtHkyotei)</td>
-                </tr>
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
                 }
                 else if (@Model.Detail[0].CdUmokuteki == "20")
                 {   // 洗車
