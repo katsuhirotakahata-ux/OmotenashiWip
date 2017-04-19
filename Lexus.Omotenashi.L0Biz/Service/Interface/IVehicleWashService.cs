@@ -30,6 +30,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         WashWaitInfo SetFreeReservWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl);
 
         /// <summary>
+        /// 洗車計画と実績テーブルを紐づける
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        int SetVehicleWashPlanLink(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl, bool link);
+
+        /// <summary>
         /// サービス洗車予約(SMB予約用)
         /// </summary>
         /// <param name="cdKaisya"></param>

@@ -648,14 +648,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" UPDATE TVWL225T ");
-                sql.AppendLine("    SET CD_UKEST = :CD_UKEST "); 
-                sql.AppendLine("      , DT_UKETSIKE = SYSDATE "); 
-                sql.AppendLine("      , CD_UKESYA = :CD_UKESYA ");
-                sql.AppendLine("      , DT_KOSIN = SYSDATE "); 
-                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA "); 
-                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+                sql.AppendLine(" UPDATE TVWL225T T1 ");
+                sql.AppendLine("    SET T1.CD_UKEST = :CD_UKEST  ");
+                sql.AppendLine("      , T1.DT_UKETSIKE = SYSDATE  ");
+                sql.AppendLine("      , T1.CD_UKESYA = :CD_UKESYA ");
+                sql.AppendLine("      , T1.KB_UMATIGAISYUTU = CASE WHEN T1.KB_UMATIGAISYUTU IS NULL THEN :KB_UMATIGAISYUTU ");
+                sql.AppendLine("                                   ELSE T1.KB_UMATIGAISYUTU ");
+                sql.AppendLine("                              END ");
+                sql.AppendLine("      , T1.DT_KOSIN = SYSDATE  ");
+                sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA  ");
+                sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
 
                 command.CommandText = sql.ToString();
 
@@ -664,6 +667,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_UKESYA", dto.UketukeId.Split('@')[0]);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":KB_UMATIGAISYUTU", L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait);
                 command.Add(":CD_RTT", dto.RaitenTutiId);
 
                 ret = this.ExecuteNonQuery(command);

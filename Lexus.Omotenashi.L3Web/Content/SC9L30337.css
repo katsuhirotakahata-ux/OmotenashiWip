@@ -119,9 +119,18 @@
     bottom: 0px;
     height: 30px;
     width: 88px;
-    background-color: #404040;
     text-align: center;
 }
+
+.L30337-divPorpaseWrapNomal {
+    background-color: #404040;
+}
+
+.L30337-divPorpaseWrapUnNone {
+    color : #000;
+    background-color: rgba(253, 208, 0, 1);
+}
+
 .L30337-divPorpaseWrap > p {
     height: 30px;
     line-height: 30px;
@@ -130,6 +139,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
 
 /* 型式 */
 .L30337-divModelWrap {

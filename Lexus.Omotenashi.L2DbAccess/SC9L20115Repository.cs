@@ -221,7 +221,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.KJ_KYAYOBI1 ");
                 sql.AppendLine("      , T1.KJ_KYAYOBI2 ");
                 sql.AppendLine("      , CASE WHEN T1.CD_UMOKUTEKI IS NULL THEN '0' ");
-                sql.AppendLine("             WHEN T1.CD_UMOKUTEKI = :CD_UMOKUTEKI  THEN '1' ");
+                sql.AppendLine("             WHEN T1.CD_UMOKUTEKI = :CD_UMOKUTEKI_RN  THEN '0' ");
+                sql.AppendLine("             WHEN T1.CD_UMOKUTEKI = :CD_UMOKUTEKI_CW  THEN '1' ");
                 sql.AppendLine("             ELSE '2' ");
                 sql.AppendLine("        END AS KB_CTL ");
                 sql.AppendLine("      , CASE WHEN T1.CD_UKEST = '" + L2Constant.TVWL225TConst.CD_UKEST.Delete + "' THEN T1.DT_UKETSIKE ");
@@ -249,7 +250,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                command.Add(":CD_UMOKUTEKI", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit);
+                command.Add(":CD_UMOKUTEKI_RN", L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet);
+                command.Add(":CD_UMOKUTEKI_CW", L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit);
                 command.Add(":DT_KENTI_ST", DateTime.Today);
                 command.Add(":DT_KENTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
 

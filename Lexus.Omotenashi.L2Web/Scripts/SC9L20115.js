@@ -620,7 +620,7 @@ $(function () {
             $(target).removeClass("active");
         }
         else {
-            target.animate({ right: '-640px' }, { queue: false, duration: 500 });
+            target.animate({ right: '0px' }, { queue: false, duration: 500 });
             $(target).addClass("active");
         }
     });
@@ -786,9 +786,7 @@ function FaceDragNonNotifySettingBtn() {
 
 // 詳細表示
 function OpenDetail(targetChip) {
-
     var kbCtl = $(targetChip).find("#ControlKbn").val();
-
     // 処理タイプを判断
     if (kbCtl == "0" || kbCtl == "1") {
         // 来店目的未登録又は洗車来店時
@@ -800,6 +798,7 @@ function OpenDetail(targetChip) {
             $(targetChip).find("#SyaryoId").val(),
             $(targetChip).find("#YoyakuId").val(),
             $(targetChip).find("#RaitenTutiId").val(),
+            "",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 $('#SC9L20115-MainOverlay').show();

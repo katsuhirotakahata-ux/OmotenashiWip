@@ -7,6 +7,106 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface IVehicleWashRepository
     {
+        #region
+        /// <summary>
+        /// 来店通知IDから来店情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL240V_DTO GetRttInfo(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 来店通知IDから来店情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL240V_DTO GetRttInfoYoyaku(string kaisyaCd, string tenpoCd, decimal cdYoyaku);
+        #endregion
+
+        #region 洗車予定を取得する
+        /// <summary>
+        /// 来店通知IDを元に洗車計画情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL315T_DTO GetVehicleWashPlanRtt(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 来店通知IDを元に洗車計画情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        TVWL315T_DTO GetVehicleWashPlanYoyaku(string kaisyaCd, string tenpoCd, decimal cdYoyaku);
+
+        /// <summary>
+        /// 洗車計画から洗車計画情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="ddWashPlan"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        TVWL315T_DTO GetVehicleWashPlan(string kaisyaCd, string tenpoCd, string ddWashPlan, int noWash);
+        #endregion
+
+        #region 洗車予定変更
+        /// <summary>
+        /// 作業完了時間変更
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="workComp"></param>
+        /// <param name="ddWashPlan"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        int UpdateReservWorkComp(string kaisyaCd, string tenpoCd, string washPlan, int washNo, DateTime workComp, string SCSupport, string ddWashPlan, int noWash);
+        #endregion
+
+        #region 洗車実績取得
+        /// <summary>
+        /// 来店通知から洗車実績を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL313T_DTO GetVehicleWashActual(string kaisyaCd, string tenpoCd, decimal cdVcl, decimal rttId);
+        #endregion
+
+        #region 洗車計画紐づけ
+        /// <summary>
+        /// 車両ステータスに洗車計画を紐づける
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="noWash"></param>
+        /// <param name="rttId"></param>
+        /// <param name="Link"></param>
+        /// <returns></returns>
+        int SetVehicleStatusLinkWashPlan(string kaisyaCd, decimal vclCd, string washPlan, int? noWash, bool Link);
+
+        /// <summary>
+        /// 車両実績に洗車計画を紐づける
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="noWorkAct"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="noWash"></param>
+        /// <param name="Link"></param>
+        /// <returns></returns>
+        int SetVehicleActualLinkWashPlan(string kaisyaCd, decimal vclCd, int noWorkAct, string washPlan, int? noWash, bool Link);
+        #endregion
+
         /// <summary>
         /// 予約IDを採番する
         /// </summary>
@@ -20,7 +120,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="cdVcl"></param>
         /// <returns></returns>
-        int? GetNowWorkActNo(string kaisyaCd, decimal cdVcl);
+        //int? GetNowWorkActNo(string kaisyaCd, decimal cdVcl);
+        int GetVehicleMaxActual(string kaisyaCd, decimal cdVcl, decimal rttId);
+
 
         /// <summary>
         /// 予約が車両実績と紐づいているか確認し作業実績番号を取得する
@@ -45,6 +147,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="data"></param>
         /// <returns></returns>
         int UpdateReserv(TVWL315T_DTO dto);
+
+        /// <summary>
+        /// 作業実績を更新する
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        int UpdateWorkActual(string kaisyaCd, string tenpoCd, decimal yoyakuId, string beforePlan, int beforeNo, string afterPlan, int afterNo);
+
+        /// <summary>
+        /// 車両ステータス更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        int UpdateVehicleStatus(string kaisyaCd, string tenpoCd, decimal cdVcl, string washPlan, int washNo);
 
         /// <summary>
         /// 予約をキャンセルする
@@ -118,7 +237,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="no_wash"></param>
         /// <returns></returns>
         int UpdateReservCancelWorkActual(string kaisyaCd, string tenpoCd, string div, decimal cdVcl, int workAct, string washPlan, int? no_wash);
-
+        
         /// <summary>
         /// 拭上待ち車両と対象の拭上作業員が作業中の車両情報取得
         /// </summary>
