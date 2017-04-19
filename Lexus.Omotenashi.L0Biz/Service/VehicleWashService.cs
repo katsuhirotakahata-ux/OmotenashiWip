@@ -871,8 +871,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                " statusFlg:" + statusFlg);
             }
 
-            var dtoWorkActual = DbContext.VehicleWash.GetWashReserv(cdKaisya, cdTenpo, cdVcl, rttId);
-            var isService = dtoWorkActual.KbReserv == L3Constant.DB.KB_RESERV.RESERV; // サービス予約フラグ
+            var dtoWashReserv = DbContext.VehicleWash.GetWashReserv(cdKaisya, cdTenpo, cdVcl, rttId);
+            var isService = dtoWashReserv.KbReserv == L3Constant.DB.KB_RESERV.RESERV; // サービス予約フラグ
             var dtoVehicleStatus = DbContext.VehicleWash.GetVehicleStatus(cdKaisya, cdTenpo, cdVcl, rttId);
             if (isService && dtoVehicleStatus.cdSagyoStatus == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
             {

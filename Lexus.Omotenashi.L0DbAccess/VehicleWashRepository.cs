@@ -1781,7 +1781,18 @@ namespace Lexus.Omotenashi.L0DbAccess
                 var sb = new StringBuilder();
 
                 sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
-                sb.AppendLine(" SELECT NO_WASH                  ");
+                sb.AppendLine(" SELECT DD_WASHPLAN ");
+                sb.AppendLine("      , NO_WASH     ");
+                sb.AppendLine("      , CD_VCL      ");
+                sb.AppendLine("      , CD_YOYAKU   ");
+                sb.AppendLine("      , CD_RTT      ");
+                sb.AppendLine("      , KB_RESERV   ");
+                sb.AppendLine("      , KB_LINK     ");
+                sb.AppendLine("      , KB_SCSUPPORT");
+                sb.AppendLine("      , DT_WORKCOMP ");
+                sb.AppendLine("      , KB_DELETE   ");
+                sb.AppendLine("      , DD_SGYOED   ");
+                sb.AppendLine("      , TM_SGYOED   ");
                 sb.AppendLine("   FROM TVWL315T                 ");
                 sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
                 sb.AppendLine("    AND CD_TENPO    = :CD_TENPO  ");
