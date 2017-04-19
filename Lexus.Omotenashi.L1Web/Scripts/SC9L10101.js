@@ -27,8 +27,8 @@ SC9L10101.serviceFilter = new Array();
 
 SC9L10101.kensakuFlag = 0;
 SC9L10101.Flag = 0;
-
-SC9L10101.reservationTimeover = 60000;
+SC9L10101.noShowInterval = 0;
+SC9L10101.storageKeyShownReservationId = 'SC9L10101.storageKeyShownReservationId';
 
 SC9L10101.load = function(date) {
   $('#divLoadingIcon').show();
@@ -54,7 +54,8 @@ SC9L10101.load = function(date) {
       if (data.KbService == '0') {
         $('[id=main] option[value=5]').remove();
       }
-      SC9L10101.checkReservationTimeover(SC9L10101.reservationTimeover);
+      SC9L10101.noShowInterval = data.noShowInterval;
+      SC9L10101.checkReservationTimeover(SC9L10101.noShowInterval);
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
@@ -233,7 +234,12 @@ SC9L10101.setReservationList = function(data) {
   visitChips.setChipSwipeEvent({ LSwipeTargetClassName: "chip-reaction-red", RSwipeTargetClassName: "chip-reaction-blue" });
 
   // 詳細画面を開く
-  visitChips.on('ChipTap', function() {
+  visitChips.on('ChipTap', function () {
+
+    var chip = $(this).parents('.reservation-chip');
+    chip.removeClass('active');
+    SC9L10101.AddShownReservationIdByChip(chip);
+
     var para = $(this).parent().find('.chip-parameter').text();
     SC9L10101.openDetailsDialog(para);
   });
@@ -1008,7 +1014,7 @@ SC9L10101.checkLatestUpdateDate = function() {
   }
 
   // 予約日時の超過チェック
-  SC9L10101.checkReservationTimeover(SC9L10101.reservationTimeover);
+  SC9L10101.checkReservationTimeover(SC9L10101.noShowInterval);
 }
 
 /**
@@ -1024,6 +1030,12 @@ SC9L10101.checkReservationTimeover = function (minUnit) {
 
     // 各予約チップをループ
     $.each($('.reservation-chip'), function (index, chip) {
+
+        // 一度でも表示したチップの場合は以降の処理を行わない
+        if (SC9L10101.ExistsShownReservationIdByChip(chip)) {
+
+            return;
+        }
 
         // チップの時刻を取得
         var chipTime = $(chip).find('.chip-time').text();
@@ -1057,4 +1069,106 @@ SC9L10101.checkReservationTimeover = function (minUnit) {
             $(chip).addClass('active');
         }
     });
+};
+
+/**
+ * セッションストレージから、表示済み予約IDを取得します。
+ * @return {Object} 表示済み予約ID
+ */
+SC9L10101.GetShownReservationId = function () {
+
+    var shownReservationId = sessionStorage.getItem(SC9L10101.storageKeyShownReservationId);
+
+    if (!shownReservationId) {
+
+        return { data: [] };
+    }
+
+    return JSON.parse(shownReservationId);
+};
+
+/**
+ * 予約IDが表示済みとしてストレージに格納されているか判定します。
+ * @param {string} reservationId - 予約ID
+ * @return {bool} 格納されている場合はtrue、そうでない場合はfalse
+ */
+SC9L10101.ExistsShownReservationId = function (reservationId) {
+
+    var reservations = SC9L10101.GetShownReservationId();
+
+    if (reservations.data[reservationId]) {
+
+        return true;
+
+    } else {
+
+        return false;
+    }
+};
+
+/**
+ * チップに関連する予約IDが、表示済みとして格納されているか判定します。
+ * @param {Object} chip - 対象のチップ
+ * @return {bool} 1つでも表示済みの予約IDが存在する場合はtrue、そうでない場合はfalse
+ */
+SC9L10101.ExistsShownReservationIdByChip = function (chip) {
+
+    // 関連する予約IDを取得
+    var yoyakus = $(chip).attr('data-cdyoyakus').split(',');
+
+    // 表示済みフラグ
+    var exists = false;
+
+    for (var index = 0; index < yoyakus.length; index++) {
+
+        exists |= SC9L10101.ExistsShownReservationId(yoyakus[index]);
+    }
+
+    return exists;
+};
+
+/**
+ * 表示済み予約IDをセッションストレージに追加します。
+ * @param {string} reservationId - 予約ID
+ * @return {bool} 追加した場合はtrue、既に存在した場合はfalse
+ */
+SC9L10101.AddShownReservationId = function (reservationId) {
+
+    console.log("SC9L10101.AddShownReservationId: " + reservationId);
+
+    var reservations = SC9L10101.GetShownReservationId();
+    
+    if (reservations.data[reservationId]) {
+
+        return false;
+    }
+
+    reservations.data[reservationId] = true;
+
+    sessionStorage.setItem(SC9L10101.storageKeyShownReservationId,
+                           JSON.stringify(reservations));
+
+    return true;
+};
+
+/**
+ * 予約チップに関連する予約IDを、表示済み予約IDとして追加します。
+ * @param {Object} chip - 対象のチップ
+ * @return {bool} 全ての予約IDを追加した場合はtrue、そうでない場合はfalse
+ */
+SC9L10101.AddShownReservationIdByChip = function (chip) {
+
+    // 関連する予約IDを取得
+    var yoyakus = $(chip).attr('data-cdyoyakus').split(',');
+
+    // 表示済みフラグ
+    var isAdd = true;
+
+    for (var index = 0; index < yoyakus.length; index++) {
+
+        // セッションストレージに追加
+        isAdd &= SC9L10101.AddShownReservationId(yoyakus[index]);
+    }
+
+    return isAdd;
 };
