@@ -326,42 +326,97 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 代車/試乗車
                         StringBuilder sbDaisya = new StringBuilder();
 
-                        // 来店目的等の複数を文字列結合
+                        // 来店目的等の複数を文字列結合　null又は空文字又は空白の場合は結合しない
                         foreach (TVWL101TDTO value in info.PlanInfoList)
                         {
-                            // 来店目的 /
-                            sbMokuteki.Append(value.KjTutimoku);
-                            sbMokuteki.Append("/");
+                            // 来店目的
+                            if (!string.IsNullOrEmpty(value.KjMokuteki) || !string.IsNullOrWhiteSpace(value.KjMokuteki))
+                            {
+                                sbMokuteki.Append(value.KjTutimoku);
+                                sbMokuteki.Append("/");
+                            }
 
-                            // 活動目的 /
-                            sbKatudo.Append(this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, value.CdNyusyukko));
-                            sbKatudo.Append("/");
+                            // 活動目的
+                            if (!string.IsNullOrEmpty(value.CdNyusyukko) || !string.IsNullOrWhiteSpace(value.CdNyusyukko))
+                            {
+                                sbKatudo.Append(this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, value.CdNyusyukko));
+                                sbKatudo.Append("/");
+                            }
 
-                            // 予定時間 /
-                            sbYotei.Append(value.DtYoyaku);
-                            sbYotei.Append(value.TmYotei);
-                            sbYotei.Append("/");
-                            
-                            // 引渡時間 /
-                            sbHikyotei.Append(value.DdHkyotei);
-                            sbHikyotei.Append(value.TmHkyotei);
-                            sbHikyotei.Append("/");
-                            
-                            // メモ　区切り文字は留意事項と同様
-                            sbMem.Append(value.MjMem);
-                            sbMem.Append(",");
+                            // 予定時間
+                            if (!string.IsNullOrEmpty(value.DtYoyaku) || !string.IsNullOrWhiteSpace(value.DtYoyaku))
+                            {
+                                sbYotei.Append(value.DtYoyaku);
+                                sbYotei.Append(value.TmYotei);
+                                sbYotei.Append("/");
+                            }
 
-                            // 代車/試乗車　区切り文字は留意事項と同様
-                            sbDaisya.Append(value.MjDaisyame);
-                            sbDaisya.Append(",");
+                            // 引渡時間
+                            if (!string.IsNullOrEmpty(value.DdHkyotei) || !string.IsNullOrWhiteSpace(value.DdHkyotei)
+                                || !string.IsNullOrEmpty(value.TmHkyotei) || !string.IsNullOrWhiteSpace(value.TmHkyotei))
+                            {
+                                sbHikyotei.Append(value.DdHkyotei);
+                                sbHikyotei.Append(value.TmHkyotei);
+                                sbHikyotei.Append("/");
+                            }
+
+                            // メモ
+                            if (!string.IsNullOrEmpty(value.MjMem) || !string.IsNullOrWhiteSpace(value.MjMem))
+                            {
+                                sbMem.Append(value.MjMem);
+                                sbMem.Append(",");
+                            }
+
+                            // 代車/試乗車
+                            if (!string.IsNullOrEmpty(value.MjDaisyame) || !string.IsNullOrWhiteSpace(value.MjDaisyame))
+                            {
+                                sbDaisya.Append(value.MjDaisyame);
+                                sbDaisya.Append(",");
+                            }
                         }
-                        sbMokuteki.Remove(sbMokuteki.Length - 1, 1);
-                        sbKatudo.Remove(sbKatudo.Length - 1, 1);
-                        sbYotei.Remove(sbYotei.Length - 1, 1);
-                        sbHikyotei.Remove(sbHikyotei.Length - 1, 1);
-                        sbDaisya.Remove(sbDaisya.Length - 1, 1);
 
-                        var planInfo = info.PlanInfoList[0];
+                        // 結合文字列の最後尾の"/"や","を削除
+                        // 文字列の長さが0ではない場合
+                        if (sbMokuteki.Length != 0)
+                        {
+                            // 来店目的
+                            sbMokuteki.Remove(sbMokuteki.Length - 1, 1);
+                        }
+
+                        // 文字列の長さが0ではない場合
+                        if (sbKatudo.Length != 0)
+                        {
+                            // 活動目的
+                            sbKatudo.Remove(sbKatudo.Length - 1, 1);
+                        }
+
+                        // 文字列の長さが0ではない場合
+                        if (sbYotei.Length != 0)
+                        {
+                            // 予定時間
+                            sbYotei.Remove(sbYotei.Length - 1, 1);
+                        }
+
+                        // 文字列の長さが0ではない場合
+                        if (sbHikyotei.Length != 0)
+                        {
+                            // 引渡時間
+                            sbHikyotei.Remove(sbHikyotei.Length - 1, 1);
+                        }
+
+                        // 文字列の長さが0ではない場合
+                        if (sbMem.Length != 0)
+                        {
+                            // メモ
+                            sbMem.Remove(sbMem.Length - 1, 1);
+                        }
+
+                        // 文字列の長さが0ではない場合
+                        if (sbDaisya.Length != 0)
+                        {
+                            // 代車/試乗車
+                            sbDaisya.Remove(sbDaisya.Length - 1, 1);
+                        }
 
                         //来店目的
                         Parameter["MOKUTEKI"] = sbMokuteki.ToString();
