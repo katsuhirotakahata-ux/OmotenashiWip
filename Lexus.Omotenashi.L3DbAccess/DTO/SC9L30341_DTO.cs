@@ -18,46 +18,28 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public decimal CdRtt { get; set; }
 
         /// <summary>
-        /// チップNo
-        /// </summary>
-        [Column("NO_RCHIP")]
-        public decimal NoRchip { get; set; }
-
-        /// <summary>
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
         public decimal CdCstmr { get; set; }
 
         /// <summary>
-        /// 受付日時
+        /// チップNo
         /// </summary>
-        [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        [Column("NO_RCHIP")]
+        public decimal NoRchip { get; set; }
 
         /// <summary>
-        /// お客様名同一フラグ(0:別/1:同一)
+        /// 戻り年月日
         /// </summary>
-        [Column("KB_ONAJI")]
-        public string KbOnaji { get; set; }
+        [Column("DD_UMODORI")]
+        public string DdUModori { get; set; }
 
         /// <summary>
-        /// お客様カナ姓
+        /// 戻り日時
         /// </summary>
-        [Column("KN_OKYAKUSE")]
-        public string KnOkyakuse { get; set; }
-
-        /// <summary>
-        /// お客様カナ名
-        /// </summary>
-        [Column("KN_OKYAKUME")]
-        public string KnOkyakume { get; set; }
-
-        /// <summary>
-        /// お客様名漢字
-        /// </summary>
-        [Column("KJ_OKYAKUM")]
-        public string KjOkyaku { get; set; }
+        [Column("TM_UMODORI")]
+        public string TMUmodori { get; set; }
 
         /// <summary>
         /// 使用者カナ姓
@@ -132,9 +114,21 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string MjUmokuteki { get; set; }
 
         /// <summary>
-        /// 退店日時
+        /// 受付時来店目的コード
         /// </summary>
-        [Column("DD_TAITEN")]
-        public DateTime DdTaiten { get; set; }
+        [Column("CD_UMOKUTEKI")]
+        public string CdUmokuteki { get; set; }
+
+        /// <summary>
+        /// 作業状況
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string CdSttsWork { get; set; }
+
+        /// <summary>
+        /// 初期行先エリアコード
+        /// </summary>
+        [Column("CD_TAREA_SHOKI")]
+        public string CdTAreaShoki { get; set; }
     }
 }

@@ -88,34 +88,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
             List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllClosedCustomer(cdKaisya, cdTenpo);
 
-#if true    //test
-            SC9L30341_Visitor_DTO testData = new SC9L30341_Visitor_DTO();
-
-            testData.CdRtt = 123;
-            testData.NoRchip = 1;
-            testData.CdCstmr = 100;
-            testData.DtUketsike = DateTime.Now;
-            testData.KbOnaji = "1";
-            testData.KnOkyakuse = "ﾉﾀﾞ";
-            testData.KnOkyakume = "ﾋﾛｱｷ";
-            testData.KjOkyaku = "野田 浩晶";
-            testData.KnSiyosei = "ﾉﾀﾞ";
-            testData.KnSiyomei = "ﾋﾛｱｷ";
-            testData.KjSiyo = "野田浩晶";
-            testData.FgNew = "0";
-            testData.KjTanscmei = "齋藤";
-            testData.MjSyasyu = "LS";
-            testData.MjColor = "白";
-            testData.KjRikusim = "名古屋";
-            testData.KbnNouSyasyu = "530";
-            testData.CdNoGyotai = "ｱ";
-            testData.NoNoseiri = "0809";
-            testData.MjUmokuteki = "車検";
-            testData.DdTaiten = DateTime.Now;
-
-            customerList.Add(testData);
-#endif
-
             SC9L30341Model ResultData = new SC9L30341Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
             ResultData.Result = ReturnCode.SUCCESS;

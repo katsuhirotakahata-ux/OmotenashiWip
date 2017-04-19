@@ -69,26 +69,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string DtUModori { get; set; }
 
             /// <summary>
-            /// お客様名同一フラグ
-            /// </summary>
-            public string KbOnaji { get; set; }
-
-            /// <summary>
-            /// お客様名漢字
-            /// </summary>
-            public string KjMeigi { get; set; }
-
-            /// <summary>
-            /// お客様カナ姓
-            /// </summary>
-            public string KnMeigise { get; set; }
-
-            /// <summary>
-            /// お客様カナ名
-            /// </summary>
-            public string KnMeigime { get; set; }
-
-            /// <summary>
             /// 使用者名漢字
             /// </summary>
             public string KjSiyo { get; set; }
@@ -167,6 +147,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 作業状況
             /// </summary>
             public string MjSttsWork { get; set; }
+
+            /// <summary>
+            /// 初期行先エリアコード
+            /// </summary>
+            public string CdTAreaShoki { get; set; }
+
         }
 
         /// <summary>
@@ -193,16 +179,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt = visitor.CdRtt;
                     data.NoRchip = visitor.NoRchip;
                     data.CdCstmr = visitor.CdCstmr;
-                    data.DtUModori = visitor.DtUketsike.ToString("H:mm");
-                    data.KbOnaji = visitor.KbOnaji;
-                    data.KnMeigise = visitor.KnOkyakuse;
-                    data.KnMeigime = visitor.KnOkyakume;
-                    data.KjMeigi = visitor.KjOkyaku;
+                    //data.DtUModori = visitor.TMUmodori.ToString("H:mm");
+                    data.DtUModori = visitor.TMUmodori;
+                    //data.KbOnaji = visitor.KbOnaji;
+                    //data.KnMeigise = visitor.KnOkyakuse;
+                    //data.KnMeigime = visitor.KnOkyakume;
+                    //data.KjMeigi = visitor.KjOkyaku;
                     data.KnSiyosei = visitor.KnSiyosei;
                     data.KnSiyomei = visitor.KnSiyomei;
                     data.KjSiyo = visitor.KjSiyo;
                     data.FgNew = visitor.FgNew;
-                    data.DispName = this.GetDispName(visitor.KnOkyakuse, visitor.KnOkyakume, visitor.KjOkyaku, visitor.KnSiyosei, visitor.KnSiyomei, visitor.KjSiyo, visitor.FgNew, visitor.KbOnaji);
+                    data.DispName = this.GetDispName("", "", "", visitor.KnSiyosei, visitor.KnSiyomei, visitor.KjSiyo, visitor.FgNew, "");
                     data.KjTanscmei = visitor.KjTanscmei;
                     data.MJSyamei = visitor.MjSyasyu;
                     data.MJColor = visitor.MjColor;
@@ -214,7 +201,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
                     data.MjUmokuteki = visitor.MjUmokuteki;
                     //data.MjSttsWork = visitor.DdTaiten.ToString("H:mm");
-                    data.MjSttsWork = "整備待ち";
+                    data.MjSttsWork = visitor.CdSttsWork;
+                    data.CdTAreaShoki = visitor.CdTAreaShoki;
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
