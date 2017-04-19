@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             srv.FUNC_ID_RECV_NUMBER = "UNIT_TEST";
 
             var target = new List<string[]>();
-            target.Add(new string[] { "12", "051000008", "名古屋", "349", "ら", "1211" });
+            target.Add(new string[] { "12", "050900053", "名古屋", "350", "り", "1515" });
 
             foreach (var t in target)
             {

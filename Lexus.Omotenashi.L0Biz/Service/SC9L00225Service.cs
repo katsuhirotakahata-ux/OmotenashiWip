@@ -476,7 +476,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dbKbn = DB_KBN.OMTNS;
             }
 
-            if (dtOmtns == null || dtOmtns.Rows.Count == 0)
+            // 顧客関連性テーブルにご本人のデータが存在しない場合作成する
+            if (ServiceContext.NotifyVisitService.GetRenKeiInfo((decimal)carEntity.CdVcl, (decimal)carEntity.CdCstmr, (decimal)carEntity.CdCstmr) == 0)
             {
                 //おもてなしＤＢ更新・新規
                 renkeiEntity = new TVWL013TDTO();
