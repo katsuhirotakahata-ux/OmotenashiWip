@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334;
 using Lexus.Omotenashi.L3Biz.Common;
+using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
 
 
 namespace Lexus.Omotenashi.L3Biz.Models
@@ -214,7 +215,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdNoGyotai = visitor.CdNoGyotai;
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
-                    data.MjUmokuteki = visitor.MjUmokuteki;
+                    data.MjUmokuteki = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
                     data.DdTaiten = visitor.DdTaiten.ToString("H:mm");
                     tList.Add(data);
                 }
