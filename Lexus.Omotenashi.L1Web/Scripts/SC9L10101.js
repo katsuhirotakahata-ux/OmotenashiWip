@@ -28,6 +28,7 @@ SC9L10101.serviceFilter = new Array();
 SC9L10101.kensakuFlag = 0;
 SC9L10101.Flag = 0;
 SC9L10101.noShowInterval = 0;
+SC9L10101.noShowIntervalUnit = 60000;
 SC9L10101.storageKeyShownReservationId = 'SC9L10101.storageKeyShownReservationId';
 
 SC9L10101.load = function(date) {
@@ -1019,9 +1020,9 @@ SC9L10101.checkLatestUpdateDate = function() {
 
 /**
  * 予約日時を超えているチップをチェックし、表示を更新します
- * @param {number} minUnit - 比較に使用する最小単位(ミリ秒)
+ * @param {number} interval - NoShowとして表示を更新するまでの時間間隔(分)
  */
-SC9L10101.checkReservationTimeover = function (minUnit) {
+SC9L10101.checkReservationTimeover = function (interval) {
 
     // 表示中の予約日付
     var displayedDate = new Date(Date.parse($('#SC9L10101-datepicker').val()));
@@ -1062,8 +1063,11 @@ SC9L10101.checkReservationTimeover = function (minUnit) {
         // 現在時刻との差分を取得(ミリ秒)
         var diff = currentDate.getTime() - reservationDate.getTime();
 
-        // 最小単位以上超えている場合
-        if (minUnit <= diff) {
+        // ミリ秒に変換する
+        interval = interval * SC9L10101.noShowIntervalUnit
+
+        // 時間が超えている場合
+        if (interval <= diff) {
 
             // 表示を変更する
             $(chip).addClass('active');

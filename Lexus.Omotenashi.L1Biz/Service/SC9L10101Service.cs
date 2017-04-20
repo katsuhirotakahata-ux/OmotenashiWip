@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// 来店予定(NoShow)の設定値コード
         /// </summary>
-        private const string NoShowSettingCode = "0001";
+        private const string NoShowSettingCode = "0003";
 
         /// <summary>
         /// 初期表示用の画面表示情報を取得
