@@ -597,7 +597,7 @@ icrop.push._initializeWebSocket = function() {
   // pingを送信する
   icrop.push.SendPing = function() {
     if (webSocketOpen) {
-      icrop.push._websocket.send('PING');
+      icrop.push._websocket.send('PING [TIME:' + icrop.push.FormatDate(icrop.push.UtcDateTime()) + ']');
       icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Send. ' + webSocketId + pingMessage);
       setTimeout(icrop.push.CheckPong, pongTimer);
     }
