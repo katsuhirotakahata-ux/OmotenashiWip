@@ -676,67 +676,315 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 洗車待ちリスト取得
         /// </summary>
-        public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
+        //public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string kbTanmatsh = "0")
+        public List<WashWaitVehicleInfo> GetVehicleWashList(string cdKaisya, string cdTenpo, string cdSyain, string user = null, string addNumber = null)
         {
 
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, kbTanmatsh:{3}", cdKaisya, cdTenpo, cdSyain, kbTanmatsh));
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdSyain:{2}, user:{3}, addNumber:{4}", cdKaisya, cdTenpo, cdSyain, user, addNumber));
 
-            string targetDate = DateTime.Now.ToWashPlan();
-            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, kbTanmatsh);
+            var list = new List<WashWaitVehicleInfo>();
+            var tmp = new WashWaitVehicleInfo();
 
-            // 洗車計画を作成する
-            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
-
-            // 開始時間算出
-            foreach (int i in Enumerable.Range(0, list.Count))
-                list[i] = SetWorkStartTime(data.TimeTable, list[i]);
-            //// 洗車計画を時間順に走査して予約を取得する
-            //var result = new List<WashInfoDTO>();
-            //foreach(var t in data.TimeTable.AsParallel().AsOrdered())
-            //{
-            //    foreach(var s in t.Schedule.AsParallel().AsOrdered())
-            //    {
-            //        if (s.Data.Count > 0)
-            //            result.AddRange(s.Data);
-            //    }
-            //}
-
-            // log出力
-            //OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "洗車待ちリスト取得").ToString());
-            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "洗車待ちリスト取得").ToString());
-
-            //return result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            return list.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
+            tmp.rowNum = 1;
+            tmp.kentiTime = DateTime.Now.AddHours(-1);
+            tmp.uketsukeTime = DateTime.Now.AddMinutes(-50);
+            tmp.cdVcl = 1;
+            tmp.rttId = 101;
+            tmp.custmrSei = "ｱｲﾁ";
+            tmp.custmrMei = "ｲﾁﾛｳ";
+            tmp.userSei = "ｱｲﾁﾕ";
+            tmp.userMei = "ｲﾁﾛｳﾕ";
+            tmp.user = "愛知　一郎";
+            tmp.workStartTime = DateTime.Now.AddMinutes(-40);
+            tmp.workActStartTime = DateTime.Now.AddMinutes(-40);
+            tmp.workEndTime = DateTime.Now.AddMinutes(-32);
+            tmp.workActEndTime = DateTime.Now.AddMinutes(-32);
+            tmp.model = "RX";
+            tmp.color = "白";
+            tmp.riksim = "名古屋";
+            tmp.kbsyasyu = "あ";
+            tmp.gyotai = "300";
+            tmp.addNumber = "4545";
+            tmp.noWash = "1";
+            tmp.washPlanDate = DateTime.Today.ToString("yyyyMMdd");
+            tmp.mjmokuteki = "無料洗車/試乗";
+            tmp.mjSensya = "無洗";
+            tmp.mjMatigaisyutsu = "待ち";
+            tmp.Hikiwatasi = "";
+            tmp.ryui = "ﾄﾞｱ開け禁止";
+            tmp.interiorOnly = "";
+            tmp.mainteFlg = "";
+            tmp.Sntagyme = "ﾀｯﾁｱｯﾌﾟ";
+            tmp.fgService = "";
+            tmp.FgExpress = "1";
+            tmp.CdStatus = "完了";
+            tmp.noWorkact = "1";
+            tmp.maintStartTime = null;
+            tmp.maintEndTime = null;
+            tmp.washStartTime = DateTime.Now.AddMinutes(-40);
+            tmp.washEndTime = DateTime.Now.AddMinutes(-36);
+            tmp.wipeStartTime = DateTime.Now.AddMinutes(-36);
+            tmp.wipeEndTime = DateTime.Now.AddMinutes(-32);
+            if ((string.IsNullOrEmpty(user) || (!string.IsNullOrEmpty(user) && tmp.user.Contains(user)))
+                && (string.IsNullOrEmpty(addNumber) || (!string.IsNullOrEmpty(addNumber) && tmp.addNumber.Contains(addNumber))))
             {
-                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
-                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
-                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
-                addNumber = row.CstmrInfo.NoNoseiri,
-                cdVcl = row.CcVcl,
-                color = row.CstmrInfo.MjColor,
-                mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
-                mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 待ち外出名称
-                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
-                custmrMei = row.CstmrInfo.KnOkyakume,
-                custmrSei = row.CstmrInfo.KnOkyakuse,
-                interiorOnly = row.CstmrInfo.FgSeiso,
-                mainteFlg = row.CstmrInfo.FgService,
-                model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
-                ryui = row.CstmrInfo.FgRyuui,
-                userMei = row.CstmrInfo.KnSiyomei,
-                userSei = row.CstmrInfo.KnSiyosei,
-                user = row.CstmrInfo.knSiyosya,         // 使用者
-                workEndTime = row.DtWorkComp,
-                workStartTime = row.DtWorkStart,
-                workActStartTime = row.DT_WASH_START,   // 洗車開始時間
-                fgService = row.CstmrInfo.FgService,
-                Sntagyme = row.CstmrInfo.MjSntagyme,
-                CdStatus = row.CstmrInfo.CdWashStat,
-                FgExpress = row.CstmrInfo.FgExpress
-            }).ToList();
+                list.Add(tmp);
+            }
 
+            tmp = null;
+            tmp = new WashWaitVehicleInfo();
+
+            tmp.rowNum = 2;
+            tmp.kentiTime = DateTime.Now.AddHours(-1);
+            tmp.uketsukeTime = DateTime.Now.AddMinutes(-50);
+            tmp.cdVcl = 2;
+            tmp.rttId = 102;
+            tmp.custmrSei = "ｱｲﾁ";
+            tmp.custmrMei = "ｼﾞﾛｳ";
+            tmp.userSei = "ｱｲﾁﾕ";
+            tmp.userMei = "ｼﾞﾛｳﾕ";
+            tmp.user = "愛知　次郎";
+            tmp.workStartTime = DateTime.Now.AddMinutes(-38);
+            tmp.workActStartTime = DateTime.Now.AddMinutes(-37);
+            tmp.workEndTime = DateTime.Now.AddMinutes(-31);
+            tmp.workActEndTime = null;
+            tmp.model = "LX";
+            tmp.color = "黒";
+            tmp.riksim = "名古屋";
+            tmp.kbsyasyu = "い";
+            tmp.gyotai = "300";
+            tmp.addNumber = "1234";
+            tmp.noWash = "2";
+            tmp.washPlanDate = DateTime.Today.ToString("yyyyMMdd");
+            tmp.mjmokuteki = "L6";
+            tmp.mjSensya = "整備";
+            tmp.mjMatigaisyutsu = "入庫 預り";
+            tmp.Hikiwatasi = "1700";
+            tmp.ryui = "土足禁止";
+            tmp.interiorOnly = "";
+            tmp.mainteFlg = "";
+            tmp.Sntagyme = "ﾀｯﾁｱｯﾌﾟ,空気圧調整";
+            tmp.fgService = "";
+            tmp.FgExpress = "";
+            tmp.CdStatus = "拭上中";
+            tmp.noWorkact = "2";
+            tmp.maintStartTime = DateTime.Now.AddDays(-1);
+            tmp.maintEndTime = tmp.maintStartTime.Value.AddMinutes(50);
+            tmp.washStartTime = DateTime.Now.AddMinutes(-37);
+            tmp.washEndTime = DateTime.Now.AddMinutes(-34);
+            tmp.wipeStartTime = DateTime.Now.AddMinutes(-34);
+            tmp.wipeEndTime = null;
+            if ((string.IsNullOrEmpty(user) || (!string.IsNullOrEmpty(user) && tmp.user.Contains(user)))
+                && (string.IsNullOrEmpty(addNumber) || (!string.IsNullOrEmpty(addNumber) && tmp.addNumber.Contains(addNumber))))
+            {
+                list.Add(tmp);
+            }
+
+            tmp = null;
+            tmp = new WashWaitVehicleInfo();
+            
+            tmp.rowNum = 3;
+            tmp.kentiTime = DateTime.Now.AddHours(-1);
+            tmp.uketsukeTime = DateTime.Now.AddMinutes(-50);
+            tmp.cdVcl = 3;
+            tmp.rttId = 103;
+            tmp.custmrSei = "ｱｲﾁ";
+            tmp.custmrMei = "ｻﾌﾞﾛｳ";
+            tmp.userSei = "ｱｲﾁﾕ";
+            tmp.userMei = "ｻﾌﾞﾛｳﾕ";
+            tmp.user = "愛知　三郎";
+            tmp.workStartTime = DateTime.Now.AddMinutes(-32);
+            tmp.workActStartTime = DateTime.Now.AddMinutes(-31);
+            tmp.workEndTime = DateTime.Now.AddMinutes(-24);
+            tmp.workActEndTime = null;
+            tmp.model = "GS";
+            tmp.color = "黒";
+            tmp.riksim = "名古屋";
+            tmp.kbsyasyu = "う";
+            tmp.gyotai = "300";
+            tmp.addNumber = "5678";
+            tmp.noWash = "3";
+            tmp.washPlanDate = DateTime.Today.ToString("yyyyMMdd");
+            tmp.mjmokuteki = "無料洗車";
+            tmp.mjSensya = "整備";
+            tmp.mjMatigaisyutsu = "外出";
+            tmp.Hikiwatasi = "1800";
+            tmp.ryui = "";
+            tmp.interiorOnly = "";
+            tmp.mainteFlg = "";
+            tmp.Sntagyme = "タイヤWAX";
+            tmp.fgService = "";
+            tmp.FgExpress = "1";
+            tmp.CdStatus = "洗車完了";
+            tmp.noWorkact = "1";
+            tmp.maintStartTime = DateTime.Now.AddDays(-1);
+            tmp.maintEndTime = tmp.maintStartTime.Value.AddMinutes(50);
+            tmp.washStartTime = DateTime.Now.AddMinutes(-32);
+            tmp.washEndTime = DateTime.Now.AddMinutes(-36);
+            tmp.wipeStartTime = DateTime.Now.AddMinutes(-36);
+            tmp.wipeEndTime = null;
+            if ((string.IsNullOrEmpty(user) || (!string.IsNullOrEmpty(user) && tmp.user.Contains(user)))
+                && (string.IsNullOrEmpty(addNumber) || (!string.IsNullOrEmpty(addNumber) && tmp.addNumber.Contains(addNumber))))
+            {
+                list.Add(tmp);
+            }
+
+            tmp = null;
+            tmp = new WashWaitVehicleInfo();
+
+            tmp.rowNum = 4;
+            tmp.kentiTime = DateTime.Now.AddHours(-1);
+            tmp.uketsukeTime = DateTime.Now.AddMinutes(-50);
+            tmp.cdVcl = 4;
+            tmp.rttId = 104;
+            tmp.custmrSei = "ｱｲﾁ";
+            tmp.custmrMei = "ｺﾞﾛｳ";
+            tmp.userSei = "ｱｲﾁﾕ";
+            tmp.userMei = "ｺﾞﾛｳﾕ";
+            tmp.user = "愛知　五郎";
+            tmp.workStartTime = DateTime.Now.AddMinutes(-30);
+            tmp.workActStartTime = DateTime.Now.AddMinutes(-30);
+            tmp.workEndTime = DateTime.Now.AddMinutes(-15);
+            tmp.workActEndTime = null;
+            tmp.model = "LS";
+            tmp.color = "黒";
+            tmp.riksim = "名古屋";
+            tmp.kbsyasyu = "え";
+            tmp.gyotai = "300";
+            tmp.addNumber = "8765";
+            tmp.noWash = "4";
+            tmp.washPlanDate = DateTime.Today.ToString("yyyyMMdd");
+            tmp.mjmokuteki = "L12";
+            tmp.mjSensya = "整備";
+            tmp.mjMatigaisyutsu = "待ち";
+            tmp.Hikiwatasi = "1800";
+            tmp.ryui = "";
+            tmp.interiorOnly = "";
+            tmp.mainteFlg = "";
+            tmp.Sntagyme = "";
+            tmp.fgService = "";
+            tmp.FgExpress = "1";
+            tmp.CdStatus = "洗車中";
+            tmp.noWorkact = "1";
+            tmp.maintStartTime = DateTime.Now.AddDays(-1);
+            tmp.maintEndTime = tmp.maintStartTime.Value.AddMinutes(50);
+            tmp.washStartTime = DateTime.Now.AddMinutes(-32);
+            tmp.washEndTime = DateTime.Now.AddMinutes(-36);
+            tmp.wipeStartTime = DateTime.Now.AddMinutes(-36);
+            tmp.wipeEndTime = null;
+            if ((string.IsNullOrEmpty(user) || (!string.IsNullOrEmpty(user) && tmp.user.Contains(user)))
+                && (string.IsNullOrEmpty(addNumber) || (!string.IsNullOrEmpty(addNumber) && tmp.addNumber.Contains(addNumber))))
+            {
+                list.Add(tmp);
+            }
+
+            tmp = null;
+            tmp = new WashWaitVehicleInfo();
+
+            tmp.rowNum = 5;
+            tmp.kentiTime = DateTime.Now.AddHours(-1);
+            tmp.uketsukeTime = DateTime.Now.AddMinutes(-50);
+            tmp.cdVcl = 5;
+            tmp.rttId = 105;
+            tmp.custmrSei = "ｱｲﾁ";
+            tmp.custmrMei = "ﾛｸﾛｳ";
+            tmp.userSei = "ｱｲﾁﾕ";
+            tmp.userMei = "ﾛｸﾛｳﾕ";
+            tmp.user = "愛知　六郎";
+            tmp.workStartTime = DateTime.Now.AddMinutes(-27);
+            tmp.workActStartTime = null;
+            tmp.workEndTime = DateTime.Now.AddMinutes(-12);
+            tmp.workActEndTime = null;
+            tmp.model = "ﾗﾝﾄﾞｸﾙｰｻﾞｰ";
+            tmp.color = "黒";
+            tmp.riksim = "名古屋";
+            tmp.kbsyasyu = "お";
+            tmp.gyotai = "300";
+            tmp.addNumber = "3345";
+            tmp.noWash = "5";
+            tmp.washPlanDate = DateTime.Today.ToString("yyyyMMdd");
+            tmp.mjmokuteki = "無料洗車";
+            tmp.mjSensya = "整備";
+            tmp.mjMatigaisyutsu = "外出";
+            tmp.Hikiwatasi = "1900";
+            tmp.ryui = "土足禁止,たばこ禁止";
+            tmp.interiorOnly = "";
+            tmp.mainteFlg = "";
+            tmp.Sntagyme = "ﾀｯﾁｱｯﾌﾟ,タイヤWAX";
+            tmp.fgService = "";
+            tmp.FgExpress = "1";
+            tmp.CdStatus = "着工待ち１";
+            tmp.noWorkact = "";
+            tmp.maintStartTime = null;
+            tmp.maintEndTime = null;
+            tmp.washStartTime = null;
+            tmp.washEndTime = null;
+            tmp.wipeStartTime = null;
+            tmp.wipeEndTime = null;
+            if ((string.IsNullOrEmpty(user) || (!string.IsNullOrEmpty(user) && tmp.user.Contains(user)))
+                && (string.IsNullOrEmpty(addNumber) || (!string.IsNullOrEmpty(addNumber) && tmp.addNumber.Contains(addNumber))))
+            {
+                list.Add(tmp);
+            }
+
+            tmp = null;
+
+            //string targetDate = DateTime.Now.ToWashPlan();
+            //List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoListAW(cdKaisya, cdTenpo, targetDate, cdSyain, user, addNumber);
+
+            //// 洗車計画を作成する
+            //WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
+
+            //// 開始時間算出
+            //foreach (int i in Enumerable.Range(0, list.Count))
+            //    list[i] = SetWorkStartTime(data.TimeTable, list[i]);
+            ////// 洗車計画を時間順に走査して予約を取得する
+            ////var result = new List<WashInfoDTO>();
+            ////foreach(var t in data.TimeTable.AsParallel().AsOrdered())
+            ////{
+            ////    foreach(var s in t.Schedule.AsParallel().AsOrdered())
+            ////    {
+            ////        if (s.Data.Count > 0)
+            ////            result.AddRange(s.Data);
+            ////    }
+            ////}
+
+            //// log出力
+            ////OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "洗車待ちリスト取得").ToString());
+            //OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "洗車待ちリスト取得").ToString());
+
+            ////return result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
+            //return list.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
+            //{
+            //    riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
+            //    gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
+            //    kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
+            //    addNumber = row.CstmrInfo.NoNoseiri,
+            //    cdVcl = row.CcVcl,
+            //    color = row.CstmrInfo.MjColor,
+            //    mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
+            //    mjMatigaisyutsu = (row.CstmrInfo.mjMatigaisyutsu == "1" ? "待ち" : "預り"), // 待ち外出名称
+            //    Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
+            //    custmrMei = row.CstmrInfo.KnOkyakume,
+            //    custmrSei = row.CstmrInfo.KnOkyakuse,
+            //    interiorOnly = row.CstmrInfo.FgSeiso,
+            //    mainteFlg = row.CstmrInfo.FgService,
+            //    model = row.CstmrInfo.MjSyasyu,
+            //    rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
+            //    ryui = row.CstmrInfo.FgRyuui,
+            //    userMei = row.CstmrInfo.KnSiyomei,
+            //    userSei = row.CstmrInfo.KnSiyosei,
+            //    user = row.CstmrInfo.knSiyosya,         // 使用者
+            //    workEndTime = row.DtWorkComp,
+            //    workStartTime = row.DtWorkStart,
+            //    workActStartTime = row.DT_WASH_START,   // 洗車開始時間
+            //    fgService = row.CstmrInfo.FgService,
+            //    Sntagyme = row.CstmrInfo.MjSntagyme,
+            //    CdStatus = row.CstmrInfo.CdWashStat,
+            //    FgExpress = row.CstmrInfo.FgExpress
+            //}).ToList();
+            return list.ToList();
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
