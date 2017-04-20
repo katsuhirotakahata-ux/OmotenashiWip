@@ -64,7 +64,7 @@
                     <td class="content-box">
                         @if(detail.SyameiList.Count > 0) {
                             foreach(SyameiModel car in detail.SyameiList){
-                                @car.carName @car.carGrade @car.carColor<br />
+                                @car.carName@Html.Raw("&nbsp;")@car.carGrade@Html.Raw("&nbsp;")@car.carColor<br />
                             }
                         }
                     </td>
