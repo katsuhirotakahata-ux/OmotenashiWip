@@ -78,9 +78,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                   FROM
                     TVWL310T L310T
                   INNER JOIN TVWL240V L240V
-                          ON L310T.CD_KAISYA = L240V.CD_KAISYA
-                         AND L310T.CD_TENPO  = L240V.CD_TENPO
-                         AND L310T.CD_RTT    = L240V.CD_RTT
+                         ON L310T.CD_KAISYA = L240V.CD_KAISYA
+                        AND L310T.CD_TENPO  = L240V.CD_TENPO
+                        AND L310T.CD_RTT    = L240V.CD_RTT
                   WHERE
                         L310T.CD_KAISYA = :CD_KAISYA
                     AND L310T.CD_TENPO  = :CD_TENPO
