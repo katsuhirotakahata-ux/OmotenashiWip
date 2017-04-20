@@ -514,6 +514,7 @@ icrop.push._initializeWebSocket = function() {
       webSocketId = webSocketId + ']';
       var sendMessage = '[DeviceID:' + icrop.push.GetDeviceID() + '], ' + webSocketId + ', [UserID:' + icrop.getUser() + ']';
       icrop.push._log(sendMessage);
+      pongFlag = true;
       return;
     }
 
@@ -570,7 +571,6 @@ icrop.push._initializeWebSocket = function() {
       icrop.push._websocket.send(command);
       icrop.push._log('icrop.push._executeWithWebSoket send aCommandString=' + command);
     }
-    setTimeout(icrop.push.SendPing, pingTimer);
     // 接続成功時、前回の接続情報があれば切断する
     if (icrop.push.lastWebsocket) {
       icrop.push.lastWebsocket.close();
@@ -611,11 +611,17 @@ icrop.push._initializeWebSocket = function() {
         setTimeout(icrop.push.SendPing, pingInterval);
       } else {
         webSocketOpen = false;
-        icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. ' + webSocketId + timeoutMessage);
+        if (webSocketId) {
+          icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. ' + webSocketId + timeoutMessage);
+          // 前回の接続情報を保存
+          icrop.push.lastWebsocket = icrop.push._websocket;
+        } else {
+          icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. message : Connection failure');
+          // OnOpenイベント無効化
+          icrop.push._websocket.onopen = null;
+        }
         // OnMessageイベント無効化
         icrop.push._websocket.onmessage = null;
-        // 前回の接続情報を保存
-        icrop.push.lastWebsocket = icrop.push._websocket;
         // 再接続
         icrop.push._initializeWebSocket();
       }
@@ -623,6 +629,7 @@ icrop.push._initializeWebSocket = function() {
   }
 
   icrop.push._websocket = webSocket;
+  setTimeout(icrop.push.CheckPong, pongTimer);
 };
 
 
