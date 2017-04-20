@@ -380,7 +380,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(_cp.TraceProgress(ex.ToString()));
-                return Json(-1);
+                return Json(-2);
             }
             finally
             {
