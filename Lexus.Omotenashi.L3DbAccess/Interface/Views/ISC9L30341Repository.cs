@@ -27,5 +27,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
         SC9L30341_TENPO_OUT_DTO GetOutTenpo(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 戻り先エリア情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        SC9L30341_TENPO_OUT_DTO GetReturnTAreaCd(string kaisyaCd, string tenpoCd, string returnTAreaCd);
+
     }
 }

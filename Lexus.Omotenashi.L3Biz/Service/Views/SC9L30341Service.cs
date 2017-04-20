@@ -168,6 +168,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// 戻り先エリア取得
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="va">外出戻り客情報</param>
+        /// <returns>処理結果</returns>
+        public OutTAreaCode GetReturnTAreaCd(CommonParameter cp, string tAreaCd)
+        {
+            OutTAreaCode outTenpoData = new OutTAreaCode();
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReturnTAreaCd"));
+            SC9L30341_TENPO_OUT_DTO outTenpoDTO = this.DbContext.SC9L30341.GetReturnTAreaCd(cp.cdKaisya, cp.cdTenpo, tAreaCd);
+
+            outTenpoData.CdTArea = outTenpoDTO.CdTArea;
+            outTenpoData.CdTFloor = outTenpoDTO.CdTFloor;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return outTenpoData;
+        }
+
+        /// <summary>
         /// PUSH通知番号の取得
         /// </summary>
         /// <returns></returns>
