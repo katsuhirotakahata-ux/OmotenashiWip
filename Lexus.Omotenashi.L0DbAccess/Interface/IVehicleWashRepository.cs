@@ -288,5 +288,25 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="ddTarget"></param>
         /// <returns></returns>
         WASH_ANDON_DTO GetWashAndon(string cdKaisya, string cdTenpo, string ddTarget);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL315T_DTO GetWashReserv(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        TVWL306TDTO GetVehicleStatus(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId);
     }
 }
