@@ -639,6 +639,8 @@
     <Content Include="Image\SC9L30305\walk1.png" />
     <Content Include="Image\SC9L30332\AreaHeader1.png" />
     <Content Include="Image\SC9L30332\button_blue1.png" />
+    <Content Include="Image\SC9L30332\button_green1.png" />
+    <Content Include="Image\SC9L30332\Gaishutsu1.png" />
     <Content Include="Image\SC9L30332\scbtn1.png" />
     <Content Include="Image\SC9L30332\ScOpnerBtn1.png" />
     <Content Include="Image\SC9L30332\SCtitle.png" />

@@ -83,11 +83,31 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             for (int i = 0; i < LayoutDto.Count; i++)
                 model.setLayoutInfo(LayoutDto[i]);
 
+            // 外出エリア有フラグを設定
+            model.IsOutArea = "0";
+            for (int i = 0; i < model.Layout.Count; i++) 
+            {
+                if (model.Layout[i].kbTFloor == L3Constant.DB.KB_FLOOR.OUTSIDE)
+                {
+                    model.IsOutArea = "1";
+                }
+            }
+
             // フロア設定取得
             param.TraceProgress("SC9L30332:GetTFloorInfo");
             List<TFLOOR_DTO> tFloorDto = this.DbContext.SC9L30332.GetTFloorInfo(param.cdKaisya, param.cdTenpo);
             for (int i = 0; i < tFloorDto.Count; i++)
                 model.setTFloorInfo(tFloorDto[i]);
+
+            // 店内エリア情報取得
+            List<TAREA_DTO> tAreaDto = this.DbContext.SC9L30332.GetTAreaInfo(param.cdKaisya, param.cdTenpo);
+            for (int i = 0; i < tAreaDto.Count; i++)
+                model.setTAreaInfo(tAreaDto[i]);
+
+            // 外出エリアデータを取得
+            List<TAREA> tOutArea = model.tArea.Where(o => o.kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT).ToList();
+            if (tOutArea.Count > 0)
+                model.OutArea = tOutArea[0];
 
             // タブ情報取得
             param.TraceProgress("SC9L30332:GetTabMaster");

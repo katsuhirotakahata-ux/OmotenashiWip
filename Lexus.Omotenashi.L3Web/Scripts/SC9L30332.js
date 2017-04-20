@@ -44,7 +44,9 @@ var L30332Const;
 
         FLOOR_HEIGHT: '861px',                   // フロアの表示域（高さ）の指定
 
-        FLOOR8_HEIGHT: '660px',                  // 画面右端の表示域（高さ）の指定
+        FLOOR8_HEIGHT: '680px',                  // 画面右端の表示域（高さ）の指定
+
+        FLOOR8_HEIGHT_2: '498px',                  // 画面右端の表示域（高さ）の指定
 
         CHIP_SIZE: 80,
 
@@ -165,6 +167,10 @@ var L30332Const;
 
         /* 外出戻り時間 */
         outTime: ""
+        ,
+
+        /* 外出エリア有フラグ */
+        IsOutArea: ""
 
     },
 
@@ -341,7 +347,12 @@ var L30332Const;
             //スクロール対応の為のheight指定
             //CSSでheightをpx指定してもjsで後挿入されたtFloorChipAreaに適用されなかった為
             if (L30332.GetTFloor(tFloor).attr("data-Area-last") == "true") {
-                $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
+                if (L30332Model.IsOutArea == "0") {
+                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT_2);
+                }
+                else {
+                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
+                }
             } else {
                 $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
             }
@@ -951,7 +962,7 @@ var L30332Const;
         IsDispScArea: function () {
 
             var right = $("#scArea").css("right").replace("px", "");
-            if (right >= 0) {
+            if (right == 0) {
                 return true;
             } else {
                 return false;
@@ -1464,6 +1475,7 @@ $(function () {
     /* SCエリアへドロップ */
     $("#ScAreaList").droppable({
         accept: ".L30337-divChip",
+        greedy: true,
         drop: function (event, ui) {
 
             var id = L30337Model.draggingData.rttId;
@@ -1474,6 +1486,51 @@ $(function () {
             if (chip.scCode != undefined && chip.scCode != "") {
                 L30332Biz.SetStaffUnbind(chip.id, chip.scCode);
             }
+
+            event.stopPropagation();
+        }
+    });
+
+    /* 退店エリアへドロップ */
+    $("#btnOutArea").droppable({
+        accept: ".L30337-divChip",
+        greedy: true,
+        drop: function (event, ui) {
+
+            // SCエリアが表示されていたら処理しない
+            if (L30332.IsDispScArea() == true || L30332Model.IsOutArea == "1") {
+                return;
+            }
+
+            var wId = L30337Model.draggingData.rttId;                         // 来店通知
+            var wNo = L30337Model.draggingData.chipNo;                        // チップNo
+            var wOrgTFloor = L30337Model.draggingData.floorCd;                // 移動前フロアコード
+            var wOrgTArea = L30337Model.draggingData.areaCd;                  // 移動前エリアコード
+            var wDstTFloor = event.target.getAttribute('data-tFloor');        // 移動後フロアコード
+            var wDstTArea = event.target.getAttribute('data-tarea');          // 移動後エリアコード
+
+            // 一時保存
+            L30332Model.DragChipData = {
+                id: wId, no: wNo,
+                orgTFloor: wOrgTFloor, orgTArea: wOrgTArea,
+                dstTFloor: wDstTFloor, dstTArea: wDstTArea,
+            }
+
+            var defaltDispDateTime = L30332Biz.isNullOrEmpty(L30332Model.drgData.retTime) ? new Date() : L30332Model.drgData.retTime;
+            var p = L30332.openReturnTimeInputDlg(defaltDispDateTime)
+            p.done(function () {
+                L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
+                                         L30332Model.DragChipData.no,
+                                         L30332Model.DragChipData.orgTFloor,
+                                         L30332Model.DragChipData.orgTArea,
+                                         L30332Model.DragChipData.dstTFloor,
+                                         L30332Model.DragChipData.dstTArea,
+                                         "1",
+                                         L30332Model.outTime);
+            })
+
+            // 初期化
+            L30332Model.DragChipData = [];
 
             event.stopPropagation();
         }

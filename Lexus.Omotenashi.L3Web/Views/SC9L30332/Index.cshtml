@@ -34,6 +34,7 @@
         /* 基本パラメータ */
         L30332Model.CdKaisya = "@Model.cdKaisya";
         L30332Model.CdTenpo = "@Model.cdTenpo";
+        L30332Model.IsOutArea = "@Model.IsOutArea";
 
         /* 設定値 */
         L30332Model.AutoRefresh = "@ViewBag.Setting0005";
@@ -82,11 +83,11 @@
         
         const int MaxAreaCnt = 8;
 
-        int cnt = 0;
-        bool initFlg = false;
+        int cnt = 0;                             // フロア結合数
+        bool initFlg = false;                    // 初期エリア作成フラグ
         int eightAreaIdx = 0;
         string selTFloor = "";                   // 表示するフロア
-
+        
         if (Model.Layout.Count > 0)
         {      // レイアウト設定
             selTFloor = Model.Layout[0].cdTFloor;
@@ -173,6 +174,7 @@
             cnt = 1;
         }
 
+        <!--  エリア割り当て8を生成  -->
         string cdtFloor = "";
         string mjtFloor = "";
         string tArea = "";
@@ -188,6 +190,7 @@
                 break;
             }
         }
+
         <!-- フロアエリア情報 --> 
         <div id="TFloor_@cdtFloor" 
             class="TFloorArea TFloor8" 
@@ -199,25 +202,39 @@
             data-floor-cnt="1"
             >
 
-            <div class="TFloorArea8">
-                <div class="TFloorAreaBody8">
+            <div class="TFloorArea8" style="height:@((Model.IsOutArea == "1") ? "81%;" : "61%;")">
+                <div class="TFloorAreaBody8" style="top:@((Model.IsOutArea == "1") ? "11px;" : "8px;")">
                     <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
-                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style="height:91.5%;"></div>
+                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style="height:@((Model.IsOutArea == "1") ? "680px;" : "498px;")"></div>
                     <div class="scrollArrowUp" data-tFloor ="@cdtFloor"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
-                    <div class="scrollArrowDown" data-tFloor ="@cdtFloor"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
+                    <div class="scrollArrowDown scrollArrowDown8" data-tFloor ="@cdtFloor"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
                 </div>
             </div>
 
             @{
-                string str = "退店 ";
+            <div id="btnOutArea"
+                 data-tfloor="@Model.OutArea.cdTFloor"
+                 data-tarea="@Model.OutArea.cdTArea"
+                 class="OutArea"
+                 style=" display:@((Model.IsOutArea == "1") ? "none;" : "bolck;")">
+                <div class="BtnOutArea">
+                    <div class="BtnOutArea_Title">外出</div>
+
+                    <div>
+                        <img class="BtnOutArea_img" draggable="false" src="~/Image/SC9L30332/Gaishutsu1.png"/>
+                    </div>
+                    <img class="BtnOutArea_bkimg" draggable="false" src="~/Image/SC9L30332/button_green1.png"/>
+                </div>
+            </div>
+                
             <div id="btnTaiten" class="TaitenArea">
                 <div class="BtnTaiten">
-                    <div class="BtnTaiten_Title">@str</div>
+                    <div class="BtnTaiten_Title">退店</div>
 
                     <div>
                         <img class="BtnTaiten_img" draggable="false" src="~/Image/SC9L30332/Taiten1.png"/>
                     </div>
-                    <img class="BtnTaiten_bkimg" draggable="false" src="~/Image/button_blue.png"/>
+                    <img class="BtnTaiten_bkimg" draggable="false" src="~/Image/SC9L30332/button_blue1.png"/>
                 </div>
             </div>
                 }

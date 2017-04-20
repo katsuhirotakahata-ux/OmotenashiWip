@@ -53,14 +53,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
                 @"-- フロア設定画面取得(SC9L30332-GetLayout) 
-                SELECT NO_TFSETING AS SETNO
-                     , CD_TFLOOR   AS CD_TFLOOR
+                SELECT L317M.NO_TFSETING AS SETNO
+                     , L317M.CD_TFLOOR   AS CD_TFLOOR
+                     , L316M.KB_TFLOOR   AS KB_TFLOOR
                   FROM TVWL317M L317M
-                 WHERE CD_KAISYA  = :CD_KAISYA
-                   AND CD_TENPO   = :CD_TENPO
-                   AND CD_VLAYOUT = :CD_VLAYOUT
+                 LEFT JOIN TVWL316M L316M
+                   ON L317M.CD_KAISYA  = L316M.CD_KAISYA
+                  AND L317M.CD_TENPO   = L316M.CD_TENPO
+                  AND L317M.CD_TFLOOR  = L316M.CD_TFLOOR
+                 WHERE L317M.CD_KAISYA  = :CD_KAISYA
+                   AND L317M.CD_TENPO   = :CD_TENPO
+                   AND L317M.CD_VLAYOUT = :CD_VLAYOUT
               ORDER BY 
-                       NO_TFSETING ASC";
+                       L317M.NO_TFSETING ASC";
 
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
@@ -119,6 +124,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 @"-- フロア情報取得(SC9L30332-GetLayout) 
                   SELECT CD_TFLOOR AS CD_TFLOOR
                        , CD_TAREA  AS CD_TAREA
+                       , KB_TAREA  AS KB_TAREA
                     FROM TVWL301M L301M
                    WHERE CD_KAISYA = :CD_KAISYA 
                      AND CD_TENPO  = :CD_TENPO
