@@ -60,27 +60,27 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 来店通知から来店目的情報を取得します。
         /// </summary>
-        /// <param name="cdRtt"></param>
+        /// <param name="cdRtt">来店通知ID</param>
         /// <returns></returns>
         TVWL225TDTO GetPurposeFromRaiten(decimal cdRtt);
 
         /// <summary>
         /// サービスの情報を取得します。
         /// </summary>
-        /// <param name="cdYoyaku"></param>
-        /// <returns></returns>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns>予約予定リストDTO</returns>
         ReservationDTO GetService(decimal cdYoyaku);
 
         /// <summary>
         /// 来店予定を新規作成します。
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="dto">予約予定リストDTO</param>
         void InsertReservation(ReservationDTO dto);
 
         /// <summary>
         /// 来店予定の来店目的情報を更新します。
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="dto">予約予定リストDTO</param>
         void UpdateReservationPurpose(ReservationDTO dto);
 
         /// <summary>
@@ -98,20 +98,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 来店通知の来店目的情報を更新します。
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="dto">来店通知DTO</param>
         void UpdateRaitenPurpose(TVWL225TDTO dto);
 
         /// <summary>
-        /// SMB予約の来店通知の待ち・外出情報を更新します。
+        /// 来店通知の待ち・外出情報を更新します。
         /// </summary>
-        /// <param name="dto"></param>
-        void UpdateRaitenSmb(TVWL225TDTO dto);
-
-        /// <summary>
-        /// P利用の来店通知の作業終了日時を更新します。
-        /// </summary>
-        /// <param name="dto"></param>
-        void UpdateRaitenPuse(TVWL225TDTO dto);
+        /// <param name="dto">来店通知DTO</param>
+        void UpdateRaiten(TVWL225TDTO dto);
 
         /// <summary>
         /// 来店目的情報を取得する

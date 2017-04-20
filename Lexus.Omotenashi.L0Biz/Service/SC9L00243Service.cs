@@ -136,22 +136,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             detail.TmYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
                         }
 
-                        string ddSgyoed = GetTableRowData(row, "DD_SGYOED");
-                        string tmSgyoed = GetTableRowData(row, "TM_SGYOED");
+                        string ddHkyotei = GetTableRowData(row, "DD_HKYOTEI");
+                        string tmHkyotei = GetTableRowData(row, "TM_HKYOTEI");
 
-                        if (!string.IsNullOrWhiteSpace(ddSgyoed) && !string.IsNullOrWhiteSpace(tmSgyoed))
+                        if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
                         {
                             string dtYoyaku = row["DT_YOYAKU"].ToString();
-                            if (dtYoyaku == ddSgyoed)
+                            if (dtYoyaku == ddHkyotei)
                             {
                                 // 予約日（現在日）と作業終了年月日が同じ場合、時刻のみ表示
-                                detail.DtSgyoed = tmSgyoed.Substring(0, 2) + ":" + tmSgyoed.Substring(2, 2);
+                                detail.DtHkyotei = tmHkyotei.Substring(0, 2) + ":" + tmHkyotei.Substring(2, 2);
                             }
                             else
                             {
                                 // 予約日（現在日）と作業終了年月日が異なる場合、日付と時刻を表示
-                                var dtSgyoed = DateTime.ParseExact(ddSgyoed + tmSgyoed, "yyyyMMddHHmm", null);
-                                detail.DtSgyoed = dtSgyoed.ToString("MM/dd HH:mm");
+                                var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
+                                detail.DtHkyotei = dtHkyotei.ToString("MM/dd HH:mm");
                             }
                         }
                     }

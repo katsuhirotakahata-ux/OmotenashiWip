@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="purposeList">来店目的リスト</param>
         /// <returns>新規予約を作成した場合は予約ID。それ以外の場合は 0</returns>
-        decimal UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdRtt, List<PurposeModel> purposeList);
+        SC9L00228ReturnModel UpdatePurposeList(string cdKaisya, string cdTenpo, decimal cdRtt, List<PurposeModel> purposeList);
 
         /// <summary>
         /// 予約年月日を取得します。
