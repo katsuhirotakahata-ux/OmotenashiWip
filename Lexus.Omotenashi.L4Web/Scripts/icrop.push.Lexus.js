@@ -169,6 +169,7 @@ icrop.push.Initialize = function() {
   var success = false;
 
   try {
+    icrop.push.RemoveDisconnectionLog();
     icrop.push._initializeWebSocket();
     success = true;
     icrop.push._initializeUser();
@@ -579,10 +580,13 @@ icrop.push._initializeWebSocket = function() {
   };
 
   webSocket.onclose = function(aEvent) {
-    icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnClosed. ' + webSocketId);
+    var DisconnectionLog = icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnClosed. ' + webSocketId;
+    icrop.push._log(DisconnectionLog);
     icrop.push._log('called WebSocket#onclose');
     if (webSocketOpen) {
       webSocketOpen = false;
+      // ログを保存
+      icrop.push.SetLocalStorage(icrop.push.DISCONNECTION_LOG_KEY, DisconnectionLog);
       // 再接続
       icrop.push._initializeWebSocket();
     }
@@ -611,15 +615,20 @@ icrop.push._initializeWebSocket = function() {
         setTimeout(icrop.push.SendPing, pingInterval);
       } else {
         webSocketOpen = false;
+        var DisconnectionLog = '';
         if (webSocketId) {
-          icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. ' + webSocketId + timeoutMessage);
+          DisconnectionLog = icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. ' + webSocketId + timeoutMessage;
+          // ログを保存
+          icrop.push.SetLocalStorage(icrop.push.DISCONNECTION_LOG_KEY, DisconnectionLog);
           // 前回の接続情報を保存
           icrop.push.lastWebsocket = icrop.push._websocket;
         } else {
-          icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. message : Connection failure');
+          DisconnectionLog = icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. message : Connection failure';
           // OnOpenイベント無効化
           icrop.push._websocket.onopen = null;
         }
+        // ログ出力
+        icrop.push._log(DisconnectionLog);
         // OnMessageイベント無効化
         icrop.push._websocket.onmessage = null;
         // 再接続
@@ -846,6 +855,7 @@ icrop.push._generateLoginXml = function(aUserId) {
   returnXml += '    </Destination>';
   returnXml += '    <TransferOptions>';
   returnXml += '      <DeviceID>' + icrop.push.GetDeviceID() + '</DeviceID>';
+  returnXml += '      <Disconnection>' + (icrop.push.GetDisconnectionLog() || '初回接続') + '</Disconnection>';
   returnXml += '      <T1>' + t1String + '</T1>';
   returnXml += '      <APNsText />';
   returnXml += '      <APNsPayload />';
@@ -986,6 +996,11 @@ icrop.push._generateOffsetXml = function(aUserId, t1, t2, t3, t4, offset, roundt
 icrop.push.DEVICD_ID_KEY = 'WebSocketDeviceId';
 
 /**
+ * LocalStorage に保持する接続切断ログのキー名
+ */
+icrop.push.DISCONNECTION_LOG_KEY = 'WebSocketDisconnectionLog';
+
+/**
  * 前回の接続情報
  */
 icrop.push.lastWebsocket;
@@ -1034,6 +1049,20 @@ icrop.push.CreateDevicdID = function(webSocketId, ipAddress) {
   } catch (e) {
     console.error(e);
   }
+};
+
+/**
+ * 接続切断ログを取得する
+ */
+icrop.push.GetDisconnectionLog = function() {
+  return JSON.parse(window.localStorage.getItem(icrop.push.DISCONNECTION_LOG_KEY));
+};
+
+/**
+ * 接続切断ログを削除する
+ */
+icrop.push.RemoveDisconnectionLog = function() {
+  window.localStorage.removeItem(icrop.push.DISCONNECTION_LOG_KEY);
 };
 
 /**
