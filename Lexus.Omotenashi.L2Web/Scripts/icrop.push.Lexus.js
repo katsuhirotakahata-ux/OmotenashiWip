@@ -52,6 +52,20 @@ icrop.push.C_COMMAND_LOGOUT = 'icrop:lgot:';
 
 
 /**
+ * URLスキームのxml送信用コマンド名の定数
+ * @return {String}
+ */
+icrop.push.C_COMMAND_RAWXML = 'icrop:rawxml:';
+
+
+/**
+ * URLスキームのログコマンド名の定数
+ * @return {String}
+ */
+icrop.push.C_COMMAND_LOG = 'icrop:log:';
+
+
+/**
  * URLスキームに続く命令文字列の定数(関連:icrop.push._getActionType)
  * @return {String}
  */
