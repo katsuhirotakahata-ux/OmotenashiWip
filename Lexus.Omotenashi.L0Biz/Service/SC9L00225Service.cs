@@ -476,25 +476,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dbKbn = DB_KBN.OMTNS;
             }
 
-            // 顧客関連性テーブルにご本人のデータが存在しない場合作成する
-            if (ServiceContext.NotifyVisitService.GetRenKeiInfo((decimal)carEntity.CdVcl, (decimal)carEntity.CdCstmr, (decimal)carEntity.CdCstmr) == 0)
-            {
-                //おもてなしＤＢ更新・新規
-                renkeiEntity = new TVWL013TDTO();
-                renkeiEntity.CdVcl = (decimal)carEntity.CdVcl;
-                renkeiEntity.CdCstmr = (decimal)carEntity.CdCstmr;
-                renkeiEntity.CdKanrencstmr = (decimal)carEntity.CdCstmr;
-                renkeiEntity.KbZokugara = "0";
-                renkeiEntity.DtSakusei = DateTime.Now;
-                renkeiEntity.DtKosin = DateTime.Now;
-                renkeiEntity.CdSksisya = userId;
-                renkeiEntity.CdKsnsya = userId;
-                renkeiEntity.CdSksikino = ProgramId;
-                renkeiEntity.CdKsnkino = ProgramId;
-            }
-
             if (customerEntity != null && carEntity != null)
             {
+                // 顧客関連性テーブルにご本人のデータが存在しない場合作成する
+                if (ServiceContext.NotifyVisitService.GetRenKeiInfo((decimal)carEntity.CdVcl, (decimal)carEntity.CdCstmr, (decimal)carEntity.CdCstmr) == 0)
+                {
+                    //おもてなしＤＢ更新・新規
+                    renkeiEntity = new TVWL013TDTO();
+                    renkeiEntity.CdVcl = (decimal)carEntity.CdVcl;
+                    renkeiEntity.CdCstmr = (decimal)carEntity.CdCstmr;
+                    renkeiEntity.CdKanrencstmr = (decimal)carEntity.CdCstmr;
+                    renkeiEntity.KbZokugara = "0";
+                    renkeiEntity.DtSakusei = DateTime.Now;
+                    renkeiEntity.DtKosin = DateTime.Now;
+                    renkeiEntity.CdSksisya = userId;
+                    renkeiEntity.CdKsnsya = userId;
+                    renkeiEntity.CdSksikino = ProgramId;
+                    renkeiEntity.CdKsnkino = ProgramId;
+                }
+
                 OutCdCstmr = customerEntity.CdCstmr;
                 OutCdVcl = carEntity.CdVcl;
                 var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);

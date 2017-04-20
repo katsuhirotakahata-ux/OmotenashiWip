@@ -1,4 +1,5 @@
 ﻿using System;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Util;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -11,35 +12,44 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Util
         public void GetWorkStatusTextTest()
         {
             // 正常系
-            Assert.AreEqual("待ち", ConvUtil.GetWorkStatusText("10", "10"));
-            Assert.AreEqual("整備中", ConvUtil.GetWorkStatusText("10", "11"));
-            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText("10", "12"));
-
-            Assert.AreEqual("洗車待ち", ConvUtil.GetWorkStatusText("20", "20"));
-            Assert.AreEqual("洗車待ち", ConvUtil.GetWorkStatusText("20", "21"));
-            Assert.AreEqual("洗車中", ConvUtil.GetWorkStatusText("20", "22"));
-            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText("20", "23"));
-            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText("20", "30"));
-            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText("20", "31"));
-            Assert.AreEqual("拭上中", ConvUtil.GetWorkStatusText("20", "32"));
-            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText("20", "33"));
-
-            Assert.AreEqual("待ち", ConvUtil.GetWorkStatusText("40", "10"));
-            Assert.AreEqual("洗車中", ConvUtil.GetWorkStatusText("40", "22"));
-            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText("40", "23"));
-            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText("40", "30"));
-            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText("40", "31"));
-            Assert.AreEqual("拭上中", ConvUtil.GetWorkStatusText("40", "32"));
-            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText("40", "33"));
-
-            Assert.AreEqual("内装清掃待ち", ConvUtil.GetWorkStatusText("21", "20"));
-            Assert.AreEqual("内装清掃待ち", ConvUtil.GetWorkStatusText("21", "21"));
-            Assert.AreEqual("内装清掃待ち", ConvUtil.GetWorkStatusText("21", "22"));
-            Assert.AreEqual("内装清掃待ち", ConvUtil.GetWorkStatusText("21", "23"));
-            Assert.AreEqual("内装清掃待ち", ConvUtil.GetWorkStatusText("21", "30"));
-            Assert.AreEqual("内装清掃待ち", ConvUtil.GetWorkStatusText("21", "31"));
-            Assert.AreEqual("内装清掃中", ConvUtil.GetWorkStatusText("21", "32"));
-            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText("21", "33"));
+            #region サービス
+            Assert.AreEqual("整備待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT));
+            Assert.AreEqual("整備中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN));
+            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE, false));
+            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE, true));
+            Assert.AreEqual("洗車待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.WASH_WAIT));
+            Assert.AreEqual("洗車中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.WASH_IN));
+            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.WASH_COMPLETE));
+            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.WIPE_WAIT));
+            Assert.AreEqual("拭上中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.WIPE_IN));
+            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE, L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE));
+            #endregion
+            #region 洗車
+            Assert.AreEqual("洗車待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT));
+            Assert.AreEqual("洗車待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WASH_WAIT));
+            Assert.AreEqual("洗車中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WASH_IN));
+            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WASH_COMPLETE));
+            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WIPE_WAIT));
+            Assert.AreEqual("拭上中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WIPE_IN));
+            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.WASH, L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE));
+            #endregion
+            #region サービス飛び込み
+            Assert.AreEqual("待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT));
+            Assert.AreEqual("洗車中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.WASH_IN));
+            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.WASH_COMPLETE));
+            Assert.AreEqual("拭上待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.WIPE_WAIT));
+            Assert.AreEqual("拭上中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.WIPE_IN));
+            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT, L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE));
+            #endregion
+            #region 洗車(内装清掃)
+            Assert.AreEqual("清掃待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT));
+            Assert.AreEqual("清掃待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WASH_WAIT));
+            Assert.AreEqual("清掃待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WASH_IN));
+            Assert.AreEqual("清掃待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WASH_COMPLETE));
+            Assert.AreEqual("清掃待ち", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WIPE_WAIT));
+            Assert.AreEqual("清掃中", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WIPE_IN));
+            Assert.AreEqual("完了", ConvUtil.GetWorkStatusText(L3Constant.DB_L2.CD_MOKUTEKI.CLEANING, L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE));
+            #endregion
 
             // 異常系
             Assert.AreEqual(string.Empty, ConvUtil.GetWorkStatusText("00", "00"));
