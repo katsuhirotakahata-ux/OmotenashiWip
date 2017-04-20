@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     kaisyaCd, tenpoCd,
                     GetTableData(notifyVisitData, "CD_VCL"),
                     GetTableData(notifyVisitData, "CD_CSTMR"),
-                    DateTime.Now.ToString("yyyyMMdd"), reservation.TmComstore);
+                    DateTime.Now.ToString("yyyyMMdd"), reservation.TmComstore.Replace(":", ""));
             }
             else
             {
@@ -167,42 +167,41 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
                         {
-                            var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
-                            detail.DtHkyotei = dtHkyotei.ToString("yy\"'\"MM/dd HH:mm");
+                            string dtYoyaku = row["DT_YOYAKU"].ToString();
+                            if (dtYoyaku == ddHkyotei)
+                            {
+                                // 予約日（現在日）と引渡予定年月日が同じ場合、時刻のみ表示
+                                detail.DtHkyotei = tmHkyotei.Substring(0, 2) + ":" + tmHkyotei.Substring(2, 2);
+                            }
+                            else
+                            {
+                                // 予約日（現在日）と引渡予定年月日が異なる場合、日付と時刻を表示
+                                var dtSgyoed = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
+                                detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
+                            }
                         }
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
                     {
                         // 洗車
+                        // 引渡予定時間取得
+                        string ddSgyoed = row["DD_SGYOED"].ToString();
+                        string tmSgyoed = row["TM_SGYOED"].ToString();
 
-                        // 待ち時間取得
-                        int washWaitTime = this.ServiceContext.VehicleWash.GetWashWaitTime(GetTableRowData(row, "CD_KAISYA"), GetTableRowData(row, "CD_TENPO"));
-
-                        if (washWaitTime > 0)
+                        if (!string.IsNullOrWhiteSpace(ddSgyoed) && !string.IsNullOrWhiteSpace(tmSgyoed))
                         {
-                            StringBuilder washWaitTimeStr = new StringBuilder();
-
-                            int hour = 0;
-                            if (washWaitTime >= 60)
+                            string dtYoyaku = row["DT_YOYAKU"].ToString();
+                            if (dtYoyaku == ddSgyoed)
                             {
-                                hour = washWaitTime / 60;
+                                // 予約日（現在日）と作業終了年月日が同じ場合、時刻のみ表示
+                                detail.DtHkyotei = tmSgyoed.Substring(0, 2) + ":" + tmSgyoed.Substring(2, 2);
                             }
-                            int min = washWaitTime - (hour * 60);
-
-                            if (hour > 0)
+                            else
                             {
-                                washWaitTimeStr.Append(hour).Append("時間");
+                                // 予約日（現在日）と作業終了年月日が異なる場合、日付と時刻を表示
+                                var dtSgyoed = DateTime.ParseExact(ddSgyoed + tmSgyoed, "yyyyMMddHHmm", null);
+                                detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
                             }
-                            if (min > 0)
-                            {
-                                washWaitTimeStr.Append(min).Append("分");
-                            }
-
-                            detail.WashWaitTime = washWaitTimeStr.ToString();
-                        }
-                        else
-                        {
-                            detail.WashWaitTime = "0分";
                         }
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)

@@ -106,5 +106,27 @@ namespace Lexus.Omotenashi.L0Biz.Models
 
             return result;
         }
+
+        /// <summary>
+        /// 予約内容を黄色で表示するかを判定する
+        /// </summary>
+        /// <returns>true/false</returns>
+        public bool IsYellowTitle()
+        {
+
+            bool result = false;
+            foreach (SC9L00243ReservationDetail detail in Detail)
+            {
+                // 洗車来店か目的未設定を含んでいたら予約内容を黄色で表示
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(detail.CdUmokuteki)
+                    || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(detail.CdUmokuteki))
+                {
+                    result = true;
+                    break;
+                }
+            }
+
+            return result;
+        }
     }
 }
