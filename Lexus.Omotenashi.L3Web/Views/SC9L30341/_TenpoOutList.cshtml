@@ -30,7 +30,7 @@
                     <td class="model Ellipsis Ellipsis_model">@item.MJSyasyu</td>
                     <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
                     <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
-                    <td class="workingcondition">@item.MjSttsWork</td>
+                    <td class="workingcondition @(item.flgTien == "1" ? " DispTien" : "")">@item.MjSttsWork</td>
                 </tr>
             }
         }

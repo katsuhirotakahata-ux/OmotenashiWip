@@ -156,15 +156,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string CdTFloor { get; set; }
 
-            ///// <summary>
-            ///// 外出エリアコード
-            ///// </summary>
-            //public string CdTAreaOut { get; set; }
-
-            ///// <summary>
-            ///// 外出フロアコード
-            ///// </summary>
-            //public string CdTFloorOut { get; set; }
+            /// <summary>
+            /// 遅延ﾌﾗｸﾞ
+            /// </summary>
+            public string flgTien { get; set; }
         }
 
         /// <summary>
@@ -218,6 +213,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.MjSttsWork    = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdSttsWork != CD_STTSWORK.MAINTENANCE_COMPLETE) ? "作業遅延"
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdSttsWork != CD_STTSWORK.WASH_COMPLETE) ? "作業遅延"
                                        : ConvUtil.GetWorkStatusText(visitor.CdUmokuteki, visitor.CdSttsWork);
+
+                    data.flgTien       = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdSttsWork != CD_STTSWORK.MAINTENANCE_COMPLETE) ? "1"
+                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdSttsWork != CD_STTSWORK.WASH_COMPLETE) ? "1"
+                                       : "0";
+
+
                     data.MjSttsWork    = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
 
 

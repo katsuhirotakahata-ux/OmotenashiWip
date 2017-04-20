@@ -157,6 +157,10 @@ tbody.scrollBody {
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 285px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .workingcondition{ width: 194px;}
 
+.DispTien {
+    color : rgba(253, 208, 0, 1);
+}
+
 .select {
     background: #e49e61 !important;
 }

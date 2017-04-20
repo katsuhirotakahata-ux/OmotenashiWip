@@ -75,6 +75,24 @@ var app = {
                             }
                         }
                         break;
+
+                    case 2030:  // 受付完了
+                        var rtt = elm.para.rttCd;
+                        if (L3Common.isNullOrEmpty(rtt) == true) {
+                            return;
+                        }
+                        var tFloor = elm.para.tFloorCd;
+                        if (tFloor == L30341Model.Setting.CdOutTenpoFloor) {
+                            // リスト再取得
+                            L30341Biz.GetData();
+                        }
+                        break;
+
+                    case 2040:  // 目的編集通知
+                    case 4240:  // 受付詳細情報変更通知
+                    case 4040:  // 作業状況通知
+                        L30341Biz.GetData();
+                        break;
                 }
             })
         },
