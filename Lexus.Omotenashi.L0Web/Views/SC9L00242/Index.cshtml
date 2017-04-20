@@ -41,15 +41,24 @@
                         <div class="SC9L00242_Loading" id="faceListLoading">
                             @*<img class="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">*@
                         </div>
-@*						<div class="chip-comstore-btnbox">
+						<div class="chip-comstore-btnbox">
 							<ul>
-							<li><img src="../Image/Common/chipComstoreButton1.png" alt=""></li>
-							<li><img src="../Image/Common/chipComstoreButton2.png" alt=""></li>
-							<li><img src="../Image/Common/chipComstoreButton3.png" alt=""></li>
-							<li class="height43"><img src="../Image/Common/chipComstoreButton4.png" alt=""></li>
-							<li class="height43"><img src="../Image/Common/chipComstoreButton5.png" alt=""></li>
+                                @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
+                                {
+                                  foreach (var avaIcon in Model.AvatarIconList)
+                                  {
+                                    <li class="AvaIconChip">
+                                      <input type="hidden" id="KaoTutiId" value="@avaIcon.CdKaotuti" />
+                                      <input type="hidden" id="KaoTourokuId" value="@avaIcon.CdKaotoroku" />
+                                      <input type="hidden" id="KaoKokyakuId" value="@avaIcon.CdCstmr" />
+                                      <input type="hidden" id="GroupCd" value="@avaIcon.GroupCd" />
+                                      <input type="hidden" id="MjSkaoimg" value="@Url.Content(avaIcon.MjSkaoimg)" />
+                                      <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 83px; height: 83px" alt="">
+                                    </li>
+                                  }
+                                }
 							</ul>
-						</div>*@
+						</div>
 					</div>
 				</div>
 				<div class="inner">

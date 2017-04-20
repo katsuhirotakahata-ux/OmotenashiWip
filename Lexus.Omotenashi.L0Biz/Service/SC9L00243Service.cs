@@ -2,6 +2,7 @@
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -30,68 +31,113 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 予約情報を取得する
         /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>予約情報モデル</returns>
-        public SC9L00243Reservation GetReservationInfo(decimal rttCd)
+        public SC9L00243Reservation GetReservationInfo(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
 
-            var dt = this.DbContext.SC9L00243Repository.GetReservation(rttCd);
-
             SC9L00243Reservation reservation = new SC9L00243Reservation();
-            if (dt.Rows.Count > 0)
-            {
-                reservation.CdYoyaku = decimal.Parse(dt.Rows[0]["CD_YOYAKU"].ToString());
-                reservation.TantoTs = dt.Rows[0]["KJ_MEKA"].ToString();
-                reservation.TmComstore = dt.Rows[0]["DT_KENTI"].ToString();
-                string time = dt.Rows[0]["TM_YOTEI"].ToString();
-                if (!string.IsNullOrWhiteSpace(time))
-                {
-                    reservation.TmYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
-                }
-                var detailList = new List<SC9L00243ReservationDetail>();
+            List<SC9L00243ReservationDetail> detailList = new List<SC9L00243ReservationDetail>();
 
-                foreach (DataRow row in dt.Rows)
+            // 来店通知情報取得
+            DataTable notifyVisitData = this.DbContext.SC9L00243Repository.GetNotifyVisit(rttCd);
+
+            if (notifyVisitData.Rows.Count == 0)
+            {
+                reservation.Detail = detailList;
+                return reservation;
+            }
+
+            // 予約ID設定
+            reservation.CdYoyaku = decimal.Parse(GetTableData(notifyVisitData, "CD_YOYAKU"));
+
+            // 来店日時設定
+            reservation.TmComstore = GetTableData(notifyVisitData, "DT_KENTI");
+
+            // 待ち外出区分
+            reservation.KbUmatigaisyutu = GetTableData(notifyVisitData, "KB_UMATIGAISYUTU");
+
+            // 来店目的名称
+            reservation.MjUmokuteki = GetTableData(notifyVisitData, "MJ_UMOKUTEKI");
+
+            // 待ち外出処理
+            if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(reservation.KbUmatigaisyutu))
+            {
+                // 外出の場合、戻り時間取得
+                string ddUmodori = GetTableData(notifyVisitData, "DD_UMODORI");
+                string tmUmodori = GetTableData(notifyVisitData, "TM_UMODORI");
+                if (!string.IsNullOrWhiteSpace(ddUmodori) && !string.IsNullOrWhiteSpace(tmUmodori))
+                {
+                    string dtYoyaku = GetTableData(notifyVisitData, "DT_YOYAKU");
+                    if (dtYoyaku == ddUmodori)
+                    {
+                        // 予約日（現在日）と引き取り予定日が同じ場合、時刻のみ表示
+                        reservation.DtUmodori = tmUmodori.Substring(0, 2) + ":" + tmUmodori.Substring(2, 2);
+                    }
+                    else
+                    {
+                        // 予約日（現在日）と引き取り予定日が異なる場合、日付と時刻を表示
+                        var dtUmodori = DateTime.ParseExact(ddUmodori + tmUmodori, "yyyyMMddHHmm", null);
+                        reservation.DtUmodori = dtUmodori.ToString("MM/dd HH:mm");
+                    }
+                }
+            }
+
+            DataTable reservationData = null;
+
+            // 受付ステータス判定
+            string ukest = GetTableData(notifyVisitData, "CD_UKEST");
+            if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(ukest)
+                || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(ukest)
+                || L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(ukest))
+            {
+                // 未処理・お出迎え中（受付完了前）
+                reservationData = this.DbContext.SC9L00243Repository.GetReservation(
+                    kaisyaCd, tenpoCd,
+                    GetTableData(notifyVisitData, "CD_VCL"),
+                    GetTableData(notifyVisitData, "CD_CSTMR"),
+                    DateTime.Now.ToString("yyyyMMdd"), reservation.TmComstore);
+            }
+            else
+            {
+                // 受付完了後
+                reservationData = this.DbContext.SC9L00243Repository.GetReservation(rttCd);
+            }
+
+            if (reservationData.Rows.Count > 0)
+            {
+
+                bool waitOutViewFlg = false;
+                foreach (DataRow row in reservationData.Rows)
                 {
                     var detail = new SC9L00243ReservationDetail();
-                    detail.CdUmokuteki = row["CD_UMOKUTEKI"].ToString();
-                    detail.MjUmokuteki = row["MJ_UMOKUTEKI"].ToString();
-                    detail.Content = row["MJ_MEM"].ToString();
-                    detail.MjDaisyame = row["MJ_DAISYAME"].ToString();
-                    detail.KbUmatigaisyutu = row["KB_UMATIGAISYUTU"].ToString();
+                    detail.CdUmokuteki = GetTableRowData(row, "CD_UMOKUTEKI");
+                    detail.MjUmokuteki = GetTableRowData(row, "MJ_UMOKUTEKI");
+                    detail.Content = GetTableRowData(row, "MJ_MEM");
+                    detail.MjDaisyame = GetTableRowData(row, "MJ_DAISYAME");
 
                     // 待ち外出処理（商談、試乗、L利用以外実施）
-                    if (!(detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity ||
+                    if (waitOutViewFlg == false &&
+                        !(detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity ||
                         detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive ||
                         detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge))
                     {
-                        if (detail.KbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-                        {
-                            // 外出の場合、戻り時間取得
-                            string ddUmodori = row["DD_UMODORI"].ToString();
-                            string tmUmodori = row["TM_UMODORI"].ToString();
-                            if (!string.IsNullOrWhiteSpace(ddUmodori) && !string.IsNullOrWhiteSpace(tmUmodori))
-                            {
-                                string dtYoyaku = row["DT_YOYAKU"].ToString();
-                                if (dtYoyaku == ddUmodori)
-                                {
-                                    // 予約日（現在日）と引き取り予定日が同じ場合、時刻のみ表示
-                                    detail.DtUmodori = tmUmodori.Substring(0, 2) + ":" + tmUmodori.Substring(2, 2);
-                                }
-                                else
-                                {
-                                    // 予約日（現在日）と引き取り予定日が異なる場合、日付と時刻を表示
-                                    var dtUmodori = DateTime.ParseExact(ddUmodori + tmUmodori, "yyyyMMddHHmm", null);
-                                    detail.DtUmodori = dtUmodori.ToString("MM/dd HH:mm");
-                                }
-                            }
-                        }
+                        waitOutViewFlg = true;
                     }
 
                     if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
                     {
                         // P利用
-                        string ddSgyoed = row["DD_SGYOED"].ToString();
-                        string tmSgyoed = row["TM_SGYOED"].ToString();
+                        string time = GetTableRowData(row, "TM_YOTEI");
+                        if (!string.IsNullOrWhiteSpace(time))
+                        {
+                            detail.TmYoyaku = time.Substring(0, 2) + ":" + time.Substring(2, 2);
+                        }
+
+                        string ddSgyoed = GetTableRowData(row, "DD_SGYOED");
+                        string tmSgyoed = GetTableRowData(row, "TM_SGYOED");
 
                         if (!string.IsNullOrWhiteSpace(ddSgyoed) && !string.IsNullOrWhiteSpace(tmSgyoed))
                         {
@@ -112,55 +158,108 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
                     {
                         // サービス
-                        string ddHkyotei = row["DD_HKYOTEI"].ToString();
-                        string tmHkyotei = row["TM_HKYOTEI"].ToString();
+
+                        // 担当TS設定
+                        reservation.TantoTs = GetTableRowData(row, "KJ_MEKA");
+
+                        string ddHkyotei = GetTableRowData(row, "DD_HKYOTEI");
+                        string tmHkyotei = GetTableRowData(row, "TM_HKYOTEI");
 
                         if (!string.IsNullOrWhiteSpace(ddHkyotei) && !string.IsNullOrWhiteSpace(tmHkyotei))
                         {
-                            string dtYoyaku = row["DT_YOYAKU"].ToString();
-                            if (dtYoyaku == ddHkyotei)
-                            {
-                                // 予約日（現在日）と引渡予定年月日が同じ場合、時刻のみ表示
-                                detail.DtHkyotei = tmHkyotei.Substring(0, 2) + ":" + tmHkyotei.Substring(2, 2);
-                            }
-                            else
-                            {
-                                // 予約日（現在日）と引渡予定年月日が異なる場合、日付と時刻を表示
-                                var dtSgyoed = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
-                                detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
-                            }
+                            var dtHkyotei = DateTime.ParseExact(ddHkyotei + tmHkyotei, "yyyyMMddHHmm", null);
+                            detail.DtHkyotei = dtHkyotei.ToString("yy\"'\"MM/dd HH:mm");
                         }
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
                     {
-
                         // 洗車
-                        // 引渡予定時間取得
-                        string ddSgyoed = row["DD_SGYOED"].ToString();
-                        string tmSgyoed = row["TM_SGYOED"].ToString();
 
-                        if (!string.IsNullOrWhiteSpace(ddSgyoed) && !string.IsNullOrWhiteSpace(tmSgyoed))
+                        // 待ち時間取得
+                        int washWaitTime = this.ServiceContext.VehicleWash.GetWashWaitTime(GetTableRowData(row, "CD_KAISYA"), GetTableRowData(row, "CD_TENPO"));
+
+                        if (washWaitTime > 0)
                         {
-                            string dtYoyaku = row["DT_YOYAKU"].ToString();
-                            if (dtYoyaku == ddSgyoed)
+                            StringBuilder washWaitTimeStr = new StringBuilder();
+
+                            int hour = 0;
+                            if (washWaitTime >= 60)
                             {
-                                // 予約日（現在日）と作業終了年月日が同じ場合、時刻のみ表示
-                                detail.DtHkyotei = tmSgyoed.Substring(0, 2) + ":" + tmSgyoed.Substring(2, 2);
+                                hour = washWaitTime / 60;
                             }
-                            else
+                            int min = washWaitTime - (hour * 60);
+
+                            if (hour > 0)
                             {
-                                // 予約日（現在日）と作業終了年月日が異なる場合、日付と時刻を表示
-                                var dtSgyoed = DateTime.ParseExact(ddSgyoed + tmSgyoed, "yyyyMMddHHmm", null);
-                                detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
+                                washWaitTimeStr.Append(hour).Append("時間");
                             }
+                            if (min > 0)
+                            {
+                                washWaitTimeStr.Append(min).Append("分");
+                            }
+
+                            detail.WashWaitTime = washWaitTimeStr.ToString();
                         }
+                        else
+                        {
+                            detail.WashWaitTime = "0分";
+                        }
+                    }
+                    else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)
+                    {
+                        // 商談
+                        
+                        // 車名リストの取得
+                        decimal cdYoyaku = Decimal.Parse(GetTableRowData(row, "CD_YOYAKU"));
+                        List<SyameiModel> syameiList = new List<SyameiModel>();
+                        List<TVWL108TDTO> dto = DbContext.PurposeRepository.GetSyoudanNaiyou(cdYoyaku);
+                        foreach (var naiyou in dto)
+                        {
+                            SyameiModel syamei = new SyameiModel();
+                            syamei.seqNo = naiyou.NoSeq;
+                            syamei.carName = naiyou.MjSyamei;
+                            syamei.carGrade = naiyou.KnMeisyou;
+                            syamei.carColor = naiyou.KnHinmei;
+                            syameiList.Add(syamei);
+                        }
+                        detail.SyameiList = syameiList;
                     }
                     detailList.Add(detail);
                 }
-                reservation.Detail = detailList;
+                reservation.IsWaitOutView = waitOutViewFlg;
             }
+            reservation.Detail = detailList;
 
             return reservation;
+        }
+
+        /// <summary>
+        /// 0行目のテーブルデータを取得する
+        /// </summary>
+        /// <param name="dt">データテーブル</param>
+        /// <param name="column">項目名</param>
+        /// <returns>値（nullの場合はEmpty）</returns>
+        private string GetTableData(DataTable dt, string column)
+        {
+            return GetTableRowData(dt.Rows[0], column);
+        }
+
+        /// <summary>
+        /// データを取得する
+        /// </summary>
+        /// <param name="row">DataRow</param>
+        /// <param name="column">項目名</param>
+        /// <returns>値（nullの場合はEmpty）</returns>
+        private string GetTableRowData(DataRow row, string column)
+        {
+            string result = string.Empty;
+
+            if (row[column] != null)
+            {
+                result = row[column].ToString();
+            }
+
+            return result;
         }
 
         /// <summary>

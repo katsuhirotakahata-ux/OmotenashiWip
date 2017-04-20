@@ -27,6 +27,8 @@ SC9L10101.serviceFilter = new Array();
 
 SC9L10101.kensakuFlag = 0;
 SC9L10101.Flag = 0;
+SC9L10101.noShowInterval = 0;
+SC9L10101.storageKeyShownReservationId = 'SC9L10101.storageKeyShownReservationId';
 
 SC9L10101.load = function(date) {
   $('#divLoadingIcon').show();
@@ -52,6 +54,8 @@ SC9L10101.load = function(date) {
       if (data.KbService == '0') {
         $('[id=main] option[value=5]').remove();
       }
+      SC9L10101.noShowInterval = data.noShowInterval;
+      SC9L10101.checkReservationTimeover(SC9L10101.noShowInterval);
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
@@ -97,7 +101,7 @@ SC9L10101.setReservationList = function(data) {
   var rearArray = new Array();
   for (var i = 0; i < data.reservationList.length; i++) {
     var item = data.reservationList[i];
-    var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip"></div>');
+    var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip" data-cdyoyakus="' + item.CdYoyakus + '"></div>');
     if (item.CdStatus == '01') {
       chip.addClass('schedule-chip');
       $('#chip-list').append(chip);
@@ -219,7 +223,8 @@ SC9L10101.setReservationList = function(data) {
     var parameter =
       (item.CdCstmr || '0') + ',' +
       (item.CdVcl || '0') + ',' +
-      (item.CdYoyaku || '0');
+      (data.DtYoyaku.replace(/\//g, "") || '0') + ',' +
+      (item.TmYotei || '0');
     chipMain.append('<div class="chip-parameter">' + parameter + '</div>');
   }
   $('#chip-list').append(rearArray);
@@ -229,14 +234,19 @@ SC9L10101.setReservationList = function(data) {
   visitChips.setChipSwipeEvent({ LSwipeTargetClassName: "chip-reaction-red", RSwipeTargetClassName: "chip-reaction-blue" });
 
   // 詳細画面を開く
-  visitChips.on('ChipTap', function() {
+  visitChips.on('ChipTap', function () {
+
+    var chip = $(this).parents('.reservation-chip');
+    chip.removeClass('active');
+    SC9L10101.AddShownReservationIdByChip(chip);
+
     var para = $(this).parent().find('.chip-parameter').text();
     SC9L10101.openDetailsDialog(para);
   });
 
   // 来店
   visitChips.on('RightSwipeComp', function() {
-    SC9L10101.raiten($(this).parent().parent().attr('id'));
+      SC9L10101.raiten($(this).parent().parent().attr('id'));
   });
 
 
@@ -250,7 +260,7 @@ SC9L10101.setReservationList = function(data) {
 
   // 削除ボタンを押した時の処理
   $('.chip-reaction-red-delete').click(function() {
-    SC9L10101.dispDeleteReservation($(this).parent().parent().attr('id'), false);
+      SC9L10101.dispDeleteReservation($(this).parent().parent().data('cdyoyakus'), false);
     return false;
   });
 
@@ -557,7 +567,7 @@ $(function() {
       $('.reservation-chip').hide();
       for (var i = 0; i < SC9L10101.reservationList.length; i++) {
         var item = SC9L10101.reservationList[i];
-        if (item.CdMokuteki == optionText) {
+        if (item.CdMokutekis.indexOf(optionText) != -1) {
           $('#' + item.CdYoyaku).show();
         }
       }
@@ -798,6 +808,7 @@ SC9L10101.openDetailsDialog = function(parameter) {
     params[0],
     params[1],
     params[2],
+    params[3],
     function() {
       // 画面読込完了
       $('#divLoadingIcon').hide();
@@ -1002,4 +1013,163 @@ SC9L10101.checkLatestUpdateDate = function() {
   if (SC9L10101.LatestUpdateDate > SC9L10101.kosinDt) {
     SC9L10101.load($('#SC9L10101-datepicker').val());
   }
+
+  // 予約日時の超過チェック
+  SC9L10101.checkReservationTimeover(SC9L10101.noShowInterval);
 }
+
+/**
+ * 予約日時を超えているチップをチェックし、表示を更新します
+ * @param {number} minUnit - 比較に使用する最小単位(ミリ秒)
+ */
+SC9L10101.checkReservationTimeover = function (minUnit) {
+
+    // 表示中の予約日付
+    var displayedDate = new Date(Date.parse($('#SC9L10101-datepicker').val()));
+    // 現在日付
+    var currentDate = new Date();
+
+    // 各予約チップをループ
+    $.each($('.reservation-chip'), function (index, chip) {
+
+        // 一度でも表示したチップの場合は以降の処理を行わない
+        if (SC9L10101.ExistsShownReservationIdByChip(chip)) {
+
+            return;
+        }
+
+        // チップの時刻を取得
+        var chipTime = $(chip).find('.chip-time').text();
+        chipTime = chipTime.split(':');
+
+        // 年
+        var year = displayedDate.getYear();
+        // 月
+        var month = displayedDate.getMonth();
+        // 日
+        var date = displayedDate.getDate();
+        // 時
+        var hour = parseInt(chipTime[0]);
+        // 分
+        var minute = parseInt(chipTime[1]);
+
+        // 日付と時刻を結合
+        var reservationDate = new Date(1900 + year
+                                       , month
+                                       , date
+                                       , hour
+                                       , minute);
+
+        // 現在時刻との差分を取得(ミリ秒)
+        var diff = currentDate.getTime() - reservationDate.getTime();
+
+        // 最小単位以上超えている場合
+        if (minUnit <= diff) {
+
+            // 表示を変更する
+            $(chip).addClass('active');
+        }
+    });
+};
+
+/**
+ * セッションストレージから、表示済み予約IDを取得します。
+ * @return {Object} 表示済み予約ID
+ */
+SC9L10101.GetShownReservationId = function () {
+
+    var shownReservationId = sessionStorage.getItem(SC9L10101.storageKeyShownReservationId);
+
+    if (!shownReservationId) {
+
+        return { data: [] };
+    }
+
+    return JSON.parse(shownReservationId);
+};
+
+/**
+ * 予約IDが表示済みとしてストレージに格納されているか判定します。
+ * @param {string} reservationId - 予約ID
+ * @return {bool} 格納されている場合はtrue、そうでない場合はfalse
+ */
+SC9L10101.ExistsShownReservationId = function (reservationId) {
+
+    var reservations = SC9L10101.GetShownReservationId();
+
+    if (reservations.data[reservationId]) {
+
+        return true;
+
+    } else {
+
+        return false;
+    }
+};
+
+/**
+ * チップに関連する予約IDが、表示済みとして格納されているか判定します。
+ * @param {Object} chip - 対象のチップ
+ * @return {bool} 1つでも表示済みの予約IDが存在する場合はtrue、そうでない場合はfalse
+ */
+SC9L10101.ExistsShownReservationIdByChip = function (chip) {
+
+    // 関連する予約IDを取得
+    var yoyakus = $(chip).attr('data-cdyoyakus').split(',');
+
+    // 表示済みフラグ
+    var exists = false;
+
+    for (var index = 0; index < yoyakus.length; index++) {
+
+        exists |= SC9L10101.ExistsShownReservationId(yoyakus[index]);
+    }
+
+    return exists;
+};
+
+/**
+ * 表示済み予約IDをセッションストレージに追加します。
+ * @param {string} reservationId - 予約ID
+ * @return {bool} 追加した場合はtrue、既に存在した場合はfalse
+ */
+SC9L10101.AddShownReservationId = function (reservationId) {
+
+    console.log("SC9L10101.AddShownReservationId: " + reservationId);
+
+    var reservations = SC9L10101.GetShownReservationId();
+    
+    if (reservations.data[reservationId]) {
+
+        return false;
+    }
+
+    reservations.data[reservationId] = true;
+
+    sessionStorage.setItem(SC9L10101.storageKeyShownReservationId,
+                           JSON.stringify(reservations));
+
+    return true;
+};
+
+/**
+ * 予約チップに関連する予約IDを、表示済み予約IDとして追加します。
+ * @param {Object} chip - 対象のチップ
+ * @return {bool} 全ての予約IDを追加した場合はtrue、そうでない場合はfalse
+ */
+SC9L10101.AddShownReservationIdByChip = function (chip) {
+
+    // 関連する予約IDを取得
+    var yoyakus = $(chip).attr('data-cdyoyakus').split(',');
+
+    // 表示済みフラグ
+    var isAdd = true;
+
+    for (var index = 0; index < yoyakus.length; index++) {
+
+        // セッションストレージに追加
+        isAdd &= SC9L10101.AddShownReservationId(yoyakus[index]);
+    }
+
+    return isAdd;
+};

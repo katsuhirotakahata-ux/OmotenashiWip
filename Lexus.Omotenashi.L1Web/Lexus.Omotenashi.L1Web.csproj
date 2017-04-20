@@ -553,10 +553,13 @@
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\arrow.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendar.png" />
     <Content Include="Image\ChipIcon01.png" />
+    <Content Include="Image\chipList_active.jpg" />
+    <Content Include="Image\Common\close_button2.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
     <Content Include="Image\graphHeader.png" />
@@ -580,6 +583,7 @@
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
+    <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\jquery.validate.js" />

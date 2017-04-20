@@ -483,7 +483,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdColor = dto.CDCOLOR ?? string.Empty;
             if (!string.IsNullOrEmpty(update.CdColor))
             {
-                update.KjColor = ChangeUtility.ChangeColorName(update.CdColor);
+                update.KjColor = ChangeUtility.ChangeColorName(update.CdKaisya, update.CdColor);
             }
 
             // 顧客分類（新中区分）
@@ -945,7 +945,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty),
                 NoNoseiri = dto.NONOSEIRI ?? string.Empty,
                 MjSyamei = dto.MJSYAMEI ?? string.Empty,
-                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CDCOLOR) : string.Empty,
+                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CdKaisya, dto.CDCOLOR) : string.Empty,
                 DdSyotoro = !string.IsNullOrEmpty(dto.DDSYODOTOR) ? (DateTime?)DateTime.Parse(dto.DDSYODOTOR): null,
                 CdHankaisy = dto.CDHANKAISY ?? string.Empty,
                 CdHantenpo = dto.CDHANTENPO ?? string.Empty,

@@ -1,4 +1,6 @@
 ﻿@*来店詳細(SC9L00243) 予約情報 *@
+@using Lexus.Omotenashi.Common.Constant
+@using Lexus.Omotenashi.L0Biz.Models;
 @model Lexus.Omotenashi.L0Biz.Models.SC9L00243Reservation
 <div class="tit">予約情報</div>
 @{
@@ -11,124 +13,126 @@
 }
 <div class="inner">
     <div class="reservation-leftbox">
-        <div class="reservation-box01"><span class="span-column">予約内容：</span>
-        @if (@Model.Detail != null && @Model.Detail.Count > 0)
+        <div class="reservation-box01"><span>予約内容：</span>@Model.MjUmokuteki</div>
+        @if (Model.ConteintsService())
         {
-            if (@Model.Detail[0].CdUmokuteki == "98" || @Model.Detail[0].CdUmokuteki == "22")
-            {
-               <span class="span-content-yellow">@Model.GetYoyakuNaiyou()</span>
-            }else{
-               <span class="span-content">@Model.GetYoyakuNaiyou()</span>
-            }
+            <div class="reservation-box01"><span>担当TS：</span>@Model.TantoTs</div>
         }
-        </div>
-        <div class="reservation-box01">
-            <span class="span-column">来店時刻：</span>
-            <span class="span-content">@Model.TmComstore</span>
-        </div>
-        @if (@Model.Detail != null && @Model.Detail.Count > 0)
-        {
-            if (@Model.Detail[0].CdUmokuteki == "10")
-            {
-            <div class="reservation-box01">
-                <span class="span-column">担当TS：</span>
-                <span class="span-content" style="margin-left:13px;">@Model.TantoTs</span>
-            </div>
-            }
-        }
+        <div class="reservation-box01"><span>来店時刻：</span>@Model.TmComstore</div>
     </div>
     <div class="reservation-rightbox">
         <table>
-            @if (@Model.Detail != null && @Model.Detail.Count > 0)
+            @if (Model.Detail.Count > 0)
             {
-                if (@Model.Detail[0].CdUmokuteki == "10")
-                {   // サービス
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
-                <tr>
-                    <td class="column-box">引渡予定時刻：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].DtHkyotei)</td>
-                </tr>
-                    if (!string.IsNullOrEmpty(Model.Detail[0].MjDaisyame))
+                bool isMultiplePurpose = Model.Detail.Count > 1 ? true : false;
+                foreach (SC9L00243ReservationDetail detail in Model.Detail)
+                {
+                    if (isMultiplePurpose)
                     {
+                <tr>
+                    <td colspan="2">＜@detail.MjUmokuteki＞</td>
+                </tr>
+                    }
+
+                    if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service)
+                    {   // L6ケア
+                        if (!string.IsNullOrEmpty(detail.MjDaisyame))
+                        {
                 <tr>
                     <td class="column-box">
                         <img src="../Image/infoIconDaisya_xs.png" alt="">
                     </td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].MjDaisyame)</td>
+                    <td class="content-box">@Html.Raw(@detail.MjDaisyame)</td>
+                </tr>
+                        }
+                <tr>
+                    <td class="column-box">引渡予定時刻</td>
+                    <td class="content-box">@Html.Raw(@detail.DtHkyotei)</td>
                 </tr>
                     }
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "20")
-                {   // 洗車
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
+                    {   // 洗車
                 <tr>
-                    <td class="column-box">引渡予定時刻：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].DtHkyotei)</td>
+                    <td class="column-box">待ち時間</td>
+                    <td class="content-box">@detail.WashWaitTime</td>
                 </tr>
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "30")
-                {   // 商談
+                    }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)
+                    {   // 商談
                 <tr>
-                    <td class="column-box">検討車両：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    <td class="column-box">検討車両</td>
+                    <td class="content-box">
+                        @if(detail.SyameiList.Count > 0) {
+                            foreach(SyameiModel car in detail.SyameiList){
+                                @car.carName @car.carGrade @car.carColor<br />
+                            }
+                        }
+                    </td>
                 </tr>
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "31")
-                {   // 試乗
+                    }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive)
+                    {   // 試乗
                 <tr>
-                    <td class="column-box">試乗車両：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    <td class="column-box">試乗車両</td>
+                    <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "43")
-                {   // ラウンジ利用
+                    }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
+                    {   // ラウンジ利用
                 <tr>
-                    <td class="column-box">ラウンジ：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    <td class="column-box">ラウンジ</td>
+                    <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "42")
-                {   // P利用
+                    }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
+                    {   // P利用
                 <tr>
-                    <td class="column-box">P利用：</td>
+                    <td class="column-box">P利用</td>
                     <td class="content-box">
                         <table>
                             <tr>
-                                <td>@Html.Raw(@Model.TmYoyaku) ～</td>
+                                <td>@Html.Raw(@detail.TmYoyaku) ～</td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td></td>
-                                <td>@Html.Raw(@Model.Detail[0].DtSgyoed)</td>
+                                <td>@Html.Raw(@detail.DtSgyoed)</td>
                             </tr>
                         </table>
                     </td>
                 </tr>
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "41")
-                {   // 納車
+                    }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery)
+                    {   // 納車
                 <tr>
-                    <td class="column-box">納車：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    <td class="column-box">納車</td>
+                    <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "40")
-                {   // ｻｰﾋﾞｽ飛込
+                    }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
+                    {   // ｻｰﾋﾞｽ飛込
                 <tr>
-                    <td class="column-box" style="padding-top: 0px;">サービス&nbsp;&nbsp;&nbsp;<br />飛び込み：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    <td class="column-box">ｻｰﾋﾞｽ飛び込み</td>
+                    <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
-                }
-                else if (@Model.Detail[0].CdUmokuteki == "99")
-                {   // その他
+                    }
+                    else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
+                    {   // その他
                 <tr>
-                    <td class="column-box">その他：</td>
-                    <td class="content-box">@Html.Raw(@Model.Detail[0].GetContent())</td>
+                    <td class="column-box">その他</td>
+                    <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model.Detail[0])
+                    }
+                }
+                if (Model.IsWaitOutView)
+                {
+                    if (isMultiplePurpose)
+                    {
+                <tr>
+                    <td colspan="2">＜待ち／外出＞</td>
+                </tr>
+                    }
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model)
                 }
             }
             else
@@ -138,7 +142,6 @@
                     <td class="content-box"></td>
                 </tr>
             }
-
         </table>
     </div>
     <br clear="all">

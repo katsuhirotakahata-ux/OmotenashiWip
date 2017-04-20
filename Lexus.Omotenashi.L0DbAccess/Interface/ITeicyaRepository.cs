@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="thuyoKb"></param>
         /// <param name="drinkCd"></param>
         /// <returns></returns>
-        int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd);
+        int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd, string drinkCd2);
 
         /// <summary>
         /// 呈茶実績履歴を追加する
@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tareaCd"></param>
         /// <param name="tableNo"></param>
         /// <returns></returns>
-        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo);
+        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo, string drinkCd2);
 
         /// <summary>
         /// TVWL303Sの次の値を取得

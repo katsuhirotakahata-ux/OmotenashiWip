@@ -107,8 +107,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND (KB_DELETE IS NULL");
                 sb.AppendLine("  OR KB_DELETE = '0')");
                 sb.AppendLine(" ORDER BY");
-                sb.AppendLine(" CD_MOKUTEKI");
-                sb.AppendLine(",TM_YOTEI");
+                sb.AppendLine(" TM_YOTEI");
+                sb.AppendLine(",CD_MOKUTEKI");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -130,8 +130,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND (KB_DELETE IS NULL");
                 sb.AppendLine("  OR KB_DELETE = '0')");
                 sb.AppendLine(" ORDER BY");
-                sb.AppendLine(" CD_MOKUTEKI");
-                sb.AppendLine(",TM_YOTEI");
+                sb.AppendLine(" TM_YOTEI");
+                sb.AppendLine(",CD_MOKUTEKI");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);

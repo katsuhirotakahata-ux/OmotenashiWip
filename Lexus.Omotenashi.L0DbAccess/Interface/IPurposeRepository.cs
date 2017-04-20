@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -45,6 +46,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         ReservationDTO GetPurposeFromReservation(decimal cdYoyaku);
 
         /// <summary>
+        /// 来店予約から来店目的情報を取得します。(数件目的の場合)
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="DtYoyaku">来店予定年月日</param>
+        /// <param name="TmYotei">来店予定時間</param>
+        /// <returns></returns>
+        List<ReservationDTO> GetPurposeFromReservation(string CdKaisya, string CdTenpo, decimal CdCstmr, decimal CdVcl, string DtYoyaku, string TmYotei);
+        
+        /// <summary>
         /// 来店通知から来店目的情報を取得します。
         /// </summary>
         /// <param name="cdRtt"></param>
@@ -71,6 +84,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateReservationPurpose(ReservationDTO dto);
 
         /// <summary>
+        /// 来店予定リストを論理削除します。
+        /// </summary>
+        /// <param name="dto">予約予定リストDTO</param>
+        void DeleteReservation(ReservationDTO dto);
+
+        /// <summary>
+        /// 来店予定リストを物理削除します。
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        void DeleteReservation(decimal cdYoyaku);
+
+        /// <summary>
         /// 来店通知の来店目的情報を更新します。
         /// </summary>
         /// <param name="dto"></param>
@@ -87,5 +112,42 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="dto"></param>
         void UpdateRaitenPuse(TVWL225TDTO dto);
+
+        /// <summary>
+        /// 来店目的情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">予約年月日(YYYYMMDD形式)</param>
+        /// <returns>来店目的情報リスト</returns>
+        List<ReservationDTO> GetVisitPurposeData(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
+
+        /// <summary>
+        /// 来店予約から来店目的情報を取得します。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>予約DTOリスト</returns>
+        List<ReservationDTO> GetPurposeFromReservationWhereCdRtt(decimal cdRtt);
+
+        /// <summary>
+        /// 商談内容を取得
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        List<TVWL108TDTO> GetSyoudanNaiyou(decimal cdYoyaku);
+
+        /// <summary>
+        /// 商談内容を新規作成します。
+        /// </summary>
+        /// <param name="dto"></param>
+        void InsertSyoudanNaiyou(TVWL108TDTO dto);
+
+        /// <summary>
+        /// 商談内容の削除処理
+        /// </summary>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <returns></returns>
+        void DeleteSyoudanNaiyou(decimal cdYoyaku);
     }
 }

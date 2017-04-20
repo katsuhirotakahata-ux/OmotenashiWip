@@ -36,6 +36,16 @@ SC9L00227.vclCd = 0;
 SC9L00227.yoyakuId = 0;
 
 /**
+ * 対象データの来店予定年月日
+ */
+SC9L00227.yoyakuDt = '';
+
+/**
+ * 対象データの来店予定時間
+ */
+SC9L00227.yoteiTm = '';
+
+/**
  * 洗車待ち時間
  */
 SC9L00227.washWaitTime = 0;
@@ -46,16 +56,18 @@ SC9L00227.washWaitTime = 0;
  * @param {string} tenpoCd - 店舗コード
  * @param {number} cstmrCd - 顧客ID
  * @param {number} vclCd - 車両ID
- * @param {number} yoyakuId - 予約ID
+ * @param {string} yoyakuDt - 予約年月日
+ * @param {string} yoteiTm - 予定時間
  */
-SC9L00227.loadAll = function(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId) {
+SC9L00227.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm) {
   SC9L00227.showLoading();
 
   SC9L00227.kaisyaCd = kaisyaCd;
   SC9L00227.tenpoCd = tenpoCd;
   SC9L00227.cstmrCd = cstmrCd;
   SC9L00227.vclCd = vclCd;
-  SC9L00227.yoyakuId = yoyakuId;
+  SC9L00227.yoyakuDt = yoyakuDt;
+  SC9L00227.yoteiTm = yoteiTm;
 
   // 一括で読み込み
   $.ajax({
@@ -66,7 +78,8 @@ SC9L00227.loadAll = function(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId) {
       'tenpoCd': tenpoCd,
       'cstmrCd': cstmrCd,
       'vclCd': vclCd,
-      'yoyakuId': yoyakuId,
+      'yoyakuDt': yoyakuDt,
+      'yoteiTm': yoteiTm,
     },
     success: function(data) {
       // 全データの読み込みが完了
@@ -115,7 +128,9 @@ SC9L00227.callBackSC9L00228Regist = function() {
     SC9L00227.tenpoCd,
     SC9L00227.cstmrCd,
     SC9L00227.vclCd,
-    SC9L00227.yoyakuId);
+    SC9L00227.yoyakuDt,
+    SC9L00227.yoteiTm
+    );
 };
 
 /**
@@ -309,6 +324,7 @@ SC9L00227.getPurposeClass = function(mokutekiCd) {
  */
 SC9L00227.setData = function(data) {
   SC9L00227.washWaitTime = data.WashWaitTime;
+  SC9L00227.yoyakuId = data.CdYoyaku;
   SC9L00227.clearData();
   SC9L00227.setPurposeData(data.PurposeList);
 };
@@ -329,7 +345,7 @@ SC9L00227.setPurposeData = function(purposeList) {
   for (var i = 0; i < purposeList.length; i++) {
     var purposeClass = SC9L00227.getPurposeClass(purposeList[i].CdMokuteki);
     if (purposeClass) {
-      SC9L00227.setPurposeDataTo(purposeClass, purposeList[i]);
+        SC9L00227.setPurposeDataTo(purposeClass, purposeList[i], purposeList.length);
     }
   }
 };
@@ -339,15 +355,24 @@ SC9L00227.setPurposeData = function(purposeList) {
  * @param {string} purposeClass - 来店目的クラス
  * @param {Object} purposeData - 来店目的情報
  */
-SC9L00227.setPurposeDataTo = function(purposeClass, purposeData) {
-  // 来店日時設定
+SC9L00227.setPurposeDataTo = function (purposeClass, purposeData, length) {
+    // 来店日時設定
   SC9L00227.setRaitenDateTime(purposeData);
 
   // 来店目的設定
+  if ($('.SC9L00227-purpose-box').text() != "") {
+      $('.SC9L00227-purpose-box').append("/");
+  }
   if (purposeClass == SC9L00227.OTHER_CLASS) {
-    $('.SC9L00227-purpose-box').text('その他');
+      $('.SC9L00227-purpose-box').append('その他');
+      if (length > 1) {
+          $('.SC9L00227-info-box').append('<p class="info-title">&lt;その他&gt;</p>');
+      }
   } else {
-    $('.SC9L00227-purpose-box').text(purposeData.MjMokup);
+      $('.SC9L00227-purpose-box').append(purposeData.MjMokup);
+      if (length > 1) {
+          $('.SC9L00227-info-box').append('<p class="info-title">&lt;' + purposeData.MjMokup + '&gt;</p>');
+      }
   }
 
   // 情報設定
@@ -440,11 +465,14 @@ SC9L00227.setPurposeDataSMB = function(data) {
  * @param {Object} data - 商談データ
  */
 SC9L00227.setPurposeDataOpportunity = function(data) {
-  if (data.MjMem) {
-    var table = SC9L00227.createInfoTable();
-    SC9L00227.addInfoRow(table, '商談メモ', data.MjMem);
-    $('.SC9L00227-info-box').append(table);
-  }
+    if (data.SyoudanList) {
+        var table = SC9L00227.createInfoTable();
+        $.each(data.SyoudanList, function () {
+            var tr = "<tr class='OpportunityCar'><td class='DisCarName'>" + this.carName + "</td><td class='DisCarGrade'>" + this.carGrade + "</td><td class='DisCsarColor'>" + this.carColor + "</td></tr>";
+            $(table).append(tr);
+        });
+        $('.SC9L00227-info-box').append(table);
+    }
 };
 
 /**

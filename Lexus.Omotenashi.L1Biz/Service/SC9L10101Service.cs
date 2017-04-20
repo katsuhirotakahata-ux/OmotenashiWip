@@ -77,6 +77,21 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private const string MokutekiSonota = "4";
 
         /// <summary>
+        /// サービスのプログラムID
+        /// </summary>
+        private const string ProgramId = "SC9L10101";
+
+        /// <summary>
+        /// 来店予定(NoShow)のブロックコード
+        /// </summary>
+        private const string NoShowBlockCode = "L01";
+
+        /// <summary>
+        /// 来店予定(NoShow)の設定値コード
+        /// </summary>
+        private const string NoShowSettingCode = "0001";
+
+        /// <summary>
         /// 初期表示用の画面表示情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -98,6 +113,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.KbService = this.DbContext.SC9L10101Repository.GetServiceKb(kaisyaCd, tenpoCd);
             model.DtKosin = this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyskuDt);
 
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+            var noShowSetting = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd,
+                                                                                tenpoCd,
+                                                                                NoShowBlockCode,
+                                                                                NoShowSettingCode);
+
+            if (noShowSetting != null)
+            {
+                model.noShowInterval = int.Parse(noShowSetting.SettingValue);
+            }
+
             foreach (SC9L10101DTO dto in model.reservationList)
             {
                 // ステータスがnullの場合、未来店のステータスコードをセットする
@@ -109,24 +135,51 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 件数作成
                 if (dto.CdStatus == StatusCdNotVisit)
                 {
-                    model.totalReservation++;
-                    switch (dto.KbMokuteki)
+                    string[] KbMokutekis;
+                    bool MokutekiServiceCounted = false;
+                    bool MokutekiSyodanCounted = false;
+
+                    if (string.IsNullOrEmpty(dto.KbMokutekis))
                     {
-                        case MokutekiService:
-                            model.totalService++;
-                            break;
+                        KbMokutekis = new string[1] { dto.KbMokuteki };
+                    }
+                    else
+                    {
+                        KbMokutekis = dto.KbMokutekis.Split('/');
+                    }
 
-                        case MokutekiSensya:
-                            model.totalSensya++;
-                            break;
+                    foreach (var KbMokuteki in KbMokutekis)
+                    {
+                        switch (KbMokuteki)
+                        {
+                            case MokutekiService:
+                                if (!MokutekiServiceCounted)
+                                {
+                                    model.totalService++;
+                                    model.totalReservation++;
+                                    MokutekiServiceCounted = true;
+                                }
+                                break;
 
-                        case MokutekiSyodan:
-                            model.totalSyoudan++;
-                            break;
+                            case MokutekiSensya:
+                                model.totalSensya++;
+                                model.totalReservation++;
+                                break;
 
-                        default:
-                            model.totalSonota++;
-                            break;
+                            case MokutekiSyodan:
+                                if (!MokutekiSyodanCounted)
+                                {
+                                    model.totalSyoudan++;
+                                    model.totalReservation++;
+                                    MokutekiSyodanCounted = true;
+                                }
+                                break;
+
+                            default:
+                                model.totalSonota++;
+                                model.totalReservation++;
+                                break;
+                        }
                     }
                 }
 
@@ -197,7 +250,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             GraphItemModel otherGraph = new GraphItemModel();
             graphList.Add(otherGraph);
 
-            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            var list = this.DbContext.SC9L10101Repository.GetReservationListForGraph(kaisyaCd, tenpoCd, yoyskuDt);
             foreach (SC9L10101DTO dto in list)
             {
                 int time = 0;

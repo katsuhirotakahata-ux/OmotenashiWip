@@ -310,6 +310,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string DdHkyotei { get; set; }
 
         /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        [Column("KB_DELETE")]
+        public string KbDelete { get; set; }
+        
+        /// <summary>
         /// 引渡時間
         /// </summary>
         [Column("TM_HKYOTEI")]

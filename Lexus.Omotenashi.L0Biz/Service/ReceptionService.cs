@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Data;
 using System.Data.Common;
+using System.Reflection;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
@@ -217,11 +218,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="KbWashMoto">洗車予約取得元区分</param>
-        /// <returns></returns>
+        /// <returns>洗車待ち時間情報</returns>
+        /// <exception cref="ArgumentException">引数必須入力エラー時に送出</exception>
         public WashWaitInfo GetCarWashReservation(string cdKaisya, string cdTenpo, decimal raitenTutiId, string KbWashMoto)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("GetCarWashReservation Begin. cdKaisya:{0}, cdTenpo:{1}, raitenTutiId:{2}, KbWashMoto:{3}", cdKaisya, cdTenpo, raitenTutiId, KbWashMoto));
+
+            // 引数チェック
+            if (string.IsNullOrWhiteSpace(cdKaisya))
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdKaisya]");
+            }
+            if (string.IsNullOrWhiteSpace(cdTenpo))
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdTenpo]");
+            }
+            if (raitenTutiId == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [raitenTutiId]");
+            }
 
             // 来店通知テーブルを取得
             NotifyVisitModel raitenTutiDto = this.GetRaitenTuti(raitenTutiId);
@@ -242,7 +261,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     WashEndTime = dtWorkEnd
                 };
 
-                Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                Log.Trace(string.Format("GetCarWashReservation End. elapsed:{0:s\'.\'ffff}", watch.Elapsed));
                 return washWaitInfo;
             }
 

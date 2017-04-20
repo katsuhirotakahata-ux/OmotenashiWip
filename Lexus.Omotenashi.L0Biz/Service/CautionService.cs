@@ -13,6 +13,9 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
+    /// <summary>
+    /// 留意事項
+    /// </summary>
     public class CautionService : BaseService<L0ServiceContext, L0DbAccessContext>, ICautionService
     {
         public CautionService(L0ServiceContext serviceContext)
@@ -34,27 +37,51 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, cdVcl:{2}, cdCstmr:{3}, editMode:{4}", cdKaisya, cdTenpo, cdVcl, cdCstmr, editMode));
 
-            CautionListModel modelList = new CautionListModel() {
+            CautionListModel modelList = new CautionListModel()
+            {
                 CdKaisya = cdKaisya,
                 CdTenpo = cdTenpo,
                 CdVcl = cdVcl,
                 CdCstmr = cdCstmr,
                 EditMode = editMode,
+                CautionMasterList = new List<CautionMasterModel>(),
                 CautionList = new List<CautionModel>()
             };
+
+            List<CautionMasterDTO> masterDtoList = this.DbContext.CautionMaster.GetCautionMasterList(cdKaisya, cdTenpo);
+
+            foreach (CautionMasterDTO dto in masterDtoList)
+            {
+                modelList.CautionMasterList.Add(new CautionMasterModel(dto));
+            }
 
             List<CautionDTO> dtoList = this.DbContext.Caution.GetCautionList(cdKaisya, cdTenpo, cdVcl, cdCstmr);
 
             foreach (CautionDTO dto in dtoList)
             {
-                modelList.CautionList.Add(new CautionModel(dto));
+                if (string.IsNullOrEmpty(dto.CdRyuui))
+                {
+                    modelList.CautionList.Add(new CautionModel(dto));
+                }
+                else {
+                    foreach (CautionMasterModel item in modelList.CautionMasterList)
+                    {
+                        if (item.CdRyuui == dto.CdRyuui)
+                        {
+                            item.CdRyui = dto.CdRyui;
+                            item.KbSelect = 1;
+                            item.DtSakusei = dto.DtSakusei.ToString("yyyy/MM/dd");
+                            break;
+                        }
+                    }
+                }
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return modelList;
         }
-        
+
         /// <summary>
         /// 留意事項を保存する
         /// </summary>
@@ -70,6 +97,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 編集可能モードの場合に保存処理を行う
                 if (modelList.EditMode == 1)
                 {
+                    foreach (CautionMasterModel model in modelList.CautionMasterList)
+                    {
+                        if (model.CdRyui == 0 && model.KbSelect == 1)
+                        {
+                            // 選択フラグが1の場合は作成
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjValue, model.CdRyuui);
+                        }
+                        else if (model.CdRyui != 0 && model.KbSelect == 0)
+                        {
+                            // 留意事項IDが0以外で、削除フラグが1の場合は削除
+                            this.DbContext.Caution.DeleteCautionList(model.CdRyui);
+                        }
+                    }
                     foreach (CautionModel model in modelList.CautionList)
                     {
                         if (string.IsNullOrEmpty(model.MjRyuui))
@@ -80,7 +120,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         else if (model.CdRyui == 0 && model.KbDelete == 0)
                         {
                             // 留意事項IDが0、削除フラグが0の場合は作成
-                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui);
+                            this.DbContext.Caution.CreateCautionList(modelList.CdKaisya, modelList.CdTenpo, modelList.CdVcl, modelList.CdCstmr, model.MjRyuui, null);
                         }
                         else if (model.CdRyui != 0 && model.KbDelete == 1)
                         {

@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Lexus.Omotenashi.L0DbAccess.DTO;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
+    /// <summary>
+    /// 留意事項モデル
+    /// </summary>
     public class CautionModel
     {
         /// <summary>
@@ -23,6 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public CautionModel(CautionDTO dto)
         {
             CdRyui = dto.CdRyui;
+            CdRyuui = dto.CdRyuui;
             MjRyuui = dto.MjRyuui;
             DtSakusei = dto.DtSakusei.ToString("yyyy/MM/dd");
             KbDelete = 0;
@@ -32,6 +31,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 留意事項ID
         /// </summary>
         public decimal CdRyui { get; set; }
+
+        /// <summary>
+        /// 留意事項コード
+        /// </summary>
+        public string CdRyuui { get; set; }
 
         /// <summary>
         /// 留意事項

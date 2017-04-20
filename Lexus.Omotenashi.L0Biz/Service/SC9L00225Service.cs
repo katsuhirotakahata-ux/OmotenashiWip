@@ -417,7 +417,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
                 carEntity.KjRikusim = rikusimKj;
                 carEntity.CdNogyotaid = noGyotaiCd;
-                carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
+                carEntity.MjColor = ChangeUtility.ChangeColorName(kaisyaCd, carEntity.MjColor);
                 carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Kikan;
                 //車両情報を保持
                 carEntity.DtSakusei = DateTime.Now;
@@ -590,10 +590,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null))
                 //{
 
-                    // AF対応：未来店で予約時間(昇順)、目的(昇順）の1件目を予約とする
-                    var item = resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki).First();
+                // AF対応：未来店で予約時間(昇順)、目的(昇順）を予約とする
+                var resInfoListSorted = resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki);
 
-                    // 予定リストテーブルEntityを生成
+                // 先頭の予約データを取り出し
+                var firstItem = resInfoListSorted.First();
+
+                // 予約時間が同じである複数来店目的の予約リスト作成
+                var resInfoFirstGroup = resInfoListSorted.Where(model => model.TmYotei == firstItem.TmYotei);
+
+                // 予定リストテーブルEntityを生成
+                foreach (ReservationModel item in resInfoFirstGroup)
+                {
                     reservationEntityList.Add(new TVWL101TDTO()
                     {
                         CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
@@ -643,6 +651,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         DdSgyoed = item.DdSgyoed,
                         TmSgyoed = item.TmSgyoed
                     });
+                }
                 //}
                 
             }

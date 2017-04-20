@@ -36,6 +36,14 @@ body {
     height: 170px;
 }
 
+#InStoreInformationAndonArea{
+    position: absolute;
+    left: 784px;
+    top: 10px;
+    width: 800px;
+    height: 150px;
+}
+
 #ReservationListArea{
     position: absolute;
     top: 170px;
@@ -92,6 +100,119 @@ andon */
     left: 10px;
     width: 450px;
     height: 150px;
+}
+
+
+.inStoreInfoAndon{
+    background-image:url("../Image/SC9L20115/inStoreInfoAndonBox.png"); 
+    background-repeat: no-repeat;
+    background-size: 800px 150px;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    max-width: 800px;
+    height: 150px;
+    border-radius: 5px;
+}
+
+.inStoreInfoAndonHeader{
+    width: 195px;
+    height: 150px; 
+    margin-bottom: 0px;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    float: left;
+}
+
+.inStoreInfoAndonHeaderTitle {
+    width: 195px;
+    height: 40px; 
+    line-height: 40px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 22px;
+}
+
+.inStoreInfoAndonHeaderVal {
+    width:195px;
+    height: 36px; 
+    line-height: 36px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 24px;
+    padding-top: 3px;
+}
+
+.inStoreInfoAndonHeaderValLine{
+    width:185px;
+    height: 36px; 
+    line-height: 36px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 24px;
+    border-top-width: 1px;
+    border-top-color: #646464;
+    border-top-style: solid;
+    margin-left: 5px;
+    margin-right: 5px;
+    padding-top: 3px;
+}
+
+.inStoreInfoAndonBody {
+    width: 150px;
+    height: 150px; 
+    margin-bottom: 0px;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    float: left;
+}
+
+
+.inStoreInfoAndonBodyTitle {
+    width: 155px;
+    height: 40px; 
+    line-height: 40px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 24px;
+}
+
+.inStoreInfoAndonBodyVal {
+    width: 155px;
+    height: 36px; 
+    line-height: 36px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 24px;
+}
+
+.inStoreInfoAndonBodyValLine{
+    width: 155px;
+    height: 36px; 
+    line-height: 36px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
+    font-size: 24px;
+    border-top-width: 1px;
+    border-top-color: #646464;
+    border-top-style: solid;
+}
+
+.inStoreInfoAndonBodyFull {
+    color: red;
+}
+
+.inStoreInfoAndonBodyRow1 {
+    height: 110px;
+    line-height: 110px;
+    font-size: 60px;
+    font-weight: bold;
 }
 
 .visitNotifyAndon{
@@ -152,6 +273,7 @@ andon */
     height: 100px; 
     line-height: 100px;
     text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .andonValUnit {
@@ -249,11 +371,11 @@ andon */
 #MngBtnCarWash{
   background-image: url("../Image/SC9L20115/CarWashWaitTime.png");
   position: absolute;
-  left: 1590px;
-  top: 30px;
-  width: 145px;
-  height: 112px;
-  cursor: default;
+  left: 1594px;
+  top: 10px;
+  width: 150px;
+  height: 150px;
+  /*cursor: default;*/
 }
 
 #MngBtnNofSet{
@@ -277,19 +399,19 @@ andon */
   background-size:100% 100%;
   position: absolute;
   left: 1756px;
-  top: 40px;
+  top: 10px;
   width: 150px;
-  height: 88px;
+  height: 150px;
 }
 
 .MngChipTitle{
     color: rgb(255, 255, 255);
-    line-height:88px;
+    line-height:150px;
     text-align: center;
     text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.004);
-    font-size: 27px;
-    width: 105px;
-    height: inherit;
+    font-size: 25px;
+    width: 110px;
+    height: 150px;
 }
 
 .MngChip {
@@ -302,31 +424,35 @@ andon */
 
 .CarWashTxt{
     color: rgb(255, 255, 255);
-    font-size: 50px;
+    font-size: 55px;
     left:20px;
     top:22px;   
-    width: 145px;
-    height: 73px; 
-    line-height: 73px;
+    width: 150px;
+    height: 102px; 
+    line-height: 102px;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .CarWashTxt2{
     color: rgb(255, 255, 255);
     font-size: 22px;    
-    left: 113px;
-    top:82px;
+    left: 120px;
+    top: 105px;
     position: absolute;
     width: 30px;
     height: 30px;
     line-height: 30px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 .CarWashTitle{
     color: rgb(255, 255, 255);
-    font-size: 20px;
-    width: 145px;
-    height: 39px;
-    line-height: 39px;
+    font-size: 25px;
+    width: 150px;
+    height: 48px;
+    line-height: 48px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 /*=======================================================
@@ -335,7 +461,7 @@ visitNotifyList */
 .visitNotifyList{
     position: absolute;
     left: 10px;
-    top: 14px;
+    top: 10px;
     height: 71px;
 }
 
@@ -574,6 +700,7 @@ visitNotifyList */
     height: 36px;
     line-height: 45px;
     text-indent: 2px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
 #answering{
@@ -1204,7 +1331,7 @@ andon */
 }
 
 .faceList{
-    height: 730px;
+    height: 645px;
     overflow-x:hidden;
     -webkit-box-flex: 1;
     -ms-flex: 1;
@@ -1453,6 +1580,30 @@ andon */
                 display: -webkit-flex;
                 display: -ms-flexbox;
             }
+            
+.chip-comstore-btnbox {
+	width: 270px;
+    height: 90px;
+	padding: 1px 0 0 4px;
+}
+.chip-comstore-btnbox ul {}
+.chip-comstore-btnbox li {
+	float: left;
+	height: 84px;
+	margin: 0 1px 1px 0;
+}
+
+.addCompanion {
+	width: 87px;
+    height: 87px;
+    border-style: solid;
+    border-width: 3px;
+    border-radius: 3px;
+    border-color: rgb(0, 0, 0);
+    -ms-touch-action: none;
+    touch-action: none;
+    float: left;
+}
 
 .dragChipSelected
 {
@@ -1461,7 +1612,8 @@ andon */
 
 #dragChips
 {
-    height: 150px;
+    min-height: 80px;
+    /*background-color: red;*/
 }
 
 .faceChipDouble {
@@ -1764,7 +1916,7 @@ LoadingIcon */
 #faceListLoading {
     position:absolute;
     width:270px;
-    height:728px;
+    height:791px;
 }
 
 .siyomei {

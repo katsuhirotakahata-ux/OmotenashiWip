@@ -35,6 +35,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public int EditMode { get; set; }
 
         /// <summary>
+        /// 申し送り入力マスタリスト
+        /// </summary>
+        public List<TransferOfMasterModel> TransferOfMasterList { get; set; }
+
+        /// <summary>
         /// 申し送りリスト
         /// </summary>
         public List<TransferOfModel> TransferOfList { get; set; }

@@ -1,0 +1,69 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+
+@if (Model != null && Model.AreaAndonData != null)
+{
+  <div class="andon inStoreInfoAndon">
+    <ul class="inStoreInfoAndonHeader">
+      <li>
+        <div class="inStoreInfoAndonHeaderTitle">ﾗｳﾝｼﾞ残席</div>
+      </li>
+
+      @if (Model.AreaAndonData.SortData != null)
+      {
+        for (int i = 0; i < Model.AreaAndonData.SortData.Length; i++)
+        {
+          var className = i == 0 ? "inStoreInfoAndonHeaderVal" : "inStoreInfoAndonHeaderValLine";
+          var item = Model.AreaAndonData.SortData[i];
+          <li>
+            <div class="@className">
+              <img src="@Url.Content("~/Image/SC9L20115/" + Model.GetSeatPictureName(item.Seats))">
+            </div>
+          </li>
+        }
+      }
+    </ul>
+    
+    @if (Model.AreaAndonData.AreaEmptyData != null)
+    {
+      foreach (var areaData in Model.AreaAndonData.AreaEmptyData)
+      {
+        <ul class="inStoreInfoAndonBody">
+          <li>
+            <div class="inStoreInfoAndonBodyTitle">@areaData.Name</div>
+          </li>
+          
+          @if (areaData.TableEmptyData == null)
+          {
+            continue;
+          }
+          
+          @if (areaData.TableEmptyData.Length == 1)
+          {
+            var tableval = Model.GetTableEmptyString(areaData.TableEmptyData[0].EmptyTable);
+            var className = areaData.TableEmptyData[0].EmptyTable == 0 ? "inStoreInfoAndonBodyVal inStoreInfoAndonBodyRow1 inStoreInfoAndonBodyFull" : "inStoreInfoAndonBodyVal inStoreInfoAndonBodyRow1";
+            <li>
+              <div class="@className">@tableval</div>
+            </li>
+          }
+          else
+          {
+            for (int i = 0; i < areaData.TableEmptyData.Length; i++)
+            {
+              var tableval = Model.GetTableEmptyString(areaData.TableEmptyData[i].EmptyTable);
+              var className = i == 0 ? "inStoreInfoAndonBodyVal" : "inStoreInfoAndonBodyValLine";
+
+              if (areaData.TableEmptyData[i].EmptyTable == 0)
+              {
+                className = className + " inStoreInfoAndonBodyFull";
+              }
+
+              <li>
+                <div class="@className">@tableval</div>
+              </li>
+            }
+          }
+        </ul>
+      }
+    }
+  </div>
+}

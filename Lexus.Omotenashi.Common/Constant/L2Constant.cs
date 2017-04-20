@@ -594,5 +594,47 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region 顔アイコンマスタ(TVWL233M) 定数値
+
+        /// <summary>
+        /// 顔アイコンマスタクラス
+        /// </summary>
+        public static class TVWL233MConst
+        {
+            /// <summary>
+            /// アバターアイコンフラグ
+            /// </summary>
+            public static class FG_AVAICON
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class FG_SIYOU
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+        }
+
+        #endregion
     }
 }

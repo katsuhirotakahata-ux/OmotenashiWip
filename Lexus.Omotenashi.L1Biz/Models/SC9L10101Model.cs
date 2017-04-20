@@ -91,5 +91,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// サービス表示区分
         /// </summary>
         public string KbService { get; set; }
+
+        /// <summary>
+        /// 来店予定(NoShow)までの間隔
+        /// </summary>
+        public int noShowInterval { get; set; }
     }
 }

@@ -47,35 +47,35 @@
     int i = 0;
     foreach (var item in Model.LinkedFaceChipDataList)
     {
-    <li data-group="@item.GroupCd">
-        <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
-        <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
-        <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
-        <input type="hidden" id="GroupCd" value="@item.GroupCd" />
-        <input type="hidden" id="KbZokugara" value="@item.KbZokugara" />
-        <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
-        <input type="hidden" id="DrinkCdList" value="" />
-        <input type="hidden" id="TFuyoFlag" value="0" />
-        <div class="photo">
-            @if (Model.HasFaceGroup(item.GroupCd))
+        <li class="FeatureFaceChip"  data-group="@item.GroupCd">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+            <input type="hidden" id="GroupCd" value="@item.GroupCd" />
+            <input type="hidden" id="KbZokugara" value="@item.KbZokugara" />
+            <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
+            <input type="hidden" id="DrinkCdList" value="" />
+            <input type="hidden" id="TFuyoFlag" value="0" />
+            <div class="photo">
+                <img src='@Url.Content(item.MjSkaoimg)' class="faceimg" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
+                @if (Model.HasFaceGroup(item.GroupCd))
+                {
+                    <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">
+                }
+            </div>
+            @if (item.KbZokugara == "0")
             {
-                <img src="../Image/Common/featuresListIcon.png" class="icon" alt="">
+                <div class="button active">ご本人様</div>
             }
-            <img src='@Url.Content(item.MjSkaoimg)' class="faceimg" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"' alt="">
-        </div>
-        @if (item.KbZokugara == "0")
-        {
-            <div class="button active">ご本人様</div>
-        }
-        else
-        {
-            i++;
-            <div class="button">@Html.Raw("お連れ様" + i)</div>
-        }
-        <div class="close">
-            <img src="../Image/Common/close_button2.png" alt="">
-        </div>
-    </li>
+            else
+            {
+                i++;
+                <div class="button">@Html.Raw("お連れ様" + i)</div>
+            }
+            <div class="close">
+                <img src="../Image/Common/close_button2.png" alt="">
+            </div>
+        </li>
     }
 }
 </ul>
@@ -98,7 +98,7 @@
         var groupId = $("#GroupCd", chip).val();
         var mjSkaoimg = $("#MjSkaoimg", chip).val();
 
-        if (KaoTutiId != 0) {
+        if (KaoTutiId >= SC9L00242.CONST.AVATAR_ICON_MAX_ID) {
             var errorImg = "@Url.Content("~/Image/Common/FaceNoImage.jpg")";
             var html = $("<li class=\"UnLinkFaceChip\">" +
                             "<input type=\"hidden\" id=\"KaoTutiId\"/>" +

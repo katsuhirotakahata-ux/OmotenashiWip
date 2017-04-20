@@ -10,9 +10,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 予約情報を取得する
         /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>予約情報モデル</returns>
-        SC9L00243Reservation GetReservationInfo(decimal rttCd);
+        SC9L00243Reservation GetReservationInfo(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
         /// お好み情報（来店者メモ）を取得する

@@ -694,7 +694,7 @@ ul {
 }
 .popup-comstore-listbox {
 	width: 254px;
-	height: 548px;
+	height: 462px;
 	overflow-x: hidden;
 	overflow-y: auto;
 	padding: 0 0 0 8px;
@@ -806,13 +806,18 @@ ul {
 	height: 85px;
 }
 #features-destination-popup .features-listbox .features-list li .photo img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    width: 72px;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    margin: auto;
 }
 #features-destination-popup .features-listbox .features-list li .photo .icon {
 	position: absolute;
-	bottom: 2px;
-	right: 2px;
+	margin-bottom: -1px;
+	margin-right: 0px;
 	width: 26px;
 	height: 26px;
     cursor:pointer;
@@ -947,5 +952,8 @@ ul {
 }
 
 .dropTarget {
+    box-shadow: 0px 0px 0px 3px lawngreen;
+}
+.dropTargetFace {
     box-shadow: 0px 0px 0px 3px lawngreen;
 }

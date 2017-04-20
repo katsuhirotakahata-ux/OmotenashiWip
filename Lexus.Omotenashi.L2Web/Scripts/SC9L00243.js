@@ -230,13 +230,13 @@ SC9L00243.callOC9L00216 = function () {
     var html = [];
     html.push('<div id = "SC9L00243_Teicya_popup" ');
     html.push('  style = "position: absolute;');
-    html.push('           top:15%; left:30%;');
+    html.push('           top:15%; left:24%;');
     html.push('           z-index:2000;"');
     html.push('  >');
     html.push('  <iframe id = "SC9L00243_Teicya_popupFrame"  ');
     html.push('         src = "' + SC9L00243.teicyaControllerPath + '?cdkaisya=' + SC9L00243.kaisyaCd + '&cdtenpo=' + SC9L00243.tenpoCd + '" ');
     html.push('       style = "height:780px;');
-    html.push('                width: 650px;');
+    html.push('                width: 1000px;');
     html.push('                top: 0; left: 0;');
     html.push('                border: 0; margin: 0; padding: 0; border-radius: 5px;');
     html.push('                overflow: hidden;"');

@@ -2,14 +2,10 @@
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -57,12 +53,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Model.CdVcl = GetId("CdVcl");
                 Model.CdYoyaku = GetId("CdYoyaku");
                 Model.CdRtt = GetId("CdRtt");
-                Model.ChipNo = GetId("ChipNo");
 
-                Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt:{3}, ChipNo:{4}",
-                    Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt, Model.ChipNo));
+                Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt{3}",
+                    Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt));
 
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     GetNullableId(Model.CdYoyaku),
@@ -130,16 +126,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
                 kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
-            // データ取得
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+            // サービスコンテキスト
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
+            // データ取得
             var model = new SC9L00228Model();
+
+            if (yoyakuId != 0)
+            {
+                // 予約時間取得
+                model.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(yoyakuId);
+                model.TmYotei = l0Context.PurposeService.GetTmYotei(yoyakuId);
+                model.OldDtYoyaku = model.DtYoyaku;
+                model.OldTmYotei = model.TmYotei;
+            }
+
             model.MokutekiMasterList = l0Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
             model.OtherMokutekiMasterList = l0Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
             model.TimeInterval = l0Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
             model.PurposeList = l0Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 1, 1);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, model.DtYoyaku, model.TmYotei, 1, 1);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
 
@@ -161,16 +168,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var watch = Stopwatch.StartNew();
                 var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
                 var model = JsonConvert.DeserializeObject<SC9L00228Model>(str);
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
-                    model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt, model.ChipNo));
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
+                    model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt));
 
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
                 l0Context.Start();
                 // データ登録
-                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
-                if (newCdYoyaku != 0)
+                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, model.PurposeList);
+                // TODO:ご用命の登録時の予約IDについて、要件等
+                if (model.PurposeList != null)
                 {
                     model.GoyomeiList.CdYoyaku = newCdYoyaku;
+                    model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
+                    model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
                 }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
@@ -181,17 +193,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return "OK";
-            }
-            catch (ApplicationException aex)
-            {
-                Log.Error(aex);
-                string msg = aex.Message;
-                if (PurposeService.ERR_CD_FAILED_WASH_PLAN_LINK.Equals(msg))
-                {
-                    msg = Message[Msg.MSG00228001];
-                }
-                this.Context.Abort();
-                return msg;
             }
             catch (Exception ex)
             {
@@ -215,39 +216,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
                 l0Context.Start();
-                l0Context.PurposeService.UpdateCarWashInfo(kaisyaCd, tenpoCd, rttCd);
-                l0Context.Success();
-
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-                return "OK";
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-                Log.Error(ex);
-                return ex.Message;
-            }
-        }
-
-        /// <summary>
-        /// 洗車予約をキャンセルします。
-        /// </summary>s
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <returns></returns>
-        public object CancelCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd)
-        {
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, rttCd:{2}", kaisyaCd, tenpoCd, rttCd));
-
-            try
-            {
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
-                l0Context.Start();
-                l0Context.PurposeService.CancelCarWashInfo(kaisyaCd, tenpoCd, rttCd);
+                l0Context.ReceptionService.GetCarWashReservation(kaisyaCd, tenpoCd, rttCd, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
                 l0Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
