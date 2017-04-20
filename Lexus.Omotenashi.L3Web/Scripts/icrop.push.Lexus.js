@@ -137,7 +137,7 @@ icrop.push._isInExecutingUrlSchemeQueue = false;
  * ブラウザへコンソール出力
  */
 icrop.push._log = function(aLogString) {
-  if (window.console && (typeof console.log) == "function") {
+  if (window.console && (typeof console.log) == 'function') {
     console.log(aLogString);
   }
 };
@@ -466,9 +466,96 @@ icrop.push._initializeWebSocket = function() {
   // WebSocket を使用してPC基盤へセッション確立
   var webSocket = new WebSocket(icrop.push.C_WEB_SOCKET_URL);
 
-  webSocket.onmessage = icrop.push._onmessageCallback;
+  // WebSocketID
+  var webSocketId = '';
+
+  // 接続判定用
+  var webSocketOpen = true;
+
+  // PINGを投げるタイミングを設定する(ミリ秒)
+  var pingTimer = 10000;
+
+  // PINGのログ出力用メッセージ
+  var pingMessage = ' message : PING';
+
+  // PONGをチェックするタイミングを設定する(ミリ秒)
+  var pongTimer = 5000;
+
+  // PONGのログ出力用メッセージ
+  var pongMessage = ' message : PONG';
+
+  // PONGのチェック後にPINGを投げるタイミング
+  var pingInterval = pingTimer - pongTimer;
+
+  // PONGを受け取っているかの判定用
+  var pongFlag = false;
+
+  // PONGを受け取れないメッセージ
+  var timeoutMessage = ' message : PONG TIME OUT';
+
+  webSocket.onmessage = function(aEvent) {
+    // PONG受信
+    if (aEvent.data == 'PONG') {
+      pongFlag = true;
+      icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId + pongMessage);
+      return;
+    }
+
+    // WebSocketID通知
+    var start = aEvent.data.indexOf('<WebSocketID>');
+    if (start != -1) {
+      webSocketId = icrop.push.GetTagValue(aEvent.data, 'WebSocketID');
+      var ipAddress = icrop.push.GetTagValue(aEvent.data, 'IpAddress');
+      icrop.push.CreateDevicdID(webSocketId, ipAddress);
+      webSocketId = '[WebSocketID:' + webSocketId;
+      if (ipAddress) {
+        webSocketId = webSocketId + ',IpAddress:' + ipAddress;
+      }
+      webSocketId = webSocketId + ']';
+      var sendMessage = '[DeviceID:' + icrop.push.GetDeviceID() + '], ' + webSocketId + ', [UserID:' + icrop.getUser() + ']';
+      icrop.push._log(sendMessage);
+      return;
+    }
+
+    // ログインコマンド受信応答
+    var loginResult = aEvent.data.indexOf('<FunctionID>LoginResult</FunctionID>');
+    if (loginResult != -1) {
+      var to = icrop.push.GetTagValue(aEvent.data, 'TransferOptions');
+      var t1String = icrop.push.GetTagValue(to, 'T1');
+      var t2String = icrop.push.GetTagValue(to, 'T2');
+      var t3String = icrop.push.GetTagValue(to, 'T3');
+      var t1 = icrop.push.ToDate(t1String);
+      var t2 = icrop.push.ToDate(t2String);
+      var t3 = icrop.push.ToDate(t3String);
+      var t4 = icrop.push.UtcDateTime();
+      var offset = ((t1.getTime() - t2.getTime()) + (t4.getTime() - t3.getTime())) / 2;
+      var roundtrip = t4.getTime() - t1.getTime();
+      var dest = icrop.push.GetTagValue(aEvent.data, 'Destination');
+      var user = icrop.push.GetTagValue(dest, 'UserID');
+      var command = icrop.push._generateOffsetXml(user, t1, t2, t3, t4, offset, roundtrip);
+      icrop.push._websocket.send(command);
+      icrop.push._log('icrop.push._executeWithWebSoket send aCommandString=' + command);
+      icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnMessage. ' + webSocketId +
+        ' Offset:' + (offset * 0.001).toFixed(3) + ', Roundtrip:' + (roundtrip * 0.001).toFixed(3));
+      return;
+    }
+
+    // 既存の処理
+    try {
+      if ((typeof ReceiveXML) === 'function') {
+        ReceiveXML(aEvent.data);
+        executed = true;
+      } else {
+        icrop.push._log('ReceiveXMLは関数ではありません');
+      }
+    } catch (e) {
+      icrop.push._log('error at icrop.push._onmessageCallback aEvent.data='
+        + aEvent.data + ' - error=' + icrop.push._getDetailError(e));
+    }
+  };
 
   webSocket.onopen = function(aEvent) {
+    icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnOpended. ');
     icrop.push._log('called WebSocket#onopen');
 
     // 登録されているユーザを全て通知しなおす。
@@ -483,20 +570,57 @@ icrop.push._initializeWebSocket = function() {
       icrop.push._websocket.send(command);
       icrop.push._log('icrop.push._executeWithWebSoket send aCommandString=' + command);
     }
+    setTimeout(icrop.push.SendPing, pingTimer);
+    // 接続成功時、前回の接続情報があれば切断する
+    if (icrop.push.lastWebsocket) {
+      icrop.push.lastWebsocket.close();
+      icrop.push.lastWebsocket = null;
+    }
   };
 
   webSocket.onclose = function(aEvent) {
+    icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnClosed. ' + webSocketId);
     icrop.push._log('called WebSocket#onclose');
-    icrop.push._websocket = null;
-
-    // 切断されたら1秒後に再接続
-    setTimeout(icrop.push._initializeWebSocket, 1000);
+    if (webSocketOpen) {
+      webSocketOpen = false;
+      // 再接続
+      icrop.push._initializeWebSocket();
+    }
   };
 
   webSocket.onerror = function(aEvent) {
+    icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService OnError. ' + webSocketId);
     icrop.push._log('called WebSocket#onerror');
     icrop.push._log(aEvent);
   };
+
+  // pingを送信する
+  icrop.push.SendPing = function() {
+    if (webSocketOpen) {
+      icrop.push._websocket.send('PING');
+      icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Send. ' + webSocketId + pingMessage);
+      setTimeout(icrop.push.CheckPong, pongTimer);
+    }
+  }
+
+  // pongを受け取ったかを確認する
+  icrop.push.CheckPong = function() {
+    if (webSocketOpen) {
+      if (pongFlag) {
+        pongFlag = false;
+        setTimeout(icrop.push.SendPing, pingInterval);
+      } else {
+        webSocketOpen = false;
+        icrop.push._log(icrop.push.FormatDate(icrop.push.UtcDateTime()) + ',' + 'WebSocketService Timeout. ' + webSocketId + timeoutMessage);
+        // OnMessageイベント無効化
+        icrop.push._websocket.onmessage = null;
+        // 前回の接続情報を保存
+        icrop.push.lastWebsocket = icrop.push._websocket;
+        // 再接続
+        icrop.push._initializeWebSocket();
+      }
+    }
+  }
 
   icrop.push._websocket = webSocket;
 };
@@ -539,7 +663,7 @@ icrop.push._getActionType = function(aSchemeName, aActionName) {
  * WebSocket#onmessage にセットする関数
  *
  * @param {Object} aEvent WebSocketで受信したデータ
- * aEvent.dataに icrop:action:alert("HELLO") や icrop:xml:[XML文字列] などの命令が含まれる
+ * aEvent.dataに icrop:action:alert('HELLO') や icrop:xml:[XML文字列] などの命令が含まれる
  */
 icrop.push._onmessageCallback = function(aEvent) {
   try {
@@ -700,6 +824,7 @@ icrop.push._sendLog = function(aLogString) {
  * @param {String} ユーザID
  */
 icrop.push._generateLoginXml = function(aUserId) {
+  var t1String = icrop.push.FormatDate(icrop.push.UtcDateTime(), 'YYYY/MM/DD hh:mm:ss.SSS');
   var returnXml = '';
   returnXml += '<?xml version="1.0" encoding="utf-8" ?>';
   returnXml += '<CommonCommunication>';
@@ -713,6 +838,8 @@ icrop.push._generateLoginXml = function(aUserId) {
   returnXml += '      <ApplicationID>Push</ApplicationID>';
   returnXml += '    </Destination>';
   returnXml += '    <TransferOptions>';
+  returnXml += '      <DeviceID>' + icrop.push.GetDeviceID() + '</DeviceID>';
+  returnXml += '      <T1>' + t1String + '</T1>';
   returnXml += '      <APNsText />';
   returnXml += '      <APNsPayload />';
   returnXml += '      <IsTransmit />';
@@ -761,6 +888,57 @@ icrop.push._generateLogoutXml = function(aUserId) {
   return returnXml;
 };
 
+/**
+ * 時刻ズレ通知用XMLを生成
+ * @param {String} aUserId - ユーザID
+ * @param {Object} t1 - クライアントのログインコマンドの送信日時
+ * @param {Object} t2 - サーバのログインコマンドの受信日時
+ * @param {Object} t3 - サーバのログインコマンド受信応答の送信日時
+ * @param {Object} t4 - クライアントのログインコマンド受信応答の受信日時
+ * @param {Number} offset - 時刻ズレ（ミリ秒）
+ * @param {Number} roundtrip - 通信往復時間（ミリ秒）
+ */
+icrop.push._generateOffsetXml = function(aUserId, t1, t2, t3, t4, offset, roundtrip) {
+  var t1String = icrop.push.FormatDate(t1, 'YYYY/MM/DD hh:mm:ss.SSS');
+  var t2String = icrop.push.FormatDate(t2, 'YYYY/MM/DD hh:mm:ss.SSS');
+  var t3String = icrop.push.FormatDate(t3, 'YYYY/MM/DD hh:mm:ss.SSS');
+  var t4String = icrop.push.FormatDate(t4, 'YYYY/MM/DD hh:mm:ss.SSS');
+  var offsetString = (offset * 0.001).toFixed(3);
+  var roundtripString = (roundtrip * 0.001).toFixed(3);
+  var returnXml = '';
+  returnXml += '<?xml version="1.0" encoding="utf-8" ?>';
+  returnXml += '<CommonCommunication>';
+  returnXml += '  <Head>';
+  returnXml += '    <Origin>';
+  returnXml += '      <UserID>' + aUserId + '</UserID>';
+  returnXml += '      <ApplicationID>iCROP</ApplicationID>';
+  returnXml += '    </Origin>';
+  returnXml += '    <Destination>';
+  returnXml += '      <UserID>#PushService#</UserID>';
+  returnXml += '      <ApplicationID>Push</ApplicationID>';
+  returnXml += '    </Destination>';
+  returnXml += '    <TransferOptions>';
+  returnXml += '      <T1>' + t1String + '</T1>';
+  returnXml += '      <T2>' + t2String + '</T2>';
+  returnXml += '      <T3>' + t3String + '</T3>';
+  returnXml += '      <T4>' + t4String + '</T4>';
+  returnXml += '      <APNsText />';
+  returnXml += '      <APNsPayload />';
+  returnXml += '      <IsTransmit />';
+  returnXml += '      <Root>server</Root>';
+  returnXml += '    </TransferOptions>';
+  returnXml += '  </Head>';
+  returnXml += '  <Detail>';
+  returnXml += '    <Push>';
+  returnXml += '      <FunctionID>Offset</FunctionID>';
+  returnXml += '      <Offset>' + offsetString + '</Offset>';
+  returnXml += '      <Roundtrip>' + roundtripString + '</Roundtrip>';
+  returnXml += '    </Push>';
+  returnXml += '  </Detail>';
+  returnXml += '</CommonCommunication>';
+  return returnXml;
+};
+
 //
 // Initializeの実行イベント追加
 //
@@ -795,3 +973,159 @@ icrop.push._generateLogoutXml = function(aUserId) {
   }
 })();
 
+/**
+ * LocalStorage に保持する端末IDのキー名
+ */
+icrop.push.DEVICD_ID_KEY = 'WebSocketDeviceId';
+
+/**
+ * 前回の接続情報
+ */
+icrop.push.lastWebsocket;
+
+/**
+ * XMLのタグ値を取得する
+ * @param {String} xml - XML文字列
+ * @param {String} tagName - タグ名
+ * @return {String} 値
+ */
+icrop.push.GetTagValue = function(xml, tagName) {
+  var startTag = '<' + tagName + '>';
+  var endTag = '</' + tagName + '>';
+  var start = xml.indexOf(startTag);
+  if (start != -1) {
+    var end = xml.indexOf(endTag);
+    if (end != -1) {
+      return xml.substring(start + startTag.length, end);
+    }
+  }
+  return null;
+};
+
+/**
+ * 端末IDを取得する
+ */
+icrop.push.GetDeviceID = function() {
+  return JSON.parse(window.localStorage.getItem(icrop.push.DEVICD_ID_KEY));
+};
+
+/**
+ * 端末IDを生成する
+ */
+icrop.push.CreateDevicdID = function(webSocketId, ipAddress) {
+  var did = icrop.push.GetDeviceID();
+  if (did) {
+    // 既に生成されている場合は再生成しない
+    return;
+  }
+  did = icrop.push.FormatDate(new Date(), 'YYYYMMDDhhmmss') + '_' + webSocketId;
+  if (ipAddress) {
+    did += '_' + ipAddress;
+  }
+  try {
+    icrop.push.SetLocalStorage(icrop.push.DEVICD_ID_KEY, did);
+  } catch (e) {
+    console.error(e);
+  }
+};
+
+/**
+ * UTC日時の取得
+ *
+ * @return {Object}  utc日時
+ */
+icrop.push.UtcDateTime = function() {
+  var objDate = new Date();
+  var nowDate = objDate.getTime();
+
+  // UTC時刻に変換
+  return new Date(nowDate + objDate.getTimezoneOffset() * 60 * 1000);
+
+}
+
+/**
+ * 日付をフォーマットする
+ * @param  {Date}   date   - 日付
+ * @param  {String} format - フォーマット
+ * @return {String}          フォーマット済み日付
+ */
+icrop.push.FormatDate = function(date, format) {
+  if (!format) {
+    format = 'YYYY/MM/DD hh:mm:ss SSS';
+  }
+  format = format.replace(/YYYY/g, date.getFullYear());
+  format = format.replace(/MM/g, ('0' + (date.getMonth() + 1)).slice(-2));
+  format = format.replace(/DD/g, ('0' + date.getDate()).slice(-2));
+  format = format.replace(/hh/g, ('0' + date.getHours()).slice(-2));
+  format = format.replace(/mm/g, ('0' + date.getMinutes()).slice(-2));
+  format = format.replace(/ss/g, ('0' + date.getSeconds()).slice(-2));
+  if (format.match(/S/g)) {
+    var milliSeconds = ('00' + date.getMilliseconds()).slice(-3);
+    var length = format.match(/S/g).length;
+    for (var i = 0; i < length; i++) format = format.replace(/S/, milliSeconds.substring(i, i + 1));
+  }
+  return format;
+};
+
+/**
+ * YYYY/MM/DD hh:mm:ss.SSS 形式の文字列を日時にする
+ * @param {String} dateString - 日時の文字列
+ * @return {Object} 日時
+ */
+icrop.push.ToDate = function(dateString) {
+  var date = new Date(
+    Number(dateString.substr(0, 4)),
+    Number(dateString.substr(5, 2)) - 1,
+    Number(dateString.substr(8, 2)),
+    Number(dateString.substr(11, 2)),
+    Number(dateString.substr(14, 2)),
+    Number(dateString.substr(17, 2)),
+    Number(dateString.substr(20, 3)));
+  return date;
+};
+
+/**
+ * ローカルストレージに保存する
+ */
+icrop.push.SetLocalStorage = function(key, data) {
+  // データ容量のチェック
+  var storageItem = JSON.stringify(data);
+  if (storageItem.length > 2097152) {
+    // 容量オーバー
+    throw new Error('data size must be under 4MB.' + icrop.push.GetCallStackString());
+  } else {
+    try {
+      window.localStorage.setItem(key, storageItem);
+    } catch (e) {
+      icrop.push._log('LocalSetErr:' + key + '|' + storageItem.length);
+      icrop.push._log('e=' + icrop.push.GetDetailError(e));
+
+      throw new Error('Local storage quota exceeded.' + icrop.push.GetCallStackString());
+    }
+  }
+}
+
+/**
+ * エラーオブジェクトからスタックトレースなどを含むエラー詳細を取得.
+ * @param {Error} error エラーオブジェクト
+ * @return {String} エラー詳細
+ */
+icrop.push.GetDetailError = function(error) {
+  var ua = navigator.userAgent;
+  return (/like Mac OS X/i).test(ua) ? error.name + ':' + error.message + '\n\tat ' + error.stack.replace(/(\n)/g, '\n\tat $1')
+  : (/Firefox/i).test(ua) ? (error.message + '\n' + error.stack.replace(/(.+)/g, '\tat $1'))
+  : (error.stack || error.message + ' at ' + error.sourceURL + ':' + error.line);
+}
+
+icrop.push.GetCallStackString = function() {
+  var stackTrace;
+  try { throw new Error(); } catch (e) { stackTrace = e.stack; }
+
+  var removeRegex = /^Error[^\r\n]*[\r\n]*[^\r\n]*/;
+  if (stackTrace && removeRegex.test(stackTrace)) {
+    return stackTrace.replace(removeRegex, '');
+  }
+  else {
+    return '';
+  }
+}
