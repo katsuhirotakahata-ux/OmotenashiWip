@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(dto.CdUmokuteki)
                 || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(dto.CdUmokuteki)))
             {
-            purpose.KbMatigaisyutu = dto.KbUmatigaisyutu;
+                purpose.KbMatigaisyutu = dto.KbUmatigaisyutu;
             }
             purpose.DdModori = dto.DdUmodori;
             purpose.TmModori = dto.TmUmodori;
@@ -343,7 +343,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                 }
             }
-            
+
             DbContext.PurposeRepository.InsertReservation(dto);
             return cdYoyaku;
         }
@@ -528,9 +528,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 else
                 {
                     // 管理モニター更新
-                ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
+                    ServiceContext.GeneralPurposeNotification.Notify(purpose.CdKaisya, purpose.CdTenpo, "2210");
+                }
             }
-        }
         }
 
         /// <summary>

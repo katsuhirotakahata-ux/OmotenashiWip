@@ -211,13 +211,13 @@
 	font-size: 20px;
 	color: #b5b5b5;
     vertical-align:top;
-	padding-top: 10px;
+	padding-top: 15px;
 	padding-right: 10px;
 	text-align: right;
 }
 .detailsbox-reservation .reservation-rightbox .content-box {
 	width: 669px;
-	font-size: 32px;
+	font-size: 44px;
 }
 
 /*来店者情報*/
