@@ -92,6 +92,7 @@ var app = {
                     case 2040:  // 目的編集通知
                     case 4240:  // 受付詳細情報変更通知
                     case 4040:  // 作業状況通知
+                    case 3460:  // 拭上完了通知
                         L30341Biz.GetData();
                         break;
                 }
