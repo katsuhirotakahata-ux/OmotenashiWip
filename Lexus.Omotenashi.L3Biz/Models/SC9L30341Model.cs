@@ -188,9 +188,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt        = visitor.CdRtt;
                     data.NoRchip      = visitor.NoRchip;
                     data.CdCstmr      = visitor.CdCstmr;
-                    data.DtUModori    = (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) 
-                                      ? Util.CnvDBTimeToString(visitor.TMUmodori).TrimStart('0') 
-                                      : Util.CnvDBDateToString(visitor.DdUModori.Substring(4));
+                    data.DtUModori    = visitor.DdUModori == null ? "" : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) 
+                                                                  ? Util.CnvDBTimeToString(visitor.TMUmodori).TrimStart('0') : Util.CnvDBDateToString(visitor.DdUModori.Substring(4));
                     data.KnSiyosei    = visitor.KnSiyosei;
                     data.KnSiyomei    = visitor.KnSiyomei;
                     data.KjSiyo       = visitor.KjSiyo;

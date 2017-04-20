@@ -60,6 +60,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <returns></returns>
         int CancelWash(CommonParameter cp, decimal rttId);
 
+
+        /// <summary>
+        /// 戻り先エリアのエリアコード、フロアコード取得
+        /// </summary>
+        /// <returns></returns>
+        OutTAreaCode GetReturnTAreaCd(CommonParameter cp, string tAreaCd);
+
         /// <summary>
         /// 外出エリアのエリアコード、フロアコード取得
         /// </summary>

@@ -76,9 +76,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L240V.CD_UMOKUTEKI AS CD_UMOKUTEKI                   -- 来店目的コード            
                          , L306T.CD_STTSWORK AS CD_STTSWORK                     -- 作業ステータスコード
                          , L240V.CD_TAREA_SHOKI AS CD_TAREA_SHOKI               -- 戻り時店内エリアコード
-                         , L301M2.CD_TFLOOR  AS CD_TFLOOR                       -- 戻り時フロアコード
-                         --, L301M3.CD_TAREA  AS CD_TAREA_OUT                     -- 外出エリアコード
-                         --, L301M3.CD_TFLOOR  AS CD_TFLOOR_OUT                   -- 外出フロアコード
                       FROM TVWL240V L240V
                     INNER JOIN TVWL310T L310T                
                          ON L240V.CD_RTT = L310T.CD_RTT      
@@ -98,14 +95,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          ON L240V.CD_KAISYA = L306T.CD_KAISYA 
                          AND L240V.CD_VCL = L306T.CD_VCL
                          AND L240V.CD_RTT = L306T.CD_RTT
-                    LEFT JOIN TVWL301M L301M2
-                         ON L240V.CD_KAISYA = L301M2.CD_KAISYA
-                         AND L240V.CD_TENPO = L301M2.CD_TENPO
-                         AND L240V.CD_TAREA_SHOKI = L301M2.CD_TAREA
-                    LEFT JOIN TVWL301M L301M3
-                         ON L240V.CD_KAISYA = L301M3.CD_KAISYA
-                         AND L240V.CD_TENPO = L301M3.CD_TENPO
-                         AND L301M3.CD_TAREA = '03'
                     WHERE L240V.CD_KAISYA = :CD_KAISYA
                         AND L240V.CD_TENPO  = :CD_TENPO
                         AND L301M.KB_TAREA = :TENPO_OUT
@@ -168,8 +157,55 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     return data;
                 }
             }
-        
         }
+
+        /// <summary>
+        /// 戻り先エリア情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public SC9L30341_TENPO_OUT_DTO GetReturnTAreaCd(string kaisyaCd, string tenpoCd, string returnTAreaCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 入口エリアコード(AC9L30312)                               ");
+            sb.AppendLine("SELECT L301M.CD_TAREA,                                        ");
+            sb.AppendLine("       L301M.CD_TFLOOR                                        ");
+            sb.AppendLine("  FROM TVWL301M L301M                                         ");
+            sb.AppendLine(" WHERE L301M.CD_KAISYA = :CD_KAISYA                           ");
+            sb.AppendLine("   AND L301M.CD_TENPO  = :CD_TENPO                            ");
+            sb.AppendLine("   AND L301M.KB_TAREA  = :ENTRANCE                            ");
+            sb.AppendLine("   AND L301M.CD_TFLOOR = (SELECT L301M.CD_TFLOOR              ");
+            sb.AppendLine("                            FROM TVWL301M L301M               ");
+            sb.AppendLine("                           WHERE L301M.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("                             AND L301M.CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("                             AND L301M.CD_TAREA  = :CD_TAREA) ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":ENTRANCE", L3Constant.DB.KB_TAREA.ENTRANCE);
+                cmd.Add(":CD_TAREA", returnTAreaCd);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (0 == dt.Rows.Count)
+                        return null;
+
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return null;
+
+                    SC9L30341_TENPO_OUT_DTO data = new SC9L30341_TENPO_OUT_DTO();
+                    CommonUtil.SetDTOValueFromDataTable(data, dt);
+                    return data;
+                }
+            }
+        }
+
         #endregion
     }
 }

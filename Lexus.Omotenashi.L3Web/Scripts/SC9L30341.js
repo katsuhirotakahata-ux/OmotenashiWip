@@ -134,7 +134,7 @@ var app = {
                 GetFreeWash: "",
                 CancelWash:"",
                 RegistOutSide: "",
-                SetVisiterMove: "",
+                SetMoveVisitor: "",
                 GetOutTenpo: "",
             },
 
@@ -415,17 +415,15 @@ var app = {
         /**
          * 店内エリア移動
          */
-        SetVisiterMove: function (id, no, orgFloor, orgTArea, dstFloor, dstTArea) {
+        SetMoveVisitor: function (id, no, orgFloor, orgTArea, tAreaShokiCd) {
 
-
-            return L3Common.post(L30341Model.Setting.Action.SetVisiterMove,
+            return L3Common.post(L30341Model.Setting.Action.SetMoveVisitor,
                 {
                     rttid: id,
                     chipNo: no,
                     orgTFloor: orgFloor,
                     orgTArea: orgTArea,
-                    dstTArea: dstFloor,
-                    dstTFloor: dstTArea,
+                    tAreaShokiCd: tAreaShokiCd,
                 })
         },
 
@@ -442,12 +440,11 @@ var app = {
             /* 処理中パネル表示 */
             L3Common.Loading();
 
-            var d = L30341Biz.SetVisiterMove(L30341Model.SelectVisitor.cdRtt,
+            var d = L30341Biz.SetMoveVisitor(L30341Model.SelectVisitor.cdRtt,
                                              L30341Model.SelectVisitor.chipNo,
                                              L30341Model.Setting.CdOutTenpoFloor,
                                              L30341Model.Setting.CdOutTenpoArea,
-                                             L30341Model.SelectVisitor.tAreaShokiCd,
-                                             L30341Model.SelectVisitor.tFloorShokiCd)
+                                             L30341Model.SelectVisitor.tAreaShokiCd)
             d.done(function (ret) {
                 if (ret != "0") {
                     // エラー処理
