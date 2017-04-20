@@ -178,6 +178,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             CdKaisya = kaisyaCd;
             CdTenpo = tenpoCd;
 
+
             List<TaitenCustomers> tList = new List<TaitenCustomers>();
             if (visitorDTO != null && visitorDTO.Count > 0)
             {
@@ -185,12 +186,20 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 {
                     TaitenCustomers data = new TaitenCustomers();
 
-                    // 退店客リストにも同様の修正を行う 車種名に色が無いと表示されない・表示名の表示順
+                    DateTime? DtUmotoriWork = Util.ConvDbDate(visitor.DdUModori, visitor.TMUmodori);
+                    DateTime DTUmotori = new DateTime();
+                    if(DtUmotoriWork != null)
+                    {
+                        DTUmotori = (DateTime)DtUmotoriWork;
+                    }
+
                     data.CdRtt        = visitor.CdRtt;
                     data.NoRchip      = visitor.NoRchip;
                     data.CdCstmr      = visitor.CdCstmr;
-                    data.DtUModori    = visitor.DdUModori == null ? "" : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) 
-                                                                  ? Util.CnvDBTimeToString(visitor.TMUmodori).TrimStart('0') : Util.CnvDBDateToString(visitor.DdUModori.Substring(4));
+
+                    data.DtUModori    = DtUmotoriWork == null ? ""
+                                      : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) ? DTUmotori.ToString("H:mm")
+                                      : DTUmotori.ToString("M/dd");
                     data.KnSiyosei    = visitor.KnSiyosei;
                     data.KnSiyomei    = visitor.KnSiyomei;
                     data.KjSiyo       = visitor.KjSiyo;
