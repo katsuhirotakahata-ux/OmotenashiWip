@@ -85,7 +85,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="targetDate">対象日付(YYYYMMDD)</param>
-        /// <param name="dtKenti">検知日時（予約がない場合用）(HH24:MI)</param>
+        /// <param name="dtKenti">検知日時（予約がない場合用）(HH24MI)</param>
         /// <returns>予約情報</returns>
         public DataTable GetReservation(string kaisyaCd, string tenpoCd, string vclCd, string cstmrCd, string targetDate, string dtKenti)
         {
