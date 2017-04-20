@@ -1527,10 +1527,10 @@ $(function () {
                                          L30332Model.DragChipData.dstTArea,
                                          "1",
                                          L30332Model.outTime);
-            })
+                // 初期化
+                L30332Model.DragChipData = [];
 
-            // 初期化
-            L30332Model.DragChipData = [];
+            })
 
             event.stopPropagation();
         }
