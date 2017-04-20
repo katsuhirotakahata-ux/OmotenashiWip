@@ -29,8 +29,8 @@ namespace Lexus.Omotenashi.L0Biz.Util
                     #region サービス
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_WAIT, false), "整備待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_IN, false), "整備中");
-                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_COMPLETE, false), "整備完了"); // 日跨ぎが無い場合
-                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_COMPLETE, true), "洗車待ち");  // 日跨ぎが有る場合
+                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_COMPLETE, false), "完了"); // 日跨ぎが無い場合
+                    _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.MAINTENANCE_COMPLETE, true), "完了");  // 日跨ぎが有る場合
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.WASH_WAIT, false), "洗車待ち");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.WASH_IN, false), "洗車中");
                     _msgDict.Add(Tuple.Create(CD_MOKUTEKI.SERVICE, CD_STTSWORK.WASH_COMPLETE, false), "拭上待ち");

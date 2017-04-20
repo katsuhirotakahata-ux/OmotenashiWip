@@ -1770,6 +1770,119 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
         }
 
+        /// <summary>
+        /// 洗車予約情報取得
+        /// </summary>
+        public TVWL315T_DTO GetWashReserv(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
 
+                sb.AppendLine("-- 洗車予約取得(AC9L30414) --");
+                sb.AppendLine(" SELECT DD_WASHPLAN ");
+                sb.AppendLine("      , NO_WASH     ");
+                sb.AppendLine("      , CD_VCL      ");
+                sb.AppendLine("      , CD_YOYAKU   ");
+                sb.AppendLine("      , CD_RTT      ");
+                sb.AppendLine("      , KB_RESERV   ");
+                sb.AppendLine("      , KB_LINK     ");
+                sb.AppendLine("      , KB_SCSUPPORT");
+                sb.AppendLine("      , DT_WORKCOMP ");
+                sb.AppendLine("      , KB_DELETE   ");
+                sb.AppendLine("      , DD_SGYOED   ");
+                sb.AppendLine("      , TM_SGYOED   ");
+                sb.AppendLine("   FROM TVWL315T                 ");
+                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO  ");
+                sb.AppendLine("    AND CD_VCL      = :CD_VCL    ");
+                if (rttId.HasValue)
+                {
+                    sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
+                    cmd.Add(":CD_RTT", rttId);
+                }
+                sb.AppendLine("    AND KB_DELETE   = :notDel    ");
+
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_VCL", cdVcl);
+                cmd.Add(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.CommandText = sb.ToString();
+                Fill(dt, cmd);
+
+                if (dt.Rows.Count > 0)
+                {
+                    var dto = new TVWL315T_DTO();
+                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                    return dto;
+                }
+
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 車両ステータス取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public TVWL306TDTO GetVehicleStatus(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+
+                sb.AppendLine("-- 車両ステータス取得(AC9L30414) ");
+                sb.AppendLine(" SELECT CD_VCL                   ");
+                sb.AppendLine("      , CD_RTT                   ");
+                sb.AppendLine("      , CD_STTSWORK              ");
+                sb.AppendLine("      , CD_KAISYA                ");
+                sb.AppendLine("      , CD_VCL                   ");
+                sb.AppendLine("      , CD_TENPO                 ");
+                sb.AppendLine("      , CD_RTT                   ");
+                sb.AppendLine("      , CD_PAREA                 ");
+                sb.AppendLine("      , CD_STTSWORK              ");
+                sb.AppendLine("      , KB_KAISOST               ");
+                sb.AppendLine("      , CD_PANOUSYA              ");
+                sb.AppendLine("      , DT_DELIVERY              ");
+                sb.AppendLine("      , DT_KSIJI                 ");
+                sb.AppendLine("      , CD_ORGPAREA              ");
+                sb.AppendLine("      , CD_DSTPAREA              ");
+                sb.AppendLine("      , CD_KASYAIN               ");
+                sb.AppendLine("      , KB_SMBLINK               ");
+                sb.AppendLine("      , NO_WORKACT               ");
+                sb.AppendLine("      , DD_WASHPLAN              ");
+                sb.AppendLine("      , NO_WASH                  ");
+                sb.AppendLine("   FROM TVWL306T                 ");
+                sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA ");
+                sb.AppendLine("    AND CD_TENPO    = :CD_TENPO  ");
+                sb.AppendLine("    AND CD_VCL      = :CD_VCL    ");
+                if (rttId.HasValue)
+                {
+                    sb.AppendLine("    AND CD_RTT      = :CD_RTT    ");
+                    cmd.Add(":CD_RTT", rttId);
+                }
+                
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_VCL", cdVcl);
+                cmd.CommandText = sb.ToString();
+                Fill(dt, cmd);
+
+                if (dt.Rows.Count > 0)
+                {
+                    var dto = new TVWL306TDTO();
+                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                    return dto;
+                }
+
+                return null;
+            }
+        }
     }
 }
