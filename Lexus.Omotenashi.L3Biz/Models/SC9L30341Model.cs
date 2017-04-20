@@ -10,8 +10,9 @@ using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;
 using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
-using CD_STTSWORK = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_STTSWORK;
-
+using CD_MAINTSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_MAINTSTAT;
+using CD_WASHSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WASHSTAT;
+using CD_WIPESTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WIPESTAT;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -209,12 +210,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdTFloor     = visitor.CdTFloor;
 
                     DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
-                    data.MjSttsWork    = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdSttsWork != CD_STTSWORK.MAINTENANCE_COMPLETE) ? "作業遅延"
-                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdSttsWork != CD_STTSWORK.WASH_COMPLETE) ? "作業遅延"
-                                       : ConvUtil.GetWorkStatusText(visitor.CdUmokuteki, visitor.CdSttsWork);
 
-                    data.flgTien       = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdSttsWork != CD_STTSWORK.MAINTENANCE_COMPLETE) ? "1"
-                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdSttsWork != CD_STTSWORK.WASH_COMPLETE) ? "1"
+                    data.MjSttsWork    = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "作業遅延"
+                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE) ? "作業遅延"
+                                       : ConvUtil.GetJissekiWorkStatusText(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts);
+
+                    data.flgTien       = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "1"
+                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE)    ? "1"
                                        : "0";
 
                     data.MjSttsWork    = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";

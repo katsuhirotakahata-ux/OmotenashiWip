@@ -126,10 +126,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string CdUmokuteki { get; set; }
 
         /// <summary>
-        /// 作業状況
+        /// 整備ステータス
         /// </summary>
-        [Column("CD_STTSWORK")]
-        public string CdSttsWork { get; set; }
+        [Column("CD_MAINTSTAT")]
+        public string CdMntStts { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("CD_WASHSTAT")]
+        public string CdWashStts { get; set; }
+
+        /// <summary>
+        /// 拭上ステータス
+        /// </summary>
+        [Column("CD_WIPESTAT")]
+        public string CdWipeStts { get; set; }
 
         /// <summary>
         /// 戻り時店内エリアコード
