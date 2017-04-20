@@ -54,6 +54,7 @@ var app = {
 
                         var orgTFloor = elm.para.movePrevTenpoFloor;
                         var dstTFloor = elm.para.moveNextTenpoFloor;
+
                         if (orgTFloor == L30341Model.Setting.CdOutTenpoFloor ||
                             dstTFloor == L30341Model.Setting.CdOutTenpoFloor) {
                             // リスト再取得
@@ -196,7 +197,7 @@ var app = {
              * @type {number}
              */
             tFloorShokiCd: '',
-},
+        },
 
     }
 
@@ -234,7 +235,7 @@ var app = {
         },
 
         //--------------------------------
-        //
+        // 外出の店内エリアコード、フロアコードを取得
         //--------------------------------
         GetOutTenpoCd: function () {
 
@@ -253,69 +254,9 @@ var app = {
                         }
                     }
                     else {
-                        Common.errorLog("GetData 失敗");
+                        Common.errorLog("GetOutTenpoCd 失敗");
                     }
                 })
-        },
-
-
-        //------------------------------
-        //外出キャンセル処理
-        //------------------------------
-        CustomerCancel: function () {
-
-            // ボタン非活性(画像切替)
-            $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-            $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
-            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
-
-            /* 処理中パネル表示 */
-            L3Common.Loading();
-
-            var d = L30341Biz.getFreeWash(L30341Model.SelectVisitor.cdRtt)
-            d.done(function (washNo) {
-                if (washNo < 0) {
-                   var q =  L30341Biz.registOutside(
-                            L30341Model.SelectVisitor.cdRtt,
-                            L30341Model.SelectVisitor.chipNo,
-                            L30341Model.SelectVisitor.cstmerCd)
-                   q.done(function () {
-
-                       // 処理中パネル非表示 
-                       L3Common.LoadComplete();
-                   });
-                }
-                else
-                {
-                    // 処理中パネル非表示 
-                    L3Common.LoadComplete();
-
-                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
-                        function () {
-                            var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
-                                {
-                                    rttId: L30341Model.SelectVisitor.cdRtt
-                                })
-                            cancel.done(function () {
-                                L30341Biz.registOutside(
-                                    L30341Model.SelectVisitor.cdRtt,
-                                    L30341Model.SelectVisitor.chipNo,
-                                    L30341Model.SelectVisitor.cstmerCd)
-                            },
-                            null,
-                            true)
-                        })
-                }
-            });
-            d.fail(function (response) {
-
-                // リスト選択色解除
-                L30341Biz.tr_default("#resultTblDetail");
-
-                // エラー処理
-                Common.errorLog('外出キャンセル処理API失敗');
-                L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
-            });
         },
 
         //------------------------------
@@ -472,34 +413,122 @@ var app = {
         },
 
         /**
+         * 店内エリア移動
+         */
+        SetVisiterMove: function (id, no, orgFloor, orgTArea, dstFloor, dstTArea) {
+
+
+            return L3Common.post(L30341Model.Setting.Action.SetVisiterMove,
+                {
+                    rttid: id,
+                    chipNo: no,
+                    orgTFloor: orgFloor,
+                    orgTArea: orgTArea,
+                    dstTArea: dstFloor,
+                    dstTFloor: dstTArea,
+                })
+        },
+
+        /**
          * 外出戻り顧客 店内移動処理
          */
         SetReturnVisiter: function () {
 
+            // ボタン非活性(画像切替)
+            $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
+            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+
             /* 処理中パネル表示 */
             L3Common.Loading();
 
-            L3Common.post(L30341Model.Setting.Action.SetVisiterMove,
-                {
-                    rttid: L30341Model.SelectVisitor.cdRtt,
-                    chipNo: L30341Model.SelectVisitor.chipNo,
-                    orgTFloor: L30341Model.Setting.CdOutTenpoFloor,
-                    orgTArea: L30341Model.Setting.CdOutTenpoArea,
-                    dstTArea: L30341Model.SelectVisitor.tAreaShokiCd,
-                    dstTFloor: L30341Model.SelectVisitor.tFloorShokiCd,
-                },
-                function (data, textStatus, xhr) {
-                    if (data != "0") {
-                        L30341Biz.aJaxErrData(L30341Model.ErrMsg[0]);
-                    }
+            var d = L30341Biz.SetVisiterMove(L30341Model.SelectVisitor.cdRtt,
+                                             L30341Model.SelectVisitor.chipNo,
+                                             L30341Model.Setting.CdOutTenpoFloor,
+                                             L30341Model.Setting.CdOutTenpoArea,
+                                             L30341Model.SelectVisitor.tAreaShokiCd,
+                                             L30341Model.SelectVisitor.tFloorShokiCd)
+            d.done(function (ret) {
+                if (ret != "0") {
+                    // エラー処理
+                    Common.errorLog('店内エリア移動API失敗');
+                    L3Common.ErrDailog(L30341Model.Setting.ErrMsg + ret);
+                }
 
+                // 処理中パネル非表示 
+                L3Common.LoadComplete();
+            });
+            d.fail(function (response) {
+
+                // リスト選択色解除
+                L30341Biz.tr_default("#resultTblDetail");
+
+                // エラー処理
+                Common.errorLog('外出戻処理API失敗');
+                L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
+
+                // 処理中パネル非表示 
+                L3Common.LoadComplete();
+            });
+
+        },
+
+        //------------------------------
+        //退店処理
+        //------------------------------
+        CustomerCancel: function () {
+
+            // ボタン非活性(画像切替)
+            $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+            $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
+            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            var d = L30341Biz.getFreeWash(L30341Model.SelectVisitor.cdRtt)
+            d.done(function (washNo) {
+                if (washNo < 0) {
+                    var q = L30341Biz.registOutside(
+                             L30341Model.SelectVisitor.cdRtt,
+                             L30341Model.SelectVisitor.chipNo,
+                             L30341Model.SelectVisitor.cstmerCd)
+                    q.done(function () {
+
+                        // 処理中パネル非表示 
+                        L3Common.LoadComplete();
+                    });
+                }
+                else {
                     // 処理中パネル非表示 
                     L3Common.LoadComplete();
-                },
-                function (XMLHttpRequest, textStatus, errorThrown) {
-                    L30341Biz.aJaxErr(L30341Model.ErrMsg[0], XMLHttpRequest, textStatus, errorThrown);
-                });
 
+                    L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
+                        function () {
+                            var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
+                                {
+                                    rttId: L30341Model.SelectVisitor.cdRtt
+                                })
+                            cancel.done(function () {
+                                L30341Biz.registOutside(
+                                    L30341Model.SelectVisitor.cdRtt,
+                                    L30341Model.SelectVisitor.chipNo,
+                                    L30341Model.SelectVisitor.cstmerCd)
+                            },
+                            null,
+                            true)
+                        })
+                }
+            });
+            d.fail(function (response) {
+
+                // リスト選択色解除
+                L30341Biz.tr_default("#resultTblDetail");
+
+                // エラー処理
+                Common.errorLog('退店処理API失敗');
+                L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
+            });
         },
 
         /**

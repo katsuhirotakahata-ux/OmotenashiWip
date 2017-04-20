@@ -218,7 +218,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdSttsWork != CD_STTSWORK.WASH_COMPLETE) ? "1"
                                        : "0";
 
-
                     data.MjSttsWork    = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
 
 
