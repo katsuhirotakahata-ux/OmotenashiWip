@@ -390,7 +390,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetCancelWash(decimal rttId)
+        public ActionResult CancelWash(decimal rttId)
         {
             Log.Trace(CommonParam.TraceStart());
 

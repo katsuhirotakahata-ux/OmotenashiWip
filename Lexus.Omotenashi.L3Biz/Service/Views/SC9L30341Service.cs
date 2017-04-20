@@ -179,6 +179,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30341] 4190
             ret.Add(PushNotify.ID.VISITOR_RECEPTION.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
             ret.Add(PushNotify.ID.VISITOR_TENPO_POSITION.ToInt32().ToString(), PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToString());
+            ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
+            ret.Add(PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+            ret.Add(PushNotify.ID.CHANGE_PURPOSE.ToInt32().ToString(), PushNotify.ID.CHANGE_PURPOSE.ToString());
+            ret.Add(PushNotify.ID.VISITOR_MODIFY_PERSON.ToInt32().ToString(), PushNotify.ID.VISITOR_MODIFY_PERSON.ToString());
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
