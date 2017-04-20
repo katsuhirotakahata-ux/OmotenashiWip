@@ -258,17 +258,15 @@ SC9L20218.reloadFilter = function(target) {
     if (!text) {
       text = $(element).text();
     }
-    var flag = true;
-    var filter = '<div><label><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</label></div>';
-    $(filterList).each(function(index, element) {
-      if (element == filter) {
-        flag = false;
-      }
-    });
-    if (flag) {
-      filterList.push(filter);
+    if (filterList.indexOf(text) == -1) {
+      filterList.push(text);
     }
   });
+  filterList.sort();
+  for (var i = 0; i < filterList.length; i++) {
+    var text = filterList[i];
+    filterList[i] = '<div><label><input type="checkbox" value="' + text + '" checked="checked" />' + text + '</label></div>';
+  }
   // 削除
   $(target + ' .filterDetail div').remove();
   // 作成
