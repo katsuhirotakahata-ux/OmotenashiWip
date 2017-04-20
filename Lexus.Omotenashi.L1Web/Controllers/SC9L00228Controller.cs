@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 // サービスコンテキスト
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
-                l0Context.Start();
+                this.Context.Start();
                 // データ登録
                 var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, model.PurposeList);
 
@@ -191,7 +191,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
-                l0Context.Success();
+                this.Context.Success();
 
                 // PUSH通知
                 // 受付完了時の外出通知
