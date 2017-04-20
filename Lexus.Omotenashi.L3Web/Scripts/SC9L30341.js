@@ -36,6 +36,48 @@ var app = {
             L3Common.closePopup(L30341Const.POPUP);
             gPushQueue.StartMonitor();
         },
+
+        // プッシュ通知受信処理
+        pushRecv: function (pushData) {
+
+            pushData.forEach(function (elm) {
+
+                log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
+
+                switch (elm.id)
+                {
+                    case 4030:  // 人エリア移動
+                        if (L3Common.isNullOrEmpty(elm.para.movePrevTenpoFloor) == true ||
+                            L3Common.isNullOrEmpty(elm.para.moveNextTenpoFloor) == true ) {
+                            return;
+                        }
+
+                        var orgTFloor = elm.para.movePrevTenpoFloor;
+                        var dstTFloor = elm.para.moveNextTenpoFloor;
+                        if (orgTFloor == L30341Model.Setting.CdOutTenpoFloor ||
+                            dstTFloor == L30341Model.Setting.CdOutTenpoFloor) {
+                            // リスト再取得
+                            L30341Biz.GetData();
+                        }
+                        break;
+
+                    case 4120:  // 退店通知
+                        var rtt = elm.para.rttCd;
+                        if (L3Common.isNullOrEmpty(rtt) == true) {
+                            return;
+                        }
+
+                        if (elm.para.operationKbn == "0") {
+                            // 退店登録
+                            if (elm.para.chipKb == "1") {
+                                // リスト再取得
+                                L30341Biz.GetData();
+                            }
+                        }
+                        break;
+                }
+            })
+        },
     },
 
     /////////
@@ -73,7 +115,8 @@ var app = {
                 GetFreeWash: "",
                 CancelWash:"",
                 RegistOutSide: "",
-                SetVisiterMove: ""
+                SetVisiterMove: "",
+                GetOutTenpo: "",
             },
 
             /**
@@ -84,6 +127,15 @@ var app = {
              * 店舗コード
              */
             CdTenpo: '',
+            /**
+             * 外出エリアコード
+             */
+            CdOutTenpoArea: '',
+            /**
+             * 外出フロアコード
+             */
+            CdOutTenpoFloor: '',
+
 
         },
 
@@ -163,6 +215,32 @@ var app = {
 
         },
 
+        //--------------------------------
+        //
+        //--------------------------------
+        GetOutTenpoCd: function () {
+
+            L3Common.post(L30341Model.Setting.Action.GetOutTenpo,
+                {
+                },
+                function (response) {
+
+                    // 外出エリアの店内エリアコードとフロアコードを取得
+                    if (response != "" && !L3Common.isNullOrEmpty(response)) {
+                        if( !L3Common.isNullOrEmpty(response.CdTArea)) {
+                            L30341Model.Setting.CdOutTenpoArea = response.CdTArea;
+                        }
+                        if (!L3Common.isNullOrEmpty(response.CdTFloor)) {
+                            L30341Model.Setting.CdOutTenpoFloor = response.CdTFloor;
+                        }
+                    }
+                    else {
+                        Common.errorLog("GetData 失敗");
+                    }
+                })
+        },
+
+
         //------------------------------
         //外出キャンセル処理
         //------------------------------
@@ -179,12 +257,21 @@ var app = {
             var d = L30341Biz.getFreeWash(L30341Model.SelectVisitor.cdRtt)
             d.done(function (washNo) {
                 if (washNo < 0) {
-                    L30341Biz.registOutside(
-                        L30341Model.SelectVisitor.cdRtt,
-                        L30341Model.SelectVisitor.chipNo,
-                        L30341Model.SelectVisitor.cstmerCd)
+                   var q =  L30341Biz.registOutside(
+                            L30341Model.SelectVisitor.cdRtt,
+                            L30341Model.SelectVisitor.chipNo,
+                            L30341Model.SelectVisitor.cstmerCd)
+                   q.done(function () {
+
+                       // 処理中パネル非表示 
+                       L3Common.LoadComplete();
+                   });
                 }
-                else {
+                else
+                {
+                    // 処理中パネル非表示 
+                    L3Common.LoadComplete();
+
                     L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
                             var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
@@ -211,12 +298,6 @@ var app = {
                 Common.errorLog('外出キャンセル処理API失敗');
                 L3Common.ErrDailog(L30341Model.Setting.ErrMsg + response);
             });
-            d.always(function (response) {
-                // 処理中パネル非表示 
-                L3Common.LoadComplete();
-            });
-
-            //event.stopPropagation()
         },
 
         //------------------------------
@@ -376,10 +457,16 @@ var app = {
          * 外出戻り顧客 店内移動処理
          */
         SetReturnVisiter: function () {
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
             L3Common.post(L30341Model.Setting.Action.SetVisiterMove,
                 {
                     rttid: L30341Model.SelectVisitor.cdRtt,
                     chipNo: L30341Model.SelectVisitor.chipNo,
+                    orgTFloor: L30341Model.Setting.CdOutTenpoFloor,
+                    orgTArea: L30341Model.Setting.CdOutTenpoArea,
                     dstTArea: L30341Model.SelectVisitor.tAreaShokiCd,
                     dstTFloor: L30341Model.SelectVisitor.tFloorShokiCd,
                 },
@@ -387,6 +474,9 @@ var app = {
                     if (data != "0") {
                         L30341Biz.aJaxErrData(L30341Model.ErrMsg[0]);
                     }
+
+                    // 処理中パネル非表示 
+                    L3Common.LoadComplete();
                 },
                 function (XMLHttpRequest, textStatus, errorThrown) {
                     L30341Biz.aJaxErr(L30341Model.ErrMsg[0], XMLHttpRequest, textStatus, errorThrown);
@@ -428,12 +518,10 @@ $(function () {
     }
     gPushQueue.pushIntervalTimer = 10;
 
-
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
-        L30341Biz.GetData();
+        L30341.pushRecv(pushData);
     });
-
 
     // PUSH通知番号の取得
     L3Common.get(L30341Model.Setting.Action.NofityNo + '?' + (new Date().getTime()),
@@ -456,6 +544,11 @@ $(function () {
     //初期データ取得
     //---------------------
     L30341Biz.GetData();
+
+    //---------------------
+    //店内エリアコード、フロアコード取得
+    //---------------------
+    L30341Biz.GetOutTenpoCd();
 
     ///////////////////
     /// 初期化

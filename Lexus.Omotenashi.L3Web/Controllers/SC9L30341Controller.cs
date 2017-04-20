@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -193,7 +194,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="dstTArea">移動先エリアID</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetMoveVisitor(string rttid, string chipNo, string dstTArea, string dstTFloor)
+        public ActionResult SetMoveVisitor(string rttid, string chipNo,
+                                           string orgTFloor, string orgTArea, string dstTFloor, string dstTArea)
         {
             Log.Trace(CommonParam.TraceStart("SetVisitorMove"));
 
@@ -202,8 +204,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             decimal chipno = 0;
 
             var l0context = new L0ServiceContext(FUNC_ID, Context);
-            OutTAreaCode outTenpoData = null;
-            
 
             try
             {
@@ -225,8 +225,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ret = Context.SC9L30341.ReturnVisitor(CommonParam, va);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Return prevTArea[{0}] -> nextTArea[{1}]", "外出", dstTArea)));
 
-                outTenpoData = Context.SC9L30341.GetOutTenpo(CommonParam);
-
                 // コミット
                 this.Context.Success();
             }
@@ -244,7 +242,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             if (ret == ReturnCode.SUCCESS)
             {
                 // 人エリア移動通知
-                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.CommonParam, rtt, chipno, outTenpoData.CdTFloor, outTenpoData.CdTArea, dstTFloor, dstTArea, "");
+                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.CommonParam, rtt, chipno, orgTFloor, orgTArea, dstTFloor, dstTArea, "");
 
                 // 顧客情報更新通知
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), dstTArea, "");
@@ -462,6 +460,47 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(cp.TraceEnd());
             }
         }
+
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetOutTenpo()
+        {
+            Log.Trace(CommonParam.TraceStart("GetTAreaKbn"));
+
+            int ret = -ReturnCode.ERR_MODULE;
+
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            OutTAreaCode outTenpoData = null;
+
+            try
+            {
+                // トランザクション処理の開始
+                this.Context.Start();
+
+                outTenpoData = Context.SC9L30341.GetOutTenpo(CommonParam);
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+            }
+
+            return Json(outTenpoData);
+
+        }
+
         #endregion
     }
 }

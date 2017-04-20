@@ -27,7 +27,6 @@
 
     @Scripts.Render("~/bundles/jqueryui")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
-
     @Scripts.Render("~/bundles/PushNotify")
     @Scripts.Render("~/bundles/SC9L00243") 
     @Scripts.Render("~/bundles/SC9L30336")
@@ -46,6 +45,7 @@
         L30341Model.Setting.Action.GetClosedCustomerData = '@Url.Action("GetOutSideCustomerData")'
         L30341Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
         L30341Model.Setting.Action.SetVisiterMove = '@Url.Action("SetMoveVisitor")'
+        L30341Model.Setting.Action.GetOutTenpo = '@Url.Action("GetOutTenpo")'
 
         //エラーメッセージ
         L30341Model.ErrMsg[0] = "お客様の休憩登録に失敗しました。";
