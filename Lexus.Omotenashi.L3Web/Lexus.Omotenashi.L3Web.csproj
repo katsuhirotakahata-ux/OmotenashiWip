@@ -438,6 +438,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
       <Link>Scripts\Common.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\icrop.push.Lexus.js">
+      <Link>Scripts\icrop.push.Lexus.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>
     </Content>
@@ -719,7 +722,6 @@
     <Content Include="Image\UpArrow1.png" />
     <Content Include="Image\update1.png" />
     <Content Include="Image\verticalline1.png" />
-    <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
