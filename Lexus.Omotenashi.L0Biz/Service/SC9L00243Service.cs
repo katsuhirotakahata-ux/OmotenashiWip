@@ -184,9 +184,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
                     {
                         // 洗車
-                        // 引渡予定時間取得
-                        string ddSgyoed = row["DD_SGYOED"].ToString();
-                        string tmSgyoed = row["TM_SGYOED"].ToString();
+                        // 引渡予定時間取得（来店通知から取得する）
+                        string ddSgyoed = GetTableData(notifyVisitData, "DD_SGYOED");
+                        string tmSgyoed = GetTableData(notifyVisitData, "TM_SGYOED");
 
                         if (!string.IsNullOrWhiteSpace(ddSgyoed) && !string.IsNullOrWhiteSpace(tmSgyoed))
                         {

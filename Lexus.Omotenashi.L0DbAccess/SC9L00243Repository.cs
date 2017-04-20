@@ -59,7 +59,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  TM_UMODORI,");
                 sb.AppendLine("  MJ_UMOKUTEKI,");
                 sb.AppendLine("  NVL(DT_YOYAKU,TO_CHAR(SYSDATE, 'YYYYMMDD')) DT_YOYAKU,");
-                sb.AppendLine("  NVL(TM_YOTEI, TO_CHAR(DT_KENTI, 'HH24MI')) TM_YOTEI");
+                sb.AppendLine("  NVL(TM_YOTEI, TO_CHAR(DT_KENTI, 'HH24MI')) TM_YOTEI,");
+                sb.AppendLine("  DD_SGYOED,");
+                sb.AppendLine("  TM_SGYOED ");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL240V");
                 sb.AppendLine("WHERE");
