@@ -1029,6 +1029,9 @@ SC9L10101.checkReservationTimeover = function (interval) {
     // 現在日付
     var currentDate = new Date();
 
+    // ミリ秒に変換する
+    interval = interval * SC9L10101.noShowIntervalUnit
+
     // 各予約チップをループ
     $.each($('.reservation-chip'), function (index, chip) {
 
@@ -1062,9 +1065,6 @@ SC9L10101.checkReservationTimeover = function (interval) {
 
         // 現在時刻との差分を取得(ミリ秒)
         var diff = currentDate.getTime() - reservationDate.getTime();
-
-        // ミリ秒に変換する
-        interval = interval * SC9L10101.noShowIntervalUnit
 
         // 時間が超えている場合
         if (interval <= diff) {

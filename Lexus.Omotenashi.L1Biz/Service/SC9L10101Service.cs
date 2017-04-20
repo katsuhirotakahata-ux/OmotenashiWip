@@ -77,11 +77,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private const string MokutekiSonota = "4";
 
         /// <summary>
-        /// サービスのプログラムID
-        /// </summary>
-        private const string ProgramId = "SC9L10101";
-
-        /// <summary>
         /// 来店予定(NoShow)のブロックコード
         /// </summary>
         private const string NoShowBlockCode = "L01";
