@@ -24,6 +24,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string cdTenpo { get; set; }
 
         /// <summary>
+        /// 外出エリアがあるかどうか
+        /// </summary>
+        public string IsOutArea { get; set; }
+
+        /// <summary>
+        /// 外出エリア情報
+        /// </summary>
+        public TAREA OutArea { get; set; }
+
+        /// <summary>
         /// 選択タブ用モデル
         /// </summary>
         public SC9L30336Model Tab { get; set; }
@@ -98,6 +108,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         public string cdTFloor { get; set; }
 
         /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string kbTFloor { get; set; }
+
+        /// <summary>
         /// パラメータ設定
         /// </summary>
         /// <param name="setNo"></param>
@@ -106,6 +121,7 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         {
             this.setNo = aData.setNo;
             this.cdTFloor = aData.cdTFloor;
+            this.kbTFloor = aData.kbTFloor;
         }
     }
 
@@ -170,6 +186,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         public string cdTArea { get; set; }
 
         /// <summary>
+        /// エリア名称区分
+        /// </summary>
+        public string kbTArea { get; set; }
+
+        /// <summary>
         /// パラメータ設定
         /// </summary>
         /// <param name="setNo"></param>
@@ -178,6 +199,7 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         {
             this.cdTFloor = aData.cdTFloor;
             this.cdTArea = aData.cdTArea;
+            this.kbTArea = aData.kbTArea;
         }
     }
 

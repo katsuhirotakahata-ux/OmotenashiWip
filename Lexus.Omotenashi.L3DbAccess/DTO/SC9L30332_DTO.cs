@@ -27,6 +27,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("CD_TFLOOR")]
         public string cdTFloor { get; set; }
+
+        /// <summary>
+        /// フロア区分
+        /// </summary>
+        [Column("KB_TFLOOR")]
+        public string kbTFloor { get; set; }
+
     }
 
     /// <summary>
@@ -82,6 +89,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("CD_TAREA")]
         public string cdTArea { get; set; }
+        
+        /// <summary>
+        /// エリア区分
+        /// </summary>
+        [Column("KB_TAREA")]
+        public string kbTArea { get; set; }
 
     }
     #endregion

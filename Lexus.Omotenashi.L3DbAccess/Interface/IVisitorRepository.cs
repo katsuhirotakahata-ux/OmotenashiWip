@@ -104,5 +104,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="rttId"></param>
         /// <returns></returns>
         WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 外出のエリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        IEnumerable<TenpoAreaM_DTO> GetOutTAreaCode(string kaisyaCd, string tenpoCd);
+
     }
 }

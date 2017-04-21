@@ -1,0 +1,76 @@
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
+
+namespace Lexus.Omotenashi.L3Biz.Interface.Views
+{
+    /// <summary>
+    /// お客様行先管理画面(退店客リストタブ)
+    /// </summary>
+    public interface ISC9L30341Service
+    {
+        /// <summary>
+        /// 外出客リスト取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="ro">退店登録クラス</param>
+        /// <returns>処理結果</returns>        
+        int RegistOutside(CommonParameter cp, RegistOutside ro);
+
+        /// <summary>
+        /// 外出戻り客　エリア移動
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="va">外出戻り客情報</param>
+        /// <param name="prevTAreaCd">移動元エリアコード</param>
+        /// <returns>処理結果</returns>
+        int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va);
+
+        /// <summary>
+        /// PUSH通知番号の取得
+        /// </summary>
+        /// <returns></returns>
+        Dictionary<string, string> GetPushNofityNo();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
+        decimal GetFreeWash(CommonParameter cp, decimal rttId);
+
+        /// <summary>
+        /// 洗車枠キャンセル
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns></returns>
+        int CancelWash(CommonParameter cp, decimal rttId);
+
+
+        /// <summary>
+        /// 戻り先エリアのエリアコード、フロアコード取得
+        /// </summary>
+        /// <returns></returns>
+        OutTAreaCode GetReturnTAreaCd(CommonParameter cp, string tAreaCd);
+
+        /// <summary>
+        /// 外出エリアのエリアコード、フロアコード取得
+        /// </summary>
+        /// <returns></returns>
+        OutTAreaCode GetOutTenpo(CommonParameter cp);
+    }
+}
