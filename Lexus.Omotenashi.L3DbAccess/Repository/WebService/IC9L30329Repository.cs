@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L301T.CD_TENPO    = L303M.CD_TENPO");
                 sql.AppendLine("      AND L301T.CD_DRINK    = L303M.CD_DRINK");
                 sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
-                sql.AppendLine("       ON L310T.CD_CSTMR    = L010T.CD_CSTMR");
+                sql.AppendLine("       ON L240V.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
                 sql.AppendLine("       ON L240V.CD_KAISYA   = L306T.CD_KAISYA");
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
@@ -238,10 +238,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("       ON L301T.CD_KAISYA   = L303M.CD_KAISYA");
                 sql.AppendLine("      AND L301T.CD_TENPO    = L303M.CD_TENPO");
                 sql.AppendLine("      AND L301T.CD_DRINK    = L303M.CD_DRINK");
-                sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
-                sql.AppendLine("       ON L301T.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL240V L240V -- 来店通知");
                 sql.AppendLine("       ON L310T.CD_RTT = L240V.CD_RTT");
+                sql.AppendLine("LEFT JOIN TVWL010T L010T -- 顧客詳細");
+                sql.AppendLine("       ON L240V.CD_CSTMR    = L010T.CD_CSTMR");
                 sql.AppendLine("LEFT JOIN TVWL306T L306T -- 車両ステータス");
                 sql.AppendLine("       ON L240V.CD_KAISYA   = L306T.CD_KAISYA");
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
