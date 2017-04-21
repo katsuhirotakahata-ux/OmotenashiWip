@@ -490,7 +490,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             decimal intseq = -1;
             int intCnt = 0;
             int intJisseki = 0;
-            bool blnChange = false;
             foreach (TeicyaServiceJissekiDTO tj in retJisseki)
             {
                 //Seq変更時にTeicyaActualを生成
@@ -512,8 +511,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 TeicyaInfo ti = new TeicyaInfo();
                 ti.cstmrId = tj.CdCstmr;
                 ti.mjDrink = tj.MjDnameA;
-                //ti.mjDrink2 = tj.MjDnameA2 ?? "";
-                ti.mjDrink2 = "";
+                ti.mjDrink2 = tj.MjDnameA2 ?? "";
                 ti.mjZokugara = dicCustomer[tj.CdCstmr];
                 TeicyaInfoList.Add(ti);
 
@@ -544,7 +542,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 data.teicyaInfo = TeicyaInfoList;
                 TeicyaList.Add(data);
             }
-            Log.Info(string.Format("Number of TeicyaList: '{0}'", TeicyaList.Count));
+            Log.Trace(string.Format("Number of TeicyaList: '{0}'", TeicyaList.Count));
             Log.Trace(string.Format("GetTeicyaActual End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return TeicyaList;
