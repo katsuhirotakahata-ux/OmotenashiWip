@@ -52,25 +52,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         #region 取得系
 
         /// <summary>
-        /// お客様タブマスタ取得
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
-        public SC9L30336Model GetTabMaster(CommonParameter cp)
-        {
-            Log.Trace(cp.TraceProgress("GetTabMaster"));
-            var model = ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, cp);
-#if DEBUG
-            model.Tabs = model.Tabs.Select(t =>
-            {
-                t.Address = t.Address.Replace("/L3", string.Empty);
-                return t;
-            }).ToList();
-#endif
-            return model;
-        }
-
-        /// <summary>
         /// レイアウト設定取得
         /// </summary>
         /// <param name="cp"></param>

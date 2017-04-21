@@ -885,6 +885,8 @@ $(function () {
                             }
                             L30333.closePopup(model.AreaCode)
                         });
+
+                    L30336.load()
                     break
                 case 3460:  // 拭上完了通知
                     var chip = L30333.getChipElement(elm.para.rttCd, 1)
@@ -906,6 +908,8 @@ $(function () {
                     }
                     L30333.closePopup(elm.para.movePrevTenpoArea)
                     L30333.closePopup(elm.para.moveNextTenpoArea)
+
+                    L30336.load()
                     break
                 case 4040:  // 作業状況通知
                     var i = 1;
@@ -924,6 +928,8 @@ $(function () {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                         L30333.closePopup(elm.para.tAreaCd)
                     }
+
+                    L30336.load()
                     break
                 case 4150:  // チップコピー通知
                     if (elm.para.copyKb == '0') {

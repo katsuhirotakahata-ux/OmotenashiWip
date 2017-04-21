@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Data.OracleClient;
+using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3Biz.DTO;
@@ -200,25 +201,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// <returns></returns>
         public IEnumerable<TabM_DTO> GetTabMaster(string funcId, string cdKaisya, string cdTenpo)
         {
-            using (var cmd = this.Connection.CreateCommand())
+            using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
                 cmd.CommandText =
                     @"--
-                      SELECT
-                        L315M.CD_VTAB,
-                        L315M.MJ_VTAB,
-                        L315M.NO_DISPORDR,
-                        L315M.MJ_VTABURL
-                      FROM
-                        TVWL315M L315M
-                      WHERE
-                            L315M.CD_KAISYA = :kaisya
+                      SELECT L315M.CD_VTAB
+                           , L315M.MJ_VTAB
+                           , L315M.NO_DISPORDR
+                           , L315M.MJ_VTABURL
+                       FROM TVWL315M L315M
+                      WHERE L315M.CD_KAISYA = :kaisya
                         AND L315M.CD_TENPO  = :tenpo
-                      ORDER BY
-                        L315M.NO_DISPORDR";
-                cmd.Parameters.Add(new OracleParameter(":kaisya", cdKaisya));
-                cmd.Parameters.Add(new OracleParameter(":tenpo", cdTenpo));
+                   ORDER BY L315M.NO_DISPORDR";
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
                 Fill(dt, cmd);
 
                 var result = new List<TabM_DTO>();
@@ -464,8 +461,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             }
         }
 
-
-
         /// <summary>
         /// 外出のエリアコード取得
         /// </summary>
@@ -504,6 +499,64 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     return null;
 
                 return result;
+            }
+        }
+
+        /// <summary>
+        /// フロア内人数取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdFloor"></param>
+        public IEnumerable<VisitorTenpoInfoT_DTO> GetFloorVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- エリア人数取得
+                         SELECT L310T.CD_RTT
+                              , L310T.CD_TAREA
+                              , L310T.CD_CSTMR
+                           FROM TVWL310T L310T
+                      LEFT JOIN TVWL301T L301T
+                             ON L310T.CD_KAISYA = L301T.CD_KAISYA
+                            AND L310T.CD_TENPO  = L301T.CD_TENPO
+                            AND L310T.CD_CSTMR  = L301T.CD_CSTMR
+                      LEFT JOIN TVWL301M L301M
+                             ON L310T.CD_KAISYA = L301M.CD_KAISYA
+                            AND L310T.CD_TENPO  = L301M.CD_TENPO
+                            AND L310T.CD_TAREA  = L301M.CD_TAREA
+                          WHERE L310T.CD_KAISYA = :kaisya
+                            AND L310T.CD_TENPO  = :tenpo
+                            AND L310T.KB_DELETE = :noDel
+                            AND L310T.DD_TAITEN is NULL
+                            AND L301M.CD_TFLOOR = :floor
+                            AND L301T.DD_RAITEN = :today
+                     ";
+
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":floor", floorCd);
+                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":today", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                if (onlyMain)
+                {
+                    cmd.CommandText += "AND L310T.KB_RCHIP    = :chipKb";
+                    cmd.Add(":chipKb", L3Constant.DB.KB_RCHIP.PARENT);
+                }
+
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0)
+                {
+                    var dto = new List<VisitorTenpoInfoT_DTO>();
+                    CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+                    return dto;
+                }
+                else
+                {
+                    return Enumerable.Repeat(new VisitorTenpoInfoT_DTO(), 0);
+                }
             }
         }
     }
