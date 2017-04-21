@@ -522,7 +522,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                           L303T.NO_SEQ					
                         , L303T.CD_CSTMR					
                         , L303T.CD_DRINK					
-                        , L303M.MJ_DNAMEA					
+                        , L303M.MJ_DNAMEA
+                        , L303M2.MJ_DNAMEA MJ_DNAMEA2
                         , L303T.DT_TEICYA
                         , L241VC.KB_ZOKUGARA  --0:ご本人、1:配偶者、2:お子様、3:ご両親、4:ご友人、9:その他
                         FROM TVWL303T L303T					
@@ -530,6 +531,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                         ON  L303T.CD_KAISYA = L303M.CD_KAISYA					
                         AND L303T.CD_TENPO  = L303M.CD_TENPO					
                         AND L303T.CD_DRINK  = L303M.CD_DRINK					
+                        LEFT JOIN TVWL303M L303M2				
+                        ON  L303T.CD_KAISYA = L303M2.CD_KAISYA					
+                        AND L303T.CD_TENPO  = L303M2.CD_TENPO					
+                        AND L303T.CD_DRINK2 = L303M2.CD_DRINK					
                         INNER JOIN 
                         (
                             SELECT 
