@@ -105,12 +105,10 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT");
-            sql.AppendLine("  *");
-            sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL240V");
-            sql.AppendLine("WHERE");
-            sql.AppendLine("  CD_RTT = :CD_RTT");
+            sql.AppendLine(" SELECT * ");
+            sql.AppendLine("   FROM TVWL225T T1 ");
+            sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+            sql.AppendLine("    FOR UPDATE NOWAIT "); 
             command.CommandText = sql.ToString();
 
             // パラメータ構築
