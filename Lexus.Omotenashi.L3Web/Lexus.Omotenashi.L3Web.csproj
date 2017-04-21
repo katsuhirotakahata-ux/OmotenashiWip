@@ -164,6 +164,7 @@
     <Compile Include="Controllers\SC9L30332Controller.cs" />
     <Compile Include="Controllers\SC9L30333Controller.cs" />
     <Compile Include="Controllers\SC9L30334Controller.cs" />
+    <Compile Include="Controllers\SC9L30341Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -528,6 +529,7 @@
     <Content Include="Content\SC9L30337.css" />
     <Content Include="Content\SC9L30337_2.css" />
     <Content Include="Content\SC9L30339.css" />
+    <Content Include="Content\SC9L30341.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -626,6 +628,7 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />
     <Content Include="Image\DownArrow2.png" />
@@ -639,6 +642,8 @@
     <Content Include="Image\SC9L30305\walk1.png" />
     <Content Include="Image\SC9L30332\AreaHeader1.png" />
     <Content Include="Image\SC9L30332\button_blue1.png" />
+    <Content Include="Image\SC9L30332\button_green1.png" />
+    <Content Include="Image\SC9L30332\Gaishutsu1.png" />
     <Content Include="Image\SC9L30332\scbtn1.png" />
     <Content Include="Image\SC9L30332\ScOpnerBtn1.png" />
     <Content Include="Image\SC9L30332\SCtitle.png" />
@@ -656,6 +661,7 @@
     <Content Include="Image\SC9L30337\copy.png" />
     <Content Include="Image\SC9L30339\visitdate_select.png" />
     <Content Include="Image\SC9L30339\visitdate_select_check.png" />
+    <Content Include="Image\SC9L30341\customerInfoBoardListboxBg.png" />
     <Content Include="Image\tabHeader.png" />
     <Content Include="Image\UpArrow2.png" />
     <Content Include="Scripts\jquery.ui.touch-punch.js" />
@@ -666,6 +672,7 @@
     <Content Include="Scripts\SC9L30336.js" />
     <Content Include="Scripts\SC9L30337.js" />
     <Content Include="Scripts\SC9L30339.js" />
+    <Content Include="Scripts\SC9L30341.js" />
     <Content Include="WebService\WebServices.asmx" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00242\Index.cshtml">
       <Link>Views\SC9L00242\Index.cshtml</Link>
@@ -799,6 +806,8 @@
     <Content Include="Views\SC9L30332\TFloor.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_PopUp.cshtml" />
     <Content Include="Views\SC9L30333\Chips.cshtml" />
+    <Content Include="Views\SC9L30341\Index.cshtml" />
+    <Content Include="Views\SC9L30341\_TenpoOutList.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

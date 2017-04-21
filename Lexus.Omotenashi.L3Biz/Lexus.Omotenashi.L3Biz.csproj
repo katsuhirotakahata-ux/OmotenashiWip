@@ -58,6 +58,7 @@
     <Compile Include="Interface\Views\ISC9L30332Service.cs" />
     <Compile Include="Interface\Views\ISC9L30333Service.cs" />
     <Compile Include="Interface\Views\ISC9L30334Service.cs" />
+    <Compile Include="Interface\Views\ISC9L30341Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Service.cs" />
     <Compile Include="Interface\Views\ISC9L30302Service.cs" />
     <Compile Include="Interface\Views\ISC9L30303Service.cs" />
@@ -109,6 +110,7 @@
     <Compile Include="Models\SC9L30333Model.cs" />
     <Compile Include="Models\SC9L30334Model.cs" />
     <Compile Include="Models\SC9L30337Model.cs" />
+    <Compile Include="Models\SC9L30341Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Batch\SMBCarWashReservationService.cs" />
     <Compile Include="Service\Batch\VehicleWorkStatusSerive.cs" />
@@ -118,6 +120,7 @@
     <Compile Include="Service\Views\SC9L30332Service.cs" />
     <Compile Include="Service\Views\SC9L30333Service.cs" />
     <Compile Include="Service\Views\SC9L30334Service.cs" />
+    <Compile Include="Service\Views\SC9L30341Service.cs" />
     <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />
