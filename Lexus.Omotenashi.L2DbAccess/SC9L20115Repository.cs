@@ -317,21 +317,22 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine(" SELECT COUNT(*) ");
+                sql.AppendLine(" SELECT COUNT(*) AS NO_CNTVIS");
                 sql.AppendLine("      , SUM(T3.NO_CNTSVC) AS NO_CNTSVC ");
                 sql.AppendLine("      , SUM(T3.NO_CNTCW) AS NO_CNTCW ");
                 sql.AppendLine("      , SUM(T3.NO_CNTNEW) AS NO_CNTNEW ");
-                sql.AppendLine("      , SUM(T3.NO_CNTOTH) AS NO_CNTOTH ");
+                sql.AppendLine("      , SUM(T3.NO_CNTOTH) + SUM(T3.NO_CNTOTH2) AS NO_CNTOTH ");
                 sql.AppendLine("   FROM ( ");
                 sql.AppendLine("     SELECT T1.CD_RTT ");
                 sql.AppendLine("          , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_1 THEN 1 ELSE 0 END) AS NO_CNTSVC ");
                 sql.AppendLine("          , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_2 THEN 1 ELSE 0 END) AS NO_CNTCW ");
                 sql.AppendLine("          , MAX(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_3 THEN 1 ELSE 0 END) AS NO_CNTNEW ");
                 sql.AppendLine("          , SUM(CASE WHEN T3.KB_MOKUTEKI = :KB_MOKUTEKI_4 THEN 1 ELSE 0 END) AS NO_CNTOTH ");
+                sql.AppendLine("          , MAX(CASE WHEN T2.CD_YOYAKU IS NULL AND T1.CD_UMOKUTEKI = '98' THEN 1 ELSE 0 END) AS NO_CNTOTH2 ");
                 sql.AppendLine("       FROM TVWL225T T1 ");
-                sql.AppendLine("      INNER JOIN TVWL101T T2 ");
+                sql.AppendLine("      LEFT JOIN TVWL101T T2 ");
                 sql.AppendLine("         ON T2.CD_RTT = T1.CD_RTT ");
-                sql.AppendLine("      INNER JOIN TVWL221M T3 ");
+                sql.AppendLine("      LEFT JOIN TVWL221M T3 ");
                 sql.AppendLine("         ON T2.CD_KAISYA = T3.CD_KAISYA ");
                 sql.AppendLine("        AND T2.CD_TENPO = T3.CD_TENPO ");
                 sql.AppendLine("        AND T2.CD_MOKUTEKI = T3.CD_MOKUTEKI ");
