@@ -31,8 +31,7 @@
             <td class="Ellipsis">@item.KjTenpomei</td>
             <td class="Ellipsis">@item.KjTntsc</td>
             <td>
-                <div>@item.FgYoteiTime</div>
-                <div class="Ellipsis">@item.FgYoteiMokuteki</div>
+                <div>@Html.Raw(item.FgYoteiCell)</div>
             </td>
             @Html.HiddenFor(model => item.KjRikusim)
             @Html.HiddenFor(model => item.KbNosyasyu)
