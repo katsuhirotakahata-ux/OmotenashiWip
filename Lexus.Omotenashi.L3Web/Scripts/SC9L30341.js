@@ -60,8 +60,6 @@ var app = {
                             // リスト再取得
                             L30341Biz.GetData();
                         }
-
-                        L30336.load()
                         break;
 
                     case 4120:  // 退店通知
@@ -77,8 +75,6 @@ var app = {
                                 L30341Biz.GetData();
                             }
                         }
-
-                        L30336.load()
                         break;
 
                     case 2030:  // 受付完了
@@ -91,8 +87,6 @@ var app = {
                             // リスト再取得
                             L30341Biz.GetData();
                         }
-
-                        L30336.load()
                         break;
 
                     case 2040:  // 目的編集通知

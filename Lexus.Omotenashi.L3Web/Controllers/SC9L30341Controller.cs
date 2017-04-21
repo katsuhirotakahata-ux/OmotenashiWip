@@ -71,6 +71,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // エラーメッセージ
                 ViewBag.ErrMsg = Message[Msg.MSG30303341];
+
+                // タブ生成処理
+                ViewBag.SC9L30336Model = Context.SC9L30333.GetTabMaster(CommonParam);
+                foreach (var t in ViewBag.SC9L30336Model.Tabs)
+                {
+                    // 退店タブをアクティブ
+                    if (this.TAB_TAITEN == t.Id)
+                    {
+                        t.IsActive = true;
+                        break;
+                    }
+                }
             }
             catch (Exception ex)
             {

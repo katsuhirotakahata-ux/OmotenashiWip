@@ -75,14 +75,5 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <returns></returns>
         int SetWorkCompleteStatus(string funcId, CommonParameter cp, decimal rttId, string delay, string report);
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cp"></param>
-        /// <param name="floorCd"></param>
-        /// <param name="onlyMain"></param>
-        /// <returns></returns>
-        IEnumerable<dynamic> GetFloorVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain);
     }
 }

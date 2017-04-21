@@ -974,21 +974,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string OUT = "1";
             }
             #endregion
-
-            #region お客様タブ表示バッジ情報区分
-            public static class KB_BADGE
-            {
-                /// <summary>
-                /// 無し
-                /// </summary>
-                public const string NONE = "0";
-                
-                /// <summary>
-                /// 外出中人数(コピー以外)
-                /// </summary>
-                public const string OUT = "1";
-            }
-            #endregion
         }
 
         public static class DB_SMB

@@ -15,6 +15,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
     public interface ISC9L30333Service
     {
         /// <summary>
+        /// タブマスタ取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        SC9L30336Model GetTabMaster(CommonParameter cp);
+
+        /// <summary>
         /// レイアウト取得
         /// </summary>
         /// <param name="ck"></param>

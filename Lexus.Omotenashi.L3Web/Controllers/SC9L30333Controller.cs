@@ -90,6 +90,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 model.FloorCd = FloorCd;
                 model.ShowOutButton = floor.ShowOutButton;
 
+                // タブ
+                model.Tab = Context.SC9L30333.GetTabMaster(cp);
+
+                ViewBag.SC9L30336Model = model.Tab;
+
                 // エリア取得
                 model.Areas = Context.SC9L30333.GetAreaData(cp, floorCd).ToList();
 

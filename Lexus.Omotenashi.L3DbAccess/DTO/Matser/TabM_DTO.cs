@@ -9,15 +9,10 @@ using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
 {
-    /// <summary>
-    /// お客様タブマスタDTO
-    /// </summary>
     public class TabM_DTO : BaseDTO
     {
-        public const string TABLE_ID = "TVWL315M";
-
         public TabM_DTO()
-            : base(TABLE_ID, string.Empty, string.Empty)
+            : base("TVWL315M", string.Empty, string.Empty)
         {
         }
 
@@ -25,7 +20,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
         /// コンストラクタ
         /// </summary>
         public TabM_DTO(string funcId, string user)
-            : base(TABLE_ID, funcId, user)
+            : base("TVWL315M", funcId, user)
         {
         }
 
@@ -49,8 +44,5 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
 
         [Column("MJ_VTABURL")]
         public string MjVtabUrl { get; set; }
-
-        [Column("KB_BADGE")]
-        public string KbBadge { get; set; }
     }
 }

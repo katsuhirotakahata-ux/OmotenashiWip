@@ -29,11 +29,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public bool IsActive { get; set; }
 
         /// <summary>
-        /// バッジ表示する内容
-        /// </summary>
-        public string Badge { get; set; }
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         /// <param name="l"></param>
