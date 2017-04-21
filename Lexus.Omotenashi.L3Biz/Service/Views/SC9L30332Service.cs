@@ -263,9 +263,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScName = cstmr.mjOutaiSc;                                       // SC応対社員名称
             ret.Note = cstmr.mjNote;                                            // 特記事項
             ret.PurposeCode = cstmr.cdUMokuteki;                                // 来店目的コード
-            ret.Purpose = cstmr.mjUMokuteki;                                    // 来店目的
             ret.Note = cstmr.mjNote;                                            // 特記事項
-            ret.MjPurpose = cstmr.mjUMokuteki;                                    // 来店目的
 
             ret.MjPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : cstmr.mjUMokuteki;              // 来店目的名称
 
