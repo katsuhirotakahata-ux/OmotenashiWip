@@ -357,7 +357,11 @@ SC9L00243.reloadTeicya = function () {
                     } else {
                         className = 'douhan01 Ellipsis';
                     }
-                    tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                    if (SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 != "") {
+                      tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "/" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink2 + "</td>";
+                    } else {
+                      tag += "<td class='" + className + "'>" + SC9L00243.teicyaJsonObj[i].teicyaInfo[k].mjDrink + "</td>";
+                    }
                     output = true;
                 }
             }
