@@ -161,6 +161,7 @@
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Controllers\SC9L20145Controller.cs" />
     <Compile Include="Controllers\SC9L20117Controller.cs" />
+    <Compile Include="Controllers\SC9L20218Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -637,6 +638,7 @@
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
     <Content Include="Content\SC9L20145.css" />
+    <Content Include="Content\SC9L20218.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -683,6 +685,7 @@
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
+    <Content Include="Image\SC9L20218\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
     <Content Include="Image\Common\Facebook.png" />
@@ -823,6 +826,12 @@
     <Content Include="Image\SC9L20115\ChipIcon01.png" />
     <Content Include="Image\SC9L20115\ChipIcon02.png" />
     <Content Include="Image\SC9L20115\SettingIcon.png" />
+    <Content Include="Image\SC9L20218\pop.png" />
+    <Content Include="Image\SC9L20218\scheduleBox.png" />
+    <Content Include="Image\SC9L20218\scheduleNumber.png" />
+    <Content Include="Image\SC9L20218\search.png" />
+    <Content Include="Image\SC9L20218\ttl_pop.png" />
+    <Content Include="Image\SC9L20218\ttl_pop_red.png" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
@@ -947,6 +956,7 @@
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Scripts\SC9L20117PopUp.js" />
     <Content Include="Scripts\SC9L20145.js" />
+    <Content Include="Scripts\SC9L20218.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
     <Content Include="Views\SC9L20115\_FacePopup.cshtml" />
@@ -1003,6 +1013,9 @@
     <Content Include="Views\SC9L20117\Index.cshtml" />
     <Content Include="Views\SC9L20117\Detail.cshtml" />
     <Content Include="Views\SC9L20115\_InStoreInfoAndonArea.cshtml" />
+    <Content Include="Views\SC9L20218\Index.cshtml" />
+    <Content Include="Views\SC9L20218\_Detail.cshtml" />
+    <Content Include="Views\SC9L20218\_Andon.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
