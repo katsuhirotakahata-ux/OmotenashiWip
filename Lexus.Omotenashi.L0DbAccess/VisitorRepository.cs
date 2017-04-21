@@ -387,6 +387,59 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店者の現在のエリアコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public TAreaDTO GetCurrentTAreaCode(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("");
+            sb.AppendLine(" -- 来店者の現在のエリアコードを取得(AC9L30312) ");
+            sb.AppendLine(" SELECT ");
+            sb.AppendLine("   L310T.CD_TAREA, ");
+            sb.AppendLine("   CD_TFLOOR ");
+            sb.AppendLine(" FROM ");
+            sb.AppendLine("   TVWL310T L310T ");
+            sb.AppendLine(" LEFT JOIN TVWL301M L301M ");
+            sb.AppendLine("        ON L310T.CD_KAISYA = L301M.CD_KAISYA ");
+            sb.AppendLine("       AND L310T.CD_TENPO  = L301M.CD_TENPO ");
+            sb.AppendLine("       AND L310T.CD_TAREA  = L301M.CD_TAREA ");
+            sb.AppendLine(" WHERE ");
+            sb.AppendLine("       L310T.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND L310T.CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("   AND L310T.CD_RTT    = :CD_RTT ");
+            sb.AppendLine("   AND L310T.NO_RCHIP  = :NO_RCHIP ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":NO_RCHIP", chipNo);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (0 == dt.Rows.Count)
+                        return null;
+
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return null;
+
+                    TAreaDTO data = new TAreaDTO();
+                    CommonUtil.SetDTOValueFromDataTable(data, dt);
+                    return data;
+                }
+            }
+        }
+
+        /// <summary>
         /// 来店情報を取得する
         /// </summary>
         /// <param name="kaisyaCd"></param>

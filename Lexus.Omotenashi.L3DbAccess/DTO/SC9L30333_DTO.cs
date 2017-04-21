@@ -33,7 +33,9 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string KJ_SYAINMEI = "KJ_SYAINMEI";
         /// <summary>カラム名：特記事項</summary>
         public const string NOTE = "NOTE";
-        /// <summary>カラム名：来店目的</summary>
+        /// <summary>カラム名：来店目的コード</summary>
+        public const string CD_UMOKUTEKI = "CD_UMOKUTEKI";
+        /// <summary>カラム名：来店目的名称</summary>
         public const string MJ_UMOKUTEKI = "MJ_UMOKUTEKI";
         /// <summary>カラム名：受付日時</summary>
         public const string DT_UKETSIKE = "DT_UKETSIKE";
@@ -122,6 +124,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string MjSyasyu { get; set; }
         [Column(FG_NEW)]
         public string FgNew { get; set; }
+        [Column(CD_UMOKUTEKI)]
+        public string CdUmokuteki { get; set; }
         [Column(MJ_UMOKUTEKI)]
         public string MjUmokuteki { get; set; }
         [Column(DD_RETURN)]

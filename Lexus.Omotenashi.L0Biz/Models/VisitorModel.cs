@@ -40,6 +40,47 @@ namespace Lexus.Omotenashi.L0Biz.Models.Visitor
 
     #endregion
 
+    #region 外出エリア移動
+    /// <summary>
+    /// 外出エリア情報クラス
+    /// </summary>
+    public class OutAreaModel
+    {
+        /// <summary>
+        /// 実行結果
+        /// </summary>
+        public int Result { get; set; }
 
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal RttCd { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal ChipNo { get; set; }
+
+        /// <summary>
+        /// 移動元店内フロアコード
+        /// </summary>
+        public string prevTFloorCd { get; set; }
+
+        /// <summary>
+        /// 移動元店内エリアコード
+        /// </summary>
+        public string prevTAreaCd { get; set; }
+
+        /// <summary>
+        /// 移動先店内フロアコード
+        /// </summary>
+        public string nextTFloorCd { get; set; }
+
+        /// <summary>
+        /// 移動先店内エリアコード
+        /// </summary>
+        public string nextTAreaCd { get; set; }
+    }
+    #endregion
 
 }

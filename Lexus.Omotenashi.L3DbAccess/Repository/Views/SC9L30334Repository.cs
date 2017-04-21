@@ -74,10 +74,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L240V.CD_NOGYOTAI,                  -- 登録NO（業態コード）
                     L240V.NO_NOSEIRI,                   -- 登録NO（整理番号）
                     L240V.MJ_UMOKUTEKI,                 -- 受付時来店目的名称
+                    L240V.CD_UMOKUTEKI,                 -- 来店目的コード            
                     L310T.DD_TAITEN                     -- 退店時間
                   FROM
                     TVWL310T L310T
-                  LEFT JOIN TVWL240V L240V
+                  INNER JOIN TVWL240V L240V
                          ON L310T.CD_KAISYA = L240V.CD_KAISYA
                         AND L310T.CD_TENPO  = L240V.CD_TENPO
                         AND L310T.CD_RTT    = L240V.CD_RTT

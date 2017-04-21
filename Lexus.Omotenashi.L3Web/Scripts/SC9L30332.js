@@ -42,9 +42,11 @@ var L30332Const;
         C_CHIP_MAIN: 1,
         C_CHIP_COPY: 2,
 
-        FLOOR_HEIGHT: '855px',                   // フロアの表示域（高さ）の指定
+        FLOOR_HEIGHT: '861px',                   // フロアの表示域（高さ）の指定
 
-        FLOOR8_HEIGHT: '660px',                  // 画面右端の表示域（高さ）の指定
+        FLOOR8_HEIGHT: '680px',                  // 画面右端の表示域（高さ）の指定
+
+        FLOOR8_HEIGHT_2: '498px',                  // 画面右端の表示域（高さ）の指定
 
         CHIP_SIZE: 80,
 
@@ -71,7 +73,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030,
                   3460,
-                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270],
+                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270, 2040],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -165,6 +167,10 @@ var L30332Const;
 
         /* 外出戻り時間 */
         outTime: ""
+        ,
+
+        /* 外出エリア有フラグ */
+        IsOutArea: ""
 
     },
 
@@ -341,13 +347,19 @@ var L30332Const;
             //スクロール対応の為のheight指定
             //CSSでheightをpx指定してもjsで後挿入されたtFloorChipAreaに適用されなかった為
             if (L30332.GetTFloor(tFloor).attr("data-Area-last") == "true") {
-                $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
+                if (L30332Model.IsOutArea == "0") {
+                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT_2);
+                }
+                else {
+                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
+                }
             } else {
                 $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
             }
 
-            // チップの最大数
-            var maxchip = tFloorData.getAttribute('data-maxchipcnt');
+            // チップ位置の調整
+            L30332.AdjustChip(tFloor);
+
             // htmlの再描画
             var el = $(tFloorChipArea).get(0);
             el.innerHTML = el.innerHTML;
@@ -357,6 +369,17 @@ var L30332Const;
                 L30332.changeDispDom($(tFloorChipArea).siblings(".scrollArrowDown"), true);
             }
 
+        },
+
+        // フロアの調整
+        AdjustChip: function(tfloor)
+        {
+            // chipの調整を切替
+            var floorSetCnt = L30332.GetTFloor(tfloor).attr("data-floor-cnt");
+            var target = $(L3Common.formatString('.L30337-divChip[data-floor-code="{0}"]', tfloor));
+            $.each(target, function (elm) {
+                $(this).addClass("L30337-floorLen" + floorSetCnt);
+            });
         },
 
         // フロア情報を更新する        
@@ -528,6 +551,7 @@ var L30332Const;
                         // SC情報取得
                         L30332Biz.GetScInfo();
                         break;
+                    case 2040:  // 目的編集通知
                     case 4240:  // 受付詳細情報変更通知
 
                         var rtt = elm.para.rttCd;
@@ -794,11 +818,11 @@ var L30332Const;
         /**
          * 外出戻り時間入力
          */
-        openReturnTimeInputDlg: function () {
+        openReturnTimeInputDlg: function (defaltDispDateTime) {
             var p = new $.Deferred()
             var dlg = SC9L30339.openTimeDialog(
                 '戻り時間入力',
-                new Date(),
+                defaltDispDateTime,
                 'キャンセル',
                 '決定',
                 function () {
@@ -938,7 +962,7 @@ var L30332Const;
         IsDispScArea: function () {
 
             var right = $("#scArea").css("right").replace("px", "");
-            if (right >= 0) {
+            if (right == 0) {
                 return true;
             } else {
                 return false;
@@ -1414,7 +1438,8 @@ $(function () {
                     // 外出エリアの時はポップアップを表示時
                     if (wDstkbTFloor == "02") {
 
-                        var p = L30332.openReturnTimeInputDlg()
+                        var defaltDispDateTime = L30332Biz.isNullOrEmpty(L30332Model.drgData.retTime) ? new Date() : L30332Model.drgData.retTime;
+                        var p = L30332.openReturnTimeInputDlg(defaltDispDateTime)
                         p.done(function () {
                             L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
                                                      L30332Model.DragChipData.no,
@@ -1450,6 +1475,7 @@ $(function () {
     /* SCエリアへドロップ */
     $("#ScAreaList").droppable({
         accept: ".L30337-divChip",
+        greedy: true,
         drop: function (event, ui) {
 
             var id = L30337Model.draggingData.rttId;
@@ -1460,6 +1486,51 @@ $(function () {
             if (chip.scCode != undefined && chip.scCode != "") {
                 L30332Biz.SetStaffUnbind(chip.id, chip.scCode);
             }
+
+            event.stopPropagation();
+        }
+    });
+
+    /* 退店エリアへドロップ */
+    $("#btnOutArea").droppable({
+        accept: ".L30337-divChip",
+        greedy: true,
+        drop: function (event, ui) {
+
+            // SCエリアが表示されていたら処理しない
+            if (L30332.IsDispScArea() == true || L30332Model.IsOutArea == "1") {
+                return;
+            }
+
+            var wId = L30337Model.draggingData.rttId;                         // 来店通知
+            var wNo = L30337Model.draggingData.chipNo;                        // チップNo
+            var wOrgTFloor = L30337Model.draggingData.floorCd;                // 移動前フロアコード
+            var wOrgTArea = L30337Model.draggingData.areaCd;                  // 移動前エリアコード
+            var wDstTFloor = event.target.getAttribute('data-tFloor');        // 移動後フロアコード
+            var wDstTArea = event.target.getAttribute('data-tarea');          // 移動後エリアコード
+
+            // 一時保存
+            L30332Model.DragChipData = {
+                id: wId, no: wNo,
+                orgTFloor: wOrgTFloor, orgTArea: wOrgTArea,
+                dstTFloor: wDstTFloor, dstTArea: wDstTArea,
+            }
+
+            var defaltDispDateTime = L30332Biz.isNullOrEmpty(L30332Model.drgData.retTime) ? new Date() : L30332Model.drgData.retTime;
+            var p = L30332.openReturnTimeInputDlg(defaltDispDateTime)
+            p.done(function () {
+                L30332Biz.SetMoveVisitor(L30332Model.DragChipData.id,
+                                         L30332Model.DragChipData.no,
+                                         L30332Model.DragChipData.orgTFloor,
+                                         L30332Model.DragChipData.orgTArea,
+                                         L30332Model.DragChipData.dstTFloor,
+                                         L30332Model.DragChipData.dstTArea,
+                                         "1",
+                                         L30332Model.outTime);
+                // 初期化
+                L30332Model.DragChipData = [];
+
+            })
 
             event.stopPropagation();
         }

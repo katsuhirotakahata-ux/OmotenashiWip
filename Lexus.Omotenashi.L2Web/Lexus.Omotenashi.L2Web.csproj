@@ -546,6 +546,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
       <Link>Scripts\Common.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\icrop.push.Lexus.js">
+      <Link>Scripts\icrop.push.Lexus.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>
     </Content>
@@ -818,7 +821,6 @@
     <Content Include="Image\SC9L20115\ChipIcon01.png" />
     <Content Include="Image\SC9L20115\ChipIcon02.png" />
     <Content Include="Image\SC9L20115\SettingIcon.png" />
-    <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
     </Content>
@@ -1041,7 +1043,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>51498</DevelopmentServerPort>
+          <DevelopmentServerPort>57852</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

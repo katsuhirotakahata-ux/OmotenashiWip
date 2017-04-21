@@ -83,11 +83,31 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             for (int i = 0; i < LayoutDto.Count; i++)
                 model.setLayoutInfo(LayoutDto[i]);
 
+            // 外出エリア有フラグを設定
+            model.IsOutArea = "0";
+            for (int i = 0; i < model.Layout.Count; i++) 
+            {
+                if (model.Layout[i].kbTFloor == L3Constant.DB.KB_FLOOR.OUTSIDE)
+                {
+                    model.IsOutArea = "1";
+                }
+            }
+
             // フロア設定取得
             param.TraceProgress("SC9L30332:GetTFloorInfo");
             List<TFLOOR_DTO> tFloorDto = this.DbContext.SC9L30332.GetTFloorInfo(param.cdKaisya, param.cdTenpo);
             for (int i = 0; i < tFloorDto.Count; i++)
                 model.setTFloorInfo(tFloorDto[i]);
+
+            // 店内エリア情報取得
+            List<TAREA_DTO> tAreaDto = this.DbContext.SC9L30332.GetTAreaInfo(param.cdKaisya, param.cdTenpo);
+            for (int i = 0; i < tAreaDto.Count; i++)
+                model.setTAreaInfo(tAreaDto[i]);
+
+            // 外出エリアデータを取得
+            List<TAREA> tOutArea = model.tArea.Where(o => o.kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT).ToList();
+            if (tOutArea.Count > 0)
+                model.OutArea = tOutArea[0];
 
             // タブ情報取得
             param.TraceProgress("SC9L30332:GetTabMaster");
@@ -244,6 +264,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Note = cstmr.mjNote;                                            // 特記事項
             ret.PurposeCode = cstmr.cdUMokuteki;                                // 来店目的コード
             ret.Purpose = cstmr.mjUMokuteki;                                    // 来店目的
+            ret.Note = cstmr.mjNote;                                            // 特記事項
+            ret.MjPurpose = cstmr.mjUMokuteki;                                    // 来店目的
+
+            ret.MjPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : cstmr.mjUMokuteki;              // 来店目的名称
+
             ret.InTime = cstmr.dtUketuke;                                       // 受付時間
             ret.IsWork = (cstmr.flWork == "1" ? true : false);                  // 作業ステータスフラグ
             ret.IsOuted = (cstmr.flReturn == "1" ? true : false);               // 外出フラグ
@@ -267,6 +292,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCodeCompleted = cstmr.cdWCompSc;                              // 作業完了報告社員コード
             ret.MaintEndTime = cstmr.dtMaintEd;                                 // 整備終了実績日時
             ret.WipeEndTime = cstmr.dtWipeEd;                                   // 拭き上げ終了実績日時
+
+            // 来店目的警告表示フラグ
+            ret.IsWarningPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING || 
+                                    cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 
+                                 ? true 
+                                 : false;
 
             // 同伴者リストを作成
             List<SC9L30337Companion> cmpnList = new List<SC9L30337Companion>();

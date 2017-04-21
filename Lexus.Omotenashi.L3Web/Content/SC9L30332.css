@@ -5,6 +5,7 @@
 .L30332_body {
     height:100%;
     width:100%;
+    max-width:1888px;
 }
 
 .TFloorHeader {
@@ -17,7 +18,7 @@
 }
 
 .TFloorChipArea {
-    height:855px;
+    height:861px;
     background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
@@ -30,7 +31,7 @@
 
     /*スクロール対応*/
     overflow-y:auto;
-    width:110%;
+    width:calc(100% + 25px);
 }
 
 .TFloorArea {
@@ -57,7 +58,7 @@
     display:none;
     position:absolute;
     width: 100%;
-    height:35px;
+    height:50px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;
@@ -68,7 +69,7 @@
 
 .ImgArrowUp {
    position:absolute;
-   top:15px;
+   top:20px;
    left:48.5%;
 }
 
@@ -77,20 +78,24 @@
     display:none;
     position: absolute;
     width: 100%;
-    height:35px;
+    height:50px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;
     /*z-index:100;*/
-    bottom: 19px;
+    bottom: 14px;
     border-bottom-left-radius:4px;
     border-bottom-right-radius:4px;
     cursor:pointer;
 }
 
+.scrollArrowDown8 {
+    bottom: 20px;
+}
+
 .ImgArrowDown {
    position:absolute;
-   top:15px;
+   top:20px;
    left:48.5%;
 }
 
@@ -103,7 +108,7 @@
     /*スクロール対応*/
     overflow:hidden;
     position:relative;
-    top: 13px;
+    top: 11px;
 }
 
 .TFloor8 {
@@ -114,16 +119,47 @@
 }
 
 .TFloorArea8 {
-    height:79%;
+    height:81%;
     width:100%;
     background-color:transparent;
+}
+
+/**************/
+/* 外出ボタン */
+/**************/
+.OutArea {
+    height:180px; width:100%;
+}
+.BtnOutArea {
+    position:relative;
+    height:100%;width:100%;
+}
+
+.BtnOutArea_Title {
+    position:absolute;
+    /*margin-left:25px;margin-top:25px;*/
+    margin-left:95px;margin-top:125px;
+    font-weight:bold;
+    cursor:default;
+}
+
+.BtnOutArea_bkimg {
+    height:180px;width:235px;
+    padding-bottom:8px;
+}
+
+.BtnOutArea_img {
+    position:absolute; 
+    /*height:70%;width:70%;*/
+    margin-left:38%;margin-top:16%;
+    height:85px;
 }
 
 /**************/
 /* 退店ボタン */
 /**************/
 .TaitenArea {
-    height:200px; width:100%;
+    height:180px; width:100%;
 }
 .BtnTaiten {
     position:relative;
@@ -133,30 +169,30 @@
 .BtnTaiten_Title {
     position:absolute;
     /*margin-left:25px;margin-top:25px;*/
-    margin-left:90px;margin-top:140px;
+    margin-left:90px;margin-top:125px;
     font-weight:bold;
     cursor:default;
 }
 
 .BtnTaiten_bkimg {
-    height:200px;width:245px;
+    height:180px;width:235px;
     padding-bottom:8px;
 }
 
 .BtnTaiten_img {
     position:absolute; 
     /*height:70%;width:70%;*/
-    margin-left:22%;margin-top:25%;
+    margin-left:22%;margin-top:20%;
 }
 
 /**************/
 /* SCエリア   */
 /**************/
 #scArea {
-    height: 700px;
-    width: 260px;
+    height: 721px;
+    width: 265px;
     position:absolute;
-    top:165px;
+    top:162px;
     right: -240px;
     /*right:270px;*/
     border-width: 0;
@@ -174,7 +210,7 @@
     top: 0;
     left: 0;
     height:40px;
-    width: 260px;
+    width: 265px;
     z-index:10;
     background-image:url(../Image/SC9L30332/SCtitle.png);
     background-size: cover;
@@ -214,11 +250,11 @@
     margin-top:45px;
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     /*position:absolute;*/
-    height:650px;
-    width:280px;
+    height:672px;
+    width:282px;
     padding-right: 5px;
     /*background-color:#575757;*/
-    margin-top:-688px;
+    margin-top:-707px;
     top:0px;
     left:25px;
     /*border-top-width:2px;
@@ -314,7 +350,7 @@
     display:none;
     position:absolute;
     width: 100%;
-    height:30px;
+    height:40px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;
@@ -334,7 +370,7 @@
     display:none;
     position: absolute;
     width: 100%;
-    height:30px;
+    height:40px;
     background-color: #000;
     opacity: 0.6;
     text-align: center;

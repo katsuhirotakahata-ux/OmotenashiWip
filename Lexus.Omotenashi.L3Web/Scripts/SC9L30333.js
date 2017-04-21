@@ -255,11 +255,11 @@ var L30333Const
         /**
          * 戻り時間入力ダイアログを表示
          */
-        openReturnTimeInputDlg: function () {
+        openReturnTimeInputDlg: function (defaltDispDateTime) {
             var p = new $.Deferred()
             var dlg = SC9L30339.openTimeDialog(
                 '戻り時間入力',
-                new Date(),
+                defaltDispDateTime,
                 'キャンセル',
                 '決定',
                 function () {
@@ -624,7 +624,8 @@ var L30333Const
             p.done(function (ret) {
                 var chip = L30333.getChipElement(rttId, chipNo);
                 if (chip.length > 0) {
-                    chip[0].outerHTML = ret
+                    chip.prop('outerHTML', ret)
+                    var chip = L30333.getChipElement(rttId, chipNo);    // HTMLが書き変えられたので要素を取り直す
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(chip.parents('.area').data('area-id'))
                 }
@@ -940,6 +941,7 @@ $(function () {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
                     }
                     break
+                case 2040:  // 目的編集通知
                 case 4240:  // 受付詳細情報変更通知
                     L30333.loadVisitorGroup(elm.para.rttCd)
                     break
@@ -958,7 +960,8 @@ $(function () {
         4120,   // 退店通知
         4150,   // チップコピー通知
         4240,   // 受付詳細情報変更通知
-        4270    // 作業報告通知
+        4270,   // 作業報告通知
+        2040    // 来店目的登録通知
     ]
     gPushQueue.SetPushAbleId(pushIds)
     // PUSH通知キュー監視開始
@@ -1032,8 +1035,11 @@ $(function () {
             var floorCd = L30333.getButtonFloorCd(target)
             var btnKb = target.data('btn-kb')
 
-            if (btnKb == '1') {
-                var p = L30333.openReturnTimeInputDlg()
+            if (btnKb == '1 ') {
+
+                var defaltDispDateTime = L3Common.isNullOrEmpty(L30337Model.draggingData.retTime) ? new Date() : L30337Model.draggingData.retTime;
+
+                var p = L30333.openReturnTimeInputDlg(defaltDispDateTime)
                 p.done(function () {
                     var d = L30333Biz.setReturnTime(id, L30333.time)
                     d.done(function () {

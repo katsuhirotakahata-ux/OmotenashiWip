@@ -74,5 +74,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="report"></param>
         /// <returns></returns>
         int SetWorkCompleteStatus(string funcId, CommonParameter cp, decimal rttId, string delay, string report);
+
     }
 }

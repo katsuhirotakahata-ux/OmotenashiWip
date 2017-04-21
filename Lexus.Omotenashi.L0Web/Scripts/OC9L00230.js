@@ -286,12 +286,16 @@ $(function () {
     $('.edit-text').val('');
     // リストの内容を表示
     $.each(OC9L00230.editList, function (index, model) {
-      var checked = '';
+        var checked = '';
+        var disable = '';
       if (model.KbDelete == '0') {
         checked = ' checked="checked"';
       }
+      if (model.KbSmb == '1') {
+          disable = ' disabled="disabled"';
+      }
       $('.OC9L00230-pop ul').append('<li></li>');
-      $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + '/>' + (model.MjValue || ''));
+      $('.OC9L00230-pop li').filter(':last').append('<input class="settingChkBox" type="checkbox" value="' + index + '"' + checked + disable + '/>' + (model.MjValue || ''));
     });
     OC9L00230.setUpCheckbox();
     $('.OC9L00230-pop .tit').text('ご用命');

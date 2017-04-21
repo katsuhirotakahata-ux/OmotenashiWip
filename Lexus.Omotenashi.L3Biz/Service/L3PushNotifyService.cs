@@ -73,6 +73,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID:2030  来店受付通知：来店表示 ⇒ お客様行先管理
             /// </summary>
             VISITOR_RECEPTION = 2030,
+
             #endregion
 
             #region 担当者紐づけ通知
@@ -182,6 +183,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID:2150  来店表示通知
             /// </summary>
             RAITEN_VISITOR_DETAL = 2150,
+
+            /// <summary>
+            /// 通知ID:2040   目的編集通知
+            /// </summary>
+            CHANGE_PURPOSE = 2040,
             #endregion
 
             #region 洗車ステータス対応

@@ -18,6 +18,35 @@
     left: -2px;
 }
 
+/* フロアの割り当て具合でleftサイズを変更する */
+.L30337-floorLen1 {
+    margin-left:2% !important;
+}
+
+.L30337-floorLen2 {
+    margin-left:1.4% !important;
+}
+
+.L30337-floorLen3 {
+    margin-left:1.6% !important;
+}
+
+.L30337-floorLen4 {
+    margin-left:1.4% !important;
+}
+
+.L30337-floorLen5 {
+    margin-left:1.3% !important;
+}
+
+.L30337-floorLen6 {
+    margin-left:1.1% !important;
+}
+
+.L30337-floorLen7 {
+    margin-left:0.9% !important;
+}
+
 
 /* 全体 */
 .L30337-divChip {
@@ -34,7 +63,7 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
-    margin-left:1.9%;
+    margin-left:1.4%;
     margin-top:8px;
 }
 .L30337-divChip td {
@@ -121,9 +150,17 @@
     bottom: 0px;
     height: 23px;
     width: 65px;
-    background-color: #404040;
     text-align: center;
 }
+
+.L30337-divPorpaseWrapNomal {
+    background-color: #404040;
+}
+
+.L30337-divPorpaseWrapUnNone {
+    background-color: rgba(253, 208, 0, 1);
+}
+
 .L30337-divPorpaseWrap > p {
     height: 23px;
     line-height: 23px;

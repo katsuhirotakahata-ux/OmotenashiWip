@@ -78,7 +78,7 @@
 <div class="L30337-divChip@((Model.IsNameColorChanged) ? " L30337-detailed" : "")@((isMain) ? "" : " L30337-copy")"
     data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-customer-no="@Model.CustomerNo" data-chip-type="@Model.ChipType"
     data-floor-code="@Model.FloorCode" data-area-code="@Model.AreaCode" data-table-no="@Model.TableNo"
-    data-completed="@Model.IsCompleted" data-in-time="@inTime" data-out-time="@outTime" data-tea-time="@teaTime" data-sc-code="@Model.ScCode"
+    data-completed="@Model.IsCompleted" data-in-time="@inTime" data-ret-time="@Model.RetTime" data-out-time="@outTime" data-tea-time="@teaTime" data-sc-code="@Model.ScCode"
     data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime" data-companion-count="@Model.Companions.Count()"
     data-isWork="@Model.IsWork" data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" data-sc-code-tea="@Model.ScCodeTea" data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
     data-sc-code-delayed="@Model.ScCodeDelayed" data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" data-sc-code-completed="@Model.ScCodeCompleted" data-end-time="@endTime"
@@ -90,8 +90,8 @@
                     <div class="L30337-divImgWrap">
                         <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
                         <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
-                        <div class="L30337-divPorpaseWrap">
-                            <p>@Model.Purpose</p>
+                        <div class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
+                            <p>@Model.MjPurpose</p>
                         </div>
                     </div>
                 </td>

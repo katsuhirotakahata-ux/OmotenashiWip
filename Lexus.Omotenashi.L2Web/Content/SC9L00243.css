@@ -184,10 +184,15 @@
 .detailsbox-reservation .reservation-leftbox .reservation-box01 {
 	font-size: 44px;
 }
-.detailsbox-reservation .reservation-leftbox .reservation-box01 span {
+.detailsbox-reservation .reservation-leftbox .reservation-box01 .span-column {
 	font-size: 20px;
 	color: #b5b5b5;
 	vertical-align: middle;
+}
+.detailsbox-reservation .reservation-leftbox .reservation-box01 .span-content {
+}
+.detailsbox-reservation .reservation-leftbox .reservation-box01 .span-content-yellow {
+	color: rgba(253, 208, 0, 1);
 }
 .detailsbox-reservation .reservation-rightbox {
 	float: left;
@@ -206,13 +211,13 @@
 	font-size: 20px;
 	color: #b5b5b5;
     vertical-align:top;
-	padding-top: 10px;
+	padding-top: 15px;
 	padding-right: 10px;
 	text-align: right;
 }
 .detailsbox-reservation .reservation-rightbox .content-box {
 	width: 669px;
-	font-size: 32px;
+	font-size: 44px;
 }
 
 /*来店者情報*/

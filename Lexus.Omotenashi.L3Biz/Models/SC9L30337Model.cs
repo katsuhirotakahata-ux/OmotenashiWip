@@ -91,9 +91,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string PurposeCode { get; set; }
 
         /// <summary>
-        /// 来店目的
+        /// 来店目的名称
         /// </summary>
-        public string Purpose { get; set; }
+        public string MjPurpose { get; set; }
 
         /// <summary>
         /// 受付日時
@@ -209,6 +209,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 新規お客様フラグ
         /// </summary>
         public bool IsNew { get; set; }
+
+        /// <summary>
+        /// 来店目的警告表示フラグ
+        /// </summary>
+        public bool IsWarningPurpose { get; set; }
 
         /// <summary>
         /// 同伴者画像リスト

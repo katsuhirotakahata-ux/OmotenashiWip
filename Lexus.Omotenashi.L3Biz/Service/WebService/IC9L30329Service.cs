@@ -13,7 +13,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz;       // DbUtil
+using Lexus.Omotenashi.L3Biz;           // DbUtil
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30329CustomerInfoData
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 予約情報を取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReservationList"));
-            customer.Reservation = L0Service.Reservation.GetReservationListForInsideManagement(kaisyaCd, tenpoCd, DateTime.Now.ToString("yyyyMMdd"), customerDTO.cdVcl, customerDTO.vclCustomr);
+            //customer.Reservation = L0Service.Reservation.GetReservationListForInsideManagement(kaisyaCd, tenpoCd, DateTime.Now.ToString("yyyyMMdd"), customerDTO.cdVcl, customerDTO.vclCustomr);
 
             // 呈茶実績の取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo"));
@@ -219,10 +219,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : "",
                     Mem = customerInfo.MjMemo != null ? customerInfo.MjMemo : "",
                     Daisya = "",
+                    Mokuteki = (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING)
+                             ? ""
+                             : cnvNullToString(customerInfo.MokutekiMei),
+                    FgMokutekiColor = (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
+                                       customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
+                                    ? "1"
+                                    : "0",
                 };
-
-                // 来店目的を設定する
-                SetMokuteki(createRespDetail.CustomerInfo, customerInfo);
 
                 // DrinkInfo値の設定
                 createRespDetail.CustomerInfo.DrinkInfo = new IC9L30329ResponseXmlData.DrinkInfo();
@@ -240,10 +244,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     WorkSituation = customerInfo.cdSttswork != null ? ConvUtil.GetWorkStatusText(customerInfo.Mokuteki, customerInfo.cdSttswork) : "",
                     WorkCompletionTime = cnvNullToString(customerInfo.ddSgyoend + customerInfo.tmSgyoend),
                     ParkingArea = customerInfo.cdPArea != null ? customerInfo.cdPArea : "",
+
+                    DeliveryTime = customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait ? cnvNullToString(customerInfo.ddUHkyotei + customerInfo.tmUHkyotei)
+                                 : customerInfo.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut ? cnvNullToString(customerInfo.ddUmodori + customerInfo.tmUmodori)
+                                 : " "
+                                 ,
                 };
 
+
                 // 引渡時間を設定する
-                SetHikiwatashi(createRespDetail.CustomerInfo, customerInfo);
+                //SetHikiwatashi(createRespDetail.CustomerInfo, customerInfo);
 
                 // Results値の設定
                 createRespDetail.CustomerInfo.DrinkInfo.Results = new List<IC9L30329ResponseXmlData.Results>();
@@ -280,29 +290,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
 
         /// <summary>
-        /// 来店目的を設定する
-        /// </summary>
-        /// <param name="CstmrInfo"></param>
-        /// <param name="reservationList"></param>
-        /// <returns></returns>
-        private IC9L30329ResponseXmlData.CustomerInfo SetMokuteki(IC9L30329ResponseXmlData.CustomerInfo CstmrInfo,
-                                                                  IC9L30329CustomerInfoData cstmerInfoData)
-        {
-            if (cstmerInfoData.Reservation.Count != 0)
-            {   // 予約情報が有る場合
-                // 予約の来店目的を設定する
-                CstmrInfo.Mokuteki = cnvNullToString(cstmerInfoData.Reservation[0].MjMokua);
-            }
-            else
-            {   // 予約情報が無い場合
-                // 来店の来店目的を設定する
-                CstmrInfo.Mokuteki = cnvNullToString(cstmerInfoData.MokutekiMei);
-            }
-
-            return CstmrInfo;
-        }
-
-        /// <summary>
         /// 引渡時間を設定する
         /// </summary>
         /// <param name="CstmrInfo"></param>
@@ -311,29 +298,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
         private IC9L30329ResponseXmlData.CustomerInfo SetHikiwatashi(IC9L30329ResponseXmlData.CustomerInfo CstmrInfo,
                                                                      IC9L30329CustomerInfoData cstmerInfoData)
         {
-            if (cstmerInfoData.Reservation.Count != 0)
-            {   // 予約情報が有る場合
-
-                // 予約の引渡予定時間を設定する
-                CstmrInfo.CarInfo.DeliveryTime = cnvNullToString(cstmerInfoData.Reservation[0].DdHkyotei + cstmerInfoData.Reservation[0].TmHkyotei);
+            // 待ち外出区分が「待ち」の場合
+            if (cstmerInfoData.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait)
+            {
+                CstmrInfo.CarInfo.DeliveryTime = cnvNullToString(cstmerInfoData.ddUHkyotei + cstmerInfoData.tmUHkyotei);
+            }
+            // 待ち外出区分が「外出」の場合
+            else if (cstmerInfoData.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
+            {
+                CstmrInfo.CarInfo.DeliveryTime = cnvNullToString(cstmerInfoData.ddUmodori + cstmerInfoData.tmUmodori);
             }
             else
-            {   // 予約情報が無い場合
-
-                // 待ち外出区分が「待ち」の場合
-                if (cstmerInfoData.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait)
-                {
-                    CstmrInfo.CarInfo.DeliveryTime = cnvNullToString(cstmerInfoData.ddUHkyotei + cstmerInfoData.tmUHkyotei);
-                }
-                // 待ち外出区分が「外出」の場合
-                else if (cstmerInfoData.kbUmatigaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-                {
-                    CstmrInfo.CarInfo.DeliveryTime = cnvNullToString(cstmerInfoData.ddUmodori + cstmerInfoData.tmUmodori);
-                }
-                else
-                {
-                    CstmrInfo.CarInfo.DeliveryTime = " ";
-                }
+            {
+                CstmrInfo.CarInfo.DeliveryTime = " ";
             }
 
             return CstmrInfo;
