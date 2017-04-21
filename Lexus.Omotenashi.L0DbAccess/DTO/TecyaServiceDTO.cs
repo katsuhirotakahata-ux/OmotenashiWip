@@ -74,6 +74,10 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("MJ_DNAMEA")]
         public string MjDnameA { get; set; }
 
+        /// <summary>ドリンク名称2(呈茶2個目)</summary>
+        [Column("MJ_DNAMEA2")]
+        public string MjDnameA2 { get; set; }
+
         /// <summary>呈茶実績日</summary>
         [Column("DT_TEICYA")]
         public DateTime DtTeicya { get; set; }

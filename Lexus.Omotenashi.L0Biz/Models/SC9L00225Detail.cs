@@ -184,6 +184,79 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
 
         /// <summary>
+        /// 来店予定内容
+        /// </summary>
+        public string FgYoteiCell
+        {
+            get
+            {
+                string strTime = "-";
+                string strMokuteki = "-";
+                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L00225");
+                List<ReservationModel> resInfoList = new List<ReservationModel>();
+                if (!string.IsNullOrEmpty(KjRikusim) && !string.IsNullOrEmpty(KbNosyasyu) && !string.IsNullOrEmpty(CdNogyotai) && !string.IsNullOrEmpty(NoNoseiri))
+                {
+                    // 登録番号が全て存在する場合は、登録番号で検索
+                    resInfoList =
+                        l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            KjRikusim.Trim(),
+                            KbNosyasyu.Trim(),
+                            CdNogyotai.Trim(),
+                            NoNoseiri.Trim(),
+                            0                       // PC用で取得
+                            );
+                }
+                else if ((CdVcl != null && CdVcl != 0) && (CdCstmr != null && CdCstmr != 0))
+                {
+                    // 車両ID、顧客IDが存在する場合は、車両ID、顧客IDで検索
+                    resInfoList =
+                        l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            (decimal)CdVcl,
+                            (decimal)CdCstmr,
+                            0                       // PC用で取得   
+                            );
+
+                }
+
+                // 予約来店済みの場合も取得できるので、未来店のものに絞る
+                if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null)) != 0)
+                {
+                    //AF対応：当日1件目の予約内容を表示する
+                    //str = "有";
+                    var firstItem = resInfoList.Where(model => (model.CdStatus == "01" || model.CdStatus == null)).OrderBy(a => a.TmYotei).First();
+                    var resInfoListSorted = resInfoList.Where(model => ((model.CdStatus == "01" || model.CdStatus == null) && model.TmYotei == firstItem.TmYotei)).OrderBy(a => a.CdMokuteki);
+
+                    StringBuilder sbMoku = new StringBuilder();
+                    foreach (ReservationModel item in resInfoListSorted)
+                    {
+                        sbMoku.Append(item.MjMokup);
+                        sbMoku.Append("/");
+                    }
+                    sbMoku.Remove(sbMoku.Length - 1, 1);
+
+                    if (sbMoku.Length > 0)
+                    {
+                        strMokuteki = sbMoku.ToString();
+                    }
+
+                    strTime = string.Format("{0}"
+                           , string.IsNullOrWhiteSpace(firstItem.TmYotei) ? "" : firstItem.TmYotei.Insert(2, ":")
+                        );
+                }
+                StringBuilder sb = new StringBuilder();
+                sb.Append(strTime).Append("<div class=\"Ellipsis\">").Append(strMokuteki).Append("</div>");
+
+                return sb.ToString();
+            }
+        }
+
+        /// <summary>
         /// 来店予定時刻
         /// </summary>
         public string FgYoteiTime
