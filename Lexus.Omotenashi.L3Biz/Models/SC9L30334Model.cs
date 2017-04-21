@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334;
 using Lexus.Omotenashi.L3Biz.Common;
+using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
 
 
 namespace Lexus.Omotenashi.L3Biz.Models
@@ -203,59 +204,24 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.KnSiyomei = visitor.KnSiyomei;
                     data.KjSiyo = visitor.KjSiyo;
                     data.FgNew = visitor.FgNew;
-                    data.DispName = this.GetDispName(visitor.KnOkyakuse, visitor.KnOkyakume, visitor.KjOkyaku, visitor.KnSiyosei, visitor.KnSiyomei, visitor.KjSiyo, visitor.FgNew, visitor.KbOnaji);
+                    data.DispName = visitor.KjSiyo;
                     data.KjTanscmei = visitor.KjTanscmei;
                     data.MJSyamei = visitor.MjSyasyu;
                     data.MJColor = visitor.MjColor;
-                    data.MJSyasyu = !string.IsNullOrEmpty(data.MJSyamei) && !string.IsNullOrEmpty(data.MJColor) ? data.MJSyamei + " " + "(" + data.MJColor + ")" : "" ;
+                    data.MJSyasyu = data.MJSyamei;
+                    data.MJSyasyu = !string.IsNullOrEmpty(data.MJColor) ? data.MJSyasyu + " " + "(" + data.MJColor + ")" : data.MJSyasyu;
                     data.KjRikusim = visitor.KjRikusim;
                     data.KbnNouSyasyu = visitor.KbnNouSyasyu;
                     data.CdNoGyotai = visitor.CdNoGyotai;
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.MjNoToroku = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
-                    data.MjUmokuteki = visitor.MjUmokuteki;
+                    data.MjUmokuteki = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
                     data.DdTaiten = visitor.DdTaiten.ToString("H:mm");
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
             }
         }
-
-        private string GetDispName(string KnMeigise, string KnMeigime, string KjMeigi, string KnSiyosei, string KnSiyomei, string KjSiyo, string FgNew, string KbOnaji)
-        {
-            string dispName = "";
-
-            // 新規フラグが1：新規の場合
-            if (FgNew == "1")
-            {
-                dispName = KjMeigi;
-            }
-            else if (!String.IsNullOrEmpty(KjSiyo))   // 使用者漢字名が入力有
-            {
-                dispName = KjSiyo;
-            }
-            else if (!String.IsNullOrEmpty(KnSiyosei) || !String.IsNullOrEmpty(KnSiyomei))   // 使用者名カナが入力有
-            {
-                dispName = KnSiyosei;
-                dispName = !string.IsNullOrEmpty(KnSiyosei) ? dispName + " " + KnSiyomei : KnSiyomei;
-            }
-            else if (!String.IsNullOrEmpty(KjMeigi))  // お客様名漢字が入力有
-            {
-                dispName = KjMeigi;
-            }
-            else if (!String.IsNullOrEmpty(KnMeigise) || !String.IsNullOrEmpty(KnMeigime))   // お客様名カナが入力有
-            {
-                dispName = KnMeigise;
-                dispName = !string.IsNullOrEmpty(KnMeigise) ? dispName + " " + KnMeigime : KnMeigime;
-            }
-            else // その他
-            {
-                dispName = "";
-            }
-
-            return dispName;
-        }
-
         #endregion
 
     }

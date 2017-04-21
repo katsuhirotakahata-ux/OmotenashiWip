@@ -363,6 +363,7 @@
     <Content Include="Image\visitdate_select.png" />
     <Content Include="Image\visitdate_select_check.png" />
     <Content Include="Scripts\Common.js" />
+    <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery.cookie.js" />
     <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\OC9L00203.js" />
