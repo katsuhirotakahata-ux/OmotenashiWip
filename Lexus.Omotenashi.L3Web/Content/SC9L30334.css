@@ -13,6 +13,7 @@ thead.scrollHead,tbody.scrollBody {
 
 tbody.scrollBody {
     overflow-y: auto;
+    overflow-x: hidden;
     height: 744px;
 }
 
@@ -130,6 +131,8 @@ tbody.scrollBody {
 	width: 100%;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
+    width: 1828px;
+    display: block;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table th {
 	font-size: 26px;
@@ -207,6 +210,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: default;
 }
 
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-left_active {
@@ -221,6 +225,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
 }
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right {
 	float: right;
@@ -234,6 +239,7 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: default;
 }
 #chip-customer-info-board-box02 #detailsbox-btn .btn-box-right_active {
 	float: right;
@@ -247,4 +253,77 @@ tbody.scrollBody {
 	background-repeat: no-repeat;
 	text-align: center;
 	text-shadow: 1px 1px 1px rgba(0, 98, 151, 0.75);
+    cursor: pointer;
 }
+
+
+
+
+/* ダイアログ */
+#L3-confirm-dialog {
+    color: white;
+    text-align:center;
+}
+
+.L3-dialog-frame {
+    border: solid 2px white;
+    background: rgba(114,114,114,1);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.L3-dialog-frame .ui-dialog-titlebar {
+    border: none;
+    color: white;
+
+    background: rgba(114,114,114,1);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.L3-dialog-frame .ui-dialog-content {
+    margin-top: 20px;
+}
+
+
+.L3-dialog-frame .ui-dialog-buttonpane {
+    background: rgba(0,0,0,0);
+    border: none;
+}
+
+.L3-dialog-frame .ui-dialog-buttonset .ui-button,
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:hover {
+    border: solid 1px rgba(0,121,196,1);
+    color: white;
+    background: radial-gradient(farthest-side ellipse at center top, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+    font-size: 15px;
+    width: 100px;
+    height: 45px;
+
+}
+
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:hover,
+.L3-dialog-frame .ui-dialog-buttonset .ui-button:active {
+    color: #f99;
+    cursor:pointer;
+}
+
+.L3-dialog-frame .ui-dialog-titlebar-close {
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+    background: rgba(64,64,64,1);
+    border: 2px solid #fff;
+    border-radius: 25px;
+    width: 28px;
+    height: 28px;
+}
+
+.L3-dialog-frame .ui-button .ui-icon {
+    background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}
+
+
+

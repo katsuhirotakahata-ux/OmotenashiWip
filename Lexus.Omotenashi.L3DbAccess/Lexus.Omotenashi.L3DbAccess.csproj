@@ -71,6 +71,7 @@
     <Compile Include="DTO\SC9L30332_DTO.cs" />
     <Compile Include="DTO\SC9L30333_DTO.cs" />
     <Compile Include="DTO\SC9L30334_DTO.cs" />
+    <Compile Include="DTO\SC9L30341_DTO.cs" />
     <Compile Include="DTO\Transaction\PrinterQueueT_DTO.cs" />
     <Compile Include="DTO\Transaction\StaffScheduleT_DTO.cs" />
     <Compile Include="DTO\Transaction\TeicyaActualHistoryT_DTO.cs" />
@@ -96,6 +97,7 @@
     <Compile Include="Interface\Views\ISC9L30332Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30333Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30334Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30341Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Repository.cs" />
@@ -120,6 +122,7 @@
     <Compile Include="Repository\Views\SC9L30332Repository.cs" />
     <Compile Include="Repository\Views\SC9L30333Repository.cs" />
     <Compile Include="Repository\Views\SC9L30334Repository.cs" />
+    <Compile Include="Repository\Views\SC9L30341Repository.cs" />
     <Compile Include="Repository\VisitorRepository.cs" />
     <Compile Include="Repository\WebService\IC9L30326Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30327Repository.cs" />

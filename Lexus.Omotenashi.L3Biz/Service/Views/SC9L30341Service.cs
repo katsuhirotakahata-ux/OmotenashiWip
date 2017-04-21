@@ -1,0 +1,264 @@
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L3Biz.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
+using Lexus.Omotenashi.L3DbAccess.Interface.Views;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+
+namespace Lexus.Omotenashi.L3Biz.Service
+{
+    public partial class L3ServiceContext : BaseServiceContext
+    {
+        private ISC9L30341Service _SC9L30341 = null;
+
+        public ISC9L30341Service SC9L30341
+        {
+            get { return _SC9L30341 ?? (_SC9L30341 = new SC9L30341Service((L3ServiceContext)this)); }
+        }
+    }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Service.Views
+{
+    /// <summary>
+    /// お客様行先管理画面(退店客リストタブ)
+    /// </summary>
+    public class SC9L30341Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30341Service
+    {
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public SC9L30341Service(L3ServiceContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private readonly string FUNC_ID = "SC9L30341";
+        #endregion
+
+        #region メンバ変数
+
+
+        #endregion
+
+        #region 共通処理
+
+        #endregion
+
+
+        #region メソッド
+        /// <summary>
+        /// 退店情報取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns></returns>
+        public SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
+            {
+                throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdKaisya)");
+            }
+            // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+            {
+                throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
+            }
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
+            List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo);
+
+            SC9L30341Model ResultData = new SC9L30341Model();
+            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
+            ResultData.Result = ReturnCode.SUCCESS;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ResultData;
+        }
+
+        /// <summary>
+        /// 洗車No取得処理
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
+        public decimal GetFreeWash(CommonParameter cp, decimal rttId)
+        {
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            if (dto == null)
+            {
+                return -1;
+            }
+            else
+            {
+                return dto.NoWash;
+            }
+        }
+
+        /// <summary>
+        /// 洗車枠キャンセル
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <returns></returns>
+        public int CancelWash(CommonParameter cp, decimal rttId)
+        {
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
+        }
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="ro">退店登録クラス</param>
+        /// <returns>処理結果</returns>
+        public int RegistOutside(CommonParameter cp, RegistOutside ro)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var ret = ServiceContext.visitorTenpoOut.Set(cp, ro);
+            if (ret == ReturnCode.SUCCESS)
+            {
+                return ReturnCode.SUCCESS;
+            }
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// 外出戻り客　エリア移動
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="va">外出戻り客情報</param>
+        /// <returns>処理結果</returns>
+        public int ReturnVisitor(CommonParameter cp, VisitorAreaInfo va)
+        {
+            CommonKey ck = new CommonKey();
+            ck.KaisyaCd = cp.cdKaisya;
+            ck.TenpoCd = cp.cdTenpo;
+
+            cp.TraceProgress("MoveVisitorSet");
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 戻り先エリア取得
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="va">外出戻り客情報</param>
+        /// <returns>処理結果</returns>
+        public OutTAreaCode GetReturnTAreaCd(CommonParameter cp, string tAreaCd)
+        {
+            OutTAreaCode outTenpoData = new OutTAreaCode();
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReturnTAreaCd"));
+            SC9L30341_TENPO_OUT_DTO outTenpoDTO = this.DbContext.SC9L30341.GetReturnTAreaCd(cp.cdKaisya, cp.cdTenpo, tAreaCd);
+
+            outTenpoData.CdTArea = outTenpoDTO.CdTArea;
+            outTenpoData.CdTFloor = outTenpoDTO.CdTFloor;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return outTenpoData;
+        }
+
+        /// <summary>
+        /// PUSH通知番号の取得
+        /// </summary>
+        /// <returns></returns>
+        public Dictionary<string, string> GetPushNofityNo()
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            Dictionary<string, string> ret = new Dictionary<string, string>();
+
+            //　退店通知
+            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); 
+
+            // 来店受付
+            ret.Add(PushNotify.ID.VISITOR_RECEPTION.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
+
+            // 人エリア移動
+            ret.Add(PushNotify.ID.VISITOR_TENPO_POSITION.ToInt32().ToString(), PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToString());
+
+            // 作業状況通知
+            ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
+
+            // 洗車待ち
+            ret.Add(PushNotify.ID.VISTOR_CARWASH_WAIT.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 洗車中
+            ret.Add(PushNotify.ID.VISTOR_CARWASH_START.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 洗車完了
+            ret.Add(PushNotify.ID.VISTOR_CARWASH_COMPLETE.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 拭上待ち
+            ret.Add(PushNotify.ID.VISTOR_WIPEUP_WAIT.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 拭上中
+            ret.Add(PushNotify.ID.VISTOR_WIPEUP_START.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 拭上完了
+            ret.Add(PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 来店目的変更
+            ret.Add(PushNotify.ID.CHANGE_PURPOSE.ToInt32().ToString(), PushNotify.ID.CHANGE_PURPOSE.ToString());
+
+            // 本人変更
+            ret.Add(PushNotify.ID.VISITOR_MODIFY_PERSON.ToInt32().ToString(), PushNotify.ID.VISITOR_MODIFY_PERSON.ToString());
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+
+        /// <summary>
+        /// 外出エリアのエリアコード、フロアコード取得
+        /// </summary>
+        /// <returns></returns>
+        public OutTAreaCode GetOutTenpo(CommonParameter cp) 
+        {
+            OutTAreaCode outTenpoData = new OutTAreaCode();
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetOutTenpo"));
+            SC9L30341_TENPO_OUT_DTO outTenpoDTO = this.DbContext.SC9L30341.GetOutTenpo(cp.cdKaisya, cp.cdTenpo);
+
+            outTenpoData.CdTArea = outTenpoDTO.CdTArea;
+            outTenpoData.CdTFloor = outTenpoDTO.CdTFloor;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+
+            return outTenpoData;
+        }
+
+        #endregion
+    }
+}
