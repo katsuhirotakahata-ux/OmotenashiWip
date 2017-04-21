@@ -208,8 +208,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var ret = 0;
 
-            //予定リストから来店目的情報ワークへコピー
-            ret = DbContext.VisitPurposeInfo.CopyBookToVisitPurposeData(CdYoyaku);
+            if (CdYoyaku != 0)
+            {
+                //洗車来店予約がある場合、予定リストから来店目的情報ワークへコピー
+                ret = DbContext.VisitPurposeInfo.CopyBookToVisitPurposeData(CdYoyaku);
+            }
+            else
+            {
+                // 予約がない場合、洗車情報の登録のみ実施
+                ret = 1;
+            }
 
             if (ret > 0)
             {
