@@ -1,0 +1,260 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Globalization;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L0Biz.Util;
+using CD_MOKUTEKI = Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI;
+using CD_MAINTSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_MAINTSTAT;
+using CD_WASHSTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WASHSTAT;
+using CD_WIPESTAT = Lexus.Omotenashi.Common.Constant.L3Constant.DB.CD_WIPESTAT;
+
+namespace Lexus.Omotenashi.L3Biz.Models
+{
+    /// <summary>
+    /// お客様行先管理画面(退店客リストタブ)モデル
+    /// </summary>
+    public class SC9L30341Model
+    {
+        #region 変数
+
+        /// <summary>
+        /// 処理結果
+        /// </summary>
+        public int Result { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 退店チップ情報
+        /// </summary>
+        public TaitenCustomers[] taitenCustomers { get; set; }
+
+        #endregion
+
+
+
+        /// <summary>
+        /// 退店チップ情報
+        /// </summary>
+        public class TaitenCustomers
+        {
+            /// <summary>
+            /// 来店通知ID
+            /// </summary>
+            public decimal CdRtt { get; set; }
+
+            /// <summary>
+            /// チップNo
+            /// </summary>
+            public decimal NoRchip { get; set; }
+
+            /// <summary>
+            /// 顧客ID
+            /// </summary>
+            public decimal CdCstmr { get; set; }
+
+            /// <summary>
+            /// 戻り年月日
+            /// </summary>
+            public string DtUModori { get; set; }
+
+            /// <summary>
+            /// 使用者名漢字
+            /// </summary>
+            public string KjSiyo { get; set; }
+
+            /// <summary>
+            /// 使用者カナ姓
+            /// </summary>
+            public string KnSiyosei { get; set; }
+
+            /// <summary>
+            /// 使用者カナ名
+            /// </summary>
+            public string KnSiyomei { get; set; }
+
+            /// <summary>
+            /// 表示用お名前
+            /// </summary>
+            public string DispName { get; set; }
+
+            /// <summary>
+            /// 担当SC社員名
+            /// </summary>
+            public string KjTanscmei { get; set; }
+
+            /// <summary>
+            /// 車名
+            /// </summary>
+            public string MJSyamei { get; set; }
+
+            /// <summary>
+            /// 色
+            /// </summary>
+            public string MJColor { get; set; }
+
+            /// <summary>
+            /// 車種
+            /// </summary>
+            public string MJSyasyu { get; set; }
+
+            /// <summary>
+            /// 陸支名称
+            /// </summary>
+            public string KjRikusim { get; set; }
+
+            /// <summary>
+            /// 陸支車種区分
+            /// </summary>
+            public string KbnNouSyasyu { get; set; }
+
+            /// <summary>
+            /// 業態コード
+            /// </summary>
+            public string CdNoGyotai { get; set; }
+
+            /// <summary>
+            /// 整理ナンバー
+            /// </summary>
+            public string NoNoseiri { get; set; }
+
+            /// <summary>
+            /// 登録番号
+            /// </summary>
+            public string MjNoToroku { get; set; }
+
+            /// <summary>
+            /// 来店目的
+            /// </summary>
+            public string MjUmokuteki { get; set; }
+
+            /// <summary>
+            /// 作業状況
+            /// </summary>
+            public string MjSttsWork { get; set; }
+
+            /// <summary>
+            /// 初期行先エリアコード
+            /// </summary>
+            public string CdTAreaShoki { get; set; }
+
+            /// <summary>
+            /// 戻り時フロアコード
+            /// </summary>
+            public string CdTFloor { get; set; }
+
+            /// <summary>
+            /// 遅延ﾌﾗｸﾞ
+            /// </summary>
+            public string flgTien { get; set; }
+        }
+
+        /// <summary>
+        /// エラーメッセージ(ローカル用)
+        /// </summary>
+        public Dictionary<string, string> errMsg { get; set; }
+
+
+        #region メソッド
+        /// <summary>
+        /// パラメータを設定
+        /// </summary>
+        public void setParameter(string kaisyaCd, string tenpoCd, List<SC9L30341_Visitor_DTO> visitorDTO)
+        {
+            CdKaisya = kaisyaCd;
+            CdTenpo = tenpoCd;
+
+
+            List<TaitenCustomers> tList = new List<TaitenCustomers>();
+            if (visitorDTO != null && visitorDTO.Count > 0)
+            {
+                foreach (var visitor in visitorDTO)
+                {
+                    TaitenCustomers data = new TaitenCustomers();
+
+                    DateTime? DtUmotoriWork = Util.ConvDbDate(visitor.DdUModori, visitor.TMUmodori);
+                    DateTime DTUmotori = new DateTime();
+                    if(DtUmotoriWork != null)
+                    {
+                        DTUmotori = (DateTime)DtUmotoriWork;
+                    }
+
+                    data.CdRtt        = visitor.CdRtt;
+                    data.NoRchip      = visitor.NoRchip;
+                    data.CdCstmr      = visitor.CdCstmr;
+
+                    data.DtUModori    = DtUmotoriWork == null ? ""
+                                      : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) ? DTUmotori.ToString("H:mm")
+                                      : DTUmotori.ToString("M/dd");
+                    data.KnSiyosei    = visitor.KnSiyosei;
+                    data.KnSiyomei    = visitor.KnSiyomei;
+                    data.KjSiyo       = visitor.KjSiyo;
+                    data.DispName     = visitor.KjSiyo;
+                    data.KjTanscmei   = visitor.KjTanscmei;
+                    data.MJSyamei     = visitor.MjSyasyu;
+                    data.MJColor      = visitor.MjColor;
+                    data.MJSyasyu     = data.MJSyamei;
+                    data.MJSyasyu     = !string.IsNullOrEmpty(data.MJColor) ? data.MJSyasyu + " " + "(" + data.MJColor + ")" : data.MJSyasyu;
+                    data.KjRikusim    = visitor.KjRikusim;
+                    data.KbnNouSyasyu = visitor.KbnNouSyasyu;
+                    data.CdNoGyotai   = visitor.CdNoGyotai;
+                    data.NoNoseiri    = visitor.NoNoseiri;
+                    data.MjNoToroku   = visitor.KjRikusim + " " + visitor.KbnNouSyasyu + " " + visitor.CdNoGyotai + " " + visitor.NoNoseiri;
+                    data.MjUmokuteki  = visitor.CdUmokuteki == CD_MOKUTEKI.NOTHING ? "" : visitor.MjUmokuteki;
+                    data.CdTAreaShoki = visitor.CdTAreaShoki;
+                    data.CdTFloor     = visitor.CdTFloor;
+
+                    DateTime? DtHYotei = Util.ConvDbDate(visitor.DdHYotei, visitor.TmHYotei);
+
+                    data.MjSttsWork    = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "作業遅延"
+                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE) ? "作業遅延"
+                                       : ConvUtil.GetJissekiWorkStatusText(visitor.CdUmokuteki, visitor.CdMntStts, visitor.CdWashStts, visitor.CdWipeStts);
+
+                    data.flgTien       = (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.SERVICE) && (visitor.CdMntStts != CD_MAINTSTAT.COMPLETE) ? "1"
+                                       : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE)    ? "1"
+                                       : "0";
+
+                    data.MjSttsWork    = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
+
+
+                    tList.Add(data);
+                }
+                taitenCustomers = tList.ToArray();
+            }
+        }
+        #endregion
+
+    }
+
+    /// <summary>
+    /// 外出エリア情報
+    /// </summary>
+    public class OutTAreaCode
+    {
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// フロアコード
+        /// </summary>
+        public string CdTFloor { get; set; }
+    }
+
+
+}

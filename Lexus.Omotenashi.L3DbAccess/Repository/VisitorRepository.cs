@@ -463,5 +463,48 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     return null;
             }
         }
+
+
+
+        /// <summary>
+        /// 外出のエリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public IEnumerable<TenpoAreaM_DTO> GetOutTAreaCode(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @" -- 外出エリアコード(AC9L30312)                  
+                            SELECT L301M.CD_TAREA,                       
+                                    L301M.CD_TFLOOR                       
+                            FROM TVWL301M L301M                        
+                        WHERE                                          
+                                L301M.CD_KAISYA = :CD_KAISYA             
+                            AND L301M.CD_TENPO  = :CD_TENPO              
+                            AND L301M.KB_TAREA  = :KB_TAREA      
+                        ";
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":KB_TAREA", L3Constant.DB.KB_TAREA.TENPO_OUT);
+                Fill(dt, cmd);
+
+                var result = new List<TenpoAreaM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+                
+
+                if (0 == dt.Rows.Count)
+                    return null;
+
+                if (dt.Rows[0][0] == DBNull.Value)
+                    return null;
+
+                return result;
+            }
+        }
     }
 }
