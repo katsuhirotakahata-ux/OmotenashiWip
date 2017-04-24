@@ -490,7 +490,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店目的情報を取得
             List<PurposeModel> purposeList = GetPurposeList(0, cdRtt);
 
-            if (IsCarWashReservation(purposeList))
+            if (purposeList.Count == 0 || IsCarWashReservation(purposeList))
             {
                 // 変更前の目的が洗車を含む場合、処理終了
                 return;
