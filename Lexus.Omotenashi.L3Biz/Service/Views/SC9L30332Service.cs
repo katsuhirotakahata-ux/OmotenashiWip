@@ -79,15 +79,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // レイアウト設定取得
             param.TraceProgress("SC9L30332:GetLayout");
-<<<<<<< HEAD
             List<LAYOUT_DTO> LayoutDto = this.DbContext.SC9L30332.GetLayout(param.cdKaisya, param.cdTenpo, "0");
             for (int i = 0; i < LayoutDto.Count && i < 7 ; i++)
                 model.setLayoutInfo(LayoutDto[i]);
-=======
-            List<LAYOUT_DTO> LayoutDto = this.DbContext.SC9L30332.GetLayout(param.cdKaisya, param.cdTenpo, "0");
-            for (int i = 0; i < LayoutDto.Count && i < 7 ; i++)
-                model.setLayoutInfo(LayoutDto[i]);
->>>>>>> b6d6bd3991622993b3a30b73d4769053b6bcde2c
 
             // 外出エリア有フラグを設定
             model.IsOutArea = "0";
@@ -485,11 +479,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 wStaff.id = s.CdSyain ?? string.Empty;
                 wStaff.name = s.KjSyainMei ?? string.Empty;
-<<<<<<< HEAD
                 wStaff.category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim();
-=======
-                wStaff.category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim();
->>>>>>> b6d6bd3991622993b3a30b73d4769053b6bcde2c
                 wStaff.groupId = s.SyainGroupId;               // 社員のグループＩＤ
                 wStaff.backGroundColor = s.kbColor;
                 wStaff.categoryName = s.MjAction;
