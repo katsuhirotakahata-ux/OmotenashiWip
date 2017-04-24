@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public List<TFLOOR> tFloor { get; set; }
 
         /// <summary>
-        /// エリア情報
+        /// フロア情報
         /// </summary>
         public List<TAREA> tArea { get; set; }
 
@@ -239,10 +239,6 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// 社員名
         /// </summary>
         public string name { get; set; }
-        /// <summary>
-        /// 社員グループ
-        /// </summary>
-        public string groupId { get; set; }
         /// <summary>
         /// 区分
         /// </summary>

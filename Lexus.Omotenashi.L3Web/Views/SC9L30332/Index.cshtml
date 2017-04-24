@@ -80,39 +80,40 @@
 
 <div class="L30332_body">
     @{
-        const int MaxAreaCnt = 7;
+        
+        const int MaxAreaCnt = 8;
 
         int cnt = 0;                             // フロア結合数
         bool initFlg = false;                    // 初期エリア作成フラグ
         int eightAreaIdx = 0;
         string selTFloor = "";                   // 表示するフロア
-
+        
         if (Model.Layout.Count > 0)
         {      // レイアウト設定
             selTFloor = Model.Layout[0].cdTFloor;
         }
-
+        
         // 余白件数を取得
         string wTFloor = "";
         int SetTFloorCnt = 0;
-        for (int j = 0; j < Model.Layout.Count - 1; j++)
+        for (int j = 0; j < Model.Layout.Count -1; j++)
         {
-            if (wTFloor != Model.Layout[j].cdTFloor)
+            if (wTFloor != Model.Layout[j].cdTFloor) 
             {
                 SetTFloorCnt += 1;
                 wTFloor = Model.Layout[j].cdTFloor;
             }
         }
-
+        
         // 余白幅
-        int margin = (SetTFloorCnt - 1) * 12;
+        int margin = (SetTFloorCnt -1) * 12;
 
         // 1エリアに対して割り当てるmargin
         int OneAreaMargin = (int)(margin / SetTFloorCnt);
 
         // エリア結合幅パラメータ
-        int[] CmnAreaWidth = { 217, 448, 684, 917, 1156, 1393 };
-
+        int[] CmnAreaWidth = { 215, 450, 686, 922, 1152, 1392, 1630 };
+        
         // 汎用エリア 1～7を割り当てる
         for (int i = 0; i < Model.Layout.Count; i++)
         {
@@ -133,14 +134,14 @@
                 // 余白分プラス
                 iWidth += OneAreaMargin;
             }
-
+            
             string sWidth = iWidth.ToString() + "px;";
             if (initFlg == false)
             {
                 sWidth = sWidth + " margin-left:0.5%;";
                 initFlg = true;
             }
-
+            
             int j = 0;
             for (j = 0; j < Model.tFloor.Count; j++)
             {
@@ -237,23 +238,24 @@
                 </div>
             </div>
                 }
+
         </div>
-        
-        <!-- SCエリア -->
-        <div  
-            class="SCArea"  style="width:240px;" >
-            <div class="SCAreaBody">
-                <div id="ScAreaList" class="SCChipArea"></div>
-                <div class="ScScrollUp" style="display:none;">
-                    <img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
-                </div>
-                <div class="ScScrollDown" style="display:none;">
-                    <img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
-                </div>
-            </div>
-        </div>
-        
         }
+</div>
+
+<!-- SCエリア -->
+<div id="scArea">
+    <div id="btnScArea">
+        <!-- ボタン表示部 -->
+        <img id="BtnOpnerScArea" src="~/Image/SC9L30332/ScOpnerBtn1.png"  />
+    </div>
+    <div style="display:inline-block;">
+        <div id="ScTitle" >SC</div>
+        <div id="ScAreaList" style="display:none;"></div>
+        <div class="ScScrollUp"><img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
+        <div class="ScScrollDown"><img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
+    </div>
+</div>
 
 <div id="L30332-confirm-dialog" style="display: none; z-index: 999;">
     <p>コピーチップを統合しますか？</p>
