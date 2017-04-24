@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     break;
 
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_ANS:
-                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP:
+                //case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL:
 
                     // 再呈茶応対登録

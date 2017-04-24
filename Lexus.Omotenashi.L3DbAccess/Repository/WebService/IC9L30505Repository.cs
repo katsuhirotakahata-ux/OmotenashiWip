@@ -139,11 +139,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     sql.AppendLine("      , CD_TSIJISC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP)
-                {
-                    sql.AppendLine("      , FL_TSIJI = :NOT_HOKOKU ");
-                    command.Add(":NOT_HOKOKU", L3Constant.DB.KB_HOKOKU.NOT_HOKOKU);
-                }
                 else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL)
                 {
                     sql.AppendLine("      , CD_TSIJISC = NULL ");
