@@ -30,6 +30,7 @@ SC9L10101.Flag = 0;
 SC9L10101.noShowInterval = 0;
 SC9L10101.noShowIntervalUnit = 60000;
 SC9L10101.storageKeyShownReservationId = 'SC9L10101.storageKeyShownReservationId';
+SC9L10101.prefixReservationId = 'RID_';
 
 SC9L10101.load = function(date) {
   $('#divLoadingIcon').show();
@@ -1086,7 +1087,7 @@ SC9L10101.GetShownReservationId = function () {
 
     if (!shownReservationId) {
 
-        return { data: [] };
+        return { data: {} };
     }
 
     return JSON.parse(shownReservationId);
@@ -1098,6 +1099,8 @@ SC9L10101.GetShownReservationId = function () {
  * @return {bool} 格納されている場合はtrue、そうでない場合はfalse
  */
 SC9L10101.ExistsShownReservationId = function (reservationId) {
+
+    reservationId = SC9L10101.prefixReservationId + reservationId;
 
     var reservations = SC9L10101.GetShownReservationId();
 
@@ -1139,7 +1142,7 @@ SC9L10101.ExistsShownReservationIdByChip = function (chip) {
  */
 SC9L10101.AddShownReservationId = function (reservationId) {
 
-    console.log("SC9L10101.AddShownReservationId: " + reservationId);
+    reservationId = SC9L10101.prefixReservationId + reservationId;
 
     var reservations = SC9L10101.GetShownReservationId();
     
