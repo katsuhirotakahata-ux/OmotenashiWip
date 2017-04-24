@@ -168,10 +168,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             var dt = new DataTable();
             this.Fill(dt, command);
-            if (dt.Rows.Count != 1)
-            {
-                return null;
-            }
 
             var list = new List<ReservationDTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
@@ -244,6 +240,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             var dt = new DataTable();
             this.Fill(dt, command);
+
             if (dt.Rows.Count != 1)
             {
                 return null;

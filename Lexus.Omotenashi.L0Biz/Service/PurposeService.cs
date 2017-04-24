@@ -139,6 +139,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 来店情報
                 TVWL225TDTO notifyVisitDto = DbContext.PurposeRepository.GetPurposeFromRaiten(cdRtt);
 
+                if (notifyVisitDto == null)
+                {
+                    throw new ArgumentException("Invalid value of argument [cdRtt]");
+                }
+
                 if (!L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitDto.CdUkest))
                 {
                     // 目的編集（受付完了以前）
@@ -151,7 +156,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                    // 目的編集（受付完了以前）
+                    // 目的編集（受付完了後）
                     List<ReservationDTO> reservationList
                         = DbContext.PurposeRepository.GetPurposeFromReservationWhereCdRtt(cdRtt);
 
