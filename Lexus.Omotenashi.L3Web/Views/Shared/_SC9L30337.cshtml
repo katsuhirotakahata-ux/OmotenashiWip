@@ -33,15 +33,15 @@
     //{
     //    warningType = 3;
     //}
-    if ((Model.IsCheckCompletedInfo) && (!Model.IsCheckCompleted) && (Model.ScCodeCompleted == null) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((Model.IsCheckCompletedInfo) && (!Model.IsCheckCompleted) &&  (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
     {
         warningType = 1;
     }
-    else if ((Model.IsCheckDelayedInfo) && (!Model.IsCheckDelayed) && (Model.ScCodeDelayed == null) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    else if ((Model.IsCheckDelayedInfo) && (!Model.IsCheckDelayed)  && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
     {
         warningType = 2;
     }
-    else if ((Model.IsCheckTeaTimeInfo) && (!Model.IsCheckTeaTime) && (Model.ScCodeTea == null) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    else if ((Model.IsCheckTeaTimeInfo) && (!Model.IsCheckTeaTime)  && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
     {
         warningType = 3;
     }
@@ -137,7 +137,7 @@
             <span>同伴者</span>
         </div>
     </div>
-    <img class="L30337-imgCheck@(Model.IsCheckCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
+    <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
     <div class="L30337-divWarning@((0 < warningType && Model.IsWork) ? "" : " L30337-hidden")">
         <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
         <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>

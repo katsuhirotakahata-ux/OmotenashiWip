@@ -585,6 +585,7 @@ var L30332Const;
                         switch (reportKb) {
                             case 0:  // 作業完了
                             case 1:  // 作業遅延
+                            case 3:  // 作業完了(Watch)
                                 $.each(L30332.GetChipElementRtt(rtt), function (elm) {
                                     L30337.setCheckWarning(rtt, this.getAttribute('data-chip-no'), reportKb + 1);
                                 });

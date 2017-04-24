@@ -255,7 +255,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1          ");
             sql.AppendLine("            ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ               ");
             sql.AppendLine("     , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れフラグ           ");
-            sql.AppendLine("     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了フラグ           ");
+            sql.AppendLine("     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告区分         ");
             sql.AppendLine("     , L310T.FL_TSIJI    AS FL_TSIJI                        -- 再呈茶遅延通知フラグ     ");
             sql.AppendLine("     , L310T.CD_TSIJISC  AS CD_TSIJISC                      -- 再呈茶遅延応対社員コード ");
             sql.AppendLine("     , L307T.FL_WDELAYPH AS FL_WDELAYPH                     -- 作業遅延報告通知フラグ   ");
