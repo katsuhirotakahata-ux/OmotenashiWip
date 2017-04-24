@@ -426,6 +426,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return kbType;
         }
 
+        /// <summary>
+        /// 顧客IDを新規で採番
+        /// </summary>
+        /// <returns>顧客ID</returns>
+        public decimal GetCdCstmr()
+        {
+            return DbContext.OmotenashiKokyaku.GetCdCstmr();
+        }
+
         #endregion
 
         #region 非公開関数
