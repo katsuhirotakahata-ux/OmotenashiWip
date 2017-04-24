@@ -92,7 +92,15 @@ var app = {
                     case 2040:  // 目的編集通知
                     case 4240:  // 受付詳細情報変更通知
                     case 4040:  // 作業状況通知
-                    case 3460:  // 拭上完了通知
+
+                    case 3350:  // 洗車待ち
+                    case 3340:  // 洗車中
+                    case 3360:  // 洗車完了
+
+                    case 3450:  // 拭上待ち
+                    case 3440:  // 拭上中
+                    case 3460:  // 拭上完了
+
                         L30341Biz.GetData();
                         break;
                 }
@@ -357,7 +365,8 @@ var app = {
             同伴者動作モード（1:参照、2:編集）：modeD
             ご用命動作モード（1:参照、2:編集）：modeG
             申し送り作モード（1:参照、2:編集）：modeT
-            留意事項動作モード（1:参照、2:編集）：modeR        
+            留意事項動作モード（1:参照、2:編集）：modeR
+            呈茶実績動作モード（1:参照、2:編集）：modeC
          ----------------------------------------------------
          */
         dispVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
@@ -371,7 +380,7 @@ var app = {
             // 詳細画面を表示する
             SC9L00243.Show(cdRtt, chipNo,
                 location.href,
-                "1", "1", "2", "2", "2", "1",
+                "2", "2", "2", "2", "2", "2",
                 L30341Biz.detailLoadComp,
                 L30341Biz.detailRegist,
                 L30341Biz.detailCancel);

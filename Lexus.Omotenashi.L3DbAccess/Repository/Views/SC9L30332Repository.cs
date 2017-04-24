@@ -404,7 +404,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
         #endregion
 
-        #region "SC処理"
+        #region SC処理
         /// <summary>
         /// スタッフ情報取得
         /// </summary>
@@ -422,6 +422,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 sql.AppendLine("        L224V.CD_TENPO,         ");
                 sql.AppendLine("        L224V.CD_SYAIN,         ");
                 sql.AppendLine("        L224V.KJ_SYAINMEI,      ");
+                sql.AppendLine("        L224V.NO_GROUP AS SYAIN_GROUP, ");
                 sql.AppendLine("        SCHEDULE.DT_SCHEDULE,   ");
                 sql.AppendLine("        SCHEDULE.DT_SCHESTAT,   ");
                 sql.AppendLine("        SCHEDULE.DT_SCHEEND,    ");
@@ -467,7 +468,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     sql.AppendLine("   AND L224V.CD_SYAIN  = :CD_SYAIN  ");
                     cmd.Add(":CD_SYAIN", scCode);
                 }
-                sql.AppendLine(" ORDER BY L224V.NO_DISPODR , L224V.CD_SYAIN  ");
+                sql.AppendLine(" ORDER BY L224V.NO_GROUP , L224V.NO_DISPODR , L224V.CD_SYAIN  ");
 
                 cmd.CommandText = sql.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
