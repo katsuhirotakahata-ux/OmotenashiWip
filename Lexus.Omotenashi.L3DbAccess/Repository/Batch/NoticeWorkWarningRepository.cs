@@ -66,18 +66,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L240V.CD_STAFFTEN,
                             L240V.CD_UMOKUTEKI,
                             L240V.MJ_UMOKUTEKI,
-                            --CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)    
-                            --     WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
-                            --     WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
-                            --ELSE NULL END TOKKI,
-                            --L240V.MJ_RYUUI,
-                            --L240V.DT_YOYAKU,
-                            --L240V.TM_YOTEI,
                             L240V.DD_SGYOED,
                             L240V.TM_SGYOED,
-                            --L240V.DD_HKYOTEI,
-                            --L240V.TM_HKYOTEI,
-                            --L240V.MJ_MEM,
                             L310T.CD_TAREA,
                             L310T.NO_RCHIP,
                             L310T.DT_NTEICYA,
@@ -85,8 +75,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L301M.KB_TAREA,
                             L301M.MJ_TANAMEA,
                             L310T.CD_TABLENO,
-
-                            L306T.CD_STTSWORK,
+                            L313T.CD_MAINTSTAT,
+                            L313T.CD_WASHSTAT,
+                            L313T.CD_WIPESTAT,
                             CASE WHEN COMPANION.HISSU_SUM IS NULL OR 
                                       COMPANION.HISSU_SUM > 0 THEN 1          
                                  ELSE 0 END TEICYA_HUYO,
@@ -99,10 +90,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                          ON L240V.CD_RTT = L310T.CD_RTT
                         AND L240V.CD_KAISYA = L310T.CD_KAISYA
                         AND L240V.CD_TENPO = L310T.CD_TENPO
-                       LEFT JOIN TVWL306T L306T
-                         ON L240V.CD_RTT = L306T.CD_RTT
-                        AND L240V.CD_KAISYA = L306T.CD_KAISYA
-                        AND L240V.CD_TENPO = L306T.CD_TENPO
+                       LEFT JOIN TVWL313T L313T
+                         ON L240V.CD_RTT = L313T.CD_RTT
+                        AND L240V.CD_KAISYA = L313T.CD_KAISYA
+                        AND L240V.CD_TENPO = L313T.CD_TENPO
                        LEFT JOIN TVWL301M L301M
                          ON L310T.CD_KAISYA = L301M.CD_KAISYA
                         AND L310T.CD_TENPO = L301M.CD_TENPO

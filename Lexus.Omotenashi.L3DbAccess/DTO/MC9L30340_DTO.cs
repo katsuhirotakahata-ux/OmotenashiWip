@@ -176,11 +176,29 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("CD_TABLENO")]
         public string CdTableNo { get; set; }
 
+        ///// <summary>
+        ///// 作業ステータス
+        ///// </summary>
+        //[Column("CD_STTSWORK")]
+        //public string CdSttsWork { get; set; }
+
         /// <summary>
-        /// 作業ステータス
+        /// 整備ステータス
         /// </summary>
-        [Column("CD_STTSWORK")]
-        public string CdSttsWork { get; set; }
+        [Column("CD_MAINTSTAT")]
+        public string CdMntStts { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("CD_WASHSTAT")]
+        public string CdWashStts { get; set; }
+
+        /// <summary>
+        /// 拭上ステータス
+        /// </summary>
+        [Column("CD_WIPESTAT")]
+        public string CdWipeStts { get; set; }
 
         /// <summary>
         /// チップNO

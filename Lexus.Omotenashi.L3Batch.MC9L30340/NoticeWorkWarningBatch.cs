@@ -69,8 +69,7 @@ namespace Lexus.Omotenashi.L3Batch
                 cont.NoticeWorkWarning.Notice(commonParam);
                 
                 // コミット
-                //cont.Success();
-                cont.Abort();
+                cont.Success();
             }
             catch(Exception ex)
             {

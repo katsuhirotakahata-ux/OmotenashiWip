@@ -982,7 +982,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? API_CONST.KB_WORK_OTAI.WORKCOMP_WATCH :    // 作業完了
                           "-1";
 
-                    if (xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP)  // 作業完了応対完了時
+                    if (kbn == "-1")
                     {
                         // 顧客画面へ作業完了報告通知を送信する
                         Log.Info(" 顧客画面へ作業完了報告通知 開始");
