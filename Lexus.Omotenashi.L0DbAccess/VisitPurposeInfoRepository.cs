@@ -746,7 +746,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    V107.CD_YOYAKU  ");
                 sql.AppendLine("  , V107.CD_KAISYA  ");
                 sql.AppendLine("  , V107.CD_TENPO  ");
-                sql.AppendLine("  , V107.CD_CSTMR  ");
+                sql.AppendLine("  , NULL  "); //TODO: Oike お客さまコード いったんNULL
                 sql.AppendLine("  , V107.DT_RAITEN  ");
                 sql.AppendLine("  , NULL  ");
                 sql.AppendLine("  , NULL  ");
