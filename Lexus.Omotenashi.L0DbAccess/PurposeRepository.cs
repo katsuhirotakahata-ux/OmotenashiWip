@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.Common.DbUtil;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using System;
@@ -192,7 +193,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             string sql =
                 "SELECT CD_YOYAKU, CD_KAISYA, CD_TENPO, CD_CSTMR, CD_VCL, "
               + " DT_YOYAKU, TM_YOTEI, CD_MOKUTEKI, MJ_MOKUA, MJ_MOKUP, "
-              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM "
+              + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM, CD_STATUS "
               + "FROM TVWL101T "
               + "WHERE CD_KAISYA = :CD_KAISYA "
             + "AND CD_TENPO = :CD_TENPO "
@@ -741,6 +742,52 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_YOYAKU", cdYoyaku);
 
             this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 来店通知に予約IDが紐付られているか確認する
+        /// </summary>
+        /// <param name="cdYoyakuList">予約IDリスト</param>
+        /// <returns>0:来店通知なし 1:来店通知あり</returns>
+        public string IsRelatedCdYoyaku(List<string> cdYoyakuList)
+        {
+            String result = "0";
+
+            StringBuilder sql = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            DetailCommonHeaderDTO dto = new DetailCommonHeaderDTO();
+
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  CD_RTT ");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL225T T225 /* 来店通知 */");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("      T225.CD_UKEST IN ( :CD_UKEST1, :CD_UKEST2, :CD_UKEST3) ");
+            sql.Append("  AND T225.CD_YOYAKU IN (");
+
+            for (int i=0; i < cdYoyakuList.Count; i++)
+            {
+                sql.Append(":CD_YOYAKU").Append(i).Append(" ,");
+                command.Add(":CD_YOYAKU" + i, cdYoyakuList[i]);
+            }
+            sql.Remove(sql.Length - 1, 1);
+            sql.AppendLine(") ");
+
+            command.CommandText = sql.ToString();
+            command.Add(":CD_UKEST1", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+            command.Add(":CD_UKEST2", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+            command.Add(":CD_UKEST3", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                result = "1";
+            }
+
+            return result;
         }
     }
 }

@@ -47,6 +47,7 @@
     <Compile Include="Constant\L0Constant.cs" />
     <Compile Include="Constant\L2Constant.cs" />
     <Compile Include="Constant\L3Constant.cs" />
+    <Compile Include="Constant\L1Constant.cs" />
     <Compile Include="DbUtil\Attribute\ColumnAttribute.cs" />
     <Compile Include="DbUtil\BaseDbAccessContext.cs" />
     <Compile Include="DbUtil\BaseRepository.cs" />

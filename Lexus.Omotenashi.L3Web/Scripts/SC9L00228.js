@@ -514,11 +514,13 @@ SC9L00228.setPurposeData = function(purposeList) {
           firstClass = purposeClass;
           firstIndex = index;
       }
+      SC9L00228.showTab(purposeClass);
     }
   }
   if (firstClass) {
       SC9L00228.showPurposePanel(firstClass);
-      SC9L00228.setPurposeButton(firstIndex);
+      $("." + firstClass + "Tab").addClass("active");
+      SC9L00228.setTab(firstClass, "1");
   }
 };
 
@@ -720,12 +722,13 @@ SC9L00228.selectPurpose = function(purposeClass) {
             SC9L00228.DelMokutekiSortList(index);
             if (SC9L00228.getPurposePanel(purposeClass).is(":hidden")) {
                 var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
-                SC9L00228.setPurposeButton(displayIndex);
             } else {
                 var changetPurposeClass = SC9L00228.GetChangePurposeClass(index);
-                SC9L00228.setPurposeButton(SC9L00228.getPurposeIndex(changetPurposeClass));
                 SC9L00228.showPurposePanel(changetPurposeClass);
+                $(".detailsbox-info ul.tab li").removeClass("active");
+                $("." + changetPurposeClass + "Tab").addClass("active");
             }
+            SC9L00228.setTab(purposeClass, "2");
         });
       return;
     }
@@ -737,12 +740,13 @@ SC9L00228.selectPurpose = function(purposeClass) {
     SC9L00228.DelMokutekiSortList(index);
     if (SC9L00228.getPurposePanel(purposeClass).is(":hidden")) {
         var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
-        SC9L00228.setPurposeButton(displayIndex);
     }else{
         var changetPurposeClass = SC9L00228.GetChangePurposeClass(index);
-        SC9L00228.setPurposeButton(SC9L00228.getPurposeIndex(changetPurposeClass));
         SC9L00228.showPurposePanel(changetPurposeClass);
+        $(".detailsbox-info ul.tab li").removeClass("active");
+        $("." + changetPurposeClass + "Tab").addClass("active");
     }
+    SC9L00228.setTab(purposeClass, "2");
   } else {
     // 対象の選択
     //if (SC9L00228.isInputedPurposeDataAnother(purposeClass)) {
@@ -761,38 +765,40 @@ SC9L00228.selectPurpose = function(purposeClass) {
       var purposeLength = btn.parents("table").find(".active").length;
       var index = SC9L00228.getPurposeIndex(purposeClass);
       if (purposeLength > 1) {
-          SC9L00228.setPurposeButton(index);
       }
+      SC9L00228.setTab(purposeClass, "1");
       SC9L00228.mokutekiSortList.push(index);
       
       SC9L00228.showPurposePanel(purposeClass);
       SC9L00228.clearPurposeData(purposeClass);
+      $(".detailsbox-info ul.tab li").removeClass("active");
+      $("." + purposeClass + "Tab").addClass("active");
   }
 };
 
+SC9L00228.showTab = function (purposeClass) {
+    var tab = $('.' + purposeClass + "Tab");
+    tab.show();
+}
+SC9L00228.hideTab = function (purposeClass) {
+    var tab = $('.' + purposeClass + "Tab");
+    tab.hide();
+}
+
 /**
- * ボタンの設定
+ * Tabボタンの設定
  */
-SC9L00228.setPurposeButton = function (index) {
-    var prevBtn = false;
-    var nextBtn = false;
-    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
-        if (index > SC9L00228.mokutekiSortList[i]) {
-            prevBtn = true;
-        } else if (index < SC9L00228.mokutekiSortList[i]) {
-            nextBtn = true;
-        }
+SC9L00228.setTab = function (purposeClass,type) {
+    var btn = SC9L00228.getPurposeButton(purposeClass);
+    if (type == "1") {
+        SC9L00228.showTab(purposeClass);
+    } else if (type == "2") {
+        SC9L00228.hideTab(purposeClass);
     }
-    if (prevBtn) {
-        $(".purpose-info-button-prev").show();
-    } else {
-        $(".purpose-info-button-prev").hide();
-    }
-    if (nextBtn) {
-        $(".purpose-info-button-next").show();
-    } else {
-        $(".purpose-info-button-next").hide();
-    }
+    var w = 905;
+    var purposeLength = btn.parents("table").find(".active").length;
+    w = (w - (purposeLength - 1) * 11) / purposeLength;
+    $(".detailsbox-info ul.tab li").css("width", w + "px");
 }
 
 /**
@@ -856,36 +862,15 @@ SC9L00228.GetDisplayPurposeClass = function () {
     }
 }
 
-
-// 左ボタン押下
-SC9L00228.purposePrevClick = function () {
-    var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
-    var prevIndex = displayIndex;
-    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
-        if (displayIndex > SC9L00228.mokutekiSortList[i]) {
-            if (prevIndex < SC9L00228.mokutekiSortList[i] || prevIndex == displayIndex) {
-                prevIndex = SC9L00228.mokutekiSortList[i];
-            }
-        }
+// Tab押下
+SC9L00228.purposeClick = function (obj) {
+    if (!$(obj).hasClass("active")) {
+        var purposeClass = $(obj)[0].className.replace("Tab", "");
+        $(".detailsbox-info ul.tab li").removeClass("active");
+        $(obj).addClass("active");
+        SC9L00228.showPurposePanel(purposeClass);
     }
-    SC9L00228.setPurposeButton(prevIndex);
-    SC9L00228.showPurposePanel(SC9L00228.purposeClassList[prevIndex]);
-};
-
-// 右ボタン押下
-SC9L00228.purposeNextClick = function () {
-    var displayIndex = SC9L00228.getPurposeIndex(SC9L00228.GetDisplayPurposeClass());
-    var nextIndex = displayIndex;
-    for (var i = 0; i < SC9L00228.mokutekiSortList.length; i++) {
-        if (displayIndex < SC9L00228.mokutekiSortList[i]) {
-            if (nextIndex > SC9L00228.mokutekiSortList[i] || nextIndex == displayIndex) {
-                nextIndex = SC9L00228.mokutekiSortList[i];
-            }
-        }
-    }
-    SC9L00228.setPurposeButton(nextIndex);
-    SC9L00228.showPurposePanel(SC9L00228.purposeClassList[nextIndex]);
-};
+}
 
 /**
  * 来店目的データが入力されているか判定します。
@@ -1471,7 +1456,7 @@ SC9L00228.getPurposeDataOpportunity = function() {
  */
 SC9L00228.isInputedPurposeDataOpportunity = function() {
   // メモ入力判定
-    if ($('.carNameInfo li,.carGradeInfo li,.carColorInfo li').hasClass("selected")) {
+    if ($('.infoCar table tr').length > 0) {
     return true;
   }
   return false;
@@ -2268,14 +2253,9 @@ $(function() {
       SC9L00228.opportunityAddBtnClick();
   });
 
-    // 左ボタン押下
-  $('.purpose-info-button-prev').click(function () {
-      SC9L00228.purposePrevClick();
-  });
-
-    // 右ボタン押下
-  $('.purpose-info-button-next').click(function () {
-      SC9L00228.purposeNextClick();
+    // Tab押下
+  $('.detailsbox-info ul.tab li').click(function () {
+      SC9L00228.purposeClick(this);
   });
 
   // 登録
