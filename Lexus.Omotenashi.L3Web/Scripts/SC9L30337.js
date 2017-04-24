@@ -309,8 +309,8 @@ var L30337Const;
             // 作業状況をチェックする
             if (attr.IsWork) {
                 // 作業完了.
-                if (attr.completed) {
-                //if (attr.isCheckCompletedInfo) {
+                //if (attr.completed) {
+                if (attr.isCheckCompletedInfo) {
 
                     if ((attr.endTime != null) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime())) {
 
@@ -320,7 +320,7 @@ var L30337Const;
                         L30337.addClass(spnDelayed, 'L30337-hidden');
                         L30337.addClass(spnTeaTime, 'L30337-hidden');
                         return;
-                    } else if (attr.checkCompleted) {
+                    } else if (attr.completed) {
 
                         // 作業完了アイコン表示.
                         L30337.removeClass(warning.siblings('.L30337-imgCheck'), 'L30337-hidden');
