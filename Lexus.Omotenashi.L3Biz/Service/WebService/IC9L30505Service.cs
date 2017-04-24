@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_CANCEL:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_ANS:
-                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP:
+                //case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP:
                 case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL:
 
                     // 作業完了応対登録
