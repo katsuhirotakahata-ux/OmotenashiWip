@@ -192,9 +192,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 //名称短縮
-                update.KjOkyakum = ChangeUtility.ChangecompanyName(update.KjOkyakum);
-                update.KnOkyakuse = ChangeUtility.ChangecompanyName(update.KnOkyakuse);
-                update.KnOkyakume = ChangeUtility.ChangecompanyName(update.KnOkyakume);
+                update.KjOkyakum = ChangeUtility.ChangecompanyName(update.KjOkyakum).Trim();
+                update.KnOkyakuse = ChangeUtility.ChangecompanyName(update.KnOkyakuse).Trim();
+                update.KnOkyakume = ChangeUtility.ChangecompanyName(update.KnOkyakume).Trim();
 
                 //おもてなし_顧客基本の検索
                 update.CdCstmr = this.DbContext.OmotenashiKokyaku.IsHasTVWL013T(CdVcl, CdCstmr);
@@ -225,6 +225,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
+                decimal dbKanrenCstmr = this.DbContext.OmotenashiKokyaku.IsHasTVWL013T(CdVcl, CdCstmr);
+
+                // お客様名と、使用者名が同じなのに
+                // 顧客IDと、関連顧客IDが不一致のレコードが存在する場合
+                if (dbKanrenCstmr != 0)
+                {
+                    //顧客関連性を削除して登録
+                    this.DbContext.OmotenashiKokyaku.DeleteTVWL013T(CdVcl, CdCstmr);
+                    this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, CdCstmr);
+                }
+
                 //それ以外
                 result = null;
             }

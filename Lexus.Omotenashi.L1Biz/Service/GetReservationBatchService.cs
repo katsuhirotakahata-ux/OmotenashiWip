@@ -694,7 +694,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             OmotenashiKokyakuModel siyosya = new OmotenashiKokyakuModel(); 
             if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
             {
-                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
+                // お客様名漢字
+                string kjOkyakum1 = dto.KJOKYAKUM1 ?? string.Empty;
+                string kjOkyakum2 = dto.KJOKYAKUM2 ?? string.Empty;
+
+                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, kjOkyakum1, kjOkyakum2, update.MjSiyosya);
             }
             if (siyosya != null){
                 update.MjSiyosya = siyosya.KjOkyakum;
