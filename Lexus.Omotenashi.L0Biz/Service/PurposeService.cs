@@ -519,6 +519,62 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
         }
 
+        /// <summary>
+        /// 編集可能かどうかを確認する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrCd">顧客コード</param>
+        /// <param name="vclCd">車両コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="yoteiTm">予約時刻</param>
+        /// <returns></returns>
+        public string CheckEdit(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm)
+        {
+
+            // 返り値
+            string result = "OK";
+
+            // 予約の取得
+            var yoyakuList = DbContext.PurposeRepository.GetPurposeFromReservation(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
+
+            if (yoyakuList.Count() > 0)
+            {
+                if (L1Constant.TVWL101TConst.CD_STATUS.NonVisit.Equals(yoyakuList[0].CdStatus)) // 未来店
+                {
+                    List<string> cdYoyakuList = new List<string>();
+
+                    foreach (var yoyaku in yoyakuList)
+                    {
+                        cdYoyakuList.Add(yoyaku.CdYoyaku);
+                    }
+
+                    // 予約IDから来店通知に紐付られているかを確認し、
+                    // 紐付られていたら編集不可のメッセージを返す
+                    string related = DbContext.PurposeRepository.IsRelatedCdYoyaku(cdYoyakuList);
+
+                    if ("1".Equals(related))
+                    {
+                        result = "MSG00227001";
+                    }
+                }
+                else if (L1Constant.TVWL101TConst.CD_STATUS.ComingStore.Equals(yoyakuList[0].CdStatus)) // 来店中
+                {
+                    // 来店中は編集不可
+                    result = "MSG00227002";
+
+                }
+                else if (L1Constant.TVWL101TConst.CD_STATUS.Leaving.Equals(yoyakuList[0].CdStatus)) // 退店済
+                {
+                    // 退店済は編集不可
+                    result = "MSG00227003";
+                }
+            }
+
+            return result;
+        }
+
+
         #endregion
 
         #region 非公開関数

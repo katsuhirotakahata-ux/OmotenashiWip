@@ -143,5 +143,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdYoyaku">予約ID</param>
         /// <returns></returns>
         void DeleteSyoudanNaiyou(decimal cdYoyaku);
+
+        /// <summary>
+        /// 来店通知に予約IDが紐付られているか確認する
+        /// </summary>
+        /// <param name="cdYoyakuList">予約IDリスト</param>
+        /// <returns>0:来店通知なし 1:来店通知あり</returns>
+        string IsRelatedCdYoyaku(List<string> cdYoyakuList);
     }
 }
