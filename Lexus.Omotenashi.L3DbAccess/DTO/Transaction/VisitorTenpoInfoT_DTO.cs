@@ -50,11 +50,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
 
         #endregion
 
-        public VisitorTenpoInfoT_DTO()
-            : base("TVWL310T", string.Empty, string.Empty)
-        {
-        }
-
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -96,7 +91,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 顧客ID
         /// </summary>
         [Column(CD_CSTMR)]
-        public decimal CdCustomer { get; set; }
+        public int CdCustomer { get; set; }
 
         /// <summary>
         /// チップ区分

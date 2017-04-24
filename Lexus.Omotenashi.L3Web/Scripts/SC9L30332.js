@@ -411,8 +411,6 @@ var L30332Const;
                     case 2030:  // 来店受付通知
                         var tFloor = elm.para.tFloorCd;
                         L30332Biz.GetTFloorCstmrInfo(tFloor);
-
-                        L30336.load()
                         break;
                     case 3460:  // 拭上完了通知
 
@@ -472,8 +470,6 @@ var L30332Const;
                             // 移動先フロアを更新
                             L30332Biz.GetTFloorCstmrInfo(dstTFloor);
                         }
-
-                        L30336.load()
                         break;
                     case 4040:  // 作業状況通知
 

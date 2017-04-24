@@ -109,6 +109,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (tOutArea.Count > 0)
                 model.OutArea = tOutArea[0];
 
+            // タブ情報取得
+            param.TraceProgress("SC9L30332:GetTabMaster");
+            model.Tab = this.ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, param);
+
             return model;
         }
         #endregion

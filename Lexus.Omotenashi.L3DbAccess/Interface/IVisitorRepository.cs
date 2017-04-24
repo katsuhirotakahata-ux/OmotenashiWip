@@ -113,14 +113,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <returns></returns>
         IEnumerable<TenpoAreaM_DTO> GetOutTAreaCode(string kaisyaCd, string tenpoCd);
 
-        /// <summary>
-        /// フロア内の人数を取得
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="floorCd"></param>
-        /// <param name="onlyMain"></param>
-        /// <returns></returns>
-        IEnumerable<VisitorTenpoInfoT_DTO> GetFloorVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain);
     }
 }

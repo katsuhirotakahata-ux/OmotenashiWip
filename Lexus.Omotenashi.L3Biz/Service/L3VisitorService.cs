@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -75,14 +73,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             var result = new SC9L30336Model();
             foreach (TabM_DTO row in DbContext.Visitor.GetTabMaster(funcId, cp.cdKaisya, cp.cdTenpo))
             {
-                var tab = new TabItem(row.CdVtab, row.MjVtab, row.MjVtabUrl);
-                switch (row.KbBadge)
-                {
-                    case L3Constant.DB.KB_BADGE.OUT:
-                        tab.Badge = ServiceContext.L3Visitor.GetFloorVisitors(funcId, cp, "03", true).ToArray().Count().ToString();
-                        break;
-                }
-                result.Tabs.Add(tab);
+                result.Tabs.AddNew(row.CdVtab, row.MjVtab, row.MjVtabUrl);
             }
             return result;
         }
@@ -205,15 +196,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(funcId, UserId));
             return ReturnCode.SUCCESS;
-        }
-
-        /// <summary>
-        /// フロア内顧客取得
-        /// </summary>
-        public IEnumerable<dynamic> GetFloorVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain)
-        {
-            var dto = DbContext.Visitor.GetFloorVisitors(cp.cdKaisya, cp.cdTenpo, floorCd, onlyMain);
-            return dto;
         }
     }
 }
