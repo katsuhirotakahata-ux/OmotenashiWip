@@ -1101,6 +1101,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 報告応対済
                 /// </summary>
                 public const string COMP_HOUKOKU = "1";
+
+                /// <summary>
+                /// 報告応対済（Watch）
+                /// </summary>
+                public const string COMP_HOUKOKU_WATCH = "2";
             }
             #endregion
 

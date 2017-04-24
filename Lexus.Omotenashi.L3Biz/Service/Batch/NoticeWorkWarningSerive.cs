@@ -90,23 +90,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 return ReturnCode.SUCCESS;
             }
 
-            // 再呈茶警告通知フラグ更新
-            this.NoticeTeitya(warningList);
-
             // 作業完了警告通知フラグ更新
             this.NoticeWorkComp(warningList);
 
             // 作業遅延警告通知フラグ更新
             this.NoticeWorkTien(warningList);
 
-            // 再呈茶警告通知
-            this.SendWorkWaningWatch(commonParam, "1", m_TeityaList);
+            // 再呈茶警告通知フラグ更新
+            this.NoticeTeitya(warningList);
 
             // 作業完了警告通知
-            this.SendWorkWaningWatch(commonParam, "2", m_WorkCompList);
+            this.SendWorkWaningWatch(commonParam, "1", m_WorkCompList);
 
             // 作業遅延警告通知
-            this.SendWorkWaningWatch(commonParam, "3", m_WorkTienList);
+            this.SendWorkWaningWatch(commonParam, "2", m_WorkTienList);
+
+            // 再呈茶警告通知
+            this.SendWorkWaningWatch(commonParam, "3", m_TeityaList);
 
             return ReturnCode.SUCCESS;
         }

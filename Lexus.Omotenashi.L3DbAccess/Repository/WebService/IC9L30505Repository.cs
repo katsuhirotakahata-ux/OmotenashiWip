@@ -70,60 +70,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
 
                 if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_ANS)
-                {
+                {   // 作業完了報告応対
                     sql.AppendLine("      , CD_WCOMPSC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
                 else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_ANS)
-                {
+                {   // 作業遅延報告応対
                     sql.AppendLine("      , CD_WDELAYSC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP)
-                {
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP)
+                {   // 作業完了報告
                     sql.AppendLine("      , KB_KANRYO = :COMP_HOUKOKU ");
-                    command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU);
-                }
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP)
-                {
-                    sql.AppendLine("      , KB_YOTEI = :COMP_HOUKOKU ");
-                    command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU);
+                    command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU_WATCH);
                 }
                 else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_CANCEL)
-                {
+                {   // 作業完了報告キャンセル
                     sql.AppendLine("      , CD_WCOMPSC = NULL ");
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL) 
-                {
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL)
+                {   // 作業遅延報告キャンセル
                     sql.AppendLine("      , CD_WDELAYSC = NULL ");
                 }
-
                 sql.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA          ");
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
-
-#if false   // 排他処理 削除
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_ANS)
-                {
-                    sql.AppendLine("    AND CD_WCOMPSC IS NULL         ");
-                }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP || 
-                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_CANCEL)
-                {
-                    sql.AppendLine("    AND CD_WCOMPSC = :CD_OTAISC         ");
-                    command.Add(":CD_OTAISC", syainCd);
-                }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_ANS)
-                {
-                    sql.AppendLine("    AND CD_WDELAYSC IS NULL         ");
-                }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP || 
-                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL)
-                {
-                    sql.AppendLine("    AND CD_WDELAYSC = :CD_OTAISC         ");
-                    command.Add(":CD_OTAISC", syainCd);
-                }
-#endif
 
                 command.CommandText = sql.ToString();
 
@@ -168,33 +139,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     sql.AppendLine("      , CD_TSIJISC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP)
                 {
-                    sql.AppendLine("      , KB_TSIJI = :CHECKED ");
-                    command.Add(":CHECKED", L3Constant.DB.KB_TSIJI.CHECKED);
+                    sql.AppendLine("      , FL_TSIJI = :NOT_HOKOKU ");
+                    command.Add(":NOT_HOKOKU", L3Constant.DB.KB_HOKOKU.NOT_HOKOKU);
                 }
                 else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL)
                 {
                     sql.AppendLine("      , CD_TSIJISC = NULL ");
                 }
-
                 sql.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA          ");
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
                 sql.AppendLine("    AND NO_RCHIP   = :PARENT             ");
-
-#if false   // 排他処理 削除
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_ANS)
-                {
-                    sql.AppendLine("    AND CD_TSIJISC IS NULL         ");
-                }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP || 
-                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL)
-                {
-                    sql.AppendLine("    AND CD_TSIJISC = :CD_OTAISC         ");
-                    command.Add(":CD_OTAISC", syainCd);
-                }
-#endif
 
                 command.CommandText = sql.ToString();
 
@@ -210,7 +167,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             }
             return ret;
         }
-
         #endregion
     }
 }
