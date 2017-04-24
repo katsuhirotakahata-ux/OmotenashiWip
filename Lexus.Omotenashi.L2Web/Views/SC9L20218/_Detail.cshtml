@@ -54,6 +54,7 @@
       <div class="resultExpress">
         @if (item.mainteFlg != "1")
         {
+          /* 特急対応を一時的に無効化
           if (item.FgExpress == "1")
           {
             <input class="expressYellow" type="button" value="特急" />
@@ -62,6 +63,8 @@
           {
             <input class="expressBlue" type="button" value="特急" />
           }
+          */
+          <input class="expressDisable" type="button" value="特急" disabled="disabled" />
         }
       </div>
       <div class="resultCdVcl">@item.cdVcl</div>
