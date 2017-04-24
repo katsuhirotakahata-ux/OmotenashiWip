@@ -122,6 +122,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 TVW240VDTO dto = new TVW240VDTO();
                 CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
+                if (string.IsNullOrEmpty(dto.CdGcamera))
+                {
+                    throw new WebServiceException("1102", "データ存在エラー");
+                }
+
                 return dto;
             }
             catch (OracleException oex)
