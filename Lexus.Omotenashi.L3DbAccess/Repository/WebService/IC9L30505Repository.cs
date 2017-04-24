@@ -69,31 +69,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA   ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
 
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS)
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_ANS)
                 {
                     sql.AppendLine("      , CD_WCOMPSC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_ANS)
                 {
                     sql.AppendLine("      , CD_WDELAYSC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP)
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP)
                 {
                     sql.AppendLine("      , KB_KANRYO = :COMP_HOUKOKU ");
                     command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU);
                 }
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP)
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP)
                 {
                     sql.AppendLine("      , KB_YOTEI = :COMP_HOUKOKU ");
                     command.Add(":COMP_HOUKOKU", L3Constant.DB.KB_HOKOKU.COMP_HOUKOKU);
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_CANCEL)
                 {
                     sql.AppendLine("      , CD_WCOMPSC = NULL ");
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL) 
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL) 
                 {
                     sql.AppendLine("      , CD_WDELAYSC = NULL ");
                 }
@@ -102,26 +102,28 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND CD_TENPO   = :CD_TENPO           ");
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
 
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS)
+#if false   // 排他処理 削除
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_ANS)
                 {
                     sql.AppendLine("    AND CD_WCOMPSC IS NULL         ");
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP || 
-                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP || 
+                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_CANCEL)
                 {
                     sql.AppendLine("    AND CD_WCOMPSC = :CD_OTAISC         ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_ANS)
                 {
                     sql.AppendLine("    AND CD_WDELAYSC IS NULL         ");
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP || 
-                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP || 
+                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL)
                 {
                     sql.AppendLine("    AND CD_WDELAYSC = :CD_OTAISC         ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
+#endif
 
                 command.CommandText = sql.ToString();
 
@@ -161,17 +163,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA   ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
 
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS)
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_ANS)
                 {
                     sql.AppendLine("      , CD_TSIJISC = :CD_OTAISC ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP)
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP)
                 {
                     sql.AppendLine("      , KB_TSIJI = :CHECKED ");
                     command.Add(":CHECKED", L3Constant.DB.KB_TSIJI.CHECKED);
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL)
                 {
                     sql.AppendLine("      , CD_TSIJISC = NULL ");
                 }
@@ -181,16 +183,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND CD_RTT     = :CD_RTT             ");
                 sql.AppendLine("    AND NO_RCHIP   = :PARENT             ");
 
-                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS)
+#if false   // 排他処理 削除
+                if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_ANS)
                 {
                     sql.AppendLine("    AND CD_TSIJISC IS NULL         ");
                 }
-                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP || 
-                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL)
+                else if (otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP || 
+                         otaiCd == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL)
                 {
                     sql.AppendLine("    AND CD_TSIJISC = :CD_OTAISC         ");
                     command.Add(":CD_OTAISC", syainCd);
                 }
+#endif
 
                 command.CommandText = sql.ToString();
 

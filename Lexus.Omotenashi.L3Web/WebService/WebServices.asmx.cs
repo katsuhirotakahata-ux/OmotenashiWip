@@ -19,6 +19,8 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.WebService;
 using Lexus.Omotenashi.Common.Constant;
+using API_CONST = Lexus.Omotenashi.Common.Constant.L3Constant.API_CONST;
+using PUSH_NOTIFY = Lexus.Omotenashi.L3Biz.Common.PushNotify;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -943,8 +945,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     Parameter["TUTI"] = xmlData.Detail.CdNotifyVisit;
                     // 応対区分
                     Parameter["OTAIKBN"] = xmlData.Detail.KbnOtai;
-
-                    string tutiID = "";
+#if false
                     tutiID = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS    ? "4320" :    // 応対
                              xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP   ? "4330" :    // 応対完了
                              xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL ? "4340" :    // 応対キャンセル
@@ -955,20 +956,33 @@ namespace Lexus.Omotenashi.L3Web.WebService
                              xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP     ? "4330" :    // 応対完了
                              xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL   ? "4340" :    // 応対キャンセル
                              "-1";
+#endif
+                    string tutiID = "";
+                    tutiID = xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP  ? PUSH_NOTIFY.ID.WORK_OTAI_COMP.ToString() :   // 作業完了
+                             xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP  ? PUSH_NOTIFY.ID.WORK_OTAI_COMP.ToString() :   // 作業遅延
+                             xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP    ? PUSH_NOTIFY.ID.WORK_OTAI_COMP.ToString() :   // 呈茶のいずれかの場合、通知IDを設定する
+                             "-1";
 
-                    //3-1.	iPhone（AS用)へ来店通知する
-                    Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
-                    L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
-                    L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
-                    Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
-
+                    if(tutiID != "-1")
+                    {
+                        //3-1.	iPhone（AS用)へ来店通知する
+                        Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
+                        L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
+                        L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
+                        Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
+                    }
+#if false
                     string kbn = "";
-                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP ? "0" :    // 作業完了
-                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP ? "1" :    // 作業遅延
-                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP ? "2" :    // 再呈茶
+                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? "0" :    // 作業完了
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP ? "1" :    // 作業遅延
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP   ? "2" :    // 再呈茶
+                          "-1";
+#endif
+                    string kbn = "";
+                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? API_CONST.KB_WORK_OTAI.WORKCOMP_WATCH :    // 作業完了
                           "-1";
 
-                    if (kbn != "-1") 
+                    if (xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP)  // 作業完了応対完了時
                     {
                         // 顧客画面へ作業完了報告通知を送信する
                         Log.Info(" 顧客画面へ作業完了報告通知 開始");

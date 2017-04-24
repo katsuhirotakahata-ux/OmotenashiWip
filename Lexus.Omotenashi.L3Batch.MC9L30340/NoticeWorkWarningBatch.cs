@@ -69,11 +69,8 @@ namespace Lexus.Omotenashi.L3Batch
                 cont.NoticeWorkWarning.Notice(commonParam);
                 
                 // コミット
-                cont.Success();
-
-                // 呈茶警告を取得する
-                List<MC9L30340Model> teicyaList = cont.NoticeWorkWarning.GetTeityaList();
-
+                //cont.Success();
+                cont.Abort();
             }
             catch(Exception ex)
             {

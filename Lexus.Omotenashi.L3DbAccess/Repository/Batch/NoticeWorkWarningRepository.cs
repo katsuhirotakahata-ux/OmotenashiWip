@@ -66,23 +66,26 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                             L240V.CD_STAFFTEN,
                             L240V.CD_UMOKUTEKI,
                             L240V.MJ_UMOKUTEKI,
-                            CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)    
-                                 WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
-                                 WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
-                            ELSE NULL END TOKKI,
-                            L240V.MJ_RYUUI,
-                            L240V.DT_YOYAKU,
-                            L240V.TM_YOTEI,
+                            --CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)    
+                            --     WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
+                            --     WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
+                            --ELSE NULL END TOKKI,
+                            --L240V.MJ_RYUUI,
+                            --L240V.DT_YOYAKU,
+                            --L240V.TM_YOTEI,
                             L240V.DD_SGYOED,
                             L240V.TM_SGYOED,
-                            L240V.DD_HKYOTEI,
-                            L240V.TM_HKYOTEI,
-                            L240V.MJ_MEM,
+                            --L240V.DD_HKYOTEI,
+                            --L240V.TM_HKYOTEI,
+                            --L240V.MJ_MEM,
                             L310T.CD_TAREA,
                             L310T.NO_RCHIP,
                             L310T.DT_NTEICYA,
                             L310T.FL_TSIJI,
                             L301M.KB_TAREA,
+                            L301M.MJ_TANAMEA,
+                            L310T.CD_TABLENO,
+
                             L306T.CD_STTSWORK,
                             CASE WHEN COMPANION.HISSU_SUM IS NULL OR 
                                       COMPANION.HISSU_SUM > 0 THEN 1          

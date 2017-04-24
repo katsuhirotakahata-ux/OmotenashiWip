@@ -234,6 +234,29 @@ namespace Lexus.Omotenashi.L3Biz.Common
             VISTOR_WIPEUP_COMPLETE = 3460,
             #endregion
 
+            #region 作業警告通知
+            /// <summary>
+            /// 通知ID:4310  作業警告通知
+            /// </summary>
+            WORK_WARNING = 4310,
+            #endregion
+
+            #region 作業応対登録
+            /// <summary>
+            /// 通知ID:4320  応対
+            /// </summary>
+            WORK_OTAI_ANS = 4320,
+            /// <summary>
+            /// 通知ID:4330  応対完了
+            /// </summary>
+            WORK_OTAI_COMP = 4330,
+            /// <summary>
+            /// 通知ID:4340  応対キャンセル
+            /// </summary>
+            WORK_OTAI_CANCEL = 4340,
+            /// <summary>
+            #endregion
+
         }
         #endregion
 
