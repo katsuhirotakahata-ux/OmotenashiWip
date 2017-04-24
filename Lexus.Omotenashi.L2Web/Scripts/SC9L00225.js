@@ -68,6 +68,8 @@ $(function () {
         var NoTel = $("#NoTel").val();
         var flgToho = $("input[name='flgToho']:checked").val();
         var mode = $("#displayMode").val();
+        var NoSaysyu = $("#NoSaysyu").val();
+        var CdTantoSc = $("#CdTantoSc").val();
 
         $.ajax({
             type: "POST",
@@ -83,7 +85,9 @@ $(function () {
                 KjOkyakum: KjOkyakum,
                 NoTel: NoTel,
                 flgToho: flgToho,
-                mode: mode
+                mode: mode,
+                NoSaysyu: NoSaysyu,
+                CdTantoSc: CdTantoSc
             },
             success: function (data) {
                 // ローディングアイコン非表示
