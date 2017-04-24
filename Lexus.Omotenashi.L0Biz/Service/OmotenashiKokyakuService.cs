@@ -107,9 +107,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             OmotenashiKokyakuModel result = null;
 
-            //使用者取得できないの場合処理しない
+            //使用者が取得できない場合
             if (string.IsNullOrEmpty(Trim(KjSiyosya)))
             {
+                // 顧客IDと、関連顧客IDが不一致のレコードが存在する場合
+                // 顧客IDと一致させる
+                UpdateRelationWithCustomerMismatch(CdVcl, CdCstmr);
                 return null;
             }
 
@@ -178,6 +181,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         else
                         {
+                            // 顧客IDと、関連顧客IDが不一致のレコードが存在する場合
+                            // 顧客IDと一致させる
+                            UpdateRelationWithCustomerMismatch(CdVcl, CdCstmr);
                             return result;
                         }
                     }
@@ -225,16 +231,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
-                decimal dbKanrenCstmr = this.DbContext.OmotenashiKokyaku.IsHasTVWL013T(CdVcl, CdCstmr);
-
-                // お客様名と、使用者名が同じなのに
                 // 顧客IDと、関連顧客IDが不一致のレコードが存在する場合
-                if (dbKanrenCstmr != 0)
-                {
-                    //顧客関連性を削除して登録
-                    this.DbContext.OmotenashiKokyaku.DeleteTVWL013T(CdVcl, CdCstmr);
-                    this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, CdCstmr);
-                }
+                // 顧客IDと一致させる
+                UpdateRelationWithCustomerMismatch(CdVcl, CdCstmr);
 
                 //それ以外
                 result = null;
@@ -579,6 +578,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return string.Empty;
             }
             return str.Trim().Replace("　", "");
+        }
+
+        /// <summary>
+        /// 指定された車両・顧客の顧客関連性に対して、顧客IDと関連顧客IDを一致させる。
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        private void UpdateRelationWithCustomerMismatch(decimal CdVcl, decimal CdCstmr)
+        {
+            decimal dbKanrenCstmr = this.DbContext.OmotenashiKokyaku.IsHasTVWL013T(CdVcl, CdCstmr);
+
+            // 顧客IDと、関連顧客IDが不一致のレコードが存在する場合
+            // 顧客IDと一致させる
+            if (dbKanrenCstmr != 0)
+            {
+                //顧客関連性を削除して登録
+                this.DbContext.OmotenashiKokyaku.DeleteTVWL013T(CdVcl, CdCstmr);
+                this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, CdCstmr);
+            }
         }
 
         #endregion
