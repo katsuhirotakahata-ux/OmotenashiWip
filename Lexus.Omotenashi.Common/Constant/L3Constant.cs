@@ -81,7 +81,7 @@ namespace Lexus.Omotenashi.Common.Constant
             /// <summary>
             /// 作業応対区分
             /// </summary>
-            public static class KB_WORK_OTAI
+            public static class KB_WORK_OTAI_DETAIL
             {
                 /// <summary>
                 /// 11:作業報告応対
@@ -127,6 +127,32 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 33:再呈茶応対完了
                 /// </summary>
                 public const string TEITYA_CANCEL = "33";
+            }
+
+            /// <summary>
+            /// 作業応対
+            /// </summary>
+            public static class KB_WORK_OTAI
+            {
+                /// <summary>
+                /// 0：作業完了（画面応対）
+                /// </summary>
+                public const string WORKCOMP = "0";
+
+                /// <summary>
+                /// 1：作業遅延
+                /// </summary>
+                public const string WORKTIEN = "1";
+
+                /// <summary>
+                /// 2：再呈茶
+                /// </summary>
+                public const string TEITYA = "2";
+
+                /// <summary>
+                /// 3：作業完了（Watch応対）
+                /// </summary>
+                public const string WORKCOMP_WATCH = "3";
             }
 
         }

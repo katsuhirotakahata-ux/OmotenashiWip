@@ -418,6 +418,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("KJ_SYAINMEI")]
         public string KjSyainMei { get; set; }
+        
+        /// <summary>
+        /// 社員グループ
+        /// </summary>
+        [Column("SYAIN_GROUP")]
+        public string SyainGroupId { get; set; }
 
         /// <summary>
         /// 予定日

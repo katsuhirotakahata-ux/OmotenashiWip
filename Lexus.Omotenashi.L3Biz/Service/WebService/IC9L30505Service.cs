@@ -150,20 +150,20 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             switch (cdOtai)
             { 
-                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS:
-                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP:
-                case L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL:
-                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS:
-                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP:
-                case L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_CANCEL:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_CANCEL:
 
                     // 作業完了応対登録
                     UpdateNum = DbContext.IC9L30505.UpdateWorkOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);
                     break;
 
-                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS:
-                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP:
-                case L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_ANS:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP:
+                case L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_CANCEL:
 
                     // 再呈茶応対登録
                     UpdateNum = DbContext.IC9L30505.UpdateTeityaOtai(kaisyaCd, tenpoCd, notifyVisitCd, cdOtai, syainCd);

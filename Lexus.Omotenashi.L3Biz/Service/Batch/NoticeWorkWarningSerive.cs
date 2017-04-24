@@ -14,7 +14,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3Biz.Models;
-
+using PushNotify = Lexus.Omotenashi.L3Biz.Common.PushNotify;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -84,7 +84,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 警告対象取得
             List<MC9L30340DTO> warningList = DbContext.NoticeWorkWarning.SelectWarning(commonParam.cdKaisya, commonParam.cdTenpo);
 
-            if (warningList == null) return ReturnCode.SUCCESS;
+            if (warningList == null)
+            {
+                Log.Info(string.Format("  ***** 警告通知０件 *****"));
+                return ReturnCode.SUCCESS;
+            }
 
             // 再呈茶警告通知フラグ更新
             this.NoticeTeitya(warningList);
@@ -92,7 +96,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 作業完了警告通知フラグ更新
             this.NoticeWorkComp(warningList);
 
-            // 作業完了警告通知フラグ更新
+            // 作業遅延警告通知フラグ更新
             this.NoticeWorkTien(warningList);
 
             // 再呈茶警告通知
@@ -190,7 +194,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                     this.OutputLog("*** 作業遅延フラグ更新 ***  INSERT ", data);
                 }
-
             }
 
             m_WorkTienList = ConvertDtoToModel(workTienList);
@@ -235,8 +238,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 登録番号
                 Parameter["SYABAN"] = data.NoNoSeiri;
                 Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
-                // 特記事項
-                Parameter["TOKKI"] = data.MjTokki;
                 //担当SCまたは店舗
                 Parameter["TANTO"] = data.MjWTanto;
                 //担当SCコード
@@ -245,24 +246,32 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Parameter["FGOWN"] = (data.CdStaffTen == data.CdTenpo ? "1" : "0");
                 //来店目的
                 Parameter["MOKUTEKI"] = data.MjUMokuteki;
-                // 特記事項
-                Parameter["TOKKI"] = data.MjTokki;
-                // 留意事項
-                Parameter["RYUI"] = data.MjRyuui;
-                //予定時間
-                Parameter["YOTEI"] = data.DdNyuko + data.TmNyuko;
-                //入庫時間
-                Parameter["NYUKO"] = string.Empty;
                 //作業完了時間
                 Parameter["KANRYO"] = data.DdSagyoEnd + data.TmSagyoEnd;
+
+
+                //店内エリアコード
+                Parameter["AREA"] = data.MjTANameWatch;
+                //テーブルNO
+                Parameter["TABLE"] = data.CdTableNo;
+
+#if false       // 要件変更により削除
+                //// 特記事項
+                //Parameter["TOKKI"] = data.MjTokki;
+                //// 留意事項
+                //Parameter["RYUI"] = data.MjRyuui;
                 //引渡時間
                 Parameter["HIKYOTEI"] = data.DdHYotei + data.TmHYotei;
-                //メモ 
-                Parameter["MEM"] = data.MjMem;
-
+                ////予定時間
+                //Parameter["YOTEI"] = data.DdNyuko + data.TmNyuko;
+                ////入庫時間
+                //Parameter["NYUKO"] = string.Empty;
+                ////メモ 
+                //Parameter["MEM"] = data.MjMem;
+#endif
                 //3-1.	iPhone（AS用)へ来店通知する
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
-                SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4310", Parameter);
+                SendPush(commonParam.cdKaisya, commonParam.cdTenpo, PushNotify.ID.WORK_WARNING.ToString(), Parameter);
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
             }
 
@@ -308,14 +317,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             bool isWorkComped = false;
 
-            if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH && 
-               checkData.CdSttsWork == L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE)
+            if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&
+               checkData.CdWashStts == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+               checkData.CdWipeStts == L3Constant.DB.CD_WIPESTAT.COMPLETE)
             {
                 // 来店目的が「洗車」かつ作業ステータスが「拭上完了」 
                 isWorkComped = true;
             }
-            else if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE && 
-                    checkData.CdSttsWork == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
+            else if(checkData.CdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
+                    checkData.CdMntStts   == L3Constant.DB.CD_MAINTSTAT.COMPLETE &&
+                    checkData.CdWashStts  == L3Constant.DB.CD_WASHSTAT.COMPLETE &&
+                    checkData.CdWipeStts  == L3Constant.DB.CD_WIPESTAT.COMPLETE)
             {
                 // 来店目的が「サービス」かつ作業ステータスが「整備完了」
                 isWorkComped = true;
@@ -374,17 +386,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         CdStaff = info.CdStaff != null ? info.CdStaff : "",
                         CdStaffTen = info.CdStaffTen != null ? info.CdStaffTen : "",
                         MjUMokuteki = info.MjUMokuteki != null ? info.MjUMokuteki : "",
+
+#if false
                         MjRyuui = info.MjRyuui != null ? info.MjRyuui : "",
                         MjTokki = info.MjTokki != null ? info.MjTokki : "",
                         DdNyuko = info.DdNyuko != null ? info.DdNyuko : "",
                         TmNyuko = info.TmNyuko != null ? info.TmNyuko : "",
+#endif
                         DdSagyoEnd = info.DdSagyoEnd != null ? info.DdSagyoEnd : "",
                         TmSagyoEnd = info.TmSagyoEnd != null ? info.TmSagyoEnd : "",
+#if false
                         DdHYotei = info.DdHYotei != null ? info.DdHYotei : "",
                         TmHYotei = info.TmHYotei != null ? info.TmHYotei : "",
+#endif
+
                         CdTArea = info.CdTArea != null ? info.CdTArea : "",
                         KbTArea = info.KbTArea != null ? info.KbTArea : "",
+
+                        MjTANameWatch = info.MjTANameWatch != null ? info.MjTANameWatch : "",
+                        CdTableNo = info.CdTableNo != null ? info.CdTableNo : "",
+
+#if false
                         CdSttsWork = info.CdSttsWork != null ? info.CdSttsWork : "",
+#endif
                         DtNTeicya = info.DtNTeicya != null ? info.DtNTeicya : null,
                         KbTeicyaHuyo = info.KbTeicyaHuyo != null ? info.KbTeicyaHuyo : "",
                         KbTienHokoku = info.KbTienHokoku != null ? info.KbTienHokoku : "",
@@ -398,9 +422,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         private void OutputLog(string message, MC9L30340DTO data) 
         {
-
-            Log.Info(string.Format(message + " " + "[cdRtt={0}][NoRChip={1}][DdSagyoEnd={2}][TmSagyoEnd={3}]"
-                                                             , data.CdRtt, data.NoRChip, data.DdSagyoEnd, data.TmSagyoEnd));
+            Log.Info(string.Format(message + " " + "[cdRtt={0}][NoRChip={1}][DdSagyoEnd={2}][TmSagyoEnd={3}][KjSiyoM={4}]"
+                                                 + "[MjUMokuteki={5}][CdMntStts={6}][CdWashStts={7}][CdWipeStts={8}]"
+                                                    , data.CdRtt, data.NoRChip, data.DdSagyoEnd, data.TmSagyoEnd, data.KjSiyoM
+                                                    , data.MjUMokuteki, data.CdMntStts, data.CdWashStts, data.CdWipeStts));
         }
 
         #endregion

@@ -98,29 +98,29 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("MJ_UMOKUTEKI")]
         public string MjUMokuteki { get; set; }
 
-        /// <summary>
-        /// 留意事項
-        /// </summary>
-        [Column("MJ_RYUUI")]
-        public string MjRyuui { get; set; }
+        ///// <summary>
+        ///// 留意事項
+        ///// </summary>
+        //[Column("MJ_RYUUI")]
+        //public string MjRyuui { get; set; }
 
-        /// <summary>
-        /// 特記事項
-        /// </summary>
-        [Column("TOKKI")]
-        public string MjTokki { get; set; }
+        ///// <summary>
+        ///// 特記事項
+        ///// </summary>
+        //[Column("TOKKI")]
+        //public string MjTokki { get; set; }
 
-        /// <summary>
-        /// 入庫年月日
-        /// </summary>
-        [Column("DT_YOYAKU")]
-        public string DdNyuko { get; set; }
+        ///// <summary>
+        ///// 入庫年月日
+        ///// </summary>
+        //[Column("DT_YOYAKU")]
+        //public string DdNyuko { get; set; }
 
-        /// <summary>
-        /// 入庫時分
-        /// </summary>
-        [Column("TM_YOTEI")]
-        public string TmNyuko { get; set; }
+        ///// <summary>
+        ///// 入庫時分
+        ///// </summary>
+        //[Column("TM_YOTEI")]
+        //public string TmNyuko { get; set; }
 
         /// <summary>
         /// 作業完了予定年月日
@@ -146,11 +146,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("TM_HKYOTEI")]
         public string TmHYotei { get; set; }
 
-        /// <summary>
-        /// メモ
-        /// </summary>
-        [Column("MJ_MEM")]
-        public string MjMem { get; set; }
+        ///// <summary>
+        ///// メモ
+        ///// </summary>
+        //[Column("MJ_MEM")]
+        //public string MjMem { get; set; }
 
         /// <summary>
         /// 店内エリアコード
@@ -165,10 +165,40 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string KbTArea { get; set; }
 
         /// <summary>
-        /// 作業ステータス
+        /// 店内エリア名称（AppleWatch）
         /// </summary>
-        [Column("CD_STTSWORK")]
-        public string CdSttsWork { get; set; }
+        [Column("MJ_TANAMEA")]
+        public string MjTANameWatch { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+
+        ///// <summary>
+        ///// 作業ステータス
+        ///// </summary>
+        //[Column("CD_STTSWORK")]
+        //public string CdSttsWork { get; set; }
+
+        /// <summary>
+        /// 整備ステータス
+        /// </summary>
+        [Column("CD_MAINTSTAT")]
+        public string CdMntStts { get; set; }
+
+        /// <summary>
+        /// 洗車ステータス
+        /// </summary>
+        [Column("CD_WASHSTAT")]
+        public string CdWashStts { get; set; }
+
+        /// <summary>
+        /// 拭上ステータス
+        /// </summary>
+        [Column("CD_WIPESTAT")]
+        public string CdWipeStts { get; set; }
 
         /// <summary>
         /// チップNO

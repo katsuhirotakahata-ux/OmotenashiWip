@@ -1,8 +1,14 @@
 ﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30332.StaffList
 
 @{
+    string syainGroup = "";
     for (int i = 0; i < Model.staff.Count; i ++ )
     {
+        // 初期値セット
+        if (i == 0) {
+            syainGroup = Model.staff[i].groupId;
+        }
+        
         string backColor = "divScChip-blue";
         string actName = Model.staff[i].categoryName != null ? Model.staff[i].categoryName : "出勤";
         if (Model.staff[i].backGroundColor != null) {
@@ -27,19 +33,25 @@
             }
         }
         
+        if (syainGroup != Model.staff[i].groupId)
+        {
+            <div class="ScGroupBorder"></div>
+            syainGroup = Model.staff[i].groupId;
+        }
+        
         <div id="staff_@Model.staff[i].id" data-sc-code="@Model.staff[i].id" data-sc-name="@Model.staff[i].name" class="ScStaffChip">
             <div class="divScChip @backColor">
                 <div class="divScName"><p>@Model.staff[i].name</p></div>
                 <div class="divScStatus">
-                    <p style="width:110px;">@actName
+                    <p style="width:110px; @((Model.staff[i].category == "2") ? "font-size:9pt;" : "")">@actName
                     @if (@Model.staff[i].end != null && Model.staff[i].category == "2")
                     {
                         <br/><span>@Model.staff[i].end 戻</span>
                     }
                     </p>
+                </div>
             </div>
-        </div>
         </div>
     }
 }
-</div>
+

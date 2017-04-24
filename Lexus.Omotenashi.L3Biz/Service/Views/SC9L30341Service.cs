@@ -198,13 +198,42 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
             Dictionary<string, string> ret = new Dictionary<string, string>();
 
-            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30341] 4190
+            //　退店通知
+            ret.Add(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR.ToInt32().ToString(), "VISITOR_TENPO_OUT_TAITEN"); 
+
+            // 来店受付
             ret.Add(PushNotify.ID.VISITOR_RECEPTION.ToInt32().ToString(), PushNotify.ID.WASH_STATUS_UPDATE.ToString());
+
+            // 人エリア移動
             ret.Add(PushNotify.ID.VISITOR_TENPO_POSITION.ToInt32().ToString(), PushNotify.ID.WASH_WAIT_TIME_UPDATE.ToString());
+
+            // 作業状況通知
             ret.Add(PushNotify.ID.WORK_STATUS_UPDATE.ToInt32().ToString(), PushNotify.ID.WORK_STATUS_UPDATE.ToString());
+
+            // 洗車待ち
+            ret.Add(PushNotify.ID.VISTOR_CARWASH_WAIT.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 洗車中
+            ret.Add(PushNotify.ID.VISTOR_CARWASH_START.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 洗車完了
+            ret.Add(PushNotify.ID.VISTOR_CARWASH_COMPLETE.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 拭上待ち
+            ret.Add(PushNotify.ID.VISTOR_WIPEUP_WAIT.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 拭上中
+            ret.Add(PushNotify.ID.VISTOR_WIPEUP_START.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 拭上完了
             ret.Add(PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToInt32().ToString(), PushNotify.ID.VISTOR_WIPEUP_COMPLETE.ToString());
+
+            // 来店目的変更
             ret.Add(PushNotify.ID.CHANGE_PURPOSE.ToInt32().ToString(), PushNotify.ID.CHANGE_PURPOSE.ToString());
+
+            // 本人変更
             ret.Add(PushNotify.ID.VISITOR_MODIFY_PERSON.ToInt32().ToString(), PushNotify.ID.VISITOR_MODIFY_PERSON.ToString());
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }

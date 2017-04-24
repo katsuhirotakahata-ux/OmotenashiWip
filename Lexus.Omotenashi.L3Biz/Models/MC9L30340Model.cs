@@ -94,22 +94,22 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 特記事項
         /// </summary>
-        public string MjRyuui { get; set; }
+        //public string MjRyuui { get; set; }
 
         /// <summary>
         /// 特記事項
         /// </summary>
-        public string MjTokki { get; set; }
+        //public string MjTokki { get; set; }
 
         /// <summary>
         /// 入庫年月日
         /// </summary>
-        public string DdNyuko { get; set; }
+        //public string DdNyuko { get; set; }
 
         /// <summary>
         /// 入庫時分
         /// </summary>
-        public string TmNyuko { get; set; }
+        //public string TmNyuko { get; set; }
 
         /// <summary>
         /// 作業完了予定年月日
@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// メモ
         /// </summary>
-        public string MjMem { get; set; }
+        //public string MjMem { get; set; }
 
         /// <summary>
         /// 店内エリアコード
@@ -145,6 +145,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 店内エリア区分
         /// </summary>
         public string KbTArea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名称（AppleWatch）
+        /// </summary>
+        public string MjTANameWatch { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        public string CdTableNo { get; set; }
 
         /// <summary>
         /// 作業ステータス
