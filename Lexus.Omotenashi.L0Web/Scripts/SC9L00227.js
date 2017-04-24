@@ -101,15 +101,45 @@ SC9L00227.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yotei
  */
 SC9L00227.edit = function() {
   SC9L00227.showLoading();
-  SC9L00228.show(
-    SC9L00227.cstmrCd,
-    SC9L00227.vclCd,
-    SC9L00227.yoyakuId,
-    0,
-    0,
-    SC9L00227.callBackSC9L00228LoadComplete,
-    SC9L00227.callBackSC9L00228Regist,
-    SC9L00227.callBackSC9L00228Cancel);
+
+  // 編集画面が開けるかどうか確認
+  $.ajax({
+    type: 'POST',
+    url: SC9L00227.controllerPath + '/CheckEdit',
+    data: {
+      'kaisyaCd': SC9L00227.kaisyaCd,
+      'tenpoCd': SC9L00227.tenpoCd,
+      'cstmrCd': SC9L00227.cstmrCd,
+      'vclCd': SC9L00227.vclCd,
+      'yoyakuDt': SC9L00227.yoyakuDt,
+      'yoteiTm': SC9L00227.yoteiTm,
+    },
+    success: function (msg) {
+      if (msg == 'OK') {
+        // 予約登録画面表示
+        SC9L00228.show(
+          SC9L00227.cstmrCd,
+          SC9L00227.vclCd,
+          SC9L00227.yoyakuId,
+          0,
+          0,
+          SC9L00227.callBackSC9L00228LoadComplete,
+          SC9L00227.callBackSC9L00228Regist,
+          SC9L00227.callBackSC9L00228Cancel);
+      } else {
+        // エラーが発生
+        console.error(msg);
+        SC9L00227.confirmDialog('編集できません', msg);
+        SC9L00227.hideLoading();
+      }
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      SC9L00227.confirmDialog('読込に失敗', SC9L00227.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L00227.hideLoading();
+    }
+  });
 };
 
 /**
