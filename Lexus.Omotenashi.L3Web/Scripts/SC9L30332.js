@@ -384,7 +384,7 @@ var L30332Const;
 
         // フロア情報を更新する        
         SCRefresh: function (ScData) {
-
+              
             // 現在のチップを削除する
             $("#ScAreaList").empty();
 
@@ -959,17 +959,6 @@ var L30332Const;
             return selector.getAttribute(targetId);
         },
 
-        // SCエリアが表示されているか確認
-        IsDispScArea: function () {
-
-            var right = $("#scArea").css("right").replace("px", "");
-            if (right == 0) {
-                return true;
-            } else {
-                return false;
-            }
-        },
-
         // SCエリア切替
         onbtnScArea: function () {
             var right = $("#scArea").css("right").replace("px", "");
@@ -1411,11 +1400,6 @@ $(function () {
         accept: ".L30337-divChip, table.L30337-tblCompanionList > tbody > tr > td > img",
         drop: function (event, ui) {
 
-            // SCエリアが表示されていたら処理しない
-            if (L30332.IsDispScArea() == true && event.target.getAttribute('data-Area-last') == "true") {
-                return;
-            }
-
             var wId = L30337Model.draggingData.rttId;                         // 来店通知
             var wNo = L30337Model.draggingData.chipNo;                        // チップNo
             var wOrgTFloor = L30337Model.draggingData.floorCd;                // 移動前フロアコード
@@ -1494,12 +1478,11 @@ $(function () {
 
     /* 退店エリアへドロップ */
     $("#btnOutArea").droppable({
-        accept: ".L30337-divChip",
+        accept: ".L30337-divChip, .ScStaffChip",
         greedy: true,
         drop: function (event, ui) {
 
-            // SCエリアが表示されていたら処理しない
-            if (L30332.IsDispScArea() == true || L30332Model.IsOutArea == "1") {
+            if (ui.helper.hasClass('ScStaffChip')) {
                 return;
             }
 
@@ -1539,10 +1522,12 @@ $(function () {
 
     /* 退店エリアへドロップ */
     $("#btnTaiten").droppable({
-        accept: ".L30337-divChip",
+        accept: ".L30337-divChip, .ScStaffChip",
         greedy : true,
         drop: function (event, ui) {
-
+            if (ui.helper.hasClass('ScStaffChip')) {
+                return;
+            }
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;
