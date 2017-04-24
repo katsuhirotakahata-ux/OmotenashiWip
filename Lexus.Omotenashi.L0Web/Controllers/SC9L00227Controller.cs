@@ -1,12 +1,10 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
@@ -58,7 +56,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku));
 
-                Model.DetailCommonHeader = Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
+                Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     GetNullableId(Model.CdYoyaku),
                     null,
                     GetNullableId(Model.CdVcl),
@@ -124,7 +123,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm));
 
             var model = new SC9L00227Model();
-            model.PurposeList = Context.PurposeService.GetPurposeList(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
+            model.PurposeList = l0Context.PurposeService.GetPurposeList(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
             model.CdYoyaku = model.PurposeList[0].CdYoyaku;
             // 対象日の確認
             var date = DateTime.Now.ToString("yyyyMMdd");
@@ -136,16 +136,65 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     break;
                 }
             }
-            model.WashWaitTime =  Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            model.GoyomeiList = Context.GoyomeiService.LoadGoyomeiList(0, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm, 0, 1);
-            model.TransferOfList = Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, 0, 0);
-            model.CautionList = Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
+            model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(0, 0, kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm, 0, 1);
+            model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, date, 0, 0);
+            model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
+        }
+
+        /// <summary>
+        /// 編集可能かどうかをチェックします
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrCd">顧客コード</param>
+        /// <param name="vclCd">車両コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="yoteiTm">予約時刻</param>
+        /// <returns></returns>
+        public object CheckEdit(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuDt:{4}, yoteiTm:{5}",
+                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm));
+
+            string result = "OK";
+
+            try
+            {
+                var model = new SC9L00227Model();
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
+                string resultCode = l0Context.PurposeService.CheckEdit(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
+
+                if ("MSG00227001".Equals(resultCode))
+                {
+                    result = Message[Msg.MSG00227001];
+                }
+                else if ("MSG00227002".Equals(resultCode))
+                {
+                    result = Message[Msg.MSG00227002];
+                }
+                else if ("MSG00227003".Equals(resultCode))
+                {
+                    result = Message[Msg.MSG00227003];
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                result = e.Message;
+            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return result;
+
         }
         #endregion
     }

@@ -1,13 +1,10 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -149,6 +146,55 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
+        }
+
+        /// <summary>
+        /// 編集可能かどうかをチェックします
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrCd">顧客コード</param>
+        /// <param name="vclCd">車両コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="yoteiTm">予約時刻</param>
+        /// <returns></returns>
+        public object CheckEdit(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuDt:{4}, yoteiTm:{5}",
+                kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm));
+
+            string result = "OK";
+
+            try
+            {
+                var model = new SC9L00227Model();
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
+                string resultCode = l0Context.PurposeService.CheckEdit(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
+
+                if ("MSG00227001".Equals(resultCode))
+                {
+                    result = Message[Msg.MSG00227001];
+                }
+                else if ("MSG00227002".Equals(resultCode))
+                {
+                    result = Message[Msg.MSG00227002];
+                }
+                else if ("MSG00227003".Equals(resultCode))
+                {
+                    result = Message[Msg.MSG00227003];
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                result = e.Message;
+            }
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return result;
+
         }
         #endregion
     }

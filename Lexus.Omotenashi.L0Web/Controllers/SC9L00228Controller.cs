@@ -183,7 +183,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 if (model.PurposeList != null)
                 {
-                    model.GoyomeiList.CdYoyaku = updateResultDto.CdYoyaku;
+                    model.GoyomeiList.CdYoyaku = updateResultDto.CdYoyaku != 0 ? updateResultDto.CdYoyaku : model.CdYoyaku;
+                    if (model.CdYoyaku == 0 && model.CdRtt != 0)
+                    {
+                        model.GoyomeiList.CdYoyaku = 0;
+                    }
                     model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
                     model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
                 }
