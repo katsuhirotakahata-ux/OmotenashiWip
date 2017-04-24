@@ -323,6 +323,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public WashCustomerInfo CstmrInfo { get; set; }
 
         /// <summary>
+        /// ソート条件
+        /// </summary>
+        public string odrStatus { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public WashInfoDTO() 
@@ -338,6 +343,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     public class WashCustomerInfo
     {
         /// <summary>
+        /// ゲートカメラ検知時間
+        /// </summary>
+        [Column("DT_KENTI")]
+        public DateTime? kentiTime { get; set; }
+
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        [Column("DT_UKETSIKE")]
+        public DateTime? uketsukeTime { get; set; }
+
+        /// <summary>
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
@@ -350,10 +367,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal CdRtt { get; set; }
 
         /// <summary>
-        /// 作業ステータスコード
+        /// 洗車ステータス
         /// </summary>
         [Column("CD_WASHSTAT")]
         public string CdWashStat { get; set; }
+
+        /// <summary>
+        /// ステータスコード
+        /// </summary>
+        [Column("CD_STATUS")]
+        public string CdStatus { get; set; }
 
         /// <summary>
         /// お客様姓
@@ -386,12 +409,19 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string knSiyosya { get; set; }
 
         /// <summary>
-        /// 作業開始時間
+        /// 作業開始予定時間
         /// </summary>
         public string DtWorkStat { get; set; }
 
         /// <summary>
-        /// 作業完了時間
+        /// 作業開始時間
+        /// </summary>
+        [Column("DT_WASHST")]
+        public DateTime? workActStartTime { get; set; }
+
+
+        /// <summary>
+        /// 作業完了予定時間
         /// </summary>
         [Column("DT_WORKCOMP")]
         public string DtWorkcomp { get; set; }
@@ -401,6 +431,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         //[Column("DT_WORKCOMP")]
         //public string dtWorkStat { get; set; }
+
+        /// <summary>
+        /// 作業完了時間
+        /// </summary>
+        [Column("DT_WIPEED")]
+        public DateTime? workActEndTime { get; set; }
 
         /// <summary>
         /// 車種
@@ -438,6 +474,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("NO_NOSEIRI")]
         public string NoNoseiri { get; set; }
 
+        ///// <summary>
+        ///// 洗車No
+        ///// </summary>
+        //[Column("NO_WASH")]
+        //public string noWash { get; set; }
+
+        ///// <summary>
+        ///// 洗車計画日
+        ///// </summary>
+        //[Column("DD_WASHPLAN")]
+        //public string washPlanDate { get; set; }
+
         /// <summary>
         /// 留意事項
         /// </summary>
@@ -448,12 +496,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 来店目的
         /// </summary>
         [Column("MJ_UMOKUTEKI")]
+        public string mjMokuteki { get; set; }
+
+        /// <summary>
+        /// 洗車名称
+        /// </summary>
+        [Column("MJ_SENSYA")]
         public string mjSensya { get; set; }
 
         /// <summary>
         /// 入出庫名称
         /// </summary>
-        [Column("MJ_NYUSYUKKO")]
+        [Column("KB_UMATIGAISYUTU")]
         public string mjMatigaisyutsu { get; set; }
 
         /// <summary>
@@ -487,10 +541,53 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string FgService { get; set; }
 
         /// <summary>
-        /// サービス判断フラグ
+        /// 特急フラグ
         /// </summary>
-        [Column("FG_SERVICE")]
+        [Column("FG_EXPRESS")]
         public string FgExpress { get; set; }
+
+        /// <summary>
+        /// 来店回数
+        /// </summary>
+        [Column("NO_WORKACT")]
+        public string noWorkact { get; set; }
+
+        /// <summary>
+        /// 整備開始実績日時
+        /// </summary>
+        [Column("DT_MAINTST")]
+        public DateTime? maintStartTime { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        [Column("DT_MAINTST")]
+        public DateTime? maintEndTime { get; set; }
+
+        /// <summary>
+        /// 洗車開始実績日時
+        /// </summary>
+        [Column("DT_WASHST")]
+        public DateTime? washStartTime { get; set; }
+
+        /// <summary>
+        /// 洗車終了実績日時
+        /// </summary>
+        [Column("DT_WASHED")]
+        public DateTime? washEndTime { get; set; }
+
+        /// <summary>
+        /// 拭き上げ開始実績日時
+        /// </summary>
+        [Column("DT_WIPEST")]
+        public DateTime? wipeStartTime { get; set; }
+
+        /// <summary>
+        /// 拭き上げ終了実績日時
+        /// </summary>
+        [Column("DT_WIPEED")]
+        public DateTime? wipeEndTime { get; set; }
+
     }
 
 

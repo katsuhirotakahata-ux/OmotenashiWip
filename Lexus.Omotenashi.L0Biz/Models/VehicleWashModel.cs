@@ -195,6 +195,21 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     public class WashWaitVehicleInfo
     {
         /// <summary>
+        /// No.
+        /// </summary>
+        public decimal rowNum { get; set; }
+
+        /// <summary>
+        /// ゲートカメラ検知時間
+        /// </summary>
+        public DateTime? kentiTime { get; set; }
+
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        public DateTime? uketsukeTime { get; set; }
+
+        /// <summary>
         /// 車両ID
         /// </summary>
         public decimal cdVcl { get; set; }
@@ -225,7 +240,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string userMei { get; set; }
 
         /// <summary>
-        /// 使用者 
+        /// 名義人 
         /// </summary>
         public string user { get; set; }
 
@@ -243,6 +258,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 作業終了予定時間 
         /// </summary>
         public DateTime workEndTime { get; set; }
+
+        /// <summary>
+        /// 作業終了時間 
+        /// </summary>
+        public DateTime? workActEndTime { get; set; }
 
         /// <summary>
         /// 車種
@@ -273,6 +293,21 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 登録番号
         /// </summary>
         public string addNumber { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        public string noWash { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        public string washPlanDate { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的名称
+        /// </summary>
+        public string mjMokuteki { get; set; }
 
         /// <summary>
         /// 洗車名称
@@ -323,6 +358,41 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// 作業ステータス
         /// </summary>
         public string CdStatus { get; set; }
+
+        /// <summary>
+        /// 来店回数
+        /// </summary>
+        public string noWorkAct { get; set; }
+
+        /// <summary>
+        /// 整備開始実績日時
+        /// </summary>
+        public DateTime? maintStartTime { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        public DateTime? maintEndTime { get; set; }
+
+        /// <summary>
+        /// 洗車開始実績日時
+        /// </summary>
+        public DateTime? washStartTime { get; set; }
+
+        /// <summary>
+        /// 洗車終了実績日時
+        /// </summary>
+        public DateTime? washEndTime { get; set; }
+
+        /// <summary>
+        /// 拭き上げ開始実績日時
+        /// </summary>
+        public DateTime? wipeStartTime { get; set; }
+
+        /// <summary>
+        /// 拭き上げ終了実績日時
+        /// </summary>
+        public DateTime? wipeEndTime { get; set; }
 
     }
 

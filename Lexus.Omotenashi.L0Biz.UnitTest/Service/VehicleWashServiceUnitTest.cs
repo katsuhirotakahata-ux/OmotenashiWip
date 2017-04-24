@@ -555,7 +555,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             var baseAccessor = new PrivateObject(l0context.VehicleWash, new PrivateType(typeof(BaseService<L0ServiceContext, L0DbAccessContext>)));
             var accessor = new PrivateObject(l0context.VehicleWash);
 
-            var ret = (List<WashWaitVehicleInfo>)accessor.Invoke("GetVehicleWashList", cdKaisya, cdTenpo, "1");
+            //var ret = (List<WashWaitVehicleInfo>)accessor.Invoke("GetVehicleWashList", cdKaisya, cdTenpo, "123456", null, null);
+            var l0Context = new L0ServiceContext("TEST01");
+            var ret1 = l0Context.VehicleWash.GetVehicleWashList(cdKaisya, cdTenpo, "123456","","");
+            var test = "";
         }
     }
 }
