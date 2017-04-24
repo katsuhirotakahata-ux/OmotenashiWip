@@ -1199,6 +1199,7 @@ visitNotifyList */
     background-size:102% 102%;
     word-break:break-all;
     white-space: pre-line;
+    background-color: transparent;
 }
 
 .visResistArea{
@@ -1828,13 +1829,17 @@ popupContentsArea */
     height: 450px;
     display: -webkit-box; /* Safari */
     display: -ms-flexbox;
+    display: flex;
     -webkit-box-orient:     vertical; /* Safari */
     -ms-flex-direction:     column;
+    flex-direction: column;
 }
 
 .inputRow{
     display: -webkit-box; /* Safari */
-    display: -ms-flexbox;
+    display: -ms-flexbox;    
+    display: flex;
+    flex-direction: column;
     -webkit-box-orient:     vertical; /* Safari */
     -ms-flex-direction:     column;
     padding: 5px;
@@ -1849,6 +1854,7 @@ popupContentsArea */
     /*background: url("../Images/Common/idg_setting_chip_bg.png") repeat-x #333333;*/ 
     display: -webkit-box; /* Safari */
     display: -ms-flexbox;  
+    display: flex;
     -webkit-align-items: center; /* Safari */
     align-items:         center;
     width: 425px;
@@ -2006,6 +2012,7 @@ MenuListPop */
 .MenuListItem{
     border-radius: 10px;
     display: -webkit-box; /* Safari */
+    display: flex; /* Safari */
     display: -ms-flexbox;  
     -webkit-align-items: center; /* Safari */
     align-items:         center;
@@ -2035,6 +2042,7 @@ Add */
     width: 1500px;
     height: 155px;
     display: -ms-flexbox;
+    display: flex;
 }
 
 .chip-reaction-red {
