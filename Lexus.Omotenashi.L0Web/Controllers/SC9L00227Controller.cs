@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="vclCd"></param>
         /// <param name="yoyakuId"></param>
         /// <returns></returns>
-        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt,string yoteiTm)
+        public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuDt:{4}, yoteiTm:{5}",
@@ -125,6 +125,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             var model = new SC9L00227Model();
             model.PurposeList = Context.PurposeService.GetPurposeList(kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuDt, yoteiTm);
+            model.CdYoyaku = model.PurposeList[0].CdYoyaku;
             // 対象日の確認
             var date = DateTime.Now.ToString("yyyyMMdd");
             foreach (var purpose in model.PurposeList)
