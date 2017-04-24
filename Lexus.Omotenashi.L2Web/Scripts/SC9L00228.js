@@ -75,6 +75,11 @@ SC9L00228.oldMokutekiCd = '';
  */
 SC9L00228.mokutekiSortList = new Array();
 
+/**
+ * 待ち外出
+ */
+SC9L00228.matiGaisyutu = '';
+
 
 /**
  * データを一括で読み込みます。
@@ -795,10 +800,12 @@ SC9L00228.setTab = function (purposeClass,type) {
     } else if (type == "2") {
         SC9L00228.hideTab(purposeClass);
     }
-    var w = 905;
     var purposeLength = btn.parents("table").find(".active").length;
-    w = (w - (purposeLength - 1) * 11) / purposeLength;
-    $(".detailsbox-info ul.tab li").css("width", w + "px");
+    if (purposeLength > 4) {
+        var w = 905;
+        w = (w - (purposeLength - 1) * 11) / purposeLength;
+        $(".detailsbox-info ul.tab li").css("width", w + "px");
+    }
 }
 
 /**
@@ -1179,37 +1186,52 @@ SC9L00228.setMatiGaisyutu = function(purposeClass, kbMatigaisyutu) {
 };
 
 /**
+ * 全部待ち外出の値を設定します。
+ * @param {string} kbMatigaisyutu - 待ち外出区分
+ */
+SC9L00228.setAllMatiGaisyutu = function (kbMatigaisyutu) {
+    $(".mati-gaisyutu-button").each(function () {
+        var flg = $(this)[0].id.split("-")[1];
+        if (kbMatigaisyutu == 1) {
+            if (flg == "mati") {
+                $(this).addClass(SC9L00228.ACTIVE_CLASS);
+            } else {
+                $(this).removeClass(SC9L00228.ACTIVE_CLASS);
+            }
+        } else if (kbMatigaisyutu == 2) {
+            if (flg == "gaisyutu") {
+                $(this).addClass(SC9L00228.ACTIVE_CLASS);
+            } else {
+                $(this).removeClass(SC9L00228.ACTIVE_CLASS);
+            }
+        }
+    })
+}
+
+/**
  * 待ち外出の値を取得します。
  * @param {string} purposeClass - 来店目的クラス
  */
 SC9L00228.getMatiGaisyutu = function(purposeClass) {
-  if ($('#' + purposeClass + '-mati').hasClass(SC9L00228.ACTIVE_CLASS)) {
-    // 待ち
-    return '1'
-  }
-  if ($('#' + purposeClass + '-gaisyutu').hasClass(SC9L00228.ACTIVE_CLASS)) {
-    // 外出
-    return '2'
-  }
-  return '';
+  return SC9L00228.matiGaisyutu;
 };
 
 /**
  * 待ちを選択
  * @param {string} purposeClass - 来店目的クラス
  */
-SC9L00228.clickMati = function(purposeClass) {
-  $('#' + purposeClass + '-mati').addClass(SC9L00228.ACTIVE_CLASS);
-  $('#' + purposeClass + '-gaisyutu').removeClass(SC9L00228.ACTIVE_CLASS);
+SC9L00228.clickMati = function (purposeClass) {
+    SC9L00228.matiGaisyutu = "1";
+    SC9L00228.setAllMatiGaisyutu("1");
 };
 
 /**
  * 外出を選択
  * @param {string} purposeClass - 来店目的クラス
  */
-SC9L00228.clickGaisyutu = function(purposeClass) {
-  $('#' + purposeClass + '-mati').removeClass(SC9L00228.ACTIVE_CLASS);
-  $('#' + purposeClass + '-gaisyutu').addClass(SC9L00228.ACTIVE_CLASS);
+SC9L00228.clickGaisyutu = function (purposeClass) {
+    SC9L00228.matiGaisyutu = "2";
+    SC9L00228.setAllMatiGaisyutu("2");
 };
 
 
@@ -1245,8 +1267,13 @@ SC9L00228.setPurposeDataSMB = function(data) {
     $('.smb-info-box').append(table);
   }
   if (SC9L00228.rttCd > 0) {
+    SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
     SC9L00228.setMatiGaisyutu(SC9L00228.SMB_CLASS, data.KbMatigaisyutu);
     SC9L00228.setReturnDateTime(SC9L00228.SMB_CLASS, data.DdModori, data.TmModori);
+  } else {
+      if (SC9L00228.matiGaisyutu != '') {
+          SC9L00228.setMatiGaisyutu(SC9L00228.SMB_CLASS, SC9L00228.matiGaisyutu);
+      }
   }
 };
 
@@ -1538,7 +1565,7 @@ SC9L00228.isInputedPurposeDataTestdrive = function() {
 SC9L00228.clearPurposeDataDeliverycar = function() {
   $('#' + SC9L00228.DELIVERYCAR_CLASS + '-memo').val('');
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, '');
+      SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.matiGaisyutu);
     SC9L00228.setReturnDateTime(SC9L00228.DELIVERYCAR_CLASS, '', '');
   }
 };
@@ -1550,8 +1577,13 @@ SC9L00228.clearPurposeDataDeliverycar = function() {
 SC9L00228.setPurposeDataDeliverycar = function(data) {
   $('#' + SC9L00228.DELIVERYCAR_CLASS + '-memo').val(data.MjMem);
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, data.KbMatigaisyutu);
-    SC9L00228.setReturnDateTime(SC9L00228.DELIVERYCAR_CLASS, data.DdModori, data.TmModori);
+      SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
+      SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, data.KbMatigaisyutu);
+      SC9L00228.setReturnDateTime(SC9L00228.DELIVERYCAR_CLASS, data.DdModori, data.TmModori);
+  } else {
+      if (SC9L00228.matiGaisyutu != '') {
+          SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.matiGaisyutu);
+      }
   }
 };
 
@@ -1609,7 +1641,7 @@ SC9L00228.clearPurposeDataCarwash = function() {
   s = s + wt + '分';
   $('#carwash-waittime').text(s);
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.CARWASH_CLASS, '');
+      SC9L00228.setMatiGaisyutu(SC9L00228.CARWASH_CLASS, SC9L00228.matiGaisyutu);
     SC9L00228.setReturnDateTime(SC9L00228.CARWASH_CLASS, '', '');
   }
 };
@@ -1628,8 +1660,13 @@ SC9L00228.setPurposeDataCarwash = function(data) {
   s = s + wt + '分';
   $('#carwash-waittime').text(s);
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.CARWASH_CLASS, data.KbMatigaisyutu);
-    SC9L00228.setReturnDateTime(SC9L00228.CARWASH_CLASS, data.DdModori, data.TmModori);
+      SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
+      SC9L00228.setMatiGaisyutu(SC9L00228.CARWASH_CLASS, data.KbMatigaisyutu);
+      SC9L00228.setReturnDateTime(SC9L00228.CARWASH_CLASS, data.DdModori, data.TmModori);
+  } else {
+      if (SC9L00228.matiGaisyutu != '') {
+          SC9L00228.setMatiGaisyutu(SC9L00228.CARWASH_CLASS, SC9L00228.matiGaisyutu);
+      }
   }
 };
 
@@ -1806,7 +1843,7 @@ SC9L00228.puseDataExists = false;
 SC9L00228.clearPurposeDataPuse = function() {
   SC9L00228.setDatetimeDrumroll('pusereturntime-ctrl', '', '');
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.PUSE_CLASS, '');
+      SC9L00228.setMatiGaisyutu(SC9L00228.PUSE_CLASS, SC9L00228.matiGaisyutu);
     SC9L00228.setReturnDateTime(SC9L00228.PUSE_CLASS, '', '');
   }
   SC9L00228.puseDataExists = false;
@@ -1819,8 +1856,13 @@ SC9L00228.clearPurposeDataPuse = function() {
 SC9L00228.setPurposeDataPuse = function(data) {
   SC9L00228.setDatetimeDrumroll('pusereturntime-ctrl', data.DdPModori, data.TmPModori);
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.PUSE_CLASS, data.KbMatigaisyutu);
-    SC9L00228.setReturnDateTime(SC9L00228.PUSE_CLASS, data.DdModori, data.TmModori);
+      SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
+      SC9L00228.setMatiGaisyutu(SC9L00228.PUSE_CLASS, data.KbMatigaisyutu);
+      SC9L00228.setReturnDateTime(SC9L00228.PUSE_CLASS, data.DdModori, data.TmModori);
+  } else {
+      if (SC9L00228.matiGaisyutu != '') {
+          SC9L00228.setMatiGaisyutu(SC9L00228.PUSE_CLASS, SC9L00228.matiGaisyutu);
+      }
   }
   SC9L00228.puseDataExists = true;
 };
@@ -1909,7 +1951,7 @@ SC9L00228.addPurposeDataOther = function(value) {
 SC9L00228.clearPurposeDataOther = function() {
   $('#' + SC9L00228.OTHER_CLASS + '-memo').val('');
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.OTHER_CLASS, '');
+      SC9L00228.setMatiGaisyutu(SC9L00228.OTHER_CLASS, SC9L00228.matiGaisyutu);
     SC9L00228.setReturnDateTime(SC9L00228.OTHER_CLASS, '', '');
   }
 };
@@ -1921,8 +1963,11 @@ SC9L00228.clearPurposeDataOther = function() {
 SC9L00228.setPurposeDataOther = function(data) {
   $('#' + SC9L00228.OTHER_CLASS + '-memo').val(data.MjMem);
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.OTHER_CLASS, data.KbMatigaisyutu);
-    SC9L00228.setReturnDateTime(SC9L00228.OTHER_CLASS, data.DdModori, data.TmModori);
+      SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
+      SC9L00228.setMatiGaisyutu(SC9L00228.OTHER_CLASS, data.KbMatigaisyutu);
+      SC9L00228.setReturnDateTime(SC9L00228.OTHER_CLASS, data.DdModori, data.TmModori);
+  } else {
+      SC9L00228.setMatiGaisyutu(SC9L00228.OTHER_CLASS, SC9L00228.matiGaisyutu);
   }
 };
 
@@ -1979,7 +2024,7 @@ SC9L00228.isInputedPurposeDataOther = function() {
 SC9L00228.clearPurposeDataService = function() {
   $('#' + SC9L00228.SERVICE_CLASS + '-memo').val('');
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.SERVICE_CLASS, '');
+      SC9L00228.setMatiGaisyutu(SC9L00228.SERVICE_CLASS, SC9L00228.matiGaisyutu);
     SC9L00228.setReturnDateTime(SC9L00228.SERVICE_CLASS, '', '');
   }
 };
@@ -1991,8 +2036,13 @@ SC9L00228.clearPurposeDataService = function() {
 SC9L00228.setPurposeDataService = function(data) {
   $('#' + SC9L00228.SERVICE_CLASS + '-memo').val(data.MjMem);
   if (SC9L00228.rttCd > 0) {
-    SC9L00228.setMatiGaisyutu(SC9L00228.SERVICE_CLASS, data.KbMatigaisyutu);
-    SC9L00228.setReturnDateTime(SC9L00228.SERVICE_CLASS, data.DdModori, data.TmModori);
+      SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
+      SC9L00228.setMatiGaisyutu(SC9L00228.SERVICE_CLASS, data.KbMatigaisyutu);
+      SC9L00228.setReturnDateTime(SC9L00228.SERVICE_CLASS, data.DdModori, data.TmModori);
+  } else {
+      if (SC9L00228.matiGaisyutu != '') {
+          SC9L00228.setMatiGaisyutu(SC9L00228.SERVICE_CLASS, SC9L00228.matiGaisyutu);
+      }
   }
 };
 
