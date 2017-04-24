@@ -688,6 +688,7 @@
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
+    <Content Include="Image\pop_bg010.png" />
     <Content Include="Image\SC9L20218\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
@@ -835,6 +836,12 @@
     <Content Include="Image\SC9L20218\search.png" />
     <Content Include="Image\SC9L20218\ttl_pop.png" />
     <Content Include="Image\SC9L20218\ttl_pop_red.png" />
+    <Content Include="Image\tab_btn01_off.png" />
+    <Content Include="Image\tab_btn01_on.png" />
+    <Content Include="Image\tab_btn02_off.png" />
+    <Content Include="Image\tab_btn02_on.png" />
+    <Content Include="Image\tab_btn03_off.png" />
+    <Content Include="Image\tab_btn03_on.png" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
