@@ -1448,7 +1448,7 @@ SC9L00228.clearPurposeDataOpportunity = function (data) {
  */
 SC9L00228.setPurposeDataOpportunity = function (carData) {
     $.each(carData.SyoudanList, function () {
-        var tr = "<tr><td class='DisCarName'>" + this.carName + "</td><td class='DisCarGrade'>" + this.carGrade + "</td><td class='DisCsarColor'>" + this.carColor + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
+        var tr = "<tr><td class='DisCarName'>" + this.carName + "</td><td class='DisCarGrade'>" + this.carGrade + "</td><td class='DisCsarColor'>" + this.carColor + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='./Image/Common/close_button2.png'></td></td></tr>";
         $(".opportunity-panel .infoCar table").append(tr);
     });
 };
@@ -1497,7 +1497,7 @@ SC9L00228.liClick = function (obj) {
 }
 
 SC9L00228.opportunityAddBtnClick = function () {
-    var tr = "<tr><td class='DisCarName'>" + $(".carNameInfo li.selected")[0].innerText + "</td><td class='DisCarGrade'>" + $(".carGradeInfo li.selected")[0].innerText + "</td><td class='DisCsarColor'>" + $(".carColorInfo li.selected")[0].innerText + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
+    var tr = "<tr><td class='DisCarName'>" + $(".carNameInfo li.selected")[0].innerText + "</td><td class='DisCarGrade'>" + $(".carGradeInfo li.selected")[0].innerText + "</td><td class='DisCsarColor'>" + $(".carColorInfo li.selected")[0].innerText + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='./Image/Common/close_button2.png'></td></td></tr>";
     $(".opportunity-panel .infoCar table").append(tr);
     //$(".opportunity-panel table td.DisCarName").text($(".carNameInfo li.selected").text());
     //$(".opportunity-panel table td.DisCarGrade").text($(".carGradeInfo li.selected").text());

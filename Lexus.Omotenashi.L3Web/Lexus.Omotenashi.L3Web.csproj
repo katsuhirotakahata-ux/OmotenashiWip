@@ -406,6 +406,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg009.png">
       <Link>Image\pop_bg009.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
+      <Link>Image\pop_bg010.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>
@@ -420,6 +423,24 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_off.png">
+      <Link>Image\tab_btn01_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_on.png">
+      <Link>Image\tab_btn01_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_off.png">
+      <Link>Image\tab_btn02_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_on.png">
+      <Link>Image\tab_btn02_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_off.png">
+      <Link>Image\tab_btn03_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_on.png">
+      <Link>Image\tab_btn03_on.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\textbox_tea_active.png">
       <Link>Image\textbox_tea_active.png</Link>
