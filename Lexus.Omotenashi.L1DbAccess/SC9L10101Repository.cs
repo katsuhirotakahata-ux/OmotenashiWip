@@ -235,7 +235,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		   AND TVWL012T.CD_VCL = TVWL101T.CD_VCL ");
                 sql.AppendLine(" 		   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR ");
                 sql.AppendLine(" 		)  AS KB_RYUI ");
-                sql.AppendLine("      , TVWL101TG.KB_GOYOMEI ");
+                sql.AppendLine("      , NVL2(TVWL242V.MJ_VALUE, '1', '0') KB_GOYOMEI ");
                 sql.AppendLine(" 	, ( ");
                 sql.AppendLine(" 		SELECT	COUNT(T22.CD_MSOKLIST) ");
                 sql.AppendLine(" 		FROM	TVWL022T T22 ");
@@ -292,16 +292,12 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		      ,MIN(TVWL101T.CD_NYUSYUKKO) CD_NYUSYUKKO                                            --入出庫区分 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.DD_HKYOTEI) DD_HKYOTEI                                                --引渡日付 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.TM_HKYOTEI) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.DD_HKYOTEI,0) DESC) TM_HKYOTEI  --引渡時刻 ");
-                sql.AppendLine(" 		      ,COUNT(TVWL021T.CD_GYMELIST) KB_GOYOMEI                                             --ご用命 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.KB_EXTECARE) KB_EXTECARE                                              --ECARE ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.MJ_DAISYAME) MJ_DAISYAME                                              --代車 ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_MOKUTEKIS     --予約目的コード ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKIS     --予約目的分類 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.TM_YOTEI) TM_YOTEI --予約時間 ");
                 sql.AppendLine(" 		FROM TVWL101T ");
-                sql.AppendLine(" 		LEFT JOIN TVWL021T ");
-                sql.AppendLine(" 		  ON TVWL021T.CD_YOYAKU = TVWL101T.CD_YOYAKU ");
-                sql.AppendLine(" 		     OR TVWL021T.CD_RTUKE  = TVWL101T.CD_RTT ");
                 sql.AppendLine("         LEFT JOIN TVWL221M ");
                 sql.AppendLine("             ON TVWL101T.CD_KAISYA = TVWL221M.CD_KAISYA ");
                 sql.AppendLine(" 		   AND TVWL101T.CD_TENPO = TVWL221M.CD_TENPO ");
@@ -335,16 +331,12 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		      ,MIN(TVWL101T.CD_NYUSYUKKO) CD_NYUSYUKKO                                            --入出庫区分 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.DD_HKYOTEI) DD_HKYOTEI                                                --引渡日付 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.TM_HKYOTEI) KEEP (DENSE_RANK FIRST ORDER BY NVL(TVWL101T.DD_HKYOTEI,0) DESC) TM_HKYOTEI  --引渡時刻 ");
-                sql.AppendLine(" 		      ,COUNT(TVWL021T.CD_GYMELIST) KB_GOYOMEI                                             --ご用命 ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.KB_EXTECARE) KB_EXTECARE                                              --ECARE ");
                 sql.AppendLine(" 		      ,MAX(TVWL101T.MJ_DAISYAME) MJ_DAISYAME                                              --代車 ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL101T.CD_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) CD_MOKUTEKIS     --予約目的コード ");
                 sql.AppendLine(" 		      ,LISTAGG(TVWL221M.KB_MOKUTEKI,'/') WITHIN GROUP (ORDER BY NVL(TVWL101T.CD_MOKUTEKI,'99')) KB_MOKUTEKIS     --予約目的分類 ");
                 sql.AppendLine(" 		      ,MIN(TVWL101T.TM_YOTEI) TM_YOTEI --予約時間 ");
                 sql.AppendLine(" 		FROM TVWL101T ");
-                sql.AppendLine(" 		LEFT JOIN TVWL021T ");
-                sql.AppendLine(" 		  ON TVWL021T.CD_YOYAKU = TVWL101T.CD_YOYAKU ");
-                sql.AppendLine(" 		     OR TVWL021T.CD_RTUKE  = TVWL101T.CD_RTT ");
                 sql.AppendLine("         LEFT JOIN TVWL221M ");
                 sql.AppendLine("             ON TVWL101T.CD_KAISYA = TVWL221M.CD_KAISYA ");
                 sql.AppendLine(" 		   AND TVWL101T.CD_TENPO = TVWL221M.CD_TENPO ");
@@ -365,6 +357,13 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                 sql.AppendLine(" 		) TVWL101TG ");
                 sql.AppendLine("     ON TVWL101T.CD_YOYAKU = TVWL101TG.CD_YOYAKU ");
+                sql.AppendLine("   LEFT JOIN TVWL242V");
+                sql.AppendLine("     ON TVWL242V.CD_KAISYA = TVWL101T.CD_KAISYA ");
+                sql.AppendLine("    AND TVWL242V.CD_TENPO = TVWL101T.CD_TENPO ");
+                sql.AppendLine("    AND TVWL242V.CD_CSTMR = TVWL101T.CD_CSTMR ");
+                sql.AppendLine("    AND TVWL242V.CD_VCL = TVWL101T.CD_VCL ");
+                sql.AppendLine("    AND TVWL242V.DT_YOYAKU = TVWL101T.DT_YOYAKU ");
+                sql.AppendLine("    AND TVWL242V.TM_YOTEI = TVWL101T.TM_YOTEI ");
                 sql.AppendLine("   LEFT JOIN TVWL013T ");
                 sql.AppendLine("     ON TVWL013T.CD_VCL = TVWL101T.CD_VCL ");
                 sql.AppendLine("    AND TVWL013T.CD_CSTMR = TVWL101T.CD_CSTMR ");
