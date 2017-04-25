@@ -627,8 +627,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         purpose.CdVcl = decimal.Parse(dto.CdVcl);
                     }
-                    purpose.DdRaiten = dto.DtYoyaku;
-                    purpose.TmRaiten = dto.TmYotei;
+                    purpose.DdRaiten = notifyVisitDto.DtKenti.ToString("yyyyMMdd");
+                    purpose.TmRaiten = notifyVisitDto.DtKenti.ToString("HHmm");
                     purpose.CdMokuteki = dto.CdMokuteki;
                     purpose.CdMokutekiOld = dto.CdMokuteki;
                     purpose.MjMokua = dto.MjMokua;
@@ -659,6 +659,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     list.Add(purpose);
                 }
+            }
+            else
+            {
+                PurposeModel purpose = new PurposeModel();
+                purpose.DdRaiten = notifyVisitDto.DtKenti.ToString("yyyyMMdd");
+                purpose.TmRaiten = notifyVisitDto.DtKenti.ToString("HHmm");
+                list.Add(purpose);
             }
 
             return list;
