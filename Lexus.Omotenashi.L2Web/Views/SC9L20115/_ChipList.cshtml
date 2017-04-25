@@ -154,32 +154,32 @@
             </li>
             <li>
               @{
-                var notices = Model.GetNotices(item);
-                var scName = Model.GetScName(item);
-                var tsName = Model.GetTsName(item);
+              var notices = Model.GetNotices(item);
+              var scName = Model.GetScName(item);
+              var tsName = Model.GetTsName(item);
 
-                if (!string.IsNullOrWhiteSpace(scName) && !string.IsNullOrWhiteSpace(tsName))
-                {
+              if (!string.IsNullOrWhiteSpace(scName) && !string.IsNullOrWhiteSpace(tsName))
+              {
                   <div class="notices Ellipsis">@notices</div>
                   <div class="scName Ellipsis">@scName</div>
                   <div class="tcName Ellipsis">@tsName</div>
-                }
-                else if (string.IsNullOrWhiteSpace(scName) && string.IsNullOrWhiteSpace(tsName))
-                {
+              }
+              else if (string.IsNullOrWhiteSpace(scName) && string.IsNullOrWhiteSpace(tsName))
+              {
                   <div class="notices Ellipsis" style="width: 510px">@notices</div>
+              }
+              else
+              {
+                  <div class="notices Ellipsis" style="width: 400px">@notices</div>
+                if (!string.IsNullOrWhiteSpace(scName))
+                {
+                    <div class="scName Ellipsis">@scName</div>
                 }
                 else
                 {
-                  <div class="notices Ellipsis" style="width: 400px">@notices</div>
-                  if (!string.IsNullOrWhiteSpace(scName))
-                  {
-                    <div class="scName Ellipsis">@scName</div>
-                  }
-                  else
-                  {
                     <div class="tcName Ellipsis">@tsName</div>
-                  }
                 }
+              }
               }
             </li>
           }
@@ -230,27 +230,37 @@
                 resvContents = item.MjUmokuteki;
                 resvState = item.MjKatudo;
 
-                @:<!-- 来店目的がサービスの場合のみ引取予定日時を表示 -->
-                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(item.CdUmokuteki) || L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(item.CdUmokuteki))
+                string[] cdMokutekiList = item.CdUmokutekiAll.Split(',');
+                if (cdMokutekiList != null && cdMokutekiList.Length > 0)
                 {
-                  pickUpTimeTitle = "引渡:";
-                  pickUpTime = Model.GetHikitoriDateTime(item);
-                }
+                  @:<!-- 来店目的に「サービス」又は「P利用」が含まれる場合、引渡日時を表示する -->
+                  if (cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.Service) || cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking))
+                  {
+                    pickUpTime = Model.GetHikitoriDateTime(item);
+                    if (!string.IsNullOrWhiteSpace(pickUpTime))
+                    {
+                      pickUpTimeTitle = "引渡:";
+                    }
+                  }
 
-                @:<!-- 来店目的が「ﾗｳﾝｼﾞ利用」「商談」の以外場合のみ待ち外出区分を表示 -->
-                if (!L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdUmokuteki) && !L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdUmokuteki) && !L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdUmokuteki))
-                {
-                  if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
+                  string[] jogaiMokuteki = new string[] { L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive };
+                  string[] mokuteki = cdMokutekiList.Except(jogaiMokuteki).ToArray();
+                  
+                  @:<!-- 来店目的が「ﾗｳﾝｼﾞ利用」「商談」の以外場合のみ待ち外出区分を表示 -->
+                  if (mokuteki != null && mokuteki.Length > 0)
                   {
-                    resvMatiGaishutu = "外出";
-                  }
-                  else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
-                  {
-                    resvMatiGaishutu = "待ち";
-                  }
-                  else
-                  {
-                    resvMatiGaishutu = "";
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
+                    {
+                      resvMatiGaishutu = "外出";
+                    }
+                    else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
+                    {
+                      resvMatiGaishutu = "待ち";
+                    }
+                    else
+                    {
+                      resvMatiGaishutu = "";
+                    }
                   }
                 }
                 break;
