@@ -204,13 +204,12 @@ body {
   height: 810px;
   background-image: url(../Image/pop_bg010.png);
   background-repeat: no-repeat;
-  background-size:100% 100%;
+  background-size:931px 810px
 }
 
   .detailsbox-info .inner {
 	position: relative;
 	padding: 0 35px 45px;
-	text-align: center;
 	/*overflow: hidden;*/
   }
 
@@ -243,13 +242,13 @@ body {
       padding: 10px 10px 10px 20px;
     }
 .detailsbox-info .tab {
-	margin: 10px auto 0;
+	margin: 13px auto 0;
 	overflow: hidden;
 }
 .detailsbox-info .tab li {
 	float: left;
 	display: inline-block;
-	width: 100px;
+	width: 218px;
 	height: 60px;
 	margin-left: 11px;
 	text-align: center;
@@ -263,24 +262,24 @@ body {
 	text-overflow: ellipsis;
     display:none;
 }
-.detailsbox-info .tab li:first-of-type {
+.detailsbox-info .tab .show:first-of-type {
 	margin-left: 12px;
 	background: url(../Image/tab_btn01_off.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
-.detailsbox-info .tab li:last-of-type {
+.detailsbox-info .tab .show:last-of-type {
 	background: url(../Image/tab_btn03_off.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
-.detailsbox-info .tab li.active {
+.detailsbox-info .tab .show.active {
 	background: url(../Image/tab_btn02_on.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
-.detailsbox-info .tab li.active:first-of-type {
+.detailsbox-info .tab .show.active:first-of-type {
 	background: url(../Image/tab_btn01_on.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
-.detailsbox-info .tab li.active:last-of-type {
+.detailsbox-info .tab .show.active:last-of-type {
 	background: url(../Image/tab_btn03_on.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
