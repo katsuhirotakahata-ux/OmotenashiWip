@@ -432,7 +432,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(cdUkest) &&
                     !IsCarWashReservation(oldPurposeList) && IsCarWashReservation(purposeList))
                 {
-                    var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(purpose.CdKaisya, purpose.CdTenpo, purpose.CdRtt, purpose.CdVcl, true);
+                    var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(cdKaisya, cdTenpo, purpose.CdRtt, purpose.CdVcl, true);
 
                     if (ret == -1)
                     {
