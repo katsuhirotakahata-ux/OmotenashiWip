@@ -167,6 +167,14 @@ SC9L00228.commitAll = function() {
  */
 SC9L00228.closeRegist = function() {
   if (window.parent.SC9L00228 && (typeof window.parent.SC9L00228.regist) == 'function') {
+    // 予約時のみ予約時間を親画面に渡す
+    if (SC9L00228.rttCd == 0) {
+      var purposeData = new Object();
+      SC9L00228.getRaitenDateTime(purposeData);
+      var yoyakuDt = purposeData.DdRaiten;
+      var yoteiTm = purposeData.TmRaiten;
+      window.parent.setYoteiTimeForSC9L00228(yoyakuDt, yoteiTm);
+    }
     window.parent.SC9L00228.regist();
   }
 };
@@ -1327,6 +1335,7 @@ SC9L00228.initDataOpportunity = function (data) {
     if (count > 5) {
         $('.carNameInfo').flickEndless({
             vertical: true,
+            useCssTansform: false
         });
     }
 
@@ -1368,8 +1377,9 @@ SC9L00228.initDataOpportunity = function (data) {
 
             if (count > 5) {
                 $('.carGradeInfo').flickEndless({
-                    vertical: true
-                });
+                    vertical: true,
+                    useCssTansform: false
+            });
             }
         }
 
@@ -1409,7 +1419,8 @@ SC9L00228.initDataOpportunity = function (data) {
                 
                 if (count > 5) {
                     $('.carColorInfo').flickEndless({
-                        vertical: true
+                        vertical: true,
+                        useCssTansform: false
                     });
                 }
             }
