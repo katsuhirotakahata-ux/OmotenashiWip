@@ -336,6 +336,7 @@ $(function () {
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
         L30334Biz.GetData();
+        L30336.load()
     });
 
 

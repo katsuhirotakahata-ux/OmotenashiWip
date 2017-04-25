@@ -164,6 +164,7 @@
     <Compile Include="Controllers\SC9L30332Controller.cs" />
     <Compile Include="Controllers\SC9L30333Controller.cs" />
     <Compile Include="Controllers\SC9L30334Controller.cs" />
+    <Compile Include="Controllers\SC9L30336Controller.cs" />
     <Compile Include="Controllers\SC9L30341Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -406,9 +407,6 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg009.png">
       <Link>Image\pop_bg009.png</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
-      <Link>Image\pop_bg010.png</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>
@@ -423,24 +421,6 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_off.png">
-      <Link>Image\tab_btn01_off.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_on.png">
-      <Link>Image\tab_btn01_on.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_off.png">
-      <Link>Image\tab_btn02_off.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_on.png">
-      <Link>Image\tab_btn02_on.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_off.png">
-      <Link>Image\tab_btn03_off.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_on.png">
-      <Link>Image\tab_btn03_on.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\textbox_tea_active.png">
       <Link>Image\textbox_tea_active.png</Link>
@@ -828,8 +808,10 @@
     <Content Include="Views\SC9L30332\TFloor.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_PopUp.cshtml" />
     <Content Include="Views\SC9L30333\Chips.cshtml" />
+    <Content Include="Views\SC9L30336\Badge.cshtml" />
     <Content Include="Views\SC9L30341\Index.cshtml" />
     <Content Include="Views\SC9L30341\_TenpoOutList.cshtml" />
+    <Content Include="Views\SC9L30336\Tab.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

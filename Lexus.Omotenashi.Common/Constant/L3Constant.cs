@@ -253,6 +253,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 作業完了経過時間
             /// </summary>
             public const string COMPLETE_WARNING = "0018";
+
+            /// <summary>
+            /// 退店キャンセル時行先店内エリアコード
+            /// </summary>
+            public const string LEAVE_CANCEL_AREA = "0019";
         }
 
 
@@ -1139,6 +1144,20 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region お客様タブ表示バッジ情報区分
+            public static class KB_BADGE
+            {
+                /// <summary>
+                /// 無し
+                /// </summary>
+                public const string NONE = "0";
+                
+                /// <summary>
+                /// 外出中人数(コピー以外)
+                /// </summary>
+                public const string OUT = "1";
+            }
+            #endregion
         }
 
         public static class DB_SMB
