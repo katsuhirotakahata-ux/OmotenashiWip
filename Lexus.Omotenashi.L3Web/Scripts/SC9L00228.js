@@ -168,7 +168,7 @@ SC9L00228.commitAll = function() {
 SC9L00228.closeRegist = function() {
   if (window.parent.SC9L00228 && (typeof window.parent.SC9L00228.regist) == 'function') {
     // 予約時のみ予約時間を親画面に渡す
-    if (SC9L00228.rttCd == 0) {
+    if (SC9L00228.rttCd == 0 && (typeof window.parent.setYoteiTimeForSC9L00228) == 'function') {
       var purposeData = new Object();
       SC9L00228.getRaitenDateTime(purposeData);
       var yoyakuDt = purposeData.DdRaiten;
