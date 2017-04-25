@@ -354,6 +354,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg006.png">
       <Link>Image\pop_bg006.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
+      <Link>Image\pop_bg010.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>
@@ -365,6 +368,24 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_off.png">
+      <Link>Image\tab_btn01_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_on.png">
+      <Link>Image\tab_btn01_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_off.png">
+      <Link>Image\tab_btn02_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_on.png">
+      <Link>Image\tab_btn02_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_off.png">
+      <Link>Image\tab_btn03_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_on.png">
+      <Link>Image\tab_btn03_on.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\todo.png">
       <Link>Image\todo.png</Link>
@@ -570,7 +591,6 @@
     <Content Include="Image\kensaku.png" />
     <Content Include="Image\new.png" />
     <Content Include="Image\pop.png" />
-    <Content Include="Image\pop_bg010.png" />
     <Content Include="Image\pop_button.png" />
     <Content Include="Image\pullDown.png" />
     <Content Include="Image\reaction_button_blue.png" />
@@ -580,12 +600,6 @@
     <Content Include="Image\scheduleBox.png" />
     <Content Include="Image\scheduleNumber.png" />
     <Content Include="Image\smb.png" />
-    <Content Include="Image\tab_btn01_off.png" />
-    <Content Include="Image\tab_btn01_on.png" />
-    <Content Include="Image\tab_btn02_off.png" />
-    <Content Include="Image\tab_btn02_on.png" />
-    <Content Include="Image\tab_btn03_off.png" />
-    <Content Include="Image\tab_btn03_on.png" />
     <Content Include="Image\testDrive.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
