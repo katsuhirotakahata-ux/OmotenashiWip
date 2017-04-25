@@ -61,6 +61,38 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const int RECORD = 2;
 
             }
+
+            /// <summary>
+            /// 洗車一覧ステータスコード
+            /// </summary>
+            public static class CD_WASHLIST
+            {
+                /// <summary>
+                /// 01:着工待ち
+                /// </summary>
+                public const string WAIT_WASH = "01";
+
+                /// <summary>
+                /// 02:洗車中
+                /// </summary>
+                public const string WASH_IN = "02";
+
+                /// <summary>
+                /// 03:洗車完了
+                /// </summary>
+                public const string WASH_COMP = "03";
+
+                /// <summary>
+                /// 04:拭上中
+                /// </summary>
+                public const string WIPE_IN = "03";
+
+                /// <summary>
+                /// 05:完了
+                /// </summary>
+                public const string WIPE_COMP = "03";
+
+            }
         }
         #endregion
 

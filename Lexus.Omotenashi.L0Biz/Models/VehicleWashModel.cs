@@ -492,9 +492,14 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string FgExpress { get; set; }
 
         /// <summary>
-        /// 作業ステータス
+        /// 作業ステータスコード
         /// </summary>
         public string CdStatus { get; set; }
+
+        /// <summary>
+        /// 作業ステータス名称
+        /// </summary>
+        public string mjStatus { get; set; }
 
         /// <summary>
         /// 来店回数
