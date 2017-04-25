@@ -108,6 +108,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 再呈茶警告通知
             this.SendWorkWaningWatch(commonParam, "3", m_TeityaList);
 
+            //バッチ処理終了時間をログ出力
+            Log.Info("NoticeWorkWarningBatchEnd. ");
+
             return ReturnCode.SUCCESS;
         }
 
@@ -286,22 +289,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
                 SendPush(commonParam.cdKaisya, commonParam.cdTenpo, PushNotify.ID.WORK_WARNING.ToString(), Parameter);
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
-
-
-                /// 0: 作業完了
-                /// 1: 作業遅延
-                /// 2: 再呈茶
-                kbn = kbnOtai == "1" ? L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP :    // 作業完了通知
-                      kbnOtai == "2" ? L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN :    // 作業遅延通知
-                      kbnOtai == "3" ? L3Constant.API_CONST.KB_WORK_OTAI.TEITYA :      // 呈茶通知
-                                 "-1";
-
-
-
-                // 顧客画面へ作業完了報告通知を送信する
-                Log.Info(" 顧客画面へ通知 開始");
-                l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, commonParam, data.CdRtt, decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbnOtai);
-                Log.Info(" 顧客画面へ通知 終了");
             }
 
             return;
