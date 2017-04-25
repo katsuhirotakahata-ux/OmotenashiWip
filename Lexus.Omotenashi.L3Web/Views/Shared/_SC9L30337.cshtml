@@ -33,15 +33,15 @@
     //{
     //    warningType = 3;
     //}
-    if ((Model.IsCheckCompletedInfo) && (!Model.IsCheckCompleted) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
+    if ((!Model.IsCheckCompleted) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
     {
         warningType = 1;
     }
-    else if ((Model.IsCheckDelayedInfo) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    else if ((!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
     {
         warningType = 2;
     }
-    else if ((Model.IsCheckTeaTimeInfo) && (!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
+    else if ((!Model.IsCheckTeaTime) && (Model.NextTeaTime.HasValue) && (Model.ElapseTimeTea) < DateTime.Now)
     {
         warningType = 3;
     }

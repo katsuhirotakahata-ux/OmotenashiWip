@@ -1,22 +1,22 @@
 ﻿using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
-using Lexus.Omotenashi.Common.Util;
-using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -109,10 +109,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (tOutArea.Count > 0)
                 model.OutArea = tOutArea[0];
 
-            // タブ情報取得
-            param.TraceProgress("SC9L30332:GetTabMaster");
-            model.Tab = this.ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, param);
-
             return model;
         }
         #endregion
@@ -136,7 +132,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             for (int i = 0; i < cstmr.Count; i++)
             {
                 //ret.Add(SetCstmrInfo(cstmr[i], cmpn.Where(o => o.CdRtt == cstmr[i].rttId).ToList()));
-                ret.Add(SetCstmrInfo(cstmr[i]));
+                ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
             return ret;
@@ -158,7 +154,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
             {
-                ret.Add(SetCstmrInfo(cstmr[i]));
+                ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
             return ret;
@@ -180,7 +176,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // チップ情報を作成する
             for (int i = 0; i < cstmr.Count; i++)
             {
-                ret.Add(SetCstmrInfo(cstmr[i]));
+                ret.Add(SetCstmrInfo(cp, cstmr[i]));
             }
 
             return ret;
@@ -203,7 +199,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // チップ情報を作成する
             if (cstmr.Count > 0) 
             {
-                ret = SetCstmrInfo(cstmr[0]);
+                ret = SetCstmrInfo(cp, cstmr[0]);
             }
 
             return ret;
@@ -242,9 +238,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="cstmr"></param>
         /// <param name="companion"></param>
         /// <returns></returns>
-        private SC9L30337Model SetCstmrInfo(CSTMR_DTO cstmr) 
+        private SC9L30337Model SetCstmrInfo(CommonParameter cp, CSTMR_DTO cstmr) 
         {
             SC9L30337Model ret = new SC9L30337Model();
+
+            // パラメータ取得
+            double dtea = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.TEA_WARNING));
+            double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));
+            double dcomp = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.COMPLETE_WARNING));
 
             ret.Id = cstmr.rttId;                                               // 来店通知ID
             ret.ChipType = cstmr.kbChip;                                        // チップ区分
@@ -290,6 +291,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCodeCompleted = cstmr.cdWCompSc;                              // 作業完了報告社員コード
             ret.MaintEndTime = cstmr.dtMaintEd;                                 // 整備終了実績日時
             ret.WipeEndTime = cstmr.dtWipeEd;                                   // 拭き上げ終了実績日時
+
+            ret.ElapseTimeTea = (ret.NextTeaTime.HasValue ? ret.NextTeaTime.Value.AddMinutes(dtea) : ret.ElapseTimeTea);
+            ret.ElapseTimeDelay = (ret.OutTime.HasValue ? ret.OutTime.Value.AddMinutes(ddelay) : ret.OutTime);
+            if (ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+            {
+                ret.ElapseTimeComplete = (ret.MaintEndTime.HasValue ? ret.MaintEndTime.Value.AddMinutes(dcomp) : ret.MaintEndTime);
+            }
+            else if (ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
+            {
+                ret.ElapseTimeComplete = (ret.WipeEndTime.HasValue ? ret.WipeEndTime.Value.AddMinutes(dcomp) : ret.WipeEndTime);
+            }
 
             // 来店目的警告表示フラグ
             ret.IsWarningPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING || 

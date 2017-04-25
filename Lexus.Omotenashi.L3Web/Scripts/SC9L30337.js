@@ -310,7 +310,7 @@ var L30337Const;
             if (attr.IsWork) {
                 // 作業完了.
                 //if (attr.completed) {
-                if (attr.isCheckCompletedInfo) {
+                //if (attr.isCheckCompletedInfo) {
 
                     if ((attr.endTime != null) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime())) {
 
@@ -320,15 +320,16 @@ var L30337Const;
                         L30337.addClass(spnDelayed, 'L30337-hidden');
                         L30337.addClass(spnTeaTime, 'L30337-hidden');
                         return;
-                    } else if (attr.completed) {
+                    }
+                    if (attr.completed) {
 
                         // 作業完了アイコン表示.
                         L30337.removeClass(warning.siblings('.L30337-imgCheck'), 'L30337-hidden');
                     }
-                } else {
+                //} else {
 
                     // 作業遅延.
-                    if ((attr.isCheckDelayedInfo) && (attr.outTime != null) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime())) {
+                    if ((attr.outTime != null) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime())) {
 
                         // 作業遅延を表示.
                         L30337.removeClass(warning, 'L30337-hidden');
@@ -337,11 +338,11 @@ var L30337Const;
                         L30337.addClass(spnTeaTime, 'L30337-hidden');
                         return;
                     }
-                }
+                //}
             }
 
             // 再呈茶.
-            if ((attr.isCheckTeaTimeInfo) && (attr.teaTime != null) && (!attr.checkTeaTime) && (new Date(attr.elapsedTimeTea).getTime() < new Date(Date.now()).getTime())) {
+            if ((attr.teaTime != null) && (!attr.checkTeaTime) && (new Date(attr.elapsedTimeTea).getTime() < new Date(Date.now()).getTime())) {
 
                 // 再呈茶を表示.
                 L30337.removeClass(warning, 'L30337-hidden');
