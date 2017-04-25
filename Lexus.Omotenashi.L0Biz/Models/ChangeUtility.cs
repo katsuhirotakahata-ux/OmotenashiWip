@@ -1,5 +1,9 @@
-﻿using System;
+﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,24 +33,25 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 渡されたカラーコードを色の和名に変えて返します。
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
         /// <param name="colorCode">カラーコード</param>
         /// <returns>色の和名</returns>
-        static public string ChangeColorName(string colorCode)
+        static public string ChangeColorName(string kaisyaCd, string colorCode)
         {
             if (string.IsNullOrWhiteSpace(colorCode))
             {
                 return string.Empty;
             }
+            L0DbAccessContext db = new L0DbAccessContext("ChangeUtility");
+            DataTable dt = db.ChangeUtility.GetColorName(kaisyaCd, colorCode);
 
-            int firstCode;
-            if (!int.TryParse(colorCode.Substring(0, 1), out firstCode))
+            if (dt.Rows.Count == 0)
             {
                 return string.Empty;
             }
-            // マップから色の和名を取り出す
-            string colorName = ColorDictionary[firstCode];
-
-            return colorName;
+            CarColorMasterDTO dto = new CarColorMasterDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto.ColorName;
         }
 
         /// <summary>

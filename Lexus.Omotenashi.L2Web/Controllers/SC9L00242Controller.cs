@@ -87,6 +87,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     jamaraList = parmaCamaraList.Split(',');
                 }
 
+                // アバターアイコン取得
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                this.Model.AvatarIconList = l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);
             }
@@ -148,6 +152,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         foreach (var faceChip in linkedFaceList)
                         {
+                            if (faceChip.CdKaotuti == 0)
+                            {
+                                continue;
+                            }
+
                             bool addFlag = true;
                             foreach (var kaoTutiId in kaoTutiIdList)
                             {
@@ -167,10 +176,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         // 来店詳細から通知される顔通知リストが空の場合は、
                         // 来店通知に紐付く顔を全て顔通知リストに表示する
-                        data.FaceChipList.AddRange(linkedFaceList);
+                        foreach (var faceChip in linkedFaceList)
+                        {
+                            if (faceChip.CdKaotuti != 0)
+                            {
+                                data.FaceChipList.Add(faceChip);
+                            }
+                        }
                     }
                 }
-
                 this.Model.FaceAreaData = data;
             }
             catch (Exception e)
@@ -300,8 +314,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
-                CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen); //NTPS殿API取り込み後コメントアウト解除
-                List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp); //NTPS殿API取り込み後コメントアウト解除
+                CommonParameter cp = new CommonParameter(MethodBase.GetCurrentMethod().Name, UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                List<TenpoFloorModel> infoList = l0SvcCon.TenpoFloorService.GetTFloorInfo(cp);
                 string tareaCd = l0SvcCon.SC9L00242Service.GetTareaCd(cdRtt);
 
                 Model.tAreaCd = tareaCd;

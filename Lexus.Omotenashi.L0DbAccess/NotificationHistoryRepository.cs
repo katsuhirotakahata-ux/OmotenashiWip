@@ -119,12 +119,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  FROM TVWL020T");
             sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
-            sql.Append("   AND (CD_TUTI = ");
-            sql.AppendLine(tutiCdList[0]);
+            sql.Append("   AND (CD_TUTI = '");
+            sql.Append(tutiCdList[0]);
+            sql.AppendLine("'");
             for (int i = 1; i < tutiCdList.Count; i++)
             {
-                sql.Append("   OR CD_TUTI = ");
-                sql.AppendLine(tutiCdList[i]);
+                sql.Append("   OR CD_TUTI = '");
+                sql.Append(tutiCdList[i]);
+                sql.AppendLine("'");
             }
             sql.AppendLine(")");
             sql.AppendLine("   AND DD_TUTI = :DD_TUTI");

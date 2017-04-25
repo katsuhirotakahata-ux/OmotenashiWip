@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Data;
 namespace Lexus.Omotenashi.L0DbAccess
 {
     /// <summary>
@@ -7,11 +7,30 @@ namespace Lexus.Omotenashi.L0DbAccess
     public interface ISC9L00243Repository
     {
         /// <summary>
-        /// 予約情報取得
+        /// 来店通知情報取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        DataTable GetNotifyVisit(decimal rttCd);
+
+        /// <summary>
+        /// 予約情報取得（受付完了前）
+        /// </summary>
+        /// <param name="kaisyaCd">会社ID</param>
+        /// <param name="tenpoCd">店舗ID</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="targetDate">対象日付(YYYYMMDD)</param>
+        /// <param name="dtKenti">検知日時（予約がない場合用）(HH24MI)</param>
+        /// <returns>予約情報</returns>
+        DataTable GetReservation(string kaisyaCd, string tenpoCd, string vclCd, string cstmrCd, string targetDate, string dtKenti);
+
+        /// <summary>
+        /// 予約情報取得（受付完了後）
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>予約情報</returns>
-        System.Data.DataTable GetReservation(decimal rttCd);
+        DataTable GetReservation(decimal rttCd);
 
         /// <summary>
         /// 来店者メモ取得

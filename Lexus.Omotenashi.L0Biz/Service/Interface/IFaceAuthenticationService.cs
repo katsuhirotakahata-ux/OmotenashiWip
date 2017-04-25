@@ -95,9 +95,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// 顔画像の非通知処理
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="cdKaoTuti">顔通知ID</param>
         /// <returns></returns>
-        string FacePicNonNotification(decimal cdKaoTuti);
+        string FacePicNonNotification(string kaisyaCd, string tenpoCd, decimal cdKaoTuti);
 
         /// <summary>
         /// 未紐付け顔画像情報取得リスト
@@ -121,5 +123,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>来店通知に紐づく顔画像情報</returns>
         List<FaceChipData> GetLinkedFaceInfoList(decimal cdRtt);
+
+        /// <summary>
+        /// アバター用の固定アイコンを取得します
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        List<FaceChipData> GetAvatarIconList(string kaisyaCd, string tenpoCd);
     }
 }

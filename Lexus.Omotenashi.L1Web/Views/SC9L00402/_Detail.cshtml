@@ -17,7 +17,7 @@
             }
             else
             {
-                string colName = ChangeUtility.ChangeColorName(item.MjColor);
+                string colName = ChangeUtility.ChangeColorName(item.CdKaisya, item.MjColor);
                 if (string.IsNullOrWhiteSpace(colName)) { 
                     <td>@item.MjSyamei ( @item.MjColor )</td>
                 }

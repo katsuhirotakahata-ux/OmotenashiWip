@@ -664,6 +664,7 @@
     <Content Include="Image\SC9L30341\customerInfoBoardListboxBg.png" />
     <Content Include="Image\tabHeader.png" />
     <Content Include="Image\UpArrow2.png" />
+    <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\jquery.ui.touch-punch.js" />
     <Content Include="Scripts\L3Common2.js" />
     <Content Include="Scripts\SC9L30332.js" />

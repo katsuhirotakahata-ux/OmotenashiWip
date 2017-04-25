@@ -149,17 +149,26 @@ body {
 
   .detailsbox-purpose02 .inner {
     line-height: 1.4;
-    padding: 18px 18px 14px 19px;
+    margin: 18px 18px 14px 19px;
+    overflow-y:auto;
+    height:365px;
   }
 
 .SC9L00227-purpose-box {
-  width: 400px;
-  height: 300px;
+  width: 430px;
+  height: 365px;
   text-align: center;
   display: table-cell;
   font-size: 80px;
   font-weight: bold;
   vertical-align: middle;
+}
+
+.info-title{
+    color: rgb(255, 255, 255);
+    line-height: 60px;
+    font-size: 36px;
+    font-weight: bold;
 }
 
 /*情報*/
@@ -172,8 +181,9 @@ body {
 
   .detailsbox-info .inner {
     padding: 62px 33px 0 33px;
-    height: 770px;
+    height: 750px;
     overflow-y: auto;
+    margin-top: 12px;
   }
 
   .detailsbox-info table {
@@ -209,6 +219,10 @@ body {
     .detailsbox-info table td.puse-time {
       font-size: 45px;
     }
+    
+.OpportunityCar td {
+    font-size: 30px!important;
+}
 
 /* ご用命 */
 .detailsbox-order02 {

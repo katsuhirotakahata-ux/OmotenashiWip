@@ -66,9 +66,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , NVL(T1.NO_TEL, T2.NO_TEL) AS NO_TEL");
             sql.AppendLine("  , NVL(T1.NO_KEITAI, T2.NO_KEITAI) AS NO_KEITAI");
             sql.AppendLine("  , NVL(T1.KB_SEX, T2.KB_SEX) AS KB_SEX");
-            sql.AppendLine("  , NVL(T1.KJ_OKYAKUM, T2.KJ_OKYAKUM) AS KJ_OKYAKUM");
-            sql.AppendLine("  , NVL(T1.KN_OKYAKUSE, T2.KN_OKYAKUSE) AS KN_OKYAKUSE");
-            sql.AppendLine("  , NVL(T1.KN_OKYAKUME, T2.KN_OKYAKUME) AS KN_OKYAKUME");
+            sql.AppendLine("  , NVL2(T1.CD_DCSTMR, T1.KJ_OKYAKUM, T2.KJ_OKYAKUM) AS KJ_OKYAKUM");
+            sql.AppendLine("  , NVL2(T1.CD_DCSTMR, T1.KN_OKYAKUSE, T2.KN_OKYAKUSE) AS KN_OKYAKUSE");
+            sql.AppendLine("  , NVL2(T1.CD_DCSTMR, T1.KN_OKYAKUME, T2.KN_OKYAKUME) AS KN_OKYAKUME");
             sql.AppendLine("  , NVL(T1.CD_HANTENPO, T2.CD_HANTENPO) AS CD_HANTENPO");
             sql.AppendLine("  , NVL(T1.KJ_TENPOMEI, T2.KJ_TENPOMEI) AS KJ_TENPOMEI");
             sql.AppendLine("FROM");

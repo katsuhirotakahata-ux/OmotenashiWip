@@ -45,6 +45,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , CD_STATUS");
             sql.AppendLine("     , DT_SAKUSEI");
             sql.AppendLine("     , CD_RTUKE");
+            sql.AppendLine("     , CD_MOUSI");
             sql.AppendLine("  FROM TVWL022T");
             sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
@@ -92,7 +93,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="mjValue">内容</param>
         /// <param name="kbTuti">通知区分</param>
         /// <param name="ddTutied">通知終了日</param>
-        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied)
+        /// <param name="cdMousi">申し送り事項コード</param>
+        public void CreateTransferOfList(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string mjValue, string kbTuti, string ddTutied, string cdMousi)
         {
             string sql =
                 "INSERT INTO TVWL022T( "
@@ -111,6 +113,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_KSNSYA "
               + "     , CD_SKSIKINO "
               + "     , CD_KSNKINO "
+              + "     , CD_MOUSI "
               + ") "
               + "VALUES ( "
               + "       TVWL022S.NEXTVAL "
@@ -127,8 +130,15 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , :CD_SKSISYA "
               + "     , :CD_KSNSYA "
               + "     , :CD_SKSIKINO "
-              + "     , :CD_KSNKINO "
-              + ") ";
+              + "     , :CD_KSNKINO ";
+              if (string.IsNullOrEmpty(cdMousi))
+            {
+                sql = sql + " , null) ";
+            }
+            else
+            {
+                sql = sql + " , :CD_MOUSI) ";
+            }
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -144,6 +154,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            if (!string.IsNullOrEmpty(cdMousi))
+            {
+                command.Add(":CD_MOUSI", cdMousi);
+            }
 
             this.ExecuteNonQuery(command);
         }

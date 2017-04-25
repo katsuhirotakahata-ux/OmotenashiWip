@@ -154,6 +154,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Model.MSG20115011 = Message[Msg.MSG20115011];
                 this.Model.MSG20115012 = Message[Msg.MSG20115012];
 
+                // アバターアイコン情報取得
+                this.Model.AvatarIconList = l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // アンドン
+                this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // 店内アンドン
+                this.Model.AreaAndonData = l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
 
                 return View(this.Model);
@@ -265,6 +274,37 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 店内アンドンエリアのリロード処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult ReloadInStoreAndonArea()
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+            try
+            {
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+                this.Model.AreaAndonData = l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return PartialView("_InStoreInfoAndonArea", this.Model);
+        }
+
+        /// <summary>
         /// 顔認識エリアのリロード処理
         /// </summary>
         /// <param name="cameraList">取得除外顔カメラコード</param>
@@ -371,7 +411,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="KaoTutiIdList">非通知対象の顔通知IDリスト</param>
         /// <returns></returns>
-        public ActionResult FaceChipNonNotifySetting(decimal[] KaoTutiIdList)
+        public ActionResult FaceChipNonNotifySetting(string[] KaoTutiIdList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -394,9 +434,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 更新処理
                 bool isSuccess = true;
+                decimal cdKaoTuti = 0;
                 foreach (var id in KaoTutiIdList)
                 {
-                    resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(id);
+                    if (!decimal.TryParse(id, out cdKaoTuti)) continue;
+
+                    resultCode = l0Context.FaceAuthenticationService.FacePicNonNotification(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdKaoTuti);
                     if (!FaceAuthenticationService.ResultCode.Success.Equals(resultCode))
                     {
                         isSuccess = false;
@@ -548,6 +591,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
                         l0SvcCon.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
                     }
+
+                    // 来店目的の確定処理
+                    l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();

@@ -60,140 +60,140 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
         [TestMethod]
         public void ChangeColorNameUnitTest001()
         {
-            string colorName = ChangeUtility.ChangeColorName("000");
+            string colorName = ChangeUtility.ChangeColorName("02", "000");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest002()
         {
-            string colorName = ChangeUtility.ChangeColorName("001");
+            string colorName = ChangeUtility.ChangeColorName("02", "001");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest003()
         {
-            string colorName = ChangeUtility.ChangeColorName("011");
+            string colorName = ChangeUtility.ChangeColorName("02", "011");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest004()
         {
-            string colorName = ChangeUtility.ChangeColorName("00A");
+            string colorName = ChangeUtility.ChangeColorName("02", "00A");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest005()
         {
-            string colorName = ChangeUtility.ChangeColorName("0AA");
+            string colorName = ChangeUtility.ChangeColorName("02", "0AA");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest006()
         {
-            string colorName = ChangeUtility.ChangeColorName("0001");
+            string colorName = ChangeUtility.ChangeColorName("02", "0001");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest007()
         {
-            string colorName = ChangeUtility.ChangeColorName("00001");
+            string colorName = ChangeUtility.ChangeColorName("02", "00001");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest008()
         {
-            string colorName = ChangeUtility.ChangeColorName("000001");
+            string colorName = ChangeUtility.ChangeColorName("02", "000001");
             Assert.AreEqual("白", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest009()
         {
-            string colorName = ChangeUtility.ChangeColorName("111");
+            string colorName = ChangeUtility.ChangeColorName("02", "111");
             Assert.AreEqual("銀", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest010()
         {
-            string colorName = ChangeUtility.ChangeColorName("222");
+            string colorName = ChangeUtility.ChangeColorName("02", "222");
             Assert.AreEqual("黒", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest011()
         {
-            string colorName = ChangeUtility.ChangeColorName("333");
+            string colorName = ChangeUtility.ChangeColorName("02", "333");
             Assert.AreEqual("赤", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest012()
         {
-            string colorName = ChangeUtility.ChangeColorName("444");
+            string colorName = ChangeUtility.ChangeColorName("02", "444");
             Assert.AreEqual("橙", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest013()
         {
-            string colorName = ChangeUtility.ChangeColorName("555");
+            string colorName = ChangeUtility.ChangeColorName("02", "555");
             Assert.AreEqual("黄", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest014()
         {
-            string colorName = ChangeUtility.ChangeColorName("666");
+            string colorName = ChangeUtility.ChangeColorName("02", "666");
             Assert.AreEqual("緑", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest015()
         {
-            string colorName = ChangeUtility.ChangeColorName("777");
+            string colorName = ChangeUtility.ChangeColorName("02", "777");
             Assert.AreEqual("水色", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest016()
         {
-            string colorName = ChangeUtility.ChangeColorName("888");
+            string colorName = ChangeUtility.ChangeColorName("02", "888");
             Assert.AreEqual("青", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest017()
         {
-            string colorName = ChangeUtility.ChangeColorName("999");
+            string colorName = ChangeUtility.ChangeColorName("02", "999");
             Assert.AreEqual("紫", colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest018()
         {
-            string colorName = ChangeUtility.ChangeColorName(null);
+            string colorName = ChangeUtility.ChangeColorName("02", null);
             Assert.AreEqual(string.Empty, colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest019()
         {
-            string colorName = ChangeUtility.ChangeColorName("ABC");
+            string colorName = ChangeUtility.ChangeColorName("02", "ABC");
             Assert.AreEqual(string.Empty, colorName);
         }
 
         [TestMethod]
         public void ChangeColorNameUnitTest020()
         {
-            string colorName = ChangeUtility.ChangeColorName("あいう");
+            string colorName = ChangeUtility.ChangeColorName("02", "あいう");
             Assert.AreEqual(string.Empty, colorName);
         }
 

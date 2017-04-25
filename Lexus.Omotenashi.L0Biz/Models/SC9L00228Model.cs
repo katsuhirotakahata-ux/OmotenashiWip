@@ -41,6 +41,26 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdVcl { get; set; }
 
         /// <summary>
+        /// 予約年月日
+        /// </summary>
+        public string DtYoyaku { get; set; }
+
+        /// <summary>
+        /// 予約時間
+        /// </summary>
+        public string TmYotei { get; set; }
+
+        /// <summary>
+        /// 予約年月日（画面初期表示時）
+        /// </summary>
+        public string OldDtYoyaku { get; set; }
+
+        /// <summary>
+        /// 予約時間（画面初期表示時）
+        /// </summary>
+        public string OldTmYotei { get; set; }
+
+        /// <summary>
         /// 予約ID
         /// </summary>
         public decimal CdYoyaku { get; set; }
@@ -99,5 +119,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 留意事項リスト
         /// </summary>
         public CautionListModel CautionList { get; set; }
+
+        /// <summary>
+        /// 車種リスト
+        /// </summary>
+        public List<SyameiModel> CatNameList { get; set; }
     }
 }

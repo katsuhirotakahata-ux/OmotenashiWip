@@ -55,9 +55,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");             // 車名
             sb.AppendLine("  T11.MJ_COLOR,");              // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");             // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
             sb.AppendLine("  T10.KJ_KYAYOBI1,");           // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");           // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");         // 担当SC
@@ -130,9 +130,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  V240.MJ_KYAKUZOKUSEI,");   // 属性名
             sb.AppendLine("  V240.MJ_DAISYAME,");       // 代車名
             sb.AppendLine("  T10.CD_DCSTMR,");          // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
             sb.AppendLine("  T10.KJ_KYAYOBI1,");        // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");        // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");      // 担当SC
@@ -205,9 +205,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  T11.MJ_SYAMEI,");                 // 車名
             sb.AppendLine("  T11.MJ_COLOR,");                  // カラー名称
             sb.AppendLine("  T10.CD_DCSTMR,");                 // 基幹顧客ID　※誕生日フラグ取得用
-            sb.AppendLine("  NVL(T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
-            sb.AppendLine("  NVL(T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
-            sb.AppendLine("  NVL(T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUSE, T10.KN_OKYAKUSE) AS KN_OKYAKUSE,");      // お客様カナ姓
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KN_OKYAKUME, T10.KN_OKYAKUME) AS KN_OKYAKUME,");      // お客様カナ名
+            sb.AppendLine("  NVL2(T10_2.CD_CSTMR, T10_2.KJ_OKYAKUM, T10.KJ_OKYAKUM) AS KJ_OKYAKUM,");         // お客さま名漢字
             sb.AppendLine("  T10.KJ_KYAYOBI1,");               // 顧客予備区分値1
             sb.AppendLine("  T10.KJ_KYAYOBI2,");               // 顧客予備区分値2
             sb.AppendLine("  V224.SYAINSEIYAKU,");             // 担当SC
@@ -261,8 +261,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  TO_CHAR(T225.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
-            sb.AppendLine("  T225.MJ_UMOKUTEKI");
+            sb.AppendLine("  TO_CHAR(V240.DT_UKETSIKE, 'YYYY/MM/DD') DT_UKETSIKE,");
+            sb.AppendLine("  V240.MJ_UMOKUTEKI");
             sb.AppendLine("FROM");
             sb.AppendLine("  (");
             sb.AppendLine("    SELECT");
@@ -275,8 +275,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      AND CD_VCL = :CD_VCL");
             sb.AppendLine("      AND CD_UKEST = :CD_UKEST");
             sb.AppendLine("  ) A");
-            sb.AppendLine("    INNER JOIN TVWL225T T225 /* 来店通知 */");
-            sb.AppendLine("      ON T225.CD_RTT = A.CD_RTT");
+            sb.AppendLine("    INNER JOIN TVWL240V V240 /* 来店通知 */");
+            sb.AppendLine("      ON V240.CD_RTT = A.CD_RTT");
 
             command.CommandText = sb.ToString();
             command.Add(":DT_UKETSIKE", dto.DtKenti);

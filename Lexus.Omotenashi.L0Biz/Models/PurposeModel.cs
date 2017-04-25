@@ -114,8 +114,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjMem { get; set; }
 
         /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        public string KbDelete { get; set; }
+
+        /// <summary>
         /// サービスの情報
         /// </summary>
         public PurposeServiceModel Service { get; set; }
+
+        /// <summary>
+        /// 商談情報リスト
+        /// </summary>
+        public List<SyameiModel> SyoudanList { get; set; }
+
     }
 }

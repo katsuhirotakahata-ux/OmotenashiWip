@@ -17,9 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdYoyaku { get; set; }
 
         /// <summary>
-        /// 予約時刻(hh:mm)
+        /// 来店通知来店目的名称
         /// </summary>
-        public string TmYoyaku { get; set; }
+        public string MjUmokuteki { get; set; }
 
         /// <summary>
         /// 来店時刻(hh:mm)
@@ -37,39 +37,74 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string ModeM { get; set; }
 
         /// <summary>
+        /// 受付時待ち外出区分
+        /// </summary>
+        public string KbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定日時
+        /// </summary>
+        public string DtUmodori { get; set; }
+
+        /// <summary>
+        /// 待ち外出表示有無
+        /// </summary>
+        public bool IsWaitOutView { get; set; }
+
+        /// <summary>
         /// 明細部
         /// </summary>
         public List<SC9L00243ReservationDetail> Detail { get; set; }
 
         /// <summary>
-        /// 明細部から予約内容を取得する
+        /// 来店目的にサービスが含まれるかどうかを判定する
         /// </summary>
-        public string GetYoyakuNaiyou()
+        /// <returns>true/false</returns>
+        public bool ConteintsService()
         {
 
-            StringBuilder sb = new StringBuilder();
+            bool result = false;
+            foreach (SC9L00243ReservationDetail detail in Detail)
+            {
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(detail.CdUmokuteki))
+                {
+                    result = true;
+                    break;
+                }
+            }
 
-            if (Detail != null)
+            return result;
+        }
+
+        /// <summary>
+        /// 予約内容を黄色で表示するかを判定する
+        /// </summary>
+        /// <returns>true/false</returns>
+        public bool IsYellowTitle()
+        {
+
+            bool result = false;
+
+            // 目的未設定
+            if (Detail.Count == 0)
+            {
+                result = true;
+            }
+            else
             {
                 foreach (SC9L00243ReservationDetail detail in Detail)
                 {
-                    if (sb.Length > 0)
+                    // 洗車来店か目的未設定を含んでいたら予約内容を黄色で表示
+                    if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(detail.CdUmokuteki)
+                        || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(detail.CdUmokuteki))
                     {
-                        sb.Append("/");
-                    }
-                    if (detail.CdUmokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
-                    {
-                        sb.Append(detail.MjUmokuteki);
-                    }
-                    else
-                    {
-                        // その他だけは来店目的名称ではなく「その他」固定
-                        sb.Append("その他");
+                        result = true;
+                        break;
                     }
                 }
             }
 
-            return sb.ToString();
+            return result;
         }
     }
 }

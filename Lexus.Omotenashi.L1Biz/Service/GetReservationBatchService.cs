@@ -483,7 +483,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdColor = dto.CDCOLOR ?? string.Empty;
             if (!string.IsNullOrEmpty(update.CdColor))
             {
-                update.KjColor = ChangeUtility.ChangeColorName(update.CdColor);
+                update.KjColor = ChangeUtility.ChangeColorName(update.CdKaisya, update.CdColor);
             }
 
             // 顧客分類（新中区分）
@@ -694,7 +694,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             OmotenashiKokyakuModel siyosya = new OmotenashiKokyakuModel(); 
             if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
             {
-                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
+                // お客様名漢字
+                string kjOkyakum1 = dto.KJOKYAKUM1 ?? string.Empty;
+                string kjOkyakum2 = dto.KJOKYAKUM2 ?? string.Empty;
+
+                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, kjOkyakum1, kjOkyakum2, update.MjSiyosya);
             }
             if (siyosya != null){
                 update.MjSiyosya = siyosya.KjOkyakum;
@@ -945,7 +949,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty),
                 NoNoseiri = dto.NONOSEIRI ?? string.Empty,
                 MjSyamei = dto.MJSYAMEI ?? string.Empty,
-                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CDCOLOR) : string.Empty,
+                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CdKaisya, dto.CDCOLOR) : string.Empty,
                 DdSyotoro = !string.IsNullOrEmpty(dto.DDSYODOTOR) ? (DateTime?)DateTime.Parse(dto.DDSYODOTOR): null,
                 CdHankaisy = dto.CDHANKAISY ?? string.Empty,
                 CdHantenpo = dto.CDHANTENPO ?? string.Empty,

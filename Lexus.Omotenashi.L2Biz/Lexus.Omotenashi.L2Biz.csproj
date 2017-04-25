@@ -34,6 +34,7 @@
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
@@ -84,6 +85,8 @@
     <Compile Include="Models\SC9L20117Model.cs" />
     <Compile Include="Models\IC9L20153RequestXmlData.cs" />
     <Compile Include="Models\IC9L20153ResponseXmlData.cs" />
+    <Compile Include="Models\SC9L20218Detail.cs" />
+    <Compile Include="Models\SC9L20218Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\BC9L20140Service.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
@@ -110,6 +113,7 @@
     <Compile Include="Service\Interface\ISC9L20145Service.cs" />
     <Compile Include="Service\Interface\ISC9L20117Service.cs" />
     <Compile Include="Service\Interface\IIC9L20153Service.cs" />
+    <Compile Include="Service\Interface\ISC9L20218Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\SC9L20115Service.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
@@ -122,6 +126,7 @@
     <Compile Include="Service\SC9L20145Service.cs" />
     <Compile Include="Service\SC9L20117Service.cs" />
     <Compile Include="Service\IC9L20153Service.cs" />
+    <Compile Include="Service\SC9L20218Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

@@ -65,11 +65,13 @@
         SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
         SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
         SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
+        SC9L20115.ACTIONS.RELOAD_INSTORE_AREA = '@Url.Action("ReloadInStoreAndonArea")';
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
         SC9L20115.SC9L20125ControllerPath = '@Url.Content("~/SC9L20125/")';
         SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
+        SC9L20115.SC9L20118ControllerPath = '@Url.Content("~/SC9L20118")';
         SC9L20115.PushSoundFilePath = '@Url.Content("~/Sound/003.mp3?201704130002")';
         SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
     </script>
@@ -102,6 +104,11 @@
                 @Html.Partial("_AndonArea", Model)
             </div>
             <!-- End AndonArea -->
+            <!-- InStoreInfoAndonArea -->
+            <div id="InStoreInformationAndonArea">
+                @Html.Partial("_InStoreInfoAndonArea", Model)
+            </div>
+            <!-- End InStoreInfoAndonArea -->
             
             <!-- ContorlerArea -->
             <div id="VisitContorlerArea">
@@ -111,25 +118,40 @@
                     <div class="MngChipTitle CarWashTxt2">分</div>
                 </div>
                 <div id="MngBtnMenu" class="MngChip">
-                    <div class="MngChipTitle">ﾒﾆｭｰ</div>
+                    <div class="MngChipTitle">メニュー</div>
                 </div>
             </div>
             <!-- End ContorlerArea -->
 
             <!-- FaceAuthenticationArea -->
             <div id="FaceAuthenticationArea">
-                <div class="faceAuthentication">    
-                    <div id="faceListLoading" class="SC9L20115_Loading">
-                        <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
-                    </div>
-                    <div id="FaceListArea" class="faceList">
-                        @Html.Partial("_FaceList", Model)
-                    </div>
-                    <div class="faceListRightArrow">
-                        <input type="button" class="faceChipNonNotifyBtn"/>
-                        <input type="button" class="faceChipNonNotifyListBtn"/>
-                    </div>
+              <div class="faceAuthentication">    
+                <div id="faceListLoading" class="SC9L20115_Loading">
+                  <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
                 </div>
+                <div id="FaceListArea" class="faceList">
+                  @Html.Partial("_FaceList", Model)
+                </div>
+                <div id="AddCompanionArea" class="chip-comstore-btnbox">
+                  <ul>
+                    @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
+                    {
+                      foreach (var avaIcon in Model.AvatarIconList)
+                      {
+                        <li>
+                          <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
+                            <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 81px; height: 81px" alt="">
+                          </div>
+                        </li>
+                      }
+                    }
+                  </ul>
+                </div>
+                <div class="faceListRightArrow">
+                  <input type="button" class="faceChipNonNotifyBtn"/>
+                  <input type="button" class="faceChipNonNotifyListBtn"/>
+                </div>
+              </div>
             </div>
             <!-- End FaceAuthenticationArea -->
             

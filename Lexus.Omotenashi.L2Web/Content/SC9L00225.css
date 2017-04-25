@@ -171,7 +171,7 @@ input[type='radio']{
     font-size: 38px;
     float: left;
     margin: 0 5px;
-    ime-mode:disabled;
+    ime-mode:inactive;
 }
 
 .active {

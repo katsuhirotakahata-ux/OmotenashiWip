@@ -556,10 +556,13 @@
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\arrow.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendar.png" />
     <Content Include="Image\ChipIcon01.png" />
+    <Content Include="Image\chipList_active.jpg" />
+    <Content Include="Image\Common\close_button2.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
     <Content Include="Image\graphHeader.png" />
@@ -567,6 +570,7 @@
     <Content Include="Image\kensaku.png" />
     <Content Include="Image\new.png" />
     <Content Include="Image\pop.png" />
+    <Content Include="Image\pop_bg010.png" />
     <Content Include="Image\pop_button.png" />
     <Content Include="Image\pullDown.png" />
     <Content Include="Image\reaction_button_blue.png" />
@@ -576,6 +580,12 @@
     <Content Include="Image\scheduleBox.png" />
     <Content Include="Image\scheduleNumber.png" />
     <Content Include="Image\smb.png" />
+    <Content Include="Image\tab_btn01_off.png" />
+    <Content Include="Image\tab_btn01_on.png" />
+    <Content Include="Image\tab_btn02_off.png" />
+    <Content Include="Image\tab_btn02_on.png" />
+    <Content Include="Image\tab_btn03_off.png" />
+    <Content Include="Image\tab_btn03_on.png" />
     <Content Include="Image\testDrive.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
@@ -583,6 +593,7 @@
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
+    <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\jquery.validate.js" />
