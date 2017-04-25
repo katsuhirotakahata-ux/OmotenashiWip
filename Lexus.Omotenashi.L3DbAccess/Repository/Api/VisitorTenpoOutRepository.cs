@@ -139,7 +139,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="dto">アップデートデータ</param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        public int SetCancelTaitenToRC(VisitorStatusT_DTO dto, decimal chipNo)
+        public int SetCancelTaiten(VisitorStatusT_DTO dto, decimal chipNo, string tAreaCd)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {

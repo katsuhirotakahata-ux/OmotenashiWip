@@ -164,6 +164,7 @@
     <Compile Include="Controllers\SC9L30332Controller.cs" />
     <Compile Include="Controllers\SC9L30333Controller.cs" />
     <Compile Include="Controllers\SC9L30334Controller.cs" />
+    <Compile Include="Controllers\SC9L30336Controller.cs" />
     <Compile Include="Controllers\SC9L30341Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -807,8 +808,10 @@
     <Content Include="Views\SC9L30332\TFloor.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_PopUp.cshtml" />
     <Content Include="Views\SC9L30333\Chips.cshtml" />
+    <Content Include="Views\SC9L30336\Badge.cshtml" />
     <Content Include="Views\SC9L30341\Index.cshtml" />
     <Content Include="Views\SC9L30341\_TenpoOutList.cshtml" />
+    <Content Include="Views\SC9L30336\Tab.cshtml" />
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>

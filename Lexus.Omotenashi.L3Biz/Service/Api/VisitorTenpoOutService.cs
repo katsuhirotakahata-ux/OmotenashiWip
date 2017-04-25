@@ -3,13 +3,13 @@ using System.Diagnostics;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -252,7 +252,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             {
                 //===退店取消===
                 // 来店者/店内情報テーブルの更新
-                count = this.DbContext.visitorTenpoOut.SetCancelTaitenToRC(visitor, registOutside.ChipNo);
+                var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+                cp.GetSettingMaster(L3Constant.L03, l0context);
+                var tAreaCd = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.LEAVE_CANCEL_AREA);
+                count = this.DbContext.visitorTenpoOut.SetCancelTaiten(visitor, registOutside.ChipNo, tAreaCd);
                 if (count == 0)
                 {
                     throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetCancelTaitenToRC "

@@ -45,6 +45,8 @@
     <script>
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
 
+        L30336Model.ActionPath = '@Url.Action("GetTab", "SC9L30336")'
+
         L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
         L30333Model.Setting.Floor = "@Model.FloorCd";
@@ -104,9 +106,11 @@
                                 Model.ShowOutButton)
                             {
                                 <td rowspan="1" colspan="1">
-                                    <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
-                                        <div><img src="~/Image/SC9L30333/taiten1.png" draggable="false" /></div>
-                                        <div>退店</div>
+                                    <div id="out-btn-wrap">
+                                        <div id="out-btn" style='background-image: url("@Url.Content("~/image/SC9L30333/button_blue1.png")");'>
+                                            <div><img src="~/Image/SC9L30333/taiten1.png" draggable="false" /></div>
+                                            <div>退店</div>
+                                        </div>
                                     </div>
                                 </td>
                             }

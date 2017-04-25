@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Web.Mvc;
-using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service;
-using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -71,18 +71,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // エラーメッセージ
                 ViewBag.ErrMsg = Message[Msg.MSG30303341];
-
-                // タブ生成処理
-                ViewBag.SC9L30336Model = Context.SC9L30333.GetTabMaster(CommonParam);
-                foreach (var t in ViewBag.SC9L30336Model.Tabs)
-                {
-                    // 退店タブをアクティブ
-                    if (this.TAB_TAITEN == t.Id)
-                    {
-                        t.IsActive = true;
-                        break;
-                    }
-                }
             }
             catch (Exception ex)
             {
