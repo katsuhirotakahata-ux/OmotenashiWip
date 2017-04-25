@@ -690,9 +690,6 @@ body {
     -moz-box-shadow: 5px 5px 5px #a5a5a5;
     box-shadow: 5px 5px 5px #a5a5a5;
 }
-.carColor ul li.selected div {
-    color: #000000;
-}
 
 .addBtn {
     color: white;
