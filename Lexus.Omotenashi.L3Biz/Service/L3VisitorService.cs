@@ -207,6 +207,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 dto.flWCompPh = "0";
                 dto.flWDelayPh = "0";
+                if (delay == "0")
+                {
+                    dto.KbYotei = "0";
+                }
+                if (report == "0")
+                {
+                    dto.KbKanryo = "0";
+                }
                 DbContext.Insert<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
             else
