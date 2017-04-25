@@ -219,7 +219,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)                ");
             sql.AppendLine("            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)");
             sql.AppendLine("       ELSE NULL END NOTE                                   -- 特記事項                 ");
-            sql.AppendLine("     , L240V.MJ_UMOKUTEKI AS MJ_UMOKUTEKI                   -- 来店目的                 ");
+            sql.AppendLine("     , L240V.MJ_MOKUP AS MJ_UMOKUTEKI                       -- 来店目的                 ");
             sql.AppendLine("     , L240V.CD_UMOKUTEKI AS CD_UMOKUTEKI                   -- 来店目的コード           ");
             sql.AppendLine("     , L240V.DT_UKETSIKE  AS DT_UKETSIKE                    -- 受付時間                 ");
             sql.AppendLine("     , CASE WHEN L301M.KB_TAREA = :TENPO_OUT THEN '1' ELSE '0' END AS FL_RETURN       -- 外出フラグ          ");
@@ -255,7 +255,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , CASE WHEN COMPANION.HISSU_SUM IS NULL OR COMPANION.HISSU_SUM > 0 THEN 1          ");
             sql.AppendLine("            ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ               ");
             sql.AppendLine("     , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れフラグ           ");
-            sql.AppendLine("     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了フラグ           ");
+            sql.AppendLine("     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告区分         ");
+            sql.AppendLine("     , L310T.FL_TSIJI    AS FL_TSIJI                        -- 再呈茶遅延通知フラグ     ");
+            sql.AppendLine("     , L310T.CD_TSIJISC  AS CD_TSIJISC                      -- 再呈茶遅延応対社員コード ");
+            sql.AppendLine("     , L307T.FL_WDELAYPH AS FL_WDELAYPH                     -- 作業遅延報告通知フラグ   ");
+            sql.AppendLine("     , L307T.CD_WDELAYSC AS CD_WDELAYSC                     -- 作業遅延報告社員コード   ");
+            sql.AppendLine("     , L307T.FL_WCOMPPH  AS FL_WCOMPPH                      -- 作業完了報告通知フラグ   ");
+            sql.AppendLine("     , L307T.CD_WCOMPSC  AS CD_WCOMPSC                      -- 作業完了報告社員コード   ");
+            sql.AppendLine("     , L313T.DT_MAINTED  AS DT_MAINTED                      -- 整備終了実績日時         ");
+            sql.AppendLine("     , L313T.DT_WIPEED   AS DT_WIPEED                       -- 拭き上げ終了実績日時     ");
             sql.AppendLine("  FROM TVWL240V L240V");
             sql.AppendLine("INNER JOIN TVWL310T L310T                ");
             sql.AppendLine("     ON L240V.CD_RTT = L310T.CD_RTT      ");
@@ -279,6 +287,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     ON L240V.CD_KAISYA = L306T.CD_KAISYA ");
             sql.AppendLine("     AND L240V.CD_VCL = L306T.CD_VCL");
             sql.AppendLine("     AND L240V.CD_RTT = L306T.CD_RTT");
+            sql.AppendLine("LEFT JOIN TVWL313T L313T");
+            sql.AppendLine("     ON L240V.CD_KAISYA = L313T.CD_KAISYA ");
+            sql.AppendLine("     AND L240V.CD_VCL = L313T.CD_VCL");
+            sql.AppendLine("     AND L240V.CD_RTT = L313T.CD_RTT");
             //sql.AppendLine("LEFT JOIN TVWL241V L241V");
             //sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
             //sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
@@ -392,7 +404,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
         #endregion
 
-        #region "SC処理"
+        #region SC処理
         /// <summary>
         /// スタッフ情報取得
         /// </summary>
@@ -410,6 +422,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 sql.AppendLine("        L224V.CD_TENPO,         ");
                 sql.AppendLine("        L224V.CD_SYAIN,         ");
                 sql.AppendLine("        L224V.KJ_SYAINMEI,      ");
+                sql.AppendLine("        L224V.NO_GROUP AS SYAIN_GROUP, ");
                 sql.AppendLine("        SCHEDULE.DT_SCHEDULE,   ");
                 sql.AppendLine("        SCHEDULE.DT_SCHESTAT,   ");
                 sql.AppendLine("        SCHEDULE.DT_SCHEEND,    ");
@@ -455,7 +468,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     sql.AppendLine("   AND L224V.CD_SYAIN  = :CD_SYAIN  ");
                     cmd.Add(":CD_SYAIN", scCode);
                 }
-                sql.AppendLine(" ORDER BY L224V.NO_DISPODR , L224V.CD_SYAIN  ");
+                sql.AppendLine(" ORDER BY L224V.NO_GROUP , L224V.NO_DISPODR , L224V.CD_SYAIN  ");
 
                 cmd.CommandText = sql.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);

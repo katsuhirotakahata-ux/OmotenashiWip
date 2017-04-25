@@ -305,6 +305,54 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public string kbWorkComp { get; set; }
 
         /// <summary>
+        /// 再呈茶遅延通知フラグ
+        /// </summary>
+        [Column("FL_TSIJI")]
+        public string flTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶応対社員コード
+        /// </summary>
+        [Column("CD_TSIJISC")]
+        public string cdTSijiSc { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告通知フラグ
+        /// </summary>
+        [Column("FL_WDELAYPH")]
+        public string flWDelayPh { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告社員コード
+        /// </summary>
+        [Column("CD_WDELAYSC")]
+        public string cdWDelaySc { get; set; }
+
+        /// <summary>
+        /// 作業完了報告通知フラグ
+        /// </summary>
+        [Column("FL_WCOMPPH")]
+        public string flWCompPh { get; set; }
+
+        /// <summary>
+        /// 作業完了報告社員コード
+        /// </summary>
+        [Column("CD_WCOMPSC")]
+        public string cdWCompSc { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        [Column("DT_MAINTED")]
+        public DateTime? dtMaintEd { get; set; }
+
+        /// <summary>
+        /// 洗車終了実績日時
+        /// </summary>
+        [Column("DT_WIPEED")]
+        public DateTime? dtWipeEd { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public CSTMR_DTO()
@@ -370,6 +418,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("KJ_SYAINMEI")]
         public string KjSyainMei { get; set; }
+        
+        /// <summary>
+        /// 社員グループ
+        /// </summary>
+        [Column("SYAIN_GROUP")]
+        public string SyainGroupId { get; set; }
 
         /// <summary>
         /// 予定日

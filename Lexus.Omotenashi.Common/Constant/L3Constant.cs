@@ -78,6 +78,83 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WORK_DELAY = "2";
             }
 
+            /// <summary>
+            /// 作業応対区分
+            /// </summary>
+            public static class KB_WORK_OTAI_DETAIL
+            {
+                /// <summary>
+                /// 11:作業報告応対
+                /// </summary>
+                public const string WORKCOMP_ANS = "11";
+
+                /// <summary>
+                /// 12:完了報告完了
+                /// </summary>
+                public const string WORKCOMP_COMP = "12";
+
+                /// <summary>
+                /// 13:完了報告応対キャンセル
+                /// </summary>
+                public const string WORKCOMP_CANCEL = "13";
+
+                /// <summary>
+                /// 21:遅延報告応対
+                /// </summary>
+                public const string WORKTIEN_ANS = "21";
+
+                /// <summary>
+                /// 22:遅延報告完了
+                /// </summary>
+                public const string WORKTIEN_COMP = "22";
+
+                /// <summary>
+                /// 23:遅延報告応対キャンセル
+                /// </summary>
+                public const string WORKTIEN_CANCEL = "23";
+
+                /// <summary>
+                /// 31:再呈茶応対
+                /// </summary>
+                public const string TEITYA_ANS = "31";
+
+                /// <summary>
+                /// 32:再呈茶完了
+                /// </summary>
+                public const string TEITYA_COMP = "32";
+
+                /// <summary>
+                /// 33:再呈茶応対完了
+                /// </summary>
+                public const string TEITYA_CANCEL = "33";
+            }
+
+            /// <summary>
+            /// 作業応対
+            /// </summary>
+            public static class KB_WORK_OTAI
+            {
+                /// <summary>
+                /// 0：作業完了（画面応対）
+                /// </summary>
+                public const string WORKCOMP = "0";
+
+                /// <summary>
+                /// 1：作業遅延
+                /// </summary>
+                public const string WORKTIEN = "1";
+
+                /// <summary>
+                /// 2：再呈茶
+                /// </summary>
+                public const string TEITYA = "2";
+
+                /// <summary>
+                /// 3：作業完了（Watch応対）
+                /// </summary>
+                public const string WORKCOMP_WATCH = "3";
+            }
+
         }
         #endregion
 
@@ -161,6 +238,21 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 受付表示アンドン対象人掛数
             /// </summary>
             public const string SEAT_NUMBERS = "0015";
+
+            /// <summary>
+            /// 再呈茶指示経過時間
+            /// </summary>
+            public const string TEA_WARNING = "0016";
+
+            /// <summary>
+            /// 作業遅延経過時間
+            /// </summary>
+            public const string DELAY_WARNING = "0017";
+
+            /// <summary>
+            /// 作業完了経過時間
+            /// </summary>
+            public const string COMPLETE_WARNING = "0018";
         }
 
 
@@ -1009,6 +1101,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 報告応対済
                 /// </summary>
                 public const string COMP_HOUKOKU = "1";
+
+                /// <summary>
+                /// 報告応対済（Watch）
+                /// </summary>
+                public const string COMP_HOUKOKU_WATCH = "2";
             }
             #endregion
 

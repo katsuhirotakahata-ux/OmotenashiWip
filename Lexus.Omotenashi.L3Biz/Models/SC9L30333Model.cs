@@ -15,6 +15,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string CdKaisya { get; set; }
         public string CdTenpo { get; set; }
         public string FloorCd { get; set; }
+        public int AutoRefreshInterval { get; set; }
+        public int TeaWarning { get; set; }
+        public int DelayWarning { get; set; }
+        public int CompleteWarning { get; set; }
 
         /// <summary>
         /// 選択タブ用モデル
