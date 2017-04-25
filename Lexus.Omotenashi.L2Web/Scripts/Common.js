@@ -5,6 +5,18 @@
 Common = function() {
 };
 
+
+/**
+* 右メニュー禁止処理
+**/
+$(function () {
+    $(document).on('contextmenu', function (e) {
+        return false;
+    });
+});
+
+/**
+
 /**
  * 時刻入力用のテキストボックスを設定します。
  *

@@ -241,13 +241,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// その他ご用命を更新します
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="dtYoyaku">予約年月日 (YYYYMMDD)</param>
+        /// <param name="tmYotei">予約時間 (HHMM)</param>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdGoyomei">ご用命コード</param>
         /// <param name="mjValue">内容</param>
-        public void MergeOtherGoyomei(decimal cdYoyaku, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
+        public void MergeOtherGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
         {
             string sql =
                    " MERGE INTO TVWL021T "
@@ -264,6 +266,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "     , :CD_KSNSYA AS CD_KSNSYA "
                  + "     , :CD_SKSIKINO AS CD_SKSIKINO "
                  + "     , :CD_KSNKINO AS CD_KSNKINO "
+                 + "     , :DT_YOYAKU AS DT_YOYAKU "
+                 + "     , :TM_YOTEI AS TM_YOTEI "
                  + "  FROM DUAL) SMB "
                  + "    ON (TVWL021T.CD_YOYAKU = SMB.CD_YOYAKU "
                  + "   AND TRIM(TVWL021T.CD_SKSIKINO) = SMB.CD_SKSIKINO) "
@@ -273,6 +277,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "     , TVWL021T.DT_KOSIN = SYSDATE "
                  + "     , TVWL021T.CD_KSNSYA = SMB.CD_KSNSYA "
                  + "     , TVWL021T.CD_KSNKINO = SMB.CD_KSNKINO "
+                 + "     , TVWL021T.DT_YOYAKU = SMB.DT_YOYAKU "
+                 + "     , TVWL021T.TM_YOTEI = SMB.TM_YOTEI "
                  + "  WHEN NOT MATCHED THEN "
                  + "INSERT ( "
                  + "       CD_GYMELIST "
@@ -289,7 +295,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "     , CD_SKSISYA "
                  + "     , CD_KSNSYA "
                  + "     , CD_SKSIKINO "
-                 + "     , CD_KSNKINO) "
+                 + "     , CD_KSNKINO "
+                 + "     , DT_YOYAKU "
+                 + "     , TM_YOTEI) "
                  + "VALUES ( "
                  + "       TVWL021S.NEXTVAL "
                  + "     , SMB.CD_YOYAKU "
@@ -305,7 +313,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                  + "     , SMB.CD_SKSISYA "
                  + "     , SMB.CD_KSNSYA "
                  + "     , SMB.CD_SKSIKINO "
-                 + "     , SMB.CD_KSNKINO) ";
+                 + "     , SMB.CD_KSNKINO "
+                 + "     , SMB.DT_YOYAKU "
+                 + "     , SMB.TM_YOTEI) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -321,8 +331,52 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":DT_YOYAKU", dtYoyaku);
+            command.Add(":TM_YOTEI", tmYotei);
 
             this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// ご用命リストを更新します
+        /// </summary>
+        /// <param name="cdGymelist">ご用命リストID</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="yoteiTm">予約日時</param>
+        public void UpdateGoyomeiList(decimal cdGymelist, string yoyakuDt, string yoteiTm)
+        {
+            int ret = 0;
+
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL021T T21 ");
+                    sql.AppendLine("    SET T21.DT_YOYAKU = :DT_YOYAKU ");
+                    sql.AppendLine("      , T21.TM_YOTEI = :TM_YOTEI ");
+                    sql.AppendLine("      , T21.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T21.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T21.CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T21.CD_GYMELIST = :CD_GYMELIST "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築;
+                    command.Add(":DT_YOYAKU", yoyakuDt);
+                    command.Add(":TM_YOTEI", yoteiTm);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_GYMELIST", cdGymelist);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL227T Insert Error", ex);
+            }
         }
     }
 }

@@ -179,7 +179,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 this.Context.Start();
                 // データ登録
-                var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, model.PurposeList);
+                var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.PurposeList);
 
                 if (model.PurposeList != null)
                 {
