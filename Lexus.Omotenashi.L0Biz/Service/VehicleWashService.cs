@@ -1133,7 +1133,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 workActEndTime = row.CstmrInfo.workActEndTime,      // 作業終了時間
                 fgService = row.CstmrInfo.FgService,                // サービス判断フラグ
                 Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
-                CdStatus = row.CstmrInfo.CdStatus,                   // 作業ステータスコード
+                CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
                 mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
                 FgExpress = row.CstmrInfo.FgExpress,
                 rowNum = rowCnt++,

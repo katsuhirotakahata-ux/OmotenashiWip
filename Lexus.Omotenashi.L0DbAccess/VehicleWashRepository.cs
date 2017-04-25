@@ -413,7 +413,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":DD_WASHPLAN", washPlan);
                     cmd.Add(":NO_WASH", noWash);
                 }
-                else 
+                else
                 {
                     cmd.Add(":DD_WASHPLAN", DBNull.Value);
                     cmd.Add(":NO_WASH", DBNull.Value);
@@ -502,15 +502,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":DD_WASHPLAN", ddWashPlan);
 
                 Fill(dt, cmd);
-                    if (dt.Rows[0][0] == DBNull.Value)
-                    {
+                if (dt.Rows[0][0] == DBNull.Value)
+                {
                     return 1;
-                    }
-                    else
-                    {
-                        return int.Parse(dt.Rows[0][0].ToString());
-                    }
                 }
+                else
+                {
+                    return int.Parse(dt.Rows[0][0].ToString());
+                }
+            }
         }
 
         ///// <summary>
@@ -1580,7 +1580,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("             L315T.DT_SETEXPR IS NOT NULL THEN 3          -- 特急       ");
             sb.AppendLine("        WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT THEN 4 -- 洗車待ち   ");
             sb.AppendLine("        ELSE 5                                            -- 完了       ");
-            sb.AppendLine("        END ODR_STATUS                                    -- ソート条件" );
+            sb.AppendLine("        END ODR_STATUS                                    -- ソート条件");
             sb.AppendLine(" FROM                                                                   ");
             sb.AppendLine("   TVWL315T L315T                                                       ");
             sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View                              ");
@@ -1637,10 +1637,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
                 cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
                 cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
-                cmd.Add(":CD_WASHSTAT_COMP", L3Constant.DB.CD_WASHSTAT.COMPLETE);
+                cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":CD_WASHSTAT_IN", L3Constant.DB.CD_WASHSTAT.WORKING);
-                cmd.Add(":CD_WIPESTAT_IN", L3Constant.DB.CD_WIPESTAT.WORKING);
-                cmd.Add(":CD_WIPESTAT_WAIT", L3Constant.DB.CD_WIPESTAT.WAIT);
+                cmd.Add(":CD_WASHSTAT_COMP", L3Constant.DB.CD_WASHSTAT.COMPLETE);
+                cmd.Add(":CD_WIPESTAT_COMP", L3Constant.DB.CD_WIPESTAT.COMPLETE);
                 if (!string.IsNullOrEmpty(user))
                 {
                     cmd.Add(":KJ_OKYAKUM", user);
