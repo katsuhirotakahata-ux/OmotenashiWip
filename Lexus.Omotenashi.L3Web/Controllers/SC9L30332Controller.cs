@@ -127,16 +127,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     List<SC9L30337Model> targetCstmr = cstmr.Where(o => o.FloorCode == ret[i].cdTFloor).ToList();
                     for (int j = 0; j < targetCstmr.Count; j++)
                     {
-                        targetCstmr[j].ElapseTimeTea = (targetCstmr[j].NextTeaTime.HasValue ? targetCstmr[j].NextTeaTime.Value.AddMinutes(dtea) : targetCstmr[j].ElapseTimeTea);
-                        targetCstmr[j].ElapseTimeDelay = (targetCstmr[j].OutTime.HasValue ? targetCstmr[j].OutTime.Value.AddMinutes(ddelay) : targetCstmr[j].OutTime);
-                        if (targetCstmr[j].PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
-                        {
-                            targetCstmr[j].ElapseTimeComplete = (targetCstmr[j].MaintEndTime.HasValue ? targetCstmr[j].MaintEndTime.Value.AddMinutes(dcomp) : targetCstmr[j].MaintEndTime);
-                        }
-                        else if (targetCstmr[j].PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || targetCstmr[j].PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
-                        {
-                            targetCstmr[j].ElapseTimeComplete = (targetCstmr[j].WipeEndTime.HasValue ? targetCstmr[j].WipeEndTime.Value.AddMinutes(dcomp) : targetCstmr[j].WipeEndTime);
-                        }
                         ret[i].chip.Add(targetCstmr[j]);
                     }
                 }
