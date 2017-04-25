@@ -185,6 +185,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     KB_TSIJI,");
             sb.AppendLine("     DT_NTEICYA,");
             sb.AppendLine("     KB_DELETE,");
+            sb.AppendLine("     FL_TSIJI,");
             sb.AppendLine("     DT_SAKUSEI,");
             sb.AppendLine("     DT_KOSIN,");
             sb.AppendLine("     CD_SKSISYA,");
@@ -204,6 +205,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     :KB_TSIJI,");
             sb.AppendLine("     DT_NTEICYA,");
             sb.AppendLine("     :KB_DELETE,");
+            sb.AppendLine("     0,");
             sb.AppendLine("     SYSTIMESTAMP,");
             sb.AppendLine("     SYSTIMESTAMP,");
             sb.AppendLine("     :USER_ID,");
@@ -540,7 +542,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      KB_TSIJI,        ");
             sb.AppendLine("      DT_NTEICYA,      ");
             sb.AppendLine("      KB_DELETE,       ");
-            sb.AppendLine("      FL_TSIJI,        ");
+            sb.AppendLine("      FL_TSIJI,       ");
             sb.AppendLine("      DT_SAKUSEI,      ");
             sb.AppendLine("      DT_KOSIN,        ");
             sb.AppendLine("      CD_SKSISYA,      ");
@@ -563,7 +565,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      :KB_TSIJI,       ");
             sb.AppendLine("      NULL,            ");
             sb.AppendLine("      :KB_DELETE,      ");
-            sb.AppendLine("      '0',             ");
+            sb.AppendLine("      '0',      ");
             sb.AppendLine("      SYSTIMESTAMP,    ");
             sb.AppendLine("      SYSTIMESTAMP,    ");
             sb.AppendLine("      :USER_ID,        ");

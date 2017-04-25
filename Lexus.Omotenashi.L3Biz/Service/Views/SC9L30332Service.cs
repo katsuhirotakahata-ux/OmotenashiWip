@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // レイアウト設定取得
             param.TraceProgress("SC9L30332:GetLayout");
             List<LAYOUT_DTO> LayoutDto = this.DbContext.SC9L30332.GetLayout(param.cdKaisya, param.cdTenpo, "0");
-            for (int i = 0; i < LayoutDto.Count; i++)
+            for (int i = 0; i < LayoutDto.Count && i < 7 ; i++)
                 model.setLayoutInfo(LayoutDto[i]);
 
             // 外出エリア有フラグを設定
@@ -262,7 +262,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCode = cstmr.cdOutaiSc;                                       // SC応対コード
             ret.ScName = cstmr.mjOutaiSc;                                       // SC応対社員名称
             ret.Note = cstmr.mjNote;                                            // 特記事項
-            ret.MjPurpose = cstmr.mjUMokuteki;                                    // 来店目的
+            ret.PurposeCode = cstmr.cdUMokuteki;                                // 来店目的コード
+            ret.Note = cstmr.mjNote;                                            // 特記事項
 
             ret.MjPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING) ? "" : cstmr.mjUMokuteki;              // 来店目的名称
 
@@ -274,12 +275,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.RetTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
             ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
 
-            ret.IsCompleted = (cstmr.workComp == "1" ? true : false);           // 作業完了フラグ
+            ret.IsCompleted = (cstmr.kbWorkComp == "2" ? true : false);           // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
             ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
-            ret.IsCheckCompleted = (cstmr.kbWorkComp == "1" ? true : false);    // 作業完了チェックフラグ
+            ret.IsCheckCompleted = (cstmr.kbWorkComp != "0" ? true : false);    // 作業完了チェックフラグ（1：画面から更新→true、2：ウォッチから更新→true）
             ret.IsCheckDelayed = (cstmr.kbWorkDealy == "1" ? true : false);     // 作業遅延チェックフラグ
             ret.IsCheckTeaTime = (cstmr.kbTSiji == "2" ? true : false);         // 呈茶チェックフラグ
+
+            ret.IsCheckTeaTimeInfo = (cstmr.flTSiji == "1" ? true : false);     // 再呈茶遅延通知フラグ
+            ret.IsCheckDelayedInfo = (cstmr.flWDelayPh == "1" ? true : false);  // 作業遅延報告通知フラグ
+            ret.IsCheckCompletedInfo = (cstmr.flWCompPh == "1" ? true : false); // 作業完了報告通知フラグ
+            ret.ScCodeTea = cstmr.cdTSijiSc;                                    // 呈茶応対社員コード
+            ret.ScCodeDelayed = cstmr.cdWDelaySc;                               // 作業遅延報告社員コード
+            ret.ScCodeCompleted = cstmr.cdWCompSc;                              // 作業完了報告社員コード
+            ret.MaintEndTime = cstmr.dtMaintEd;                                 // 整備終了実績日時
+            ret.WipeEndTime = cstmr.dtWipeEd;                                   // 拭き上げ終了実績日時
 
             // 来店目的警告表示フラグ
             ret.IsWarningPurpose = (cstmr.cdUMokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING || 
@@ -470,6 +480,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 wStaff.id = s.CdSyain ?? string.Empty;
                 wStaff.name = s.KjSyainMei ?? string.Empty;
                 wStaff.category = (s.KbSchedule ?? L3Constant.DB.KB_SCHEDULE.OFFICE_IN).Trim();
+                wStaff.groupId = s.SyainGroupId;               // 社員のグループＩＤ
                 wStaff.backGroundColor = s.kbColor;
                 wStaff.categoryName = s.MjAction;
                 wStaff.detail = s.MjSchedule ?? string.Empty;

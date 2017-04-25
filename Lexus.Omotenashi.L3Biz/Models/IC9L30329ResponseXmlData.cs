@@ -776,6 +776,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outDrinkName; }
                 set { outDrinkName = value; }
             }
+
+            /// <summary>
+            /// DrinkName2タグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DrinkName2", IsNullable = false)]
+            private string outDrinkName2;
+
+            /// <summary>
+            /// DrinkNameタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DrinkName2", IsNullable = false)]
+            public string DrinkName2
+            {
+                get { return outDrinkName2; }
+                set { outDrinkName2 = value; }
+            }
         }
 
         /// <summary>

@@ -91,6 +91,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             // フロア毎のデータを渡す
             List<PartialFloor> ret = new List<PartialFloor>();
 
@@ -99,6 +102,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 全顧客情報を取得する
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetAllCstmrInfo(cp);
 
+                double dtea = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.TEA_WARNING));
+                double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));
+                double dcomp = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.COMPLETE_WARNING));
 
                 // フロアのリストを取得する
                 for (int i = 0; i < cstmr.Count; i++)
@@ -121,6 +127,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     List<SC9L30337Model> targetCstmr = cstmr.Where(o => o.FloorCode == ret[i].cdTFloor).ToList();
                     for (int j = 0; j < targetCstmr.Count; j++)
                     {
+                        targetCstmr[j].ElapseTimeTea = (targetCstmr[j].NextTeaTime.HasValue ? targetCstmr[j].NextTeaTime.Value.AddMinutes(dtea) : targetCstmr[j].ElapseTimeTea);
+                        targetCstmr[j].ElapseTimeDelay = (targetCstmr[j].OutTime.HasValue ? targetCstmr[j].OutTime.Value.AddMinutes(ddelay) : targetCstmr[j].OutTime);
+                        if (targetCstmr[j].PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+                        {
+                            targetCstmr[j].ElapseTimeComplete = (targetCstmr[j].MaintEndTime.HasValue ? targetCstmr[j].MaintEndTime.Value.AddMinutes(dcomp) : targetCstmr[j].MaintEndTime);
+                        }
+                        else if (targetCstmr[j].PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || targetCstmr[j].PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
+                        {
+                            targetCstmr[j].ElapseTimeComplete = (targetCstmr[j].WipeEndTime.HasValue ? targetCstmr[j].WipeEndTime.Value.AddMinutes(dcomp) : targetCstmr[j].WipeEndTime);
+                        }
                         ret[i].chip.Add(targetCstmr[j]);
                     }
                 }

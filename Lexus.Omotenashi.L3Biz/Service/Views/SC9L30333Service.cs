@@ -178,7 +178,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(cp.TraceProgress("GetVisitor"));
 
             SC9L30333_DTO row = DbContext.SC9L30333.GetVisitor(cp.cdKaisya, cp.cdTenpo, rttId, chipNo);
-            return row.ToChipModel();
+            return row.ToChipModel(cp);
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInFloor(cp.cdKaisya, cp.cdTenpo, floor).Distinct())
             {
-                yield return row.ToChipModel();
+                yield return row.ToChipModel(cp);
             }
         }
 
@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorInArea(cp.cdKaisya, cp.cdTenpo, area).Distinct())
             {
-                yield return row.ToChipModel();
+                yield return row.ToChipModel(cp);
             }
         }
 
@@ -227,7 +227,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         
             foreach (SC9L30333_DTO row in DbContext.SC9L30333.GetVisitorGroup(cp.cdKaisya, cp.cdTenpo, rttId).Distinct())
             {
-                yield return row.ToChipModel();
+                yield return row.ToChipModel(cp);
             }
         }
 
@@ -515,7 +515,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
     public static class SC9L30333Ex
     {
-        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto)
+        public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto, CommonParameter cp)
         {
             var ret = new SC9L30337Model();
             ret.Id = dto.CdRtt;                                  // 来店通知ID
@@ -568,6 +568,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckTeaTime = dto.KbTeicyaSiji == L3Constant.DB.KB_TSIJI.CHECKED;
             // 次回呈茶時間
             ret.NextTeaTime = dto.TeicyaHuyo == "0" ? null : dto.DtNextTeicya;
+
+            ret.IsCheckTeaTimeInfo = (dto.flTSiji == "1" ? true : false);   // 再呈茶遅延通知フラグ
+            ret.IsCheckDelayedInfo = (dto.flWDelay == "1" ? true : false);  // 作業遅延報告通知フラグ
+            ret.IsCheckCompletedInfo = (dto.flWComp == "1" ? true : false); // 作業完了報告通知フラグ
+            ret.ScCodeTea = dto.cdTSijiSc;                                  // 呈茶応対社員コード
+            ret.ScCodeDelayed = dto.cdWDelaySc;                             // 作業遅延報告社員コード
+            ret.ScCodeCompleted = dto.cdWCompSc;                            // 作業完了報告社員コード
+            ret.MaintEndTime = dto.dtMaintEd;                               // 整備終了実績日時
+            ret.WipeEndTime = dto.dtWipeEd;                                 // 拭き上げ終了実績日時
+            ret.ElapseTimeTea =
+                ret.NextTeaTime.HasValue ?
+                    ret.NextTeaTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.TEA_WARNING) ?? 3) :
+                    ret.NextTeaTime;
+            ret.ElapseTimeDelay =
+                ret.OutTime.HasValue ?
+                    ret.OutTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.DELAY_WARNING) ?? 3) :
+                    ret.OutTime;
+            if (ret.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+            {
+                ret.ElapseTimeComplete =
+                    ret.MaintEndTime.HasValue ?
+                        ret.MaintEndTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.COMPLETE_WARNING) ?? 3) :
+                        ret.MaintEndTime;
+            }
+            else if (ret.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
+                     ret.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
+            {
+                ret.ElapseTimeComplete =
+                    ret.WipeEndTime.HasValue ?
+                        ret.WipeEndTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.COMPLETE_WARNING) ?? 3) :
+                        ret.WipeEndTime;
+            }
+ 
             // 来店目的無フラグ
             ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
                                     dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 
