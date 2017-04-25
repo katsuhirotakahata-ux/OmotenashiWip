@@ -37,7 +37,7 @@
     {
         warningType = 1;
     }
-    else if ((!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
+    else if ((!Model.IsCheckCompleted) && (!Model.IsCheckDelayed) && (Model.OutTime.HasValue) && (Model.ElapseTimeDelay < DateTime.Now))
     {
         warningType = 2;
     }
