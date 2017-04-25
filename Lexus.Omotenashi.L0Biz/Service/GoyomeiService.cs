@@ -109,11 +109,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // ご用命リストIDが0、選択フラグが1の場合は作成
                             this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
                         }
+                        else if (model.CdGymeList != 0 && model.KbSelect == 1)
+                        {
+                            // ご用命リストIDが0以外で、選択フラグが1の場合は更新
+                            this.DbContext.Goyomei.UpdateGoyomeiList(model.CdGymeList, modelList.DtYoyaku, modelList.TmYotei);
+                        }
                         else if (model.CdGymeList != 0 && model.KbSelect == 0)
                         {
                             // ご用命リストIDが0以外で、選択フラグが0の場合は削除
                             this.DbContext.Goyomei.DeleteGoyomeiList(model.CdGymeList);
-
                         }
                     }
                     foreach (GoyomeiModel model in modelList.GoyomeiList)
@@ -123,16 +127,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // ご用命の内容がない場合は次の処理に移る
                             continue;
                         }
-                        else if (model.CdGymelist == 0 && model.KbDelete == 0)
+                        
+                        if (model.CdGymelist == 0 && model.KbDelete == 0)
                         {
                             // ご用命リストIDが0、削除フラグが0の場合は作成
                             this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
+                        }
+                        else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 0)
+                        {
+                            // ご用命リストIDが0以外で、SMBその他ご用命以外で、削除フラグが0の場合は更新
+                            this.DbContext.Goyomei.UpdateGoyomeiList(model.CdGymelist, modelList.DtYoyaku, modelList.TmYotei);
                         }
                         else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 1)
                         {
                             // ご用命リストIDが0以外で、SMBその他ご用命以外で、削除フラグが1の場合は削除
                             this.DbContext.Goyomei.DeleteGoyomeiList(model.CdGymelist);
-
                         }
                     }
                 }

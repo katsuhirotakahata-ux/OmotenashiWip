@@ -324,5 +324,47 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             this.ExecuteNonQuery(command);
         }
+
+        /// <summary>
+        /// ご用命リストを更新します
+        /// </summary>
+        /// <param name="cdGymelist">ご用命リストID</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="yoteiTm">予約日時</param>
+        public void UpdateGoyomeiList(decimal cdGymelist, string yoyakuDt, string yoteiTm)
+        {
+            int ret = 0;
+
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL021T T21 ");
+                    sql.AppendLine("    SET T21.DT_YOYAKU = :DT_YOYAKU ");
+                    sql.AppendLine("      , T21.TM_YOTEI = :TM_YOTEI ");
+                    sql.AppendLine("      , T21.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T21.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T21.CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T21.CD_GYMELIST = :CD_GYMELIST "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築;
+                    command.Add(":DT_YOYAKU", yoyakuDt);
+                    command.Add(":TM_YOTEI", yoteiTm);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_GYMELIST", cdGymelist);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL227T Insert Error", ex);
+            }
+        }
     }
 }
