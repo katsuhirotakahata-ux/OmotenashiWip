@@ -81,9 +81,6 @@ namespace Lexus.Omotenashi.L3Batch
 
             //バッチ処理終了メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30340", DateTime.Now);
-
-            //バッチ処理終了時間をログ出力
-            Log.Info(string.Format("NoticeWorkWarningBatchEnd. "));
         }
     }
 }
