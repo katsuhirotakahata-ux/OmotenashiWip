@@ -68,5 +68,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string SetKyakuzokusei(string CdKaisya, string CdTenpo, string KbSyutokuMoto, string KbSyryskbt, string CdHanbaiKaisya, string CdHanbaiTenpo, string CdStaffTenpo, string KjSyamei, decimal CdCstmr);
+
+        /// <summary>
+        /// 顧客IDを新規で採番
+        /// </summary>
+        /// <returns>顧客ID</returns>
+        decimal GetCdCstmr();
     }
 }

@@ -53,6 +53,7 @@
     <Compile Include="Interface\Batch\IVehicleWorkStatusSerive.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiService.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutService.cs" />
+    <Compile Include="Interface\Batch\INoticeWorkWarningSerive.cs" />
     <Compile Include="Interface\IL3PushNotifyService.cs" />
     <Compile Include="Interface\IL3VisitorService.cs" />
     <Compile Include="Interface\Views\ISC9L30332Service.cs" />
@@ -70,11 +71,15 @@
     <Compile Include="Interface\WebService\IIC9L30329Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30330Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30414Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30505Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30606Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30804Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30907Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
+    <Compile Include="Models\IC9L30505RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30505ResponseXmlData.cs" />
+    <Compile Include="Models\MC9L30340Model.cs" />
     <Compile Include="Models\SC9L30336Model.cs" />
     <Compile Include="Models\IC9L30326AreaInfoData.cs" />
     <Compile Include="Models\IC9L30326RequestXmlData.cs" />
@@ -116,6 +121,7 @@
     <Compile Include="Service\Batch\VehicleWorkStatusSerive.cs" />
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
     <Compile Include="Service\Api\VisitorTenpoOutService.cs" />
+    <Compile Include="Service\Batch\NoticeWorkWarningSerive.cs" />
     <Compile Include="Service\L3VisitorService.cs" />
     <Compile Include="Service\Views\SC9L30332Service.cs" />
     <Compile Include="Service\Views\SC9L30333Service.cs" />
@@ -134,6 +140,7 @@
     <Compile Include="Service\WebService\IC9L30329Service.cs" />
     <Compile Include="Service\WebService\IC9L30330Service.cs" />
     <Compile Include="Service\WebService\IC9L30414Service.cs" />
+    <Compile Include="Service\WebService\IC9L30505Service.cs" />
     <Compile Include="Service\WebService\IC9L30606Service.cs" />
     <Compile Include="Service\WebService\IC9L30804Service.cs" />
     <Compile Include="Service\WebService\IC9L30907Service.cs" />

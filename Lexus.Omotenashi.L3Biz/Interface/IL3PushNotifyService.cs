@@ -154,6 +154,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <returns></returns>
         PushResult SendNotifySMBCarWashReservation(string funcId, CommonKey ck);
+
+        /// <summary>
+        /// 作業警告通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="commonParam"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        PushResult SendNotifyWorkWarning(string funcId, CommonParameter commonParam, decimal rttId);
         #endregion
 
         #region Product

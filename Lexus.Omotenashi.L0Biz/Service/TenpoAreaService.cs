@@ -262,11 +262,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         , kaisyaCd, tenpoCd));
 
             // 入力チェック
-            if (string.IsNullOrEmpty(kaisyaCd) || string.IsNullOrWhiteSpace(kaisyaCd) || !System.Text.RegularExpressions.Regex.IsMatch(kaisyaCd, @"^[0-9]{2}$"))
+            if (string.IsNullOrEmpty(kaisyaCd))
             {
                 throw new ArgumentException("Argment Err (AC9L30311  kaisyaCd)");
             }
-            if (string.IsNullOrEmpty(tenpoCd) || string.IsNullOrWhiteSpace(tenpoCd) || !System.Text.RegularExpressions.Regex.IsMatch(tenpoCd, @"^[0-9]{3}$"))
+            if (string.IsNullOrEmpty(tenpoCd))
             {
                 throw new ArgumentException("Argment Err (AC9L30311  tenpoCd)");
             }

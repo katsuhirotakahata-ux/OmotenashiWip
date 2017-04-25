@@ -103,6 +103,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string OmotenashiResult = "2";
             }
+
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class KB_DELETE
+            {
+                /// <summary>
+                /// 未削除
+                /// </summary>
+                public static readonly string UnDelete = "0";
+
+                /// <summary>
+                /// 削除済み
+                /// </summary>
+                public static readonly string Delete = "1";
+            }
         }
 
         #endregion

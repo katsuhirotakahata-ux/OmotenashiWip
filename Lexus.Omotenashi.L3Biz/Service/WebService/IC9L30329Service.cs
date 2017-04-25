@@ -265,7 +265,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         createRespDetail.CustomerInfo.DrinkInfo.Results.Add(new IC9L30329ResponseXmlData.Results()
                         {
                             TeichaDate = info.TeicyaDate != null ? info.TeicyaDate.ToString("yyyy/MM/dd HH:mm:ss") : "",
-                            DrinkName = info.DrinkName
+                            DrinkName = Util.CnvNullToString(info.DrinkName),
+                            DrinkName2 = Util.CnvNullToString(info.DrinkName2)
                         });
                     }
                 }

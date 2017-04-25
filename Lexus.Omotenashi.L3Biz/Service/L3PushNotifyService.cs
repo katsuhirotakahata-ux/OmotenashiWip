@@ -234,6 +234,29 @@ namespace Lexus.Omotenashi.L3Biz.Common
             VISTOR_WIPEUP_COMPLETE = 3460,
             #endregion
 
+            #region 作業警告通知
+            /// <summary>
+            /// 通知ID:4310  作業警告通知
+            /// </summary>
+            WORK_WARNING = 4310,
+            #endregion
+
+            #region 作業応対登録
+            /// <summary>
+            /// 通知ID:4320  応対
+            /// </summary>
+            WORK_OTAI_ANS = 4320,
+            /// <summary>
+            /// 通知ID:4330  応対完了
+            /// </summary>
+            WORK_OTAI_COMP = 4330,
+            /// <summary>
+            /// 通知ID:4340  応対キャンセル
+            /// </summary>
+            WORK_OTAI_CANCEL = 4340,
+            /// <summary>
+            #endregion
+
         }
         #endregion
 
@@ -888,6 +911,45 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(PushNotify.ID.WASH_RESERV_COMPLETE, funcId, ck, GetCommonParameter(ck));
         }
 
+        /// <summary>
+        /// 作業警告通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="commonParam"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyWorkWarning(string funcId, CommonParameter commonParam, decimal rttId)
+        {
+            PushResult ret = new PushResult();
+
+#if false
+            // 全ての人が退店したら、通知を送信する必要がある
+            // メインチップもしくは、最後のコピーチップ
+            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(commonParam.cdKaisya, commonParam.cdTenpo, rttId, noChip, cstmrId);
+            var pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
+            var p = GetCommonParameter(cmnKey);
+            p["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            p["KANAMEI"] = dto.siyoMeiKana;         // 顧客表示名称(ｶﾅ)
+            p["KANJIMEI"] = dto.siyoMeiKanji;       // 顧客表示名称(漢字)
+            p["FGSAMA"] = dto.newFlag;              // 様不要フラグ
+            p["TOKKI"] = dto.Tokki;                 // 特記事項
+            p["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 退店時間
+            p["MOKUTEKI"] = dto.Purpose;            // 来店目的
+            p["SYASYU"] = dto.CarName;              // 車名
+            p["IRO"] = dto.Color;                   // 車色
+            p["SYABAN"] = dto.Number;               // 整理番号
+            // 画像URL
+            if (!string.IsNullOrEmpty(dto.ImageUrl))
+                p["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
+            // 留意事項
+            if (!string.IsNullOrEmpty(dto.Note))
+                p["RYUI"] = dto.Note;
+            var wPush = SendNotify(pushId, funcId, cmnKey, p);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+#endif
+            return ret;
+        }
 
         /// <summary>
         /// 共通通知処理

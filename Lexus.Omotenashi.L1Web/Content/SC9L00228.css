@@ -646,6 +646,7 @@ body {
     height: 270px;
     color: #bfbfbf;
     margin-left: 20px;
+    -ms-touch-action:none;
 }
 .carGrade, .carColor {
     background-color: #ffffff;

@@ -81,6 +81,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string KB_KANRYO = "KB_KANRYO";
         /// <summary>カラム名：作業完了フラグ</summary>
         public const string FL_WORK = "FL_WORK";
+        public const string FL_TSIJI = "FL_TSIJI";
+        public const string CD_TSIJISC = "CD_TSIJISC";
+        public const string FL_WDELAY = "FL_WDELAY";
+        public const string CD_WDELAYSC = "CD_WDELAYSC";
+        public const string FL_WCOMP = "FL_WCOMP";
+        public const string CD_WCOMPSC = "CD_WCOMPSC";
+        public const string DT_MAINTED = "DT_MAINTED";
+        public const string DT_WIPEED = "DT_WIPEED";
         #endregion カラム名
 
         /// <summary>
@@ -217,6 +225,54 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(FL_WORK)]
         public string FlWork { get; set; }
+
+        /// <summary>
+        /// 再呈茶遅延通知フラグ
+        /// </summary>
+        [Column(FL_TSIJI)]
+        public string flTSiji { get; set; }
+
+        /// <summary>
+        /// 再呈茶応対社員コード
+        /// </summary>
+        [Column(CD_TSIJISC)]
+        public string cdTSijiSc { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告通知フラグ
+        /// </summary>
+        [Column(FL_WDELAY)]
+        public string flWDelay { get; set; }
+
+        /// <summary>
+        /// 作業遅延報告社員コード
+        /// </summary>
+        [Column(CD_WDELAYSC)]
+        public string cdWDelaySc { get; set; }
+
+        /// <summary>
+        /// 作業完了報告通知フラグ
+        /// </summary>
+        [Column(FL_WCOMP)]
+        public string flWComp { get; set; }
+
+        /// <summary>
+        /// 作業完了報告社員コード
+        /// </summary>
+        [Column(CD_WCOMPSC)]
+        public string cdWCompSc { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        [Column(DT_MAINTED)]
+        public DateTime? dtMaintEd { get; set; }
+
+        /// <summary>
+        /// 洗車終了実績日時
+        /// </summary>
+        [Column(DT_WIPEED)]
+        public DateTime? dtWipeEd { get; set; }
 
         #endregion 列定義
     }

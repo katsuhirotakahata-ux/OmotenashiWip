@@ -194,6 +194,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                // 未採番の顧客IDを採番
+                data.Json.KyakuList.ForEach(kyaku => kyaku.KokyakuId = GetCdCstmr(l0Context, kyaku));
+
                 // 来店者情報
                 VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
                 faceData.CdRtt = data.Json.RttId;
@@ -225,12 +228,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 呈茶情報
                     if (kyaku.DrinkCdList != null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
                     {
-                        if (kyaku.KokyakuId == 0)
-                        {
-                            // 顧客IDが設定されていない場合、来店客リストから顧客IDを取得する
-                            kyaku.KokyakuId = l0Context.SC9L00243Service.GetCstmrCd(data.Json.RttId, kyaku.KaoTutiId);
-                        }
-
                         int drinkIndex = 0;
 
                         CustomerTeicyaInfo customerTeicyaInfo = new CustomerTeicyaInfo()
@@ -439,6 +436,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             return drinkCdList[index];
+        }
+
+        /// <summary>
+        /// 顧客IDを取得する。採番済みの場合は設定値、未採番の場合は新規採番する。
+        /// </summary>
+        /// <param name="l0Context">コンテキスト</param>
+        /// <param name="kyakuData">顧客データ</param>
+        /// <returns>顧客ID</returns>
+        private decimal GetCdCstmr(L0ServiceContext l0Context, SC9L00243KyakuData kyakuData)
+        {
+            if (kyakuData.KokyakuId != 0)
+            {
+                return kyakuData.KokyakuId;
+            }
+            else
+            {
+                return l0Context.OmotenashiKokyakuService.GetCdCstmr();
+            }
         }
 
         #endregion

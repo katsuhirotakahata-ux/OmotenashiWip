@@ -177,6 +177,14 @@ SC9L00228.commitAll = function() {
  */
 SC9L00228.closeRegist = function() {
   if (window.parent.SC9L00228 && (typeof window.parent.SC9L00228.regist) == 'function') {
+    // 予約時のみ予約時間を親画面に渡す
+    if (SC9L00228.rttCd == 0) {
+      var purposeData = new Object();
+      SC9L00228.getRaitenDateTime(purposeData);
+      var yoyakuDt = purposeData.DdRaiten;
+      var yoteiTm = purposeData.TmRaiten;
+      window.parent.setYoteiTimeForSC9L00228(yoyakuDt, yoteiTm);
+    }
     window.parent.SC9L00228.regist();
   }
 };
@@ -1366,6 +1374,7 @@ SC9L00228.initDataOpportunity = function (data) {
     if (count > 5) {
         $('.carNameInfo').flickEndless({
             vertical: true,
+            useCssTansform: false
         });
     }
 
@@ -1407,8 +1416,9 @@ SC9L00228.initDataOpportunity = function (data) {
 
             if (count > 5) {
                 $('.carGradeInfo').flickEndless({
-                    vertical: true
-                });
+                    vertical: true,
+                    useCssTansform: false
+            });
             }
         }
 
@@ -1448,7 +1458,8 @@ SC9L00228.initDataOpportunity = function (data) {
                 
                 if (count > 5) {
                     $('.carColorInfo').flickEndless({
-                        vertical: true
+                        vertical: true,
+                        useCssTansform: false
                     });
                 }
             }
@@ -1487,7 +1498,7 @@ SC9L00228.clearPurposeDataOpportunity = function (data) {
  */
 SC9L00228.setPurposeDataOpportunity = function (carData) {
     $.each(carData.SyoudanList, function () {
-        var tr = "<tr><td class='DisCarName'>" + this.carName + "</td><td class='DisCarGrade'>" + this.carGrade + "</td><td class='DisCsarColor'>" + this.carColor + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
+        var tr = "<tr><td class='DisCarName'>" + this.carName + "</td><td class='DisCarGrade'>" + this.carGrade + "</td><td class='DisCsarColor'>" + this.carColor + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='./Image/Common/close_button2.png'></td></td></tr>";
         $(".opportunity-panel .infoCar table").append(tr);
     });
 };
@@ -1536,7 +1547,7 @@ SC9L00228.liClick = function (obj) {
 }
 
 SC9L00228.opportunityAddBtnClick = function () {
-    var tr = "<tr><td class='DisCarName'>" + $(".carNameInfo li.selected")[0].innerText + "</td><td class='DisCarGrade'>" + $(".carGradeInfo li.selected")[0].innerText + "</td><td class='DisCsarColor'>" + $(".carColorInfo li.selected")[0].innerText + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='../Image/Common/close_button2.png'></td></td></tr>";
+    var tr = "<tr><td class='DisCarName'>" + $(".carNameInfo li.selected")[0].innerText + "</td><td class='DisCarGrade'>" + $(".carGradeInfo li.selected")[0].innerText + "</td><td class='DisCsarColor'>" + $(".carColorInfo li.selected")[0].innerText + "</td><td class='DisDelBtn'><div class='delete' onclick='deleteTr(this)'><img alt='' src='./Image/Common/close_button2.png'></td></td></tr>";
     $(".opportunity-panel .infoCar table").append(tr);
     //$(".opportunity-panel table td.DisCarName").text($(".carNameInfo li.selected").text());
     //$(".opportunity-panel table td.DisCarGrade").text($(".carGradeInfo li.selected").text());

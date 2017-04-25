@@ -39,6 +39,7 @@ var L30333Const
             CdKaisya: '',
             CdTenpo: '',
             Floor: '',
+            AutoRefreshInterval: 10,
 
             // アクションパス保持用
             Action: {

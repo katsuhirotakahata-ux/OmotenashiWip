@@ -57,37 +57,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public List<SC9L00243ReservationDetail> Detail { get; set; }
 
         /// <summary>
-        /// 明細部から予約内容を取得する
-        /// </summary>
-        /// <returns>予約内容</returns>
-        public string GetYoyakuNaiyou()
-        {
-
-            // TODO:Oike-予約内容はVIEWから取得する
-
-            StringBuilder sb = new StringBuilder();
-
-            foreach (SC9L00243ReservationDetail detail in Detail)
-            {
-                if (sb.Length > 0)
-                {
-                    sb.Append("/");
-                }
-                if (detail.CdUmokuteki != L2Constant.TVWL221MConst.CD_MOKUTEKI.Other)
-                {
-                    sb.Append(detail.MjUmokuteki);
-                }
-                else
-                {
-                    // その他だけは来店目的名称ではなく「その他」固定
-                    sb.Append("その他");
-                }
-            }
-
-            return sb.ToString();
-        }
-
-        /// <summary>
         /// 来店目的にサービスが含まれるかどうかを判定する
         /// </summary>
         /// <returns>true/false</returns>
@@ -115,14 +84,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
 
             bool result = false;
-            foreach (SC9L00243ReservationDetail detail in Detail)
+
+            // 目的未設定
+            if (Detail.Count == 0)
             {
-                // 洗車来店か目的未設定を含んでいたら予約内容を黄色で表示
-                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(detail.CdUmokuteki)
-                    || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(detail.CdUmokuteki))
+                result = true;
+            }
+            else
+            {
+                foreach (SC9L00243ReservationDetail detail in Detail)
                 {
-                    result = true;
-                    break;
+                    // 洗車来店か目的未設定を含んでいたら予約内容を黄色で表示
+                    if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(detail.CdUmokuteki)
+                        || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(detail.CdUmokuteki))
+                    {
+                        result = true;
+                        break;
+                    }
                 }
             }
 

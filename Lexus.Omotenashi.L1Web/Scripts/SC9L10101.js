@@ -323,8 +323,17 @@ SC9L10101.getNameElement = function(className, kanaSei, kanaMei, kanjiName) {
  */
 SC9L10101.getHikiwatashiDateTime = function(DD, TM) {
   var dateTime = '';
+  var dt = new Date();
+  var month = dt.getMonth() + 1;
+  if (month < 10) {
+      month = '0' + month;
+  }
+  var now = dt.getFullYear() + "" + month + "" + dt.getDate();
+  
   if (DD && DD.length >= 8) {
-    dateTime = DD.substr(4, 2) + '/' + DD.substr(6, 2);
+    if (DD != now) {
+      dateTime = DD.substr(4, 2) + '/' + DD.substr(6, 2);
+    }
     if (TM && TM.length >= 4) {
       dateTime += ' ' + TM.substr(0, 2) + ':' + TM.substr(2, 2);
     }

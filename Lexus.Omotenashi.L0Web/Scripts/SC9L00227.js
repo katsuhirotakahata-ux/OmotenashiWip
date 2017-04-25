@@ -774,3 +774,9 @@ SC9L00227.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown
     return XMLHttpRequest.statusText;
   }
 };
+
+setYoteiTimeForSC9L00228 = function(yoyakuDt, yoteiTm) {
+  // 予約日時を取得
+  SC9L00227.yoyakuDt = yoyakuDt;
+  SC9L00227.yoteiTm = yoteiTm;
+};
