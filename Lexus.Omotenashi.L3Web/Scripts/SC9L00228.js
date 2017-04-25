@@ -1335,6 +1335,7 @@ SC9L00228.initDataOpportunity = function (data) {
     if (count > 5) {
         $('.carNameInfo').flickEndless({
             vertical: true,
+            useCssTansform: false
         });
     }
 
@@ -1376,8 +1377,9 @@ SC9L00228.initDataOpportunity = function (data) {
 
             if (count > 5) {
                 $('.carGradeInfo').flickEndless({
-                    vertical: true
-                });
+                    vertical: true,
+                    useCssTansform: false
+            });
             }
         }
 
@@ -1417,7 +1419,8 @@ SC9L00228.initDataOpportunity = function (data) {
                 
                 if (count > 5) {
                     $('.carColorInfo').flickEndless({
-                        vertical: true
+                        vertical: true,
+                        useCssTansform: false
                     });
                 }
             }
