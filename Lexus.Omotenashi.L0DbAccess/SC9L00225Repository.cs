@@ -767,7 +767,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , T10.KJ_OKYAKUM");
             sql.AppendLine("      , TRIM(T10.KN_OKYAKUSE) AS KN_OKYAKUSE");
             sql.AppendLine("      , TRIM(T10.KN_OKYAKUME) AS KN_OKYAKUME");
-            sql.AppendLine("      , M201.KJ_TENTANMS");
+            sql.AppendLine("      , M201.KJ_TENTANMS KJ_TENPOMEI");
             sql.AppendLine("  , 3 AS KB_DB");
             sql.AppendLine("    FROM");
             sql.AppendLine("      TVWL011T T11");
