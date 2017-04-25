@@ -293,6 +293,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 return string.Empty;
             }
 
+            // 引取予定日が本日の場合
+            string nowDate = DateTime.Now.ToString("yyyyMMdd");
+            if (string.IsNullOrWhiteSpace(item.DdHkyotei) || item.DdHkyotei == nowDate)
+            {
+                return GetHikitoriTime(item.TmHkyotei);
+            }
+
             return GetHikitoriDate(item.DdHkyotei) + " " + GetHikitoriTime(item.TmHkyotei);
         }
 

@@ -231,7 +231,7 @@
                 resvState = item.MjKatudo;
 
                 @:<!-- 来店目的がサービスの場合のみ引取予定日時を表示 -->
-                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(item.CdUmokuteki))
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(item.CdUmokuteki) || L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking.Equals(item.CdUmokuteki))
                 {
                   pickUpTimeTitle = "引渡:";
                   pickUpTime = Model.GetHikitoriDateTime(item);
