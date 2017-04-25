@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<GoyomeiDTO> GetGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string yoyakuDt, string yoteiTm);
         void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string yoyakuDt, string yoteiTm);
         void DeleteGoyomeiList(decimal cdGymelist);
-        void MergeOtherGoyomei(decimal cdYoyaku, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue);
+        void MergeOtherGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue);
         void UpdateGoyomeiList(decimal cdGymelist, string yoyakuDt, string yoteiTm);
     }
 }

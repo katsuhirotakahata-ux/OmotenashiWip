@@ -161,20 +161,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// その他ご用命を更新します
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="dtYoyaku">予約年月日 (YYYYMMDD)</param>
+        /// <param name="tmYotei">予約時間 (HHMM)</param>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdGoyomei">ご用命コード</param>
         /// <param name="mjValue">内容</param>
-        public void MergeOtherGoyomei(decimal cdYoyaku, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
+        public void MergeOtherGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
         {
             // 内容がなければ処理をしない
             if (string.IsNullOrEmpty(mjValue))
             {
                 return;
             }
-            this.DbContext.Goyomei.MergeOtherGoyomei(cdYoyaku, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue);
+            this.DbContext.Goyomei.MergeOtherGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue);
         }
     }
 }
