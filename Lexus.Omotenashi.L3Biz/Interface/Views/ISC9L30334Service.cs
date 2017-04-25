@@ -25,14 +25,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="ro">退店登録クラス</param>
         /// <returns>処理結果</returns>        
-        int RegistOutside(CommonKey ck, RegistOutside ro);
-
-        /// <summary>
-        /// 退店登録API呼び出し
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="ro">退店登録クラス</param>
-        /// <returns>処理結果</returns>        
         int RegistOutside(CommonParameter cp, RegistOutside ro);
 
         /// <summary>

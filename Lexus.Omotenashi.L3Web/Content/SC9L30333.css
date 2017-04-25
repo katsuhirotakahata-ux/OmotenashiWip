@@ -169,8 +169,18 @@ body {
     cursor: default;
 }
 
+#out-btn-wrap {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    margin-left: 5px;
+}
+
 #out-btn {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     align-content: center;
     box-sizing: border-box;
@@ -179,9 +189,9 @@ body {
     text-align: center;
     justify-content: center;
     vertical-align: middle;
-    margin: 5px;
     background-size: 100% 100%;
     background-repeat: no-repeat;
+    margin-top: -1px;
 }
 
 #out-btn > div {
@@ -232,6 +242,7 @@ body {
 }
 
 .area-table {
+    align-content: flex-start;
     display: flex;
     flex: 1 1 100%;
     flex-direction: row;
@@ -252,6 +263,9 @@ body {
 /******************************
     テーブルレイアウト Start
 *****************************/
+.layout-table > tbody > tr {
+    height: 150px;
+}
 
 /** マージン上書き **/
 .layout-table > tbody > tr:nth-child(n+2) > td > div.area {
@@ -267,8 +281,8 @@ body {
     height: 112.5px;
 }
 .layout-table > tbody > tr > td[rowspan = "2"] > div.area{
-    max-height: 298px;
-    min-height: 298px;
+    max-height: 300px;
+    min-height: 300px;
 }
 .layout-table > tbody > tr > td[rowspan = "2"] .area-table,
 .layout-table > tbody > tr > td[rowspan = "2"] .area-chips{
@@ -280,7 +294,7 @@ body {
 }
 .layout-table > tbody > tr > td[rowspan = "3"] .area-table,
 .layout-table > tbody > tr > td[rowspan = "3"] .area-chips{
-    height: 421.5px;
+    height: 420px;
 }
 .layout-table > tbody > tr > td[rowspan = "4"] > div.area {
     max-height: 605px;
@@ -288,7 +302,7 @@ body {
 }
 .layout-table > tbody > tr > td[rowspan = "4"] .area-table,
 .layout-table > tbody > tr > td[rowspan = "4"] .area-chips {
-    height: 567.5px;
+    height: 568px;
 }
 .layout-table > tbody > tr > td[rowspan = "5"] > div.area {
     max-height: 759px;
@@ -297,10 +311,6 @@ body {
 .layout-table > tbody > tr > td[rowspan = "5"] .area-table,
 .layout-table > tbody > tr > td[rowspan = "5"] .area-chips {
     height: 721.5px;
-}
-/*   退店   */
-.layout-table > tbody > tr:nth-child(6) > td:nth-child(3) > div#out-btn {
-    margin-top: -1px;
 }
 
 /*******************************

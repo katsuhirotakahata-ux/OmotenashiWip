@@ -126,6 +126,7 @@
     <Compile Include="Service\Views\SC9L30332Service.cs" />
     <Compile Include="Service\Views\SC9L30333Service.cs" />
     <Compile Include="Service\Views\SC9L30334Service.cs" />
+    <Compile Include="Service\Views\SC9L30336Service.cs" />
     <Compile Include="Service\Views\SC9L30341Service.cs" />
     <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />

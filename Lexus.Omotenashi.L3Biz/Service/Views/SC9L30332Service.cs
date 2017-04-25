@@ -1,22 +1,22 @@
 ﻿using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
-using Lexus.Omotenashi.L3Biz.Interface.Views;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
-using Lexus.Omotenashi.Common.Util;
-using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -108,10 +108,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             List<TAREA> tOutArea = model.tArea.Where(o => o.kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT).ToList();
             if (tOutArea.Count > 0)
                 model.OutArea = tOutArea[0];
-
-            // タブ情報取得
-            param.TraceProgress("SC9L30332:GetTabMaster");
-            model.Tab = this.ServiceContext.L3Visitor.GetTabMaster(FUNC_ID, param);
 
             return model;
         }
