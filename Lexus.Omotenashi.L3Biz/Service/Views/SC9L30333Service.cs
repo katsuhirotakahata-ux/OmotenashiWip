@@ -556,9 +556,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsNew = dto.FgNew == "1";                           // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);     // 外出フラグ
             ret.IsWork = (dto.FlWork == "1" ? true : false);        // サービス/洗車フラグ
-            ret.IsCompleted = dto.WorkComp == "1";                  // 作業完了フラグ
+            ret.IsCompleted = dto.KbKanryo == "2";                  // 作業完了フラグ
             ret.IsNameColorChanged = dto.CstmrColor == "1";         // お客様文字色
-            ret.IsCheckCompleted = dto.KbKanryo == "1";             // 作業完了チェックフラグ
+            ret.IsCheckCompleted = dto.KbKanryo != "0";             // 作業完了チェックフラグ
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
@@ -577,30 +577,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ScCodeCompleted = dto.cdWCompSc;                            // 作業完了報告社員コード
             ret.MaintEndTime = dto.dtMaintEd;                               // 整備終了実績日時
             ret.WipeEndTime = dto.dtWipeEd;                                 // 拭き上げ終了実績日時
-            ret.ElapseTimeTea =
-                ret.NextTeaTime.HasValue ?
-                    ret.NextTeaTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.TEA_WARNING) ?? 3) :
-                    ret.NextTeaTime;
-            ret.ElapseTimeDelay =
-                ret.OutTime.HasValue ?
-                    ret.OutTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.DELAY_WARNING) ?? 3) :
-                    ret.OutTime;
-            if (ret.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
+            ret.PurposeCode = dto.CdUmokuteki;
+
+            // パラメータ取得
+            double dtea = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.TEA_WARNING));
+            double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));
+            double dcomp = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.COMPLETE_WARNING));
+
+            ret.ElapseTimeTea = (ret.NextTeaTime.HasValue ? ret.NextTeaTime.Value.AddMinutes(dtea) : ret.ElapseTimeTea);
+            ret.ElapseTimeDelay = (ret.OutTime.HasValue ? ret.OutTime.Value.AddMinutes(ddelay) : ret.OutTime);
+            if (ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.SERVICE)
             {
-                ret.ElapseTimeComplete =
-                    ret.MaintEndTime.HasValue ?
-                        ret.MaintEndTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.COMPLETE_WARNING) ?? 3) :
-                        ret.MaintEndTime;
+                ret.ElapseTimeComplete = (ret.MaintEndTime.HasValue ? ret.MaintEndTime.Value.AddMinutes(dcomp) : ret.MaintEndTime);
             }
-            else if (ret.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.WASH ||
-                     ret.PurposeCode == L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
+            else if (ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.WASH || ret.PurposeCode == Lexus.Omotenashi.Common.Constant.L3Constant.DB_L2.CD_MOKUTEKI.CLEANING)
             {
-                ret.ElapseTimeComplete =
-                    ret.WipeEndTime.HasValue ?
-                        ret.WipeEndTime.Value.AddMinutes(cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.COMPLETE_WARNING) ?? 3) :
-                        ret.WipeEndTime;
+                ret.ElapseTimeComplete = (ret.WipeEndTime.HasValue ? ret.WipeEndTime.Value.AddMinutes(dcomp) : ret.WipeEndTime);
             }
- 
+
             // 来店目的無フラグ
             ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
                                     dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 

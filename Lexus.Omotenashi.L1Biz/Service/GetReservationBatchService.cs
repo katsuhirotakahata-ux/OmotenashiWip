@@ -713,7 +713,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
             if (!string.IsNullOrEmpty(update.CdYoyaku))
             {
-                l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+                l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
             }
 
             // サービス飛び込みとの紐付け
@@ -798,7 +798,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
                 if (!string.IsNullOrEmpty(update.CdYoyaku))
                 {
-                    l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+                    l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
                 }
             }
         }

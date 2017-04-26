@@ -174,6 +174,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  TVWL225T T225");
                 sb.AppendLine("    INNER JOIN TVWL101T T101");
                 sb.AppendLine("      ON T225.CD_RTT = T101.CD_RTT");
+                sb.AppendLine("      AND T101.KB_DELETE = :KB_DELETE");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  T225.CD_RTT = :CD_RTT");
                 sb.AppendLine("ORDER BY");
@@ -181,6 +182,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // パラメータ構築
                 command.Add(":CD_RTT", rttCd);
+                command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
 
                 command.CommandText = sb.ToString();
 

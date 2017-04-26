@@ -242,7 +242,7 @@ body {
       padding: 10px 10px 10px 20px;
     }
 .detailsbox-info .tab {
-	margin: 13px auto 0;
+	margin: 11px auto 0;
 	overflow: hidden;
 }
 .detailsbox-info .tab li {
@@ -262,12 +262,12 @@ body {
 	text-overflow: ellipsis;
     display:none;
 }
-.detailsbox-info .tab li:first-of-type {
+.detailsbox-info .tab li.first {
 	margin-left: 12px;
 	background: url(../Image/tab_btn01_off.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
-.detailsbox-info .tab li:last-of-type {
+.detailsbox-info .tab li.last {
 	background: url(../Image/tab_btn03_off.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
@@ -275,11 +275,11 @@ body {
 	background: url(../Image/tab_btn02_on.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
-.detailsbox-info .tab li.active:first-of-type {
+.detailsbox-info .tab li.active.first {
 	background: url(../Image/tab_btn01_on.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
-.detailsbox-info .tab li.active:last-of-type {
+.detailsbox-info .tab li.active.last {
 	background: url(../Image/tab_btn03_on.png) 0 0 no-repeat;
     background-size:100% 100%;
 }
@@ -646,6 +646,7 @@ body {
     height: 270px;
     color: #bfbfbf;
     margin-left: 20px;
+    -ms-touch-action:none;
 }
 .carGrade, .carColor {
     background-color: #ffffff;
@@ -688,9 +689,6 @@ body {
 .carGrade ul li.selected div {
     -moz-box-shadow: 5px 5px 5px #a5a5a5;
     box-shadow: 5px 5px 5px #a5a5a5;
-}
-.carColor ul li.selected div {
-    color: #000000;
 }
 
 .addBtn {

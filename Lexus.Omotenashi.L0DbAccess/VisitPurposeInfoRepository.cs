@@ -545,6 +545,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" 	CD_TENPO, ");
                 sql.AppendLine(" 	CD_VCL, ");
                 sql.AppendLine(" 	CD_CSTMR, ");
+                sql.AppendLine("    DT_RAITEN, ");
                 sql.AppendLine(" 	DT_YOYAKU, ");
                 sql.AppendLine(" 	TM_YOTEI, ");
                 sql.AppendLine(" 	CD_SMBYOYAKU, ");
@@ -575,6 +576,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" 	CD_TENPO, ");
                 sql.AppendLine(" 	CD_VCL, ");
                 sql.AppendLine(" 	CD_CSTMR, ");
+                sql.AppendLine(" 	DT_YOYAKU, ");
                 sql.AppendLine(" 	DT_YOYAKU, ");
                 sql.AppendLine(" 	TM_YOTEI, ");
                 sql.AppendLine(" 	CD_SMBYOYAKU, ");
@@ -812,11 +814,67 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_CSTMR", cdCstmr);
                 command.Add(":DT_RAITEN", dtRaiten);
                 command.Add(":CD_RTT", cdRtt);
-                command.Add(":CD_STATUS", "02"); // 来店中
-                command.Add(":KB_LYOYAKU", "2"); // 予約実績
+                command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.ComingStore);
+                command.Add(":KB_LYOYAKU", L1Constant.TVWL101TConst.KB_LYOYAKU.OmotenashiResult);
                 command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店目的ワークを来店予定リストにマージする（削除用）
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店日</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>処理件数</returns>
+        public int UpdateVisitPurposeDelete(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten, decimal cdRtt)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("  UPDATE TVWL101T");
+                sql.AppendLine("  SET ");
+                sql.AppendLine("      KB_DELETE = :KB_DELETE  ");
+                sql.AppendLine("    , CD_RTT = :CD_RTT  ");
+                sql.AppendLine("    , CD_STATUS = :CD_STATUS  ");
+                sql.AppendLine("    , DT_KOSIN = SYSDATE  ");
+                sql.AppendLine("    , CD_KSNSYA = :CD_KSNSYA  ");
+                sql.AppendLine("    , CD_KSNKINO = :CD_KSNKINO  ");
+                sql.AppendLine("   WHERE CD_YOYAKU IN ( ");
+                sql.AppendLine("      SELECT CD_YOYAKU ");
+                sql.AppendLine("        FROM TVWL106T  ");
+                sql.AppendLine("       WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("         AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("         AND CD_VCL = :CD_VCL ");
+                sql.AppendLine("         AND CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("         AND DT_RAITEN = :DT_RAITEN ");
+                sql.AppendLine("         AND KB_DELETE = :KB_DELETE ");
+                sql.AppendLine("   ) ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", cdKaisya);
+                command.Add(":CD_TENPO", cdTenpo);
+                command.Add(":CD_VCL", cdVcl);
+                command.Add(":CD_CSTMR", cdCstmr);
+                command.Add(":DT_RAITEN", dtRaiten);
+                command.Add(":CD_RTT", cdRtt);
+                command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.ComingStore);
+                command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+                command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
                 ret = this.ExecuteNonQuery(command);

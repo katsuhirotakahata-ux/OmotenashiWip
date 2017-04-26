@@ -26,6 +26,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Transaction
 
         /// <summary>カラム名：作業完了報告応対区分</summary>
         public const string KB_KANRYO = "KB_KANRYO";
+
+        /// <summary>カラム名：作業完了報告応対区分</summary>
+        public const string FL_WDELAYPH = "FL_WDELAYPH";
+
+        /// <summary>カラム名：作業完了報告応対区分</summary>
+        public const string FL_WCOMPPH = "FL_WCOMPPH";
         #endregion カラム名定義
 
         /// <summary>
@@ -54,6 +60,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.Transaction
 
         [Column(KB_KANRYO)]
         public string KbKanryo { get; set; }
+
+        [Column(FL_WDELAYPH)]
+        public string flWDelayPh { get; set; }
+
+        [Column(FL_WCOMPPH)]
+        public string flWCompPh { get; set; }
         #endregion 列プロパティ定義
     }
 }

@@ -80,6 +80,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // フロア
                 var floorCd = FloorCd;
                 Floor floor = Context.SC9L30333.GetFloorData(cp, floorCd);
@@ -149,6 +152,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // フロア
                 var floorCd = FloorCd;
 
@@ -254,6 +260,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 SC9L30337Model model = null;
                 try
                 {
+                    // 設定値を取得する
+                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
                     if (model.Id == 0)
                         throw new ArgumentException(string.Format("来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}", rttId, chipNo));
@@ -288,6 +297,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // 来店者情報取得
                 var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
 
@@ -321,6 +333,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // 来店者情報取得
                 var visitors = Context.SC9L30333.GetVisitorGroup(cp, rttId);
 
@@ -357,6 +372,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 try
                 {
+                    // 設定値を取得する
+                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                     var model = new SC9L30337Model();
                     model.Id = rttId;
                     model.ChipNo = chipNo;
@@ -396,6 +414,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 try
                 {
+                    // 設定値を取得する
+                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                     SC9L30337Model model = Context.SC9L30333.GetChipArea(cp, rttId, chipNo);
 
                     return Json(model);

@@ -352,11 +352,18 @@
     <Content Include="Image\pop_bg007.png" />
     <Content Include="Image\pop_bg008.png" />
     <Content Include="Image\pop_bg009.png" />
+    <Content Include="Image\pop_bg010.png" />
     <Content Include="Image\pop_bg_info.png" />
     <Content Include="Image\pop_bg_purpose.png" />
     <Content Include="Image\purpose_button_bg01.png" />
     <Content Include="Image\purpose_button_bg02.png" />
     <Content Include="Image\setting.png" />
+    <Content Include="Image\tab_btn01_off.png" />
+    <Content Include="Image\tab_btn01_on.png" />
+    <Content Include="Image\tab_btn02_off.png" />
+    <Content Include="Image\tab_btn02_on.png" />
+    <Content Include="Image\tab_btn03_off.png" />
+    <Content Include="Image\tab_btn03_on.png" />
     <Content Include="Image\textbox_tea_active.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
@@ -515,7 +522,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>50642</DevelopmentServerPort>
+          <DevelopmentServerPort>54268</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:62347/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
