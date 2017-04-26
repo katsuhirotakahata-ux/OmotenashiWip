@@ -1078,7 +1078,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             //tmp = null;
             user = !String.IsNullOrEmpty(user) ? "%" + user + "%" : user;
-            user = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
+            addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
 
             string targetDate = DateTime.Now.ToWashPlan();
             List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, cdSyain, user, addNumber);

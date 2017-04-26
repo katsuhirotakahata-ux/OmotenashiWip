@@ -1612,7 +1612,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (!string.IsNullOrEmpty(addNumber))
             {
-                sb.AppendLine("   AND L240V.NO_NOSEIRI    = :NO_NOSEIRI                            ");
+                sb.AppendLine("   AND L240V.NO_NOSEIRI    LIKE :NO_NOSEIRI                         ");
             }
 
             sb.AppendLine(" ORDER BY ODR_STATUS,L315T.NO_WASH ASC                                  ");
