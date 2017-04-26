@@ -327,6 +327,218 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
     }
 
     /// <summary>
+    /// 洗車車両情報
+    /// </summary>
+    public class WashVehicleInfo
+    {
+        /// <summary>
+        /// No.
+        /// </summary>
+        public decimal rowNum { get; set; }
+
+        /// <summary>
+        /// ゲートカメラ検知時間
+        /// </summary>
+        public DateTime? kentiTime { get; set; }
+
+        /// <summary>
+        /// 受付日時
+        /// </summary>
+        public DateTime? uketsukeTime { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal cdVcl { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal rttId { get; set; }
+
+        /// <summary>
+        /// お客様 - 性
+        /// </summary>
+        public string custmrSei { get; set; }
+
+        /// <summary>
+        /// お客様 - 名 
+        /// </summary>
+        public string custmrMei { get; set; }
+
+        /// <summary>
+        /// 使用者 - 性
+        /// </summary>
+        public string userSei { get; set; }
+
+        /// <summary>
+        /// 使用者 - 名 
+        /// </summary>
+        public string userMei { get; set; }
+
+        /// <summary>
+        /// 名義人 
+        /// </summary>
+        public string user { get; set; }
+
+        /// <summary>
+        /// 作業開始予定時間 
+        /// </summary>
+        public DateTime workStartTime { get; set; }
+
+        /// <summary>
+        /// 作業開始時間 
+        /// </summary>
+        public DateTime? workActStartTime { get; set; }
+
+        /// <summary>
+        /// 作業終了予定時間 
+        /// </summary>
+        public DateTime workEndTime { get; set; }
+
+        /// <summary>
+        /// 作業終了時間 
+        /// </summary>
+        public DateTime? workActEndTime { get; set; }
+
+        /// <summary>
+        /// 車種
+        /// </summary>
+        public string model { get; set; }
+
+        /// <summary>
+        /// 車色
+        /// </summary>
+        public string color { get; set; }
+
+        /// <summary>
+        /// 陸支コード
+        /// </summary>
+        public string riksim { get; set; }
+
+        /// <summary>
+        /// 車種コード
+        /// </summary>
+        public string kbsyasyu { get; set; }
+
+        /// <summary>
+        /// 業態コード
+        /// </summary>
+        public string gyotai { get; set; }
+
+        /// <summary>
+        /// 登録番号
+        /// </summary>
+        public string addNumber { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        public string noWash { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        public string washPlanDate { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的名称
+        /// </summary>
+        public string mjMokuteki { get; set; }
+
+        /// <summary>
+        /// 洗車名称
+        /// </summary>
+        public string mjSensya { get; set; }
+
+        /// <summary>
+        /// 待ち外出名称
+        /// </summary>
+        public string mjMatigaisyutsu { get; set; }
+
+        /// <summary>
+        /// 引き渡し日時
+        /// </summary>
+        public string Hikiwatasi { get; set; }
+
+        /// <summary>
+        /// 留意事項
+        /// </summary>
+        public string ryui { get; set; }
+
+        /// <summary>
+        /// 室内清掃のみフラグ
+        /// </summary>
+        public string interiorOnly { get; set; }
+
+        /// <summary>
+        /// 整備フラグ
+        /// </summary>
+        public string mainteFlg { get; set; }
+
+        /// <summary>
+        /// その他ご用命
+        /// </summary>
+        public string Sntagyme { get; set; }
+
+        /// <summary>
+        /// サービス判断フラグ
+        /// </summary>
+        public string fgService { get; set; }
+
+        /// <summary>
+        /// 特急フラグ
+        /// </summary>
+        public string FgExpress { get; set; }
+
+        /// <summary>
+        /// 作業ステータスコード
+        /// </summary>
+        public string CdStatus { get; set; }
+
+        /// <summary>
+        /// 作業ステータス名称
+        /// </summary>
+        public string mjStatus { get; set; }
+
+        /// <summary>
+        /// 来店回数
+        /// </summary>
+        public string noWorkAct { get; set; }
+
+        /// <summary>
+        /// 整備開始実績日時
+        /// </summary>
+        public DateTime? maintStartTime { get; set; }
+
+        /// <summary>
+        /// 整備終了実績日時
+        /// </summary>
+        public DateTime? maintEndTime { get; set; }
+
+        /// <summary>
+        /// 洗車開始実績日時
+        /// </summary>
+        public DateTime? washStartTime { get; set; }
+
+        /// <summary>
+        /// 洗車終了実績日時
+        /// </summary>
+        public DateTime? washEndTime { get; set; }
+
+        /// <summary>
+        /// 拭き上げ開始実績日時
+        /// </summary>
+        public DateTime? wipeStartTime { get; set; }
+
+        /// <summary>
+        /// 拭き上げ終了実績日時
+        /// </summary>
+        public DateTime? wipeEndTime { get; set; }
+
+    }
+
+    /// <summary>
     /// 洗車計画時間情報
     /// </summary>
     public class TimeTable
