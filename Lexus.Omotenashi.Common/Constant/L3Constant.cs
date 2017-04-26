@@ -85,12 +85,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 04:拭上中
                 /// </summary>
-                public const string WIPE_IN = "03";
+                public const string WIPE_IN = "04";
 
                 /// <summary>
                 /// 05:完了
                 /// </summary>
-                public const string WIPE_COMP = "03";
+                public const string WIPE_COMP = "05";
 
             }
         }

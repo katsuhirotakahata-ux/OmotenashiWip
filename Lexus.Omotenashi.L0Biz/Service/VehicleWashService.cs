@@ -1091,8 +1091,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 list[i] = SetWorkStartTime(data.TimeTable, list[i]);
 
             // ソート条件毎に並び替え
-            var sortlist1 = list.Where(slist => slist.odrStatus == "1").OrderBy(slist => slist.DtRWorkStart);
-            var sortlist2 = list.Where(slist => slist.odrStatus == "2").OrderBy(slist => slist.DtRWorkStart);
+            var sortlist1 = list.Where(slist => slist.odrStatus == "1").OrderBy(slist => slist.DT_WASH_START);
+            var sortlist2 = list.Where(slist => slist.odrStatus == "2").OrderBy(slist => slist.DT_WASH_START);
             var sortlist3 = list.Where(slist => slist.odrStatus == "3").OrderBy(slist => slist.setExpressTime);
             var sortlist4 = list.Where(slist => slist.odrStatus == "4").OrderBy(slist => slist.DtWorkStart);
             var sortlist5 = list.Where(slist => slist.odrStatus == "5").OrderBy(slist => slist.wipeEndTime);
