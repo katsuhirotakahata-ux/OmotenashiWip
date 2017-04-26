@@ -141,7 +141,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="user"></param>
         /// <param name="addNumber"></param>
         /// <returns></returns>
-        List<WashVehicleInfo> GetVehicleWashAllList(string cdKaisya, string cdTenpo, string cdSyain, string user = null, string addNumber = null);
+        List<WashVehicleInfo> GetVehicleWashAllList(string cdKaisya, string cdTenpo, string user = null, string addNumber = null);
 
         /// <summary>
         /// 洗車拭上実績登録

@@ -1505,7 +1505,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="targetDate"></param>
         /// <param name="syainCd"></param>
         /// <returns></returns>
-        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string syainCd, string user = null, string addNumber = null)
+        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string user = null, string addNumber = null)
         {
             var sb = new StringBuilder();
 
@@ -1597,9 +1597,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND L315T.CD_TENPO          = :CD_TENPO                              ");
             sb.AppendLine("   AND L315T.DD_WASHPLAN       = :DD_WASHPLAN                           ");
             sb.AppendLine("   AND L315T.KB_DELETE         = :KB_DELETE   -- 0:使用                 ");
-            sb.AppendLine("   AND (     L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT -- 01:待ち           ");
-            sb.AppendLine("        OR ( L313T.CD_WASHSTAT = :CD_WASHSTAT_WORK AND L313T.CD_WASHSYAIN = :CD_WASHSYAIN)   -- 10:作業中 ");
-            sb.AppendLine("        OR ( L313T.CD_WASHSTAT = :CD_WASHSTAT_COMP AND L313T.CD_WASHSYAIN = :CD_WASHSYAIN) ) -- 30:完了   ");
+            sb.AppendLine("   AND (     L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT   -- 01:待ち         ");
+            sb.AppendLine("        OR   L313T.CD_WASHSTAT = :CD_WASHSTAT_WORK   -- 10:作業中       ");
+            sb.AppendLine("        OR   L313T.CD_WASHSTAT = :CD_WASHSTAT_COMP ) -- 30:完了         ");
             sb.AppendLine("   AND L315T.CD_RTT IS NOT NULL                                                                           ");
             sb.AppendLine("   AND L240V.CD_UKEST IN (:CD_UKEST , :CD_TAITEN  )  -- 30:受付完了 or 60:退店                            ");
 
@@ -1625,7 +1625,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":CD_WASHSTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
-                cmd.Add(":CD_WASHSYAIN", syainCd);
                 cmd.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
                 cmd.Add(":CD_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
                 cmd.Add(":CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
