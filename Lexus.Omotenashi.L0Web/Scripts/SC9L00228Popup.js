@@ -48,6 +48,7 @@ SC9L00228.show = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBackLoad
     + '&CdYoyaku=' + yoyakuCd
     + '&CdRtt=' + rttCd
     + '&ChipNo=' + chipNo
+    + '&FgCallResave=0'
     + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
   // スタイル指定
@@ -66,6 +67,50 @@ SC9L00228.show = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBackLoad
       callBackLoadComplete();
     }
   });
+};
+
+/**
+ * 予約登録画面を開きます。
+ * @param {number} cstmrCd - 顧客ID
+ * @param {number} vclCd - 車両ID
+ * @param {number} yoyakuCd - 予約ID
+ * @param {number} rttCd - 来店通知ID
+ * @param {number} chipNo - チップNO
+ * @param {Object} callBackLoadComplete - 画面表示完了時のコールバック関数
+ * @param {Object} callBackRegist - 登録時のコールバック関数
+ * @param {Object} callBackCancel - キャンセル時のコールバック関数
+ */
+SC9L00228.showResave = function (cstmrCd, vclCd, yoyakuCd, rttCd, chipNo, callBackLoadComplete, callBackRegist, callBackCancel) {
+    // callback関数を保持
+    SC9L00228.callBackRegist = callBackRegist;
+    SC9L00228.callBackCancel = callBackCancel;
+
+    // iFrame生成
+    SC9L00228.frame = $('<iframe id="POPUP_SC9L00228" src="' + SC9L00228.controllerPath
+      + '?CdCstmr=' + cstmrCd
+      + '&CdVcl=' + vclCd
+      + '&CdYoyaku=' + yoyakuCd
+      + '&CdRtt=' + rttCd
+      + '&ChipNo=' + chipNo
+      + '&FgCallResave=1'
+      + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+
+    // スタイル指定
+    SC9L00228.frame.css('position', 'absolute');
+    SC9L00228.frame.css('z-index', '501');
+    SC9L00228.frame.css('width', '1920px');
+    SC9L00228.frame.css('height', '1080px');
+    SC9L00228.frame.css('top', '0');
+    SC9L00228.frame.css('left', '0');
+    SC9L00228.frame.css('display', 'none');
+
+    $("body").append(SC9L00228.frame);
+    SC9L00228.frame.load(function () {
+        $(this).show();
+        if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
+            callBackLoadComplete();
+        }
+    });
 };
 
 /**

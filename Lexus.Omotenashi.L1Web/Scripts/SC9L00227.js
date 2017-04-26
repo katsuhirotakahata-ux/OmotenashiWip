@@ -117,7 +117,7 @@ SC9L00227.edit = function() {
     success: function (msg) {
       if (msg == 'OK') {
         // 予約登録画面表示
-        SC9L00228.show(
+        SC9L00228.showResave(
           SC9L00227.cstmrCd,
           SC9L00227.vclCd,
           SC9L00227.yoyakuId,

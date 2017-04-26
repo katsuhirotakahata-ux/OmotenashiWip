@@ -76,6 +76,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal ChipNo { get; set; }
 
         /// <summary>
+        /// 予約画面呼び出しフラグ
+        /// </summary>
+        public string FgCallResave { get; set; }
+
+        /// <summary>
         /// 詳細画面共通ヘッダモデル
         /// </summary>
         public OC9L00229Model DetailCommonHeader { get; set; }

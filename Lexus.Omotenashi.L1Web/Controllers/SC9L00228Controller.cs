@@ -60,6 +60,12 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 Model.CdYoyaku = GetId("CdYoyaku");
                 Model.CdRtt = GetId("CdRtt");
                 Model.ChipNo = GetId("ChipNo");
+                Model.FgCallResave = "0";
+
+                if (!string.IsNullOrEmpty(Request["FgCallResave"]))
+                {
+                    Model.FgCallResave = Request["FgCallResave"];
+                }
 
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt:{3}, ChipNo:{4}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt, Model.ChipNo));
@@ -219,7 +225,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                     model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
                     model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
                 }
-                l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
+                l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList, model.FgCallResave);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
