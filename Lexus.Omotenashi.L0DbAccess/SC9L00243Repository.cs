@@ -98,31 +98,37 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sb = new StringBuilder();
 
-                sb.AppendLine("SELECT");
-                sb.AppendLine("  CD_KAISYA,");
-                sb.AppendLine("  CD_TENPO,");
-                sb.AppendLine("  CD_YOYAKU,");
-                sb.AppendLine("  CD_MOKUTEKI CD_UMOKUTEKI,");
-                sb.AppendLine("  MJ_MOKUP MJ_UMOKUTEKI,");
-                sb.AppendLine("  MJ_MEM,");
-                sb.AppendLine("  NVL(DT_YOYAKU,TO_CHAR(SYSDATE, 'YYYYMMDD')) DT_YOYAKU,");
-                sb.AppendLine("  NVL(TM_YOTEI, :DT_KENTI) TM_YOTEI,");
-                sb.AppendLine("  DD_SGYOED,");
-                sb.AppendLine("  TM_SGYOED,");
-                sb.AppendLine("  KJ_MEKA,");
-                sb.AppendLine("  MJ_DAISYAME,");
-                sb.AppendLine("  DD_HKYOTEI,");
-                sb.AppendLine("  TM_HKYOTEI");
-                sb.AppendLine("FROM");
-                sb.AppendLine("  TVWL107V");
-                sb.AppendLine("WHERE");
-                sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
-                sb.AppendLine("  AND CD_VCL = :CD_VCL");
-                sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
-                sb.AppendLine("  AND DT_RAITEN = :DT_RAITEN");
-                sb.AppendLine("ORDER BY");
-                sb.AppendLine("  CD_MOKUTEKI");
+                sb.AppendLine("SELECT ");
+                sb.AppendLine("  TVWL107V.CD_KAISYA, ");
+                sb.AppendLine("  TVWL107V.CD_TENPO, ");
+                sb.AppendLine("  TVWL107V.CD_YOYAKU, ");
+                sb.AppendLine("  TVWL107V.CD_MOKUTEKI CD_UMOKUTEKI, ");
+                sb.AppendLine("  TVWL107V.MJ_MOKUP MJ_UMOKUTEKI, ");
+                sb.AppendLine("  TVWL107V.MJ_MEM, ");
+                sb.AppendLine("  NVL(TVWL107V.DT_YOYAKU,TO_CHAR(SYSDATE, 'YYYYMMDD')) DT_YOYAKU, ");
+                sb.AppendLine("  NVL(TVWL107V.TM_YOTEI, :DT_KENTI) TM_YOTEI, ");
+                sb.AppendLine("  TVWL107V.DD_SGYOED, ");
+                sb.AppendLine("  TVWL107V.TM_SGYOED, ");
+                sb.AppendLine("  TVWL107V.KJ_MEKA, ");
+                sb.AppendLine("  TVWL107V.MJ_DAISYAME, ");
+                sb.AppendLine("  TVWL107V.DD_HKYOTEI, ");
+                sb.AppendLine("  TVWL107V.TM_HKYOTEI ");
+                sb.AppendLine("FROM ");
+                sb.AppendLine("  TVWL107V ");
+                sb.AppendLine("    INNER JOIN ");
+                sb.AppendLine("      TVWL221M  ");
+                sb.AppendLine("    ON TVWL107V.CD_MOKUTEKI = TVWL221M.CD_MOKUTEKI AND ");
+                sb.AppendLine("       TVWL107V.CD_KAISYA = TVWL221M.CD_KAISYA AND ");
+                sb.AppendLine("       TVWL107V.CD_TENPO = TVWL221M.CD_TENPO ");
+                sb.AppendLine("WHERE ");
+                sb.AppendLine("      TVWL107V.CD_KAISYA = :CD_KAISYA ");
+                sb.AppendLine("  AND TVWL107V.CD_TENPO = :CD_TENPO ");
+                sb.AppendLine("  AND TVWL107V.CD_VCL = :CD_VCL ");
+                sb.AppendLine("  AND TVWL107V.CD_CSTMR = :CD_CSTMR ");
+                sb.AppendLine("  AND TVWL107V.DT_RAITEN = :DT_RAITEN ");
+                sb.AppendLine("ORDER BY ");
+                sb.AppendLine("  TVWL221M.KB_MOKUTEKI, ");
+                sb.AppendLine("  TVWL221M.CD_MOKUTEKI ");
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -175,10 +181,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("    INNER JOIN TVWL101T T101");
                 sb.AppendLine("      ON T225.CD_RTT = T101.CD_RTT");
                 sb.AppendLine("      AND T101.KB_DELETE = :KB_DELETE");
+                sb.AppendLine("    INNER JOIN ");
+                sb.AppendLine("      TVWL221M  ");
+                sb.AppendLine("      ON T101.CD_MOKUTEKI = TVWL221M.CD_MOKUTEKI ");
+                sb.AppendLine("      AND T101.CD_KAISYA = TVWL221M.CD_KAISYA ");
+                sb.AppendLine("      AND T101.CD_TENPO = TVWL221M.CD_TENPO ");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  T225.CD_RTT = :CD_RTT");
                 sb.AppendLine("ORDER BY");
-                sb.AppendLine("  T101.CD_MOKUTEKI");
+                sb.AppendLine("  TVWL221M.KB_MOKUTEKI, ");
+                sb.AppendLine("  TVWL221M.CD_MOKUTEKI ");
 
                 // パラメータ構築
                 command.Add(":CD_RTT", rttCd);
