@@ -566,13 +566,13 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             var l0Context = new L0ServiceContext("TEST01");
             try
             {
-                var ret1 = l0Context.VehicleWash.GetVehicleWashAllList(cdKaisya, cdTenpo, "123456");
+                var ret1 = l0Context.VehicleWash.GetVehicleWashAllList(cdKaisya, cdTenpo);
+                var test = "";
             }
             catch (Exception e)
             {
-               
+
             }
-            var test = "";
         }
     }
 }
