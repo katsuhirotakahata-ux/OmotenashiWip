@@ -1251,14 +1251,14 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT CD_RTT");
-            sb.AppendLine("  FROM TVWL225T");
+            sb.AppendLine("  FROM TVWL240V");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND (DT_UKETSIKE > :DT_TODAY");
             sb.AppendLine("    OR DT_UKETSIKE < :DT_NEXTDAY)");
             sb.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sb.AppendLine("   AND CD_VCL = :CD_VCL");
-            sb.AppendLine("   AND CD_UMOKUTEKI = :CD_UMOKUTEKI");
+            sb.AppendLine("   AND CD_UMOKUTEKI_ALL LIKE '%' || :CD_UMOKUTEKI || '%'");
             sb.AppendLine("   AND DT_TAITEN IS NULL");
 
             DateTime toDay = DateTime.Now;
