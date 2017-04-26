@@ -117,6 +117,11 @@ SC9L20218.reloadList = function() {
     },
     success: function(data) {
       $('#Detail').html(data);
+      if ($(data).find('.resultDetail').length == 0) {
+        $('#popupCsv').hide();
+      } else {
+        $('#popupCsv').show();
+      }
       // フィルター更新
       SC9L20218.reloadFilter('.resultMokuteki');
       SC9L20218.reloadFilter('.resultMatigaisyutsu');
