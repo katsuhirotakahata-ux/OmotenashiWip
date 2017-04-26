@@ -89,6 +89,7 @@ OC9L00216.GetTeitya = function () {
         url: OC9L00216.controllerPath + '/GetTeityaMasterInfo?cdkaisya=' + OC9L00216.kaisyaCd + '&cdtenpo=' + OC9L00216.tenpoCd,
         type: 'GET',
         async: false,
+        cache: false,
         success: function (data) {
             // 呈茶リストをセット
             OC9L00216.teityaInfo = data;
