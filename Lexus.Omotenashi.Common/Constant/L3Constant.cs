@@ -139,6 +139,10 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 洗車終了時間
             /// </summary>
             public const string WASH_END = "0015";
+            /// <summary>
+            /// 退店キャンセル時行先店内エリアコード
+            /// </summary>
+            public const string LEAVE_CANCEL_AREA = "0019";
         }
 
 
