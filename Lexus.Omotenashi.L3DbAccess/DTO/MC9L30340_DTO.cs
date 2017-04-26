@@ -27,6 +27,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public decimal NoRChip { get; set; }
+
+        /// <summary>
         /// 使用者姓（ｶﾅ）
         /// </summary>
         [Column("KN_SIYOSEI")]
@@ -199,12 +211,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("CD_WIPESTAT")]
         public string CdWipeStts { get; set; }
-
-        /// <summary>
-        /// チップNO
-        /// </summary>
-        [Column("NO_RCHIP")]
-        public string NoRChip { get; set; }
 
         /// <summary>
         /// 次回呈茶日時

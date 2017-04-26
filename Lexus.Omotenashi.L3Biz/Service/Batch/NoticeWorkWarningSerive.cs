@@ -232,15 +232,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //サービスコンテキスト生成
             L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
-            //サービスコンテキスト生成
-            string kbn = "";
-
             foreach (MC9L30340Model data in sendData) 
             {
                 // 来店通知ID
                 Parameter["TUTI"] = data.CdRtt.ToString();
                 // 応対区分
                 Parameter["OTAIKBN"] = kbnOtai;
+                // 顧客ID
+                Parameter["CUSTOMERID"] = data.CdCstmr.ToString();
+                // チップNo
+                Parameter["CHIPNO"] = data.NoRChip.ToString();
+                // 警告日時
+                Parameter["KEIKOKUJIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss.fff");
                 // 顧客表示名称(ｶﾅ)
                 Parameter["KANAMEI"] = data.KnSiyoSei+ data.KnSiyoMei;
                 // 顧客表示名称(漢字)
@@ -391,6 +394,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         CdKaisya = info.CdKaisya != null ? info.CdKaisya : "",
                         CdTenpo = info.CdTenpo != null ? info.CdTenpo : "",
                         CdRtt = info.CdRtt,
+                        CdCstmr = info.CdCstmr,
+                        NoRChip = info.NoRChip,
                         KnSiyoSei = info.KnSiyoSei != null ? info.KnSiyoSei : "",
                         KnSiyoMei = info.KnSiyoMei != null ? info.KnSiyoMei : "",
                         KjSiyoM = info.KjSiyoM != null ? info.KjSiyoM : "",
