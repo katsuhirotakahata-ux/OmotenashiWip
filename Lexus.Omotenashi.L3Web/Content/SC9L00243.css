@@ -393,13 +393,13 @@
 	cursor: pointer;
 }
 .detailsbox-tea .tableBox {
-	width: 819px;
-	height: 145px;
-	overflow-x: auto;
-	overflow-y: hidden;
+    width: 819px;
+    height: 134px;
+    overflow-x: auto;
+    overflow-y: auto;
+    margin-top: 11px;
 }
 .detailsbox-tea .tableBox table{
-	padding-top: 11px;
 	text-shadow: none;
 	border-spacing: 0;
 	border-collapse: separate;
