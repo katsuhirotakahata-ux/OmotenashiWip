@@ -310,6 +310,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 新規予約ID
             decimal newYoyakuCd = 0;
+            // 洗車ID
+            decimal? noWash = null;
 
             // 来店通知IDがある場合、受付ステータスを取得
             List<PurposeModel> oldPurposeList = null;
@@ -317,6 +319,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 var notifyVisitInfo = GetRaitenTuti(cdRtt);
                 dto.CdUkest = notifyVisitInfo.CdUkest;
+                noWash = notifyVisitInfo.NoWash; // 洗車No:洗車キャンセル処理の判定に使用
                 oldPurposeList = GetPurposeList(0, cdRtt);
             }
 
@@ -433,8 +436,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 UpdateRaiten(purpose);
 
-                // 洗車が伴わない目的に変更された場合、洗車予約のキャンセル
-                if (IsCarWashReservation(oldPurposeList) && !IsCarWashReservation(purposeList))
+                // 洗車が伴わない目的でかつ洗車枠が取得されている場合、洗車予約のキャンセル
+                if (noWash != null && noWash != 0 && !IsCarWashReservation(purposeList))
                 {
                     // 枠の解除
                     ServiceContext.ReceptionService.CarWashReservationCancel(
