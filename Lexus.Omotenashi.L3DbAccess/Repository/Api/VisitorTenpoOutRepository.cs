@@ -141,7 +141,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <returns></returns>
         public int SetCancelTaiten(VisitorStatusT_DTO dto, decimal chipNo, string tAreaCd)
         {
-            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"--来店者/店内情報テーブルの更新(退店取消)(AC9L30703)
@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         TVWL310T
                       SET
                         DD_TAITEN  = NULL,
-                        CD_TAREA   = (SELECT CD_TAREA FROM TVWL301M WHERE CD_KAISYA = :CD_KAISYA AND CD_TENPO = :CD_TENPO AND KB_TAREA = :KB_TAREA),
+                        CD_TAREA   = :CD_TAREA,
                         DT_KOSIN   = SYSTIMESTAMP,
                         CD_KSNSYA  = :CD_KSNSYA,
                         CD_KSNKINO = :CD_KSNKINO
@@ -160,7 +160,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         AND NO_RCHIP    = :NO_RCHIP";
 
                 // パラメータ設定
-                cmd.Add(":KB_TAREA", L3Constant.DB.KB_TAREA.RECEPTION_COUNTER);
+                cmd.Add(":CD_TAREA", tAreaCd);
                 cmd.Add(":CD_KAISYA", dto.CdKaisya);
                 cmd.Add(":CD_TENPO", dto.CdTenpo);
                 cmd.Add(":CD_RTT", dto.CdRtt);
@@ -168,9 +168,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
 
-
                 // コマンド実行
-                int count = this.ExecuteNonQuery(cmd);
+                int count = ExecuteNonQuery(cmd);
                 return count;
             }
         }
