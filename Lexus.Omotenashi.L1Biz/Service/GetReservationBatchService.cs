@@ -12,6 +12,7 @@ using Lexus.Omotenashi.Common.Util;
 using System.Globalization;
 using Lexus.Omotenashi.L0Biz.Service;
 using Microsoft.VisualBasic;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -724,6 +725,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     update.CdStatus = "02";
                     //this.DbContext.Updreservation.SetWalkInService(update);
+
+                    // 来店目的のサービス飛込みを削除
+                    this.DbContext.Updreservation.DeleteReservationByVisitPurpose(
+                                  update.CdRtt
+                                , L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService);
+
+                    // SMBから作成した予約に、来店通知IDを紐づける
                     this.DbContext.Updreservation.UpdateReservationStatus(update);
                 }
             }

@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
@@ -653,6 +654,29 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.Add(":CD_KSNSYA", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_YOYAKU", dto.CdYoyaku);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 来店予定リストDBから、指定された来店通知の、指定された来店目的を削除します。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdMokuteki">来店目的コード</param>
+        public void DeleteReservationByVisitPurpose(string cdRtt, string cdMokuteki)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" UPDATE TVWL101T ");
+            sb.AppendLine("   SET ");
+            sb.AppendLine("       KB_DELETE = :KB_DELETE");
+            sb.AppendLine(" WHERE CD_RTT = :CD_RTT");
+            sb.AppendLine(" AND   CD_MOKUTEKI = :CD_MOKUTEKI");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.Delete);
+            command.Add(":CD_RTT", cdRtt);
+            command.Add(":CD_MOKUTEKI", cdMokuteki);
 
             this.ExecuteNonQuery(command);
         }
