@@ -34,6 +34,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 機能ID
         /// </summary>
         private const string FuncId = "SC9L00228";
+
+        /// <summary>
+        /// 同一時刻予約登録エラーメッセージID
+        /// </summary>
+        private const string ErrMsgId_SameTime = "MSG00228002";
         #endregion
 
         #region 公開関数
@@ -178,6 +183,29 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 this.Context.Start();
+
+                // 入力チェック
+                Boolean newFlg = true;
+                foreach (PurposeModel purpose in model.PurposeList)
+                {
+                    if (purpose.CdYoyaku != 0)
+                    {
+                        // 予約IDが振られていたら更新
+                        newFlg = false;
+                    }
+                }
+
+                if (newFlg)
+                {
+                    // 新設のみ
+                    bool alive = l0Context.PurposeService.CheckAlive(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr,
+                        model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                    if (alive)
+                    {
+                        throw new ApplicationException(ErrMsgId_SameTime);
+                    }
+                }
+
                 // データ登録
                 var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.PurposeList);
 
@@ -272,6 +300,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
                 {
                     msg = Message[Msg.MSG00228001];
+                }
+                else if (ErrMsgId_SameTime.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228002];
                 }
                 this.Context.Abort();
                 return msg;

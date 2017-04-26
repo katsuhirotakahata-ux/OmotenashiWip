@@ -127,5 +127,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="yoteiTm">予約時刻</param>
         /// <returns></returns>
         string CheckEdit(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm);
+
+
+        /// <summary>
+        /// 既存データが存在するかどうかを確認する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrCd">顧客コード</param>
+        /// <param name="vclCd">車両コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="yoteiTm">予約時刻</param>
+        /// <returns>True/False</returns>
+        bool CheckAlive(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, string yoyakuDt, string yoteiTm);
     }
 }
