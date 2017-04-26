@@ -792,5 +792,54 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return result;
         }
+
+        /// <summary>
+        /// 予約IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時刻</param>
+        /// <returns>予約IDリスト</returns>
+        public List<decimal> GetYoyakuId(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei)
+        {
+            List<decimal> list = new List<decimal>();
+
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT CD_YOYAKU ");
+            sql.Append("FROM TVWL101T ");
+            sql.Append("WHERE CD_KAISYA = :CD_KAISYA ");
+            sql.Append("  AND CD_TENPO = :CD_TENPO ");
+            sql.Append("  AND DT_YOYAKU = :DT_YOYAKU ");
+            sql.Append("  AND TM_YOTEI = :TM_YOTEI ");
+            sql.Append("  AND CD_VCL = :CD_VCL ");
+            sql.Append("  AND CD_CSTMR = :CD_CSTMR ");
+            sql.Append("  AND KB_DELETE = :KB_DELETE ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":DT_YOYAKU", dtYoyaku);
+            command.Add(":TM_YOTEI", tmYotei);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    list.Add(decimal.Parse(row["CD_YOYAKU"].ToString()));
+                }
+            }
+
+            return list;
+        }
     }
 }

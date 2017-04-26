@@ -10,6 +10,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     public interface IPurposeService
     {
         /// <summary>
+        /// 予約IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時刻</param>
+        /// <returns>予約IDリスト</returns>
+        List<decimal> GetYoyakuId(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei);
+
+        /// <summary>
         /// 来店目的マスタリストを取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>

@@ -4,6 +4,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Web.Mvc;
 
@@ -57,12 +58,28 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku));
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L00227", this.Context);
-                Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
-                    GetNullableId(Model.CdYoyaku),
-                    null,
-                    GetNullableId(Model.CdVcl),
-                    GetNullableId(Model.CdCstmr),
-                    Model.CdTenpo);
+
+                // 予約ID取得
+                List<decimal> yoyakuCdList = l0Context.PurposeService.GetYoyakuId(Model.CdKaisya, Model.CdTenpo, Model.CdCstmr, Model.CdVcl, Model.DtYoyaku, Model.TmYotei);
+
+                if (yoyakuCdList.Count > 0)
+                {
+                    Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
+                        yoyakuCdList[0],
+                        null,
+                        GetNullableId(Model.CdVcl),
+                        GetNullableId(Model.CdCstmr),
+                        Model.CdTenpo);
+                }
+                else
+                {
+                    Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
+                        null,
+                        null,
+                        GetNullableId(Model.CdVcl),
+                        GetNullableId(Model.CdCstmr),
+                        Model.CdTenpo);
+                }
 
                 Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
