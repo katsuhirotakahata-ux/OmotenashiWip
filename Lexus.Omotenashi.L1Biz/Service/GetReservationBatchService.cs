@@ -723,7 +723,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (!string.IsNullOrEmpty(update.CdRtt))
                 {
                     update.CdStatus = "02";
-                    this.DbContext.Updreservation.SetWalkInService(update);
+                    //this.DbContext.Updreservation.SetWalkInService(update);
                     this.DbContext.Updreservation.UpdateReservationStatus(update);
                 }
             }

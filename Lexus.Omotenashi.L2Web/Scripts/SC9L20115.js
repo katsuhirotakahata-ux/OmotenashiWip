@@ -130,7 +130,9 @@ $(function () {
         tutiSetting['2280'] = "0,1,0,0,0,0,1,0";
         tutiSetting['2290'] = "0,1,0,0,0,0,1,0";
         tutiSetting['2320'] = "0,0,1,0,0,0,1,0";
-        tutiSetting['2330'] = "0,0,0,0,0,0,0,1";
+        tutiSetting['4030'] = "0,0,0,0,0,0,0,1";
+        tutiSetting['4120'] = "0,0,0,0,0,0,0,1";
+        tutiSetting['4150'] = "0,0,0,0,0,0,0,1";
 
         var getCarWashWaitTime = function () {
             ReloadCarWaitTime();
