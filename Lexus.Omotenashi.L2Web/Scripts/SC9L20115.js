@@ -80,7 +80,8 @@ SC9L20115 = {
     SC9L20124ControllerPath: "/SC9L20124",
     SC9L20125ControllerPath: "/SC9L20125",
     SC9L20145ControllerPath: "/SC9L20145",
-    CustomerList: null
+    CustomerList: null,
+    PushSoundFilePath: "../Sound/003.mp3"
 }
 
 $(function () {
@@ -95,7 +96,7 @@ $(function () {
     // 初期表示処理
     function init() {   
         // 来店エリア更新
-        ReloadChipArea("", false);
+        ReloadChipArea("", false, false);
 
         // アンドン更新
         ReloadAndonArea();
@@ -377,7 +378,7 @@ $(function () {
         isOperation = false;
 
         // 来店エリア更新
-        ReloadChipArea("", false);
+        ReloadChipArea("", false, false);
     });
 
     // 顔カメラ設定ボタン押下
@@ -506,7 +507,7 @@ $(function () {
                     }
 
                     // 来店エリア更新
-                    ReloadChipArea("", false);
+                    ReloadChipArea("", false, false);
 
                     // 顔画像エリア更新
                     ReloadFaceArea(false);
@@ -665,7 +666,7 @@ $(function () {
 });
 
 // チャイム
-var audio = new Audio("../Sound/003.mp3");
+var audio = null;
 
 /////////////////////////////////////////////////////////////////////////
 // 画面操作関連
@@ -875,7 +876,7 @@ function ReceptionComplete(targetChip) {
         }
 
         // 来店エリア更新
-        ReloadChipArea("", false);
+        ReloadChipArea("", false, false);
 
         // アンドンエリア更新
         ReloadAndonArea();
@@ -886,7 +887,7 @@ function ReceptionComplete(targetChip) {
 // エリア更新関連
 /////////////////////////////////////////////////////////////////////////
 // 来店通知チップ非同期更新
-function ReloadChipArea(cameraCode, isDispLoading) {
+function ReloadChipArea(cameraCode, isDispLoading, isSound) {
 
     // ゲートカメラ情報取得
     var gkList = [];
@@ -912,6 +913,9 @@ function ReloadChipArea(cameraCode, isDispLoading) {
         param
     ).done(function (data) {
         $("#VisitListArea").html(data);
+        if (isSound) {
+            execSound();
+        }
     }).fail(function () {
 
     }).always(function() {
@@ -988,7 +992,7 @@ function ReloadAll()
     isOperation = true;
 
     // 来店エリア更新
-    ReloadChipArea("", false);
+    ReloadChipArea("", false, false);
 
     // 顔画像エリア更新
     ReloadFaceArea(false);
@@ -1126,9 +1130,10 @@ function PushReload(tutiId, cameraCode) {
     // 「来店」タブ更新
     if (setList[2] == "1") {
         var gkList = GetDispGateCameraInfo();
-        ReloadChipArea(cameraCode, true);
         if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
-            audio.play();
+            ReloadChipArea(cameraCode, true, true);
+        } else {
+            ReloadChipArea(cameraCode, true, false);
         }
     }
 
@@ -1136,6 +1141,12 @@ function PushReload(tutiId, cameraCode) {
     if (setList[6] == "1") {
         ReloadCarWaitTime();
     }
+}
+
+// 鳴音
+function execSound() {
+    var sound = new Audio(SC9L20115.PushSoundFilePath);
+    sound.play();
 }
 
 /////////////////////////////////////////////////////////////////////////

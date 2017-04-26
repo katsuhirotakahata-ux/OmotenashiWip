@@ -191,6 +191,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     update.KnOkyakuse = string.Empty;
                 }
 
+                //名称短縮
+                update.KjOkyakum = ChangeUtility.ChangecompanyName(update.KjOkyakum);
+                update.KnOkyakuse = ChangeUtility.ChangecompanyName(update.KnOkyakuse);
+                update.KnOkyakume = ChangeUtility.ChangecompanyName(update.KnOkyakume);
+
                 //おもてなし_顧客基本の検索
                 update.CdCstmr = this.DbContext.OmotenashiKokyaku.IsHasTVWL013T(CdVcl, CdCstmr);
 
