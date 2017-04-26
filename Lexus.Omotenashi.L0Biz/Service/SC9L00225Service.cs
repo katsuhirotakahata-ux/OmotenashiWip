@@ -523,7 +523,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //使用者登録
             if (dtAi21j != null && !string.IsNullOrEmpty(customerEntity.CdDcstmr))
             {
-                var result = this.ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(carEntity.CdKaisya, carEntity.CdVcl.Value, carEntity.CdCstmr.Value, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, customerEntity.KjOkyakum1, customerEntity.KjOkyakum2, customerEntity.MjSiyosya);
+                var result = this.ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(
+                    carEntity.CdKaisya
+                    , carEntity.CdVcl.Value
+                    , carEntity.CdCstmr.Value
+                    , customerEntity.CdDcstmr
+                    , carEntity.CdNorikusi
+                    , carEntity.KbNosyasyu
+                    , carEntity.CdNogyotai
+                    , carEntity.NoNoseiri
+                    , customerEntity.KjOkyakum1
+                    , customerEntity.KjOkyakum2
+                    , customerEntity.MjSiyosya);
             }
 
             //お客様属性取得呼び出し
