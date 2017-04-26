@@ -1508,6 +1508,294 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return dtoList;
             }
         }
+
+        /// <summary>
+        /// 洗車一覧リスト取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="targetDate"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public List<WashInfoDTO> GetWashInfoList(string kaisyaCd, string tenpoCd, string targetDate, string user = null, string addNumber = null)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine("-- 洗車計画日に該当する洗車の車両リスト取得(IC9L30907)              ");
+            sb.AppendLine(" SELECT                                                                 ");
+            sb.AppendLine("   L315T.DD_WASHPLAN,  -- 洗車計画日                                    ");
+            sb.AppendLine("   L315T.NO_WASH,      -- 洗車No                                        ");
+            sb.AppendLine("   L315T.CD_VCL,       -- 車両ID                                        ");
+            sb.AppendLine("   L315T.CD_YOYAKU,    -- 予約ID                                        ");
+            sb.AppendLine("   L315T.CD_RTT,       -- 来店通知ID                                    ");
+            sb.AppendLine("   L315T.KB_RESERV,    -- 予約区分                                      ");
+            sb.AppendLine("   L315T.DT_WORKCOMP,  -- 作業完了予定時間                              ");
+            //sb.AppendLine("   L313T.CD_WASHSTAT,  -- 洗車ステータス                                ");
+            //sb.AppendLine("   L313T.CD_WIPESTAT,  -- 拭き上げステータス (追加)                     ");
+            sb.AppendLine("   L313T.CD_WASHSTAT||L313T.CD_WIPESTAT CD_STATUS,  -- ステータスコード ");
+            sb.AppendLine("   L240V.KN_OKYAKUSE,  -- お客様姓                                      ");
+            sb.AppendLine("   L240V.KN_OKYAKUME,  -- お客様名                                      ");
+            sb.AppendLine("   L240V.KN_SIYOSEI,   -- 使用者姓                                      ");
+            sb.AppendLine("   L240V.KN_SIYOMEI,   -- 使用者名                                      ");
+            sb.AppendLine("   L240V.KJ_OKYAKUM,   -- お客さま名漢字                                ");
+            sb.AppendLine("   L240V.DD_SGYOED,    -- 作業完了時間                                  ");
+            sb.AppendLine("   L240V.TM_SGYOED,    -- 作業完了時間                                  ");
+            sb.AppendLine("   L313T.DT_WASHST,    -- 作業開始実績時間                              ");
+            sb.AppendLine("   L313T.DT_WIPEED,    -- 拭き上げ終了実績日時                          ");
+            sb.AppendLine("   L240V.MJ_SYASYU,    -- 車種                                          ");
+            sb.AppendLine("   L240V.MJ_COLOR,     -- 車色                                          ");
+            sb.AppendLine("   L240V.KJ_RIKUSIM,   -- 登録ＮＯ陸支名称                              ");
+            sb.AppendLine("   L240V.KB_NOSYASYU,  -- 登録ＮＯ車種区分                              ");
+            sb.AppendLine("   L240V.CD_NOGYOTAI,  -- 登録ＮＯ業態コード                            ");
+            sb.AppendLine("   L240V.NO_NOSEIRI,   -- 車番                                          ");
+            sb.AppendLine("   L240V.MJ_RYUUI,     -- 留意事項                                      ");
+            sb.AppendLine("   L240V.MJ_UMOKUTEKI, -- 受付時来店目的名称                            ");
+            sb.AppendLine("   L240V.MJ_SNTAGYME,  -- 受付時その他ご用命                            ");
+            sb.AppendLine("   CASE WHEN L315T.KB_LINK = :LINK_OMOTENASHI                           ");
+            sb.AppendLine("     THEN '無洗' ELSE '整備' END MJ_SENSYA,                             ");
+            sb.AppendLine("   L240V.DD_HKYOTEI,   -- 引渡予定日                                    ");
+            sb.AppendLine("   L240V.TM_HKYOTEI,   -- 引渡予定時間                                  ");
+
+            sb.AppendLine("   CASE WHEN L315T.KB_LINK = :LINK_SMB -- 01:SMB                        ");
+            sb.AppendLine("     THEN MJ_NYUSYUKKO   -- 入出庫区分名称                              ");
+            sb.AppendLine("     ELSE CASE WHEN L240V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_WAIT  -- 1:待ち       ");
+            sb.AppendLine("     THEN '待ち'                                                        ");
+            sb.AppendLine("     ELSE CASE WHEN L240V.KB_UMATIGAISYUTU = :UMATIGAISYUTU_OUT   -- 2:外出       ");
+            sb.AppendLine("     THEN '外出' ELSE '' END END END MJ_MATIGAISYUTSU,  -- 待ち外出区分名称       ");
+
+            sb.AppendLine("   CASE WHEN L240V.CD_UMOKUTEKI = :CLEANING -- 21:洗車(車内清掃)        ");
+            sb.AppendLine("     THEN '1' ELSE '' END FG_SEISO,  -- 室内清掃のみフラグ              ");
+            sb.AppendLine("   CASE WHEN L240V.CD_UMOKUTEKI = :SERVICE OR        -- 10:サービス     ");
+            sb.AppendLine("             L240V.CD_UMOKUTEKI = :SERVICE_INTERRUPT -- 40:サービス飛込 ");
+            sb.AppendLine("     THEN '1' ELSE '' END FG_SERVICE,                -- サービス判断フラグ ");
+
+            sb.AppendLine("   L240V.DT_KENTI,     -- 検知日時                                      ");
+            sb.AppendLine("   L240V.DT_UKETSIKE,  -- 受付日時                                      ");
+            sb.AppendLine("   L313T.NO_WORKACT,   -- 作業実績Ｎｏ                                  ");
+            sb.AppendLine("   L313T.DT_MAINTST,   -- 整備開始実績日時                              ");
+            sb.AppendLine("   L313T.DT_MAINTED,   -- 整備終了実績日時                              ");
+            sb.AppendLine("-- L313T.DT_WASHST,    -- 洗車開始実績日時                              ");
+            sb.AppendLine("   L313T.DT_WASHED,    -- 洗車終了実績日時                              ");
+            sb.AppendLine("   L313T.DT_WIPEST,    -- 拭き上げ開始実績日時                          ");
+            sb.AppendLine("-- L313T.DT_WIPEED,    -- 拭き上げ終了実績日時                          ");
+            sb.AppendLine("   CASE WHEN L315T.DT_SETEXPR IS NULL                                   ");
+            sb.AppendLine("     THEN '' ELSE '1' END FG_EXPRESS,               -- 特急フラグ       ");
+            sb.AppendLine("   L315T.DT_SETEXPR,    -- 特急設定時間                                 ");
+
+
+            sb.AppendLine("   CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_IN   THEN 1 -- 洗車中     ");
+            sb.AppendLine("        WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_COMP AND       -- 洗車完～");
+            sb.AppendLine("             L313T.CD_WIPESTAT <> :CD_WIPESTAT_COMP   THEN 2 -- 拭上中  ");
+            sb.AppendLine("        WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT AND                  ");
+            sb.AppendLine("             L315T.DT_SETEXPR IS NOT NULL THEN 3          -- 特急       ");
+            sb.AppendLine("        WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT THEN 4 -- 洗車待ち   ");
+            sb.AppendLine("        ELSE 5                                            -- 完了       ");
+            sb.AppendLine("        END ODR_STATUS                                    -- ソート条件");
+            sb.AppendLine(" FROM                                                                   ");
+            sb.AppendLine("   TVWL315T L315T                                                       ");
+            sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View                              ");
+            sb.AppendLine("        ON L315T.CD_RTT        = L240V.CD_RTT                           ");
+            sb.AppendLine(" LEFT JOIN TVWL313T L313T  -- 車両作業実績                              ");
+            sb.AppendLine("        ON L315T.CD_KAISYA     = L313T.CD_KAISYA                        ");
+            sb.AppendLine("       AND L315T.CD_TENPO      = L313T.CD_TENPO                         ");
+            sb.AppendLine("       AND L315T.DD_WASHPLAN   = L313T.DD_WASHPLAN                      ");
+            sb.AppendLine("       AND L315T.NO_WASH       = L313T.NO_WASH                          ");
+            sb.AppendLine(" LEFT JOIN  TVWL105M L105M  -- 入出庫区分名称マスタ                     ");
+            sb.AppendLine("        ON L240V.CD_KAISYA     = L105M.CD_KAISYA                        ");
+            sb.AppendLine("       AND L240V.CD_TENPO      = L105M.CD_TENPO                         ");
+            sb.AppendLine("       AND L240V.CD_NYUSYUKKO  = L105M.CD_NYUSYUKKO                     ");
+            sb.AppendLine(" WHERE                                                                  ");
+            sb.AppendLine("       L315T.CD_KAISYA         = :CD_KAISYA                             ");
+            sb.AppendLine("   AND L315T.CD_TENPO          = :CD_TENPO                              ");
+            sb.AppendLine("   AND L315T.DD_WASHPLAN       = :DD_WASHPLAN                           ");
+            sb.AppendLine("   AND L315T.KB_DELETE         = :KB_DELETE   -- 0:使用                 ");
+            sb.AppendLine("   AND (     L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT   -- 01:待ち         ");
+            sb.AppendLine("        OR   L313T.CD_WASHSTAT = :CD_WASHSTAT_WORK   -- 10:作業中       ");
+            sb.AppendLine("        OR   L313T.CD_WASHSTAT = :CD_WASHSTAT_COMP ) -- 30:完了         ");
+            sb.AppendLine("   AND L315T.CD_RTT IS NOT NULL                                                                           ");
+            sb.AppendLine("   AND L240V.CD_UKEST IN (:CD_UKEST , :CD_TAITEN  )  -- 30:受付完了 or 60:退店                            ");
+
+            if (!string.IsNullOrEmpty(user))
+            {
+                sb.AppendLine("   AND L240V.KJ_OKYAKUM    LIKE :KJ_OKYAKUM                         ");
+            }
+
+            if (!string.IsNullOrEmpty(addNumber))
+            {
+                sb.AppendLine("   AND L240V.NO_NOSEIRI    LIKE :NO_NOSEIRI                         ");
+            }
+
+            sb.AppendLine(" ORDER BY ODR_STATUS,L315T.NO_WASH ASC                                  ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":DD_WASHPLAN", targetDate);
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
+                cmd.Add(":CD_WASHSTAT_WORK", L3Constant.DB.CD_WASHSTAT.WORKING);
+                cmd.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+                cmd.Add(":CD_TAITEN", L3Constant.DB_L2.CD_UKEST.CD_TAITEN);
+                cmd.Add(":CLEANING", L3Constant.DB_L2.CD_MOKUTEKI.CLEANING);
+                cmd.Add(":SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
+                cmd.Add(":SERVICE_INTERRUPT", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE_INTERRUPT);
+                cmd.Add(":LINK_OMOTENASHI", L3Constant.DB.KB_LINK.OMOTENASHI);
+                cmd.Add(":LINK_SMB", L3Constant.DB.KB_LINK.SMB);
+                cmd.Add(":UMATIGAISYUTU_WAIT", L3Constant.DB_L2.KB_UMATIGAISYUTU.WAIT);
+                cmd.Add(":UMATIGAISYUTU_OUT", L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT);
+                cmd.Add(":CD_WASHSTAT_WAIT", L3Constant.DB.CD_WASHSTAT.WAIT);
+                cmd.Add(":CD_WASHSTAT_IN", L3Constant.DB.CD_WASHSTAT.WORKING);
+                cmd.Add(":CD_WASHSTAT_COMP", L3Constant.DB.CD_WASHSTAT.COMPLETE);
+                cmd.Add(":CD_WIPESTAT_COMP", L3Constant.DB.CD_WIPESTAT.COMPLETE);
+                if (!string.IsNullOrEmpty(user))
+                {
+                    cmd.Add(":KJ_OKYAKUM", user);
+                }
+
+                if (!string.IsNullOrEmpty(addNumber))
+                {
+                    cmd.Add(":NO_NOSEIRI", addNumber);
+                }
+
+                Fill(dt, cmd);
+                var dtoList = new List<WashInfoDTO>();
+
+                // 洗車リストを作成する
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    // 洗車リスト並び替え情報
+                    var work = new WashInfoDTO();
+                    work.DdWashplan = dt.Rows[i]["DD_WASHPLAN"].ToString();
+                    work.NoWash = int.Parse(dt.Rows[i]["NO_WASH"].ToString());
+                    work.CcVcl = decimal.Parse(dt.Rows[i]["CD_VCL"].ToString());
+                    if (dt.Rows[i]["CD_YOYAKU"] != DBNull.Value)
+                    {
+                        work.CdYoyaku = (decimal?)dt.Rows[i]["CD_YOYAKU"];
+                    }
+                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value)
+                    {
+                        work.CdRtt = (decimal?)dt.Rows[i]["CD_RTT"];
+                    }
+                    work.KbReserv = dt.Rows[i]["KB_RESERV"].ToString();
+                    work.DtWorkComp = (DateTime)dt.Rows[i]["DT_WORKCOMP"];
+                    if (dt.Rows[i]["DT_WASHST"] != DBNull.Value)
+                    {
+                        work.DT_WASH_START = (DateTime)dt.Rows[i]["DT_WASHST"];
+                    }
+                    work.odrStatus = dt.Rows[i]["ODR_STATUS"].ToString();
+                    if (dt.Rows[i]["DT_WASHED"] != DBNull.Value)
+                    {
+                        work.washEndTime = (DateTime)dt.Rows[i]["DT_WASHED"];
+                    }
+                    if (dt.Rows[i]["DT_WIPEST"] != DBNull.Value)
+                    {
+                        work.wipeStartTime = (DateTime)dt.Rows[i]["DT_WIPEST"];
+                    }
+                    if (dt.Rows[i]["DT_WIPEED"] != DBNull.Value)
+                    {
+                        work.wipeEndTime = (DateTime)dt.Rows[i]["DT_WIPEED"];
+                    }
+                    if (dt.Rows[i]["DT_SETEXPR"] != DBNull.Value)
+                    {
+                        work.setExpressTime = (DateTime)dt.Rows[i]["DT_SETEXPR"];
+                    }
+
+                    var wCstmr = new WashCustomerInfo();
+                    wCstmr.CdVcl = work.CcVcl;
+                    wCstmr.CdRtt = (decimal)work.CdRtt;
+                    switch (dt.Rows[i]["CD_STATUS"].ToString())
+                    {
+                        case L3Constant.DB.CD_WASHSTAT.WAIT + L3Constant.DB.CD_WIPESTAT.WAIT:
+                            wCstmr.CdWashStat = "着工待ち";
+                            wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH;
+                            break;
+                        case L3Constant.DB.CD_WASHSTAT.WORKING + L3Constant.DB.CD_WIPESTAT.WAIT:
+                            wCstmr.CdWashStat = "洗車中";
+                            wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WASH_IN;
+                            break;
+                        case L3Constant.DB.CD_WASHSTAT.COMPLETE + L3Constant.DB.CD_WIPESTAT.WAIT:
+                            wCstmr.CdWashStat = "洗車完了";
+                            wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WASH_COMP;
+                            break;
+                        case L3Constant.DB.CD_WASHSTAT.COMPLETE + L3Constant.DB.CD_WIPESTAT.WORKING:
+                            wCstmr.CdWashStat = "拭き上げ中";
+                            wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WIPE_IN;
+                            break;
+                        case L3Constant.DB.CD_WASHSTAT.COMPLETE + L3Constant.DB.CD_WIPESTAT.COMPLETE:
+                            wCstmr.CdWashStat = "完了";
+                            wCstmr.CdStatus = L3Constant.API_CONST.CD_WASHLIST.WIPE_COMP;
+                            break;
+                        default:
+                            wCstmr.CdWashStat = "";
+                            wCstmr.CdStatus = "";
+                            break;
+                    }
+                    wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
+                    wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
+                    wCstmr.KnSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
+                    wCstmr.KnSiyomei = dt.Rows[i]["KN_SIYOMEI"].ToString();
+                    wCstmr.knSiyosya = dt.Rows[i]["KJ_OKYAKUM"].ToString();       // お客様名
+                    wCstmr.MjSyasyu = dt.Rows[i]["MJ_SYASYU"].ToString();
+                    wCstmr.kjRikusim = dt.Rows[i]["KJ_RIKUSIM"].ToString();    // 登録ＮＯ陸支名称
+                    wCstmr.kbNosyasyu = dt.Rows[i]["KB_NOSYASYU"].ToString();   // 登録ＮＯ車種区分
+                    wCstmr.cdNogyotai = dt.Rows[i]["CD_NOGYOTAI"].ToString();   // 登録ＮＯ業態コード
+
+                    wCstmr.mjSensya = dt.Rows[i]["MJ_SENSYA"].ToString();  // 洗車名称
+                    wCstmr.mjMatigaisyutsu = dt.Rows[i]["MJ_MATIGAISYUTSU"].ToString(); // 待ち外出区分名称
+
+                    wCstmr.ddHikiYotei = dt.Rows[i]["DD_HKYOTEI"].ToString();   // 引き渡し日
+                    wCstmr.tmHikiYotei = dt.Rows[i]["TM_HKYOTEI"].ToString();   // 引き渡し時間
+
+                    wCstmr.MjColor = dt.Rows[i]["MJ_COLOR"].ToString();
+                    wCstmr.NoNoseiri = dt.Rows[i]["NO_NOSEIRI"].ToString();
+                    wCstmr.FgRyuui = dt.Rows[i]["MJ_RYUUI"].ToString();
+                    wCstmr.MjSntagyme = dt.Rows[i]["MJ_SNTAGYME"].ToString();
+
+                    wCstmr.FgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
+                    wCstmr.FgService = dt.Rows[i]["FG_SERVICE"].ToString();
+                    wCstmr.FgExpress = dt.Rows[i]["FG_EXPRESS"].ToString();
+                    if (dt.Rows[i]["DT_KENTI"] != DBNull.Value)
+                    {
+                        wCstmr.kentiTime = (DateTime)dt.Rows[i]["DT_KENTI"];
+                    }
+                    if (dt.Rows[i]["DT_UKETSIKE"] != DBNull.Value)
+                    {
+                        wCstmr.uketsukeTime = (DateTime)dt.Rows[i]["DT_UKETSIKE"];
+                    }
+                    if (dt.Rows[i]["DT_WASHST"] != DBNull.Value)
+                    {
+                        wCstmr.workActStartTime = (DateTime)dt.Rows[i]["DT_WASHST"];
+                    }
+                    if (dt.Rows[i]["DT_WIPEED"] != DBNull.Value)
+                    {
+                        wCstmr.workActEndTime = (DateTime)dt.Rows[i]["DT_WIPEED"];
+                    }
+                    wCstmr.mjMokuteki = dt.Rows[i]["MJ_UMOKUTEKI"].ToString();
+                    wCstmr.noWorkact = dt.Rows[i]["NO_WORKACT"].ToString();
+                    if (dt.Rows[i]["DT_MAINTST"] != DBNull.Value)
+                    {
+                        wCstmr.maintStartTime = (DateTime)dt.Rows[i]["DT_MAINTST"];
+                    }
+                    if (dt.Rows[i]["DT_MAINTED"] != DBNull.Value)
+                    {
+                        wCstmr.maintEndTime = (DateTime)dt.Rows[i]["DT_MAINTED"];
+                    }
+                    if (dt.Rows[i]["DT_WASHST"] != DBNull.Value)
+                    {
+                        wCstmr.washStartTime = (DateTime)dt.Rows[i]["DT_WASHST"];
+                    }
+
+                    work.CstmrInfo = wCstmr;
+                    dtoList.Add(work);
+                }
+
+                return dtoList;
+            }
+        }
+
         #endregion
 
         #region 洗車計画
