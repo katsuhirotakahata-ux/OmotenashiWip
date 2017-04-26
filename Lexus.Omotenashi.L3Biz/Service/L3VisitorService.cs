@@ -178,8 +178,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Log.Trace(LogUtil.FuncTraceTimeStart(funcId, UserId));
 
             var dto = new TodoHistoryT_DTO(funcId, UserId);
-            dto.KbYotei = delay;
-            dto.KbKanryo = report;
+            if (delay == "1") 
+            {
+                dto.KbYotei = delay;
+            }
+            if (report == "1") 
+            {
+                dto.KbKanryo = report;
+            }
             dto.CdKaisya = cp.cdKaisya;
             dto.CdTenpo = cp.cdTenpo;
             dto.CdRtt = rttId;
@@ -199,6 +205,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             if (count == 0)
             {
+                dto.flWCompPh = "0";
+                dto.flWDelayPh = "0";
+                if (delay == "0")
+                {
+                    dto.KbYotei = "0";
+                }
+                if (report == "0")
+                {
+                    dto.KbKanryo = "0";
+                }
                 DbContext.Insert<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
             }
             else

@@ -221,11 +221,21 @@ $(function () {
     /////////////////////////////////////////////////////////////////////////
     //洗車待ち時間表示
     $(document).on("click", "#MngBtnCarWash", function () {
-        //if (isOperation) {
-        //    return;
-        //}
-        //$("#SC9L20115_Loading").show();
-        //location.href = SC9L20115.SC9L20118ControllerPath;
+
+        if (isOperation) {
+            return;
+        }
+
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+        SC9L20117.Show(function () {
+            CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+            $('#SC9L20115-MainOverlay').show();
+        },
+        function () {
+            $('#SC9L20115-MainOverlay').hide();
+            // エリア更新
+            ReloadAll();
+        });
     });
 
     // メニューボタン押下

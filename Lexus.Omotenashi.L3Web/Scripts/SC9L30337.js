@@ -170,7 +170,7 @@ var L30337Const;
                 //chip.data('check-completed', 'True');
                 type = L30337Const.WARNING_TYPE.C_COMPLETED;
 
-            } else if (!spnDelayed.hasClass('L30337-hidden')) {
+            } else if ((!spnDelayed.hasClass('L30337-hidden'))) {
 
                 // 作業遅延.
                 //chip.data('check-delayed', 'True');
@@ -329,7 +329,7 @@ var L30337Const;
                 //} else {
 
                     // 作業遅延.
-                    if ((attr.outTime != null) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime())) {
+                    if ((attr.outTime != null) && (!attr.checkCompleted) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime())) {
 
                         // 作業遅延を表示.
                         L30337.removeClass(warning, 'L30337-hidden');
@@ -523,7 +523,7 @@ var L30337Const;
             var endTime = (aChip.data('end-time') != '') ? new Date(aChip.data('end-time')) : null;
             var elapsedTimeTea = aChip.data('elapsed-time-tea');
             var elapsedTimeDelayed = aChip.data('elapsed-time-delayed');
-            var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed');
+            var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
                 id: id, chipNo: chipNo, customerNo: customerNo, chipType: chipType,
