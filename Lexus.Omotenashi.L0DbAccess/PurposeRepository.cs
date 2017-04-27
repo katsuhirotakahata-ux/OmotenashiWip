@@ -450,7 +450,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店予定の来店目的情報を更新します。
+        /// 来店予定の来店目的情報を更新します（予約）。
         /// </summary>
         /// <param name="dto"></param>
         public void UpdateReservationPurpose(ReservationDTO dto)
@@ -490,6 +490,42 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店予定の来店目的情報を更新します（受付完了後）。
+        /// </summary>
+        /// <param name="dto"></param>
+        public void UpdateReservationPurposeAfterComstore(ReservationDTO dto)
+        {
+            string sql =
+                "UPDATE TVWL101T SET "
+              + " CD_MOKUTEKI = :CD_MOKUTEKI, "
+              + " MJ_MOKUA = :MJ_MOKUA, "
+              + " MJ_MOKUP = :MJ_MOKUP, "
+              + " DD_HKYOTEI = :DD_HKYOTEI, "
+              + " TM_HKYOTEI = :TM_HKYOTEI, "
+              + " MJ_MEM = :MJ_MEM, "
+              + " KB_EXTBIRTH = :KB_EXTBIRTH, "
+              + " DT_KOSIN = SYSDATE, "
+              + " CD_KSNSYA = :CD_KSNSYA, "
+              + " CD_KSNKINO = :CD_KSNKINO "
+              + "WHERE CD_YOYAKU = :CD_YOYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_MOKUTEKI", dto.CdMokuteki ?? string.Empty);
+            command.Add(":MJ_MOKUA", dto.MjMokua ?? string.Empty);
+            command.Add(":MJ_MOKUP", dto.MjMokup ?? string.Empty);
+            command.Add(":DD_HKYOTEI", dto.DdHkyotei ?? string.Empty);
+            command.Add(":TM_HKYOTEI", dto.TmHkyotei ?? string.Empty);
+            command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
+            command.Add(":KB_EXTBIRTH", dto.KbExtbirth ?? string.Empty);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_YOYAKU", dto.CdYoyaku);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
         /// 来店予定リストを論理削除します。
         /// </summary>
         /// <param name="dto">予約予定リストDTO</param>
@@ -499,8 +535,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 StringBuilder sql = new StringBuilder();
                 sql.Append("UPDATE TVWL101T SET ");
-                sql.Append(" DT_YOYAKU = :DT_YOYAKU, ");
-                sql.Append(" TM_YOTEI = :TM_YOTEI, ");
                 sql.Append(" KB_DELETE = :KB_DELETE, ");
                 sql.Append(" DT_KOSIN = SYSDATE, ");
                 sql.Append(" CD_KSNSYA = :CD_KSNSYA, ");
@@ -509,8 +543,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 command.CommandText = sql.ToString();
 
-                command.Add(":DT_YOYAKU", dto.DtYoyaku ?? string.Empty);
-                command.Add(":TM_YOTEI", dto.TmYotei ?? string.Empty);
                 command.Add(":KB_DELETE", dto.KbDelete);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
