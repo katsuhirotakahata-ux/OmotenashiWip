@@ -1213,6 +1213,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L240V.KN_OKYAKUME,  -- お客様名                                      ");
             sb.AppendLine("   L240V.KN_SIYOSEI,   -- 使用者姓                                      ");
             sb.AppendLine("   L240V.KN_SIYOMEI,   -- 使用者名                                      ");
+            sb.AppendLine("   L240V.DT_KENTI,     -- 検知時間           (追加)                     ");
             sb.AppendLine("   L240V.KJ_SIYOM,     -- 使用者姓名         (追加)                     ");
             sb.AppendLine("   L240V.DD_SGYOED,    -- 作業完了時間                                  ");
             sb.AppendLine("   L240V.TM_SGYOED,    -- 作業完了時間                                  ");
@@ -1233,9 +1234,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     THEN '1' ELSE '' END FG_SEISO,  -- 室内清掃のみフラグ              ");
             sb.AppendLine("   CASE WHEN L240V.CD_UMOKUTEKI = :SERVICE OR        -- 10:サービス     ");
             sb.AppendLine("             L240V.CD_UMOKUTEKI = :SERVICE_INTERRUPT -- 40:サービス飛込 ");
-            sb.AppendLine("     THEN '1' ELSE '' END FG_SERVICE,                -- サービス判断フラグ ");
-            sb.AppendLine("    CASE WHEN L313T.CD_WASHSTAT =  '10'    -- ソート条件作成    ");
-            sb.AppendLine("      THEN 1  ELSE 2 END ODR_STATUS       -- (追加)                     ");
+            sb.AppendLine("        THEN '1' ELSE '' END FG_SERVICE,                -- サービス判断フラグ ");
+            sb.AppendLine("   CASE WHEN L315T.DT_SETEXPR IS NOT NULL            -- 特急車フラグ    ");
+            sb.AppendLine("        THEN L315T.DT_SETEXPR ELSE NULL END FG_EXPRESS,   --   (追加)   ");
+            sb.AppendLine("   CASE WHEN L313T.CD_WASHSTAT =  '10'      -- ソート条件作成    ");
+            sb.AppendLine("        THEN 1  ELSE 2 END ODR_STATUS       -- (追加)                     ");
             sb.AppendLine(" FROM                                                                   ");
             sb.AppendLine("   TVWL315T L315T                                                       ");
             sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View                              ");
@@ -1254,15 +1257,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        OR ( L313T.CD_WASHSTAT = :CD_WASHSTAT_WORK AND L313T.CD_WASHSYAIN = :CD_WASHSYAIN) ) -- 10:作業中 ");
             sb.AppendLine("   AND L315T.CD_RTT IS NOT NULL                                                                           ");
             sb.AppendLine("   AND L240V.CD_UKEST IN (:CD_UKEST , :CD_TAITEN  )  -- 30:受付完了 or 60:退店                                                 ");
-            switch (kbTanmatsu)
-            {
-                case "0":
-                    sb.AppendLine(" ORDER BY L315T.DT_WORKCOMP ASC                                ");
-                    break;
-                case "1":
-                    sb.AppendLine(" ORDER BY ODR_STATUS,L313T.DT_WASHST, L315T.DT_WORKCOMP ASC    ");
-                    break;
-            }
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -1306,6 +1300,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.DT_WASH_START = (DateTime)dt.Rows[i]["DT_WASHST"];
                     }
+                    // 特急車対応  20170420追加
+                    if (dt.Rows[i]["FG_EXPRESS"] != DBNull.Value)
+                    { 
+                        work.setExpressTime = (DateTime)dt.Rows[i]["FG_EXPRESS"]; 
+                    }
                     var wCstmr = new WashCustomerInfo();
                     wCstmr.CdVcl = work.CcVcl;
                     wCstmr.CdRtt = (decimal)work.CdRtt;
@@ -1333,7 +1332,17 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     wCstmr.FgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
                     wCstmr.FgService = dt.Rows[i]["FG_SERVICE"].ToString();
-                    wCstmr.FgExpress = "";
+                    wCstmr.kentiTime = (DateTime)dt.Rows[i]["DT_KENTI"];
+
+                    // 特急車対応  20170420追加
+                    if (dt.Rows[i]["FG_EXPRESS"] != DBNull.Value)
+                    {
+                        wCstmr.FgExpress = "1";
+                    }
+                    else
+                    {
+                        wCstmr.FgExpress = "0";
+                    }
                     work.CstmrInfo = wCstmr;
                     dtoList.Add(work);
                 }
@@ -1361,7 +1370,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315T.CD_RTT,       -- 来店通知ID                                    ");
             sb.AppendLine("  L315T.KB_RESERV,    -- 予約区分                                      ");
             sb.AppendLine("  L315T.DT_WORKCOMP,  -- 作業完了予定時間                              ");
-            sb.AppendLine("  L313T.CD_WIPESTAT,  -- 作業ステータス                                ");
+            sb.AppendLine("  L313T.CD_WIPESTAT  AS CD_WASHSTAT,  -- 作業ステータス                ");
             sb.AppendLine("  L240V.KN_OKYAKUSE,  -- お客様姓                                      ");
             sb.AppendLine("  L240V.KN_OKYAKUME,  -- お客様名                                      ");
             sb.AppendLine("  L240V.KN_SIYOSEI,   -- 使用者姓                                      ");
@@ -1369,6 +1378,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.KJ_SIYOM,     -- 使用者姓名         (追加)                     ");
             sb.AppendLine("  L240V.DD_SGYOED,    -- 作業完了時間                                  ");
             sb.AppendLine("  L313T.DT_WIPEST AS DT_WASHST,    -- 作業開始実績時間   (追加)        ");
+            sb.AppendLine("  L313T.DT_WASHED,    -- 洗車終了時間                                  ");
             sb.AppendLine("  L240V.TM_SGYOED,    -- 作業完了時間                                  ");
             sb.AppendLine("  L240V.MJ_SYASYU,    -- 車種                                          ");
             sb.AppendLine("  L240V.MJ_COLOR,     -- 車色                                          ");
@@ -1378,7 +1388,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L240V.NO_NOSEIRI,   -- 車番                                          ");
             sb.AppendLine("  L240V.MJ_RYUUI,     -- 留意事項                                      ");
             sb.AppendLine("  L240V.MJ_SNTAGYME,  -- 受付時その他ご用命                            ");
-            sb.AppendLine("  CASE WHEN L315T.KB_LINK = '02' THEN '無洗' ELSE '整備' END MJ_SENSYA, ");
+            sb.AppendLine("  CASE WHEN L315T.KB_LINK = '02' THEN '無洗' ELSE '整備' END MJ_SENSYA,");
             sb.AppendLine("  L240V.DD_HKYOTEI,   -- 引渡予定日         (追加)                     ");
             sb.AppendLine("  L240V.TM_HKYOTEI,   -- 引渡予定時間       (追加)                     ");
             sb.AppendLine("   L240V.KB_UMATIGAISYUTU,  -- 待ち外出       (追加)                   ");
@@ -1387,11 +1397,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  CASE WHEN L240V.CD_UMOKUTEKI = :SERVICE OR        -- 10:サービス     ");
             sb.AppendLine("            L240V.CD_UMOKUTEKI = :SERVICE_INTERRUPT -- 40:サービス飛込 ");
             sb.AppendLine("    THEN '1' ELSE '' END FG_SERVICE,      -- サービス判断フラグ        ");
-            sb.AppendLine("  CASE WHEN L313T.CD_WIPESTAT = '10'     -- ソート条件作成            ");
-            sb.AppendLine("      THEN 1  ELSE 2 END ODR_STATUS       -- (追加)                    ");
+            sb.AppendLine("  CASE WHEN L315T.DT_SETEXPR IS NOT NULL   --特急フラグ                ");
+            sb.AppendLine("       THEN L315T.DT_SETEXPR ELSE NULL END FG_EXPRESS  --その他        ");
             sb.AppendLine("FROM                                                                   ");
             sb.AppendLine("  TVWL315T L315T                                                       ");
-            sb.AppendLine(" INNER JOIN  TVWL240V L240V -- 来店通知View                             ");
+            sb.AppendLine(" INNER JOIN  TVWL240V L240V -- 来店通知View                            ");
             sb.AppendLine("        ON L315T.CD_RTT        = L240V.CD_RTT                          ");
             sb.AppendLine(" LEFT JOIN TVWL313T L313T  -- 車両作業実績                             ");
             sb.AppendLine("        ON L315T.CD_KAISYA   = L313T.CD_KAISYA                         ");
@@ -1408,15 +1418,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      OR                                                               ");
             sb.AppendLine("       (L313T.CD_WIPESTAT      = :CD_WIPESTAT_WORK -- 10:作業中        ");
             sb.AppendLine("        AND L313T.CD_WIPESYAIN = :CD_WIPESYAIN))   -- 拭上社員コード   ");
-            switch (kbTanmatsu)
-            {
-                case "0":
-                    sb.AppendLine(" ORDER BY L315T.DT_WORKCOMP ASC                                ");
-                    break;
-                case "1":
-                    sb.AppendLine(" ORDER BY ODR_STATUS, L313T.DT_WIPEST, L315T.DT_WORKCOMP ASC   ");
-                    break;
-            }
+
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
             {
@@ -1458,14 +1460,19 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         work.DT_WASH_START = (DateTime)dt.Rows[i]["DT_WASHST"];
                     }
-
+                    work.washEndTime = (DateTime)dt.Rows[i]["DT_WASHED"];
                     var wCstmr = new WashCustomerInfo();
+                    // 特急車対応 20170420追加
+                    if (dt.Rows[i]["FG_EXPRESS"] != DBNull.Value)
+                    {
+                        work.setExpressTime = (DateTime)dt.Rows[i]["FG_EXPRESS"];
+                    }
                     wCstmr.CdVcl = work.CcVcl;
                     if (work.CdRtt != null)
                     {
                         wCstmr.CdRtt = (decimal)work.CdRtt;
                     }
-                    wCstmr.CdWashStat = dt.Rows[i]["CD_WIPESTAT"].ToString();
+                    wCstmr.CdWashStat = dt.Rows[i]["CD_WASHSTAT"].ToString();
                     wCstmr.KnOkyakume = dt.Rows[i]["KN_OKYAKUME"].ToString();
                     wCstmr.KnOkyakuse = dt.Rows[i]["KN_OKYAKUSE"].ToString();
                     wCstmr.KnSiyosei = dt.Rows[i]["KN_SIYOSEI"].ToString();
@@ -1490,7 +1497,16 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     wCstmr.FgSeiso = dt.Rows[i]["FG_SEISO"].ToString();
                     wCstmr.FgService = dt.Rows[i]["FG_SERVICE"].ToString();
-                    wCstmr.FgExpress = "";
+
+                    // 特急車対応 20170420追加
+                    if (dt.Rows[i]["FG_EXPRESS"] != DBNull.Value)
+                    {
+                        wCstmr.FgExpress = "1";
+                    }
+                    else
+                    {
+                        wCstmr.FgExpress = "0";
+                    }
                     work.CstmrInfo = wCstmr;
                     dtoList.Add(work);
                 }
