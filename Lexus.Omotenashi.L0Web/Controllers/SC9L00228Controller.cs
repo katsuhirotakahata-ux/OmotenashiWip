@@ -225,6 +225,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
                     model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
                 }
+                if (!"1".Equals(model.FgCallResave))
+                {
+                    // 予約からの呼び出し以外は、予約IDを0にする
+                    model.GoyomeiList.CdYoyaku = 0;
+                }
                 l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList, model.FgCallResave);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
