@@ -27,6 +27,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal NoRChip { get; set; }
+
+        /// <summary>
         /// 使用者姓（ｶﾅ）
         /// </summary>
         public string KnSiyoSei { get; set; }
@@ -160,11 +170,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 作業ステータス
         /// </summary>
         public string CdSttsWork { get; set; }
-
-        /// <summary>
-        /// チップNO
-        /// </summary>
-        public string NoRChip { get; set; }
 
         /// <summary>
         /// 次回呈茶日時
