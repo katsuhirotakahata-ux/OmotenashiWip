@@ -505,7 +505,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 OutCdCstmr = customerEntity.CdCstmr;
                 OutCdVcl = carEntity.CdVcl;
-                var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                //var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(
+                     customerEntity
+                   , carEntity
+                   , (dtOmtns == null || dtOmtns.Rows.Count == 0) ? renkeiEntity : null);  //おもてなしで検索できていれば関連性は作らない
+
             }
             else
             {
