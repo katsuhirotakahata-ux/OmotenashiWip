@@ -351,6 +351,21 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return "OK";
             }
+            catch (ApplicationException aex)
+            {
+                Log.Error(aex);
+                string msg = aex.Message;
+                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228001];
+                }
+                else if (ErrMsgId_SameTime.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228002];
+                }
+                this.Context.Abort();
+                return msg;
+            }
             catch (Exception ex)
             {
                 this.Context.Abort();
@@ -380,6 +395,21 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return "OK";
+            }
+            catch (ApplicationException aex)
+            {
+                Log.Error(aex);
+                string msg = aex.Message;
+                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228001];
+                }
+                else if (ErrMsgId_SameTime.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228002];
+                }
+                this.Context.Abort();
+                return msg;
             }
             catch (Exception ex)
             {
