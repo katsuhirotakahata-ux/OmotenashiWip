@@ -352,9 +352,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" 		   AND TVWL101T.CD_STATUS IN ('02', '03') ");
                 sql.AppendLine(" 		 GROUP BY TVWL101T.CD_RTT ");
                 sql.AppendLine(" 		 HAVING ");
-                sql.AppendLine(" 		       MIN(TVWL101T.KB_LYOYAKU) <> MAX(TVWL101T.KB_LYOYAKU) "); 
-                sql.AppendLine(" 		    OR MIN(TVWL101T.KB_LYOYAKU) <> '2' "); // L予約が2だけのレコードを弾きたいので MIN=MAX(全て同一) かつ 2 を弾く
-
+                sql.AppendLine(" 		       0 < SUM(CASE WHEN TVWL101T.KB_LYOYAKU = '2' THEN 0 ELSE 1 END) "); // L予約が2だけのレコードを弾く。NULLも考慮。
                 sql.AppendLine(" 		) TVWL101TG ");
                 sql.AppendLine("     ON TVWL101T.CD_YOYAKU = TVWL101TG.CD_YOYAKU ");
                 sql.AppendLine("   LEFT JOIN TVWL242V");
