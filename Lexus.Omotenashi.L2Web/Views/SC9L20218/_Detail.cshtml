@@ -2,26 +2,17 @@
 
 <div class="resultBody">
 
-  @{var waitIndex = 0;}
   @foreach (var item in Model.Details)
   {
     <div class="resultDetail @item.StatusClass">
-      @if (item.StatusClass == "status-wait")
-      {
-        waitIndex++;
-        <div class="resultStatus">@item.StatusName@waitIndex</div>
-      }
-      else
-      {
-        <div class="resultStatus">@item.StatusName</div>
-      }
+      <div class="resultStatus">@item.mjStatus</div>
       <div class="resultOkyaku">@item.user</div>
       <div class="resultSyasyu">@item.model</div>
       <div class="resultSyaban">
         <div class="resultSyaban1">@item.syaban1</div>
         <div class="resultSyaban2">@item.addNumber</div>
       </div>
-      <div class="resultMokuteki">@item.mjSensya</div>
+      <div class="resultMokuteki">@item.mjMokuteki</div>
       @if (string.IsNullOrEmpty(@item.Hikiwatasi))
       {
         <div class="resultMatigaisyutsu">@item.mjMatigaisyutsu</div>
@@ -54,6 +45,7 @@
       <div class="resultExpress">
         @if (item.mainteFlg != "1")
         {
+          /* 特急対応を一時的に無効化
           if (item.FgExpress == "1")
           {
             <input class="expressYellow" type="button" value="特急" />
@@ -62,6 +54,8 @@
           {
             <input class="expressBlue" type="button" value="特急" />
           }
+          */
+          <input class="expressDisable" type="button" value="特急" disabled="disabled" />
         }
       </div>
       <div class="resultCdVcl">@item.cdVcl</div>

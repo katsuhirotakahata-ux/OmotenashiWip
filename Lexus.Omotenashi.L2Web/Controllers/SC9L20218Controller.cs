@@ -67,8 +67,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
 
             var fileName = string.Format("{0:yyyyMMddHHmmssffff}.csv", DateTime.Now);
-            // TODO: NTPSのAPIを呼んでCSVデータを取得
-            var csv = "てすと";
+            var csv = Context.SC9L20218Service.GetWashCarCsv(kaisyaCd, tenpoCd, knOkyakuseum, noSeiriNo);
             var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

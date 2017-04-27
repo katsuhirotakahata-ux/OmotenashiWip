@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,46 +11,45 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// <summary>
     /// 洗車一覧ボード詳細
     /// </summary>
-    public class SC9L20218Detail : WashWaitVehicleInfo
+    public class SC9L20218Detail : WashVehicleInfo
     {
         /// <summary>
-        /// ステータス名を取得
+        /// コンストラクタ
         /// </summary>
-        public string StatusName
+        public SC9L20218Detail()
         {
-            get
-            {
-                switch (CdStatus)
-                {
-                    case "10":
-                        return "整備待ち";
+        }
 
-                    case "11":
-                        return "整備中";
-
-                    case "12":
-                        return "整備完了";
-
-                    case "20":
-                        return "洗車待ち";
-
-                    case "21":
-                        return "洗車中";
-
-                    case "22":
-                        return "洗車完了";
-
-                    case "30":
-                        return "拭上待ち";
-
-                    case "31":
-                        return "拭上中";
-
-                    case "32":
-                        return "拭上完了";
-                }
-                return "着工待ち";
-            }
+        /// <summary>
+        /// 洗車車両情報で初期化
+        /// </summary>
+        /// <param name="info"></param>
+        public SC9L20218Detail(WashVehicleInfo info)
+        {
+            cdVcl = info.cdVcl;
+            rttId = info.rttId;
+            CdStatus = info.CdStatus;
+            mjStatus = info.mjStatus;
+            userSei = info.userSei;
+            userMei = info.userMei;
+            user = info.user;
+            model = info.model;
+            riksim = info.riksim;
+            kbsyasyu = info.kbsyasyu;
+            gyotai = info.gyotai;
+            addNumber = info.addNumber;
+            mjMokuteki = info.mjMokuteki;
+            mjSensya = info.mjSensya;
+            mjMatigaisyutsu = info.mjMatigaisyutsu;
+            Hikiwatasi = info.Hikiwatasi;
+            ryui = info.ryui;
+            Sntagyme = info.Sntagyme;
+            workStartTime = info.workStartTime;
+            workActStartTime = info.workActStartTime;
+            workEndTime = info.workEndTime;
+            workActEndTime = info.workActEndTime;
+            mainteFlg = info.mainteFlg;
+            FgExpress = info.FgExpress;
         }
 
         /// <summary>
@@ -59,22 +59,21 @@ namespace Lexus.Omotenashi.L2Biz.Models
         {
             get
             {
-                switch (CdStatus)
+                if (CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH)
                 {
-                    case "10":
-                    case "11":
-                    case "12":
-                    case "20":
-                    case "21":
-                    case "22":
-                    case "30":
-                    case "31":
-                        return "status-working";
-
-                    case "32":
-                        return "status-complete";
+                    return "status-wait";
                 }
-                return "status-wait";
+                if (CdStatus == L3Constant.API_CONST.CD_WASHLIST.WASH_IN ||
+                    CdStatus == L3Constant.API_CONST.CD_WASHLIST.WASH_COMP ||
+                    CdStatus == L3Constant.API_CONST.CD_WASHLIST.WIPE_IN)
+                {
+                    return "status-working";
+                }
+                if (CdStatus == L3Constant.API_CONST.CD_WASHLIST.WIPE_COMP)
+                {
+                    return "status-complete";
+                }
+                return string.Empty;
             }
         }
 
@@ -174,13 +173,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 return list;
             }
         }
-
-
-
-        /// <summary>
-        /// 作業完了実績時間
-        /// </summary>
-        public DateTime? workActEndTime { get; set; }
 
         /// <summary>
         /// 時刻を文字列で取得します。
