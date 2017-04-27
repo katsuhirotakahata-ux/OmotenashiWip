@@ -1251,23 +1251,23 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT CD_RTT");
-            sb.AppendLine("  FROM TVWL225T");
+            sb.AppendLine("  FROM TVWL240V");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sb.AppendLine("   AND (DT_UKETSIKE > :DT_TODAY");
             sb.AppendLine("    OR DT_UKETSIKE < :DT_NEXTDAY)");
             sb.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
             sb.AppendLine("   AND CD_VCL = :CD_VCL");
-            sb.AppendLine("   AND CD_UMOKUTEKI = :CD_UMOKUTEKI");
+            sb.AppendLine("   AND CD_UMOKUTEKI_ALL LIKE '%' || :CD_UMOKUTEKI || '%'");
             sb.AppendLine("   AND DT_TAITEN IS NULL");
 
-            DateTime toDay = DateTime.Now;
+            DateTime toDay = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
-            command.Add(":DT_TODAY", toDay.ToString("yyyy/MM/dd"));
-            command.Add(":DT_NEXTDAY", toDay.AddDays(1).ToString("yyyy/MM/dd"));
+            command.Add(":DT_TODAY", toDay);
+            command.Add(":DT_NEXTDAY", toDay.AddDays(1));
             command.Add(":CD_CSTMR", CD_Cstmr);
             command.Add(":CD_VCL", CD_Vcl);
             command.Add(":CD_UMOKUTEKI", L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService);

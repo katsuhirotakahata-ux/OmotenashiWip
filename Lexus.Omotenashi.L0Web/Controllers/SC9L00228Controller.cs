@@ -34,6 +34,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 機能ID
         /// </summary>
         private const string FuncId = "SC9L00228";
+
+        /// <summary>
+        /// 同一時刻予約登録エラーメッセージID
+        /// </summary>
+        private const string ErrMsgId_SameTime = "MSG00228002";
         #endregion
 
         #region 公開関数
@@ -55,6 +60,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Model.CdYoyaku = GetId("CdYoyaku");
                 Model.CdRtt = GetId("CdRtt");
                 Model.ChipNo = GetId("ChipNo");
+                Model.FgCallResave = "0";
+
+                if (!string.IsNullOrEmpty(Request["FgCallResave"]))
+                {
+                    Model.FgCallResave = Request["FgCallResave"];
+                }
 
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt:{3}, ChipNo:{4}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt, Model.ChipNo));
@@ -178,6 +189,29 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 this.Context.Start();
+
+                // 入力チェック
+                Boolean newFlg = true;
+                foreach (PurposeModel purpose in model.PurposeList)
+                {
+                    if (purpose.CdYoyaku != 0)
+                    {
+                        // 予約IDが振られていたら更新
+                        newFlg = false;
+                    }
+                }
+
+                if (newFlg)
+                {
+                    // 新設のみ
+                    bool alive = l0Context.PurposeService.CheckAlive(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr,
+                        model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                    if (alive)
+                    {
+                        throw new ApplicationException(ErrMsgId_SameTime);
+                    }
+                }
+
                 // データ登録
                 var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.PurposeList);
 
@@ -191,7 +225,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
                     model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
                 }
-                l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
+                l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList, model.FgCallResave);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
@@ -272,6 +306,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
                 {
                     msg = Message[Msg.MSG00228001];
+                }
+                else if (ErrMsgId_SameTime.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228002];
                 }
                 this.Context.Abort();
                 return msg;

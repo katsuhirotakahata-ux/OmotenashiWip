@@ -95,6 +95,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>正常終了時は"OK"</returns>
         public string CommitGoyomeiList(GoyomeiListModel modelList)
         {
+            return CommitGoyomeiList(modelList, "0");
+        }
+
+        /// <summary>
+        /// ご用命リストを保存します。
+        /// </summary>
+        /// <param name="modelList">ご用命リスト</param>
+        /// <returns>正常終了時は"OK"</returns>
+        public string CommitGoyomeiList(GoyomeiListModel modelList, string fgCallResave)
+        {
             try
             {
                 var watch = Stopwatch.StartNew();
@@ -109,7 +119,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // ご用命リストIDが0、選択フラグが1の場合は作成
                             this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
                         }
-                        else if (model.CdGymeList != 0 && model.KbSelect == 1)
+                        else if (model.CdGymeList != 0 && model.KbSelect == 1 && fgCallResave == "1")
                         {
                             // ご用命リストIDが0以外で、選択フラグが1の場合は更新
                             this.DbContext.Goyomei.UpdateGoyomeiList(model.CdGymeList, modelList.DtYoyaku, modelList.TmYotei);
@@ -133,7 +143,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             // ご用命リストIDが0、削除フラグが0の場合は作成
                             this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
                         }
-                        else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 0)
+                        else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 0 && fgCallResave == "1")
                         {
                             // ご用命リストIDが0以外で、SMBその他ご用命以外で、削除フラグが0の場合は更新
                             this.DbContext.Goyomei.UpdateGoyomeiList(model.CdGymelist, modelList.DtYoyaku, modelList.TmYotei);

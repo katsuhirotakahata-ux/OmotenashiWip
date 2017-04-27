@@ -841,7 +841,7 @@ SC9L10101.openEditDialog = function(cstId, vclId) {
   }
 
   $('#divLoadingIcon').show();
-  SC9L00228.show(
+  SC9L00228.showResave(
     cstId,
     vclId,
     0,

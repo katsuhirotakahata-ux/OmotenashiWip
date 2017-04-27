@@ -53,9 +53,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 sql.AppendLine("UPDATE TVWL225T");
                 sql.AppendLine("SET");
-                sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
-                sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
-                sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+                sql.AppendLine("  KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
 
                 if (!string.IsNullOrWhiteSpace(modoriDd))
                 {
@@ -83,8 +81,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_RTT", rttCd);
                 command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
                 command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
-                command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
-                command.Add(":MJ_UMOKUTEKI", matiazukariMj ?? "");
                 command.Add(":KB_UMATIGAISYUTU", matiazukariKb ?? "");
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
