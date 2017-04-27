@@ -921,13 +921,25 @@ $(function () {
                     }
                     break
                 case 4120:  // 退店通知
-                    if (elm.para.chipKb == '1') {
-                        L30333.removeChip(elm.para.rttCd)
+                    if (elm.para.operationKbn == '0') {
+                        if (elm.para.chipKb == '1') {
+                            L30333.removeChip(elm.para.rttCd)
+                        }
+                        else if (elm.para.chipKb == '2') {
+                            L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                        }
                         L30333.closePopup()
                     }
-                    else if (elm.para.chipKb == '2') {
-                        L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
-                        L30333.closePopup(elm.para.tAreaCd)
+                    else if (elm.para.operationKbn == '1') {
+                        L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
+                            {
+                                rttId: elm.para.rttCd,
+                                chipNo: elm.para.ChipNo
+                            },
+                            function (model) {
+                                L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, model.AreaCode, model.TableNo)
+                                L30333.closePopup(model.AreaCode)
+                            })
                     }
 
                     L30336.load()
