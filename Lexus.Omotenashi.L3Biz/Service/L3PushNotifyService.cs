@@ -1182,7 +1182,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             visitor[PushNotify.RTT_CD] = rtt.ToString();
             visitor[PushNotify.CHIP_NO] = noChip.ToString();
             visitor[PushNotify.CHIP_KB] = chipInfo.KbChip.ToString();
-            visitor[PushNotify.OPERATION_KBN] = "1";
+            visitor[PushNotify.OPERATION_KBN] = PgConst.UketsukeTaitenCalcel.TAITEN_CANCEL;
             wPush = SendNotify(pushId, funcId, cmnParam, visitor);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
