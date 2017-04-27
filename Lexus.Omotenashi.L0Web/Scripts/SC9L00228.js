@@ -497,11 +497,15 @@ SC9L00228.getData = function() {
  */
 SC9L00228.initPurposeButton = function(data) {
 
-  // 来店目的がサービスの場合、目的ボタンは全て非表示
-  // TODO: 複数目的対応時に修正する
+  // SMB(サービス)が目的に含まれるか確認
   var smbFlg = false;
-  if (data.PurposeList.length > 0 && data.PurposeList[0].CdMokuteki == SC9L00228.SMB_CD) {
-      smbFlg = true;
+  if (data.PurposeList.length > 0) {
+    for (var i = 0; i < data.PurposeList.length; i++) {
+      if (data.PurposeList[i].CdMokuteki == SC9L00228.SMB_CD) {
+        smbFlg = true;
+        break;
+      }
+    }
   }
   for (var i = 0; i < data.MokutekiMasterList.length; i++) {
       var purposeClass = SC9L00228.getPurposeClass(data.MokutekiMasterList[i].CdMokuteki);
@@ -1294,8 +1298,6 @@ SC9L00228.checkMatiGaisyutu = function (purposeClass) {
  */
 SC9L00228.setPurposeDataSMB = function(data) {
   SC9L00228.purposeSmb = data;
-
-  $('.purpose-box').text(data.MjMokup);
 
   $('.smb-info-title').text(data.MjMokup);
   if (data.Service) {

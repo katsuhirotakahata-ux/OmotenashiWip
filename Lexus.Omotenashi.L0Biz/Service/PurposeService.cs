@@ -535,27 +535,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店通知テーブルを取得
             NotifyVisitModel notifyVisitModel = this.GetRaitenTuti(cdRtt);
 
-            // 洗車予約のキャンセル
-            ServiceContext.ReceptionService.CarWashReservationCancel(
-                notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt,
-                L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
-
-            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
+            // 洗車を含まない目的で洗車枠が確保されていたらキャンセルする
+            if (notifyVisitModel.NoWash != null && notifyVisitModel.NoWash != 0)
             {
-                // 受付完了以降、洗車のキャンセル
-                Log.Trace(string.Format("SetVehicleWashPlanLink Start. CdKaisya:{0} CdTenpo:{1} CdRtt:{2} CdVcl:{3} link:{4}", notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt, notifyVisitModel.CdVcl, false));
-                var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt, notifyVisitModel.CdVcl, false);
-                Log.Trace(string.Format("SetVehicleWashPlanLink End. ret:{0}", ret));
+                // 洗車予約のキャンセル
+                ServiceContext.ReceptionService.CarWashReservationCancel(
+                    notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt,
+                    L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard, true);
 
-                if (ret == -1)
+                if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyVisitModel.CdUkest))
                 {
-                    // キャンセル失敗
-                    throw new ApplicationException(MSG_ID_FAILED_WASH_PLAN_LINK);
-                }
-                else
-                {
-                    // 対象の来店通知テーブルの洗車予約情報をクリアする
-                    ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(notifyVisitModel.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
+                    // 受付完了以降、洗車のキャンセル
+                    Log.Trace(string.Format("SetVehicleWashPlanLink Start. CdKaisya:{0} CdTenpo:{1} CdRtt:{2} CdVcl:{3} link:{4}", notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt, notifyVisitModel.CdVcl, false));
+                    var ret = this.ServiceContext.VehicleWash.SetVehicleWashPlanLink(notifyVisitModel.CdKaisya, notifyVisitModel.CdTenpo, notifyVisitModel.CdRtt, notifyVisitModel.CdVcl, false);
+                    Log.Trace(string.Format("SetVehicleWashPlanLink End. ret:{0}", ret));
+
+                    if (ret == -1)
+                    {
+                        // キャンセル失敗
+                        throw new ApplicationException(MSG_ID_FAILED_WASH_PLAN_LINK);
+                    }
+                    else
+                    {
+                        // 対象の来店通知テーブルの洗車予約情報をクリアする
+                        ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(notifyVisitModel.CdRtt, 0, 0, string.Empty, string.Empty, string.Empty, string.Empty);
+                    }
                 }
             }
         }
