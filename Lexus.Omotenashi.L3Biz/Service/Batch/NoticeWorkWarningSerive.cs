@@ -108,9 +108,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 再呈茶警告通知
             this.SendWorkWaningWatch(commonParam, "3", m_TeityaList);
 
-            //バッチ処理終了時間をログ出力
-            Log.Info("NoticeWorkWarningBatchEnd. ");
-
             return ReturnCode.SUCCESS;
         }
 
