@@ -93,6 +93,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                       UPDATE 
                         TVWL310T
                       SET
+                        CD_TABLENO = NULL,
                         DD_TAITEN  = SYSTIMESTAMP,
                         DT_KOSIN   = SYSTIMESTAMP,
                         CD_KSNSYA  = :CD_KSNSYA,
