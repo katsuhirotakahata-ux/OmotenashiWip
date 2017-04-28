@@ -626,6 +626,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , CD_KSNSYA    ");
             sql.AppendLine("      , CD_SKSIKINO  ");
             sql.AppendLine("      , CD_KSNKINO   ");
+            sql.AppendLine("      , DT_SETEXPR   ");
             sql.AppendLine(" ) ");
             sql.AppendLine(" VALUES ( ");
             sql.AppendLine("        :CD_KAISYA    ");
@@ -647,7 +648,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , :CD_SKSISYA   ");
             sql.AppendLine("      , :CD_KSNSYA    ");
             sql.AppendLine("      , :CD_SKSIKINO  ");
-            sql.AppendLine("      , :CD_KSNKINO ) ");
+            sql.AppendLine("      , :CD_KSNKINO   ");
+            sql.AppendLine("      , :DT_SETEXPR ) ");
 
             try
             {
@@ -705,6 +707,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":CD_KSNSYA", this.UserId);
                     cmd.Add(":CD_SKSIKINO", this.ProgramId);
                     cmd.Add(":CD_KSNKINO", this.ProgramId);
+
+                    if (data.dtSetExpr != null)
+                    {
+                        cmd.Add(":DT_SETEXPR", data.dtSetExpr);
+                    }
+                    else
+                    {
+                        cmd.Add(":DT_SETEXPR", DBNull.Value);
+                    }
 
                     ret = this.ExecuteNonQuery(cmd);
                 }

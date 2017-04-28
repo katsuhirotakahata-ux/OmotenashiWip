@@ -75,6 +75,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime targetDate);
 
         /// <summary>
+        /// 特急枠取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns>正常終了:0、異常時0以外</returns>
+        int GetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl);
+
+        /// <summary>
         /// 予約キャンセル(洗車予約データより)
         /// </summary>
         /// <param name="cdKaisya"></param>

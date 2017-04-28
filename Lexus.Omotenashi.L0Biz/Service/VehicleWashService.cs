@@ -400,6 +400,79 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
         }
 
+        /// <summary>
+        /// 特急枠取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <returns>正常終了:0、異常時0以外</returns>
+        public int GetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
+        {
+
+            //StringBuilder start = crtStartLog(dateStr, mode, targetList);
+
+            string targetDate = DateTime.Now.ToWashPlan();
+            DateTime targetDateTime = DateTime.Now;
+            DateTime endTime = System.DateTime.MinValue;
+            int result = (int)ReservErr.OK;
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            // タイムスケジュールを作成
+            List<TimeTable> timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, targetDate);
+
+            // 現在時刻以降で最初の時間枠を取得する
+            var workTime = timeTable.Where(t => t.Param.TmWashHour >= targetDateTime.Hour).OrderBy(t => t.Param.TmWashHour).SelectMany(t => t.Schedule.ToList()).First(t => t.StartTime > targetDateTime);
+            endTime = workTime.EndTime;
+            //var workTime2 = workTime1.First(t => t.StartTime > targetDateTime);
+             
+            // 現在時刻以降で最初の時間枠を取得する
+            if (timeTable.Exists(t => t.Param.TmWashHour == targetDateTime.Hour))
+            {
+                foreach (var s in timeTable.Single(t => t.Param.TmWashHour == targetDateTime.Hour).Schedule)
+                {
+                    // 作業開始時間が現在時刻より後か？
+                    if (s.StartTime > targetDateTime)
+                    {
+                        // 時間枠の決定
+                        endTime = s.EndTime;
+                        break;
+                    }
+                }
+            }
+            
+            // 予約IDを取得する
+            TVWL240V_DTO dto240v = DbContext.VehicleWash.GetRttInfo(cdKaisya, cdTenpo, rttId);
+
+            // 予約情報を登録
+            var sData = new SetReservWashInfo();
+            sData.CdKaisya = cdKaisya;
+            sData.CdTenpo = cdTenpo;
+            sData.WashDate = targetDate;
+            sData.WashNo = GetNextWashNo(cdKaisya, cdTenpo, targetDate);
+            sData.CdVcl = cdVcl;
+            sData.WashEndTime = endTime;
+            sData.YoyakuId = dto240v.CD_YOYAKU;
+            sData.RttId = rttId;
+            sData.dtSetExpress = targetDateTime;
+
+            // 特急枠（無料枠）の取得
+            int res = SetFreeReservWash(sData, true);
+            if (res != 0)
+                return (int)ReservErr.FreeReservErr;
+
+            // 洗車計画の再紐づけ
+            var ret = SetVehicleWashPlanLink(cdKaisya, cdTenpo, rttId, cdVcl, true);
+
+            return result;
+        }
         #endregion
 
         #region 予約キャンセル
@@ -1435,7 +1508,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 無料の予約を登録する
         /// </summary>
-        private int SetFreeReservWash(SetReservWashInfo setData)
+        private int SetFreeReservWash(SetReservWashInfo setData, bool fl_express = false)
         {
             int result = 0;
             int cnt = 0;
@@ -1451,9 +1524,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.CdRtt = setData.RttId;          // 
             dto.KbReserv = L3Constant.DB.KB_RESERV.FREE;
             dto.KbLink = L3Constant.DB.KB_LINK.OMOTENASHI;
-            dto.KbScSupport = L3Constant.DB.KB_SCSUPPORT.NONE;
+            dto.KbScSupport = (fl_express) ? L3Constant.DB.KB_SCSUPPORT.NECESSARY : L3Constant.DB.KB_SCSUPPORT.NONE;
             dto.DtWorkComp = setData.WashEndTime;
             dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
+            dto.dtSetExpr = setData.dtSetExpress;    //
 
             // 洗車予約を登録確認
             if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
