@@ -79,6 +79,12 @@ namespace Lexus.Omotenashi.L3Batch
                 Log.Error(ex.StackTrace);
             }
 
+            //バッチ処理終了時間をログ出力
+            Log.Info("NoticeWorkWarningBatchEnd. ");
+
+            //一秒間（1000ミリ秒）停止する
+            System.Threading.Thread.Sleep(1000);
+
             //バッチ処理終了メッセージ、コンソール出力
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:End batch MC9L30340", DateTime.Now);
         }
