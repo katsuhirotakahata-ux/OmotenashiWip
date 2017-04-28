@@ -159,7 +159,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + " DD_HKYOTEI, TM_HKYOTEI, MJ_MEM "
               + "FROM TVWL101T "
               + "WHERE CD_RTT = :CD_RTT "
-              + "  AND KB_DELETE = :KB_DELETE ";
+              + "  AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
@@ -197,7 +197,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             + "AND CD_VCL = :CD_VCL "
             + "AND DT_YOYAKU = :DT_YOYAKU "
             + "AND TM_YOTEI = :TM_YOTEI "
-            + "AND KB_DELETE = :KB_DELETE "
+            + "AND (KB_DELETE = :KB_DELETE OR KB_DELETE IS NULL) "
             + "ORDER BY CD_MOKUTEKI ";
 
             DbCommand command = this.Connection.CreateCommand();
