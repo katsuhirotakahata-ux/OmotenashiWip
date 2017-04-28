@@ -411,7 +411,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店予定情報を取得
                         Log.Info("来店予定情報取得 開始");
 
-                        List<ReservationModel> resInfoListAll = l0ServiceContext.Reservation.GetReservationList(
+                        List<ReservationModel> resInfoListAll = l0ServiceContext.Reservation.GetReservationListForUke(
                                 CdKaisya,
                                 CdTenpo,
                                 DateTime.Now.Date.ToString("yyyyMMdd"),

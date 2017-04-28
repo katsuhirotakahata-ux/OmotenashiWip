@@ -283,8 +283,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   , :DT_YOYAKU ");
                 sql.AppendLine("   , :TM_YOTEI ");
                 sql.AppendLine("   , :CD_MOKUTEKI ");
-                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
-                sql.AppendLine("   , (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI) ");
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, '99', NVL(SUBSTRB(TRIM(:MJ_MEM), 1, 20), (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI), (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI)) ");
+                sql.AppendLine("   , DECODE(:CD_MOKUTEKI, '99', NVL(SUBSTRB(TRIM(:MJ_MEM), 1, 20), (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI), (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = :CD_MOKUTEKI)) ");
                 sql.AppendLine("   , :MJ_MEM ");
                 sql.AppendLine("   , :CD_STATUS ");
                 sql.AppendLine("   , T1.CD_RTT ");
@@ -378,6 +378,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" UPDATE TVWL106T T1 ");
                 sql.AppendLine("    SET T1.MJ_MEM = :MJ_MEM ");
+                sql.AppendLine("      , T1.MJ_MOKUA = DECODE(T1.CD_MOKUTEKI, '99', NVL(SUBSTRB(TRIM(:MJ_MEM), 1, 20), (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = T1.CD_MOKUTEKI)), T1.MJ_MOKUA) ");
+                sql.AppendLine("      , T1.MJ_MOKUP = DECODE(T1.CD_MOKUTEKI, '99', NVL(SUBSTRB(TRIM(:MJ_MEM), 1, 20), (SELECT MJ_MOKUTEKI FROM TVWL221M T2 WHERE T2.CD_KAISYA = T1.CD_KAISYA AND T2.CD_TENPO = T1.CD_TENPO AND T2.CD_MOKUTEKI = T1.CD_MOKUTEKI)), T1.MJ_MOKUA) ");
                 sql.AppendLine("      , T1.DD_HKYOTEI = :DD_HKYOTEI ");
                 sql.AppendLine("      , T1.TM_HKYOTEI = :TM_HKYOTEI ");
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");

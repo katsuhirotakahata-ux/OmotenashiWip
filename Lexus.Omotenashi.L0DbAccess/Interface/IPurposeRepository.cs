@@ -78,10 +78,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void InsertReservation(ReservationDTO dto);
 
         /// <summary>
-        /// 来店予定の来店目的情報を更新します。
+        /// 来店予定の来店目的情報を更新します（予約）。
         /// </summary>
         /// <param name="dto">予約予定リストDTO</param>
         void UpdateReservationPurpose(ReservationDTO dto);
+
+        /// <summary>
+        /// 来店予定の来店目的情報を更新します（受付完了後）。
+        /// </summary>
+        /// <param name="dto"></param>
+        void UpdateReservationPurposeAfterComstore(ReservationDTO dto);
 
         /// <summary>
         /// 来店予定リストを論理削除します。
@@ -150,5 +156,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdYoyakuList">予約IDリスト</param>
         /// <returns>0:来店通知なし 1:来店通知あり</returns>
         string IsRelatedCdYoyaku(List<string> cdYoyakuList);
+
+        /// <summary>
+        /// 予約IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時刻</param>
+        /// <returns>予約IDリスト</returns>
+        List<decimal> GetYoyakuId(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei);
     }
 }

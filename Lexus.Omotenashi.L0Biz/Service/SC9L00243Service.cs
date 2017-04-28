@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
+using System.Linq;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -108,6 +109,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (reservationData.Rows.Count > 0)
             {
+                // 洗車来店が存在する ( = 洗車枠がとられていない = 待ち・外出未選択) の場合
+                // ※予約時は「洗車来店」、来店後の目的編集は「来店」となるため
+                //   「洗車来店」が存在するのは予約データのみ。
+                //   そのため、来店通知の目的コードは確認しない。
+                if (reservationData.Rows
+                    .Cast<DataRow>()
+                    .Select(row => GetTableRowData(row, "CD_UMOKUTEKI"))
+                    .Any(mokuteki => mokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit))
+                {
+                    // 待ち外出区分を空にする
+                    reservation.KbUmatigaisyutu = string.Empty;
+                }
 
                 bool waitOutViewFlg = false;
                 foreach (DataRow row in reservationData.Rows)

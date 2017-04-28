@@ -379,6 +379,10 @@ body {
   background-color: #000;
   color: #fff;
 }
+  .resultHead > div.resultMokuteki,
+  .resultHead > div.resultMatigaisyutsu {
+    cursor: pointer;
+  }
   .resultHead > div.resultRyuiGoyomei {
     line-height: 45px;
   }
@@ -463,6 +467,18 @@ body {
   font-size: 35px;
   font-weight: bold;
 }
+.expressDisable {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  color: #999;
+  margin-top: 6px;
+  font-size: 35px;
+  font-weight: bold;
+}
 .resultStart {
   width: 50%;
   height: 50%;
@@ -486,6 +502,7 @@ body {
   border-bottom-width: 2px;
   background-color: rgb(235, 235, 235);
   color: #000;
+  cursor: default;
   position: absolute;
 }
 
@@ -506,6 +523,10 @@ body {
 .filterDetail input {
   width: 20px;
   height: 20px;
+  cursor: pointer;
+}
+.filterDetail label {
+  cursor: pointer;
 }
 .filterButton {
   border-color: #aaa;
@@ -522,6 +543,7 @@ body {
   background-image: url("../image/button_blue.png");
   background-size: 100% 100%;
   color: #fff;
+  cursor: pointer;
   font-size: 22px;
 }
 .filterCancel {

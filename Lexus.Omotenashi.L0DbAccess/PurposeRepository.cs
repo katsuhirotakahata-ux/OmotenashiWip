@@ -450,7 +450,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店予定の来店目的情報を更新します。
+        /// 来店予定の来店目的情報を更新します（予約）。
         /// </summary>
         /// <param name="dto"></param>
         public void UpdateReservationPurpose(ReservationDTO dto)
@@ -490,6 +490,42 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店予定の来店目的情報を更新します（受付完了後）。
+        /// </summary>
+        /// <param name="dto"></param>
+        public void UpdateReservationPurposeAfterComstore(ReservationDTO dto)
+        {
+            string sql =
+                "UPDATE TVWL101T SET "
+              + " CD_MOKUTEKI = :CD_MOKUTEKI, "
+              + " MJ_MOKUA = :MJ_MOKUA, "
+              + " MJ_MOKUP = :MJ_MOKUP, "
+              + " DD_HKYOTEI = :DD_HKYOTEI, "
+              + " TM_HKYOTEI = :TM_HKYOTEI, "
+              + " MJ_MEM = :MJ_MEM, "
+              + " KB_EXTBIRTH = :KB_EXTBIRTH, "
+              + " DT_KOSIN = SYSDATE, "
+              + " CD_KSNSYA = :CD_KSNSYA, "
+              + " CD_KSNKINO = :CD_KSNKINO "
+              + "WHERE CD_YOYAKU = :CD_YOYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_MOKUTEKI", dto.CdMokuteki ?? string.Empty);
+            command.Add(":MJ_MOKUA", dto.MjMokua ?? string.Empty);
+            command.Add(":MJ_MOKUP", dto.MjMokup ?? string.Empty);
+            command.Add(":DD_HKYOTEI", dto.DdHkyotei ?? string.Empty);
+            command.Add(":TM_HKYOTEI", dto.TmHkyotei ?? string.Empty);
+            command.Add(":MJ_MEM", dto.MjMem ?? string.Empty);
+            command.Add(":KB_EXTBIRTH", dto.KbExtbirth ?? string.Empty);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_YOYAKU", dto.CdYoyaku);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
         /// 来店予定リストを論理削除します。
         /// </summary>
         /// <param name="dto">予約予定リストDTO</param>
@@ -499,8 +535,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 StringBuilder sql = new StringBuilder();
                 sql.Append("UPDATE TVWL101T SET ");
-                sql.Append(" DT_YOYAKU = :DT_YOYAKU, ");
-                sql.Append(" TM_YOTEI = :TM_YOTEI, ");
                 sql.Append(" KB_DELETE = :KB_DELETE, ");
                 sql.Append(" DT_KOSIN = SYSDATE, ");
                 sql.Append(" CD_KSNSYA = :CD_KSNSYA, ");
@@ -509,8 +543,6 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 command.CommandText = sql.ToString();
 
-                command.Add(":DT_YOYAKU", dto.DtYoyaku ?? string.Empty);
-                command.Add(":TM_YOTEI", dto.TmYotei ?? string.Empty);
                 command.Add(":KB_DELETE", dto.KbDelete);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
@@ -791,6 +823,55 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 予約IDを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="dtYoyaku">予約年月日</param>
+        /// <param name="tmYotei">予約時刻</param>
+        /// <returns>予約IDリスト</returns>
+        public List<decimal> GetYoyakuId(string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string dtYoyaku, string tmYotei)
+        {
+            List<decimal> list = new List<decimal>();
+
+            StringBuilder sql = new StringBuilder();
+            sql.Append("SELECT CD_YOYAKU ");
+            sql.Append("FROM TVWL101T ");
+            sql.Append("WHERE CD_KAISYA = :CD_KAISYA ");
+            sql.Append("  AND CD_TENPO = :CD_TENPO ");
+            sql.Append("  AND DT_YOYAKU = :DT_YOYAKU ");
+            sql.Append("  AND TM_YOTEI = :TM_YOTEI ");
+            sql.Append("  AND CD_VCL = :CD_VCL ");
+            sql.Append("  AND CD_CSTMR = :CD_CSTMR ");
+            sql.Append("  AND KB_DELETE = :KB_DELETE ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":DT_YOYAKU", dtYoyaku);
+            command.Add(":TM_YOTEI", tmYotei);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":KB_DELETE", L1Constant.TVWL101TConst.KB_DELETE.UnDelete);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    list.Add(decimal.Parse(row["CD_YOYAKU"].ToString()));
+                }
+            }
+
+            return list;
         }
     }
 }

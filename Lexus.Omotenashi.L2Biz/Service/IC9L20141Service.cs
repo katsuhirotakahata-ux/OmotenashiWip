@@ -404,15 +404,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     }
                 }
 
-                //来店通知情報を登録
-                ret = this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
-                            dto.CdCstmr, dto.CdVcl, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+                // 来店目的の登録
+                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit),
+                    dto.CdCstmr, dto.CdVcl, string.Empty, string.Empty, xmlData.Detail.KbGaisyutu,
+                    xmlData.Detail.DdModori, xmlData.Detail.TmModori);
 
                 // 対象0件の場合
                 if (ret == 0)
                 {
-                    throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
+                    throw new WebServiceException("5001", "排他チェックエラー");
                 }
+
+                //来店通知情報を登録
+                ret = this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
+                            dto.CdCstmr, dto.CdVcl, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
 
                 // その他ご用命情報の登録
                 if (!string.IsNullOrWhiteSpace(xmlData.Detail.CdSntagyme))
