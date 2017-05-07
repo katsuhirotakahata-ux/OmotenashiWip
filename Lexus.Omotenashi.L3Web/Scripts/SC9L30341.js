@@ -476,7 +476,7 @@ var app = {
             var targetIndex;
 
             for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
-                if (L30341Model.SelectVisitors[i].cdRtt) { targetIndex =  i ; }    
+                if (L30341Model.SelectVisitors[i].cdRtt == rtt) { targetIndex =  i ; }    
             }
 
             L30341Model.SelectVisitors.splice(targetIndex, 1);
