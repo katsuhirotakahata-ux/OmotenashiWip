@@ -711,8 +711,8 @@ var app = {
         //------------------------------
         OnClickReturn: function (self) {
 
-            // 外出戻時間       TODO: デフォルト値について
-            var p = L30341Biz.openReturnTimeInputDlg(new Date());
+            // 外出戻時間
+            var p = L30341Biz.openReturnTimeInputDlg(new Date(Date.parse($(self).attr("data-dt"))));
 
             p.done(function () {
                 if (ProcessingFlg == false) {
