@@ -46,8 +46,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
         #endregion
 
-        #region メソッド
-
+        #region スタッフリスト
         #endregion
+
+        #region SC応対
+        #endregion
+
+        #region スタッフスケジュール
+        #endregion
+
     }
 }

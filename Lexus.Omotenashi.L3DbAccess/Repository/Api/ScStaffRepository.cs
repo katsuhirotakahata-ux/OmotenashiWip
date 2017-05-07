@@ -1,9 +1,13 @@
 ﻿using System;
+using System.Text;
 using System.Data;
 using System.Data.Common;
+using System.Collections.Generic;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
+
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.ScStaff;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository.Api;
 
@@ -34,6 +38,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             : base(context)
         {
         }
+
+        #region スタッフリスト
+        #endregion
+
+        #region SC応対
+        #endregion
+
+        #region スタッフスケジュール
+        #endregion
 
     }
 }
