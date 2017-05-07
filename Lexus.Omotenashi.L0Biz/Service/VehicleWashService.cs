@@ -742,7 +742,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 FgExpress = row.CstmrInfo.FgExpress
             }).ToList();
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         /// <summary>
@@ -809,7 +809,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 FgExpress = row.CstmrInfo.FgExpress
             }).ToList();
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         /// <summary>
@@ -902,7 +902,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 wipeEndTime = row.wipeEndTime
             }).ToList();
             //return list.ToList();
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
         #endregion
 
