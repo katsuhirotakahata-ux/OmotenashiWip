@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_MODIFY_USER = 4210,
             /// <summary>
-            /// 通知ID:4240  本人変更
+            /// 通知ID:4240  受付詳細情報変更通知
             /// </summary>
             VISITOR_MODIFY_PERSON = 4240,
             /// <summary>
