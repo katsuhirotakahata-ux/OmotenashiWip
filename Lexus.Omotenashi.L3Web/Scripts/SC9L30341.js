@@ -312,19 +312,22 @@ var app = {
 
                     // 戻時間タップ時
                     $('.disptimes .returntime').on("click", function (e) {
-                        L30341Biz.OnClickReturn();
+                        L30341Biz.OnClickReturn(this);
+                        L30341Biz.isVisitorSelected(this);
                         e.stopPropagation();
                     });
 
                     //カギタップ時
                     $(".keypass input[type='checkBox']").on("click", function (e) {
                         L30341Biz.OnChangeKey(this);
+                        L30341Biz.isVisitorSelected(this);
                         e.stopPropagation();
                     });
 
                     //備考欄をクリック
                     $(".noteText").on("click", function (e) {
                         L30341Biz.ClickNote(this);
+                        L30341Biz.isVisitorSelected(this);
                         e.stopPropagation();
                     });
 
@@ -334,7 +337,7 @@ var app = {
                     // 外出客リストクリック時
                     $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
 
-                    L30341Biz.CheckSelectedRow();
+                    L30341Biz.CheckSelectedRows();
 
                     console.log("fn2");
                 })
@@ -706,17 +709,18 @@ var app = {
         //------------------------------
         //戻時間　クリック処理
         //------------------------------
-        OnClickReturn: function (e) {
+        OnClickReturn: function (self) {
 
-            // 外出戻時間
-            var p = L30341Biz.openReturnTimeInputDlg(new Date())
+            // 外出戻時間       TODO: デフォルト値について
+            var p = L30341Biz.openReturnTimeInputDlg(new Date());
+
             p.done(function () {
                 if (ProcessingFlg == false) {
                     // 更新処理が行われていない時
                     // 戻時間更新処理
                     ProcessingFlg = true;
 
-                    var d = L30341Biz.UpdateReturnDate(L30341Model.SelectVisitor.cdRtt, L30341Model.ReturnDate);
+                    var d = L30341Biz.UpdateReturnDate($(self).closest("tr").attr("rttid"), L30341Model.ReturnDate);
 
                     d.done(function (ret) {
                         $.when(
@@ -733,7 +737,7 @@ var app = {
 
                         // エラー処理
                         Common.errorLog('外出戻処理API失敗');
-                        L3Common.ErrDailog(L30341Model.ErrMsg[0] + response);
+                        L3Common.ErrDailog(L30341Model.ErrMsg[4] + response);
                     });
 
                     // 成功・失敗時に
@@ -765,7 +769,7 @@ var app = {
                 // 鍵区分(00: 無、01: 預かり)
                 var kbKey;
 
-                if ($(self).prop('checked')) {
+                if ($(self).prop("checked")) {
                     // チェックがされた時
                     kbKey = "01";
                 }
@@ -890,6 +894,19 @@ var app = {
                 L3Common.ErrDailog("更新処理中2");
 
                 //
+            }
+        },
+
+        //------------------------------
+        // 操作行未選択時選択処理
+        //------------------------------
+        isVisitorSelected: function (self) {
+            var $parentRow = $(self).closest("tr");
+            var rttid = $(self).closest("tr").attr("rttid");
+            if (!L30341Biz.isSelectVisitor(rttid)) {
+                L30341Biz.addSelectVisitor($parentRow);
+                L30341Biz.tr_click($parentRow);
+                L30341Biz.changeButtons();
             }
         },
 
@@ -1129,7 +1146,13 @@ var app = {
                 $(val).children("option[value='" + $parent.attr("data-area") + "']").attr("selected", "selected");
             });
 
-            // ロケタップ時の関数設定
+            //ロケタップ時処理
+            $('.locationinfo select').on("click", function (e) {
+                L30341Biz.isVisitorSelected(this);
+                e.stopPropagation();
+            });
+
+            // ロケ変更時処理
             $(".locationinfo select").change(function () { L30341Biz.OnChangeLocation(this); });
         },
 
@@ -1137,9 +1160,14 @@ var app = {
          * 選択済み項目確認処理
          * 
          */
-        CheckSelectedRow: function () {
-            if (L30341Model.SelectVisitor.cdRtt) {
-                L30341Biz.tr_click($("tr[rttid='" + L30341Model.SelectVisitor.cdRtt + "']"));
+        CheckSelectedRows: function () {
+            //選択済み客のリストをキャッシュ
+            var selectVisitors = L30341Model.SelectVisitors;
+            for (var i = 0; i < selectVisitors.length; i++) {
+                var currentData = selectVisitors[i];
+                if (currentData.cdRtt) {
+                    L30341Biz.tr_click($("tr[rttid='" + currentData.cdRtt + "']"));
+                }
             }
         },
 
@@ -1260,7 +1288,7 @@ $(function () {
         //詳細ボタン
         //------------------------------
         $('#shosai').on("click", function () {
-            L30341Biz.dispVisitorDetail(L30341Model.Setting.CdKaisya, L30341Model.Setting.CdTenpo, L30341Model.SelectVisitor.cdRtt, L30341Model.SelectVisitor.chipNo);
+            L30341Biz.dispVisitorDetail(L30341Model.Setting.CdKaisya, L30341Model.Setting.CdTenpo, L30341Model.SelectVisitors[0].cdRtt, L30341Model.SelectVisitors[0].chipNo);
         });
 
         // ボタン非活性

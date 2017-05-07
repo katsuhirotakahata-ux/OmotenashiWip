@@ -162,10 +162,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string CdTFloor { get; set; }
 
         /// <summary>
-        /// 鍵ステータス
+        /// 鍵区分(00: なし、　01: 預かり)
         /// </summary>
-        [Column("FL_KAGI")]
-        public string FlKagi { get; set; }
+        [Column("KB_VEKEY")]
+        public string KbVekey { get; set; }
 
         /// <summary>
         /// 駐車エリアコード

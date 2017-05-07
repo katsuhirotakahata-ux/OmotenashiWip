@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L306T.CD_PAREA    AS CD_PAREA                        -- 駐車エリアコード
                          --, L306M.MJ_PANAMEP    AS MJ_PANAMEP                    -- 駐車場名称(PC表示名称)
                          , NULL    AS MJ_PANAMEP                                -- 駐車場名称(PC表示名称)
-                         , NULL    AS FL_KAGI                                   -- 鍵ステータス
+                         , L306T.KB_VEKEY    KB_VEKEY                                   -- 鍵ステータス
                          , NULL    AS MJ_BIKO                                   -- 備考
 
                       FROM TVWL240V L240V

@@ -168,9 +168,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string flgTien { get; set; }
 
             /// <summary>
-            /// 鍵ステータス
+            /// 鍵区分
             /// </summary>
-            public string FlKagi { get; set; }
+            public string KbVekey { get; set; }
 
             /// <summary>
             /// 駐車エリアコード
@@ -257,15 +257,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE)    ? "1"
                                        : "0";
 
-                    data.FlKagi     = visitor.FlKagi;
+                    data.KbVekey    = visitor.KbVekey;
                     data.CdPArea    = visitor.CdPArea;
                     data.MjPArea    = visitor.MjPArea;
                     data.MjBiko     = visitor.MjBiko;
-
-#if true
-                    data.FlKagi = "1";
-                    data.MjBiko = "GWは楽しい事が有りますように";
-#endif
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
