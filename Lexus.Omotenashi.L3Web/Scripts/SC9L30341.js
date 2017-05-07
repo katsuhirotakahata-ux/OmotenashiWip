@@ -524,35 +524,6 @@ var app = {
             L3Common.LoadComplete();
         },
 
-
-        //------------------------------
-        // ボタン活性・非活性切り替え処理
-        //------------------------------
-        changeButtons: function () {
-
-            //選択数によってボタンの活性・非活性を切り替え
-            switch (L30341Model.SelectVisitors.length) {
-                case 0:
-                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-                    $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
-                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
-                    break;
-
-                case 1:
-                    $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
-                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
-                    $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
-                    break;
-
-                default:
-                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
-                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
-                    break;
-
-            }
-        },
-
         //------------------------------
         // 詳細画面の登録ボタンが押された時の処理
         //------------------------------
@@ -572,13 +543,18 @@ var app = {
         //------------------------------
         detailReStart: function () {
 
-            // お客様情報取得
-            L30341Biz.GetData();
+            $.when(
+                // リスト再取得
+                L30341Biz.GetData()
+            ).done(function () {
+                //セレクトボックス生成処理
+                L30341Biz.CreateLocationSelect();
+            }).fail(function () {
+
+            });
 
             // ボタン非活性(画像切替)
-            $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-            $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
-            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+            L30341Biz.changeButtons();
 
             // キューをクリアする
             gPushQueue.queueClear();
@@ -959,7 +935,7 @@ var app = {
             });
 
             //選択顧客データクリア
-            L30341Biz.ClearVisitorsData();
+            L30341Biz.ClearSelectData();
         },
 
         /**
@@ -1096,9 +1072,14 @@ var app = {
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
             });
+
+            //選択顧客データクリア
+            L30341Biz.ClearSelectData();
         },
 
+        //------------------------------
         //備考欄クリック時処理
+        //------------------------------
         ClickNote: function (self) {
             $(self).addClass("dispNone");
             var $textArea = $(self).next(".noteInput");
@@ -1107,7 +1088,9 @@ var app = {
 
         },
 
+        //------------------------------
         //備考入力後処理
+        //------------------------------
         InputNote: function () {
             $(this).addClass("dispNone");
             var $dispArea = $(this).prev(".noteText");
@@ -1118,7 +1101,6 @@ var app = {
             L30341Biz.OnChangeBiko(this);
 
         },
-
 
         /**
          * ロケセレクトボックス生成
@@ -1156,6 +1138,34 @@ var app = {
             $(".locationinfo select").change(function () { L30341Biz.OnChangeLocation(this); });
         },
 
+        //------------------------------
+        // ボタン活性・非活性切り替え処理
+        //------------------------------
+        changeButtons: function () {
+
+            //選択数によってボタンの活性・非活性を切り替え
+            switch (L30341Model.SelectVisitors.length) {
+                case 0:
+                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
+                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    break;
+
+                case 1:
+                    $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
+                    $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                    break;
+
+                default:
+                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
+                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    break;
+
+            }
+        },
+
         /**
          * 選択済み項目確認処理
          * 
@@ -1174,7 +1184,7 @@ var app = {
         /**
          * 選択顧客データ初期化
          */
-        ClearVisitorsData: function () {
+        ClearSelectData: function () {
             L30341Model.SelectVisitors = [];
         },
 
@@ -1289,6 +1299,7 @@ $(function () {
         //------------------------------
         $('#shosai').on("click", function () {
             L30341Biz.dispVisitorDetail(L30341Model.Setting.CdKaisya, L30341Model.Setting.CdTenpo, L30341Model.SelectVisitors[0].cdRtt, L30341Model.SelectVisitors[0].chipNo);
+            
         });
 
         // ボタン非活性
