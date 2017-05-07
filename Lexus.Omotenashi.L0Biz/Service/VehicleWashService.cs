@@ -119,7 +119,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public enum ReservErr
         {
             OK = 0,
-            FreeReservErr = 1
+            FreeReservErr = 1,
+            ExpressReservErr = 2,
         }
 
         /// <summary>
@@ -411,7 +412,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int GetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
         {
 
-            //StringBuilder start = crtStartLog(dateStr, mode, targetList);
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, rttId:{2}, cdVcl:{3}", cdKaisya, cdTenpo, rttId, cdVcl));
 
             string targetDate = DateTime.Now.ToWashPlan();
             DateTime targetDateTime = DateTime.Now;
@@ -429,23 +431,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<TimeTable> timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, targetDate);
 
             // 現在時刻以降で最初の時間枠を取得する
-            var workTime = timeTable.Where(t => t.Param.TmWashHour >= targetDateTime.Hour).OrderBy(t => t.Param.TmWashHour).SelectMany(t => t.Schedule.ToList()).First(t => t.StartTime > targetDateTime);
-            endTime = workTime.EndTime;
-            //var workTime2 = workTime1.First(t => t.StartTime > targetDateTime);
-             
-            // 現在時刻以降で最初の時間枠を取得する
-            if (timeTable.Exists(t => t.Param.TmWashHour == targetDateTime.Hour))
+            var workTime = timeTable.Where(t => t.Param.TmWashHour >= targetDateTime.Hour);
+            if (workTime.Any() && timeTable.SelectMany(t => t.Schedule).Where(t => t.StartTime > targetDateTime).OrderBy(t => t.StartTime).Count() > 0)
             {
-                foreach (var s in timeTable.Single(t => t.Param.TmWashHour == targetDateTime.Hour).Schedule)
-                {
-                    // 作業開始時間が現在時刻より後か？
-                    if (s.StartTime > targetDateTime)
-                    {
-                        // 時間枠の決定
-                        endTime = s.EndTime;
-                        break;
-                    }
-                }
+                endTime = timeTable.SelectMany(t => t.Schedule).Where(t => t.StartTime > targetDateTime).OrderBy(t => t.StartTime).First().EndTime;
+            } 
+            else 
+            {
+                endTime = timeTable.SelectMany(t => t.Schedule).Last().EndTime;
             }
             
             // 予約IDを取得する
@@ -463,13 +456,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sData.RttId = rttId;
             sData.dtSetExpress = targetDateTime;
 
-            // 特急枠（無料枠）の取得
+            // 特急枠の取得
             int res = SetFreeReservWash(sData, true);
             if (res != 0)
-                return (int)ReservErr.FreeReservErr;
+                return (int)ReservErr.ExpressReservErr;
 
-            // 洗車計画の再紐づけ
-            var ret = SetVehicleWashPlanLink(cdKaisya, cdTenpo, rttId, cdVcl, true);
+            // 洗車計画の紐づけ
+            int ret = SetVehicleWashPlanLink(cdKaisya, cdTenpo, rttId, cdVcl, true);
+            if (ret != 0)
+                return (int)ret;
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return result;
         }
@@ -1527,7 +1524,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dto.KbScSupport = (fl_express) ? L3Constant.DB.KB_SCSUPPORT.NECESSARY : L3Constant.DB.KB_SCSUPPORT.NONE;
             dto.DtWorkComp = setData.WashEndTime;
             dto.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
-            dto.dtSetExpr = setData.dtSetExpress;    //
+            dto.dtSetExpr = (fl_express) ? setData.dtSetExpress : null;    //
 
             // 洗車予約を登録確認
             if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
