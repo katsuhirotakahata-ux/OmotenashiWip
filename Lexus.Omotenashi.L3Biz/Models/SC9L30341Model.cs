@@ -77,6 +77,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string DtUModori { get; set; }
 
+            
+            /// <summary>
+            /// 戻り年月日(画面保持用データ)
+            /// </summary>
+            public string DtUModoriFull { get; set; }
+
             /// <summary>
             /// 使用者名漢字
             /// </summary>
@@ -183,7 +189,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string MjPArea { get; set; }
 
 
-
             /// <summary>
             /// 備考
             /// </summary>
@@ -229,6 +234,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.DtUModori    = DtUmotoriWork == null ? ""
                                       : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) ? DTUmotori.ToString("H:mm")
                                       : DTUmotori.ToString("M/dd");
+                    data.DtUModoriFull = DtUmotoriWork == null ? ""
+                                       : DTUmotori.ToString();
                     data.KnSiyosei    = visitor.KnSiyosei;
                     data.KnSiyomei    = visitor.KnSiyomei;
                     data.KjSiyo       = visitor.KjSiyo;
