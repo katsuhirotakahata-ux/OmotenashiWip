@@ -747,6 +747,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     NO_WORKACT,                                   ");
             sb.AppendLine("     DD_WASHPLAN,                                  ");
             sb.AppendLine("     NO_WASH,                                      ");
+            sb.AppendLine("     KB_VEKEY,                                     ");
             sb.AppendLine("     DT_SAKUSEI,                                   ");
             sb.AppendLine("     DT_KOSIN,                                     ");
             sb.AppendLine("     CD_SKSISYA,                                   ");
@@ -772,6 +773,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     :NO_WORKACT,                                  ");
             sb.AppendLine("     :DD_WASHPLAN,                                 ");
             sb.AppendLine("     :NO_WASH,                                     ");
+            sb.AppendLine("     :KB_VEKEY,                                    ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
             sb.AppendLine("     :USER_ID,                                     ");
@@ -794,6 +796,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":NO_WORKACT", carWashDTO.noWorkact);
                 cmd.Add(":DD_WASHPLAN", carWashDTO.ddWashplan ?? DBNull.Value.ToString());
                 cmd.Add(":NO_WASH", carWashDTO.noWash.ToString() ?? DBNull.Value.ToString());
+                cmd.Add(":KB_VEKEY", L3Constant.DB.KB_VEKEY.NONE);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
 
@@ -830,6 +833,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   NO_WORKACT  = :NO_WORKACT,                       ");
             sb.AppendLine("   DD_WASHPLAN = :DD_WASHPLAN,                      ");
             sb.AppendLine("   NO_WASH     = :NO_WASH,                          ");
+            sb.AppendLine("   KB_VEKEY    = :KB_VEKEY,                         ");
             sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
             sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
             sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
@@ -859,6 +863,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":DD_WASHPLAN", DBNull.Value.ToString());
                     cmd.Add(":NO_WASH", DBNull.Value.ToString());
                 }
+                cmd.Add(":KB_VEKEY", L3Constant.DB.KB_VEKEY.NONE);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
 
