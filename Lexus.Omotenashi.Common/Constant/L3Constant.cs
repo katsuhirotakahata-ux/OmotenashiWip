@@ -1189,6 +1189,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string OUT = "1";
             }
             #endregion
+
+            #region カギ区分
+            public static class KB_VEKEY
+            {
+                /// <summary>
+                /// 無し
+                /// </summary>
+                public const string NONE = "00";
+
+                /// <summary>
+                /// 預り
+                /// </summary>
+                public const string KEEP = "01";
+            }
+            #endregion
         }
 
         public static class DB_SMB
