@@ -36,5 +36,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <returns></returns>
         SC9L30341_TENPO_OUT_DTO GetReturnTAreaCd(string kaisyaCd, string tenpoCd, string returnTAreaCd);
 
+        /// <summary>
+        /// カギ、駐車エリアコード更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        int UpdateVehicleData(string kaisyaCd, string tenpoCd, string rttId, int updateClm, string param);
+
     }
 }

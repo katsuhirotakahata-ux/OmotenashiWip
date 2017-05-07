@@ -72,5 +72,20 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// </summary>
         /// <returns></returns>
         OutTAreaCode GetOutTenpo(CommonParameter cp);
+
+
+        /// <summary>
+        /// 駐車エリアマスタの取得
+        /// </summary>
+        /// <returns></returns>
+        List<PAreaMasterCode> GetPAreaMaster(CommonParameter cp);
+
+        /// <summary>
+        /// カギ、駐車エリアコード更新
+        /// </summary>
+        /// <returns></returns>
+        int UpdateVehicleData(CommonParameter cp, string rttId, int updateClm, string param);
+
+
     }
 }

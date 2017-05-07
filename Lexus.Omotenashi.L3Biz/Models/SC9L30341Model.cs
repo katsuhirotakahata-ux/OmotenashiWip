@@ -68,6 +68,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public decimal CdCstmr { get; set; }
 
             /// <summary>
+            /// 来店時間（ゲートカメラ検知時間）
+            /// </summary>
+            public string DtKenti { get; set; }
+
+            /// <summary>
             /// 戻り年月日
             /// </summary>
             public string DtUModori { get; set; }
@@ -161,6 +166,28 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 遅延ﾌﾗｸﾞ
             /// </summary>
             public string flgTien { get; set; }
+
+            /// <summary>
+            /// 鍵ステータス
+            /// </summary>
+            public string FlKagi { get; set; }
+
+            /// <summary>
+            /// 駐車エリアコード
+            /// </summary>
+            public string CdPArea { get; set; }
+
+            /// <summary>
+            /// 駐車場名称(PC表示名称)
+            /// </summary>
+            public string MjPArea { get; set; }
+
+
+
+            /// <summary>
+            /// 備考
+            /// </summary>
+            public string MjBiko { get; set; }
         }
 
         /// <summary>
@@ -196,6 +223,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt        = visitor.CdRtt;
                     data.NoRchip      = visitor.NoRchip;
                     data.CdCstmr      = visitor.CdCstmr;
+                    data.DtKenti      = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
+                                      : visitor.DtKenti.ToString("M/dd");
 
                     data.DtUModori    = DtUmotoriWork == null ? ""
                                       : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) ? DTUmotori.ToString("H:mm")
@@ -228,9 +257,15 @@ namespace Lexus.Omotenashi.L3Biz.Models
                                        : (DtHYotei < DateTime.Now) && (visitor.CdUmokuteki == CD_MOKUTEKI.WASH) && (visitor.CdWashStts != CD_WIPESTAT.COMPLETE)    ? "1"
                                        : "0";
 
-                    data.MjSttsWork    = !string.IsNullOrEmpty(data.MjSttsWork) ? data.MjSttsWork : "-";
+                    data.FlKagi     = visitor.FlKagi;
+                    data.CdPArea    = visitor.CdPArea;
+                    data.MjPArea    = visitor.MjPArea;
+                    data.MjBiko     = visitor.MjBiko;
 
-
+#if true
+                    data.FlKagi = "1";
+                    data.MjBiko = "GWは楽しい事が有りますように";
+#endif
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();
@@ -256,5 +291,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string CdTFloor { get; set; }
     }
 
+    /// <summary>
+    /// ロケ情報マスタ取得
+    /// </summary>
+    public class PAreaMasterCode
+    {
+        /// <summary>
+        /// 駐車エリアコード
+        /// </summary>
+        public string CdPArea { get; set; }
 
+        /// <summary>
+        /// 駐車エリア名称
+        /// </summary>
+        public string MjPArea { get; set; }
+    }
 }

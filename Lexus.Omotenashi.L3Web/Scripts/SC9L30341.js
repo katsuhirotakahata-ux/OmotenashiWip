@@ -44,11 +44,10 @@ var app = {
 
                 log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
 
-                switch (elm.id)
-                {
+                switch (elm.id) {
                     case 4030:  // 人エリア移動
                         if (L3Common.isNullOrEmpty(elm.para.movePrevTenpoFloor) == true ||
-                            L3Common.isNullOrEmpty(elm.para.moveNextTenpoFloor) == true ) {
+                            L3Common.isNullOrEmpty(elm.para.moveNextTenpoFloor) == true) {
                             return;
                         }
 
@@ -57,8 +56,15 @@ var app = {
 
                         if (orgTFloor == L30341Model.Setting.CdOutTenpoFloor ||
                             dstTFloor == L30341Model.Setting.CdOutTenpoFloor) {
-                            // リスト再取得
-                            L30341Biz.GetData();
+                            $.when(
+                                // リスト再取得
+                                L30341Biz.GetData()
+                            ).done(function () {
+                                //セレクトボックス生成処理
+                                L30341Biz.CreateLocationSelect();
+                            }).fail(function () {
+
+                            });
                         }
 
                         L30336.load()
@@ -73,8 +79,15 @@ var app = {
                         if (elm.para.operationKbn == "0") {
                             // 退店登録
                             if (elm.para.chipKb == "1") {
-                                // リスト再取得
-                                L30341Biz.GetData();
+                                $.when(
+                                    // リスト再取得
+                                    L30341Biz.GetData()
+                                ).done(function () {
+                                    //セレクトボックス生成処理
+                                    L30341Biz.CreateLocationSelect();
+                                }).fail(function () {
+
+                                });
                             }
                         }
 
@@ -88,8 +101,15 @@ var app = {
                         }
                         var tFloor = elm.para.tFloorCd;
                         if (tFloor == L30341Model.Setting.CdOutTenpoFloor) {
-                            // リスト再取得
-                            L30341Biz.GetData();
+                            $.when(
+                                // リスト再取得
+                                L30341Biz.GetData()
+                            ).done(function () {
+                                //セレクトボックス生成処理
+                                L30341Biz.CreateLocationSelect();
+                            }).fail(function () {
+
+                            });
                         }
 
                         L30336.load()
@@ -106,8 +126,15 @@ var app = {
                     case 3450:  // 拭上待ち
                     case 3440:  // 拭上中
                     case 3460:  // 拭上完了
+                        $.when(
+                            // リスト再取得
+                            L30341Biz.GetData()
+                        ).done(function () {
+                            //セレクトボックス生成処理
+                            L30341Biz.CreateLocationSelect();
+                        }).fail(function () {
 
-                        L30341Biz.GetData();
+                        });
                         break;
                 }
             })
@@ -128,7 +155,13 @@ var app = {
          * 画面名
          */
         POPUP: 'SC9L30341',
-    }
+
+        /**
+         * 更新対象区分
+         */
+        UPDATE_KEY:     0,      //鍵区分
+        UPDATE_PAERA:   1     //駐車エリア
+    },
 
     /////////
     // 画面データモデル
@@ -147,10 +180,13 @@ var app = {
                 NofityNo: "",
                 Detail: "",
                 GetFreeWash: "",
-                CancelWash:"",
+                CancelWash: "",
                 RegistOutSide: "",
                 SetMoveVisitor: "",
                 GetOutTenpo: "",
+                GetPAreaMaster: "",
+                UpdateReturnDate: "",
+                UpdateVehicleData: "",
             },
 
             /**
@@ -168,8 +204,15 @@ var app = {
             /**
              * 外出フロアコード
              */
-            CdOutTenpoFloor: ''
-
+            CdOutTenpoFloor: '',
+            /**
+             * リフレッシュ間隔(分)
+             */
+            AutoRefreshInerval: '10',
+            /**
+             * リフレッシュタイマー(本体)
+             */
+            _autoRefreshTimer: null
 
         },
 
@@ -183,7 +226,13 @@ var app = {
          */
         NofityNo: {},
 
-        /** 外出者情報
+        /**
+         * 外出者情報
+         * 
+         */
+        SelectVisitors: [],
+
+        /** 外出者情報(個人)
         * @classdesc 外出者情報
         */
         SelectVisitor:{
@@ -214,7 +263,21 @@ var app = {
             tFloorShokiCd: '',
         },
 
-    }
+        /** ロケマスタ情報
+         * 
+         */
+        Location: {},
+
+        /** 外出戻時間
+         * @type {string, string}
+         */
+        ReturnDate: '',
+
+        /** 更新処理中フラグ
+         * @type {string, string}
+         */
+        ProcessingFlg: '',
+    },
 
 
     /////////
@@ -228,25 +291,86 @@ var app = {
         //--------------------------------
         GetData: function () {
 
+            var dfd = $.Deferred();
+
             //初期データ取得
             L3Common.get(L30341Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
                 function (response) {
 
-                    if (response != "" && !L3Common.isNullOrEmpty(response))
-                    {
+                    if (response != "" && !L3Common.isNullOrEmpty(response)) {
                         var updateTag = null;
                         updateTag = $("#chip-customer-info-board-listbox");
 
                         updateTag.html(response);
+
+                        dfd.resolve(response);
                     }
-                    else
-                    {
+                    else {
                         Common.errorLog("GetData 失敗");
+                        dfd.reject();
                     }
 
+                    // 戻時間タップ時
+                    $('.disptimes .returntime').on("click", function (e) {
+                        L30341Biz.OnClickReturn();
+                        e.stopPropagation();
+                    });
+
+                    //カギタップ時
+                    $(".keypass input[type='checkBox']").on("click", function (e) {
+                        L30341Biz.OnChangeKey(this);
+                        e.stopPropagation();
+                    });
+
+                    //備考欄をクリック
+                    $(".noteText").on("click", function (e) {
+                        L30341Biz.ClickNote(this);
+                        e.stopPropagation();
+                    });
+
+                    //備考を入力後
+                    $(".noteInput").blur(L30341Biz.InputNote);
+
+                    // 外出客リストクリック時
                     $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
+
+                    L30341Biz.CheckSelectedRow();
+
+                    console.log("fn2");
                 })
 
+            return dfd.promise();
+
+        },
+
+        //--------------------------------
+        // ロケーション取得
+        //--------------------------------
+        GetPAreaMaster: function () {
+
+            var dfd = $.Deferred();
+
+            L3Common.post(L30341Model.Setting.Action.GetPAreaMaster,
+                {
+                },
+                function (response) {
+
+                    if (response != "" && !L3Common.isNullOrEmpty(response)) {
+
+                        // フロアを更新
+                        L30341Model.Location = response;
+
+                        dfd.resolve(response);
+
+                    }
+                    else {
+                        Common.errorLog("GetPAreaMaster 失敗");
+                        dfd.reject();
+                    }
+
+                });
+
+            return dfd.promise();
         },
 
         //--------------------------------
@@ -261,7 +385,7 @@ var app = {
 
                     // 外出エリアの店内エリアコードとフロアコードを取得
                     if (response != "" && !L3Common.isNullOrEmpty(response)) {
-                        if( !L3Common.isNullOrEmpty(response.CdTArea)) {
+                        if (!L3Common.isNullOrEmpty(response.CdTArea)) {
                             L30341Model.Setting.CdOutTenpoArea = response.CdTArea;
                         }
                         if (!L3Common.isNullOrEmpty(response.CdTFloor)) {
@@ -274,24 +398,100 @@ var app = {
                 })
         },
 
+        //--------------------------------
+        // 自動リフレッシュ
+        //--------------------------------
+        toggleAutoRefresh: function () {
+            if (L30341Model._autoRefreshTimer == null) {
+                setInterval(function () {
+                    $.when(
+                        // リスト再取得
+                        L30341Biz.GetData()
+                    ).done(function () {
+                        //セレクトボックス生成処理
+                        L30341Biz.CreateLocationSelect();
+                    }).fail(function () {
+
+                    });
+                    L30336.load();
+                }, L30341Model.Setting.AutoRefreshInerval * 60 * 1000);
+            }
+            else {
+                clearInterval(L30341Model._autoRefreshTimer);
+                L30341Model._autoRefreshTimer = null;
+            }
+        },
+
         //------------------------------
         //外出リスト　クリック処理
         //------------------------------
         onclickList: function (e) {
 
             L30341Biz.tr_default("#resultTblDetail");
-            L30341Biz.tr_click($(this));
-            L30341Model.SelectVisitor.cdRtt = $(this).attr("rttid");
-            L30341Model.SelectVisitor.chipNo = $(this).attr("chipNo");
-            L30341Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
-            L30341Model.SelectVisitor.tAreaShokiCd = $(this).attr("tAreaShokiCd");
-            L30341Model.SelectVisitor.tFloorShokiCd = $(this).attr("tfloorCd");
+            //L30341Biz.tr_click($(this));
 
-            $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
-            $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
-            $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+            //クリックされた親要素の来店通知IDをキャッシュ
+            var rtt = $(this).closest("tr").attr("rttid");
+
+            // 選択済み確認処理
+            if (L30341Biz.isSelectVisitor(rtt)) {
+                // 選択解除処理
+                L30341Biz.delSelectVisitor(rtt);
+            } else {
+                // 選択追加処理
+                L30341Biz.addSelectVisitor(this);
+            }
+
+            //選択色付与
+            for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
+                L30341Biz.tr_click($("tr[rttid='" + L30341Model.SelectVisitors[i].cdRtt + "']"));
+            }
+
+            //ボタン活性・非活性切り替え
+            L30341Biz.changeButtons();
         },
 
+
+        //------------------------------
+        // 選択済み確認処理
+        //------------------------------
+        isSelectVisitor: function (rtt) {
+            //戻り値
+            var ret = false;
+
+            for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
+                if (L30341Model.SelectVisitors[i].cdRtt == rtt) { ret = true; }
+            }
+
+            return ret;
+        },
+
+        //------------------------------
+        // 選択済みオブジェクトから削除
+        //------------------------------
+        delSelectVisitor: function (rtt) {
+            var targetIndex;
+
+            for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
+                if (L30341Model.SelectVisitors[i].cdRtt) { targetIndex =  i ; }    
+            }
+
+            L30341Model.SelectVisitors.splice(targetIndex, 1);
+        },
+
+        //------------------------------
+        // 選択済みオブジェクトに加える
+        //------------------------------
+        addSelectVisitor: function (self) {
+            var visitor = {};
+            visitor.cdRtt = $(self).attr("rttid");
+            visitor.chipNo = $(self).attr("chipNo");
+            visitor.cstmerCd = $(self).attr("cstmerCd");
+            visitor.tAreaShokiCd = $(self).attr("tAreaShokiCd");
+            visitor.tFloorShokiCd = $(self).attr("tfloorCd");
+
+            L30341Model.SelectVisitors.push(visitor);
+        },
 
         //------------------------------
         // 標準色に戻す
@@ -319,6 +519,35 @@ var app = {
 
             // ロードパネルを消す
             L3Common.LoadComplete();
+        },
+
+
+        //------------------------------
+        // ボタン活性・非活性切り替え処理
+        //------------------------------
+        changeButtons: function () {
+
+            //選択数によってボタンの活性・非活性を切り替え
+            switch (L30341Model.SelectVisitors.length) {
+                case 0:
+                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
+                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    break;
+
+                case 1:
+                    $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
+                    $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                    break;
+
+                default:
+                    $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
+                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    break;
+
+            }
         },
 
         //------------------------------
@@ -444,9 +673,230 @@ var app = {
         },
 
         /**
+         * 外出戻時間更新
+         */
+        UpdateReturnDate: function (cdRtt, returnDate) {
+            var p = L3Common.post(L30341Model.Setting.Action.UpdateReturnDate,
+                {
+                    rttId: cdRtt,
+                    returnDate: returnDate,
+                })
+            return p
+        },
+
+        /**
+         * カギ、駐車エリアコード更新
+         * @param {string} cdRtt      - 来店通知ID 
+         * @param {number} updateClm  - 更新対象(0: 鍵区分, 1:駐車エリア)
+         * @param {string} param      - 更新値
+         * 
+         */
+        UpdateVehicleData: function (cdRtt, updateClm, param) {
+
+            var p = L3Common.post(L30341Model.Setting.Action.UpdateVehicleData,
+                {
+                    rttId: cdRtt,
+                    updateClm: updateClm,
+                    param: param
+                });
+
+            return p;
+        },
+
+        //------------------------------
+        //戻時間　クリック処理
+        //------------------------------
+        OnClickReturn: function (e) {
+
+            // 外出戻時間
+            var p = L30341Biz.openReturnTimeInputDlg(new Date())
+            p.done(function () {
+                if (ProcessingFlg == false) {
+                    // 更新処理が行われていない時
+                    // 戻時間更新処理
+                    ProcessingFlg = true;
+
+                    var d = L30341Biz.UpdateReturnDate(L30341Model.SelectVisitor.cdRtt, L30341Model.ReturnDate);
+
+                    d.done(function (ret) {
+                        $.when(
+                            // リスト再取得
+                            L30341Biz.GetData()
+                        ).done(function () {
+                            //セレクトボックス生成処理
+                            L30341Biz.CreateLocationSelect();
+                        }).fail(function () {
+
+                        });
+                    });
+                    d.fail(function (response) {
+
+                        // エラー処理
+                        Common.errorLog('外出戻処理API失敗');
+                        L3Common.ErrDailog(L30341Model.ErrMsg[0] + response);
+                    });
+
+                    // 成功・失敗時に
+                    ProcessingFlg = false;
+                }
+                else {
+                    // 更新処理が行われている時
+                    Common.errorLog('更新処理中');
+                    L3Common.ErrDailog("更新処理中3");
+
+                    // 成功・失敗時に
+                    ProcessingFlg = false;
+                }
+            })
+        },
+
+        //------------------------------
+        //カギ　変更時
+        //------------------------------
+        OnChangeKey: function (self) {
+
+            if (ProcessingFlg == false) {
+                // 更新処理が行われていない時
+
+
+                // 更新処理フラグ
+                ProcessingFlg = true;
+
+                // 鍵区分(00: 無、01: 預かり)
+                var kbKey;
+
+                if ($(self).prop('checked')) {
+                    // チェックがされた時
+                    kbKey = "01";
+                }
+                else {
+                    // チェックが外れた時
+                    kbKey = "00";
+                }
+
+                // 来店通知ID取得
+                var rttId = $(self).closest("tr").attr("rttid");
+
+                var d = L30341Biz.UpdateVehicleData(rttId, L30341Const.UPDATE_KEY, kbKey);
+
+                d.done(function (ret) {
+                    if (ret != 0) {
+                        // エラー処理
+                        Common.errorLog('鍵区分変更処理失敗');
+                        L3Common.ErrDailog(L30341Model.ErrMsg[2] + ret);
+                    }
+
+                    $.when(
+                        // リスト再取得
+                        L30341Biz.GetData()
+                    ).done(function () {
+                        //セレクトボックス生成処理
+                        L30341Biz.CreateLocationSelect();
+                    }).fail(function () {
+
+                    });
+                
+                });
+                d.fail(function (response) {
+                
+                    // エラー処理
+                    Common.errorLog('鍵区分変更処理失敗');
+                    L3Common.ErrDailog(L30341Model.ErrMsg[2] + response);
+                });
+
+
+                // 成功・失敗時に
+                ProcessingFlg = false;
+            }
+            else {
+                // 更新処理が行われている時
+                Common.errorLog('更新処理中');
+                L3Common.ErrDailog("更新処理中1");
+
+            }
+        },
+
+        //------------------------------
+        //ロケ 変更時
+        //------------------------------
+        OnChangeLocation: function (self) {
+
+            if (ProcessingFlg == false) {
+                // 更新処理が行われていない時
+
+                // 戻時間更新処理
+                ProcessingFlg = true;
+
+                //変更後エリアコードを取得
+                var pAreaCd = $(self).val();
+
+                // 来店通知ID取得
+                var rttId = $(self).closest("tr").attr("rttid");
+
+                var d = L30341Biz.UpdateVehicleData(rttId, 1, pAreaCd)
+                d.done(function (ret) {
+                    if (ret != 0) {
+                        // エラー処理
+                        Common.errorLog('駐車エリア移動処理API失敗');
+                        L3Common.ErrDailog(L30341Model.ErrMsg[3] + ret);
+
+                    }
+                    $.when(
+                        // リスト再取得
+                        L30341Biz.GetData()
+                    ).done(function () {
+                        //セレクトボックス生成処理
+                        L30341Biz.CreateLocationSelect();
+                    }).fail(function () {
+
+                    });
+                });
+                d.fail(function (response) {
+
+                    // エラー処理
+                    Common.errorLog('駐車エリア移動処理API失敗');
+                    L3Common.ErrDailog(L30341Model.ErrMsg[3] + response);
+
+                });
+                // 成功・失敗時に
+                ProcessingFlg = false;
+            }
+            else {
+                // 更新処理が行われている時
+                Common.errorLog('更新処理中');
+                //L3Common.ErrDailog("更新処理中");
+
+            }
+        },
+
+        //------------------------------
+        //備考 変更時
+        //------------------------------
+        OnChangeBiko: function (e) {
+
+            if (ProcessingFlg == false) {
+                // 更新処理が行われていない時
+                alert("備考が更新されました")
+
+                // 戻時間更新処理
+                ProcessingFlg = true;
+
+                // 成功・失敗時に
+                ProcessingFlg = false;
+            }
+            else {
+                // 更新処理が行われている時
+                Common.errorLog('更新処理中');
+                L3Common.ErrDailog("更新処理中2");
+
+                //
+            }
+        },
+
+        /**
          * 外出戻り顧客 店内移動処理
          */
-        SetReturnVisiter: function () {
+        SetReturnVisitor: function () {
 
             // ボタン非活性(画像切替)
             $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
@@ -457,11 +907,14 @@ var app = {
             /* 処理中パネル表示 */
             L3Common.Loading();
 
-            var d = L30341Biz.SetMoveVisitor(L30341Model.SelectVisitor.cdRtt,
-                                             L30341Model.SelectVisitor.chipNo,
+            //選択客のデータをキャッシュ
+            var selectVisitor = L30341Model.SelectVisitors[0];
+
+            var d = L30341Biz.SetMoveVisitor(selectVisitor.cdRtt,
+                                             selectVisitor.chipNo,
                                              L30341Model.Setting.CdOutTenpoFloor,
                                              L30341Model.Setting.CdOutTenpoArea,
-                                             L30341Model.SelectVisitor.tAreaShokiCd)
+                                             selectVisitor.tAreaShokiCd)
             d.done(function (ret) {
                 if (ret != "0") {
                     // エラー処理
@@ -488,7 +941,35 @@ var app = {
                 L30341Biz.tr_default("#resultTblDetail");
             });
 
+            //選択顧客データクリア
+            L30341Biz.ClearVisitorsData();
         },
+
+        /**
+         * 外出戻り時間入力
+         */
+        openReturnTimeInputDlg: function (defaltDispDateTime) {
+            var p = new $.Deferred()
+            var dlg = SC9L30339.openTimeDialog(
+                '戻り時間入力',
+                defaltDispDateTime,
+                'キャンセル',
+                '決定',
+                function () {
+                    p.reject()
+                },
+                function () {
+                    L30341Model.ReturnDate = SC9L30339.getDateTimeValue();
+                    console.log(L30341Model.ReturnDate)
+                    p.resolve()
+                },
+                'drumroll',
+                15,
+                0,
+                0)
+            return p
+        },
+
 
         //------------------------------
         //退店処理
@@ -565,7 +1046,7 @@ var app = {
                                     Common.errorLog('退店処理API失敗');
                                     L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
                                 }
-                                var regist =　L30341Biz.registOutside(
+                                var regist = L30341Biz.registOutside(
                                     L30341Model.SelectVisitor.cdRtt,
                                     L30341Model.SelectVisitor.chipNo,
                                     L30341Model.SelectVisitor.cstmerCd);
@@ -600,6 +1081,75 @@ var app = {
             });
         },
 
+        //備考欄クリック時処理
+        ClickNote: function (self) {
+            $(self).addClass("dispNone");
+            var $textArea = $(self).next(".noteInput");
+            $textArea.removeClass("dispNone").html($(self).html().replace(/<br>/g, "\r\n")).focus();
+
+
+        },
+
+        //備考入力後処理
+        InputNote: function () {
+            $(this).addClass("dispNone");
+            var $dispArea = $(this).prev(".noteText");
+            $dispArea.removeClass("dispNone").html($(this).html().replace(/\r?\n/g, '<br>'));
+
+
+            //ajax書き込み
+            L30341Biz.OnChangeBiko(this);
+
+        },
+
+
+        /**
+         * ロケセレクトボックス生成
+         * 
+         */
+        CreateLocationSelect: function () {
+            //オブジェクトをキャッシュ
+            var masterLoc = L30341Model.Location;          //ロケーションマスタ
+            var $selectLoc = $("tr td.locationinfo select#location");      　//ロケセレクトボックス
+
+            $selectLoc.empty();
+
+            //セレクトボックス要素の作成
+            var selectBoxStr = [];
+            selectBoxStr.push("<option value=''></option>");
+            for (var i = 0; i < masterLoc.length; i++) {
+                selectBoxStr.push("<option value='" + masterLoc[i].CdPArea + "'>");
+                selectBoxStr.push(masterLoc[i].MjPArea);
+                selectBoxStr.push("</option>");
+            }
+            $selectLoc.append(selectBoxStr.join(" "));
+
+            $.each($selectLoc, function (i, val) {
+                var $parent = $(val).parent();
+                $(val).children("option[value='" + $parent.attr("data-area") + "']").attr("selected", "selected");
+            });
+
+            // ロケタップ時の関数設定
+            $(".locationinfo select").change(function () { L30341Biz.OnChangeLocation(this); });
+        },
+
+        /**
+         * 選択済み項目確認処理
+         * 
+         */
+        CheckSelectedRow: function () {
+            if (L30341Model.SelectVisitor.cdRtt) {
+                L30341Biz.tr_click($("tr[rttid='" + L30341Model.SelectVisitor.cdRtt + "']"));
+            }
+        },
+
+        /**
+         * 選択顧客データ初期化
+         */
+        ClearVisitorsData: function () {
+            L30341Model.SelectVisitors = [];
+        },
+
         /**
          * aJaxエラー時の処理
          * 
@@ -610,7 +1160,6 @@ var app = {
             Common.errorLog(msg); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg);
         }
-
     }
 })();
 
@@ -656,10 +1205,29 @@ $(function () {
 
         });
 
-    //---------------------
-    //初期データ取得
-    //---------------------
-    L30341Biz.GetData();
+    $.when(
+
+        //---------------------
+        //ロケーション取得
+        //---------------------
+        L30341Biz.GetPAreaMaster(),
+
+        //---------------------
+        //初期データ取得
+        //---------------------
+        L30341Biz.GetData()
+
+    ).done(function (data1, data2) {
+
+        //---------------------------------
+        //セレクトボックスオブジェクト生成
+        //---------------------------------
+        L30341Biz.CreateLocationSelect();
+
+    }).fail(
+
+
+    );
 
     //---------------------
     //店内エリアコード、フロアコード取得
@@ -671,18 +1239,20 @@ $(function () {
     ///////////////////
     $(document).ready(function (e) {
 
+        // 処理中フラグ初期化
+        ProcessingFlg = false;
+
         //------------------------------
         //休憩ボタン
         //------------------------------
         $('#kyuukei').on("click", function () {
-            L30341Biz.SetReturnVisiter();
+            L30341Biz.SetReturnVisitor();
         });
 
         //------------------------------
         //退店ボタン
         //------------------------------
         $('#taiten').on("click", function () {
-            //TODO: 関数の設定
             L30341Biz.CustomerCancel();
         });
 
@@ -697,7 +1267,10 @@ $(function () {
         $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
         $("#taiten").prop('disabled', true).removeClass('btn-box-center_active').addClass('btn-box-center');
         $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
-    })
+    });
+
+    //自動リフレッシュ処理
+    L30341Biz.toggleAutoRefresh();
 
     /* 処理中パネル非表示 */
     L3Common.LoadComplete();

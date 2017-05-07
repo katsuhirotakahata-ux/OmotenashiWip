@@ -259,6 +259,86 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return outTenpoData;
         }
 
+        /// <summary>
+        /// 駐車エリアマスタ取得
+        /// </summary>
+        /// <returns></returns>
+        public List<PAreaMasterCode> GetPAreaMaster(CommonParameter cp)
+        {
+            List<PAreaMasterCode> outTenpoData = new List<PAreaMasterCode>();
+
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetOutTenpo"));
+
+            List<SC9L30341_PAREA_DTO> outTenpoDTO = null;
+
+#if true
+            outTenpoDTO = new List<SC9L30341_PAREA_DTO>();
+
+            outTenpoDTO.Add(new SC9L30341_PAREA_DTO()
+            {
+                CdPArea = "01",
+                MjPArea = "2F",
+            });
+
+            outTenpoDTO.Add(new SC9L30341_PAREA_DTO()
+            {
+                CdPArea = "02",
+                MjPArea = "コインP",
+            });
+
+            outTenpoDTO.Add(new SC9L30341_PAREA_DTO()
+            {
+                CdPArea = "03",
+                MjPArea = "1F",
+            });
+#endif
+
+            if (outTenpoDTO != null)
+            {
+                // リクエストの件数だけ結果をセットする
+                foreach (SC9L30341_PAREA_DTO info in outTenpoDTO)
+                {
+                    outTenpoData.Add(new PAreaMasterCode()
+                    {
+                        CdPArea = info.CdPArea,
+                        MjPArea = info.MjPArea,
+                    });
+                }
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return outTenpoData;
+        }
+        #endregion
+
+        #region カギ、駐車エリアコード更新
+        /// <summary>
+        ///     カギ、駐車エリアコード更新
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        public int UpdateVehicleData(CommonParameter cp, string rttId, int updateClm, string param)
+        {
+            // 会社コード
+            if (string.IsNullOrEmpty(param))
+            {
+                throw new ArgumentException("Argment Err (SC9L30341:UpdateVehicleData  param)");
+            }
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateVehicleData"));
+
+            var ret = this.DbContext.SC9L30341.UpdateVehicleData(cp.cdKaisya, cp.cdTenpo, rttId, updateClm, param);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+
+        }
         #endregion
     }
 }

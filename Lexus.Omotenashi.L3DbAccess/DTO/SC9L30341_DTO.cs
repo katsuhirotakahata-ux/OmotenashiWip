@@ -30,6 +30,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public decimal NoRchip { get; set; }
 
         /// <summary>
+        /// 来店時間（ゲートカメラ検知時間）
+        /// </summary>
+        [Column("DT_KENTI")]
+        public DateTime DtKenti { get; set; }
+
+        /// <summary>
         /// 戻り年月日
         /// </summary>
         [Column("DD_UMODORI")]
@@ -154,6 +160,30 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// </summary>
         [Column("CD_TFLOOR")]
         public string CdTFloor { get; set; }
+
+        /// <summary>
+        /// 鍵ステータス
+        /// </summary>
+        [Column("FL_KAGI")]
+        public string FlKagi { get; set; }
+
+        /// <summary>
+        /// 駐車エリアコード
+        /// </summary>
+        [Column("CD_PAREA")]
+        public string CdPArea { get; set; }
+
+        /// <summary>
+        /// 駐車場名称(PC表示名称)
+        /// </summary>
+        [Column("MJ_PANAMEP")]
+        public string MjPArea { get; set; }
+
+        /// <summary>
+        /// 備考
+        /// </summary>
+        [Column("MJ_BIKO")]
+        public string MjBiko { get; set; }
     }
 
 
@@ -173,5 +203,23 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// </summary>
         [Column("CD_TFLOOR")]
         public string CdTFloor { get; set; }
+    }
+
+    /// <summary>
+    /// 駐車エリアマスタ
+    /// </summary>
+    public class SC9L30341_PAREA_DTO
+    {
+        /// <summary>
+        /// 駐車エリアコード
+        /// </summary>
+        [Column("CD_PAREA")]
+        public string CdPArea { get; set; }
+
+        /// <summary>
+        /// 駐車エリア名称
+        /// </summary>
+        [Column("MJ_PANAMEP")]
+        public string MjPArea { get; set; }
     }
 }

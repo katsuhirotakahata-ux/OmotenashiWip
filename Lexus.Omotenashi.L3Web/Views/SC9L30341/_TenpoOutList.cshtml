@@ -3,15 +3,18 @@
 <div class="chip-customer-info-board-list">
 <table border="0" cellpadding="0" cellspacing="0" id="resultTblDetail" class="resultTbl">
     <thead class="scrollHead">
-        <tr>
+        <tr class="labelRow">
             <!--<th style="width:100px;">チップNo</th>-->
-            <th class="returntime">戻り時間</th>
+            <th class="disptimes">戻り時間</th>
             <th class="name">お名前</th>
             <th class="responsibleperson">担当SC</th>
             <th class="model">車種</th>
             <th class="number">登録NO</th>
             <th class="purpose">来店目的</th>
             <th class="workingcondition">作業状況</th>
+            <th class="keypass">カギ</th>
+            <th class="locationinfo">ロケ</th>
+            <th class="note">備考</th>
         </tr>
     </thead>
 
@@ -24,14 +27,33 @@
             {
                 <tr rttid="@item.CdRtt" chipNo ="@item.NoRchip" cstmerCd ="@item.CdCstmr" tAreaShokiCd ="@item.CdTAreaShoki" tfloorCd ="@item.CdTFloor">
                     <!--<td >@item.NoRchip</td>-->
-                    <td class="returntime">@item.DtUModori</td>
+                    <td class="disptimes">
+                        <span class="kentitime">@item.DtKenti</span>
+                        <span class="returntime">@item.DtUModori</span>
+                    </td>
                     <td class="name Ellipsis Ellipsis_name">@item.DispName</td>
                     <td class="responsibleperson Ellipsis Ellipsis_responsibleperson">@item.KjTanscmei</td>
                     <td class="model Ellipsis Ellipsis_model">@item.MJSyasyu</td>
                     <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
                     <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
                     <td class="workingcondition @(item.flgTien == "1" ? " DispTien" : "")">@item.MjSttsWork</td>
+
+                    <td class="keypass">
+                        <input type="checkBox" @(item.FlKagi == "1" ? "checked" : "")>
+                    </td>
+                    <td class="locationinfo" data-area="@item.CdPArea">
+                        <select name="location" id="location">
+                            <option value="@item.CdPArea">@item.MjPArea</option>
+                        </select>
+                    </td>
+                    <td class="note">
+                            <span class="noteText">@item.MjBiko</span>
+                            <textarea class="noteInput dispNone" name="" id="" cols="1" rows="8">@item.MjBiko</textarea>
+
+                    </td>
+
                 </tr>
+        
             }
         }
     }
