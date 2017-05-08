@@ -347,12 +347,7 @@ var L30332Const;
             //スクロール対応の為のheight指定
             //CSSでheightをpx指定してもjsで後挿入されたtFloorChipAreaに適用されなかった為
             if (L30332.GetTFloor(tFloor).attr("data-Area-last") == "true") {
-                if (L30332Model.IsOutArea == "0") {
-                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
-                }
-                else {
-                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
-                }
+                $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
             } else if (L30332.GetTFloor(tFloor).attr("data-Area-first") == "true") {
                 if (L30332Model.IsOutArea == "0") {
                     $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
