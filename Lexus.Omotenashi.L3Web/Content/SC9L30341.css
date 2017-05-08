@@ -133,7 +133,7 @@ tbody.scrollBody {
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
     width: 1828px;
-    height: 102px;
+    height: 63.45px;
     display: block;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr.labelRow {
@@ -152,7 +152,7 @@ tbody.scrollBody {
 	font-weight: normal;
 	color: #000;
 	background: #f5f5f5;
-	padding: 16px 0 9px 30px;
+	padding: 0 0 0 30px;
     vertical-align: middle;
 }
 
@@ -167,7 +167,7 @@ tbody.scrollBody {
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .workingcondition{ width: 160px; max-width: 160px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .keypass{ width: 85px; max-width: 85px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .locationinfo{ width: 130px; max-width: 130px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .note{ width: 299px; max-width: 299px; max-height: 102px; position: relative;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .note{ width: 299px; max-width: 299px;}
 
 #chip-customer-info-board-listbox .chip-customer-info-board-list table td.DispTien {
     color : #f8b500;
@@ -176,8 +176,8 @@ tbody.scrollBody {
 
 .disptimes .kentitime, .disptimes .returntime {
     width: 120px;
-    min-height: 35px;
-    display: inline-block;
+    height: 32px;
+    float: left;
 }
 .disptimes .returntime {
     cursor:pointer;
@@ -198,7 +198,7 @@ tbody.scrollBody {
 
 .note .noteText { 
     width: 245px;
-    height: 65px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -210,8 +210,9 @@ tbody.scrollBody {
 
 .note textarea {
     width: 245px;
-    min-height: 65px;
-    height: 65px;
+    min-height: 62px;
+    height: 62px;
+    margin-top: 1px;
     border-radius: 7px;
     border-width: 0px;
     overflow-y: auto;
