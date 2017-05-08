@@ -1581,11 +1581,11 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             string tenpoCd = "001";
             List<string> tutiCdList = new List<string>();
             tutiCdList.Add("4310");
-            tutiCdList.Add("4320");
+            tutiCdList.Add("4330");
             tutiCdList.Add("4309");
             tutiCdList.Add("4311");
-            tutiCdList.Add("4319");
-            tutiCdList.Add("4321");
+            tutiCdList.Add("4329");
+            tutiCdList.Add("4331");
             List<string> transDateList = new List<string>();
             transDateList.Add("2017/04/28 11:00:00.000");
             transDateList.Add("2017/04/28 11:10:00.000");
@@ -1996,7 +1996,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             string Message = null;
             string ListName = "WorkList";
             string Count = "2";
-            string List = "      <WorkInfo>\r\n        <TransmissionDate>2017/04/28 11:00:00.000</TransmissionDate>\r\n        <TutiID>4310</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <TIPNO>チップ番号</TIPNO>\r\n        <TIPKBN>チップ区分</TIPKBN>\r\n        <JIKOKU>作業発生日時</JIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n      <WorkInfo>\r\n        <TransmissionDate>2017/04/28 11:10:00.000</TransmissionDate>\r\n        <TutiID>4320</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <TIPNO>チップ番号</TIPNO>\r\n        <TIPKBN>チップ区分</TIPKBN>\r\n        <JIKOKU>作業発生日時</JIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n";
+            string List = "      <WorkInfo>\r\n        <TransmissionDate>2017/04/28 11:00:00.000</TransmissionDate>\r\n        <TutiID>4310</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <TIPNO>チップ番号</TIPNO>\r\n        <TIPKBN>チップ区分</TIPKBN>\r\n        <JIKOKU>作業発生日時</JIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n      <WorkInfo>\r\n        <TransmissionDate>2017/04/28 11:10:00.000</TransmissionDate>\r\n        <TutiID>4330</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <TIPNO>チップ番号</TIPNO>\r\n        <TIPKBN>チップ区分</TIPKBN>\r\n        <JIKOKU>作業発生日時</JIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n";
 
             L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
             var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));

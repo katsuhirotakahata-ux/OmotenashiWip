@@ -1068,7 +1068,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             List<string> tutiCdList = new List<string>()
             {
                 "4310",
-                "4320",
+                "4330",
             };
 
             // RequestXML
