@@ -73,7 +73,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030,
                   3460,
-                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270, 2040],
+                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270, 2040,2330],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -426,6 +426,7 @@ var L30332Const;
                         var tFloor = elm.para.tFloorCd;
                         // フロアを更新
                         L30332Biz.GetTFloorCstmrInfo(tFloor);
+                        break;
 
                     case 3460:  // 拭上完了通知
 
