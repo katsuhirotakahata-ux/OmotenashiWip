@@ -483,6 +483,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty);
             update.NoNoseiri = dto.NONOSEIRI ?? string.Empty;
 
+            // 代車 車両登録NO
+            update.CdDNorikusi = dto.CDDNORIKUSI ?? string.Empty;
+            update.KjDRikusim = dto.KJDRIKUSIM ?? string.Empty;
+            update.KbDNosyasyu = dto.KBDNOSYASYU ?? string.Empty;
+            update.CdDNogyotai = dto.CDDNOGYOTAI ?? string.Empty;
+            update.CdDNogyotaid = ConvertGyotaiCd(dto.CDDNOGYOTAI ?? string.Empty);
+            update.NoDNoseiri = dto.NODNOSEIRI ?? string.Empty;
+
             // 車名
             update.MjSyamei = dto.MJSYAMEI ?? string.Empty;
 
