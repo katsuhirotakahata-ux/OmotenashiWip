@@ -46,7 +46,7 @@ var L30332Const;
 
         FLOOR8_HEIGHT: '680px',                  // 画面右端の表示域（高さ）の指定
 
-        FLOOR8_HEIGHT_2: '498px',                  // 画面右端の表示域（高さ）の指定
+        //FLOOR8_HEIGHT_2: '498px',                  // 画面右端の表示域（高さ）の指定
 
         CHIP_SIZE: 80,
 
@@ -348,10 +348,17 @@ var L30332Const;
             //CSSでheightをpx指定してもjsで後挿入されたtFloorChipAreaに適用されなかった為
             if (L30332.GetTFloor(tFloor).attr("data-Area-last") == "true") {
                 if (L30332Model.IsOutArea == "0") {
-                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT_2);
+                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
                 }
                 else {
                     $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
+                }
+            } else if (L30332.GetTFloor(tFloor).attr("data-Area-first") == "true") {
+                if (L30332Model.IsOutArea == "0") {
+                    $(tFloorChipArea).css("height", L30332Const.FLOOR8_HEIGHT);
+                }
+                else {
+                    $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
                 }
             } else {
                 $(tFloorChipArea).css("height", L30332Const.FLOOR_HEIGHT);
@@ -414,6 +421,12 @@ var L30332Const;
 
                         L30336.load()
                         break;
+
+                    case 2330:  //来店通知
+                        var tFloor = elm.para.tFloorCd;
+                        // フロアを更新
+                        L30332Biz.GetTFloorCstmrInfo(tFloor);
+
                     case 3460:  // 拭上完了通知
 
                         if (L30332Biz.isNullOrEmpty(elm.para.rttCd) == true) {
