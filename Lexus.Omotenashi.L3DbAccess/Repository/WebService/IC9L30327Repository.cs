@@ -74,6 +74,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     SELECT
                       ROWNUM ROW_ID,
                       L310T.CD_RTT,
+                      L310T.NO_RCHIP,
+                      L310T.KB_RCHIP,
                       L310T.CD_CSTMR,
                       L240V.KN_SIYOMEI MEI,
                       L240V.KN_SIYOSEI SEI,

@@ -38,6 +38,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string cdCstmr { get; set; }
 
         /// <summary>
+        /// チップNo
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public string NoRChip { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        [Column("KB_RCHIP")]
+        public string KbRChip { get; set; }
+
+        /// <summary>
         /// カナ姓
         /// </summary>
         [Column("SEI")]
