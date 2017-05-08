@@ -116,8 +116,15 @@ var app = {
                         break;
 
                     case 2040:  // 目的編集通知
-                    case 4240:  // 受付詳細情報変更通知
                     case 4040:  // 作業状況通知
+
+                    case 4200:  // 来店通知の削除操作
+                    case 4220:  // 非通知設定の解除操作
+                    case 4240:  // 受付詳細情報変更通知
+
+                    case 4350:  // 外出リスト変更通知
+                    case 4360:  // メモ変更通知
+                    case 4370:  // 戻時間変更通知
 
                     case 3350:  // 洗車待ち
                     case 3340:  // 洗車中
@@ -326,9 +333,11 @@ var app = {
 
                     //備考欄をクリック
                     $(".noteText").on("click", function (e) {
-                        L30341Biz.ClickNote(this);
                         L30341Biz.isVisitorSelected(this);
                         e.stopPropagation();
+
+                        L30341Biz.ClickNote(this);
+
                     });
 
                     //備考を入力後
@@ -764,6 +773,9 @@ var app = {
                         // エラー処理
                         Common.errorLog('鍵区分変更処理失敗');
                         L3Common.ErrDailog(L30341Model.ErrMsg[2] + ret);
+
+                        // 成功・失敗時に
+                        ProcessingFlg = false;
                     }
 
                     $.when(
@@ -772,21 +784,27 @@ var app = {
                     ).done(function () {
                         //セレクトボックス生成処理
                         L30341Biz.CreateLocationSelect();
+
+                        // 成功・失敗時に
+                        ProcessingFlg = false;
+
                     }).fail(function () {
+
+                        // 成功・失敗時に
+                        ProcessingFlg = false;
 
                     });
                 
                 });
                 d.fail(function (response) {
+
+                    // 成功・失敗時に
+                    ProcessingFlg = false;
                 
                     // エラー処理
                     Common.errorLog('鍵区分変更処理失敗');
                     L3Common.ErrDailog(L30341Model.ErrMsg[2] + response);
                 });
-
-
-                // 成功・失敗時に
-                ProcessingFlg = false;
             }
             else {
                 // 更新処理が行われている時
@@ -820,6 +838,8 @@ var app = {
                         Common.errorLog('駐車エリア移動処理API失敗');
                         L3Common.ErrDailog(L30341Model.ErrMsg[3] + ret);
 
+                        // 成功・失敗時に
+                        ProcessingFlg = false;
                     }
                     $.when(
                         // リスト再取得
@@ -827,7 +847,13 @@ var app = {
                     ).done(function () {
                         //セレクトボックス生成処理
                         L30341Biz.CreateLocationSelect();
+
+                        // 成功・失敗時に
+                        ProcessingFlg = false;
+
                     }).fail(function () {
+                        // 成功・失敗時に
+                        ProcessingFlg = false;
 
                     });
                 });
@@ -837,9 +863,9 @@ var app = {
                     Common.errorLog('駐車エリア移動処理API失敗');
                     L3Common.ErrDailog(L30341Model.ErrMsg[3] + response);
 
+                    // 成功・失敗時に
+                    ProcessingFlg = false;
                 });
-                // 成功・失敗時に
-                ProcessingFlg = false;
             }
             else {
                 // 更新処理が行われている時
@@ -1081,11 +1107,15 @@ var app = {
         //備考欄クリック時処理
         //------------------------------
         ClickNote: function (self) {
+
+            // 詳細画面を表示する
+            alert("詳細画面を表示する");
+
+/*
             $(self).addClass("dispNone");
             var $textArea = $(self).next(".noteInput");
             $textArea.removeClass("dispNone").html($(self).html().replace(/<br>/g, "\r\n")).focus();
-
-
+*/
         },
 
         //------------------------------

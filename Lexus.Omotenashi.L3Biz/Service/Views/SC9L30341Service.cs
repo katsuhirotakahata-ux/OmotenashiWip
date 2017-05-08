@@ -234,6 +234,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 受付詳細情報変更
             ret.Add(PushNotify.ID.VISITOR_MODIFY_PERSON.ToInt32().ToString(), PushNotify.ID.VISITOR_MODIFY_PERSON.ToString());
 
+            // 外出エリア変更通知
+            ret.Add(PushNotify.ID.TENPO_OUT_UPDATE.ToInt32().ToString(), PushNotify.ID.TENPO_OUT_UPDATE.ToString());
+
+            // メモ変更通知
+            ret.Add(PushNotify.ID.MEMO_UPDATE.ToInt32().ToString(), PushNotify.ID.MEMO_UPDATE.ToString());
+            
+            // 戻時間変更通知
+            ret.Add(PushNotify.ID.RETURN_TIME_UPDATE.ToInt32().ToString(), PushNotify.ID.RETURN_TIME_UPDATE.ToString());
+
+            // 来店通知の削除操作
+            ret.Add(PushNotify.ID.VISITOR_INCOMING.ToInt32().ToString(), PushNotify.ID.VISITOR_INCOMING.ToString());
+
+            // 非通知設定の解除操作
+            ret.Add(PushNotify.ID.VISITOR_NOT_NOTIFY.ToInt32().ToString(), PushNotify.ID.VISITOR_NOT_NOTIFY.ToString());
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
