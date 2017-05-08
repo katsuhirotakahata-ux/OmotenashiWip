@@ -645,6 +645,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("DT_SIYOED")]
         public DateTime? DT_SIYOED { get; set; }
 
+        /// <summary>
+        /// 予約時メモ
+        /// </summary>
+        [Column("MJ_YOYKMEMO")]
+        public string MJ_YOYKMEMO { get; set; }
 
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {
