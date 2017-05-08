@@ -231,7 +231,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 来店目的変更
             ret.Add(PushNotify.ID.CHANGE_PURPOSE.ToInt32().ToString(), PushNotify.ID.CHANGE_PURPOSE.ToString());
 
-            // 本人変更
+            // 受付詳細情報変更
             ret.Add(PushNotify.ID.VISITOR_MODIFY_PERSON.ToInt32().ToString(), PushNotify.ID.VISITOR_MODIFY_PERSON.ToString());
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -265,41 +265,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public List<PAreaMasterCode> GetPAreaMaster(CommonParameter cp)
         {
-            List<PAreaMasterCode> outTenpoData = new List<PAreaMasterCode>();
+            List<PAreaMasterCode> DispLocData = new List<PAreaMasterCode>();
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetOutTenpo"));
 
-            List<SC9L30341_PAREA_DTO> outTenpoDTO = null;
+            //List<SC9L30341_PAREA_DTO> outTenpoDTO = null;
+            List<SC9L30341_PAREA_DTO> AreaMasterDTO = this.DbContext.SC9L30341.GetPAreaMaster(cp.cdKaisya, cp.cdTenpo);
 
-#if true
-            outTenpoDTO = new List<SC9L30341_PAREA_DTO>();
-
-            outTenpoDTO.Add(new SC9L30341_PAREA_DTO()
-            {
-                CdPArea = "01",
-                MjPArea = "2F",
-            });
-
-            outTenpoDTO.Add(new SC9L30341_PAREA_DTO()
-            {
-                CdPArea = "02",
-                MjPArea = "コインP",
-            });
-
-            outTenpoDTO.Add(new SC9L30341_PAREA_DTO()
-            {
-                CdPArea = "03",
-                MjPArea = "1F",
-            });
-#endif
-
-            if (outTenpoDTO != null)
+            if (AreaMasterDTO != null)
             {
                 // リクエストの件数だけ結果をセットする
-                foreach (SC9L30341_PAREA_DTO info in outTenpoDTO)
+                foreach (SC9L30341_PAREA_DTO info in AreaMasterDTO)
                 {
-                    outTenpoData.Add(new PAreaMasterCode()
+                    DispLocData.Add(new PAreaMasterCode()
                     {
                         CdPArea = info.CdPArea,
                         MjPArea = info.MjPArea,
@@ -309,7 +288,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
-            return outTenpoData;
+            return DispLocData;
         }
         #endregion
 

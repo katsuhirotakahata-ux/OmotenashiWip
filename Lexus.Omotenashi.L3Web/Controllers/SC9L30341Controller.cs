@@ -540,7 +540,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション処理の開始
                 //this.Context.Start();
 
-                //outTenpoData = Context.SC9L30341.GetOutTenpo(CommonParam);
                 pAreaMaster = Context.SC9L30341.GetPAreaMaster(CommonParam);
 
                 // コミット

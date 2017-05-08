@@ -1204,6 +1204,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string KEEP = "01";
             }
             #endregion
+
+            #region 外出表示ﾌﾗｸﾞ
+            public static class FL_OUTAREA
+            {
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string DISP = "1";
+            }
+            #endregion
+
         }
 
         public static class DB_SMB

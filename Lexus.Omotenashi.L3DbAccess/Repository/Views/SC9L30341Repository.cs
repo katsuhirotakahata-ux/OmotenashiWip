@@ -80,13 +80,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L313T.CD_WIPESTAT AS CD_WIPESTAT                     -- 拭上ステータス
                          , L240V.CD_TAREA_SHOKI AS CD_TAREA_SHOKI               -- 戻り時店内エリアコード
                          , L306T.CD_PAREA    AS CD_PAREA                        -- 駐車エリアコード
-                         --, L306M.MJ_PANAMEP    AS MJ_PANAMEP                    -- 駐車場名称(PC表示名称)
-                         , NULL    AS MJ_PANAMEP                                -- 駐車場名称(PC表示名称)
-                         , L306T.KB_VEKEY    KB_VEKEY                                   -- 鍵ステータス
-                         , NULL    AS MJ_BIKO                                   -- 備考
+                         , L319M.MJ_PANAMEP    AS MJ_PANAMEP                    -- 駐車場名称(PC表示名称)
+                         , L306T.KB_VEKEY    KB_VEKEY                           -- 鍵ステータス
+                         , NULL    AS MJ_BIKO                                   -- メモ(240Vに入る予定らしい)
 
                       FROM TVWL240V L240V
-                    INNER JOIN TVWL310T L310T                
+                    INNER JOIN TVWL310T L310T
                          ON L240V.CD_RTT = L310T.CD_RTT      
                          AND L310T.KB_DELETE = :KB_DELETE           
                          AND L310T.NO_RCHIP =  :KB_PARENT_CHIP           
@@ -107,13 +106,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          ON L240V.CD_KAISYA = L306T.CD_KAISYA 
                          AND L240V.CD_TENPO = L306T.CD_TENPO
                          AND L240V.CD_RTT = L306T.CD_RTT
-/*                         
-                    LEFT JOIN TVWL306M L306M
-                         ON L306T.CD_KAISYA = L306M.CD_KAISYA 
-                         AND L306T.CD_TENPO = L306M.CD_TENPO
-                         AND L306T.CD_PAREA = L306M.CD_PAREA
-*/
-
+                    LEFT JOIN TVWL319M L319M
+                         ON L306T.CD_KAISYA = L319M.CD_KAISYA 
+                         AND L306T.CD_TENPO = L319M.CD_TENPO
+                         AND L306T.CD_PAREA = L319M.CD_PAREA
+                    LEFT JOIN TVWL319M L319M
+                         ON L306T.CD_KAISYA = L319M.CD_KAISYA 
+                         AND L306T.CD_TENPO = L319M.CD_TENPO
+                         AND L306T.CD_PAREA = L319M.CD_PAREA
                     WHERE L240V.CD_KAISYA = :CD_KAISYA
                         AND L240V.CD_TENPO  = :CD_TENPO
                         AND L301M.KB_TAREA = :TENPO_OUT
@@ -221,6 +221,50 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     SC9L30341_TENPO_OUT_DTO data = new SC9L30341_TENPO_OUT_DTO();
                     CommonUtil.SetDTOValueFromDataTable(data, dt);
                     return data;
+                }
+            }
+        }
+
+
+        /// <summary>
+        /// 駐車エリアマスタ取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public List<SC9L30341_PAREA_DTO> GetPAreaMaster(string kaisyaCd, string tenpoCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 駐車エリアマスタ取得(SC9L30341)                           ");
+            sb.AppendLine("SELECT L319M.CD_PAREA,                                        ");
+            sb.AppendLine("       L319M.MJ_PANAMEP                                       ");
+            sb.AppendLine("  FROM TVWL319M L319M                                         ");
+            sb.AppendLine(" WHERE L319M.CD_KAISYA   = :CD_KAISYA                         ");
+            sb.AppendLine("   AND L319M.CD_TENPO    = :CD_TENPO                          ");
+            sb.AppendLine("   AND L319M.FL_OUTAREA  = :DISP                              ");
+            sb.AppendLine(" ORDER BY NO_OUTAREA ASC                                      ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":DISP", L3Constant.DB.FL_OUTAREA.DISP);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (0 == dt.Rows.Count)
+                        return null;
+
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return null;
+
+                    List<SC9L30341_PAREA_DTO> dataList = new List<SC9L30341_PAREA_DTO>();
+                    CommonUtil.SetDTOListValueFromDataTable<SC9L30341_PAREA_DTO>(dataList, dt);
+
+                    return dataList;
                 }
             }
         }
