@@ -372,6 +372,16 @@
     //visitChips.on('RightSwipeComp', function () {
     //    ReceptionComplete($(this).parents(".visitChip"));
     //});
+
+    // 来店目的を追加したチップは、受付完了を表示状態にする
+    $(".visitChip").each(function (i, elem) {
+      var cdRtt = $("#RaitenTutiId", elem).val();
+      if (SC9L20115.ExistsPurposeAddChips(cdRtt)) {
+        var rightTarget = $(elem).find(".visitChipCompArea");
+        rightTarget.animate({ right: '0px' }, { queue: false, duration: 500 });
+        rightTarget.addClass("active");
+      }
+    });
   });
 
   function carPicReload(e, p) {
@@ -381,14 +391,14 @@
 
   //来店チップdroppableイベント
   $(".visitChipDrop").droppable({
-    accept: "div.faceDragChip, div.AvatarDragChip",
+    accept: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
     tolerance: "pointer",
     classes: {
       "ui-droppable-hover": "dropTargetVisitChip"
     },
     drop: function (event, ui) {
-      if (selectFaceChipList.length > 0) {
-        FaceDragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
+      if (selectFaceChipList.length > 0 || selectVisitPurposeList.length > 0) {
+        DragVisitChip($("#RaitenTutiId", this).val(), $("#GCameraCode", this).val());
       }
     }
   });

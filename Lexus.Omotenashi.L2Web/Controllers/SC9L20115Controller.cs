@@ -48,7 +48,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> RitenChipDelete = new Dictionary<string, string>()
             {
-                {"VisitChipDelete", "2120"}
+                {"VisitChipDelete", "2120"},
+                {"StoreManagement","4200"}
             };
 
             /// <summary>
@@ -56,7 +57,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> RitenChipDeleteCancel = new Dictionary<string, string>()
             {
-                {"SC9L20115", "2130"}
+                {"SC9L20115", "2130"},
+                {"StoreManagement","4200"}
             };
 
             /// <summary>
@@ -83,7 +85,35 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> FacePictureNonNotify = new Dictionary<string, string>()
             {
-                {"SC9L20115","2270"}
+                {"SC9L20115","2270"},
+                {"StoreManagement","4220"}
+            };
+
+            /// <summary>
+            /// 顔画像紐付け処理
+            /// </summary>
+            public static readonly Dictionary<string, string> DropFacePicture = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2150"},
+                {"StoreManagement","4140"}
+            };
+
+            /// <summary>
+            /// 来店目的登録処理
+            /// </summary>
+            public static readonly Dictionary<string, string> DropVisitPurpose = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2150"},
+                {"StoreManagement","4140"}
+            };
+
+            /// <summary>
+            /// 来店目的登録及び顔画像紐付け処理
+            /// </summary>
+            public static readonly Dictionary<string, string> DropVisitPurposeAndFacePicture = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2150"},
+                {"StoreManagement","4140"}
             };
         }
 
@@ -162,6 +192,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 店内アンドン
                 this.Model.AreaAndonData = l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // 来店目的
+                this.Model.VisitPurposeList = l0SvcCon.PurposeService.GetMokutekiMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
 
@@ -466,6 +499,123 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
                     resultCode = FaceAuthenticationService.ResultCode.ExclusiveError;
                     message = Message[Msg.MSG20115001];
+                }
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                resultCode = "9999";
+                message = Message[Msg.MSG20115008];
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return Json(new { ResultCode = resultCode, Message = message });
+        }
+
+        /// <summary>
+        /// 来店通知チップへのドロップ処理
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdKaoTutiList">顔通知IDリスト</param>
+        /// <param name="cdMokutekiList">来店目的コードリスト</param>
+        /// <returns></returns>
+        public ActionResult DropVisitChip(decimal cdRtt, string[] cdKaoTutiList, string[] cdMokutekiList, string CameraCode)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string resultCode = "0";
+            string message = string.Empty;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                string param = string.Format("(param:KaoTutiId=[{0}], KaoTutiId=[{1}], KaoTutiId=[{2}])"
+                    , cdRtt
+                    , cdKaoTutiList == null ? "" : string.Join(",", cdKaoTutiList)
+                    , cdMokutekiList == null ? "" : string.Join(",", cdMokutekiList));
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
+
+                var isPushFace = false;
+                var isPushPurpose = false;
+
+                // 顔通知IDリストが存在する場合は顔の紐付け処理を実施する
+                if (cdKaoTutiList != null && cdKaoTutiList.Length > 0)
+                {
+                    // 来店_客リストを取得する
+                    List<FaceChipData> kaoList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
+                    bool isPrincipal = (kaoList.Count > 0);
+                    foreach (var id in cdKaoTutiList)
+                    {
+                        var faceData = new FaceChipData();
+                        if (isPrincipal)
+                        {
+                            faceData.CdCstmr = 0;
+                            faceData.CdKaotoroku = 0;
+                            faceData.CdKaotuti = decimal.Parse(id);
+                            faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Other;
+                        }
+                        else
+                        {
+                            faceData.CdCstmr = 0;
+                            faceData.CdKaotoroku = 0;
+                            faceData.CdKaotuti = decimal.Parse(id);
+                            faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal;
+                            isPrincipal = true;
+                        }
+                        kaoList.Add(faceData);
+                    }
+                    var data = new VisitNoticeLinkedFaceData
+                    {
+                        CdRtt = cdRtt,
+                        FaceChipList = kaoList
+                    };
+
+                    // 顔紐付け処理
+                    l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
+                    isPushFace = true;
+                }
+                
+                // 来店目的コードリストが存在する場合は顔の紐付け処理を実施する
+                if (cdMokutekiList != null && cdMokutekiList.Length > 0)
+                {
+                    // TODO:浅野 API作成待ち
+                    isPushPurpose = true;
+
+
+                }
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
+
+                // Push通知処理
+                if (isPushFace && isPushPurpose)
+                {
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, CameraCode.TrimEnd(), TutiId.DropVisitPurposeAndFacePicture);
+                }
+                else
+                {
+                    if (isPushFace)
+                    {
+                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, CameraCode.TrimEnd(), TutiId.DropFacePicture);
+                    }
+
+                    if (isPushPurpose)
+                    {
+                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, CameraCode.TrimEnd(), TutiId.DropVisitPurpose);
+                    }
                 }
             }
             catch (Exception e)

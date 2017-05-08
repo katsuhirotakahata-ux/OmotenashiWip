@@ -60,9 +60,9 @@ body {
     background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
     background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
     position: absolute;
-    left: 308px;
+    left: 440px;
     top: 167px;
-    width: 1600px;
+    width: 1465px;
     height: 818px;
 }
 
@@ -70,8 +70,8 @@ body {
     position: absolute;
     left: 10px;
     top: 167px;
-    width: 290px;
-    height: 818px;
+    width: 420px;
+    height: 500px;
     border-style: solid;
     border-width: 2px;
     border-color: rgb(255, 255, 255);
@@ -470,7 +470,7 @@ visitNotifyList */
     position: absolute;
     /*left: 320px;
     top: 250px;*/
-    width: 1575px;
+    width: 1440px;
     height: 791px;
     overflow-x: hidden;
     overflow-y: auto;
@@ -1312,8 +1312,8 @@ andon */
     position: absolute;
     left: 8px;
     top: 10px;
-    width: 270px;
-    height: 791px;
+    width: 400px;
+    height: 475px;
 }
 
 .raitenSel {
@@ -1332,7 +1332,7 @@ andon */
 }
 
 .faceList{
-    height: 645px;
+    height: 331px;
     overflow-x:hidden;
     -webkit-box-flex: 1;
     -ms-flex: 1;
@@ -1413,12 +1413,13 @@ andon */
 }
 
 .faceChipNonNotifyBtn{
+    background: none;
     background-image: url("../Image/SC9L20115/noNotifyBtn.png");
     background-size:102% 102%;
     position: absolute;
     left: 3px;
-    top: 734px;
-    width: 200px;
+    top: 420px;
+    width: 300px;
     height: 50px;
     border-style: none;
     border-width: 1px;
@@ -1430,12 +1431,13 @@ andon */
 }
 
 .faceChipNonNotifyListBtn{
+    background: none;
     background-image: url("../Image/SC9L20115/noNotifySettingS.png");
     background-size:102% 102%;
     position: absolute;
-    left: 206px;
-    top: 734px;
-    width: 60px;
+    left: 306px;
+    top: 420px;
+    width: 88px;
     height: 50px;
     border-style: none;
     border-width: 1px;
@@ -1583,7 +1585,7 @@ andon */
             }
             
 .chip-comstore-btnbox {
-	width: 270px;
+	width: 400px;
     height: 90px;
 	padding: 1px 0 0 4px;
 }
@@ -1595,7 +1597,7 @@ andon */
 }
 
 .addCompanion {
-	width: 87px;
+	width: 130px;
     height: 87px;
     border-style: solid;
     border-width: 3px;
@@ -1604,17 +1606,6 @@ andon */
     -ms-touch-action: none;
     touch-action: none;
     float: left;
-}
-
-.dragChipSelected
-{
-    border: 3px solid lawngreen;
-}
-
-#dragChips
-{
-    min-height: 80px;
-    /*background-color: red;*/
 }
 
 .faceChipDouble {
@@ -1913,16 +1904,20 @@ LoadingIcon */
 
 #visitListLoading {
     position:absolute;
-    /*top:250px;
-    left: 320px;*/
     width:1575px;
     height:791px;
 }
 
 #faceListLoading {
     position:absolute;
-    width:270px;
-    height:791px;
+    width: 400px;
+    height: 475px;
+}
+
+#visitPurposeListLoading {
+    position:absolute;
+    width: 400px;
+    height: 290px;
 }
 
 .siyomei {
@@ -2224,4 +2219,110 @@ Add */
     z-index: 20;
     -webkit-tap-highlight-color: #000000;
     background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 20170522対応にて追加 */
+#VisitPurposeListArea{
+    position: absolute;
+    left: 10px;
+    top: 670px;
+    width: 420px;
+    height: 315px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+}
+
+.visitPurposeList {
+    background-color: rgb(30, 30, 30);
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    width: 400px;
+    height: 290px;
+}
+
+.purposeList{
+    height: 290px;
+    overflow:hidden;
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-align-items:     center;
+    align-items:         center;
+}
+
+.purposeChip {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: 4px;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    width: 129px;
+    height: 92px;
+    float: left;
+    margin-top: 3px;
+    margin-left: 3px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(0, 0, 0);
+    border-radius: 3px;
+    -ms-touch-action: none;
+    touch-action: none;
+}
+
+    .purposeChip > div img {
+        width: 123px;
+        height: 86px;
+    }
+
+
+.purposeName {
+    position: absolute;
+    width: 125px;
+    height: 86px;
+    line-height: 86px;
+    font-size: 23px;
+}
+
+.purposeName-2line {
+    position: absolute;
+    width: 125px;
+    height: 86px;
+    line-height: 43px;
+    font-size: 23px;
+}
+
+
+
+.dragChipSelected
+{
+    border: 3px solid lawngreen;
+}
+
+#dragChips
+{
+    min-height: 80px;
+    /*background-color: red;*/
+}
+
+#dragFaceChips
+{
+    min-height: 86px;
+    /*background-color: lawngreen;*/
+}
+
+#dragPurposeChips
+{
+    min-height: 92px;
+    position: absolute;
+    /*background-color: blue;*/
 }

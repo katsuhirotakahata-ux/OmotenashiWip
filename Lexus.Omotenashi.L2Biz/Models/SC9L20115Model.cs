@@ -137,6 +137,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 店内アンドンデータ
         /// </summary>
         public TenpoAreaModel.AreaEmpty AreaAndonData { get; set; }
+
+        /// <summary>
+        /// 来店目的リスト
+        /// </summary>
+        public List<MokutekiMasterModel> VisitPurposeList { get; set; }
+        
         #endregion
 
         #region 公開関数

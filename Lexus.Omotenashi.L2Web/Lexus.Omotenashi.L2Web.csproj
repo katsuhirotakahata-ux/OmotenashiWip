@@ -709,6 +709,7 @@
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
+    <Content Include="Image\SC9L20115\purpose_button_bg02.png" />
     <Content Include="Image\SC9L20218\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
@@ -1040,6 +1041,7 @@
     <Content Include="Views\SC9L20218\Index.cshtml" />
     <Content Include="Views\SC9L20218\_Detail.cshtml" />
     <Content Include="Views\SC9L20218\_Andon.cshtml" />
+    <Content Include="Views\SC9L20115\_VisitPurposeList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

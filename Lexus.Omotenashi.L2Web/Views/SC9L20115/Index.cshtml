@@ -66,6 +66,7 @@
         SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
         SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
         SC9L20115.ACTIONS.RELOAD_INSTORE_AREA = '@Url.Action("ReloadInStoreAndonArea")';
+        SC9L20115.ACTIONS.DROP_VISIT_CHIP = '@Url.Action("DropVisitChip")';
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
@@ -122,39 +123,56 @@
                 </div>
             </div>
             <!-- End ContorlerArea -->
-
-            <!-- FaceAuthenticationArea -->
-            <div id="FaceAuthenticationArea">
-              <div class="faceAuthentication">    
-                <div id="faceListLoading" class="SC9L20115_Loading">
-                  <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
-                </div>
-                <div id="FaceListArea" class="faceList">
-                  @Html.Partial("_FaceList", Model)
-                </div>
-                <div id="AddCompanionArea" class="chip-comstore-btnbox">
-                  <ul>
-                    @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
-                    {
-                      foreach (var avaIcon in Model.AvatarIconList)
+          
+            <!-- DragChipAreas -->
+            <div id="DragChipArea">
+              <!-- FaceAuthenticationArea -->
+              <div id="FaceAuthenticationArea">
+                <div class="faceAuthentication">    
+                  <div id="faceListLoading" class="SC9L20115_Loading">
+                    <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
+                  </div>
+                  <div id="FaceListArea" class="faceList">
+                    @Html.Partial("_FaceList", Model)
+                  </div>
+                  <div id="AddCompanionArea" class="chip-comstore-btnbox">
+                    <ul>
+                      @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
                       {
-                        <li>
-                          <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
-                            <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 81px; height: 81px" alt="">
-                          </div>
-                        </li>
+                        foreach (var avaIcon in Model.AvatarIconList)
+                        {
+                          <li>
+                            <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
+                              <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 124px; height: 81px" alt="">
+                            </div>
+                          </li>
+                        }
                       }
-                    }
-                  </ul>
-                </div>
-                <div class="faceListRightArrow">
-                  <input type="button" class="faceChipNonNotifyBtn"/>
-                  <input type="button" class="faceChipNonNotifyListBtn"/>
+                    </ul>
+                  </div>
+                  <div class="faceListRightArrow">
+                    <input type="button" class="faceChipNonNotifyBtn"/>
+                    <input type="button" class="faceChipNonNotifyListBtn"/>
+                  </div>
                 </div>
               </div>
-            </div>
-            <!-- End FaceAuthenticationArea -->
+              <!-- End FaceAuthenticationArea -->
             
+              <!-- VisitPurposeListArea -->
+              <div id="VisitPurposeListArea">
+                <div class="visitPurposeList">  
+                  <div id="visitPurposeListLoading" class="SC9L20115_Loading">
+                    <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
+                  </div> 
+                  <div id="PurposeListArea" class="purposeList">
+                    @Html.Partial("_VisitPurposeList", Model)
+                  </div>
+                </div>
+              </div>
+              <!-- End VisitPurposeListArea -->
+            </div>
+            <!-- End DragChipAreas -->
+
             <!-- VisitNotifyListArea -->
             <div id="VisitNotifyListArea">
                 <div class="section visitNotifyList">
@@ -171,7 +189,6 @@
                 </div>
             </div>
             <!-- End VisitNotifyListArea -->
-            
         </div>
         
         <!-- GateCameraSetting Pop -->
