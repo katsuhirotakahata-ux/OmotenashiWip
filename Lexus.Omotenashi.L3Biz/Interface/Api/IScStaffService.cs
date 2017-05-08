@@ -1,5 +1,7 @@
-﻿
+﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.ScStaff;
+
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
     /// <summary>
@@ -7,5 +9,31 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
     /// </summary>
     public interface IScStaffService
     {
+
+        #region スタッフリスト
+        #endregion
+
+        #region SC応対
+        /// <summary>
+        /// SC応対登録
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <param name="sc"></param>
+        /// <returns></returns>
+        int SetScOutai(CommonParameter cp, decimal rttId, List<SetScInfo> sc);
+
+        /// <summary>
+        /// SC応対解除 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int SetScOutaiCancel(CommonParameter cp, decimal rttId);
+        #endregion
+
+        #region スタッフスケジュール
+        #endregion
+
     }
 }

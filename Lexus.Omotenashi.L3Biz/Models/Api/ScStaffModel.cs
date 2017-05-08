@@ -12,4 +12,23 @@ namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
     {
     }
 
+    /// <summary>
+    /// 登録するSCのリスト
+    /// </summary>
+    public class SetScInfo
+    {
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        public string cdSyain { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SetScInfo(string aSyainCd) 
+        {
+            this.cdSyain = aSyainCd;
+        }
+    }
+
 }
