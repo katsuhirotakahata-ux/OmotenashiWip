@@ -125,7 +125,22 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
+    if (item.CdNyusyukko == "1" || item.CdNyusyukko == "2") {
+        okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
+        var daisyaType = "";
+        if (item.CdNyusyukko == "1") {
+            daisyaType = "代車あり";
+        } else {
+            daisyaType = "代車来店";
+        }
+        okyaku += '<div class="chip-meiginin-name-side">';
+        okyaku += '<div class="chip-daisya"><img src="' + SC9L10101.daisyaImg + '" alt="代車" style="width: 50px;"><div class="chip-daisya-type">' + daisyaType + '</div></div>';
+        okyaku += '<div class="chip-daisya-info">';
+        okyaku += '<div class="chip-daisya-model">' + (item.MjDaisyame || '') + '</div>';
+        okyaku += '<div class="chip-daisya-number01">' + (item.KjDrikusim || '') + ' ' + (item.KbDnosyasyu || '') + ' ' + ($.trim(item.CdDnogyotaid) || '') + '</div>';
+        okyaku += '<div class="chip-daisya-number02">' + (item.NoDnoseiri || '') + '</div>';
+        okyaku += '</div></div>';
+    }else if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
         item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
         item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
       okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
