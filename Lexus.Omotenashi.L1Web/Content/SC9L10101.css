@@ -403,6 +403,63 @@
 	text-align: right;
 	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
 }
+.chip-daisya {
+	height: 53px;
+	line-height: 53px;
+}
+.chip-daisya-type {
+	float: right;
+	width: 190px;
+	height: 43px;
+	font-size: 31px;
+	color: #daba24;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-daisya-info {
+	height: 24px;
+	/*font-size: 21px;
+	line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;*/
+}
+.chip-daisya-model {
+	float: left;
+	width: 70px;
+	height: 24px;
+	font-size: 22px;
+	color: #daba24;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-daisya-number01 {
+	float: left;
+	width: 120px;
+	height: 24px;
+	line-height: 34px;
+	font-size: 15px;
+	color: #daba24;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chip-daisya-number02 {
+	float: left;
+	width: 60px;
+	height: 24px;
+	font-size: 22px;
+	color: #daba24;
+	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 
 /*車情報*/
 .chip-carinfo {
