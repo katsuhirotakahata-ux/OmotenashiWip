@@ -223,14 +223,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
                         case "CUSTOMERID":
                             CUSTOMERID = WebServiceUtil.Track(node, "value").Value;
                             break;
-                        case "TIPNO":
-                            TIPNO = WebServiceUtil.Track(node, "value").Value;
+                        case "CHIPNO":
+                            CHIPNO = WebServiceUtil.Track(node, "value").Value;
                             break;
-                        case "TIPKBN":
-                            TIPKBN = WebServiceUtil.Track(node, "value").Value;
-                            break;
-                        case "JIKOKU":
-                            JIKOKU = WebServiceUtil.Track(node, "value").Value;
+                        case "KEIKOKUJIKOKU":
+                            KEIKOKUJIKOKU = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "OTAIKBN":
                             OTAIKBN = WebServiceUtil.Track(node, "value").Value;
@@ -345,51 +342,35 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outCUSTOMERID = value; }
             }
             /// <summary>
-            /// チップ番号(TIPNO)タグの定義
+            /// チップ番号(CHIPNO)タグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TIPNO", IsNullable = false)]
-            private String outTIPNO;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CHIPNO", IsNullable = false)]
+            private String outCHIPNO;
 
             /// <summary>
-            /// チップ番号(TIPNO)タグのプロパティ
+            /// チップ番号(CHIPNO)タグのプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TIPNO", IsNullable = false)]
-            public String TIPNO
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CHIPNO", IsNullable = false)]
+            public String CHIPNO
             {
-                get { return outTIPNO; }
-                set { outTIPNO = value; }
+                get { return outCHIPNO; }
+                set { outCHIPNO = value; }
             }
 
             /// <summary>
-            /// チップ区分(TIPKBN)タグの定義
+            /// 作業発生日時(KEIKOKUJIKOKU)タグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TIPKBN", IsNullable = false)]
-            private String outTIPKBN;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KEIKOKUJIKOKU", IsNullable = false)]
+            private String outKEIKOKUJIKOKU;
 
             /// <summary>
-            /// チップ区分(TIPKBN)タグのプロパティ
+            /// 作業発生日時(KEIKOKUJIKOKU)タグのプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TIPKBN", IsNullable = false)]
-            public String TIPKBN
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KEIKOKUJIKOKU", IsNullable = false)]
+            public String KEIKOKUJIKOKU
             {
-                get { return outTIPKBN; }
-                set { outTIPKBN = value; }
-            }
-
-            /// <summary>
-            /// 作業発生日時(JIKOKU)タグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "JIKOKU", IsNullable = false)]
-            private String outJIKOKU;
-
-            /// <summary>
-            /// 作業発生日時(JIKOKU)タグのプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "JIKOKU", IsNullable = false)]
-            public String JIKOKU
-            {
-                get { return outJIKOKU; }
-                set { outJIKOKU = value; }
+                get { return outKEIKOKUJIKOKU; }
+                set { outKEIKOKUJIKOKU = value; }
             }
 
             /// <summary>
