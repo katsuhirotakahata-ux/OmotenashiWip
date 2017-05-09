@@ -41,14 +41,23 @@
         
         <div id="staff_@Model.staff[i].id" data-sc-code="@Model.staff[i].id" data-sc-name="@Model.staff[i].name" class="ScStaffChip">
             <div class="divScChip @backColor">
-                <div class="divScName"><p>@Model.staff[i].name</p></div>
+                <!-- SC名称 -->
+                <div class="divScName">
+                    <p>@Model.staff[i].name</p>
+                </div>
+                <!-- SCステータス -->
                 <div class="divScStatus">
-                    <p style="width:110px; @((Model.staff[i].category == "2") ? "font-size:9pt;" : "")">@actName
-                    @if (@Model.staff[i].end != null && Model.staff[i].category == "2")
-                    {
-                        <br/><span>@Model.staff[i].end 戻</span>
-                    }
+                    <p style="@((actName.Length >= 4) ? "font-size:89%;" : "font-size:100%;")">@actName
                     </p>
+                    <img src="~/Image/List1.jpg"/>
+                </div>
+                <!-- SC戻り時間 -->
+                <div class="divScRetTime">
+                    @{ bool disp = (Model.staff[i].end != null && Model.staff[i].category == "2");}
+                    <p id="">
+                        <span style="display: @(disp ? "" : "none")">@Model.staff[i].end</span>
+                    </p>
+                    <img style="display: @(disp ? "" : "none")" src="~/Image/List1.jpg"/>
                 </div>
             </div>
         </div>

@@ -515,6 +515,7 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
+    <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
     <Content Include="Content\SC9L30302.css" />
@@ -635,6 +636,7 @@
     <Content Include="Image\DownArrow2.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
+    <Content Include="Image\List1.jpg" />
     <Content Include="Image\Memo2.png" />
     <Content Include="Image\SC9L30302\RedCircle1.png" />
     <Content Include="Image\SC9L30302\Taiten.png" />
@@ -804,7 +806,7 @@
     <Content Include="Views\SC9L30333\Table.cshtml" />
     <Content Include="Views\SC9L30333\Button.cshtml" />
     <Content Include="Views\SC9L30334\_CustomerList.cshtml" />
-    <Content Include="Views\SC9L30332\ScStaffChip.cshtml" />
+    <Content Include="Views\Shared\_ScStaffChip.cshtml" />
     <Content Include="Views\SC9L30332\TFloor.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_PopUp.cshtml" />
     <Content Include="Views\SC9L30333\Chips.cshtml" />

@@ -51,10 +51,26 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         int SetOutaiStaffCancel(string kaisyaCd, string tenpoCd, decimal rttId);
-
         #endregion
 
         #region スタッフスケジュール
+        /// <summary>
+        /// スタッフのスケジュールを更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int SetStaffSchedule(string kaisyaCd, string tenpoCd, StaffSchedule2T_DTO dto);
+
+        /// <summary>
+        /// スタッフのスケジュールを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        STAFF_SCHEDULE_DTO GetStaffSchedule(string kaisyaCd, string tenpoCd, string scCode);
         #endregion
     }
 }

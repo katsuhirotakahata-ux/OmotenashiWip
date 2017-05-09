@@ -83,6 +83,7 @@
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
     <Compile Include="DTO\PushNotify_DTO.cs" />
     <Compile Include="DTO\Transaction\ScOutaiT_DTO.cs" />
+    <Compile Include="DTO\Transaction\StaffSchedule2T_DTO.cs" />
     <Compile Include="Interface\Api\IScStaffServiceRepository.cs" />
     <Compile Include="Interface\Batch\ISMBCarWashReservationRepository.cs" />
     <Compile Include="Interface\Batch\IVehicleWorkStatusRepository.cs" />

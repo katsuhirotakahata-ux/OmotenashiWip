@@ -654,6 +654,44 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 行動区分
+            /// <summary>
+            /// スケジュール区分
+            /// </summary>
+            public static class KB_ACTION
+            {
+                /// <summary>
+                /// スケジュール区分 1：出勤中
+                /// </summary>
+                public const string OFFICE_IN = "01";
+
+                /// <summary>
+                /// スケジュール区分 2：外出
+                /// </summary>
+                public const string GOING_OUT = "02";
+
+                /// <summary>
+                /// スケジュール区分 3：退勤
+                /// </summary>
+                public const string OFFICE_OUT = "03";
+
+                /// <summary>
+                /// スケジュール区分 4：休暇
+                /// </summary>
+                public const string HOLIDAY = "04";
+
+                /// <summary>
+                /// スケジュール区分 5：応対中
+                /// </summary>
+                public const string SERVING = "05";
+
+                /// <summary>
+                /// スケジュール区分 6：店頭当番
+                /// </summary>
+                public const string STOREDUTY = "06";
+            }
+            #endregion
+
             #region スケジュール区分
             /// <summary>
             /// スケジュール区分

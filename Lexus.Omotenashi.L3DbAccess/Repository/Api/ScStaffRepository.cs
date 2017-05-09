@@ -147,24 +147,27 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("");
                 sql.AppendLine(" --応対スタッフ情報取得 ");
-                sql.AppendLine(" SELECT CD_RTT          ");
-                sql.AppendLine("      , NO_SEQ          ");
-                sql.AppendLine("      , CD_SYAIN        ");
-                sql.AppendLine("      , MJ_SYAINYAKU    ");
-                sql.AppendLine("   FROM TVWL318T        ");
-                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
+                sql.AppendLine(" SELECT L318T.CD_RTT        ");
+                sql.AppendLine("      , L318T.NO_SEQ        ");
+                sql.AppendLine("      , L318T.CD_SYAIN      ");
+                sql.AppendLine("      , L318T.MJ_SYAINYAKU  ");
+                sql.AppendLine("   FROM TVWL318T L318T      ");
+                sql.AppendLine("  INNER JOIN TVWL240V L240V ");
+                sql.AppendLine("     ON L318T.CD_RTT   = L240V.CD_RTT    ");
+                sql.AppendLine("    AND L240V.DT_KENTI >= TRUNC(SYSDATE) ");
+                sql.AppendLine("  WHERE L318T.CD_KAISYA      = :CD_KAISYA  ");
+                sql.AppendLine("    AND L318T.CD_TENPO       = :CD_TENPO   ");
                 if (rttId != null)
                 {
-                    sql.AppendLine(" AND CD_RTT   = :CD_RTT    ");
+                    sql.AppendLine(" AND L318T.CD_RTT   = :CD_RTT    ");
                     cmd.Add(":CD_RTT", rttId);
                 }
                 if (scCode != null)
                 {
-                    sql.AppendLine(" AND CD_SYAIN = :CD_SYAIN  ");
+                    sql.AppendLine(" AND L318T.CD_SYAIN = :CD_SYAIN  ");
                     cmd.Add(":CD_SYAIN", scCode);
                 }
-                sql.AppendLine(" ORDER BY CD_RTT, NO_SEQ       ");
+                sql.AppendLine(" ORDER BY L318T.CD_RTT, L318T.NO_SEQ       ");
 
                 cmd.CommandText = sql.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
@@ -204,6 +207,88 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         #endregion
 
         #region スタッフスケジュール
+        /// <summary>
+        /// スタッフのスケジュールを取得する
+        /// </summary>
+        /// <returns></returns>
+        public STAFF_SCHEDULE_DTO GetStaffSchedule(string kaisyaCd, string tenpoCd, string scCode)
+        {
+            DateTime today = DateTime.Now.Date;
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("");
+                sql.AppendLine(" --スタッフスケジュール情報取得 (AC9L30339) ");
+                sql.AppendLine(" SELECT CD_KAISYA     ");
+                sql.AppendLine("      , CD_TENPO      ");
+                sql.AppendLine("      , CD_SYAIN      ");
+                sql.AppendLine("      , KB_ACTION     ");
+                sql.AppendLine("      , KB_SCMODORI   ");
+                sql.AppendLine("   FROM TVWL317T      ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
+                sql.AppendLine("    AND CD_SYAIN  = :CD_SYAIN  ");
+
+                cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_SYAIN", scCode);
+
+                Fill(dt, cmd);
+                var dto = new STAFF_SCHEDULE_DTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                dto.count = dt.Rows.Count;
+
+                return dto;
+            }
+        }
+
+        /// <summary>
+        /// スタッフの行動登録
+        /// </summary>
+        /// <returns></returns>
+        public int SetStaffSchedule(string kaisyaCd, string tenpoCd, StaffSchedule2T_DTO dto)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" --スタッフスケジュール情報を更新 (AC9L30339) ");
+            sql.AppendLine("UPDATE TVWL317T                   ");
+            sql.AppendLine("   SET KB_ACTION   = :KB_ACTION   ");
+            sql.AppendLine("     , KB_SCMODORI = :KB_SCMODORI ");
+            sql.AppendLine("     , DT_SCMODORI = :DT_SCMODORI ");
+            sql.AppendLine("     , DT_KOSIN    = SYSTIMESTAMP ");
+            sql.AppendLine("     , CD_KSNSYA   = :CD_KSNSYA   ");
+            sql.AppendLine("     , CD_KSNKINO  = :CD_KSNKINO  ");
+            sql.AppendLine("  WHERE CD_KAISYA  = :CD_KAISYA   ");
+            sql.AppendLine("    AND CD_TENPO   = :CD_TENPO    "); 
+            sql.AppendLine("    AND CD_SYAIN   = :CD_SYAIN    ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_SYAIN", dto.cdSyain);
+                cmd.Add(":KB_ACTION", dto.kbAction);
+                if (dto.kbScModori != null && dto.dtScModori != null)
+                {
+                    cmd.Add(":KB_SCMODORI", dto.kbScModori);
+                    cmd.Add(":DT_SCMODORI", dto.dtScModori);
+                }
+                else
+                {
+                    cmd.Add(":KB_SCMODORI", DBNull.Value);
+                    cmd.Add(":DT_SCMODORI", DBNull.Value);
+                }
+                cmd.Add(":CD_KSNSYA", dto.CdKsnsya);
+                cmd.Add(":CD_KSNKINO", dto.CdKsnkino);
+
+                return this.ExecuteNonQuery(cmd);
+            }
+        }
+
+
         #endregion
 
     }

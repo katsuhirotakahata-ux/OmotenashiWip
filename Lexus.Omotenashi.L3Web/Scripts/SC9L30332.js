@@ -46,11 +46,11 @@ var L30332Const;
 
         FLOOR8_HEIGHT: '680px',                  // 画面右端の表示域（高さ）の指定
 
-        //FLOOR8_HEIGHT_2: '498px',                  // 画面右端の表示域（高さ）の指定
+        //FLOOR8_HEIGHT_2: '498px',              // 画面右端の表示域（高さ）の指定
 
         CHIP_SIZE: 80,
 
-        DRAG_DISTANCE: 30                       // ドラッグ開始と判定するまでの移動量
+        DRAG_DISTANCE: 30                        // ドラッグ開始と判定するまでの移動量
     },
 
     /**
@@ -85,6 +85,8 @@ var L30332Const;
         /* 自動リフレッシュ中止フラグ */
         AutoRefreshAbort: false,
 
+        /* SC応対対象 */
+        SCTarget: [],
 
         /* 設定 */
         Setting: {
@@ -405,6 +407,8 @@ var L30332Const;
             // スクロール
             L30332.dispScroll($("#ScAreaList")[0], '.ScScrollUp', '.ScScrollDown');
 
+            // 選択リストを初期化
+            L30332.scSelectClear();
         },
 
         // プッシュ通知受信処理
@@ -795,7 +799,35 @@ var L30332Const;
 
             selector.draggable({
                 cursor: 'move',
-                helper: 'clone',
+                cancel: '.divScStatus, .divScRetTime',
+                helper: function () {
+
+                    var html = $('<div>').attr('class', 'ScDrags');
+
+                    // 自分の要素を追加
+                    var IsthisId = false;
+                    var thisId = $(this).attr("id").replace("staff_", "");
+
+                    // 選択分を追加
+                    for (var i = 0; i < L30332Model.SCTarget.length ; i++) {
+                        html.append($("#staff_" + L30332Model.SCTarget[i]).clone());
+                        if (thisId == L30332Model.SCTarget[i]) {
+                            IsthisId = true;
+                        }
+                    }
+
+                    // 自分自身がいなかったら追加
+                    if (IsthisId == false) {
+
+                        // 選択状態にする
+                        L30332.scSelect($(this).children('.divScChip'), thisId);
+
+                        // ドロップリストに追加する
+                        html.append($(this).clone());
+                    }
+
+                    return html.css('width',  (L30332Model.SCTarget.length * 25) + 'px');;
+                },
                 scroll: false,
                 zIndex: 20,
                 distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
@@ -806,31 +838,65 @@ var L30332Const;
                     gPushQueue.StopMonitor();
 
                     // SCの社員コードを取得保持
-                    L30332Model.DragScData.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
+                    //L30332Model.DragScData.ScCode = L30332.GetChipParameter(event.target, 'data-sc-code');
                 },
                 stop: function (event, ui) {
+
+                    // SCの選択状態を解除
+                    // L30332.scSelectClear();
 
                     // PUSH通知キュー監視開始
                     gPushQueue.StartMonitor();
                 },
             });
         },
+        
+        /**
+         * SCチップのクリックイベント
+         */
+        scSelect: function (obj, id) {
+
+            if (obj.hasClass('ScSelect')) {
+
+                // ターゲットから外す
+                for (var i = 0; i < L30332Model.SCTarget.length ; i++) {
+                    if (L30332Model.SCTarget[i] == id) {
+                        L30332Model.SCTarget.splice(i, 1);
+                    }
+                }
+                obj.removeClass('ScSelect');
+
+            } else {
+
+                // 選択したSCコードを保持
+                L30332Model.SCTarget.push(id);
+
+                obj.addClass('ScSelect');
+            }
+        },
 
         /**
          * SCチップのクリックイベント
          */
-        onbtnScChip: function (e) {
-            gPushQueue.StopMonitor();
-            var url = L30332Model.Setting.Screen.Staff
-                + '?cdSyain=' + e.currentTarget.getAttribute('data-sc-code')
-                + '&staffName=' + e.currentTarget.getAttribute('data-sc-name');
-            L3Common.openPopup({
-                id: L30332.POPUP,
-                size: [415, 960],
-                posi: [34.5, 25],
-                src: url,
-                zidx: 999
-            });
+        scSelectClear: function () {
+
+            // ターゲットから外す
+            for (var i = 0; i < L30332Model.SCTarget.length ; i++) {
+                var tChildObj = $("#staff_" + L30332Model.SCTarget[i]).children('.divScChip');
+                tChildObj.removeClass('ScSelect');
+            }
+            L30332Model.SCTarget = [];
+        },
+
+        /**
+         * SCチップのクリックイベント
+         */
+        onbtnScChip: function (event, ui) {
+
+            // 子要素を取得
+            var tId = $(this).attr("id");
+            var tChildObj = $(this).children('.divScChip');
+            L30332.scSelect(tChildObj, tId.replace("staff_", ""));
         },
 
         /**
@@ -863,8 +929,9 @@ var L30332Const;
          */
         setChipDroppable: function (selector) {
             selector.droppable({
-                accept: '.L30337-divChip, .ScStaffChip',
+                accept: '.L30337-divChip, .ScStaffChip, .ScDrags',
                 greeedy: false,
+                tolerance: 'pointer',
                 drop: function (event, ui) {
 
                     // お客様チップにドロップされた時の処理
@@ -945,8 +1012,8 @@ var L30332Const;
             } else {
                 // SC紐づけ
                 var scCode = L30332Model.DragScData.ScCode;
-                L30332Biz.SetStaffBind(attr.id, scCode);
-                L30332Model.DragScData.ScCode = "";
+                L30332Biz.SetStaffBind(attr.id, L30332Model.SCTarget);
+                L30332.scSelectClear();
             }
         },
 
@@ -1272,12 +1339,11 @@ var L30332Const;
         },
 
         /* SCをお客様に紐づを解除する */
-        SetStaffUnbind: function (arttId, aScId) {
+        SetStaffUnbind: function (arttId) {
 
             L3Common.post(L30332Model.Setting.Action.SetScStaffUnBind,
                           {
-                              rttId: arttId,
-                              scId: aScId
+                              rttId: arttId
                           },
                           function (data, textStatus, xhr) {
                               if (data != "0") {
@@ -1485,9 +1551,9 @@ $(function () {
             var chip = L30337.getChipCustomAttributes(L30332.GetChipElementChip(id, no));
 
             // SCが紐づいていたら解除する
-            if (chip.scCode != undefined && chip.scCode != "") {
-                L30332Biz.SetStaffUnbind(chip.id, chip.scCode);
-            }
+            //if (chip.scCode != undefined && chip.scCode != "") {
+                L30332Biz.SetStaffUnbind(chip.id);
+            //}
 
             event.stopPropagation();
         }

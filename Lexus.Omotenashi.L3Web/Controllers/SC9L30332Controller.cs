@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
+using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -49,7 +50,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         #region ローカルクラス
         #endregion
-
+        
         /// <summary>
         /// 初期描画
         /// </summary>
@@ -636,7 +637,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return PartialView("ScStaffChip", new StaffList() { staff = list });
+            return PartialView("_ScStaffChip", new StaffList() { staff = list });
 
         }
 
@@ -647,14 +648,42 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="scId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetStaffBind(string rttId, string scId)
+        public ActionResult SetStaffBind(string rttId, List<string> scId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+            int ret = 0;
+
             // SC紐づけ
-            int ret = SetScBind(rttId, scId, true);
+            List<SetScInfo> scOutai = new List<SetScInfo>();
+
+            // SCリスト作成
+            for (int i = 0; i < scId.Count; i++) 
+            {
+                // SC情報追加
+                scOutai.Add(new SetScInfo(scId[i]));
+            }
+
+            // SC紐づけ処理
+            decimal dRttId = 0;
+            if (Util.IsNullOrEmpty(rttId) == false && decimal.TryParse(rttId, out dRttId))
+            {
+                try
+                {
+                    this.Context.Start();
+
+                    ret = this.Context.scStaff.SetScOutai(cp, dRttId, scOutai);
+
+                    this.Context.Success();
+                }
+                catch (Exception ex)
+                {
+                    this.Context.Abort();
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                }
+            }
 
             Log.Trace(cp.TraceEnd());
             return Json(ret);
@@ -667,14 +696,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="scId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetStaffUnbind(string rttId, string scId)
+        public ActionResult SetStaffUnbind(string rttId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            // SC紐づけ
-            int ret = SetScBind(rttId, scId, false);
+            // SC紐づけ解除
+            int ret = 0;
+            decimal aRttId = 0;
+            if (Util.IsNullOrEmpty(rttId) == false && decimal.TryParse(rttId, out aRttId))
+            {
+                try
+                {
+                    this.Context.Start();
+
+                    // SC紐づけ解除
+                    ret = this.Context.scStaff.SetScOutaiCancel(cp, aRttId);
+
+                    this.Context.Success();
+                }
+                catch (Exception ex)
+                {
+                    this.Context.Abort();
+                    Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                }
+            }
 
             Log.Trace(cp.TraceEnd());
             return Json(ret);

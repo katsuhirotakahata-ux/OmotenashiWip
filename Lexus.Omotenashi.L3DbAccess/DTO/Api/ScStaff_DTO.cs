@@ -107,4 +107,39 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.ScStaff
         public string KjSyainMeiYaku { get; set; }
     }
     #endregion
+
+    #region スタッフ行動
+    public class STAFF_SCHEDULE_DTO
+    {
+        /// <summary>
+        /// 件数
+        /// </summary>
+        public int count { get; set; }
+
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        [Column("CD_SYAIN")]
+        public string CdSyain { get; set; }
+
+        /// <summary>
+        /// 行動区分
+        /// </summary>
+        [Column("KB_ACTION")]
+        public string KbAction { get; set; }
+
+        /// <summary>
+        /// 戻り区分
+        /// </summary>
+        [Column("KB_SCMODORI")]
+        public string KbScModori { get; set; }
+
+        /// <summary>
+        /// 戻り時間
+        /// </summary>
+        [Column("DT_SCMODORI")]
+        public DateTime? DtScModori { get; set; }
+    }
+    #endregion
+
 }
