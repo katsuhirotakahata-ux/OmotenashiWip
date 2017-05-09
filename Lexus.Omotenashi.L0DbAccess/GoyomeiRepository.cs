@@ -92,8 +92,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             else if (cdRtuke == 0)
             {
                 // 予約画面
-                sql.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
-                sql.AppendLine("   AND TM_YOTEI = :TM_YOTEI");
+                sql.AppendLine("   AND ((DT_YOYAKU = :DT_YOYAKU AND TM_YOTEI = :TM_YOTEI)");
+                sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)))");
             }
             else if (cdYoyaku == 0 && cdRtuke != 0)
             {
