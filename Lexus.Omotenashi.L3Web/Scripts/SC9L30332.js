@@ -702,6 +702,20 @@ var L30332Const;
                     gPushQueue.StartMonitor();
                 },
             });
+
+            //$('.L30337-tag').draggable('destroy')
+            $('.L30337-tag').draggable({
+                appendTo: 'body',
+                cursor: 'move',
+                helper: 'clone',
+                scroll: false,
+                distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
+                zIndex: 20,
+                start: function (event, ui) {
+                    // TODO: 付箋ドラッグ開始時処理
+
+                }
+            })
         },
 
         /**
@@ -925,7 +939,7 @@ var L30332Const;
          */
         setChipDroppable: function (selector) {
             selector.droppable({
-                accept: '.L30337-divChip, .ScStaffChip, .ScDrags',
+                accept: '.L30337-divChip, .ScStaffChip, .ScDrags, .L30336-memo',
                 greeedy: false,
                 tolerance: 'pointer',
                 drop: function (event, ui) {
@@ -1544,7 +1558,7 @@ $(function () {
 
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
-            var chip = L30337.getChipCustomAttributes(L30332.GetChipElementChip(id, no));
+            var chip = L30337.getChipCustomAttributes(L30332.GetChipElementChip(id, no).find('.L30337-divChip'));
 
             // SCが紐づいていたら解除する
             //if (chip.scCode != undefined && chip.scCode != "") {
@@ -1601,12 +1615,19 @@ $(function () {
 
     /* 退店エリアへドロップ */
     $("#btnTaiten").droppable({
-        accept: ".L30337-divChip, .ScStaffChip",
+        accept: ".L30337-divChip, .ScStaffChip, .L30337-tag",
         greedy: true,
         drop: function (event, ui) {
             if (ui.helper.hasClass('ScStaffChip')) {
                 return;
             }
+
+            if (ui.helper.hasClass('L30337-tag')) {
+                var id = ui.helper.data('id');
+                // TODO: メモ削除
+                return;
+            }
+
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;
