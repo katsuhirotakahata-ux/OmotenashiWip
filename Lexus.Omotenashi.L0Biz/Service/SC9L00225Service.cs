@@ -705,7 +705,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //int ret = this.ServiceContext.VisitorService.SetInitStatus(kaisyaCd, tenpoCd, notifyEntity.CdRtt, (decimal)OutCdCstmr, OutCdVcl);
             //if (ret == 0) {
             //    // 来店通知を新規作成時にCustomerInfoBoardの更新Push通知を飛ばす
-            //    SendPushToStoreManagement(kaisyaCd, tenpoCd, "4200", notifyEntity.CdRtt, (decimal)OutCdVcl);
+            //    SendPushToStoreManagement(kaisyaCd, tenpoCd, "2330", notifyEntity.CdRtt, (decimal)OutCdVcl);
             //}
             return resultCode;
         }
