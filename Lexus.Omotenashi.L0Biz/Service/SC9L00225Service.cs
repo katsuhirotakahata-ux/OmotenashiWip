@@ -700,6 +700,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 resultCode = "9999";
             }
 
+            //TODO
+            //// 来店通知を新規作成時にCustomerInfoBoardのチップを作成する
+            //int ret = this.ServiceContext.VisitorService.SetInitStatus(kaisyaCd, tenpoCd, notifyEntity.CdRtt, (decimal)OutCdCstmr, OutCdVcl);
+            //if (ret == 0) {
+            //    // 来店通知を新規作成時にCustomerInfoBoardの更新Push通知を飛ばす
+            //    SendPushToStoreManagement(kaisyaCd, tenpoCd, "4200", notifyEntity.CdRtt, (decimal)OutCdVcl);
+            //}
             return resultCode;
         }
 
@@ -707,6 +714,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region 非公開関数
 
+        /// <summary>
+        /// SC9L30302 お客様行先管理への通知処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="tFloorCode">店内フロアコード</param>
+        private void SendPushToStoreManagement(string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId, decimal vclCd, string tFloorCode = "")
+        {
+            // パラメータ作成
+            Dictionary<string, string> param = new Dictionary<string, string>();
+
+            // 会社コード
+            param.Add("kaisyaCd", kaisyaCd);
+
+            // 店舗コード
+            param.Add("tenpoCd", tenpoCd);
+
+            // 来店通知ID
+            param.Add("rttCd", raitenTutiId.ToString());
+
+            // 車両ID
+            param.Add("vclCd", vclCd.ToString());
+
+            // 店内フロアコード
+            param.Add("tFloorCd", tFloorCode);
+
+            // Push通知
+            this.ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiId, param);
+        }
 
         #endregion
     }
