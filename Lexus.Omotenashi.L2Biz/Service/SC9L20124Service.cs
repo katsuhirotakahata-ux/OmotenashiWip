@@ -137,8 +137,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // SC9L20125 非通知設定管理へPush通知
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2300", null);
 
-            //エイプリルフール対応 取り消し
-            //// SC9L30302 お客様行先管理へPush通知
+            //TODO
+            // SC9L30302 お客様行先管理へPush通知
             //Dictionary<string, string> SC9L30302Params = new Dictionary<string, string>();
             //SC9L30302Params.Add("kaisyaCd", kaisyaCd);
             //SC9L30302Params.Add("tenpoCd", tenpoCd);

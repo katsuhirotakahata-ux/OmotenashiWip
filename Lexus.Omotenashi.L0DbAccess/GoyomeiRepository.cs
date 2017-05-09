@@ -78,6 +78,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("     , MJ_VALUE");
             sql.AppendLine("     , CD_STATUS");
             sql.AppendLine("     , CD_SKSIKINO");
+            sql.AppendLine("     , KB_GOYOMEI");
             sql.AppendLine("  FROM TVWL021T");
             sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
@@ -105,7 +106,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   AND ((DT_YOYAKU = :DT_YOYAKU AND TM_YOTEI = :TM_YOTEI)");
                 sql.AppendLine("     OR (CD_YOYAKU IS NULL AND CD_RTUKE IS NULL AND TRUNC(DT_SAKUSEI) = TRUNC(SYSDATE)))");
             }
-            sql.AppendLine("ORDER BY CD_GYMELIST");
+            sql.AppendLine("ORDER BY KB_GOYOMEI, CD_GYMELIST");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
@@ -154,7 +155,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdGoyomei">ご用命コード</param>
         /// <param name="mjValue">内容</param>
-        public void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string yoyakuDt, string yoteiTm)
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="yoteiTm">予約時刻</param>
+        /// <param name="kbGoyomei">ご用命区分</param>
+        public void CreateGoyomeiList(decimal cdYoyaku, decimal cdRtuke, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string yoyakuDt, string yoteiTm, string kbGoyomei)
         {
             string sql =
                 "INSERT INTO TVWL021T( "
@@ -176,6 +180,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , CD_KSNKINO "
               + "     , DT_YOYAKU "
               + "     , TM_YOTEI "
+              + "     , KB_GOYOMEI "
               + ") "
               + "VALUES ( "
               + "       TVWL021S.NEXTVAL "
@@ -196,6 +201,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "     , :CD_KSNKINO "
               + "     , :DT_YOYAKU "
               + "     , :TM_YOTEI "
+              + "     , :KB_GOYOMEI "
               + ") ";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -215,6 +221,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":DT_YOYAKU", yoyakuDt);
             command.Add(":TM_YOTEI", yoteiTm);
+            command.Add(":KB_GOYOMEI", kbGoyomei);
 
             this.ExecuteNonQuery(command);
         }

@@ -184,6 +184,32 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Complete = "90";
             }
+
+            /// <summary>
+            /// ステータス
+            /// </summary>
+            public static class KB_GOYOMEI
+            {
+                /// <summary>
+                /// SMBメモ
+                /// </summary>
+                public static readonly string SmbMemo = "1";
+
+                /// <summary>
+                /// SMBその他ご用命
+                /// </summary>
+                public static readonly string SmbEtcGoyomei = "2";
+
+                /// <summary>
+                /// 予約
+                /// </summary>
+                public static readonly string Reservation = "3";
+
+                /// <summary>
+                /// 来店
+                /// </summary>
+                public static readonly string Comstore = "4";
+            }
         }
 
         #endregion
