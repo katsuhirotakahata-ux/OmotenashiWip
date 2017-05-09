@@ -8,11 +8,6 @@
     OC9L00229.nameChangeFlg = OC9L00229.setValue('@Model.NameChangeFlg');
 </script>
 <div class="reservation-information-okyakusama">
-<!-- Loading -->
-<div id="divLoadingIconOC9L00229" class="OC9L00229_Loading">
-    <img class="OC9L00229_LoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
-</div>
-<!-- End Loading -->
     <div class="reservation-information-okyakusama-name width400">
         @if (string.IsNullOrWhiteSpace(Model.KjKyayobi))
         {
