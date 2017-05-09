@@ -244,7 +244,7 @@ var L30332Const;
         AutoRefreshComp: function () {
 
             L30332Model.AutoRefreshFlag = false;
-            
+
             // 自動リフレッシュ時間を取得
             var Interval = L30332.GetAutoRefreshInterval();
             if (Interval == undefined || Interval == null) {
@@ -275,11 +275,11 @@ var L30332Const;
         },
 
         GetChipElementChip: function (rttId, chipNo) {
-            return $(L3Common.formatString('.L30337-divChip[data-id="{0}"][data-chip-no="{1}"]', rttId, chipNo));
+            return $(L3Common.formatString('.L30337-chip-wrap:has(.L30337-divChip[data-id="{0}"][data-chip-no="{1}"])', rttId, chipNo));
         },
 
         GetChipElementRtt: function (rttId) {
-            return $(L3Common.formatString('.L30337-divChip[data-id="{0}"]', rttId));
+            return $(L3Common.formatString('.L30337-chip-wrap:has(.L30337-divChip[data-id="{0}"])', rttId));
         },
 
         // フロアを表示するエリアのobjectを取得
@@ -340,7 +340,7 @@ var L30332Const;
 
             var chipcnt = 0;
             // チップを登録する
-            $(tFloorData).find(".L30337-divChip").each(function (index, elm) {
+            $(tFloorData).find(".L30337-chip-wrap").each(function (index, elm) {
                 tFloorChipArea.append(this).trigger("create");
             });
 
@@ -374,8 +374,7 @@ var L30332Const;
         },
 
         // フロアの調整
-        AdjustChip: function(tfloor)
-        {
+        AdjustChip: function (tfloor) {
             // chipの調整を切替
             var floorSetCnt = L30332.GetTFloor(tfloor).attr("data-floor-cnt");
             var target = $(L3Common.formatString('.L30337-divChip[data-floor-code="{0}"]', tfloor));
@@ -386,7 +385,7 @@ var L30332Const;
 
         // フロア情報を更新する        
         SCRefresh: function (ScData) {
-              
+
             // 現在のチップを削除する
             $("#ScAreaList").empty();
 
@@ -647,7 +646,7 @@ var L30332Const;
                         var images = $('body').append(response).find('img.L30337-imgCompanionIcon')
                         if (images.length > 0) {
                             images.draggable({
-                                appendTo : 'body',
+                                appendTo: 'body',
                                 cursor: 'copy',
                                 helper: 'clone',
                                 scroll: false,
@@ -679,6 +678,7 @@ var L30332Const;
          */
         setChipDraggable: function (selector) {
             selector.draggable({
+                appendTo: 'body',
                 cursor: 'move',
                 helper: 'clone',
                 scroll: false,
@@ -1009,9 +1009,9 @@ var L30332Const;
         // 表示切替(DOM指定)
         changeDispDom: function (dom, flag) {
             if (flag) {
-                $(dom).css("display", "block");
+                $(dom).show()
             } else {
-                $(dom).css("display", "none");
+                $(dom).hide()
             }
         },
         //下スクロールボタン表示判定
@@ -1062,7 +1062,7 @@ var L30332Const;
             }
         },
 
-        
+
         /**
          * 子ウインドウからクローズに呼び出される処理
          * @param {bool} updated - 更新フラグ
@@ -1093,7 +1093,7 @@ var L30332Const;
         /* 全顧客情報を取得する */
         GetAllCstmrInfo: function (callback) {
 
-            L3Common.getPartialView(L30332Model.Setting.Action.GetAllCstmr, { },
+            L3Common.getPartialView(L30332Model.Setting.Action.GetAllCstmr, {},
                          function (data, textStatus, xhr) {
                              try {
                                  var xml = $.parseHTML(data.trim());
@@ -1169,7 +1169,7 @@ var L30332Const;
         /* スタッフの情報を取得する */
         GetScInfo: function () {
 
-            return L3Common.getPartialView(L30332Model.Setting.Action.GetSc, { },
+            return L3Common.getPartialView(L30332Model.Setting.Action.GetSc, {},
                           function (data, textStatus, xhr) {
                               L30332.SCRefresh(data);
                               L30332.setScChipDraggable($(L30332Const.SC_CHIP));
@@ -1267,7 +1267,7 @@ var L30332Const;
                           });
         },
 
-        /* SCをお客様に紐づを解除する */
+        /* SCをお客様に紐づけを解除する */
         SetStaffUnbind: function (arttId, aScId) {
 
             L3Common.post(L30332Model.Setting.Action.SetScStaffUnBind,
@@ -1305,7 +1305,7 @@ var L30332Const;
                           });
         },
 
-        /* チップをコピー合する */
+        /* チップをコピーする */
         SetCopyChip: function (rttId, chipNo, cstmrId, atFloor, areaCd, tableNo) {
 
             L3Common.post(L30332Model.Setting.Action.SetCopyChip,
@@ -1365,7 +1365,7 @@ var L30332Const;
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
-        
+
         /* aJaxエラー時の処理 */
         aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
@@ -1386,7 +1386,7 @@ var L30332Const;
         /* aJaxエラー時の処理 */
         aJaxErr: function (msg, XMLHttpRequest, textStatus, errorThrown) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
-            if (msg != undefined && msg!= "") {
+            if (msg != undefined && msg != "") {
                 msg = msg + ":";
             }
             console.error(XMLHttpRequest);
@@ -1536,7 +1536,7 @@ $(function () {
     /* 退店エリアへドロップ */
     $("#btnTaiten").droppable({
         accept: ".L30337-divChip, .ScStaffChip",
-        greedy : true,
+        greedy: true,
         drop: function (event, ui) {
             if (ui.helper.hasClass('ScStaffChip')) {
                 return;
@@ -1563,8 +1563,8 @@ $(function () {
     });
 
     /*エリアスクロール*/
-    $(".TFloorChipArea").scroll(function () {
-        L30332.dispScroll(this, '.scrollArrowUp', '.scrollArrowDown');
+    $(".TFloorChipArea").scroll(function (event) {
+        L30332.dispScroll(event.target, '.scrollArrowUp', '.scrollArrowDown');
         L30332.delTFloorCompanion($(this).data('tfloor'));
     });
 

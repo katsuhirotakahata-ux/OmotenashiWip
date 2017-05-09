@@ -11,7 +11,7 @@ var L30336 = {
     onClick: function (e, address) {
         if (!L3Common.isNullOrEmpty(address))
             $('#L3-divLoadingIcon').show();
-            window.location = address
+        window.location = address
     },
 
     /**
@@ -29,4 +29,16 @@ var L30336 = {
 
 $(function () {
     L30336.load()
+
+    $('.L30336-memo').draggable({
+        cursor: 'move',
+        helper: 'clone',
+        scroll: false,
+        zIndex: 20,
+        distance: 30,  // ドラッグ開始と判定するまでの移動量
+        start: function (event, ui) {
+        },
+        stop: function (event, ui) {
+        }
+    })
 })

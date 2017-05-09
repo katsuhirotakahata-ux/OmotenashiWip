@@ -99,5 +99,28 @@
 }
 
 .L30336-tab-holder {
+    flex: 0 0 auto;
     height: 71px;
+}
+
+.L30336-tab-header {
+    display: flex;
+    flex-direction: row;
+}
+
+.L30336-memo {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: gold;
+    margin: 4px;
+    text-align: center;
+    justify-content: center;
+}
+
+.L30336-memo > div {
+    color: white;
+    flex: 0 0 auto;
+    vertical-align: middle;
+    margin: 4px;
 }

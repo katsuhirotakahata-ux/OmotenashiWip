@@ -216,6 +216,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public bool IsWarningPurpose { get; set; }
 
         /// <summary>
+        /// メモ
+        /// </summary>
+        public string Memo { get; set; }
+
+        /// <summary>
         /// 同伴者画像リスト
         /// </summary>
         public IEnumerable<SC9L30337Companion> Companions { get; set; }

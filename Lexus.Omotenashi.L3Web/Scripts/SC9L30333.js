@@ -336,7 +336,7 @@ var L30333Const
                     floorCd: L30333Model.Setting.Floor
                 },
                 function (data) {
-                    var chips = $.parseHTML(data)
+                    var chips = $($.parseHTML(data)).find('.' + L30333Const.C_CLASS_CHIP)
                     // 各チップを表示エリアに振り分け
                     $.each(chips, function (index, element) {
                         var attr = L30337.getChipCustomAttributes($(element))

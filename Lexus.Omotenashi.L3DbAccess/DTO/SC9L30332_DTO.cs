@@ -353,6 +353,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public DateTime? dtWipeEd { get; set; }
 
         /// <summary>
+        /// 申し送り
+        /// </summary>
+        [Column("MJ_MOUSI")]
+        public string MjMousi { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public CSTMR_DTO()
