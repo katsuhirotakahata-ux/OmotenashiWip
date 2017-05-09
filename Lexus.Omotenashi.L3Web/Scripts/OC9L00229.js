@@ -4,7 +4,21 @@
 OC9L00229 = function () {
 }
 
+$.ajaxSetup({
+  cache: false, // こいつを追加
+});
+
+/**
+ * 来店詳細画面を管理するコントローラへのパス
+ */
+OC9L00229.controllerPath = 'OC9L00229';
+
+OC9L00229.cstmrCd = 0;
+OC9L00229.rttCd = 0;
+
 OC9L00229.birthdayList = {};
+
+OC9L00229.nameChangeFlg = '0';
 
 /**
  * 一週間を示すミリ秒
@@ -18,11 +32,11 @@ OC9L00229.ONE_WEEK_MILLISECONDS = 1000 * 60 * 60 * 24 * 7;
  */
 OC9L00229.updateBirthdayMark = function (date) {
 
-    if (OC9L00229.isBirthdayWithinOneWeek(date)) {
-        $('#birthdayIcon').css('display', '');
-    } else {
-        $('#birthdayIcon').css('display', 'none');
-    }
+  if (OC9L00229.isBirthdayWithinOneWeek(date)) {
+    $('#birthdayIcon').css('display', '');
+  } else {
+    $('#birthdayIcon').css('display', 'none');
+  }
 };
 
 /**
@@ -31,14 +45,14 @@ OC9L00229.updateBirthdayMark = function (date) {
  * @return {boolean} 一週間以内に誕生日がある場合は true
  */
 OC9L00229.isBirthdayWithinOneWeek = function (date) {
-    var re = false;
-    for (var i = 0; i < OC9L00229.birthdayList.length; i++) {
-        if (OC9L00229.isWithinOneWeek(date, OC9L00229.birthdayList[i])) {
-            re = true;
-            break;
-        }
+  var re = false;
+  for (var i = 0; i < OC9L00229.birthdayList.length; i++) {
+    if (OC9L00229.isWithinOneWeek(date, OC9L00229.birthdayList[i])) {
+      re = true;
+      break;
     }
-    return re;
+  }
+  return re;
 };
 
 /**
@@ -48,20 +62,20 @@ OC9L00229.isBirthdayWithinOneWeek = function (date) {
  * @return {boolean} 一週間以内の場合は true
  */
 OC9L00229.isWithinOneWeek = function (date, birthday) {
-    // 判定する日付
-    var nd = new Date(date.substr(0, 4), parseInt(date.substr(4, 2), 10) - 1, date.substr(6, 2));
-    // 誕生日（年は判定する日付の年）
-    var bd = new Date(date.substr(0, 4), parseInt(birthday.substr(4, 2), 10) - 1, birthday.substr(6, 2));
-    if (nd.getMonth() == 0 && bd.getMonth() == 11) {
-        bd.setFullYear(bd.getFullYear() - 1);
-    }
-    if (bd - nd < -OC9L00229.ONE_WEEK_MILLISECONDS) {
-        bd.setFullYear(bd.getFullYear() + 1);
-    }
-    if (bd - nd <= OC9L00229.ONE_WEEK_MILLISECONDS) {
-        return true;
-    }
-    return false;
+  // 判定する日付
+  var nd = new Date(date.substr(0, 4), parseInt(date.substr(4, 2), 10) - 1, date.substr(6, 2));
+  // 誕生日（年は判定する日付の年）
+  var bd = new Date(date.substr(0, 4), parseInt(birthday.substr(4, 2), 10) - 1, birthday.substr(6, 2));
+  if (nd.getMonth() == 0 && bd.getMonth() == 11) {
+    bd.setFullYear(bd.getFullYear() - 1);
+  }
+  if (bd - nd < -OC9L00229.ONE_WEEK_MILLISECONDS) {
+    bd.setFullYear(bd.getFullYear() + 1);
+  }
+  if (bd - nd <= OC9L00229.ONE_WEEK_MILLISECONDS) {
+    return true;
+  }
+  return false;
 };
 /**
  * 値をセットする（Razorの構文エラー回避用）
@@ -69,5 +83,90 @@ OC9L00229.isWithinOneWeek = function (date, birthday) {
  * @return {Object} 値
  */
 OC9L00229.setValue = function (value) {
-    return value;
+  return value;
 }
+
+/**
+ * 詳細ヘッダー情報を保存します。
+ * @return {Object} jQuery.Deferred の promise オブジェクト
+ */
+OC9L00229.commit = function () {
+
+  var dfd = jQuery.Deferred();
+  var data = {
+    CdCstmr: OC9L00229.cstmrCd,
+    CdVcl: OC9L00229.vclCd,
+    CdRtt: OC9L00229.rttCd,
+    KjOkyaku: $('#kyakuKjEdit').val()
+  };
+
+  var result = $.ajax({
+    type: 'POST',
+    url: OC9L00229.controllerPath + '/Commit',
+    contentType: 'application/json',
+    data: JSON.stringify(data),
+    success: function (msg) {
+      if (msg.ResultCode == 'OK') {
+        dfd.resolve();
+      } else {
+        console.error(msg);
+        dfd.reject('詳細ヘッダー情報の保存に失敗: ' + msg.Message);
+      }
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      dfd.reject('詳細ヘッダー情報の保存に失敗: ' + OC9L00229.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+  return dfd.promise();
+}
+
+/**
+  * Ajax の通信で発生したエラーメッセージを取得します。
+  * @param {Object} XMLHttpRequest - Httpリクエスト
+  * @param {string} textStatus - エラーステータス
+  * @param {Object} errorThrown - 例外情報
+  * @return {string} エラーメッセージ
+  */
+OC9L00229.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrown) {
+  if (errorThrown && errorThrown.message) {
+    return errorThrown.message;
+  }
+  if (XMLHttpRequest.statusText) {
+    return XMLHttpRequest.statusText;
+  }
+};
+
+$(function () {
+
+  // 客名クリック
+  $(document).on("click", "#kyakuKjView", function () {
+    if (OC9L00229.nameChangeFlg === '1') {
+      $('#kyakuKjView').css('display', 'none');
+      $('#kyakuKjEdit').css('display', '');
+      $('#kyakuKjEdit').focus();
+      document.getElementById("kyakuKjEdit").value += '';
+    }
+  });
+
+  // 客名入力ロストフォーカス
+  $(document).on("blur", "#kyakuKjEdit", function () {
+    OC9L00229.commit()
+    .done(function () {
+      // 全データの保存が完了
+      if ($('#kyakuKjEdit').val() !== '') {
+        $('#kyakuKjView').text($('#kyakuKjEdit').val());
+        $('.reservation-information-shimei').children('span').css('display', '');
+      } else {
+        $('#kyakuKjView').text('新規お客様');
+        $('.reservation-information-shimei').children('span').css('display', 'none');
+      }
+      $('#kyakuKjEdit').css('display', 'none');
+      $('#kyakuKjView').css('display', '');
+    })
+    .fail(function (msg) {
+      // エラーが発生
+      alert(msg);
+    });
+  });
+});
