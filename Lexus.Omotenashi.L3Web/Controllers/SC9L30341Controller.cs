@@ -422,6 +422,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
                 var ret = Context.SC9L30332.CancelWash(_cp, rttId);
                 Context.Success();
+
+                // 洗車ボードへ通知送信
+                Dictionary<string, string> param = new Dictionary<string, string>();
+                param.Add("TUTI", rttId.ToString());
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                l0Context.GeneralPurposeNotification.Notify(_cp.cdKaisya, _cp.cdTenpo, "3300", param);
+
                 return Json(ret);
             }
             catch (Exception ex)

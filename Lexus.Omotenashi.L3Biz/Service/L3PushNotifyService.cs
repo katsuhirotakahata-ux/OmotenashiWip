@@ -153,6 +153,15 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID: 4270  作業報告完了通知
             /// </summary>
             WORK_COMPLETED_REPORT = 4270,
+            /// <summary>
+            /// 通知ID:4350  メモ変更通知
+            /// </summary>
+            MEMO_UPDATE = 4360,
+            /// <summary>
+            /// 通知ID:4370  戻時間変更通知
+            /// </summary>
+            RETURN_TIME_UPDATE = 4370,
+
             #endregion
 
             #region 来店情報管理
@@ -255,6 +264,13 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             WORK_OTAI_CANCEL = 4340,
             /// <summary>
+            #endregion
+
+            #region 外出客リスト
+            /// <summary>
+            /// 通知ID:4350  外出客リスト変更通知
+            /// </summary>
+            TENPO_OUT_UPDATE = 4350,
             #endregion
 
         }

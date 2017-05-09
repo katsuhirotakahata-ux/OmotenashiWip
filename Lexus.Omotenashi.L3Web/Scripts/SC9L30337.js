@@ -292,6 +292,14 @@ var L30337Const;
         },
 
         /**
+         * 付箋ダブルクリックイベント.
+         * @param {Object} aEvent イベント要素
+         */
+        onDblClickTag: function (aEvent) {
+            // TODO: メモ入力ポップアップ表示
+        },
+
+        /**
          * チップの警告を設定.
          *
          * @param  {Object} aChip 対象チップ
@@ -592,6 +600,7 @@ var L30337Const;
             $('.L30337-divWarning').off('click');
             $('.L30337-divChip').off('dblclick');
             $('.L30337-divCompanionList').off('dblclick');
+            $('.L30337-tag').off('dblclick');
 
             // イベント追加.
             $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
@@ -600,6 +609,7 @@ var L30337Const;
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
             $('.L30337-imgUserIcon').on('dblclick', L30337.onDblClickImage);
             $('.L30337-divCompanionList').on('dblclick', L30337.onDblClickCompanionList);
+            $('.L30337-tag').on('dblclick', L30337.onDblClickTag);
         },
 
         /**

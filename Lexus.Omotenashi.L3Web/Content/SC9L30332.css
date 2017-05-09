@@ -13,25 +13,23 @@
     height:40px;
     background-image:url(../Image/SC9L30332/AreaHeader1.png);
     background-size: cover;
-    border-radius:1px;
+    border-top-right-radius: 4px;
     cursor:default;
+    overflow: hidden;
 }
 
 .TFloorChipArea {
-    height:861px;
-    background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    background-color:#575757;
-    border-radius:4px;
-    border-width:2px;
-    border-style:solid;
-    border-color:#606060;
+    align-content: flex-start;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: 861px;
+    justify-content: flex-start;
 
     /*スクロール対応*/
-    overflow-y:auto;
-    width:calc(100% + 25px);
+    overflow-y: scroll;
+    overflow-x: hidden;
+    width: calc(100% + 25px);
 }
 
 .TFloorArea {
@@ -63,7 +61,7 @@
     opacity: 0.6;
     text-align: center;
     /*z-index:100;*/
-    top: 40px;
+    top: 0;
     cursor:pointer;
 }
 
@@ -83,7 +81,7 @@
     opacity: 0.6;
     text-align: center;
     /*z-index:100;*/
-    bottom: 14px;
+    bottom: 0;
     border-bottom-left-radius:4px;
     border-bottom-right-radius:0px;
     cursor:pointer;
@@ -407,4 +405,19 @@
 
 .L3-dialog-frame .ui-button .ui-icon {
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}
+
+.floor-wrap {
+    overflow: hidden;
+    background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+    background-color: #575757;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #606060;
+    position: relative;
 }

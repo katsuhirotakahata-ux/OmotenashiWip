@@ -50,6 +50,7 @@
 
 /* 全体 */
 .L30337-divChip {
+    display: flex;
     float:left;
     position: relative;
     height: 80px;
@@ -70,11 +71,8 @@
     padding: 0px;
 }
 .L30337-divChipSub {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    bottom: 4px;
-    left: 4px;
+    flex: 0 0 auto;
+    /*margin: 4px;*/
 }
 .L30337-tblChip {
     height: 100%;
@@ -334,4 +332,30 @@
 }
 .L30337-copy .L30337-divWarning {
     visibility: hidden;
+}
+
+/* 付箋 */
+.L30337-chip-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+}
+div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
+    flex-direction: column;
+    width: 210px;
+}
+.L30337-tag {
+    background-color: gold;
+    color: black;
+    flex: 0 0 auto;
+    width: 210px;
+    height: 80px;
+    margin-top: 10px;
+    font-size: 18px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
+    margin-top: 0;
+    margin-left: 6px;
 }
