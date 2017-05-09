@@ -363,6 +363,81 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 業務ブロックコード
                 /// </summary>
                 public static readonly string CdGmBlock = "L02";
+
+                /// <summary>
+                /// ゲートカメラ設定表示フラグ
+                /// </summary>
+                public static class EnableGateCameraSettingFlg
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0002";
+
+                    /// <summary>
+                    /// 有効
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 無効
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// 顔カメラ設定表示フラグ
+                /// </summary>
+                public static class EnableFaceCameraSettingFlg
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0004";
+
+                    /// <summary>
+                    /// 有効
+                    /// </summary>
+                    public static readonly string On = "1";
+
+                    /// <summary>
+                    /// 無効
+                    /// </summary>
+                    public static readonly string Off = "0";
+
+                    /// <summary>
+                    /// 取りうる値の範囲
+                    /// </summary>
+                    public static string[] Range
+                    {
+                        get
+                        {
+                            return new string[] { On, Off };
+                        }
+                    }
+                }
+
+                /// <summary>
+                /// 洗車待ち時間取得間隔
+                /// </summary>
+                public static class CarWashWaitTimeReloadTime
+                {
+                    /// <summary>
+                    /// 設定値コード
+                    /// </summary>
+                    public static readonly string CdSetting = "0005";
+                }
             }
         }
 
