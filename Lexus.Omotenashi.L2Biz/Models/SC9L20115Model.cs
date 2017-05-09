@@ -129,6 +129,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string MSG20115012 { get; set; }
 
         /// <summary>
+        /// 「洗車」及び「サービス飛び込み」は、両方選択することはできません。
+        /// </summary>
+        public string MSG20115013 { get; set; }
+
+        /// <summary>
         /// 戻り予定時間の表示間隔
         /// </summary>
         public string ModoriTimeInterval { get; set; }

@@ -40,7 +40,13 @@ SC9L20115 = {
         FG_RUIJIYOYAKU_Have: "",
 
         // SessionStorageのキー名称(来店目的追加リスト)
-        KEY_ADD_VISIT_PURPOSE_CHIPS: "ADD_VISIT_PURPOSE_CHIPS"
+        KEY_ADD_VISIT_PURPOSE_CHIPS: "ADD_VISIT_PURPOSE_CHIPS",
+
+        // 来店目的(洗車)
+        CD_MOKUTEKI_CAR_WASH: "",
+
+        // 来店目的(サービス飛び込み)
+        CD_MOKUTEKI_WAARK_IN: ""
     },
     ACTIONS: {
         // 来店通知チップ削除取消
@@ -687,6 +693,17 @@ var audio = null;
 
 // 来店通知チップへのドラッグ処理(顔写真・来店目的)
 function DragVisitChip(raitenTutiId, cameraCode) {
+
+    // 目的追加の場合
+    if (selectVisitPurposeList.length > 0) {
+        var carWash = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH);
+        var warkIn = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_WAARK_IN);
+
+        if (carWash >= 0 && warkIn >= 0) {
+            alert($("#MSG20115013").val());
+            return;
+        }
+    }
 
     // ロードアイコン表示
     OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
