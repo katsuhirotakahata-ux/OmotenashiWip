@@ -114,11 +114,11 @@ $(function () {
     
     // 初期表示処理
     function init() {   
-        // 来店エリア更新
-        ReloadChipArea("", false, false);
+        //// 来店エリア更新
+        //ReloadChipArea("", false, false);
 
-        // 顔認証更新
-        ReloadFaceArea(false);
+        //// 顔認証更新
+        //ReloadFaceArea(false);
 
         // 洗車待ち時間更新
         ReloadCarWaitTime();

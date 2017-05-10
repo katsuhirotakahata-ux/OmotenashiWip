@@ -179,26 +179,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.VisitPurposeList =
                         l0SvcCon.PurposeService.GetMokutekiMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
-                    //// 顔認証情報
-                    //// 顔カメラ非通知情報を取得
-                    //string[] cameraList = GetExcludedCameraCodeList("EXCLUDED_FACE_CAMERA_LIST");
-                    //this.Model.FaceAreaData = 
-                    //    new SC9L20115FaceAreaData
-                    //    {
-                    //        FaceChipList =
-                    //            l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya,
-                    //                UserInfo.CdSyozoTen, cameraList)
-                    //    };
+                    // 顔認証情報
+                    // 顔カメラ非通知情報を取得
+                    string[] cameraList = GetExcludedCameraCodeList("EXCLUDED_FACE_CAMERA_LIST");
+                    this.Model.FaceAreaData =
+                        new SC9L20115FaceAreaData
+                        {
+                            FaceChipList =
+                                l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya,
+                                    UserInfo.CdSyozoTen, cameraList)
+                        };
 
-                    //// 来店通知情報
-                    //// ゲートカメラ非通知情報を取得
-                    //string[] gkList = GetExcludedCameraCodeList("EXCLUDED_GATE_CAMERA_LIST");
-                    //this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
-                    //this.Model.VisitAreaData.IsEnableVisitPurposeNotSet =
-                    //    GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
-                    //                           L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
-                    //                           L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
-                    //                           L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
+                    // 来店通知情報
+                    // ゲートカメラ非通知情報を取得
+                    string[] gkList = GetExcludedCameraCodeList("EXCLUDED_GATE_CAMERA_LIST");
+                    this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
+                    this.Model.VisitAreaData.IsEnableVisitPurposeNotSet =
+                        GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
+                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
+                                               L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
                 }
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
