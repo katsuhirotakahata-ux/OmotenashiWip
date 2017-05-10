@@ -407,6 +407,7 @@
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
 }
 
+/* フロア枠のレイアウト */
 .floor-wrap {
     overflow: hidden;
     background-image: -moz-linear-gradient( -98deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
@@ -420,4 +421,34 @@
     border-style: solid;
     border-color: #606060;
     position: relative;
+}
+
+.TFloorArea[data-floor-cnt="2"] .floor-wrap {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.TFloorArea[data-floor-cnt="3"] .floor-wrap {
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+.TFloorArea[data-floor-cnt="4"] .floor-wrap {
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.TFloorArea[data-floor-cnt="5"] .floor-wrap {
+    padding-left: 42px;
+    padding-right: 42px;
+}
+
+.TFloorArea[data-floor-cnt="6"] .floor-wrap {
+    padding-left: 52px;
+    padding-right: 52px;
+}
+
+.TFloorArea[data-floor-cnt="7"] .floor-wrap {
+    padding-left: 62px;
+    padding-right: 62px;
 }

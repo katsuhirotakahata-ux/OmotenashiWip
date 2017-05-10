@@ -355,6 +355,13 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
     font-size: 18px;
     padding-left: 4px;
     padding-right: 4px;
+    cursor: pointer;
+}
+.L30337-tag p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
 }
 div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
     margin-top: 0;
