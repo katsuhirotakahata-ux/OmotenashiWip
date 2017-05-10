@@ -134,6 +134,25 @@
 /**************/
 /* 外出ボタン */
 /**************/
+.btn-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+}
+.btn-title {
+    flex: 0 0 auto;
+    font-weight: bold;
+    cursor: default;
+}
+.btn-img {
+    flex: 0 0 auto;
+}
+
+/**************/
+/* 外出ボタン */
+/**************/
 .OutArea {
     flex: 0 0 180px;
     height: 180px;
@@ -145,28 +164,6 @@
     position: relative;
     height: 100%;
     width: 100%;
-}
-
-.BtnOutArea_Title {
-    position: absolute;
-    /*margin-left:25px;margin-top:25px;*/
-    margin-left: 90px;
-    margin-top: 125px;
-    font-weight: bold;
-    cursor: default;
-}
-
-.BtnOutArea_bkimg {
-    height: 100%;
-    width: 100%;
-}
-
-.BtnOutArea_img {
-    position: absolute;
-    /*height:70%;width:70%;*/
-    margin-left: 38%;
-    margin-top: 16%;
-    height: 85px;
 }
 
 /**************/
@@ -183,27 +180,6 @@
     position: relative;
     height: 100%;
     width: 100%;
-}
-
-.BtnTaiten_Title {
-    position: absolute;
-    /*margin-left:25px;margin-top:25px;*/
-    margin-left: 90px;
-    margin-top: 125px;
-    font-weight: bold;
-    cursor: default;
-}
-
-.BtnTaiten_bkimg {
-    height: 100%;
-    width: 100%;
-}
-
-.BtnTaiten_img {
-    position: absolute;
-    /*height:70%;width:70%;*/
-    margin-left: 22%;
-    margin-top: 20%;
 }
 
 /**************/

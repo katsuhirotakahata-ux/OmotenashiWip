@@ -280,11 +280,11 @@ var L30332Const;
         },
 
         GetChipElementChip: function (rttId, chipNo) {
-            return $(L3Common.formatString('.L30337-chip-wrap:has(.L30337-divChip[data-id="{0}"][data-chip-no="{1}"])', rttId, chipNo));
+            return $(L3Common.formatString('.L30337-divChip[data-id="{0}"][data-chip-no="{1}"]', rttId, chipNo));
         },
 
         GetChipElementRtt: function (rttId) {
-            return $(L3Common.formatString('.L30337-chip-wrap:has(.L30337-divChip[data-id="{0}"])', rttId));
+            return $(L3Common.formatString('.L30337-divChip[data-id="{0}"]', rttId));
         },
 
         // フロアを表示するエリアのobjectを取得
@@ -526,8 +526,8 @@ var L30332Const;
                             // 退店登録
                             if (elm.para.chipKb == "1") {
                                 // メインチップ
-                                $.each(L30332.GetChipElementRtt(rtt), function (elm) {
-                                    L30332.delChip(rtt, this.getAttribute('data-chip-no'));
+                                $.each(L30332.GetChipElementRtt(rtt), function (index, elm) {
+                                    L30332.delChip(rtt, elm.getAttribute('data-chip-no'));
                                 });
                             } else {
                                 // コピーチップ
@@ -535,7 +535,7 @@ var L30332Const;
                             }
                         } else {
                             // 退店キャンセル登録
-                            $.each($('.TFloorArea'), function (elm) {
+                            $.each($('.TFloorArea'), function (index, elm) {
 
                                 var kbTFloor = this.getAttribute('data-kbtFloor');
                                 var cdTFloor = this.getAttribute('data-tFloor');
@@ -1597,7 +1597,7 @@ $(function () {
 
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
-            var chip = L30337.getChipCustomAttributes(L30332.GetChipElementChip(id, no).find('.L30337-divChip'));
+            var chip = L30337.getChipCustomAttributes(L30332.GetChipElementChip(id, no));
 
             // SCが紐づいていたら解除する
             //if (chip.scCode != undefined && chip.scCode != "") {

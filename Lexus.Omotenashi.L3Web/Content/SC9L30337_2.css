@@ -361,7 +361,8 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
 }
 div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
     margin-top: 0;
-    margin-left: 6px;
+    margin-left: 2px;
+    width: 210px;
 }
 .L30337-tag p {
     overflow: hidden;

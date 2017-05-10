@@ -177,21 +177,15 @@
                     </div>
                 </div>
             </div>
-            @if (outBtnAreaIdx == i)
+            @if (outBtnAreaIdx == i && Model.IsOutArea == "0")
             {        
             <div id="btnOutArea"
                  data-tfloor="@Model.OutArea.cdTFloor"
                  data-tarea="@Model.OutArea.cdTArea"
-                 class="OutArea"
-                 style="display: @((Model.IsOutArea == "1") ? "none;" : "block;")">
-                <div class="BtnOutArea">
-                    <div class="BtnOutArea_Title">外出</div>
-
-                    <div>
-                        <img class="BtnOutArea_img" draggable="false" src="~/Image/SC9L30332/Gaishutsu1.png" />
-                    </div>
-                    <img class="BtnOutArea_bkimg" draggable="false" src="~/Image/SC9L30332/button_green1.png" />
-                </div>
+                 class="OutArea btn-area"
+                 style='background: url("@Url.Content("~/Image/SC9L30332/button_green1.png")") no-repeat; background-size: 100% 100%;'>
+                <img class="btn-img" draggable="false" src="~/Image/SC9L30332/Gaishutsu1.png" />
+                <div class="btn-title">外出</div>
             </div>
             }
             
@@ -240,15 +234,9 @@
                </div>
            </div>
 
-            <div id="btnTaiten" class="TaitenArea">
-                <div class="BtnTaiten">
-                    <div class="BtnTaiten_Title">退店</div>
-
-                    <div>
-                        <img class="BtnTaiten_img" draggable="false" src="~/Image/SC9L30332/Taiten1.png" />
-                    </div>
-                    <img class="BtnTaiten_bkimg" draggable="false" src="~/Image/SC9L30332/button_blue1.png" />
-                </div>
+            <div id="btnTaiten" class="TaitenArea btn-area" style='background: url("@Url.Content("/Image/SC9L30332/button_blue1.png")") no-repeat; background-size: 100% 100%;'>
+                <img class="btn-img" draggable="false" src="~/Image/SC9L30332/Taiten1.png" />
+                <div class="btn-title">退店</div>
             </div>
         </div>
         
