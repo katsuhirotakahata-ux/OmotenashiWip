@@ -944,6 +944,11 @@ var L30332Const;
                 tolerance: 'pointer',
                 drop: function (event, ui) {
 
+                    if (ui.helper.hasClass('L30336-memo')) {
+                        // TODO: メモ入力画面表示
+                        return
+                    }
+
                     // お客様チップにドロップされた時の処理
                     L30332.setChipDroped(event, ui);
                     L30332Model.DragMode = 'Move'
