@@ -35,11 +35,6 @@ SC9L00248.calendarIconPath = '/Image/SC9L00248_calendar.png';
 SC9L00248.rttId = 0;
 
 /**
- * チップNo.
- */
-SC9L00248.chipNo = 0;
-
-/**
  * 顧客ID
  */
 SC9L00248.cstmrCd = 0;
@@ -65,7 +60,7 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
   // 一括で読み込み
   $.ajax({
     type: 'POST',
-    url: SC9L00248.controllerPath + '/LoadAll',
+    url: window.parent.SC9L00248.controllerPath + '/LoadAll',
     data: {
       'cstmrCd': cstmrCd,
       'vclCd': vclCd,
@@ -75,7 +70,7 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
       // 全データの読み込みが完了
       SC9L00248.setData(data);
 
-//      SC9L00243.hideLoading();
+      SC9L00248.hideLoading();
 
       /////////////////////////////////////////////////////////////////////////
       // オーバーレイイベント
@@ -108,6 +103,27 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
       // SC9L00243.hideLoading();
     }
   });
+};
+/**
+ * ローディングアイコン表示
+ */
+SC9L00248.showLoading = function () {
+//  $('#SC9L00248_Loading').show();
+
+  //setTimeout(function () {
+  //  $("#SC9L00248_Loading").css("z-index", "5000");
+  //}, 100);
+};
+
+/**
+ * ローディングアイコン非表示
+ */
+SC9L00248.hideLoading = function () {
+//  $('#SC9L00248_Loading').hide();
+
+  //setTimeout(function () {
+  //  $("#SC9L00248_Loading").css("z-index", "0");
+  //}, 100);
 };
 
 /**
@@ -168,10 +184,10 @@ SC9L00248.setData = function (data) {
     $('.SC9L00248-pop li').filter(':last').find('select').val(model.KbTuti);
   });
   SC9L00248.setUpCheckbox();
-  $('.SC9L00248-pop .tit').text('メモ');
-  $('.SC9L00248-pop .tit').removeClass('infoIconMaintenance');
-  $('.SC9L00248-pop .tit').addClass('infoIconShin');
-  $('.SC9L00248-pop .tit').removeClass('infoIcon');
+  //$('.SC9L00248-pop .tit').text('メモ');
+  //$('.SC9L00248-pop .tit').removeClass('infoIconMaintenance');
+  //$('.SC9L00248-pop .tit').addClass('infoIconShin');
+  //$('.SC9L00248-pop .tit').removeClass('infoIcon');
   $('.SC9L00248-pop .period').show();
   SC9L00248.setUpCalendar();
   // 追加ボタン
@@ -182,11 +198,11 @@ SC9L00248.setData = function (data) {
     $('.edit-text').focus();
   });
   // 登録
-  $('.SC9L00248-commit').unbind('click');
-  $('.SC9L00248-commit').click(function () {
-    SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
-    SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
-  });
+  // $('.SC9L00248-commit').unbind('click');
+  // $('.SC9L00248-commit').click(function () {
+  //   SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
+  //   SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
+  // });
 };
 
 /**
@@ -301,12 +317,13 @@ SC9L00248.setUpCheckbox = function () {
  */
 SC9L00248.commit = function () {
 
-//  SC9L00248.showLoading();
+  SC9L00248.showLoading();
+  SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
+  SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
 
   var dfd = jQuery.Deferred();
   var data = {
     CdRtt: SC9L00248.rttId,
-    ChipNo: SC9L00248.chipNo,
     CstmrCd: SC9L00248.cstmrCd,
     VclCd: SC9L00248.vclCd,
     TransferOfList: SC9L00248.transferOfList
@@ -314,11 +331,11 @@ SC9L00248.commit = function () {
 
   var result = $.ajax({
     type: 'POST',
-    url: SC9L00243.controllerPath + '/Commit',
+    url: window.parent.SC9L00248.controllerPath + '/Commit',
     contentType: 'application/json',
     data: JSON.stringify(data),
     success: function (msg) {
-      if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
+      if (msg.ResultCode == 'OK') {
         dfd.resolve();
       } else {
         console.error(msg);
@@ -351,7 +368,7 @@ $(function () {
     .fail(function (msg) {
       // エラーが発生
       alert(msg);
-      // SC9L00248.hideLoading();
+      SC9L00248.hideLoading();
     });
   });
 });

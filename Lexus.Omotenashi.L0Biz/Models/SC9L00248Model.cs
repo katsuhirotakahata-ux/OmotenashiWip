@@ -15,11 +15,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdRtt { get; set; }
 
         /// <summary>
-        /// チップNO
-        /// </summary>
-        public decimal ChipNo { get; set; }
-
-        /// <summary>
         /// 戻りURL（クエリ付き）
         /// </summary>
         public string BackUrl { get; set; }

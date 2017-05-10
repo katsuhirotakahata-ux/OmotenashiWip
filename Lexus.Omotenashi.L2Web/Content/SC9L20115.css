@@ -608,7 +608,7 @@ visitNotifyList */
     display: -ms-flexbox;
     position:relative;
     overflow: hidden;
-    width: 1403px;
+    width: 1404px;
     height: 155px;
 }
 
@@ -629,7 +629,7 @@ visitNotifyList */
     height: 30px;
     line-height: 30px;
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
-    font-size: 17px;
+    font-size: 20px;
 }
 
 .visVclPic{
@@ -1936,7 +1936,7 @@ LoadingIcon */
 
 #visitListLoading {
     position:absolute;
-    width:1575px;
+    width:1439px;
     height:791px;
 }
 
@@ -2158,7 +2158,7 @@ Add */
     position: absolute;
     top: -2px;
     left: 0px;
-    width: 1360px;
+    width: 1365px;
     height: 165px;
     z-index: 10;
     -ms-touch-action: none;

@@ -861,7 +861,6 @@
     <Content Include="Image\SC9L20218\search.png" />
     <Content Include="Image\SC9L20218\ttl_pop.png" />
     <Content Include="Image\SC9L20218\ttl_pop_red.png" />
-    <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
     </Content>

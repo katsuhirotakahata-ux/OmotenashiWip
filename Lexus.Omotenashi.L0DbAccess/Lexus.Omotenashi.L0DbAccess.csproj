@@ -80,6 +80,7 @@
     <Compile Include="Interface\ISyameiRepository.cs" />
     <Compile Include="Interface\IGoyomeiMasterRepository.cs" />
     <Compile Include="Interface\ITransferOfMasterRepository.cs" />
+    <Compile Include="Interface\IMemoRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
@@ -189,6 +190,7 @@
     <Compile Include="GoyomeiMasterRepository.cs" />
     <Compile Include="TransferOfMasterRepository.cs" />
     <Compile Include="VisitPurposeInfoRepository.cs" />
+    <Compile Include="MemoRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
