@@ -970,6 +970,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
                                                 xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP    ? "3" :   // 再呈茶
                                                 "-1";
 
+                        // チップNO
+                        Parameter["CHIPNO"] = xmlData.Detail.CdChip;
+
                         //3-1.	iPhone（AS用)へ来店通知する
                         Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
                         L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
