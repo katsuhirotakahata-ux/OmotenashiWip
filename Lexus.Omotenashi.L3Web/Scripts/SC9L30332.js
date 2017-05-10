@@ -73,7 +73,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030, 2040, 2330,
                   3460,
-                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270],
+                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270, 4360],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -137,7 +137,10 @@ var L30332Const;
                 SetMergeChip: '',
 
                 /* 同伴者画像を取得する */
-                GetCompanionData: ''
+                GetCompanionData: '',
+
+                /* メモ削除 */
+                SetDeleteMemo: ''
             },
 
             /**
@@ -484,6 +487,8 @@ var L30332Const;
                             // 移動先フロアを更新
                             L30332Biz.GetTFloorCstmrInfo(dstTFloor);
                         }
+                        L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', orgTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
+                        L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', dstTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
 
                         L30336.load()
                         break;
@@ -569,6 +574,7 @@ var L30332Const;
                         break;
                     case 2040:  // 目的編集通知
                     case 4240:  // 受付詳細情報変更通知
+                    case 4360:  // メモ更新通知
 
                         var rtt = elm.para.rttCd;
                         var targetTFloor = [];
@@ -1463,6 +1469,19 @@ var L30332Const;
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
+
+        /* メモ削除 */
+        SetDeleteMemo: function (rttId) {
+            L3Common.post(L30332Model.Setting.Action.SetDeleteMemo,
+                {
+                    rttId: rttId
+                },
+                function (data, textStatus, xhr) {
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
+                })
+        },
         
         /* aJaxエラー時の処理 */
         aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
@@ -1589,7 +1608,7 @@ $(function () {
         }
     });
 
-    /* 退店エリアへドロップ */
+    /* 外出エリアへドロップ */
     $("#btnOutArea").droppable({
         accept: ".L30337-divChip, .ScStaffChip",
         greedy: true,
@@ -1646,7 +1665,7 @@ $(function () {
 
             if (ui.helper.hasClass('L30337-tag')) {
                 var id = ui.helper.data('id');
-                // TODO: メモ削除
+                L30332Biz.SetDeleteMemo(id)
                 return;
             }
 

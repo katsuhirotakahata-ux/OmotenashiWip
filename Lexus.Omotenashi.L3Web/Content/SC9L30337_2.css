@@ -19,6 +19,7 @@
 }
 
 /* フロアの割り当て具合でleftサイズを変更する */
+/*
 .L30337-floorLen1 {
     margin-left:1.6% !important;
 }
@@ -46,6 +47,7 @@
 .L30337-floorLen7 {
     margin-left:0.9% !important;
 }
+*/
 
 
 /* 全体 */
@@ -64,7 +66,6 @@
     background: -prefix-linear-gradient(top right, #444444, #252525);
     background: linear-gradient(to bottom left, #444444, #252525);
     box-sizing: content-box;
-    margin-left:1.4%;
     margin-top:8px;
 }
 .L30337-divChip td {
@@ -340,6 +341,7 @@
     flex: 0 0 auto;
     display: flex;
     flex-direction: row;
+    margin-left: 1.4%;
 }
 div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
     flex-direction: column;
@@ -349,14 +351,22 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
     background-color: gold;
     color: black;
     flex: 0 0 auto;
-    width: 210px;
+    width: 220px;
     height: 80px;
     margin-top: 10px;
     font-size: 18px;
     padding-left: 4px;
     padding-right: 4px;
+    cursor: pointer;
 }
 div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
     margin-top: 0;
     margin-left: 6px;
+}
+.L30337-tag p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    height: 100%;
+    width: 100%;
 }

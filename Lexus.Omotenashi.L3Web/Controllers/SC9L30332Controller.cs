@@ -849,5 +849,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
         #endregion
+
+        #region メモ削除
+
+        /// <summary>
+        /// メモ削除
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetDeleteMemo(decimal rttId)
+        {
+            if (Request.IsAjaxRequest())
+            {
+                SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+                Log.Trace(cp.TraceStart());
+
+                // TODO: メモ削除API呼び出し
+
+                Context.L3PushNotify.SendNotifyMemoModified(FUNC_ID, cp, rttId);
+
+                return Json(0);
+            }
+            else
+            {
+                throw new InvalidOperationException();
+            }
+        }
+
+        #endregion
     }
 }
