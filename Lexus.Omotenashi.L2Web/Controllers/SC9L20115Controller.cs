@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Reflection;
 using System.Diagnostics;
+using System.Web;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -163,20 +164,41 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     var l0SvcCon = new L0ServiceContext(FuncId);
 
                     // アバターアイコン情報取得
-                    this.Model.AvatarIconList = 
+                    this.Model.AvatarIconList =
                         l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                     // アンドン
-                    this.Model.AndonData = 
+                    this.Model.AndonData =
                         this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                     // 店内アンドン
-                    this.Model.AreaAndonData = 
+                    this.Model.AreaAndonData =
                         l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                     // 来店目的
-                    this.Model.VisitPurposeList = 
+                    this.Model.VisitPurposeList =
                         l0SvcCon.PurposeService.GetMokutekiMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                    // 顔認証情報
+                    // 顔カメラ非通知情報を取得
+                    string[] cameraList = GetExcludedCameraCodeList("EXCLUDED_FACE_CAMERA_LIST");
+                    this.Model.FaceAreaData = 
+                        new SC9L20115FaceAreaData
+                        {
+                            FaceChipList =
+                                l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya,
+                                    UserInfo.CdSyozoTen, cameraList)
+                        };
+
+                    // 来店通知情報
+                    // ゲートカメラ非通知情報を取得
+                    string[] gkList = GetExcludedCameraCodeList("EXCLUDED_GATE_CAMERA_LIST");
+                    this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
+                    this.Model.VisitAreaData.IsEnableVisitPurposeNotSet =
+                        GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
+                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
+                                               L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
                 }
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -1062,20 +1084,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
 
             // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
-            SettingMasterModel setVisitPurposeNotSet = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting);
-            string isEnableVisitPurposeNotSet = L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off;
-            if (setVisitPurposeNotSet == null || string.IsNullOrWhiteSpace(setVisitPurposeNotSet.SettingValue))
-            {
-                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
-            }
-            else if (!L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range.Contains(setVisitPurposeNotSet.SettingValue))
-            {
-                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
-            }
-            else
-            {
-                isEnableVisitPurposeNotSet = setVisitPurposeNotSet.SettingValue.Trim();
-            }
+            string isEnableVisitPurposeNotSet = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
+                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off, 
+                L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
 
             switch (areaCode)
             {
@@ -1109,6 +1120,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 設定値マスタより値を取得
         /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
         /// <returns></returns>
         private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
         {
@@ -1124,6 +1138,55 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             return settingData.SettingValue.Trim();
+        }
+
+        /// <summary>
+        /// 設定値マスタより値を取得
+        /// </summary>
+        /// <param name="cdGmBlock">業務ブロックコード</param>
+        /// <param name="cdSetting">設定値コード</param>
+        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
+        /// <param name="range">指定設定値の取りうる値</param>
+        /// <returns></returns>
+        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue, string[] range)
+        {
+            string settingVal = GetSetteingMasterValue(cdGmBlock, cdSetting, defaultValue);
+
+            if (string.IsNullOrEmpty(settingVal))
+            {
+                return settingVal;
+            }
+
+            // 指定設定値の取りうる値に一致するか
+            if (!range.Contains(settingVal))
+            {
+                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
+                return defaultValue;
+            }
+
+            return settingVal;
+        }
+
+        /// <summary>
+        /// 除外カメラコードリストを取得
+        /// </summary>
+        /// <param name="key">取得対象のCookieキー</param>
+        /// <returns></returns>
+        private string[] GetExcludedCameraCodeList(string key)
+        {
+            string cookieVal = GetCookieValue(key);
+            return !string.IsNullOrWhiteSpace(cookieVal) ? cookieVal.Split(',') : new string[]{};
+        }
+
+        /// <summary>
+        /// Cookieより値を取得
+        /// </summary>
+        /// <param name="key">取得対象のCookieキー</param>
+        /// <returns></returns>
+        private string GetCookieValue(string key)
+        {
+            var cookie = Request.Cookies[key];
+            return cookie != null ? Uri.UnescapeDataString(cookie.Value) : string.Empty;
         }
 
         #endregion
