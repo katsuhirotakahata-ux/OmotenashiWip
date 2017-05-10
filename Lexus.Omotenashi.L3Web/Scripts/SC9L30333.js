@@ -673,7 +673,7 @@ var L30333Const
         // POST処理
         /////////////
 
-        moveFloor: function (rttId, chipNo, floorCd, areaCd, fromArea, fromTable) {
+        moveFloor: function (rttId, chipNo, floorCd, areaCd, fromArea, fromTable, chipType, btnKb, outTime) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_FLOOR,
                 {
                     rttId: rttId,
@@ -681,7 +681,10 @@ var L30333Const
                     toFloor: floorCd,
                     toArea: areaCd,
                     fromArea: fromArea,
-                    fromTable: fromTable
+                    fromTable: fromTable,
+                    chipType: chipType,
+                    btnKb: btnKb,
+                    outTime: outTime
                 })
             p.fail(L30333.aJaxErr)
         },
@@ -1048,6 +1051,7 @@ $(function () {
             var target = $(event.target)
             var id = L30337Model.draggingData.id
             var no = L30337Model.draggingData.chipNo
+            var chipType = L30337Model.draggingData.chipType
             var tableNo = L30337Model.draggingData.tableNo
             var areaCd = L30333.getButtonAreaCd(target)
             var floorCd = L30333.getButtonFloorCd(target)
@@ -1059,14 +1063,14 @@ $(function () {
 
                 var p = L30333.openReturnTimeInputDlg(defaltDispDateTime)
                 p.done(function () {
-                    var d = L30333Biz.setReturnTime(id, L30333.time)
-                    d.done(function () {
-                        L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo)
-                    })
+                    //var d = L30333Biz.setReturnTime(id, L30333.time)
+                    //d.done(function () {
+                    L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.time)
+                    //})
                 })
             }
             else {
-                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo)
+                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, null)
             }
 
             event.stopPropagation()

@@ -105,22 +105,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        //IEnumerable<STAFF> GetStaffData(CommonParameter cp);
-
-        /// <summary>
-        /// スタッフ情報取得
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <returns></returns>
         List<STAFF> GetStaffData(CommonParameter cp, string scCode = null);
-
-        /// <summary>
-        /// 担当SC紐づけ情報
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="cs"></param>
-        /// <returns></returns>
-        int SetStaffBindInfo(CommonParameter cp, decimal rttCd, string syainCd, bool Set);
 
         /// <summary>
         /// 洗車No取得

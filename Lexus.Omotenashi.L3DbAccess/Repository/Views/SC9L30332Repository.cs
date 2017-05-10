@@ -213,8 +213,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ               ");
             sql.AppendLine("     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種                     ");
             sql.AppendLine("     , L240V.NO_NOSEIRI  AS NO_NOSEIRI                      -- 登録番号                 ");
-            sql.AppendLine("     , L240V.CD_OUTAISC  AS CD_OUTAISC                      -- 応対SC社員コード         ");
-            sql.AppendLine("     , L224V.KJ_SYAINMEI AS KJ_SYAINMEI                     -- 応対SC社員コード         ");
+            sql.AppendLine("     , L318T_G.SC_CODE  AS CD_OUTAISC                         -- 応対SC社員コード         ");
+            sql.AppendLine("     , L318T_G.SC_NAME AS KJ_SYAINMEI                       -- 応対SC社員コード         ");
             sql.AppendLine("     , CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2)                ");
             sql.AppendLine("            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)                ");
             sql.AppendLine("            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)");
@@ -280,10 +280,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     AND L310T.CD_TENPO = L301T.CD_TENPO");
             sql.AppendLine("     AND L310T.CD_CSTMR = L301T.CD_CSTMR");
             sql.AppendLine("     AND DD_RAITEN      = :NOW_DATE");
-            sql.AppendLine("LEFT JOIN TVWL224V L224V ");
-            sql.AppendLine("     ON L240V.CD_KAISYA = L224V.CD_KAISYA");
-            sql.AppendLine("     AND L240V.CD_TENPO = L224V.CD_TENPO");
-            sql.AppendLine("     AND L240V.CD_OUTAISC = L224V.CD_SYAIN");
+            //sql.AppendLine("LEFT JOIN TVWL224V L224V ");
+            //sql.AppendLine("     ON L240V.CD_KAISYA = L224V.CD_KAISYA");
+            //sql.AppendLine("     AND L240V.CD_TENPO = L224V.CD_TENPO");
+            //sql.AppendLine("     AND L240V.CD_OUTAISC = L224V.CD_SYAIN");
             sql.AppendLine("LEFT JOIN TVWL306T L306T");
             sql.AppendLine("     ON L240V.CD_KAISYA = L306T.CD_KAISYA ");
             sql.AppendLine("     AND L240V.CD_VCL = L306T.CD_VCL");
@@ -292,9 +292,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     ON L240V.CD_KAISYA = L313T.CD_KAISYA ");
             sql.AppendLine("     AND L240V.CD_VCL = L313T.CD_VCL");
             sql.AppendLine("     AND L240V.CD_RTT = L313T.CD_RTT");
-            //sql.AppendLine("LEFT JOIN TVWL241V L241V");
-            //sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
-            //sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
+            sql.AppendLine("LEFT JOIN TVWL241V L241V");
+            sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
+            sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
             sql.AppendLine("LEFT JOIN TVWL315T L315T");
             sql.AppendLine("     ON L240V.CD_RTT = L315T.CD_RTT");
             sql.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE");
@@ -313,9 +313,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("               AND TO_CHAR(SYSTIMESTAMP,'YYYY-MM-DD') = DD_RAITEN");
             sql.AppendLine("          GROUP BY L241V.CD_RTT  ) COMPANION");
             sql.AppendLine("     ON L240V.CD_RTT = COMPANION.CD_RTT");
-            sql.AppendLine("LEFT JOIN TVWL241V L241V");
-            sql.AppendLine("     ON L310T.CD_RTT   = L241V.CD_RTT");
-            sql.AppendLine("    AND L310T.CD_CSTMR = L241V.CD_CSTMR");
+            sql.AppendLine("LEFT JOIN (         ");
+            sql.AppendLine("  SELECT CD_KAISYA  ");
+            sql.AppendLine("       , CD_TENPO   ");
+            sql.AppendLine("       , CD_RTT     ");
+            sql.AppendLine("       , LISTAGG(CD_SYAIN, '/') WITHIN GROUP (order by NO_SEQ) AS SC_CODE  ");
+            sql.AppendLine("       , LISTAGG(MJ_SYAINYAKU, '/') WITHIN GROUP (order by NO_SEQ) AS SC_NAME  ");
+            sql.AppendLine("    FROM TVWL318T                         ");
+            sql.AppendLine("   GROUP BY CD_KAISYA , CD_TENPO ,CD_RTT  ");
+            sql.AppendLine(" )  L318T_G  ");
+            sql.AppendLine("     ON L240V.CD_RTT = L318T_G.CD_RTT");
             sql.AppendLine(" WHERE L240V.CD_KAISYA = :CD_KAISYA");
             sql.AppendLine(" 　AND L240V.CD_TENPO  = :CD_TENPO");
 

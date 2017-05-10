@@ -275,7 +275,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult SetMoveVisitor(string rttid, string chipNo,
                                            string orgTFloor, string orgTArea, string dstTFloor, string dstTArea,
-                                           string flgTaiten, string outTime)
+                                           string flgTaiten, string outTime, string chipType)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -288,6 +288,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             decimal rtt = 0;
             decimal chipno = 0;
 
+            // SC紐づけフラグ
+            bool ScClear = (flgTaiten == VISITOR_MOVE_OUT && chipType == L3Constant.DB.KB_RCHIP.PARENT);
+
             try
             {
 
@@ -296,12 +299,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 this.Context.Start();
 
-                // 戻り時間入力
-                DateTime cnvOutTime;
-                if (flgTaiten == VISITOR_MOVE_OUT && DateTime.TryParse(outTime, out cnvOutTime))
+                // 外出時
+                if (flgTaiten == VISITOR_MOVE_OUT)
                 {
+                    // SC紐づけ解除
+                    if (ScClear)
+                    {
+                        ret = this.Context.scStaff.SetScOutaiCancel(cp, rtt);
+                    }
+
                     // 戻り時間入力
-                    SetOutReturnTime(l0context, rtt, cnvOutTime);
+                    DateTime cnvOutTime;
+                    if (DateTime.TryParse(outTime, out cnvOutTime))
+                    {
+                        // 戻り時間入力
+                        SetOutReturnTime(l0context, rtt, cnvOutTime);
+                    }
                 }
 
                 // お客様移動登録
@@ -326,6 +339,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 人エリア移動通知
                 Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, orgTFloor, dstTArea, dstTFloor, dstTArea, "");
+
+                if (ScClear) 
+                {
+                    // SC紐づけ解除通知
+                    Context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, rtt, false);
+
+                    // SC在店設定変更通知
+                    Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                }
 
                 // 顧客情報更新通知
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), dstTArea, "");
@@ -378,16 +400,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
             outsideInfo.ExistKbn = "1";
 
+            // SC紐づけ解除フラグ
+            bool ScClear = (chipkb == L3Constant.DB.KB_RCHIP.PARENT);
+
             try
             {
                 this.Context.Start();
 
                 // 退店処理
                 ret = Context.SC9L30332.RegistOutside(this.cp, outsideInfo);
-                
-                // 退店キャンセル登録
+
+                // メインチップの退店
                 if (chipkb == "1") 
                 {
+                    // SC紐づけ解除
+                    ret = this.Context.scStaff.SetScOutaiCancel(cp, outsideInfo.RttCd);
+
                     Log.Trace(cp.TraceProgress("Leave"));
                     l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
                 }
@@ -408,6 +436,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 退店通知
                 l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, outsideInfo.RttCd, outsideInfo.ChipNo, outsideInfo.CstmrCd, outsideInfo.ExistKbn);
+
+                // SC在店設定変更通知
+                if (ScClear) 
+                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
 
                 // 顧客情報更新通知
                 l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(this.cp.cdKaisya, this.cp.cdTenpo, outsideInfo.RttCd);
@@ -674,6 +706,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     ret = this.Context.scStaff.SetScOutai(cp, dRttId, scOutai);
 
                     this.Context.Success();
+
+                    // 通知送信
+                    if (ret == ReturnCode.SUCCESS)
+                    {
+                        // コンテキスト再生成
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                        // SC紐づけ通知
+                        l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, dRttId, true);
+
+                        // SC在店設定変更通知
+                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    }
+
                 }
                 catch (Exception ex)
                 {
@@ -712,6 +758,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     ret = this.Context.scStaff.SetScOutaiCancel(cp, aRttId);
 
                     this.Context.Success();
+
+                    // 通知送信
+                    if (ret == ReturnCode.SUCCESS)
+                    {
+                        // コンテキスト再生成
+                        L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                        // SC紐づけ通知
+                        l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, aRttId, false);
+
+                        // SC在店設定変更通知
+                        l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                    }
+
+
                 }
                 catch (Exception ex)
                 {
@@ -722,51 +783,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Trace(cp.TraceEnd());
             return Json(ret);
-        }
-
-        /// <summary>
-        /// SC紐づけ処理
-        /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="scId"></param>
-        /// <param name="Set"></param>
-        /// <returns></returns>
-        private int SetScBind(string rttId, string scId, bool SetSc)
-        {
-            int ret = -ReturnCode.ERR_MODULE;
-            try
-            {
-                // 設定値を取得する
-                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
-
-                this.Context.Start();
-
-                var rttCd = Decimal.Parse(rttId);
-                ret = Context.SC9L30332.SetStaffBindInfo(cp, rttCd, scId, SetSc);
-
-                this.Context.Success();
-
-                // 通知送信
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    // コンテキスト再生成
-                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
-
-                    // SC紐づけ通知
-                    l3context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, rttCd, SetSc);
-
-                    // SC在店設定変更通知
-                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
-                }
-
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-            }
-
-            return ret;
         }
         #endregion
 

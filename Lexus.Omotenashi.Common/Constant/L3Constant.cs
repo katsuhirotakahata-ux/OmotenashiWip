@@ -1159,12 +1159,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// エリア移動
                 /// </summary>
-                public const string MOVE = "0";
+                public const string MOVE = "0 ";
 
                 /// <summary>
                 /// 外出
                 /// </summary>
-                public const string OUT = "1";
+                public const string OUT = "1 ";
             }
             #endregion
 
