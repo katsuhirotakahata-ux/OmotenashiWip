@@ -21,6 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         const string REQUEST_IC9L20201 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>TUTI</key>\r\n<value>来店通知ID</value>\r\n</item>\r\n<item>\r\n<key>CAMERACODE</key>\r\n<value>カメラコード</value>\r\n</item>\r\n<item>\r\n<key>JIKOKU</key>\r\n<value>来店時間</value>\r\n</item>\r\n<item>\r\n<key>IMAGEURL</key>\r\n<value>画像URL</value>\r\n</item>\r\n<item>\r\n<key>OKAKUSEI</key>\r\n<value>お客様姓(カナ)</value>\r\n</item>\r\n<item>\r\n<key>OKAKUMEI</key>\r\n<value>お客様名(カナ)</value>\r\n</item>\r\n<item>\r\n<key>SHIYOUSYASEI</key>\r\n<value>使用者姓(カナ)</value>\r\n</item>\r\n<item>\r\n<key>SHIYOUSYAMEI</key>\r\n<value>使用者名(カナ)</value>\r\n</item>\r\n<item>\r\n<key>SYASYU</key>\r\n<value>車種</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>SYABAN</key>\r\n<value>車番</value>\r\n</item>\r\n<item>\r\n<key>RYUI</key>\r\n<value>留意事項</value>\r\n</item>\r\n<item>\r\n<key>KONYUTEMPO</key>\r\n<value>購入店舗</value>\r\n</item>\r\n<item>\r\n<key>TANTOCODE</key>\r\n<value>担当SCコード</value>\r\n</item>\r\n<item>\r\n<key>TANTOMEI</key>\r\n<value>担当SC名</value>\r\n</item>\r\n<item>\r\n<key>OTAICODE</key>\r\n<value>応対スタッフコード</value>\r\n</item>\r\n<item>\r\n<key>OTAI</key>\r\n<value>応対スタッフ名</value>\r\n</item>\r\n<item>\r\n<key>FGCANCEL</key>\r\n<value>応対キャンセルフラグ</value>\r\n</item>\r\n<item>\r\n<key>FGSAI</key>\r\n<value>再来店フラグ</value>\r\n</item>\r\n<item>\r\n<key>FGMOSI</key>\r\n<value>もしかしてフラグ</value>\r\n</item>\r\n<item>\r\n<key>MAXYOTEI</key>\r\n<value>複数来店の最大値</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>KATUDO</key>\r\n<value>活動名称</value>\r\n</item>\r\n<item>\r\n<key>YOTEI</key>\r\n<value>予定時間</value>\r\n</item>\r\n<item>\r\n<key>HIKYOTEI</key>\r\n<value>引渡時間</value>\r\n</item>\r\n<item>\r\n<key>MEM</key>\r\n<value>メモ</value>\r\n</item>\r\n<item>\r\n<key>DAISYA</key>\r\n<value>代車/試乗車</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI2</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>KATUDO2</key>\r\n<value>活動名称</value>\r\n</item>\r\n<item>\r\n<key>YOTEI2</key>\r\n<value>予定時間</value>\r\n</item>\r\n<item>\r\n<key>HIKYOTEI2</key>\r\n<value>引渡時間</value>\r\n</item>\r\n<item>\r\n<key>MEM2</key>\r\n<value>メモ</value>\r\n</item>\r\n<item>\r\n<key>DAISYA2</key>\r\n<value>代車/試乗車</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI3</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>KATUDO3</key>\r\n<value>活動名称</value>\r\n</item>\r\n<item>\r\n<key>YOTEI3</key>\r\n<value>予定時間</value>\r\n</item>\r\n<item>\r\n<key>HIKYOTEI3</key>\r\n<value>引渡時間</value>\r\n</item>\r\n<item>\r\n<key>MEM3</key>\r\n<value>メモ</value>\r\n</item>\r\n<item>\r\n<key>DAISYA3</key>\r\n<value>代車/試乗車</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
         const string REQUEST_IC9L30606 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>VCLID</key>\r\n<value>車両ID</value>\r\n</item>\r\n<item>\r\n<key>RTTID</key>\r\n<value>来店通知ID</value>\r\n</item>\r\n<item>\r\n<key>JIKOKU</key>\r\n<value>回送指示時間</value>\r\n</item>\r\n<item>\r\n<key>RIKUSI</key>\r\n<value>陸支名称</value>\r\n</item>\r\n<item>\r\n<key>SYASYUKBN</key>\r\n<value>車種区分</value>\r\n</item>\r\n<item>\r\n<key>GYOTAICODE</key>\r\n<value>業態コード</value>\r\n</item>\r\n<item>\r\n<key>SEIRI</key>\r\n<value>整理番号</value>\r\n</item>\r\n<item>\r\n<key>SYAMEI</key>\r\n<value>車名</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>MOTO</key>\r\n<value>車両位置名</value>\r\n</item>\r\n<item>\r\n<key>SAKI</key>\r\n<value>回送先名</value>\r\n</item>\r\n<item>\r\n<key>RYUI</key>\r\n<value>留意事項</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
         const string REQUEST_IC9L30804 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>CUSTOMERID</key>\r\n<value>顧客ID</value>\r\n</item>\r\n<item>\r\n<key>IMAGEURL</key>\r\n<value>画像URL</value>\r\n</item>\r\n<item>\r\n<key>OKYAKUSEI</key>\r\n<value>お客様姓(カナ)</value>\r\n</item>\r\n<item>\r\n<key>OKYAKUMEI</key>\r\n<value>お客様名(カナ)</value>\r\n</item>\r\n<item>\r\n<key>SHIYOUSYASEI</key>\r\n<value>使用者姓(カナ)</value>\r\n</item>\r\n<item>\r\n<key>SHIYOUSYAMEI</key>\r\n<value>使用者名(カナ)</value>\r\n</item>\r\n<item>\r\n<key>JIKOKU</key>\r\n<value>来店時刻</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>SYASYU</key>\r\n<value>車種</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>SYABAN</key>\r\n<value>車番</value>\r\n</item>\r\n<item>\r\n<key>RYUI</key>\r\n<value>留意事項</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
+        const string REQUEST_IC9L30807 = "<Request>\r\n<Destination>\r\n<KaisyaCD>00</KaisyaCD>\r\n<TenpoCD>001</TenpoCD>\r\n<TutiID>{0}</TutiID>\r\n<TransmissionDate>{1}</TransmissionDate>\r\n</Destination>\r\n<Parameters>\r\n<item>\r\n<key>TUTI</key>\r\n<value>来店通知ID</value>\r\n</item>\r\n<item>\r\n<key>CUSTOMERID</key>\r\n<value>顧客ID</value>\r\n</item>\r\n<item>\r\n<key>CHIPNO</key>\r\n<value>チップ番号</value>\r\n</item>\r\n<item>\r\n<key>KEIKOKUJIKOKU</key>\r\n<value>作業発生日時</value>\r\n</item>\r\n<item>\r\n<key>OTAIKBN</key>\r\n<value>作業警告区分</value>\r\n</item>\r\n<item>\r\n<key>KANAMEI</key>\r\n<value>顧客表示名称(ｶﾅ)</value>\r\n</item>\r\n<item>\r\n<key>KANJIMEI</key>\r\n<value>顧客表示名称(漢字)</value>\r\n</item>\r\n<item>\r\n<key>FGSAMA</key>\r\n<value>様不要フラグ</value>\r\n</item>\r\n<item>\r\n<key>SYASYU</key>\r\n<value>車種</value>\r\n</item>\r\n<item>\r\n<key>IRO</key>\r\n<value>車色</value>\r\n</item>\r\n<item>\r\n<key>SYABAN</key>\r\n<value>車番</value>\r\n</item>\r\n<item>\r\n<key>TANTO</key>\r\n<value>担当</value>\r\n</item>\r\n<item>\r\n<key>TANTOCODE</key>\r\n<value>担当SCコード</value>\r\n</item>\r\n<item>\r\n<key>FGOWN</key>\r\n<value>自店舗客フラグ</value>\r\n</item>\r\n<item>\r\n<key>MOKUTEKI</key>\r\n<value>来店目的</value>\r\n</item>\r\n<item>\r\n<key>KANRYO</key>\r\n<value>作業完了時間</value>\r\n</item>\r\n<item>\r\n<key>AREA</key>\r\n<value>店内エリアコード</value>\r\n</item>\r\n<item>\r\n<key>TABLE</key>\r\n<value>テーブルNo</value>\r\n</item>\r\n</Parameters>\r\n</Request>";
         const string REQUEST_XML = "<Request>\r\n  <Head>\r\n    <TransmissionDate>{0}</TransmissionDate>\r\n  </Head>\r\n  <Detail>\r\n    <CdKaisya>{1}</CdKaisya>\r\n    <CdTenpo>{2}</CdTenpo>\r\n    <AcquisitionDate>{3}</AcquisitionDate>\r\n  </Detail>\r\n</Request>";
         const string RESPONSE_XML = "<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<Response xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <Head>\r\n    <ReceivedDate>{1}</ReceivedDate>\r\n    <TransmissionDate>{2}</TransmissionDate>\r\n  </Head>\r\n  <Detail>\r\n    <Common>\r\n      <ResultCode>{3}</ResultCode>\r\n      <Message>{4}</Message>\r\n    </Common>\r\n    <{5}>\r\n      <Count>{6}</Count>\r\n{7}    </{5}>\r\n  </Detail>\r\n</Response>";
         const string RESPONSE_XML_NO_MESSAGE = "<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<Response xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns=\"http://tempuri.org/{0}Response.xsd\">\r\n  <Head>\r\n    <ReceivedDate>{1}</ReceivedDate>\r\n    <TransmissionDate>{2}</TransmissionDate>\r\n  </Head>\r\n  <Detail>\r\n    <Common>\r\n      <ResultCode>{3}</ResultCode>\r\n      <Message />\r\n    </Common>\r\n    <{5}>\r\n      <Count>{6}</Count>\r\n{7}    </{5}>\r\n  </Detail>\r\n</Response>";
@@ -1565,6 +1566,560 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             using (StringWriter writer = new StringWriter())
             {
                 XmlSerializer outXml = new XmlSerializer(typeof(IC9L30804ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML_NO_MESSAGE, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 作業通知指示リストを作成
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest000()
+        {
+            string kaisyaCd = "00";
+            string tenpoCd = "001";
+            List<string> tutiCdList = new List<string>();
+            tutiCdList.Add("4310");
+            tutiCdList.Add("4330");
+            tutiCdList.Add("4309");
+            tutiCdList.Add("4311");
+            tutiCdList.Add("4329");
+            tutiCdList.Add("4331");
+            tutiCdList.Add("4310");
+            tutiCdList.Add("4330");
+            List<string> transDateList = new List<string>();
+            transDateList.Add("2017/04/28 11:00:00.000");
+            transDateList.Add("2017/04/28 11:10:00.000");
+            transDateList.Add("2017/04/28 11:20:00.000");
+            transDateList.Add("2017/04/28 11:30:00.000");
+            transDateList.Add("2017/04/28 11:40:00.000");
+            transDateList.Add("2017/04/28 11:50:00.000");
+            transDateList.Add("2000/01/01 00:00:00.000");
+            transDateList.Add("2000/01/01 00:00:00.000");
+
+            L0ServiceContext context = new L0ServiceContext("IC9L30807");
+            for (int i = 0; i < tutiCdList.Count; i++)
+            {
+                context.NotificationHistoryService.CreateNotificationHistory(kaisyaCd, tenpoCd, tutiCdList[i], DateTime.Parse(transDateList[i]), string.Format(REQUEST_IC9L30807, tutiCdList[i], transDateList[i]));
+            }
+        }
+
+        /// <summary>
+        /// 引数がnull
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest001()
+        {
+            string ProgramId = "IC9L30807";
+            string ResultCode = "9999";
+            string Message = "値を Null にすることはできません。パラメーター名:s";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(null);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 引数が空文字
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest002()
+        {
+            string ProgramId = "IC9L30807";
+            string ResultCode = "-1";
+            string Message = "XML ドキュメント (0,0) でエラーが発生しました。";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807("");
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 引数がXML形式として成り立っていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest003()
+        {
+            string ProgramId = "IC9L30807";
+            string ResultCode = "-1";
+            string Message = "XML ドキュメント (1,19) でエラーが発生しました。";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807("<Request></Request");
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 送信日時が空
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest004()
+        {
+            string TransmissionDate = "";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "1001";
+            string Message = "項目必須エラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 送信日時情報が"yyyy/MM/dd HH:mm:ss"形式になっていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest005()
+        {
+            string TransmissionDate = "AAAA/BB/CC DD:EE:FF";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "2001";
+            string Message = "項目型エラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 送信日時情報が"yyyy/MM/dd HH:mm:ss"形式になっていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest006()
+        {
+            string TransmissionDate = "2017/04/28";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "4001";
+            string Message = "値チェックエラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 送信日時が19文字以内に収まっていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest007()
+        {
+            string TransmissionDate = "12345678901234567890";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "3001";
+            string Message = "項目サイズエラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 会社コードが空
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest008()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "1002";
+            string Message = "項目必須エラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 会社コードが2文字以内に収まっていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest009()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "123";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "3002";
+            string Message = "項目サイズエラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 店舗コードが空
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest010()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "1003";
+            string Message = "項目必須エラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 店舗コードが3文字以内に収まっていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest011()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "1234";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "3003";
+            string Message = "項目サイズエラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 取得日付が空
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest012()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "1004";
+            string Message = "項目必須エラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 取得日付が"yyyy/MM/dd"形式になっていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest013()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "AAAA/BB/CC";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "2004";
+            string Message = "項目型エラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 取得日付が10文字以内に収まっていない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest014()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "12345678901";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "3004";
+            string Message = "項目サイズエラー";
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = null;
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 会社コードが一致しない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest015()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "99";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "0";
+            string Message = null;
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = "";
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML_NO_MESSAGE, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 店舗コードが一致しない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest016()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "999";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "0";
+            string Message = null;
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = "";
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML_NO_MESSAGE, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 取得日付が一致しない
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest017()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2099/12/31";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "0";
+            string Message = null;
+            string ListName = "WorkList";
+            string Count = "0";
+            string List = "";
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML_NO_MESSAGE, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 2件の作業通知指示リストを取得
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest018()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2017/04/28";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "0";
+            string Message = null;
+            string ListName = "WorkList";
+            string Count = "2";
+            string List = "      <WorkInfo>\r\n        <TransmissionDate>2017/04/28 11:00:00.000</TransmissionDate>\r\n        <TutiID>4310</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <CHIPNO>チップ番号</CHIPNO>\r\n        <KEIKOKUJIKOKU>作業発生日時</KEIKOKUJIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n      <WorkInfo>\r\n        <TransmissionDate>2017/04/28 11:10:00.000</TransmissionDate>\r\n        <TutiID>4330</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <CHIPNO>チップ番号</CHIPNO>\r\n        <KEIKOKUJIKOKU>作業発生日時</KEIKOKUJIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n";
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                outXml.Serialize(writer, response);
+                Assert.AreEqual(string.Format(RESPONSE_XML_NO_MESSAGE, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
+            }
+        }
+
+        /// <summary>
+        /// 2件の作業通知指示リストを取得
+        /// </summary>
+        [TestMethod]
+        public void IC9L30807UnitTest019()
+        {
+            string TransmissionDate = "2017/04/28 12:00:00";
+            string CdKaisya = "00";
+            string CdTenpo = "001";
+            string AcquisitionDate = "2000/01/01";
+            string ProgramId = "IC9L30807";
+            string ResultCode = "0";
+            string Message = null;
+            string ListName = "WorkList";
+            string Count = "2";
+            string List = "      <WorkInfo>\r\n        <TransmissionDate>2000/01/01 00:00:00.000</TransmissionDate>\r\n        <TutiID>4330</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <CHIPNO>チップ番号</CHIPNO>\r\n        <KEIKOKUJIKOKU>作業発生日時</KEIKOKUJIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n      <WorkInfo>\r\n        <TransmissionDate>2000/01/01 00:00:00.000</TransmissionDate>\r\n        <TutiID>4310</TutiID>\r\n        <TUTI>来店通知ID</TUTI>\r\n        <CUSTOMERID>顧客ID</CUSTOMERID>\r\n        <CHIPNO>チップ番号</CHIPNO>\r\n        <KEIKOKUJIKOKU>作業発生日時</KEIKOKUJIKOKU>\r\n        <OTAIKBN>作業警告区分</OTAIKBN>\r\n        <KANAMEI>顧客表示名称(ｶﾅ)</KANAMEI>\r\n        <KANJIMEI>顧客表示名称(漢字)</KANJIMEI>\r\n        <FGSAMA>様不要フラグ</FGSAMA>\r\n        <SYASYU>車種</SYASYU>\r\n        <IRO>車色</IRO>\r\n        <SYABAN>車番</SYABAN>\r\n        <TANTO>担当</TANTO>\r\n        <TANTOCODE>担当SCコード</TANTOCODE>\r\n        <FGOWN>自店舗客フラグ</FGOWN>\r\n        <MOKUTEKI>来店目的</MOKUTEKI>\r\n        <KANRYO>作業完了時間</KANRYO>\r\n        <AREA>店内エリアコード</AREA>\r\n        <TABLE>テーブルNo</TABLE>\r\n      </WorkInfo>\r\n";
+
+            L3Web.WebService.WebServices WebService = new L3Web.WebService.WebServices();
+            var response = WebService.IC9L30807(string.Format(REQUEST_XML, TransmissionDate, CdKaisya, CdTenpo, AcquisitionDate));
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
                 outXml.Serialize(writer, response);
                 Assert.AreEqual(string.Format(RESPONSE_XML_NO_MESSAGE, ProgramId, response.Head.ReceivedDate, response.Head.TransmissionDate, ResultCode, Message, ListName, Count, List), writer.ToString());
             }
