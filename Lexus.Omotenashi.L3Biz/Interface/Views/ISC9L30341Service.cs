@@ -48,8 +48,9 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
-        decimal GetFreeWash(CommonParameter cp, decimal rttId);
+        /// <returns>-1: 予約無し, 0以上: 洗車枠数</returns>
+        List<decimal> GetFreeWash(CommonParameter cp, List<TaitenCustomer> tList);
+
 
         /// <summary>
         /// 洗車枠キャンセル
