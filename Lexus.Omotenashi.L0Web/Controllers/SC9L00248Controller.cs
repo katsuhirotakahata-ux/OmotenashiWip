@@ -1,13 +1,12 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
-using System.Text;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
@@ -60,7 +59,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 // パラメータ取得
                 this.Model.CdRtt = GetId("rttId");
-                this.Model.ChipNo = GetId("chipNo");
                 this.Model.VclCd = GetId("cdVcl");
                 this.Model.CstmrCd = GetId("cdCstmr");
                 this.Model.BackUrl = Request["backUrl"];
@@ -75,61 +73,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
-        }
-
-        /// <summary>
-        /// 登録処理
-        /// </summary>
-        /// <returns>正常終了時は"OK"</returns>
-        [HttpPost]
-        public ActionResult Commit()
-        {
-            string resultCode = "9999";
-            string message = string.Empty;
-
-            try
-            {
-                var watch = Stopwatch.StartNew();
-                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
-                var data = JsonConvert.DeserializeObject<SC9L00248Model>(str);
-
-                // サービスコンテキスト
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
-
-                // トランザクション開始
-                this.Context.Start();
-
-                l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
-
-                this.Context.Success();
-
-                // PUSH送信
-                Dictionary<string, string> pushParams = new Dictionary<string, string>();
-//                SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
-
-                pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
-                pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
-                pushParams.Add("rttCd", data.CdRtt.ToString());
-                pushParams.Add("vclId", data.VclCd.ToString());
-
-                SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
-
-                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-                resultCode = "OK";
-                message = string.Empty;
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-
-                Log.Error(ex);
-                resultCode = "9999";
-                message = ex.Message;
-            }
-
-            return Json(new { ResultCode = resultCode, Message = message });
-
         }
 
         /// <summary>
@@ -157,6 +100,72 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return content;
+        }
+
+        /// <summary>
+        /// 登録処理
+        /// </summary>
+        /// <returns>正常終了時は"OK"</returns>
+        [HttpPost]
+        public ActionResult Commit()
+        {
+            string resultCode = "9999";
+            string message = string.Empty;
+
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var data = JsonConvert.DeserializeObject<SC9L00248Model>(str);
+
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
+
+                l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
+
+                this.Context.Success();
+
+                // PUSH送信
+                Dictionary<string, string> pushParams = new Dictionary<string, string>();
+
+                // ステータスが未処理、お出迎え中、ウォッチ受付済 の場合、ReceptionBoardを更新
+                string cdUkest = l0Context.TransferOfService.GetCdUkest(data.CdRtt);
+                if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(cdUkest)
+                    || L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(cdUkest)
+                    || L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(cdUkest))
+                {
+                    // ReceptionBoard
+                    SendNotify("2210", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+                }
+
+                // CustomerInfoBoard は常に更新
+                pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                pushParams.Add("rttCd", data.CdRtt.ToString());
+
+                SendNotify("4360", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                resultCode = "OK";
+                message = string.Empty;
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+
+                Log.Error(ex);
+                resultCode = "9999";
+                message = ex.Message;
+            }
+
+            return Json(new { ResultCode = resultCode, Message = message });
+
         }
         #endregion
 
