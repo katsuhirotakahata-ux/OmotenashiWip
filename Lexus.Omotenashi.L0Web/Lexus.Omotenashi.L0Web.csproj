@@ -157,6 +157,7 @@
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Controllers\SC9L00243Controller.cs" />
+    <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -175,6 +176,7 @@
     <Content Include="Content\SC9L00228.css" />
     <Content Include="Content\SC9L00243.css" />
     <Content Include="Content\SC9L00242.css" />
+    <Content Include="Content\SC9L00248.css" />
     <Content Include="Image\arrow.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
@@ -413,6 +415,8 @@
     <Content Include="Scripts\SC9L00225PopUp.js" />
     <Content Include="Scripts\SC9L00243PopUp.js" />
     <Content Include="Scripts\OC9L00229.js" />
+    <Content Include="Scripts\SC9L00248PopUp.js" />
+    <Content Include="Scripts\SC9L00248.js" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
     <Content Include="Views\ColorPickerTest\index.html" />
@@ -485,6 +489,7 @@
     <Content Include="Views\SC9L00242\_Ikisaki.cshtml" />
     <Content Include="Views\Shared\_OC9L00230.cshtml" />
     <Content Include="Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml" />
+    <Content Include="Views\SC9L00248\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

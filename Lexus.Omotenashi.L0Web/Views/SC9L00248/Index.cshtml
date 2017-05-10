@@ -1,0 +1,72 @@
+﻿@*メモ情報登録・編集(SC9L00248)*@
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00248Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>メモ情報登録・編集</title>
+
+    <!-- CSS -->
+    @Styles.Render("~/Content/themes/base/css")
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css?201703221200")" />
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00248.css")" />
+
+    <!-- script -->
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00248.js")"></script>
+    <script>
+        // 引数退避
+        SC9L00248.rttId = @Model.CdRtt;
+        SC9L00248.chipNo = @Model.ChipNo;
+        SC9L00248.cstmrCd = @Model.CstmrCd;
+        SC9L00248.vclCd = @Model.VclCd;
+        
+        // 申し送り読み込み
+        SC9L00248.loadAll(SC9L00248.cstmrCd, SC9L00248.vclCd, SC9L00248.rttId);
+
+    </script>
+</head>
+<body>
+    <!-- Loading 
+    <div id="SC9L00248_Loading" class="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+     End Loading -->
+
+    <div class="SC9L00248-pop">
+        <div class="SC9L00248-title">
+            <div class="tit">メモ</div>
+        </div>
+        <div class="inner">
+            <div class="choice-list">
+                <div style="float: left;">
+                    <ul id="SC9L00248-pop-choice-ul">
+                    </ul>
+                </div>
+                <div class="SC9L00248-free">フリー項目</div>
+                <div style="float: left;">
+                    <ul id="SC9L00248-pop-free-ul">
+                    </ul>
+                </div>
+            </div>
+            <div class="edit">
+                <input class="edit-text" type="text" maxlength="20" />
+                <div>
+                    <input class="next" type="button" />
+                </div>
+            </div>
+        </div>
+        <div class="edit-button">
+            <input class="SC9L00248-cancel" type="button" value="キャンセル" />
+            <input class="SC9L00248-commit" type="button" value="登録" />
+        </div>
+    </div>
+</body>
+</html>
