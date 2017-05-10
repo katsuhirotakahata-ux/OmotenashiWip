@@ -305,7 +305,7 @@
               <div class="resvState">@resvState</div>
             </li>
             <li>
-              <div class="orderInfo Ellipsis">@Model.GetGoyoumei(@item.MjSntaGyme)</div>
+              <div class="orderInfo Ellipsis">@Html.Raw(Model.GetGoyoumei(@item.MjSntaGyme))</div>
             </li>
             <li>
               @*車情報*@
@@ -316,7 +316,7 @@
               }
 
               @*予約情報*@
-          <div class="resvDeliveryTitle Ellipsis">@pickUpTimeTitle</div>
+              <div class="resvDeliveryTitle Ellipsis">@pickUpTimeTitle</div>
               <div class="resvDelivery Ellipsis">@pickUpTime</div>
 
               @if (!string.IsNullOrWhiteSpace(resvMatiGaishutu))
