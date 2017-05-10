@@ -19,9 +19,11 @@
 <div class="L30336-tab-base">
     <div class="L30336-tab-header">
         <div class="L30336-tab-holder"></div>
+        @if (ViewBag.isEnableMemo != null && ViewBag.isEnableMemo) {
         <div class="L30336-memo">
             <div>メモ</div>
         </div>
+        }
     </div>
     <div class="L30336-content">
         @RenderBody()

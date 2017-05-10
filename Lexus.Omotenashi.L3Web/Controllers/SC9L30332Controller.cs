@@ -73,9 +73,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 設定値を保持
             ViewBag.Setting0005 = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
 
-            // タブ情報設定
-            ViewBag.SC9L30336Model = Model.Tab;
-
             Log.Trace(cp.TraceEnd());
             return View(this.Model);
 
