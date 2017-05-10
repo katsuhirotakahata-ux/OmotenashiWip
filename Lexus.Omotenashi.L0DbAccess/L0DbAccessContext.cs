@@ -60,6 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGoyomeiMasterRepository _GoyomeiMaster;
         private ITransferOfMasterRepository _TransferOfMaster;
         private IVisitPurposeInfoRepository _VisitPurposeInfo;
+        private IMemoRepository _MemoRepository;
         #endregion
 
         #region コンストラクタ
@@ -265,6 +266,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IVisitPurposeInfoRepository VisitPurposeInfo
         {
             get { return _VisitPurposeInfo ?? (_VisitPurposeInfo = new VisitPurposeInfoRepository(this)); }
+        }
+        public IMemoRepository MemoRepository
+        {
+            get { return _MemoRepository ?? (_MemoRepository = new MemoRepository(this)); }
         }
 
         #endregion
