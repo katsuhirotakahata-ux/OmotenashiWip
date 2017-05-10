@@ -179,26 +179,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.VisitPurposeList =
                         l0SvcCon.PurposeService.GetMokutekiMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
-                    // 顔認証情報
-                    // 顔カメラ非通知情報を取得
-                    string[] cameraList = GetExcludedCameraCodeList("EXCLUDED_FACE_CAMERA_LIST");
-                    this.Model.FaceAreaData = 
-                        new SC9L20115FaceAreaData
-                        {
-                            FaceChipList =
-                                l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya,
-                                    UserInfo.CdSyozoTen, cameraList)
-                        };
+                    //// 顔認証情報
+                    //// 顔カメラ非通知情報を取得
+                    //string[] cameraList = GetExcludedCameraCodeList("EXCLUDED_FACE_CAMERA_LIST");
+                    //this.Model.FaceAreaData = 
+                    //    new SC9L20115FaceAreaData
+                    //    {
+                    //        FaceChipList =
+                    //            l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya,
+                    //                UserInfo.CdSyozoTen, cameraList)
+                    //    };
 
-                    // 来店通知情報
-                    // ゲートカメラ非通知情報を取得
-                    string[] gkList = GetExcludedCameraCodeList("EXCLUDED_GATE_CAMERA_LIST");
-                    this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
-                    this.Model.VisitAreaData.IsEnableVisitPurposeNotSet =
-                        GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
-                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
-                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
-                                               L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
+                    //// 来店通知情報
+                    //// ゲートカメラ非通知情報を取得
+                    //string[] gkList = GetExcludedCameraCodeList("EXCLUDED_GATE_CAMERA_LIST");
+                    //this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
+                    //this.Model.VisitAreaData.IsEnableVisitPurposeNotSet =
+                    //    GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
+                    //                           L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
+                    //                           L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
+                    //                           L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
                 }
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -529,7 +529,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="cdKaoTutiList">顔通知IDリスト</param>
         /// <param name="cdMokutekiList">来店目的コードリスト</param>
         /// <returns></returns>
-        public ActionResult DropVisitChip(decimal cdRtt, string[] cdKaoTutiList, string[] cdMokutekiList, string CameraCode)
+        public ActionResult DropVisitChip(decimal cdRtt, string[] cdKaoTutiList, string[] cdMokutekiList, string cdCamera)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -542,10 +542,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:KaoTutiId=[{0}], KaoTutiId=[{1}], KaoTutiId=[{2}])"
-                    , cdRtt
-                    , cdKaoTutiList == null ? "" : string.Join(",", cdKaoTutiList)
-                    , cdMokutekiList == null ? "" : string.Join(",", cdMokutekiList));
+                var param =
+                    string.Format("(param:cdRtt=[{0}], cdKaoTutiList=[{1}], cdMokutekiList=[{2}], cdCamera=[{3}])"
+                        , cdRtt
+                        , cdKaoTutiList == null ? "" : string.Join(",", cdKaoTutiList)
+                        , cdMokutekiList == null ? "" : string.Join(",", cdMokutekiList)
+                        , cdCamera);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
@@ -596,10 +598,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // 来店目的コードリストが存在する場合は顔の紐付け処理を実施する
                 if (cdMokutekiList != null && cdMokutekiList.Length > 0)
                 {
-                    // TODO:浅野 API作成待ち
+                    // 来店目的の登録
+                    l0Context.VisitPurposeInfo.CreateVisitPurpose(cdRtt, cdMokutekiList);
                     isPushPurpose = true;
-
-
                 }
 
                 // トランザクション終了[コミット]
@@ -608,18 +609,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // Push通知処理
                 if (isPushFace && isPushPurpose)
                 {
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, CameraCode.TrimEnd(), TutiId.DropVisitPurposeAndFacePicture);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropVisitPurposeAndFacePicture);
                 }
                 else
                 {
                     if (isPushFace)
                     {
-                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, CameraCode.TrimEnd(), TutiId.DropFacePicture);
+                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropFacePicture);
                     }
 
                     if (isPushPurpose)
                     {
-                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, CameraCode.TrimEnd(), TutiId.DropVisitPurpose);
+                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropVisitPurpose);
                     }
                 }
             }
