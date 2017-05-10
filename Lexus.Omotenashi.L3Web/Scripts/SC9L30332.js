@@ -402,7 +402,7 @@ var L30332Const;
             L30332.dispScroll($("#ScAreaList")[0], '.ScScrollUp', '.ScScrollDown');
 
             // 選択リストを初期化
-            L30332.scSelectClear();
+            L30332.scSelectRestore();
         },
 
         // プッシュ通知受信処理
@@ -886,7 +886,7 @@ var L30332Const;
         },
 
         /**
-         * SCチップのクリックイベント
+         * SCチップの選択クリア
          */
         scSelectClear: function () {
 
@@ -896,6 +896,18 @@ var L30332Const;
                 tChildObj.removeClass('ScSelect');
             }
             L30332Model.SCTarget = [];
+        },
+        
+        /**
+         * SCチップの選択リストア
+         */
+        scSelectRestore: function () {
+
+            // ターゲットから外す
+            for (var i = 0; i < L30332Model.SCTarget.length ; i++) {
+                var tChildObj = $("#staff_" + L30332Model.SCTarget[i]).children('.divScChip');
+                tChildObj.addClass('ScSelect');
+            }
         },
 
         /**
