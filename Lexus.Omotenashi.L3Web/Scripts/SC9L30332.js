@@ -309,7 +309,7 @@ var L30332Const;
 
         // チップを削除する
         delChip: function (rtt, chipno) {
-            var chip = L30332.GetChipElementChip(rtt, chipno)
+            var chip = L30332.GetChipElementChip(rtt, chipno).parents('.L30337-chip-wrap')
             if (chip != undefined && chip != null) {
                 chip.remove();
                 L30332.delTFloorCompanion(chip.data('floor-code'));
