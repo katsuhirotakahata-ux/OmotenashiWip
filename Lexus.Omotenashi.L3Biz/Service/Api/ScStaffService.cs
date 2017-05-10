@@ -133,7 +133,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Schedule.cdKaisya = cp.cdKaisya;
                 Schedule.cdTenpo = cp.cdTenpo;
                 Schedule.cdSyain = dbStaff[0].CdSyain;
-                Schedule.kbAction = L3Constant.DB.KB_ACTION.SERVING;   // 出勤中
+                Schedule.kbAction = L3Constant.DB.KB_ACTION.SERVING;   // 応対中
                 Schedule.kbScModori = null;
                 Schedule.dtScModori = null;
                 SetStaffSchedule(cp, Schedule);
@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// スタッフ応対解除
         /// </summary>
         /// <returns></returns>
-        public int SetOutaiStaffSchedule(CommonParameter cp, string scCode)
+        private int SetOutaiStaffSchedule(CommonParameter cp, string scCode)
         {
             int ret = (int)result.OK;
             // パラメータチェック

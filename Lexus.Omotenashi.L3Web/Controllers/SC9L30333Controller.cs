@@ -591,8 +591,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // SC紐づけ変更
                     if (ScClear)
                     {
-                        // SC紐づけ解除通知
-                        Context.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, cp, va.RttCd, false);
                         // SC在店設定変更通知
                         Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
                     }
