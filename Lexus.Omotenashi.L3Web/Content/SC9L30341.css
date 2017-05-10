@@ -206,16 +206,7 @@ tbody.scrollBody {
     font-size: 0.6em;
     cursor: pointer;
     word-break:break-all;
-}
-
-.note textarea {
-    width: 245px;
-    min-height: 62px;
-    height: 62px;
-    margin-top: 1px;
-    border-radius: 7px;
-    border-width: 0px;
-    overflow-y: auto;
+    overflow: hidden;
 }
 
 .select {

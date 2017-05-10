@@ -47,12 +47,16 @@
                         </select>
                     </td>
                     <td class="note">
-                            <span class="noteText">@item.MjBiko</span>
-                            <textarea class="noteInput dispNone" name="" id="" cols="1" rows="8">@item.MjBiko</textarea>
-
+                            <span class="noteText"></span>
                     </td>
 
                 </tr>
+        
+                <script>
+                    var memo = "@item.MjBiko";
+                    memo = memo.replace(/,/g, "<br>");
+                    $("[rttid='@item.CdRtt'] .noteText").html(memo);
+                </script>
         
             }
         }
