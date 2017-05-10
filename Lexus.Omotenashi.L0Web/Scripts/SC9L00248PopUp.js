@@ -33,7 +33,6 @@ var frame = null;
 /**
  * メモ情報登録・編集の表示処理
  * @param {number} rttId - 来店通知ID
- * @param {number} chipNo - チップNO
  * @param {number} cdCstmr - 顧客ID
  * @param {number} cdVcl - 車両ID
  * @param {string} backUrl - 戻りURL（クエリ付き）
@@ -41,14 +40,14 @@ var frame = null;
  * @param {object} callBackRegist - 登録ボタン押下時のコールバック関数
  * @param {object} callBackCancel - キャンセルボタン押下時のコールバック関数
  */
-SC9L00248.Show = function (rttId, chipNo, cdCstmr, cdVcl, backUrl, callBackLoadComplete, callBackRegist, callBackCancel) {
+SC9L00248.Show = function (rttId, cdCstmr, cdVcl, backUrl, callBackLoadComplete, callBackRegist, callBackCancel) {
 
     // callback関数を保持
     SC9L00248.CallBackRegist = callBackRegist;
     SC9L00248.CallBackCancel = callBackCancel;
 
     // iFrame生成
-    frame = $('<iframe id="POPUP_SC9L00248" class="popup" src="' + SC9L00248.controllerPath + '/Index?rttId=' + rttId + '&chipNo=' + chipNo + '&cdCstmr=' + cdCstmr + '&cdVcl=' + cdVcl + '&backUrl=' + backUrl + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    frame = $('<iframe id="POPUP_SC9L00248" class="popup" src="' + SC9L00248.controllerPath + '/Index?rttId=' + rttId + '&cdCstmr=' + cdCstmr + '&cdVcl=' + cdVcl + '&backUrl=' + backUrl + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     // Css設定
     SC9L00248.SetCss();
