@@ -105,11 +105,11 @@ SC9L00248.Hide = function () {
  */
 SC9L00248.SetCss = function () {
     frame.css("position", "absolute");
-    frame.css("z-index", "50");
+    frame.css("z-index", "900");
     frame.css("width", "465px");
     frame.css("height", "811px");
-    frame.css("top", "0px");
-    frame.css("left", "0px");
+    frame.css("top", "200px");
+    frame.css("left", "700px");
     //frame.css("margin", "-450px 0 0 -650px");
     //frame.css("border-radius", "20px");
     frame.css("display", "none");

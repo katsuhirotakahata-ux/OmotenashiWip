@@ -60,12 +60,12 @@ SC9L00248.vclCd = 0;
  */
 SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
 
-  SC9L00248.showLoading();
+  // SC9L00248.showLoading();
 
   // 一括で読み込み
   $.ajax({
     type: 'POST',
-    url: SC9L00248.controllerPath + '/LoadAll',
+    url: window.parent.SC9L00248.controllerPath + '/LoadAll',
     data: {
       'cstmrCd': cstmrCd,
       'vclCd': vclCd,
@@ -75,7 +75,7 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
       // 全データの読み込みが完了
       SC9L00248.setData(data);
 
-//      SC9L00243.hideLoading();
+      //      SC9L00243.hideLoading();
 
       /////////////////////////////////////////////////////////////////////////
       // オーバーレイイベント
@@ -182,11 +182,11 @@ SC9L00248.setData = function (data) {
     $('.edit-text').focus();
   });
   // 登録
-  $('.SC9L00248-commit').unbind('click');
-  $('.SC9L00248-commit').click(function () {
-    SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
-    SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
-  });
+  // $('.SC9L00248-commit').unbind('click');
+  // $('.SC9L00248-commit').click(function () {
+  //   SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
+  //   SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
+  // });
 };
 
 /**
@@ -301,7 +301,9 @@ SC9L00248.setUpCheckbox = function () {
  */
 SC9L00248.commit = function () {
 
-//  SC9L00248.showLoading();
+  //  SC9L00248.showLoading();
+  SC9L00248.transferOfList.TransferOfMasterList = JSON.parse(JSON.stringify(SC9L00248.editMasterList));
+  SC9L00248.transferOfList.TransferOfList = JSON.parse(JSON.stringify(SC9L00248.editList));
 
   var dfd = jQuery.Deferred();
   var data = {
@@ -314,7 +316,7 @@ SC9L00248.commit = function () {
 
   var result = $.ajax({
     type: 'POST',
-    url: SC9L00243.controllerPath + '/Commit',
+    url: window.parent.SC9L00248.controllerPath + '/Commit',
     contentType: 'application/json',
     data: JSON.stringify(data),
     success: function (msg) {
