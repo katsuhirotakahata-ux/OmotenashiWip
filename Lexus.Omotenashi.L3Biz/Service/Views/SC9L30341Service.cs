@@ -103,18 +103,31 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
-        public decimal GetFreeWash(CommonParameter cp, decimal rttId)
+        /// <returns>洗車Noリスト</returns>
+        public List<decimal> GetFreeWash(CommonParameter cp, List<TaitenCustomer> tList)
         {
-            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
-            if (dto == null)
+            List<decimal> rttList = new List<decimal>();
+
+            foreach (TaitenCustomer item in tList)
             {
-                return -1;
+                rttList.Add(item.CdRtt);
             }
-            else
+
+            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttList);
+
+            List<decimal> ret = new List<decimal>();
+
+            if (dto != null)
             {
-                return dto.NoWash;
+                foreach (var item in dto)
+                {
+                    ret.Add(item.NoWash);
+                }
+
             }
+
+            return ret;
+            
         }
 
         /// <summary>

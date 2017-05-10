@@ -133,9 +133,11 @@ tbody.scrollBody {
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
     width: 1828px;
-    height: 63.45px;
+    height: 80px;
     display: block;
 }
+
+
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr.labelRow {
     height: 63px;
 }
@@ -156,9 +158,8 @@ tbody.scrollBody {
     vertical-align: middle;
 }
 
-
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) td{ background: #ebebeb;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .disptimes { width: 150px; max-width: 150px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .disptimes { width: 150px; max-width: 150px; min-height: 80px; max-height: 80px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 255px; max-width: 255px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .responsibleperson{ width: 120px; max-width: 120px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .model{ width: 160px; max-width: 160px;}
@@ -176,7 +177,9 @@ tbody.scrollBody {
 
 .disptimes .kentitime, .disptimes .returntime {
     width: 120px;
-    height: 32px;
+    line-height: 1.2em;
+    min-height: 30px;
+    margin-top: 5px;
     float: left;
 }
 .disptimes .returntime {
@@ -206,16 +209,7 @@ tbody.scrollBody {
     font-size: 0.6em;
     cursor: pointer;
     word-break:break-all;
-}
-
-.note textarea {
-    width: 245px;
-    min-height: 62px;
-    height: 62px;
-    margin-top: 1px;
-    border-radius: 7px;
-    border-width: 0px;
-    overflow-y: auto;
+    overflow: hidden;
 }
 
 .select {

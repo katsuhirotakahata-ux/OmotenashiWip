@@ -384,16 +384,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 洗車No取得
         /// </summary>
-        /// <param name="rttId"></param>
+        /// <param name="tList">選択中顧客情報</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetFreeWash(decimal rttId)
+        public ActionResult GetFreeWash(List<TaitenCustomer> tList)
         {
             Log.Trace(CommonParam.TraceStart());
 
             try
             {
-                var ret = Context.SC9L30341.GetFreeWash(_cp, rttId);
+                var ret = Context.SC9L30341.GetFreeWash(_cp, tList);
                 return Json(ret);
             }
             catch (Exception ex)
@@ -410,24 +410,35 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 予約キャンセル実行
         /// </summary>
-        /// <param name="rttId"></param>
+        /// <param name="tList">選択中顧客情報</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CancelWash(decimal rttId)
+        public ActionResult CancelWash(List<TaitenCustomer> tList)
         {
             Log.Trace(CommonParam.TraceStart());
 
             try
             {
+                int ret = 0;
                 Context.Start();
-                var ret = Context.SC9L30332.CancelWash(_cp, rttId);
+                foreach (TaitenCustomer item in tList)
+                {
+                    var result = Context.SC9L30332.CancelWash(_cp, item.CdRtt);
+                    if (result != ReturnCode.SUCCESS)
+                    {
+                        ret = -1;
+                    } 
+                }
                 Context.Success();
 
-                // 洗車ボードへ通知送信
-                Dictionary<string, string> param = new Dictionary<string, string>();
-                param.Add("TUTI", rttId.ToString());
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
-                l0Context.GeneralPurposeNotification.Notify(_cp.cdKaisya, _cp.cdTenpo, "3300", param);
+                foreach (var item in tList)
+                {
+                    // 洗車ボードへ通知送信
+                    Dictionary<string, string> param = new Dictionary<string, string>();
+                    param.Add("TUTI", item.CdRtt.ToString());
+                    L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                    l0Context.GeneralPurposeNotification.Notify(_cp.cdKaisya, _cp.cdTenpo, "3300", param);
+                }
 
                 return Json(ret);
             }
@@ -449,7 +460,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId)
+        public ActionResult RegistOutside(List<TaitenCustomer> tList)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -458,13 +469,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
 
                 Context.Start();
-                var ro = new RegistOutside();
-                ro.RttCd = rttId;
-                ro.ChipNo = chipNo;
-                ro.CstmrCd = cstmrId;
-                ro.ExistKbn = "1";
 
-                var ret = Context.SC9L30341.RegistOutside(cp, ro);
+                int ret = ReturnCode.SUCCESS;
+                List<RegistOutside> roList = new List<RegistOutside>();
+
+                foreach (var item in tList)
+                {
+                    var ro = new RegistOutside();
+                    ro.RttCd = item.CdRtt;
+                    ro.ChipNo = item.NoRchip;
+                    ro.CstmrCd = item.CdCstmr;
+                    ro.ExistKbn = "1";
+
+                    var result = Context.SC9L30341.RegistOutside(cp, ro);
+                    if (result != ReturnCode.SUCCESS)
+                    {
+                        ret = ReturnCode.ERR_XML;
+                    }
+
+                    roList.Add(ro);
+                }
 
                 Context.Success();
 
@@ -472,9 +496,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     // コンテキスト再生成
                     var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+
+                    foreach (var item in roList)
+                    {
+                        l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.RttCd, item.ChipNo, item.CstmrCd, item.ExistKbn);
+                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.RttCd);
+                    }
                 }
 
                 return Json(ret);

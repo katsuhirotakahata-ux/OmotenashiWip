@@ -106,6 +106,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         WashReserv_DTO GetFreeWash(string kaisyaCd, string tenpoCd, decimal rttId);
 
         /// <summary>
+        /// 未着手無料洗車枠取得(複数来店通知ID一括確認)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        List<WashReserv_DTO> GetFreeWash(string kaisyaCd, string tenpoCd, List<decimal> rttId);
+
+        /// <summary>
         /// 外出のエリアコード取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
