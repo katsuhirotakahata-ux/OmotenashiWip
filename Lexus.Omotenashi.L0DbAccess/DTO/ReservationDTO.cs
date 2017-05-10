@@ -356,5 +356,42 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// 代車_陸支コード
+        /// </summary>
+        [Column("CD_DNORIKUSI")]
+        public string CdDnorikusi { get; set; }
+
+        /// <summary>
+        /// 代車_陸支名称
+        /// </summary>
+        [Column("KJ_DRIKUSIM")]
+        public string KjDrikusim { get; set; }
+
+        /// <summary>
+        /// 代車_車種区分
+        /// </summary>
+        [Column("KB_DNOSYASYU")]
+        public string KbDnosyasyu { get; set; }
+
+        /// <summary>
+        /// 代車_業態コード
+        /// </summary>
+        [Column("CD_DNOGYOTAI")]
+        public string CdDnogyotai { get; set; }
+
+
+        /// <summary>
+        /// 代車_業態コード(表示用)
+        /// </summary>
+        [Column("CD_DNOGYOTAID")]
+        public string CdDnogyotaid { get; set; }
+
+        /// <summary>
+        /// 代車_整理番号
+        /// </summary>
+        [Column("NO_DNOSEIRI")]
+        public string NoDnoseiri { get; set; }
     }
 }

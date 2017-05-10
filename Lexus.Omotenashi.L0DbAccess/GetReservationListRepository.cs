@@ -64,6 +64,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                                                 + "     , KB_EXTVIP "
                                                 + "     , KB_LYOYAKU "
                                                 + "     , MJ_SNTAGYME "
+                                                + "     , CdDnorikusi "
+                                                + "     , CD_DNORIKUSI "
+                                                + "     , KJ_DRIKUSIM "
+                                                + "     , KB_DNOSYASYU "
+                                                + "     , CD_DNOGYOTAI "
+                                                + "     , CD_DNOGYOTAID "
+                                                + "     , NO_DNOSEIRI "
                                                 + "  FROM TVWL101T ";
         #endregion
 
