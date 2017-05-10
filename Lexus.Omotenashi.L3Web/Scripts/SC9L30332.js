@@ -487,6 +487,8 @@ var L30332Const;
                             // 移動先フロアを更新
                             L30332Biz.GetTFloorCstmrInfo(dstTFloor);
                         }
+                        L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', orgTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
+                        L30332.dispScroll($(L3Common.formatString('.TFloorChipArea[data-tfloor="{0}"]', dstTFloor))[0], '.scrollArrowUp', '.scrollArrowDown');
 
                         L30336.load()
                         break;

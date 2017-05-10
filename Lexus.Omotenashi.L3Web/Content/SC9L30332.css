@@ -37,7 +37,7 @@
 /* フロア名称 */
 .TFloorHeader {
     text-align: center;
-    height: 40px;
+    flex: 0 0 40px;
     background-image: url(../Image/SC9L30332/AreaHeader1.png);
     background-size: cover;
     border-top-right-radius: 4px;
