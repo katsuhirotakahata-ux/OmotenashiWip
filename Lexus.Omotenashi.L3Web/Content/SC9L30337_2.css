@@ -367,5 +367,6 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    height: 100%;
     width: 100%;
 }

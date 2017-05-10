@@ -62,6 +62,7 @@
         L30332Model.Setting.Action.SetMergeChip = '@Url.Action("SetMergeChip")';
         L30332Model.Setting.Action.SetTeicyaResponce = '@Url.Action("SetTeicyaResponce")';
         L30332Model.Setting.Action.SetCancelWash = '@Url.Action("SetCancelWash")';
+        L30332Model.Setting.Action.SetDeleteMemo = '@Url.Action("SetDeleteMemo")';
 
         /* エラーメッセージ */
         L30332Model.ErrMsg[0] = "お客様情報の取得に失敗しました";
@@ -88,7 +89,7 @@
         bool initFlg = false;                    // 初期エリア作成フラグ
         int eightAreaIdx = 0;
         string selTFloor = "";                   // 表示するフロア
-        int outBtnAreaIdx = 1;                   // 退店ボタンを表示するフロア
+        int outBtnAreaIdx = 1;                   // 外出ボタンを表示するフロア
 
         if (Model.Layout.Count > 0)
         {      // レイアウト設定
@@ -239,7 +240,6 @@
                </div>
            </div>
 
-            @{                
             <div id="btnTaiten" class="TaitenArea">
                 <div class="BtnTaiten">
                     <div class="BtnTaiten_Title">退店</div>
@@ -250,7 +250,6 @@
                     <img class="BtnTaiten_bkimg" draggable="false" src="~/Image/SC9L30332/button_blue1.png" />
                 </div>
             </div>
-            }
         </div>
         
         <!-- SCエリア -->

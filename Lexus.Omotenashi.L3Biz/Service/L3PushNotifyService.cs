@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             WORK_COMPLETED_REPORT = 4270,
             /// <summary>
-            /// 通知ID:4350  メモ変更通知
+            /// 通知ID:4360  メモ変更通知
             /// </summary>
             MEMO_UPDATE = 4360,
             /// <summary>
@@ -1194,6 +1194,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.RTT_CD] = rtt.ToString();
             param[PushNotify.CHIP_NO] = noChip.ToString();
             param[PushNotify.REPORT_KB] = reportKbn;
+
+            return SendNotify(pushId, funcId, cp, param);
+        }
+
+        /// <summary>
+        /// メモ変更通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyMemoModified(string funcId, CommonParameter cp, decimal rtt)
+        {
+            var pushId = PushNotify.ID.MEMO_UPDATE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            param[PushNotify.RTT_CD] = rtt.ToString();
 
             return SendNotify(pushId, funcId, cp, param);
         }

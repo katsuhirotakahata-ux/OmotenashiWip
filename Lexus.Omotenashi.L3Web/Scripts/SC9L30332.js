@@ -137,7 +137,10 @@ var L30332Const;
                 SetMergeChip: '',
 
                 /* 同伴者画像を取得する */
-                GetCompanionData: ''
+                GetCompanionData: '',
+
+                /* メモ削除 */
+                SetDeleteMemo: ''
             },
 
             /**
@@ -1464,6 +1467,19 @@ var L30332Const;
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
+
+        /* メモ削除 */
+        SetDeleteMemo: function (rttId) {
+            L3Common.post(L30332Model.Setting.Action.SetDeleteMemo,
+                {
+                    rttId: rttId
+                },
+                function (data, textStatus, xhr) {
+                },
+                function (XMLHttpRequest, textStatus, errorThrown) {
+                    L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
+                })
+        },
         
         /* aJaxエラー時の処理 */
         aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
@@ -1590,7 +1606,7 @@ $(function () {
         }
     });
 
-    /* 退店エリアへドロップ */
+    /* 外出エリアへドロップ */
     $("#btnOutArea").droppable({
         accept: ".L30337-divChip, .ScStaffChip",
         greedy: true,
@@ -1647,7 +1663,7 @@ $(function () {
 
             if (ui.helper.hasClass('L30337-tag')) {
                 var id = ui.helper.data('id');
-                // TODO: メモ削除
+                L30332Biz.SetDeleteMemo(id)
                 return;
             }
 
