@@ -404,10 +404,12 @@
       RSwipeTargetClassName: "visitChipCompArea"
     });
 
-    visitChips.on('ChipTap',
+    visitChips.on(
+      'ChipTap',
       function() {
         OpenDetail($(this).parents(".visitChip"));
-      });
+      }
+    );
 
     // UT-197：暫定対応
     //visitChips.on('RightSwipeComp', function () {

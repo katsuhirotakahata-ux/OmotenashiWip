@@ -713,7 +713,7 @@ function DragVisitChip(raitenTutiId, cameraCode) {
         cdRtt: raitenTutiId,
         cdKaoTutiList: selectFaceChipList,
         cdMokutekiList: selectVisitPurposeList,
-        CameraCode: cameraCode
+        cdCamera: cameraCode
     };
 
     L2Common.executePost(
