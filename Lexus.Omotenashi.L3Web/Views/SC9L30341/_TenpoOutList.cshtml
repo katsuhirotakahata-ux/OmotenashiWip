@@ -49,14 +49,14 @@
                     <td class="note">
                             <span class="noteText"></span>
                     </td>
+        
+                    <script>
+                        var memo = "@item.MjBiko";
+                        memo = memo.replace(/,/g, "<br>");
+                        $("[rttid='@item.CdRtt'] .noteText").html(memo);
+                    </script>
 
                 </tr>
-        
-                <script>
-                    var memo = "@item.MjBiko";
-                    memo = memo.replace(/,/g, "<br>");
-                    $("[rttid='@item.CdRtt'] .noteText").html(memo);
-                </script>
         
             }
         }
