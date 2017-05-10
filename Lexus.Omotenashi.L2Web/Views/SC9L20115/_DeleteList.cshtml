@@ -1,3 +1,6 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 
-@Html.Partial("_ChipList", Model.DeleteAreaData)
+@if (Model.DeleteAreaData != null && Model.DeleteAreaData.VisitChipList != null)
+{
+  @Html.Partial("_ChipList", Model.DeleteAreaData)
+}
