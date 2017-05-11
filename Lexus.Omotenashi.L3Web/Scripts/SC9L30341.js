@@ -184,7 +184,6 @@ var app = {
              * Action URL
              */
             Action: {
-                RegistInside: "",
                 NofityNo: "",
                 Detail: "",
                 GetFreeWash: "",
@@ -987,21 +986,11 @@ var app = {
             return p
         },
 
+        SetDate: function (setData, mstData){
+        
+            for (var i = 0; i < mstData.length; i++) {
 
-        //------------------------------
-        //退店処理
-        //------------------------------
-        CustomerCancel: function () {
-
-            /* 処理中パネル表示 */
-            L3Common.Loading();
-
-            //
-            var selectVisitors = L30341Model.SelectVisitors;
-            var selectData = [];
-            for (var i = 0; i < selectVisitors.length; i++) {
-
-                var currentData = selectVisitors[i];
+                var currentData = mstData[i];
 
                 var dt = {
                     /**
@@ -1026,13 +1015,43 @@ var app = {
                     CdTFloor: currentData.tFloorShokiCd
                 }
 
-                selectData.push(dt);
+                setData.push(dt);
             }
-            
+        },
+
+        Convert: function (setData, mstData) {
+
+            for (var i = 0; i < mstData.length; i++) {
+
+                var dt = {
+                    /**
+                     * 来店通知ID
+                     */
+                    CdRtt: mstData[i],
+                }
+
+                setData.push(dt);
+            }
+        },
+
+        //------------------------------
+        //退店処理
+        //------------------------------
+        CustomerCancel: function () {
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            //
+            var selectVisitors = L30341Model.SelectVisitors;
+            var selectData = [];
+
+            // 画面用データからサーバー用データへ変換
+            L30341Biz.SetDate(selectData, selectVisitors);
 
             var d = L30341Biz.getFreeWash(selectData);
-            d.done(function (washNo) {
-                if (washNo == -2)   // 異常終了
+            d.done(function (ret) {
+                if (ret == -2)   // 異常終了
                 {
                     // エラー処理
                     Common.errorLog('洗車枠取得API失敗');
@@ -1040,7 +1059,7 @@ var app = {
                     // 処理中パネル非表示
                     L3Common.LoadComplete();
 
-                } else if (washNo < 0) {
+                } else if (ret.length == 0) {
                     var q = L30341Biz.registOutside(selectData);
 
                     q.done(function (ret) {
@@ -1067,20 +1086,27 @@ var app = {
                         L3Common.LoadComplete();
                     });
                 } else {
-                    // 処理中パネル非表示 
-                    L3Common.LoadComplete();
 
                     L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
+
+                            var cancelData = [];
+
+                            // 画面用データからサーバー用データへ変換
+                            L30341Biz.Convert(cancelData, ret);
+
                             var cancel = L3Common.post(L30341Model.Setting.Action.CancelWash,
                                 {
-                                    tList: selectData
+                                    tList: cancelData
                                 });
                             cancel.done(function (ret) {
                                 if (ret != "0") {
                                     // エラー処理
                                     Common.errorLog('退店処理API失敗');
                                     L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
+
+                                    // 処理中パネル非表示 
+                                    L3Common.LoadComplete();
                                 } else {
                                     var regist = L30341Biz.registOutside(selectData);
                                     regist.done(function (ret) {

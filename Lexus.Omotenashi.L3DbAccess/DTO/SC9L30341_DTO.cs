@@ -222,4 +222,20 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         [Column("MJ_PANAMEP")]
         public string MjPArea { get; set; }
     }
+
+    public class WashReservRtt_DTO
+    {
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+
+        [Column("CD_VCL")]
+        public decimal CdVcl { get; set; }
+
+        [Column("DD_WASHPLAN")]
+        public string DdWashPlan { get; set; }
+
+        [Column("NO_WASH")]
+        public decimal NoWash { get; set; }
+    }
+
 }

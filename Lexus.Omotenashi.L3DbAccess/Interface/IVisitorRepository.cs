@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
 {
@@ -112,7 +113,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        List<WashReserv_DTO> GetFreeWash(string kaisyaCd, string tenpoCd, List<decimal> rttId);
+        List<WashReservRtt_DTO> GetFreeWash(string kaisyaCd, string tenpoCd, List<decimal> rttIds);
 
         /// <summary>
         /// 外出のエリアコード取得

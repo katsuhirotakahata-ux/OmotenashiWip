@@ -116,12 +116,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttList);
 
             List<decimal> ret = new List<decimal>();
-
             if (dto != null)
             {
                 foreach (var item in dto)
                 {
-                    ret.Add(item.NoWash);
+                    ret.Add(item.CdRtt);
                 }
 
             }
@@ -137,11 +136,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
-        public int CancelWash(CommonParameter cp, decimal rttId)
+        public int CancelWash(CommonParameter cp, List<TaitenCustomer> tList)
         {
-            var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, rttId);
-            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
+            int result = 0;
+            foreach (TaitenCustomer item in tList)
+            {
+                var dto = DbContext.Visitor.GetFreeWash(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
+
+                var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+                result = l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
+
+                if (result != ReturnCode.SUCCESS)
+                {
+                    Log.Error(string.Format("洗車枠の解放に失敗  CdVcl:{0} DdWashPlan:{1} NoWash:{2}", dto.CdVcl, dto.DdWashPlan, dto.NoWash));
+                    throw new Exception("洗車枠の解放に失敗しました");
+                }
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -150,16 +162,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="ro">退店登録クラス</param>
         /// <returns>処理結果</returns>
-        public int RegistOutside(CommonParameter cp, RegistOutside ro)
+        public int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            var ret = ServiceContext.visitorTenpoOut.Set(cp, ro);
-            if (ret == ReturnCode.SUCCESS)
+
+            foreach (TaitenCustomer item in tList)
             {
-                return ReturnCode.SUCCESS;
+                var ro = new RegistOutside();
+                ro.RttCd = item.CdRtt;
+                ro.ChipNo = item.NoRchip;
+                ro.CstmrCd = item.CdCstmr;
+                ro.ExistKbn = "1";
+
+                var ret = ServiceContext.visitorTenpoOut.Set(cp, ro);
+                if (ret != ReturnCode.SUCCESS)
+                {
+                    Log.Error(string.Format("退店登録に失敗  RttCd:{0} ChipNo:{1} CstmrCd:{2}", ro.RttCd, ro.ChipNo, ro.CstmrCd));
+                    throw new Exception("退店登録に失敗しました");
+                }
             }
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ret;
+            return ReturnCode.SUCCESS;
         }
 
         /// <summary>

@@ -109,72 +109,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 退店キャンセル
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult RegistInside(string id, string chipNo, string cstmrId)
-        {
-            Log.Trace(CommonParam.TraceStart("RegistInside"));
-
-            var outsideInfo = new RegistOutside();
-            outsideInfo.RttCd = Decimal.Parse(id);
-            outsideInfo.ExistKbn = VisitorTenpoOutService.KB_TAITEN.CANCEL;
-            outsideInfo.ChipNo = Decimal.Parse(chipNo);
-            outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
-
-            var ret = ReturnCode.SUCCESS;
-            try
-            {
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-
-                // トランザクション処理の開始
-                this.Context.Start();
-
-                // 退店取消
-                Log.Trace(CommonParam.TraceProgress("RegistOutside"));
-                ret = this.Context.SC9L30341.RegistOutside(CommonParam, outsideInfo);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
-
-                // 退店キャンセル登録
-                Log.Trace(CommonParam.TraceProgress("Leave"));
-                l0context.NotifyVisitInfomationService.Leave(decimal.Parse(id), null, PgConst.UketsukeTaitenCalcel.TAITEN_CANCEL);
-
-                // コミット
-                this.Context.Success();
-
-                // 退店通知
-                L3ServiceContext cont = new L3ServiceContext(FUNC_ID);
-                cont.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, CommonParam, Decimal.Parse(id), Decimal.Parse(chipNo), outsideInfo.ExistKbn);
-
-                // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(id), true);
-            }
-            catch (ArgumentException ex)
-            {
-                ret = ReturnCode.ERR_ARG;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (ApplicationException ex)
-            {
-                ret = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (Exception ex)
-            {
-                ret = ReturnCode.ERR_SEQUENCE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-
-            Log.Trace(CommonParam.TraceEnd());
-            return Json(ret);
-        }
-
-        /// <summary>
         /// 外出戻り客　店内エリア移動
         /// </summary>
         /// <param name="rttid">来店通知ID</param>
@@ -382,7 +316,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         #region 洗車予約キャンセル
 
         /// <summary>
-        /// 洗車No取得
+        /// 洗車枠保持対象取得
         /// </summary>
         /// <param name="tList">選択中顧客情報</param>
         /// <returns></returns>
@@ -415,20 +349,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult CancelWash(List<TaitenCustomer> tList)
         {
-            Log.Trace(CommonParam.TraceStart());
+            Log.Trace(CommonParam.TraceStart("CancelWash"));
 
             try
             {
                 int ret = 0;
                 Context.Start();
-                foreach (TaitenCustomer item in tList)
-                {
-                    var result = Context.SC9L30332.CancelWash(_cp, item.CdRtt);
-                    if (result != ReturnCode.SUCCESS)
-                    {
-                        ret = -1;
-                    } 
-                }
+
+                var result = Context.SC9L30341.CancelWash(_cp, tList);
+                Log.Trace(CommonParam.TraceProgress("CancelWash"));
+
                 Context.Success();
 
                 foreach (var item in tList)
@@ -467,28 +397,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-
                 Context.Start();
 
                 int ret = ReturnCode.SUCCESS;
-                List<RegistOutside> roList = new List<RegistOutside>();
-
-                foreach (var item in tList)
-                {
-                    var ro = new RegistOutside();
-                    ro.RttCd = item.CdRtt;
-                    ro.ChipNo = item.NoRchip;
-                    ro.CstmrCd = item.CdCstmr;
-                    ro.ExistKbn = "1";
-
-                    var result = Context.SC9L30341.RegistOutside(cp, ro);
-                    if (result != ReturnCode.SUCCESS)
-                    {
-                        ret = ReturnCode.ERR_XML;
-                    }
-
-                    roList.Add(ro);
-                }
+                var result = Context.SC9L30341.RegistOutside(cp, tList);
 
                 Context.Success();
 
@@ -498,10 +410,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var l3context = new L3ServiceContext(FUNC_ID);
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
 
-                    foreach (var item in roList)
+                    foreach (var item in tList)
                     {
-                        l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.RttCd, item.ChipNo, item.CstmrCd, item.ExistKbn);
-                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.RttCd);
+                        l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.CdRtt, item.NoRchip, item.CdCstmr, "1");
+                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
                     }
                 }
 

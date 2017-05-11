@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="ro">退店登録クラス</param>
         /// <returns>処理結果</returns>        
-        int RegistOutside(CommonParameter cp, RegistOutside ro);
+        int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList);
 
         /// <summary>
         /// 外出戻り客　エリア移動
@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
-        int CancelWash(CommonParameter cp, decimal rttId);
+        int CancelWash(CommonParameter cp, List<TaitenCustomer> tList);
 
 
         /// <summary>
