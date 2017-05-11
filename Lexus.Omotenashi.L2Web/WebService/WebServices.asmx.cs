@@ -1751,6 +1751,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         {
                             // 受付ステータスを更新
                             l0ServiceContent.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.Leaving);
+
+                            //AppleWatchで「退店」を選択された場合にCustomerInfoBoardのチップを削除する
+                            l0ServiceContent.VisitorChipService.SetVisitorChip(dto.CdKaisya, dto.CdTenpo, VisitorChipService.OPERATION.DELETE, item.CdRtt, dto.CdCstmr);
                             delRttId.Add(item.CdRtt);
                         }
 
@@ -1764,9 +1767,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         //来店表示（管理モニター）への通知
                         foreach (var id in delRttId)
                         {
-
-                            //AppleWatchで「退店」を選択された場合にCustomerInfoBoardのチップを削除する
-                            l0ServiceContent.VisitorChipService.SetVisitorChip(dto.CdKaisya, dto.CdTenpo, VisitorChipService.OPERATION.DELETE, id, dto.CdCstmr);
                             //AppleWatchで「退店」を選択された場合にCustomerInfoBoardへの更新Push通知を飛ばす
                             Dictionary<string, string> SC9L30302Params = new Dictionary<string, string>();
                             SC9L30302Params.Add("kaisyaCd", dto.CdKaisya);
