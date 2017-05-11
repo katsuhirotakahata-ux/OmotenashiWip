@@ -331,11 +331,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int UpdateVehicleData(CommonParameter cp, string rttId, int updateClm, string param)
         {
-            // 会社コード
-            if (string.IsNullOrEmpty(param))
-            {
-                throw new ArgumentException("Argment Err (SC9L30341:UpdateVehicleData  param)");
-            }
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateVehicleData"));
 

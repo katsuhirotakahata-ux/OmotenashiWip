@@ -772,9 +772,6 @@ var app = {
                         L3Common.ErrDailog(L30341Model.ErrMsg[2] + ret);
                         // 成功・失敗時に
                         ProcessingFlg = false;
-                    } else {
-                        //選択顧客データクリア
-                        L30341Biz.ClearSelectData();
                     }
 
                     $.when(
@@ -839,9 +836,6 @@ var app = {
                         // 成功・失敗時に
                         ProcessingFlg = false;
 
-                    } else {
-                        //選択顧客データクリア
-                        L30341Biz.ClearSelectData();
                     }
 
                     $.when(
