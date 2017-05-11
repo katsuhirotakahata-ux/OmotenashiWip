@@ -700,13 +700,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 resultCode = "9999";
             }
 
-            //TODO
-            //// 来店通知を新規作成時にCustomerInfoBoardのチップを作成する
-            //int ret = this.ServiceContext.VisitorService.SetInitStatus(kaisyaCd, tenpoCd, notifyEntity.CdRtt, (decimal)OutCdCstmr, OutCdVcl);
-            //if (ret == 0) {
-            //    // 来店通知を新規作成時にCustomerInfoBoardの更新Push通知を飛ばす
-            //    SendPushToStoreManagement(kaisyaCd, tenpoCd, "2330", notifyEntity.CdRtt, (decimal)OutCdVcl);
-            //}
+            // 来店通知を新規作成時にCustomerInfoBoardのチップを作成する
+            var ret = this.ServiceContext.VisitorService.SetInitStatus(kaisyaCd, tenpoCd, notifyEntity.CdRtt, (decimal)OutCdCstmr, OutCdVcl);
+            if (ret.Result == 0)
+            {
+                // 来店通知を新規作成時にCustomerInfoBoardの更新Push通知を飛ばす
+                SendPushToStoreManagement(kaisyaCd, tenpoCd, "2330", notifyEntity.CdRtt, (decimal)OutCdVcl);
+            }
             return resultCode;
         }
 

@@ -128,9 +128,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // SC9L20115 来店表示(管理モニター)へのPush通知
                 SendPushToSC9L20115(l0SvcCnt, kaisyaCd, tenpoCd, "2260", raitenInfo.CdGcamera);
 
-                //TODO
                 // SC9L30302 お客様行先管理へのPush通知
-                //SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, "4220", raitenInfo.CdRtt);
+                SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, "4220", raitenInfo.CdRtt);
             }
 
             // SC9L20125 非通知管理設定へのPush通知
