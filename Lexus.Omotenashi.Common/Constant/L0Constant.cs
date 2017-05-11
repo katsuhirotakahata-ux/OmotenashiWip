@@ -253,6 +253,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string Effectiveness = "00";
 
                 /// <summary>
+                /// 用済み
+                /// </summary>
+                public static readonly string Done = "10";
+
+                /// <summary>
                 /// 完了
                 /// </summary>
                 public static readonly string Complete = "90";

@@ -12,6 +12,8 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Diagnostics;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -37,8 +39,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns></returns>
-        public int Remove(string kaisyaCd, string tenpoCd, string vclCd, string cstmrCd)
+        public int Remove(string kaisyaCd, string tenpoCd, decimal vclCd, decimal cstmrCd)
         {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Remove Begin. kaisyaCd:{0}, tenpoCd:{1}, vclCd:{2}, cstmrCd:{3}"
+                                    , kaisyaCd, tenpoCd, vclCd, cstmrCd));
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (kaisyaCd)");
@@ -46,16 +51,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            if (String.IsNullOrEmpty(vclCd))
+            if (vclCd == 0)
                 throw new ArgumentException("Argment Err (vclCd)");
 
-            if (String.IsNullOrEmpty(cstmrCd))
+            if (cstmrCd == 0)
                 throw new ArgumentException("Argment Err (cstmrCd)");
 
-
-            int ret = 0;
             // 申し送りリストの更新
-            ret = this.DbContext.MemoRepository.Remove(kaisyaCd, tenpoCd, vclCd, cstmrCd);
+            int ret = this.DbContext.MemoRepository.Remove(kaisyaCd, tenpoCd, vclCd, cstmrCd);
+
+            Log.Trace(string.Format("Remove End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
         #endregion

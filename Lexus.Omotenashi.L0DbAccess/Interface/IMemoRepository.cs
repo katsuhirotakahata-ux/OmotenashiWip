@@ -21,6 +21,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns>処理結果</returns>
-        int Remove(string kaisyaCd, string tenpoCd, string vclCd, string cstmrCd);
+        int Remove(string kaisyaCd, string tenpoCd, decimal vclCd, decimal cstmrCd);
     }
 }
