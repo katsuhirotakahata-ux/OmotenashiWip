@@ -603,6 +603,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     isPushPurpose = true;
                 }
 
+                l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
+
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
@@ -721,6 +723,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         // 受付ステータスを更新
                         l0SvcCon.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.ReceptionCompleteOtherChip);
 
+                        // 統合管理・フロア管理のチップを削除
+                        l0SvcCon.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, item.CdRtt, item.CdCstmr);
+
                         delRttId.Add(item.CdRtt);
                     }
 
@@ -820,6 +825,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
+                    // 統合管理・フロア管理のチップを削除
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, RaitenTutiId, KokyakuId);
+
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
@@ -889,6 +897,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 洗車予約情報の復元処理
                     l0Context.ReceptionService.CarWashReservReviveRttChip(RaitenTutiId);
+
+                    // 統合管理・フロア管理のチップを復元
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.RESTORE, RaitenTutiId, KokyakuId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
