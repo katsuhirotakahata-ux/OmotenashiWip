@@ -125,7 +125,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 l0ServiceContent.ReceptionService.CarWashReservationCancel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
 
                 // 非通知登録した場合にCustomerInfoBoardのチップを削除する
-                l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", rttCd, CstmrCd);
+                l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, rttCd, CstmrCd);
 
                 // 非通知車両情報を登録
                 int result = this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
