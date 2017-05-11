@@ -1,5 +1,8 @@
 ﻿var L30336Model = {
-    ActionPath: '/SC9L30336/GetTab'
+    ActionPath: {
+        GetTab: '',
+        DeleteMemo: ''
+    }
 }
 
 var L30336 = {
@@ -19,11 +22,31 @@ var L30336 = {
      */
     load: function () {
         var tabId = L3Common.getUrlVars()['Tab']
-        var p = L3Common.getPartialView(L30336Model.ActionPath,
+        var p = L3Common.getPartialView(L30336Model.ActionPath.GetTab,
             { selectTab: tabId })
         p.done(function (data) {
             $('.L30336-tab-holder').html(data)
         })
+    },
+
+    /* メモ削除 */
+    deleteMemo: function (rttId) {
+        L3Common.post(L30336Model.ActionPath.DeleteMemo,
+            {
+                rttId: rttId
+            },
+            function (data, textStatus, xhr) {
+            },
+            function (XMLHttpRequest, textStatus, errorThrown) {
+            })
+    },
+
+    toDustBox: function () {
+        $('.L30336-memo').html($('<img>').attr('src', '/Image/SC9L30336/dustbox1.png'))
+    },
+
+    toLabel: function () {
+        $('.L30336-memo').html($('<div>').text('メモ'))
     }
 }
 
@@ -39,6 +62,18 @@ $(function () {
         start: function (event, ui) {
         },
         stop: function (event, ui) {
+        }
+    })
+
+    $('.L30336-memo').droppable({
+        accept: '.L30337-tag',
+        tolerance: 'pointer',
+        drop: function (event, ui) {
+            if (ui.helper.hasClass('L30337-tag')) {
+                var id = ui.helper.data('id');
+                L30336.deleteMemo(id);
+                return;
+            }
         }
     })
 })

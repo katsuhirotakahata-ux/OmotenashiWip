@@ -715,11 +715,15 @@ var L30332Const;
                 cursor: 'move',
                 helper: 'clone',
                 scroll: false,
+                opacity: 0.5,
                 distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                 zIndex: 20,
                 start: function (event, ui) {
                     // TODO: 付箋ドラッグ開始時処理
-
+                    L30336.toDustBox()
+                },
+                stop: function (event, ui) {
+                    L30336.toLabel()
                 }
             })
         },
@@ -1470,19 +1474,6 @@ var L30332Const;
                           });
         },
 
-        /* メモ削除 */
-        SetDeleteMemo: function (rttId) {
-            L3Common.post(L30332Model.Setting.Action.SetDeleteMemo,
-                {
-                    rttId: rttId
-                },
-                function (data, textStatus, xhr) {
-                },
-                function (XMLHttpRequest, textStatus, errorThrown) {
-                    L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
-                })
-        },
-        
         /* aJaxエラー時の処理 */
         aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {
             var err = L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
@@ -1656,16 +1647,10 @@ $(function () {
 
     /* 退店エリアへドロップ */
     $("#btnTaiten").droppable({
-        accept: ".L30337-divChip, .ScStaffChip, .L30337-tag",
+        accept: ".L30337-divChip, .ScStaffChip",
         greedy: true,
         drop: function (event, ui) {
             if (ui.helper.hasClass('ScStaffChip')) {
-                return;
-            }
-
-            if (ui.helper.hasClass('L30337-tag')) {
-                var id = ui.helper.data('id');
-                L30332Biz.SetDeleteMemo(id)
                 return;
             }
 

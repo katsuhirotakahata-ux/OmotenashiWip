@@ -17,7 +17,7 @@
 .L30336-tab-item {
     display: flex;
     flex-direction: column;
-    flex: 0 0 297px;
+    flex: 0 0 280px;
     align-content: center;
     padding-left: 5px;
     text-align: center;
@@ -109,12 +109,14 @@
 }
 
 .L30336-memo {
-    flex: 0 0 auto;
+    flex: 0 0 63px;
+    height: 63px;
     display: flex;
     flex-direction: column;
     background: gold;
     margin: 4px;
     text-align: center;
+    align-items: center;
     justify-content: center;
     cursor: pointer;
 }
@@ -122,6 +124,14 @@
 .L30336-memo > div {
     color: white;
     flex: 0 0 auto;
+    height: auto;
     vertical-align: middle;
     margin: 4px;
+}
+
+.L30336-memo > img {
+    flex: 1 1 63px;
+    height: 63px;
+    margin: 4px;
+    background-size: 63px 63px;
 }
