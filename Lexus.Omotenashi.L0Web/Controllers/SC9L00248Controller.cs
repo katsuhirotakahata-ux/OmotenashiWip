@@ -61,7 +61,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.CdRtt = GetId("rttId");
                 this.Model.VclCd = GetId("cdVcl");
                 this.Model.CstmrCd = GetId("cdCstmr");
-                this.Model.BackUrl = Request["backUrl"];
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
