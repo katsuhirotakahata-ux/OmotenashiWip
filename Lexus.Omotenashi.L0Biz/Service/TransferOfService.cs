@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.DbUtil;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -153,6 +154,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Error(ex);
                 return ex.Message;
             }
+        }
+
+        /// <summary>
+        /// 来店通知の受付ステータスを取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知の受付ステータス</returns>
+        public string GetCdUkest(decimal cdRtt)
+        {
+            return GetRaitenTuti(cdRtt).CdUkest;
+        }
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        private NotifyVisitModel GetRaitenTuti(decimal cdRtt)
+        {
+            var raitenData = new NotifyVisitModel();
+            var dtRaitenTuti = this.DbContext.ReceptionRepository.GetRaitenTutiData(cdRtt);
+            if (dtRaitenTuti.Rows.Count == 0)
+            {
+                return raitenData;
+            }
+
+            CommonUtil.SetDTOValueFromDataTable(raitenData, dtRaitenTuti);
+            return raitenData;
         }
     }
 }

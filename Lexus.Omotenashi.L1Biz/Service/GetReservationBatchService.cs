@@ -149,6 +149,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// ソースシステムコード：NOA
         /// </summary>
         const int NOA_CODE = 3;
+
+        /// <summary>
+        /// ご用命区分「SMBメモ」
+        /// </summary>
+        const string SMB_MEMO = "1";
+
+        /// <summary>
+        /// ご用命区分「その他ご用命」
+        /// </summary>
+        const string OTHER_GOYOMEI = "2";
         #endregion
 
         /// <summary>
@@ -473,6 +483,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty);
             update.NoNoseiri = dto.NONOSEIRI ?? string.Empty;
 
+            // 代車 車両登録NO
+            update.CdDNorikusi = dto.CDDNORIKUSI ?? string.Empty;
+            update.KjDRikusim = dto.KJDRIKUSIM ?? string.Empty;
+            update.KbDNosyasyu = dto.KBDNOSYASYU ?? string.Empty;
+            update.CdDNogyotai = dto.CDDNOGYOTAI ?? string.Empty;
+            update.CdDNogyotaid = ConvertGyotaiCd(dto.CDDNOGYOTAI ?? string.Empty);
+            update.NoDNoseiri = dto.NODNOSEIRI ?? string.Empty;
+
             // 車名
             update.MjSyamei = dto.MJSYAMEI ?? string.Empty;
 
@@ -714,7 +732,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
             if (!string.IsNullOrEmpty(update.CdYoyaku))
             {
-                l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+                l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
+                l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
             }
 
             // サービス飛び込みとの紐付け
@@ -806,7 +825,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
                 if (!string.IsNullOrEmpty(update.CdYoyaku))
                 {
-                    l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+                    l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme, OTHER_GOYOMEI);
+                    l0Context.GoyomeiService.MergeGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, dto.MJ_YOYKMEMO, SMB_MEMO);
                 }
             }
         }

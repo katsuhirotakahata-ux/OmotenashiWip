@@ -149,9 +149,14 @@
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
+    <Compile Include="Controllers\OC9L00229Controller.cs">
+      <SubType>
+      </SubType>
+    </Compile>
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00243Controller.cs" />
+    <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L30302Controller.cs" />
     <Compile Include="Controllers\SC9L30303Controller.cs" />
@@ -232,6 +237,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00243.css">
       <Link>Content\SC9L00243.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00248.css">
+      <Link>Content\SC9L00248.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -512,6 +520,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00243PopUp.js">
       <Link>Scripts\SC9L00243PopUp.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00248.js">
+      <Link>Scripts\SC9L00248.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00248PopUp.js">
+      <Link>Scripts\SC9L00248PopUp.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
@@ -717,6 +731,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml">
       <Link>Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00248\Index.cshtml">
+      <Link>Views\SC9L00248\Index.cshtml</Link>
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />

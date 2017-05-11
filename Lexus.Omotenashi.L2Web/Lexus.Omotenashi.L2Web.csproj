@@ -148,6 +148,10 @@
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
+    <Compile Include="Controllers\OC9L00229Controller.cs">
+      <SubType>
+      </SubType>
+    </Compile>
     <Compile Include="Controllers\SC9L00225Controller.cs" />
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
@@ -709,6 +713,7 @@
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
+    <Content Include="Image\SC9L20115\purpose_button_bg02.png" />
     <Content Include="Image\SC9L20218\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
@@ -856,7 +861,6 @@
     <Content Include="Image\SC9L20218\search.png" />
     <Content Include="Image\SC9L20218\ttl_pop.png" />
     <Content Include="Image\SC9L20218\ttl_pop_red.png" />
-    <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
     </Content>
@@ -1040,6 +1044,7 @@
     <Content Include="Views\SC9L20218\Index.cshtml" />
     <Content Include="Views\SC9L20218\_Detail.cshtml" />
     <Content Include="Views\SC9L20218\_Andon.cshtml" />
+    <Content Include="Views\SC9L20115\_VisitPurposeList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -1085,7 +1090,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>54263</DevelopmentServerPort>
+          <DevelopmentServerPort>57852</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

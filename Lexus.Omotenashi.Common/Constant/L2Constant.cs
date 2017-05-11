@@ -636,5 +636,37 @@ namespace Lexus.Omotenashi.Common.Constant
         }
 
         #endregion
+
+        #region 来店者View(TVWL240V) 定数値
+
+        /// <summary>
+        /// 来店者View定数クラス
+        /// </summary>
+        public static class TVWL240VConst
+        {
+            /// <summary>
+            /// 代車区分
+            /// </summary>
+            public static class KB_DAISYA
+            {
+                /// <summary>
+                /// 代車有り
+                /// </summary>
+                public static readonly string HaveSubstituteCar = "1";
+
+                /// <summary>
+                /// 代車来店
+                /// </summary>
+                public static readonly string ComingSubstituteCar = "2";
+
+                /// <summary>
+                /// 代車無し
+                /// </summary>
+                public static readonly string NoSubstituteCar = "9";
+            }
+
+        }
+
+        #endregion
     }
 }

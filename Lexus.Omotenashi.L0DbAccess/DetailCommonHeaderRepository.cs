@@ -2,6 +2,7 @@
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using System;
 using System.Data;
 using System.Data.Common;
 using System.Text;
@@ -44,6 +45,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DetailCommonHeaderDTO dto = new DetailCommonHeaderDTO();
 
             sb.AppendLine("SELECT");
+            sb.AppendLine("  0 CD_RTT,");                  // 来店通知ID
             sb.AppendLine("  LOCALTIMESTAMP DT_KENTI,");   // 今回来店日時　※前回来店日時取得用
             sb.AppendLine("  T11.CD_KAISYA,");             // 会社コード
             sb.AppendLine("  T11.CD_VCL,");                // 車両ID　※前回来店日時取得用
@@ -118,6 +120,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DetailCommonHeaderDTO dto = new DetailCommonHeaderDTO();
 
             sb.AppendLine("SELECT");
+            sb.AppendLine("  V240.CD_RTT,");            // 来店通知ID
             sb.AppendLine("  V240.CD_KAISYA,");         // 会社コード
             sb.AppendLine("  V240.CD_TENPO,");          // 店舗コード
             sb.AppendLine("  V240.DT_KENTI,");          // 今回来店日時　※前回来店日時取得用
@@ -189,6 +192,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // 別名は来店通知の項目名に合わせている
             sb.AppendLine("SELECT");
+            sb.AppendLine("  0 CD_RTT,");                      // 来店通知ID
             sb.AppendLine("  T101.CD_KAISYA,");                // 会社コード
             sb.AppendLine("  T101.CD_TENPO,");                 // 店舗コード
             sb.AppendLine("  TO_TIMESTAMP(T101.DT_YOYAKU || T101.TM_YOTEI, 'YYYYMMDDHH24MISS') DT_KENTI,");  // 今回来店日時　※前回来店日時取得用
@@ -295,6 +299,92 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dto;
         }
 
+        /// <summary>
+        /// おもてなし_顧客基本のお客さま名漢字を更新します
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <returns>詳細画面共通ヘッダ情報</returns>
+        public int UpdateKjOkyakum(decimal cstmrCd, string kjOkyakum)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL010T T1 ");
+                    sql.AppendLine("    SET KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KJ_OKYAKUM", kjOkyakum ?? string.Empty);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", cstmrCd);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL010T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知のお客さま名漢字、使用者名漢字、新規フラグを更新します
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <param name="newFlg">新規フラグ</param>
+        /// <returns>更新件数</returns>
+        public int UpdateKjSiyom(decimal rttCd, string kjOkyakum, string newFlg)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL225T T1 ");
+                    sql.AppendLine("    SET KJ_OKYAKUM = :KJ_OKYAKUM ");
+                    sql.AppendLine("      , KJ_SIYOM = :KJ_SIYOM ");
+                    sql.AppendLine("      , FG_NEW = :FG_NEW ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KJ_OKYAKUM", kjOkyakum ?? string.Empty);
+                    command.Add(":KJ_SIYOM", kjOkyakum ?? string.Empty);
+                    command.Add(":FG_NEW", newFlg);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_RTT", rttCd);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
         #endregion
     }
 }
