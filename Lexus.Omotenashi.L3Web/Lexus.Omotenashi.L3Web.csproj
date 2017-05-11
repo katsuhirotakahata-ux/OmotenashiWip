@@ -672,8 +672,10 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30333\UketsukeCounter1.png" />
     <Content Include="Image\SC9L30334\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30336\btn_yellow.png" />
     <Content Include="Image\SC9L30336\dustbox1.png" />
     <Content Include="Image\SC9L30336\memo1.png" />
+    <Content Include="Image\SC9L30337\tag1.png" />
     <Content Include="Image\SC9L30337\check.png" />
     <Content Include="Image\SC9L30337\close.png" />
     <Content Include="Image\SC9L30337\companion.png" />

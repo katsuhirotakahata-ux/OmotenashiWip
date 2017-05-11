@@ -349,13 +349,15 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
     width: 210px;
 }
 .L30337-tag {
-    background-color: gold;
+    background-image: url("/Image/SC9L30337/tag1.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
     color: black;
     flex: 0 0 auto;
     width: 220px;
     height: 80px;
     margin-top: 10px;
-    padding-left: 4px;
+    padding-left: 12px;
     padding-right: 4px;
     cursor: pointer;
 }

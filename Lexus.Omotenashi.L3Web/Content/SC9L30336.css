@@ -113,8 +113,11 @@
     height: 63px;
     display: flex;
     flex-direction: column;
-    background: gold;
+    background-image: url("/Image/SC9L30336/btn_yellow.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
     margin: 4px;
+    padding: 6px;
     text-align: center;
     align-items: center;
     justify-content: center;
@@ -130,8 +133,7 @@
 }
 
 .L30336-memo > img {
-    flex: 1 1 63px;
-    height: 63px;
-    margin: 4px;
-    background-size: 63px 63px;
+    flex: 0 0 auto;
+    height: 100%;
+    background-size: auto 100%;
 }
