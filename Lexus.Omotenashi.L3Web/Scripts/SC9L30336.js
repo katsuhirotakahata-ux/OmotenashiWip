@@ -46,7 +46,7 @@ var L30336 = {
     },
 
     toLabel: function () {
-        $('.L30336-memo').html($('<div>').text('メモ'))
+        $('.L30336-memo').html($('<img>').attr('src', '/Image/SC9L30336/memo1.png'))
     }
 }
 
