@@ -33,12 +33,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns></returns>
-        public int Remove(string kaisyaCd, string tenpoCd, string vclCd, string cstmrCd)
+        public int Remove(string kaisyaCd, string tenpoCd, decimal vclCd, decimal cstmrCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" --申し送りリスト情報を更新 ");
             sb.AppendLine(" UPDATE TVWL022T                            ");
-            sb.AppendLine("    SET CD_STATUS = '10',                   ");
+            sb.AppendLine("    SET CD_STATUS = :NEW_CD_STATUS,         ");
             sb.AppendLine("        DT_KOSIN = SYSTIMESTAMPP,           ");
             sb.AppendLine("        CD_KSNSYA = :CD_KSNSYA,             ");
             sb.AppendLine("        CD_KSNKINO = :CD_KSNKINO            ");
@@ -46,18 +46,21 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND CD_TENPO = :CD_TENPO                ");
             sb.AppendLine("    AND CD_VCL = :CD_VCL                    ");
             sb.AppendLine("    AND CD_CSTMR   = :CD_CSTMR              ");
-            sb.AppendLine("    AND CD_STATUS = '00'                    ");
-            sb.AppendLine("    AND KB_TUTI = '10'                      ");
+            sb.AppendLine("    AND CD_STATUS = :CD_STATUS              ");
+            sb.AppendLine("    AND KB_TUTI = :KB_TUTI                  ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
+                cmd.Add(":NEW_CD_STATUS", L0Constant.TVWL022TConst.CD_STATUS.Done);
                 cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
                 cmd.Add(":CD_VCL", vclCd);
                 cmd.Add(":CD_CSTMR", cstmrCd);
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
+                cmd.Add(":CD_STATUS", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+                cmd.Add(":KB_TUTI", L0Constant.TVWL022TConst.KB_TUTI.OnlyThisTime);
 
                 return ExecuteNonQuery(cmd);
             }
