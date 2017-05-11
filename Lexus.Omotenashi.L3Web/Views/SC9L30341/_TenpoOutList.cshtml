@@ -52,8 +52,9 @@
         
                     <script>
                         var memo = "@item.MjBiko";
-                        memo = memo.replace(/,/g, "、");
-                        $("[rttid='@item.CdRtt'] .noteText").html(memo);
+                        var memoElm = $("[rttid='@item.CdRtt'] .noteText");
+                        memoElm.text(memo.replace(/,/g, "、"));
+                        L3Common.clampString($("[rttid='@item.CdRtt'] .noteText"));
                     </script>
 
                 </tr>

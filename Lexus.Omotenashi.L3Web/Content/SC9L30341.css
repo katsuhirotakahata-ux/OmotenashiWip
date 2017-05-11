@@ -198,44 +198,17 @@ tbody.scrollBody {
     border-width: 0px;
 }
 
-.note .noteText { 
-    width: 245px;
-    height: 57px;
-    position: relative;
-    margin-top: 8px;
-    display: inline-block;
-    line-height: 20px;
+.note .noteText {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    line-height: 1em;
+
     font-size: 0.6em;
     cursor: pointer;
     word-break:break-all;
     overflow: hidden;
-}
-
-.noteText:before, .noteText:after {
-	position: absolute;
-	background: #f5f5f5;
-}
-
-#chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) .noteText:before,
-#chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) .noteText:after {
-	background: #ebebeb;
-}
-
-.select .noteText:before,
-.select .noteText:after {
-    background: #e49e61 !important;
-}
-
-.noteText:before {
-	content: "･･･";
-	bottom: 0px;
-	right: 0;
-}
-
-.noteText:after {
-	content: "";
-	width: 100%;
-	height: 100%;
 }
 
 .select {
