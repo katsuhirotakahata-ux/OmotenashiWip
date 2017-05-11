@@ -138,10 +138,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void NoticeWorkComp(List<MC9L30340DTO> warningList)
         {
             // 作業完了対象抽出
-            List<MC9L30340DTO> workCompList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去日
-                                                                                           warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
-                                                                                           IsWorkComped(warning) == true &&                                         // 作業完了している
-                                                                                           warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
+            List<MC9L30340DTO> workCompList = warningList.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
+                                                                           IsWorkComped(warning) == true &&                                         // 作業完了している
+                                                                           warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
 
             foreach (MC9L30340DTO data in workCompList)
             {
