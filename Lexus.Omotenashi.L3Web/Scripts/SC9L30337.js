@@ -389,6 +389,25 @@ var L30337Const;
         },
 
         /**
+         * 応対SCの名称を切り替える.
+         *
+         * @param  {Number} aId     ID
+         */
+        setPic: function (aId, chipNo, path, purpose) {
+            // 対象チップ検索.
+            $('.L30337-divChip').each(function (aIndex, aElement) {
+
+                var chip = $(aElement);
+                var id = chip.data('id');
+                var chipNo = chip.data('chip-no');
+
+                if ((id == aId) && (chipNo == aChipNo)) {
+
+                }
+            });
+        },
+
+        /**
          * 対象チップの作業を完了.
          *
          * @param  {Number} aId     ID

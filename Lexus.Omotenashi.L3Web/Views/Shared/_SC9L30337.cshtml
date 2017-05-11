@@ -21,18 +21,6 @@
 
     // 警告判定.
     var warningType = 0;
-    //if ((Model.IsCompleted) && (!Model.IsCheckCompleted))
-    //{
-    //    warningType = 1;
-    //}
-    //else if ((!Model.IsCompleted) && (Model.OutTime.HasValue) && (Model.OutTime.Value < DateTime.Now) && (!Model.IsCheckDelayed))
-    //{
-    //    warningType = 2;
-    //}
-    //else if ((Model.NextTeaTime.HasValue) && (Model.NextTeaTime.Value < DateTime.Now) && (!Model.IsCheckTeaTime))
-    //{
-    //    warningType = 3;
-    //}
     if ((!Model.IsCheckCompleted) && (eTime.HasValue) && (Model.ElapseTimeComplete < DateTime.Now))
     {
         warningType = 1;

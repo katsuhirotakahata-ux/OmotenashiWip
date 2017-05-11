@@ -203,6 +203,57 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 来店毎のお客様情報を取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetRttCstmrInfoFloor(decimal rttId)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            List<PartialFloor> ret = new List<PartialFloor>();
+
+            try
+            {
+                List<SC9L30337Model> cstmr = Context.SC9L30332.GetRttCstmrInfo(cp, rttId);
+
+                // フロアのリストを取得する
+                for (int i = 0; i < cstmr.Count; i++)
+                {
+
+                    if ((ret.Where(o => o.cdTFloor == cstmr[i].FloorCode).ToList().Count) > 0)
+                        continue;
+
+                    // フロア追加
+                    ret.Add(new PartialFloor()
+                    {
+                        cdTFloor = cstmr[i].FloorCode
+                    });
+
+                }
+
+                // フロアに顧客情報を紐づける
+                for (int i = 0; i < ret.Count; i++)
+                {
+                    List<SC9L30337Model> targetCstmr = cstmr.Where(o => o.FloorCode == ret[i].cdTFloor).ToList();
+                    for (int j = 0; j < targetCstmr.Count; j++)
+                    {
+                        ret[i].chip.Add(targetCstmr[j]);
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(cp.TraceEnd());
+            return PartialView("TFloor", new PartialFloorList() { tFloor = ret });
+        }
+
+        /// <summary>
         /// チップ毎のお客様情報を取得
         /// </summary>
         [HttpPost]

@@ -262,6 +262,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 非通知設定の解除操作
             ret.Add(PushNotify.ID.VISITOR_NOT_NOTIFY.ToInt32().ToString(), PushNotify.ID.VISITOR_NOT_NOTIFY.ToString());
 
+            // 顔写真紐づけ通知
+            ret.Add(PushNotify.ID.FACE_PHOTO_BIND.ToInt32().ToString(), PushNotify.ID.FACE_PHOTO_BIND.ToString());
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }

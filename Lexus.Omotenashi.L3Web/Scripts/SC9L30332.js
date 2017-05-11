@@ -73,7 +73,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030, 2040, 2330,
                   3460,
-                  4010, 4030, 4040, 4120, 4180, 4150, 4240, 4270, 4360],
+                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4240, 4270, 4360],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -573,6 +573,7 @@ var L30332Const;
                         L30332Biz.GetScInfo();
                         break;
                     case 2040:  // 目的編集通知
+                    case 4140:  // 顔/目的紐づけ通知
                     case 4240:  // 受付詳細情報変更通知
                     case 4360:  // メモ更新通知
 
@@ -1256,6 +1257,26 @@ var L30332Const;
 
             L3Common.getPartialView(L30332Model.Setting.Action.GetRttCstmr, { rttId: rtt },
                           function (data, textStatus, xhr) {
+
+                          },
+                          function (XMLHttpRequest, textStatus, errorThrown) {
+                              L30332Biz.aJaxErrDataNoDialog(L30332Model.ErrMsg[0] + "(" + aRtt + ")", XMLHttpRequest, textStatus, errorThrown);
+                          });
+        },
+
+        /* 来店単位の顧客情報を取得する */
+        GetRttCstmrPic: function (aRtt) {
+
+            L3Common.getPartialView(L30332Model.Setting.Action.GetRttCstmrFloor, { rttId: aRtt },
+                          function (data, textStatus, xhr) {
+
+                              var xml = $.parseHTML(data.trim());
+                              if (xml != null) {
+                                  $(xml).find(".TFloorChipArea").each(function (index, elm) {
+                                      L30332.TchipRefresh(this);
+                                  });
+                              }
+                              L30332.setChipAction(L30332Const.CSTMR_CHIP);
 
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {

@@ -892,6 +892,24 @@ $(function () {
 
                     L30336.load()
                     break
+                case 2330:  //来店通知
+                    L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
+                        {
+                            rttId: elm.para.rttCd,
+                            chipNo: 1
+                        },
+                        function (model) {
+                            var chip = L30333.getChipElement(elm.para.rttCd, 1)
+                            if (chip.length > 0) {
+                                L30333Biz.updateChip(elm.para.rttCd, 1)
+                            }
+                            else {
+                                L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
+                            }
+                        });
+
+                    L30336.load()
+                    break
                 case 3460:  // 拭上完了通知
                     var chip = L30333.getChipElement(elm.para.rttCd, 1)
                     if (chip.length > 0)
@@ -950,6 +968,22 @@ $(function () {
 
                     L30336.load()
                     break
+                case 4140:  //顔/目的紐づけ通知
+                    L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
+                        {
+                            rttId: elm.para.rttCd,
+                            chipNo: 1
+                        },
+                        function (model) {
+                            var chip = L30333.getChipElement(elm.para.rttCd, 1)
+                            if (chip.length > 0) {
+                                L30333Biz.updateChip(elm.para.rttCd, 1)
+                            }
+                            else {
+                                L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
+                            }
+                        });
+
                 case 4150:  // チップコピー通知
                     if (elm.para.copyKb == '0') {
                         var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
@@ -985,7 +1019,9 @@ $(function () {
         4150,   // チップコピー通知
         4240,   // 受付詳細情報変更通知
         4270,   // 作業報告通知
-        2040    // 来店目的登録通知
+        2040,   // 来店目的登録通知
+        2330,   // 来店通知
+        4140    // 顔/目的紐づけ通知
     ]
     gPushQueue.SetPushAbleId(pushIds)
     // PUSH通知キュー監視開始
