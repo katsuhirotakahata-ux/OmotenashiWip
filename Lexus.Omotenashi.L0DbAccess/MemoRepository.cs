@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" --申し送りリスト情報を更新 ");
             sb.AppendLine(" UPDATE TVWL022T                            ");
             sb.AppendLine("    SET CD_STATUS = :NEW_CD_STATUS,         ");
-            sb.AppendLine("        DT_KOSIN = SYSTIMESTAMPP,           ");
+            sb.AppendLine("        DT_KOSIN = SYSDATE,                 ");
             sb.AppendLine("        CD_KSNSYA = :CD_KSNSYA,             ");
             sb.AppendLine("        CD_KSNKINO = :CD_KSNKINO            ");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA              ");
