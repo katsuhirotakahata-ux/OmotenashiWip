@@ -180,10 +180,16 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public string MjPArea { get; set; }
 
         /// <summary>
-        /// 備考
+        /// メモ
         /// </summary>
         [Column("MJ_BIKO")]
         public string MjBiko { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
     }
 
 

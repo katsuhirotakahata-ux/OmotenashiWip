@@ -28,6 +28,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList);
 
         /// <summary>
+        /// 応対SC解除
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="tList"></param>
+        /// <returns>処理結果</returns>
+        int SetScOutaiCancel(CommonParameter cp, List<TaitenCustomer> tList);
+
+        /// <summary>
         /// 外出戻り客　エリア移動
         /// </summary>
         /// <param name="cp">共通キークラス</param>

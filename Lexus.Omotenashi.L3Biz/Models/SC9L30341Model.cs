@@ -188,11 +188,15 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string MjPArea { get; set; }
 
-
             /// <summary>
             /// 備考
             /// </summary>
             public string MjBiko { get; set; }
+
+            /// <summary>
+            /// 車両ID
+            /// </summary>
+            public string CdVcl { get; set; }
         }
 
         /// <summary>
@@ -268,6 +272,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdPArea    = visitor.CdPArea;
                     data.MjPArea    = visitor.MjPArea;
                     data.MjBiko     = visitor.MjBiko;
+                    data.CdVcl      = visitor.CdVcl;
                     tList.Add(data);
                 }
                 taitenCustomers = tList.ToArray();

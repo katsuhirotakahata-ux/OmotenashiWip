@@ -205,6 +205,31 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// 応対SC解除
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="ro">退店登録クラス</param>
+        /// <returns>処理結果</returns>
+        public int SetScOutaiCancel(CommonParameter cp, List<TaitenCustomer> tList)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            foreach (TaitenCustomer item in tList)
+            {
+                var ret = ServiceContext.scStaff.SetScOutaiCancel(cp, item.CdRtt);
+
+                if (ret != ReturnCode.SUCCESS)
+                {
+                    Log.Error(string.Format("応対SC解除に失敗  RttCd:{0}", item.CdRtt));
+                    throw new Exception("応対SC解除に失敗しました");
+                }
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
         /// 戻り先エリア取得
         /// </summary>
         /// <param name="cp">共通キークラス</param>

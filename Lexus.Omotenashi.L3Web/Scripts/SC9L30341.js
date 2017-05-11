@@ -1148,13 +1148,13 @@ var app = {
         ClickNote: function (self) {
 
             // 詳細画面を表示する
-            alert("詳細画面を表示する");
-
-/*
-            $(self).addClass("dispNone");
-            var $textArea = $(self).next(".noteInput");
-            $textArea.removeClass("dispNone").html($(self).html().replace(/<br>/g, "\r\n")).focus();
-*/
+            SC9L00248.Show($(self).closest("tr").attr("rttid"),
+                           $(self).closest("tr").attr("cstmerCd"),
+                           $(self).closest("tr").attr("vclCd"),
+                           function () { },      /* callBackLoadComplete */
+                           function () { },      /* callBackRegist */
+                           function () { }       /* callBackCancel */
+                            );
         },
 
         //------------------------------

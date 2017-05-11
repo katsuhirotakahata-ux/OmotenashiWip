@@ -83,6 +83,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L319M.MJ_PANAMEP    AS MJ_PANAMEP                    -- 駐車場名称(PC表示名称)
                          , L306T.KB_VEKEY    KB_VEKEY                           -- 鍵ステータス
                          , L240V.MJ_MOUSI    AS MJ_BIKO                         -- メモ
+                         , L240V.CD_VCL    AS CD_VCL                            -- 車両ID
                       FROM TVWL240V L240V
                     INNER JOIN TVWL310T L310T
                          ON L240V.CD_RTT = L310T.CD_RTT      

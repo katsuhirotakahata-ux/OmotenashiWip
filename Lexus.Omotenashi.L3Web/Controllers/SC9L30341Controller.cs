@@ -400,19 +400,31 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
 
                 int ret = ReturnCode.SUCCESS;
-                var result = Context.SC9L30341.RegistOutside(cp, tList);
+
+                // 退店登録処理を行う
+                Context.SC9L30341.RegistOutside(cp, tList);
+
+                // 応対SC解除処理を行う
+                Context.SC9L30341.SetScOutaiCancel(cp, tList);
 
                 Context.Success();
 
+                // このif文意味ないよー(´;ω;｀)
                 if (ret == ReturnCode.SUCCESS)
                 {
                     // コンテキスト再生成
                     var l3context = new L3ServiceContext(FUNC_ID);
                     var l0context = new L0ServiceContext(FUNC_ID, l3context);
 
+                    // 応対SC紐づけ変更通知
+                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+
                     foreach (var item in tList)
                     {
+                        // 退店通知
                         l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.CdRtt, item.NoRchip, item.CdCstmr, "1");
+
+                        // 顧客情報更新通知（削除）
                         l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
                     }
                 }
