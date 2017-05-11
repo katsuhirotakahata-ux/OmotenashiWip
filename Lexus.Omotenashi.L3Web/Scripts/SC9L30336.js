@@ -30,10 +30,12 @@ var L30336 = {
     },
 
     /* メモ削除 */
-    deleteMemo: function (rttId) {
+    deleteMemo: function (rttId, cstmrId, vclId) {
         L3Common.post(L30336Model.ActionPath.DeleteMemo,
             {
-                rttId: rttId
+                rttId: rttId,
+                cstmrId: cstmrId,
+                vclId: vclId
             },
             function (data, textStatus, xhr) {
             },
@@ -70,8 +72,11 @@ $(function () {
         tolerance: 'pointer',
         drop: function (event, ui) {
             if (ui.helper.hasClass('L30337-tag')) {
-                var id = ui.helper.data('id');
-                L30336.deleteMemo(id);
+                var elm = $(ui.helper)
+                var id = elm.data('id')
+                var cstmr = elm.data('cstmr')
+                var vcl = elm.data('vcl')
+                L30336.deleteMemo(id, cstmr, vcl);
                 return;
             }
         }

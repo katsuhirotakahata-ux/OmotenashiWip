@@ -301,10 +301,17 @@ var L30337Const;
             var id = elm.data('id')
             var cstmr = elm.data('cstmr')
             var vcl = elm.data('vcl')
+
+            gPushQueue.StopMonitor()
             SC9L00248.Show(id, cstmr, vcl,
                 function () {
+                    gPushQueue.StartMonitor()
                 },
                 function () {
+                    gPushQueue.StartMonitor()
+                },
+                function () {
+                    gPushQueue.StartMonitor()
                 })
         },
 

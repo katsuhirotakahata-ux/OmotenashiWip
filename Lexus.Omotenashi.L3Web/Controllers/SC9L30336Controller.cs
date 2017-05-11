@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult DeleteMemo(decimal rttId)
+        public ActionResult DeleteMemo(decimal rttId, decimal cstmrId, decimal vclId)
         {
             if (Request.IsAjaxRequest())
             {
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // TODO: メモ削除API呼び出し
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
-                //l0context.MemoService.Remove(CommonParam.cdKaisya, CommonParam.cdTenpo, "", "");
+                l0context.MemoService.Remove(CommonParam.cdKaisya, CommonParam.cdTenpo, cstmrId, vclId);
 
                 Context.L3PushNotify.SendNotifyMemoModified(FUNC_ID, CommonParam, rttId);
 
