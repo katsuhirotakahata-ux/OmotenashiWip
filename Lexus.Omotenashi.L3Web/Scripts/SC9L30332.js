@@ -35,7 +35,9 @@ var L30332Const;
 
         CSTMR_CHIP: ".L30337-divChip",          // 顧客チップタグのターゲット
 
-        SC_CHIP: ".divScName",                // SCチップタグのターゲット
+        SC_CHIP: ".divScName",                  // SCチップタグのターゲット
+
+        SC_STATUS: ".divScStatus",              // SCステータスのターゲット
 
         POPUP: 'popupFrame',
 
@@ -841,10 +843,10 @@ var L30332Const;
                     if (IsthisId == false) {
 
                         // 選択状態にする
-                        L30332.scSelect($(this).children('.divScChip'), thisId);
+                        L30332.scSelect($(this).parents('.divScChip'), thisId);
 
                         // ドロップリストに追加する
-                        html.append($(this).clone());
+                        html.append($(this).parents('.ScStaffChip').clone());
                     }
 
                     return html.css('width',  (L30332Model.SCTarget.length * 25) + 'px');;
