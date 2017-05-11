@@ -646,7 +646,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
-            List<STAFF> list = new List<STAFF>();
+            List<ScStaffModel> staffList = new List<ScStaffModel>();
+            List<StaffActionModel> actionList = new List<StaffActionModel>();
 
             try
             {
@@ -654,8 +655,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
 
                 // スタッフ情報取得
-                list = Context.SC9L30332.GetStaffData(cp);
+                staffList = Context.scStaff.GetStaffData(cp);
 
+                // スタッフステータス一覧取得
+                actionList = Context.scStaff.GetStaffAction(cp);
             }
             catch (Exception ex)
             {
@@ -663,7 +666,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return PartialView("_ScStaffChip", new StaffList() { staff = list });
+            return PartialView("_ScStaffChip", new StaffList() { staff = staffList, actionList = actionList });
 
         }
 

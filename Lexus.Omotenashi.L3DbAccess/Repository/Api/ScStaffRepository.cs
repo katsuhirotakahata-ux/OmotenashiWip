@@ -106,6 +106,38 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
         }
 
+        /// <summary>
+        /// スタッフのステータス一覧取得
+        /// </summary>
+        /// <returns></returns>
+        public List<STAFF_ACTION_DTO> GetStaffAction(string kaisyaCd, string tenpoCd)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("-- スタッフのステータス一覧取得");
+                sql.AppendLine("SELECT");
+                sql.AppendLine("  KB_ACTION,");
+                sql.AppendLine("  MJ_ACTION");
+                sql.AppendLine("FROM");
+                sql.AppendLine("  TVWL313M");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("      CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("  AND CD_TENPO  = :CD_TENPO");
+                sql.AppendLine("ORDER BY NO_ORDER");
+
+                cmd.CommandText = sql.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+
+                Fill(dt, cmd);
+                var dto = new List<STAFF_ACTION_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+                return dto;
+            }
+        }
         #endregion
 
         #region SC応対

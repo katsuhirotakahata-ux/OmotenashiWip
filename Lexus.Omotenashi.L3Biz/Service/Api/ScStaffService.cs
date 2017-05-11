@@ -78,7 +78,52 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         #endregion
 
         #region スタッフリスト
+        /// <summary>
+        /// SCリスト取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public List<ScStaffModel> GetStaffData(CommonParameter cp)
+        {
+            // パラメータチェック
+            if (Util.IsNullOrEmpty(cp.cdKaisya, true))
+                throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
+            if (Util.IsNullOrEmpty(cp.cdTenpo, true))
+                throw new ArgumentException("Argment Err (AC9L30339 TenpoCd)");
 
+            // SCリスト取得
+            cp.TraceProgress(string.Format("GetScList GetStaffData"));
+            List<STAFF_DTO> staffs = this.DbContext.scStaff.GetStaffData(cp.cdKaisya, cp.cdTenpo, GetScSetting(cp));
+
+            // スタッフ社員情報リスト
+            var list = new List<ScStaffModel>();
+            DbUtil.SetDTOListValueFromDTOList<ScStaffModel, STAFF_DTO>(list, staffs);
+
+            return list;
+        }
+
+        /// <summary>
+        /// SCステータス一覧取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public List<StaffActionModel> GetStaffAction(CommonParameter cp)
+        {
+            // パラメータチェック
+            if (Util.IsNullOrEmpty(cp.cdKaisya, true))
+                throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
+            if (Util.IsNullOrEmpty(cp.cdTenpo, true))
+                throw new ArgumentException("Argment Err (AC9L30339 TenpoCd)");
+
+            // SCリスト取得
+            cp.TraceProgress(string.Format("GetScList GetStaffAction"));
+            List<STAFF_ACTION_DTO> action = this.DbContext.scStaff.GetStaffAction(cp.cdKaisya, cp.cdTenpo);
+
+            var list = new List<StaffActionModel>();
+            DbUtil.SetDTOListValueFromDTOList<StaffActionModel, STAFF_ACTION_DTO>(list, action);
+
+            return list;
+        }
         #endregion
 
         #region SC応対

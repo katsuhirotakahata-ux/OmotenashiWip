@@ -77,6 +77,24 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.ScStaff
         public string kbColor { get; set; }
 
     }
+
+    /// <summary>
+    /// スタッフ行動DTO
+    /// </summary>
+    public class STAFF_ACTION_DTO
+    {
+        /// <summary>
+        /// 行動区分
+        /// </summary>
+        [Column("KB_ACTION")]
+        public string KbAction { get; set; }
+
+        /// <summary>
+        /// 行動名称
+        /// </summary>
+        [Column("MJ_ACTION")]
+        public string MjAction { get; set; }
+    }
     #endregion
 
     #region 応対スタッフ情報

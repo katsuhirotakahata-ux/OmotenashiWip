@@ -6,10 +6,76 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
 {
     /// <summary>
-    /// 
+    /// SCスタッフモデル
     /// </summary>
     public class ScStaffModel
     {
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        [Column("CD_SYAIN")]
+        public string CdSyain { get; set; }
+
+        /// <summary>
+        /// 社員名(役職付)
+        /// </summary>
+        [Column("SYAINSEIYAKU")]
+        public string KjSyainMeiYaku { get; set; }
+
+        /// <summary>
+        /// 社員グループ
+        /// </summary>
+        [Column("SYAIN_GROUP")]
+        public string SyainGroupId { get; set; }
+
+        /// <summary>
+        /// 行動区分
+        /// </summary>
+        [Column("KB_ACTION")]
+        public string KbAction { get; set; }
+
+        /// <summary>
+        /// 戻り区分(0:当日,1:日跨ぎ)
+        /// </summary>
+        [Column("KB_SCMODORI")]
+        public string KbScModori { get; set; }
+
+        /// <summary>
+        /// 戻り日時
+        /// </summary>
+        [Column("DT_SCMODORI")]
+        public DateTime? dtScModori { get; set; }
+
+        /// <summary>
+        /// 行動名称
+        /// </summary>
+        [Column("MJ_ACTION")]
+        public string MjAction { get; set; }
+
+        /// <summary>
+        /// 背景色
+        /// </summary>
+        [Column("KB_COLOR")]
+        public string kbColor { get; set; }
+
+    }
+
+    /// <summary>
+    /// スタッフ行動モデル
+    /// </summary>
+    public class StaffActionModel
+    {
+        /// <summary>
+        /// 行動区分
+        /// </summary>
+        [Column("KB_ACTION")]
+        public string KbAction { get; set; }
+
+        /// <summary>
+        /// 行動名称
+        /// </summary>
+        [Column("MJ_ACTION")]
+        public string MjAction { get; set; }
     }
 
     /// <summary>

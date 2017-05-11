@@ -64,7 +64,7 @@
     white-space: nowrap;
 }
 
-.divScStatus {
+div[class*="divScStatus-"] {
    align-items: center;
    border-left: rgba(255, 255, 255, 0.4) solid 1px;
    display: flex;
@@ -79,12 +79,12 @@
    font-size:89%;
 }
 
-.divScStatus > p {
+div[class*="divScStatus-"] > p {
     margin-left:-9px; 
     width:110px;
 }
 
-.divScStatus > img {
+div[class*="divScStatus-"] > img {
     margin-right:-5px;
     height:15px;width:25px;
 }

@@ -35,7 +35,7 @@ var L30332Const;
 
         CSTMR_CHIP: ".L30337-divChip",          // 顧客チップタグのターゲット
 
-        SC_CHIP: ".ScStaffChip",                // SCチップタグのターゲット
+        SC_CHIP: ".divScName",                // SCチップタグのターゲット
 
         POPUP: 'popupFrame',
 
@@ -822,7 +822,7 @@ var L30332Const;
 
                     // 自分の要素を追加
                     var IsthisId = false;
-                    var thisId = $(this).attr("id").replace("staff_", "");
+                    var thisId = $(this).parents('.ScStaffChip').attr("id").replace("staff_", "");
 
                     // 選択分を追加
                     for (var i = 0; i < L30332Model.SCTarget.length ; i++) {
@@ -921,9 +921,9 @@ var L30332Const;
          */
         onbtnScChip: function (event, ui) {
 
-            // 子要素を取得
-            var tId = $(this).attr("id");
-            var tChildObj = $(this).children('.divScChip');
+            // 指定した親要素を取得
+            var tId = $(this).parents('.ScStaffChip').attr("id");
+            var tChildObj = $(this).parent('.divScChip');
             L30332.scSelect(tChildObj, tId.replace("staff_", ""));
         },
 
@@ -957,7 +957,7 @@ var L30332Const;
          */
         setChipDroppable: function (selector) {
             selector.droppable({
-                accept: '.L30337-divChip, .ScStaffChip, .ScDrags, .L30336-memo',
+                accept: '.L30337-divChip, .ScStaffChip, .ScDrags, .L30336-memo, .divScName',
                 greeedy: false,
                 tolerance: 'pointer',
                 drop: function (event, ui) {

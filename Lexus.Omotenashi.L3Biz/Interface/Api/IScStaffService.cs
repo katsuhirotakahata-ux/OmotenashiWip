@@ -11,6 +11,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
     {
 
         #region スタッフリスト
+        /// <summary>
+        /// SCリスト取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        List<ScStaffModel> GetStaffData(CommonParameter cp);
+
+        /// <summary>
+        /// SCステータス一覧取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        List<StaffActionModel> GetStaffAction(CommonParameter cp);
         #endregion
 
         #region SC応対
