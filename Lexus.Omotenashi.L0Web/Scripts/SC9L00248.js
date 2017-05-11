@@ -100,7 +100,7 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
       // エラーが発生
       console.error(XMLHttpRequest);
       alert('読込に失敗' + SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-      // SC9L00243.hideLoading();
+      SC9L00248.hideLoading();
     }
   });
 };
@@ -108,7 +108,7 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
  * ローディングアイコン表示
  */
 SC9L00248.showLoading = function () {
-//  $('#SC9L00248_Loading').show();
+  // $('#SC9L00248_Loading').show();
 
   //setTimeout(function () {
   //  $("#SC9L00248_Loading").css("z-index", "5000");
@@ -119,7 +119,7 @@ SC9L00248.showLoading = function () {
  * ローディングアイコン非表示
  */
 SC9L00248.hideLoading = function () {
-//  $('#SC9L00248_Loading').hide();
+  // $('#SC9L00248_Loading').hide();
 
   //setTimeout(function () {
   //  $("#SC9L00248_Loading").css("z-index", "0");
