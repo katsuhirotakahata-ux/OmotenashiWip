@@ -928,7 +928,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext.Success();
 
                 // 通知送信
-                if (0 < result)
+                if (0 < result || xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP || xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP)
                 {
                     CommonParameter cp = new CommonParameter(FUNC_ID)
                     {
