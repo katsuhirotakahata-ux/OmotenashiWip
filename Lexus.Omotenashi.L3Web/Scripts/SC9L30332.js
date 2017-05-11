@@ -369,6 +369,14 @@ var L30332Const;
             // チップ位置の調整
             L30332.AdjustChip(tFloor);
 
+            // 付箋の三点リーダー表示
+            var memo = L30332.GetTFloor(tFloor).find('.L30337-tag > p')
+            if (memo.length > 0) {
+                memo.each(function(index, item) {
+                    L3Common.clampString(item)
+                })
+            }
+
             // htmlの再描画
             var el = $(tFloorChipArea).get(0);
             el.innerHTML = el.innerHTML;
@@ -664,6 +672,7 @@ var L30332Const;
                                 helper: 'clone',
                                 scroll: false,
                                 zIndex: 20,
+                                distance: L30332Const.DRAG_DISTANCE,  // ドラッグ開始と判定するまでの移動量
                                 start: function (event, ui) {
 
                                     // ドラッグ開始時にデータを記憶する
@@ -971,6 +980,16 @@ var L30332Const;
 
                     if (ui.helper.hasClass('L30336-memo')) {
                         // TODO: メモ入力画面表示
+                        var attrs = L30337.getChipCustomAttributes($(event.target))
+                        var id = attrs.id
+                        var cstmr = attrs.customerNo
+                        var vcl = attrs.vehicleId
+                        
+                        SC9L00248.Show(id, cstmr, vcl,
+                            function () {
+                            },
+                            function () {
+                            })
                         return
                     }
 
@@ -1182,7 +1201,6 @@ var L30332Const;
             L3Common.closePopup(L30332.POPUP);
             gPushQueue.StartMonitor();
         },
-
     };
 
     /**
@@ -1246,6 +1264,7 @@ var L30332Const;
                                   if ($.isFunction(callback)) {
                                       callback();
                                   }
+
                               } catch (e) { }
                           },
 

@@ -31,6 +31,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public decimal CustomerNo { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal VehicleId { get; set; }
+
+        /// <summary>
         /// チップ種別
         /// </summary>
         public string ChipType { get; set; }

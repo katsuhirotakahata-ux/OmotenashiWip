@@ -9,6 +9,7 @@
 @section css {
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/SC9L00243")
+    @Styles.Render("~/Content/SC9L00248")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30332")
     <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
@@ -21,6 +22,7 @@
     @Scripts.Render("~/bundles/SC9L30337")
     @Scripts.Render("~/bundles/SC9L30332")
     @Scripts.Render("~/bundles/SC9L00243")
+    @Scripts.Render("~/bundles/SC9L00248")
 
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
@@ -40,6 +42,9 @@
         /* 画面url */
         L30332Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")';     // スタッフ在店登録
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
+
+        /* メモ入力 */
+        SC9L00248.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00248")')
 
         /* 取得アクション */
         L30332Model.Setting.Action.GetAllCstmr = '@Url.Action("GetAllCstmrInfo")',

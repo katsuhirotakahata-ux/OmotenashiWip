@@ -251,6 +251,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ChipNo = cstmr.noChip;                                          // チップNo
                                                                                 
             ret.CustomerNo = cstmr.cdCCstmr;                                    // チップの顧客ID
+            ret.VehicleId = cstmr.cdVcl;                                        // 車両ID
                                                                                 
             ret.FloorCode = cstmr.cdTFloor;                                     // フロアコード
             ret.AreaCode = cstmr.cdTArea;                                       // エリアコード
@@ -324,7 +325,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 申し送り
             if (!string.IsNullOrEmpty(cstmr.MjMousi))
             {
-                ret.Memo = cstmr.MjMousi.Replace(",", "<br>");
+                ret.Memo = cstmr.MjMousi;
             }
 
             return ret;

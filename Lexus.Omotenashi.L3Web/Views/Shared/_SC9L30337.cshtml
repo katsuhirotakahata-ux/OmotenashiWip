@@ -72,7 +72,8 @@
          data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime" data-companion-count="@Model.Companions.Count()"
          data-isWork="@Model.IsWork" data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" data-sc-code-tea="@Model.ScCodeTea" data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
          data-sc-code-delayed="@Model.ScCodeDelayed" data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" data-sc-code-completed="@Model.ScCodeCompleted" data-end-time="@endTime"
-         data-elapsed-time-tea="@Model.ElapseTimeTea" data-elapsed-time-delayed="@Model.ElapseTimeDelay" data-elapsed-time-tea-completed="@Model.ElapseTimeComplete">
+         data-elapsed-time-tea="@Model.ElapseTimeTea" data-elapsed-time-delayed="@Model.ElapseTimeDelay" data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+         data-vehicle-id="@Model.VehicleId">
         <div class="L30337-divChipSub">
             <table class="L30337-tblChip">
                 <tr>
@@ -136,7 +137,7 @@
     </div>
     @if (!string.IsNullOrEmpty(Model.Memo) && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
     {
-        <div class="L30337-tag" data-id="@Model.Id">
+        <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.CustomerNo" data-vcl="@Model.VehicleId">
             <p>@Html.Raw(Model.Memo)</p>
         </div>
     }

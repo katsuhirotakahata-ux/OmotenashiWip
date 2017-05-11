@@ -99,6 +99,13 @@ namespace Lexus.Omotenashi.L3Web
                 "~/Scripts/SC9L00243.js",
                 "~/Scripts/SC9L00243PopUp.js"));
 
+            // メモ入力ポップアップ
+            bundles.Add(new StyleBundle("~/Content/SC9L00248").Include(
+                "~/Content/SC9L00248.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L00248").Include(
+                "~/Scripts/SC9L00248PopUp.js"));
+
+            // PUSH通知
             bundles.Add(new ScriptBundle("~/bundles/PushNotify").Include(
                 "~/Scripts/icrop.push.lexus.js",
                 "~/Scripts/L3PushNotification.js"));

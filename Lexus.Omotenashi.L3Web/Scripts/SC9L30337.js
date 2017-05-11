@@ -297,6 +297,15 @@ var L30337Const;
          */
         onDblClickTag: function (aEvent) {
             // TODO: メモ入力ポップアップ表示
+            var elm = $(aEvent.target).parents('.L30337-tag')
+            var id = elm.data('id')
+            var cstmr = elm.data('cstmr')
+            var vcl = elm.data('vcl')
+            SC9L00248.Show(id, cstmr, vcl,
+                function () {
+                },
+                function () {
+                })
         },
 
         /**
@@ -498,6 +507,7 @@ var L30337Const;
          * @return {Object} id                   ID
          *                  chipNo               チップNO
          *                  customerNo           カスタマーNO
+         *                  vclId                車両ID
          *                  chipType             チップ種別
          *                  floorCode            フロアコード
          *                  areaCode             エリアコード
@@ -527,6 +537,7 @@ var L30337Const;
             var id = aChip.data('id');
             var chipNo = aChip.data('chip-no');
             var customerNo = aChip.data('customer-no');
+            var vclId = aChip.data('vehicle-id');
             var chipType = aChip.data('chip-type');
             var floorCode = aChip.data('floor-code');
             var areaCode = aChip.data('area-code');
@@ -553,7 +564,7 @@ var L30337Const;
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
-                id: id, chipNo: chipNo, customerNo: customerNo, chipType: chipType,
+                id: id, chipNo: chipNo, customerNo: customerNo, vehicleId: vclId, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
                 completed: completed, teaTime: teaTime, outTime: outTime, retTime: retTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,

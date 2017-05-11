@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -76,6 +77,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(CommonParam.TraceStart());
 
                 // TODO: メモ削除API呼び出し
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                //l0context.MemoService.Remove(CommonParam.cdKaisya, CommonParam.cdTenpo, "", "");
 
                 Context.L3PushNotify.SendNotifyMemoModified(FUNC_ID, CommonParam, rttId);
 

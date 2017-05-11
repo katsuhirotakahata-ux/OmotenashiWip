@@ -233,6 +233,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public decimal cdCCstmr { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal cdVcl { get; set; }
+
+        /// <summary>
         /// チップ区分
         /// </summary>
         [Column("KB_RCHIP")]
