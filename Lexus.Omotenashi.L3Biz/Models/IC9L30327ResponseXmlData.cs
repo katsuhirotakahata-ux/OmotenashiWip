@@ -281,6 +281,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
             private string outCustomerId;
 
             /// <summary>
+            /// TipNoタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TipNo", IsNullable = false)]
+            private string outTipNo;
+
+            /// <summary>
+            /// TipKbnタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TipKbn", IsNullable = false)]
+            private string outTipKbn;
+
+            /// <summary>
             /// Kanameiタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Kanamei", IsNullable = false)]
@@ -327,6 +339,25 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outCustomerId = value; }
             }
 
+            /// <summary>
+            /// TipNoタグ用のプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TipNo", IsNullable = false)]
+            public string TipNo
+            {
+                get { return outTipNo; }
+                set { outTipNo = value; }
+            }
+
+            /// <summary>
+            /// TipKbnタグ用のプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TipKbn", IsNullable = false)]
+            public string TipKbn
+            {
+                get { return outTipKbn; }
+                set { outTipKbn = value; }
+            }
 
             /// <summary>
             /// Kanameiタグ用のプロパティ 

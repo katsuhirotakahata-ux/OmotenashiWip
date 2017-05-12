@@ -231,6 +231,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         {
                             CdNotifyVisit = info.CdRtt != null ? info.CdRtt: "",
                             CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
+                            TipNo = info.NoRChip != null ? info.NoRChip : "",
+                            TipKbn = info.KbRChip != null ? info.KbRChip : "",
                             Kanamei = dispNameKana != null ? dispNameKana : "",
                             Kanjimei = info.KjOkyaku != null ? info.KjOkyaku : "",
                             ImageUrl = info.ImageUrl != null ? System.IO.Path.Combine(strFacePath,  info.ImageUrl.Replace(@"\","/")) : "",
