@@ -470,7 +470,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 // 顧客車両で通知内容を書き換え
                                 notifyEntity.KjRikusim = loanerReservation.KjRikusim;
                                 notifyEntity.KbNosyasyu = loanerReservation.KbNosyasyu;
-                                notifyEntity.CdNogyotai = loanerReservation.CdNogyotai.Trim();
+                                notifyEntity.CdNogyotai = loanerReservation.CdNogyotaid.Trim();
                                 notifyEntity.NoNoseiri = loanerReservation.NoNoseiri.Trim().PadLeft(4, '0');
                             }
                         }
