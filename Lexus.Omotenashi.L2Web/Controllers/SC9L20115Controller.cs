@@ -627,8 +627,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 更新処理失敗時
                     // トランザクション終了[ロールバック]
                     this.Context.Abort();
-
-                    resultCode = "9999";
                     message = Message[Msg.MSG20115013];
                 }
             }
