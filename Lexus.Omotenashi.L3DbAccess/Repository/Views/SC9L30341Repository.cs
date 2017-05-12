@@ -281,7 +281,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="updateClm">更新対象区分</param>
         /// <param name="param">更新値</param>
         /// <returns></returns>
-        public int UpdateVehicleData(string kaisyaCd, string tenpoCd, string rttId, int updateClm, string param)
+        public int UpdateVehicleData(string kaisyaCd, string tenpoCd, decimal rttId, int updateClm, string param)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- カギ、駐車エリアコード更新(SC9L30341) --");

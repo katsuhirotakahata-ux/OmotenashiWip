@@ -1216,6 +1216,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(pushId, funcId, cp, param);
         }
 
+        /// <summary>
+        /// カギ、駐車エリアコード更新通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKeyOrLocationUpdate(string funcId, CommonParameter cp, decimal rtt)
+        {
+            var pushId = PushNotify.ID.MEMO_UPDATE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            param[PushNotify.RTT_CD] = rtt.ToString();
+
+            return SendNotify(pushId, funcId, cp, param);
+        }
+
         #endregion
 
         #region 統合管理

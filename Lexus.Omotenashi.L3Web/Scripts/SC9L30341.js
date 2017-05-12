@@ -367,7 +367,6 @@ var app = {
 
                     L30341Biz.CheckSelectedRows();
 
-                    console.log("fn2");
                 })
 
             return dfd.promise();
@@ -995,7 +994,6 @@ var app = {
                 },
                 function () {
                     L30341Model.ReturnDate = SC9L30339.getDateTimeValue();
-                    console.log(L30341Model.ReturnDate)
                     p.resolve()
                 },
                 'drumroll',
