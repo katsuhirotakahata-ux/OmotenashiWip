@@ -324,6 +324,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.Companions = cmpnList.AsEnumerable<SC9L30337Companion>();
 
             // 申し送り
+            ret.HasMemo = cstmr.CdTodoId == 1;
             if (!string.IsNullOrEmpty(cstmr.MjMousi))
             {
                 ret.Memo = cstmr.MjMousi;

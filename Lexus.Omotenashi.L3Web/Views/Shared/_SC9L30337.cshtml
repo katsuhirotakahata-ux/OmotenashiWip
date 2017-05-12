@@ -135,7 +135,7 @@
             <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
         </div>
     </div>
-    @if (!string.IsNullOrEmpty(Model.Memo) && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
+    @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
     {
         <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId">
             <p>@Html.Raw(Model.Memo)</p>

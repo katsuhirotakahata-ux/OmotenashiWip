@@ -226,6 +226,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public bool IsWarningPurpose { get; set; }
 
         /// <summary>
+        /// メモ有無
+        /// </summary>
+        public bool HasMemo { get; set; }
+
+        /// <summary>
         /// メモ
         /// </summary>
         public string Memo { get; set; }

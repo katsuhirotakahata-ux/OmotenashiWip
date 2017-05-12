@@ -305,7 +305,6 @@ var L30337Const;
             gPushQueue.StopMonitor()
             SC9L00248.Show(id, cstmr, vcl,
                 function () {
-                    gPushQueue.StartMonitor()
                 },
                 function () {
                     gPushQueue.StartMonitor()
