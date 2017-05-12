@@ -324,9 +324,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             DbCommand command = this.Connection.CreateCommand();
 
-            // サブクエリーのためテーブル名を削除
-            sb.Remove(sb.Length - 9, 9);
-
+            sb.AppendLine(" INNER JOIN ");
             sb.AppendLine(" (SELECT ");
             sb.AppendLine(" CD_KAISYA AS LOANER_CD_KAISYA ");
             sb.AppendLine(" ,CD_TENPO AS LOANER_CD_TENPO ");
@@ -348,29 +346,26 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND CD_NYUSYUKKO LIKE ('2%') ");
             sb.AppendLine("  AND CD_STATUS = '01' ");
             sb.AppendLine("  AND (KB_DELETE IS NULL ");
-            sb.AppendLine("  OR KB_DELETE = '0') ");
+            sb.AppendLine("  OR KB_DELETE = '0')) T101_LOANER");
+            sb.AppendLine(" ON ");
+            sb.AppendLine(" TVWL101T.CD_KAISYA = T101_LOANER.LOANER_CD_KAISYA ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_TENPO = T101_LOANER.LOANER_CD_TENPO ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.DT_YOYAKU = T101_LOANER.LOANER_DT_YOYAKU ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.TM_YOTEI = T101_LOANER.LOANER_TM_YOTEI ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_VCL = T101_LOANER.LOANER_CD_VCL ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_CSTMR = T101_LOANER.LOANER_CD_CSTMR ");
+            sb.AppendLine(" AND ");
+            sb.AppendLine(" TVWL101T.CD_STATUS = '01' ");
+            sb.AppendLine(" AND (TVWL101T.KB_DELETE IS NULL ");
+            sb.AppendLine(" OR TVWL101T.KB_DELETE = '0') ");
 
             sb.AppendLine(" ORDER BY ");
-            sb.AppendLine("  TM_YOTEI,CD_MOKUTEKI) T101_LOANER ");
-
-            sb.AppendLine(" INNER JOIN ");
-            sb.AppendLine(" TVWL101T T101_CUSTOMER ");
-            sb.AppendLine(" ON ");
-            sb.AppendLine(" T101_CUSTOMER.CD_KAISYA = T101_LOANER.LOANER_CD_KAISYA ");
-            sb.AppendLine(" AND ");
-            sb.AppendLine(" T101_CUSTOMER.CD_TENPO = T101_LOANER.LOANER_CD_TENPO ");
-            sb.AppendLine(" AND ");
-            sb.AppendLine(" T101_CUSTOMER.DT_YOYAKU = T101_LOANER.LOANER_DT_YOYAKU ");
-            sb.AppendLine(" AND ");
-            sb.AppendLine(" T101_CUSTOMER.TM_YOTEI = T101_LOANER.LOANER_TM_YOTEI ");
-            sb.AppendLine(" AND ");
-            sb.AppendLine(" T101_CUSTOMER.CD_VCL = T101_LOANER.LOANER_CD_VCL ");
-            sb.AppendLine(" AND ");
-            sb.AppendLine(" T101_CUSTOMER.CD_CSTMR = T101_LOANER.LOANER_CD_CSTMR ");
-            sb.AppendLine(" AND ");
-            sb.AppendLine(" T101_CUSTOMER.CD_STATUS = '01' ");
-            sb.AppendLine(" AND (T101_CUSTOMER.KB_DELETE IS NULL ");
-            sb.AppendLine(" OR T101_CUSTOMER.KB_DELETE = '0') ");
+            sb.AppendLine("  TM_YOTEI,CD_MOKUTEKI ");
 
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);
