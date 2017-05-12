@@ -981,22 +981,28 @@ var L30332Const;
                     if (ui.helper.hasClass('L30336-memo')) {
                         // TODO: メモ入力画面表示
                         var attrs = L30337.getChipCustomAttributes($(event.target))
-                        var id = attrs.id
-                        var cstmr = attrs.customerNo
-                        var vcl = attrs.vehicleId
 
-                        gPushQueue.StopMonitor() 
-                        SC9L00248.Show(id, cstmr, vcl,
-                            function () {
-                                gPushQueue.StartMonitor() 
-                            },
-                            function () {
-                                gPushQueue.StartMonitor() 
-                            },
-                            function () {
-                                gPushQueue.StartMonitor() 
-                            })
-                        return
+                        if (attrs.chipType == '1') {
+                            var id = attrs.id
+                            var cstmr = attrs.customerNo
+                            var vcl = attrs.vehicleId
+
+                            gPushQueue.StopMonitor()
+                            SC9L00248.Show(id, cstmr, vcl,
+                                function () {
+                                    gPushQueue.StartMonitor()
+                                },
+                                function () {
+                                    gPushQueue.StartMonitor()
+                                },
+                                function () {
+                                    gPushQueue.StartMonitor()
+                                })
+                            return
+                        }
+                        else {
+                            return
+                        }
                     }
 
                     // お客様チップにドロップされた時の処理
