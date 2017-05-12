@@ -682,6 +682,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 p["RYUI"] = dto.Note;
+            // メモ(申し送り事項)
+            if (!string.IsNullOrEmpty(dto.Mousiokuri))
+                p["MEMO"] = dto.Mousiokuri;
             var wPush = SendNotify(pushId, funcId, cmnKey, p);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
@@ -960,6 +963,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 p["RYUI"] = dto.Note;
+            // 申し送り事項
+            if (!string.IsNullOrEmpty(dto.Mousiokuri))
+                p["MEMO"] = dto.Mousiokuri;
             var wPush = SendNotify(pushId, funcId, cmnKey, p);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
@@ -1160,6 +1166,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 param["RYUI"] = dto.Note;
+            // メモ(申し送り事項)
+            if (!string.IsNullOrEmpty(dto.Mousiokuri))
+                param["MEMO"] = dto.Mousiokuri;
+
             wPush = SendNotify(pushId, funcId, cp, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
