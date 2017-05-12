@@ -238,6 +238,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 来店通知ID
             param.Add("rttCd", raitenTutiId.ToString());
 
+            // 削除区分
+            param.Add("deleteKb", "0");
+
             // Push通知
             SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
         }
