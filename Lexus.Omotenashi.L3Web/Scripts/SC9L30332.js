@@ -114,6 +114,9 @@ var L30332Const;
                 /* SCリスト */
                 GetSc: '',
 
+                /* SCステータス更新 */
+                SetScStatus: '',
+
                 /* お客様移動 */
                 SetVisitorMove: '',
 
@@ -944,6 +947,58 @@ var L30332Const;
         },
 
         /**
+         * SCチップのステータスイベント設定
+         */
+        setScChipStatusEvent: function (selector) {
+
+            $(selector).on("click", L30332.onbtnScChipStatus);
+        },
+
+        /**
+         * SCチップのステータスイベント
+         */
+        onbtnScChipStatus: function () {
+
+            $(this).children('p').css('display', 'none');
+            $(this).children('select').css('display', 'inline');
+        },
+
+        /**
+         * SCステータス更新
+         */
+        setScChipStatus: function (ev) {
+            var id = ev.target.id;
+            var scChip = $('#' + id).parents('.ScStaffChip');
+            // SC社員コード
+            var syainCd = scChip.attr('data-sc-code');
+            //var actionKb = $('#' + id + ' option:selected').val();                  
+            // SCステータス
+            var actionKb = scChip.find('[id^=ScStatusList] option:selected').val();
+            var modori = "";    // 戻り区分
+            var time = "";      // 戻り時間
+            if (actionKb === '02') {
+                modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori');
+                time = scChip.find('[id^=ScOutTime] option:selected').val();
+            }
+
+            L3Common.post(L30332Model.Setting.Action.SetScStatus,
+                          {
+                              syainCd: syainCd,
+                              actionKb: actionKb,
+                              ScModoriKb: modori,
+                              retTIme: time
+                          },
+                          function (data, textStatus, xhr) {
+                              if (data != "0") {
+                                  L30332Biz.aJaxErrData(L30332Model.ErrMsg[10]);
+                              }
+                          },
+                          function (XMLHttpRequest, textStatus, errorThrown) {
+                              L30332Biz.aJaxErr(L30332Model.ErrMsg[10], XMLHttpRequest, textStatus, errorThrown);
+                          });
+        },
+
+        /**
          * 外出戻り時間入力
          */
         openReturnTimeInputDlg: function (defaltDispDateTime) {
@@ -1334,6 +1389,7 @@ var L30332Const;
                           function (data, textStatus, xhr) {
                               L30332.SCRefresh(data);
                               L30332.setScChipDraggable($(L30332Const.SC_CHIP));
+                              L30332.setScChipStatusEvent($(L30332Const.SC_STATUS));
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[1], XMLHttpRequest, textStatus, errorThrown);
@@ -1744,6 +1800,16 @@ $(function () {
 
     $(".ScScrollDown").on("click", function () {
         $("#ScAreaList").animate({ scrollTop: ($("#ScAreaList").scrollTop() + 59) }, "fast");
+    });
+
+    /* SCステータス更新 */
+    $(document).on('change', 'select[id*=ScStatusList-]', function (e) {
+        L30332.setScChipStatus(e);
+    });
+
+    /* SC戻り時間更新 */
+    $(document).on('change', 'select[id*=ScOutTime-]', function (e) {
+        L30332.setScChipStatus(e);
     });
 
     // 警告ダイアログが表示時にチップがクリックされた時の処理

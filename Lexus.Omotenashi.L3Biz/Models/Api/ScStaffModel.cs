@@ -47,6 +47,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
         public DateTime? dtScModori { get; set; }
 
         /// <summary>
+        /// 戻り日時(文字列)
+        /// </summary>
+        public string mjScModori { get; set; }
+
+        /// <summary>
         /// 行動名称
         /// </summary>
         [Column("MJ_ACTION")]
@@ -95,6 +100,22 @@ namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
         {
             this.cdSyain = aSyainCd;
         }
+    }
+
+    /// <summary>
+    /// 外出時戻り時刻
+    /// </summary>
+    public class OutTimeModel
+    {
+        /// <summary>
+        /// 戻り区分
+        /// </summary>
+        public string ModoriKb { get; set; }
+
+        /// <summary>
+        /// 戻り日時
+        /// </summary>
+        public string ModoriTime { get; set; }
     }
 
 }

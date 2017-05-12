@@ -699,6 +699,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             List<ScStaffModel> staffList = new List<ScStaffModel>();
             List<StaffActionModel> actionList = new List<StaffActionModel>();
+            List<OutTimeModel> outTimeList = new List<OutTimeModel>();
 
             try
             {
@@ -710,6 +711,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // スタッフステータス一覧取得
                 actionList = Context.scStaff.GetStaffAction(cp);
+
+                // 外出時戻り時間リスト取得
+                outTimeList = Context.scStaff.GetOutTimeList(cp);
             }
             catch (Exception ex)
             {
@@ -717,7 +721,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return PartialView("_ScStaffChip", new StaffList() { staff = staffList, actionList = actionList });
+            return PartialView("_ScStaffChip", new StaffList() { staff = staffList, actionList = actionList, outTimeList = outTimeList });
 
         }
 
@@ -833,6 +837,43 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
+            return Json(ret);
+        }
+
+        /// <summary>
+        /// スタッフステータス更新
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetScStatus(string SyainCd, string ActionKb, string ScModoriKb = null, string RetTIme = null)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            int ret = 0;
+            try
+            {
+                this.Context.Start();
+
+                ret = this.Context.scStaff.SetScStatus(cp, SyainCd, ActionKb, ScModoriKb, RetTIme);
+
+                this.Context.Success();
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // コンテキスト再生成
+                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                    // SC在店設定変更通知
+                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
             return Json(ret);
         }
         #endregion

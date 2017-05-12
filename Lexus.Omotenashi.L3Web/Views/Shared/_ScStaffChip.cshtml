@@ -10,6 +10,7 @@
         }
         
         string backColor = "divScChip-blue";
+        string statusColor = "divScStatus-blue";
         string actName = Model.staff[i].MjAction != null ? Model.staff[i].MjAction : "出勤";
         if (Model.staff[i].kbColor != null) {
             // 0:灰、1:青、2:黄、3:緑、4:紫
@@ -17,18 +18,23 @@
             {
                 case "0 ":
                     backColor = "divScChip-gray";
+                    statusColor = "divScStatus-gray";
                     break;
                 case "1 ":
                     backColor = "divScChip-blue";
+                    statusColor = "divScStatus-blue";
                     break;
                 case "2 ":
                     backColor = "divScChip-yellow";
+                    statusColor = "divScStatus-yellow";
                     break;
                 case "3 ":
                     backColor = "divScChip-green";
+                    statusColor = "divScStatus-green";
                     break;
                 case "4 ":
                     backColor = "divScChip-purple";
+                    statusColor = "divScStatus-purple";
                     break;
             }
         }
@@ -46,13 +52,12 @@
                     <p>@Model.staff[i].KjSyainMeiYaku</p>
                 </div>
                 <!-- SCステータス -->
-                <div class="divScStatus-@i">
-                    <p id="ScStatusLabel-@i" style="@((actName.Length >= 4) ? "font-size:89%;" : "font-size:100%;")">@actName</p>
-                    <img src="~/Image/List1.jpg"/>
-                    @*<select id="ScStatusSelectBox-@i">
+                <div class="divScStatus">
+                    @*<p id="ScStatusLabel-@i" style="@((actName.Length >= 4) ? "font-size:89%;" : "font-size:100%;")">@actName</p>*@
+                    <select id="ScStatusList-@i" class="@statusColor" style="@((actName.Length >= 4) ? "font-size:89%;" : "font-size:100%;")">
                         @foreach (var action in Model.actionList)
                         {
-                            if (@action.KbAction == @Model.staff[i].KbAction)
+                            if (Model.staff[i].KbAction == @action.KbAction)
                             {
                                 <option value="@action.KbAction" selected>@action.MjAction</option>
                             }
@@ -62,15 +67,26 @@
                             }
                             
                         }
-                    </select>*@
+                    </select>
                 </div>
                 <!-- SC戻り時間 -->
                 <div class="divScRetTime">
-                    @{ bool disp = (Model.staff[i].dtScModori != null && Model.staff[i].KbScModori == "2");}
-                    <p id="">
-                        <span style="display: @(disp ? "" : "none")">@Model.staff[i].dtScModori</span>
-                    </p>
-                    <img style="display: @(disp ? "" : "none")" src="~/Image/List1.jpg"/>
+                    @{ string disp = (Model.staff[i].KbAction == "02") ? "" : "none";}
+                    <select id="ScOutTime-@i" class="@statusColor" style="display:@disp">
+                        <option value=""></option>
+                        @foreach (var outTime in Model.outTimeList)
+                        {
+                            if (Model.staff[i].mjScModori == outTime.ModoriTime)
+                            {
+                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb" selected>@outTime.ModoriTime</option>                                
+                            }
+                            else
+                            {
+                                <option value="@outTime.ModoriTime" modori="@outTime.ModoriKb">@outTime.ModoriTime</option>                                
+                            }
+                        }
+                        
+                    </select>
                 </div>
             </div>
         </div>
