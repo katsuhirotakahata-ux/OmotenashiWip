@@ -1773,7 +1773,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             SC9L30302Params.Add("tenpoCd", dto.CdTenpo);
                             SC9L30302Params.Add("rttCd", id.ToString());
                             l0ServiceContent.GeneralPurposeNotification.Notify(dto.CdKaisya, dto.CdTenpo, "4200", SC9L30302Params);
-
+                            //Watchへの通知：4260を送信します
+                            l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(dto.CdKaisya, dto.CdTenpo, id);
                             pushParam = new Dictionary<string, string>
                             {
                                 {"CAMERACODE", dto.CdGcamera.Trim()},

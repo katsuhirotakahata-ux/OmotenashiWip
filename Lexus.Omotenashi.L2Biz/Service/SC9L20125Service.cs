@@ -130,6 +130,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 // SC9L30302 お客様行先管理へのPush通知
                 SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, "4220", raitenInfo.CdRtt);
+                //Watchへの通知：4260を送信します
+                l0SvcCnt.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(kaisyaCd, tenpoCd, raitenInfo.CdRtt);
             }
 
             // SC9L20125 非通知管理設定へのPush通知
