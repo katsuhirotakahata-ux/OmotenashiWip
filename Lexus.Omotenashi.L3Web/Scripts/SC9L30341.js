@@ -46,6 +46,7 @@ var app = {
 
                 switch (elm.id) {
                     case 4030:  // 人エリア移動
+                        var rtt = elm.para.rttCd;
                         if (L3Common.isNullOrEmpty(elm.para.movePrevTenpoFloor) == true ||
                             L3Common.isNullOrEmpty(elm.para.moveNextTenpoFloor) == true) {
                             return;
@@ -62,6 +63,15 @@ var app = {
                             ).done(function () {
                                 //セレクトボックス生成処理
                                 L30341Biz.CreateLocationSelect();
+
+                                // 選択済み確認処理
+                                if (L30341Biz.isSelectVisitor(rtt)) {
+                                    // 選択解除処理
+                                    L30341Biz.delSelectVisitor(rtt);
+                                }
+
+                                //ボタン活性・非活性切り替え
+                                L30341Biz.changeButtons();
                             }).fail(function () {
 
                             });
@@ -85,6 +95,15 @@ var app = {
                                 ).done(function () {
                                     //セレクトボックス生成処理
                                     L30341Biz.CreateLocationSelect();
+
+                                    // 選択済み確認処理
+                                    if (L30341Biz.isSelectVisitor(rtt)) {
+                                        // 選択解除処理
+                                        L30341Biz.delSelectVisitor(rtt);
+                                    }
+
+                                    //ボタン活性・非活性切り替え
+                                    L30341Biz.changeButtons();
                                 }).fail(function () {
 
                                 });
