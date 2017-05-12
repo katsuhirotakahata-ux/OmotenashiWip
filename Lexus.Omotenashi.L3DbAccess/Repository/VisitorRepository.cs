@@ -439,13 +439,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         AND L240V.CD_TENPO     = :tenpo
                         AND L240V.CD_RTT       = :rtt
                         AND L315T.DD_WASHPLAN  = :today
-                        AND L315T.KB_RESERV    = :free  -- 無料洗車予約のみを対象
+                        AND L315T.KB_LINK      = :omotenashi
                         AND L315T.KB_DELETE    = :noDel
                         AND L313T.CD_WASHSTAT  = :wait";
                 cmd.Add(":kaisya", kaisyaCd);
                 cmd.Add(":tenpo", tenpoCd);
                 cmd.Add(":rtt", rttId);
-                cmd.Add(":free", L3Constant.DB.KB_RESERV.FREE);
+                cmd.Add(":omotenashi", L3Constant.DB.KB_LINK.OMOTENASHI);
                 cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":wait", L3Constant.DB.CD_WASHSTAT.WAIT);
                 cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));

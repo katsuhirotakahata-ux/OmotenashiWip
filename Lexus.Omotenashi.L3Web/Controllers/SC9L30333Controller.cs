@@ -76,7 +76,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index()
         {
             var cp = CommonParam;
-
             Log.Trace(cp.TraceStart());
 
             try
@@ -882,6 +881,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
                 var ret = Context.SC9L30333.CancelWash(cp, rttId);
                 Context.Success();
+
+                // 洗車ボードへ通知送信
+                Dictionary<string, string> param = new Dictionary<string, string>();
+                param.Add("TUTI", rttId.ToString());
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                l0Context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "3300", param);
+
                 return Json(ret);
             }
             catch (Exception ex)
