@@ -147,6 +147,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 洗車予約情報の復元処理
                     l0Context.ReceptionService.CarWashReservReviveRttChip(visData.CdRtt);
+
+                    // 非通知解除した場合にCustomerInfoBoardのチップを復活させる
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.RESTORE, visData.CdRtt, visData.CdCstmr);
                 }
 
                 // 非通知車両情報を削除

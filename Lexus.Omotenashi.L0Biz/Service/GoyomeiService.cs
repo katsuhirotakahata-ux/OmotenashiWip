@@ -116,8 +116,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     foreach (GoyomeiMasterModel model in modelList.GoyomeiMasterList)
                     {
                         if (model.CdGymeList == 0 && model.KbSelect == 1) {
+
+                            string kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation;
+                            if (fgCallResave != "1")
+                            {
+                                kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore;
+                            }
                             // ご用命リストIDが0、選択フラグが1の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, 0, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
                         }
                         else if (model.CdGymeList != 0 && model.KbSelect == 1 && fgCallResave == "1")
                         {
@@ -128,7 +134,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // ご用命リストIDが0以外で、選択フラグが0の場合は削除
                             this.DbContext.Goyomei.DeleteGoyomeiList(model.CdGymeList);
-
                         }
                     }
                     foreach (GoyomeiModel model in modelList.GoyomeiList)
@@ -141,8 +146,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         
                         if (model.CdGymelist == 0 && model.KbDelete == 0)
                         {
+                            string kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Reservation;
+                            if (fgCallResave != "1")
+                            {
+                                kbGoyomei = L0Constant.TVWL021TConst.KB_GOYOMEI.Comstore;
+                            }
+
                             // ご用命リストIDが0、削除フラグが0の場合は作成
-                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei);
+                            this.DbContext.Goyomei.CreateGoyomeiList(modelList.CdYoyaku, model.CdRtuke, modelList.CdKaisya, modelList.CdTenpo, modelList.CdCstmr, modelList.CdVcl, model.CdGoyomei, model.MjValue, modelList.DtYoyaku, modelList.TmYotei, kbGoyomei);
                         }
                         else if (model.CdGymelist != 0 && model.KbSmb == 0 && model.KbDelete == 0 && fgCallResave == "1")
                         {
@@ -153,7 +164,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             // ご用命リストIDが0以外で、SMBその他ご用命以外で、削除フラグが1の場合は削除
                             this.DbContext.Goyomei.DeleteGoyomeiList(model.CdGymelist);
-
                         }
                     }
                 }
@@ -170,7 +180,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// その他ご用命を更新します
+        /// 指定された区分のご用命を更新します
         /// </summary>
         /// <param name="cdYoyaku">予約ID</param>
         /// <param name="dtYoyaku">予約年月日 (YYYYMMDD)</param>
@@ -181,14 +191,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdGoyomei">ご用命コード</param>
         /// <param name="mjValue">内容</param>
-        public void MergeOtherGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue)
+        /// <param name="kbGoyomei">ご用命区分</param>
+        public void MergeGoyomei(decimal cdYoyaku, string dtYoyaku, string tmYotei, string cdKaisya, string cdTenpo, decimal cdCstmr, decimal cdVcl, string cdGoyomei, string mjValue, string kbGoyomei)
         {
             // 内容がなければ処理をしない
             if (string.IsNullOrEmpty(mjValue))
             {
                 return;
             }
-            this.DbContext.Goyomei.MergeOtherGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue);
+            this.DbContext.Goyomei.MergeGoyomei(cdYoyaku, dtYoyaku, tmYotei, cdKaisya, cdTenpo, cdCstmr, cdVcl, cdGoyomei, mjValue, kbGoyomei);
         }
     }
 }

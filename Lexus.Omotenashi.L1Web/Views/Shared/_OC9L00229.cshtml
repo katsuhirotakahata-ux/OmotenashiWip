@@ -1,7 +1,11 @@
 ﻿@*詳細共通ヘッダー(OC9L00229)*@
 @model Lexus.Omotenashi.L0Biz.Models.OC9L00229Model
 <script>
+    OC9L00229.cstmrCd = OC9L00229.setValue(@Model.CdCstmr);
+    OC9L00229.rttCd = OC9L00229.setValue(@Model.CdRtt);
     OC9L00229.birthdayList = OC9L00229.setValue(@Html.Raw(@Model.BirthdayList));
+    OC9L00229.controllerPath = OC9L00229.setValue('@Url.Content("~/OC9L00229")');
+    OC9L00229.nameChangeFlg = OC9L00229.setValue('@Model.NameChangeFlg');
 </script>
 <div class="reservation-information-okyakusama">
     <div class="reservation-information-okyakusama-name width400">
@@ -11,14 +15,17 @@
             {
             <div class="reservation-information-kana Ellipsis" style="width: 680px"></div>
             <div class="reservation-information-shimei" style="width: 680px">
-                <div class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">新規お客様</div>
+                <div id="kyakuKjView" class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">新規お客様</div>
+                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 625px; width:625px;" value="" maxlength="120"/>
+                <span style="display:none">様</span>
             </div>
             }
             else
             {
             <div class="reservation-information-kana Ellipsis" style="width: 680px">@Model.KnOkyaku</div>
             <div class="reservation-information-shimei" style="width: 680px">
-                <div class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">@Model.KjOkyaku</div>
+                <div id="kyakuKjView" class="reservation-information-shimei-val Ellipsis" style="max-width: 625px">@Model.KjOkyaku</div>
+                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 625px; width:625px;" value="@Model.KjOkyaku" maxlength="120"/>
                 <span>様</span>
             </div>
             }
@@ -27,7 +34,8 @@
         {
             <div class="reservation-information-kana Ellipsis">@Model.KnOkyaku</div>
             <div class="reservation-information-shimei">
-                <div class="reservation-information-shimei-val Ellipsis" style="max-width: 315px">@Model.KjOkyaku</div>
+                <div id="kyakuKjView" class="reservation-information-shimei-val Ellipsis" style="max-width: 315px">@Model.KjOkyaku</div>
+                <input id="kyakuKjEdit" class="reservation-information-shimei-val" type="text" style="display:none; max-width: 315px; width:315px;" value="@Model.KjOkyaku" maxlength="120"/>
                 <span>様</span>
             </div>
         }

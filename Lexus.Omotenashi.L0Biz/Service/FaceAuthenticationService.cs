@@ -593,6 +593,49 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return faceChipList;
         }
 
+        /// <summary>
+        /// 来店通知のダミーの顔紐付け情報を作成
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public string CreateLinkedDummyFaceInfo(decimal cdRtt)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            // 引数チェック
+            if (cdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+
+            var visitCustlist = GetLinkedFaceInfoList(cdRtt);
+            if (!visitCustlist.Any())
+            {
+                // 受付完了時に来店客リストが一件も存在しない場合は、ご本人として１件追加する
+                var faceListData = new VisitNoticeLinkedFaceData
+                {
+                    CdRtt = cdRtt,
+                    FaceChipList = new List<FaceChipData>()
+                };
+
+                var faceChip = new FaceChipData
+                {
+                    CdKaotuti = 0,
+                    CdCstmr = 0,
+                    KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal
+                };
+                faceListData.FaceChipList.Add(faceChip);
+                UpdateLinkedFaceInfo(faceListData);
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return ResultCode.Success;
+        }
+
+
         #endregion
 
         #region 非公開関数

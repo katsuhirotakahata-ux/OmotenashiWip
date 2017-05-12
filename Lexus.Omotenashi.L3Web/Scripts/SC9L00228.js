@@ -46,6 +46,11 @@ SC9L00228.rttCd = 0;
 SC9L00228.chipNo = 0;
 
 /**
+ * 対象データの予約画面呼び出しフラグ
+ */
+SC9L00228.fgCallResave = "0";
+
+/**
  * 来店目的マスタリスト
  */
 SC9L00228.mokutekiMasterList = new Array();
@@ -101,7 +106,7 @@ SC9L00228.modoriTm = '';
  * @param {number} rttCd - 来店通知ID
  * @param {number} chipNo - チップNO
  */
-SC9L00228.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd, chipNo) {
+SC9L00228.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd, chipNo, fgCallResave) {
   SC9L00228.showLoading();
 
   SC9L00228.kaisyaCd = kaisyaCd;
@@ -111,6 +116,7 @@ SC9L00228.loadAll = function (kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd
   SC9L00228.yoyakuId = yoyakuId;
   SC9L00228.rttCd = rttCd;
   SC9L00228.chipNo = chipNo;
+  SC9L00228.fgCallResave = fgCallResave;
 
   // 一括で読み込み
   $.ajax({
@@ -475,6 +481,7 @@ SC9L00228.getData = function() {
   data.CdYoyaku = SC9L00228.yoyakuId ? SC9L00228.yoyakuId : 0;
   data.CdRtt = SC9L00228.rttCd ? SC9L00228.rttCd : 0;
   data.ChipNo = SC9L00228.chipNo ? SC9L00228.chipNo : 0;
+  data.FgCallResave = SC9L00228.fgCallResave ? SC9L00228.fgCallResave : "0";
 
   data.PurposeList = SC9L00228.getPurposeData();
   data.GoyomeiList = OC9L00230.goyomeiList;
@@ -490,11 +497,15 @@ SC9L00228.getData = function() {
  */
 SC9L00228.initPurposeButton = function(data) {
 
-  // 来店目的がサービスの場合、目的ボタンは全て非表示
-  // TODO: 複数目的対応時に修正する
+  // SMB(サービス)が目的に含まれるか確認
   var smbFlg = false;
-  if (data.PurposeList.length > 0 && data.PurposeList[0].CdMokuteki == SC9L00228.SMB_CD) {
-      smbFlg = true;
+  if (data.PurposeList.length > 0) {
+    for (var i = 0; i < data.PurposeList.length; i++) {
+      if (data.PurposeList[i].CdMokuteki == SC9L00228.SMB_CD) {
+        smbFlg = true;
+        break;
+      }
+    }
   }
   for (var i = 0; i < data.MokutekiMasterList.length; i++) {
       var purposeClass = SC9L00228.getPurposeClass(data.MokutekiMasterList[i].CdMokuteki);
@@ -1083,7 +1094,8 @@ SC9L00228.showPurposePanel = function(purposeClass) {
  * 入力したデータが正常か判定します。
  * @return {boolean} 正常な場合は true
  */
-SC9L00228.checkInputData = function() {
+SC9L00228.checkInputData = function () {
+  var checkFlg = "0";
   for (var i = 0; i < SC9L00228.purposeClassList.length; i++) {
     var purposeClass = SC9L00228.purposeClassList[i];
     var btn = SC9L00228.getPurposeButton(purposeClass);
@@ -1094,23 +1106,24 @@ SC9L00228.checkInputData = function() {
         purposeClass != SC9L00228.LUSE_CLASS) {
         if (!SC9L00228.getMatiGaisyutu(purposeClass)) {
           SC9L00228.confirmDialog('確認', '待ち・外出を選択してください。');
-          return false;
+          checkFlg = "2";
+          break;
         }
       }
-      return true;
+      if (checkFlg == "0") {
+          checkFlg = "1";
+      }
     }
   }
 
-  if (SC9L00228.purposeSmb) {
-    if (SC9L00228.rttCd > 0 && !SC9L00228.getMatiGaisyutu(SC9L00228.SMB_CLASS)) {
-      SC9L00228.confirmDialog('確認', '待ち・外出を選択してください。');
+  if (checkFlg == "2") {
       return false;
-    }
-    return true;
+  } else if (checkFlg == "1") {
+      return true;
+  } else if (checkFlg == "0") {
+      SC9L00228.confirmDialog('確認', '来店目的を選択してください。');
+      return false;
   }
-
-  SC9L00228.confirmDialog('確認', '来店目的を選択してください。');
-  return false;
 };
 
 /**
@@ -1285,8 +1298,6 @@ SC9L00228.checkMatiGaisyutu = function (purposeClass) {
  */
 SC9L00228.setPurposeDataSMB = function(data) {
   SC9L00228.purposeSmb = data;
-
-  $('.purpose-box').text(data.MjMokup);
 
   $('.smb-info-title').text(data.MjMokup);
   if (data.Service) {

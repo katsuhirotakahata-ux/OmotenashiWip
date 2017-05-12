@@ -237,6 +237,70 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
+        /// <summary>
+        /// 来店目的の一括登録を実施する
+        /// </summary>
+        /// <returns></returns>
+        public string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cdRtt=[{0}], cdMokutekiList=[{1}])"
+                , cdRtt
+                , cdMokutekiList == null ? "" : string.Join(",", cdMokutekiList));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            // 引数チェック
+            if (cdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+            if (cdMokutekiList == null || cdMokutekiList.Length == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdMokutekiList]");
+            }
+
+            // 来店通知情報を取得する
+            NotifyVisitModel rttDto = this.ServiceContext.ReceptionService.GetRaitenTuti(cdRtt);
+
+            // 来店目的情報を取得する
+            DataTable dt107V = DbContext.VisitPurposeInfo.GetVisitPurposeDataFromView(rttDto.CdKaisya, rttDto.CdTenpo, rttDto.CdVcl, rttDto.CdCstmr, rttDto.DtKenti.ToString("yyyyMMdd"));
+
+            var model = new List<VisitPurposeModel>();
+            if (dt107V != null && dt107V.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(model, dt107V);
+            }
+
+            // 来店目的を作成する
+            foreach (string cdMokuteki in cdMokutekiList)
+            {
+                if (model.Any(p => p.CdMokuteki == cdMokuteki))
+                {
+                    //既に登録済みの場合は実施しない
+                    continue;
+                }
+
+                var porposeDto = new TVWL106TDTO
+                {
+                    CdYoyaku = DbContext.CustomerDetails.GetYoyakuId(),
+                    CdMokuteki = cdMokuteki,
+                    CdRtt = cdRtt,
+                    CdKaisya = rttDto.CdKaisya,
+                    CdTenpo =rttDto.CdTenpo,
+                    CdVcl =rttDto.CdVcl,
+                    CdCstmr = rttDto.CdCstmr,
+                    DtRaiten = rttDto.DtKenti.ToString("yyyyMMdd")
+                };
+
+                //来店目的ワーク登録
+                DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(porposeDto);
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return string.Empty;
+        }
         #endregion
 
         #region 非公開関数

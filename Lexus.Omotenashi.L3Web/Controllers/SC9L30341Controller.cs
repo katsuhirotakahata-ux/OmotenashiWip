@@ -37,7 +37,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 定義値
         /// </summary>
-        private readonly string TAB_TAITEN = "05";
 
         #endregion
 
@@ -288,6 +287,37 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Json(ret);
         }
 
+
+        /// <summary>
+        /// 外出戻時間更新
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult UpdateReturnDate(decimal rttId, DateTime returnDate)
+        {
+            Log.Trace(CommonParam.TraceStart());
+
+            try
+            {
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                var ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId,
+                                                                                        returnDate.ToString("yyyyMMdd"),
+                                                                                        returnDate.ToString("HHmm"),
+                                                                                        null, null);
+                return Json(ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(_cp.TraceProgress(ex.ToString()));
+                return Json(-2);
+            }
+            finally
+            {
+                Log.Trace(_cp.TraceEnd());
+            }
+        }
+
         /// <summary>
         /// 外出キャンセル
         /// </summary>
@@ -462,7 +492,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 退店登録
+        /// 外出エリアコード、フロアコード取得
         /// </summary>
         /// <param name="rttId"></param>
         /// <returns></returns>
@@ -499,6 +529,96 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
 
+#if false
+        /// <summary>
+        /// 駐車エリアマスタ取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetPAreaMaster()
+        {
+            Log.Trace(CommonParam.TraceStart("GetPAreaMaster"));
+
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            List<PAreaMasterCode> pAreaMaster = null;
+
+            try
+            {
+                // トランザクション処理の開始
+                //this.Context.Start();
+
+                pAreaMaster = Context.SC9L30341.GetPAreaMaster(CommonParam);
+
+                // コミット
+                //this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+            }
+
+            return Json(pAreaMaster);
+
+        }
+#endif
         #endregion
+
+#if false
+        #region カギ、駐車エリアコード更新
+        /// <summary>
+        ///     カギ、駐車エリアコード更新
+        /// </summary>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult UpdateVehicleData(string rttId, int updateClm, string param)
+        {
+            Log.Trace(CommonParam.TraceStart("UpdateVehicleData"));
+
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+
+            try
+            {
+                // トランザクション処理の開始
+                this.Context.Start();
+
+                var ret = Context.SC9L30341.UpdateVehicleData(CommonParam, rttId, updateClm, param);
+
+                if (ret <= 0)
+                {
+                    throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                }
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                return Json(-1);
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
+                return Json(-1);
+            }
+
+            return Json(0);
+
+        }
+        
+        #endregion
+#endif
     }
 }
