@@ -60,7 +60,7 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
   var frs_min = 1 + Math.floor(initDate.getMinutes() / interval);
 
   //ドラム内容設定
-  $('#' + id + ' ul.day').empty();
+  var liDay = '';
   for (var x = 0; x < 365; x++) {
     f_Date = new Date(year, month, day + x);
     f_year = f_Date.getFullYear();
@@ -69,20 +69,23 @@ var initDatetimeDrumroll = function(id, dateTime, interval, dateRange, readOnly)
     f_date = f_year + f_month + f_day;
     if (frs_day == f_date) frs_day = x;
     if (todayYMD == f_date) {
-      $('#' + id + ' ul.day').append('<li day="' + f_date + '">今 日</li>');
+      liDay += '<li day="' + f_date + '">今 日</li>';
     } else {
-      $('#' + id + ' ul.day').append('<li day="' + f_date + '">' + f_month + '月' + f_day + '日(' + weekDayList[f_Date.getDay()] + ')</li>');
+      liDay += '<li day="' + f_date + '">' + f_month + '月' + f_day + '日(' + weekDayList[f_Date.getDay()] + ')</li>';
     }
   }
-  $('#' + id + ' ul.hour').empty();
+  $('#' + id + ' ul.day').html(liDay);
+  var liHour = '';
   for (var x = 0; x < (24*3); x++) {
-    $('#' + id + ' ul.hour').append('<li>' + ('0' + x%24).substr(-2) + '</li>');
+    liHour += '<li>' + ('0' + x % 24).substr(-2) + '</li>';
   }
-  $('#' + id + ' ul.min').empty();
+  $('#' + id + ' ul.hour').html(liHour);
   if (srk_min <= 0 || 60 < srk_min) srk_min = 10;
+  var liMin = '';
   for (var x = 0; x * srk_min < 60; x++) {
-    $('#' + id + ' ul.min').append('<li>' + ('0' + (x * srk_min)).substr(-2) + '</li>');
+    liMin += '<li>' + ('0' + (x * srk_min)).substr(-2) + '</li>';
   }
+  $('#' + id + ' ul.min').html(liMin);
 
   //ドラム初期位置
   if (frs_day < 0 || 365 < frs_day) frs_day = 0;
