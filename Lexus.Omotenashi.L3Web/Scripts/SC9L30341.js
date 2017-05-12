@@ -897,7 +897,6 @@ var app = {
 
             if (ProcessingFlg == false) {
                 // 更新処理が行われていない時
-                alert("備考が更新されました")
 
                 // 戻時間更新処理
                 ProcessingFlg = true;
@@ -1166,14 +1165,19 @@ var app = {
         //------------------------------
         ClickNote: function (self) {
 
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            // ロードパネルを出す
+            L3Common.Loading();
+
             // 詳細画面を表示する
             SC9L00248.Show($(self).closest("tr").attr("rttid"),
                            $(self).closest("tr").attr("cstmerCd"),
                            $(self).closest("tr").attr("vclCd"),
-                           function () { },      /* callBackLoadComplete */
-                           function () { },      /* callBackRegist */
-                           function () { }       /* callBackCancel */
-                            );
+                           L30341Biz.detailLoadComp,
+                           L30341Biz.detailRegist,
+                           L30341Biz.detailCancel);
         },
 
         //------------------------------
