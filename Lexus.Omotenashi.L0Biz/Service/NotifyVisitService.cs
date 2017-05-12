@@ -51,6 +51,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private const decimal NOTIFY_TUTI_ID = 2330;
 
+        /// <summary>
+        /// 入出庫区分：出庫の場合の先頭文字
+        /// </summary>
+        private const string SYUKKO_PREFIX = "2";
+
+        /// <summary>
+        /// 代車来店フラグ
+        /// </summary>
+        private const string VISIT_BY_LOANER_CAR = "1";
+
+        /// <summary>
+        /// 代車ありフラグ
+        /// </summary>
+        private const string EXISTS_LOANER_CAR = "1";
+
         #endregion
 
         #region コンストラクタ
@@ -352,8 +367,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         StringBuilder sbHikyotei = new StringBuilder();
                         // メモ
                         StringBuilder sbMem = new StringBuilder();
-                        // 代車/試乗車
-                        StringBuilder sbDaisya = new StringBuilder();
 
                         // 来店目的等の複数を文字列結合　null又は空文字又は空白の場合は結合しない
                         foreach (TVWL101TDTO value in info.PlanInfoList)
@@ -395,13 +408,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 sbMem.Append(value.MjMem);
                                 sbMem.Append(",");
                             }
-
-                            // 代車/試乗車
-                            if (!string.IsNullOrEmpty(value.MjDaisyame) || !string.IsNullOrWhiteSpace(value.MjDaisyame))
-                            {
-                                sbDaisya.Append(value.MjDaisyame);
-                                sbDaisya.Append(",");
-                            }
                         }
 
                         // 結合文字列の最後尾の"/"や","を削除
@@ -440,12 +446,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             sbMem.Remove(sbMem.Length - 1, 1);
                         }
 
-                        // 文字列の長さが0ではない場合
-                        if (sbDaisya.Length != 0)
-                        {
-                            // 代車/試乗車
-                            sbDaisya.Remove(sbDaisya.Length - 1, 1);
-                        }
+                        // 代車情報がある予約情報
+                        TVWL101TDTO loanerReservation =
+                            info.PlanInfoList.Where(plan => !string.IsNullOrWhiteSpace(plan.NoDnoseiri)) // 代車ありで絞り込み
+                                             .OrderBy(plan => plan.CdYoyaku) // 予約IDの若い順
+                                             .FirstOrDefault();
 
                         //来店目的
                         Parameter["MOKUTEKI"] = sbMokuteki.ToString();
@@ -463,8 +468,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Parameter["MEM"] = sbMem.ToString();
                         //ご用命 
                         Parameter["GOYOMEI"] = goyomei;
-                        //代車/試乗車
-                        Parameter["DAISYA"] = sbDaisya.ToString();
+
+                        if (loanerReservation == null)
+                        {
+                            // 代車来店フラグ
+                            Parameter["FGDAIRAITEN"] = string.Empty;
+                            // 代車ありフラグ
+                            Parameter["FGDAIARI"] = string.Empty;
+                            // (代車)車種
+                            Parameter["DAISYASYU"] = string.Empty;
+                            // (代車)車番   
+                            Parameter["DAISYABAN"] = string.Empty;
+                        }
+                        else
+                        {
+                            // 代車来店フラグ(代車来店の場合true)
+                            bool isVisitByLoanerCar = loanerReservation.CdNyusyukko.StartsWith(SYUKKO_PREFIX);
+
+                            // 代車来店フラグ
+                            Parameter["FGDAIRAITEN"] = isVisitByLoanerCar
+                                                            ? VISIT_BY_LOANER_CAR
+                                                            : string.Empty;
+                            // 代車ありフラグ
+                            Parameter["FGDAIARI"] = isVisitByLoanerCar
+                                                        ? string.Empty
+                                                        : EXISTS_LOANER_CAR;
+                            // (代車)車種
+                            Parameter["DAISYASYU"] = loanerReservation.MjDaisyame;
+                            // (代車)車番   
+                            Parameter["DAISYABAN"] = loanerReservation.NoDnoseiri;
+                            Parameter["DAISYABAN"] = Parameter["DAISYABAN"].PadLeft(4, '0');
+                        }
                     }
                     
                     //3-1.	iPhone（AS用)へ来店通知する
