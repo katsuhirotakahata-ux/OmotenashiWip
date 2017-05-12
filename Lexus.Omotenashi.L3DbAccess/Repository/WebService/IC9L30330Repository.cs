@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             sb.AppendLine("  AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')           ");
             sb.AppendLine("  AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')           ");
             sb.AppendLine("ORDER BY                                                                                    ");
-            sb.AppendLine("  L310T.CD_TAREA, L310T.CD_TABLENO, L310T.CD_RTT                                            ");
+            sb.AppendLine("  L310T.CD_TAREA, L310T.CD_TABLENO, L240V.KJ_SIYOM, L310T.CD_RTT, L310T.NO_RCHIP            ");
 
             cmd.CommandText = sb.ToString();
 

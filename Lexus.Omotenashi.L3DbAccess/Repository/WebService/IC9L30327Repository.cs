@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                       AND L310T.CD_TAREA    = :CD_TAREA
                       AND L310T.KB_DELETE   = :KB_DELETE
                     ORDER BY
-                      L310T.CD_RTT DESC";
+                      L240V.KJ_SIYOM, L310T.CD_RTT, L310T.NO_RCHIP";
 
                 cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :decStart AND :decEnd " : string.Empty;
 
