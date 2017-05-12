@@ -567,18 +567,25 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     foreach (var id in cdKaoTutiList)
                     {
                         var faceData = new FaceChipData();
+                        decimal cdKaotuti = 0;
+
+                        if (string.IsNullOrEmpty(id) || !decimal.TryParse(id, out cdKaotuti))
+                        {
+                            continue;
+                        }
+
                         if (isPrincipal)
                         {
                             faceData.CdCstmr = 0;
                             faceData.CdKaotoroku = 0;
-                            faceData.CdKaotuti = decimal.Parse(id);
+                            faceData.CdKaotuti = cdKaotuti;
                             faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Other;
                         }
                         else
                         {
                             faceData.CdCstmr = 0;
                             faceData.CdKaotoroku = 0;
-                            faceData.CdKaotuti = decimal.Parse(id);
+                            faceData.CdKaotuti = cdKaotuti;
                             faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal;
                             isPrincipal = true;
                         }
@@ -638,7 +645,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
 
                 resultCode = "9999";
-                message = Message[Msg.MSG20115008];
+                message = Message[Msg.MSG20115014];
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
