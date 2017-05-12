@@ -1235,7 +1235,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns></returns>
         public PushResult SendNotifyKeyOrLocationUpdate(string funcId, CommonParameter cp, decimal rtt)
         {
-            var pushId = PushNotify.ID.MEMO_UPDATE;
+            var pushId = PushNotify.ID.TENPO_OUT_UPDATE;
             var param = new Dictionary<string, string>();
             param[PushNotify.KAISYA_CD] = cp.cdKaisya;
             param[PushNotify.TENPO_CD] = cp.cdTenpo;

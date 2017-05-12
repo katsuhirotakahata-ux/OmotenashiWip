@@ -746,7 +746,7 @@ var app = {
                 else {
                     // 更新処理が行われている時
                     Common.errorLog('更新処理中');
-                    L3Common.ErrDailog("更新処理中3");
+                    L3Common.ErrDailog("更新処理中です。");
 
                     // 成功・失敗時に
                     ProcessingFlg = false;
@@ -823,7 +823,7 @@ var app = {
             else {
                 // 更新処理が行われている時
                 Common.errorLog('更新処理中');
-                L3Common.ErrDailog("更新処理中1");
+                L3Common.ErrDailog("更新処理中です。");
 
             }
         },
@@ -885,7 +885,7 @@ var app = {
             else {
                 // 更新処理が行われている時
                 Common.errorLog('更新処理中');
-                //L3Common.ErrDailog("更新処理中");
+                L3Common.ErrDailog("更新処理中です。");
 
             }
         },
@@ -908,9 +908,7 @@ var app = {
             else {
                 // 更新処理が行われている時
                 Common.errorLog('更新処理中');
-                L3Common.ErrDailog("更新処理中2");
-
-                //
+                L3Common.ErrDailog("更新処理中です。");
             }
         },
 
