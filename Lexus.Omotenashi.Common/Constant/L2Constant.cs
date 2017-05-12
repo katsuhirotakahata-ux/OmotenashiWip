@@ -418,6 +418,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 受付完了(別チップ)
                 /// </summary>
                 public static readonly string ReceptionCompleteOtherChip = "92";
+
+                /// <summary>
+                /// 代車来店
+                /// </summary>
+                public static readonly string VisitByLoanerCar = "93";
             }
 
             /// <summary>

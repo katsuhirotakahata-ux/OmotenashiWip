@@ -428,6 +428,53 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店予定ステータスが未来店のみに絞る
                         var resInfoList = resInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
+                        if (resInfoList.Count() <= 0)
+                        {
+                            // 「AC9L10102_来店予定取得（代車）」APIを実行する。
+                            resInfoListAll = l0ServiceContext.Reservation.GetReservationListDaisya(
+                                CdKaisya,
+                                CdTenpo,
+                                DateTime.Now.Date.ToString("yyyyMMdd"),
+                                NoRikush,
+                                NoSyasyu,
+                                keyNoGyotaiCd,
+                                keyNoSeiriNo);
+
+                            resInfoList = resInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
+
+                            var loanerReservation = resInfoList.Where(plan => !string.IsNullOrWhiteSpace(plan.NoDnoseiri)) // 代車ありで絞り込み
+                                                               .OrderBy(plan => plan.CdYoyaku) // 予約IDの若い順
+                                                               .FirstOrDefault();
+
+                            // ＜該当有＞
+                            if (loanerReservation != null)
+                            {
+                                var CdGeto = l2ServiceContext.IC9L20101Service.GetGetoCd(CdKaisya, CdTenpo, CdKamera);
+                                // 来店通知テーブルに登録する（履歴として代車も登録は実施する）
+                                int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                                    CdKaisya,
+                                    CdTenpo,
+                                    DdKenchi,
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    keyNoSeiriNo,
+                                    CdGeto,
+                                    KbSyasyu,
+                                    KbInOut,
+                                    CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                                    L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,       // 1:非通知対象
+                                    L2Constant.TVWL225TConst.FG_TOHO.CarIn,                      // 0:徒歩でない
+                                    L2Constant.TVWL225TConst.CD_UKEST.VisitByLoanerCar);         // 93:代車来店
+                                
+                                // 顧客車両で通知内容を書き換え
+                                notifyEntity.KjRikusim = loanerReservation.KjRikusim;
+                                notifyEntity.KbNosyasyu = loanerReservation.KbNosyasyu;
+                                notifyEntity.CdNogyotai = loanerReservation.CdNogyotai.Trim();
+                                notifyEntity.NoNoseiri = loanerReservation.NoNoseiri.Trim().PadLeft(4, '0');
+                            }
+                        }
+
                         #endregion
 
                         if (resInfoList.Count() > 0)
