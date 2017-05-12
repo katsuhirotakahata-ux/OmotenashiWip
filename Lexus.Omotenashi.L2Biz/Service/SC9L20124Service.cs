@@ -142,6 +142,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             SC9L30302Params.Add("kaisyaCd", kaisyaCd);
             SC9L30302Params.Add("tenpoCd", tenpoCd);
             SC9L30302Params.Add("rttCd", rttCd.ToString());
+            SC9L30302Params.Add("deleteKb", "1");
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4220", SC9L30302Params);
             //Watchへの通知：4260を送信します
             l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(kaisyaCd, tenpoCd, rttCd);
