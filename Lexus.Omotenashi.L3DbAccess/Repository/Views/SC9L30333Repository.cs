@@ -39,8 +39,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.FG_NEW      AS FG_NEW                          -- 新規フラグ
                     , TRIM (L240V.MJ_SYASYU)   AS MJ_SYASYU                -- 車種
                     , L240V.NO_NOSEIRI  AS NO_NOSEIRI                      -- 登録番号
-                    , L240V.CD_OUTAISC  AS CD_OUTAISC                      -- 応対SC社員コード
-                    , L224V.KJ_SYAINMEI AS KJ_SYAINMEI                     -- 応対SC社員コード
+                    , L318T_G.SC_CODE  AS CD_OUTAISC                       -- 応対SCコード
+                    , L318T_G.SC_NAME  AS KJ_SYAINMEI                      -- 応対SC社員コード
                     , CASE WHEN L240V.KJ_KYAYOBI1 IS NULL THEN TRIM (L240V.KJ_KYAYOBI2) 
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
@@ -112,10 +112,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                   AND L310T.CD_TENPO  = L301T.CD_TENPO
                   AND L310T.CD_CSTMR  = L301T.CD_CSTMR
                   AND L301T.DD_RAITEN = :NOW_DATE
-            LEFT JOIN TVWL224V L224V 
-                   ON L240V.CD_KAISYA  = L224V.CD_KAISYA
-                  AND L240V.CD_TENPO   = L224V.CD_TENPO
-                  AND L240V.CD_OUTAISC = L224V.CD_SYAIN
+            LEFT JOIN (         
+                    SELECT CD_KAISYA  
+                         , CD_TENPO   
+                         , CD_RTT     
+                         , LISTAGG(CD_SYAIN, '/') WITHIN GROUP (ORDER BY NO_SEQ) AS SC_CODE 
+                         , LISTAGG(MJ_SYAINYAKU, '/') WITHIN GROUP (ORDER BY NO_SEQ) AS SC_NAME  
+                      FROM TVWL318T                         
+                     GROUP BY CD_KAISYA , CD_TENPO ,CD_RTT  
+                      )  L318T_G  
+                   ON L240V.CD_RTT = L318T_G.CD_RTT
             LEFT JOIN TVWL306T L306T
                    ON L240V.CD_KAISYA = L306T.CD_KAISYA 
                   AND L240V.CD_VCL    = L306T.CD_VCL

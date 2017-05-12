@@ -125,10 +125,10 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    if (item.CdNyusyukko && item.MjDaisyame && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
+    if (item.CdNyusyukko == "1" || item.CdNyusyukko == "2") {
         okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
         var daisyaType = "";
-        if (item.CdNyusyukko.substr(0, 1) == "1") {
+        if (item.CdNyusyukko == "1") {
             daisyaType = "代車あり";
         } else {
             daisyaType = "代車来店";
@@ -161,12 +161,6 @@ SC9L10101.setReservationList = function(data) {
     }
     okyaku += '</div></div></div>';
     chipMain.append(okyaku);
-
-      // ご用命情報
-    if (item.MjGyme) {
-        var gyme = '<div class="chip-gyme">' + (item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
-        chipMain.append(gyme);
-    }
 
     // 車両情報
     var car = '<div class="chip-carinfo"><div class="chip-carinfo-model-box">';

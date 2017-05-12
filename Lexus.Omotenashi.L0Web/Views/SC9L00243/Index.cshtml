@@ -65,6 +65,7 @@
         // 来店者情報、呈茶情報やり取り用
         SC9L00243.jsonObj = @Html.Raw(@Model.InitJsonData)
         
+
         // ご用命、申し送り、留意事項読み込み
         SC9L00243.loadAll(SC9L00243.cstmrCd, SC9L00243.vclCd, SC9L00243.yoyakuCd, SC9L00243.rttId, SC9L00243.modeG, SC9L00243.modeT, SC9L00243.modeR);
 

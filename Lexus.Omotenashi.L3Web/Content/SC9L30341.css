@@ -129,11 +129,19 @@ tbody.scrollBody {
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table {
 	width: 100%;
+    table-layout: fixed;
 }
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr {
     width: 1828px;
+    height: 80px;
     display: block;
 }
+
+
+#chip-customer-info-board-listbox .chip-customer-info-board-list table tr.labelRow {
+    height: 63px;
+}
+
 #chip-customer-info-board-listbox .chip-customer-info-board-list table th {
 	font-size: 26px;
 	font-weight: normal;
@@ -146,20 +154,61 @@ tbody.scrollBody {
 	font-weight: normal;
 	color: #000;
 	background: #f5f5f5;
-	padding: 16px 0 9px 30px;
+	padding: 0 0 0 30px;
+    vertical-align: middle;
 }
+
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) td{ background: #ebebeb;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .returntime{ width: 230px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 265px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .responsibleperson{ width: 205px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .model{ width: 235px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 395px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 285px;}
-#chip-customer-info-board-listbox .chip-customer-info-board-list table .workingcondition{ width: 194px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .disptimes { width: 150px; max-width: 150px; min-height: 80px; max-height: 80px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 255px; max-width: 255px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .responsibleperson{ width: 120px; max-width: 120px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .model{ width: 160px; max-width: 160px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .number{ width: 260px; max-width: 260px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .purpose{ width: 190px; max-width: 190px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .workingcondition{ width: 160px; max-width: 160px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .keypass{ width: 85px; max-width: 85px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .locationinfo{ width: 130px; max-width: 130px;}
+#chip-customer-info-board-listbox .chip-customer-info-board-list table .note{ width: 299px; max-width: 299px;}
 
 #chip-customer-info-board-listbox .chip-customer-info-board-list table td.DispTien {
     color : #f8b500;
     text-shadow: 1px 1px 1px #888;
+}
+
+.disptimes .kentitime, .disptimes .returntime {
+    width: 120px;
+    line-height: 1.2em;
+    min-height: 30px;
+    margin-top: 5px;
+    float: left;
+}
+.disptimes .returntime {
+    cursor:pointer;
+}
+
+.keypass input[type = "checkbox"]{
+    height: 30px;
+    width:  30px;
+}
+
+.locationinfo select {
+    width: 100%;
+    font-size: 24px;
+    border-radius: 7px;
+    border-width: 0px;
+}
+
+.note .noteText {
+    height: 60px;
+    width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    line-height: 1em;
+    font-size: 0.6em;
+    cursor: pointer;
+    word-break:break-all;
+    overflow: hidden;
 }
 
 .select {
@@ -176,27 +225,6 @@ tbody.scrollBody {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
-.Ellipsis_name {
-    max-width: 265px;
-}
-
-.Ellipsis_responsibleperson {
-    max-width: 205px;
-}
-
-.Ellipsis_model {
-    max-width: 235px;
-}
-
-.Ellipsis_number {
-    max-width: 395px;
-}
-
-.Ellipsis_purpose {
-    max-width: 285px;
-}
-
 
 #chip-customer-info-board-box02 #detailsbox-btn {
     width: 974px;
@@ -360,4 +388,13 @@ tbody.scrollBody {
 
 .L3-dialog-frame .ui-button .ui-icon {
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}
+
+.timeDlg.ui-dialog .ui-dialog-title {
+    padding-left: 0px;
+    background-image: none;
+}
+
+.dispNone {
+    display: none !important;
 }

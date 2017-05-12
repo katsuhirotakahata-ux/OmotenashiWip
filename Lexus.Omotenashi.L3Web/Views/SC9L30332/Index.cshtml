@@ -1,29 +1,29 @@
-﻿
-@model Lexus.Omotenashi.L3Biz.Models.SC9L30332Model
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30332Model
 
 @{
     ViewBag.Title = "Customer Info Board";
+    ViewBag.isEnableMemo = true;
     Layout = "~/Views/Shared/_SC9L30336.cshtml";   // タブ
 }
 
 @section css {
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/SC9L00243")
-    @Styles.Render("~/Content/SC9L30336")
+    @Styles.Render("~/Content/SC9L00248")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30332")
     <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/ScStaffChip.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30339.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30337_2.css")" />
 }
 
 @section scripts {
-    @Scripts.Render("~/bundles/SC9L30336")
     @Scripts.Render("~/bundles/SC9L30337")
     @Scripts.Render("~/bundles/SC9L30332")
-    @Scripts.Render("~/bundles/SC9L00243") 
+    @Scripts.Render("~/bundles/SC9L00243")
+    @Scripts.Render("~/bundles/SC9L00248")
 
-    @Scripts.Render("~/bundles/jqueryui")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
 
@@ -43,10 +43,14 @@
         L30332Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")';     // スタッフ在店登録
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
 
+        /* メモ入力 */
+        SC9L00248.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00248")')
+
         /* 取得アクション */
         L30332Model.Setting.Action.GetAllCstmr = '@Url.Action("GetAllCstmrInfo")',
         L30332Model.Setting.Action.GetTFloorCstmr = '@Url.Action("GetTFloorCstmrInfo")',
         L30332Model.Setting.Action.GetRttCstmr = '@Url.Action("GetRttCstmrInfo")',
+        L30332Model.Setting.Action.GetRttCstmrFloor = '@Url.Action("GetRttCstmrInfoFloor")',
         L30332Model.Setting.Action.GetChipCstmr = '@Url.Action("GetChipCstmrInfo")',
         L30332Model.Setting.Action.GetSc = '@Url.Action("GetScInfo")',
         L30332Model.Setting.Action.GetCompanionData = '@Url.Action("GetCompanionData")';
@@ -62,6 +66,8 @@
         L30332Model.Setting.Action.SetMergeChip = '@Url.Action("SetMergeChip")';
         L30332Model.Setting.Action.SetTeicyaResponce = '@Url.Action("SetTeicyaResponce")';
         L30332Model.Setting.Action.SetCancelWash = '@Url.Action("SetCancelWash")';
+        L30332Model.Setting.Action.SetDeleteMemo = '@Url.Action("SetDeleteMemo")';
+        L30332Model.Setting.Action.SetScStatus = '@Url.Action("SetScStatus")';
 
         /* エラーメッセージ */
         L30332Model.ErrMsg[0] = "お客様情報の取得に失敗しました";
@@ -74,9 +80,11 @@
         L30332Model.ErrMsg[7] = "コピーチップの作成に失敗しました";
         L30332Model.ErrMsg[8] = "チップの統合に失敗しました";
         L30332Model.ErrMsg[9] = "再呈茶応答に失敗しました";
+        L30332Model.ErrMsg[10] = "ＳＣのステータスの更新に失敗しました";
 
         /* タブ更新用 */
-        L30336Model.ActionPath = '@Url.Action("GetTab", "SC9L30336")'
+        L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
+        L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'
     </script>
 }
 
@@ -88,6 +96,7 @@
         bool initFlg = false;                    // 初期エリア作成フラグ
         int eightAreaIdx = 0;
         string selTFloor = "";                   // 表示するフロア
+        int outBtnAreaIdx = 1;                   // 外出ボタンを表示するフロア
 
         if (Model.Layout.Count > 0)
         {      // レイアウト設定
@@ -149,20 +158,24 @@
                 if (selTFloor == Model.tFloor[j].cdTFloor) { break; }
             }
             
-            <!-- フロアエリア情報 -->
-            <div id="TFloor_@Model.tFloor[j].cdTFloor" 
+        <!-- フロアエリア情報 -->
+        <div id="TFloor_@Model.tFloor[j].cdTFloor" 
                 class="TFloorArea"   
                 data-tFloor ="@Model.tFloor[j].cdTFloor"
                 data-tArea="@Model.tFloor[j].cdTArea"
+                data-Area-first="@((Model.IsOutArea == "0" && outBtnAreaIdx == i) ? "true" : "false")" 
                 data-Area-last="false" 
                 data-kbtFloor="@Model.tFloor[j].kbTFloor" 
                 data-floor-cnt="@cnt"
-                style="width:@sWidth">
-                <div class="TFloorAreaBody">
-                    <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
+                style="width:@sWidth;">
+            <div class="TFloorAreaBody" style="width: @(iWidth)px;">
+                <div id="TFloorChipHead_@Model.tFloor[j].cdTFloor" class="TFloorHeader">@Model.tFloor[j].mjTFloor</div>
+                <div class="floor-wrap" style="width: @(iWidth)px;">
                     <div id="TFloorChip_@Model.tFloor[j].cdTFloor" 
-                        data-tFloor ="@Model.tFloor[j].cdTFloor" 
-                        class="TFloorChipArea"></div>
+                            data-tFloor ="@Model.tFloor[j].cdTFloor" 
+                            class="TFloorChipArea"
+                            style="@((Model.IsOutArea == "0" && outBtnAreaIdx == i) ? "height: auto;" : "") width: @(iWidth + 17)px;">
+                    </div>
                     <div data-tfloor ="@Model.tFloor[j].cdTFloor" class="scrollArrowUp" style="display:none;">
                         <img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
                     </div>
@@ -171,6 +184,19 @@
                     </div>
                 </div>
             </div>
+            @if (outBtnAreaIdx == i && Model.IsOutArea == "0")
+            {        
+            <div id="btnOutArea"
+                 data-tfloor="@Model.OutArea.cdTFloor"
+                 data-tarea="@Model.OutArea.cdTArea"
+                 class="OutArea btn-area"
+                 style='background: url("@Url.Content("~/Image/SC9L30332/button_green1.png")") no-repeat; background-size: 100% 100%;'>
+                <img class="btn-img" draggable="false" src="~/Image/SC9L30332/Gaishutsu1.png" />
+                <div class="btn-title">外出</div>
+            </div>
+            }
+            
+        </div>
             selTFloor = Model.Layout[i].cdTFloor;
             cnt = 1;
         }
@@ -197,65 +223,45 @@
             class="TFloorArea TFloor8" 
             data-tFloor ="@cdtFloor" 
             data-tArea="@tArea" 
+            data-Area-first="false" 
             data-Area-last="true" 
             data-kbtFloor="@kbtFloor"
             data-maxchipcnt="7"
-            data-floor-cnt="1"
-            >
+            data-floor-cnt="1">
+           <div class="TFloorAreaBody8">
+               <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
+               <div class="floor-wrap" style="width: 225px;">
+                   <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style="height: auto;"></div>
+                   <div class="scrollArrowUp" data-tFloor ="@cdtFloor">
+                       <img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
+                   </div>
+                   <div class="scrollArrowDown scrollArrowDown8" data-tFloor ="@cdtFloor">
+                       <img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
+                   </div>
+               </div>
+           </div>
 
-            <div class="TFloorArea8" style="height:@((Model.IsOutArea == "1") ? "81%;" : "61%;")">
-                <div class="TFloorAreaBody8" style="top:@((Model.IsOutArea == "1") ? "11px;" : "8px;")">
-                    <div id="TFloorChipHead_@cdtFloor" class="TFloorHeader">@mjtFloor</div>
-                    <div id="TFloorChip_@cdtFloor" data-tFloor ="@cdtFloor" data-tArea="@tArea" class="TFloorChipArea" style="height:@((Model.IsOutArea == "1") ? "680px;" : "498px;")"></div>
-                    <div class="scrollArrowUp" data-tFloor ="@cdtFloor"><img class="ImgArrowUp" draggable="false" src="~/Image/UpArrow2.png"></div>
-                    <div class="scrollArrowDown scrollArrowDown8" data-tFloor ="@cdtFloor"><img class="ImgArrowDown" draggable="false" src="~/Image/DownArrow2.png"></div>
-                </div>
+            <div id="btnTaiten" class="TaitenArea btn-area" style='background: url("@Url.Content("/Image/SC9L30332/button_blue1.png")") no-repeat; background-size: 100% 100%;'>
+                <img class="btn-img" draggable="false" src="~/Image/SC9L30332/Taiten1.png" />
+                <div class="btn-title">退店</div>
             </div>
-
-            @{
-            <div id="btnOutArea"
-                 data-tfloor="@Model.OutArea.cdTFloor"
-                 data-tarea="@Model.OutArea.cdTArea"
-                 class="OutArea"
-                 style=" display:@((Model.IsOutArea == "1") ? "none;" : "bolck;")">
-                <div class="BtnOutArea">
-                    <div class="BtnOutArea_Title">外出</div>
-
-                    <div>
-                        <img class="BtnOutArea_img" draggable="false" src="~/Image/SC9L30332/Gaishutsu1.png"/>
-                    </div>
-                    <img class="BtnOutArea_bkimg" draggable="false" src="~/Image/SC9L30332/button_green1.png"/>
-                </div>
-            </div>
-                
-            <div id="btnTaiten" class="TaitenArea">
-                <div class="BtnTaiten">
-                    <div class="BtnTaiten_Title">退店</div>
-
-                    <div>
-                        <img class="BtnTaiten_img" draggable="false" src="~/Image/SC9L30332/Taiten1.png"/>
-                    </div>
-                    <img class="BtnTaiten_bkimg" draggable="false" src="~/Image/SC9L30332/button_blue1.png"/>
-                </div>
-            </div>
-                }
         </div>
         
         <!-- SCエリア -->
-        <div  
-            class="SCArea"  style="width:240px;" >
+        <div class="SCArea" style="width: 240px;">
             <div class="SCAreaBody">
                 <div id="ScAreaList" class="SCChipArea"></div>
-                <div class="ScScrollUp" style="display:none;">
+                <div class="ScScrollUp" style="display: none;">
                     <img class="ScImgArrowUp" draggable="false" src="~/Image/UpArrow2.png">
                 </div>
-                <div class="ScScrollDown" style="display:none;">
+                <div class="ScScrollDown" style="display: none;">
                     <img class="ScImgArrowDown" draggable="false" src="~/Image/DownArrow2.png">
                 </div>
             </div>
         </div>
         
-        }
+    }
+</div>
 
 <div id="L30332-confirm-dialog" style="display: none; z-index: 999;">
     <p>コピーチップを統合しますか？</p>
