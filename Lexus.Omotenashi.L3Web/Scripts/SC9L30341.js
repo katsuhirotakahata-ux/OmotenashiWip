@@ -1126,7 +1126,11 @@ var app = {
                                 }
                             });
                         },
-                        function () { return; },
+                        function () {
+                            // 処理中パネル非表示 
+                            L3Common.LoadComplete();
+                            return;
+                        },
                         true
                     );
                 }
