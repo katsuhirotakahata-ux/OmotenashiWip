@@ -608,6 +608,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
+                // AC9L30331_顧客情報更新通知：SendNotifyRestoreCustomerInfoメソッドを実施する
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
+
                 // Push通知処理
                 if (isPushFace && isPushPurpose)
                 {
@@ -831,6 +834,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
+                    // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipDelete);
                 }
@@ -903,6 +909,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
+
+                    // AC9L30331_顧客情報更新通知：SendNotifyRestoreCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipDeleteCancel);
