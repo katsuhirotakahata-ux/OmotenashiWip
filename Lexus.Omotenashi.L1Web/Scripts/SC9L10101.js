@@ -125,7 +125,7 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    if (item.CdNyusyukko && item.MjDaisyame && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
+    if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
         okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
         var daisyaType = "";
         if (item.CdNyusyukko.substr(0, 1) == "1") {
