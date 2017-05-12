@@ -75,7 +75,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030, 2040, 2330,
                   3460,
-                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4240, 4270, 4360],
+                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4200, 4220, 4240, 4270, 4360],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -388,6 +388,29 @@ var L30332Const;
 
         },
 
+        // チップ情報を更新する        
+        TchipRefresh: function (tchipData) {
+
+            var tFloor = tchipData.getAttribute('data-tFloor');
+            var tFloorChipArea = L30332.GetTFloorChipId(tFloor);
+
+            // 該当フロアがなければ処理しない
+            if (tFloorChipArea.length == 0) {
+                return;
+            }
+
+            var chipcnt = 0;
+            // チップを更新する
+            $(tchipData).find(".L30337-divChip").each(function (index, elm) {
+                var chip = L30332.GetChipElementChip(this.getAttribute('data-id'), this.getAttribute('data-chip-no'));
+                if (chip.length > 0) {
+                    chip.prop('outerHTML', this.outerHTML)
+                    var chip = L30332.GetChipElementChip(this.getAttribute('data-id'), this.getAttribute('data-chip-no'));    // HTMLが書き変えられたので要素を取り直す
+                    L30337.resetChipEvent()
+                }
+            });
+        },
+
         // フロアの調整
         AdjustChip: function (tfloor) {
             // chipの調整を切替
@@ -601,6 +624,25 @@ var L30332Const;
                         for (var i = 0; i < targetTFloor.length ; i++) {
                             // フロアを更新
                             L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
+                        }
+                        break;
+                    case 4200:  // 来店通知の削除通知
+                    case 4220:  // 来店通知の非通知通知
+                        var rtt = elm.para.rttCd;
+                        var kb = elm.para.deleteKb;
+                        if (L30332Biz.isNullOrEmpty(rtt) == true || L30332Biz.isNullOrEmpty(kb) == true) {
+                            return;
+                        }
+
+                        if (kb == "1") {
+                            // 来店通知の削除/来店通知の非通知
+                                // メインチップ
+                                $.each(L30332.GetChipElementRtt(rtt), function (index, elm) {
+                                    L30332.delChip(rtt, elm.getAttribute('data-chip-no'));
+                                });
+                        } else {
+                            // 来店通知の削除取消/来店通知の非通知取消
+                            L30332Biz.GetAllCstmrInfo();
                         }
                         break;
                     case 4270:  // 作業報告通知
