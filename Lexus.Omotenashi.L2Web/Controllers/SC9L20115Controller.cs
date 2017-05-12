@@ -87,8 +87,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> FacePictureNonNotify = new Dictionary<string, string>()
             {
-                {"SC9L20115","2270"},
-                {"StoreManagement","4220"}
+                {"SC9L20115","2270"}
             };
 
             /// <summary>
