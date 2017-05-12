@@ -724,24 +724,32 @@ function DragVisitChip(raitenTutiId, cameraCode) {
 
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
 
-        if (data.ResultCode != "0") {
-            // 異常終了時
-            ShowMessage(data.Message);
-        } else {
+        var isRefresh = false;
+        if (data.ResultCode == "0") {
+            isRefresh = true;
             // 目的追加の場合
             if (selectVisitPurposeList.length > 0) {
                 SC9L20115.AddPurposeAddChips(raitenTutiId);
             }
+        } else {
+            if (data.ResultCode == "9999") {
+                isRefresh = true;
+            }
+
+            // 異常終了時
+            ShowMessage(data.Message);
         }
 
-        // 顔エリア更新
-        ReloadFaceArea(false);
+        if (isRefresh) {
+            // 顔エリア更新
+            ReloadFaceArea(false);
 
-        // 来店エリア更新
-        ReloadChipArea("", false, false);
+            // 来店エリア更新
+            ReloadChipArea("", false, false);
 
-        // チップの選択状態解除
-        InitSelectChips();
+            // チップの選択状態解除
+            InitSelectChips();
+        }
     });
 }
 
