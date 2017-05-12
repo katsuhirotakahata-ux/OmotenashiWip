@@ -514,5 +514,62 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("0", model.KbExtecare);
             Assert.AreEqual("0", model.KbExtvip);
         }
+
+        [TestMethod]
+        public void GetReservationListDaisya01()
+        {
+            string kaisyaCd = "02";
+            string tenpoCd = "108";
+            string yoyakuDt = "20170512";
+            string rikusiMe = "岡崎";
+            string syasyuKb = "301";
+            string gyotaiCd = "ﾑ";
+            string seiriNo = "1400";
+
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationListDaisya(kaisyaCd, tenpoCd, yoyakuDt, rikusiMe, syasyuKb, gyotaiCd, seiriNo);
+
+            Assert.AreEqual(2, models.Count);
+            ReservationModel model = models[0];
+            Assert.AreEqual("02", model.CdKaisya);
+            Assert.AreEqual("108", model.CdTenpo);
+            Assert.AreEqual("20170512", model.DtYoyaku);
+            Assert.AreEqual("0930", model.TmYotei);
+            Assert.AreEqual("ﾔﾏｼﾀ", model.KnOkyakuse);
+            Assert.AreEqual("ﾀﾞｲｷｭｳ", model.KnOkyakume);
+            Assert.AreEqual("山下　第九", model.KjOkyakum1);
+            Assert.AreEqual("名古屋", model.KjRikusim);
+            Assert.AreEqual("300", model.KbNosyasyu);
+            Assert.AreEqual("ﾔ  ", model.CdNogyotai);
+            Assert.AreEqual("1239", model.NoNoseiri);
+            Assert.AreEqual("SL", model.MjSyamei);
+            Assert.AreEqual("灰", model.KjColor);
+            Assert.AreEqual("018 ", model.CdColor);
+            Assert.AreEqual("車検", model.MjMokua);
+            Assert.AreEqual("車検", model.MjMokup);
+            Assert.AreEqual("24", model.CdNyushukko);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("0", model.KbExtecare);
+
+            ReservationModel model1 = models[1];
+            Assert.AreEqual("02", model1.CdKaisya);
+            Assert.AreEqual("108", model1.CdTenpo);
+            Assert.AreEqual("20170512", model1.DtYoyaku);
+            Assert.AreEqual("0930", model1.TmYotei);
+            Assert.AreEqual("ﾔﾏｼﾀ", model1.KnOkyakuse);
+            Assert.AreEqual("ﾀﾞｲｷｭｳ", model1.KnOkyakume);
+            Assert.AreEqual("山下　第九", model1.KjOkyakum1);
+            Assert.AreEqual("名古屋", model1.KjRikusim);
+            Assert.AreEqual("300", model1.KbNosyasyu);
+            Assert.AreEqual("ﾔ  ", model1.CdNogyotai);
+            Assert.AreEqual("1239", model1.NoNoseiri);
+            Assert.AreEqual("SL", model1.MjSyamei);
+            Assert.AreEqual("灰", model1.KjColor);
+            Assert.AreEqual("018 ", model1.CdColor);
+            Assert.AreEqual("試乗車", model1.MjMokua);
+            Assert.AreEqual("試乗車", model1.MjMokup);
+            Assert.AreEqual("0", model1.KbExtbirth);
+            Assert.AreEqual("0", model1.KbExtecare);
+        }
     }
 }
