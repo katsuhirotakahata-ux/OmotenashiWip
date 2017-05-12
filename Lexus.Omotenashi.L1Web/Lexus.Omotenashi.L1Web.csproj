@@ -31,7 +31,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
@@ -354,6 +354,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg006.png">
       <Link>Image\pop_bg006.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
+      <Link>Image\pop_bg010.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>
@@ -365,6 +368,24 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_off.png">
+      <Link>Image\tab_btn01_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_on.png">
+      <Link>Image\tab_btn01_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_off.png">
+      <Link>Image\tab_btn02_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_on.png">
+      <Link>Image\tab_btn02_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_off.png">
+      <Link>Image\tab_btn03_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_on.png">
+      <Link>Image\tab_btn03_on.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\todo.png">
       <Link>Image\todo.png</Link>
@@ -554,12 +575,16 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00230.cshtml">
       <Link>Views\Shared\_OC9L00230.cshtml</Link>
     </Content>
+    <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\arrow.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendar.png" />
     <Content Include="Image\ChipIcon01.png" />
+    <Content Include="Image\chipList_active.jpg" />
+    <Content Include="Image\Common\close_button2.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
     <Content Include="Image\graphHeader.png" />
@@ -583,6 +608,7 @@
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
+    <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\jquery.validate.js" />

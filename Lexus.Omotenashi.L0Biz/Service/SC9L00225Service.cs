@@ -127,20 +127,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusimKj">登録ＮＯ陸支名称く氏</param>
-        /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
-        /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
         /// <param name="KnOkyakuse">お客様カナ姓</param>
         /// <param name="KnOkyakume">お客様カナ名</param>
         /// <param name="KjOkyakum">お客さま名漢字</param>
         /// <param name="NoTel">電話番号</param>
-        /// <param name="CdDcstmr">基幹顧客ID</param>
         /// <param name="mode"></param>
+        /// <param name="NoSaysyu">車種名</param>
+        /// <param name="CdTantoSc">担当SCコード</param>
         /// <param name="OutCdVcl">おもてなし車両の車両ID</param>
         /// <param name="OutCdCstmr">おもてなし顧客の顧客ID</param>
         /// <returns></returns>
-        public string CreateVclAndCustFromNew(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel, string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
+        public string CreateVclAndCustFromNew(string kaisyaCd, string tenpoCd, string userId, string noSeiriNo, string KnOkyakuse
+            , string KnOkyakume, string NoTel, string flgToho, string mode, string NoSaysyu, string CdTantoSc
+            , ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {
 
             TVWL010TDTO customerEntity = null;
@@ -197,6 +197,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKsnkino = ProgramId
             };
 
+            // 担当SCが選択されている場合のみ登録
+            if (!string.IsNullOrWhiteSpace(CdTantoSc))
+            {
+                customerEntity.CdStafften = tenpoCd;
+                customerEntity.CdStaff = CdTantoSc;
+            }
+
             // おもてなし車両基本を作成
             // 車両ID新規採番
             var CdVcl = this.ServiceContext.NotifyVisitService.GetVclCd();
@@ -218,6 +225,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
                 NoNoseiri = keyNoSeiriNo,
+                MjSyamei = NoSaysyu,
                 KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns,
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
@@ -233,7 +241,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdVcl = CdVcl,
                 CdCstmr = CdCstmr,
                 CdKanrencstmr = CdCstmr,
-                KbZokugara = "0",
+                KbZokugara = L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal,
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
                 CdSksisya = userId,
@@ -262,15 +270,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdKaisya = kaisyaCd,
                 CdTenpo = tenpoCd,
                 DtKenti = DateTime.Now,
-                KjRikusim = rikusimKj,
-                KbNosyasyu = noSyasyuKb,
-                CdNogyotai = noGyotaiCd,
+                KjRikusim = string.Empty,
+                KbNosyasyu = string.Empty,
+                CdNogyotai = string.Empty,
                 NoNoseiri = keyNoSeiriNo,
-                CdGcamera = visitPurposeSel,
+                CdGcamera = string.Empty,
                 KbSyasyu = null,
                 MjVclpicnm = null,
                 KbInout = null,
-                KbRtt = "0"
+                KbRtt = L2Constant.TVWL225TConst.KB_RTT.NotificationTarget
             };
 
             var resultCode = "0";
@@ -281,8 +289,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Notification = notifyEntity,
                     VehicleInfo = carEntity,
                     CustomerInfo = customerEntity,
-                    FgToho = flgToho ?? "0",
-                    FgSraiten = "0",
+                    FgToho = flgToho ?? L2Constant.TVWL225TConst.FG_TOHO.CarIn,
+                    FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.FirstVisit,
                     DtZraiten = null,
                     TutiIds = new string[] { "2110", "4200" }
                 });
@@ -417,7 +425,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
                 carEntity.KjRikusim = rikusimKj;
                 carEntity.CdNogyotaid = noGyotaiCd;
-                carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
+                carEntity.MjColor = ChangeUtility.ChangeColorName(kaisyaCd, carEntity.MjColor);
                 carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Kikan;
                 //車両情報を保持
                 carEntity.DtSakusei = DateTime.Now;
@@ -486,7 +494,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     renkeiEntity.CdVcl = (decimal)carEntity.CdVcl;
                     renkeiEntity.CdCstmr = (decimal)carEntity.CdCstmr;
                     renkeiEntity.CdKanrencstmr = (decimal)carEntity.CdCstmr;
-                    renkeiEntity.KbZokugara = "0";
+                    renkeiEntity.KbZokugara = L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal;
                     renkeiEntity.DtSakusei = DateTime.Now;
                     renkeiEntity.DtKosin = DateTime.Now;
                     renkeiEntity.CdSksisya = userId;
@@ -497,7 +505,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 OutCdCstmr = customerEntity.CdCstmr;
                 OutCdVcl = carEntity.CdVcl;
-                var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                //var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(
+                     customerEntity
+                   , carEntity
+                   , (dtOmtns == null || dtOmtns.Rows.Count == 0) ? renkeiEntity : null);  //おもてなしで検索できていれば関連性は作らない
+
             }
             else
             {
@@ -515,7 +528,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //使用者登録
             if (dtAi21j != null && !string.IsNullOrEmpty(customerEntity.CdDcstmr))
             {
-                var result = this.ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(carEntity.CdKaisya, carEntity.CdVcl.Value, carEntity.CdCstmr.Value, customerEntity.CdDcstmr, carEntity.CdNorikusi, carEntity.KbNosyasyu, carEntity.CdNogyotai, carEntity.NoNoseiri, customerEntity.KjOkyakum1, customerEntity.KjOkyakum2, customerEntity.MjSiyosya);
+                var result = this.ServiceContext.OmotenashiKokyakuService.CreateUpdateSiyosya(
+                    carEntity.CdKaisya
+                    , carEntity.CdVcl.Value
+                    , carEntity.CdCstmr.Value
+                    , customerEntity.CdDcstmr
+                    , carEntity.CdNorikusi
+                    , carEntity.KbNosyasyu
+                    , carEntity.CdNogyotai
+                    , carEntity.NoNoseiri
+                    , customerEntity.KjOkyakum1
+                    , customerEntity.KjOkyakum2
+                    , customerEntity.MjSiyosya);
             }
 
             //お客様属性取得呼び出し
@@ -539,7 +563,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbSyasyu = null,
                 MjVclpicnm = null,
                 KbInout = null,
-                KbRtt = "0"
+                KbRtt = L2Constant.TVWL225TConst.KB_RTT.NotificationTarget
             };
 
             // 予約情報の取得
@@ -590,10 +614,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null))
                 //{
 
-                    // AF対応：未来店で予約時間(昇順)、目的(昇順）の1件目を予約とする
-                    var item = resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki).First();
+                // AF対応：未来店で予約時間(昇順)、目的(昇順）を予約とする
+                var resInfoListSorted = resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null).OrderBy(a => a.TmYotei).ThenBy(a => a.CdMokuteki);
 
-                    // 予定リストテーブルEntityを生成
+                // 先頭の予約データを取り出し
+                var firstItem = resInfoListSorted.First();
+
+                // 予約時間が同じである複数来店目的の予約リスト作成
+                var resInfoFirstGroup = resInfoListSorted.Where(model => model.TmYotei == firstItem.TmYotei);
+
+                // 予定リストテーブルEntityを生成
+                foreach (ReservationModel item in resInfoFirstGroup)
+                {
                     reservationEntityList.Add(new TVWL101TDTO()
                     {
                         CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
@@ -643,6 +675,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         DdSgyoed = item.DdSgyoed,
                         TmSgyoed = item.TmSgyoed
                     });
+                }
                 //}
                 
             }
@@ -656,8 +689,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     VehicleInfo = carEntity,
                     CustomerInfo = customerEntity,
                     PlanInfoList = reservationEntityList,
-                    FgToho = flgToho ?? "0",
-                    FgSraiten = "0",
+                    FgToho = flgToho ?? L2Constant.TVWL225TConst.FG_TOHO.CarIn,
+                    FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.FirstVisit,
                     DtZraiten = null,
                     TutiIds = new string[] { "2110", "4200" }
                 });

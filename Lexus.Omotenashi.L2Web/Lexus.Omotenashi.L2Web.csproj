@@ -31,7 +31,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
@@ -161,6 +161,7 @@
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Controllers\SC9L20145Controller.cs" />
     <Compile Include="Controllers\SC9L20117Controller.cs" />
+    <Compile Include="Controllers\SC9L20218Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -513,6 +514,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg009.png">
       <Link>Image\pop_bg009.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg010.png">
+      <Link>Image\pop_bg010.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg_info.png">
       <Link>Image\pop_bg_info.png</Link>
     </Content>
@@ -527,6 +531,24 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_off.png">
+      <Link>Image\tab_btn01_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn01_on.png">
+      <Link>Image\tab_btn01_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_off.png">
+      <Link>Image\tab_btn02_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn02_on.png">
+      <Link>Image\tab_btn02_on.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_off.png">
+      <Link>Image\tab_btn03_off.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\tab_btn03_on.png">
+      <Link>Image\tab_btn03_on.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\textbox_tea_active.png">
       <Link>Image\textbox_tea_active.png</Link>
@@ -640,6 +662,7 @@
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
     <Content Include="Content\SC9L20145.css" />
+    <Content Include="Content\SC9L20218.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -686,6 +709,7 @@
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
+    <Content Include="Image\SC9L20218\button_yellow.png" />
     <Content Include="Image\Common\ChipIcon03.png" />
     <Content Include="Image\Common\closebtn.png" />
     <Content Include="Image\Common\Facebook.png" />
@@ -746,6 +770,10 @@
     <Content Include="Image\SC9L20115\hituchi.png" />
     <Content Include="Image\SC9L20115\hituchiDisable.png" />
     <Content Include="Image\SC9L20115\hurryup.png" />
+    <Content Include="Image\SC9L20115\ico_lounge1.png" />
+    <Content Include="Image\SC9L20115\ico_lounge2.png" />
+    <Content Include="Image\SC9L20115\ico_lounge3.png" />
+    <Content Include="Image\SC9L20115\ico_lounge4.png" />
     <Content Include="Image\SC9L20115\infoicon.png" />
     <Content Include="Image\SC9L20115\infoIconBirthday.png" />
     <Content Include="Image\SC9L20115\infoIconBirthday_s2.png" />
@@ -757,6 +785,7 @@
     <Content Include="Image\SC9L20115\infoIconTodo.png" />
     <Content Include="Image\SC9L20115\infoIconToku.png" />
     <Content Include="Image\SC9L20115\infoicon_s2.png" />
+    <Content Include="Image\SC9L20115\inStoreInfoAndonBox.png" />
     <Content Include="Image\SC9L20115\MenuList.png" />
     <Content Include="Image\SC9L20115\newNotified.png" />
     <Content Include="Image\SC9L20115\NonNotifyList.png" />
@@ -821,6 +850,13 @@
     <Content Include="Image\SC9L20115\ChipIcon01.png" />
     <Content Include="Image\SC9L20115\ChipIcon02.png" />
     <Content Include="Image\SC9L20115\SettingIcon.png" />
+    <Content Include="Image\SC9L20218\pop.png" />
+    <Content Include="Image\SC9L20218\scheduleBox.png" />
+    <Content Include="Image\SC9L20218\scheduleNumber.png" />
+    <Content Include="Image\SC9L20218\search.png" />
+    <Content Include="Image\SC9L20218\ttl_pop.png" />
+    <Content Include="Image\SC9L20218\ttl_pop_red.png" />
+    <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
     </Content>
@@ -929,6 +965,7 @@
     <Content Include="Scripts\jquery-ui-1.12.1.js" />
     <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
     <Content Include="Scripts\jquery.cookie.js" />
+    <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
     <Content Include="Scripts\jquery.multisortable.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
@@ -943,6 +980,7 @@
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Scripts\SC9L20117PopUp.js" />
     <Content Include="Scripts\SC9L20145.js" />
+    <Content Include="Scripts\SC9L20218.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
     <Content Include="Views\SC9L20115\_FacePopup.cshtml" />
@@ -998,6 +1036,10 @@
     </Content>
     <Content Include="Views\SC9L20117\Index.cshtml" />
     <Content Include="Views\SC9L20117\Detail.cshtml" />
+    <Content Include="Views\SC9L20115\_InStoreInfoAndonArea.cshtml" />
+    <Content Include="Views\SC9L20218\Index.cshtml" />
+    <Content Include="Views\SC9L20218\_Detail.cshtml" />
+    <Content Include="Views\SC9L20218\_Andon.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

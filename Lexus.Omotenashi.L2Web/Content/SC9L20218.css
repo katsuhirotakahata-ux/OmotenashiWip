@@ -1,0 +1,730 @@
+﻿/*--------------------------------------------------
+  洗車一覧ボードで利用するスタイル
+---------------------------------------------------*/
+
+
+
+body {
+  background-color: #000;
+  background-image: url(../image/background1.png);
+  background-repeat: no-repeat;
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
+  cursor: default;
+}
+
+.popupMain {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.page-header {
+  background: transparent;
+  height: 160px;
+  width: 1850px;
+  margin-top: 10px;
+  margin-left: 10px;
+  position: relative;
+}
+
+.page-header-title {
+  float: left;
+  display: inline-block;
+  padding: 0;
+  width: 360px;
+}
+
+.page-header-title-logo {
+  cursor: pointer;
+  margin-left: 0;
+  margin-top: 5.5px;
+  width: 312px;
+  height: 45px;
+}
+
+.SC9L20218-menu {
+  background-color: none;
+  border: none;
+  display: none;
+  list-style: none;
+  position: absolute;
+  top: 59px;
+  width: 500px;
+  z-index: 9000;
+}
+
+  .SC9L20218-menu li {
+    height: 80px;
+    padding: 0;
+    width: 500px;
+  }
+
+  .SC9L20218-menu li a {
+    background-color: #f5f5f5;
+    color:  #000000;
+    font-size:  35px;
+    font-weight: bold;
+    text-align:  left;
+    transform:  scaleX(1.0061);
+    display: inline-block;
+    height: 100%;
+    margin: 0;
+    padding: 17.5px;
+    text-decoration: none;
+    width: 100%;
+  }
+
+  .SC9L20218-menu li:nth-child(2n) a {
+    background-color: #ebebeb;
+  }
+
+  .SC9L20218-menu li a:hover {
+    background-color:  rgb(189, 220, 248);
+    text-decoration: none;
+  }
+
+#SC9L20218-menu-overlay {
+  background-color: rgba(0,0,0,0.15);
+  height: 120%;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 8999;
+}
+
+
+.schedule-number-box {
+  background-image: url("../image/SC9L20218/scheduleBox.png");
+  background-size: 100% 100%;
+  margin-left: 10px;
+  width: 540px;
+  height: 150px;
+  float: left;
+  overflow: hidden;
+}
+
+.schedule-total {
+  margin-top: 8px;
+  float: left;
+  width: 120px;
+  height: 135px;
+  margin-left: 10px;
+  font-size: 25px;
+  text-align: center;
+}
+
+.schedule-number {
+  background-image: url("../image/SC9L20218/scheduleNumber.png");
+  background-size: 100% 100%;
+  margin-top: 18px;
+  padding-top: 7px;
+  margin-left: 15px;
+  float: left;
+  width: 115px;
+  height: 125px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.schedule-number-name {
+  height: 30px;
+  text-align: center;
+}
+
+.schedule-number-num {
+  font-size: 60px;
+  font-weight: bold;
+  height: 75px;
+}
+
+.schedule-total .schedule-number-num {
+  margin-top: 17px;
+}
+
+.header-datetime {
+  float: left;
+  display: inline-block;
+  font-size: 40px;
+  margin-left: 20px;
+}
+
+/*データ部分*/
+.searchResultHeader {
+  width: 1920px;
+  height: 820px;
+  margin-bottom: 30px;
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  text-align: center;
+}
+
+/* ポップアップ */
+#popup {
+  display: none;
+  left: 480px;
+  position: absolute;
+  right: 0;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  top: 63px;
+  width: 960px;
+  z-index: 999;
+  border: 4px solid #969696;
+  border-radius: 5px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+}
+#popup > .consideration {
+  margin-bottom: 30px;
+}
+.ttl-consideration {
+  font-size: 48px;
+  line-height: 107px;
+  text-align: center;
+  background-image: url("../image/SC9L20218/ttl_pop_red.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.ttl-order {
+  font-size: 48px;
+  line-height: 107px;
+  text-align: center;
+  background-image: url("../image/SC9L20218/ttl_pop.png");
+  background-repeat: no-repeat;  
+  background-size: cover;
+}
+.list-border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #a4a4a4;
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  margin: 0 auto;
+  width: 100%;
+}
+.list-border > div {
+  height: 315px;
+  margin: 15px;
+  padding: 15px;
+  font-size: 46px;
+  color: #fccf44;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+  border-radius: 5px;
+  background-image: -moz-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  background-image: -ms-linear-gradient( -98.13deg, #3b3b3b 0%, #181818 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  word-break: break-all;
+}
+.list-border > div::-webkit-scrollbar {
+  background:#303030;
+  width:20px;
+}
+.list-border > div::-webkit-scrollbar-thumb {
+  background:#4a4a4a;
+}
+
+
+/* 特急確認画面 */
+#pop-express {
+  background-image: url(../Image/SC9L20218/pop.png);
+  width:501px;
+  height:362px;
+  top:350px;
+  left:710px;
+  position:absolute;
+  z-index:600;
+  display:none;
+}
+.pop-express-header {
+  height: 34px;
+  width: 100%;
+}
+
+.pop-express-close {
+  position: absolute;
+  background-image: url("../Image/close.png");
+  background-size: 100% 100%;
+  width: 34px;
+  height: 34px;
+  margin-top: 7.5px;
+  margin-left: 459.5px;
+  cursor: pointer;
+}
+
+.pop-express-title {
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  width: 100%;
+}
+
+.pop-express-message {
+  text-align: center;
+  width: 100%;
+  height: 223px;
+  padding-top: 101px;
+  font-size: 32px;
+}
+.pop-express-button-frame {
+  position: absolute;
+  text-align: center;
+  height: 50px;
+  width: 100%;
+}
+.pop-express-button {
+  background: none;
+  border: none;
+  background-image: url(../Image/button_blue.png);
+  background-size: 100% 100%;
+  width: 203px;
+  height: 46px;
+  font-size: 22px;
+  color: #fff;
+  cursor: pointer;
+}
+
+
+/*タイトルバー*/
+.resultTitle {
+  height: 60px;
+  background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+  background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+  background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+  color: #fff;
+}
+.resultTitleName {
+  width: 1920px;
+  font-size: 40px;
+  position: absolute;
+}
+.resultSearch {
+  float: right;
+  position: relative;
+}
+#resultSearchName,
+#resultSearchNumber {
+  width: 80px;
+  height: 40px;
+  float: left;
+  margin-top: 10px;
+  margin-right: 10px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  font-size: 25px;
+  color: #fff;
+  cursor: pointer;
+}
+  #resultSearchName:disabled,
+  #resultSearchNumber:disabled {
+    background-image: url("../image/button_blue.png");
+  }
+#resultSearchText {
+  width: 10em;
+  height: 40px;
+  margin-top: 10px;
+  padding-left: 1em;
+  border: none;
+  border-radius: 20px;
+  opacity: 0.6;
+  font-size: 25px;
+  float: left;
+  cursor: auto;
+}
+#resultSearchEnter {
+  width: 40px;
+  height: 40px;
+  float: left;
+  margin: 10px;
+  border-color: #000;
+  border-radius: 20px;
+  background: none;
+  background-color: royalBlue;
+  background-image: url("../image/SC9L20218/search.png");
+  background-size: 80% 80%;
+  background-position: 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/*項目タイトル*/
+.resultHead{
+  width: 1900px;
+  height: 90px;
+  margin-top: 10px;
+  margin-left: 10px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.resultHead > div {
+  height: 90px;
+  line-height: 90px;
+  float: left;
+  border: 2px solid #aaa;
+  background-color: #000;
+  color: #fff;
+}
+  .resultHead > div.resultMokuteki,
+  .resultHead > div.resultMatigaisyutsu {
+    cursor: pointer;
+  }
+  .resultHead > div.resultRyuiGoyomei {
+    line-height: 45px;
+  }
+  .resultHead > div.resultWash {
+    line-height: 45px;
+  }
+
+.resultStatus {
+  width: 200px;
+}
+.resultOkyaku {
+  width: 300px;
+}
+.resultSyasyu {
+  width: 150px;
+}
+.resultSyaban {
+  width: 200px;
+}
+.resultMokuteki {
+  width: 175px;
+}
+.resultMatigaisyutsu {
+  width: 175px;
+}
+.resultMark {
+  float: right;
+  padding-top: 1em;
+}
+.resultRyuiGoyomei {
+  width: 200px;
+}
+.resultWash {
+  width: 300px;
+}
+.resultWash .resultStart{
+  border-color: #aaa;
+  border-style: solid;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}.resultWash .resultEnd{
+  border-color: #aaa;
+  border-style: solid;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.resultWashTitle {
+  width: 100%;
+  height: 50%;
+}
+.resultExpress {
+  width: 180px;
+}
+.resultCdVcl {
+  display: none;
+}
+.resultRttId {
+  display: none;
+}
+.expressBlue {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_blue.png");
+  background-size: 100% 100%;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 6px;
+  font-size: 35px;
+  font-weight: bold;
+}
+.expressYellow {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/SC9L20218/button_yellow.png");
+  background-size: 100% 100%;
+  color: #fff;
+  margin-top: 6px;
+  font-size: 35px;
+  font-weight: bold;
+}
+.expressDisable {
+  width: 152px;
+  height: 76px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  color: #999;
+  margin-top: 6px;
+  font-size: 35px;
+  font-weight: bold;
+}
+.resultStart {
+  width: 50%;
+  height: 50%;
+  float: left;
+}
+.resultEnd {
+  width: 50%;
+  height: 50%;
+  float: left;
+}
+
+/*フィルター*/
+.resultFilter {
+  min-width: 350px;
+  top: 330px;
+  z-index: 999;
+  border-color: #aaa;
+  border-style: solid;
+  border-left-width: 2px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  background-color: rgb(235, 235, 235);
+  color: #000;
+  cursor: default;
+  position: absolute;
+}
+
+.filterDetail {
+  max-height: 360px;
+  text-align: left;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.filterDetail div {
+  text-align: left;
+  border-color: #aaa;
+  border-style: solid;
+  border-top-width: 2px;
+  word-break: break-all;
+  line-height: 70px;
+}
+.filterDetail input {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.filterDetail label {
+  cursor: pointer;
+}
+.filterButton {
+  border-color: #aaa;
+  border-style: solid;
+  border-top-width: 2px;
+  text-align: center;
+}
+.filterButton input {
+  width: 150px;
+  height: 50px;
+  margin: 10px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_blue.png");
+  background-size: 100% 100%;
+  color: #fff;
+  cursor: pointer;
+  font-size: 22px;
+}
+.filterCancel {
+  float: left;
+}
+.filterEnter {
+  float: right;
+
+}
+
+#Detail {
+  width: 1880px;
+  margin-left: 10px;
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+}
+/*枠部分*/
+.resultBody {
+  position: relative;
+  width: 1900px;
+  height: 648px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/*背景*/
+.resultBack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1880px;
+  height: 648px;
+}
+
+/*項目*/
+.resultDetail{
+  width: 1880px;
+  height: 92.5px;
+  border-collapse: collapse;
+  font-size: 20px;
+  background-color: rgb(235, 235, 235);
+}
+
+.resultDetail.status-complete {
+  background-color: #888;
+}
+
+.resultDetail.status-working .resultStatus {
+  background-color: #9d5;
+}
+
+
+.resultDetail > div {
+  float: left;
+  height: 92.5px;
+  line-height: 92.5px;
+  padding-left: 6px;
+  padding-right: 6px;
+  border: 2px solid #aaa;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+  .resultDetail .resultOkyaku {
+    font-size: 38px;
+  }
+
+  .resultDetail .resultSyaban1 {
+    height: 30px;
+    line-height: 30px;
+    font-size: 20px;
+  }
+
+  .resultDetail .resultSyaban2 {
+    height: 62px;
+    line-height: 62px;
+    font-size: 38px;
+  }
+
+  .resultDetail .resultMatigaisyutsuItem {
+    width: 100%;
+    height: 46px;
+    line-height: 46px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .resultDetail .resultRyuiGoyomei {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .resultDetail .resultRyuiGoyomeiItem {
+    text-align: left;
+    height: 30px;
+    line-height: 30px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .resultDetail .resultRyuiGoyomeiMore {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 30px;
+    line-height: 30px;
+  }
+
+  .resultDetail .resultRyui {
+    display: none;
+  }
+
+  .resultDetail .resultGoyomei {
+    display: none;
+  }
+
+  .resultDetail .resultWash {
+    border: none;
+    padding: 0px;
+    line-height: 46px;
+  }
+
+  .resultDetail .resultWash > div {
+    border: 2px solid #aaa;
+  }
+
+  .resultDetail .resultWashJiseki {
+    background-color: #ddd;
+  }
+
+  .resultDetail .resultWashComp {
+    background-color: #888;
+  }
+
+
+.resultDetail span {
+  font-size: 25px;
+  float: left;
+}
+
+.popupFooter {
+  height: 50px;
+  width: 100%;
+  padding-bottom: 25px;
+  font-size: 25px;
+  text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+  clear: both;
+  display: block;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  vertical-align: middle;
+  -webkit-justify-content: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+}
+
+.popupFooterButton {
+  cursor: pointer;
+  width: 200px;
+  height: 50px;
+  line-height: 50px;
+  font-size: 22px;
+  text-align: center;
+  color: #ffffff;
+  margin-left: 10px;
+  margin-right: 10px;
+  border: 0;
+  border-radius: 10px;
+  background-image: url("../Image/button_blue.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}

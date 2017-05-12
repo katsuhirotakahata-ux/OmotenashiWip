@@ -18,6 +18,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
+        private IChangeUtilityRepository _ChangeUtility;
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
@@ -54,6 +55,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGoyomeiRepository _Goyomei;
         private ICautionRepository _Caution;
         private ITransferOfRepository _TransferOf;
+        private ISyameiRepository _Syamei;
+        private ICautionMasterRepository _CautionMaster;
+        private IGoyomeiMasterRepository _GoyomeiMaster;
+        private ITransferOfMasterRepository _TransferOfMaster;
+        private IVisitPurposeInfoRepository _VisitPurposeInfo;
         #endregion
 
         #region コンストラクタ
@@ -92,6 +98,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IGetSettingMasterRepository GetSettingMaster
         {
             get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(this)); }
+        }
+        public IChangeUtilityRepository ChangeUtility
+        {
+            get { return _ChangeUtility ?? (_ChangeUtility = new ChangeUtilityRepository(this)); }
         }
         public ICustomerDetailsRepository CustomerDetails
         {
@@ -236,6 +246,27 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _TransferOf ?? (_TransferOf = new TransferOfRepository(this)); }
         }
+        public ISyameiRepository Syamei
+        {
+            get { return _Syamei ?? (_Syamei = new SyameiRepository(this)); }
+        }
+        public ICautionMasterRepository CautionMaster
+        {
+            get { return _CautionMaster ?? (_CautionMaster = new CautionMasterRepository(this)); }
+        }
+        public IGoyomeiMasterRepository GoyomeiMaster
+        {
+            get { return _GoyomeiMaster ?? (_GoyomeiMaster = new GoyomeiMasterRepository(this)); }
+        }
+        public ITransferOfMasterRepository TransferOfMaster
+        {
+            get { return _TransferOfMaster ?? (_TransferOfMaster = new TransferOfMasterRepository(this)); }
+        }
+        public IVisitPurposeInfoRepository VisitPurposeInfo
+        {
+            get { return _VisitPurposeInfo ?? (_VisitPurposeInfo = new VisitPurposeInfoRepository(this)); }
+        }
+
         #endregion
     }
 }

@@ -7,9 +7,6 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -37,6 +34,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 機能ID
         /// </summary>
         private const string FuncId = "SC9L00228";
+
+        /// <summary>
+        /// 同一時刻予約登録エラーメッセージID
+        /// </summary>
+        private const string ErrMsgId_SameTime = "MSG00228002";
         #endregion
 
         #region 公開関数
@@ -58,11 +60,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Model.CdYoyaku = GetId("CdYoyaku");
                 Model.CdRtt = GetId("CdRtt");
                 Model.ChipNo = GetId("ChipNo");
+                Model.FgCallResave = "0";
+
+                if (!string.IsNullOrEmpty(Request["FgCallResave"]))
+                {
+                    Model.FgCallResave = Request["FgCallResave"];
+                }
 
                 Log.Info(string.Format("Begin. CdCstmr:{0}, CdVcl:{1}, CdYoyaku:{2}, CdRtt:{3}, ChipNo:{4}",
                     Model.CdCstmr, Model.CdVcl, Model.CdYoyaku, Model.CdRtt, Model.ChipNo));
 
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(
                     GetNullableId(Model.CdYoyaku),
@@ -130,18 +139,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}",
                 kaisyaCd, tenpoCd, cstmrCd, vclCd, yoyakuId, rttCd));
 
-            // データ取得
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+            // サービスコンテキスト
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
+            // データ取得
             var model = new SC9L00228Model();
+
+            if (yoyakuId != 0)
+            {
+                // 予約時間取得
+                model.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(yoyakuId);
+                model.TmYotei = l0Context.PurposeService.GetTmYotei(yoyakuId);
+                model.OldDtYoyaku = model.DtYoyaku;
+                model.OldTmYotei = model.TmYotei;
+            }
+
             model.MokutekiMasterList = l0Context.PurposeService.GetMokutekiMasterList(kaisyaCd, tenpoCd);
             model.OtherMokutekiMasterList = l0Context.PurposeService.GetOtherMokutekiMasterList(kaisyaCd, tenpoCd);
             model.TimeInterval = l0Context.PurposeService.GetTimeInterval(kaisyaCd, tenpoCd);
             model.PurposeList = l0Context.PurposeService.GetPurposeList(yoyakuId, rttCd);
             model.WashWaitTime = l0Context.VehicleWash.GetWashWaitTime(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, 1, 1);
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, model.DtYoyaku, model.TmYotei, 1, 1);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
+            model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -161,22 +182,123 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var watch = Stopwatch.StartNew();
                 var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
                 var model = JsonConvert.DeserializeObject<SC9L00228Model>(str);
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrCd:{2}, vclCd:{3}, yoyakuId:{4}, rttCd:{5}, chipNo:{6}",
                     model.CdKaisya, model.CdTenpo, model.CdCstmr, model.CdVcl, model.CdYoyaku, model.CdRtt, model.ChipNo));
 
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
-                l0Context.Start();
-                // データ登録
-                var newCdYoyaku = l0Context.PurposeService.UpdatePurposeList(model.PurposeList);
-                if (newCdYoyaku != 0)
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                this.Context.Start();
+
+                // 入力チェック
+                Boolean newFlg = true;
+                foreach (PurposeModel purpose in model.PurposeList)
                 {
-                    model.GoyomeiList.CdYoyaku = newCdYoyaku;
+                    if (purpose.CdYoyaku != 0)
+                    {
+                        // 予約IDが振られていたら更新
+                        newFlg = false;
+                    }
                 }
-                l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList);
+
+                if (newFlg)
+                {
+                    // 新設のみ
+                    bool alive = l0Context.PurposeService.CheckAlive(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr,
+                        model.CdVcl, model.PurposeList[0].DdRaiten, model.PurposeList[0].TmRaiten);
+                    if (alive)
+                    {
+                        throw new ApplicationException(ErrMsgId_SameTime);
+                    }
+                }
+
+                // データ登録
+                var updateResultDto = l0Context.PurposeService.UpdatePurposeList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdCstmr, model.CdVcl, model.CdRtt, model.PurposeList);
+
+                if (model.PurposeList != null)
+                {
+                    model.GoyomeiList.CdYoyaku = updateResultDto.CdYoyaku != 0 ? updateResultDto.CdYoyaku : model.CdYoyaku;
+                    if (model.CdYoyaku == 0 && model.CdRtt != 0)
+                    {
+                        model.GoyomeiList.CdYoyaku = 0;
+                    }
+                    model.GoyomeiList.DtYoyaku = model.PurposeList[0].DdRaiten;
+                    model.GoyomeiList.TmYotei = model.PurposeList[0].TmRaiten;
+                }
+                if (!"1".Equals(model.FgCallResave))
+                {
+                    // 予約からの呼び出し以外は、予約IDを0にする
+                    model.GoyomeiList.CdYoyaku = 0;
+                }
+                l0Context.GoyomeiService.CommitGoyomeiList(model.GoyomeiList, model.FgCallResave);
                 l0Context.TransferOfService.CommitTransferOfList(model.TransferOfList);
                 l0Context.CautionService.CommitCautionList(model.CautionList);
 
-                l0Context.Success();
+                this.Context.Success();
+
+                // PUSH通知
+                // 受付完了時の外出通知
+                if (updateResultDto.IsPushOutput)
+                {
+                    // 外出エリア移動API呼び出し
+                    CommonParameter cp = new CommonParameter("SC9L00228")
+                    {
+                        cdKaisya = UserInfo.CdKaisya,
+                        cdTenpo = UserInfo.CdSyozoTen
+                    };
+
+                    var ret = l0Context.VisitorService.SetOutArea(cp, model.CdRtt, model.ChipNo);
+
+                    // APIの実行結果が0:成功の場合
+                    if (ret.Result == 0)
+                    {
+                        Dictionary<string, string> param = new Dictionary<string, string>();
+                        param["kaisyaCd"] = UserInfo.CdKaisya;
+                        param["tenpoCd"] = UserInfo.CdSyozoTen;
+                        param["rttCd"] = ret.RttCd.ToString();
+                        param["ChipNo"] = ret.ChipNo.ToString();
+                        param["movePrevTenpoFloor"] = ret.prevTFloorCd;
+                        param["moveNextTenpoFloor"] = ret.nextTFloorCd;
+                        param["movePrevTenpoArea"] = ret.prevTAreaCd;
+                        param["moveNextTenpoArea"] = ret.nextTAreaCd;
+                        param["tableNo"] = null;
+
+                        // 顧客情報更新通知
+                        l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4030", param);
+                    }
+                }
+
+                // 目的が変更されたらPUSH通知を行う
+                if (updateResultDto.IsPushPurposeChange)
+                {
+                    if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(updateResultDto.CdUkest))
+                    {
+                        // 受付完了時
+                        // 店内管理更新
+                        Dictionary<string, string> pushParams = new Dictionary<string, string>();
+                        pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                        pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                        pushParams.Add("rttCd", model.CdRtt.ToString());
+                        pushParams.Add("vclId", model.CdVcl.ToString());
+
+                        l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2040", pushParams);
+
+                        //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する 4260
+                        l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, model.CdRtt, false);
+
+                        // 洗車ボード：3300
+                        // パラメータ作成
+                        Dictionary<string, string> param = new Dictionary<string, string>();
+                        param.Add("TUTI", model.CdRtt.ToString());
+                        l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
+                    }
+                    else
+                    {
+                        // 受付完了前
+                        // 管理モニター更新
+                        l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2210");
+                    }
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -186,9 +308,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Log.Error(aex);
                 string msg = aex.Message;
-                if (PurposeService.ERR_CD_FAILED_WASH_PLAN_LINK.Equals(msg))
+                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
                 {
                     msg = Message[Msg.MSG00228001];
+                }
+                else if (ErrMsgId_SameTime.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228002];
                 }
                 this.Context.Abort();
                 return msg;
@@ -215,13 +341,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L00228", this.Context);
+                // サービスコンテキスト
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
                 l0Context.Start();
                 l0Context.PurposeService.UpdateCarWashInfo(kaisyaCd, tenpoCd, rttCd);
                 l0Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return "OK";
+            }
+            catch (ApplicationException aex)
+            {
+                Log.Error(aex);
+                string msg = aex.Message;
+                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228001];
+                }
+                else if (ErrMsgId_SameTime.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228002];
+                }
+                this.Context.Abort();
+                return msg;
             }
             catch (Exception ex)
             {
@@ -252,6 +395,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return "OK";
+            }
+            catch (ApplicationException aex)
+            {
+                Log.Error(aex);
+                string msg = aex.Message;
+                if (PurposeService.MSG_ID_FAILED_WASH_PLAN_LINK.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228001];
+                }
+                else if (ErrMsgId_SameTime.Equals(msg))
+                {
+                    msg = Message[Msg.MSG00228002];
+                }
+                this.Context.Abort();
+                return msg;
             }
             catch (Exception ex)
             {

@@ -61,6 +61,131 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const int RECORD = 2;
 
             }
+
+            /// <summary>
+            /// 作業通知フラグ更新区分
+            /// </summary>
+            public static class KB_NOTICE_FLG
+            {
+                /// <summary>
+                /// 1:作業完了通知
+                /// </summary>
+                public const string WORK_COMP = "1";
+
+                /// <summary>
+                /// 2:作業遅延通知
+                /// </summary>
+                public const string WORK_DELAY = "2";
+            }
+
+            /// <summary>
+            /// 作業応対区分
+            /// </summary>
+            public static class KB_WORK_OTAI_DETAIL
+            {
+                /// <summary>
+                /// 11:作業報告応対
+                /// </summary>
+                public const string WORKCOMP_ANS = "11";
+
+                /// <summary>
+                /// 12:完了報告完了
+                /// </summary>
+                public const string WORKCOMP_COMP = "12";
+
+                /// <summary>
+                /// 13:完了報告応対キャンセル
+                /// </summary>
+                public const string WORKCOMP_CANCEL = "13";
+
+                /// <summary>
+                /// 21:遅延報告応対
+                /// </summary>
+                public const string WORKTIEN_ANS = "21";
+
+                /// <summary>
+                /// 22:遅延報告完了
+                /// </summary>
+                public const string WORKTIEN_COMP = "22";
+
+                /// <summary>
+                /// 23:遅延報告応対キャンセル
+                /// </summary>
+                public const string WORKTIEN_CANCEL = "23";
+
+                /// <summary>
+                /// 31:再呈茶応対
+                /// </summary>
+                public const string TEITYA_ANS = "31";
+
+                /// <summary>
+                /// 32:再呈茶完了
+                /// </summary>
+                public const string TEITYA_COMP = "32";
+
+                /// <summary>
+                /// 33:再呈茶応対完了
+                /// </summary>
+                public const string TEITYA_CANCEL = "33";
+            }
+
+            /// <summary>
+            /// 作業応対
+            /// </summary>
+            public static class KB_WORK_OTAI
+            {
+                /// <summary>
+                /// 0：作業完了（画面応対）
+                /// </summary>
+                public const string WORKCOMP = "0";
+
+                /// <summary>
+                /// 1：作業遅延
+                /// </summary>
+                public const string WORKTIEN = "1";
+
+                /// <summary>
+                /// 2：再呈茶
+                /// </summary>
+                public const string TEITYA = "2";
+
+                /// <summary>
+                /// 3：作業完了（Watch応対）
+                /// </summary>
+                public const string WORKCOMP_WATCH = "3";
+            }
+
+            /// <summary>
+            /// 洗車一覧ステータスコード
+            /// </summary>
+            public static class CD_WASHLIST
+            {
+                /// <summary>
+                /// 01:着工待ち
+                /// </summary>
+                public const string WAIT_WASH = "01";
+
+                /// <summary>
+                /// 02:洗車中
+                /// </summary>
+                public const string WASH_IN = "02";
+
+                /// <summary>
+                /// 03:洗車完了
+                /// </summary>
+                public const string WASH_COMP = "03";
+
+                /// <summary>
+                /// 04:拭上中
+                /// </summary>
+                public const string WIPE_IN = "04";
+
+                /// <summary>
+                /// 05:完了
+                /// </summary>
+                public const string WIPE_COMP = "05";
+
+            }
         }
         #endregion
 
@@ -139,6 +264,27 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 洗車終了時間
             /// </summary>
             public const string WASH_END = "0015";
+
+            /// <summary>
+            /// 受付表示アンドン対象人掛数
+            /// </summary>
+            public const string SEAT_NUMBERS = "0015";
+
+            /// <summary>
+            /// 再呈茶指示経過時間
+            /// </summary>
+            public const string TEA_WARNING = "0016";
+
+            /// <summary>
+            /// 作業遅延経過時間
+            /// </summary>
+            public const string DELAY_WARNING = "0017";
+
+            /// <summary>
+            /// 作業完了経過時間
+            /// </summary>
+            public const string COMPLETE_WARNING = "0018";
+
             /// <summary>
             /// 退店キャンセル時行先店内エリアコード
             /// </summary>
@@ -974,6 +1120,71 @@ namespace Lexus.Omotenashi.Common.Constant
 
                 /// <summary>
                 /// 外出
+                /// </summary>
+                public const string OUT = "1";
+            }
+            #endregion
+
+            #region 作業遅延/完了報告
+            public static class KB_HOKOKU
+            {
+                /// <summary>
+                /// 報告未応対
+                /// </summary>
+                public const string NOT_HOKOKU = "0";
+
+                /// <summary>
+                /// 報告応対済
+                /// </summary>
+                public const string COMP_HOUKOKU = "1";
+
+                /// <summary>
+                /// 報告応対済（Watch）
+                /// </summary>
+                public const string COMP_HOUKOKU_WATCH = "2";
+            }
+            #endregion
+
+            #region 作業遅延/完了・再呈茶通知フラグ
+            public static class FLG_HOKOKU_NOTICE
+            {
+                /// <summary>
+                /// 報告未応対
+                /// </summary>
+                public const string NOT_NOTICE = "0";
+
+                /// <summary>
+                /// 報告応対済
+                /// </summary>
+                public const string COMP_NOTICE = "1";
+            }
+            #endregion
+
+            #region 受付アンドン表示区分
+            public static class FL_RANDON
+            {
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string SHOW = "1";
+
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+            }
+            #endregion
+
+            #region お客様タブ表示バッジ情報区分
+            public static class KB_BADGE
+            {
+                /// <summary>
+                /// 無し
+                /// </summary>
+                public const string NONE = "0";
+                
+                /// <summary>
+                /// 外出中人数(コピー以外)
                 /// </summary>
                 public const string OUT = "1";
             }

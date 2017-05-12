@@ -85,5 +85,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// 留意事項コード
+        /// </summary>
+        [Column("CD_RYUUI")]
+        public string CdRyuui { get; set; }
     }
 }

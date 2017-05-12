@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Linq;
 using System.Collections.Generic;
-using System.Web.Mvc;
+using System.Linq;
 using System.Reflection;
+using System.Web.Mvc;
 using Lexus.Omotenashi.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
@@ -91,6 +91,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
             Log.Trace(cp.TraceStart());
 
+            // 設定値を取得する
+            cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
             // フロア毎のデータを渡す
             List<PartialFloor> ret = new List<PartialFloor>();
 
@@ -99,6 +102,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 全顧客情報を取得する
                 List<SC9L30337Model> cstmr = Context.SC9L30332.GetAllCstmrInfo(cp);
 
+                double dtea = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.TEA_WARNING));
+                double ddelay = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.DELAY_WARNING));
+                double dcomp = Convert.ToDouble(cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.COMPLETE_WARNING));
 
                 // フロアのリストを取得する
                 for (int i = 0; i < cstmr.Count; i++)
@@ -765,6 +771,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
                 var ret = Context.SC9L30332.CancelWash(cp, rttId);
                 Context.Success();
+
+                // 洗車ボードへ通知送信
+                Dictionary<string, string> param = new Dictionary<string, string>();
+                param.Add("TUTI", rttId.ToString());
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                l0Context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "3300", param);
+
                 return Json(ret);
             }
             catch (Exception ex)

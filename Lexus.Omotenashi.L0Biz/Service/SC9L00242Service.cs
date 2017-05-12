@@ -42,9 +42,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public List<FaceChipData> GetKaotutiIdData(string cdKaisya, string cdTenpo, decimal cdRtt, decimal[] kaoTutiIdList)
         {
-            // 顔通知IDに紐付くデータを取得
             List<FaceChipData> faceChipList = new List<FaceChipData>();
 
+            // 顔通知IDに紐付くデータを取得
             DataTable dt = this.DbContext.SC9L00242.GetKaoTutiIdData(cdKaisya, cdTenpo, kaoTutiIdList);
 
             if (dt.Rows.Count > 0)

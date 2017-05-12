@@ -20,8 +20,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public List<FaceChipData> LinkedFaceChipDataList { get; set; }
 
+        /// <summary>
+        /// 店舗フロアリスト
+        /// </summary>
+        public List<TenpoFloorModel> TenpoFloorList { get; set; }
 
-        public List<TenpoFloorModel> TenpoFloorList { get; set; } //NTPS殿のAPI取り込み後、コメントアウト解除
+        /// <summary>
+        /// アバターアイコンリスト
+        /// </summary>
+        public List<FaceChipData> AvatarIconList { get; set; }
 
         /// <summary>
         /// 画面表示モード

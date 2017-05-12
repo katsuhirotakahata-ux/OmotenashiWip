@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.VclCd = this.Model.DetailCommonHeader.CdVcl;
 
                 // 予約情報取得
-                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(this.Model.CdRtt);
+                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, this.Model.CdRtt);
                 this.Model.Reservation.ModeM = this.Model.ModeM;
 
                 // 来店者情報取得
@@ -194,6 +194,9 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                // 未採番の顧客IDを採番
+                data.Json.KyakuList.ForEach(kyaku => kyaku.KokyakuId = GetCdCstmr(l0Context, kyaku));
+
                 // 来店者情報
                 VisitNoticeLinkedFaceData faceData = new VisitNoticeLinkedFaceData();
                 faceData.CdRtt = data.Json.RttId;
@@ -225,16 +228,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     // 呈茶情報
                     if (kyaku.DrinkCdList != null && kyaku.DrinkCdList.Length > 0 && !string.IsNullOrEmpty(kyaku.DrinkCdList[0]))
                     {
-                        if (kyaku.KokyakuId == 0)
-                        {
-                            // 顧客IDが設定されていない場合、来店客リストから顧客IDを取得する
-                            kyaku.KokyakuId = l0Context.SC9L00243Service.GetCstmrCd(data.Json.RttId, kyaku.KaoTutiId);
-                        }
+                        int drinkIndex = 0;
 
                         CustomerTeicyaInfo customerTeicyaInfo = new CustomerTeicyaInfo()
                         {
                             CstmrCd = kyaku.KokyakuId,
-                            DrinkId = kyaku.DrinkCdList[0],
+                            DrinkId = kyaku.DrinkCdList[drinkIndex++],
+                            DrinkId2 = GetDrink(kyaku.DrinkCdList, drinkIndex++), 
                             HuyoKbn = kyaku.TFuyoFlag
                         };
                         customerTeicyaInfoList.Add(customerTeicyaInfo);
@@ -265,6 +265,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // お好み更新
                 l0Context.SC9L00243Service.UpdateOkonomiJoho(data.CstmrCd, data.Teicya.Okonomi);
 
+                if (data.GoyomeiList != null)
+                {
+                    data.GoyomeiList.DtYoyaku = l0Context.PurposeService.GetDtYoyaku(data.GoyomeiList.CdYoyaku);
+                    data.GoyomeiList.TmYotei = l0Context.PurposeService.GetTmYotei(data.GoyomeiList.CdYoyaku);
+                }
                 l0Context.GoyomeiService.CommitGoyomeiList(data.GoyomeiList);
                 l0Context.TransferOfService.CommitTransferOfList(data.TransferOfList);
                 l0Context.CautionService.CommitCautionList(data.CautionList);
@@ -322,7 +327,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
                 // 予約情報取得
-                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(cdRtt);
+                this.Model.Reservation = l0Context.SC9L00243Service.GetReservationInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
 
                 // 目的動作モード:編集モード
                 this.Model.Reservation.ModeM = MODE_EDIT;
@@ -361,7 +366,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var model = new SC9L00243Model();
             string kaisyaCd = UserInfo.CdKaisya;
             string tenpoCd = UserInfo.CdSyozoTen;
-            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, (modeG == "2") ? 1 : 0);
+
+            string dtYoyaku = l0Context.PurposeService.GetDtYoyaku(yoyakuId);
+            string tmYotei = l0Context.PurposeService.GetTmYotei(yoyakuId);
+
+            model.GoyomeiList = l0Context.GoyomeiService.LoadGoyomeiList(yoyakuId, rttCd, kaisyaCd, tenpoCd, cstmrCd, vclCd, dtYoyaku, tmYotei, (modeG == "2") ? 1 : 0);
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, (modeT == "2") ? 1 : 0);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, (modeR == "2") ? 1 : 0);
 
@@ -405,6 +414,45 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             catch (Exception ex)
             {
                 Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+        }
+
+        /// <summary>
+        /// 呈茶を取得
+        /// </summary>
+        /// <param name="drinkCdList">呈茶配列</param>
+        /// <param name="index">取得する呈茶のインデックス</param>
+        /// <returns>指定されたインデックスの呈茶(存在しない場合はnull)</returns>
+        private string GetDrink(string[] drinkCdList, int index)
+        {
+            if (drinkCdList.Length < index + 1)
+            {
+                return null;
+            }
+
+            if (string.IsNullOrEmpty(drinkCdList[index]))
+            {
+                return null;
+            }
+
+            return drinkCdList[index];
+        }
+
+        /// <summary>
+        /// 顧客IDを取得する。採番済みの場合は設定値、未採番の場合は新規採番する。
+        /// </summary>
+        /// <param name="l0Context">コンテキスト</param>
+        /// <param name="kyakuData">顧客データ</param>
+        /// <returns>顧客ID</returns>
+        private decimal GetCdCstmr(L0ServiceContext l0Context, SC9L00243KyakuData kyakuData)
+        {
+            if (kyakuData.KokyakuId != 0)
+            {
+                return kyakuData.KokyakuId;
+            }
+            else
+            {
+                return l0Context.OmotenashiKokyakuService.GetCdCstmr();
             }
         }
 

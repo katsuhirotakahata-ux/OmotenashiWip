@@ -12,6 +12,7 @@ using Lexus.Omotenashi.Common.Util;
 using System.Globalization;
 using Lexus.Omotenashi.L0Biz.Service;
 using Microsoft.VisualBasic;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -483,7 +484,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdColor = dto.CDCOLOR ?? string.Empty;
             if (!string.IsNullOrEmpty(update.CdColor))
             {
-                update.KjColor = ChangeUtility.ChangeColorName(update.CdColor);
+                update.KjColor = ChangeUtility.ChangeColorName(update.CdKaisya, update.CdColor);
             }
 
             // 顧客分類（新中区分）
@@ -694,7 +695,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             OmotenashiKokyakuModel siyosya = new OmotenashiKokyakuModel(); 
             if (dto.CDSRCSYS == AI21_CODE && !string.IsNullOrEmpty(update.CdOkyaku))
             {
-                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, update.KjOkyakum1, update.KjOkyakum2, update.MjSiyosya);
+                // お客様名漢字
+                string kjOkyakum1 = dto.KJOKYAKUM1 ?? string.Empty;
+                string kjOkyakum2 = dto.KJOKYAKUM2 ?? string.Empty;
+
+                siyosya = l0Context.OmotenashiKokyakuService.CreateUpdateSiyosya(update.CdKaisya, decimal.Parse(update.CdVcl), decimal.Parse(update.CdCstmr), update.CdOkyaku, update.CdNorikusi, update.KbNosyasyu, update.CdNogyotai, update.NoNoseiri, kjOkyakum1, kjOkyakum2, update.MjSiyosya);
             }
             if (siyosya != null){
                 update.MjSiyosya = siyosya.KjOkyakum;
@@ -709,7 +714,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
             if (!string.IsNullOrEmpty(update.CdYoyaku))
             {
-                l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+                l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
             }
 
             // サービス飛び込みとの紐付け
@@ -719,7 +724,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (!string.IsNullOrEmpty(update.CdRtt))
                 {
                     update.CdStatus = "02";
-                    this.DbContext.Updreservation.SetWalkInService(update);
+                    //this.DbContext.Updreservation.SetWalkInService(update);
+
+                    // 来店目的のサービス飛込みを削除
+                    this.DbContext.Updreservation.DeleteReservationByVisitPurpose(
+                                  update.CdRtt
+                                , L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService);
+
+                    // SMBから作成した予約に、来店通知IDを紐づける
                     this.DbContext.Updreservation.UpdateReservationStatus(update);
                 }
             }
@@ -794,7 +806,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.CdYoyaku = this.DbContext.GetReservationBatch.GetYoyakuId(update.CdKaisya, update.CdTenpo, update.CdSmbyoyaku);
                 if (!string.IsNullOrEmpty(update.CdYoyaku))
                 {
-                    l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
+                    l0Context.GoyomeiService.MergeOtherGoyomei(decimal.Parse(update.CdYoyaku), update.DtYoyaku, update.TmYotei, update.CdKaisya, update.CdTenpo, decimal.Parse(update.CdCstmr), decimal.Parse(update.CdVcl), string.Empty, update.MjSntagyme);
                 }
             }
         }
@@ -945,7 +957,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty),
                 NoNoseiri = dto.NONOSEIRI ?? string.Empty,
                 MjSyamei = dto.MJSYAMEI ?? string.Empty,
-                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CDCOLOR) : string.Empty,
+                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CdKaisya, dto.CDCOLOR) : string.Empty,
                 DdSyotoro = !string.IsNullOrEmpty(dto.DDSYODOTOR) ? (DateTime?)DateTime.Parse(dto.DDSYODOTOR): null,
                 CdHankaisy = dto.CDHANKAISY ?? string.Empty,
                 CdHantenpo = dto.CDHANTENPO ?? string.Empty,

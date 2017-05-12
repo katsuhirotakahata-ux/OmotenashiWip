@@ -1,23 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;                        //StringWriter
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
-using System.IO;                        //StringWriter
 using System.Xml;                       //XmlException
 using System.Xml.Linq;
 using System.Xml.Serialization;         //XmlSerializer
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;           //WebServiceException
-using Lexus.Omotenashi.L0Biz.Util;      //WebServiceUtil
-using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Util;      //WebServiceUtil
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.WebService;
+using API_CONST = Lexus.Omotenashi.Common.Constant.L3Constant.API_CONST;
+using PUSH_NOTIFY = Lexus.Omotenashi.L3Biz.Common.PushNotify;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -875,6 +878,280 @@ namespace Lexus.Omotenashi.L3Web.WebService
         }
 
         #endregion
+
+        #region 作業応対登録
+        /// <summary>
+        /// 作業応対登録サービス
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30505ResponseXmlData IC9L30505(string paraXml)
+        {
+            Log.Trace("作業応対登録 開始");
+            const string FUNC_ID = "IC9L30505";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30505RequestXmlData xmlData = null;         // RequestXML
+            IC9L30505ResponseXmlData resData = null;        // ResponseXML
+
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            const string EXCLUSIVE_ERROR = "5001";           // 排他制御によるステータス更新失敗エラーコード
+            string message = string.Empty;                  // Message
+
+            //サービスコンテキスト生成
+            L3ServiceContext l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+            try
+            {
+                // トランザクション処理の開始
+                l3ServiceContext.Start();
+
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+                //Log.Trace(paraXml.ToString());
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30505RequestXmlData));
+                    xmlData = (IC9L30505RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30505Service.CheckXmlData(xmlData);
+
+                // 作業応対登録
+                int result = l3ServiceContext.IC9L30505Service.UpdateWorkOtai(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.CdNotifyVisit,
+                                                                              xmlData.Detail.KbnOtai, xmlData.Detail.CdSyain);
+
+                // トランザクション処理の開始
+                l3ServiceContext.Success();
+
+                // 通知送信
+                if (0 < result || xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP || xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP)
+                {
+                    CommonParameter cp = new CommonParameter(FUNC_ID)
+                    {
+                        cdKaisya = xmlData.Detail.CdKaisya,
+                        cdTenpo = xmlData.Detail.CdTenpo
+                    };
+
+                    Log.Trace("通知送信 開始");
+
+                    // パラメータ配列
+                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
+
+#if false
+                    tutiID = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_ANS    ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_COMP   ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKCOMP_CANCEL ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_ANS    ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_COMP   ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.WORKTIEN_CANCEL ? "4340" :    // 応対キャンセル
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_ANS      ? "4320" :    // 応対
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_COMP     ? "4330" :    // 応対完了
+                             xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI.TEITYA_CANCEL   ? "4340" :    // 応対キャンセル
+                             "-1";
+#endif
+                    string tutiID = "";
+                    tutiID = xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP  ? "4330" :   // 作業完了
+                             xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP  ? "4330" :   // 作業遅延
+                             xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP    ? "4330" :   // 呈茶のいずれかの場合、通知IDを設定する
+                             "-1";
+
+                    if(tutiID != "-1")
+                    {
+                        // 来店通知ID
+                        Parameter["TUTI"] = xmlData.Detail.CdNotifyVisit;
+
+                        // 応対区分
+                        Parameter["OTAIKBN"]  = xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP  ? "1" :   // 作業完了
+                                                xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP  ? "2" :   // 作業遅延
+                                                xmlData.Detail.KbnOtai == API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP    ? "3" :   // 再呈茶
+                                                "-1";
+
+                        // チップNO
+                        Parameter["CHIPNO"] = xmlData.Detail.CdChip;
+
+                        //3-1.	iPhone（AS用)へ来店通知する
+                        Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
+                        L0ServiceContext L0cont = new L0ServiceContext(FUNC_ID);
+                        L0cont.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo.PadRight(3, ' '), tutiID, Parameter);
+                        Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
+                    }
+#if false
+                    string kbn = "";
+                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? "0" :    // 作業完了
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKTIEN_COMP ? "1" :    // 作業遅延
+                          xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.TEITYA_COMP   ? "2" :    // 再呈茶
+                          "-1";
+#endif
+                    string kbn = "";
+                    kbn = xmlData.Detail.KbnOtai == L3Constant.API_CONST.KB_WORK_OTAI_DETAIL.WORKCOMP_COMP ? API_CONST.KB_WORK_OTAI.WORKCOMP_WATCH :    // 作業完了
+                          "-1";
+
+                    if (kbn != "-1")
+                    {
+                        // 顧客画面へ作業完了報告通知を送信する
+                        Log.Info(" 顧客画面へ作業完了報告通知 開始");
+                        l3ServiceContext.L3PushNotify.SendNotifyWorkCompletedReport(FUNC_ID, cp, decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(L3Constant.DB.KB_RCHIP.PARENT), kbn);
+                        Log.Info(" 顧客画面へ作業完了報告通知 終了");
+                    }
+
+                    Log.Trace("通知送信 終了");
+                }
+                else
+                {
+                    resultCode = EXCLUSIVE_ERROR;
+                    message = "";
+                }
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+
+                // ロールバック
+                l3ServiceContext.Abort();
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+
+                // ロールバック
+                l3ServiceContext.Abort();
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+
+                // ロールバック
+                l3ServiceContext.Abort();
+            }
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30505Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30505ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                //Log.Trace(writer.ToString());
+            }
+            Log.Trace("作業応対登録 終了");
+            return resData;
+        }
+        #endregion
+
+        #region 作業通知指示リスト取得API
+
+        /// <summary>
+        /// 作業通知指示リスト取得IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30807ResponseXmlData IC9L30807(string paraXml)
+        {
+            Log.Trace("作業通知指示リスト取得IF 開始");
+
+            const string FUNC_ID = "IC9L30807";
+
+            // 作業通知の通知IDリスト
+            List<string> tutiCdList = new List<string>()
+            {
+                "4310",
+                "4330",
+            };
+
+            // RequestXML
+            NotificationHistoryRequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L30807ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var Common = new IC9L30807ResponseXmlData.Common()
+            {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+            // 作業通知指示リスト
+            List<string> list = null;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, true, paraXml);
+
+                //xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(NotificationHistoryRequestXmlData));
+                    xmlData = (NotificationHistoryRequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // サービスコンテキスト
+                var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+                //入力チェック
+                l0ServiceContext.NotificationHistoryService.CheckData(xmlData);
+
+                // 作業通知指示リスト取得
+                list = l0ServiceContext.NotificationHistoryService.GetNotificationHistory(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, tutiCdList, DateTime.Parse(xmlData.Detail.AcquisitionDate));
+
+            }
+            catch (WebServiceException wex)
+            {
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
+            }
+            catch (InvalidOperationException xmlEx)
+            {
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message.Replace("\r", "").Replace("\n", "");
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = new IC9L30807Service().CreateResponseXml(Common, list, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30807ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                }
+            }
+
+            Log.Trace("作業通知指示リスト取得IF 終了");
+            return resData;
+        }
+
+        #endregion
+
+
 
         #region Private Method
 

@@ -175,5 +175,21 @@ namespace Lexus.Omotenashi.L3Biz.Common
             ck.TenpoCd = cp.cdTenpo;
             return ck;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="gBlock"></param>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        public static int? GetDbSettingInt(this CommonParameter cp, string gBlock, string code)
+        {
+            int val = 0;
+            if (Int32.TryParse(cp.GetDbSettingVal(gBlock, code), out val))
+                return val;
+            else
+                return null;
+        }
     }
 }

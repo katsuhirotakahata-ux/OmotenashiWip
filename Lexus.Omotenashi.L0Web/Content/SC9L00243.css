@@ -14,6 +14,18 @@
 	animation:LoadingAnimation 2s linear infinite; left: 50%; top: 50%; width: 75px; height: 75px; position: absolute;
 }
 
+/* 全体 スクロールバー */
+html, body {
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
+}
+
 /*中部box*/
 #reservation-information-details {
 	width: 1900px;
@@ -212,7 +224,7 @@
 	color: #b5b5b5;
     vertical-align:top;
 	padding-top: 15px;
-	padding-right: 10px;
+/*	padding-right: 10px; */
 	text-align: right;
 }
 .detailsbox-reservation .reservation-rightbox .content-box {
@@ -393,13 +405,13 @@
 	cursor: pointer;
 }
 .detailsbox-tea .tableBox {
-	width: 819px;
-	height: 145px;
-	overflow-x: auto;
-	overflow-y: hidden;
+    width: 819px;
+    height: 134px;
+    overflow-x: auto;
+    overflow-y: auto;
+    margin-top: 11px;
 }
 .detailsbox-tea .tableBox table{
-	padding-top: 11px;
 	text-shadow: none;
 	border-spacing: 0;
 	border-collapse: separate;

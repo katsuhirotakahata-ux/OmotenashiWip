@@ -22,7 +22,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
@@ -48,13 +48,20 @@
     <Compile Include="DTO\GoyomeiDTO.cs" />
     <Compile Include="DTO\TransferOfDTO.cs" />
     <Compile Include="DTO\OtherMokutekiMasterDTO.cs" />
+    <Compile Include="DTO\TVWL106TDTO.cs" />
     <Compile Include="DTO\TVWL306TDTO.cs" />
     <Compile Include="DTO\TVWL020TDTO.cs" />
     <Compile Include="DTO\VehicleWashDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="DTO\CarColorMasterDTO.cs" />
+    <Compile Include="DTO\CautionMasterDTO.cs" />
+    <Compile Include="DTO\GoyomeiMasterDTO.cs" />
+    <Compile Include="DTO\TransferOfMasterDTO.cs" />
+    <Compile Include="DTO\TVWL108TDTO.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
+    <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
     <Compile Include="Interface\ICautionRepository.cs" />
@@ -65,11 +72,16 @@
     <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\IReservationRepository.cs" />
     <Compile Include="Interface\ITenpoFloorRepository.cs" />
+    <Compile Include="Interface\IVisitPurposeInfoRepository.cs" />
     <Compile Include="Interface\SC9L00243Repository.cs" />
     <Compile Include="Interface\ISC9L00225Repository.cs" />
     <Compile Include="Interface\ISC9L00242Repository.cs" />
     <Compile Include="Interface\ITransferOfRepository.cs" />
+    <Compile Include="Interface\ISyameiRepository.cs" />
+    <Compile Include="Interface\IGoyomeiMasterRepository.cs" />
+    <Compile Include="Interface\ITransferOfMasterRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
+    <Compile Include="Interface\IChangeUtilityRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
     <Compile Include="PurposeRepository.cs" />
@@ -171,6 +183,12 @@
     <Compile Include="VisitorRepository.cs" />
     <Compile Include="SC9L00225Repository.cs" />
     <Compile Include="DetailCommonHeaderRepository.cs" />
+    <Compile Include="ChangeUtilityRepository.cs" />
+    <Compile Include="SyameiRepository.cs" />
+    <Compile Include="CautionMasterRepository.cs" />
+    <Compile Include="GoyomeiMasterRepository.cs" />
+    <Compile Include="TransferOfMasterRepository.cs" />
+    <Compile Include="VisitPurposeInfoRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

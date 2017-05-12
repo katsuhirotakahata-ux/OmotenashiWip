@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Microsoft.VisualBasic;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -105,7 +106,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// <summary>
             /// 洗車予約(外出用)
             /// </summary>
-            WashReservKeep
+            WashReservKeep,
+            /// <summary>
+            /// 洗車予約(外出用)
+            /// </summary>
+            WashList
         }
 
         /// <summary>
@@ -807,6 +812,98 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
+        /// <summary>
+        /// 洗車一覧リスト取得
+        /// </summary>
+        public List<WashVehicleInfo> GetVehicleWashAllList(string cdKaisya, string cdTenpo, string user = null, string addNumber = null)
+        {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, user:{2}, addNumber:{3}", cdKaisya, cdTenpo, user, addNumber));
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            user = !String.IsNullOrEmpty(user) ? "%" + user + "%" : user;
+            addNumber = !String.IsNullOrEmpty(addNumber) ? "%" + addNumber + "%" : addNumber;
+
+            string targetDate = DateTime.Now.ToWashPlan();
+            List<WashInfoDTO> list = this.DbContext.VehicleWash.GetWashInfoList(cdKaisya, cdTenpo, targetDate, user, addNumber);
+
+            // 洗車計画を作成する
+            WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
+
+            // 開始時間算出
+            foreach (int i in Enumerable.Range(0, list.Count))
+                list[i] = SetWorkStartTime(data.TimeTable, list[i]);
+
+            // ソート条件毎に並び替え
+            var sortlist1 = list.Where(slist => slist.odrStatus == "1").OrderBy(slist => slist.DT_WASH_START);
+            var sortlist2 = list.Where(slist => slist.odrStatus == "2").OrderBy(slist => slist.DT_WASH_START);
+            var sortlist3 = list.Where(slist => slist.odrStatus == "3").OrderBy(slist => slist.setExpressTime);
+            var sortlist4 = list.Where(slist => slist.odrStatus == "4").OrderBy(slist => slist.DtWorkStart);
+            var sortlist5 = list.Where(slist => slist.odrStatus == "5").OrderBy(slist => slist.wipeEndTime);
+            var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5);
+
+            // log出力
+            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "洗車一覧リスト取得").ToString());
+
+            int rowCnt = 1;
+            int waitCnt = 1;
+            //var sortlist = list.OrderBy(slist => slist.odrStatus).ThenBy(slist => slist.DtWorkStart);
+            //return result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
+            //return list.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
+            return sortlist.Select(row => new WashVehicleInfo()
+            {
+                riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
+                gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
+                kbsyasyu = row.CstmrInfo.kbNosyasyu,    // 車種区分
+                addNumber = row.CstmrInfo.NoNoseiri,    // 登録番号
+                cdVcl = row.CcVcl,
+                color = row.CstmrInfo.MjColor,
+                mjSensya = row.CstmrInfo.mjSensya,    // 洗車名称
+                mjMatigaisyutsu = row.CstmrInfo.mjMatigaisyutsu, // 待ち外出名称
+                Hikiwatasi = row.CstmrInfo.tmHikiYotei, // 引渡時間
+                custmrMei = row.CstmrInfo.KnOkyakume,
+                custmrSei = row.CstmrInfo.KnOkyakuse,
+                interiorOnly = row.CstmrInfo.FgSeiso,
+                mainteFlg = "1",                         // 整備フラグ（元々はfgServiceと同じ値をセット）
+                model = row.CstmrInfo.MjSyasyu,
+                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
+                ryui = row.CstmrInfo.FgRyuui,
+                userMei = row.CstmrInfo.KnSiyomei,
+                userSei = row.CstmrInfo.KnSiyosei,
+                user = row.CstmrInfo.knSiyosya,         // 使用者
+                workEndTime = row.DtWorkComp,                       // 作業終了予定時間
+                workStartTime = row.DtWorkStart,                    // 作業開始予定時間
+                workActStartTime = row.CstmrInfo.workActStartTime,  // 作業開始時間
+                workActEndTime = row.CstmrInfo.workActEndTime,      // 作業終了時間
+                fgService = row.CstmrInfo.FgService,                // サービス判断フラグ
+                Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
+                CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
+                mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
+                FgExpress = row.CstmrInfo.FgExpress,
+                rowNum = rowCnt++,
+                kentiTime = row.CstmrInfo.kentiTime,
+                uketsukeTime = row.CstmrInfo.uketsukeTime,
+                noWash = row.NoWash.ToString(),
+                washPlanDate = row.DdWashplan,
+                mjMokuteki = row.CstmrInfo.mjMokuteki,
+                noWorkAct = row.CstmrInfo.noWorkact,
+                maintStartTime = row.CstmrInfo.maintStartTime,
+                maintEndTime = row.CstmrInfo.maintEndTime,
+                washStartTime = row.CstmrInfo.washStartTime,
+                washEndTime = row.washEndTime,
+                wipeStartTime = row.wipeStartTime,
+                wipeEndTime = row.wipeEndTime
+            }).ToList();
+            //return list.ToList();
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+        }
         #endregion
 
         /// <summary>

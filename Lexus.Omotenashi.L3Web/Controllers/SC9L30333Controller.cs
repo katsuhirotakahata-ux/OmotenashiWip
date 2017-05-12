@@ -80,6 +80,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // フロア
                 var floorCd = FloorCd;
                 Floor floor = Context.SC9L30333.GetFloorData(cp, floorCd);
@@ -89,11 +92,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 model.CdTenpo = cp.cdTenpo;
                 model.FloorCd = FloorCd;
                 model.ShowOutButton = floor.ShowOutButton;
-
-                // タブ
-                model.Tab = Context.SC9L30333.GetTabMaster(cp);
-
-                ViewBag.SC9L30336Model = model.Tab;
 
                 // エリア取得
                 model.Areas = Context.SC9L30333.GetAreaData(cp, floorCd).ToList();
@@ -127,7 +125,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 model.Buttons = Context.SC9L30333.GetButtons(cp, floorCd);
 
                 cp.GetSettingMaster(PgConst.L03, new L0ServiceContext(FUNC_ID, Context));
-                ViewBag.AutoRefreshInterval = cp.GetDbSettingVal(PgConst.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
+                model.AutoRefreshInterval = cp.GetDbSettingInt(PgConst.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL) ?? 10;
 
                 return View(model);
             }
@@ -154,6 +152,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // フロア
                 var floorCd = FloorCd;
 
@@ -259,6 +260,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 SC9L30337Model model = null;
                 try
                 {
+                    // 設定値を取得する
+                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                     model = Context.SC9L30333.GetVisitor(cp, rttId, chipNo);
                     if (model.Id == 0)
                         throw new ArgumentException(string.Format("来店者情報取得失敗: 来店通知ID={0}, チップ番号={1}", rttId, chipNo));
@@ -293,6 +297,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // 来店者情報取得
                 var visitors = Context.SC9L30333.GetVisitorInFloor(cp, floorCd);
 
@@ -326,6 +333,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                // 設定値を取得する
+                cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                 // 来店者情報取得
                 var visitors = Context.SC9L30333.GetVisitorGroup(cp, rttId);
 
@@ -362,6 +372,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 try
                 {
+                    // 設定値を取得する
+                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                     var model = new SC9L30337Model();
                     model.Id = rttId;
                     model.ChipNo = chipNo;
@@ -401,6 +414,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 try
                 {
+                    // 設定値を取得する
+                    cp.GetSettingMaster(L3Constant.L03, new L0ServiceContext(FUNC_ID, Context));
+
                     SC9L30337Model model = Context.SC9L30333.GetChipArea(cp, rttId, chipNo);
 
                     return Json(model);
@@ -865,6 +881,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
                 var ret = Context.SC9L30333.CancelWash(cp, rttId);
                 Context.Success();
+
+                // 洗車ボードへ通知送信
+                Dictionary<string, string> param = new Dictionary<string, string>();
+                param.Add("TUTI", rttId.ToString());
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                l0Context.GeneralPurposeNotification.Notify(cp.cdKaisya, cp.cdTenpo, "3300", param);
+
                 return Json(ret);
             }
             catch (Exception ex)

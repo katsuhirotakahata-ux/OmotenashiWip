@@ -50,5 +50,15 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="xmlData">Xmlデータ</param>
         /// <returns></returns>
         void CheckCarWashCancel(IC9L20141RequestXmlData xmlData);
+
+        /// <summary>
+        /// 来店目的ワーク削除処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>処理結果</returns>
+        int DeleteVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
     }
 }

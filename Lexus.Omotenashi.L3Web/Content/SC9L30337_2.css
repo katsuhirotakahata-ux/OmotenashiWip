@@ -20,7 +20,7 @@
 
 /* フロアの割り当て具合でleftサイズを変更する */
 .L30337-floorLen1 {
-    margin-left:2% !important;
+    margin-left:1.6% !important;
 }
 
 .L30337-floorLen2 {
@@ -330,8 +330,5 @@
     visibility: hidden;
 }
 .L30337-copy .L30337-imgCheck {
-    visibility: hidden;
-}
-.L30337-copy .L30337-divWarning {
     visibility: hidden;
 }

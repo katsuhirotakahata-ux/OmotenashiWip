@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.CommandText = sb.ToString();
 
                         // パラメータ構築
-                        command.Add(":DT_LASTUPDATE_FROM", dto.DtLastUpdatefrom);
+                        command.Add(":DT_LASTUPDATE_FROM", DateTime.Parse(dto.DtLastUpdatefrom));
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", strProgramId);
                         command.Add(":CD_KAISYA", dto.CdKaisya);

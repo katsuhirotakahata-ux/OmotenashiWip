@@ -45,18 +45,48 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
-            sql.AppendLine("SELECT");
-            sql.AppendLine("  T1.CD_KAOTUTI");
-            sql.AppendLine("  , T1.CD_KAOTOROKU");
-            sql.AppendLine("  , T1.MJ_SSKAOIMG");
-            sql.AppendLine("  , T1.MJ_SKAOIMG");
-            sql.AppendLine("  , T1.MJ_LKAOIMG");
-            sql.AppendLine("  , T1.KB_ZYOUTAI");
-            sql.AppendLine("  , T1.CD_GROUP");
-            sql.AppendLine("  , T1.CD_KCAMERA");
-            sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL226T T1");
-            sql.AppendLine("WHERE");
+            sql.AppendLine("SELECT *");
+            sql.AppendLine("FROM(");
+            sql.AppendLine("  (");
+            sql.AppendLine("    SELECT ");
+            sql.AppendLine("      CD_KAOTUTI");
+            sql.AppendLine("      , CD_KAOTOROKU");
+            sql.AppendLine("      , MJ_SSKAOIMG");
+            sql.AppendLine("      , MJ_SKAOIMG");
+            sql.AppendLine("      , MJ_LKAOIMG");
+            sql.AppendLine("      , KB_ZYOUTAI");
+            sql.AppendLine("      , CD_GROUP");
+            sql.AppendLine("      , CD_KCAMERA");
+            sql.AppendLine("    FROM TVWL226T");
+            sql.AppendLine("    WHERE NOT EXISTS(");
+            sql.AppendLine("      SELECT ");
+            sql.AppendLine("        CD_KAOTUTI");
+            sql.AppendLine("        , 0");
+            sql.AppendLine("        , ''");
+            sql.AppendLine("        , MJ_SKAOIMG");
+            sql.AppendLine("        , MJ_LKAOIMG");
+            sql.AppendLine("        , '0'");
+            sql.AppendLine("        , 0");
+            sql.AppendLine("        , '00' ");
+            sql.AppendLine("      FROM TVWL233M ");
+            sql.AppendLine("      WHERE TVWL226T.CD_KAOTUTI = TVWL233M.CD_KAOTUTI");
+            sql.AppendLine("    )");
+            sql.AppendLine("    UNION");
+            sql.AppendLine("    (");
+            sql.AppendLine("      SELECT ");
+            sql.AppendLine("        CD_KAOTUTI");
+            sql.AppendLine("        , 0");
+            sql.AppendLine("        , ''");
+            sql.AppendLine("        , MJ_SKAOIMG");
+            sql.AppendLine("        , MJ_LKAOIMG");
+            sql.AppendLine("        , '0'");
+            sql.AppendLine("        , 0");
+            sql.AppendLine("        , '00'");
+            sql.AppendLine("      FROM TVWL233M");
+            sql.AppendLine("    )");
+            sql.AppendLine("  )");
+            sql.AppendLine(") T1");
+            sql.AppendLine("WHERE ");
 
             if (kaoTutiIdList != null && kaoTutiIdList.Count() >= 0)
             {

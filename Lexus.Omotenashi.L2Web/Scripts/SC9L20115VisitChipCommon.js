@@ -246,7 +246,7 @@ var C_TOUCH_END = _ua.Pointer ? 'pointerup' : _ua.MSPointer ? 'MSPointerUp' : _u
 
                 init();
 
-                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).animate({ right: '-640px' }, { queue: false, duration: 500 });
+                $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).animate({ right: '-190px' }, { queue: false, duration: 500 });
                 $(this).parents("div.visitChipInner").find("." + options.RSwipeTargetClassName).addClass("active");
                 return;
             }

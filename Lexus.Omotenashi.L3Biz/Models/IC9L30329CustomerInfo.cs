@@ -255,5 +255,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("MJ_DNAMEA")]
         public string DrinkName { get; set; }
+
+
+        /// <summary>
+        /// ドリンク名2(呈茶2個目)
+        /// </summary>
+        [Column("MJ_DNAMEA2")]
+        public string DrinkName2 { get; set; }
     }
 }

@@ -127,6 +127,72 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
         #endregion
 
+        #region 店内空き情報取得（設定対象テーブル単位）
+        /// <summary>
+        /// 空テーブル情報クラス
+        /// </summary>
+        public class TableEmptyData
+        {
+            /// <summary>
+            /// 空きテーブル数
+            /// </summary>
+            public int? EmptyTable;
+        }
+
+        /// <summary>
+        /// 店内エリア情報クラス
+        /// </summary>
+        public class AreaEmptyData
+        {
+            /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            public string Cd;
+
+            /// <summary>
+            /// エリア名称
+            /// </summary>
+            public string Name;
+
+            /// <summary>
+            /// テーブル情報クラス
+            /// </summary>
+            public TableEmptyData[] TableEmptyData;
+        }
+
+        /// <summary>
+        /// 表示順番情報クラス
+        /// </summary>
+        public class SortData
+        {
+            /// <summary>
+            /// 人掛数
+            /// </summary>
+            public int Seats;
+        }
+
+        /// <summary>
+        /// 店内空きテーブルクラス
+        /// </summary>
+        public class AreaEmpty
+        {
+            /// <summary>
+            /// 処理結果
+            /// </summary>
+            public int Result;
+
+            /// <summary>
+            /// 表示順番情報配列
+            /// </summary>
+            public SortData[] SortData;
+
+            /// <summary>
+            /// 店内エリア空き情報配列
+            /// </summary>
+            public AreaEmptyData[] AreaEmptyData;
+        }
+        #endregion
+
         #endregion
     }
 }

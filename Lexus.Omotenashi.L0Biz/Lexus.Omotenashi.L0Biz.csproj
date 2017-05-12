@@ -22,7 +22,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
@@ -130,6 +130,12 @@
     <Compile Include="Models\SC9L00243JsonData.cs" />
     <Compile Include="Models\SC9L00243KyakuData.cs" />
     <Compile Include="Models\VisitorModel.cs" />
+    <Compile Include="Models\SyameiModel.cs" />
+    <Compile Include="Models\CautionMasterModel.cs" />
+    <Compile Include="Models\GoyomeiMasterModel.cs" />
+    <Compile Include="Models\TransferOfMasterModel.cs" />
+    <Compile Include="Models\VisitPurposeModel.cs" />
+    <Compile Include="Models\SC9L00228ReturnModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
@@ -146,6 +152,8 @@
     <Compile Include="Service\Interface\ISC9L00242Service.cs" />
     <Compile Include="Service\Interface\IGoyomeiService.cs" />
     <Compile Include="Service\Interface\ITransferOfService.cs" />
+    <Compile Include="Service\Interface\ISyameiService.cs" />
+    <Compile Include="Service\Interface\IVisitPurposeInfoService.cs" />
     <Compile Include="Service\NotificationHistoryService.cs" />
     <Compile Include="Service\Interface\INotificationHistoryService.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -223,6 +231,8 @@
     <Compile Include="Service\OmotenashiKokyakuService.cs" />
     <Compile Include="Service\OmotenashiSyaryoService.cs" />
     <Compile Include="Service\SC9L00225Service.cs" />
+    <Compile Include="Service\SyameiService.cs" />
+    <Compile Include="Service\VisitPurposeInfoService.cs" />
     <Compile Include="Util\ConvUtil.cs" />
     <Compile Include="Util\CustomerDisplayNameUtil.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />

@@ -109,6 +109,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string CdCstmr { get; set; }
 
         /// <summary>
+        /// チップNo
+        /// </summary>
+        [Column("NO_RCHIP")]
+        public string NoRChip { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        [Column("KB_RCHIP")]
+        public string KbRChip { get; set; }
+
+        /// <summary>
         /// お客様カナ姓
         /// </summary>
         [Column("SEI")]

@@ -59,6 +59,7 @@
     <Compile Include="DTO\Matser\PrinterM_DTO.cs" />
     <Compile Include="DTO\Matser\VisitorDispAreaM_DTO.cs" />
     <Compile Include="DTO\Matser\NameDivM_DTO.cs" />
+    <Compile Include="DTO\MC9L30340_DTO.cs" />
     <Compile Include="DTO\MC9L30501_DTO.cs" />
     <Compile Include="DTO\MC9L30901_DTO.cs" />
     <Compile Include="DTO\SC9L30302_DTO.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="Interface\Batch\IVehicleWorkStatusRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
+    <Compile Include="Interface\Batch\INoticeWorkWarningRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\IL3PushNotifyRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
@@ -102,6 +104,7 @@
     <Compile Include="Interface\WebService\IIC9L30327Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30330Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30505Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30907Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30909Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
@@ -111,6 +114,7 @@
     <Compile Include="Repository\Batch\VehicleWorkStatusRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
+    <Compile Include="Repository\Batch\NoticeWorkWarningRepository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />
     <Compile Include="Repository\Views\SC9L30303Repository.cs" />
@@ -128,6 +132,7 @@
     <Compile Include="Repository\WebService\IC9L30327Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30329Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30330Repository.cs" />
+    <Compile Include="Repository\WebService\IC9L30505Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30907Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30909Repository.cs" />
   </ItemGroup>

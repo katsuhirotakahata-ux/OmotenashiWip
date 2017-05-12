@@ -1,13 +1,17 @@
 ﻿@*来店詳細(SC9L00243) 予約情報 外出待ち *@
-@model Lexus.Omotenashi.L0Biz.Models.SC9L00243ReservationDetail
+@model Lexus.Omotenashi.L0Biz.Models.SC9L00243Reservation
                 <tr>
                     <td class="column-box"></td>
                     @if (Model.KbUmatigaisyutu == Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
                     {
                         <td class="content-box">外出 (@Model.DtUmodori 戻り)</td>
                     }
-                    else
+                    else if (Model.KbUmatigaisyutu == Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait)
                     {
                         <td class="content-box">待ち</td>
+                    }
+                    else
+                    {
+                        <td class="content-box"></td>
                     }
                 </tr>

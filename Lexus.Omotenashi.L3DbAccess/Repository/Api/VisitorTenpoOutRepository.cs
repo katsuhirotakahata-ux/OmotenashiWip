@@ -169,7 +169,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);
 
-
                 // コマンド実行
                 int count = ExecuteNonQuery(cmd);
                 return count;

@@ -15,6 +15,8 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Data;
+using System.Data.OracleClient;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Biz.Service
@@ -107,18 +109,43 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>来店通知情報</returns>
         public TVW240VDTO GetNotifyVisitInfo(string notifyVisitId)
         {
-            DataTable dt = this.DbContext.IC9L20134Repository.GetNotifyVisitInfo(notifyVisitId);
-
-            // 来店通知情報該当無の場合
-            if (dt.Rows.Count <= 0)
+            try
             {
-                return null;
+                DataTable dt = this.DbContext.IC9L20134Repository.GetNotifyVisitInfo(notifyVisitId);
+
+                // 来店通知情報該当無の場合
+                if (dt.Rows.Count <= 0)
+                {
+                    return null;
+                }
+
+                TVW240VDTO dto = new TVW240VDTO();
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+                if (string.IsNullOrEmpty(dto.CdGcamera))
+                {
+                    throw new WebServiceException("1102", "データ存在エラー");
+                }
+
+                return dto;
             }
+            catch (OracleException oex)
+            {
+                if (oex.Code == 54)
+                {
+                    throw new WebServiceException("5001", "排他エラー");
+                }
 
-            TVW240VDTO dto = new TVW240VDTO();
-            CommonUtil.SetDTOValueFromDataTable(dto, dt);
-
-            return dto;
+                Log.Error(oex.Message);
+                Log.Error(oex.StackTrace);
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                throw;
+            }
         }
         
         /// <summary>

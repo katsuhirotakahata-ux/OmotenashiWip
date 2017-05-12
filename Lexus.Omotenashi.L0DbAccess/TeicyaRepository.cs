@@ -50,7 +50,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("   AND CD_TENPO  = :CD_TENPO  ");
             sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
-            sb.AppendLine("   AND NO_RCHIP  = :NO_RCHIP  ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -58,7 +57,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA" , kaisyaCd);
             cmd.Add(":CD_TENPO"  , tenpoCd);
             cmd.Add(":CD_RTT"    , rttCd);
-            cmd.Add(":NO_RCHIP"  , chipNo);
             cmd.Add(":DT_KOSIN"  , now);
             cmd.Add(":CD_KSNSYA" , UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
@@ -211,6 +209,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      THEN SYSTIMESTAMP + :DT_NEXT / 1440");
             sb.AppendLine("      ELSE DT_NTEICYA");
             sb.AppendLine("      END,");
+            sb.AppendLine("  FL_TSIJI     = :FL_TSIJI,");
+            sb.AppendLine("  CD_TSIJISC   = NULL,");
             sb.AppendLine("  DT_KOSIN     = SYSTIMESTAMP,");
             sb.AppendLine("  CD_KSNSYA    = :CD_KSNSYA,");
             sb.AppendLine("  CD_KSNKINO   = :CD_KSNKINO");
@@ -218,7 +218,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND CD_RTT    = :CD_RTT");
-            sb.AppendLine("  AND NO_RCHIP  = :NO_RCHIP");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -228,7 +227,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":KB_TSIJI", teicyaSijiKb);
-            cmd.Add(":NO_RCHIP", noChip);
+            cmd.Add(":FL_TSIJI", L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
@@ -251,7 +250,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="thuyoKb"></param>
         /// <param name="drinkCd"></param>
         /// <returns></returns>
-        public int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd)
+        public int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd, string drinkCd2)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録(AC9L30316)(来店者/同伴者ステータス更新) --");
@@ -264,20 +263,26 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    WHEN :KB_THUYO = :THUYO AND :CD_DRINK <> :DRINK_NONE AND :CD_DRINK IS NOT NULL");
             sb.AppendLine("      THEN SYSTIMESTAMP");
             sb.AppendLine("      ELSE DT_TJISSEKI");
-            sb.AppendLine("      END,");
+            sb.AppendLine("      END,");    // 呈茶不要区分
             sb.AppendLine("  CD_DRINK    =");
             sb.AppendLine("    CASE");
             sb.AppendLine("    WHEN :KB_THUYO = :THUYO AND :CD_DRINK <> :DRINK_NONE AND :CD_DRINK IS NOT NULL");
             sb.AppendLine("      THEN :CD_DRINK");
             sb.AppendLine("      ELSE CD_DRINK");
-            sb.AppendLine("      END,");
+            sb.AppendLine("      END,");    // 前回呈茶ドリンクID1
+            sb.AppendLine("  CD_DRINK2   =");
+            sb.AppendLine("    CASE");
+            sb.AppendLine("    WHEN :KB_THUYO = :THUYO");
+            sb.AppendLine("      THEN :CD_DRINK2");
+            sb.AppendLine("      ELSE CD_DRINK2");
+            sb.AppendLine("      END,");    // 前回呈茶ドリンクID2
             sb.AppendLine("  DT_KOSIN    = SYSTIMESTAMP,");
             sb.AppendLine("  CD_KSNSYA   = :CD_KSNSYA,");
             sb.AppendLine("  CD_KSNKINO  = :CD_KSNKINO");
             sb.AppendLine("WHERE");
-            sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
-            sb.AppendLine("  AND CD_CSTMR  = :CD_CSTMR");
+            sb.AppendLine("      CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine("  AND CD_TENPO   = :CD_TENPO");
+            sb.AppendLine("  AND CD_CSTMR   = :CD_CSTMR");
             sb.AppendLine("  AND DD_RAITEN  = :NOW_DATE");
 
             DbCommand cmd = this.Connection.CreateCommand();
@@ -285,14 +290,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // 更新内容
             cmd.Add(":KB_THUYO", thuyoKb);
-            if (drinkCd == null)
-            {
-                cmd.Add(":CD_DRINK", DBNull.Value);
-            }
-            else
-            {
-                cmd.Add(":CD_DRINK", drinkCd);
-            }
+            cmd.Add(":CD_DRINK", drinkCd);
+            cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
@@ -302,7 +301,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
             cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
-            cmd.Add(":DRINK_NONE", "00");
+            cmd.Add(":DRINK_NONE", "00"); // 呈茶不要のドリンクCD
 
             // コマンド実行
             int count = this.ExecuteNonQuery(cmd);
@@ -323,7 +322,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="chipNo"></param>
         /// <returns></returns>
         public int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd,
-            decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo)
+            decimal cstmrCd, string drinkCd, string tareaCd, string tableNo, int seq, decimal chipNo, string drinkCd2)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録(AC9L30316)(呈茶実績履歴追加) --");
@@ -353,7 +352,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  :NO_RCHIP,         ");
             sb.AppendLine("  :CD_CSTMR,         ");
             sb.AppendLine("  :CD_DRINK,         ");
-            sb.AppendLine("  NULL,              ");
+            sb.AppendLine("  :CD_DRINK2,        ");
             sb.AppendLine("  :CD_TAREA,         ");
             sb.AppendLine("  :CD_TABLENO,       ");
             sb.AppendLine("  SYSTIMESTAMP,      ");
@@ -374,6 +373,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":NO_RCHIP", chipNo);
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":CD_DRINK", drinkCd);
+            cmd.Add(":CD_DRINK2", drinkCd2 ?? DBNull.Value.ToString());
             cmd.Add(":CD_TAREA", tareaCd ?? DBNull.Value.ToString());
             cmd.Add(":CD_TABLENO", tableNo ?? DBNull.Value.ToString());
             cmd.Add(":USER_ID", UserId);
@@ -518,7 +518,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                           L303T.NO_SEQ					
                         , L303T.CD_CSTMR					
                         , L303T.CD_DRINK					
-                        , L303M.MJ_DNAMEA					
+                        , L303M.MJ_DNAMEA
+                        , L303M2.MJ_DNAMEA MJ_DNAMEA2
                         , L303T.DT_TEICYA
                         , L241VC.KB_ZOKUGARA  --0:ご本人、1:配偶者、2:お子様、3:ご両親、4:ご友人、9:その他
                         FROM TVWL303T L303T					
@@ -526,6 +527,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                         ON  L303T.CD_KAISYA = L303M.CD_KAISYA					
                         AND L303T.CD_TENPO  = L303M.CD_TENPO					
                         AND L303T.CD_DRINK  = L303M.CD_DRINK					
+                        LEFT JOIN TVWL303M L303M2				
+                        ON  L303T.CD_KAISYA = L303M2.CD_KAISYA					
+                        AND L303T.CD_TENPO  = L303M2.CD_TENPO					
+                        AND L303T.CD_DRINK2 = L303M2.CD_DRINK					
                         INNER JOIN 
                         (
                             SELECT 

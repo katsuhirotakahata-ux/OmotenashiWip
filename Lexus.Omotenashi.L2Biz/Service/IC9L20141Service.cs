@@ -19,6 +19,8 @@ using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Util;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -321,7 +323,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 排他チェック
             // 来店通知情報を取得
-            TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+            Lexus.Omotenashi.L2DbAccess.DTO.TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
             if (!L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(dto.CdUkest))
             {
                 throw new WebServiceException("5001", "排他チェックエラー");
@@ -335,48 +337,76 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public void ResistVisitPurpose(IC9L20141RequestXmlData xmlData)
         {
             var ret = 0;
+            TVWL106TDTO dto = new TVWL106TDTO();
+            L0DbAccessContext l0DbAc = new L0DbAccessContext("IC9L20141");
+            L0ServiceContext l0SvcCon = new L0ServiceContext("IC9L20141", this.ServiceContext);
+
             try
             {
-                TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+                //来店リストView情報取得
+                DataTable dt240v = this.DbContext.IC9L20141Repository.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+                if (dt240v.Rows.Count > 0) {
+                    dto.CdYoyaku = dt240v.Rows[0].Field<decimal>("CD_YOYAKU");
+                    dto.CdRtt = dt240v.Rows[0].Field<decimal>("CD_RTT");
+                    dto.CdKaisya = dt240v.Rows[0].Field<string>("CD_KAISYA");
+                    dto.CdTenpo = dt240v.Rows[0].Field<string>("CD_TENPO");
+                    dto.CdVcl = dt240v.Rows[0].Field<decimal>("CD_VCL");
+                    dto.CdCstmr = dt240v.Rows[0].Field<decimal>("CD_CSTMR");
+                    dto.DtRaiten = dt240v.Rows[0].Field<DateTime>("DT_KENTI").ToString("yyyyMMdd");
+                }
 
-                string cdMokuteki = xmlData.Detail.CdRaitenMokuteki;
-                string mjMokuteki = xmlData.Detail.MjRaitenMokuteki;
-
-                // 来店目的コード、来店目的名称が指定されていない場合
-                if (string.IsNullOrWhiteSpace(cdMokuteki) && string.IsNullOrWhiteSpace(mjMokuteki))
+                //予約なし来店の場合
+                if (dto.CdYoyaku == 0)
                 {
-                    if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(dto.FgYotei))
+                    if (!string.IsNullOrEmpty(xmlData.Detail.CdRaitenMokuteki))
                     {
-                        // 予約有の場合は、予約から来店目的コード、来店目的名称を取得
-                        DataTable yoyakuDt = this.DbContext.IC9L20141Repository.GetYoyakuInfo(dto.CdYoyaku);
-                        if (yoyakuDt.Rows.Count > 0)
+                        var carWashCancelflag = true;
+
+                        var cdmokutekis = xmlData.Detail.CdRaitenMokuteki.Split(',');
+                        foreach (var cdmokuteki in cdmokutekis) {
+                            //目的コードに「洗車」、「洗車来店」、「ｻｰﾋﾞｽ」、「ｻｰﾋﾞｽ飛込み」が含まれている場合
+                            if (cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash || 
+                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit || 
+                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service || 
+                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
+                            {
+                                carWashCancelflag = false;
+                            }
+
+                            //予約ID採番
+                            dto.CdYoyaku = l0DbAc.CustomerDetails.GetYoyakuId();
+                            //来店目的
+                            dto.CdMokuteki = cdmokuteki;
+                            //来店目的ワーク登録
+                            l0DbAc.VisitPurposeInfo.InsertVisitPurposeForEdit(dto);
+                        }
+
+                        //洗車予約キャンセルを行う
+                        if (carWashCancelflag)
                         {
-                            TVWL101TDTO yoyakuDto = new TVWL101TDTO();
-                            CommonUtil.SetDTOValueFromDataTable(yoyakuDto, yoyakuDt);
-                            cdMokuteki = yoyakuDto.CdMokuteki;
-                            mjMokuteki = yoyakuDto.KjMokup;
+                            l0SvcCon.ReceptionService.CarWashReservationCancel(dto.CdKaisya, dto.CdTenpo, dto.CdRtt, string.Empty);
+                        }
+                    }
+                }
+                else
+                {
+                    //予約あり来店の場合
+                    //来店目的View情報取得
+                    DataTable dt107v = l0DbAc.VisitPurposeInfo.GetVisitPurposeDataFromView(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr, dto.DtRaiten);
+
+                    for (var i = 0; i < dt107v.Rows.Count; i++)
+                    {
+                        //洗車来店がある場合
+                        if (dt107v.Rows[i].Field<string>("CD_MOKUTEKI") == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit)
+                        {
+                            l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(dt107v.Rows[i].Field<decimal>("CD_YOYAKU"), dto.CdRtt);
                         }
                     }
                 }
 
-                // 来店目的が「22:洗車来店」の場合、洗車へ変更
-                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(cdMokuteki))
-                {
-                    // 来店目的情報を取得
-                    DataTable dt = this.DbContext.IC9L20141Repository.GetKbRaitenMokuteki(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash);
-                    cdMokuteki = L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
-                    if (dt != null && dt.Rows.Count != 0)
-                    {
-                        mjMokuteki = dt.Rows[0]["MJ_MOKUTEKI"].ToString();
-                    }
-                }
-
-                var loSvcCon = new L0ServiceContext(this.ProgramId, this.ServiceContext);
-                var rttDto = loSvcCon.ReceptionService.GetRaitenTuti(decimal.Parse(xmlData.Detail.CdNotifyVisit));
-
                 // 来店目的の登録
                 ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit),
-                    rttDto.CdCstmr, rttDto.CdVcl, cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu,
+                    dto.CdCstmr, dto.CdVcl, string.Empty, string.Empty, xmlData.Detail.KbGaisyutu,
                     xmlData.Detail.DdModori, xmlData.Detail.TmModori);
 
                 // 対象0件の場合
@@ -384,10 +414,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     throw new WebServiceException("5001", "排他チェックエラー");
                 }
-            
-                this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
-                    rttDto.CdCstmr, rttDto.CdVcl, cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu,
-                    xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
+                //来店通知情報を登録
+                ret = this.DbContext.IC9L20141Repository.UpdateRtt(decimal.Parse(xmlData.Detail.CdNotifyVisit),
+                            dto.CdCstmr, dto.CdVcl, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
 
                 // その他ご用命情報の登録
                 if (!string.IsNullOrWhiteSpace(xmlData.Detail.CdSntagyme))
@@ -406,7 +436,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         // 取得したご用命情報分レコードを作成
                         foreach (var item in list)
                         {
-                            this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(rttDto.CdKaisya, rttDto.CdTenpo, rttDto.CdCstmr, rttDto.CdVcl, item.CdGoyomei, item.MjValue);
+                            this.DbContext.IC9L20141Repository.CreateGoyomeiZikou(dto.CdKaisya, dto.CdTenpo, dto.CdCstmr, dto.CdVcl, item.CdGoyomei, item.MjValue);
                         }
                     }
                 }
@@ -420,10 +450,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 throw new WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
             }
 
-            if (ret == 0)
-            {
-                throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
-            }
         }
 
         /// <summary>
@@ -431,7 +457,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="notifyVisitId">来店通知ID</param>
         /// <returns>来店通知情報</returns>
-        public TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId)
+        public Lexus.Omotenashi.L2DbAccess.DTO.TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId)
         {
             DataTable dt = this.DbContext.IC9L20141Repository.GetNotifyVisitInfo(notifyVisitId);
 
@@ -441,7 +467,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 return null;
             }
 
-            TVWL225TDTO dto = new TVWL225TDTO();
+            Lexus.Omotenashi.L2DbAccess.DTO.TVWL225TDTO dto = new Lexus.Omotenashi.L2DbAccess.DTO.TVWL225TDTO();
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
             return dto;
@@ -470,6 +496,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
         }
+
+        /// <summary>
+        /// 来店目的ワーク削除処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>処理結果</returns>
+        public int DeleteVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr)
+        {
+            var ret = 0;
+            var l0DbAc = new L0DbAccessContext("IC9L20141");
+            ret = l0DbAc.VisitPurposeInfo.DeleteVisitPurpose(cdKaisya, cdTenpo, cdVcl, cdCstmr);
+
+            return ret;  
+        }
+
         #endregion
 
         #region 非公開関数

@@ -376,7 +376,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
                 carEntity.KjRikusim = rikusimKj;
                 carEntity.CdNogyotaid = noGyotaiCd;
-                carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
+                carEntity.MjColor = ChangeUtility.ChangeColorName(kaisyaCd, carEntity.MjColor);
                 carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Kikan;
                 //車両情報を保持
                 carEntity.DtSakusei = DateTime.Now;
