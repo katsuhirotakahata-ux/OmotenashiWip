@@ -200,11 +200,11 @@ tbody.scrollBody {
 
 .note .noteText {
     height: 60px;
+    width: 250px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     line-height: 1em;
-
     font-size: 0.6em;
     cursor: pointer;
     word-break:break-all;
@@ -388,6 +388,11 @@ tbody.scrollBody {
 
 .L3-dialog-frame .ui-button .ui-icon {
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}
+
+.timeDlg.ui-dialog .ui-dialog-title {
+    padding-left: 0px;
+    background-image: none;
 }
 
 .dispNone {
