@@ -137,7 +137,7 @@
     </div>
     @if (!string.IsNullOrEmpty(Model.Memo) && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
     {
-        <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.CustomerNo" data-vcl="@Model.VehicleId">
+        <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId">
             <p>@Html.Raw(Model.Memo)</p>
         </div>
     }

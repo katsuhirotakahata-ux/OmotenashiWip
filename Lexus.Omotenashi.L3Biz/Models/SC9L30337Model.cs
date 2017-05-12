@@ -31,6 +31,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public decimal CustomerNo { get; set; }
 
         /// <summary>
+        /// 名義人の顧客ID
+        /// </summary>
+        public decimal MCustomerNo { get; set; }
+
+        /// <summary>
         /// 車両ID
         /// </summary>
         public decimal VehicleId { get; set; }

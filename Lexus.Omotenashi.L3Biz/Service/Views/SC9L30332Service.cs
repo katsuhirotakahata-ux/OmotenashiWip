@@ -251,6 +251,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.ChipNo = cstmr.noChip;                                          // チップNo
                                                                                 
             ret.CustomerNo = cstmr.cdCCstmr;                                    // チップの顧客ID
+            ret.MCustomerNo = cstmr.cdMCstmr;                                   // 名義人の顧客ID
             ret.VehicleId = cstmr.cdVcl;                                        // 車両ID
                                                                                 
             ret.FloorCode = cstmr.cdTFloor;                                     // フロアコード
