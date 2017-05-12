@@ -604,8 +604,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (cdMokutekiList != null && cdMokutekiList.Length > 0)
                 {
                     // 来店目的の登録
-                    resultCode = l0Context.VisitPurposeInfo.CreateVisitPurpose(cdRtt, cdMokutekiList);
-                    isSuccess = resultCode == VisitPurposeInfoService.ResultCode.Success;
+                    var compCdMokutekiList = new List<string>();
+                    resultCode = l0Context.VisitPurposeInfo.CreateVisitPurpose(cdRtt, cdMokutekiList, ref compCdMokutekiList);
+
+                    // 処理が正常終了
+                    if (resultCode == VisitPurposeInfoService.ResultCode.Success)
+                    {
+                        // 新規で登録した目的に「洗車を実施する目的」が含まれている場合
+                        if (compCdMokutekiList.Any(p =>L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p)))
+                        {
+                            // 無料洗車枠を新規で取得する
+                            l0Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
+                                cdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+
+                            // 対象の来店通知の待ち・外出区分を更新する
+                            l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null);
+                        }
+                        isSuccess = true;
+                    }
                 }
 
                 if (isSuccess)

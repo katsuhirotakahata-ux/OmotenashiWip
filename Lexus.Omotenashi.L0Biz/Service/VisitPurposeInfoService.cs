@@ -263,8 +263,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdMokutekiList">登録対象の来店目的コードリスト</param>
+        /// <param name="compCdMokutekiList">登録完了した来店目的リスト</param>
         /// <returns></returns>
-        public string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList)
+        public string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList, ref List<string> compCdMokutekiList)
         {
             var watch = Stopwatch.StartNew();
             string param = string.Format("(param:cdRtt=[{0}], cdMokutekiList=[{1}])"
@@ -330,8 +331,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DtRaiten = rttDto.DtKenti.ToString("yyyyMMdd")
                 };
 
-                //来店目的ワーク登録
+                // 来店目的ワーク登録
                 DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(porposeDto);
+
+                // 登録完了した目的を追加
+                compCdMokutekiList.Add(cdMokuteki);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
