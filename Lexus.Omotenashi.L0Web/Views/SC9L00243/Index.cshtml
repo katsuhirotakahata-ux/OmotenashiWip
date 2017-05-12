@@ -17,7 +17,6 @@
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00243.css?201704261630")" />
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
     <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css")" />
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00248.css")" />
 
     <!-- script -->
     @Scripts.Render("~/bundles/modernizr")
@@ -30,7 +29,6 @@
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00230.js?201703271000")"></script>
     <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201703271000")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00248PopUp.js?201703271000")"></script>
     <script>
         // 引数退避
         SC9L00243.rttId = @Model.CdRtt;
@@ -60,7 +58,6 @@
         SC9L00243.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00243")';
         SC9L00243.teicyaControllerPath = '@Url.Content(WebUtil.PathPrefix + "/OC9L00216")';
         SC9L00243.noPhotoPath = '@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")';
-        SC9L00248.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00248")');
 
         // 呈茶実績
         SC9L00243.teicyaJsonObj = @Html.Raw(@Model.InitTeicyaJsonData)
@@ -123,7 +120,6 @@
         <div id="detailsbox-btn">
             <div id="btnCancel" class="btn-box-left">キャンセル</div>
             <div id="btnRegist" class="btn-box-right">登　録</div>
-            <input id="btnMemo" type="button" value="メモ" />
         </div>
     </div>
 </body>
