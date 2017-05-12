@@ -181,13 +181,20 @@ SC9L10101.setReservationList = function(data) {
     // 顧客情報予備区分
     okyaku += '<div class="chip-car-position">' + (item.KjKyayobi1 || '') + ' ' + (item.KjKyayobi2 || '') + '</div>';
     // 担当SC, TS
-    okyaku += '<div class="chip-car-number">';
-    if (item.KjTantoOrTenpo) {
-      okyaku += item.KjTantoOrTenpo;
-    }
     if (data.KbService == '1' && item.KjMeka) {
-      okyaku += ' ' + item.KjMeka + 'TS';
+        okyaku += '<div class="chip-car-number" style="width:125px;">';
+        if (item.KjTantoOrTenpo) {
+            okyaku += item.KjTantoOrTenpo;
+        }
+        okyaku += '</div><div class="chip-car-number1">';
+        okyaku += item.KjMeka + 'TS';
+    } else {
+        okyaku += '<div class="chip-car-number" style="width:251px;">';
+        if (item.KjTantoOrTenpo) {
+            okyaku += item.KjTantoOrTenpo;
+        }
     }
+
     okyaku += '</div></div></div>';
     chipMain.append(okyaku);
 
