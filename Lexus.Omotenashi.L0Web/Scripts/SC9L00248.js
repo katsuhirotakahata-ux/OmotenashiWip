@@ -71,30 +71,6 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
       SC9L00248.setData(data);
 
       SC9L00248.hideLoading();
-
-      /////////////////////////////////////////////////////////////////////////
-      // オーバーレイイベント
-      /////////////////////////////////////////////////////////////////////////
-      // オーバーレイ押下
-      //$("#overlay").on("click", function () {
-
-      //  // 特徴・行先登録
-      //  if ($('#POPUP_SC9L00242').is(':visible')) {
-      //    // 表示中の場合は閉じる
-      //    SC9L00242.Hide();
-      //  }
-
-      //  // 呈茶実績登録
-      //  if ($('#SC9L00243_Teicya_popup').is(':visible')) {
-      //    // 表示中の場合は閉じる
-      //    closePopup();
-      //  }
-
-      //  // オーバーレイ表示中の場合は非表示へ
-      //  if ($('#overlay').is(':visible')) {
-      //    $('#overlay').hide();
-      //  }
-      //});
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
       // エラーが発生
@@ -108,7 +84,7 @@ SC9L00248.loadAll = function (cstmrCd, vclCd, rttCd) {
  * ローディングアイコン表示
  */
 SC9L00248.showLoading = function () {
-  // $('#SC9L00248_Loading').show();
+  $('#SC9L00248_Loading').show();
 
   //setTimeout(function () {
   //  $("#SC9L00248_Loading").css("z-index", "5000");
@@ -119,7 +95,7 @@ SC9L00248.showLoading = function () {
  * ローディングアイコン非表示
  */
 SC9L00248.hideLoading = function () {
-  // $('#SC9L00248_Loading').hide();
+  $('#SC9L00248_Loading').hide();
 
   //setTimeout(function () {
   //  $("#SC9L00248_Loading").css("z-index", "0");
