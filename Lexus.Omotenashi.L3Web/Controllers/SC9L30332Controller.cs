@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -365,6 +366,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     {
                         // 戻り時間入力
                         SetOutReturnTime(l0context, rtt, cnvOutTime);
+
+                        // 外出時洗車枠取り直し
+                        WashWaitInfo washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
                     }
                 }
 

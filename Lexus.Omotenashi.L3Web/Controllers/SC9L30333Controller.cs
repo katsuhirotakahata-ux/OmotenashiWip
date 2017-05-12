@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -552,6 +553,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Context.Start();
 
+                var l0context_wash = new L0ServiceContext(FUNC_ID, Context);
+
                 var va = new VisitorAreaInfo();
                 va.RttCd = rttId;
                 va.ChipNo = chipNo;
@@ -575,6 +578,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
                     }
 
+                    // 外出時洗車枠取り直し
+                    WashWaitInfo washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, outTime);
+                    ret = washInfo.Result;
                 }
 
                 Context.Success();
