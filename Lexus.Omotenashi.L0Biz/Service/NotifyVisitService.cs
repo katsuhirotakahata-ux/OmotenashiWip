@@ -657,6 +657,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                     , notifyEntity.CdRtt
                                     , notifyEntity.CdCstmr
                                     , notifyEntity.CdVcl);
+
+            //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+            // 当API がWatchへの通知：4260を送信
+            ServiceContext.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(
+                notifyEntity.CdKaisya,
+                notifyEntity.CdTenpo,
+                notifyEntity.CdRtt,
+                false);
             Log.Trace(" CustomerInfoBoardに更新Push通知を送信 終了");
 
             return retResultCode;
