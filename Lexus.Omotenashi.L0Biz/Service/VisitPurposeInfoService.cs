@@ -240,6 +240,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店目的の一括登録を実施する
         /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdMokutekiList">登録対象の来店目的コードリスト</param>
         /// <returns></returns>
         public string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList)
         {
@@ -279,6 +281,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (model.Any(p => p.CdMokuteki == cdMokuteki))
                 {
                     //既に登録済みの場合は実施しない
+                    Log.Info(string.Format("{0} Visit purpose {1} has already been registered. ", MethodBase.GetCurrentMethod().Name, cdMokuteki));
                     continue;
                 }
 
