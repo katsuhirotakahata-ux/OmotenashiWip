@@ -514,6 +514,7 @@ var L30337Const;
          * @return {Object} id                   ID
          *                  chipNo               チップNO
          *                  customerNo           カスタマーNO
+         *                  mCustomerNo           名義人顧客ID
          *                  vclId                車両ID
          *                  chipType             チップ種別
          *                  floorCode            フロアコード
@@ -544,6 +545,7 @@ var L30337Const;
             var id = aChip.data('id');
             var chipNo = aChip.data('chip-no');
             var customerNo = aChip.data('customer-no');
+            var mCustomerNo = aChip.data('mcustomer-no');
             var vclId = aChip.data('vehicle-id');
             var chipType = aChip.data('chip-type');
             var floorCode = aChip.data('floor-code');
@@ -571,7 +573,7 @@ var L30337Const;
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
-                id: id, chipNo: chipNo, customerNo: customerNo, vehicleId: vclId, chipType: chipType,
+                id: id, chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
                 completed: completed, teaTime: teaTime, outTime: outTime, retTime: retTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,

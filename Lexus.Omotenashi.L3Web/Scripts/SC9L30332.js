@@ -984,7 +984,7 @@ var L30332Const;
 
                         if (attrs.chipType == '1') {
                             var id = attrs.id
-                            var cstmr = attrs.customerNo
+                            var cstmr = attrs.mCustomerNo
                             var vcl = attrs.vehicleId
 
                             gPushQueue.StopMonitor()
