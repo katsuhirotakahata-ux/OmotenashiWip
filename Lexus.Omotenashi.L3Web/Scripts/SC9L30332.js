@@ -143,9 +143,6 @@ var L30332Const;
 
                 /* 同伴者画像を取得する */
                 GetCompanionData: '',
-
-                /* メモ削除 */
-                SetDeleteMemo: ''
             },
 
             /**
@@ -1155,6 +1152,8 @@ var L30332Const;
             L30337Model.draggingData.areaCd = L30332.GetChipParameter(target, 'data-area-code');
             L30337Model.draggingData.cstmrId = L30332.GetChipParameter(target, 'data-customer-no');
             L30337Model.draggingData.scCd = L30332.GetChipParameter(target, 'data-sc-code');
+            L30337Model.draggingData.mCustomerNo = L30332.GetChipParameter(target, 'data-mcustomer-no');
+            L30337Model.draggingData.vehicleId = L30332.GetChipParameter(target, 'data-vehicle-id');
 
             // コピーチップ表示を消す
             L30332.delCompanion(L30337Model.draggingData.rttId, L30337Model.draggingData.chipNo);
@@ -1423,14 +1422,16 @@ var L30332Const;
         },
 
         /* お客様を退店登録する */
-        SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId) {
+        SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId, aMCstmrId, aVclId) {
             var postFunc = function () {
                 L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
                     {
                         rttid: aRttid,
                         chipNo: aChipNo,
                         chipkb: aChipKb,
-                        cstmrId: aCstmrId
+                        cstmrId: aCstmrId,
+                        mCstmrId: aMCstmrId,
+                        vclId: aVclId
                     },
                     function (data, textStatus, xhr) {
                         if (data != "0") {
@@ -1767,9 +1768,11 @@ $(function () {
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;
             var kbChip = L30337Model.draggingData.chipkb;                    // チップ区分
+            var mCstmr = L30337Model.draggingData.mCustomerNo;
+            var vcl = L30337Model.draggingData.vehicleId;
 
             // お客様移動処理
-            L30332Biz.SetTaitenVisitor(id, no, kbChip, cstmr);
+            L30332Biz.SetTaitenVisitor(id, no, kbChip, cstmr, mCstmr, vcl);
 
             event.stopPropagation();
         }
