@@ -373,7 +373,7 @@ var L30333Const
                     rttId: rttId
                 },
                 function (data) {
-                    var chips = $.parseHTML(data)
+                    var chips = $($.parseHTML(data)).find('.' + L30333Const.C_CLASS_CHIP)
                     // 各チップを更新
                     $.each(chips, function (index, element) {
                         var attr = L30337.getChipCustomAttributes($(element))
@@ -968,22 +968,6 @@ $(function () {
 
                     L30336.load()
                     break
-                case 4140:  //顔/目的紐づけ通知
-                    L3Common.post(L30333Model.Setting.Action.GET_CHIP_AREA,
-                        {
-                            rttId: elm.para.rttCd,
-                            chipNo: 1
-                        },
-                        function (model) {
-                            var chip = L30333.getChipElement(elm.para.rttCd, 1)
-                            if (chip.length > 0) {
-                                L30333Biz.updateChip(elm.para.rttCd, 1)
-                            }
-                            else {
-                                L30333Biz.createChip(elm.para.rttCd, 1, model.AreaCode, model.TableNo)
-                            }
-                        });
-
                 case 4150:  // チップコピー通知
                     if (elm.para.copyKb == '0') {
                         var chip = L30333.getChipElement(elm.para.rttCd, elm.para.ChipNo)
@@ -1000,6 +984,7 @@ $(function () {
                     }
                     break
                 case 2040:  // 目的編集通知
+                case 4140:  // 顔/目的紐づけ通知
                 case 4240:  // 受付詳細情報変更通知
                     L30333.loadVisitorGroup(elm.para.rttCd)
                     break
