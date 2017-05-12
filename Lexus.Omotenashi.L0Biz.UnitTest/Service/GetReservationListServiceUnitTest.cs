@@ -541,6 +541,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("名古屋", model.KjRikusim);
             Assert.AreEqual("300", model.KbNosyasyu);
             Assert.AreEqual("ﾔ  ", model.CdNogyotai);
+            Assert.AreEqual("や    ", model.CdNogyotaid);
             Assert.AreEqual("1239", model.NoNoseiri);
             Assert.AreEqual("SL", model.MjSyamei);
             Assert.AreEqual("灰", model.KjColor);
@@ -562,6 +563,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("名古屋", model1.KjRikusim);
             Assert.AreEqual("300", model1.KbNosyasyu);
             Assert.AreEqual("ﾔ  ", model1.CdNogyotai);
+            Assert.AreEqual("や    ", model.CdNogyotaid);
             Assert.AreEqual("1239", model1.NoNoseiri);
             Assert.AreEqual("SL", model1.MjSyamei);
             Assert.AreEqual("灰", model1.KjColor);
