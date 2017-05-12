@@ -1101,8 +1101,14 @@ var app = {
                     });
                 } else {
 
+                    // 処理中パネル非表示 
+                    L3Common.LoadComplete();
+
                     L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
+
+                            /* 処理中パネル表示 */
+                            L3Common.Loading();
 
                             var cancelData = [];
 
@@ -1141,8 +1147,6 @@ var app = {
                             });
                         },
                         function () {
-                            // 処理中パネル非表示 
-                            L3Common.LoadComplete();
                             return;
                         },
                         true
