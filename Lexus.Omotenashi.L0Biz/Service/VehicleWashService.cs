@@ -1235,7 +1235,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 特急車取得  20170420追加
                 express = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING && 
+                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
                     .OrderBy(o => o.setExpressTime)
                     .ToList();
@@ -1246,6 +1246,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 o.CstmrInfo.FgExpress == "0")
                     .OrderBy(o => o.washEndTime)
                     .ToList();
+            }
+            else 
+            {
+                // 無料枠取得
+                free = targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE)
+                    .OrderBy(o => o.NoWash)
+                    .ToList();
+
+                // 予約枠取得
+                reservAll = targetList
+                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV)
+                    .OrderBy(o => o.DtWorkComp)
+                    // 開始時間を算出
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r))
+                    .ToList();
+
             }
     
             StringBuilder progressFree = crtProgressLog(free, "Cal Start Time", "freeList");
@@ -1293,6 +1310,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             else if (mode == WashListType.WipeAppleWatch)
             {
                 queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(free)));
+            }
+            else 
+            {
+                queue = new Queue<WashInfoDTO>(incomp.Concat(free));
             }
 
             var schedules = washList.TimeTable
