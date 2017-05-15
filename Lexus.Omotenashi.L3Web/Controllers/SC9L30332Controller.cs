@@ -367,8 +367,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         // 戻り時間入力
                         SetOutReturnTime(l0context, rtt, cnvOutTime);
 
-                        // 外出時洗車枠取り直し
-                        WashWaitInfo washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                        if (ScClear)
+                        {
+                            // 外出時洗車枠取り直し
+                            WashWaitInfo washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                        }
                     }
                 }
 
@@ -436,7 +439,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cstmrId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetTaitenVisitor(string rttid, string chipNo, string chipkb, string cstmrId, decimal mCstmrId, decimal vclId)
+        public ActionResult SetTaitenVisitor(string rttid, string chipNo, string chipkb, string cstmrId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -471,9 +474,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     Log.Trace(cp.TraceProgress("Leave"));
                     l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
                 }
-
-                // メモ削除API呼び出し
-                l0context.MemoService.Remove(cp.cdKaisya, cp.cdTenpo, vclId, mCstmrId);
 
                 this.Context.Success();
             }
@@ -875,7 +875,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // SC在店設定変更通知
                     l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
                 }
-
             }
             catch (Exception ex)
             {

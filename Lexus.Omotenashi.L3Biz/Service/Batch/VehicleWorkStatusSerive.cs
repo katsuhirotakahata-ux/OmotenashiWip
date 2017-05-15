@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     if (this.CheckChangedWorkStatus(info, ref workStatus) == true)
                     {   // 差異が有る場合
                         // 車両ステータステーブルへの更新処理を行う
-                        DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
+                        //DbContext.VehicleWorkStatus.UpdeteWorkStatus(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);
 
                         // 作業実績テーブルへの更新を行う
                         DbContext.VehicleWorkStatus.UpdeteWorkJiSeki(ck.KaisyaCd, ck.TenpoCd, info.CdVcl, workStatus);

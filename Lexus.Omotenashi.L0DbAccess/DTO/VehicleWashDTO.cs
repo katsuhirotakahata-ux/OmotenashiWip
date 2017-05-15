@@ -197,6 +197,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("TM_SGYOED")]
         public string tmSeibiComp { get; set; }
 
+        /// <summary>
+        /// 特急設定時間
+        /// </summary>
+        [Column("DT_SETEXPR")]
+        public DateTime? dtSetExpr { get; set; }
+
         [Column("DT_SAKUSEI")]
         public DateTime? DtSakusei { get; set; }
         [Column("DT_KOSIN")]
@@ -283,6 +289,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_RESERV")]
         public string KbReserv { get; set; }
+
+        /// <summary>
+        /// 連携区分(01:SMB, 02:おもてなし)
+        /// </summary>
+        [Column("KB_LINK")]
+        public string KbLink { get; set; }
 
         /// <summary>
         /// 実作業開始時間
