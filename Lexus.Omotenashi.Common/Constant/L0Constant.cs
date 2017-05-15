@@ -261,6 +261,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 完了
                 /// </summary>
                 public static readonly string Complete = "90";
+
+                /// <summary>
+                /// 完了(用済み)
+                /// </summary>
+                public static readonly string DoneComplete = "91";
             }
         }
 

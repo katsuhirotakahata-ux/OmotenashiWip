@@ -58,6 +58,7 @@
     <Compile Include="Models\UserInfoUnitTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\CreateReservationServiceUnitTest.cs" />
+    <Compile Include="Service\NotifyVisitInfomationServiceUnitTest.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
     <Compile Include="Service\TeicyaServiceUnitTest.cs" />
     <Compile Include="Service\TenpoFloorServiceUnitTest.cs" />
