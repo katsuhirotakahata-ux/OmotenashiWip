@@ -284,6 +284,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("      , TVWL101TG.KB_DNOSYASYU --代車_車種区分 ");
                 sql.AppendLine("      , TVWL101TG.CD_DNOGYOTAID --代車_業態コード ");
                 sql.AppendLine("      , TVWL101TG.NO_DNOSEIRI --代車_整理番号 ");
+                sql.AppendLine("      , TVWL242V.MJ_VALUE AS MJ_GYME  --ご用命情報 ");
                 sql.AppendLine("   FROM TVWL101T ");
                 sql.AppendLine("   INNER JOIN ( ");
 
