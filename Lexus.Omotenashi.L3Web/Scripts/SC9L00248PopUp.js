@@ -64,6 +64,7 @@ SC9L00248.Show = function (rttId, cdCstmr, cdVcl, callBackLoadComplete, callBack
     width: 467,
     height: 765,
     title: 'メモ',
+    dialogClass: "memoDlg",    //ダイアログのclass
     resizable: false,
     open: function (event, ui) {
       $(this).css('width', '465px');  // Dialog内に表示するiframeの幅の設定
