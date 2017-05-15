@@ -622,6 +622,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         }
                         isSuccess = true;
                     }
+                    else
+                    {
+                        isSuccess = false;
+                    }
                 }
 
                 if (isSuccess)
