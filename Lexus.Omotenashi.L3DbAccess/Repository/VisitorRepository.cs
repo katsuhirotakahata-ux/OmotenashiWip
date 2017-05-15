@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
@@ -11,6 +12,7 @@ using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
 using Lexus.Omotenashi.L3DbAccess.Repository.Common;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341;
 
 namespace Lexus.Omotenashi.L3DbAccess
 {
@@ -459,6 +461,70 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 }
                 else
                     return null;
+            }
+        }
+
+        /// <summary>
+        /// 無料洗車予約有無確認(複数来店通知ID一括確認)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public List<WashReservRtt_DTO> GetFreeWash(string kaisyaCd, string tenpoCd, List<decimal> rttIds)
+        {
+            var rttId = string.Join(",", rttIds);
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- 洗車予約有無確認
+                      SELECT
+                        L240V.CD_RTT,
+                        L315T.CD_VCL,
+                        L315T.DD_WASHPLAN,
+                        L315T.NO_WASH
+                      FROM
+                        TVWL240V L240V
+                      LEFT JOIN
+                        TVWL315T L315T
+                      ON
+                            L315T.CD_KAISYA   = L240V.CD_KAISYA
+                        AND L315T.CD_TENPO    = L240V.CD_TENPO
+                        AND L315T.CD_RTT      = L240V.CD_RTT
+                      LEFT JOIN
+                        TVWL313T L313T
+                      ON    
+                            L313T.CD_KAISYA  = L240V.CD_KAISYA
+                        AND L313T.CD_TENPO   = L240V.CD_TENPO
+                        AND L313T.CD_RTT     = L240V.CD_RTT
+                      WHERE
+                            L240V.CD_KAISYA    = :kaisya
+                        AND L240V.CD_TENPO     = :tenpo
+                        AND L240V.CD_RTT     IN (" + rttId + @")
+                        AND L315T.DD_WASHPLAN  = :today
+                        AND L315T.KB_LINK      = :omotenashi
+                        AND L315T.KB_DELETE    = :noDel
+                        AND L313T.CD_WASHSTAT  = :wait";
+                cmd.Add(":kaisya", kaisyaCd);
+                cmd.Add(":tenpo", tenpoCd);
+                cmd.Add(":omotenashi", L3Constant.DB.KB_LINK.OMOTENASHI);
+                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+                cmd.Add(":wait", L3Constant.DB.CD_WASHSTAT.WAIT);
+                cmd.Add(":today", DateTime.Now.ToString("yyyyMMdd"));
+
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0)
+                {
+                    var dto = new List<WashReservRtt_DTO>();
+                    CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+                    return dto;
+                }
+                else
+                {
+                    return null;
+                }
             }
         }
 

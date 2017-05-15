@@ -17,8 +17,6 @@
 
 @section scripts {
     
-    <script src="@Url.Content("~/Scripts/Common.js")"></script>
-    <script src="@Url.Content("~/Scripts/L3Common2.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30334.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L00243.js")"></script>
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
@@ -43,25 +41,23 @@
         L30334Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
 
         // タブ
-        L30336Model.ActionPath = '@Url.Action("GetTab", "SC9L30336")'
+        L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
     </script>
 }
 
 
-<body>
-    <div id="L30305-main-area" class="L3-Display">
-	    <div id="chip-customer-info-board">
-            <div id="chip-customer-info-board-box02">
-			    <div id="chip-customer-info-board-listbox">
-                        @Html.Partial("_CustomerList", Model)
-                </div>
-                <div>
-			        <div id="detailsbox-btn">
-				        <div class="btn-box-left" id="hukki" >復　元</div>
-				        <div class="btn-box-right" id="shosai" >詳　細</div>
-			        </div>
-                </div>
+<div id="L30305-main-area" class="L3-Display">
+    <div id="chip-customer-info-board">
+        <div id="chip-customer-info-board-box02">
+		    <div id="chip-customer-info-board-listbox">
+                    @Html.Partial("_CustomerList", Model)
+            </div>
+            <div>
+		        <div id="detailsbox-btn">
+			        <div class="btn-box-left" id="hukki" >復　元</div>
+			        <div class="btn-box-right" id="shosai" >詳　細</div>
+		        </div>
             </div>
         </div>
     </div>
-</body>
+</div>

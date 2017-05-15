@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_MODIFY_USER = 4210,
             /// <summary>
-            /// 通知ID:4240  本人変更
+            /// 通知ID:4240  受付詳細情報変更通知
             /// </summary>
             VISITOR_MODIFY_PERSON = 4240,
             /// <summary>
@@ -153,6 +153,15 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID: 4270  作業報告完了通知
             /// </summary>
             WORK_COMPLETED_REPORT = 4270,
+            /// <summary>
+            /// 通知ID:4360  メモ変更通知
+            /// </summary>
+            MEMO_UPDATE = 4360,
+            /// <summary>
+            /// 通知ID:4370  戻時間変更通知
+            /// </summary>
+            RETURN_TIME_UPDATE = 4370,
+
             #endregion
 
             #region 来店情報管理
@@ -255,6 +264,13 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             WORK_OTAI_CANCEL = 4340,
             /// <summary>
+            #endregion
+
+            #region 外出客リスト
+            /// <summary>
+            /// 通知ID:4350  外出客リスト変更通知
+            /// </summary>
+            TENPO_OUT_UPDATE = 4350,
             #endregion
 
         }
@@ -666,6 +682,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 p["RYUI"] = dto.Note;
+            // メモ(申し送り事項)
+            if (!string.IsNullOrEmpty(dto.Mousiokuri))
+                p["MEMO"] = dto.Mousiokuri;
             var wPush = SendNotify(pushId, funcId, cmnKey, p);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
@@ -944,6 +963,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 p["RYUI"] = dto.Note;
+            // 申し送り事項
+            if (!string.IsNullOrEmpty(dto.Mousiokuri))
+                p["MEMO"] = dto.Mousiokuri;
             var wPush = SendNotify(pushId, funcId, cmnKey, p);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
@@ -1144,6 +1166,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 留意事項
             if (!string.IsNullOrEmpty(dto.Note))
                 param["RYUI"] = dto.Note;
+            // メモ(申し送り事項)
+            if (!string.IsNullOrEmpty(dto.Mousiokuri))
+                param["MEMO"] = dto.Mousiokuri;
+
             wPush = SendNotify(pushId, funcId, cp, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
@@ -1178,6 +1204,42 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.RTT_CD] = rtt.ToString();
             param[PushNotify.CHIP_NO] = noChip.ToString();
             param[PushNotify.REPORT_KB] = reportKbn;
+
+            return SendNotify(pushId, funcId, cp, param);
+        }
+
+        /// <summary>
+        /// メモ変更通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyMemoModified(string funcId, CommonParameter cp, decimal rtt)
+        {
+            var pushId = PushNotify.ID.MEMO_UPDATE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            param[PushNotify.RTT_CD] = rtt.ToString();
+
+            return SendNotify(pushId, funcId, cp, param);
+        }
+
+        /// <summary>
+        /// カギ、駐車エリアコード更新通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKeyOrLocationUpdate(string funcId, CommonParameter cp, decimal rtt)
+        {
+            var pushId = PushNotify.ID.TENPO_OUT_UPDATE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            param[PushNotify.RTT_CD] = rtt.ToString();
 
             return SendNotify(pushId, funcId, cp, param);
         }
