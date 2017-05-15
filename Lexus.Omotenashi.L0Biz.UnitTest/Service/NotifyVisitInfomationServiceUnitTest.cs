@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Service;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -16,7 +12,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     {
         #region Leave関数
 
-        [TestMethod]
+        [TestMethod, TestCategory("Leave"), TestCategory("疎通確認用")]
         public void Leave_Test001()
         {
             L0ServiceContext context = new L0ServiceContext("AC9L20102");
@@ -27,7 +23,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual(result, "0");
         }
 
-        [TestMethod]
+        [TestMethod, TestCategory("Leave"), TestCategory("疎通確認用")]
         public void Leave_Test002()
         {
             L0ServiceContext context = new L0ServiceContext("AC9L20102");
@@ -37,11 +33,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
             Assert.AreEqual(result, "0");
         }
-
-
-
-
-
 
         #endregion
 
