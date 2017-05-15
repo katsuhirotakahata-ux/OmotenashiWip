@@ -462,6 +462,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 this.Context.Start();
 
+                // メモ削除API呼び出し
+                l0context.MemoService.Remove(cp.cdKaisya, cp.cdTenpo, vclId, mCstmrId);
+
                 // 退店処理
                 ret = Context.SC9L30332.RegistOutside(this.cp, outsideInfo);
 
@@ -474,9 +477,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     Log.Trace(cp.TraceProgress("Leave"));
                     l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
                 }
-
-                // メモ削除API呼び出し
-                l0context.MemoService.Remove(cp.cdKaisya, cp.cdTenpo, vclId, mCstmrId);
 
                 this.Context.Success();
             }
