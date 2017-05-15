@@ -91,6 +91,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
                       ELSE NULL END TOKKI, -- 特記事項
+                      L240V.MJ_MOUSI,     --申し送り事項
                       L240V.MJ_UMOKUTEKI  -- 来店目的
                     FROM 
                       TVWL310T L310T
@@ -147,6 +148,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.siyoMeiKanji = dt.Rows[0]["KJ_SIYOM"].ToString();
                     result.newFlag = dt.Rows[0]["FG_NEW"].ToString();
                     result.Tokki = dt.Rows[0]["TOKKI"].ToString();
+                    result.Mousiokuri = dt.Rows[0]["MJ_MOUSI"].ToString();
                 }
 
                 return result;
@@ -262,14 +264,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             {
                 cmd.CommandText =
                     @"-- SC名取得
-                        SELECT L240V.CD_OUTAISC AS CD_SYAIN
-                             , L224V.KJ_SYAINMEI
-                          FROM TVWL240V L240V
-                     LEFT JOIN TVWL224V L224V
-                            ON L240V.CD_KAISYA   = L224V.CD_KAISYA 
-                           AND L240V.CD_TENPO    = L224V.CD_TENPO
-                           AND L240V.CD_OUTAISC  = L224V.CD_SYAIN
-                         WHERE L240V.CD_RTT      = :CD_RTT ";
+                    SELECT CD_KAISYA
+                         , CD_TENPO 
+                         , CD_RTT
+                         , LISTAGG(CD_SYAIN, '/') WITHIN GROUP (ORDER BY NO_SEQ)     AS CD_SYAIN
+                         , LISTAGG(MJ_SYAINYAKU, '/') WITHIN GROUP (ORDER BY NO_SEQ) AS KJ_SYAINMEI
+                      FROM TVWL318T 
+                     WHERE CD_RTT      = :CD_RTT 
+                     GROUP BY CD_KAISYA , CD_TENPO ,CD_RTT";
+
                 cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttId));
 
                 var dt = new DataTable();

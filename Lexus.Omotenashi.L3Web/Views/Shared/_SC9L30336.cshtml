@@ -9,15 +9,24 @@
 }
 
 @section css {
+    @Styles.Render("~/Content/SC9L30336")
     @RenderSection("css", false)
 }
 
 @section scripts {
+    @Scripts.Render("~/bundles/SC9L30336")
     @RenderSection("scripts", false)
 }
 
 <div class="L30336-tab-base">
-    <div class="L30336-tab-holder"></div>
+    <div class="L30336-tab-header">
+        <div class="L30336-tab-holder"></div>
+        @if (ViewBag.isEnableMemo != null && ViewBag.isEnableMemo) {
+        <div class="L30336-memo">
+            <img src="/Image/SC9L30336/memo1.png"></img>
+        </div>
+        }
+    </div>
     <div class="L30336-content">
         @RenderBody()
     </div>
