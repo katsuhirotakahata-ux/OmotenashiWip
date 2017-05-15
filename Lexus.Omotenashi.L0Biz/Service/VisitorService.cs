@@ -574,16 +574,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 車両ステータスを初期化する
             if (cnt == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
             {
-                setCnt = DbContext.VisitorRepository.CreateVehicle(kaisyaCd, TenpoCd, rttId, vclId, null, initWorkStatusCd, data);
+                setCnt = DbContext.VisitorRepository.CreateVehicle(kaisyaCd, TenpoCd, rttId, vclId, null,  data);
             }
             else
             {
-                setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, initWorkStatusCd, data);
+                setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, data);
             }
             if (setCnt == 0) result = 1;
 
             // 車両実績を登録する
-            setCnt = DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, TenpoCd, rttId, vclId, data);
+            setCnt = DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, TenpoCd, rttId, vclId, initWorkStatusCd, data);
             if (setCnt == 0) result = 2;
 
             // 登録失敗していたら例外を飛ばす
@@ -619,16 +619,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 車両ステータスを初期化する
             if (IsVclCnt == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
             {
-                setCnt = DbContext.VisitorRepository.CreateVehicle(kaisyaCd, TenpoCd, rttId, vclId, null, initWorkStatusCd, data);
+                setCnt = DbContext.VisitorRepository.CreateVehicle(kaisyaCd, TenpoCd, rttId, vclId, null, data);
             }
             else
             {
-                setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, initWorkStatusCd, data);
+                setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, data);
             }
             if (setCnt == 0) result = 1;
 
             // 車両実績を登録する
-            setCnt = DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, TenpoCd, rttId, vclId, data);
+            setCnt = DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, TenpoCd, rttId, vclId, initWorkStatusCd, data);
             if (setCnt == 0) result = 2;
 
             // 洗車リスト更新

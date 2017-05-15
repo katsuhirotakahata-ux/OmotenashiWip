@@ -367,8 +367,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         // 戻り時間入力
                         SetOutReturnTime(l0context, rtt, cnvOutTime);
 
-                        // 外出時洗車枠取り直し
-                        WashWaitInfo washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                        if (ScClear)
+                        {
+                            // 外出時洗車枠取り直し
+                            WashWaitInfo washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                        }
                     }
                 }
 
@@ -872,7 +875,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // SC在店設定変更通知
                     l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
                 }
-
             }
             catch (Exception ex)
             {

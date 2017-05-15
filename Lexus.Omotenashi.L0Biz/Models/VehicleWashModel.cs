@@ -163,6 +163,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// SC応援区分
         /// </summary>
         public string KbScSuport { get; set; }
+
+        /// <summary>
+        /// 特急設定時間
+        /// </summary>
+        public DateTime? dtSetExpress { get; set; }
+
     }
 
     /// <summary>
