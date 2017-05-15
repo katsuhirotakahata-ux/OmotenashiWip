@@ -173,7 +173,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdSyain"></param>
         /// <returns></returns>
         int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
-
-
+        
+        /// <summary>
+        /// 洗車拭上実績登録
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="ddWashPlan">洗車計画日</param>
+        /// <param name="dtWorkComp">作業終了予定時間</param>
+        /// <returns></returns>
+        WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp);
     }
 }

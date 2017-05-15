@@ -663,6 +663,28 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         }
     }
 
+    /// <summary>
+    /// 作業開始予定時間取得
+    /// </summary>
+    public class WorkTimeInfo
+    {
+        /// <summary>
+        /// 取得結果
+        /// </summary>
+        public int Result { get; set; }
+
+        /// <summary>
+        /// 洗車開始予定時間
+        /// </summary>
+        public DateTime washStartTime { get; set; }
+
+        /// <summary>
+        /// 拭上開始予定時間
+        /// </summary>
+        public DateTime wipeStartTime { get; set; }
+
+    }
+
 
     #region "アンドン"
 

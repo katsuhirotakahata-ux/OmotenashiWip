@@ -146,6 +146,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             NotLinked = 1,
             NotOverWrite = 2
         }
+        
+        /// <summary>
+        /// 洗車開始予定日時取得エラー
+        /// </summary>
+        public enum WorkTimeErr
+        {
+            OK = 0,
+            Err = -1
+        }
+        
         #endregion
 
         #region コンストラクタ
@@ -1798,6 +1808,81 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return data;
+        }
+        #endregion
+
+        #region 作業開始予定時間取得
+        /// <summary>
+        /// 作業開始予定時間取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="ddWashPlan">洗車計画日</param>
+        /// <param name="dtWorkComp">作業終了予定時間</param>
+        /// <returns></returns>
+        public WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp)
+        {
+
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(ddWashPlan))
+                throw new ArgumentException("Argument Err (ddWashPlan)");
+
+
+            var watch = Stopwatch.StartNew();
+
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, ddWashPlan:{2}, dtWorkComp:{3}", cdKaisya, cdTenpo, ddWashPlan, dtWorkComp));
+
+            //タイムスケジュールを作成
+            List<TimeTable> timeSchedule = CreateTimeSchedule(cdKaisya, cdTenpo, ddWashPlan);
+
+            //洗車情報に終了予定時間を格納
+            WashInfoDTO washInfo = new WashInfoDTO()
+            {
+                DtWorkComp = dtWorkComp
+
+            };
+
+            //作業開始時間の取得
+            washInfo = SetWorkStartTime(timeSchedule, washInfo);
+
+            //戻り値
+            WorkTimeInfo ret = new WorkTimeInfo();
+
+            //戻り値に格納
+            ret.Result = (int)WorkTimeErr.OK;                                                   //取得結果
+            ret.washStartTime = washInfo.DtWorkStart;                                           //洗車開始時間
+            ret.wipeStartTime = GetWipeStartTime(washInfo.DtWorkStart, washInfo.DtWorkComp);    //拭上開始時間
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+
+        /// <summary>
+        /// 拭上開始時間取得
+        /// </summary>
+        /// <param name="startTime">作業開始時間</param>
+        /// <param name="compTime">作業完了時間</param>
+        /// <returns></returns>
+        private DateTime GetWipeStartTime(DateTime startTime, DateTime compTime)
+        {
+            //戻り値
+            DateTime ret = new DateTime();
+
+            //作業開始時間と作業完了時間
+            TimeSpan ts = compTime - startTime;
+
+            //中間時間を算出
+            ret = startTime + new TimeSpan(ts.Ticks / 2);
+           
+            return DateTime.Parse(ret.ToString("yyyy-MM-dd HH:mm:00"));
         }
         #endregion
 
