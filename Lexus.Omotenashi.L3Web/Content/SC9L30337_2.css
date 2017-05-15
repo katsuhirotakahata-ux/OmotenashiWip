@@ -332,3 +332,6 @@
 .L30337-copy .L30337-imgCheck {
     visibility: hidden;
 }
+.L30337-copy .L30337-divWarning {
+    visibility: hidden;
+}

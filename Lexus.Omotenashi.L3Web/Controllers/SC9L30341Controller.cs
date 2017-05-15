@@ -12,7 +12,6 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
-using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -392,13 +391,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
                 var ret = Context.SC9L30332.CancelWash(_cp, rttId);
                 Context.Success();
-
-                // 洗車ボードへ通知送信
-                Dictionary<string, string> param = new Dictionary<string, string>();
-                param.Add("TUTI", rttId.ToString());
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
-                l0Context.GeneralPurposeNotification.Notify(_cp.cdKaisya, _cp.cdTenpo, "3300", param);
-
                 return Json(ret);
             }
             catch (Exception ex)

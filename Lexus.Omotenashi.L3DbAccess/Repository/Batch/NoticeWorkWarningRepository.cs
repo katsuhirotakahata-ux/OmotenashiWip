@@ -54,7 +54,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                      SELECT L240V.CD_KAISYA,
                             L240V.CD_TENPO,
                             L240V.CD_RTT,
-                            L310T.CD_CSTMR,
+                            L240V.CD_CSTMR,
                             L310T.NO_RCHIP,
                             L240V.KN_SIYOSEI,
                             L240V.KN_SIYOMEI,

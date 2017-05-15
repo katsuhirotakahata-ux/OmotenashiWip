@@ -138,9 +138,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void NoticeWorkComp(List<MC9L30340DTO> warningList)
         {
             // 作業完了対象抽出
-            List<MC9L30340DTO> workCompList = warningList.Where(warning => warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
-                                                                           IsWorkComped(warning) == true &&                                         // 作業完了している
-                                                                           warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
+            List<MC9L30340DTO> workCompList = warningList.Where(warning => Util.ConvDbDate(warning.DdSagyoEnd, warning.TmSagyoEnd) < DateTime.Now &&                // 作業完了日時が現在日付より過去日
+                                                                                           warning.FlgWCompph == L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE &&      // 作業完了通知が未実施
+                                                                                           IsWorkComped(warning) == true &&                                         // 作業完了している
+                                                                                           warning.KbKanryoHokoku == L3Constant.DB.KB_HOKOKU.NOT_HOKOKU).ToList();  // 作業完了報告が未実施
 
             foreach (MC9L30340DTO data in workCompList)
             {
@@ -239,7 +240,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // チップNo
                 Parameter["CHIPNO"] = data.NoRChip.ToString();
                 // 警告日時
-                Parameter["KEIKOKUJIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff");
+                Parameter["KEIKOKUJIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss.fff");
                 // 顧客表示名称(ｶﾅ)
                 Parameter["KANAMEI"] = data.KnSiyoSei+ data.KnSiyoMei;
                 // 顧客表示名称(漢字)
@@ -264,7 +265,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 //作業完了時間
                 Parameter["KANRYO"] = data.DdSagyoEnd + data.TmSagyoEnd;
                 //店内エリアコード
-                Parameter["AREA"] = data.CdTArea;
+                Parameter["AREA"] = data.MjTANameWatch;
                 //テーブルNO
                 Parameter["TABLE"] = data.CdTableNo;
 
@@ -284,7 +285,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 #endif
                 //3-1.	iPhone（AS用)へ来店通知する
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 開始");
-                SendPush(commonParam.cdKaisya, commonParam.cdTenpo, "4310", Parameter);
+                SendPush(commonParam.cdKaisya, commonParam.cdTenpo, PushNotify.ID.WORK_WARNING.ToString(), Parameter);
                 Log.Info(" iPhone（AppleWatch用)へ警告通知 終了");
             }
 

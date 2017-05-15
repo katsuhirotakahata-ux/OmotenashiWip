@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  TVWL225T T225");
                 sb.AppendLine("    INNER JOIN TVWL101T T101");
                 sb.AppendLine("      ON T225.CD_RTT = T101.CD_RTT");
-                sb.AppendLine("      AND (T101.KB_DELETE = :KB_DELETE OR T101.KB_DELETE IS NULL) ");
+                sb.AppendLine("      AND T101.KB_DELETE = :KB_DELETE");
                 sb.AppendLine("    INNER JOIN ");
                 sb.AppendLine("      TVWL221M  ");
                 sb.AppendLine("      ON T101.CD_MOKUTEKI = TVWL221M.CD_MOKUTEKI ");

@@ -50,6 +50,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("   AND CD_TENPO  = :CD_TENPO  ");
             sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
+            sb.AppendLine("   AND NO_RCHIP  = :NO_RCHIP  ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -57,6 +58,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA" , kaisyaCd);
             cmd.Add(":CD_TENPO"  , tenpoCd);
             cmd.Add(":CD_RTT"    , rttCd);
+            cmd.Add(":NO_RCHIP"  , chipNo);
             cmd.Add(":DT_KOSIN"  , now);
             cmd.Add(":CD_KSNSYA" , UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
@@ -218,6 +220,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND CD_RTT    = :CD_RTT");
+            sb.AppendLine("  AND NO_RCHIP  = :NO_RCHIP");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -227,6 +230,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":KB_TSIJI", teicyaSijiKb);
+            cmd.Add(":NO_RCHIP", noChip);
             cmd.Add(":FL_TSIJI", L3Constant.DB.FLG_HOKOKU_NOTICE.NOT_NOTICE);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);

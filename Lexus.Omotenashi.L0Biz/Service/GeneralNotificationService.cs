@@ -124,13 +124,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Notify(dest, tutiCd, parameters);
             }
 
-            // 通知履歴保存
-            if (destList.Count > 0)
-            {
-                DateTime transDate = DateTime.Now;
-                this.ServiceContext.NotificationHistoryService.CreateNotificationHistory(destList[0].CdKaisya, destList[0].CdTenpo, tutiCd, transDate, CreateDetail(destList[0], tutiCd, parameters, transDate));
-            }
-
             Log.Info(string.Format("Notify End. elapsed:{0}, count:{1}", watch.Elapsed.ToString("s'.'ffff"), destList.Count));
 
             return destList.Count;
@@ -256,6 +249,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             sb.AppendLine("      </Parameters>");
             sb.AppendLine("    </Request>");
+
+            L0ServiceContext context = new L0ServiceContext(this.ProgramId);
+            context.NotificationHistoryService.CreateNotificationHistory(dest.CdKaisya, dest.CdTenpo, tutiCd, transDate, sb.ToString());
 
             return sb.ToString();
         }
