@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -365,6 +366,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     {
                         // 戻り時間入力
                         SetOutReturnTime(l0context, rtt, cnvOutTime);
+
+                        if (ScClear)
+                        {
+                            // 外出時洗車枠取り直し
+                            WashWaitInfo washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                        }
                     }
                 }
 
@@ -432,7 +439,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cstmrId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetTaitenVisitor(string rttid, string chipNo, string chipkb, string cstmrId)
+        public ActionResult SetTaitenVisitor(string rttid, string chipNo, string chipkb, string cstmrId, decimal mCstmrId, decimal vclId)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -467,6 +474,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     Log.Trace(cp.TraceProgress("Leave"));
                     l0context.NotifyVisitInfomationService.Leave(outsideInfo.RttCd, DateTime.Now, PgConst.UketsukeTaitenCalcel.TAITEN);
                 }
+
+                // メモ削除API呼び出し
+                l0context.MemoService.Remove(cp.cdKaisya, cp.cdTenpo, vclId, mCstmrId);
 
                 this.Context.Success();
             }
@@ -699,6 +709,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             List<ScStaffModel> staffList = new List<ScStaffModel>();
             List<StaffActionModel> actionList = new List<StaffActionModel>();
+            List<OutTimeModel> outTimeList = new List<OutTimeModel>();
 
             try
             {
@@ -710,6 +721,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // スタッフステータス一覧取得
                 actionList = Context.scStaff.GetStaffAction(cp);
+
+                // 外出時戻り時間リスト取得
+                outTimeList = Context.scStaff.GetOutTimeList(cp);
             }
             catch (Exception ex)
             {
@@ -717,7 +731,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
-            return PartialView("_ScStaffChip", new StaffList() { staff = staffList, actionList = actionList });
+            return PartialView("_ScStaffChip", new StaffList() { staff = staffList, actionList = actionList, outTimeList = outTimeList });
 
         }
 
@@ -833,6 +847,43 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             Log.Trace(cp.TraceEnd());
+            return Json(ret);
+        }
+
+        /// <summary>
+        /// スタッフステータス更新
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult SetScStatus(string SyainCd, string ActionKb, string ScModoriKb = null, string RetTIme = null)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            int ret = 0;
+            try
+            {
+                this.Context.Start();
+
+                ret = this.Context.scStaff.SetScStatus(cp, SyainCd, ActionKb, ScModoriKb, RetTIme);
+
+                this.Context.Success();
+
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    // コンテキスト再生成
+                    L3ServiceContext l3context = new L3ServiceContext(FUNC_ID);
+
+                    // SC在店設定変更通知
+                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+                }
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
             return Json(ret);
         }
         #endregion

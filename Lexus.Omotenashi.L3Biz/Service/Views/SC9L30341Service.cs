@@ -381,7 +381,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
         /// <param name="param">更新値</param>
         /// <returns></returns>
-        public int UpdateVehicleData(CommonParameter cp, string rttId, int updateClm, string param)
+        public int UpdateVehicleData(CommonParameter cp, decimal rttId, int updateClm, string param)
         {
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateVehicleData"));

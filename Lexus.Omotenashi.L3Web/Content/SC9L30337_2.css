@@ -333,10 +333,6 @@
 .L30337-copy .L30337-imgCheck {
     visibility: hidden;
 }
-.L30337-copy .L30337-divWarning {
-    visibility: hidden;
-}
-
 /* 付箋 */
 .L30337-chip-wrap {
     flex: 0 0 auto;
@@ -357,7 +353,7 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
     width: 220px;
     height: 80px;
     margin-top: 10px;
-    padding-left: 12px;
+    padding-left: 4px;
     padding-right: 4px;
     cursor: pointer;
 }

@@ -91,6 +91,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                            WHEN L240V.KJ_KYAYOBI2 IS NULL THEN TRIM (L240V.KJ_KYAYOBI1)    
                            WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || '/' || TRIM (L240V.KJ_KYAYOBI2)
                       ELSE NULL END TOKKI, -- 特記事項
+                      L240V.MJ_MOUSI,     --申し送り事項
                       L240V.MJ_UMOKUTEKI  -- 来店目的
                     FROM 
                       TVWL310T L310T
@@ -147,6 +148,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.siyoMeiKanji = dt.Rows[0]["KJ_SIYOM"].ToString();
                     result.newFlag = dt.Rows[0]["FG_NEW"].ToString();
                     result.Tokki = dt.Rows[0]["TOKKI"].ToString();
+                    result.Mousiokuri = dt.Rows[0]["MJ_MOUSI"].ToString();
                 }
 
                 return result;

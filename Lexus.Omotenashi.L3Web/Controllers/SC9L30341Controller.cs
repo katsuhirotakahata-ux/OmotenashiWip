@@ -399,8 +399,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Context.Start();
 
-                int ret = ReturnCode.SUCCESS;
-
                 // 退店登録処理を行う
                 Context.SC9L30341.RegistOutside(cp, tList);
 
@@ -409,27 +407,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 Context.Success();
 
-                // このif文意味ないよー(´;ω;｀)
-                if (ret == ReturnCode.SUCCESS)
+                // コンテキスト再生成
+                var l3context = new L3ServiceContext(FUNC_ID);
+                var l0context = new L0ServiceContext(FUNC_ID, l3context);
+
+                // 応対SC紐づけ変更通知
+                l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+
+                foreach (var item in tList)
                 {
-                    // コンテキスト再生成
-                    var l3context = new L3ServiceContext(FUNC_ID);
-                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
+                    // 退店通知
+                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.CdRtt, item.NoRchip, item.CdCstmr, "1");
 
-                    // 応対SC紐づけ変更通知
-                    l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
-
-                    foreach (var item in tList)
-                    {
-                        // 退店通知
-                        l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.CdRtt, item.NoRchip, item.CdCstmr, "1");
-
-                        // 顧客情報更新通知（削除）
-                        l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
-                    }
+                    // 顧客情報更新通知（削除）
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
                 }
 
-                return Json(ret);
+                return Json(ReturnCode.SUCCESS);
+
             }
             catch (Exception ex)
             {
@@ -530,7 +525,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="param">更新値</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult UpdateVehicleData(string rttId, int updateClm, string param)
+        public ActionResult UpdateVehicleData(decimal rttId, int updateClm, string param)
         {
             Log.Trace(CommonParam.TraceStart("UpdateVehicleData"));
 
@@ -550,6 +545,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // コミット
                 this.Context.Success();
+
+                // コンテキスト再生成
+                var l3context = new L3ServiceContext(FUNC_ID);
+                //通知送信
+                l3context.L3PushNotify.SendNotifyKeyOrLocationUpdate(FUNC_ID, CommonParam, rttId);
+
             }
             catch (ArgumentException ex)
             {

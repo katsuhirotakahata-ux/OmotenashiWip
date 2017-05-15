@@ -461,6 +461,21 @@
   text-overflow: ellipsis;
 }
 
+/*ご用命情報*/
+.chip-gyme {
+    position: absolute;
+    left: 830px;
+    top: 73px;
+	width: 610px;
+    font-size: 22px;
+    color: #daba24;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
 /*車情報*/
 .chip-carinfo {
 	float: left;

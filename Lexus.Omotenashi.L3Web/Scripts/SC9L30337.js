@@ -305,7 +305,6 @@ var L30337Const;
             gPushQueue.StopMonitor()
             SC9L00248.Show(id, cstmr, vcl,
                 function () {
-                    gPushQueue.StartMonitor()
                 },
                 function () {
                     gPushQueue.StartMonitor()
@@ -336,7 +335,7 @@ var L30337Const;
                 //if (attr.completed) {
                 //if (attr.isCheckCompletedInfo) {
 
-                    if ((attr.endTime != null) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime())) {
+                    if ((attr.endTime != null) && (!attr.checkCompleted) && (new Date(attr.elapsedTimeCompleted).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1") {
 
                         // 作業完了を表示.
                         L30337.removeClass(warning, 'L30337-hidden');
@@ -353,7 +352,7 @@ var L30337Const;
                 //} else {
 
                     // 作業遅延.
-                    if ((attr.outTime != null) && (!attr.checkCompleted) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime())) {
+                    if ((attr.outTime != null) && (!attr.checkCompleted) && (!attr.checkDelayed) && (new Date(attr.elapsedTimeDelayed).getTime() < new Date(Date.now()).getTime()) && attr.chipType == "1") {
 
                         // 作業遅延を表示.
                         L30337.removeClass(warning, 'L30337-hidden');
@@ -503,6 +502,20 @@ var L30337Const;
                     // 警告設定.
                     L30337.setWarning(chip);
                 }
+                else if (id == aId) {
+
+                    // フラグ更新.
+                    switch (aWarningType) {
+                        case L30337Const.WARNING_TYPE.C_TEA_TIME:
+                            chip.data('check-tea-time', 'True');
+                            chip.attr('data-check-tea-time', 'True');
+                            break;
+                    }
+
+                    // 警告設定.
+                    L30337.setWarning(chip);
+                }
+
             });
         },
 
@@ -514,6 +527,7 @@ var L30337Const;
          * @return {Object} id                   ID
          *                  chipNo               チップNO
          *                  customerNo           カスタマーNO
+         *                  mCustomerNo           名義人顧客ID
          *                  vclId                車両ID
          *                  chipType             チップ種別
          *                  floorCode            フロアコード
@@ -544,6 +558,7 @@ var L30337Const;
             var id = aChip.data('id');
             var chipNo = aChip.data('chip-no');
             var customerNo = aChip.data('customer-no');
+            var mCustomerNo = aChip.data('mcustomer-no');
             var vclId = aChip.data('vehicle-id');
             var chipType = aChip.data('chip-type');
             var floorCode = aChip.data('floor-code');
@@ -571,7 +586,7 @@ var L30337Const;
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
-                id: id, chipNo: chipNo, customerNo: customerNo, vehicleId: vclId, chipType: chipType,
+                id: id, chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
                 completed: completed, teaTime: teaTime, outTime: outTime, retTime: retTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,

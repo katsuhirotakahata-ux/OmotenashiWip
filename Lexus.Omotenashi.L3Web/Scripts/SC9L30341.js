@@ -46,6 +46,7 @@ var app = {
 
                 switch (elm.id) {
                     case 4030:  // 人エリア移動
+                        var rtt = elm.para.rttCd;
                         if (L3Common.isNullOrEmpty(elm.para.movePrevTenpoFloor) == true ||
                             L3Common.isNullOrEmpty(elm.para.moveNextTenpoFloor) == true) {
                             return;
@@ -62,6 +63,15 @@ var app = {
                             ).done(function () {
                                 //セレクトボックス生成処理
                                 L30341Biz.CreateLocationSelect();
+
+                                // 選択済み確認処理
+                                if (L30341Biz.isSelectVisitor(rtt)) {
+                                    // 選択解除処理
+                                    L30341Biz.delSelectVisitor(rtt);
+                                }
+
+                                //ボタン活性・非活性切り替え
+                                L30341Biz.changeButtons();
                             }).fail(function () {
 
                             });
@@ -85,6 +95,15 @@ var app = {
                                 ).done(function () {
                                     //セレクトボックス生成処理
                                     L30341Biz.CreateLocationSelect();
+
+                                    // 選択済み確認処理
+                                    if (L30341Biz.isSelectVisitor(rtt)) {
+                                        // 選択解除処理
+                                        L30341Biz.delSelectVisitor(rtt);
+                                    }
+
+                                    //ボタン活性・非活性切り替え
+                                    L30341Biz.changeButtons();
                                 }).fail(function () {
 
                                 });
@@ -348,7 +367,6 @@ var app = {
 
                     L30341Biz.CheckSelectedRows();
 
-                    console.log("fn2");
                 })
 
             return dfd.promise();
@@ -728,7 +746,7 @@ var app = {
                 else {
                     // 更新処理が行われている時
                     Common.errorLog('更新処理中');
-                    L3Common.ErrDailog("更新処理中3");
+                    L3Common.ErrDailog("更新処理中です。");
 
                     // 成功・失敗時に
                     ProcessingFlg = false;
@@ -805,7 +823,7 @@ var app = {
             else {
                 // 更新処理が行われている時
                 Common.errorLog('更新処理中');
-                L3Common.ErrDailog("更新処理中1");
+                L3Common.ErrDailog("更新処理中です。");
 
             }
         },
@@ -867,7 +885,7 @@ var app = {
             else {
                 // 更新処理が行われている時
                 Common.errorLog('更新処理中');
-                //L3Common.ErrDailog("更新処理中");
+                L3Common.ErrDailog("更新処理中です。");
 
             }
         },
@@ -879,7 +897,6 @@ var app = {
 
             if (ProcessingFlg == false) {
                 // 更新処理が行われていない時
-                alert("備考が更新されました")
 
                 // 戻時間更新処理
                 ProcessingFlg = true;
@@ -890,9 +907,7 @@ var app = {
             else {
                 // 更新処理が行われている時
                 Common.errorLog('更新処理中');
-                L3Common.ErrDailog("更新処理中2");
-
-                //
+                L3Common.ErrDailog("更新処理中です。");
             }
         },
 
@@ -976,7 +991,6 @@ var app = {
                 },
                 function () {
                     L30341Model.ReturnDate = SC9L30339.getDateTimeValue();
-                    console.log(L30341Model.ReturnDate)
                     p.resolve()
                 },
                 'drumroll',
@@ -1087,8 +1101,14 @@ var app = {
                     });
                 } else {
 
+                    // 処理中パネル非表示 
+                    L3Common.LoadComplete();
+
                     L3Common.openDialog('洗車キャンセル確認', '未完了の洗車予約が存在します。<br>予約をキャンセルしますか？',
                         function () {
+
+                            /* 処理中パネル表示 */
+                            L3Common.Loading();
 
                             var cancelData = [];
 
@@ -1127,8 +1147,6 @@ var app = {
                             });
                         },
                         function () {
-                            // 処理中パネル非表示 
-                            L3Common.LoadComplete();
                             return;
                         },
                         true
@@ -1151,14 +1169,19 @@ var app = {
         //------------------------------
         ClickNote: function (self) {
 
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            // ロードパネルを出す
+            L3Common.Loading();
+
             // 詳細画面を表示する
             SC9L00248.Show($(self).closest("tr").attr("rttid"),
                            $(self).closest("tr").attr("cstmerCd"),
                            $(self).closest("tr").attr("vclCd"),
-                           function () { },      /* callBackLoadComplete */
-                           function () { },      /* callBackRegist */
-                           function () { }       /* callBackCancel */
-                            );
+                           L30341Biz.detailLoadComp,
+                           L30341Biz.detailRegist,
+                           L30341Biz.detailCancel);
         },
 
         //------------------------------

@@ -294,6 +294,16 @@ namespace Lexus.Omotenashi.Common.Constant
             /// チップ作成店内エリアコード
             /// </summary>
             public const string CHIP_CREATE_AREA = "0020";
+
+            /// <summary>
+            /// SC戻り時間日付開始時間
+            /// </summary>
+            public const string SC_STAFF_RETURN_TIME_END = "0021";
+
+            /// <summary>
+            /// SC戻り時間日付期間
+            /// </summary>
+            public const string SC_STAFF_RETURN_DATE = "0022";
         }
 
 
@@ -732,6 +742,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// スケジュール区分 6：店頭当番
                 /// </summary>
                 public const string STOREDUTY = "6";
+            }
+            #endregion
+
+            #region スタッフ戻り区分
+            /// <summary>
+            /// 戻り区分(0:当日,1:日跨ぎ)
+            /// </summary>
+            public static class KB_SCMODORI
+            {
+                /// <summary>
+                /// 戻り区分(0:当日)
+                /// </summary>
+                public const string TODAY = "0";
+
+                /// <summary>
+                /// 戻り区分(1:日跨ぎ)
+                /// </summary>
+                public const string OVER = "1";
             }
             #endregion
 

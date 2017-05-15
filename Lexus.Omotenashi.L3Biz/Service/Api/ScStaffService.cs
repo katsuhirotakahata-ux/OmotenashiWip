@@ -99,6 +99,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             var list = new List<ScStaffModel>();
             DbUtil.SetDTOListValueFromDTOList<ScStaffModel, STAFF_DTO>(list, staffs);
 
+            foreach (var item in list)
+            {
+                if (item.dtScModori != null)
+                {
+                    if (item.KbScModori == L3Constant.DB.KB_SCMODORI.TODAY)
+                    {
+                        item.mjScModori = ((DateTime)item.dtScModori).ToShortTimeString();
+                    }
+                    else if (item.KbScModori == L3Constant.DB.KB_SCMODORI.OVER)
+                    {
+                        item.mjScModori = ((DateTime)item.dtScModori).ToString("M/d");
+                    }
+                }
+            }
+
             return list;
         }
 
@@ -123,6 +138,58 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             DbUtil.SetDTOListValueFromDTOList<StaffActionModel, STAFF_ACTION_DTO>(list, action);
 
             return list;
+        }
+
+        /// <summary>
+        /// 外出時戻り時間リスト取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public List<OutTimeModel> GetOutTimeList(CommonParameter cp)
+        {
+            // パラメータチェック
+            if (Util.IsNullOrEmpty(cp.cdKaisya, true))
+                throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
+            if (Util.IsNullOrEmpty(cp.cdTenpo, true))
+                throw new ArgumentException("Argment Err (AC9L30339 TenpoCd)");
+
+            // 戻り時間間隔
+            int intervalTime = (int)cp.GetDbSettingInt(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_RETURN_SET_INTERVAL);
+
+            // SC戻り時間日付開始時間
+            string endTime_ = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_RETURN_TIME_END);
+
+            // SC戻り時間日付期間
+            string periodDate = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_RETURN_DATE);
+
+            // 10:30 ~ 20:00までの30分刻み
+            var basicTime = DateTime.Parse("10:30");
+            var endTime = DateTime.Parse(endTime_);
+
+            // 外出時戻り時間リスト
+            var outTimeList = new List<OutTimeModel>();
+
+            // 当日の戻り時間リスト
+            while (basicTime <= endTime)
+            {
+                var outTime = new OutTimeModel();
+                outTime.ModoriKb = "0";
+                outTime.ModoriTime = basicTime.ToShortTimeString();
+                outTimeList.Add(outTime);
+                basicTime = basicTime.AddMinutes((Double)intervalTime);
+            }
+
+            // 翌日以降の戻り時間リスト
+            for (int i = 0; i < int.Parse(periodDate); i+=1)
+            {
+                var outTime = new OutTimeModel();
+                outTime.ModoriKb = "1";
+                basicTime = basicTime.AddDays(1);
+                outTime.ModoriTime = basicTime.ToString("M/d");
+                outTimeList.Add(outTime);
+            }
+
+            return outTimeList;
         }
         #endregion
 
@@ -222,6 +289,34 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region スタッフスケジュール
         /// <summary>
+        /// SCステータス更新
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="syainCd"></param>
+        /// <param name="actionKb"></param>
+        /// <returns></returns>
+        public int SetScStatus(CommonParameter cp, string SyainCd, string ActionKb, string ScModoriKb, string RetTime)
+        {
+            // スケジュール更新
+            StaffSchedule2T_DTO Schedule = new StaffSchedule2T_DTO(FUNC_ID, this.ServiceContext.UserId);
+            Schedule.cdKaisya = cp.cdKaisya;
+            Schedule.cdTenpo = cp.cdTenpo;
+            Schedule.cdSyain = SyainCd;
+            Schedule.kbAction = ActionKb;
+            Schedule.kbScModori = ScModoriKb;
+            if (!string.IsNullOrEmpty(RetTime))
+            {
+                Schedule.dtScModori = DateTime.Parse(RetTime);
+            }
+            else
+            {
+                Schedule.dtScModori = null;
+            }
+            SetStaffSchedule(cp, Schedule);
+            return (int)result.OK;
+        }
+
+        /// <summary>
         /// スタッフ応対解除
         /// </summary>
         /// <returns></returns>
@@ -285,7 +380,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return ret;
         }
-
         #endregion
 
     }

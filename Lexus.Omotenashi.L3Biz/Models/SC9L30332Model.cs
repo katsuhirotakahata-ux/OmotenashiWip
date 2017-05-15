@@ -220,12 +220,18 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         public List<StaffActionModel> actionList { get; set; }
 
         /// <summary>
+        /// 外出時戻り時間一覧
+        /// </summary>
+        public List<OutTimeModel> outTimeList { get; set; }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public StaffList()
         {
             staff = new List<ScStaffModel>();
             actionList = new List<StaffActionModel>();
+            outTimeList = new List<OutTimeModel>();
         }
     }
 

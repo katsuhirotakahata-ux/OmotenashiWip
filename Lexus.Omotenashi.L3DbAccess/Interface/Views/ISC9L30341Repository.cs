@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
         /// <param name="param">更新値</param>
         /// <returns></returns>
-        int UpdateVehicleData(string kaisyaCd, string tenpoCd, string rttId, int updateClm, string param);
+        int UpdateVehicleData(string kaisyaCd, string tenpoCd, decimal rttId, int updateClm, string param);
 
     }
 }

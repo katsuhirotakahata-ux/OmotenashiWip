@@ -48,9 +48,6 @@ SC9L00248.Show = function (rttId, cdCstmr, cdVcl, callBackLoadComplete, callBack
   // iFrame生成
   frame = $('<iframe id="POPUP_SC9L00248" class="popup" src="' + SC9L00248.controllerPath + '/Index?rttId=' + rttId + '&cdCstmr=' + cdCstmr + '&cdVcl=' + cdVcl + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
-  // Css設定
-  SC9L00248.SetCss();
-
   $("body").append(frame);
 
   frame.load(function () {
@@ -68,7 +65,6 @@ SC9L00248.Show = function (rttId, cdCstmr, cdVcl, callBackLoadComplete, callBack
     height: 765,
     title: 'メモ',
     resizable: false,
-    zindex: 900, // TODO:うまく動いてない
     open: function (event, ui) {
       $(this).css('width', '465px');  // Dialog内に表示するiframeの幅の設定
       $(this).css('height', '766px'); // Dialog内に表示するiframeの高さの設定
@@ -76,18 +72,23 @@ SC9L00248.Show = function (rttId, cdCstmr, cdVcl, callBackLoadComplete, callBack
     }
   });
 
-  $(document).on("click", ".ui-widget-overlay", function () {
-    $(this).prev().find(".ui-dialog-content").dialog("close");
-  });
-
   // dialogのheightがautoになっているのを上書き
   $('.ui-dialog.ui-corner-all.ui-widget.ui-widget-content.ui-front.ui-draggable').css('height', '808px');
+  // dialogのz-indexを変更（optionの設定が反映されないため）
+  $('.ui-dialog.ui-corner-all.ui-widget.ui-widget-content.ui-front.ui-draggable').css('z-index', '900');
+  // dialogのoverlayのz-indexを変更
+  $('.ui-widget-overlay.ui-front').css('z-index', '899');
+
+  // dialogのoverlayのクリックイベント（ダイアログごと消去）
+  $(document).on("click", ".ui-widget-overlay", function () {
+    SC9L00248.Cancel();
+  });
 }
 
 /**
  * 登録ボタン押下時の処理
  */
-SC9L00248.Regist = function (cstId, vclId) {
+SC9L00248.Regist = function () {
   if (SC9L00248.CallBackRegist && (typeof SC9L00248.CallBackRegist === 'function')) {
     SC9L00248.CallBackRegist();
   }
@@ -108,6 +109,7 @@ SC9L00248.Cancel = function () {
  * メモ情報登録・編集の閉じる処理
  */
 SC9L00248.Hide = function () {
+  $(".ui-dialog-content").dialog("close");
   frame.hide();
 
   // 削除する前にフォーカスをセットする
@@ -119,20 +121,4 @@ SC9L00248.Hide = function () {
   setTimeout(function () {
     frame.remove();
   }, 500);
-}
-
-/**
- * メモ情報登録・編集のCSS設定
- */
-SC9L00248.SetCss = function () {
-  //  frame.css("position", "relative");
-  //  frame.css("position", "absolute");
-  //    frame.css("z-index", "900");
-  frame.css("width", "465px");
-  frame.css("height", "811px");
-  frame.css("top", "0px");
-  frame.css("left", "0px");
-  //frame.css("margin", "-450px 0 0 -650px");
-  //frame.css("border-radius", "20px");
-  frame.css("display", "none");
 }

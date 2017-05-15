@@ -93,7 +93,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// カギ、駐車エリアコード更新
         /// </summary>
         /// <returns></returns>
-        int UpdateVehicleData(CommonParameter cp, string rttId, int updateClm, string param);
+        int UpdateVehicleData(CommonParameter cp, decimal rttId, int updateClm, string param);
 
 
     }

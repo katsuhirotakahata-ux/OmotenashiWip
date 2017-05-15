@@ -362,5 +362,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("NO_DNOSEIRI")]
         public string NoDnoseiri { get; set; }
+
+        /// <summary>
+        /// ご用命情報
+        /// </summary>
+        [Column("MJ_GYME")]
+        public string MjGyme { get; set; }
     }
 }

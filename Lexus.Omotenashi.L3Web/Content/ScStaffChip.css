@@ -46,14 +46,15 @@
 }
 .divScName {
    align-items: center;
+   padding-left: 3px;
    display: flex;
    flex-direction: row;
    height: 100%;
    margin: 0 auto;
    text-align: left;
    vertical-align: middle;
-   width: 43%;
-    cursor:pointer;
+   width: 38%;
+   cursor:pointer;
 }
 
 .divScName > p {
@@ -64,27 +65,27 @@
     white-space: nowrap;
 }
 
-div[class*="divScStatus-"] {
+div[class*="divScStatus"] {
    align-items: center;
    border-left: rgba(255, 255, 255, 0.4) solid 1px;
    display: flex;
    flex-direction: row;
    height: 100%;
    margin: 0 5px 0 5px;
-   padding-left: 5%;
+   padding-left: 3%;
    text-align: center;
    vertical-align: middle;
-   width: 90px;
+   width: 115px;
    text-align:center;
    font-size:89%;
 }
 
-div[class*="divScStatus-"] > p {
+div[class*="divScStatus"] > p {
     margin-left:-9px; 
     width:110px;
 }
 
-div[class*="divScStatus-"] > img {
+div[class*="divScStatus"] > img {
     margin-right:-5px;
     height:15px;width:25px;
 }
@@ -97,7 +98,7 @@ div[class*="divScStatus-"] > img {
    flex-direction: row;
    height: 100%;
    margin: 0 5px 0 5px;
-   padding-left: 5%;
+   padding-left: 1%;
    text-align: center;
    vertical-align: middle;
    width: 90px;
@@ -129,4 +130,50 @@ div[class*="divScStatus-"] > img {
 }
 
 .ScDrags {
+}
+
+select[id^="ScStatusList-"] {
+    width: 150px;
+    color: white;
+    border: none;
+    cursor:pointer;
+}
+
+select[id^="ScStatusList-"] > option:not(:checked) {
+    color: black;
+}
+
+select[id^="ScOutTime-"] {
+    width: 100%;
+    color: white;
+    border: none;
+    cursor:pointer;
+}
+
+select[id^="ScOutTime-"] > option:not(:checked) {
+    color: black;
+}
+
+.divScStatus-blue {
+    background-color: rgba(61,84,137,0.9);
+}
+.divScStatus-yellow {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+ }
+.divScStatus-gray {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+}
+.divScStatus-green {
+    background-image: -moz-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+}
+.divScStatus-purple {
+    background-image: -ms-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+    background-image: -moz-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
 }

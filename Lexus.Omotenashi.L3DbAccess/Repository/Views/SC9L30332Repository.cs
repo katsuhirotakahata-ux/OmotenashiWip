@@ -242,7 +242,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     , CASE WHEN L240V.FG_RYUUI = '1' OR L240V.FG_TANJYOBI = '1' OR L240V.FG_EKEA = '1' OR                   ");
             sql.AppendLine("                 ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR                                  ");
             sql.AppendLine("                 L240V.MJ_SNTAGYME IS NOT NULL THEN '1' ELSE '0' END AS CSTMR_COLOR   -- お客様名色変更フラグ");
-            sql.AppendLine("     , L240V.MJ_MOUSI    AS MJ_MOUSI                        -- 申し送り                 ");
+            sql.AppendLine("     , L240V.CD_TODOID   AS CD_TODOID                       -- 申し送り有無             ");
+            sql.AppendLine("     , L240V.MJ_MOUSI    AS MJ_MOUSI                        -- 申し送り事項             ");
             sql.AppendLine("     , L240V.CD_VCL      AS CD_VCL                          -- 車両ID                   ");
             sql.AppendLine("     , L310T.CD_CSTMR    AS CD_CCSTMR                       -- お客様チップの顧客ID     ");
             sql.AppendLine("     , L310T.KB_RCHIP    AS KB_RCHIP                        -- チップ区分               ");

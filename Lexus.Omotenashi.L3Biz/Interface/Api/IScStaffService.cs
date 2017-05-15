@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 
@@ -24,6 +25,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cp"></param>
         /// <returns></returns>
         List<StaffActionModel> GetStaffAction(CommonParameter cp);
+
+        /// <summary>
+        /// 外出時戻り時間リスト取得
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        List<OutTimeModel> GetOutTimeList(CommonParameter cp);
         #endregion
 
         #region SC応対
@@ -46,6 +54,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         #endregion
 
         #region スタッフスケジュール
+        /// <summary>
+        /// SCステータス更新
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="SyainCd"></param>
+        /// <param name="ActionKb"></param>
+        /// <param name="ScModoriKb"></param>
+        /// <param name="RetTime"></param>
+        /// <returns></returns>
+        int SetScStatus(CommonParameter cp, string SyainCd, string ActionKb, string ScModoriKb, string RetTime);
         #endregion
 
     }
