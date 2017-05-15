@@ -963,14 +963,19 @@ SC9L10101.raiten = function(yoyakuCd) {
     data: {
       'yoyakuCd': yoyakuCd
     },
-    success: function(msg) {
-      if (!msg) {
+    success: function(data) {
+      if (data.ResultCode == "0") {
         // 画面の再読み込みを行う
         $('#divLoadingIcon').hide();
         SC9L10101.load($('#SC9L10101-datepicker').val());
-      } else {
-        console.error(msg);
-        alert('来店処理に失敗: ' + msg);
+      }
+      else if (data.ResultCode == "7000") {
+        alert(data.Message);
+        $('#divLoadingIcon').hide();
+      }
+      else {
+        console.error(data.Message);
+        alert('来店処理に失敗: ' + data.Message);
         $('#divLoadingIcon').hide();
       }
     },

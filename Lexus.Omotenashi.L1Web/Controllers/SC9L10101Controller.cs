@@ -14,6 +14,7 @@ using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using System.Text;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -139,19 +140,30 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         }
 
         [HttpPost]
-        public string Raiten(string yoyakuCd)
+        public ActionResult Raiten(string yoyakuCd)
         {
             string message = string.Empty;
+            string result = "0";
 
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. yoyakuCd:{0}", yoyakuCd));
 
             try
             {
-                this.Context.Start();
+                // 既に来店しているかチェック
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L10101", this.Context);
-                l0Context.ReservationService.CreateNotifyVisit(decimal.Parse(yoyakuCd));
-                this.Context.Success();
+
+                if (l0Context.ReservationService.IsVisit(decimal.Parse(yoyakuCd)))
+                {
+                    result = "7000";
+                    message = Message[Msg.MSG10101001];
+                }
+                else
+                {
+                    this.Context.Start();
+                    l0Context.ReservationService.CreateNotifyVisit(decimal.Parse(yoyakuCd));
+                    this.Context.Success();
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             }
@@ -162,7 +174,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 message = ex.Message;
             }
 
-            return message;
+            return Json(new { ResultCode = result, Message = message }); ;
         }
 
         [HttpPost]

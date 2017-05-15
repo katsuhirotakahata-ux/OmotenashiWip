@@ -6,6 +6,7 @@ using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -77,6 +78,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new InvalidOperationException("Notify result = " + resultCd);
             }
+        }
+
+        /// <summary>
+        /// 予約情報を元に既に来店済みか判断
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        public bool IsVisit(decimal yoyakuCd)
+        {
+            DataTable dt = DbContext.ReservationRepository.GetRaitenTuti(yoyakuCd);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }
