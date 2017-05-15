@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="vclCd"></param>
         /// <param name="workStatus"></param>
         /// <returns></returns>
-        void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, string vclCd, string workStatus);
+        //void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, string vclCd, string workStatus);
 
         /// <summary>
         /// 作業実績更新（おもてなし）

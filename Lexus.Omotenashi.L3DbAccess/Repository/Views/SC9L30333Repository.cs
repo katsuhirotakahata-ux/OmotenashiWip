@@ -58,9 +58,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     , L240V.TM_HKYOTEI AS TM_HKYOTEI  -- 引き渡し予定時間
                     
                     , CASE WHEN L240V.CD_UMOKUTEKI = '10' or L240V.CD_UMOKUTEKI = '20' THEN '1' ELSE '0' END AS FL_WORK    -- サービスフラグ
-                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN '1'
-                           WHEN L240V.CD_UMOKUTEKI = '20' AND L306T.CD_STTSWORK = '32' THEN '1'
-                           WHEN L240V.CD_UMOKUTEKI = '21' AND L306T.CD_STTSWORK = '32' THEN '1'
+                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN '1'
+                           WHEN L240V.CD_UMOKUTEKI = '20' AND L313T.CD_STTSWORK = '32' THEN '1'
+                           WHEN L240V.CD_UMOKUTEKI = '21' AND L313T.CD_STTSWORK = '32' THEN '1'
                       ELSE '0'
                       END AS WORK_COMP          -- 作業完了フラグ     
 
@@ -84,9 +84,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            ELSE 0 END TEICYA_HUYO                          -- 呈茶フラグ               
                     , NVL(L307T.KB_YOTEI ,'0') AS KB_YOTEI                 -- 作業遅れ報告フラグ
                     , NVL(L307T.KB_KANRYO ,'0') AS KB_KANRYO               -- 作業完了報告フラグ
-                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L306T.CD_STTSWORK = '12' THEN 2                                     -- サービス時作業完了
-                           WHEN (L240V.CD_UMOKUTEKI = '20' or L240V.CD_UMOKUTEKI = '21') AND L306T.CD_STTSWORK = '32' THEN 2      -- 洗車時作業完了
-                           WHEN L306T.CD_STTSWORK <> '01' AND L306T.CD_STTSWORK <> '10' AND L306T.CD_STTSWORK IS NOT NULL THEN 1  -- 作業中
+                    , CASE WHEN L240V.CD_UMOKUTEKI = '10' AND L313T.CD_STTSWORK = '12' THEN 2                                     -- サービス時作業完了
+                           WHEN (L240V.CD_UMOKUTEKI = '20' or L240V.CD_UMOKUTEKI = '21') AND L313T.CD_STTSWORK = '32' THEN 2      -- 洗車時作業完了
+                           WHEN L313T.CD_STTSWORK <> '01' AND L313T.CD_STTSWORK <> '10' AND L313T.CD_STTSWORK IS NOT NULL THEN 1  -- 作業中
                       ELSE 0                                               -- 待ち
                       END AS WORK_STATUS                                   -- 作業完了フラグ
                     , L310T.FL_TSIJI    AS FL_TSIJI                        -- 再呈茶遅延通知フラグ
@@ -122,10 +122,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                      GROUP BY CD_KAISYA , CD_TENPO ,CD_RTT  
                       )  L318T_G  
                    ON L240V.CD_RTT = L318T_G.CD_RTT
-            LEFT JOIN TVWL306T L306T
-                   ON L240V.CD_KAISYA = L306T.CD_KAISYA 
-                  AND L240V.CD_VCL    = L306T.CD_VCL
-                  AND L240V.CD_RTT    = L306T.CD_RTT
             LEFT JOIN TVWL315T L315T
                    ON L240V.CD_RTT    = L315T.CD_RTT
                   AND L315T.KB_DELETE = '0'
