@@ -977,35 +977,43 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     command.CommandText = sql.ToString();
-                    sql.AppendLine("MERGE INTO TVWL022T T1 ");
-                    sql.AppendLine("  USING TVWL240V T2 ");
-                    sql.AppendLine("  ON ( ");
-                    sql.AppendLine("    T1.CD_KAISYA = T2.CD_KAISYA ");
-                    sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
-                    sql.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR ");
-                    sql.AppendLine("    AND T1.CD_VCL = T2.CD_VCL ");
-                    sql.AppendLine("    AND ((T1.CD_STATUS = '00' ");
-                    sql.AppendLine("          AND T1.KB_TUTI = '10') ");
-                    sql.AppendLine("        OR (T1.CD_STATUS = '00' ");
-                    sql.AppendLine("            AND T1.KB_TUTI = '20' ");
-                    sql.AppendLine("            AND T1.DD_TUTIED <= TO_CHAR(SYSDATE,'yyyyMMdd'))) ");
-                    sql.AppendLine("    AND T2.CD_RTT = :CD_RTT ");
-                    sql.AppendLine("  ) ");
-                    sql.AppendLine("  WHEN MATCHED THEN UPDATE ");
-                    sql.AppendLine("SET");
-                    sql.AppendLine("    T1.CD_RTUKE = :CD_RTT");
-                    sql.AppendLine("  , T1.CD_STATUS = :CD_STATUS");
-                    sql.AppendLine("  , T1.DT_KOSIN = SYSDATE");
-                    sql.AppendLine("  , T1.CD_KSNSYA = :CD_KSNSYA");
-                    sql.AppendLine("  , T1.CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("     MERGE INTO TVWL022T T1 ");
+                    sql.AppendLine("      USING TVWL240V T2 ");
+                    sql.AppendLine("      ON ( ");
+                    sql.AppendLine("        T1.CD_KAISYA = T2.CD_KAISYA ");
+                    sql.AppendLine("        AND T1.CD_TENPO = T2.CD_TENPO ");
+                    sql.AppendLine("        AND T1.CD_CSTMR = T2.CD_CSTMR ");
+                    sql.AppendLine("        AND T1.CD_VCL = T2.CD_VCL ");
+                    sql.AppendLine("        AND ((T1.CD_STATUS IN (:CD_STATUS_00, :CD_STATUS_10) ");
+                    sql.AppendLine("              AND T1.KB_TUTI = :KB_TUTI_10) ");
+                    sql.AppendLine("            OR (T1.CD_STATUS IN (:CD_STATUS_00, :CD_STATUS_10) ");
+                    sql.AppendLine("                AND T1.KB_TUTI = :KB_TUTI_20 ");
+                    sql.AppendLine("                AND T1.DD_TUTIED <= TO_CHAR(SYSDATE,'yyyyMMdd'))) ");
+                    sql.AppendLine("        AND T2.CD_RTT = :CD_RTT ");
+                    sql.AppendLine("      ) ");
+                    sql.AppendLine("      WHEN MATCHED THEN UPDATE ");
+                    sql.AppendLine("      SET ");
+                    sql.AppendLine("        T1.CD_RTUKE = :CD_RTT ");
+                    sql.AppendLine("      , T1.CD_STATUS = CASE WHEN T1.CD_STATUS = :CD_STATUS_00 THEN :CD_STATUS_90 ");
+                    sql.AppendLine("                            WHEN T1.CD_STATUS = :CD_STATUS_10 THEN :CD_STATUS_91 ");
+                    sql.AppendLine("                            ELSE T1.CD_STATUS  ");
+                    sql.AppendLine("                       END ");
+                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO "); 
 
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
-                    command.Add(":CD_STATUS", StatusCD);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_STATUS_00", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+                    command.Add(":CD_STATUS_10", L0Constant.TVWL022TConst.CD_STATUS.Done);
+                    command.Add(":CD_STATUS_90", L0Constant.TVWL022TConst.CD_STATUS.Complete);
+                    command.Add(":CD_STATUS_91", L0Constant.TVWL022TConst.CD_STATUS.DoneComplete);
+                    command.Add(":KB_TUTI_10", L0Constant.TVWL022TConst.KB_TUTI.OnlyThisTime);
+                    command.Add(":KB_TUTI_20", L0Constant.TVWL022TConst.KB_TUTI.PeriodDesignation);
 
                     ret = this.ExecuteNonQuery(command);
                 }
@@ -1032,21 +1040,25 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
-                    sql.AppendLine("UPDATE TVWL022T ");
-                    sql.AppendLine("SET");
-                    sql.AppendLine("    CD_RTUKE = null");
-                    sql.AppendLine("  , CD_STATUS = :CD_STATUS");
-                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
-                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
-                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
-                    sql.AppendLine("WHERE");
-                    sql.AppendLine("  CD_RTUKE = :CD_RTT");
+                    sql.AppendLine(" UPDATE TVWL022T ");
+                    sql.AppendLine("    SET CD_RTUKE = null ");
+                    sql.AppendLine("      , CD_STATUS = CASE WHEN CD_STATUS = :CD_STATUS_90 THEN :CD_STATUS_00 ");
+                    sql.AppendLine("                         WHEN CD_STATUS = :CD_STATUS_91 THEN :CD_STATUS_10 ");
+                    sql.AppendLine("                         ELSE CD_STATUS ");
+                    sql.AppendLine("                    END ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE CD_RTUKE = :CD_RTT "); 
 
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
                     command.Add(":CD_RTT", NotifyVisitID);
-                    command.Add(":CD_STATUS", "00");
+                    command.Add(":CD_STATUS_00", L0Constant.TVWL022TConst.CD_STATUS.Effectiveness);
+                    command.Add(":CD_STATUS_10", L0Constant.TVWL022TConst.CD_STATUS.Done);
+                    command.Add(":CD_STATUS_90", L0Constant.TVWL022TConst.CD_STATUS.Complete);
+                    command.Add(":CD_STATUS_91", L0Constant.TVWL022TConst.CD_STATUS.DoneComplete);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 
