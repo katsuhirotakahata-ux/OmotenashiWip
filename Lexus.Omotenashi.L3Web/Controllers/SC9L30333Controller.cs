@@ -576,11 +576,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     {
                         // SC紐づけ解除
                         ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
+
+                        // 外出時洗車枠取り直し
+                        WashWaitInfo washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, outTime);
+                        ret = washInfo.Result;
                     }
 
-                    // 外出時洗車枠取り直し
-                    WashWaitInfo washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, outTime);
-                    ret = washInfo.Result;
                 }
 
                 Context.Success();
