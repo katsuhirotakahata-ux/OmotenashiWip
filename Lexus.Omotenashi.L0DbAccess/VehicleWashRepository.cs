@@ -296,6 +296,49 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return count;
             }
         }
+
+        /// <summary>
+        /// 特急時間設定
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="workComp"></param>
+        /// <param name="ddWashPlan"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        public int UpdateReservExpress(string kaisyaCd, string tenpoCd, string washPlan, int washNo)
+        {
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" -- 作業完了時間の変更(AC9L30914) -- ");
+                sb.AppendLine(" UPDATE TVWL315T                     ");
+                sb.AppendLine("    SET DT_SETEXPR   =  SYSTIMESTAMP ");
+                sb.AppendLine("      , KB_SCSUPPORT = :KB_SCSUPPORT ");
+                sb.AppendLine("      , DT_KOSIN     =  SYSTIMESTAMP ");
+                sb.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA    ");
+                sb.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO   ");
+                sb.AppendLine("  WHERE CD_KAISYA    = :CD_KAISYA    ");
+                sb.AppendLine("    AND CD_TENPO     = :CD_TENPO     ");
+                sb.AppendLine("    AND DD_WASHPLAN  = :DD_WASHPLAN  ");
+                sb.AppendLine("    AND NO_WASH      = :NO_WASH      ");
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":KB_SCSUPPORT", L3Constant.DB.KB_SCSUPPORT.NECESSARY);
+                cmd.Add(":DD_WASHPLAN", washPlan);
+                cmd.Add(":NO_WASH", washNo);
+
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                int count = ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+
         #endregion
 
         #region 洗車実績取得

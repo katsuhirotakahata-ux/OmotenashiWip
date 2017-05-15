@@ -496,7 +496,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttId">来店通知ID</param>
         /// <param name="cdVcl">車両ID</param>
         /// <returns>正常終了:0、異常時0以外</returns>
-        public int GetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
+        public int SetExpressVehicleWash(string cdKaisya, string cdTenpo, decimal rttId, decimal cdVcl)
         {
 
             //StringBuilder start = crtStartLog(dateStr, mode, targetList);
@@ -515,44 +515,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(cdTenpo))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
-            // タイムスケジュールを作成
-            List<TimeTable> timeTable = CreateTimeSchedule(cdKaisya, cdTenpo, targetDate);
+            // 洗車情報取得
+            TVWL315T_DTO dto315 = this.DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rttId);
 
-            // 現在時刻以降で最初の時間枠を取得する
-            var workTime = timeTable.Where(t => t.Param.TmWashHour >= targetDateTime.Hour);
-            if (workTime.Any() && timeTable.SelectMany(t => t.Schedule).Where(t => t.StartTime > targetDateTime).OrderBy(t => t.StartTime).Count() > 0)
+            //　特急設定
+            int cnt = this.DbContext.VehicleWash.UpdateReservExpress(cdKaisya, cdTenpo, dto315.DdWashPlan, dto315.NoWash);
+            if (cnt == 0) 
             {
-                endTime = timeTable.SelectMany(t => t.Schedule).Where(t => t.StartTime > targetDateTime).OrderBy(t => t.StartTime).First().EndTime;
-            } 
-            else 
-            {
-                endTime = timeTable.SelectMany(t => t.Schedule).Last().EndTime;
+                result = (int)ReservErr.ExpressReservErr;
             }
-
-            // 予約IDを取得する
-            TVWL240V_DTO dto240v = DbContext.VehicleWash.GetRttInfo(cdKaisya, cdTenpo, rttId);
-
-            // 予約情報を登録
-            var sData = new SetReservWashInfo();
-            sData.CdKaisya = cdKaisya;
-            sData.CdTenpo = cdTenpo;
-            sData.WashDate = targetDate;
-            sData.WashNo = GetNextWashNo(cdKaisya, cdTenpo, targetDate);
-            sData.CdVcl = cdVcl;
-            sData.WashEndTime = endTime;
-            sData.YoyakuId = dto240v.CD_YOYAKU;
-            sData.RttId = rttId;
-            sData.dtSetExpress = targetDateTime;
-
-            // 特急枠の取得
-            int res = SetFreeReservWash(sData, true);
-            if (res != 0)
-                return (int)ReservErr.ExpressReservErr;
-
-            // 洗車計画の紐づけ
-            int ret = SetVehicleWashPlanLink(cdKaisya, cdTenpo, rttId, cdVcl, true);
-            if (ret != 0)
-                return (int)ret;
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

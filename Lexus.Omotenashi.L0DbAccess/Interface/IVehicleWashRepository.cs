@@ -68,6 +68,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="noWash"></param>
         /// <returns></returns>
         int UpdateReservWorkComp(string kaisyaCd, string tenpoCd, string washPlan, int washNo, DateTime workComp, string SCSupport, string ddWashPlan, int noWash);
+
+        /// <summary>
+        /// 特急設定処理
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        int UpdateReservExpress(string kaisyaCd, string tenpoCd, string washPlan, int washNo);
         #endregion
 
         #region 洗車実績取得
