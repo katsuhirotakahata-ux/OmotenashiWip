@@ -1026,6 +1026,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
                 CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
                 mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
+                IsChangeExpress = row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH &&  row.CstmrInfo.FgService != "1" ? "1" : "0", 
                 FgExpress = row.CstmrInfo.FgExpress,
                 rowNum = rowCnt++,
                 kentiTime = row.CstmrInfo.kentiTime,
