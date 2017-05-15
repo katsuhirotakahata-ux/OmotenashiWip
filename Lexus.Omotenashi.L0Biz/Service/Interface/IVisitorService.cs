@@ -26,9 +26,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="WorkNo">null:予約なし、null以外:予約あり</param>
         /// <param name="pAreaCd">初期登録エリア</param>
         /// <returns></returns>
-        //int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
-        //                , decimal rttCd, decimal cstmrCd, decimal? vehicleId
-        //                , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null);
+        int SetInitStatusAcceptComp(string kaisyaCd, string tenpoCd
+                        , decimal rttCd, decimal cstmrCd, decimal? vehicleId
+                        , string pAreaCd = null, string WorkCompDate = null, int? WorkNo = null);
 
 
         /// <summary>
@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        //int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
+        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
 
         /// <summary>
         /// ステータス初期化処理(ナンバー通知用)
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        SetInitStatusResult SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null);
+        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null);
 
         /// <summary>
         /// 来店者単位でデータを削除する

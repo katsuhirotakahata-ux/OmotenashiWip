@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -28,8 +27,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdGoyomei = dto.CdGoyomei;
             MjValue = dto.MjValue;
             CdStatus = dto.CdStatus;
-            if ( L0Constant.TVWL021TConst.KB_GOYOMEI.SmbMemo.Equals(dto.KbGoyomei)
-                || L0Constant.TVWL021TConst.KB_GOYOMEI.SmbEtcGoyomei.Equals(dto.KbGoyomei))
+            if (dto.CdSksikino == "BC9L10104 ")
             {
                 KbSmb = 1;
             }

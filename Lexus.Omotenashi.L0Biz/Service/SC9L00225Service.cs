@@ -707,6 +707,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region 非公開関数
 
+
         #endregion
     }
 }

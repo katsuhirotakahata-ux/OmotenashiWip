@@ -41,13 +41,6 @@
 	padding-left: 20px;
 	overflow-y: auto;
 }
-.detailsbox-acceptance02 ul li {
-  font-size: 23px;
-  padding-left: 1em;
-  text-indent: -1em;
-  word-break: break-all;
-}
-/*
 .detailsbox-acceptance02 li:nth-child(odd){
   float: left;
   width: 270px;
@@ -61,7 +54,6 @@
   width: 129px;
   font-size: 20px;
 }
-*/
 
 /*留意事項*/
 .detailsbox-attention03 {
@@ -165,13 +157,11 @@
   width: 200px;
 }
 
-/*
 .OC9L00230-pop #OC9L00230-pop-choice-ul li.TransferOfMasterLi {
     width: auto !important;
   padding-left: 27px !important;
   text-indent: -27px !important;
 }
-*/
 
 .OC9L00230-pop .edit {
   height: 185px;

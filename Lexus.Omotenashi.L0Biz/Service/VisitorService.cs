@@ -163,16 +163,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="arg">受付情報データクラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public SetInitStatusResult SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? vehicleId, string pAreaCd = null)
         {
             Log.Trace(string.Format("SetInitStatus NumberNotify Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             var ret = (int)ErrCode.OK;
-
-            SetInitStatusResult SetinitStatuResult = new SetInitStatusResult();
-            SetinitStatuResult.Result = (int)ErrCode.OK;
-            
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (kaisyaCd)");
@@ -180,32 +176,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            //チップ作成店内エリアコードの設定値を取得
-            SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.CHIP_CREATE_AREA);
-
-            //取得設定値チェック
-            if (setting == null)
-            {
-                throw new InvalidOperationException("InvalidOperation Err (AC9L30312  SettingMaster)");
-            }
-            if (string.IsNullOrEmpty(setting.SettingValue) || string.IsNullOrWhiteSpace(setting.SettingValue))
-            {
-                throw new InvalidOperationException("InvalidOperation Err (AC9L30312  SettingMaster setting.SettingValue)");
-            }
-
-            //チップ作成店内エリアコードのフロアを取得
-            TAreaDTO TAreaDTO = this.DbContext.VisitorRepository.GetFloorCode(kaisyaCd, tenpoCd, setting.SettingValue);
-
             if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
             {
                 //お客様チップ登録APIを呼び出す
                 var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
-                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, setting.SettingValue);
+                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd);
             }
             else
             {
                 //既存のメインチップを更新
-                UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, setting.SettingValue);
+                UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, null);
             }
 
             //同伴者ステータステーブルに未登録の顧客IDを取得
@@ -220,11 +200,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            SetinitStatuResult.resultInitData = new ResultInitData();
-            SetinitStatuResult.resultInitData.FloorCd = TAreaDTO != null ? TAreaDTO.cdTFloor : "";
-            SetinitStatuResult.resultInitData.AreaCd = setting.SettingValue;
-            return SetinitStatuResult;
+            return ret;
 
         }
 
@@ -416,58 +392,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (" + paramErr + ")");
 
             //初期店内エリアCDを取得
-            //TAreaDTO TAreaDTO = new TAreaDTO();
+            TAreaDTO TAreaDTO = new TAreaDTO();
             VisitorRaitenInfoDTO raitenInfo = GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
 
-            //if (!string.IsNullOrEmpty(tAreaCd) && !string.IsNullOrWhiteSpace(tAreaCd))   // 行先の選択が有る場合
-            //{
-            //    // 行先は指定エリアの入口エリアとする
-            //    TAreaDTO = GetEntranceTAreaCode(kaisyaCd, tenpoCd, tAreaCd);
-            //}
-            //else    // 行先の選択が無い場合
-            //{
-            //    // 行先は外出中エリアとする
-            //    TAreaDTO = GetOutTAreaCode(kaisyaCd, tenpoCd);
-            //}
+            if (!string.IsNullOrEmpty(tAreaCd) && !string.IsNullOrWhiteSpace(tAreaCd))   // 行先の選択が有る場合
+            {
+                // 行先は指定エリアの入口エリアとする
+                TAreaDTO = GetEntranceTAreaCode(kaisyaCd, tenpoCd, tAreaCd);
+            }
+            else    // 行先の選択が無い場合
+            {
+                // 行先は外出中エリアとする
+                TAreaDTO = GetOutTAreaCode(kaisyaCd, tenpoCd);
+            }
 
-            //if (TAreaDTO != null)
-            //{
-            string areaCd;
-            areaCd = GetMainChipArea(kaisyaCd, tenpoCd, rttCd);
-            if (areaCd == null)
+            if (TAreaDTO != null)
+            {
+                if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
                 {
-                    //チップ作成店内エリアコードの設定値を取得
-                    SettingMasterModel setting = this.ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.CHIP_CREATE_AREA);
-
-                    //取得設定値チェック
-                    if (setting == null)
-                    {
-                        throw new InvalidOperationException("InvalidOperation Err (AC9L30312  SettingMaster)");
-                    }
-                    if (string.IsNullOrEmpty(setting.SettingValue) || string.IsNullOrWhiteSpace(setting.SettingValue))
-                    {
-                        throw new InvalidOperationException("InvalidOperation Err (AC9L30312  SettingMaster setting.SettingValue)");
-                    }
-
-                    areaCd = setting.SettingValue;
-
                     //お客様チップ登録APIを呼び出す
                     var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
-                    SetinitStatuResult.Result = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, areaCd);
+                    SetinitStatuResult.Result = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, TAreaDTO.cdTArea);
                 }
                 else
                 {
                     //既存のメインチップを更新
-                    UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, null);
+                    UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, TAreaDTO.cdTArea);
                 }
-            //}
-            //else 
-            //{
-            //    Log.Trace(string.Format("SetInitStatusAcceptComp *** TAreaDTO==null *** elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            //}
-
-            //エリアコードのフロアを取得
-            TAreaDTO TAreaDTO = this.DbContext.VisitorRepository.GetFloorCode(kaisyaCd, tenpoCd, areaCd);
+            }
+            else 
+            {
+                Log.Trace(string.Format("SetInitStatusAcceptComp *** TAreaDTO==null *** elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
 
             //同伴者ステータステーブルに未登録の顧客IDを取得
             var setCstmr = GetCustomersList(rttCd);
@@ -476,9 +432,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //未登録の顧客IDを同伴者テーブルに追加
                 CreateCustomer(kaisyaCd, tenpoCd, setCstmr[i].cstmrCd);
             }
-
-            SetinitStatuResult.resultDetailData = new ResultDetailData();
-            SetinitStatuResult.resultDetailData.FloorCd = TAreaDTO != null ? TAreaDTO.cdTFloor : "";
 
             // ナンバー通知時には車両情報は初期化しない
             if (vehicleId != null)
@@ -550,6 +503,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             Log.Trace(string.Format("SetInitStatusAcceptComp End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
+            SetinitStatuResult.resultDetailData = new ResultDetailData();
+            SetinitStatuResult.resultDetailData.FloorCd = TAreaDTO != null ? TAreaDTO.cdTFloor : "";
             return SetinitStatuResult;
         }
 
@@ -738,21 +693,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("GetMainChipStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
             bool ret = this.DbContext.VisitorRepository.GetMainChip(kaisyaCd, tenpoCd, rttCd);
-            return ret;
-        }
-
-        /// <summary>
-        /// 来店者_店内情報テーブルを確認（エリア）
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <returns></returns>
-        public string GetMainChipArea(string kaisyaCd, string tenpoCd, decimal rttCd)
-        {
-            Log.Trace(string.Format("GetMainChipArea Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
-                                  , kaisyaCd, tenpoCd, rttCd));
-            string ret = this.DbContext.VisitorRepository.GetMainChipArea(kaisyaCd, tenpoCd, rttCd);
             return ret;
         }
 

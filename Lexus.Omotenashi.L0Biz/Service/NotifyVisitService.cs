@@ -16,7 +16,6 @@ using System.IO;
 using System.Runtime.Serialization.Json;
 using System.Data;
 using System.Diagnostics;
-using Lexus.Omotenashi.L0Biz.Models.Visitor;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -45,12 +44,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 目的未設定の来店目的コード
         /// </summary>
         private const string PURPOSE_NOT_SET_MOKUTEKI_CD = "98";
-
-        /// <summary>
-        /// 来店通知作成時の通知ID
-        /// </summary>
-        private const decimal NOTIFY_TUTI_ID = 2330;
-
         #endregion
 
         #region コンストラクタ
@@ -615,15 +608,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Trace(" 来店通知eMailを送信 正常終了");
-
-            Log.Trace(" CustomerInfoBoardに更新Push通知を送信 開始");
-            SendPushToStoreManagement(notifyEntity.CdKaisya
-                                    , notifyEntity.CdTenpo
-                                    , NOTIFY_TUTI_ID
-                                    , notifyEntity.CdRtt
-                                    , notifyEntity.CdCstmr
-                                    , notifyEntity.CdVcl);
-            Log.Trace(" CustomerInfoBoardに更新Push通知を送信 終了");
 
             return retResultCode;
         }
@@ -1192,42 +1176,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
         {
             this.ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
-        }
-
-        /// <summary>
-        /// お客様行先管理への通知処理
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tutiId">通知ID</param>
-        /// <param name="raitenTutiId">来店通知ID</param>
-        /// <param name="cstmrCd">顧客ID</param>
-        /// <param name="vehicleId">車両ID</param>
-        private void SendPushToStoreManagement(string kaisyaCd, string tenpoCd, decimal tutiId, decimal raitenTutiId, decimal cstmrCd, decimal vehicleId)
-        {
-            string logParam = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], tutiId=[{2}], raitenTutiId=[{3}]", kaisyaCd, tenpoCd, tutiId, raitenTutiId);
-            Log.Info("NotifyVisitService.SendPushToStoreManagement " + logParam);
-
-            // 来店通知時のステータス初期化処理
-            SetInitStatusResult result = ServiceContext.VisitorService.SetInitStatus(kaisyaCd, tenpoCd, raitenTutiId, cstmrCd, vehicleId); 
-
-            // パラメータ作成
-            Dictionary<string, string> param = new Dictionary<string, string>();
-
-            // 会社コード
-            param.Add("kaisyaCd", kaisyaCd);
-
-            // 店舗コード
-            param.Add("tenpoCd", tenpoCd);
-
-            // 来店通知ID
-            param.Add("rttCd", raitenTutiId.ToString());
-
-            // 店内フロアコード
-            param.Add("tFloorCd", result.resultInitData.FloorCd);
-
-            // Push通知
-            SendPush(kaisyaCd, tenpoCd, tutiId.ToString(), param);
         }
 
         /// <summary>

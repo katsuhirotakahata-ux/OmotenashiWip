@@ -1,86 +1,79 @@
-﻿@using Lexus.Omotenashi.Common.Constant
-@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 @{
     ViewBag.Title = "Reception Board";
 }
 
 @section header{
     <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201705100001">
-    <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201705100001">
-    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201705100001")" />
+    <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css?201704130002">
+    <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css?201704130002">
+    <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css?201704130002">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?201704130002">
+    <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css?201704130002">
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201704130002")" />
 
     <!-- script -->
     <script>
         var PUSH_SERVER_IP = '@WebUtil.PushServer';
     </script>
-    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/jquery.multisortable.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201705100001"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201705100001")"></script>
-    <script type="text/javascript" src="~/Scripts/L2Common.js?201705100001"></script>
-    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201705100001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201705100001"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201705100001")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201705100001")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201705100001")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243PopUp.js?201705100001")"></script>
-    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201705100001")"></script>
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js?201704130002"></script>
+    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js?201704130002"></script>
+    <script type="text/javascript" src="~/Scripts/jquery.multisortable.js?201704130002"></script>
+    <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js?201704130002"></script>
+    <script type="text/javascript" src="~/Scripts/jquery.cookie.js?201704130002"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js?201704130002")"></script>
+    <script type="text/javascript" src="~/Scripts/L2Common.js?201704130002"></script>
+    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?201704130002"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?201704130002"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115VisitChipCommon.js?201704130002"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20117PopUp.js?201704130002"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00225PopUp.js?201704130002")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228Popup.js?201704130002")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00242PopUp.js?201704130002")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00243PopUp.js?201704130002")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201704130002")"></script>
     
     <script>
-      // プッシュID登録
-      icrop.getUser = function () {
-          return '@Model.PushUserId';
-      };
+        // プッシュID登録
+        icrop.getUser = function () {
+            return '@Model.PushUserId';
+        };
 
-      // 画像再読み込み
-      function reloadImg(e, p) {
-          e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
-          setTimeout(function () { e.src = p; }, 1000);
-      }
+        // 画像再読み込み
+        function reloadImg(e, p) {
+            e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
+            setTimeout(function () { e.src = p; }, 1000);
+        }
 
-      SC9L00225.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00225")');
-      SC9L00228.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00228")';
-      SC9L00242.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00242")');
-      SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
-      SC9L20117.setControllerPath('@Url.Content("~/SC9L20117")');
+        SC9L00225.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00225")');
+        SC9L00228.controllerPath = '@Url.Content(WebUtil.PathPrefix + "/SC9L00228")';
+        SC9L00242.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00242")');
+        SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
+        SC9L20117.setControllerPath('@Url.Content("~/SC9L20117")');
 
-      // ACTION登録
-      SC9L20115.ACTIONS.DELETE_CANCEL_VISITCHIP = '@Url.Action("DeleteCancelVisitChip")';
-      SC9L20115.ACTIONS.DELETE_VISITCHIP = '@Url.Action("DeleteVisitChip")';
-      SC9L20115.ACTIONS.FACECHIP_DELETE = '@Url.Action("FaceChipDelete")';
-      SC9L20115.ACTIONS.GET_GATECAMERAINFO = '@Url.Action("GetGateCameraInfo")';
-      SC9L20115.ACTIONS.GET_FACECAMERAINFO = '@Url.Action("GetFaceCameraInfo")';
-      SC9L20115.ACTIONS.RECEPTION_COMPLETION = '@Url.Action("ReceptionCompletion")';
-      SC9L20115.ACTIONS.RELOAD_ANDON_AREA = '@Url.Action("ReloadAndonArea")';
-      SC9L20115.ACTIONS.RELOAD_FACE_AREA = '@Url.Action("ReloadFaceArea")';
-      SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA = '@Url.Action("ReloadNotifyVisitArea")';
-      SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING = '@Url.Action("FaceChipNonNotifySetting")';
-      SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
-      SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
-      SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
-      SC9L20115.ACTIONS.RELOAD_INSTORE_AREA = '@Url.Action("ReloadInStoreAndonArea")';
-      SC9L20115.ACTIONS.DROP_VISIT_CHIP = '@Url.Action("DropVisitChip")';
-      
+        // ACTION登録
+        SC9L20115.ACTIONS.DELETE_CANCEL_VISITCHIP = '@Url.Action("DeleteCancelVisitChip")';
+        SC9L20115.ACTIONS.DELETE_VISITCHIP = '@Url.Action("DeleteVisitChip")';
+        SC9L20115.ACTIONS.FACECHIP_DELETE = '@Url.Action("FaceChipDelete")';
+        SC9L20115.ACTIONS.GET_GATECAMERAINFO = '@Url.Action("GetGateCameraInfo")';
+        SC9L20115.ACTIONS.GET_FACECAMERAINFO = '@Url.Action("GetFaceCameraInfo")';
+        SC9L20115.ACTIONS.RECEPTION_COMPLETION = '@Url.Action("ReceptionCompletion")';
+        SC9L20115.ACTIONS.RELOAD_ANDON_AREA = '@Url.Action("ReloadAndonArea")';
+        SC9L20115.ACTIONS.RELOAD_FACE_AREA = '@Url.Action("ReloadFaceArea")';
+        SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA = '@Url.Action("ReloadNotifyVisitArea")';
+        SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING = '@Url.Action("FaceChipNonNotifySetting")';
+        SC9L20115.ACTIONS.RELOAD_CAR_WASH_WAIT_TIME = '@Url.Action("GetCarWashWaitTime")';
+        SC9L20115.ACTIONS.IS_DELETE_CAR_WASH_RESERV = '@Url.Action("IsDeleteCarWashReserv")';
+        SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
+        SC9L20115.ACTIONS.RELOAD_INSTORE_AREA = '@Url.Action("ReloadInStoreAndonArea")';
 
-      // 来店目的
-      SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH = @L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
-      SC9L20115.CONST.CD_MOKUTEKI_WAARK_IN = @L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService;
-
-      SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
-      SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
-      SC9L20115.SC9L20125ControllerPath = '@Url.Content("~/SC9L20125/")';
-      SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
-      SC9L20115.SC9L20118ControllerPath = '@Url.Content("~/SC9L20118")';
-      SC9L20115.PushSoundFilePath = '@Url.Content("~/Sound/003.mp3?201705100001")';
-      SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
+        SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
+        SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
+        SC9L20115.SC9L20125ControllerPath = '@Url.Content("~/SC9L20125/")';
+        SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
+        SC9L20115.SC9L20118ControllerPath = '@Url.Content("~/SC9L20118")';
+        SC9L20115.PushSoundFilePath = '@Url.Content("~/Sound/003.mp3?201704130002")';
+        SC9L20115.CONST.FG_RUIJIYOYAKU_Have = '@Lexus.Omotenashi.Common.Constant.L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have';
     </script>
 }
     @Html.HiddenFor(model => model.MSG20115009)
@@ -89,7 +82,6 @@
     @Html.HiddenFor(model => model.ModoriTimeInterval)
     @Html.HiddenFor(model => model.MSG20115011)
     @Html.HiddenFor(model => model.MSG20115012)
-    @Html.HiddenFor(model => model.MSG20115013)
     
     <input id="hdnCarWashTime" type="hidden" />
 
@@ -130,56 +122,39 @@
                 </div>
             </div>
             <!-- End ContorlerArea -->
-          
-            <!-- DragChipAreas -->
-            <div id="DragChipArea">
-              <!-- FaceAuthenticationArea -->
-              <div id="FaceAuthenticationArea">
-                <div class="faceAuthentication">    
-                  <div id="faceListLoading" class="SC9L20115_Loading">
-                    <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
-                  </div>
-                  <div id="FaceListArea" class="faceList">
-                    @Html.Partial("_FaceList", Model)
-                  </div>
-                  <div id="AddCompanionArea" class="chip-comstore-btnbox">
-                    <ul>
-                      @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
-                      {
-                        foreach (var avaIcon in Model.AvatarIconList)
-                        {
-                          <li>
-                            <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
-                              <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 124px; height: 81px" alt="">
-                            </div>
-                          </li>
-                        }
-                      }
-                    </ul>
-                  </div>
-                  <div class="faceListRightArrow">
-                    <input type="button" class="faceChipNonNotifyBtn"/>
-                    <input type="button" class="faceChipNonNotifyListBtn"/>
-                  </div>
-                </div>
-              </div>
-              <!-- End FaceAuthenticationArea -->
-            
-              <!-- VisitPurposeListArea -->
-              <div id="VisitPurposeListArea">
-                <div class="visitPurposeList">  
-                  <div id="visitPurposeListLoading" class="SC9L20115_Loading">
-                    <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
-                  </div> 
-                  <div id="PurposeListArea" class="purposeList">
-                    @Html.Partial("_VisitPurposeList", Model)
-                  </div>
-                </div>
-              </div>
-              <!-- End VisitPurposeListArea -->
-            </div>
-            <!-- End DragChipAreas -->
 
+            <!-- FaceAuthenticationArea -->
+            <div id="FaceAuthenticationArea">
+              <div class="faceAuthentication">    
+                <div id="faceListLoading" class="SC9L20115_Loading">
+                  <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
+                </div>
+                <div id="FaceListArea" class="faceList">
+                  @Html.Partial("_FaceList", Model)
+                </div>
+                <div id="AddCompanionArea" class="chip-comstore-btnbox">
+                  <ul>
+                    @if (Model.AvatarIconList != null && Model.AvatarIconList.Any())
+                    {
+                      foreach (var avaIcon in Model.AvatarIconList)
+                      {
+                        <li>
+                          <div class="addCompanion AvatarDragChip" data-companiontype="AddCompanionMale" data-cdkaotuti="@avaIcon.CdKaotuti">
+                            <img src='@Url.Content(avaIcon.MjSkaoimg)' style="width: 81px; height: 81px" alt="">
+                          </div>
+                        </li>
+                      }
+                    }
+                  </ul>
+                </div>
+                <div class="faceListRightArrow">
+                  <input type="button" class="faceChipNonNotifyBtn"/>
+                  <input type="button" class="faceChipNonNotifyListBtn"/>
+                </div>
+              </div>
+            </div>
+            <!-- End FaceAuthenticationArea -->
+            
             <!-- VisitNotifyListArea -->
             <div id="VisitNotifyListArea">
                 <div class="section visitNotifyList">
@@ -196,6 +171,7 @@
                 </div>
             </div>
             <!-- End VisitNotifyListArea -->
+            
         </div>
         
         <!-- GateCameraSetting Pop -->

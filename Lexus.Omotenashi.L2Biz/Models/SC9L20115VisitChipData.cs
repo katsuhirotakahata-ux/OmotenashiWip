@@ -374,65 +374,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("MJ_WTANTO")]
         public string MjWtanto { get; set; }
 
-        /// <summary>
-        /// 店内フロアコード
-        /// </summary>
-        [Column("CD_TFLOOR")]
-        public string CdTFloor { get; set; }
-
-        /// <summary>
-        /// 店内エリアコード
-        /// </summary>
-        [Column("CD_TAREA")]
-        public string CdTArea { get; set; }
-
-        /// <summary>
-        /// ご用命
-        /// </summary>
-        [Column("MJ_SNTAGYME")]
-        public string MjSntaGyme { get; set; }
-
-        /// <summary>
-        /// 代車_陸支名称
-        /// </summary>
-        [Column("KJ_DRIKUSIM")]
-        public string KjDRikusim { get; set; }
-
-        /// <summary>
-        /// 代車_車種区分
-        /// </summary>
-        [Column("KB_DNOSYASYU")]
-        public string KbDNoSyasyu { get; set; }
-
-        /// <summary>
-        /// 代車_業態コード
-        /// </summary>
-        [Column("CD_DNOGYOTAI")]
-        public string CdDNoGyotai { get; set; }
-
-        /// <summary>
-        /// 代車_業態コード(表示用)
-        /// </summary>
-        [Column("CD_DNOGYOTAID")]
-        public string CdDNoGyotaiD { get; set; }
-
-        /// <summary>
-        /// 代車_整理番号
-        /// </summary>
-        [Column("NO_DNOSEIRI")]
-        public string NoDNoSeiri { get; set; }
-
-        /// <summary>
-        /// 代車名
-        /// </summary>
-        [Column("MJ_DAISYAME")]
-        public string MjDaisyame { get; set; }
-
-        /// <summary>
-        /// 代車区分
-        /// </summary>
-        [Column("KB_DAISYA")]
-        public string KbDaisya { get; set; }
         #endregion
     }
 }

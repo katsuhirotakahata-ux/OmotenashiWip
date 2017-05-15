@@ -74,15 +74,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :CD_NOGYOTAI AS CD_NOGYOTAI,");
                         sb.AppendLine(" :CD_NOGYOTAID AS CD_NOGYOTAID,");
                         sb.AppendLine(" :NO_NOSEIRI AS NO_NOSEIRI,");
-
-                        // 代車
-                        sb.AppendLine(" :CD_DNORIKUSI AS CD_DNORIKUSI,");
-                        sb.AppendLine(" :KJ_DRIKUSIM AS KJ_DRIKUSIM,");
-                        sb.AppendLine(" :KB_DNOSYASYU AS KB_DNOSYASYU,");
-                        sb.AppendLine(" :CD_DNOGYOTAI AS CD_DNOGYOTAI,");
-                        sb.AppendLine(" :CD_DNOGYOTAID AS CD_DNOGYOTAID,");
-                        sb.AppendLine(" :NO_DNOSEIRI AS NO_DNOSEIRI,");
-
                         sb.AppendLine(" :MJ_SYAMEI AS MJ_SYAMEI,");
                         sb.AppendLine(" :KJ_COLOR AS KJ_COLOR,");
                         sb.AppendLine(" :CD_COLOR AS CD_COLOR,");
@@ -167,16 +158,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.TM_SGYOED= SMB.TM_SGYOED,");
                         sb.AppendLine("  TVWL101T.KB_DELETE= '0',");
                         sb.AppendLine("  TVWL101T.DT_KOSIN = SMB.DT_KOSIN,");
-                        sb.AppendLine("  TVWL101T.CD_KSNKINO = SMB.CD_KSNKINO,");
-
-                        // 代車
-                        sb.AppendLine("  TVWL101T.CD_DNORIKUSI = SMB.CD_DNORIKUSI,");
-                        sb.AppendLine("  TVWL101T.KJ_DRIKUSIM = SMB.KJ_DRIKUSIM,");
-                        sb.AppendLine("  TVWL101T.KB_DNOSYASYU = SMB.KB_DNOSYASYU,");
-                        sb.AppendLine("  TVWL101T.CD_DNOGYOTAI = SMB.CD_DNOGYOTAI,");
-                        sb.AppendLine("  TVWL101T.CD_DNOGYOTAID = SMB.CD_DNOGYOTAID,");
-                        sb.AppendLine("  TVWL101T.NO_DNOSEIRI = SMB.NO_DNOSEIRI");
-
+                        sb.AppendLine("  TVWL101T.CD_KSNKINO = SMB.CD_KSNKINO");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
                         sb.AppendLine(" (CD_KAISYA,");
@@ -230,16 +212,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" DT_SAKUSEI,");
                         sb.AppendLine(" DT_KOSIN,");
                         sb.AppendLine(" CD_SKSIKINO,");
-                        sb.AppendLine(" CD_KSNKINO, ");
-
-                        // 代車
-                        sb.AppendLine(" CD_DNORIKUSI, ");
-                        sb.AppendLine(" KJ_DRIKUSIM, ");
-                        sb.AppendLine(" KB_DNOSYASYU, ");
-                        sb.AppendLine(" CD_DNOGYOTAI, ");
-                        sb.AppendLine(" CD_DNOGYOTAID, ");
-                        sb.AppendLine(" NO_DNOSEIRI) ");
-
+                        sb.AppendLine(" CD_KSNKINO )");
                         sb.AppendLine("  VALUES");
                         sb.AppendLine(" (SMB.CD_KAISYA,");
                         sb.AppendLine(" SMB.CD_TENPO,");
@@ -292,14 +265,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.DT_SAKUSEI,");
                         sb.AppendLine(" SMB.DT_KOSIN,");
                         sb.AppendLine(" SMB.CD_SKSIKINO,");
-                        sb.AppendLine(" SMB.CD_KSNKINO, ");
-                        // 代車
-                        sb.AppendLine(" SMB.CD_DNORIKUSI, ");
-                        sb.AppendLine(" SMB.KJ_DRIKUSIM, ");
-                        sb.AppendLine(" SMB.KB_DNOSYASYU, ");
-                        sb.AppendLine(" SMB.CD_DNOGYOTAI, ");
-                        sb.AppendLine(" SMB.CD_DNOGYOTAID, ");
-                        sb.AppendLine(" SMB.NO_DNOSEIRI) ");
+                        sb.AppendLine(" SMB.CD_KSNKINO ) ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
@@ -319,15 +285,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_NOGYOTAI", dto.CdNogyotai ?? string.Empty);
                         command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
                         command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
-
-                        // 代車
-                        command.Add(":CD_DNORIKUSI", dto.CdDNorikusi ?? string.Empty);
-                        command.Add(":KJ_DRIKUSIM", dto.KjDRikusim ?? string.Empty);
-                        command.Add(":KB_DNOSYASYU", dto.KbDNosyasyu ?? string.Empty);
-                        command.Add(":CD_DNOGYOTAI", dto.CdDNogyotai ?? string.Empty);
-                        command.Add(":CD_DNOGYOTAID", dto.CdDNogyotaid ?? string.Empty);
-                        command.Add(":NO_DNOSEIRI", dto.NoDNoseiri ?? string.Empty);
-
                         command.Add(":MJ_SYAMEI", dto.MjSyamei ?? string.Empty);
                         command.Add(":KJ_COLOR", dto.KjColor ?? string.Empty);
                         command.Add(":CD_COLOR", dto.CdColor ?? string.Empty);

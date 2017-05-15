@@ -30,22 +30,5 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="yoyakuCd">予約ID</param>
         /// <returns>ヘッダー情報（来店予定リスト）</returns>
         DetailCommonHeaderDTO GetRaitenYoteiInfo(decimal yoyakuCd);
-
-        /// <summary>
-        /// おもてなし_顧客基本のお客さま名漢字を更新します
-        /// </summary>
-        /// <param name="cstmrCd">顧客ID</param>
-        /// <param name="kjOkyakum">お客さま名漢字</param>
-        /// <returns>更新件数</returns>
-        int UpdateKjOkyakum(decimal cstmrCd, string kjOkyakum);
-
-        /// <summary>
-        /// 来店通知のお客さま名漢字、使用者名漢字、新規フラグを更新します
-        /// </summary>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <param name="kjOkyakum">お客さま名漢字</param>
-        /// <param name="newFlg">新規フラグ</param>
-        /// <returns>更新件数</returns>
-        int UpdateKjSiyom(decimal rttCd, string kjOkyakum, string newFlg);
     }
 }

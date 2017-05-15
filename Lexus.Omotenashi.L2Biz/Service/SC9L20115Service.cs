@@ -369,6 +369,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             param.Add("vclCd", vclCd.ToString());
 
             // 店内フロアコード
+            // TODO:コード名称提供待ち
             param.Add("tFloorCd", tFloorCode);
 
             // Push通知

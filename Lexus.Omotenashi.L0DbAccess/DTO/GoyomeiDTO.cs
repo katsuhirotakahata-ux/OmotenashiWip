@@ -43,11 +43,5 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_SKSIKINO")]
         public string CdSksikino { get; set; }
-
-        /// <summary>
-        /// ご用命区分
-        /// </summary>
-        [Column("KB_GOYOMEI")]
-        public string KbGoyomei { get; set; }
     }
 }

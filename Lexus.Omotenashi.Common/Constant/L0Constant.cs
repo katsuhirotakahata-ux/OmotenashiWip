@@ -184,32 +184,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Complete = "90";
             }
-
-            /// <summary>
-            /// ステータス
-            /// </summary>
-            public static class KB_GOYOMEI
-            {
-                /// <summary>
-                /// SMBメモ
-                /// </summary>
-                public static readonly string SmbMemo = "1";
-
-                /// <summary>
-                /// SMBその他ご用命
-                /// </summary>
-                public static readonly string SmbEtcGoyomei = "2";
-
-                /// <summary>
-                /// 予約
-                /// </summary>
-                public static readonly string Reservation = "3";
-
-                /// <summary>
-                /// 来店
-                /// </summary>
-                public static readonly string Comstore = "4";
-            }
         }
 
         #endregion
@@ -251,11 +225,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 有効
                 /// </summary>
                 public static readonly string Effectiveness = "00";
-
-                /// <summary>
-                /// 用済み
-                /// </summary>
-                public static readonly string Done = "10";
 
                 /// <summary>
                 /// 完了
@@ -368,81 +337,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 業務ブロックコード
                 /// </summary>
                 public static readonly string CdGmBlock = "L02";
-
-                /// <summary>
-                /// ゲートカメラ設定表示フラグ
-                /// </summary>
-                public static class EnableGateCameraSettingFlg
-                {
-                    /// <summary>
-                    /// 設定値コード
-                    /// </summary>
-                    public static readonly string CdSetting = "0002";
-
-                    /// <summary>
-                    /// 有効
-                    /// </summary>
-                    public static readonly string On = "1";
-
-                    /// <summary>
-                    /// 無効
-                    /// </summary>
-                    public static readonly string Off = "0";
-
-                    /// <summary>
-                    /// 取りうる値の範囲
-                    /// </summary>
-                    public static string[] Range
-                    {
-                        get
-                        {
-                            return new string[] { On, Off };
-                        }
-                    }
-                }
-
-                /// <summary>
-                /// 顔カメラ設定表示フラグ
-                /// </summary>
-                public static class EnableFaceCameraSettingFlg
-                {
-                    /// <summary>
-                    /// 設定値コード
-                    /// </summary>
-                    public static readonly string CdSetting = "0004";
-
-                    /// <summary>
-                    /// 有効
-                    /// </summary>
-                    public static readonly string On = "1";
-
-                    /// <summary>
-                    /// 無効
-                    /// </summary>
-                    public static readonly string Off = "0";
-
-                    /// <summary>
-                    /// 取りうる値の範囲
-                    /// </summary>
-                    public static string[] Range
-                    {
-                        get
-                        {
-                            return new string[] { On, Off };
-                        }
-                    }
-                }
-
-                /// <summary>
-                /// 洗車待ち時間取得間隔
-                /// </summary>
-                public static class CarWashWaitTimeReloadTime
-                {
-                    /// <summary>
-                    /// 設定値コード
-                    /// </summary>
-                    public static readonly string CdSetting = "0005";
-                }
             }
         }
 

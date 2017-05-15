@@ -481,7 +481,7 @@ SC9L00228.getData = function() {
   data.CdYoyaku = SC9L00228.yoyakuId ? SC9L00228.yoyakuId : 0;
   data.CdRtt = SC9L00228.rttCd ? SC9L00228.rttCd : 0;
   data.ChipNo = SC9L00228.chipNo ? SC9L00228.chipNo : 0;
-  data.FgCallResave = SC9L00228.fgCallResave ? SC9L00228.fgCallResave : "0";
+  data.FgCallResave = SC9L00228.fgCallResave ? SC9L00228.fgCallResaveq : "0";
 
   data.PurposeList = SC9L00228.getPurposeData();
   data.GoyomeiList = OC9L00230.goyomeiList;

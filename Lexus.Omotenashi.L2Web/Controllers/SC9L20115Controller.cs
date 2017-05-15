@@ -4,20 +4,18 @@ using System.Linq;
 using System.Web.Mvc;
 using System.Reflection;
 using System.Diagnostics;
-using System.Web;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Models.Visitor;
 using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L2Biz.Service;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
-    /// <summary>
-    /// SC9L20115 来店表示(管理モニター)画面
-    /// </summary>
     public class SC9L20115Controller : BaseController<SC9L20115Model>
     {
         #region コンストラクタ
@@ -50,8 +48,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> RitenChipDelete = new Dictionary<string, string>()
             {
-                {"VisitChipDelete", "2120"},
-                {"StoreManagement","4200"}
+                {"VisitChipDelete", "2120"}
             };
 
             /// <summary>
@@ -59,8 +56,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> RitenChipDeleteCancel = new Dictionary<string, string>()
             {
-                {"SC9L20115", "2130"},
-                {"StoreManagement","4200"}
+                {"SC9L20115", "2130"}
             };
 
             /// <summary>
@@ -87,35 +83,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> FacePictureNonNotify = new Dictionary<string, string>()
             {
-                {"SC9L20115","2270"},
-                {"StoreManagement","4220"}
-            };
-
-            /// <summary>
-            /// 顔画像紐付け処理
-            /// </summary>
-            public static readonly Dictionary<string, string> DropFacePicture = new Dictionary<string, string>()
-            {
-                {"SC9L20115","2150"},
-                {"StoreManagement","4140"}
-            };
-
-            /// <summary>
-            /// 来店目的登録処理
-            /// </summary>
-            public static readonly Dictionary<string, string> DropVisitPurpose = new Dictionary<string, string>()
-            {
-                {"SC9L20115","2150"},
-                {"StoreManagement","4140"}
-            };
-
-            /// <summary>
-            /// 来店目的登録及び顔画像紐付け処理
-            /// </summary>
-            public static readonly Dictionary<string, string> DropVisitPurposeAndFacePicture = new Dictionary<string, string>()
-            {
-                {"SC9L20115","2150"},
-                {"StoreManagement","4140"}
+                {"SC9L20115","2270"}
             };
         }
 
@@ -135,71 +103,65 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 // モデル作成
+                // プッシュID登録
                 if (this.Model != null)
                 {
-                    // プッシュID
                     this.Model.PushUserId = FuncId + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
-
-                    // カメラ設定画面表示フラグを取得する
-                    this.Model.isDispGKSetting = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
-                        L0Constant.TVWL003MConst.L2.EnableGateCameraSettingFlg.CdSetting,
-                        L0Constant.TVWL003MConst.L2.EnableGateCameraSettingFlg.Off);
-
-                    // 顔カメラ設定画面表示フラグを取得する
-                    this.Model.isDispKCSetting = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
-                        L0Constant.TVWL003MConst.L2.EnableFaceCameraSettingFlg.CdSetting,
-                        L0Constant.TVWL003MConst.L2.EnableFaceCameraSettingFlg.Off);
-
-                    // 設定値マスタ取得APIを使用して「洗車待ち時間取得間隔」を取得する
-                    this.Model.DelayTime = GetSetteingMasterValue(L0Constant.TVWL003MConst.L2.CdGmBlock,
-                        L0Constant.TVWL003MConst.L2.CarWashWaitTimeReloadTime.CdSetting, "300");
-
-                    // メッセージ情報取得
-                    this.Model.MSG20115009 = Message[Msg.MSG20115009];
-                    this.Model.MSG20115010 = Message[Msg.MSG20115010];
-                    this.Model.MSG20115011 = Message[Msg.MSG20115011];
-                    this.Model.MSG20115012 = Message[Msg.MSG20115012];
-                    this.Model.MSG20115013 = Message[Msg.MSG20115013];
-
-                    var l0SvcCon = new L0ServiceContext(FuncId);
-
-                    // アバターアイコン情報取得
-                    this.Model.AvatarIconList =
-                        l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-
-                    // アンドン
-                    this.Model.AndonData =
-                        this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-
-                    // 店内アンドン
-                    this.Model.AreaAndonData =
-                        l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-
-                    // 来店目的
-                    this.Model.VisitPurposeList =
-                        l0SvcCon.PurposeService.GetMokutekiMasterList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-
-                    // 顔認証情報
-                    // 顔カメラ非通知情報を取得
-                    string[] cameraList = GetExcludedCameraCodeList("EXCLUDED_FACE_CAMERA_LIST");
-                    this.Model.FaceAreaData =
-                        new SC9L20115FaceAreaData
-                        {
-                            FaceChipList =
-                                l0SvcCon.FaceAuthenticationService.GetUnLinkedFaceInfoList(UserInfo.CdKaisya,
-                                    UserInfo.CdSyozoTen, cameraList)
-                        };
-
-                    // 来店通知情報
-                    // ゲートカメラ非通知情報を取得
-                    string[] gkList = GetExcludedCameraCodeList("EXCLUDED_GATE_CAMERA_LIST");
-                    this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "00", gkList);
-                    this.Model.VisitAreaData.IsEnableVisitPurposeNotSet =
-                        GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock,
-                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting,
-                                               L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off,
-                                               L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
                 }
+
+                // カメラ設定画面表示フラグを取得する
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId);
+                SettingMasterModel set = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0002");
+
+                if (set == null || string.IsNullOrWhiteSpace(set.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0002]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.isDispGKSetting = "0";
+                }
+                else
+                {
+                    this.Model.isDispGKSetting = set.SettingValue.Trim();
+                }
+
+                // 顔カメラ設定画面表示フラグを取得する
+                SettingMasterModel setFace = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0004");
+
+                if (setFace == null || string.IsNullOrWhiteSpace(setFace.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0004]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.isDispKCSetting = "0";
+                }
+                else
+                {
+                    this.Model.isDispKCSetting = setFace.SettingValue.Trim();
+                }
+
+                // 設定値マスタ取得APIを使用して「洗車待ち時間取得間隔」を取得する
+                SettingMasterModel setDelay = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0005");
+
+                if (setDelay == null || string.IsNullOrWhiteSpace(setDelay.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02, CD_SETTING=0005]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.DelayTime = "300";
+                }
+                else
+                {
+                    this.Model.DelayTime = setDelay.SettingValue.Trim();
+                }
+
+                this.Model.MSG20115009 = Message[Msg.MSG20115009];
+                this.Model.MSG20115010 = Message[Msg.MSG20115010];
+                this.Model.MSG20115011 = Message[Msg.MSG20115011];
+                this.Model.MSG20115012 = Message[Msg.MSG20115012];
+
+                // アバターアイコン情報取得
+                this.Model.AvatarIconList = l0SvcCon.FaceAuthenticationService.GetAvatarIconList(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // アンドン
+                this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // 店内アンドン
+                this.Model.AreaAndonData = l0SvcCon.TenpoAreaService.GetAreaEmpty(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
 
@@ -523,126 +485,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// 来店通知チップへのドロップ処理
-        /// </summary>
-        /// <param name="cdRtt">来店通知ID</param>
-        /// <param name="cdKaoTutiList">顔通知IDリスト</param>
-        /// <param name="cdMokutekiList">来店目的コードリスト</param>
-        /// <returns></returns>
-        public ActionResult DropVisitChip(decimal cdRtt, string[] cdKaoTutiList, string[] cdMokutekiList, string cdCamera)
-        {
-            if (!Request.IsAjaxRequest())
-            {
-                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
-                return new EmptyResult();
-            }
-
-            string resultCode = "0";
-            string message = string.Empty;
-            var watch = Stopwatch.StartNew();
-            try
-            {
-                var param =
-                    string.Format("(param:cdRtt=[{0}], cdKaoTutiList=[{1}], cdMokutekiList=[{2}], cdCamera=[{3}])"
-                        , cdRtt
-                        , cdKaoTutiList == null ? "" : string.Join(",", cdKaoTutiList)
-                        , cdMokutekiList == null ? "" : string.Join(",", cdMokutekiList)
-                        , cdCamera);
-                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
-
-                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
-
-                // トランザクション開始
-                this.Context.Start();
-
-                var isPushFace = false;
-                var isPushPurpose = false;
-
-                // 顔通知IDリストが存在する場合は顔の紐付け処理を実施する
-                if (cdKaoTutiList != null && cdKaoTutiList.Length > 0)
-                {
-                    // 来店_客リストを取得する
-                    List<FaceChipData> kaoList = l0Context.FaceAuthenticationService.GetLinkedFaceInfoList(cdRtt);
-                    bool isPrincipal = (kaoList.Count > 0);
-                    foreach (var id in cdKaoTutiList)
-                    {
-                        var faceData = new FaceChipData();
-                        if (isPrincipal)
-                        {
-                            faceData.CdCstmr = 0;
-                            faceData.CdKaotoroku = 0;
-                            faceData.CdKaotuti = decimal.Parse(id);
-                            faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Other;
-                        }
-                        else
-                        {
-                            faceData.CdCstmr = 0;
-                            faceData.CdKaotoroku = 0;
-                            faceData.CdKaotuti = decimal.Parse(id);
-                            faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal;
-                            isPrincipal = true;
-                        }
-                        kaoList.Add(faceData);
-                    }
-                    var data = new VisitNoticeLinkedFaceData
-                    {
-                        CdRtt = cdRtt,
-                        FaceChipList = kaoList
-                    };
-
-                    // 顔紐付け処理
-                    l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
-                    isPushFace = true;
-                }
-                
-                // 来店目的コードリストが存在する場合は顔の紐付け処理を実施する
-                if (cdMokutekiList != null && cdMokutekiList.Length > 0)
-                {
-                    // 来店目的の登録
-                    l0Context.VisitPurposeInfo.CreateVisitPurpose(cdRtt, cdMokutekiList);
-                    isPushPurpose = true;
-                }
-
-                l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
-
-                // トランザクション終了[コミット]
-                this.Context.Success();
-
-                // Push通知処理
-                if (isPushFace && isPushPurpose)
-                {
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropVisitPurposeAndFacePicture);
-                }
-                else
-                {
-                    if (isPushFace)
-                    {
-                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropFacePicture);
-                    }
-
-                    if (isPushPurpose)
-                    {
-                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropVisitPurpose);
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                // トランザクション終了[ロールバック]
-                this.Context.Abort();
-
-                Log.Error(e.Message);
-                Log.Error(e.StackTrace);
-
-                resultCode = "9999";
-                message = Message[Msg.MSG20115008];
-            }
-
-            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-            return Json(new { ResultCode = resultCode, Message = message });
-        }
-
-        /// <summary>
         /// 受付完了処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
@@ -710,8 +552,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         result = l0SvcCon.VisitorService.SetInitStatusAcceptComp(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId, SyaryoId, string.Empty, tAreaCd, null, raitenTuti.DdSgyoed, (int)raitenTuti.NoWash);
                     }
 
-                    // 来店客リストダミー情報生成処理
-                    l0SvcCon.FaceAuthenticationService.CreateLinkedDummyFaceInfo(RaitenTutiId);
+                    // 来店客リスト生成処理
+                    var visitCustlist = l0SvcCon.FaceAuthenticationService.GetLinkedFaceInfoList(RaitenTutiId);
+                    if (!visitCustlist.Any())
+                    {
+                        // 受付完了時に来店客リストが一件も存在しない場合は、ご本人として１件ついかする
+                        var faceListData = new VisitNoticeLinkedFaceData
+                        {
+                            CdRtt = RaitenTutiId,
+                            FaceChipList = new List<FaceChipData>()
+                        };
+
+                        var faceChip = new FaceChipData
+                        {
+                            CdKaotuti = 0,
+                            CdCstmr = 0,
+                            KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal
+                        };
+                        faceListData.FaceChipList.Add(faceChip);
+                        l0SvcCon.FaceAuthenticationService.UpdateLinkedFaceInfo(faceListData);
+                    }
 
                     // 同一顧客車両の来店通知情報を取得
                     var raitenTutiList = l0SvcCon.ReceptionService.GetRaitenTutiInfoToSameCustVcl(KokyakuId, SyaryoId);
@@ -722,9 +582,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         // 受付ステータスを更新
                         l0SvcCon.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.ReceptionCompleteOtherChip);
-
-                        // 統合管理・フロア管理のチップを削除
-                        l0SvcCon.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, item.CdRtt, item.CdCstmr);
 
                         delRttId.Add(item.CdRtt);
                     }
@@ -825,9 +682,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
-                    // 統合管理・フロア管理のチップを削除
-                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.DELETE, RaitenTutiId, KokyakuId);
-
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
@@ -897,9 +751,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 洗車予約情報の復元処理
                     l0Context.ReceptionService.CarWashReservReviveRttChip(RaitenTutiId);
-
-                    // 統合管理・フロア管理のチップを復元
-                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, VisitorChipService.OPERATION.RESTORE, RaitenTutiId, KokyakuId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -1096,9 +947,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             L0ServiceContext l0SvcCon = new L0ServiceContext(FuncId, this.Context);
 
             // 設定値マスタ取得APIを使用して「目的未設定機能有効フラグ」を取得する
-            string isEnableVisitPurposeNotSet = GetSetteingMasterValue(L0Constant.TVWL003MConst.L0.CdGmBlock, 
-                L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off, 
-                L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range);
+            SettingMasterModel setVisitPurposeNotSet = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting);
+            string isEnableVisitPurposeNotSet = L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.Off;
+            if (setVisitPurposeNotSet == null || string.IsNullOrWhiteSpace(setVisitPurposeNotSet.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
+            }
+            else if (!L0Constant.TVWL003MConst.L0.EnableWatchWelcomeFlg.Range.Contains(setVisitPurposeNotSet.SettingValue))
+            {
+                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, L0Constant.TVWL003MConst.L0.CdGmBlock, L0Constant.TVWL003MConst.L0.EnableVisitPurposeNotSetFlg.CdSetting));
+            }
+            else
+            {
+                isEnableVisitPurposeNotSet = setVisitPurposeNotSet.SettingValue.Trim();
+            }
 
             switch (areaCode)
             {
@@ -1127,78 +989,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             // 来店通知に設定されている店内フロアコードが未設定の場合は空文字を返却
             return string.IsNullOrWhiteSpace(cdTFloor) ? string.Empty : cdTArea;
-        }
-
-        /// <summary>
-        /// 設定値マスタより値を取得
-        /// </summary>
-        /// <param name="cdGmBlock">業務ブロックコード</param>
-        /// <param name="cdSetting">設定値コード</param>
-        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
-        /// <returns></returns>
-        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue)
-        {
-            var l0SvcCon = new L0ServiceContext(FuncId);
-            var settingData = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGmBlock, cdSetting);
-
-            if (settingData == null || string.IsNullOrWhiteSpace(settingData.SettingValue))
-            {
-                Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK={1}, CD_SETTING={2}]", 
-                    MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
-
-                return defaultValue;
-            }
-
-            return settingData.SettingValue.Trim();
-        }
-
-        /// <summary>
-        /// 設定値マスタより値を取得
-        /// </summary>
-        /// <param name="cdGmBlock">業務ブロックコード</param>
-        /// <param name="cdSetting">設定値コード</param>
-        /// <param name="defaultValue">デフォルト値(値未設定時等に指定する)</param>
-        /// <param name="range">指定設定値の取りうる値</param>
-        /// <returns></returns>
-        private string GetSetteingMasterValue(string cdGmBlock, string cdSetting, string defaultValue, string[] range)
-        {
-            string settingVal = GetSetteingMasterValue(cdGmBlock, cdSetting, defaultValue);
-
-            if (string.IsNullOrEmpty(settingVal))
-            {
-                return settingVal;
-            }
-
-            // 指定設定値の取りうる値に一致するか
-            if (!range.Contains(settingVal))
-            {
-                Log.Info(string.Format("{0} TVWL003M Invalid value is set for [CD_GMBLOCK={1}, CD_SETTING={2}]", MethodBase.GetCurrentMethod().Name, cdGmBlock, cdSetting));
-                return defaultValue;
-            }
-
-            return settingVal;
-        }
-
-        /// <summary>
-        /// 除外カメラコードリストを取得
-        /// </summary>
-        /// <param name="key">取得対象のCookieキー</param>
-        /// <returns></returns>
-        private string[] GetExcludedCameraCodeList(string key)
-        {
-            string cookieVal = GetCookieValue(key);
-            return !string.IsNullOrWhiteSpace(cookieVal) ? cookieVal.Split(',') : new string[]{};
-        }
-
-        /// <summary>
-        /// Cookieより値を取得
-        /// </summary>
-        /// <param name="key">取得対象のCookieキー</param>
-        /// <returns></returns>
-        private string GetCookieValue(string key)
-        {
-            var cookie = Request.Cookies[key];
-            return cookie != null ? Uri.UnescapeDataString(cookie.Value) : string.Empty;
         }
 
         #endregion

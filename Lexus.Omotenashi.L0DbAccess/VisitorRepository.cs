@@ -119,46 +119,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店者テーブル確認（エリア）
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <returns></returns>
-        public string GetMainChipArea(string kaisyaCd, string tenpoCd, decimal rttCd)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" --来店者_店内情報テーブルの確認(AC9L30312) ");
-            sb.AppendLine(" SELECT CD_TAREA ");
-            sb.AppendLine("   FROM TVWL310T ");
-            sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("    AND CD_TENPO  = :CD_TENPO ");
-            sb.AppendLine("    AND CD_RTT    = :CD_RTT ");
-            sb.AppendLine("    AND KB_RCHIP  = :KB_RCHIP ");
-            sb.AppendLine("    AND KB_DELETE = :KB_DELETE ");
-
-            using (DbCommand cmd = Connection.CreateCommand())
-            {
-                cmd.CommandText = sb.ToString();
-                cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":CD_RTT", rttCd);
-                cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
-                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-
-                using (DataTable dt = new DataTable())
-                {
-                    Fill(dt, cmd);
-
-                    if (dt.Rows.Count == 0)
-                        return null;
-
-                    return dt.Rows[0][0].ToString();
-                }
-            }
-        }
-
-        /// <summary>
         /// 来店者テーブル更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -461,49 +421,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
                 cmd.Add(":CD_RTT", rttCd);
                 cmd.Add(":NO_RCHIP", chipNo);
-
-                using (DataTable dt = new DataTable())
-                {
-                    Fill(dt, cmd);
-
-                    if (0 == dt.Rows.Count)
-                        return null;
-
-                    if (dt.Rows[0][0] == DBNull.Value)
-                        return null;
-
-                    TAreaDTO data = new TAreaDTO();
-                    CommonUtil.SetDTOValueFromDataTable(data, dt);
-                    return data;
-                }
-            }
-        }
-
-        /// <summary>
-        /// フロアコード取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="areaCd"></param>
-        /// <returns></returns>
-        public TAreaDTO GetFloorCode(string kaisyaCd, string tenpoCd, string areaCd)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" -- フロアコード(AC9L30312) ");
-            sb.AppendLine("    SELECT L301M.CD_TAREA,                       ");
-            sb.AppendLine("           L301M.CD_TFLOOR                       ");
-            sb.AppendLine("      FROM TVWL301M L301M                        ");
-            sb.AppendLine("  WHERE                                          ");
-            sb.AppendLine("        L301M.CD_KAISYA = :CD_KAISYA             ");
-            sb.AppendLine("    AND L301M.CD_TENPO  = :CD_TENPO              ");
-            sb.AppendLine("    AND L301M.CD_TAREA  = :CD_TAREA              ");
-
-            using (DbCommand cmd = Connection.CreateCommand())
-            {
-                cmd.CommandText = sb.ToString();
-                cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                cmd.Add(":CD_TAREA", areaCd);
 
                 using (DataTable dt = new DataTable())
                 {
@@ -830,7 +747,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     NO_WORKACT,                                   ");
             sb.AppendLine("     DD_WASHPLAN,                                  ");
             sb.AppendLine("     NO_WASH,                                      ");
-            sb.AppendLine("     KB_VEKEY,                                     ");
             sb.AppendLine("     DT_SAKUSEI,                                   ");
             sb.AppendLine("     DT_KOSIN,                                     ");
             sb.AppendLine("     CD_SKSISYA,                                   ");
@@ -856,7 +772,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     :NO_WORKACT,                                  ");
             sb.AppendLine("     :DD_WASHPLAN,                                 ");
             sb.AppendLine("     :NO_WASH,                                     ");
-            sb.AppendLine("     :KB_VEKEY,                                    ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
             sb.AppendLine("     :USER_ID,                                     ");
@@ -879,7 +794,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":NO_WORKACT", carWashDTO.noWorkact);
                 cmd.Add(":DD_WASHPLAN", carWashDTO.ddWashplan ?? DBNull.Value.ToString());
                 cmd.Add(":NO_WASH", carWashDTO.noWash.ToString() ?? DBNull.Value.ToString());
-                cmd.Add(":KB_VEKEY", L3Constant.DB.KB_VEKEY.NONE);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
 
@@ -916,7 +830,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   NO_WORKACT  = :NO_WORKACT,                       ");
             sb.AppendLine("   DD_WASHPLAN = :DD_WASHPLAN,                      ");
             sb.AppendLine("   NO_WASH     = :NO_WASH,                          ");
-            sb.AppendLine("   KB_VEKEY    = :KB_VEKEY,                         ");
             sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
             sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
             sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
@@ -946,7 +859,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":DD_WASHPLAN", DBNull.Value.ToString());
                     cmd.Add(":NO_WASH", DBNull.Value.ToString());
                 }
-                cmd.Add(":KB_VEKEY", L3Constant.DB.KB_VEKEY.NONE);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
 

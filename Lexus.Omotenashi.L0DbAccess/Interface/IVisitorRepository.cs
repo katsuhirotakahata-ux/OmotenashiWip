@@ -28,15 +28,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         bool GetMainChip(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
-        /// 来店者_店内情報テーブルを確認（エリア）
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <returns></returns>
-        string GetMainChipArea(string kaisyaCd, string tenpoCd, decimal rttCd);
-
-        /// <summary>
         /// 来店者情報を更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -98,15 +89,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="chipNo"></param>
         /// <returns></returns>
         TAreaDTO GetCurrentTAreaCode(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo);
-
-        /// <summary>
-        /// フロアコード取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="areaCd"></param>
-        /// <returns></returns>
-        TAreaDTO GetFloorCode(string kaisyaCd, string tenpoCd, string areaCd);
 
         /// <summary>
         /// 来店目的コードを取得

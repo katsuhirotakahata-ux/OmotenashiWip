@@ -26,25 +26,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.Visitor
         #endregion
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    public class SetInitStatusResult
-    {
-        /// <summary>
-        /// 結果コード
-        /// 0:OK、1:NG
-        /// </summary>
-        public int Result { get; set; }
-
-        #region 初期ステータス結果詳細クラス
-        /// <summary>
-        /// 初期ステータス結果詳細クラス
-        /// </summary>
-        public ResultInitData resultInitData { get; set; }
-        #endregion
-    }
-
     #region
     /// <summary>
     /// 
@@ -55,19 +36,6 @@ namespace Lexus.Omotenashi.L0Biz.Models.Visitor
         /// 行先フロアエリアコード
         /// </summary>
         public string FloorCd { get; set; }
-    }
-
-    public class ResultInitData
-    {
-        /// <summary>
-        /// 行先フロアエリアコード
-        /// </summary>
-        public string FloorCd { get; set; }
-
-        /// <summary>
-        /// 行先エリアコード
-        /// </summary>
-        public string AreaCd { get; set; }
     }
 
     #endregion
