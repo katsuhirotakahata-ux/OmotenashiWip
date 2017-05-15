@@ -35,6 +35,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 定義値
         /// </summary>
+        private readonly string TAB_TAITEN = "04";
 
         #endregion
 

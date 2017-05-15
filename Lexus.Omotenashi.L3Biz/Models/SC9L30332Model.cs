@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
-using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332;
 
 namespace Lexus.Omotenashi.L3Biz.Models
@@ -212,26 +211,14 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// <summary>
         /// スタッフ情報
         /// </summary>
-        public List<ScStaffModel> staff { get; set; }
-
-        /// <summary>
-        /// スタッフステータス一覧
-        /// </summary>
-        public List<StaffActionModel> actionList { get; set; }
-
-        /// <summary>
-        /// 外出時戻り時間一覧
-        /// </summary>
-        public List<OutTimeModel> outTimeList { get; set; }
+        public List<STAFF> staff { get; set; }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public StaffList()
         {
-            staff = new List<ScStaffModel>();
-            actionList = new List<StaffActionModel>();
-            outTimeList = new List<OutTimeModel>();
+            staff = new List<STAFF>();
         }
     }
 

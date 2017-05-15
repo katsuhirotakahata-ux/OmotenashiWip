@@ -292,29 +292,6 @@ var L30337Const;
         },
 
         /**
-         * 付箋ダブルクリックイベント.
-         * @param {Object} aEvent イベント要素
-         */
-        onDblClickTag: function (aEvent) {
-            // TODO: メモ入力ポップアップ表示
-            var elm = $(aEvent.target).parents('.L30337-tag')
-            var id = elm.data('id')
-            var cstmr = elm.data('cstmr')
-            var vcl = elm.data('vcl')
-
-            gPushQueue.StopMonitor()
-            SC9L00248.Show(id, cstmr, vcl,
-                function () {
-                },
-                function () {
-                    gPushQueue.StartMonitor()
-                },
-                function () {
-                    gPushQueue.StartMonitor()
-                })
-        },
-
-        /**
          * チップの警告を設定.
          *
          * @param  {Object} aChip 対象チップ
@@ -401,25 +378,6 @@ var L30337Const;
                 parent.attr('data-sc-code', scCode)
                 parent.removeData('sc-code')
             }
-        },
-
-        /**
-         * 応対SCの名称を切り替える.
-         *
-         * @param  {Number} aId     ID
-         */
-        setPic: function (aId, chipNo, path, purpose) {
-            // 対象チップ検索.
-            $('.L30337-divChip').each(function (aIndex, aElement) {
-
-                var chip = $(aElement);
-                var id = chip.data('id');
-                var chipNo = chip.data('chip-no');
-
-                if ((id == aId) && (chipNo == aChipNo)) {
-
-                }
-            });
         },
 
         /**
@@ -527,8 +485,6 @@ var L30337Const;
          * @return {Object} id                   ID
          *                  chipNo               チップNO
          *                  customerNo           カスタマーNO
-         *                  mCustomerNo           名義人顧客ID
-         *                  vclId                車両ID
          *                  chipType             チップ種別
          *                  floorCode            フロアコード
          *                  areaCode             エリアコード
@@ -558,8 +514,6 @@ var L30337Const;
             var id = aChip.data('id');
             var chipNo = aChip.data('chip-no');
             var customerNo = aChip.data('customer-no');
-            var mCustomerNo = aChip.data('mcustomer-no');
-            var vclId = aChip.data('vehicle-id');
             var chipType = aChip.data('chip-type');
             var floorCode = aChip.data('floor-code');
             var areaCode = aChip.data('area-code');
@@ -586,7 +540,7 @@ var L30337Const;
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
-                id: id, chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
+                id: id, chipNo: chipNo, customerNo: customerNo, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
                 completed: completed, teaTime: teaTime, outTime: outTime, retTime: retTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,
@@ -652,7 +606,6 @@ var L30337Const;
             $('.L30337-divWarning').off('click');
             $('.L30337-divChip').off('dblclick');
             $('.L30337-divCompanionList').off('dblclick');
-            $('.L30337-tag').off('dblclick');
 
             // イベント追加.
             $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
@@ -661,7 +614,6 @@ var L30337Const;
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
             $('.L30337-imgUserIcon').on('dblclick', L30337.onDblClickImage);
             $('.L30337-divCompanionList').on('dblclick', L30337.onDblClickCompanionList);
-            $('.L30337-tag').on('dblclick', L30337.onDblClickTag);
         },
 
         /**

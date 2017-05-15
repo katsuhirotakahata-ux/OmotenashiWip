@@ -233,12 +233,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         public decimal cdCCstmr { get; set; }
 
         /// <summary>
-        /// 車両ID
-        /// </summary>
-        [Column("CD_VCL")]
-        public decimal cdVcl { get; set; }
-
-        /// <summary>
         /// チップ区分
         /// </summary>
         [Column("KB_RCHIP")]
@@ -357,18 +351,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30332
         /// </summary>
         [Column("DT_WIPEED")]
         public DateTime? dtWipeEd { get; set; }
-
-        /// <summary>
-        /// 申し送り有無
-        /// </summary>
-        [Column("CD_TODOID")]
-        public int CdTodoId { get; set; }
-
-        /// <summary>
-        /// 申し送り事項
-        /// </summary>
-        [Column("MJ_MOUSI")]
-        public string MjMousi { get; set; }
 
         /// <summary>
         /// コンストラクタ

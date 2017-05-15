@@ -429,19 +429,6 @@ L3Common = {
             text = text.replace(pattern, arg);
         }
         return text;
-    },
-
-
-    /**
-     * 対象要素内に文字列が収まるように圧縮
-     */
-    clampString: function (sel) {
-        var elm = $(sel)
-        var str = elm.text()
-        while (elm[0].scrollHeight != elm.height()) {
-            str = str.substr(0, str.length - 1)
-            elm.text(str + '…')
-        }
     }
 };
 

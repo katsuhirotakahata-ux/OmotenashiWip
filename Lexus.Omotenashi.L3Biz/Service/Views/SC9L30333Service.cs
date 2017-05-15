@@ -48,6 +48,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
         #endregion
 
+
         #region 取得系
 
         /// <summary>

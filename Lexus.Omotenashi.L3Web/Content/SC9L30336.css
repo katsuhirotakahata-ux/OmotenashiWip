@@ -17,7 +17,7 @@
 .L30336-tab-item {
     display: flex;
     flex-direction: column;
-    flex: 0 0 280px;
+    flex: 0 0 297px;
     align-content: center;
     padding-left: 5px;
     text-align: center;
@@ -99,41 +99,5 @@
 }
 
 .L30336-tab-holder {
-    flex: 0 0 auto;
     height: 71px;
-}
-
-.L30336-tab-header {
-    display: flex;
-    flex-direction: row;
-}
-
-.L30336-memo {
-    flex: 0 0 63px;
-    height: 63px;
-    display: flex;
-    flex-direction: column;
-    background-image: url("/Image/SC9L30336/btn_yellow.png");
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    margin: 4px;
-    padding: 6px;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.L30336-memo > div {
-    color: white;
-    flex: 0 0 auto;
-    height: auto;
-    vertical-align: middle;
-    margin: 4px;
-}
-
-.L30336-memo > img {
-    flex: 0 0 auto;
-    height: 100%;
-    background-size: auto 100%;
 }

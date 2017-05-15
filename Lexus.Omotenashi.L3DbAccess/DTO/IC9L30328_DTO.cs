@@ -75,12 +75,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string Ryui { get; set; }
 
         /// <summary>
-        /// 申し送り事項
-        /// </summary>
-        [Column("MJ_MOUSI")]
-        public string Mousi { get; set; }
-
-        /// <summary>
         /// 来店目的
         /// </summary>
         [Column("MJ_UMOKUTEKI")]

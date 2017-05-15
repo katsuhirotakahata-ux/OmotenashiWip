@@ -31,16 +31,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public decimal CustomerNo { get; set; }
 
         /// <summary>
-        /// 名義人の顧客ID
-        /// </summary>
-        public decimal MCustomerNo { get; set; }
-
-        /// <summary>
-        /// 車両ID
-        /// </summary>
-        public decimal VehicleId { get; set; }
-
-        /// <summary>
         /// チップ種別
         /// </summary>
         public string ChipType { get; set; }
@@ -224,16 +214,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 来店目的警告表示フラグ
         /// </summary>
         public bool IsWarningPurpose { get; set; }
-
-        /// <summary>
-        /// メモ有無
-        /// </summary>
-        public bool HasMemo { get; set; }
-
-        /// <summary>
-        /// メモ
-        /// </summary>
-        public string Memo { get; set; }
 
         /// <summary>
         /// 同伴者画像リスト

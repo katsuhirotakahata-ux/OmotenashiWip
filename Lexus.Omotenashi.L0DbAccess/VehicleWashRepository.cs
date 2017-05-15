@@ -101,42 +101,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return dto;
             }
         }
-
-        /// <summary>
-        /// 来店通知IDから来店者情報を取得する
-        /// </summary>
-        /// <param name="rttId"></param>
-        /// <returns></returns>
-        public VisitorInfoDTO GetVisitorInfo(decimal rttId)
-        {
-            using (DbCommand cmd = this.Connection.CreateCommand())
-            using (var dt = new DataTable())
-            {
-                var sb = new StringBuilder();
-
-                sb.AppendLine("-- 来店者情報の取得");
-                sb.AppendLine("SELECT");
-                sb.AppendLine("  CD_UMOKUTEKI,");
-                sb.AppendLine("  KB_UMATIGAISYUTU,");
-                sb.AppendLine("  CD_VCL,");
-                sb.AppendLine("  DD_SGYOED,");
-                sb.AppendLine("  TM_SGYOED");
-                sb.AppendLine("FROM");
-                sb.AppendLine("  TVWL240V");
-                sb.AppendLine("WHERE");
-                sb.AppendLine("      CD_RTT = :CD_RTT");
-
-                cmd.Add(":CD_RTT", rttId);
-                cmd.CommandText = sb.ToString();
-                Fill(dt, cmd);
-
-                VisitorInfoDTO dto = new VisitorInfoDTO();
-                CommonUtil.SetDTOValueFromDataTable(dto, dt);
-
-                return dto;
-            }
-        }
-
         #endregion
 
         #region 洗車計画情報取得

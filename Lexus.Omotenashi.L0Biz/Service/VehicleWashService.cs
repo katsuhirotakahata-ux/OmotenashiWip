@@ -3,14 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
@@ -63,7 +61,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string RESERV_RECEPT = "1";        // 予約から予約
         private const string RESERV_RAITEN = "2";        // 来店受付から予約
         private const string RESERV_DETAIL = "3";        // 詳細から予約
-        private const string RESERV_CUSTOMER = "4";      // フロア管理、エリア管理から予約
 
         private const string CANCEL_PLAN = "0";          // 計画から削除
         private const string CANCEL_RECEPT = "1";        // 予約から削除
@@ -133,17 +130,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             OK = 0,
             WorkStart = -1,
             Err = -99
-        }
-
-        /// <summary>
-        /// 洗車枠取り直しエラー
-        /// </summary>
-        public enum RetakeErr
-        {
-            Err = -1,
-            OK = 0,
-            NotLinked = 1,
-            NotOverWrite = 2
         }
         #endregion
 
@@ -290,7 +276,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             washCompTime = washCompTime.AddHours(-1);
             washCompTime = washCompTime.AddMinutes(tt[washCompTime.Hour].Param.SpecTime);
 
-            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashReservKeep, carWashList);
+            WashWaitList washWaitList = CreateWashPlan(cdKaisya, cdTenpo, washCompTime, WashListType.WashReservKeep, carWashList);
 
             // 予約登録情報を設定する
             var vehicleWashReservInfoData = new VehicleWashReservInfo()
@@ -412,79 +398,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 空き枠が存在しない
                 return ERROR;
             }
-        }
-
-        /// <summary>
-        /// 外出時洗車枠取り直し
-        /// </summary>
-        /// <param name="cp">共通キークラス</param>
-        /// <param name="RttId">来店通知ID</param>
-        /// <param name="RtDate">外出戻り時間</param>
-        /// <returns>洗車待ち時間クラス</returns>
-        public WashWaitInfo SetReservWashRetake(CommonParameter cp, decimal RttId, DateTime? RtDate)
-        {
-            // 必須項目チェック
-            if (cp == null)
-                throw new ArgumentException("Argument Err (CommonParameter)");
-
-            if (String.IsNullOrEmpty(cp.cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cp.cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            // 来店通知から更新条件を取得する
-            VisitorInfoDTO visitorDTO = DbContext.VehicleWash.GetVisitorInfo(RttId);
-
-            // 洗車の実績を取得する
-            TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cp.cdKaisya, cp.cdTenpo, visitorDTO.cdVcl,RttId);
-
-            var washRetake = new WashWaitInfo()
-            {
-                Result = (int)RetakeErr.Err
-            };
-
-            var workCompTime = DateTime.MaxValue; // 作業完了日時
-            DateTime.TryParseExact(visitorDTO.ddSgyoed + visitorDTO.tmSgyoed, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out workCompTime);
-
-            if (visitorDTO.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH &&          // 来店目的：洗車
-                visitorDTO.kbUmatigaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT &&  // 待ち外出区分：外出
-                (dto313t.CdWashStatus == null ||                                        // 洗車ステータス：Null
-                 dto313t.CdWashStatus == L3Constant.DB.CD_WASHSTAT.WAIT) &&             // 洗車ステータス：待ち
-                (RtDate != null &&                                                      // 外出戻り時間がNullでない
-                 RtDate != workCompTime))                                               // 外出戻り時間が作業完了日時と同一でない
-            {
-                // サービス洗車予約枠確認(外出用)
-                WashWaitInfo washWaitInfo = this.SetReservWashKeep(cp.cdKaisya, cp.cdTenpo, RESERV_CUSTOMER, visitorDTO.cdVcl, null, RttId, (DateTime)RtDate);
-                
-                // 返り値の設定
-                washRetake.Result = (int)RetakeErr.OK;
-                washRetake.WashDate = washWaitInfo.WashDate;
-                washRetake.WashNo = washWaitInfo.WashNo;
-                washRetake.WaitTime = washWaitInfo.WaitTime;
-                washRetake.WashStartTime = washWaitInfo.WashStartTime;
-                washRetake.WashEndTime = washWaitInfo.WashEndTime;
-
-                // サービス洗車予約枠確認(外出用)の結果が0(成功)だった場合
-                if (washWaitInfo.Result == (int)ReservErr.OK)
-                {
-                    // 洗車情報紐づけ
-                    int ret = this.SetVehicleWashPlanLink(cp.cdKaisya, cp.cdTenpo, RttId, visitorDTO.cdVcl, true);
-                    if (ret != (int)LinkErr.OK)
-                    {
-                        washRetake.Result = (int)RetakeErr.NotLinked;
-                    }
-
-                    // 来店通知テーブルの洗車情報を更新
-                    // TODO:NSK's API待ち
-                    if (false)
-                    {
-                        washRetake.Result = (int)RetakeErr.NotOverWrite;
-                    }
-
-                }
-            }
-            return washRetake;
         }
 
         #endregion
@@ -829,7 +742,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 FgExpress = row.CstmrInfo.FgExpress
             }).ToList();
 
-            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         /// <summary>
@@ -896,7 +809,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 FgExpress = row.CstmrInfo.FgExpress
             }).ToList();
 
-            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         /// <summary>
@@ -989,7 +902,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 wipeEndTime = row.wipeEndTime
             }).ToList();
             //return list.ToList();
-            //Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
         #endregion
 

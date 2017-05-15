@@ -75,15 +75,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         WashWaitInfo SetReservDetail(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdYoyaku, DateTime targetDate);
 
         /// <summary>
-        /// 外出時洗車枠取り直し
-        /// </summary>
-        /// <param name="cp">共通キークラス</param>
-        /// <param name="RttId">来店通知ID</param>
-        /// <param name="RtDate">外出戻り時間</param>
-        /// <returns>洗車待ち時間クラス</returns>
-        WashWaitInfo SetReservWashRetake(CommonParameter cp, decimal RttId, DateTime? RtDate);
-
-        /// <summary>
         /// 予約キャンセル(洗車予約データより)
         /// </summary>
         /// <param name="cdKaisya"></param>

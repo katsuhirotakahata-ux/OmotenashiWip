@@ -55,17 +55,6 @@ namespace Lexus.Omotenashi.L3Biz.DTO
             CdKsnsya = user;
         }
 
-        public void setInsertDate()
-        {
-            DateTime nTime = DateTime.Now;
-            DtSakusei = nTime;
-            DtKosin = nTime;
-        }
-        public void setUpdateDate()
-        {
-            DtKosin = DateTime.Now;
-        }
-
         #region 列プロパティ定義
         /// <summary>
         /// データ作成日時

@@ -25,15 +25,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="ro">退店登録クラス</param>
         /// <returns>処理結果</returns>        
-        int RegistOutside(CommonParameter cp, List<TaitenCustomer> tList);
-
-        /// <summary>
-        /// 応対SC解除
-        /// </summary>
-        /// <param name="cp">共通キークラス</param>
-        /// <param name="tList"></param>
-        /// <returns>処理結果</returns>
-        int SetScOutaiCancel(CommonParameter cp, List<TaitenCustomer> tList);
+        int RegistOutside(CommonParameter cp, RegistOutside ro);
 
         /// <summary>
         /// 外出戻り客　エリア移動
@@ -56,9 +48,8 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <returns>-1: 予約無し, 0以上: 洗車枠数</returns>
-        List<decimal> GetFreeWash(CommonParameter cp, List<TaitenCustomer> tList);
-
+        /// <returns>-1: 予約無し, 0以上: 洗車No</returns>
+        decimal GetFreeWash(CommonParameter cp, decimal rttId);
 
         /// <summary>
         /// 洗車枠キャンセル
@@ -67,7 +58,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId">来店通知ID</param>
         /// <returns></returns>
-        int CancelWash(CommonParameter cp, List<TaitenCustomer> tList);
+        int CancelWash(CommonParameter cp, decimal rttId);
 
 
         /// <summary>
@@ -81,20 +72,5 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// </summary>
         /// <returns></returns>
         OutTAreaCode GetOutTenpo(CommonParameter cp);
-
-
-        /// <summary>
-        /// 駐車エリアマスタの取得
-        /// </summary>
-        /// <returns></returns>
-        List<PAreaMasterCode> GetPAreaMaster(CommonParameter cp);
-
-        /// <summary>
-        /// カギ、駐車エリアコード更新
-        /// </summary>
-        /// <returns></returns>
-        int UpdateVehicleData(CommonParameter cp, decimal rttId, int updateClm, string param);
-
-
     }
 }

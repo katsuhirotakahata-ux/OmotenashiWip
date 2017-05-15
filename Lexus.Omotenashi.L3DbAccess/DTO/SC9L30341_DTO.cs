@@ -30,12 +30,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         public decimal NoRchip { get; set; }
 
         /// <summary>
-        /// 来店時間（ゲートカメラ検知時間）
-        /// </summary>
-        [Column("DT_KENTI")]
-        public DateTime DtKenti { get; set; }
-
-        /// <summary>
         /// 戻り年月日
         /// </summary>
         [Column("DD_UMODORI")]
@@ -160,36 +154,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         /// </summary>
         [Column("CD_TFLOOR")]
         public string CdTFloor { get; set; }
-
-        /// <summary>
-        /// 鍵区分(00: なし、　01: 預かり)
-        /// </summary>
-        [Column("KB_VEKEY")]
-        public string KbVekey { get; set; }
-
-        /// <summary>
-        /// 駐車エリアコード
-        /// </summary>
-        [Column("CD_PAREA")]
-        public string CdPArea { get; set; }
-
-        /// <summary>
-        /// 駐車場名称(PC表示名称)
-        /// </summary>
-        [Column("MJ_PANAMEP")]
-        public string MjPArea { get; set; }
-
-        /// <summary>
-        /// メモ
-        /// </summary>
-        [Column("MJ_BIKO")]
-        public string MjBiko { get; set; }
-
-        /// <summary>
-        /// 車両ID
-        /// </summary>
-        [Column("CD_VCL")]
-        public string CdVcl { get; set; }
     }
 
 
@@ -210,38 +174,4 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30341
         [Column("CD_TFLOOR")]
         public string CdTFloor { get; set; }
     }
-
-    /// <summary>
-    /// 駐車エリアマスタ
-    /// </summary>
-    public class SC9L30341_PAREA_DTO
-    {
-        /// <summary>
-        /// 駐車エリアコード
-        /// </summary>
-        [Column("CD_PAREA")]
-        public string CdPArea { get; set; }
-
-        /// <summary>
-        /// 駐車エリア名称
-        /// </summary>
-        [Column("MJ_PANAMEP")]
-        public string MjPArea { get; set; }
-    }
-
-    public class WashReservRtt_DTO
-    {
-        [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
-
-        [Column("CD_VCL")]
-        public decimal CdVcl { get; set; }
-
-        [Column("DD_WASHPLAN")]
-        public string DdWashPlan { get; set; }
-
-        [Column("NO_WASH")]
-        public decimal NoWash { get; set; }
-    }
-
 }

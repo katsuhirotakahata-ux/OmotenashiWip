@@ -7,7 +7,6 @@
     {
         if (t.IsActive)
         {
-
         <div class="L30336-tab-item L30336-tab-item-active" style='background: url("@Url.Content("~/image/tabheader.png")") no-repeat;'>
             <div class="L30336-tab-label">@t.Label
                 @Html.Partial("~/Views/SC9L30336/Badge.cshtml", t)
@@ -16,7 +15,6 @@
         }
         else
         {
-
         <div class="L30336-tab-item L30336-tab-item-normal" onclick="L30336.onClick(event, '@t.Address');">
             <div class="L30336-tab-label">@t.Label
                 @Html.Partial("~/Views/SC9L30336/Badge.cshtml", t)
@@ -24,4 +22,5 @@
         </div>
         }
     }
+
 </div>

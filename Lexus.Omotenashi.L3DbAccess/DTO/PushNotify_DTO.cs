@@ -55,11 +55,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 特記事項
         /// </summary>
         public string Tokki { get; set; }
-
-        /// <summary>
-        /// メモ(申し送り事項)
-        /// </summary>
-        public string Mousiokuri { get; set; }
     }
 
     /// <summary>

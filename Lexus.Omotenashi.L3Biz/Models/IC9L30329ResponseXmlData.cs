@@ -372,26 +372,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// Mousiokuriタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Mousiokuri", IsNullable = false)]
-            private string outMousiokuri;
-
-            /// <summary>
-            /// Mousiokuriタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Mousiokuri", IsNullable = false)]
-            public string Mousiokuri
-            {
-                get { return outMousiokuri; }
-                set { outMousiokuri = value; }
-            }
-
-            /// <summary>
             /// Mokutekiタグの定義
             /// </summary>
             /// <remarks></remarks>

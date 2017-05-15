@@ -1016,41 +1016,5 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public DateTime? wipeEndTime { get; set; }
 
     }
-
-    /// <summary>
-    /// 来店者情報DTO
-    /// </summary>
-    public class VisitorInfoDTO
-    {
-        /// <summary>
-        /// 受付時来店目的コード
-        /// </summary>
-        [Column("CD_UMOKUTEKI")]
-        public string cdUmokuteki { get; set; }
-
-        /// <summary>
-        /// 受付時待ち外出区分
-        /// </summary>
-        [Column("KB_UMATIGAISYUTU")]
-        public string kbUmatigaisyutu { get; set; }
-
-        /// <summary>
-        /// 車両ID
-        /// </summary>
-        [Column("CD_VCL")]
-        public decimal cdVcl { get; set; }
-
-        /// <summary>
-        /// 作業終了年月日
-        /// </summary>
-        [Column("DD_SGYOED")]
-        public string ddSgyoed { get; set; }
-
-        /// <summary>
-        /// 作業終了時間
-        /// </summary>
-        [Column("TM_SGYOED")]
-        public string tmSgyoed { get; set; }
-    }
 }
 
