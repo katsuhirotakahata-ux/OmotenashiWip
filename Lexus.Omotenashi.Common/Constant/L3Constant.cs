@@ -841,6 +841,8 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+
+
             #region 回送ステータス区分
             /// <summary>
             /// 回送ステータス区分
@@ -1078,6 +1080,26 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 02:予約区分
                 /// </summary>
                 public const string RESERV = "02";
+            }
+            #endregion
+
+            #region 整備ステータス
+            public static class CD_MNTSTAT
+            {
+                /// <summary>
+                /// 01:待ち
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 10:作業中
+                /// </summary>
+                public const string WORKING = "10";
+
+                /// <summary>
+                /// 30:完了
+                /// </summary>
+                public const string COMPLETE = "30";
             }
             #endregion
 

@@ -180,7 +180,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size:100%;
+    font-size: 100%;
 }
 
 /* 番号 */
@@ -345,10 +345,9 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap {
     width: 210px;
 }
 .L30337-tag {
-    background-image: url("/Image/SC9L30337/tag1.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
-    color: black;
+    color: white;
     flex: 0 0 auto;
     width: 220px;
     height: 80px;
@@ -365,8 +364,6 @@ div.TFloorArea[data-floor-cnt="1"] div.L30337-chip-wrap .L30337-tag {
 .L30337-tag p {
     overflow: auto;
     font-size: 17px;
-    /*text-overflow: ellipsis;
-    white-space: nowrap;*/
     height: 100%;
     width: 100%;
 }

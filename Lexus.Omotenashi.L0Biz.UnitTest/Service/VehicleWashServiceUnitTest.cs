@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -568,11 +569,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             try
             {
                 var ret1 = l0Context.VehicleWash.GetVehicleWashAllList(cdKaisya, cdTenpo);
-                var test = "";
             }
             catch (Exception e)
             {
-
+                Log.Error(e.Message);
             }
         }
 
@@ -596,11 +596,11 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
                 l0context.Start();
                 var ret = l0Context.VehicleWash.SetReservWashRetake(cp, rttId, time);
                 l0context.Success();
-                var test = "";
             }
             catch (Exception e)
             {
                 l0context.Abort();
+                Log.Error(e.Message);
                 throw;
             }
         }

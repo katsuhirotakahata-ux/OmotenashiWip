@@ -1464,16 +1464,14 @@ var L30332Const;
         },
 
         /* お客様を退店登録する */
-        SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId, aMCstmrId, aVclId) {
+        SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId) {
             var postFunc = function () {
                 L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
                     {
                         rttid: aRttid,
                         chipNo: aChipNo,
                         chipkb: aChipKb,
-                        cstmrId: aCstmrId,
-                        mCstmrId: aMCstmrId,
-                        vclId: aVclId
+                        cstmrId: aCstmrId
                     },
                     function (data, textStatus, xhr) {
                         if (data != "0") {
@@ -1809,11 +1807,9 @@ $(function () {
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;
             var kbChip = L30337Model.draggingData.chipkb;                    // チップ区分
-            var mCstmr = L30337Model.draggingData.mCustomerNo;
-            var vcl = L30337Model.draggingData.vehicleId;
 
             // お客様移動処理
-            L30332Biz.SetTaitenVisitor(id, no, kbChip, cstmr, mCstmr, vcl);
+            L30332Biz.SetTaitenVisitor(id, no, kbChip, cstmr);
 
             event.stopPropagation();
         }

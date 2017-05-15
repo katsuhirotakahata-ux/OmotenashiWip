@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      , CD_VCL                 ");
             sb.AppendLine(" 	   , CD_RTT               ");
             sb.AppendLine(" 	   , CD_PAREA             ");
-            sb.AppendLine(" 	   , CD_STTSWORK          ");
+            //sb.AppendLine(" 	   , CD_STTSWORK          ");
             sb.AppendLine(" 	   , KB_KAISOST           ");
             sb.AppendLine(" 	   , DT_KSIJI             ");
             sb.AppendLine(" 	   , CD_ORGPAREA          ");
@@ -53,11 +53,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" 	   , CD_KSNSYA            ");
             sb.AppendLine(" 	   , CD_SKSIKINO          ");
             sb.AppendLine(" 	   , CD_KSNKINO           ");
-//            sb.AppendLine(" 	   , DT_LASTWASH          ");
-//            sb.AppendLine(" 	   , DT_SERVCEND          ");
-//            sb.AppendLine(" 	   , KB_SMBLINK           ");
-//            sb.AppendLine(" 	   , DT_DELIVERY          ");
-//            sb.AppendLine(" 	   , CD_PANOUSYA          ");
+            //sb.AppendLine(" 	   , DT_LASTWASH          ");
+            //sb.AppendLine(" 	   , DT_SERVCEND          ");
+            //sb.AppendLine(" 	   , KB_SMBLINK           ");
+            //sb.AppendLine(" 	   , DT_DELIVERY          ");
+            //sb.AppendLine(" 	   , CD_PANOUSYA          ");
             sb.AppendLine(" 	   , DD_WASHPLAN          ");
             sb.AppendLine("      , NO_WASH                ");
             sb.AppendLine("      , NO_WORKACT             ");
@@ -806,9 +806,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="vehicleId"></param>
         /// <param name="pAreaCd"></param>
+        /// <param name="carWashDTO"></param>
         /// <returns></returns>
         public int CreateVehicle(string kaisyaCd, string tenpoCd, decimal rttCd, 
-            decimal vehicleId, string pAreaCd, string workStatusCd, VehicleWashReservationDTO carWashDTO)
+            decimal vehicleId, string pAreaCd, VehicleWashReservationDTO carWashDTO)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- 初期ステータス登録　車両ステータス追加(AC9L30312) ");
@@ -820,7 +821,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_RTT,                                       ");
             sb.AppendLine("     CD_PAREA,                                     ");
             sb.AppendLine("     KB_KAISOST,                                   ");
-            sb.AppendLine("     CD_STTSWORK,                                  ");
             sb.AppendLine("     DT_DELIVERY,                                  ");
             sb.AppendLine("     DT_KSIJI,                                     ");
             sb.AppendLine("     CD_ORGPAREA,                                  ");
@@ -846,7 +846,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     :CD_RTT,                                      ");
             sb.AppendLine("     :CD_PAREA,                                    ");
             sb.AppendLine("     :KB_KAISOST,                                  ");
-            sb.AppendLine("     :CD_STTSWORK,                                 ");
             sb.AppendLine("     NULL,                                         ");
             sb.AppendLine("     NULL,                                         ");
             sb.AppendLine("     NULL,                                         ");
@@ -873,7 +872,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_VCL", vehicleId);
                 cmd.Add(":CD_RTT", rttCd);
                 cmd.Add(":CD_PAREA", pAreaCd ?? DBNull.Value.ToString());
-                cmd.Add(":CD_STTSWORK", workStatusCd);
                 cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
                 cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
                 cmd.Add(":NO_WORKACT", carWashDTO.noWorkact);
@@ -894,8 +892,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="vehicleId"></param>
         /// <param name="pAreaCd"></param>
+        /// <param name="carWashDTO"></param>
         /// <returns></returns>
-        public int UpdateVehicleData(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, string workStatusCd, VehicleWashReservationDTO carWashDTO)
+        public int UpdateVehicleData(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, VehicleWashReservationDTO carWashDTO)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- 初期ステータス登録　車両ステータス更新(AC9L30312) ");
@@ -906,7 +905,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_RTT      = :CD_RTT,                           ");
             sb.AppendLine("   CD_PAREA    = :CD_PAREA,                         ");
             sb.AppendLine("   KB_KAISOST  = :KB_KAISOST,                       ");
-            sb.AppendLine("   CD_STTSWORK = :CD_STTSWORK,                      ");
             sb.AppendLine("   DT_DELIVERY = NULL,                              ");
             sb.AppendLine("   DT_KSIJI    = NULL,                              ");
             sb.AppendLine("   CD_KASYAIN  = NULL,                              ");
@@ -932,7 +930,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_VCL", vehicleId);
                 cmd.Add(":CD_RTT", rttCd);
                 cmd.Add(":CD_PAREA", pAreaCd ?? DBNull.Value.ToString());
-                cmd.Add(":CD_STTSWORK", workStatusCd);
                 cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
                 cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
                 cmd.Add(":NO_WORKACT", carWashDTO.noWorkact);
@@ -995,7 +992,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd"></param>
         /// <param name="vehicleId"></param>
         /// <returns></returns>
-        public int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, VehicleWashReservationDTO carWashDTO)
+        public int InsertVehicleWorkJisseki(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string workStatusCd, VehicleWashReservationDTO carWashDTO)
         {
             var sb = new StringBuilder();
 
@@ -1007,6 +1004,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_TENPO,                                               ");
             sb.AppendLine("   CD_YOYAKU,                                              ");
             sb.AppendLine("   CD_RTT,                                                 ");
+            sb.AppendLine("   CD_STTSWORK,                                            ");
             sb.AppendLine("   DT_MAINTST,                                             ");
             sb.AppendLine("   DT_MAINTED,                                             ");
             sb.AppendLine("   CD_MAINTSTAT,                                           ");
@@ -1033,6 +1031,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   :CD_TENPO,                                              ");
             sb.AppendLine("   :CD_YOYAKU,                                             ");
             sb.AppendLine("   :CD_RTT,                                                ");
+            sb.AppendLine("   :CD_STTSWORK,                                           ");
             sb.AppendLine("   NULL,                                                   ");
             sb.AppendLine("   NULL,                                                   ");
             sb.AppendLine("   '01',                                                   ");
@@ -1063,6 +1062,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_YOYAKU", carWashDTO.cdYoyaku ?? DBNull.Value.ToString());
             cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":CD_STTSWORK", workStatusCd);
             if (carWashDTO.ddWashplan != null)
             {
                 cmd.Add(":DD_WASHPLAN", carWashDTO.ddWashplan);
