@@ -576,11 +576,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     {
                         // SC紐づけ解除
                         ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
+
+                        // 外出時洗車枠取り直し
+                        WashWaitInfo washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, outTime);
+                        ret = washInfo.Result;
                     }
 
-                    // 外出時洗車枠取り直し
-                    WashWaitInfo washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, outTime);
-                    ret = washInfo.Result;
                 }
 
                 Context.Success();
@@ -644,7 +645,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var ret = Context.SC9L30333.RegistOutside(cp, ro, chipType);
 
                 // SC紐づけ解除
-                if (ScClear) 
+                if (ScClear)
                 {
                     ret = this.Context.scStaff.SetScOutaiCancel(cp, rttId);
                 }
@@ -660,9 +661,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
 
                     // SC在店設定変更通知
-                    if (ScClear) 
+                    if (ScClear)
                         l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
                 }
+
 
                 return Json(ret);
             }

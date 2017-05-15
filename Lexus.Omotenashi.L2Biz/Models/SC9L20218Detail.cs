@@ -26,6 +26,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <param name="info"></param>
         public SC9L20218Detail(WashVehicleInfo info)
         {
+            rowNum = info.rowNum;
+            kentiTime = info.kentiTime;
+            uketsukeTime = info.uketsukeTime;
+            noWash = info.noWash;
+            noWorkAct = info.noWorkAct;
             cdVcl = info.cdVcl;
             rttId = info.rttId;
             CdStatus = info.CdStatus;
@@ -48,8 +53,15 @@ namespace Lexus.Omotenashi.L2Biz.Models
             workActStartTime = info.workActStartTime;
             workEndTime = info.workEndTime;
             workActEndTime = info.workActEndTime;
+            maintStartTime = info.maintStartTime;
+            maintEndTime = info.maintEndTime;
+            washStartTime = info.washStartTime;
+            washEndTime = info.washEndTime;
+            wipeStartTime = info.wipeStartTime;
+            wipeEndTime = info.wipeEndTime;
             mainteFlg = info.mainteFlg;
             FgExpress = info.FgExpress;
+            IsChangeExpress = info.IsChangeExpress;
         }
 
         /// <summary>
