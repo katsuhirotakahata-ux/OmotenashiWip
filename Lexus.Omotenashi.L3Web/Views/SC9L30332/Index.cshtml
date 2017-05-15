@@ -84,7 +84,9 @@
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
-        L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'
+        L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'        
+        L30336Model.IconPath.DustBox = '@Url.Content("~/Image/SC9L30336/dustbox1.png")'
+        L30336Model.IconPath.Memo = '@Url.Content("~/Image/SC9L30336/memo1.png")'
     </script>
 }
 
@@ -241,7 +243,7 @@
                </div>
            </div>
 
-            <div id="btnTaiten" class="TaitenArea btn-area" style='background: url("@Url.Content("/Image/SC9L30332/button_blue1.png")") no-repeat; background-size: 100% 100%;'>
+            <div id="btnTaiten" class="TaitenArea btn-area" style='background: url("@Url.Content("~/Image/SC9L30332/button_blue1.png")") no-repeat; background-size: 100% 100%;'>
                 <img class="btn-img" draggable="false" src="~/Image/SC9L30332/Taiten1.png" />
                 <div class="btn-title">退店</div>
             </div>
