@@ -840,6 +840,7 @@ var L30333Const
             return p
         },
 
+        /* 退店 */
         registOutside: function (id, no, cstmr, chipType) {
             return L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
                 {
