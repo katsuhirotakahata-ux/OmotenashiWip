@@ -645,7 +645,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var ret = Context.SC9L30333.RegistOutside(cp, ro, chipType);
 
                 // SC紐づけ解除
-                if (ScClear) 
+                if (ScClear)
                 {
                     ret = this.Context.scStaff.SetScOutaiCancel(cp, rttId);
                 }
@@ -661,7 +661,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
 
                     // SC在店設定変更通知
-                    if (ScClear) 
+                    if (ScClear)
                         l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
                 }
 
