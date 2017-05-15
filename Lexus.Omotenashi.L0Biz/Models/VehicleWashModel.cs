@@ -493,6 +493,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         public string fgService { get; set; }
 
         /// <summary>
+        /// 特急変更可フラグ
+        /// </summary>
+        public string IsChangeExpress { get; set; }
+
+        /// <summary>
         /// 特急フラグ
         /// </summary>
         public string FgExpress { get; set; }
