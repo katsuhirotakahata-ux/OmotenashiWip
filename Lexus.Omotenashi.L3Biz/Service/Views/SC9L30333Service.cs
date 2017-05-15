@@ -539,7 +539,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ret.ImagePath =
                         ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.MjSkaoimg;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     ret.ImagePath = "~/" + dto.MjSkaoimg;
                 }
