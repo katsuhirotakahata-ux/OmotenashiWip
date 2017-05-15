@@ -116,7 +116,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             using (var dt = new DataTable())
             {
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("-- スタッフのステータス一覧取得");
+                sql.AppendLine("-- スタッフのステータス一覧取得(AC9L30339:GetStaffAction)");
                 sql.AppendLine("SELECT");
                 sql.AppendLine("  KB_ACTION,");
                 sql.AppendLine("  MJ_ACTION");

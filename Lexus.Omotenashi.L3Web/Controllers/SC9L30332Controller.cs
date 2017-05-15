@@ -706,7 +706,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             List<ScStaffModel> staffList = new List<ScStaffModel>();
             List<StaffActionModel> actionList = new List<StaffActionModel>();
-            List<OutTimeModel> outTimeList = new List<OutTimeModel>();
+            OutTimeScheduleModel outTimeList = new OutTimeScheduleModel();
 
             try
             {
