@@ -442,7 +442,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var washRetake = new WashWaitInfo()
             {
-                Result = (int)RetakeErr.Err
+                Result = (int)RetakeErr.OK
             };
 
             var workCompTime = DateTime.MaxValue; // 作業完了日時
@@ -479,6 +479,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 来店通知テーブルの洗車情報を更新
                     this.ServiceContext.ReceptionService.UpdateCarWashReservInfo(RttId, 0, 0, washRetake.WashNo.ToString(), washRetake.WashEndTime.ToString("yyyyMMdd"), washRetake.WashEndTime.ToString("HHmm"), L3Constant.DB_L2.KB_WASHMOTO.CUSTOMER_INFO_BOARD);
 
+                }
+                else
+                {
+                    washRetake.Result = (int)RetakeErr.Err;
                 }
             }
             return washRetake;
