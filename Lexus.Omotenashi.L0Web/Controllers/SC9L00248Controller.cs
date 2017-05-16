@@ -149,6 +149,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 SendNotify("4360", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt);
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 resultCode = "OK";

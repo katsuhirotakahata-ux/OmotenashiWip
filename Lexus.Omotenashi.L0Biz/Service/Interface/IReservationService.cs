@@ -13,5 +13,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
         void CreateNotifyVisit(decimal yoyakuCd);
+
+        /// <summary>
+        /// 予約情報を元に既に来店済みか判断
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        bool IsVisit(decimal yoyakuCd);
     }
 }

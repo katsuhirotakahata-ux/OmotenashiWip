@@ -14,6 +14,9 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
+    /// <summary>
+    /// 来店予定取得API
+    /// </summary>
     public class GetReservationListService : BaseService<L0ServiceContext, L0DbAccessContext>, IGetReservationListService
     {
         /// <summary>
@@ -392,6 +395,54 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             returnList.AddRange(rearList);
             return returnList;
+        }
+
+        /// <summary>
+        /// 引数で取得した項目で来店予定リストDBを検索し、抽出した来店予定リスト及び件数を返す。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">抽出したい年月日（YYYYMMDD）</param>
+        /// <param name="rikusiMe">陸支名称</param>
+        /// <param name="syasyuKb">登録NO車種区分</param>
+        /// <param name="gyotaiCd">登録NO業態コード</param>
+        /// <param name="seiriNo">登録NO整理番号</param>
+        /// <returns>抽出した来店予定リスト</returns>
+        public List<ReservationModel> GetReservationListDaisya(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo)
+        {
+            // 入力チェック用のディクショナリ
+            // キー: パラメータ名
+            // 値  : パラメータ値
+            Dictionary<string, string> inputDic = new Dictionary<string, string>()
+            {
+                { "kaisyaCd", kaisyaCd },
+                { "tenpoCd", tenpoCd },
+                { "yoyakuDt", yoyakuDt },
+                { "rikusiMe", rikusiMe },
+                { "syasyuKb", syasyuKb },
+                { "gyotaiCd", gyotaiCd },
+                { "seiriNo", seiriNo },
+            };
+
+            foreach (string name in inputDic.Keys)
+            {
+                if (string.IsNullOrEmpty(inputDic[name]))
+                {
+                    throw new ArgumentException(name);
+                }
+            }
+
+            // DBアクセス層の呼び出し
+            var reservarionList = this.DbContext.GetReservationList.GetReservationListDaisya(kaisyaCd, tenpoCd, yoyakuDt, rikusiMe, syasyuKb, gyotaiCd, seiriNo);
+            List<ReservationModel> list = new List<ReservationModel>();
+
+            //レコード件数分モデルに格納する
+            foreach (ReservationDTO dto in reservarionList)
+            {
+                ReservationModel reservationModel = new ReservationModel(dto);
+                list.Add(reservationModel);
+            }
+            return list;
         }
         #endregion
     }

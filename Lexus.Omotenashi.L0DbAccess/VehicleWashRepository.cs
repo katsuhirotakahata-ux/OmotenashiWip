@@ -1181,6 +1181,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        L315T.CD_YOYAKU,   ");
             sb.AppendLine("        L315T.CD_RTT,   ");
             sb.AppendLine("        L315T.KB_RESERV,   ");
+            sb.AppendLine("        L315T.KB_LINK,   ");
             sb.AppendLine("        L315T.DT_WORKCOMP   ");
             sb.AppendLine("   FROM TVWL315T L315T   ");
             sb.AppendLine("   LEFT JOIN TVWL313T L313T   ");
@@ -1192,7 +1193,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND L315T.CD_TENPO     = :CD_TENPO       ");
             sb.AppendLine("    AND L315T.DD_WASHPLAN  = :DD_WASHPLAN       ");
             sb.AppendLine("    AND L315T.KB_DELETE    = :KB_DELETE       ");
-            sb.AppendLine("    AND (L313T.CD_WIPESTAT IN (:WIPE_WAIT, :WIPE_IN) OR L313T.CD_WIPESTAT IS NULL)  ");
+            sb.AppendLine("    AND (L313T.CD_WIPESTAT IN (:WIPE_WAIT, :WIPE_IN) OR L313T.CD_WIPESTAT IS NULL) ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())

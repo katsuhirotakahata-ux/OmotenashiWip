@@ -141,9 +141,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 l0Context.Start();
-                // TODO: 特急処理用APIを呼ぶ
-                l0Context.Success();
-
+                var re = l0Context.VehicleWash.SetExpressVehicleWash(kaisyaCd, tenpoCd, rttId, cdVcl);
+                if (re != 0)
+                {
+                    message = string.Format("SetExpressVehicleWash Result: {0}", re);
+                    Log.Error(message);
+                    l0Context.Abort();
+                }
+                else
+                {
+                    l0Context.Success();
+                }
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             }
             catch (Exception ex)

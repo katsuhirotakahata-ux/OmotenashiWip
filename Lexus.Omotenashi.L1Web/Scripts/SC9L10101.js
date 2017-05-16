@@ -125,7 +125,7 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    if (item.CdNyusyukko && item.MjDaisyame && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
+    if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
         okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
         var daisyaType = "";
         if (item.CdNyusyukko.substr(0, 1) == "1") {
@@ -963,14 +963,19 @@ SC9L10101.raiten = function(yoyakuCd) {
     data: {
       'yoyakuCd': yoyakuCd
     },
-    success: function(msg) {
-      if (!msg) {
+    success: function(data) {
+      if (data.ResultCode == "0") {
         // 画面の再読み込みを行う
         $('#divLoadingIcon').hide();
         SC9L10101.load($('#SC9L10101-datepicker').val());
-      } else {
-        console.error(msg);
-        alert('来店処理に失敗: ' + msg);
+      }
+      else if (data.ResultCode == "7000") {
+        alert(data.Message);
+        $('#divLoadingIcon').hide();
+      }
+      else {
+        console.error(data.Message);
+        alert('来店処理に失敗: ' + data.Message);
         $('#divLoadingIcon').hide();
       }
     },

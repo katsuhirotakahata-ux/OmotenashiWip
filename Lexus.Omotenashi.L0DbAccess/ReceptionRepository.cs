@@ -173,21 +173,20 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT T1.CD_CSTMR ");
-                sql.AppendLine("   FROM TVWL227T T1  ");
-                sql.AppendLine("  INNER JOIN TVWL226T T2  ");
-                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI  ");
+                sql.AppendLine("   FROM TVWL227T T1 ");
                 sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
-                sql.AppendLine("  ORDER BY  ");
-                sql.AppendLine("        T1.CD_RTT  ");
-                sql.AppendLine("      , T1.KB_ZOKUGARA  ");
-                sql.AppendLine("      , T1.DT_SAKUSEI  "); 
+                sql.AppendLine("  ORDER BY ");
+                sql.AppendLine("        T1.CD_RTT ");
+                sql.AppendLine("      , T1.KB_ZOKUGARA ");
+                sql.AppendLine("      , T1.DT_SAKUSEI ");
+                sql.AppendLine("      , T1.CD_CSTMR "); 
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_RTT", raitenTutiId);
 
-                DataTable dt = new DataTable();
+                var dt = new DataTable();
                 this.Fill(dt, command);
 
                 if (dt.Rows.Count > 0)

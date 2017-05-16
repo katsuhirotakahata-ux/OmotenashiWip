@@ -138,20 +138,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     SendNotify("2210", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 
                 }
-                else if (DetailCommonHeaderService.RAITEN_CHU.Equals(raitenStatus))
-                {
-                    // お客様名変更時にCustomerInfoBoardへの更新Push通知を飛ばす
-                    pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
-                    pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
-                    pushParams.Add("rttCd", data.CdRtt.ToString());
-                    pushParams.Add("vclId", data.CdVcl.ToString());
 
-                    l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2040", pushParams);
+                // お客様名変更時にCustomerInfoBoardへの更新Push通知を飛ばす
+                pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                pushParams.Add("rttCd", data.CdRtt.ToString());
+                pushParams.Add("vclId", data.CdVcl.ToString());
+                pushParams.Add("mjKanjimei", data.KjOkyaku);
 
-                    // お客様名変更時にAppleWatchへの更新Push通知を飛ばす
-                    // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する 4260
-                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt, false);
-                }
+                SendNotify("4280", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+
+                // お客様名変更時にAppleWatchへの更新Push通知を飛ばす 4260
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

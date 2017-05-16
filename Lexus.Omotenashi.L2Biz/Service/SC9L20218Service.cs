@@ -54,45 +54,67 @@ namespace Lexus.Omotenashi.L2Biz.Service
             StringBuilder csv = new StringBuilder();
 
             // ヘッダ行追加
-            AddCsvItem(csv, "ステータス");
-            AddCsvItem(csv, "お客様名");
+            AddCsvItem(csv, "No");
+            AddCsvItem(csv, "ゲートカメラ検知時間");
+            AddCsvItem(csv, "受付日時");
+            AddCsvItem(csv, "受付時来店目的名称");
+            AddCsvItem(csv, "陸支");
             AddCsvItem(csv, "車種");
-            AddCsvItem(csv, "陸支名称");
-            AddCsvItem(csv, "車両区分");
-            AddCsvItem(csv, "業態コード");
+            AddCsvItem(csv, "業態");
             AddCsvItem(csv, "登録NO");
-            AddCsvItem(csv, "来店目的");
-            AddCsvItem(csv, "区分");
-            AddCsvItem(csv, "引渡し時間");
-            AddCsvItem(csv, "留意事項");
-            AddCsvItem(csv, "ご用命");
-            AddCsvItem(csv, "洗車開始予定時間");
-            AddCsvItem(csv, "洗車開始実績時間");
-            AddCsvItem(csv, "洗車完了予定時間");
-            AddCsvItem(csv, "洗車完了実績時間", true);
+            AddCsvItem(csv, "洗車NO");
+            AddCsvItem(csv, "作業完了予定時間");
+            AddCsvItem(csv, "作業実績NO");
+
+            AddCsvItem(csv, "整備開始実績日時");
+            AddCsvItem(csv, "整備終了実績日時");
+            AddCsvItem(csv, "洗車開始実績日時");
+            AddCsvItem(csv, "洗車終了実績日時");
+            AddCsvItem(csv, "拭き上げ開始実績日時");
+            AddCsvItem(csv, "拭き上げ終了実績日時", true);
 
             foreach (var dt in list)
             {
                 // データ行追加
-                AddCsvItem(csv, dt.CdStatus);
-                AddCsvItem(csv, dt.user);
-                AddCsvItem(csv, dt.model);
+                AddCsvItem(csv, dt.rowNum.ToString());
+                AddCsvItem(csv, dt.kentiTime);
+                AddCsvItem(csv, dt.uketsukeTime);
+                AddCsvItem(csv, dt.mjMokuteki);
                 AddCsvItem(csv, dt.riksim);
                 AddCsvItem(csv, dt.kbsyasyu);
                 AddCsvItem(csv, dt.gyotai);
                 AddCsvItem(csv, dt.addNumber);
-                AddCsvItem(csv, dt.mjMokuteki);
-                AddCsvItem(csv, dt.mjMatigaisyutsu);
-                AddCsvItem(csv, dt.HikiwatasiText);
-                AddCsvItem(csv, dt.ryui);
-                AddCsvItem(csv, dt.Sntagyme);
-                AddCsvItem(csv, dt.GetTimeText(dt.workStartTime));
-                AddCsvItem(csv, dt.GetTimeText(dt.workActStartTime));
-                AddCsvItem(csv, dt.GetTimeText(dt.workEndTime));
-                AddCsvItem(csv, dt.GetTimeText(dt.workActEndTime), true);
+                AddCsvItem(csv, dt.noWash);
+                AddCsvItem(csv, dt.workEndTime);
+                AddCsvItem(csv, dt.noWorkAct);
+
+                AddCsvItem(csv, dt.maintStartTime);
+                AddCsvItem(csv, dt.maintEndTime);
+                AddCsvItem(csv, dt.washStartTime);
+                AddCsvItem(csv, dt.washEndTime);
+                AddCsvItem(csv, dt.wipeStartTime);
+                AddCsvItem(csv, dt.wipeEndTime, true);
             }
 
             return csv.ToString();
+        }
+
+        /// <summary>
+        /// CSV項目を追加します。
+        /// </summary>
+        /// <param name="csv"></param>
+        /// <param name="date"></param>
+        /// <param name="end"></param>
+        private void AddCsvItem(StringBuilder csv, DateTime? date, bool end = false)
+        {
+            if (date.HasValue)
+            {
+                AddCsvItem(csv, date.Value.ToString("yyyy/MM/dd HH:mm:ss"), end);
+            }
+            else
+            {
+                AddCsvItem(csv, string.Empty, end);
+            }
         }
 
         /// <summary>
