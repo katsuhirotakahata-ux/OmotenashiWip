@@ -1382,7 +1382,7 @@ SC9L00228.initDataOpportunity = function (data) {
     $('.carNameInfo ul').html(carNameInfoDivs);
 
     
-    if (count > 4) {
+    if (count > 5) {
         $('.carNameInfo').flickEndless({
             vertical: true,
             useCssTansform: false,
@@ -1426,7 +1426,7 @@ SC9L00228.initDataOpportunity = function (data) {
 
             $('.carGradeInfo ul').html(carGradeInfoDivs);
 
-            if (count > 4) {
+            if (count > 5) {
                 $('.carGradeInfo').flickEndless({
                     vertical: true,
                     useCssTansform: false,
@@ -1468,7 +1468,7 @@ SC9L00228.initDataOpportunity = function (data) {
 
                 $('.carColorInfo ul').html(carColorInfoDivs);
                 
-                if (count > 4) {
+                if (count > 5) {
                     $('.carColorInfo').flickEndless({
                         vertical: true,
                         useCssTansform: false,
