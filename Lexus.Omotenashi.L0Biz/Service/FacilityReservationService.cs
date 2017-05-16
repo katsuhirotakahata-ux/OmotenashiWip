@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -118,6 +119,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return "OK";
+        }
+
+        /// <summary>
+        /// 施設予約情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDd">予約日</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>s
+        public ReservationInfoModel GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime? yoyakuDd, decimal rttCd, decimal yoyakuCd)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+            if (yoyakuDd == null && rttCd == 0 && yoyakuCd == 0)
+                throw new ArgumentException("Argment Err (yoyakuDd||rttCd||yoyakuCd)");
+
+            DataTable dto = DbContext.FacilityReservation.GetReservationInfo(kaisyaCd, tenpoCd, yoyakuDd, rttCd, yoyakuCd);
+
+            ReservationInfoModel reservationInfoModel = new ReservationInfoModel();
+            if (dto != null && dto.Rows.Count > 0) {
+                reservationInfoModel = new ReservationInfoModel(dto);
+            }
+            return reservationInfoModel;
         }
 
         /// <summary>
