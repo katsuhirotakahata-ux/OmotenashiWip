@@ -1780,6 +1780,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     // リクエストデータの項目チェックを実施
                     l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+                    // リクエストデータのモジュール固有チェックを実施
+                    l2ServiceContext.IC9L20141Service.CheckModuleInput(xmlData);
 
                     L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20141Service.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
 

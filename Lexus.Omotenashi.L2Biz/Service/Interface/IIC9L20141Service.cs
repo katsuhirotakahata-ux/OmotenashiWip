@@ -60,5 +60,12 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="cdCstmr">顧客ID</param>
         /// <returns>処理結果</returns>
         int DeleteVisitPurpose(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
+
+        /// <summary>
+        /// モジュール固有の入力チェック
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        /// <exception cref="WebServiceException">洗車を実施する目的が複数指定されている場合に送出する</exception>
+        void CheckModuleInput(IC9L20141RequestXmlData xmlData);
     }
 }
