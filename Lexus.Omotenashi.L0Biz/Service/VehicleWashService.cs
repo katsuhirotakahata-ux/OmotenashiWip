@@ -487,11 +487,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
 
                     // 来店通知テーブルの洗車情報を更新
-                    // TODO:NSK's API待ち
-                    if (false)
-                    {
-                        washRetake.Result = (int)RetakeErr.NotOverWrite;
-                    }
+                    this.ServiceContext.ReceptionService.UpdateCarWashReservInfo(RttId, 0, 0, washRetake.WashNo.ToString(), washRetake.WashEndTime.ToString("yyyyMMdd"), washRetake.WashEndTime.ToString("HHmm"), L3Constant.DB_L2.KB_WASHMOTO.CUSTOMER_INFO_BOARD);
 
                 }
             }
@@ -1036,6 +1032,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
                 CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
                 mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
+                IsChangeExpress = row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH &&  row.CstmrInfo.FgService != "1" ? "1" : "0", 
                 FgExpress = row.CstmrInfo.FgExpress,
                 rowNum = rowCnt++,
                 kentiTime = row.CstmrInfo.kentiTime,
@@ -1178,7 +1175,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var express = new List<WashInfoDTO>();
             var free = new List<WashInfoDTO>();
             var reservAll = new List<WashInfoDTO>();
-            var sortAppend = new List<WashInfoDTO>();
 
             // 予約枠取得
             //List<WashInfoDTO> reservAll = targetList
@@ -1203,30 +1199,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     .OrderBy(o => o.setExpressTime)
                     .ToList();
 
-                // 無料枠取得(待ち)
+                // 無料枠取得
                 free = targetList
-                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE &&
+                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI &&
                                 o.CstmrInfo.FgExpress == "0" &&
-                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
-                                o.CstmrInfo.mjMatigaisyutsu == "1")
-                    .OrderBy(o => o.NoWash)
-                    .OrderBy(o => o.CstmrInfo.kentiTime)
-                    .OrderBy(o => (o.CstmrInfo.ddHikiYotei + o.CstmrInfo.tmHikiYotei))
-                    .ToList();
-
-                // 無料枠取得(預かり)
-                sortAppend = targetList
-                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.FREE &&
-                                o.CstmrInfo.FgExpress == "0" &&
-                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING &&
-                                o.CstmrInfo.mjMatigaisyutsu == "2")
-                    .OrderBy(o => o.CstmrInfo.kentiTime)
-                    .OrderBy(o => (o.CstmrInfo.ddHikiYotei + o.CstmrInfo.tmHikiYotei))
+                                o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
+                    .OrderBy(o => o.DtWorkComp)
                     .ToList();
 
                 // 予約枠取得
                 reservAll = targetList
-                    .Where(o => o.KbReserv == L3Constant.DB.KB_RESERV.RESERV &&
+                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.SMB &&
                                 o.CstmrInfo.FgExpress == "0" &&
                                 o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING)
                     .OrderBy(o => o.DtWorkComp)
@@ -1245,7 +1228,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 特急車取得  20170420追加
                 express = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING && 
+                    .Where(o => o.CstmrInfo.CdWashStat != L3Constant.DB.CD_WIPESTAT.WORKING &&
                                 o.CstmrInfo.FgExpress == "1")
                     .OrderBy(o => o.setExpressTime)
                     .ToList();
@@ -1256,6 +1239,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 o.CstmrInfo.FgExpress == "0")
                     .OrderBy(o => o.washEndTime)
                     .ToList();
+            }
+            else 
+            {
+                // 無料枠取得
+                free = targetList
+                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.OMOTENASHI)
+                    .OrderBy(o => o.NoWash)
+                    .ToList();
+
+                // 予約枠取得
+                reservAll = targetList
+                    .Where(o => o.KbLink == L3Constant.DB.KB_LINK.SMB)
+                    .OrderBy(o => o.DtWorkComp)
+                    // 開始時間を算出
+                    .Select(r => SetWorkStartTime(washList.TimeTable, r))
+                    .ToList();
+
             }
     
             StringBuilder progressFree = crtProgressLog(free, "Cal Start Time", "freeList");
@@ -1298,11 +1298,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var queue = new Queue<WashInfoDTO>();
             if (mode == WashListType.WashAppleWatch)
             {
-                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(incomp.Concat(free.Concat(sortAppend)))));
+                queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(incomp.Concat(free).OrderBy(r => r.CstmrInfo.ddHikiYotei + r.CstmrInfo.tmHikiYotei))));
             }
             else if (mode == WashListType.WipeAppleWatch)
             {
                 queue = new Queue<WashInfoDTO>(work.Concat(express.Concat(free)));
+            }
+            else 
+            {
+                queue = new Queue<WashInfoDTO>(incomp.Concat(free));
             }
 
             var schedules = washList.TimeTable

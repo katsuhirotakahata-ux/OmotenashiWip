@@ -517,9 +517,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto, CommonParameter cp)
         {
             var ret = new SC9L30337Model();
-            ret.Id = dto.CdRtt;                                  // 来店通知ID
-            ret.ChipType = dto.KbRaitenChip;                     // チップ区分
-            ret.ChipNo = dto.NoRaitenChip;                       // チップNo
+            ret.Id = dto.CdRtt;                                 // 来店通知ID
+            ret.ChipType = dto.KbRaitenChip;                    // チップ区分
+            ret.ChipNo = dto.NoRaitenChip;                      // チップNo
+            ret.MCustomerNo = dto.CdMCstmr;                     // 名義人顧客ID
+            ret.VehicleId = dto.CdVcl;                          // 車両ID
 
             ret.CustomerNo = dto.CdCCstmr;                        // チップの顧客ID
 
@@ -537,7 +539,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ret.ImagePath =
                         ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.MjSkaoimg;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     ret.ImagePath = "~/" + dto.MjSkaoimg;
                 }

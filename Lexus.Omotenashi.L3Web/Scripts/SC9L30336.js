@@ -2,6 +2,10 @@
     ActionPath: {
         GetTab: '',
         DeleteMemo: ''
+    },
+    IconPath: {
+        Memo: '',
+        DustBox: ''
     }
 }
 
@@ -44,11 +48,11 @@ var L30336 = {
     },
 
     toDustBox: function () {
-        $('.L30336-memo').html($('<img>').attr('src', '/Image/SC9L30336/dustbox1.png'))
+        $('.L30336-memo').html($('<img>').attr('src', L30336Model.IconPath.DustBox))
     },
 
     toLabel: function () {
-        $('.L30336-memo').html($('<img>').attr('src', '/Image/SC9L30336/memo1.png'))
+        $('.L30336-memo').html($('<img>').attr('src', L30336Model.IconPath.Memo))
     }
 }
 

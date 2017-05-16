@@ -3,7 +3,7 @@
     height: 39.5px;
     width:222px;
     margin: 5px;
-    padding: 5px;
+    padding: 5px 1px 5px 2px;
     justify-content: flex-start;
     align-content: center;
     align-items: center;
@@ -137,10 +137,7 @@ select[id^="ScStatusList-"] {
     color: white;
     border: none;
     cursor:pointer;
-}
-
-select[id^="ScStatusList-"] > option:not(:checked) {
-    color: black;
+    background: rgba(0,0,0,0);
 }
 
 select[id^="ScOutTime-"] {
@@ -148,32 +145,10 @@ select[id^="ScOutTime-"] {
     color: white;
     border: none;
     cursor:pointer;
+    background: rgba(0,0,0,0);
 }
 
+select[id^="ScStatusList-"] > option:not(:checked),
 select[id^="ScOutTime-"] > option:not(:checked) {
     color: black;
-}
-
-.divScStatus-blue {
-    background-color: rgba(61,84,137,0.9);
-}
-.divScStatus-yellow {
-    background-image: -moz-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
- }
-.divScStatus-gray {
-    background-image: -moz-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
-}
-.divScStatus-green {
-    background-image: -moz-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
-}
-.divScStatus-purple {
-    background-image: -ms-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
-    background-image: -moz-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgba(156,39,176,0.9) 0%, rgba(142,36,170 ,1) 49%, rgba(123,31,162 ,1) 100%);
 }

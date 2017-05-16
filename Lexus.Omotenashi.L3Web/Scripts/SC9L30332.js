@@ -1010,13 +1010,14 @@ var L30332Const;
             var scChip = $('#' + id).parents('.ScStaffChip');
             // SC社員コード
             var syainCd = scChip.attr('data-sc-code');
-            //var actionKb = $('#' + id + ' option:selected').val();                  
             // SCステータス
             var actionKb = scChip.find('[id^=ScStatusList] option:selected').val();
             var modori = "";    // 戻り区分
             var time = "";      // 戻り時間
             if (actionKb === '02') {
-                modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori');
+                modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori')
+                            ? scChip.find('[id^=ScOutTime] option:selected').attr('modori')
+                            : "0";
                 time = scChip.find('[id^=ScOutTime] option:selected').val();
             }
 
@@ -1464,16 +1465,14 @@ var L30332Const;
         },
 
         /* お客様を退店登録する */
-        SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId, aMCstmrId, aVclId) {
+        SetTaitenVisitor: function (aRttid, aChipNo, aChipKb, aCstmrId) {
             var postFunc = function () {
                 L3Common.post(L30332Model.Setting.Action.SetVisitorTaiten,
                     {
                         rttid: aRttid,
                         chipNo: aChipNo,
                         chipkb: aChipKb,
-                        cstmrId: aCstmrId,
-                        mCstmrId: aMCstmrId,
-                        vclId: aVclId
+                        cstmrId: aCstmrId
                     },
                     function (data, textStatus, xhr) {
                         if (data != "0") {
@@ -1810,11 +1809,9 @@ $(function () {
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;
             var kbChip = L30337Model.draggingData.chipkb;                    // チップ区分
-            var mCstmr = L30337Model.draggingData.mCustomerNo;
-            var vcl = L30337Model.draggingData.vehicleId;
 
             // お客様移動処理
-            L30332Biz.SetTaitenVisitor(id, no, kbChip, cstmr, mCstmr, vcl);
+            L30332Biz.SetTaitenVisitor(id, no, kbChip, cstmr);
 
             event.stopPropagation();
         }
