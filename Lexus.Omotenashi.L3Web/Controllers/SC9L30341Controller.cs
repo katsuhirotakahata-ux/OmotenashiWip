@@ -239,6 +239,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                                                                                         returnDate.ToString("yyyyMMdd"),
                                                                                         returnDate.ToString("HHmm"),
                                                                                         null, null);
+
+                if (ret == ReturnCode.SUCCESS.ToString()) 
+                {
+                    // コンテキスト再生成
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyRetuenTimeUpdate(FUNC_ID, CommonParam, rttId);
+                }
+
                 return Json(ret);
             }
             catch (Exception ex)
@@ -397,6 +405,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+
                 Context.Start();
 
                 // 退店登録処理を行う

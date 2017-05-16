@@ -1244,6 +1244,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(pushId, funcId, cp, param);
         }
 
+        /// <summary>
+        /// 戻時間更新通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyRetuenTimeUpdate(string funcId, CommonParameter cp, decimal rtt)
+        {
+            var pushId = PushNotify.ID.RETURN_TIME_UPDATE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cp.cdKaisya;
+            param[PushNotify.TENPO_CD] = cp.cdTenpo;
+            param[PushNotify.RTT_CD] = rtt.ToString();
+
+            return SendNotify(pushId, funcId, cp, param);
+        }
         #endregion
 
         #region 統合管理
