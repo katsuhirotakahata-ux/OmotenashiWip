@@ -194,7 +194,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>処理結果コード</returns>
         public int UpdateCarWashReservInfo(decimal cdRtt, decimal cdCstmr, decimal cdVcl, string noWash, string ddSgyoed, string tmSgyoed, string kbWashMoto)
         {
-            return this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(cdRtt, cdCstmr, cdVcl, noWash, ddSgyoed, tmSgyoed, kbWashMoto);
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("UpdateCarWashReservInfo Begin. cdRtt:{0}, cdCstmr:{1}, cdVcl:{2}, noWash:{3}, ddSgyoed:{4}, tmSgyoed:{5}, kbWashMoto:{6}", cdRtt, cdCstmr, cdVcl, noWash, ddSgyoed, tmSgyoed, kbWashMoto));
+
+            if (cdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", "UpdateCarWashReservInfo", watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+
+            int ret = 0;
+
+            // 来店通知情報を取得
+            NotifyVisitModel notifyData = this.ServiceContext.ReceptionService.GetRaitenTuti(cdRtt);
+            
+            if (notifyData.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                || notifyData.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                || notifyData.CdUkest == L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete)
+            {
+                // 取得した顧客ID、取得した車両IDで洗車情報を更新
+                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(0, notifyData.CdCstmr, notifyData.CdVcl, noWash, ddSgyoed, tmSgyoed, kbWashMoto);
+            }
+            else
+            {
+                // 通知IDで洗車情報を更新
+                ret = this.DbContext.ReceptionRepository.UpdateCarWashReservInfo(cdRtt, 0, 0, noWash, ddSgyoed, tmSgyoed, kbWashMoto);
+            }
+
+            Log.Info(string.Format("UpdateCarWashReservInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
         }
 
         /// <summary>
