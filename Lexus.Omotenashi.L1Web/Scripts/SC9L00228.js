@@ -1402,7 +1402,7 @@ SC9L00228.initDataOpportunity = function (data) {
     var carName = "";
     var initInfo = "<li><div>指定なし</div></li>";
     var carData = eval(data);
-    var count = 1;
+    var count = 0;
     for (var i in carData) {
         if (carData[i].carName != carName) {
             carNameInfoDivs = carNameInfoDivs + "<li><div>" + carData[i].carName + "</div></li>";
