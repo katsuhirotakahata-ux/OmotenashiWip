@@ -1488,6 +1488,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L315T.CD_YOYAKU,    -- 予約ID                                        ");
             sb.AppendLine("  L315T.CD_RTT,       -- 来店通知ID                                    ");
             sb.AppendLine("  L315T.KB_RESERV,    -- 予約区分                                      ");
+            sb.AppendLine("  L315T.KB_LINK,      -- 連携区分                                      ");
             sb.AppendLine("  L315T.DT_WORKCOMP,  -- 作業完了予定時間                              ");
             sb.AppendLine("  L313T.CD_WIPESTAT  AS CD_WASHSTAT,  -- 作業ステータス                ");
             sb.AppendLine("  L240V.KN_OKYAKUSE,  -- お客様姓                                      ");
@@ -1664,6 +1665,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   L315T.CD_YOYAKU,    -- 予約ID                                        ");
             sb.AppendLine("   L315T.CD_RTT,       -- 来店通知ID                                    ");
             sb.AppendLine("   L315T.KB_RESERV,    -- 予約区分                                      ");
+            sb.AppendLine("   L315T.KB_LINK,      -- 連携区分                                      ");
             sb.AppendLine("   L315T.DT_WORKCOMP,  -- 作業完了予定時間                              ");
             //sb.AppendLine("   L313T.CD_WASHSTAT,  -- 洗車ステータス                                ");
             //sb.AppendLine("   L313T.CD_WIPESTAT,  -- 拭き上げステータス (追加)                     ");
