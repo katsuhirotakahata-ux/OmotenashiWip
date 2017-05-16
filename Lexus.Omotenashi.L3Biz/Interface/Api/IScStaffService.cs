@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="cp"></param>
         /// <returns></returns>
-        List<OutTimeModel> GetOutTimeList(CommonParameter cp);
+        OutTimeScheduleModel GetOutTimeList(CommonParameter cp);
         #endregion
 
         #region SC応対
