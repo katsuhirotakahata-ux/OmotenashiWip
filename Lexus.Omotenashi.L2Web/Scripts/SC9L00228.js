@@ -1400,7 +1400,7 @@ SC9L00228.getPurposeDataSMB = function() {
 SC9L00228.initDataOpportunity = function (data) {
     var carNameInfoDivs = "";
     var carName = "";
-    var initInfo = "<li class='selected'><div>指定なし</div></li>"
+    var initInfo = "<li><div>指定なし</div></li>";
     var carData = eval(data);
     var count = 1;
     for (var i in carData) {
@@ -1440,7 +1440,7 @@ SC9L00228.initDataOpportunity = function (data) {
         $('.carGrade').html("");
         $('.carGrade').html("<div class='carGradeInfo'><ul></ul></div>");
 
-        $('.carColorInfo ul').html(initInfo);
+        $('.carColorInfo ul').html("<li class='selected'><div>指定なし</div></li>");
 
         carName = $(this).text();
         carGradeInfoDivs = "<li class='selected'><div>指定なし</div></li>";
@@ -1522,7 +1522,7 @@ SC9L00228.initDataOpportunity = function (data) {
 /**
  * 商談のデータを消去します。
  */
-SC9L00228.clearPurposeDataOpportunity = function (data) {
+SC9L00228.clearPurposeDataOpportunity = function () {
     $('.carNameInfo li,.carGradeInfo li,.carColorInfo li').removeClass("selected");
     $(".opportunity-panel .infoCar table").html("");
     $("#opportunity-addBtn").prop('disabled', true);
