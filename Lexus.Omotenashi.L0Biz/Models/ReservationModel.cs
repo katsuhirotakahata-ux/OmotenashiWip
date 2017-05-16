@@ -30,6 +30,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             KjRikusim = dto.KjRikusim;
             KbNosyasyu = dto.KbNosyasyu;
             CdNogyotai = dto.CdNogyotai;
+            CdNogyotaid = dto.CdNogyotaid;
             NoNoseiri = dto.NoNoseiri;
             MjSyamei = dto.MjSyamei;
             KjColor = dto.KjColor;
@@ -145,6 +146,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 登録NO業態コード
         /// </summary>
         public string CdNogyotai { get; set; }
+
+        /// <summary>
+        /// 登録NO業態コード(表示用)
+        /// </summary>
+        public string CdNogyotaid { get; set; }
 
         /// <summary>
         /// 登録NO整理番号

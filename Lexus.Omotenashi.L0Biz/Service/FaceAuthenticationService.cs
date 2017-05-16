@@ -445,7 +445,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 排他チェック
                     if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
                     {
-                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        Log.Info(string.Format("{0} End. This cdKaotuti {1} is an error in exclusion check. elapsed:{2:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, item.CdKaotuti, watch.Elapsed));
                         throw new ApplicationException(ResultCode.ExclusiveError);
                     }
                 }

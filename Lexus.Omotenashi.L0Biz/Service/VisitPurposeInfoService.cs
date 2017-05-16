@@ -33,6 +33,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 正常終了
+            /// </summary>
+            public static readonly string Success = "0";
+
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている場合のエラー</remarks>
+            public static readonly string CarWashExclusiveError = "7001";
+        }
+
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -240,8 +261,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店目的の一括登録を実施する
         /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdMokutekiList">登録対象の来店目的コードリスト</param>
+        /// <param name="compCdMokutekiList">登録完了した来店目的リスト</param>
         /// <returns></returns>
-        public string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList)
+        public string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList, ref List<string> compCdMokutekiList)
         {
             var watch = Stopwatch.StartNew();
             string param = string.Format("(param:cdRtt=[{0}], cdMokutekiList=[{1}])"
@@ -276,10 +300,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店目的を作成する
             foreach (string cdMokuteki in cdMokutekiList)
             {
+                //既に登録済みの場合は実施しない
                 if (model.Any(p => p.CdMokuteki == cdMokuteki))
                 {
-                    //既に登録済みの場合は実施しない
+                    Log.Info(string.Format("{0} Visit purpose {1} has already been registered. ", MethodBase.GetCurrentMethod().Name, cdMokuteki));
                     continue;
+                }
+
+                // 洗車を実施する来店目的か否か
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(cdMokuteki))
+                {
+                    if (model.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p.CdMokuteki) && cdMokuteki != p.CdMokuteki))
+                    {
+                        // 自分以外で、洗車を実施する目的が既に登録されている場合
+                        // 登録処理を実施せずエラーを返す。
+                        Log.Info(string.Format("{0} Similar visiting purpose is registered. ", MethodBase.GetCurrentMethod().Name, cdMokuteki));
+                        return ResultCode.CarWashExclusiveError;
+                    }
                 }
 
                 var porposeDto = new TVWL106TDTO
@@ -294,12 +331,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DtRaiten = rttDto.DtKenti.ToString("yyyyMMdd")
                 };
 
-                //来店目的ワーク登録
+                // 来店目的ワーク登録
                 DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(porposeDto);
+
+                // 登録完了した目的を追加
+                compCdMokutekiList.Add(cdMokuteki);
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-            return string.Empty;
+            return ResultCode.Success;
         }
         #endregion
 

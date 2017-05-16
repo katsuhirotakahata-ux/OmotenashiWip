@@ -206,7 +206,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("             ELSE '1' ");
                 sql.AppendLine("        END AS GOYOMEI_FLG ");
                 sql.AppendLine("      , T1.FG_TANJYOBI AS BDAY_FLG ");
-                sql.AppendLine("      , CASE WHEN T1.MJ_DAISYAME IS NULL THEN '0' ");
+                sql.AppendLine("      , CASE WHEN T1.NO_DNOSEIRI IS NULL THEN '0' ");
                 sql.AppendLine("             ELSE '1' ");
                 sql.AppendLine("        END AS DAISYAME_FLG ");
                 sql.AppendLine("      , T1.CD_UMOKUTEKI AS CD_UMOKUTEKI ");

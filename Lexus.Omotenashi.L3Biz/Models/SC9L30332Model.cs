@@ -222,7 +222,7 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         /// <summary>
         /// 外出時戻り時間一覧
         /// </summary>
-        public List<OutTimeModel> outTimeList { get; set; }
+        public OutTimeScheduleModel outTimeList { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -231,7 +231,7 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30332
         {
             staff = new List<ScStaffModel>();
             actionList = new List<StaffActionModel>();
-            outTimeList = new List<OutTimeModel>();
+            outTimeList = new OutTimeScheduleModel();
         }
     }
 

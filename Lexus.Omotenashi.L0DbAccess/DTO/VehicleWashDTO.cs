@@ -291,6 +291,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KbReserv { get; set; }
 
         /// <summary>
+        /// 連携区分(01:SMB, 02:おもてなし)
+        /// </summary>
+        [Column("KB_LINK")]
+        public string KbLink { get; set; }
+
+        /// <summary>
         /// 実作業開始時間
         /// </summary>
         public DateTime DtRWorkStart { get; set; }
