@@ -59,6 +59,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISyameiService _SyameiService;
         private IVisitPurposeInfoService _VisitPurposeInfo;
         private IMemoService _MemoService;
+        private IFacilityReservationService _FacilityReservationService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -421,6 +422,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IMemoService MemoService
         {
             get { return _MemoService ?? (_MemoService = new MemoService(this)); }
+        }
+
+        /// <summary>
+        /// 施設予約サービスを取得する
+        /// </summary>
+        public IFacilityReservationService FacilityReservationService
+        {
+            get { return _FacilityReservationService ?? (_FacilityReservationService = new FacilityReservationService(this)); }
         }
         #endregion
     }

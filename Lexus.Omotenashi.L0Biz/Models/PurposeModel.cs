@@ -128,5 +128,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public List<SyameiModel> SyoudanList { get; set; }
 
+        /// <summary>
+        /// 施設予約リスト
+        /// </summary>
+        public List<FacilityReservationModel> FacilityReservationList { get; set; }
     }
 }

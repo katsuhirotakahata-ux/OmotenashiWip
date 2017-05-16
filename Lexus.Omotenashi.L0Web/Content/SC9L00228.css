@@ -421,6 +421,39 @@ body {
   margin: 0 auto;
 }
 
+/* 試乗 */
+.testdrive-panel {
+  top: 0px;
+  width: 884px;
+  height: 675px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+/* 納車 */
+.deliverycar-panel {
+  top: 0px;
+  width: 884px;
+  height: 675px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+/* L利用 */
+.luse-panel {
+  top: 0px;
+  width: 884px;
+  height: 675px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+/* 施設予約日時選択 */
+#facility-pop {
+  display: none;
+}
+
+/* その他 */
 .other-buttons {
   width: 832px;
 }
@@ -735,3 +768,5 @@ body {
         position:relative;
         top:5px
     }
+
+
