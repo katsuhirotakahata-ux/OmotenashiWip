@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 検知時間を取得
         /// </summary>
         /// <param name="item"></param>
-        /// <returns></returns>
+        /// <returns>検知時間</returns>
         public string GetKentiTime(SC9L20115VisitChipData item) 
         {
             if (string.IsNullOrWhiteSpace(item.MjGCameranm))
@@ -284,7 +284,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 引取予定日時を表示用に「mm/dd hh：㎜」形式で取得
         /// </summary>
-        /// <param name="target">引取予定日時</param>
+        /// <param name="item">来店通知チップ情報クラス</param>
         /// <returns>加工後の引取予定日時</returns>
         public string GetHikitoriDateTime(SC9L20115VisitChipData item)
         {
@@ -367,7 +367,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         /// <param name="str">ナンバー</param>
         /// <param name="rfStr">ナンバー読取り失敗時文字列</param>
-        /// <returns></returns>
+        /// <returns>ナンバー読取り失敗時スタイル</returns>
         public string GetReadingFailureClass(string str)
         {
             var className = "";
@@ -378,6 +378,26 @@ namespace Lexus.Omotenashi.L2Biz.Models
             return className;
         }
 
+        /// <summary>
+        /// 未来の来店予定情報を取得ナンバー読取り失敗時スタイル
+        /// </summary>
+        /// <param name="item">来店通知チップ情報クラス</param>
+        /// <returns>未来の来店予定情報</returns>
+        public string GetFutureVisitInfo(SC9L20115VisitChipData item)
+        {
+            if (string.IsNullOrWhiteSpace(item.DdMiraiYotei) && string.IsNullOrWhiteSpace(item.MjMiraiYotei))
+            {
+                return string.Empty;
+            }
+
+            var yoteiDate = string.Empty;
+            DateTime mDate;
+            if (DateTime.TryParseExact(item.DdMiraiYotei, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate))
+            {
+                yoteiDate = GetDisplayValueOfDay(mDate);
+            }
+            return yoteiDate + " " + item.MjMiraiYotei;
+        }
         #endregion
     }
 }

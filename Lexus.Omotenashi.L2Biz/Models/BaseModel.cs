@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         }
 
         /// <summary>
-        /// DateTime型を画面表示用に「mm:dd」形式に変換します。
+        /// DateTime型を画面表示用に「mm/dd」形式に変換します。
         /// </summary>
         /// <param name="target">変換対象のDateTime</param>
         /// <returns>返還後のDateTime</returns>
