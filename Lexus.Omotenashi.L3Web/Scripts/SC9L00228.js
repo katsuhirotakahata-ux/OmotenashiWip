@@ -1368,7 +1368,7 @@ SC9L00228.getPurposeDataSMB = function() {
 SC9L00228.initDataOpportunity = function (data) {
     var carNameInfoDivs = "";
     var carName = "";
-    var initInfo = "<li><div>指定なし</div></li>"
+    var initInfo = "<li class='selected'><div>指定なし</div></li>"
     var carData = eval(data);
     var count = 1;
     for (var i in carData) {
@@ -1382,10 +1382,11 @@ SC9L00228.initDataOpportunity = function (data) {
     $('.carNameInfo ul').html(carNameInfoDivs);
 
     
-    if (count > 5) {
+    if (count > 4) {
         $('.carNameInfo').flickEndless({
             vertical: true,
-            useCssTansform: false
+            useCssTansform: false,
+            increment: 2
         });
     }
 
@@ -1425,22 +1426,22 @@ SC9L00228.initDataOpportunity = function (data) {
 
             $('.carGradeInfo ul').html(carGradeInfoDivs);
 
-            if (count > 5) {
+            if (count > 4) {
                 $('.carGradeInfo').flickEndless({
                     vertical: true,
-                    useCssTansform: false
+                    useCssTansform: false,
+                    increment:2
             });
             }
         }
 
-        $("#opportunity-addBtn").prop('disabled', true);
+        $("#opportunity-addBtn").prop('disabled', false);
 
         $(".carGrade ul li").click(function () {
             SC9L00228.liClick($(this));
         });
         $(".carColor ul li").click(function () {
             SC9L00228.liClick($(this));
-            $("#opportunity-addBtn").prop('disabled', false);
         });
 
         $(".carGrade ul li").click(function () {
@@ -1459,7 +1460,7 @@ SC9L00228.initDataOpportunity = function (data) {
                 var count = 1;
                 for (var i in carData) {
                     if (carData[i].carName == carName && carData[i].carGrade == carGrade && carData[i].carColor != carColor) {
-                        carColorInfoDivs = carColorInfoDivs + "<li><div>" + carData[i].carColor + "<div/></li>";
+                        carColorInfoDivs = carColorInfoDivs + "<li><div>" + carData[i].carColor + "</div></li>";
                         carColor = carData[i].carColor;
                         count++;
                     }
@@ -1467,10 +1468,11 @@ SC9L00228.initDataOpportunity = function (data) {
 
                 $('.carColorInfo ul').html(carColorInfoDivs);
                 
-                if (count > 5) {
+                if (count > 4) {
                     $('.carColorInfo').flickEndless({
                         vertical: true,
-                        useCssTansform: false
+                        useCssTansform: false,
+                        increment: 2
                     });
                 }
             }
@@ -1479,11 +1481,8 @@ SC9L00228.initDataOpportunity = function (data) {
 
             $(".carColor ul li").click(function () {
                 SC9L00228.liClick($(this));
-                //$("#opportunity-addBtn").prop('disabled', false);
             });
         });
-
-        $(".carGrade ul li.selected").click();
 
     });
 };
@@ -1551,10 +1550,14 @@ SC9L00228.isInputedPurposeDataOpportunity = function() {
 };
 
 SC9L00228.liClick = function (obj) {
+    var ObjText = $(obj).children("div").text();
     $(obj).parent().children("li").each(function () {
-        $(this).removeClass("selected");
+        if ($(this).children("div").text() == ObjText) {
+            $(this).addClass("selected");
+        } else {
+            $(this).removeClass("selected");
+        }
     });
-    $(obj).addClass("selected");
 }
 
 SC9L00228.opportunityAddBtnClick = function () {
