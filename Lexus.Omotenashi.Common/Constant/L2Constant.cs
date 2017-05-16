@@ -112,6 +112,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 退店
                 /// </summary>
                 public static readonly string Leaving = "XX";
+
+                /// <summary>
+                /// 洗車を実施する来店目的の範囲
+                /// </summary>
+                public static string[] CarWashRange
+                {
+                    get
+                    {
+                        return new string[] { Service, WalkInService, CarWash, CarWashVisit };
+                    }
+                }
             }
 
             /// <summary>
@@ -407,6 +418,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 受付完了(別チップ)
                 /// </summary>
                 public static readonly string ReceptionCompleteOtherChip = "92";
+
+                /// <summary>
+                /// 代車来店
+                /// </summary>
+                public static readonly string VisitByLoanerCar = "93";
             }
 
             /// <summary>

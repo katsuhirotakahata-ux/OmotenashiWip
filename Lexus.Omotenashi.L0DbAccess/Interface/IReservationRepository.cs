@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -31,5 +32,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         TVWL101TDTO GetReservationInfo(decimal cdYoyaku);
 
+        /// <summary>
+        /// 予約情報を元に来店通知を取得します。
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        DataTable GetRaitenTuti(decimal yoyakuCd);
     }
 }

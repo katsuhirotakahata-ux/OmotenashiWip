@@ -49,6 +49,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 非公開定数
+        /// <summary>
+        /// 名前変更可能ID
+        /// </summary>
+        public const string CHANGEABLE_ID = "IC9L20101";
+
+        #endregion
+
         /// <summary>
         /// 詳細画面共通ヘッダに出力する、予約情報あるいは来店情報を読み込みます
         /// </summary>
@@ -223,9 +231,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 名前変更フラグ
             model.CdRtt = dto.CdRtt;
-            if (model.CdRtt != 0 && string.IsNullOrWhiteSpace(dto.CdDcstmr))
+            if (model.CdRtt != 0 && CHANGEABLE_ID.Equals(dto.CdSksikino.Trim()) && string.IsNullOrWhiteSpace(dto.CdDcstmr))
             {
-                // 基幹顧客IDがないなら変更可能
+                // 基幹顧客IDがなくカメラ検知された来店通知ならば変更可能
                 model.NameChangeFlg = "1";
             }
             else

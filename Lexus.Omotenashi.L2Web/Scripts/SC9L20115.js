@@ -699,6 +699,7 @@ function DragVisitChip(raitenTutiId, cameraCode) {
         var carWash = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH);
         var warkIn = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_WAARK_IN);
 
+        // 洗車とサービス飛び込みが共に選択されている場合はエラーメッセージを表示
         if (carWash >= 0 && warkIn >= 0) {
             alert($("#MSG20115013").val());
             return;
@@ -723,23 +724,32 @@ function DragVisitChip(raitenTutiId, cameraCode) {
 
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
 
-        if (data.ResultCode != "0") {
+        var isRefresh = false;
+        if (data.ResultCode == "0") {
+            isRefresh = true;
+            // 目的追加の場合
+            if (selectVisitPurposeList.length > 0) {
+                SC9L20115.AddPurposeAddChips(raitenTutiId);
+            }
+        } else {
+            if (data.ResultCode == "9999") {
+                isRefresh = true;
+            }
             // 異常終了時
             ShowMessage(data.Message);
         }
 
-        // 目的追加の場合
-        if (selectVisitPurposeList.length > 0) {
-            SC9L20115.AddPurposeAddChips(raitenTutiId);
+        if (isRefresh) {
+            // 顔エリア更新
+            ReloadFaceArea(false);
+
+            // 来店エリア更新
+            ReloadChipArea("", false, false);
+
+            // チップの選択状態解除
+            InitSelectChips();
         }
 
-        // 顔エリア更新
-        ReloadFaceArea(false);
-
-        // 来店エリア更新
-        ReloadChipArea("", false, false);
-
-        InitSelectChips();
     });
 }
 

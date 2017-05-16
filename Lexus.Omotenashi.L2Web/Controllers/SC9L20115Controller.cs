@@ -87,8 +87,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// </summary>
             public static readonly Dictionary<string, string> FacePictureNonNotify = new Dictionary<string, string>()
             {
-                {"SC9L20115","2270"},
-                {"StoreManagement","4220"}
+                {"SC9L20115","2270"}
             };
 
             /// <summary>
@@ -555,8 +554,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
-                var isPushFace = false;
-                var isPushPurpose = false;
+                var isSuccess = false;
 
                 // 顔通知IDリストが存在する場合は顔の紐付け処理を実施する
                 if (cdKaoTutiList != null && cdKaoTutiList.Length > 0)
@@ -567,18 +565,25 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     foreach (var id in cdKaoTutiList)
                     {
                         var faceData = new FaceChipData();
+                        decimal cdKaotuti = 0;
+
+                        if (string.IsNullOrEmpty(id) || !decimal.TryParse(id, out cdKaotuti))
+                        {
+                            continue;
+                        }
+
                         if (isPrincipal)
                         {
                             faceData.CdCstmr = 0;
                             faceData.CdKaotoroku = 0;
-                            faceData.CdKaotuti = decimal.Parse(id);
+                            faceData.CdKaotuti = cdKaotuti;
                             faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Other;
                         }
                         else
                         {
                             faceData.CdCstmr = 0;
                             faceData.CdKaotoroku = 0;
-                            faceData.CdKaotuti = decimal.Parse(id);
+                            faceData.CdKaotuti = cdKaotuti;
                             faceData.KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal;
                             isPrincipal = true;
                         }
@@ -592,38 +597,57 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     // 顔紐付け処理
                     l0Context.FaceAuthenticationService.UpdateLinkedFaceInfo(data);
-                    isPushFace = true;
+                    isSuccess = true;
                 }
                 
                 // 来店目的コードリストが存在する場合は顔の紐付け処理を実施する
                 if (cdMokutekiList != null && cdMokutekiList.Length > 0)
                 {
                     // 来店目的の登録
-                    l0Context.VisitPurposeInfo.CreateVisitPurpose(cdRtt, cdMokutekiList);
-                    isPushPurpose = true;
+                    var compCdMokutekiList = new List<string>();
+                    resultCode = l0Context.VisitPurposeInfo.CreateVisitPurpose(cdRtt, cdMokutekiList, ref compCdMokutekiList);
+
+                    // 処理が正常終了
+                    if (resultCode == VisitPurposeInfoService.ResultCode.Success)
+                    {
+                        // 新規で登録した目的に「洗車を実施する目的」が含まれている場合
+                        if (compCdMokutekiList.Any(p =>L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p)))
+                        {
+                            // 無料洗車枠を新規で取得する
+                            l0Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
+                                cdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+
+                            // 対象の来店通知の待ち・外出区分を更新する
+                            l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null);
+                        }
+                        isSuccess = true;
+                    }
+                    else
+                    {
+                        isSuccess = false;
+                    }
                 }
 
-                l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
-
-                // トランザクション終了[コミット]
-                this.Context.Success();
-
-                // Push通知処理
-                if (isPushFace && isPushPurpose)
+                if (isSuccess)
                 {
+                    // 更新処理成功時
+                    l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
+
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
+
+                    // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt);
+
+                    // Push処理
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropVisitPurposeAndFacePicture);
                 }
                 else
                 {
-                    if (isPushFace)
-                    {
-                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropFacePicture);
-                    }
-
-                    if (isPushPurpose)
-                    {
-                        this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdRtt, cdCamera.TrimEnd(), TutiId.DropVisitPurpose);
-                    }
+                    // 更新処理失敗時
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+                    message = Message[Msg.MSG20115013];
                 }
             }
             catch (Exception e)
@@ -635,7 +659,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
 
                 resultCode = "9999";
-                message = Message[Msg.MSG20115008];
+                message = Message[Msg.MSG20115014];
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
@@ -831,8 +855,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
+                    // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipDelete);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipDelete, string.Empty, "1");
                 }
                 else
                 {
@@ -904,8 +931,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
+                    // AC9L30331_顧客情報更新通知：SendNotifyRestoreCustomerInfoメソッドを実施する
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipDeleteCancel);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TutiId.RitenChipDeleteCancel, string.Empty, "0");
                 }
                 else
                 {
