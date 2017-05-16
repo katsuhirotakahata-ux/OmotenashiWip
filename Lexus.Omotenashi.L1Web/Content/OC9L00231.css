@@ -1,0 +1,424 @@
+﻿/*--------------------------------------------------
+  施設予約で利用するスタイル
+---------------------------------------------------*/
+
+
+.facility-reservation-box {
+  border: none;
+  position: relative;
+  width: 860px;
+  height: 644px;
+  overflow: hidden;
+}
+
+
+.detailsbox-info .reseration-drumroll {
+  margin-top: 122px;
+  position: relative;
+  width: 860px;
+  height: 522px;
+  background-image: url(../Image/reservation_select.png);
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.detailsbox-info .inner::before {
+  display: none;
+}
+.detailsbox-info .inner::after {
+  display: none;
+}
+
+.detailsbox-info .reseration-drumroll::before{
+	position: absolute;
+	top: -64px;
+	left: 195px;
+}
+.detailsbox-info .reseration-drumroll > div {
+    position: absolute;
+	width: 847px;
+	height: 522px;
+    top: 0;
+    left: 7px;
+    z-index: 0;
+	overflow: hidden;
+}
+
+.detailsbox-info .reseration-drumroll table.timeline {
+	width: 100%;
+    height: 100%;
+	margin: 0 auto;
+    padding: 0;
+    text-align: center;
+	overflow: hidden;
+	table-layout: fixed;
+    -moz-user-select: none;
+    box-sizing: border-box;
+    border-collapse: collapse;
+}
+.detailsbox-info .reseration-drumroll table.timeline th,
+.detailsbox-info .reseration-drumroll table.timeline td {
+	height: 100px;
+	font-size: 24px;
+	color: #fff;
+	text-shadow: none;
+	vertical-align: middle;
+	border-bottom: 1px solid #d4d6d6;
+}
+.detailsbox-info .reseration-drumroll table.timeline th {
+	width: 188px;
+	padding: 5px 10px;
+	background: #575757;
+}
+.detailsbox-info .reseration-drumroll table.timeline th span{
+	display: block;
+	font-size: 18px;
+	font-weight: normal;
+}
+.detailsbox-info .reseration-drumroll table.timeline td {
+	width: 31px;
+	border-right: 1px solid #d4d6d6;
+	background: #fff;
+}
+.detailsbox-info .reseration-drumroll table.timeline td:nth-child(even) {
+	border-right: 1px solid #f1f1f2;
+}
+.detailsbox-info .reseration-drumroll table.timeline td:last-of-type {
+	border-right: none;
+}
+.detailsbox-info .reseration-drumroll table.timeline td.cell_end {
+	background: #737373;
+	border-right: 1px solid #6c6c6c;
+	border-bottom: 1px solid #6c6c6c;
+}
+.detailsbox-info .reseration-drumroll table.timeline td.cell_reserved {
+	background: #545454;
+	border-right: 1px solid #505151;
+}
+.detailsbox-info .reseration-drumroll table.timeline td.cell_select {
+	background: #2473b6;
+	border-right: 1px solid #2271b4;
+}
+
+.reseration-drumroll > div::before {
+    box-shadow: 0 0 50px 10px #333;
+    content: "";
+    height: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 3;
+}
+.reseration-drumroll > div::after {
+    bottom: 0;
+    box-shadow: 0 0 50px 10px #333;
+    content: "";
+    height: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 3;
+}
+
+
+
+.resDr_grab {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+}
+
+.resDr_date {
+  position: absolute;
+  top: 45px;
+  left: 0px;
+  z-index: 10;
+}
+
+  .resDr_date div {
+    float: left;
+    margin: 5px;
+  }
+
+  .resDr_date .prev-date,
+  .resDr_date .next-date {
+    background: url('../Image/calendarNextButton.png') no-repeat;
+    width: 38px;
+    height: 38px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .resDr_date .current-date {
+  }
+
+
+.resDr_time {
+  position: absolute;
+  top: 0px;
+  left: 194px;
+  z-index: 1;
+  width: 661px;
+  height: 100%;
+  text-align: left;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.resDr_time hr {
+  position: absolute;
+  top: 11px;
+  left: -8px;
+  z-index: 2;
+  display: inline-block;
+  background: url(../Image/timeline.png) no-repeat;
+  width: 14px;
+  height: 633px;
+  margin-left: 0;
+  border: none;
+}
+.resDr_time ul {
+  position: absolute;
+  top: 52px;
+  left: 0px;
+  z-index: 1;
+  white-space: nowrap;
+  height: 70px;
+  margin-left: 0;
+}
+.resDr_time li {
+  display: inline-block;
+  zoom: 1;
+  vertical-align: bottom;
+  text-shadow: none;
+  font-weight: normal;
+  width: 62px;
+  height: 100%;
+  position: relative;
+}
+.resDr_time li::before {
+  font-size: 18px;
+  line-height: 100%;
+  position: absolute;
+  left: 2px;
+  bottom: 30px;
+  z-index: 1;
+  transform: rotate(-45deg);
+}
+.resDr_time li.t0::before { content: '00:00'; }
+.resDr_time li.t1::before { content: '01:00'; }
+.resDr_time li.t2::before { content: '02:00'; }
+.resDr_time li.t3::before { content: '03:00'; }
+.resDr_time li.t4::before { content: '04:00'; }
+.resDr_time li.t5::before { content: '05:00'; }
+.resDr_time li.t6::before { content: '06:00'; }
+.resDr_time li.t7::before { content: '07:00'; }
+.resDr_time li.t8::before { content: '08:00'; }
+.resDr_time li.t9::before { content: '09:00'; }
+.resDr_time li.t10::before { content: '10:00'; }
+.resDr_time li.t11::before { content: '11:00'; }
+.resDr_time li.t12::before { content: '12:00'; }
+.resDr_time li.t13::before { content: '13:00'; }
+.resDr_time li.t14::before { content: '14:00'; }
+.resDr_time li.t15::before { content: '15:00'; }
+.resDr_time li.t16::before { content: '16:00'; }
+.resDr_time li.t17::before { content: '17:00'; }
+.resDr_time li.t18::before { content: '18:00'; }
+.resDr_time li.t19::before { content: '19:00'; }
+.resDr_time li.t20::before { content: '20:00'; }
+.resDr_time li.t21::before { content: '21:00'; }
+.resDr_time li.t22::before { content: '22:00'; }
+.resDr_time li.t23::before { content: '23:00'; }
+.resDr_time li::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  border-left: solid 1px #9e9e9e;
+  width: 1px;
+  height: 7px;
+}
+
+.resDr_list {
+  text-align: left;
+  font-size: 0;
+  line-height: 0;
+  white-space: nowrap;
+  margin-top: 0;
+}
+.resDr_list dt {
+  display: inline-block;
+  zoom: 1;
+  vertical-align: top;
+  width: 188px;
+  padding: 16px 10px 0;
+  background: #575757;
+  height: 100px;
+  font-size: 24px;
+  line-height: 100%;
+  color: #fff;
+  text-shadow: none;
+  border-bottom: 1px solid #d4d6d6;
+  box-sizing: border-box;
+}
+.resDr_list dt span {
+  display: block;
+  font-size: 16px;
+  line-height: 114%;
+  font-weight: normal;
+  margin-top: 6px;
+}
+.resDr_list dd {
+  display: inline-block;
+  zoom: 1;
+  vertical-align: top;
+  height: 100px;
+  font-size: 0;
+  line-height: 0;
+  border-bottom: 1px solid #d4d6d6;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.resDr_list dd ul {
+  height: 100%;
+  margin-left: 0px;
+  position: relative;
+}
+.resDr_list dd li {
+  display: inline-block;
+  zoom: 1;
+  vertical-align: top;
+  width: 31px;
+  height: 100%;
+  border-right: 1px solid #d4d6d6;
+}
+.resDr_list dd li:nth-child(odd) {
+  border-right: 1px solid #f1f1f2;
+}
+.resDr_list dd li.end {
+  background: #737373;
+  border-right: 1px solid #6c6c6c;
+}
+.resDr_list dd li.reserved {
+  position: absolute;
+  background: #545454;
+  border-right: 1px solid #505151;
+}
+.resDr_list dd li.select {
+  position: absolute;
+  background: #2473b6;
+  border-right: 1px solid #2271b4;
+}
+
+  .resDr_list dd li.todays-passd-time {
+    position: absolute;
+    left: 0;
+    width: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+
+.resDr_list hr {
+  width: 0;
+  height: 0;
+  border: none;
+  display: block;
+}
+
+/*ポップアップ*/
+#pop-facility {
+  display: none;
+  position: absolute;
+  width: 1000px;
+  padding-bottom: 10px;
+  top: 285px;
+  left: 460px;
+  border-radius: 4px;
+	background-image: url(../Image/OC9L00230_pop_gray.png);
+  background-size: 1006px 100%;
+  background-position-x: -3px;
+	background-repeat: no-repeat;
+  z-index: 999;
+  cursor: default;
+}
+.pop-facility-close {
+  width: 40px;
+  height: 40px;
+  float: right;
+  background-image: url(../Image/close.png);
+  background-size: 80% 80%;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  cursor: pointer;
+}
+.pop-facility-title {
+  width: 100%;
+  height: 40px;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  background-image: url(../Image/OC9L00231_pop_tit.png);
+	background-repeat: no-repeat;
+  text-align: center;
+}
+.pop-facility-select {
+  color: black;
+  text-align: center;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  font-size: 26px;
+  font-weight: bold;
+  overflow-x: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pop-facility-select span {
+  padding-left: 1em;
+}
+#pop-facility table {
+  width: 980px;
+  color: #000;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+#pop-facility td {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 40px;
+  font-weight: bold;
+}
+#pop-facility .pop-facility-time {
+	background-image: url(../Image/OC9L00230_pop_black.png);
+	background-repeat: no-repeat;
+  width: 440px;
+  height: 290px;
+  padding: 10px;
+}
+.pop-facility-button-frame {
+  height: 57px;
+  margin-top: 10px;
+  text-align: center;
+}
+.pop-facility-button {
+  width: 274px;
+  height: 47px;
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: bold;
+  border: none;
+  background: none;
+  background-image: url(../Image/calendarButton2.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  text-align: center;
+}

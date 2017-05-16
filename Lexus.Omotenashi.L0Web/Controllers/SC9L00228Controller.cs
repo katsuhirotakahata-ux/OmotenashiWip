@@ -126,12 +126,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <summary>
         /// データを読み込みます。
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="cstmrCd"></param>
-        /// <param name="vclCd"></param>
-        /// <param name="yoyakuId"></param>
-        /// <param name="rttCd"></param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public ActionResult LoadAll(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal vclCd, decimal yoyakuId, decimal rttCd)
         {
@@ -163,6 +163,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             model.TransferOfList = l0Context.TransferOfService.LoadTransferOfList(kaisyaCd, tenpoCd, cstmrCd, vclCd, DateTime.Now.ToString("yyyyMMdd"), rttCd, 1);
             model.CautionList = l0Context.CautionService.LoadCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, 1);
             model.CatNameList = l0Context.SyameiService.GetSyamei(kaisyaCd);
+            
+            model.TestCarList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, model.DtYoyaku);
+            model.DeliveryCarRoomList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, model.DtYoyaku);
+            model.LoungeList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, model.DtYoyaku);
+            model.TestCarReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, yoyakuId, model.DtYoyaku, rttCd);
+            model.DeliveryCarRoomReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, yoyakuId, model.DtYoyaku, rttCd);
+            model.LoungeReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, yoyakuId, model.DtYoyaku, rttCd);
 
             var content = Content(JsonConvert.SerializeObject(model), "application/json");
 
@@ -329,10 +336,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         /// <summary>
         /// 洗車予約を取得します。
-        /// </summary>s
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public object GetCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
@@ -376,10 +383,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         /// <summary>
         /// 洗車予約をキャンセルします。
-        /// </summary>s
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public object CancelCarWashReservation(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
@@ -414,6 +421,93 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             catch (Exception ex)
             {
                 this.Context.Abort();
+                Log.Error(ex);
+                return ex.Message;
+            }
+        }
+
+        /// <summary>
+        /// 指定された日付けの施設予約情報を取得します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="date">取得日</param>
+        /// <param name="mokutekiCd">取得対象の来店目的コード。未入力時は全種別のデータを取得。</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public ActionResult GetFacilityReservation(string kaisyaCd, string tenpoCd, decimal yoyakuId, string date, string mokutekiCd, decimal rttCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpo:{1}, yoyakuId:{2}, date:{3}, mokutekiCd:{4}",
+                kaisyaCd, tenpoCd, yoyakuId, date, mokutekiCd));
+
+            // サービスコンテキスト
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+            // データ取得
+            var model = new SC9L00228Model();
+
+            // 試乗車予約情報取得
+            if (string.IsNullOrEmpty(mokutekiCd) || mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive)
+            {
+                model.TestCarList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, date);
+                model.TestCarReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive, yoyakuId, date, rttCd);
+            }
+
+            // 納車予約情報取得
+            if (string.IsNullOrEmpty(mokutekiCd) || mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery)
+            {
+                model.DeliveryCarRoomList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, date);
+                model.DeliveryCarRoomReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery, yoyakuId, date, rttCd);
+            }
+
+            // ラウンジ予約情報取得
+            if (string.IsNullOrEmpty(mokutekiCd) || mokutekiCd == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
+            {
+                model.LoungeList = l0Context.FacilityReservationService.GetFacilityList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, date);
+                model.LoungeReservationList = l0Context.FacilityReservationService.GetFacilityOtherReservationList(kaisyaCd, tenpoCd, L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, yoyakuId, date, rttCd);
+            }
+
+            var content = Content(JsonConvert.SerializeObject(model), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+
+        /// <summary>
+        /// 指定した施設の予約が重複しているか確認します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="mokutekiCd">来店目的分類</param>
+        /// <param name="FacilityId">施設コード</param>
+        /// <param name="kaisiDd">利用開始日</param>
+        /// <param name="kaisiTm">利用開始時刻</param>
+        /// <param name="syuryoDd">利用終了日</param>
+        /// <param name="syuryoTm">利用終了時刻</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public object CheckFacilityReservation(string kaisyaCd, string tenpoCd, decimal yoyakuId, string mokutekiCd, decimal facilityId, string kaisiDd, string kaisiTm, string syuryoDd, string syuryoTm, decimal rttCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. yoyakuId:{0}, mokutekiCd:{1}", yoyakuId, mokutekiCd));
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+                FacilityReservationModel model = new FacilityReservationModel();
+                model.YoyakuId = yoyakuId;
+                model.FacilityId = facilityId;
+                model.DdKaisi = kaisiDd;
+                model.TmKaisi = kaisiTm;
+                model.DdSyuryo = syuryoDd;
+                model.TmSyuryo = syuryoTm;
+                return l0Context.FacilityReservationService.CheckFacilityReservation(kaisyaCd, tenpoCd, mokutekiCd, model, rttCd);
+            }
+            catch (Exception ex)
+            {
                 Log.Error(ex);
                 return ex.Message;
             }

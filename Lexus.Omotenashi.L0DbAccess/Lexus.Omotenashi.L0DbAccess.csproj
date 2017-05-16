@@ -42,6 +42,8 @@
   <ItemGroup>
     <Compile Include="CautionRepository.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
+    <Compile Include="DTO\FacilityDTO.cs" />
+    <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
     <Compile Include="DTO\TecyaServiceDTO.cs" />
     <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
@@ -60,11 +62,13 @@
     <Compile Include="DTO\GoyomeiMasterDTO.cs" />
     <Compile Include="DTO\TransferOfMasterDTO.cs" />
     <Compile Include="DTO\TVWL108TDTO.cs" />
+    <Compile Include="FacilityReservationRepository.cs" />
     <Compile Include="GetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\ICautionMasterRepository.cs" />
     <Compile Include="Interface\IDetailCommonHeaderRepository.cs" />
     <Compile Include="GoyomeiRepository.cs" />
     <Compile Include="Interface\ICautionRepository.cs" />
+    <Compile Include="Interface\IFacilityReservationRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
