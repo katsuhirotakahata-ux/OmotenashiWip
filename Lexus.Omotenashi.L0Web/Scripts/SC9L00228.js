@@ -1405,7 +1405,15 @@ SC9L00228.initDataOpportunity = function (data) {
     var count = 0;
     for (var i in carData) {
         if (carData[i].carName != carName) {
-            carNameInfoDivs = carNameInfoDivs + "<li><div>" + carData[i].carName + "</div></li>";
+            var newline = "";
+            var fontsize = "";
+            if ($.trim(carData[i].carName).length > 14) {
+                newline = " newline";
+            } else if ($.trim(carData[i].carName).length > 11) {
+                var count1 = 14 - $.trim(carData[i].carName).length;
+                fontsize = " style='font-size:" + (16 + Number(count1)) + "px'";
+            }
+            carNameInfoDivs = carNameInfoDivs + "<li><div class='" + newline + "'" + fontsize + ">" + carData[i].carName + "</div></li>";
             carName = carData[i].carName;
             count++;
         }
@@ -1450,13 +1458,27 @@ SC9L00228.initDataOpportunity = function (data) {
             var count = 1;
             for (var i in carData) {
                 if (carData[i].carName == carName && carData[i].carGrade != carGrade) {
-                    carGradeInfoDivs = carGradeInfoDivs + "<li><div>" + carData[i].carGrade + "</div></li>";
+                    var fontsize = "";
+                    if ($.trim(carData[i].carGrade).length > 16) {
+                        var count1 = 21 - $.trim(carData[i].carGrade).length;
+                        if (count1 < 0) {
+                            count1 = 0;
+                        }
+                        fontsize = " style='font-size:" + (16 + Number(count1) * 0.7) + "px'";
+                    }
+                    carGradeInfoDivs = carGradeInfoDivs + "<li><div " + fontsize + ">" + carData[i].carGrade + "</div></li>";
                     carGrade = carData[i].carGrade;
                     count++;
                 }
             }
 
             $('.carGradeInfo ul').html(carGradeInfoDivs);
+
+            $('.carGradeInfo ul li div').each(function () {
+                if (this.offsetWidth < this.scrollWidth || this.offsetHeight < this.scrollHeight) {
+                    $(this).addClass("newline");
+                }
+            });
 
             if (count > 5) {
                 $('.carGradeInfo').flickEndless({
@@ -1478,6 +1500,10 @@ SC9L00228.initDataOpportunity = function (data) {
 
         $(".carGrade ul li").click(function () {
 
+            if ($("div", this)[0].offsetWidth < $("div", this)[0].scrollWidth || $("div", this)[0].offsetHeight < $("div", this)[0].scrollHeight) {
+                $("div", this).addClass("newlineSel");
+            }
+
             var carColorInfoDivs = "";
             var carColor = "";
 
@@ -1492,7 +1518,15 @@ SC9L00228.initDataOpportunity = function (data) {
                 var count = 1;
                 for (var i in carData) {
                     if (carData[i].carName == carName && carData[i].carGrade == carGrade && carData[i].carColor != carColor) {
-                        carColorInfoDivs = carColorInfoDivs + "<li><div>" + carData[i].carColor + "</div></li>";
+                        var newline = "";
+                        var fontsize = "";
+                        if ($.trim(carData[i].carColor).length > 28) {
+                            newline = " newline";
+                        } else if ($.trim(carData[i].carColor).length > 22) {
+                            var count1 = 28 - $.trim(carData[i].carColor).length;
+                            fontsize = " style='font-size:" + (16 + Number(count1) * 0.5) + "px'";
+                        }
+                        carColorInfoDivs = carColorInfoDivs + "<li><div class='" + newline + "'" + fontsize + ">" + carData[i].carColor + "</div></li>";
                         carColor = carData[i].carColor;
                         count++;
                     }
@@ -1584,7 +1618,8 @@ SC9L00228.isInputedPurposeDataOpportunity = function() {
 SC9L00228.liClick = function (obj) {
     var ObjText = $(obj).children("div").text();
     $(obj).parent().children("li").each(function () {
-        if ($(this).children("div").text() == ObjText) {
+        $("div", this).removeClass("newlineSel");
+        if ($("div", this).text() == ObjText) {
             $(this).addClass("selected");
         } else {
             $(this).removeClass("selected");
