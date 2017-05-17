@@ -9,10 +9,11 @@
     opacity: 0.6;
     background-color: black;
     -webkit-tap-highlight-color: #000000;
+    position:absolute;
 }
 
 #SC9L00248_LoadingIcon {
-	animation:LoadingAnimation 2s linear infinite; left: 50%; top: 50%; width: 75px; height: 75px; position: absolute;
+	animation:LoadingAnimation 2s linear infinite; left: 43%; top: 43%; width: 75px; height: 75px; position: absolute;
 }
 
 /* 全体 スクロールバー */

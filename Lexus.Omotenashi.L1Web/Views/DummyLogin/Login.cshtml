@@ -2,26 +2,220 @@
 @{
     Layout = null;
 }
+
 <!DOCTYPE html>
-<html>
+<html lang="">
 <head>
-    <title>ダミーログイン画面</title>
+    <meta charset="UTF-8">
+    <title>おもてなし管理システムログイン画面</title>
+
+    <meta name="Author" content="" />
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="~/Content/Common.css">
+    <style type="text/css">
+        html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+        abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+        small, strong, sub, sup, var, b, i,
+        dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+        table, caption, tbody, tfoot, thead, tr, th, td,
+        article, aside, canvas, details, figcaption, figure, 
+        footer, header, hgroup, menu, nav, section, summary,
+        time, mark, audio, video {
+            margin:0;
+            padding:0;
+            border:0;
+            outline:0;
+            font-size:100%;
+            vertical-align:baseline;
+            background:transparent;
+        }
+
+        html {
+            overflow:hidden;
+            -ms-touch-action: manipulation; 
+            -moz-user-select: none; /* Firefox */
+            -ms-user-select: none; /* Internet Explorer */
+            -khtml-user-select: none; /* KHTML browsers (e.g. Konqueror) */
+            -webkit-user-select: none; /* Chrome, Safari, and Opera */
+            -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
+        }
+
+        html,body {
+	        scrollbar-base-color:#000;
+	        scrollbar-face-color:#4a4a4a;
+	        scrollbar-track-color:#303030;
+	        scrollbar-arrow-color:#c2c2c2;
+	        scrollbar-highlight-color:#767676;
+	        scrollbar-shadow-color:#767676;
+	        scrollbar-3dlight-color:#767676;
+	        scrollbar-darkshadow-color:#1c1c1c;
+            height: 100%;
+        }
+
+        article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 
+            display:block;
+        }
+
+        ul {
+            list-style:none;
+        }
+
+        *, *::after, *::before {
+            -webkit-box-sizing: border-box;
+               -moz-box-sizing: border-box;
+                 -o-box-sizing: border-box;
+                -ms-box-sizing: border-box;
+                    box-sizing: border-box;
+        }
+
+        body {
+	        background: #595959;
+	        font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	        font-size:25px;
+	        color: #dee1e3;
+            overflow:hidden;
+        }
+
+        .header{
+	        height: 71px;
+            background: #000;
+	        position:relative;
+        }
+        .log{
+            position: absolute;
+            top: 0px;
+            left: 10px;
+	        text-align:center;
+	        padding-top:12px;
+	        font-weight:bold;
+	        margin:0;
+        }
+        .title{
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+	        text-align:center;
+	        font-weight:400;
+	        font-size:50px;
+	        margin:0;
+            text-shadow: 0px 0px 0px #696969;
+            height:71px;
+            line-height:71px;
+            font-family: Nobel;
+        }
+        #loginArea
+        {
+            width:100%; 
+            height:100%; 
+            /*display: table-cell;*/ 
+            vertical-align: middle;
+            background: url('../Image/background1.png') no-repeat;
+            position: relative;
+        }
+
+        #loginInputArea
+        {
+            width: 310px; 
+            height: 250px; 
+            margin: auto; 
+            position: absolute;
+            top: 0px;
+            bottom: 0px;
+            right: 0px;
+            left: 0px;
+        }
+        .loginLbl {
+            width:100px; 
+            height:30px; 
+            font-size: 20px;
+        }
+        .loginText {
+            width:250px; 
+            font-size: 25px;
+            height:35px; 
+            border-style: solid;
+            border-width: 1px;
+            border-color: rgb(0, 0, 0);
+            border-radius: 5px;
+            opacity: 0.6;
+            box-shadow: 0px 2px 0px 0px rgba(255,255,255,0.6), inset 0px 2px 3px 0px rgba(0,0,0,0.4);
+            ime-mode: disabled;
+        }
+        .loginBtn {
+            width:225px; 
+            height:50px; 
+            text-align: center; 
+            color: #ffffff;
+            margin-top: 50px;
+            font-size: 20px;
+            background-image: url("../Image/button_blue.png");
+            background-size: 102% 102%;
+            background-repeat: no-repeat;
+            border: 0;
+            border-radius: 10px;
+            margin-left: 55px;
+            cursor: pointer;
+        }
+        .loginMsg {
+            width:455px; 
+            height:50px;
+            color:red;
+            font-size:28px;
+        }
+        .logImg {
+            width:312px; 
+            height:45px;
+            margin-top: 3.5px;
+        }
+        #LoginFrom {
+            height: 100%;
+        }
+
+        @@media screen and (max-width: 480px) {
+            .logImg {
+                width:80%; 
+                height:80%;
+                margin-top: 3.5px;
+            }
+            .loginText {
+                width:180px; 
+                font-size: 20px;
+            }
+
+        }
+    </style>
+    
 </head>
 <body>
-    @using (Html.BeginForm("Login", "DummyLogin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    <!-- Header -->
+    <div id="headerArea" class="header">
+        <div class="log">
+            <img id="Logo" class="logImg" src="@Url.Content("~/Image/lexus_e-crb_logo.png")" alt="">
+        </div>
+        <div class="title"></div>
+    </div>
+    <!-- End Header -->
+
+    @using (Html.BeginForm("Login", "DummyLogin", FormMethod.Post, new { enctype = "multipart/form-data", id = "LoginFrom" }))
     {
-        <table>
-            <tr>
-                <td>ID</td>
-                <td><input type="text" name="loginId" /></td>
-            </tr>
-            <tr>
-                <td>パスワード</td>
-                <td><input type="password" name="password" /></td>
-            </tr>
-        </table>
-        <input type="submit" value="ログイン" />
-        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl"/>
+        <div id="loginArea">
+            <div id="loginInputArea" >
+                <div class="loginMsg" >@Model.Message</div>
+                <table>
+                    <tr>
+                        <td><div class="loginLbl">ID</div></td>
+                        <td><input class="loginText" type="text" name="loginId" placeholder="ID" value="@Model.Id" /></td>
+                    </tr>
+                    <tr>
+                        <td><div class="loginLbl">ﾊﾟｽﾜｰﾄﾞ</div></td>
+                        <td><input class="loginText" type="password" placeholder="Password" name="password" /></td>
+                    </tr>
+                </table>
+                <input class="loginBtn" type="submit" value="ログイン" />
+                <input type="hidden" name="returnUrl" value="@Model.ReturnUrl"/>
+            </div>
+        </div>
     }
 </body>
 </html>
