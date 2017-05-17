@@ -61,6 +61,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ITransferOfMasterRepository _TransferOfMaster;
         private IVisitPurposeInfoRepository _VisitPurposeInfo;
         private IMemoRepository _MemoRepository;
+        private IKeyTagLabelRepository _KeyTagLabel;
         #endregion
 
         #region コンストラクタ
@@ -270,6 +271,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IMemoRepository MemoRepository
         {
             get { return _MemoRepository ?? (_MemoRepository = new MemoRepository(this)); }
+        }
+        public IKeyTagLabelRepository KeyTagLabel
+        {
+            get { return _KeyTagLabel ?? (_KeyTagLabel = new KeyTagLabelRepository(this)); }
         }
 
         #endregion
