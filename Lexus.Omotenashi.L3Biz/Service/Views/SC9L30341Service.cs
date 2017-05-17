@@ -181,6 +181,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     throw new Exception("退店登録に失敗しました");
                 }
             }
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;
         }
@@ -372,8 +373,26 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         #endregion
 
         #region カギ、駐車エリアコード更新
+
         /// <summary>
-        ///     カギ、駐車エリアコード更新
+        /// 車両ステータスデータ存在確認
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <returns></returns>
+        public decimal SelectVehicleData(CommonParameter cp, decimal vclCd)
+        {
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-SelectVehicleData"));
+
+            decimal ret = this.DbContext.SC9L30341.SelectVehicleData(cp.cdKaisya, cp.cdTenpo, vclCd);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// カギ、駐車エリアコード更新
         /// </summary>
         /// <param name="cp"></param>
         /// <param name="rttId">来店通知ID</param>
@@ -382,7 +401,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int UpdateVehicleData(CommonParameter cp, decimal rttId, int updateClm, string param)
         {
-
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateVehicleData"));
 
             var ret = this.DbContext.SC9L30341.UpdateVehicleData(cp.cdKaisya, cp.cdTenpo, rttId, updateClm, param);
@@ -390,7 +408,46 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
             return ret;
+        }
 
+
+        /// <summary>
+        /// 車両ステータス登録
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="SetClm">設定対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">設定値</param>
+        /// <returns></returns>
+        public int InsertVehicleData(CommonParameter cp, decimal vclCd, decimal rttId, int SetClm, string param)
+        {
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-InsertVehicleData"));
+
+            var ret = this.DbContext.SC9L30341.InsertVehicleData(cp.cdKaisya, cp.cdTenpo, vclCd, rttId, SetClm, param);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+        }
+
+
+        /// <summary>
+        /// 車両ステータス初期化
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        public int ResetVehicleData(CommonParameter cp, decimal vclCd, decimal rttId, int updateClm, string param)
+        {
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-ResetVehicleData"));
+
+            var ret = this.DbContext.SC9L30341.ReSetVehicleData(cp.cdKaisya, cp.cdTenpo, vclCd, rttId, updateClm, param);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
         }
         #endregion
     }

@@ -90,11 +90,37 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         List<PAreaMasterCode> GetPAreaMaster(CommonParameter cp);
 
         /// <summary>
+        /// 車両ステータスデータ存在確認
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <returns></returns>
+        decimal SelectVehicleData(CommonParameter cp, decimal vclCd);
+
+        /// <summary>
         /// カギ、駐車エリアコード更新
         /// </summary>
         /// <returns></returns>
         int UpdateVehicleData(CommonParameter cp, decimal rttId, int updateClm, string param);
 
+        /// <summary>
+        /// 車両ステータス登録
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="SetClm">設定対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">設定値</param>
+        /// <returns></returns>
+        int InsertVehicleData(CommonParameter cp, decimal vclCd, decimal rttId, int SetClm, string param);
 
+        /// <summary>
+        /// 車両ステータス初期化
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        int ResetVehicleData(CommonParameter cp, decimal vclCd, decimal rttId, int updateClm, string param);
     }
 }
