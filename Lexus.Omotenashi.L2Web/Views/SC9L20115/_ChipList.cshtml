@@ -20,7 +20,7 @@
         <input type="hidden" id="ControlKbn" value="@item.KbCtl"/>
 
         <!-- 左ボタンエリア -->
-        @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
+        @if (Model.dispAreaType == "00")
         {
           <div class="chip-reaction-red visitChipDelArea">
             <div class="chip-reaction-red-box01 stop">非表示</div>
@@ -329,7 +329,7 @@
           
         @*アイコンエリア*@
         <div class="chip-icons">
-          @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
+          @if (Model.dispAreaType != "10")
           {
             <div class="chip-icons-list">
               @if (item.FlgRyuui == "1")
@@ -369,7 +369,7 @@
         <!-- メインエリア -->
 
         <!-- 右ボタンエリア -->
-        @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
+        @if (Model.dispAreaType == "00")
         {
           if (Model.IsEnableVisitPurposeNotSet == "1" || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
           {
