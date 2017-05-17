@@ -1045,6 +1045,7 @@
     <Content Include="Views\SC9L20218\_Detail.cshtml" />
     <Content Include="Views\SC9L20218\_Andon.cshtml" />
     <Content Include="Views\SC9L20115\_VisitPurposeList.cshtml" />
+    <Content Include="Views\SC9L20115\_VisitHistoryList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
