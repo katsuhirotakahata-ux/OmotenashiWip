@@ -15,6 +15,7 @@ OC9L00229.controllerPath = 'OC9L00229';
 
 OC9L00229.cstmrCd = 0;
 OC9L00229.rttCd = 0;
+OC9L00229.vclCd = 0;
 
 OC9L00229.birthdayList = {};
 
