@@ -972,6 +972,7 @@ SC9L10101.raiten = function(yoyakuCd) {
       else if (data.ResultCode == "7000") {
         alert(data.Message);
         $('#divLoadingIcon').hide();
+        SC9L10101.load($('#SC9L10101-datepicker').val());
       }
       else {
         console.error(data.Message);

@@ -9,10 +9,11 @@
     opacity: 0.6;
     background-color: black;
     -webkit-tap-highlight-color: #000000;
+    position:absolute;
 }
 
 #SC9L00248_LoadingIcon {
-	animation:LoadingAnimation 2s linear infinite; left: 50%; top: 50%; width: 75px; height: 75px; position: absolute;
+	animation:LoadingAnimation 2s linear infinite; left: 43%; top: 43%; width: 75px; height: 75px; position: absolute;
 }
 
 /* 全体 スクロールバー */
@@ -269,15 +270,15 @@ html, body {
 }
 
 /* uiコントロールの上書き */
-.ui-widget-header {
+.memoDlg.ui-widget-header {
 	border: 0px;
 }
 
-.ui-dialog {
+.memoDlg.ui-dialog {
 	padding: 0;
 }
 
-.ui-dialog .ui-dialog-titlebar {
+.memoDlg.ui-dialog .ui-dialog-titlebar {
     padding: 0;
     background-image: url(../Image/OC9L00230_pop_tit.png);
 	background-repeat: no-repeat;
@@ -285,7 +286,7 @@ html, body {
     height: 40px;
 }
 
-.ui-dialog .ui-dialog-title {
+.memoDlg.ui-dialog .ui-dialog-title {
     text-align: left;
 	padding-left: 58px;
 	background-image: url(../Image/infoIconShin_ss.png);
@@ -296,11 +297,11 @@ html, body {
     color: #dee1e3;
 }
 
-.ui-dialog .ui-dialog-content {
+.memoDlg.ui-dialog .ui-dialog-content {
 	padding: 0;
 }
 
-.ui-widget-overlay {
+.memoDlg.ui-widget-overlay {
   -webkit-tap-highlight-color: #000000;
   background-color: rgba(0, 0, 0, 0.5);
 }
