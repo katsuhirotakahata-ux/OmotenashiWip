@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                cmd.Add(":ENTRANCE", L3Constant.DB.KB_TAREA.ENTRANCE);
+                cmd.Add(":ENTRANCE", L3Constant.DB.KB_TAREA.RAITEN);
                 cmd.Add(":CD_TAREA", returnTAreaCd);
 
                 using (DataTable dt = new DataTable())

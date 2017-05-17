@@ -441,14 +441,9 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string TENPO_AREA = "01";
 
                 /// <summary>
-                /// 店内エリア区分 02：来店
+                /// 店内エリア区分 02：入店
                 /// </summary>
                 public const string RAITEN = "02";
-
-                /// <summary>
-                /// 店内エリア区分 02：入口
-                /// </summary>
-                public const string ENTRANCE = "02";
 
                 /// <summary>
                 /// 店内エリア区分 03：外出中
@@ -461,9 +456,9 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string NEGOTIATION = "04";
 
                 /// <summary>
-                /// 店内エリア区分 05：サービス受付
+                /// 店内エリア区分 05：来店
                 /// </summary>
-                public const string SERVICE_RECEPTION = "05";
+                public const string ENTRANCE = "05";
 
                 /// <summary>
                 /// 店内エリア区分 06:受付カウンタ

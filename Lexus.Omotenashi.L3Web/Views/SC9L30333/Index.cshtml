@@ -10,11 +10,8 @@
     Layout = "~/Views/Shared/_SC9L30336.cshtml";
 
     // 入店エリア
-    var entry = Model.Areas.SingleOrDefault(a => a.Category != null && a.Category == L3Constant.DB.KB_TAREA.RAITEN) as Area;
-    if (entry == null)
-    {
-        entry = new Area();
-    }
+    var entry = Model.Areas.SingleOrDefault(a => a.Category != null && 
+        (a.Category == L3Constant.DB.KB_TAREA.RAITEN || a.Category == L3Constant.DB.KB_TAREA.ENTRANCE)) as Area ?? new Area();
     // 通常エリア
     var normal = Model.Areas.Where(a =>
     {
