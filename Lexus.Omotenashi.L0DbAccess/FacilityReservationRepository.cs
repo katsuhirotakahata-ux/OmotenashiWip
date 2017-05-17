@@ -380,7 +380,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sql.ToString();
 
             // パラメータ構築
-            command.Add(":KB_DELETE", L1Constant.TVWL110MConst.KB_DELETE.UnDelete);
+            command.Add(":KB_DELETE", L1Constant.TVWL110MConst.KB_DELETE.Delete);
             command.Add(":KB_ZOKUGARA", L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal);
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
