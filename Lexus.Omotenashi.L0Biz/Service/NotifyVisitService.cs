@@ -667,13 +667,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 false);
             Log.Trace(" CustomerInfoBoardに更新Push通知を送信 終了");
 
-            Log.Trace(" 鍵タグラベルの印刷 開始");
-            ServiceContext.KeyTagLabelService.Print(
-                                notifyEntity.CdKaisya,
-                                notifyEntity.CdTenpo,
-                                notifyEntity.CdRtt);
-            Log.Trace(" 鍵タグラベルの印刷 終了");
-
             return retResultCode;
         }
 
