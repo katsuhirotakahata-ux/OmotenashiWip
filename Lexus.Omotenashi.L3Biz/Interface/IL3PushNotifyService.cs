@@ -214,14 +214,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <returns></returns>
         PushResult SendNotifyMemoModified(string funcId, CommonParameter cp, decimal rtt);
         
-        /// <summary>
-        /// カギ、駐車エリアコード更新通知
-        /// </summary>
-        /// <param name="funcId"></param>
-        /// <param name="cp"></param>
-        /// <param name="rtt"></param>
-        /// <returns></returns>
-        PushResult SendNotifyKeyOrLocationUpdate(string funcId, CommonParameter cp, decimal rtt);
         #endregion
 
         #region 統合管理
@@ -240,8 +232,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         PushResult SendNotifyScScheduleSet(string funcId, CommonParameter cmnKey);
         #endregion
 
-
         
+        #region  外出客リスト
+        /// <summary>
+        /// 戻時間更新通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        PushResult SendNotifyRetuenTimeUpdate(string funcId, CommonParameter cp, decimal rtt);
+
+        /// <summary>
+        /// カギ、駐車エリアコード更新通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKeyOrLocationUpdate(string funcId, CommonParameter cp, decimal rtt);
+        #endregion
+
         #endregion
 
     }
