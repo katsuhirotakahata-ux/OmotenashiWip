@@ -273,6 +273,44 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
         #region カギ、駐車エリアコード更新
         /// <summary>
+        /// 車両ステータスデータ存在確認
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <returns></returns>
+        public decimal SelectVehicleData(string kaisyaCd, string tenpoCd, decimal vclCd)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- カギ、駐車エリアコード更新(SC9L30341) --");
+            sb.AppendLine(" SELECT CD_RTT                              ");
+            sb.AppendLine("   FROM TVWL306T L306T                      ");
+            sb.AppendLine("  WHERE CD_KAISYA   = :CD_KAISYA            ");
+            sb.AppendLine("    AND CD_VCL      = :CD_VCL               ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vclCd);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                decimal rttId = 0;
+                if (0 < dt.Rows.Count)
+                {
+                    if (dt.Rows[0][0] != DBNull.Value)
+                    {
+                        rttId = decimal.Parse(dt.Rows[0][0].ToString());
+                    }
+                }
+
+                return rttId;
+            }
+        }
+
+        /// <summary>
         /// カギ、駐車エリアコード更新
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -316,6 +354,190 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 return count;
             }
         }
+
+        /// <summary>
+        /// 車両ステータス作成
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="setClm">設定対象区分</param>
+        /// <param name="param">設定値</param>
+        /// <returns></returns>
+        public int InsertVehicleData(string kaisyaCd, string tenpoCd, decimal vclCd, decimal rttId, int setClm, string param)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス追加(AC9L30312) ");
+            sb.AppendLine(" INSERT INTO TVWL306T                              ");
+            sb.AppendLine("   (                                               ");
+            sb.AppendLine("     CD_KAISYA,                                    ");
+            sb.AppendLine("     CD_VCL,                                       ");
+            sb.AppendLine("     CD_TENPO,                                     ");
+            sb.AppendLine("     CD_RTT,                                       ");
+            sb.AppendLine("     KB_KAISOST,                                   ");
+            sb.AppendLine("     DT_DELIVERY,                                  ");
+            sb.AppendLine("     DT_KSIJI,                                     ");
+            sb.AppendLine("     CD_ORGPAREA,                                  ");
+            sb.AppendLine("     CD_DSTPAREA,                                  ");
+            sb.AppendLine("     CD_KASYAIN,                                   ");
+            sb.AppendLine("     KB_SMBLINK,                                   ");
+            sb.AppendLine("     NO_WORKACT,                                   ");
+            sb.AppendLine("     CD_PAREA,                                     ");
+            sb.AppendLine("     KB_VEKEY,                                     ");
+            sb.AppendLine("     DT_SAKUSEI,                                   ");
+            sb.AppendLine("     DT_KOSIN,                                     ");
+            sb.AppendLine("     CD_SKSISYA,                                   ");
+            sb.AppendLine("     CD_KSNSYA,                                    ");
+            sb.AppendLine("     CD_SKSIKINO,                                  ");
+            sb.AppendLine("     CD_KSNKINO                                    ");
+            sb.AppendLine("   )                                               ");
+            sb.AppendLine(" VALUES                                            ");
+            sb.AppendLine("   (                                               ");
+            sb.AppendLine("     :CD_KAISYA,                                   ");
+            sb.AppendLine("     :CD_VCL,                                      ");
+            sb.AppendLine("     :CD_TENPO,                                    ");
+            sb.AppendLine("     :CD_RTT,                                      ");
+            sb.AppendLine("     :KB_KAISOST,                                  ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     :KB_SMBLINK,                                  ");
+            sb.AppendLine("     '0',                                          ");
+
+            switch (setClm)
+            {
+                case 0: // 鍵区分を更新
+                    sb.AppendLine("    NULL,                     ");       // 駐車エリアコードにNULL
+                    sb.AppendLine("    :VALUE,                   ");       // 鍵区分に設定値
+                    break;
+                case 1:
+                    //駐車エリアコード
+                    sb.AppendLine("    :VALUE,                   ");       // 駐車エリアコードに設定値
+                    sb.AppendLine("    :NONE,                    ");       // 鍵区分にNULL
+                    break;
+                default:
+                    break;
+            }
+
+            sb.AppendLine("     SYSTIMESTAMP,                                 ");
+            sb.AppendLine("     SYSTIMESTAMP,                                 ");
+            sb.AppendLine("     :USER_ID,                                     ");
+            sb.AppendLine("     :USER_ID,                                     ");
+            sb.AppendLine("     :PROGRAM_ID,                                  ");
+            sb.AppendLine("     :PROGRAM_ID                                   ");
+            sb.AppendLine("   )                                               ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":CD_RTT", rttId);
+                switch (setClm)
+                {
+                    case 0:
+                        //鍵区分を更新
+                        break;
+                    case 1:
+                        //駐車エリアコード
+                        cmd.Add(":NONE", L3Constant.DB.KB_VEKEY.NONE);
+                        break;
+                    default:
+                        break;
+                }
+                cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
+                cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+                cmd.Add(":VALUE", param);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 車両ステータス初期化
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象区分</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        public int ReSetVehicleData(string kaisyaCd, string tenpoCd, decimal vclCd, decimal rttId, int updateClm, string param)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス更新(AC9L30312) ");
+            sb.AppendLine(" UPDATE                                             ");
+            sb.AppendLine("   TVWL306T                                         ");
+            sb.AppendLine(" SET                                                ");
+            sb.AppendLine("   CD_TENPO    = :CD_TENPO,                         ");
+            sb.AppendLine("   CD_RTT      = :CD_RTT,                           ");
+            sb.AppendLine("   KB_KAISOST  = :KB_KAISOST,                       ");
+            sb.AppendLine("   DT_DELIVERY = NULL,                              ");
+            sb.AppendLine("   DT_KSIJI    = NULL,                              ");
+            sb.AppendLine("   CD_KASYAIN  = NULL,                              ");
+            sb.AppendLine("   CD_ORGPAREA = NULL,                              ");
+            sb.AppendLine("   CD_DSTPAREA = NULL,                              ");
+            sb.AppendLine("   KB_SMBLINK  = :KB_SMBLINK,                       ");
+            sb.AppendLine("   NO_WORKACT  = '0',                               ");
+            switch (updateClm)
+            {
+                case 0:
+                    //鍵区分を更新
+                    sb.AppendLine("    KB_VEKEY   = :VALUE,                    ");
+                    sb.AppendLine("    CD_PAREA   = NULL,                      ");
+                    break;
+                case 1:
+                    //駐車エリアコード
+                    sb.AppendLine("    KB_VEKEY   = :NONE,                     ");
+                    sb.AppendLine("    CD_PAREA   = :VALUE,                    ");
+                    break;
+                default:
+                    break;
+            }
+            sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
+            sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
+            sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
+            sb.AppendLine(" WHERE                                              ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                       ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                          ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":CD_RTT", rttId);
+                cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
+                cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
+                switch (updateClm)
+                {
+                    case 0:
+                        //鍵区分を更新
+                        break;
+                    case 1:
+                        //駐車エリアコード
+                        cmd.Add(":NONE", L3Constant.DB.KB_VEKEY.NONE);
+                        break;
+                    default:
+                        break;
+                }
+                cmd.Add(":VALUE", param);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+
         #endregion
     }
 }

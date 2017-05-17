@@ -566,19 +566,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, (decimal)vclId) + 1;
 
             // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
-            int cnt = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vclId);
+            decimal rttId306T = DbContext.VisitorRepository.IsRttCd(kaisyaCd, vclId);
             VehicleWashReservationDTO data = new VehicleWashReservationDTO();
             data.noWorkact = nextNoWorkAct;
             data.cdYoyaku = (cdYoyaku != null && cdYoyaku != 0 ? cdYoyaku.ToString() : null) ;
 
             // 車両ステータスを初期化する
-            if (cnt == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
+            if (rttId306T == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
             {
                 setCnt = DbContext.VisitorRepository.CreateVehicle(kaisyaCd, TenpoCd, rttId, vclId, null,  data);
             }
             else
             {
-                setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, data);
+                if (rttId306T == rttId) // 受付完了前に外出リストにて既に車両ステータスを更新済みの場合
+                {
+                    setCnt = DbContext.VisitorRepository.UpdateVehicleDataPart(kaisyaCd, TenpoCd, rttId, vclId, null, data);
+                }
+                else    // その他
+                {
+                    setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, data);
+                }
             }
             if (setCnt == 0) result = 1;
 
@@ -609,7 +616,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, (decimal)vclId) + 1;
 
             // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
-            int IsVclCnt = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vclId);
+            decimal rttId306T = DbContext.VisitorRepository.IsRttCd(kaisyaCd, vclId);
+
             VehicleWashReservationDTO data = new VehicleWashReservationDTO();
             data.noWorkact = nextNoWorkAct;
             data.cdYoyaku = (cdYoyaku != null && cdYoyaku != 0 ? cdYoyaku.ToString() : null);
@@ -617,13 +625,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             data.noWash = plan.noWash;
 
             // 車両ステータスを初期化する
-            if (IsVclCnt == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
+            if (rttId306T == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
             {
                 setCnt = DbContext.VisitorRepository.CreateVehicle(kaisyaCd, TenpoCd, rttId, vclId, null, data);
             }
             else
             {
-                setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, data);
+                if (rttId306T == rttId) // 受付完了前に外出リストにて既に車両ステータスを更新済みの場合
+                {
+                    setCnt = DbContext.VisitorRepository.UpdateVehicleDataPart(kaisyaCd, TenpoCd, rttId, vclId, null, data);
+                }
+                else    // その他
+                {
+                    setCnt = DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, TenpoCd, rttId, vclId, null, data);
+                }
             }
             if (setCnt == 0) result = 1;
 
