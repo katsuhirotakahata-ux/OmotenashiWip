@@ -21,55 +21,55 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 施設予約情報で初期化
         /// </summary>
         /// <param name="dto"></param>
-        public ReservationInfoModel(DataTable dto)
+        public ReservationInfoModel(DataRow dr)
         {
-            if (!(dto.Rows[0]["CD_TAREA"] is DBNull))
+            if (!(dr["CD_TAREA"] is DBNull))
             {
-                CdTarea = dto.Rows[0]["CD_TAREA"].ToString();
+                CdTarea = dr["CD_TAREA"].ToString();
             }
-            if (!(dto.Rows[0]["MJ_TABLENO"] is DBNull))
+            if (!(dr["MJ_TABLENO"] is DBNull))
             {
-                MjTableno = dto.Rows[0]["MJ_TABLENO"].ToString();
+                MjTableno = dr["MJ_TABLENO"].ToString();
             }
-            if (!(dto.Rows[0]["CD_YOYAKU"] is DBNull))
+            if (!(dr["CD_YOYAKU"] is DBNull))
             {
-                CdYoyaku = (decimal)dto.Rows[0]["CD_YOYAKU"];
+                CdYoyaku = (decimal)dr["CD_YOYAKU"];
             }
-            if (!(dto.Rows[0]["CD_RTT"] is DBNull))
+            if (!(dr["CD_RTT"] is DBNull))
             {
-                CdRtt = (decimal)dto.Rows[0]["CD_RTT"];
+                CdRtt = (decimal)dr["CD_RTT"];
             }
-            if (!(dto.Rows[0]["KN_OKYAKUSE"] is DBNull))
+            if (!(dr["KN_OKYAKUSE"] is DBNull))
             {
-                KnOkyakuse = dto.Rows[0]["KN_OKYAKUSE"].ToString();
+                KnOkyakuse = dr["KN_OKYAKUSE"].ToString();
             }
-            if (!(dto.Rows[0]["KN_OKYAKUME"] is DBNull))
+            if (!(dr["KN_OKYAKUME"] is DBNull))
             {
-                KnOkyakume = dto.Rows[0]["KN_OKYAKUME"].ToString();
+                KnOkyakume = dr["KN_OKYAKUME"].ToString();
             }
-            if (!(dto.Rows[0]["KJ_OKYAKUM"] is DBNull))
+            if (!(dr["KJ_OKYAKUM"] is DBNull))
             {
-                KjOkyakum = dto.Rows[0]["KJ_OKYAKUM"].ToString();
+                KjOkyakum = dr["KJ_OKYAKUM"].ToString();
             }
-            if (!(dto.Rows[0]["DD_KAISI"] is DBNull))
+            if (!(dr["DD_KAISI"] is DBNull))
             {
-                MjMoku = dto.Rows[0]["DD_KAISI"].ToString();
+                MjMoku = dr["DD_KAISI"].ToString();
             }
-            if (!(dto.Rows[0]["DD_KAISI"] is DBNull))
+            if (!(dr["DD_KAISI"] is DBNull))
             {
-                DdKaisi = dto.Rows[0]["DD_KAISI"].ToString();
+                DdKaisi = dr["DD_KAISI"].ToString();
             }
-            if (!(dto.Rows[0]["DT_KAISI"] is DBNull))
+            if (!(dr["DT_KAISI"] is DBNull))
             {
-                DtKaisi = dto.Rows[0]["DT_KAISI"].ToString();
+                DtKaisi = dr["DT_KAISI"].ToString();
             }
-            if (!(dto.Rows[0]["DD_SYURYO"] is DBNull))
+            if (!(dr["DD_SYURYO"] is DBNull))
             {
-                DdSyuryo = dto.Rows[0]["DD_SYURYO"].ToString();
+                DdSyuryo = dr["DD_SYURYO"].ToString();
             }
-            if (!(dto.Rows[0]["DT_SYURYO"] is DBNull))
+            if (!(dr["DT_SYURYO"] is DBNull))
             {
-                DtSyuryo = dto.Rows[0]["DT_SYURYO"].ToString();
+                DtSyuryo = dr["DT_SYURYO"].ToString();
             }
         }
         

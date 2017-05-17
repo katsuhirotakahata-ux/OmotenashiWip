@@ -57,9 +57,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDd">予約日</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <param name="yoyakuCd">予約ID</param>
-        /// <returns></returns>s
-        ReservationInfoModel GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime? yoyakuDd, decimal rttCd, decimal yoyakuCd);
+        /// <param name="yoyakuCdList">予約IDリスト</param>
+        /// <returns></returns>
+        List<ReservationInfoModel> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime? yoyakuDd, decimal[] yoyakuCdList);
     }
 }

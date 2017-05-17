@@ -65,9 +65,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDd">予約日</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="yoyakuCdList">予約IDリスト</param>
         /// <returns>施設予約リスト</returns>
-        DataTable GetReservationInfo(string cdKaisya, string cdTenpo, DateTime? yoyakuDd, decimal rttCd, decimal yoyakuCd);
+        DataTable GetReservationInfo(string cdKaisya, string cdTenpo, DateTime? yoyakuDd, decimal[] yoyakuCdList);
     }
 }

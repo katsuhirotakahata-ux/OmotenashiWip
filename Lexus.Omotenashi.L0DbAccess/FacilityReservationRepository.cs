@@ -325,10 +325,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDd">予約日</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="yoyakuCdList">予約IDリスト</param>
         /// <returns>施設予約リスト</returns>
-        public DataTable GetReservationInfo(string cdKaisya, string cdTenpo, DateTime? yoyakuDd, decimal rttCd, decimal yoyakuCd)
+        public DataTable GetReservationInfo(string cdKaisya, string cdTenpo, DateTime? yoyakuDd, decimal[] yoyakuCdList)
         {
 
             DbCommand command = this.Connection.CreateCommand();
@@ -368,13 +367,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T1.DD_KAISI <= :DD_YOYAKU ");
                 sql.AppendLine("    AND T1.DD_SYURYO >= :DD_YOYAKU ");
             }
-            if (yoyakuCd != 0)
+            if (yoyakuCdList != null && yoyakuCdList.Length > 0)
             {
-                sql.AppendLine("    AND T3.CD_YOYAKU = :CD_YOYAKU ");
-            }
-            if (rttCd != 0)
-            {
-                sql.AppendLine("    AND T3.CD_RTT = :CD_RTT ");
+                sql.AppendLine("    AND T3.CD_YOYAKU IN ( ");
+                sql.AppendLine(string.Join(",", yoyakuCdList));
+                sql.AppendLine(")");
             }
 
             command.CommandText = sql.ToString();
@@ -388,14 +385,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 string date = ((DateTime)yoyakuDd).ToString("yyyyMMdd");
                 command.Add(":DD_YOYAKU", date);
-            }
-            if (yoyakuCd != 0)
-            {
-                command.Add(":CD_YOYAKU", yoyakuCd);
-            }
-            if (rttCd != 0)
-            {
-                command.Add(":CD_RTT", rttCd);
             }
 
             // 実行

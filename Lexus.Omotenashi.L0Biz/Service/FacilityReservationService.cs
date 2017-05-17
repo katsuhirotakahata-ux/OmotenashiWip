@@ -127,10 +127,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDd">予約日</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="yoyakuCdList">予約IDリスト</param>
         /// <returns></returns>s
-        public ReservationInfoModel GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime? yoyakuDd, decimal rttCd, decimal yoyakuCd)
+        public List<ReservationInfoModel> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime? yoyakuDd, decimal[] yoyakuCdList)
         {
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
@@ -139,16 +138,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            if (yoyakuDd == null && rttCd == 0 && yoyakuCd == 0)
+            if (yoyakuDd == null && (yoyakuCdList == null || yoyakuCdList.Length == 0))
                 throw new ArgumentException("Argment Err (yoyakuDd||rttCd||yoyakuCd)");
 
-            DataTable dto = DbContext.FacilityReservation.GetReservationInfo(kaisyaCd, tenpoCd, yoyakuDd, rttCd, yoyakuCd);
+            DataTable dto = DbContext.FacilityReservation.GetReservationInfo(kaisyaCd, tenpoCd, yoyakuDd, yoyakuCdList);
 
-            ReservationInfoModel reservationInfoModel = new ReservationInfoModel();
+            List<ReservationInfoModel> reservationInfoModelList = new List<ReservationInfoModel>();
             if (dto != null && dto.Rows.Count > 0) {
-                reservationInfoModel = new ReservationInfoModel(dto);
+                foreach (DataRow item in dto.Rows)
+                {
+                    ReservationInfoModel reservationInfoModel = new ReservationInfoModel(item);
+                    reservationInfoModelList.Add(reservationInfoModel);
+                }
             }
-            return reservationInfoModel;
+            return reservationInfoModelList;
         }
 
         /// <summary>
