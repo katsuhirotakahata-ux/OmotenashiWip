@@ -6,10 +6,14 @@
     IconPath: {
         Memo: '',
         DustBox: ''
-    }
+    },
+
+    SearchCallBack: null,          // 検索コールバック
+    SearchClearCallBack: null,     // 検索キャンセルコールバック 
 }
 
 var L30336 = {
+
     /**
      * クリックイベントハンドラ
      * @param {EventHandler} e
@@ -53,11 +57,94 @@ var L30336 = {
 
     toLabel: function () {
         $('.L30336-memo').html($('<img>').attr('src', L30336Model.IconPath.Memo))
+    },
+
+    /* 検索時ボタン押した時のコールバック */
+    setSearchCallBack: function (func) {
+        L30336Model.SearchCallBack = func;
+    },
+
+    /* 検索時ボタン押した時のコールバック */
+    setSearchClearCallBack: function (func) {
+        L30336Model.SearchClearCallBack = func;
+    },
+
+    /* 検索ボタンクリックイベント */
+    search: function () {
+        
+        var searchMode = $('.L30336-search-target-btn-enable');
+        if (searchMode.length == 0) return;
+
+        switch ($('#L30336_Search').data('mode')) {
+            case 1:
+                // 検索開始
+                var type = $('#' + searchMode[0].id).data('search-mode');
+                if ($.isFunction(L30336Model.SearchCallBack)) {
+                    L30336Model.SearchCallBack(type, $("#L30336_SearchText").val());
+                }
+                break;
+            case 2:
+                // 検索キャンセル
+                if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                    L30336Model.SearchClearCallBack();
+                }
+                break;
+        }
+    },
+
+    setSearch: function (target) {
+        $("#L30336_SearchText").val(target);
+        var target = $('#L30336_Search');
+        target.attr("src", "Image/SC9L30336/close1.png");
+        target.data('mode', 2);
+        target.attr('data-mode', 2);
+    },
+
+    setSearchClear: function () {
+        $("#L30336_SearchText").val("");
+        var target = $('#L30336_Search');
+        target.attr("src", "Image/SC9L30336/Search1.png");
+        target.data('mode', 1);
+        target.attr('data-mode', 1);
+    },
+
+    /* 検索時ボタン押した時のコールバック */
+    _changeSearchBtn: function (target) {
+
+        var tEnableCss = "L30336-search-target-btn-enable";
+
+        $('#L30336_SearchHName').removeClass(tEnableCss);
+        $('#L30336_SearchVehicle').removeClass(tEnableCss);
+
+        switch (target) {
+            case 1:
+                $('#L30336_SearchHName').addClass(tEnableCss);
+                break;
+            case 2:
+                $('#L30336_SearchVehicle').addClass(tEnableCss);
+                break;
+        }
     }
 }
 
 $(function () {
     L30336.load()
+
+    
+    /* 名前ボタンクリック */
+    $("#L30336_SearchHName").on("click", function () {
+        L30336._changeSearchBtn($('#L30336_SearchHName').data('search-mode'));
+    }),
+
+    /* 車両ボタンクリック */
+    $("#L30336_SearchVehicle").on("click", function () {
+        L30336._changeSearchBtn($('#L30336_SearchVehicle').data('search-mode'));
+    }),
+
+    /* 検索ボタンボタンクリック */
+    $("#L30336_btnSearch").on("click", function () {
+        L30336.search();
+    }),
 
     $('.L30336-memo').draggable({
         cursor: 'move',
