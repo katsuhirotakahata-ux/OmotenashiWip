@@ -452,7 +452,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             var washRetake = new WashWaitInfo()
             {
-                Result = (int)RetakeErr.Err
+                Result = (int)RetakeErr.OK
             };
 
             var workCompTime = DateTime.MaxValue; // 作業完了日時
