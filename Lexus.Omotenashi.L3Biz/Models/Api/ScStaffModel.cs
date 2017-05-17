@@ -118,4 +118,20 @@ namespace Lexus.Omotenashi.L3Biz.Models.ScStaff
         public string ModoriTime { get; set; }
     }
 
+    /// <summary>
+    /// 外出時戻り時間リスト
+    /// </summary>
+    public class OutTimeScheduleModel
+    {
+        /// <summary>
+        /// 日跨ぎ:0用スケジュール
+        /// </summary>
+        public List<OutTimeModel> OutTimeModelHour { get; set; }
+
+        /// <summary>
+        /// 日跨ぎ:1用スケジュール
+        /// </summary>
+        public List<OutTimeModel> OutTimeModelDate { get; set; }
+    }
+
 }

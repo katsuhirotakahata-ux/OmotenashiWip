@@ -1010,13 +1010,14 @@ var L30332Const;
             var scChip = $('#' + id).parents('.ScStaffChip');
             // SC社員コード
             var syainCd = scChip.attr('data-sc-code');
-            //var actionKb = $('#' + id + ' option:selected').val();                  
             // SCステータス
             var actionKb = scChip.find('[id^=ScStatusList] option:selected').val();
             var modori = "";    // 戻り区分
             var time = "";      // 戻り時間
             if (actionKb === '02') {
-                modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori');
+                modori = scChip.find('[id^=ScOutTime] option:selected').attr('modori')
+                            ? scChip.find('[id^=ScOutTime] option:selected').attr('modori')
+                            : "0";
                 time = scChip.find('[id^=ScOutTime] option:selected').val();
             }
 

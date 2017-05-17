@@ -414,6 +414,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string OUT = "2";
             }
+
+            /// <summary>
+            /// 洗車予約取得元区分
+            /// </summary>
+            public static class KB_WASHMOTO
+            {
+                /// <summary>
+                /// 顧客行先管理画面
+                /// </summary>
+                public static readonly string CUSTOMER_INFO_BOARD = "3";
+            }
         }
 
         public static class DB {
