@@ -186,6 +186,27 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string WIPE_COMP = "05";
 
             }
+
+            /// <summary>
+            /// 作業進捗ステータスコード
+            /// </summary>
+            public static class CD_WORKSTATUS
+            {
+                /// <summary>
+                /// 01：実施予定
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 10：実施中
+                /// </summary>
+                public const string IN = "10";
+
+                /// <summary>
+                /// 30：完了
+                /// </summary>
+                public const string COMP = "30";
+            }
         }
         #endregion
 

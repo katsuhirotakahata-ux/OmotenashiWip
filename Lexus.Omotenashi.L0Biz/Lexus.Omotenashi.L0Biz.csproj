@@ -123,6 +123,7 @@
     <Compile Include="Models\UpdateCustomerModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\SC9L00402SelectItems.cs" />
+    <Compile Include="Models\VehicleConditionModel.cs" />
     <Compile Include="Models\VehicleWashModel.cs" />
     <Compile Include="Models\VisitNoticeLinkedFaceData.cs" />
     <Compile Include="Models\VisitorChipModel.cs" />
@@ -163,6 +164,7 @@
     <Compile Include="Service\Interface\IGoyomeiService.cs" />
     <Compile Include="Service\Interface\ITransferOfService.cs" />
     <Compile Include="Service\Interface\ISyameiService.cs" />
+    <Compile Include="Service\Interface\IVehicleConditionSerivce.cs" />
     <Compile Include="Service\Interface\IVisitPurposeInfoService.cs" />
     <Compile Include="Service\Interface\IMemoService.cs" />
     <Compile Include="Service\KeyTagLabelService.cs" />
@@ -181,6 +183,7 @@
     <Compile Include="Service\SC9L00242Service.cs" />
     <Compile Include="Service\TenpoFloorService.cs" />
     <Compile Include="Service\TransferOfService.cs" />
+    <Compile Include="Service\VehicleConditionSerivce.cs" />
     <Compile Include="Service\VehicleWashService.cs" />
     <Compile Include="Service\VehicleWashReservationService.cs" />
     <Compile Include="Service\VehicleWashScheduleService.cs" />
