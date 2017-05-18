@@ -270,6 +270,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 //AF対応で来店リストViewから値を取得したいものを格納する用変数
                 string goyomei = string.Empty;          //ご用命
+                string mousi = string.Empty;            //申し送り
                 string knOkyakumei = string.Empty;      //お客様名カナ
                 string kjOkyakumei = string.Empty;      //お客様名漢字
                 string knSiyomei = string.Empty;        //使用者名カナ
@@ -288,6 +289,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     //情報更新
                     goyomei = registRow["MJ_SNTAGYME"].ToString();
+                    mousi = registRow["MJ_MOUSI"].ToString();
+                    
                     //通知名称カナ
                     knOkyakumei = registRow["KN_OKYAKUSE"].ToString().Trim() + registRow["KN_OKYAKUME"].ToString().Trim();      //お客様名カナ
                     kjOkyakumei = registRow["KJ_OKYAKUM"].ToString().Trim();        //お客様名漢字
@@ -482,7 +485,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         //引渡時間
                         Parameter["HIKYOTEI"] = sbHikyotei.ToString();
                         //メモ（申し送り）
-                        Parameter["MOUSIOKURI"] = sbMem.ToString();
+                        Parameter["MOUSIOKURI"] = mousi;
                         //ご用命 
                         Parameter["GOYOMEI"] = goyomei;
 
