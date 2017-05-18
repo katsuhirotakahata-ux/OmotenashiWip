@@ -60,6 +60,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVisitPurposeInfoService _VisitPurposeInfo;
         private IMemoService _MemoService;
         private IKeyTagLabelService _KeyTagLabelService;
+        private IVehicleConditionService _VehicleConditionService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -430,6 +431,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IKeyTagLabelService KeyTagLabelService
         {
             get { return _KeyTagLabelService ?? (_KeyTagLabelService = new KeyTagLabelService(this)); }
+        }
+
+        /// <summary>
+        /// 車両状態サービスを取得する
+        /// </summary>
+        public IVehicleConditionService VehicleConditionService
+        {
+            get { return _VehicleConditionService ?? (_VehicleConditionService = new VehicleConditionService(this)); }
         }
         #endregion
     }
