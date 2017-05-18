@@ -304,3 +304,40 @@
 .L30337-copy .L30337-imgCheck {
     visibility: hidden;
 }
+/* 付箋 */
+.L30337-chip-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    margin-left: 1.4%;
+}
+div.left div.L30337-chip-wrap,
+div.table .L30337-chip-wrap,
+td[colspan="1"] div.L30337-chip-wrap {
+    flex-direction: column;
+}
+.L30337-tag {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: white;
+    flex: 0 0 auto;
+    width: 270px;
+    height: 110px;
+    margin-top: 10px;
+    padding-left: 4px;
+    padding-right: 4px;
+    cursor: pointer;
+}
+div.left div.L30337-chip-wrap .L30337-tag,
+div.table .L30337.tag,
+td[colspan="1"] div.L30337-chip-wrap .L30337-tag {
+    margin-top: 0;
+    margin-left: 4px;
+    width: 260px;
+}
+.L30337-tag p {
+    overflow: auto;
+    font-size: 22px;
+    height: 100%;
+    width: 100%;
+}

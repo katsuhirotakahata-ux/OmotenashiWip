@@ -69,6 +69,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                                 L240V.FG_EKEA = '1' OR 
                                 ( L240V.CD_TODOID IS NOT NULL AND L240V.CD_TODOID <> 0) OR 
                                 L240V.MJ_SNTAGYME IS NOT NULL THEN '1' ELSE '0' END AS CSTMR_COLOR           -- お客様名色変更フラグ
+                    , L240V.CD_TODOID   AS CD_TODOID                       -- 申し送り有無           
+                    , L240V.MJ_MOUSI    AS MJ_MOUSI                        -- 申し送り事項            
                     , L240V.CD_VCL      AS CD_VCL                          -- 車両ID
 
                     , L310T.CD_CSTMR    AS CD_CCSTMR                       -- お客様チップの顧客ID
@@ -144,7 +146,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             LEFT JOIN TVWL241V L241V
                    ON L310T.CD_RTT   = L241V.CD_RTT
                   AND L310T.CD_CSTMR = L241V.CD_CSTMR
-            LEFT JOIN TVWL313T L313T                   ON L240V.CD_KAISYA = L313T.CD_KAISYA                  AND L240V.CD_VCL    = L313T.CD_VCL                  AND L240V.CD_RTT    = L313T.CD_RTT";
+            LEFT JOIN TVWL313T L313T
+                   ON L240V.CD_KAISYA = L313T.CD_KAISYA
+                  AND L240V.CD_VCL    = L313T.CD_VCL
+                  AND L240V.CD_RTT    = L313T.CD_RTT
+";
 
         #region コンストラクタ
         /// <summary>

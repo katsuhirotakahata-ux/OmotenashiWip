@@ -193,7 +193,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sb.AppendLine("  FROM TVWL301M L301M                                         ");
             sb.AppendLine(" WHERE L301M.CD_KAISYA = :CD_KAISYA                           ");
             sb.AppendLine("   AND L301M.CD_TENPO  = :CD_TENPO                            ");
-            sb.AppendLine("   AND L301M.KB_TAREA  = :ENTRANCE                            ");
+            sb.AppendLine("   AND (L301M.KB_TAREA = :NYUTEN                              ");
+            sb.AppendLine("     OR L301M.KB_TAREA = :RAITEN)                             ");
             sb.AppendLine("   AND L301M.CD_TFLOOR = (SELECT L301M.CD_TFLOOR              ");
             sb.AppendLine("                            FROM TVWL301M L301M               ");
             sb.AppendLine("                           WHERE L301M.CD_KAISYA = :CD_KAISYA ");
@@ -205,7 +206,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText = sb.ToString();
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                cmd.Add(":ENTRANCE", L3Constant.DB.KB_TAREA.RAITEN);
+                cmd.Add(":NYUTEN", L3Constant.DB.KB_TAREA.RAITEN);
+                cmd.Add(":RAITEN", L3Constant.DB.KB_TAREA.ENTRANCE);
                 cmd.Add(":CD_TAREA", returnTAreaCd);
 
                 using (DataTable dt = new DataTable())
