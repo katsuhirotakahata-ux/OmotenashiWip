@@ -1,5 +1,6 @@
 ﻿@{
     ViewBag.Title = "Customer Info Board";
+    ViewBag.Search = true;
 }
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30334Model
@@ -23,7 +24,6 @@
 
     @Scripts.Render("~/bundles/PushNotify")
     @Scripts.Render("~/bundles/SC9L00243") 
-    @Scripts.Render("~/bundles/SC9L30336")
 
 
 
@@ -39,6 +39,9 @@
         L30334Model.Setting.Action.GetClosedCustomerData = '@Url.Action("GetClosedCustomerData")'
         L30334Model.Setting.Action.RegistInside = '@Url.Action("RegistInside")'
         L30334Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
+        L30334Model.Setting.Action.GetSearchClosedCustomerData = '@Url.Action("GetSearchClosedCustomerData")'
+        L30334Model.Setting.Action.GetSortClosedCustomerData = '@Url.Action("GetSortClosedCustomerData")'
+        L30334Model.Setting.Action.GetSortAndSearchClosedCustomerData = '@Url.Action("GetSortAndSearchClosedCustomerData")'
 
         // タブ
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'

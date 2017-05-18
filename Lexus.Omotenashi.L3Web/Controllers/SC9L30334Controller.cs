@@ -107,6 +107,87 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 退店客リストデータ検索取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSearchClosedCustomerData(int target, string word)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
+
+            var ret = new SC9L30334Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
+                ret = this.Context.SC9L30334.GetSearchViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word);
+                return PartialView("_CustomerList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+        /// <summary>
+        /// 退店客リストデータ並び替え取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSortClosedCustomerData(string sortTarget, string order)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSortClosedCustomerData"));
+
+            var ret = new SC9L30334Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetSortViewInfo"));
+                ret = this.Context.SC9L30334.GetSortViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order);
+                return PartialView("_CustomerList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+        /// <summary>
+        /// 退店客リストデータ並び替え取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSortAndSearchClosedCustomerData(string sortTarget, string order, int searchTarget, string word)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSortClosedCustomerData"));
+
+            var ret = new SC9L30334Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetSortViewInfo"));
+                ret = this.Context.SC9L30334.GetSortViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word);
+                return PartialView("_CustomerList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+        /// <summary>
         /// 退店キャンセル
         /// </summary>
         /// <param name="id"></param>
