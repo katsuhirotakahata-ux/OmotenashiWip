@@ -29,10 +29,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region 定数
         private const string FUNC_ID = "AC9L30507";
 
-        private const string CANCEL_PLAN = "0";          // 計画から削除
-        private const string CANCEL_RECEPT = "1";        // 予約から削除
-        private const string CANCEL_RAITEN = "2";        // 来店受付から削除
-
         public enum LogDiv
         {
             SQL_START = 0,
@@ -71,7 +67,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             引き渡し予定
         }
 
-                /// <summary>
+        /// <summary>
         /// 洗車作業名
         /// </summary>
         public enum WorkNameWash
@@ -83,14 +79,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             引き渡し予定
         }
 
-        /// <summary>
-        /// 作業進捗予実取得エラー
-        /// </summary>
-        public enum WorkNameCnt
-        {
-            Service = 7,
-            Wash = 5
-        }
+        ///// <summary>
+        ///// 作業名数
+        ///// </summary>
+        //public enum WorkNameCnt
+        //{
+        //    Service = 7,
+        //    Wash = 5
+        //}
 
         #endregion
 
@@ -129,6 +125,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
+            bool flgService = false;
+            bool flgWash = false;
+
 
             // 作業進捗予実情報
             WorkSequence ret = new WorkSequence();
@@ -138,7 +137,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 作業進捗予実情報作成
                 SqlTraceLog(LogDiv.SQL_START, "GetWorkSequence");
-                WorkSequence_DTO workSequence = this.DbContext.VehicleConditionRepository.GetWorkSequence(kaisyaCd, tenpoCd, rttId);
+                WorkSequence_DTO workSequence = this.DbContext.VehicleConditionRepository.GetWorkSequence(kaisyaCd, tenpoCd, rttId, mokutekiCd);
                 SqlTraceLog(LogDiv.SQL_END, "GetWorkSequence");
 
                 //作業名を取得する
@@ -147,11 +146,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     //サービスの作業名
                     seqName = (WorkNameService[])Enum.GetValues(typeof(WorkNameService));
+                    flgService = true;
                 }
                 else if (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
                 {
                     //洗車の作業名
                     seqName = (WorkNameWash[])Enum.GetValues(typeof(WorkNameWash));
+                    flgWash = true;
                 }
                 else
                 {
@@ -170,11 +171,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     var work = new workSequenceInfo();
                     work.workSeqName = seqName.GetValue(i).ToString();
+                    //作業順序名に合ったデータをセットする
                     if (i == (int)WorkNameService.ご来店)
                     {
                         if ((!string.IsNullOrEmpty(workSequence.DtYoyaku) || !string.IsNullOrWhiteSpace(workSequence.DtYoyaku)) && (!string.IsNullOrEmpty(workSequence.TmYotei) || !string.IsNullOrWhiteSpace(workSequence.TmYotei)))
                         {
-                            work.planTime = DateTime.ParseExact(workSequence.DtYoyaku + workSequence.TmYotei + "00", "yyyyMMddHHmmss", null);
+                            work.planTime = DateTime.ParseExact(workSequence.DtYoyaku + workSequence.TmYotei, "yyyyMMddHHmm", null);
                         }
                         else
                         {
@@ -196,18 +198,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         work.fromFlg = false;
                     }
-                    else if (seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.整備開始)
+                    else if (flgService && i == (int)WorkNameService.整備開始)
                     {
-                        work.planTime = workSequence.DtMaintStart;
+                        if ((!string.IsNullOrEmpty(workSequence.DdSgyost) || !string.IsNullOrWhiteSpace(workSequence.DdSgyost)) && (!string.IsNullOrEmpty(workSequence.TmSgyost) || !string.IsNullOrWhiteSpace(workSequence.TmSgyost)))
+                        {
+                            work.planTime = DateTime.ParseExact(workSequence.DdSgyost + workSequence.TmSgyost, "yyyyMMddHHmm", null);
+                        }
+                        else
+                        {
+                            work.planTime = null;
+                        }
                         work.resultTime = workSequence.DtMaintStart;
                         work.status = workSequence.CdMaintStatus;
                         work.fromFlg = false;
                     }
-                    else if (seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.整備完了)
+                    else if (flgService && i == (int)WorkNameService.整備完了)
                     {
                         if ((!string.IsNullOrEmpty(workSequence.DdSgyoed) || !string.IsNullOrWhiteSpace(workSequence.DdSgyoed)) && (!string.IsNullOrEmpty(workSequence.TmSgyoed) || !string.IsNullOrWhiteSpace(workSequence.TmSgyoed)))
                         {
-                            work.planTime = DateTime.ParseExact(workSequence.DdSgyoed + workSequence.TmSgyoed + "00", "yyyyMMddHHmmss", null);
+                            work.planTime = DateTime.ParseExact(workSequence.DdSgyoed + workSequence.TmSgyoed, "yyyyMMddHHmm", null);
                         }
                         else
                         {
@@ -228,21 +237,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         work.fromFlg = false;
                     }
-                    else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.洗車開始) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.洗車開始))
+                    else if ((flgService && i == (int)WorkNameService.洗車開始) || (flgWash && i == (int)WorkNameWash.洗車開始))
                     {
                         work.planTime = workTime.washStartTime;
                         work.resultTime = workSequence.DtWashStart;
                         work.status = workSequence.CdWashStatus;
                         work.fromFlg = false;
                     }
-                    else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.拭上開始) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.拭上開始))
+                    else if ((flgService && i == (int)WorkNameService.拭上開始) || (flgWash && i == (int)WorkNameWash.拭上開始))
                     {
                         work.planTime = workTime.wipeStartTime;
                         work.resultTime = workSequence.DtWipeStart;
                         work.status = workSequence.CdWipeStatus;
                         work.fromFlg = true;
                     }
-                    else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.作業完了) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.作業完了))
+                    else if ((flgService && i == (int)WorkNameService.作業完了) || (flgWash && i == (int)WorkNameWash.作業完了))
                     {
                         work.planTime = workSequence.DtWorkComp;
                         work.resultTime = workSequence.DtWipeEnd;
@@ -260,11 +269,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         work.fromFlg = false;
                     }
-                    else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.引き渡し予定) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.引き渡し予定))
+                    else if ((flgService && i == (int)WorkNameService.引き渡し予定) || (flgWash && i == (int)WorkNameWash.引き渡し予定))
                     {
                         if ((!string.IsNullOrEmpty(workSequence.ddHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.ddHikiYotei)) && (!string.IsNullOrEmpty(workSequence.tmHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.tmHikiYotei)))
                         {
-                            work.planTime = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei + "00", "yyyyMMddHHmmss", null);
+                            work.planTime = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHHmm", null);
                         }
                         else
                         {

@@ -12,24 +12,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// </summary>
     public class WorkSequence_DTO
     {
-        ///// <summary>
-        ///// 会社コード
-        ///// </summary>
-        //[Column("CD_KAISYA")]
-        //public string CdKaisya { get; set; }
-
-        ///// <summary>
-        ///// 店舗コード
-        ///// </summary>
-        //[Column("CD_TENPO")]
-        //public string CdTenpo { get; set; }
-
-        ///// <summary>
-        ///// 来店通知ID
-        ///// </summary>
-        //[Column("CD_RTT")]
-        //public decimal? CdRtt { get; set; }
-
         /// <summary>
         /// 受付時来店目的コード
         /// </summary>
@@ -48,18 +30,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("TM_YOTEI")]
         public string TmYotei { get; set; }
 
-        //ここに作業開始日
-        ///// <summary>
-        ///// 作業開始年月日
-        ///// </summary>
-        //[Column("DD_SGYOST")]
-        //public string DdSgyost { get; set; }
+        /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string DdSgyost { get; set; }
 
-        ///// <summary>
-        ///// 作業開始時間
-        ///// </summary>
-        //[Column("TM_SGYOST")]
-        //public string TmSgyost { get; set; }
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string TmSgyost { get; set; }
         
         /// <summary>
         /// 作業終了年月日

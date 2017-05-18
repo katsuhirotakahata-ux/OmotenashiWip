@@ -16,8 +16,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
+        /// <param name="mokutekiCd"></param>
         /// <returns></returns>
-        WorkSequence_DTO GetWorkSequence(string kaisyaCd, string tenpoCd, decimal rttCd);
+        WorkSequence_DTO GetWorkSequence(string kaisyaCd, string tenpoCd, decimal rttCd, string mokutekiCd);
 
     }
 }
