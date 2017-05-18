@@ -296,7 +296,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             sql.AppendLine("     AND L240V.CD_RTT = L313T.CD_RTT");
             sql.AppendLine("LEFT JOIN TVWL241V L241V");
             sql.AppendLine("     ON L241V.CD_RTT = L310T.CD_RTT");
-            sql.AppendLine("     AND L241V.CD_CSTMR = L301T.CD_CSTMR");
+            sql.AppendLine("     AND L241V.CD_CSTMR = L310T.CD_CSTMR");
             sql.AppendLine("LEFT JOIN TVWL315T L315T");
             sql.AppendLine("     ON L240V.CD_RTT = L315T.CD_RTT");
             sql.AppendLine("     AND L315T.KB_DELETE = :KB_DELETE");
