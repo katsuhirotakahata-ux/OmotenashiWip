@@ -68,14 +68,14 @@ var L30333Const
          */
         toggleAutoRefresh: function () {
             if (L30333Model._autoRefreshTimer == null) {
-                setInterval(function () {
+                L30333Model._autoRefreshTimer = setInterval(function () {
                     L3Common.Loading()
-                    $('.' + L30333Const.C_CLASS_CHIP).remove()
+                    $('.L30337-chip-wrap').remove()
                     var p = L30333.loadAllVisitor()
                     p.done(function () {
                         L3Common.LoadComplete()
                     })
-                }, L30333Model.Setting.AutoRefreshInerval * 60 * 1000);
+                }, L30333Model.Setting.AutoRefreshInterval * 60 * 1000);
             }
             else {
                 clearInterval(L30333Model._autoRefreshTimer)
@@ -208,6 +208,10 @@ var L30333Const
                 root = L30333.getTableElement(areaCd, tableNo)
             }
 
+            // ソート不要
+            if (root.find('.L30337-chip-wrap').length < 2)
+                return
+
             var chips = root.find('.L30337-chip-wrap').detach()
 
             chips.sort(function (a, b) {
@@ -289,9 +293,13 @@ var L30333Const
                 start: function (event, ui) {
                     // 付箋ドラッグ開始時処理
                     L30336.toDustBox()
+
+                    gPushQueue.StopMonitor();
                 },
                 stop: function (event, ui) {
                     L30336.toLabel()
+
+                    gPushQueue.StartMonitor();
                 }
             })
 
@@ -1149,6 +1157,7 @@ $(function () {
         L3Common.Loading()
 
         // 詳細表示
+        gPushQueue.StopMonitor();
         SC9L00243.Show(id, chipNo, window.location, '2', '2', '2', '2', '2', '2',
             // callBackLoadComplete
             function () {
@@ -1157,10 +1166,12 @@ $(function () {
             // callBackRegist
             function () {
                 L30333.toggleAutoRefresh()
+                gPushQueue.StartMonitor();
             },
             // callBackCancel
             function () {
                 L30333.toggleAutoRefresh()
+                gPushQueue.StartMonitor();
             })
     }
 
