@@ -85,6 +85,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns></returns>
         public List<ScStaffModel> GetStaffData(CommonParameter cp)
         {
+            Log.Trace(cp.TraceStart());
+
             // パラメータチェック
             if (Util.IsNullOrEmpty(cp.cdKaisya, true))
                 throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
@@ -105,15 +107,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 {
                     if (item.KbScModori == L3Constant.DB.KB_SCMODORI.TODAY)
                     {
-                        item.mjScModori = ((DateTime)item.dtScModori).ToShortTimeString();
+                        item.mjScModori = ((DateTime)item.dtScModori).ToString("HH:mm");
                     }
                     else if (item.KbScModori == L3Constant.DB.KB_SCMODORI.OVER)
                     {
-                        item.mjScModori = ((DateTime)item.dtScModori).ToString("M/d");
+                        item.mjScModori = ((DateTime)item.dtScModori).ToString("MM/dd");
                     }
                 }
             }
-
+            Log.Trace(cp.TraceEnd());
             return list;
         }
 
@@ -124,19 +126,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns></returns>
         public List<StaffActionModel> GetStaffAction(CommonParameter cp)
         {
+            Log.Trace(cp.TraceStart());
+
             // パラメータチェック
             if (Util.IsNullOrEmpty(cp.cdKaisya, true))
                 throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
             if (Util.IsNullOrEmpty(cp.cdTenpo, true))
                 throw new ArgumentException("Argment Err (AC9L30339 TenpoCd)");
 
-            // SCリスト取得
+            // SCリストステータス取得
             cp.TraceProgress(string.Format("GetScList GetStaffAction"));
             List<STAFF_ACTION_DTO> action = this.DbContext.scStaff.GetStaffAction(cp.cdKaisya, cp.cdTenpo);
 
             var list = new List<StaffActionModel>();
             DbUtil.SetDTOListValueFromDTOList<StaffActionModel, STAFF_ACTION_DTO>(list, action);
+            Log.Trace(cp.TraceProgress(string.Format("ScStatusList:{0}", list.Count)));
 
+            Log.Trace(cp.TraceEnd());
             return list;
         }
 
@@ -145,8 +151,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         /// <param name="cp"></param>
         /// <returns></returns>
-        public List<OutTimeModel> GetOutTimeList(CommonParameter cp)
+        public OutTimeScheduleModel GetOutTimeList(CommonParameter cp)
         {
+            Log.Trace(cp.TraceStart());
+
             // パラメータチェック
             if (Util.IsNullOrEmpty(cp.cdKaisya, true))
                 throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
@@ -157,27 +165,33 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             int intervalTime = (int)cp.GetDbSettingInt(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_RETURN_SET_INTERVAL);
 
             // SC戻り時間日付開始時間
-            string endTime_ = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_RETURN_TIME_END);
+            string endTimeStr = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_RETURN_TIME_END);
 
             // SC戻り時間日付期間
             string periodDate = cp.GetDbSettingVal(L3Constant.L03, L3Constant.CD_SETTING.SC_STAFF_RETURN_DATE);
 
-            // 10:30 ~ 20:00までの30分刻み
-            var basicTime = DateTime.Parse("10:30");
-            var endTime = DateTime.Parse(endTime_);
+            // endTimeまでのn分刻み
+            var basicTime = DateTime.Parse("10:00");
+            var endTime = DateTime.Parse(endTimeStr);
 
-            // 外出時戻り時間リスト
-            var outTimeList = new List<OutTimeModel>();
+            // 外出時戻り時間リスト(時刻)
+            var outTimeListHour = new List<OutTimeModel>();
 
             // 当日の戻り時間リスト
             while (basicTime <= endTime)
             {
-                var outTime = new OutTimeModel();
-                outTime.ModoriKb = "0";
-                outTime.ModoriTime = basicTime.ToShortTimeString();
-                outTimeList.Add(outTime);
+                if (basicTime > DateTime.Now)
+                {
+                    var outTime = new OutTimeModel();
+                    outTime.ModoriKb = "0";
+                    outTime.ModoriTime = basicTime.ToString("HH:mm");
+                    outTimeListHour.Add(outTime);
+                }
                 basicTime = basicTime.AddMinutes((Double)intervalTime);
             }
+
+            // 外出時戻り時間リスト(日付)
+            var outTimeListDate = new List<OutTimeModel>();
 
             // 翌日以降の戻り時間リスト
             for (int i = 0; i < int.Parse(periodDate); i+=1)
@@ -185,11 +199,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 var outTime = new OutTimeModel();
                 outTime.ModoriKb = "1";
                 basicTime = basicTime.AddDays(1);
-                outTime.ModoriTime = basicTime.ToString("M/d");
-                outTimeList.Add(outTime);
+                outTime.ModoriTime = basicTime.ToString("MM/dd");
+                outTimeListDate.Add(outTime);
             }
+            Log.Info(cp.TraceProgress(string.Format("HourList:{0}, DateList:{1}", outTimeListHour.Count, outTimeListDate.Count)));
 
-            return outTimeList;
+            Log.Trace(cp.TraceEnd());
+            return new OutTimeScheduleModel 
+            { 
+                OutTimeModelDate = outTimeListDate,
+                OutTimeModelHour = outTimeListHour
+            };
         }
         #endregion
 
@@ -297,6 +317,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns></returns>
         public int SetScStatus(CommonParameter cp, string SyainCd, string ActionKb, string ScModoriKb, string RetTime)
         {
+            Log.Trace(cp.TraceStart(string.Format("SyainCd:{0}, ActionKb:{1}, ScModoriKb:{2}, RetTime:{3}", SyainCd, ActionKb, ScModoriKb, RetTime)));
+
+            // パラメータチェック
+            if (Util.IsNullOrEmpty(cp.cdKaisya, true))
+                throw new ArgumentException("Argment Err (AC9L30339 KaisyaCd)");
+            if (Util.IsNullOrEmpty(cp.cdTenpo, true))
+                throw new ArgumentException("Argment Err (AC9L30339 TenpoCd)");
+            if (Util.IsNullOrEmpty(SyainCd))
+                throw new ArgumentException("Argment Err (AC9L30339 SyainCd)");
+
             // スケジュール更新
             StaffSchedule2T_DTO Schedule = new StaffSchedule2T_DTO(FUNC_ID, this.ServiceContext.UserId);
             Schedule.cdKaisya = cp.cdKaisya;
@@ -313,6 +343,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Schedule.dtScModori = null;
             }
             SetStaffSchedule(cp, Schedule);
+
+            Log.Trace(cp.TraceEnd());
             return (int)result.OK;
         }
 

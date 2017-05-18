@@ -690,15 +690,17 @@ var app = {
         /**
          * カギ、駐車エリアコード更新
          * @param {string} cdRtt      - 来店通知ID 
+         * @param {string} vclCd      - 車両ID
          * @param {number} updateClm  - 更新対象(0: 鍵区分, 1:駐車エリア)
          * @param {string} param      - 更新値
          * 
          */
-        UpdateVehicleData: function (cdRtt, updateClm, param) {
+        UpdateVehicleData: function (cdRtt, vclCd, updateClm, param) {
 
             var p = L3Common.post(L30341Model.Setting.Action.UpdateVehicleData,
                 {
                     rttId: cdRtt,
+                    vclCd: vclCd,
                     updateClm: updateClm,
                     param: param
                 });
@@ -780,8 +782,10 @@ var app = {
 
                 // 来店通知ID取得
                 var rttId = $(self).closest("tr").attr("rttid");
+                // 車両ID取得
+                var vclCd = $(self).closest("tr").attr("vclCd");
 
-                var d = L30341Biz.UpdateVehicleData(rttId, L30341Const.UPDATE_KEY, kbKey);
+                var d = L30341Biz.UpdateVehicleData(rttId, vclCd, L30341Const.UPDATE_KEY, kbKey);
 
                 d.done(function (ret) {
                     if (ret != 0) {
@@ -844,8 +848,10 @@ var app = {
 
                 // 来店通知ID取得
                 var rttId = $(self).closest("tr").attr("rttid");
+                // 車両ID取得
+                var vclCd = $(self).closest("tr").attr("vclCd");
 
-                var d = L30341Biz.UpdateVehicleData(rttId, 1, pAreaCd)
+                var d = L30341Biz.UpdateVehicleData(rttId, vclCd, L30341Const.UPDATE_PAERA, pAreaCd)
                 d.done(function (ret) {
                     if (ret != 0) {
                         // エラー処理
@@ -1087,6 +1093,7 @@ var app = {
                             L30341Biz.CheckSelectedRows();
                             L30341Biz.changeButtons();
                         }
+
                         // 処理中パネル非表示 
                         L3Common.LoadComplete();
                     });
@@ -1095,7 +1102,6 @@ var app = {
                         // エラー処理
                         Common.errorLog('退店処理API失敗');
                         L3Common.ErrDailog(L30341Model.ErrMsg[1] + ret);
-
                         // 処理中パネル非表示 
                         L3Common.LoadComplete();
                     });
@@ -1158,7 +1164,6 @@ var app = {
                 // エラー処理
                 Common.errorLog('退店処理API失敗');
                 L3Common.ErrDailog(L30341Model.ErrMsg[1] + response);
-
                 // 処理中パネル非表示 
                 L3Common.LoadComplete();
             });
@@ -1297,7 +1302,6 @@ var app = {
             Common.errorLog(msg); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg);
         }
-
     }
 })();
 

@@ -239,6 +239,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                                                                                         returnDate.ToString("yyyyMMdd"),
                                                                                         returnDate.ToString("HHmm"),
                                                                                         null, null);
+
+                if (ret == ReturnCode.SUCCESS.ToString()) 
+                {
+                    // コンテキスト再生成
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyRetuenTimeUpdate(FUNC_ID, CommonParam, rttId);
+                }
+
                 return Json(ret);
             }
             catch (Exception ex)
@@ -526,7 +534,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="param">更新値</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult UpdateVehicleData(decimal rttId, int updateClm, string param)
+        public ActionResult UpdateVehicleData(decimal rttId, decimal vclCd, int updateClm, string param)
         {
             Log.Trace(CommonParam.TraceStart("UpdateVehicleData"));
 
@@ -537,11 +545,38 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション処理の開始
                 this.Context.Start();
 
-                var ret = Context.SC9L30341.UpdateVehicleData(CommonParam, rttId, updateClm, param);
+                decimal rttCdL306T = Context.SC9L30341.SelectVehicleData(CommonParam, vclCd);
 
-                if (ret <= 0)
-                {
-                    throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                if (0 < Context.SC9L30341.SelectVehicleData(CommonParam, vclCd))
+                {   // 車両ステータスにデータが存在している場合（来店履歴有り）
+
+                    if (rttId == rttCdL306T)    // 受付が完了している場合
+                    {
+                        // ロケーション・カギのみを更新する
+                        var ret = Context.SC9L30341.UpdateVehicleData(CommonParam, rttId, updateClm, param);
+                        if (ret <= 0)
+                        {
+                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                        }
+                    }
+                    else    // 受付が完了していない場合
+                    {
+                        //// 車両ステータスを更新する
+                        var ret = Context.SC9L30341.ResetVehicleData(CommonParam, vclCd, rttId, updateClm, param);
+                        if (ret <= 0)
+                        {
+                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                        }
+                    }
+                }
+                else 
+                {   // 車両ステータスにデータが存在していない場合(初回来店時で、受付完了がされていない場合)
+                    var ret = Context.SC9L30341.InsertVehicleData(CommonParam, vclCd, rttId, updateClm, param);
+
+                    if (ret <= 0)
+                    {
+                        throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                    }
                 }
 
                 // コミット

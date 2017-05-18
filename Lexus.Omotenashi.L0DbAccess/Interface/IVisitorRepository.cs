@@ -171,6 +171,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int IsPAreaCd(string kaisyaCd, decimal vehicleId);
 
         /// <summary>
+        /// 初期ステータス登録　来店通知ID取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        decimal IsRttCd(string kaisyaCd, decimal vehicleId);
+
+        /// <summary>
         /// 初期ステータス登録　車両情報登録
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -191,6 +199,17 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="carWashDTO"></param>
         /// <returns></returns>
         int UpdateVehicleData(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, VehicleWashReservationDTO carWashDTO);
+
+        /// <summary>
+        /// 初期ステータス登録　車両情報部分更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <param name="carWashDTO"></param>
+        /// <returns></returns>
+        int UpdateVehicleDataPart(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, VehicleWashReservationDTO carWashDTO);
 
         /// <summary>
         /// 車両作業実績の作業実績Noの最大値を取得

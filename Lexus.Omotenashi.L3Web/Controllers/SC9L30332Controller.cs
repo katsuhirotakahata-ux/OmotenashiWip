@@ -339,6 +339,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             decimal rtt = 0;
             decimal chipno = 0;
+            WashWaitInfo washInfo = new WashWaitInfo();
+            washInfo.Result = (int)VehicleWashService.RetakeErr.Err;
 
             // SC紐づけフラグ
             bool ScClear = (flgTaiten == VISITOR_MOVE_OUT && chipType == L3Constant.DB.KB_RCHIP.PARENT);
@@ -370,7 +372,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         if (ScClear)
                         {
                             // 外出時洗車枠取り直し
-                            WashWaitInfo washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                            washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
+                            ret = washInfo.Result;
                         }
                     }
                 }
@@ -402,6 +405,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     // SC在店設定変更通知
                     Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+
+                    // 洗車ボード：3300
+                    // パラメータ作成
+                    if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
+                    {
+                        Dictionary<string, string> param = new Dictionary<string, string>();
+                        param.Add("TUTI", rttid);
+                        l0context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
+                    }
                 }
 
                 // 顧客情報更新通知
@@ -706,7 +718,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             List<ScStaffModel> staffList = new List<ScStaffModel>();
             List<StaffActionModel> actionList = new List<StaffActionModel>();
-            List<OutTimeModel> outTimeList = new List<OutTimeModel>();
+            OutTimeScheduleModel outTimeList = new OutTimeScheduleModel();
 
             try
             {
