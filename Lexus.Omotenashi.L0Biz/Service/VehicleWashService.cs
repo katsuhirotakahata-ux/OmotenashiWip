@@ -1606,10 +1606,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var commonProc = new Action(() =>
             {
                 // 洗車予約を確認する
-                if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, dto.CdRtt) == 1)
+                if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
                 {
-                    // 洗車予約をキャンセルする
-                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, canceldiv, dto.CdVcl, dto.CdYoyaku, dto.CdRtt);
+                    // 予約に紐づく洗車予約をキャンセルする
+                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
+                }
+                else if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl,  null, dto.CdRtt) == 1)
+                {
+                    // 来店に紐づく洗車予約をキャンセルする
+                    SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
                 }
 
                 // 洗車予約を登録する
@@ -1623,34 +1628,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 受付完了後の予約変更は計画変更とする
                 if (RESERV_SMB == div && chgDto.RecordCount != 0)
                 {
-                    if (chgDto.CdYoyaku != null)
-                    {
-                        commonProc();
+                    commonProc();
 
-                        // 車両作業実績をキャンセル前の予約と紐付ける
-                        DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
-                            setData.CdTenpo,
-                            setData.YoyakuId.Value,
-                            chgDto.DdWashPlan,
-                            chgDto.NoWash,
-                            setData.WashDate,
-                            setData.WashNo);
-                        // 車両ステータスをキャンセル前の予約と紐付ける
-                        DbContext.VehicleWash.UpdateVehicleStatus(setData.CdKaisya,
-                            setData.CdTenpo,
-                            setData.CdVcl,
-                            setData.WashDate,
-                            setData.WashNo);
+                    // 車両作業実績をキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateWorkActual(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.YoyakuId.Value,
+                        chgDto.DdWashPlan,
+                        chgDto.NoWash,
+                        setData.WashDate,
+                        setData.WashNo);
+                    // 車両ステータスをキャンセル前の予約と紐付ける
+                    DbContext.VehicleWash.UpdateVehicleStatus(setData.CdKaisya,
+                        setData.CdTenpo,
+                        setData.CdVcl,
+                        setData.WashDate,
+                        setData.WashNo);
 
-                        // 洗車計画変更log出力
-                        Log.Info(String.Format("SMB Yoyaku Change "));
-                    }
-                    else
-                    {
-                        Log.Error(string.Format("SMB Yoyaku Change Error param=[yoyaku:{0}, rtt:{1}]",
-                            setData.YoyakuId.ToStr(),
-                            setData.RttId.Value));
-                    }
+                    // 洗車計画変更log出力
+                    Log.Info(String.Format("SMB Yoyaku Change "));
                 }
                 else
                 {
