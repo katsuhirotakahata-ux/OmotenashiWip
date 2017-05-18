@@ -63,6 +63,9 @@ var L30333Const
     L30333 = {
         FUNC_ID: "SC9L30333",
 
+        /**
+         * 自動更新切り替え
+         */
         toggleAutoRefresh: function () {
             if (L30333Model._autoRefreshTimer == null) {
                 setInterval(function () {
@@ -80,6 +83,12 @@ var L30333Const
             }
         },
 
+        /**
+         * メモ入力ポップアップ表示
+         * @param {number} id - 来店通知ID
+         * @param {number} cstmr - 名義人顧客ID
+         * @param {number} vcl - 車両ID
+         */
         showMemoPopup: function(id, cstmr, vcl) {
             gPushQueue.StopMonitor()
             SC9L00248.Show(id, cstmr, vcl,
@@ -389,9 +398,17 @@ var L30333Const
                             L3Common.clampString(tag[0])
                         }
                     })
+                    // チップの並び替え
                     $('.area').each(function (index, element) {
-                        var a = L30333.getAreaCd($(element))
-                        L30333.sortLocalChip(a)
+                        var sel = $(element)
+                        var a = L30333.getAreaCd(sel)
+                        if (sel.data('disp-capa-mode') == '1') {
+                            var tableNo = sel.find('.table').data('table-id')
+                            L30333.sortLocalChip(a, tableNo)
+                        }
+                        else {
+                            L30333.sortLocalChip(a)
+                        }
                     })
                     // ドラッグイベント初期化
                     L30333.resetChipEvent($('.L30337-chip-wrap'))
@@ -427,9 +444,17 @@ var L30333Const
                             L3Common.clampString(tag[0])
                         }
                     })
+                    // チップの並び替え
                     $('.area').each(function (index, element) {
-                        var a = L30333.getAreaCd($(element))
-                        L30333.sortLocalChip(a)
+                        var sel = $(element)
+                        var a = L30333.getAreaCd(sel)
+                        if (sel.data('disp-capa-mode') == '1') {
+                            var tableNo = sel.find('.table').data('table-id')
+                            L30333.sortLocalChip(a, tableNo)
+                        }
+                        else {
+                            L30333.sortLocalChip(a)
+                        }
                     })
                     // ドラッグイベント初期化
                     L30333.resetChipEvent($('.L30337-chip-wrap'))
@@ -670,7 +695,7 @@ var L30333Const
                     else {
                         parentElm = L30333.getTableElement(areaCd, tableNo)
                     }
-                    var chip = parentElm.append(ret).find('.' + L30333Const.C_CLASS_CHIP)
+                    var chip = parentElm.append(ret).find('.L30337-chip-wrap')
                     L30333.resetChipEvent(chip)
                     L30333.sortLocalChip(areaCd, tableNo)
                 })
@@ -729,7 +754,7 @@ var L30333Const
 
             //chip.fadeOut(200, function() {
                 chip.detach().appendTo(newParent)
-                L30333.sortLocalChip(areaCd)
+                L30333.sortLocalChip(areaCd, tableNo)
             //    chip.fadeIn()
             //})
             
