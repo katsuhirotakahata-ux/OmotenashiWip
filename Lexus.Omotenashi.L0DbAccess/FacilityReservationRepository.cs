@@ -319,5 +319,79 @@ namespace Lexus.Omotenashi.L0DbAccess
             return 0;
         }
 
+        /// <summary>
+        /// 施設予約情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDd">予約日</param>
+        /// <param name="yoyakuCdList">予約IDリスト</param>
+        /// <returns>施設予約リスト</returns>
+        public DataTable GetReservationInfo(string cdKaisya, string cdTenpo, DateTime? yoyakuDd, decimal[] yoyakuCdList)
+        {
+
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" SELECT T2.CD_TAREA ");
+            sql.AppendLine(" ,T2.MJ_TABLENO ");
+            sql.AppendLine(" ,T3.CD_YOYAKU ");
+            sql.AppendLine(" ,T3.CD_RTT ");
+            sql.AppendLine(" ,T5.KN_OKYAKUSE ");
+            sql.AppendLine(" ,T5.KN_OKYAKUME ");
+            sql.AppendLine(" ,T5.KJ_OKYAKUM ");
+            sql.AppendLine(" ,T3.MJ_MOKUA ");
+            sql.AppendLine(" ,T1.DD_KAISI ");
+            sql.AppendLine(" ,T1.DT_KAISI ");
+            sql.AppendLine(" ,T1.DD_SYURYO ");
+            sql.AppendLine(" ,T1.DT_SYURYO ");
+            sql.AppendLine("   FROM TVWL111T T1 ");
+            sql.AppendLine("   INNER JOIN TVWL110M T2 ");
+            sql.AppendLine("     ON T1.CD_SISETU = T2.CD_SISETU ");
+            sql.AppendLine("   INNER JOIN TVWL101T T3 ");
+            sql.AppendLine("     ON T3.CD_YOYAKU = T1.CD_YOYAKU ");
+            sql.AppendLine("     AND T3.KB_DELETE <> :KB_DELETE ");
+            sql.AppendLine("   INNER JOIN TVWL013T T4 ");
+            sql.AppendLine("     ON T4.CD_VCL = T3.CD_VCL ");
+            sql.AppendLine("     AND T4.CD_CSTMR = T3.CD_CSTMR ");
+            sql.AppendLine("     AND T4.KB_ZOKUGARA = :KB_ZOKUGARA ");
+            sql.AppendLine("   INNER JOIN TVWL010T T5 ");
+            sql.AppendLine("     ON T5.CD_CSTMR = T4.CD_KANRENCSTMR ");
+            sql.AppendLine("  WHERE T2.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("    AND T2.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine("    AND T2.CD_TAREA IS NOT NULL ");
+            sql.AppendLine("    AND T2.MJ_TABLENO IS NOT NULL ");
+            if (yoyakuDd != null)
+            {
+                sql.AppendLine("    AND T1.DD_KAISI <= :DD_YOYAKU ");
+                sql.AppendLine("    AND T1.DD_SYURYO >= :DD_YOYAKU ");
+            }
+            if (yoyakuCdList != null && yoyakuCdList.Length > 0)
+            {
+                sql.AppendLine("    AND T3.CD_YOYAKU IN ( ");
+                sql.AppendLine(string.Join(",", yoyakuCdList));
+                sql.AppendLine(")");
+            }
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":KB_DELETE", L1Constant.TVWL110MConst.KB_DELETE.Delete);
+            command.Add(":KB_ZOKUGARA", L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal);
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            if (yoyakuDd != null)
+            {
+                string date = ((DateTime)yoyakuDd).ToString("yyyyMMdd");
+                command.Add(":DD_YOYAKU", date);
+            }
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
     }
 }

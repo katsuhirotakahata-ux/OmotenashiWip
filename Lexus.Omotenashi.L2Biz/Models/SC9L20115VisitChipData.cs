@@ -433,6 +433,24 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("KB_DAISYA")]
         public string KbDaisya { get; set; }
+
+        /// <summary>
+        /// 未来来店予定日
+        /// </summary>
+        [Column("DD_MIRAIYOTEI")]
+        public string DdMiraiYotei { get; set; }
+
+        /// <summary>
+        /// 未来来店予定時
+        /// </summary>
+        [Column("TM_MIRAIYOTEI")]
+        public string TmMiraiYotei { get; set; }
+
+        /// <summary>
+        /// 未来来店予定目的
+        /// </summary>
+        [Column("MJ_MIRAIYOTEI")]
+        public string MjMiraiYotei { get; set; }
         #endregion
     }
 }

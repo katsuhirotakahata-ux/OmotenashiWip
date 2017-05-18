@@ -20,7 +20,7 @@
         <input type="hidden" id="ControlKbn" value="@item.KbCtl"/>
 
         <!-- 左ボタンエリア -->
-        @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
+        @if (Model.dispAreaType == "00")
         {
           <div class="chip-reaction-red visitChipDelArea">
             <div class="chip-reaction-red-box01 stop">非表示</div>
@@ -221,30 +221,37 @@
         @*車両情報・予約情報エリア*@
         <ul class="visCarOrResvInfoArea">
           @{
-              var resvContents = string.Empty;
-              var resvContentsCss = string.Empty;
-              var resvState = string.Empty;
-              var pickUpTimeTitle = string.Empty;
-              var pickUpTime = string.Empty;
-              var resvMatiGaishutu = string.Empty;
+            var resvContents = string.Empty;
+            var resvContentsCss = string.Empty;
+            var resvState = string.Empty;
+            var pickUpTimeTitle = string.Empty;
+            var pickUpTime = string.Empty;
+            var resvMatiGaishutu = string.Empty;
+            var miraiYoyei = Model.GetFutureVisitInfo(item);
 
-              switch (item.KbCtl)
-              {
-                case "0":
+            switch (item.KbCtl)
+            {
+              case "0":
                 @:<!-- 予約なしの場合 -->
-                resvContents = string.IsNullOrEmpty(item.MjUmokuteki) ? "予約なし" : item.MjUmokuteki;
+                if (string.IsNullOrEmpty(miraiYoyei))
+                {
+                  resvContents = string.IsNullOrEmpty(item.MjUmokuteki) ? "予約なし" : item.MjUmokuteki;
+                }
+                else
+                {
+                  resvContents = miraiYoyei;
+                }
                 resvContentsCss = "fCYellow";
                 break;
-                case "1":
+              case "1":
                 @:<!-- 洗車来店の場合 -->
                 resvContents = item.MjUmokuteki;
                 resvContentsCss = "fCYellow";
                 break;
-                default:
-
+              default:
                 resvContents = item.MjUmokuteki;
                 resvState = item.MjKatudo;
-
+                
                 string[] cdMokutekiList = item.CdUmokutekiAll.Split(',');
                 if (cdMokutekiList != null && cdMokutekiList.Length > 0)
                 {
@@ -258,9 +265,9 @@
                     }
                   }
 
-                  string[] jogaiMokuteki = new string[] { L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive };
+                  string[] jogaiMokuteki = new string[] {L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive};
                   string[] mokuteki = cdMokutekiList.Except(jogaiMokuteki).ToArray();
-                  
+
                   @:<!-- 来店目的が「ﾗｳﾝｼﾞ利用」「商談」の以外場合のみ待ち外出区分を表示 -->
                   if (mokuteki != null && mokuteki.Length > 0)
                   {
@@ -329,7 +336,7 @@
           
         @*アイコンエリア*@
         <div class="chip-icons">
-          @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
+          @if (Model.dispAreaType != "10")
           {
             <div class="chip-icons-list">
               @if (item.FlgRyuui == "1")
@@ -369,7 +376,7 @@
         <!-- メインエリア -->
 
         <!-- 右ボタンエリア -->
-        @if (!L2Constant.TVWL225TConst.CD_UKEST.Delete.Equals(item.CdUkest))
+        @if (Model.dispAreaType == "00")
         {
           if (Model.IsEnableVisitPurposeNotSet == "1" || (Model.IsEnableVisitPurposeNotSet == "0" && item.KbCtl == "2"))
           {

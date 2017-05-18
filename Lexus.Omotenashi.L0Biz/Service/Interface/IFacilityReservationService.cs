@@ -50,5 +50,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>重複していなければ "OK" 。それ以外の場合はエラーメッセージ</returns>
         string CheckFacilityReservation(string cdKaisya, string cdTenpo, string cdMokuteki, FacilityReservationModel reserve, decimal cdRtt = 0);
+
+        /// <summary>
+        /// 施設予約情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDd">予約日</param>
+        /// <param name="yoyakuCdList">予約IDリスト</param>
+        /// <returns></returns>
+        List<ReservationInfoModel> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime? yoyakuDd, decimal[] yoyakuCdList);
     }
 }
