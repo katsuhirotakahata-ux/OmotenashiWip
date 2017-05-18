@@ -82,6 +82,49 @@ var SC9L30339;
 
         },
 
+        /**
+         * ダイアログ初期表示（指定無し許容）
+         * @param {String}   aTitle         - タイトル
+         * @param {string}   aDate          - 指定日付
+         * @param {string}   aTime          - 指定時間
+         * @param {String}   aLeftBtnWord   - 左ボタン文言
+         * @param {String}   aRightBtnWord  - 右ボタン文言
+         * @param {Function} aLeftCallBack  - 左ボタンコールバック関数
+         * @param {Function} aRightCallBack - 右ボタンコールバック関数
+         * @param {String}   aId            - ドラムロールID
+         * @param {Number}   aInterval      - 分の表示間隔
+         * @param {Number}   aDateRange     - 日付範囲（0:今日以降1年間、1:初期日時を中心に1年間）
+         * @param {Number}   aReadOnly      - 読取専用フラグ
+         */
+        openUnSelectTimeDialog: function (aTitle, aDate, aTime, aLeftBtnWord, aRightBtnWord,
+                                          aLeftCallBack, aRightCallBack, aId, aInterval, aDataRange, aReadOnly) {
+
+            //引数確認
+            var title = (aTitle) ? aTitle : "";                                         //タイトル
+
+            var targetDt = SC9L30339.convertDateTime(aDate, aTime);
+
+            var leftBtnWord = (aLeftBtnWord) ? aLeftBtnWord : "";                       //左ボタン文言
+            var rightBtnWord = (aRightBtnWord) ? aRightBtnWord : "";                    //右ボタン文言
+            var leftCallBack = (aLeftCallBack || typeof aLeftCallBack != "function")    //左ボタンコールバック関数
+                                ? aLeftCallBack : function () { return; };
+            var rightCallBack = (aRightCallBack || typeof aRightCallBack != "function")
+                                ? aRightCallBack : function () { return; };             //右ボタンコールバック関数
+            var id = (aId) ? aId : "drumroll";                                          //ドラムロールID
+            var interval = (aInterval) ? aInterval : 15                                 //分の表示間隔
+            var dataRange = (aDataRange) ? aDataRange : 0                               //日付範囲
+            var readOnly = (aReadOnly) ? aReadOnly : 0                                  //読み取り専用フラグ
+
+            //ダイアログに表示する要素を作成
+            SC9L30339.createDialogElm(id);
+
+            //ダイアログ表示
+            var dlg = SC9L30339.dispDialog(title, leftBtnWord, rightBtnWord, leftCallBack, rightCallBack);
+
+            //ドラムロール内容生成
+            //initDatetimeDrumrollWithUnspecified(id, SC9L30339.increaseNearTime(targetDt, interval), interval, dataRange, readOnly);
+            initDatetimeDrumroll(id, SC9L30339.increaseNearTime(targetDt, interval), interval, dataRange, readOnly);
+        },
 
         /**
          * ダイアログに表示する要素を作成.
@@ -188,7 +231,49 @@ var SC9L30339;
          */
         getDateTimeValue: function () {
             return new Date($(".ans input[type='hidden']").val());
-        }
+        },
+
+        /**
+         * ドラムで設定した値を取得する(指定無し許容)
+         * @return {object}   選択日時
+         */
+        getUnSelectDateTimeValue: function () {
+
+            //var dtUModori = $(".ans input[type='hidden']").val();
+
+            var date = new Date();
+            var formattedDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+
+            var obj = {
+                /**
+                 * 来店通知ID
+                 */
+                dt: formattedDate,
+                /**
+                  * 来店通知ID
+                  */
+                tm: "--:--",
+            }
+
+            return obj;
+        },
+
+        /**
+         * 時間を変換する
+         * @return {object}   選択日時
+         */
+        convertDateTime: function (date, time) {
+
+            if (L3Common.isNullOrEmpty(time)) {    // 時間が設定されているか
+
+                // 今まで通り
+            }
+            else {          // 時間が設定されていない場合
+                // 指定年月日+"--:--"で表示
+            }
+
+            return new Date();
+        },
 
     }
     
