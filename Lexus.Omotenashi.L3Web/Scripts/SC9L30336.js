@@ -36,7 +36,14 @@ var L30336 = {
             { selectTab: tabId })
         p.done(function (data) {
             $('.L30336-tab-holder').html(data)
+            L30336.loadMemo($('.L30336-memo').data('memo-disp'));
         })
+    },
+    
+    loadMemo: function (disp) {
+        if (disp != null && disp == 'True') {
+            $('.L30336-memo').css('display','');
+        }
     },
 
     /* メモ削除 */
