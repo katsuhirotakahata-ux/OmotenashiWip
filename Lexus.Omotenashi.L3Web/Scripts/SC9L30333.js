@@ -140,15 +140,22 @@ var L30333Const
             return $(L3Common.formatString('.area[data-area-id="{0}"] .table[data-table-id="{1}"]', areaCd, tableNo))
         },
 
+        /**
+         * 来店通知ID取得
+         */
         getRttID: function (selector) {
             return selector.data('id')
         },
 
+        /**
+         * チップNo取得
+         */
         getChipNo: function (selector) {
             return selector.data('chip-no')
         },
 
         /**
+         * 店内エリアコード取得
          * @param {jQuery} area - エリア要素
          */
         getAreaCd: function (area) {
@@ -158,6 +165,7 @@ var L30333Const
         },
 
         /**
+         * テーブルNo取得
          * @param {jQuery} tbl - エリアテーブル要素
          */
         getTableNo: function (tbl) {
@@ -166,12 +174,16 @@ var L30333Const
             return tbl.data('table-id')
         },
 
+        /**
+         */
         getButtonAreaCd: function (btn) {
             if (L3Common.isNullOrEmpty(btn))
                 return ''
             return btn.data('area-id')
         },
 
+        /**
+         */
         getButtonFloorCd: function (btn) {
             if (L3Common.isNullOrEmpty(btn))
                 return ''
@@ -198,6 +210,8 @@ var L30333Const
 
         /**
          * チップソート
+         * @param {string} areaCd - 店内エリアコード
+         * @param {string} tableNo - テーブルNo
          */
         sortLocalChip: function (areaCd, tableNo) {
             var root = null
@@ -264,6 +278,9 @@ var L30333Const
 
         /**
          * 警告表示切替
+         * @param {number} id - 来店通知ID
+         * @param {number} no - チップNo
+         * @param {number} state - 警告状態
          */
         setWarning: function (id, no, state) {
             L30337.setCheckWarning(id, no, parseInt(state) + 1)
@@ -271,7 +288,7 @@ var L30333Const
 
         /**
          * チップのイベントを初期化
-         * @param {'.L30337-chip-wrap'} wrap - チップ
+         * @param {jQuery.Element} wrap - チップ格納要素(L30337-chip-wrap)
          */
         resetChipEvent: function (wrap) {
             var chip = wrap.find('.L30337-divChip')
@@ -309,6 +326,7 @@ var L30333Const
 
         /**
          * 戻り時間入力ダイアログを表示
+         * @param {Date} defaultDispDateTime - 初期表示日時
          */
         openReturnTimeInputDlg: function (defaltDispDateTime) {
             var p = new $.Deferred()
@@ -333,6 +351,8 @@ var L30333Const
 
         /**
          * 同伴者リスト取得
+         * @param {number} id - 来店通知ID
+         * @param {number} no - チップNo
          */
         getCompanionView: function (id, no) {
             var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_COMPANION_DATA,
@@ -429,6 +449,7 @@ var L30333Const
 
         /**
          * 来店単位情報取得
+         * @param {number} rttId
          */
         loadVisitorGroup: function (rttId) {
             var p = new $.Deferred();
@@ -447,7 +468,7 @@ var L30333Const
                         if (chip.length > 0) {
                             chip[0].outerHTML = element.outerHTML
                         }
-                        var tag = $(element).find('.L30337-tag > p')
+                        var tag = L30333.getChipElement(attr.id, attr.chipNo).find('.L30337-tag > p')
                         if (tag.length > 0) {
                             L3Common.clampString(tag[0])
                         }
@@ -475,6 +496,7 @@ var L30333Const
 
         /**
          * ドラッグイベント設定
+         * @param {jQuery.Element} selector - チップ本体要素(L30337-divChip)
          */
         setDraggable: function (selector) {
             selector.draggable({
@@ -498,6 +520,8 @@ var L30333Const
 
         /**
          * チップドラッグイベントハンドラ
+         * @param {jQuery.Event} event
+         * @param {jQuery.UIHelper} ui
          */
         onChipDrop: function (event, ui) {
             var chip = $(event.target)
@@ -553,6 +577,7 @@ var L30333Const
 
         /**
          * チップのドロップイベント追加
+         * @param {jQuery.Element} chip - チップ本体要素(L30337-divChip)
          */
         setDroppable: function(chip) {
             $(chip).droppable({
@@ -573,6 +598,7 @@ var L30333Const
 
         /**
          * ポップアップを閉じる
+         * @param {string} areaCd - 店内エリアコード
          */
         closePopup: function (areaCd) {
             var area = L30333.getAreaElement(areaCd).find('.L30337-divChip')
@@ -779,6 +805,13 @@ var L30333Const
          * チップ移動(フロア)
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
+         * @param {string} floorCd - フロアコード
+         * @param {string} areaCd - 店内エリアコード
+         * @param {string} fromArea - 移動元店内エリアコード
+         * @param {string} fromTable - 移動元テーブル
+         * @param {string} chipType - チップ種別
+         * @param {string} btnKb - ボタン種別
+         * @param {Date} outTime - 戻り時間
          */
         moveFloor: function (rttId, chipNo, floorCd, areaCd, fromArea, fromTable, chipType, btnKb, outTime) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_FLOOR,
@@ -801,7 +834,8 @@ var L30333Const
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
          * @param {string} areaCd - エリアコード
-         * @param {string} tableNo - テーブルNo
+         * @param {string} fromArea - 移動元エリアコード
+         * @param {string} fromTable - テーブルNo
          */
         moveArea: function (rttId, chipNo, areaCd, fromArea, fromTable) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_AREA,
@@ -927,6 +961,7 @@ var L30333Const
         
         /**
          * 無料洗車情報取得
+         * @param {number} id - 来店通知ID
          */
         getFreeWash: function (id) {
             var p = L3Common.post(L30333Model.Setting.Action.GET_FREE_WASH,
@@ -938,6 +973,7 @@ var L30333Const
 
         /**
          * 洗車キャンセル
+         * @param {number} washNo - 洗車No
          */
         cancelWash: function (washNo) {
             var p = L3Common.post(L30333Model.Setting.Action.CANCEL_WASH,
@@ -947,7 +983,13 @@ var L30333Const
             return p
         },
 
-        /* 退店 */
+        /**
+         * 退店
+         * @param {number} id - 来店通知ID
+         * @param {number} no - チップNo
+         * @param {number} cstmr - 顧客ID
+         * @param {string} chipType - チップ種別
+         */
         registOutside: function (id, no, cstmr, chipType) {
             return L3Common.post(L30333Model.Setting.Action.REGIST_OUTSIDE,
                 {
@@ -1192,6 +1234,7 @@ $(function () {
         }
     }
 
+    // 同伴者リスト表示イベントハンドラ設定
     L30337.CompanionView = function (attr) {
         var d = new $.Deferred()
         var p = L30333.getCompanionView(attr.id, attr.chipNo)
