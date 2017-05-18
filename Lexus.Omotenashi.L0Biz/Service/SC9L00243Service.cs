@@ -236,6 +236,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
                         detail.SyameiList = syameiList;
                     }
+                    
+                    // 施設予約情報を取得
+                    if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive ||
+                        detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery ||
+                        detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
+                    {
+                        detail.FacilityReservationList = this.ServiceContext.FacilityReservationService
+                            .GetFacilityReservationList(detail.CdUmokuteki, GetTableRowDataDecimal(row, "CD_YOYAKU"), rttCd);
+
+                        foreach (FacilityReservationModel model in detail.FacilityReservationList)
+                        {
+
+                        }
+                    }
                     detailList.Add(detail);
                 }
                 reservation.IsWaitOutView = waitOutViewFlg;
@@ -269,6 +283,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (row[column] != null)
             {
                 result = row[column].ToString();
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// データを取得する
+        /// </summary>
+        /// <param name="row">DataRow</param>
+        /// <param name="column">項目名</param>
+        /// <returns>値（nullの場合は0）</returns>
+        private decimal GetTableRowDataDecimal(DataRow row, string column)
+        {
+            decimal result = 0;
+
+            if (row[column] != null)
+            {
+                Decimal.TryParse(row[column].ToString(), out result);
             }
 
             return result;
