@@ -64,6 +64,8 @@
     <Compile Include="Models\CustomerDetailsCautionModel.cs" />
     <Compile Include="Models\CustomerDetailsECareListModel.cs" />
     <Compile Include="Models\CustomerDetailsECareModel.cs" />
+    <Compile Include="Models\FacilityModel.cs" />
+    <Compile Include="Models\FacilityReservationModel.cs" />
     <Compile Include="Models\GoyomeiListModel.cs" />
     <Compile Include="Models\GoyomeiModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonAnniversaryModel.cs" />
@@ -144,9 +146,11 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />
+    <Compile Include="Service\FacilityReservationService.cs" />
     <Compile Include="Service\GetCustomerDisplayNameService.cs" />
     <Compile Include="Service\GoyomeiService.cs" />
     <Compile Include="Service\Interface\ICautionService.cs" />
+    <Compile Include="Service\Interface\IFacilityReservationService.cs" />
     <Compile Include="Service\Interface\IGetCustomerDisplayNameService.cs" />
     <Compile Include="Service\Interface\IKeyTagLabelService.cs" />
     <Compile Include="Service\Interface\IReservationService.cs" />

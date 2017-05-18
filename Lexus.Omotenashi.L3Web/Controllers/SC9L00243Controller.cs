@@ -345,6 +345,37 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// ヘッダー再描画処理
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public ActionResult ReloadHeader(decimal cdRtt)
+        {
+            try
+            {
+                var watch = Stopwatch.StartNew();
+
+                string param = string.Format("()");
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+
+                // 詳細共通ヘッダー作成処理
+                this.Model.DetailCommonHeader = l0Context.DetailCommonHeaderService.LoadDetailCommonHeaderInfo(null, cdRtt, null, null, UserInfo.CdSyozoTen);
+
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+                return PartialView("_OC9L00229", this.Model.DetailCommonHeader);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
         /// データを読み込みます。
         /// </summary>
         /// <param name="cstmrCd">顧客ID</param>

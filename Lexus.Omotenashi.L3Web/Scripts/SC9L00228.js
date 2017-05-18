@@ -219,6 +219,28 @@ SC9L00228.hideLoading = function() {
 };
 
 /**
+ * 親のローディングアイコン表示
+ */
+SC9L00228.showParentLoading = function () {
+  if ($('#divLoadingIcon', parent.document).html()) {
+    $('#divLoadingIcon', parent.document).show();
+  } else if ($('#SC9L20115_Loading', parent.document).html()) {
+    $('#SC9L20115_Loading', parent.document).show();
+  } else {
+    $('#divLoadingIcon').show();
+  }
+};
+
+/**
+ * 親のローディングアイコン非表示
+ */
+SC9L00228.hideParentLoading = function () {
+  $('#divLoadingIcon', parent.document).hide();
+  $('#SC9L20115_Loading', parent.document).hide();
+  $('#divLoadingIcon').hide();
+};
+
+/**
  * SMB予約（サービス）の来店目的コード
  */
 SC9L00228.SMB_CD = '10';
@@ -464,6 +486,10 @@ SC9L00228.setData = function(data) {
   panel.show();
   SC9L00228.initDataOpportunity(data.CatNameList);
   panel.hide();
+
+  SC9L00228.initDataTestdrive(data);
+  SC9L00228.initDataDeliverycar(data);
+  SC9L00228.initDataLuse(data);
 
   SC9L00228.setPurposeData(data.PurposeList);
 };
@@ -726,8 +752,14 @@ SC9L00228.changeRaitenDateTime = function() {
   if (SC9L00228.rttCd == 0) {
     var visitDate = $('#visitdatetime-value').val();
     visitDate = visitDate.substr(0, 4) + visitDate.substr(5, 2) + visitDate.substr(8, 2);
+    var raitenDate = SC9L00228.raitenDateTime;
+    raitenDate = SC9L00228.raitenDateTime.getFullYear() + ('0' + (SC9L00228.raitenDateTime.getMonth() + 1)).substr(-2) + ('0' + SC9L00228.raitenDateTime.getDate()).substr(-2);
     if (OC9L00229 && typeof (OC9L00229.updateBirthdayMark) == 'function') {
       OC9L00229.updateBirthdayMark(visitDate);
+    }
+    if (visitDate != raitenDate) {
+      SC9L00228.raitenDateTime = new Date($('#visitdatetime-value').val());
+      SC9L00228.loadAllFacilityReservation(SC9L00228.raitenDateTime);
     }
   }
 };
@@ -1368,9 +1400,9 @@ SC9L00228.getPurposeDataSMB = function() {
 SC9L00228.initDataOpportunity = function (data) {
     var carNameInfoDivs = "";
     var carName = "";
-    var initInfo = "<li><div>指定なし</div></li>"
+    var initInfo = "<li><div>指定なし</div></li>";
     var carData = eval(data);
-    var count = 1;
+    var count = 0;
     for (var i in carData) {
         if (carData[i].carName != carName) {
             carNameInfoDivs = carNameInfoDivs + "<li><div>" + carData[i].carName + "</div></li>";
@@ -1385,7 +1417,8 @@ SC9L00228.initDataOpportunity = function (data) {
     if (count > 5) {
         $('.carNameInfo').flickEndless({
             vertical: true,
-            useCssTansform: false
+            useCssTansform: false,
+            increment: 2
         });
     }
 
@@ -1407,7 +1440,7 @@ SC9L00228.initDataOpportunity = function (data) {
         $('.carGrade').html("");
         $('.carGrade').html("<div class='carGradeInfo'><ul></ul></div>");
 
-        $('.carColorInfo ul').html(initInfo);
+        $('.carColorInfo ul').html("<li class='selected'><div>指定なし</div></li>");
 
         carName = $(this).text();
         carGradeInfoDivs = "<li class='selected'><div>指定なし</div></li>";
@@ -1428,19 +1461,19 @@ SC9L00228.initDataOpportunity = function (data) {
             if (count > 5) {
                 $('.carGradeInfo').flickEndless({
                     vertical: true,
-                    useCssTansform: false
+                    useCssTansform: false,
+                    increment:2
             });
             }
         }
 
-        $("#opportunity-addBtn").prop('disabled', true);
+        $("#opportunity-addBtn").prop('disabled', false);
 
         $(".carGrade ul li").click(function () {
             SC9L00228.liClick($(this));
         });
         $(".carColor ul li").click(function () {
             SC9L00228.liClick($(this));
-            $("#opportunity-addBtn").prop('disabled', false);
         });
 
         $(".carGrade ul li").click(function () {
@@ -1459,7 +1492,7 @@ SC9L00228.initDataOpportunity = function (data) {
                 var count = 1;
                 for (var i in carData) {
                     if (carData[i].carName == carName && carData[i].carGrade == carGrade && carData[i].carColor != carColor) {
-                        carColorInfoDivs = carColorInfoDivs + "<li><div>" + carData[i].carColor + "<div/></li>";
+                        carColorInfoDivs = carColorInfoDivs + "<li><div>" + carData[i].carColor + "</div></li>";
                         carColor = carData[i].carColor;
                         count++;
                     }
@@ -1470,7 +1503,8 @@ SC9L00228.initDataOpportunity = function (data) {
                 if (count > 5) {
                     $('.carColorInfo').flickEndless({
                         vertical: true,
-                        useCssTansform: false
+                        useCssTansform: false,
+                        increment: 2
                     });
                 }
             }
@@ -1479,11 +1513,8 @@ SC9L00228.initDataOpportunity = function (data) {
 
             $(".carColor ul li").click(function () {
                 SC9L00228.liClick($(this));
-                //$("#opportunity-addBtn").prop('disabled', false);
             });
         });
-
-        $(".carGrade ul li.selected").click();
 
     });
 };
@@ -1491,7 +1522,7 @@ SC9L00228.initDataOpportunity = function (data) {
 /**
  * 商談のデータを消去します。
  */
-SC9L00228.clearPurposeDataOpportunity = function (data) {
+SC9L00228.clearPurposeDataOpportunity = function () {
     $('.carNameInfo li,.carGradeInfo li,.carColorInfo li').removeClass("selected");
     $(".opportunity-panel .infoCar table").html("");
     $("#opportunity-addBtn").prop('disabled', true);
@@ -1551,10 +1582,14 @@ SC9L00228.isInputedPurposeDataOpportunity = function() {
 };
 
 SC9L00228.liClick = function (obj) {
+    var ObjText = $(obj).children("div").text();
     $(obj).parent().children("li").each(function () {
-        $(this).removeClass("selected");
+        if ($(this).children("div").text() == ObjText) {
+            $(this).addClass("selected");
+        } else {
+            $(this).removeClass("selected");
+        }
     });
-    $(obj).addClass("selected");
 }
 
 SC9L00228.opportunityAddBtnClick = function () {
@@ -1576,10 +1611,53 @@ function deleteTr(obj) {
 // ========================================================
 
 /**
+ * 試乗車リスト
+ */
+SC9L00228.TestCarList = new Array();
+
+/**
+ * 編集中の試乗車予約リスト
+ */
+SC9L00228.TestCarReservationList = new Array();
+
+/**
+ * 編集中以外の試乗車予約リスト
+ */
+SC9L00228.TestCarOtherReservationList = new Array();
+
+/**
+ * 試乗の初期化を行います。
+ */
+SC9L00228.initDataTestdrive = function(data) {
+  if (data.TestCarList) {
+    SC9L00228.TestCarList = data.TestCarList;
+  }
+  if (data.TestCarReservationList) {
+    SC9L00228.TestCarOtherReservationList = data.TestCarReservationList;
+  }
+};
+
+/**
+ * 試乗ボックスの初期化を行います。
+ */
+SC9L00228.initDataTestdriveBox = function(date) {
+  initFacilityReservationBox('testdrive-facility', date, SC9L00228.TestCarList, SC9L00228.TestCarReservationList, SC9L00228.TestCarOtherReservationList, SC9L00228.loadPurposeDataTestdrive, SC9L00228.checkPurposeDataTestdrive);
+};
+
+/**
+ * 試乗車リストを読み込みます。
+ */
+SC9L00228.loadPurposeDataTestdrive = function(date) {
+  SC9L00228.loadFacilityReservation(date, SC9L00228.TESTDRIVE_CD);
+};
+
+/**
  * 試乗のデータを消去します。
  */
 SC9L00228.clearPurposeDataTestdrive = function() {
-  $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val('');
+  SC9L00228.TestCarReservationList = new Array();
+
+  SC9L00228.initDataTestdriveBox(SC9L00228.raitenDateTime);
 };
 
 /**
@@ -1587,7 +1665,11 @@ SC9L00228.clearPurposeDataTestdrive = function() {
  * @param {Object} data - 試乗データ
  */
 SC9L00228.setPurposeDataTestdrive = function(data) {
-  $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val(data.MjMem);
+  if (data.FacilityReservationList) {
+    SC9L00228.TestCarReservationList = data.FacilityReservationList;
+  }
+
+  SC9L00228.initDataTestdriveBox(SC9L00228.raitenDateTime);
 };
 
 /**
@@ -1599,9 +1681,62 @@ SC9L00228.getPurposeDataTestdrive = function() {
   data.CdMokuteki = SC9L00228.TESTDRIVE_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
-  data.MjMem = $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val();
   data.KbMatigaisyutu = '1'
+  data.FacilityReservationList = SC9L00228.TestCarReservationList;
   return data;
+};
+
+/**
+ * 試乗車予約が重複しているか確認します。
+ */
+SC9L00228.checkPurposeDataTestdrive = function(date, index, facilityId, kaisiDd, kaisiTm, syuryoDd, syuryoTm) {
+  $.ajax({
+    type: 'POST',
+    url: SC9L00228.controllerPath + '/CheckFacilityReservation',
+    data: {
+      'kaisyaCd': SC9L00228.kaisyaCd,
+      'tenpoCd': SC9L00228.tenpoCd,
+      'yoyakuId': SC9L00228.yoyakuId,
+      'mokutekiCd': SC9L00228.TESTDRIVE_CD,
+      'facilityId': facilityId,
+      'kaisiDd': kaisiDd,
+      'kaisiTm': kaisiTm,
+      'syuryoDd': syuryoDd,
+      'syuryoTm': syuryoTm,
+      'rttCd': SC9L00228.rttCd,
+    },
+    success: function(data) {
+      if (data == 'OK') {
+        // リスト更新
+        if (index == null) {
+          var data = new Object();
+          data.YoyakuId = 0;
+          data.FacilityId = facilityId;
+          data.DdKaisi = kaisiDd;
+          data.TmKaisi = kaisiTm;
+          data.DdSyuryo = syuryoDd;
+          data.TmSyuryo = syuryoTm;
+          SC9L00228.TestCarReservationList.push(data);
+        } else {
+          SC9L00228.TestCarReservationList[index].DdKaisi = kaisiDd;
+          SC9L00228.TestCarReservationList[index].TmKaisi = kaisiTm;
+          SC9L00228.TestCarReservationList[index].DdSyuryo = syuryoDd;
+          SC9L00228.TestCarReservationList[index].TmSyuryo = syuryoTm;
+        }
+        // 表示更新
+        SC9L00228.initDataTestdriveBox(date);
+        $('#pop-facility').hide();
+        $('#overlay').hide();
+      } else {
+        alert(data);
+      }
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      SC9L00228.confirmDialog('確認に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
 };
 
 /**
@@ -1609,8 +1744,8 @@ SC9L00228.getPurposeDataTestdrive = function() {
  * @return {boolean} データが入力されている場合は true
  */
 SC9L00228.isInputedPurposeDataTestdrive = function() {
-  // メモ入力判定
-  if ($('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val()) {
+  // 試乗車予約入力判定
+  if (SC9L00228.TestCarReservationList.length) {
     return true;
   }
   return false;
@@ -1621,10 +1756,54 @@ SC9L00228.isInputedPurposeDataTestdrive = function() {
 // ========================================================
 
 /**
+ * 納車ルームリスト
+ */
+SC9L00228.DeliveryCarRoomList = new Array();
+
+/**
+ * 編集中の納車ルーム予約リスト
+ */
+SC9L00228.DeliveryCarRoomReservationList = new Array();
+
+/**
+ * 編集中以外の納車ルーム予約リスト
+ */
+SC9L00228.DeliveryCarRoomOtherReservationList = new Array();
+
+/**
+ * 納車の初期化を行います。
+ */
+SC9L00228.initDataDeliverycar = function(data) {
+  if (data.DeliveryCarRoomList) {
+    SC9L00228.DeliveryCarRoomList = data.DeliveryCarRoomList;
+  }
+  if (data.DeliveryCarRoomReservationList) {
+    SC9L00228.DeliveryCarRoomOtherReservationList = data.DeliveryCarRoomReservationList;
+  }
+};
+
+/**
+ * 納車ボックスの初期化を行います。
+ */
+SC9L00228.initDataDeliverycarBox = function(date) {
+  initFacilityReservationBox('deliverycar-facility', date, SC9L00228.DeliveryCarRoomList, SC9L00228.DeliveryCarRoomReservationList, SC9L00228.DeliveryCarRoomOtherReservationList, SC9L00228.loadPurposeDataDeliverycar, SC9L00228.checkPurposeDataDeliverycar);
+};
+
+/**
+ * 納車ルームリストを取得します。
+ */
+SC9L00228.loadPurposeDataDeliverycar = function(date) {
+  SC9L00228.loadFacilityReservation(date, SC9L00228.DELIVERYCAR_CD);
+};
+
+/**
  * 納車のデータを消去します。
  */
 SC9L00228.clearPurposeDataDeliverycar = function() {
-  $('#' + SC9L00228.DELIVERYCAR_CLASS + '-memo').val('');
+  SC9L00228.DeliveryCarRoomReservationList = new Array();
+
+  SC9L00228.initDataDeliverycarBox(SC9L00228.raitenDateTime);
+
   if (SC9L00228.rttCd > 0) {
       SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.matiGaisyutu);
       SC9L00228.setReturnDateTime(SC9L00228.DELIVERYCAR_CLASS, SC9L00228.modoriDd, SC9L00228.modoriTm);
@@ -1636,7 +1815,12 @@ SC9L00228.clearPurposeDataDeliverycar = function() {
  * @param {Object} data - 納車データ
  */
 SC9L00228.setPurposeDataDeliverycar = function(data) {
-  $('#' + SC9L00228.DELIVERYCAR_CLASS + '-memo').val(data.MjMem);
+  if (data.FacilityReservationList) {
+    SC9L00228.DeliveryCarRoomReservationList = data.FacilityReservationList;
+  }
+
+  SC9L00228.initDataDeliverycarBox(SC9L00228.raitenDateTime);
+
   if (SC9L00228.rttCd > 0) {
       SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
       SC9L00228.setMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS, data.KbMatigaisyutu);
@@ -1664,7 +1848,6 @@ SC9L00228.getPurposeDataDeliverycar = function() {
   data.CdMokuteki = SC9L00228.DELIVERYCAR_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.DELIVERYCAR_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.DELIVERYCAR_CD);
-  data.MjMem = $('#' + SC9L00228.DELIVERYCAR_CLASS + '-memo').val();
   if (SC9L00228.rttCd > 0) {
     data.KbMatigaisyutu = SC9L00228.getMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS);
     if (data.KbMatigaisyutu == '2') {
@@ -1672,7 +1855,61 @@ SC9L00228.getPurposeDataDeliverycar = function() {
       data.TmModori = SC9L00228.getReturnTime(SC9L00228.DELIVERYCAR_CLASS);
     }
   }
+  data.FacilityReservationList = SC9L00228.DeliveryCarRoomReservationList;
   return data;
+};
+
+/**
+ * 納車予約が重複しているか確認します。
+ */
+SC9L00228.checkPurposeDataDeliverycar = function(date, index, facilityId, kaisiDd, kaisiTm, syuryoDd, syuryoTm) {
+  $.ajax({
+    type: 'POST',
+    url: SC9L00228.controllerPath + '/CheckFacilityReservation',
+    data: {
+      'kaisyaCd': SC9L00228.kaisyaCd,
+      'tenpoCd': SC9L00228.tenpoCd,
+      'yoyakuId': SC9L00228.yoyakuId,
+      'mokutekiCd': SC9L00228.DELIVERYCAR_CD,
+      'facilityId': facilityId,
+      'kaisiDd': kaisiDd,
+      'kaisiTm': kaisiTm,
+      'syuryoDd': syuryoDd,
+      'syuryoTm': syuryoTm,
+      'rttCd': SC9L00228.rttCd,
+    },
+    success: function(data) {
+      if (data == 'OK') {
+        // リスト更新
+        if (index == null) {
+          var data = new Object();
+          data.YoyakuId = 0;
+          data.FacilityId = facilityId;
+          data.DdKaisi = kaisiDd;
+          data.TmKaisi = kaisiTm;
+          data.DdSyuryo = syuryoDd;
+          data.TmSyuryo = syuryoTm;
+          SC9L00228.DeliveryCarRoomReservationList.push(data);
+        } else {
+          SC9L00228.DeliveryCarRoomReservationList[index].DdKaisi = kaisiDd;
+          SC9L00228.DeliveryCarRoomReservationList[index].TmKaisi = kaisiTm;
+          SC9L00228.DeliveryCarRoomReservationList[index].DdSyuryo = syuryoDd;
+          SC9L00228.DeliveryCarRoomReservationList[index].TmSyuryo = syuryoTm;
+        }
+        // 表示更新
+        SC9L00228.initDataDeliverycarBox(date);
+        $('#pop-facility').hide();
+        $('#overlay').hide();
+      } else {
+        alert(data);
+      }
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      SC9L00228.confirmDialog('確認に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
 };
 
 /**
@@ -1680,14 +1917,14 @@ SC9L00228.getPurposeDataDeliverycar = function() {
  * @return {boolean} データが入力されている場合は true
  */
 SC9L00228.isInputedPurposeDataDeliverycar = function() {
-  // メモ入力判定
-  if ($('#' + SC9L00228.DELIVERYCAR_CLASS + '-memo').val()) {
-    return true;
-  }
   if (SC9L00228.rttCd > 0) {
     if (SC9L00228.getMatiGaisyutu(SC9L00228.DELIVERYCAR_CLASS)) {
       return true;
     }
+  }
+  // 納車予約入力判定
+  if (SC9L00228.DeliveryCarRoomReservationList.length) {
+    return true;
   }
   return false;
 };
@@ -1863,10 +2100,53 @@ SC9L00228.cancelCarWashReservation = function () {
 // ========================================================
 
 /**
+ * ラウンジリスト
+ */
+SC9L00228.LoungeList = new Array();
+
+/**
+ * 編集中のラウンジ予約リスト
+ */
+SC9L00228.LoungeReservationList = new Array();
+
+/**
+ * 編集中以外のラウンジ予約リスト
+ */
+SC9L00228.LoungeOtherReservationList = new Array();
+
+/**
+ * L利用の初期化を行います。
+ */
+SC9L00228.initDataLuse = function(data) {
+  if (data.LoungeList) {
+    SC9L00228.LoungeList = data.LoungeList;
+  }
+  if (data.LoungeReservationList) {
+    SC9L00228.LoungeOtherReservationList = data.LoungeReservationList;
+  }
+};
+
+/**
+ * L利用ボックスの初期化を行います。
+ */
+SC9L00228.initDataLuseBox = function(date) {
+  initFacilityReservationBox('luse-facility', date, SC9L00228.LoungeList, SC9L00228.LoungeReservationList, SC9L00228.LoungeOtherReservationList, SC9L00228.loadPurposeDataLuse, SC9L00228.checkPurposeDataLuse);
+};
+
+/**
+ * ラウンジリストを取得します。
+ */
+SC9L00228.loadPurposeDataLuse = function(date) {
+  SC9L00228.loadFacilityReservation(date, SC9L00228.LUSE_CD);
+};
+
+/**
  * L利用のデータを消去します。
  */
 SC9L00228.clearPurposeDataLuse = function() {
-  $('#' + SC9L00228.LUSE_CLASS + '-memo').val('');
+  SC9L00228.LoungeReservationList = new Array();
+
+  SC9L00228.initDataLuseBox(SC9L00228.raitenDateTime);
 };
 
 /**
@@ -1874,7 +2154,11 @@ SC9L00228.clearPurposeDataLuse = function() {
  * @param {Object} data - L利用データ
  */
 SC9L00228.setPurposeDataLuse = function(data) {
-  $('#' + SC9L00228.LUSE_CLASS + '-memo').val(data.MjMem);
+  if (data.FacilityReservationList) {
+    SC9L00228.LoungeReservationList = data.FacilityReservationList;
+  }
+
+  SC9L00228.initDataLuseBox(SC9L00228.raitenDateTime);
 };
 
 /**
@@ -1886,9 +2170,62 @@ SC9L00228.getPurposeDataLuse = function() {
   data.CdMokuteki = SC9L00228.LUSE_CD;
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.LUSE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.LUSE_CD);
-  data.MjMem = $('#' + SC9L00228.LUSE_CLASS + '-memo').val();
   data.KbMatigaisyutu = '1'
+  data.FacilityReservationList = SC9L00228.LoungeReservationList;
   return data;
+};
+
+/**
+ * ラウンジ予約が重複しているか確認します。
+ */
+SC9L00228.checkPurposeDataLuse = function(date, index, facilityId, kaisiDd, kaisiTm, syuryoDd, syuryoTm) {
+  $.ajax({
+    type: 'POST',
+    url: SC9L00228.controllerPath + '/CheckFacilityReservation',
+    data: {
+      'kaisyaCd': SC9L00228.kaisyaCd,
+      'tenpoCd': SC9L00228.tenpoCd,
+      'yoyakuId': SC9L00228.yoyakuId,
+      'mokutekiCd': SC9L00228.LUSE_CD,
+      'facilityId': facilityId,
+      'kaisiDd': kaisiDd,
+      'kaisiTm': kaisiTm,
+      'syuryoDd': syuryoDd,
+      'syuryoTm': syuryoTm,
+      'rttCd': SC9L00228.rttCd,
+    },
+    success: function(data) {
+      if (data == 'OK') {
+        // リスト更新
+        if (index == null) {
+          var data = new Object();
+          data.YoyakuId = 0;
+          data.FacilityId = facilityId;
+          data.DdKaisi = kaisiDd;
+          data.TmKaisi = kaisiTm;
+          data.DdSyuryo = syuryoDd;
+          data.TmSyuryo = syuryoTm;
+          SC9L00228.LoungeReservationList.push(data);
+        } else {
+          SC9L00228.LoungeReservationList[index].DdKaisi = kaisiDd;
+          SC9L00228.LoungeReservationList[index].TmKaisi = kaisiTm;
+          SC9L00228.LoungeReservationList[index].DdSyuryo = syuryoDd;
+          SC9L00228.LoungeReservationList[index].TmSyuryo = syuryoTm;
+        }
+        // 表示更新
+        SC9L00228.initDataLuseBox(date);
+        $('#pop-facility').hide();
+        $('#overlay').hide();
+      } else {
+        alert(data);
+      }
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      SC9L00228.confirmDialog('確認に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
 };
 
 /**
@@ -1896,8 +2233,8 @@ SC9L00228.getPurposeDataLuse = function() {
  * @return {boolean} データが入力されている場合は true
  */
 SC9L00228.isInputedPurposeDataLuse = function() {
-  // メモ入力判定
-  if ($('#' + SC9L00228.LUSE_CLASS + '-memo').val()) {
+  // ラウンジ予約入力判定
+  if (SC9L00228.LoungeReservationList.length) {
     return true;
   }
   return false;
@@ -2216,6 +2553,82 @@ SC9L00228.addInfoRow = function(table, title, text, titleClass, textClass) {
   tr.append(td);
 
   table.append(tr);
+};
+
+/**
+ * 施設予約ボックスを初期化します。
+ */
+SC9L00228.initFacilityReservationBox = function(id, facilityList) {
+  var box = $('#' + id);
+  box.empty();
+  var startTime = 9;
+  var endTime = 20;
+
+  // 時間ヘッダ
+  var header = $('<div></div>');
+  header.addClass('facility-reservation-header');
+
+  for (var i = 0; i < facilityList.length; i++) {
+
+  }
+};
+
+/**
+ * 施設予約を読み込みます。
+ */
+SC9L00228.loadAllFacilityReservation = function() {
+  SC9L00228.loadFacilityReservation(SC9L00228.raitenDateTime, null);
+};
+
+/**
+ * 施設予約を読み込みます。
+ */
+SC9L00228.loadFacilityReservation = function(date, mokutekiCd) {
+  SC9L00228.showParentLoading();
+  // 施設予約を読み込み
+  $.ajax({
+    type: 'POST',
+    url: SC9L00228.controllerPath + '/GetFacilityReservation',
+    data: {
+      'kaisyaCd': SC9L00228.kaisyaCd,
+      'tenpoCd': SC9L00228.tenpoCd,
+      'yoyakuId': SC9L00228.yoyakuId,
+      'date': OC9L00231.formatDate(date),
+      'mokutekiCd': mokutekiCd,
+      'rttCd': SC9L00228.rttCd,
+    },
+    success: function(data) {
+      // 施設予約の読み込みが完了
+      if (mokutekiCd == null) {
+        // 全て更新
+        SC9L00228.initDataTestdrive(data);
+        SC9L00228.initDataDeliverycar(data);
+        SC9L00228.initDataLuse(data);
+        SC9L00228.initDataTestdriveBox(date);
+        SC9L00228.initDataDeliverycarBox(date);
+        SC9L00228.initDataLuseBox(date);
+      } else if (mokutekiCd == SC9L00228.TESTDRIVE_CD) {
+        // 試乗車を更新
+        SC9L00228.initDataTestdrive(data);
+        SC9L00228.initDataTestdriveBox(date);
+      } else if (mokutekiCd == SC9L00228.DELIVERYCAR_CD) {
+        // 納車を更新
+        SC9L00228.initDataDeliverycar(data);
+        SC9L00228.initDataDeliverycarBox(date);
+      } else if (mokutekiCd == SC9L00228.LUSE_CD) {
+        // ラウンジを更新
+        SC9L00228.initDataLuse(data);
+        SC9L00228.initDataLuseBox(date);
+      }
+      SC9L00228.hideParentLoading();
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      SC9L00228.confirmDialog('読込に失敗', SC9L00228.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L00228.hideParentLoading();
+    }
+  });
 };
 
 /**

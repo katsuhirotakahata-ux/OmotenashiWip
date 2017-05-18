@@ -735,6 +735,7 @@ function DragVisitChip(raitenTutiId, cameraCode) {
             if (data.ResultCode == "9999") {
                 isRefresh = true;
             }
+
             // 異常終了時
             ShowMessage(data.Message);
         }
@@ -749,7 +750,6 @@ function DragVisitChip(raitenTutiId, cameraCode) {
             // チップの選択状態解除
             InitSelectChips();
         }
-
     });
 }
 

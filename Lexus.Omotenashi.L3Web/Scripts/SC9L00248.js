@@ -320,7 +320,7 @@ SC9L00248.commit = function () {
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject('メモの保存に失敗: ' + SC9L00243.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      dfd.reject('メモの保存に失敗: ' + SC9L00248.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
     }
   });
   return dfd.promise();

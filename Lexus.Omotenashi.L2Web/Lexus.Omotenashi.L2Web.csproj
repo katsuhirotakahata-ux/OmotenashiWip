@@ -218,6 +218,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00230.css">
       <Link>Content\OC9L00230.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00231.css">
+      <Link>Content\OC9L00231.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00406.css">
       <Link>Content\OC9L00406.css</Link>
     </Content>
@@ -497,6 +500,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00230_selectBox.png">
       <Link>Image\OC9L00230_selectBox.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\OC9L00231_pop_tit.png">
+      <Link>Image\OC9L00231_pop_tit.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\pop_bg001.png">
       <Link>Image\pop_bg001.png</Link>
     </Content>
@@ -533,6 +539,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\purpose_button_bg02.png">
       <Link>Image\purpose_button_bg02.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\reservation_select.png">
+      <Link>Image\reservation_select.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\setting.png">
       <Link>Image\setting.png</Link>
     </Content>
@@ -556,6 +565,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\textbox_tea_active.png">
       <Link>Image\textbox_tea_active.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\timeline.png">
+      <Link>Image\timeline.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\todo.png">
       <Link>Image\todo.png</Link>
@@ -616,6 +628,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00230.js">
       <Link>Scripts\OC9L00230.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00231.js">
+      <Link>Scripts\OC9L00231.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00406.js">
       <Link>Scripts\OC9L00406.js</Link>
@@ -1090,7 +1105,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>57852</DevelopmentServerPort>
+          <DevelopmentServerPort>57117</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

@@ -157,7 +157,6 @@ tbody.scrollBody {
 	padding: 0 0 0 30px;
     vertical-align: middle;
 }
-
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr:nth-child(even) td{ background: #ebebeb;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .disptimes { width: 150px; max-width: 150px; min-height: 80px; max-height: 80px;}
 #chip-customer-info-board-listbox .chip-customer-info-board-list table .name{ width: 255px; max-width: 255px;}

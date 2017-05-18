@@ -110,6 +110,7 @@ SC9L00248.Cancel = function () {
  * メモ情報登録・編集の閉じる処理
  */
 SC9L00248.Hide = function () {
+
   $(".ui-dialog-content").dialog("close");
   frame.hide();
 

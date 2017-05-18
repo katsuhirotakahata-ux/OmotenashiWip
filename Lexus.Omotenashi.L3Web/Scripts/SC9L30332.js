@@ -1309,6 +1309,7 @@ var L30332Const;
             L3Common.closePopup(L30332.POPUP);
             gPushQueue.StartMonitor();
         },
+
     };
 
     /**
@@ -1372,7 +1373,6 @@ var L30332Const;
                                   if ($.isFunction(callback)) {
                                       callback();
                                   }
-
                               } catch (e) { }
                           },
 
@@ -1804,7 +1804,6 @@ $(function () {
             if (ui.helper.hasClass('ScStaffChip')) {
                 return;
             }
-
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;

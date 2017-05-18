@@ -515,6 +515,29 @@ SC9L00227.setPurposeDataTestdrive = function(data) {
     SC9L00227.addInfoRow(table, '試乗メモ', data.MjMem);
     $('.SC9L00227-info-box').append(table);
   }
+  $(data.FacilityReservationList).each(function(index, element) {
+    var st = SC9L00227.parseDate(element.DdKaisi, element.TmKaisi);
+    var ed = SC9L00227.parseDate(element.DdSyuryo, element.TmSyuryo);
+    var s;
+    if (ed) {
+      if (st.getFullYear() == ed.getFullYear() &&
+        st.getMonth() == ed.getMonth() &&
+        st.getDate() == ed.getDate()) {
+        // 同日の戻り
+        s = SC9L00227.formatDateTime(st) + ' ～ ' + SC9L00227.formatTime(ed);
+      } else {
+        // 日を跨いだ戻り
+        s = SC9L00227.formatDateTime(st) + ' ～ ' + SC9L00227.formatDateTime(ed);
+      }
+    } else {
+      // 戻り時間が未入力
+      s = SC9L00227.formatDateTime(st) + ' ～';
+    }
+
+    var table = SC9L00227.createInfoTable();
+    SC9L00227.addInfoRow(table, element.FacilityNameHtml, s, null, 'puse-time');
+    $('.SC9L00227-info-box').append(table);
+  });
 };
 
 /**
@@ -527,6 +550,29 @@ SC9L00227.setPurposeDataDeliverycar = function(data) {
     SC9L00227.addInfoRow(table, '納車メモ', data.MjMem);
     $('.SC9L00227-info-box').append(table);
   }
+  $(data.FacilityReservationList).each(function(index, element) {
+    var st = SC9L00227.parseDate(element.DdKaisi, element.TmKaisi);
+    var ed = SC9L00227.parseDate(element.DdSyuryo, element.TmSyuryo);
+    var s;
+    if (ed) {
+      if (st.getFullYear() == ed.getFullYear() &&
+        st.getMonth() == ed.getMonth() &&
+        st.getDate() == ed.getDate()) {
+        // 同日の戻り
+        s = SC9L00227.formatDateTime(st) + ' ～ ' + SC9L00227.formatTime(ed);
+      } else {
+        // 日を跨いだ戻り
+        s = SC9L00227.formatDateTime(st) + ' ～ ' + SC9L00227.formatDateTime(ed);
+      }
+    } else {
+      // 戻り時間が未入力
+      s = SC9L00227.formatDateTime(st) + ' ～';
+    }
+
+    var table = SC9L00227.createInfoTable();
+    SC9L00227.addInfoRow(table, element.FacilityNameHtml, s, null, 'puse-time');
+    $('.SC9L00227-info-box').append(table);
+  });
 };
 
 /**
@@ -556,6 +602,29 @@ SC9L00227.setPurposeDataLuse = function(data) {
     SC9L00227.addInfoRow(table, 'L利用', data.MjMem);
     $('.SC9L00227-info-box').append(table);
   }
+  $(data.FacilityReservationList).each(function(index, element) {
+    var st = SC9L00227.parseDate(element.DdKaisi, element.TmKaisi);
+    var ed = SC9L00227.parseDate(element.DdSyuryo, element.TmSyuryo);
+    var s;
+    if (ed) {
+      if (st.getFullYear() == ed.getFullYear() &&
+        st.getMonth() == ed.getMonth() &&
+        st.getDate() == ed.getDate()) {
+        // 同日の戻り
+        s = SC9L00227.formatDateTime(st) + ' ～ ' + SC9L00227.formatTime(ed);
+      } else {
+        // 日を跨いだ戻り
+        s = SC9L00227.formatDateTime(st) + ' ～ ' + SC9L00227.formatDateTime(ed);
+      }
+    } else {
+      // 戻り時間が未入力
+      s = SC9L00227.formatDateTime(st) + ' ～';
+    }
+
+    var table = SC9L00227.createInfoTable();
+    SC9L00227.addInfoRow(table, element.FacilityNameHtml, s, null, 'puse-time');
+    $('.SC9L00227-info-box').append(table);
+  });
 };
 
 /**
