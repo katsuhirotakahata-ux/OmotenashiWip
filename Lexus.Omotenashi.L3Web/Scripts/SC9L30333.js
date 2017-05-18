@@ -786,11 +786,8 @@ var L30333Const
                 newParent = L30333.getTableElement(areaCd, tableNo)
             }
 
-            //chip.fadeOut(200, function() {
-                chip.detach().appendTo(newParent)
-                L30333.sortLocalChip(areaCd, tableNo)
-            //    chip.fadeIn()
-            //})
+            chip.detach().appendTo(newParent)
+            L30333.sortLocalChip(areaCd, tableNo)
             
             chip.find('.L30337-divChip').data('area-code', areaCd)
             chip.find('.L30337-divChip').data('table-no', tableNo)

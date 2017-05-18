@@ -309,7 +309,6 @@
     flex: 0 0 auto;
     display: flex;
     flex-direction: row;
-    margin-left: 1.4%;
 }
 div.left div.L30337-chip-wrap,
 div.table .L30337-chip-wrap,
@@ -323,13 +322,13 @@ td[colspan="1"] div.L30337-chip-wrap {
     flex: 0 0 auto;
     width: 270px;
     height: 110px;
-    margin-top: 10px;
+    margin-top: 4px;
     padding-left: 4px;
     padding-right: 4px;
     cursor: pointer;
 }
 div.left div.L30337-chip-wrap .L30337-tag,
-div.table .L30337.tag,
+div.table .L30337-tag,
 td[colspan="1"] div.L30337-chip-wrap .L30337-tag {
     margin-top: 0;
     margin-left: 4px;
