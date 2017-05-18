@@ -1164,6 +1164,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         break;
                 }
             }
+            else
+            {
+                // 鍵タグラベルの印刷
+                l2ServiceContext.IC9L20101Service.PrintKeyTagLabel(
+                                                    notifyEntity.CdKaisya,
+                                                    notifyEntity.CdTenpo,
+                                                    notifyEntity.CdRtt);
+            }
             Log.Info("情報登録及び各種通知 終了（結果：" + resultCode + "）");
         }
 
