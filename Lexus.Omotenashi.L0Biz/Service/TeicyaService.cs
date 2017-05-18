@@ -413,8 +413,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int UpdateVisitorStatus(string kaisyaCd, string tenpoCd,
             ServingResultInfo sr, CustomerTeicyaInfo ci)
         {
-            int ret = this.DbContext.TeicyaRepository.UpdateVisitorStatus(kaisyaCd, tenpoCd,
-                sr.RttCd, ci.CstmrCd, ci.HuyoKbn, ci.DrinkId, ci.DrinkId2);
+            int ret = this.DbContext.TeicyaRepository.UpdateVisitorStatus(kaisyaCd, tenpoCd, sr.RttCd, ci.CstmrCd, ci.HuyoKbn, ci.DrinkId, ci.DrinkId2);
+            if (ret == 0) 
+            {
+                ret = this.DbContext.TeicyaRepository.CreateVisitor(kaisyaCd, tenpoCd, sr.RttCd, ci.CstmrCd, ci.HuyoKbn, ci.DrinkId, ci.DrinkId2);
+            }
 
             return ret;
         }
