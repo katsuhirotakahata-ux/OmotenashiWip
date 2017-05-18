@@ -29,7 +29,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
                 cdKaisya = "02",
                 cdTenpo = "108"
             };
-            var rttId = 2466;
+            //var rttId = 2481;
+            var rttId = 2519;
             var mokutekiCd = "20";
 
             var l0Context = new L0ServiceContext("TEST01");

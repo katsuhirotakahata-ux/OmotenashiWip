@@ -49,6 +49,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string TmYotei { get; set; }
 
         //ここに作業開始日
+        ///// <summary>
+        ///// 作業開始年月日
+        ///// </summary>
+        //[Column("DD_SGYOST")]
+        //public string DdSgyost { get; set; }
+
+        ///// <summary>
+        ///// 作業開始時間
+        ///// </summary>
+        //[Column("TM_SGYOST")]
+        //public string TmSgyost { get; set; }
         
         /// <summary>
         /// 作業終了年月日

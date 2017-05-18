@@ -50,6 +50,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("     L240V.CD_UMOKUTEKI               ");
                 sb.AppendLine("   , L240V.DT_YOYAKU                  ");
                 sb.AppendLine("   , L240V.TM_YOTEI                   ");
+                //sb.AppendLine("   , L101T.DD_SGYOST                  ");  DB変更後
+                //sb.AppendLine("   , L101T.TM_SGYOST                  ");  DB変更後
                 sb.AppendLine("   , L101T.DD_SGYOED                  ");
                 sb.AppendLine("   , L101T.TM_SGYOED                  ");
                 sb.AppendLine("   , L240V.DD_HKYOTEI                 ");
