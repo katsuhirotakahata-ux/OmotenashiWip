@@ -220,7 +220,6 @@ body {
 /************ 1カラム *************/
 .right td[rowspan = "1"][colspan = "1"] .area-chips {
     justify-content: center;
-    align-items: center;
 }
 /* チップ */
 .right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{

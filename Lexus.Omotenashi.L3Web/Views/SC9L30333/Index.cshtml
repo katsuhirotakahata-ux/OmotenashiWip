@@ -6,6 +6,7 @@
 
 @{
     ViewBag.Title = "Customer Info Board";
+    ViewBag.isEnableMemo = true;
     // タブ用部分レイアウト適用
     Layout = "~/Views/Shared/_SC9L30336.cshtml";
 
@@ -36,6 +37,7 @@
 @section css {
     @Styles.Render("~/Content/themes/base/css")
     @Styles.Render("~/Content/SC9L00243")
+    @Styles.Render("~/Content/SC9L00248")
     @Styles.Render("~/Content/SC9L30333")
     @Styles.Render("~/Content/SC9L30337")
     @Styles.Render("~/Content/SC9L30339")
@@ -45,12 +47,16 @@
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     @Scripts.Render("~/bundles/PushNotify")
     @Scripts.Render("~/bundles/SC9L00243") 
+    @Scripts.Render("~/bundles/SC9L00248") 
     @Scripts.Render("~/bundles/SC9L30333")
     @Scripts.Render("~/bundles/SC9L30337")
     @Scripts.Render("~/bundles/SC9L30339")
 
     <script>
+        /* 詳細ポップアップ */
         SC9L00243.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00243")');
+        /* メモ入力 */
+        SC9L00248.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00248")')
 
         L30333Model.Setting.CdKaisya = "@Model.CdKaisya";
         L30333Model.Setting.CdTenpo = "@Model.CdTenpo";
@@ -76,6 +82,9 @@
 
         /* タブ更新用 */
         L30336Model.ActionPath.GetTab = '@Url.Action("GetTab", "SC9L30336")'
+        L30336Model.ActionPath.DeleteMemo = '@Url.Action("DeleteMemo", "SC9L30336")'
+        L30336Model.IconPath.DustBox = '@Url.Content("~/Image/SC9L30336/dustbox1.png")'
+        L30336Model.IconPath.Memo = '@Url.Content("~/Image/SC9L30336/memo1.png")'
     </script>
 }
 

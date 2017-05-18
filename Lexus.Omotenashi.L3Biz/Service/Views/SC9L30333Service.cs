@@ -597,6 +597,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ret.ElapseTimeComplete = (ret.WipeEndTime.HasValue ? ret.WipeEndTime.Value.AddMinutes(dcomp) : ret.WipeEndTime);
             }
 
+            // 申し送り
+            ret.HasMemo = dto.CdTodoId == "1";  // 申し送り有無
+            ret.Memo = dto.MjMousi;             // 申し送り事項
+
             // 来店目的無フラグ
             ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||
                                     dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX) 

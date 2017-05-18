@@ -1,4 +1,6 @@
-﻿var L30336Model = {
+﻿"use strict";
+
+var L30336Model = {
     ActionPath: {
         GetTab: '',
         DeleteMemo: ''
