@@ -555,7 +555,6 @@ var L30337Const;
          */
         getChipCustomAttributes: function (aChip) {
 
-            var id = aChip.data('id');
             var chipNo = aChip.data('chip-no');
             var customerNo = aChip.data('customer-no');
             var mCustomerNo = aChip.data('mcustomer-no');
@@ -567,7 +566,7 @@ var L30337Const;
             var completed = (aChip.data('completed') == 'True');
             var teaTime = (aChip.data('tea-time') != '') ? new Date(aChip.data('tea-time')) : null;
             var outTime = (aChip.data('out-time') != '') ? new Date(aChip.data('out-time')) : null;
-            var retTime = (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null;
+
             var scCode = aChip.data('sc-code');
             var checkCompleted = (aChip.data('check-completed') == 'True');
             var checkDelayed = (aChip.data('check-delayed') == 'True');
@@ -586,15 +585,21 @@ var L30337Const;
             var elapsedTimeCompleted = aChip.data('elapsed-time-tea-completed'); 
 
             return {
-                id: id, chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
+                /* 来店通知ID        */ id: aChip.data('id'),
+                chipNo: chipNo, customerNo: customerNo, mCustomerNo: mCustomerNo, vehicleId: vclId, chipType: chipType,
                 floorCode: floorCode, areaCode: areaCode, tableNo: tableNo,
-                completed: completed, teaTime: teaTime, outTime: outTime, retTime: retTime, scCode: scCode,
+                completed: completed, teaTime: teaTime, outTime: outTime, scCode: scCode,
                 checkCompleted: checkCompleted, checkDelayed: checkDelayed, checkTeaTime: checkTeaTime,
                 companionCount: companionCount,
                 IsWork: IsWork, isCheckTeaTimeInfo: isCheckTeaTimeInfo, scCodeTea: scCodeTea,
                 isCheckDelayedInfo: isCheckDelayedInfo, scCodeDelayed: scCodeDelayed,
                 isCheckCompletedInfo: isCheckCompletedInfo, scCodeCompleted: scCodeCompleted, endTime: endTime,
-                elapsedTimeTea: elapsedTimeTea, elapsedTimeDelayed: elapsedTimeDelayed, elapsedTimeCompleted: elapsedTimeCompleted
+                elapsedTimeTea: elapsedTimeTea, elapsedTimeDelayed: elapsedTimeDelayed, elapsedTimeCompleted: elapsedTimeCompleted,
+
+                /* 戻り時間          */ retTime: (aChip.data('ret-time') != '') ? new Date(aChip.data('ret-time')) : null,
+                /* 戻り時間(日付)    */ dtretTime: aChip.data('dtret-time'),
+                /* 戻り時間(時間)    */ tmretTime: aChip.data('tmret-time'),
+
             };
         },
 

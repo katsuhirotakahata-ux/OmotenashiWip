@@ -87,27 +87,30 @@
         @* フロアコード     *@ data-floor-code="@Model.FloorCode" 
         @* エリアコード     *@ data-area-code="@Model.AreaCode" 
         @* テーブルNo       *@ data-table-no="@Model.TableNo"
-        @*                  *@ data-completed="@Model.IsCompleted" 
+        @* 作業完了フラグ   *@ data-completed="@Model.IsCompleted" 
         @* 受付時間         *@ data-in-time="@inTime" 
         @* 戻り時間         *@ data-ret-time="@Model.RetTime" data-dtret-time="@Model.DdRetTime" data-tmret-time="@Model.tmRetTime"
         @* 引渡予定時間     *@ data-out-time="@outTime" 
         @* 次回呈茶時間     *@ data-tea-time="@teaTime" 
         @* 応対SCコード     *@ data-sc-code="@Model.ScCode"
-        @*                  *@ data-check-completed="@Model.IsCheckCompleted" 
-        @*                  *@ data-check-delayed="@Model.IsCheckDelayed" 
-        @*                  *@ data-check-tea-time="@Model.IsCheckTeaTime" 
         @* 同伴者人数       *@ data-companion-count="@Model.Companions.Count()"
         @*                  *@ data-isWork="@Model.IsWork" 
-        @*                  *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
-        @*                  *@ data-sc-code-tea="@Model.ScCodeTea" 
-        @*                  *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
-        @*                  *@ data-sc-code-delayed="@Model.ScCodeDelayed" 
-        @*                  *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
-        @*                  *@ data-sc-code-completed="@Model.ScCodeCompleted" 
-        @*                  *@ data-end-time="@endTime"
-        @*                  *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
-        @*                  *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
-        @*                  *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+        @* 終了時間         *@ data-end-time="@endTime"
+
+        @* 呈茶チェックフラグ     *@ data-check-tea-time="@Model.IsCheckTeaTime" 
+        @* 再呈茶指示経過時間     *@ data-elapsed-time-tea="@Model.ElapseTimeTea" 
+        @* 再呈茶遅延通知フラグ   *@ data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" 
+        @* 再呈茶応対社員コード   *@ data-sc-code-tea="@Model.ScCodeTea" 
+
+        @* 作業遅延チェックフラグ *@ data-check-delayed="@Model.IsCheckDelayed" 
+        @* 作業遅延経過時間       *@ data-elapsed-time-delayed="@Model.ElapseTimeDelay" 
+        @* 作業遅延報告通知フラグ *@ data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
+        @* 作業遅延報告社員コード *@ data-sc-code-delayed="@Model.ScCodeDelayed" 
+
+        @* 作業完了チェックフラグ *@ data-check-completed="@Model.IsCheckCompleted" 
+        @* 作業完了経過時間       *@ data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+        @* 作業完了報告通知フラグ *@ data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" 
+        @* 作業完了報告社員コード *@ data-sc-code-completed="@Model.ScCodeCompleted" 
         >
         <div class="L30337-divChipSub">
             <table class="L30337-tblChip">
@@ -164,7 +167,7 @@
             </div>
         </div>
     <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
-    <div class="L30337-divWarning@((warningType == 1 && isMain) || (warningType == 2 && isMain) || (warningType == 3) ? "" : " L30337-hidden")">
+    <div class="L30337-divWarning@(((warningType == 1 && isMain) || (warningType == 2 && isMain) || (warningType == 3)) ? "" : " L30337-hidden")">
         <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
         <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>
         <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
