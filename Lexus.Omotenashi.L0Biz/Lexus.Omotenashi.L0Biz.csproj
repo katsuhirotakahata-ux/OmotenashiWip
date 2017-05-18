@@ -143,6 +143,7 @@
     <Compile Include="Models\VisitPurposeModel.cs" />
     <Compile Include="Models\SC9L00228ReturnModel.cs" />
     <Compile Include="Models\SC9L00248Model.cs" />
+    <Compile Include="Models\ReservationInfoModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DetailCommonHeaderService.cs" />
     <Compile Include="Service\CautionService.cs" />

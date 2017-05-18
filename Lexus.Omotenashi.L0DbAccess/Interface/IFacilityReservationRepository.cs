@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -57,5 +58,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>予約ID</returns>
         decimal GetMokutekiYoyakuId(string cdMokuteki, decimal cdYoyaku, decimal cdRtt);
+
+        /// <summary>
+        /// 施設予約情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDd">予約日</param>
+        /// <param name="yoyakuCdList">予約IDリスト</param>
+        /// <returns>施設予約リスト</returns>
+        DataTable GetReservationInfo(string cdKaisya, string cdTenpo, DateTime? yoyakuDd, decimal[] yoyakuCdList);
     }
 }
