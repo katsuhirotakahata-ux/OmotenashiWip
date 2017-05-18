@@ -799,6 +799,49 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 初期ステータス登録　来店通知ID取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        public decimal IsRttCd(string kaisyaCd, decimal vehicleId)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --車両ステータステーブル　来店通知ID取得 ");
+            sb.AppendLine(" SELECT                                      ");
+            sb.AppendLine("   CD_RTT                                    ");
+            sb.AppendLine(" FROM                                        ");
+            sb.AppendLine("   TVWL306T                                  ");
+            sb.AppendLine(" WHERE                                       ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                   ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+
+                // 取得結果に応じて、返り値を返す
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    // レコードが存在しない場合
+                    if (dt.Rows.Count == 0)
+                        return L3Constant.API_CONST.KB_ISPAREA.NO_RECORD;
+
+                    // レコードが存在し、レコード内の来店通知IDがNullの場合
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY;
+
+                    // レコードが存在し、レコード内の来店通知IDがNullでない場合
+                    return decimal.Parse(dt.Rows[0][0].ToString());
+                }
+            }
+        }
+
+        /// <summary>
         /// 初期ステータス登録　車両ステータステーブル登録
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -944,6 +987,73 @@ namespace Lexus.Omotenashi.L0DbAccess
                     cmd.Add(":NO_WASH", DBNull.Value.ToString());
                 }
                 cmd.Add(":KB_VEKEY", L3Constant.DB.KB_VEKEY.NONE);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 初期ステータス登録　車両ステータステーブルを初期値で部分更新
+        /// （ロケーション・カギ情報引継ぎ）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <param name="carWashDTO"></param>
+        /// <returns></returns>
+        public int UpdateVehicleDataPart(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd, VehicleWashReservationDTO carWashDTO)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス更新(AC9L30312) ");
+            sb.AppendLine(" UPDATE                                             ");
+            sb.AppendLine("   TVWL306T                                         ");
+            sb.AppendLine(" SET                                                ");
+            sb.AppendLine("   CD_TENPO    = :CD_TENPO,                         ");
+            sb.AppendLine("   CD_RTT      = :CD_RTT,                           ");
+            //sb.AppendLine("   CD_PAREA    = :CD_PAREA,                         ");
+            sb.AppendLine("   KB_KAISOST  = :KB_KAISOST,                       ");
+            sb.AppendLine("   DT_DELIVERY = NULL,                              ");
+            sb.AppendLine("   DT_KSIJI    = NULL,                              ");
+            sb.AppendLine("   CD_KASYAIN  = NULL,                              ");
+            sb.AppendLine("   CD_ORGPAREA = NULL,                              ");
+            sb.AppendLine("   CD_DSTPAREA = NULL,                              ");
+            sb.AppendLine("   KB_SMBLINK  = :KB_SMBLINK,                       ");
+            sb.AppendLine("   NO_WORKACT  = :NO_WORKACT,                       ");
+            sb.AppendLine("   DD_WASHPLAN = :DD_WASHPLAN,                      ");
+            sb.AppendLine("   NO_WASH     = :NO_WASH,                          ");
+            //sb.AppendLine("   KB_VEKEY    = :KB_VEKEY,                         ");
+            sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
+            sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
+            sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
+            sb.AppendLine(" WHERE                                              ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                       ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                          ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":CD_RTT", rttCd);
+                //cmd.Add(":CD_PAREA", pAreaCd ?? DBNull.Value.ToString());
+                cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
+                cmd.Add(":KB_SMBLINK", L3Constant.DB.KB_SMBLINK.NONE);
+                cmd.Add(":NO_WORKACT", carWashDTO.noWorkact);
+                if (carWashDTO.ddWashplan != null)
+                {
+                    cmd.Add(":DD_WASHPLAN", carWashDTO.ddWashplan);
+                    cmd.Add(":NO_WASH", carWashDTO.noWash.ToString());
+                }
+                else
+                {
+                    cmd.Add(":DD_WASHPLAN", DBNull.Value.ToString());
+                    cmd.Add(":NO_WASH", DBNull.Value.ToString());
+                }
+                //cmd.Add(":KB_VEKEY", L3Constant.DB.KB_VEKEY.NONE);
                 cmd.Add(":USER_ID", UserId);
                 cmd.Add(":PROGRAM_ID", ProgramId);
 

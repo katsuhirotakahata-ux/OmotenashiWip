@@ -44,6 +44,7 @@
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
+    <Compile Include="DTO\KeyTagDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
     <Compile Include="DTO\TecyaServiceDTO.cs" />
     <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Interface\IFacilityReservationRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
+    <Compile Include="Interface\IKeyTagLabelRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
@@ -85,6 +87,7 @@
     <Compile Include="Interface\IGoyomeiMasterRepository.cs" />
     <Compile Include="Interface\ITransferOfMasterRepository.cs" />
     <Compile Include="Interface\IMemoRepository.cs" />
+    <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />

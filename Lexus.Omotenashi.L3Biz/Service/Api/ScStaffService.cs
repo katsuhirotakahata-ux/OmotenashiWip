@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 {
                     if (item.KbScModori == L3Constant.DB.KB_SCMODORI.TODAY)
                     {
-                        item.mjScModori = ((DateTime)item.dtScModori).ToShortTimeString();
+                        item.mjScModori = ((DateTime)item.dtScModori).ToString("HH:mm");
                     }
                     else if (item.KbScModori == L3Constant.DB.KB_SCMODORI.OVER)
                     {
@@ -184,7 +184,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 {
                     var outTime = new OutTimeModel();
                     outTime.ModoriKb = "0";
-                    outTime.ModoriTime = basicTime.ToShortTimeString();
+                    outTime.ModoriTime = basicTime.ToString("HH:mm");
                     outTimeListHour.Add(outTime);
                 }
                 basicTime = basicTime.AddMinutes((Double)intervalTime);

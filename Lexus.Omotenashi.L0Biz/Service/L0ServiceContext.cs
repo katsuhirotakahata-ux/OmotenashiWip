@@ -60,6 +60,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVisitPurposeInfoService _VisitPurposeInfo;
         private IMemoService _MemoService;
         private IFacilityReservationService _FacilityReservationService;
+        private IKeyTagLabelService _KeyTagLabelService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -430,6 +431,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IFacilityReservationService FacilityReservationService
         {
             get { return _FacilityReservationService ?? (_FacilityReservationService = new FacilityReservationService(this)); }
+        }
+
+        /// <summary>
+        /// 鍵ラベル印刷サービスを取得する
+        /// </summary>
+        public IKeyTagLabelService KeyTagLabelService
+        {
+            get { return _KeyTagLabelService ?? (_KeyTagLabelService = new KeyTagLabelService(this)); }
         }
         #endregion
     }

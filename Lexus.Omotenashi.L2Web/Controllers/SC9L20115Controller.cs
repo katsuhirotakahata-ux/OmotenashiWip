@@ -281,6 +281,40 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 来店～退店リストの取得処理
+        /// </summary>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <returns></returns>
+        public ActionResult GetVisitHistoryChipList(string[] cameraList)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cameraList=[{0}])", cameraList == null ? "" : string.Join(",", cameraList));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            ActionResult ret;
+            try
+            {
+                ret = GetAreaData("20", cameraList);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+
+            return ret;
+        }
+
+        /// <summary>
         /// アンドンエリアのリロード処理
         /// </summary>
         /// <returns></returns>
@@ -1141,7 +1175,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.DeleteAreaData = areaData;
                     this.Model.DeleteAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
                     return PartialView("_DeleteList", this.Model);
-                
+
+                case "20":
+                    this.Model.VisitHistoryAreaData = areaData;
+                    this.Model.VisitHistoryAreaData.IsEnableVisitPurposeNotSet = isEnableVisitPurposeNotSet;
+                    return PartialView("_VisitHistoryList", this.Model);
+
                 default:
                     return new EmptyResult();
             }
