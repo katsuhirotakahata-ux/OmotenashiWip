@@ -325,9 +325,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// フロア移動
         /// </summary>
         [HttpPost]
-        public ActionResult SetMoveVisitor(string rttid, string chipNo,
-                                           string orgTFloor, string orgTArea, string dstTFloor, string dstTArea,
-                                           string flgTaiten, string outTime, string chipType)
+        public ActionResult SetMoveVisitor(SC9L30332MoveVisitor data)
         {
             // 共通パラメータ
             SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
@@ -342,34 +340,33 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             WashWaitInfo washInfo = new WashWaitInfo();
             washInfo.Result = (int)VehicleWashService.RetakeErr.Err;
 
-            // SC紐づけフラグ
-            bool ScClear = (flgTaiten == VISITOR_MOVE_OUT && chipType == L3Constant.DB.KB_RCHIP.PARENT);
+            // メインチップの外出
+            bool MainOut = (data.flgGaisyutu == VISITOR_MOVE_OUT && data.chipType == L3Constant.DB.KB_RCHIP.PARENT);
 
             try
             {
 
-                rtt = decimal.Parse(rttid);
-                chipno = decimal.Parse(chipNo);
+                rtt = decimal.Parse(data.rttid);
+                chipno = decimal.Parse(data.chipNo);
 
                 this.Context.Start();
 
                 // 外出時
-                if (flgTaiten == VISITOR_MOVE_OUT)
+                if (data.flgGaisyutu == VISITOR_MOVE_OUT)
                 {
-                    // SC紐づけ解除
-                    if (ScClear)
+                    // メインチップの外出
+                    if (MainOut)
                     {
                         ret = this.Context.scStaff.SetScOutaiCancel(cp, rtt);
                     }
 
                     // 戻り時間入力
-                    DateTime cnvOutTime;
-                    if (DateTime.TryParse(outTime, out cnvOutTime))
-                    {
-                        // 戻り時間入力
-                        SetOutReturnTime(l0context, rtt, cnvOutTime);
+                    SetOutReturnTime(l0context, rtt, data.dtOutTime, data.tmOutTime);
 
-                        if (ScClear)
+                    if (MainOut)
+                    {
+                        DateTime cnvOutTime;
+                        if (DateTime.TryParse(data.dtOutTime + " " + data.tmOutTime, out cnvOutTime))
                         {
                             // 外出時洗車枠取り直し
                             washInfo = l0context.VehicleWash.SetReservWashRetake(cp, rtt, cnvOutTime);
@@ -380,12 +377,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // お客様移動登録
                 var va = new VisitorAreaInfo();
-                va.RttCd = decimal.Parse(rttid);
-                va.ChipNo = Int32.Parse(chipNo);
-                va.TAreaCd = dstTArea;
+                va.RttCd = decimal.Parse(data.rttid);
+                va.ChipNo = Int32.Parse(data.chipNo);
+                va.TAreaCd = data.dstTArea;
                 va.TSijiFlag = false;
-                ret = Context.SC9L30332.MoveVisitor(this.cp, va, orgTArea);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Move prevTArea[{0}] -> nextTArea[{1}]", orgTArea, dstTArea)));
+                ret = Context.SC9L30332.MoveVisitor(this.cp, va, data.orgTArea);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, String.Format("Visitor Move prevTArea[{0}] -> nextTArea[{1}]", data.orgTArea, data.dstTArea)));
 
                 this.Context.Success();
 
@@ -399,9 +396,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             if (ret == ReturnCode.SUCCESS)
             {
                 // 人エリア移動通知
-                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, orgTFloor, dstTArea, dstTFloor, dstTArea, "");
+                Context.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, this.cp, rtt, chipno, data.orgTFloor, data.dstTArea, data.dstTFloor, data.dstTArea, "");
 
-                if (ScClear) 
+                if (MainOut) 
                 {
                     // SC在店設定変更通知
                     Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
@@ -411,13 +408,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     if (washInfo.Result == (int)VehicleWashService.RetakeErr.OK)
                     {
                         Dictionary<string, string> param = new Dictionary<string, string>();
-                        param.Add("TUTI", rttid);
+                        param.Add("TUTI", data.rttid);
                         l0context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "3300", param);
                     }
                 }
 
                 // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), dstTArea, "");
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(data.rttid), decimal.Parse(data.chipNo), data.dstTArea, "");
             }
 
             Log.Trace(cp.TraceEnd());
@@ -430,13 +427,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rtt"></param>
         /// <param name="outTime"></param>
         /// <returns></returns>
-        private void SetOutReturnTime(L0ServiceContext l0context, decimal rtt, DateTime outTime)
+        private void SetOutReturnTime(L0ServiceContext l0context, decimal rtt, string date, string time)
         {
             // 戻り時間を登録する
-            string date = outTime.ToString("yyyyMMdd");
-            string time = outTime.ToString("HHmm");
+            date = (date != null ? date.Replace("/","").Trim() : null);
+            time = (time != null ? time.Replace(":", "").Trim() : null);
+            if (time != null && time.Equals("---")) 
+                time = null;
+
             string ret = l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rtt, "2", date, time);
-            //string ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rtt, date, time, null, null);
             if (int.Parse(ret) != ReturnCode.SUCCESS)
             {
                 throw new ApplicationException(string.Format("Set OutReturnTime Update, rtt:{0}, day:{1}, time:{2}", rtt, date, time));
