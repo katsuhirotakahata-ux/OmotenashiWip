@@ -189,6 +189,7 @@ var app = {
                     }
                     else {
                         Common.errorLog("GetData 失敗");
+                        L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
 
                         //異常終了
                         dfd.reject(response);
@@ -216,7 +217,7 @@ var app = {
 
                     // エラー処理
                     Common.errorLog('退店リスト表示失敗');
-                    L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+                    L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
 
                     //初期化
                     L30334Biz.clearSortStatus();        //並び替え状況
@@ -450,8 +451,10 @@ var app = {
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete()
                 }).fail(function () {
+                    //検索状態解除をタブに保存
+                    L30336.setSearchClear();
                     /* 処理中パネル非表示 */
-                    L3Common.LoadComplete()
+                    L3Common.LoadComplete();
                 });
 
             } else {
@@ -463,6 +466,8 @@ var app = {
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete();
                 }).fail(function () {
+                    //検索状態解除をタブに保存
+                    L30336.setSearchClear();
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete();
                 });
@@ -489,8 +494,10 @@ var app = {
                 /* 処理中パネル非表示 */
                 L3Common.LoadComplete()
             }).fail(function () {
+                //検索状態解除をタブに保存
+                L30336.setSearchClear();
                 /* 処理中パネル非表示 */
-                L3Common.LoadComplete()
+                L3Common.LoadComplete();
             });
 
         },
@@ -517,7 +524,14 @@ var app = {
                     dfd.resolve(response);
                 }
                 else {
+                    // リスト選択色解除
+                    L30334Biz.tr_default("#resultTblDetail");
                     Common.errorLog("searchClosedCustomer 失敗");
+                    L3Common.ErrDailog("退店リスト検索に失敗しました。" + response);
+                    //初期化
+                    L30334Biz.clearSortStatus();        //並び替え状況
+                    L30334Biz.clearSearchInfo();        //検索情報
+                    L30334Biz.clearSelectVisitor();     //選択情報
 
                     //異常終了
                     dfd.reject(response);
@@ -548,7 +562,7 @@ var app = {
                 L30334Biz.tr_default("#resultTblDetail");
                 // エラー処理
                 Common.errorLog('退店リスト検索処理API失敗');
-                L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+                L3Common.ErrDailog("退店リスト検索に失敗しました。" + response);
                 //初期化
                 L30334Biz.clearSortStatus();        //並び替え状況
                 L30334Biz.clearSearchInfo();        //検索情報
@@ -698,8 +712,14 @@ var app = {
                     dfd.resolve(response);
                 }
                 else {
+                    // リスト選択色解除
+                    L30334Biz.tr_default("#resultTblDetail");
                     Common.errorLog("sortClosedCustomer 失敗");
-
+                    L3Common.ErrDailog("退店リスト並び替えに失敗しました。" + response);
+                    //初期化
+                    L30334Biz.clearSortStatus();        //並び替え状況
+                    L30334Biz.clearSearchInfo();        //検索情報
+                    L30334Biz.clearSelectVisitor();     //選択情報
                     //異常終了
                     dfd.reject(response);
                 }
@@ -723,7 +743,7 @@ var app = {
                 L30334Biz.tr_default("#resultTblDetail");
                 // エラー処理
                 Common.errorLog('退店リスト並び替え処理API失敗');
-                L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
+                L3Common.ErrDailog("退店リスト並び替えに失敗しました。" + response);
                 //初期化
                 L30334Biz.clearSortStatus();        //並び替え状況
                 L30334Biz.clearSearchInfo();        //検索情報
