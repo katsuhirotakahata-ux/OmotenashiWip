@@ -169,7 +169,8 @@
                     else if (@detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
                     {   // ｻｰﾋﾞｽ飛込
                 <tr>
-                    <td class="column-box" style="padding-top: 0px;">サービス&nbsp;&nbsp;&nbsp;<br />飛び込み：</td>
+                    <td class="column-box" style="padding-top: 0px;">サービス&nbsp;&nbsp;&nbsp;<br />
+                        飛び込み：</td>
                     <td class="content-box">@Html.Raw(@detail.GetContent())</td>
                 </tr>
                     }
@@ -201,5 +202,63 @@
             }
         </table>
     </div>
+<!--
+    <div class="reservation-bottombox">
+        <div class="reservation-progress-status">
+            <span>作業状況</span>
+            <div class="inner">
+                <div class="step status-active">
+                    <span class="status-before">ご来店</span>
+                    <div class="time">
+                        <div class="start-time">13:00</div>
+                        <div class="finish-time">13:07</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="status-working">整備開始</span>
+                    <div class="time">
+                        <div class="start-time">13:00</div>
+                        <div class="finish-time"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="status-finish">整備完了</span>
+                    <div class="time">
+                        <div class="start-time">13:00</div>
+                        <div class="finish-time"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="status-sample">洗車開始</span>
+                    <div class="time">
+                        <div class="start-time">13:00</div>
+                        <div class="finish-time"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="status-before">拭上開始</span>
+                    <div class="time">
+                        <div class="start-time">13:00</div>
+                        <div class="finish-time"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="status-before">作業完了</span>
+                    <div class="time">
+                        <div class="start-time">13:00</div>
+                        <div class="finish-time"></div>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="status-before">引き渡し予定</span>
+                    <div class="time">
+                        <div class="start-time">12/12 13:00</div>
+                        <div class="finish-time">12/12 13:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+-->
     <br clear="all">
 </div>

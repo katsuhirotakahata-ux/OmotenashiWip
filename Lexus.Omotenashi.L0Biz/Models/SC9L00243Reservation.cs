@@ -77,6 +77,30 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
 
         /// <summary>
+        /// 作業進捗を表示するかどうかを判定する
+        /// </summary>
+        /// <returns>true/false</returns>
+        public bool IsViewWorkSequence()
+        {
+            bool result = false;
+            foreach (SC9L00243ReservationDetail detail in Detail)
+            {
+                foreach(string mokuteki in L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange) {
+                    if (mokuteki.Equals(detail.CdUmokuteki))
+                    {
+                        result = true;
+                        break;
+                    }
+                }
+                if (result)
+                {
+                    break;
+                }
+            }
+            return result;
+        }
+
+        /// <summary>
         /// 予約内容を黄色で表示するかを判定する
         /// </summary>
         /// <returns>true/false</returns>
