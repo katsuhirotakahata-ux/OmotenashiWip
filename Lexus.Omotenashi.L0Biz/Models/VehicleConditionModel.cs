@@ -55,6 +55,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleCondition
         /// ステータス
         /// </summary>
         public string status { get; set; }
+
+        /// <summary>
+        /// 表示フラグ
+        /// </summary>
+        public bool fromFlg { get; set; }
     }
 
 

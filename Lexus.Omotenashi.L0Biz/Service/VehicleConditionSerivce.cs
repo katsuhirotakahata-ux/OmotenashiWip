@@ -12,6 +12,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.VehicleCondition;
+using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -230,10 +231,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店単位に作業進捗の予定・実績を取得する
         /// </summary>
-        /// <param name="master"></param>
-        /// <param name="targetDate"></param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="mokutekiCd">目的コード</param>
         /// <returns></returns>
-        public WorkSequence GetWorkSequence(string kaisyaCd, string tenpoCd, decimal rttId)
+        public WorkSequence GetWorkSequence(string kaisyaCd, string tenpoCd, decimal rttId, string mokutekiCd)
         {
 
             // 必須項目チェック
@@ -260,12 +263,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 seqName = (WorkNameWash[])Enum.GetValues(typeof(WorkNameWash));
             }
-            //string[] eName = new string[seqName.Length];
-            //for (int i = 0;i< eName.Length;i++) 
-            //{
-            //    //作業名を名を取得する
-            //    eName[i] = seqName.GetValue(i).ToString();
-            //}
+
+            //洗車開始・拭上開始時間を取得する
+            WorkTimeInfo workTime = null;
+            if (!string.IsNullOrEmpty(workSequence.DdWashPlan) || !string.IsNullOrWhiteSpace(workSequence.DdWashPlan))
+            {
+                workTime = ServiceContext.VehicleWash.GetWorkTime(kaisyaCd, tenpoCd, workSequence.DdWashPlan, workSequence.DtWorkComp);
+            }
 
             for (int i = 0; i < seqName.Length; i++)
             {
@@ -275,7 +279,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     if ((!string.IsNullOrEmpty(workSequence.DtYoyaku) || !string.IsNullOrWhiteSpace(workSequence.DtYoyaku)) && (!string.IsNullOrEmpty(workSequence.TmYotei) || !string.IsNullOrWhiteSpace(workSequence.TmYotei)))
                     {
-                        work.planTime = DateTime.ParseExact(workSequence.DtYoyaku, workSequence.TmYotei, null);
+                        work.planTime = DateTime.ParseExact(workSequence.DtYoyaku + workSequence.TmYotei, "yyyyMMddHH24mmss", null);
                     }
                     else
                     {
@@ -305,7 +309,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     if ((!string.IsNullOrEmpty(workSequence.DdSgyoed) || !string.IsNullOrWhiteSpace(workSequence.DdSgyoed)) && (!string.IsNullOrEmpty(workSequence.TmSgyoed) || !string.IsNullOrWhiteSpace(workSequence.TmSgyoed)))
                     {
-                        work.planTime = DateTime.ParseExact(workSequence.DdSgyoed, workSequence.TmSgyoed, null);
+                        work.planTime = DateTime.ParseExact(workSequence.DdSgyoed + workSequence.TmSgyoed, "yyyyMMddHH24mmss", null);
                     }
                     else
                     {
@@ -327,79 +331,56 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.洗車開始) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.洗車開始))
                 {
-                    work.status = "";
+                    work.planTime = workTime.washStartTime;
+                    work.resultTime = workSequence.DtWashStart;
+                    work.status = workSequence.CdWashStatus;
                 }
                 else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.拭上開始) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.拭上開始))
                 {
-                    work.status = "";
+                    work.planTime = workTime.wipeStartTime;
+                    work.resultTime = workSequence.DtWipeStart;
+                    work.status = workSequence.CdWipeStatus;
                 }
                 else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.作業完了) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.作業完了))
                 {
-                    work.status = "";
+                    work.planTime = workSequence.DtWorkComp;
+                    work.resultTime = workSequence.DtWipeEnd;
+                    if (workSequence.DtTaiten != null)
+                    {
+                        work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                    }
+                    else if (workSequence.CdWipeStatus != L3Constant.DB.CD_MNTSTAT.COMPLETE)
+                    {
+                        work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
+                    }
+                    else
+                    {
+                        work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                    }
                 }
                 else if ((seqName.Length == (int)WorkNameCnt.Service && i == (int)WorkNameService.引き渡し予定) || (seqName.Length == (int)WorkNameCnt.Wash && i == (int)WorkNameWash.引き渡し予定))
                 {
-                    work.status = "";
+                    if ((!string.IsNullOrEmpty(workSequence.ddHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.ddHikiYotei)) && (!string.IsNullOrEmpty(workSequence.tmHikiYotei) || !string.IsNullOrWhiteSpace(workSequence.tmHikiYotei)))
+                    {
+                        work.planTime = DateTime.ParseExact(workSequence.ddHikiYotei + workSequence.tmHikiYotei, "yyyyMMddHH24mmss", null);
+                    }
+                    else
+                    {
+                        work.planTime = null;
+                    }
+                    work.resultTime = workSequence.DtTaiten;
+                    if (workSequence.DtTaiten != null)
+                    {
+                        work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                    }
+                    else
+                    {
+                        work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
+                    }
                 }
 
                 ret.workSequenceInfoList.Add(work);
 
-            }
-
-            foreach (int i in Enumerable.Range(0, 24))
-            {
-                // タイム
-                //ret.workSequenceIn1foList.Add
-                var work1 = new WorkSequence();
-                var work = new workSequenceInfo();
-            //    work.planTime = targetDate;
-            //    work.resultTime = targetDate;
-            //    work.workSeqName = targetDate;
-                
-
-            //    // マスタに時間データのチェック
-            //    foreach (WashHourMasterDTO dto in master)
-            //    {
-            //        // 着工時間がある
-            //        if (dto.TmWashHour == work.Param.TmWashHour)
-            //        {
-            //            work.Param = dto;
-            //            break;
-            //        }
-            //    }
-            //    /* 枠がないところ全時間とする */
-            //    if (work.Param.NoHourSpec == 0)
-            //    {
-            //        var sc = new TimeSchedule();
-            //        sc.StartTime = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
-            //        sc.EndTime = sc.StartTime.AddHours(1);
-            //        // スケジュールを登録する
-            //        work.Schedule.Add(sc);
-            //    }
-            //    else
-            //    {
-            //        // 1回の洗車に必要な時間
-            //        double unitTime = work.Param.SpecTime;
-            //        var start = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
-            //        // 時間当たりの枠を作成する
-            //        for (int j = 0; j < work.Param.NoHourSpec; j++)
-            //        {
-            //            var sc = new TimeSchedule();
-
-            //            sc.StartTime = start.AddMinutes(j * unitTime);
-            //            sc.EndTime = sc.StartTime.AddMinutes(unitTime);
-
-            //            if ((j + 1) == work.Param.NoHourSpec)
-            //            {
-            //                var now = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
-            //                sc.EndTime = now.AddHours(1);
-            //            }
-
-            //            // スケジュールを登録する
-            //            work.Schedule.Add(sc);
-            //        }
-            //    }
-            //    data.Add(work);
             }
 
             return ret;
