@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");    
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
+                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
                 sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
@@ -130,6 +130,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
                 sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("LEFT JOIN TVWL313T L313T -- 車両作業実績テーブル");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L313T.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_RTT      = L313T.CD_RTT");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");
@@ -210,7 +214,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_WASH OR");
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_CLEANING OR");
                 sql.AppendLine("              L240V.CD_UMOKUTEKI = :CD_UMOKUTEKI_SERVICE_TOBI");
-                sql.AppendLine("                THEN L306T.CD_STTSWORK ELSE ''");
+                sql.AppendLine("                THEN L313T.CD_STTSWORK ELSE ''");
                 sql.AppendLine("         END AS CD_STTSWORK,");             // 作業状況
                 sql.AppendLine("    L240V.CD_UMOKUTEKI CD_UMOKUTEKI,");     // 作業状況
                 sql.AppendLine("    L240V.DD_SGYOED,");                     // 作業完了年月日
@@ -241,6 +245,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L240V.CD_VCL      = L306T.CD_VCL");
                 sql.AppendLine("LEFT JOIN TVWL101T L101T -- 来店予定リストDB");
                 sql.AppendLine("       ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU");
+                sql.AppendLine("LEFT JOIN TVWL313T L313T -- 車両作業実績テーブル");
+                sql.AppendLine("       ON L240V.CD_KAISYA   = L313T.CD_KAISYA");
+                sql.AppendLine("      AND L240V.CD_TENPO    = L313T.CD_TENPO");
+                sql.AppendLine("      AND L240V.CD_RTT      = L313T.CD_RTT");
                 sql.AppendLine("WHERE L310T.CD_KAISYA   = :CD_KAISYA");
                 sql.AppendLine("  AND L310T.CD_TENPO    = :CD_TENPO");
                 sql.AppendLine("  AND L310T.CD_RTT      = :CD_RTT");

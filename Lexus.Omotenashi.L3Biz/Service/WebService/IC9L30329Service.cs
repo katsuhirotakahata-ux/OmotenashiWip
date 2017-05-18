@@ -226,6 +226,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                                        customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH_UNFIX)
                                     ? "1"
                                     : "0",
+                    Mousiokuri = customerInfo.Mousi != null ? customerInfo.Mousi : "",
                 };
 
                 // DrinkInfo値の設定

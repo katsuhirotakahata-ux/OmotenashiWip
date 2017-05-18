@@ -423,6 +423,28 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 代車来店
                 /// </summary>
                 public static readonly string VisitByLoanerCar = "93";
+
+                /// <summary>
+                /// 受付完了前を表す値の範囲
+                /// </summary>
+                public static string[] BeforeCompReceptionRange
+                {
+                    get
+                    {
+                        return new string[] { Untreated, Welcome, WatchReceptioComplete };
+                    }
+                }
+
+                /// <summary>
+                /// 受付完了後を表す値の範囲
+                /// </summary>
+                public static string[] AfterCompReceptionRange
+                {
+                    get
+                    {
+                        return new string[] { ReceptionComplete, Leaving };
+                    }
+                }
             }
 
             /// <summary>
