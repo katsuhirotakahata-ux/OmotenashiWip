@@ -16,28 +16,10 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <returns></returns>
-        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo);
-
-        /// <summary>
-        /// 退店客リスト取得
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="target">検索対象項目(1: 名前、2: 車番)</param>
-        /// <param name="word">検索条件</param>
-        /// <returns></returns>
-        SC9L30334Model GetSearchViewInfo(string cdKaisya, string cdTenpo, int target, string word);
-
-        /// <summary>
-        /// 退店客リスト取得
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
         /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <returns></returns>
-        SC9L30334Model GetSortViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order);
+        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order);
 
         /// <summary>
         /// 退店客リスト取得（検索）
@@ -49,7 +31,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="searchTarget">検索対象項目(1: 名前、2: 車番)</param>
         /// <param name="word">検索条件</param>
         /// <returns></returns>
-        SC9L30334Model GetSortViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word);
+        SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word);
 
         /// <summary>
         /// 退店登録API呼び出し

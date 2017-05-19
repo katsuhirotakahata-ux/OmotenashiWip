@@ -66,10 +66,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 退店情報取得
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="sortTarget">並び替え対象(visit: 来店時間, leave: 退店時間)</param>
+        /// <param name="order">並び順(ASC, DESC)</param>
         /// <returns></returns>
-        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -83,10 +85,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 throw new ArgumentException("Argment Err (SC9L30334:GetViewInfo  cdTenpo)");
             }
+            //並び替え対象
+            if (string.IsNullOrEmpty(sortTarget))
+            {
+                throw new ArgumentException("Argment Err (SC9L30334:GetViewInfo  sortTarget)");
+            }
+            //並び順
+            if (string.IsNullOrEmpty(order))
+            {
+                throw new ArgumentException("Argment Err (SC9L30334:GetViewInfo  order)");
+            }
+
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetAllClosedCustomer(cdKaisya, cdTenpo);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetAllClosedCustomer(cdKaisya, cdTenpo, sortTarget, order);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);
@@ -101,96 +114,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <param name="target">検索対象項目(名前、車番)</param>
-        /// <param name="word">検索条件</param>
-        /// <returns></returns>
-        public SC9L30334Model GetSearchViewInfo(string cdKaisya, string cdTenpo, int target, string word)
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
-            {
-                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  cdKaisya)");
-            }
-            // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
-            {
-                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  cdTenpo)");
-            }
-            //検索条件
-            word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
-
-
-            // 顧客・車両Noを検索
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSearchViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, target, word);
-
-            SC9L30334Model ResultData = new SC9L30334Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
-            ResultData.Result = ReturnCode.SUCCESS;
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ResultData;
-        }
-
-        /// <summary>
-        /// 退店客リスト並び変え取得
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="sortTarget">並び替え対象(visit: 来店時間, leave: 退店時間)</param>
-        /// <param name="order">並び順(ASC, DESC)</param>
-        /// <returns></returns>
-        public SC9L30334Model GetSortViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order)
-        {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            // 会社コード
-            if (string.IsNullOrEmpty(cdKaisya))
-            {
-                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  cdKaisya)");
-            }
-            // 店舗コード
-            if (string.IsNullOrEmpty(cdTenpo))
-            {
-                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  cdTenpo)");
-            }
-            //並び替え対象
-            if (string.IsNullOrEmpty(sortTarget))
-            {
-                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  sortTarget)");
-            }
-            //並び順
-            if (string.IsNullOrEmpty(order))
-            {
-                throw new ArgumentException("Argment Err (SC9L30334:GetSearchViewInfo  order)");
-            }
-
-
-            // 顧客・車両Noを検索
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSearchViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSortClosedCustomer(cdKaisya, cdTenpo, sortTarget, order);
-
-            SC9L30334Model ResultData = new SC9L30334Model();
-            ResultData.setParameter(cdKaisya, cdTenpo, customerList);
-            ResultData.Result = ReturnCode.SUCCESS;
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return ResultData;
-        }
-
-        /// <summary>
-        /// 退店客リスト並び替え取得(検索状態)
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
         /// <param name="sortTarget">並び替え対象(visitingtime: 来店時間, leavingtime: 退店時間)</param>
         /// <param name="order">並び順(ASC, DESC)</param>
         /// <param name="searchTarget">検索対象項目(名前、車番)</param>
         /// <param name="word">検索条件</param>
         /// <returns></returns>
-        public SC9L30334Model GetSortViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word)
+        public SC9L30334Model GetViewInfo(string cdKaisya, string cdTenpo, string sortTarget, string order, int searchTarget, string word)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -220,7 +149,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSearchViewInfo"));
-            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSortClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word);
+            List<SC9L30334_Visitor_DTO> customerList = this.DbContext.SC9L30334.GetSearchClosedCustomer(cdKaisya, cdTenpo, sortTarget, order, searchTarget, word);
 
             SC9L30334Model ResultData = new SC9L30334Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList);

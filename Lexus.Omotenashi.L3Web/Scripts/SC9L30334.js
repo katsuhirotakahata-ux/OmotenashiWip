@@ -174,64 +174,103 @@ var app = {
 
             var dfd = $.Deferred();
 
-            //初期データ取得
-            L3Common.get(L30334Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
-                function (response) {
+            //キャッシュ
+            var sInfo = L30334Model.SearchInfo; //検索情報
+            var sStat = L30334Model.SortInfo;   //並び替え情報
 
-                    if (response != "" && !L3Common.isNullOrEmpty(response)) {
-                        var updateTag = null;
-                        updateTag = $("#chip-customer-info-board-listbox");
+            //検索状態によって引数を変更
+            var p = (sInfo.status) ? L30334Biz.getSearchClosedCustomerData(sStat, sInfo)
+                                    : L30334Biz.getClosedCustomerData(sStat);
 
-                        updateTag.html(response);
+            //通信完了時
+            p.done(function (response) {
+                //検索結果表示
+                if (response != "" && !L3Common.isNullOrEmpty(response)) {
+                    var updateTag = null;
+                    updateTag = $("#chip-customer-info-board-listbox");
 
-                        //正常終了
-                        dfd.resolve(response);
-                    }
-                    else {
-                        Common.errorLog("GetData 失敗");
-                        L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
+                    updateTag.html(response);
 
-                        //異常終了
-                        dfd.reject(response);
-                    }
-
-                    //リスト押下時
-                    $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
-
-                    //並び替えボタン押下時
-                    $(".sortBtn").on("click", L30334Biz.onclickSort);
-
-                    //並び替え状況初期化
-                    L30334Biz.clearSortStatus();
-
-                    //並び替え状況をDOMへ格納
-                    L30334Biz.setSortStatus();
-
-                    //選択データチェック
-                    L30334Biz.checkSelectInData();
-
-                },
-                function (response) {
+                    //正常終了
+                    dfd.resolve(response);
+                }
+                else {
                     // リスト選択色解除
                     L30334Biz.tr_default("#resultTblDetail");
-
-                    // エラー処理
-                    Common.errorLog('退店リスト表示失敗');
+                    Common.errorLog("GetData 失敗");
                     L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
-
                     //初期化
                     L30334Biz.clearSortStatus();        //並び替え状況
                     L30334Biz.clearSearchInfo();        //検索情報
                     L30334Biz.clearSelectVisitor();     //選択情報
-
-                    //並び替え状況をDOMへ格納
-                    L30334Biz.setSortStatus();
-
                     //異常終了
                     dfd.reject(response);
-                });
+                }
+
+                //リスト押下時
+                $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
+
+                //並び替え押下時
+                $(".sortBtn").on("click", L30334Biz.onclickSort);
+
+                //並び替え状況をDOMへ格納
+                L30334Biz.setSortStatus();
+
+                //選択データチェック
+                L30334Biz.checkSelectInData();
+
+            });
+            //通信失敗時
+            p.fail(function (response) {
+                // リスト選択色解除
+                L30334Biz.tr_default("#resultTblDetail");
+                // エラー処理
+                Common.errorLog('退店リスト取得失敗');
+                L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
+                //初期化
+                L30334Biz.clearSortStatus();        //並び替え状況
+                L30334Biz.clearSearchInfo();        //検索情報
+                L30334Biz.clearSelectVisitor();     //選択情報
+
+                //並び替え状況をDOMへ格納
+                L30334Biz.setSortStatus();
+
+                //異常終了
+                dfd.reject(response);
+            });
 
             return dfd.promise();
+        },
+
+        /**
+         * 退店リスト並び替え結果取得
+         * 
+         * @param {object} sStat - 並び替え情報
+         */
+        getClosedCustomerData: function (sStat) {
+            //非同期通信で対象顧客を検索
+            var p = L3Common.getPartialView(L30334Model.Setting.Action.GetClosedCustomerData, {
+                sortTarget: sStat.currentSort,
+                order: sStat[sStat.currentSort],
+            });
+            return p;
+        },
+
+        /**
+         * 退店リスト並び替え結果取得(検索状態)
+         * 
+         * @param {object} sStat   - 並び替え情報
+         * @param {object} sInfo   - 検索情報
+         */
+        getSearchClosedCustomerData: function (sStat, sInfo) {
+            //非同期通信で対象顧客を検索
+            var p = L3Common.getPartialView(L30334Model.Setting.Action.GetSearchClosedCustomerData, {
+                sortTarget: sStat.currentSort,
+                order: sStat[sStat.currentSort],
+                searchTarget: sInfo.target,
+                word: sInfo.word
+            });
+            return p;
         },
 
         //プッシュ通知受信処理
@@ -247,7 +286,7 @@ var app = {
                         //検索中の場合
                         $.when(
                             //並び替え後リスト取得
-                            L30334Biz.sortClosedCustomer()
+                            L30334Biz.GetData()
                         ).done(function () {
                             /* 処理中パネル非表示 */
                             L3Common.LoadComplete();
@@ -285,21 +324,17 @@ var app = {
             //API実行成功の場合
             p.done(function (response) {
                 if (response === L3Const2.ERR_CODE.SUCCESS) {
-                }
-                else {
+                } else {
                     // リスト選択色解除
                     L30334Biz.tr_default("#resultTblDetail");
-
                     // エラー処理
                     Common.errorLog('退店キャンセル処理API失敗');
                     L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
                 }
             });
             p.fail(function (response) {
-
                 // リスト選択色解除
                 L30334Biz.tr_default("#resultTblDetail");
-
                 // エラー処理
                 Common.errorLog('退店キャンセル処理API失敗');
                 L3Common.ErrDailog(L30334Model.Setting.ErrMsg + response);
@@ -321,6 +356,7 @@ var app = {
             L30334Model.SelectVisitor.chipNo = $(this).attr("chipNo");
             L30334Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
 
+            //ボタン活性化
             $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
             $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
         },
@@ -435,6 +471,9 @@ var app = {
             /* 処理中パネル表示 */
             L3Common.Loading();
 
+            //並び替え情報初期化処理
+            L30334Biz.clearSortStatus();
+
             //検索条件チェック
             if (word != "") {
                 //テキストボックスに記述あり
@@ -444,7 +483,7 @@ var app = {
 
                 $.when(
                     //データ検索表示
-                    L30334Biz.searchClosedCustomer()
+                    L30334Biz.GetData()
                 ).done(function () {
                     //検索状態をタブに保存
                     L30336.setSearch(word),
@@ -475,7 +514,7 @@ var app = {
         },
 
         /**
-         * 取消ボタン　クリック処理
+         * 検索取消ボタン　クリック処理
          */
         onclickSearchClear: function () {
 
@@ -484,6 +523,8 @@ var app = {
 
             //検索情報初期化
             L30334Biz.clearSearchInfo();
+            //並び替え情報初期化
+            L30334Biz.clearSortStatus();
 
             $.when(
                 //データ全件表示
@@ -503,98 +544,6 @@ var app = {
         },
 
         /**
-         * 退店リスト検索処理
-         */
-        searchClosedCustomer: function () {
-
-            var dfd = $.Deferred();
-
-            var p = L30334Biz.getSearchClosedCustomerData(L30334Model.SearchInfo);
-
-            //通信完了時
-            p.done(function (response) {
-                //検索結果表示
-                if (response != "" && !L3Common.isNullOrEmpty(response)) {
-                    var updateTag = null;
-                    updateTag = $("#chip-customer-info-board-listbox");
-
-                    updateTag.html(response);
-
-                    //正常終了
-                    dfd.resolve(response);
-                }
-                else {
-                    // リスト選択色解除
-                    L30334Biz.tr_default("#resultTblDetail");
-                    Common.errorLog("searchClosedCustomer 失敗");
-                    L3Common.ErrDailog("退店リスト検索に失敗しました。" + response);
-                    //初期化
-                    L30334Biz.clearSortStatus();        //並び替え状況
-                    L30334Biz.clearSearchInfo();        //検索情報
-                    L30334Biz.clearSelectVisitor();     //選択情報
-
-                    //異常終了
-                    dfd.reject(response);
-                }
-
-                //リスト押下時
-                $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
-
-                //並び替えボタン押下時
-                $(".sortBtn").on("click", L30334Biz.onclickSort);
-
-                //並び替え状況初期化
-                L30334Biz.clearSortStatus();
-
-                //並び替え状況をDOMへ格納
-                L30334Biz.setSortStatus();
-
-                //選択データチェック
-                L30334Biz.checkSelectInData();
-
-                //検索状態をタブに保存
-                L30336.setSearch(L30334Model.SearchInfo.word);
-
-            });
-            //通信失敗時
-            p.fail(function (response) {
-                // リスト選択色解除
-                L30334Biz.tr_default("#resultTblDetail");
-                // エラー処理
-                Common.errorLog('退店リスト検索処理API失敗');
-                L3Common.ErrDailog("退店リスト検索に失敗しました。" + response);
-                //初期化
-                L30334Biz.clearSortStatus();        //並び替え状況
-                L30334Biz.clearSearchInfo();        //検索情報
-                L30334Biz.clearSelectVisitor();     //選択情報
-
-                //並び替え状況をDOMへ格納
-                L30334Biz.setSortStatus();
-
-                //異常終了
-                dfd.reject(response);
-            });
-
-            return dfd.promise();
-
-        },
-
-        /**
-         * 退店リスト検索結果取得
-         * 
-         * @param {object} sInfo - 検索情報オブジェクト
-         */
-        getSearchClosedCustomerData: function (sInfo) {
-            //非同期通信で対象顧客を検索
-            var p = L3Common.getPartialView(L30334Model.Setting.Action.GetSearchClosedCustomerData,
-                {
-                    target: sInfo.target,
-                    word  : sInfo.word
-                });
-            return p;
-        },
-
-        /**
          * 検索情報保持
          * @param {number} type - 検索対象(1: 名前,2: 車番)
          * @param {string} word - 検索文字列
@@ -609,21 +558,6 @@ var app = {
                 target: type,
                 //検索文字列
                 word: word
-            }
-        },
-
-        /**
-         * 検索情報初期化
-         */
-        clearSearchInfo: function () {
-            //検索情報
-            L30334Model.SearchInfo = {
-                //検索状況
-                status: false,
-                //検索対象
-                target: '',
-                //検索文字列
-                word: ''
             }
         },
 
@@ -654,7 +588,6 @@ var app = {
             /* 処理中パネル表示 */
             L3Common.Loading();
 
-
             //エレメントをキャッシュ
             var $elm = $(this);
 
@@ -673,7 +606,7 @@ var app = {
 
             $.when(
                 //並び替え後リスト取得
-                L30334Biz.sortClosedCustomer()
+                L30334Biz.GetData()
             ).done(function () {
                 /* 処理中パネル非表示 */
                 L3Common.LoadComplete();
@@ -685,126 +618,18 @@ var app = {
         },
 
         /**
-         * 退店リスト並び替え・検索中通知受信時処理
+         * 検索情報初期化
          */
-        sortClosedCustomer: function () {
-
-            var dfd = $.Deferred();
-
-            //キャッシュ
-            var sInfo = L30334Model.SearchInfo; //検索情報
-            var sStat = L30334Model.SortInfo;   //並び替え情報
-
-            //検索状態によって引数を変更
-            var p = (sInfo.status) ? L30334Biz.getSortAndSearchClosedCustomerData(sStat, sInfo)
-                                    : L30334Biz.getSortClosedCustomerData(sStat);
-
-            //通信完了時
-            p.done(function (response) {
-                //検索結果表示
-                if (response != "" && !L3Common.isNullOrEmpty(response)) {
-                    var updateTag = null;
-                    updateTag = $("#chip-customer-info-board-listbox");
-
-                    updateTag.html(response);
-
-                    //正常終了
-                    dfd.resolve(response);
-                }
-                else {
-                    // リスト選択色解除
-                    L30334Biz.tr_default("#resultTblDetail");
-                    Common.errorLog("sortClosedCustomer 失敗");
-                    L3Common.ErrDailog("退店リスト並び替えに失敗しました。" + response);
-                    //初期化
-                    L30334Biz.clearSortStatus();        //並び替え状況
-                    L30334Biz.clearSearchInfo();        //検索情報
-                    L30334Biz.clearSelectVisitor();     //選択情報
-                    //異常終了
-                    dfd.reject(response);
-                }
-
-                //リスト押下時
-                $('#resultTblDetail tbody tr').on("click", L30334Biz.onclickList);
-
-                //並び替え押下時
-                $(".sortBtn").on("click", L30334Biz.onclickSort);
-
-                //並び替え状況をDOMへ格納
-                L30334Biz.setSortStatus();
-
-                //選択データチェック
-                L30334Biz.checkSelectInData();
-
-            });
-            //通信失敗時
-            p.fail(function (response) {
-                // リスト選択色解除
-                L30334Biz.tr_default("#resultTblDetail");
-                // エラー処理
-                Common.errorLog('退店リスト並び替え処理API失敗');
-                L3Common.ErrDailog("退店リスト並び替えに失敗しました。" + response);
-                //初期化
-                L30334Biz.clearSortStatus();        //並び替え状況
-                L30334Biz.clearSearchInfo();        //検索情報
-                L30334Biz.clearSelectVisitor();     //選択情報
-
-                //並び替え状況をDOMへ格納
-                L30334Biz.setSortStatus();
-
-                //異常終了
-                dfd.reject(response);
-            });
-
-            return dfd.promise();
-
-        },
-
-        /**
-         * 退店リスト並び替え結果取得
-         * 
-         * @param {object} sTarget - 並び替え対象
-         * @param {object} sTarget - 並び替え状態
-         */
-        getSortClosedCustomerData: function (sStat) {
-            //非同期通信で対象顧客を検索
-            var p = L3Common.getPartialView(L30334Model.Setting.Action.GetSortClosedCustomerData, {
-                sortTarget: sStat.currentSort,
-                order: sStat[sStat.currentSort],
-            });
-            return p;
-        },
-
-        /**
-         * 退店リスト並び替え結果取得(検索状態)
-         * 
-         * @param {object} sTarget - 並び替え対象
-         * @param {object} sStat   - 並び替え状態
-         * @param {object} sInfo   - 検索情報
-         */
-        getSortAndSearchClosedCustomerData: function (sStat, sInfo) {
-            //非同期通信で対象顧客を検索
-            var p = L3Common.getPartialView(L30334Model.Setting.Action.GetSortAndSearchClosedCustomerData, {
-                sortTarget: sStat.currentSort,
-                order: sStat[sStat.currentSort],
-                searchTarget: sInfo.target,
-                word: sInfo.word
-            });
-            return p;
-        },
-
-        /**
-         * 並び替え状況をDOMへ格納
-         */
-        setSortStatus: function () {
-            //並び替え情報をキャッシュ
-            var sStat = L30334Model.SortInfo;
-
-            Object.keys(sStat).forEach(function (item, key) {
-                //状態変更と矢印変更
-                $("#" + item).attr("data-sort", sStat[item])
-                             .text((sStat[item] == "DESC") ? "▼" : "▲");
-            }, sStat);
+        clearSearchInfo: function () {
+            //検索情報
+            L30334Model.SearchInfo = {
+                //検索状況
+                status: false,
+                //検索対象
+                target: '',
+                //検索文字列
+                word: ''
+            }
         },
 
         /**
@@ -830,6 +655,20 @@ var app = {
                     leave: "DESC"
             }
 
+        },
+
+        /**
+         * 並び替え状況をDOMへ格納
+         */
+        setSortStatus: function () {
+            //並び替え情報をキャッシュ
+            var sStat = L30334Model.SortInfo;
+
+            Object.keys(sStat).forEach(function (item, key) {
+                //状態変更と矢印変更
+                $("#" + item).attr("data-sort", sStat[item])
+                             .text((sStat[item] == "DESC") ? "▼" : "▲");
+            }, sStat);
         },
 
         /**
@@ -859,6 +698,74 @@ var app = {
             return;
 
         },
+
+        /**
+         * クエリ文字列を確認
+         */
+        checkQueryCoidition: function () {
+            //クエリ文字列をキャッシュ
+            var queryObj = L30334Biz.getQueryStrings();
+
+            Object.keys(queryObj).forEach(function (key, index) {
+                L30334Biz.setQueryToObject(key, queryObj[key]);
+            }, queryObj);
+
+            //検索できる状態か確認
+            L30334Biz.isSearchStatus();
+        },
+        
+        /**
+         * クエリ文字列取得
+         * @return {object} クエリ文字列オブジェクト key: value
+         */
+        getQueryStrings: function () {
+            var retAry = {};
+
+            //クエリ文字列取得
+            var url = window.location.search;
+            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
+            var querys = url.slice(1).split("&");
+            //クエリ数
+            var qLength = querys.length;
+
+            for (var i = 0; i < qLength; i++) {
+                //index 0: key, 1: valueの配列
+                var setAry = querys[i].split("=");
+                retAry[setAry[0]] = setAry[1];
+            }
+            return retAry;
+        },
+
+        /**
+         * クエリ文字列の値を設定情報へ格納
+         * 
+         * @param {string} key   - 変数名
+         * @param {string} value - 値
+         */
+        setQueryToObject: function (key, value) {
+            switch (key) {
+                case "type":
+                    //検索対象
+                    L30334Model.SearchInfo.target = value;
+                    break;
+                case "value":
+                    //検索条件
+                    //TODO: 必要であればでコード処理を追加
+                    L30334Model.SearchInfo.word = value;
+                    break;
+                default:
+                    break;
+            }
+        },
+
+        /**
+         * 検索状態変更(検索対象・検索条件確認)
+         */
+        isSearchStatus: function () {
+            //検索情報をキャッシュ
+            var sInfo = L30334Model.SearchInfo;
+            sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
+        }
 
     }
 })();
@@ -908,6 +815,13 @@ $(function () {
 
         });
 
+    // 検索コールバック関数登録
+    L30336.setSearchCallBack(L30334Biz.onclickSearch);
+    L30336.setSearchClearCallBack(L30334Biz.onclickSearchClear);
+
+    //クエリ文字列確認
+    L30334Biz.checkQueryCoidition();
+
     //---------------------
     //初期データ取得
     //---------------------
@@ -916,6 +830,7 @@ $(function () {
     ).done(function () {
         /* 処理中パネル非表示 */
         L3Common.LoadComplete();
+        if (L30334Model.SearchInfo.status) L30336.setSearch(L30334Model.SearchInfo.word);
     }).fail(function () {
         /* 処理中パネル非表示 */
         L3Common.LoadComplete();
@@ -944,9 +859,6 @@ $(function () {
         $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
         $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
 
-        // 検索コールバック関数登録
-        L30336.setSearchCallBack(L30334Biz.onclickSearch);
-        L30336.setSearchClearCallBack(L30334Biz.onclickSearchClear);
 
     })
 
