@@ -383,6 +383,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ApplicationException appEx)
             {
+                Log.Error(appEx);
+                Log.Error(appEx.StackTrace);
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return "({" + "\"ResultCode\":" + "\"7000\"" + ",\"Message\":\"" + Message[Msg.MSG20115001] + "\"" + "})";
             }

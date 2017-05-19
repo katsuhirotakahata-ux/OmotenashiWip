@@ -72,6 +72,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return;
             }
 
+            if (IsEnable(kaisyaCd, tenpoCd) == false)
+            {
+                // 印刷しない
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                return;
+            }
+
             var dto = DbContext.KeyTagLabel.GetKagiTag(rttCd);
             if (dto == null)
             {
@@ -83,6 +90,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 新規お客様の場合は印刷しない
                 Log.Trace(string.Format("来店通知ID {0} は新規お客様なので印刷しない", rttCd));
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return;
             }
 
@@ -115,6 +123,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 鍵タグラベル印刷を行うか判定します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        private bool IsEnable(string kaisyaCd, string tenpoCd)
+        {
+            SettingMasterModel sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0012");
+            if (sm != null && sm.SettingValue == "1")
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
         /// プリンター名を取得します。
         /// </summary>
         /// <param name="dto"></param>
@@ -125,7 +152,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (IsService(dto))
             {
                 // サービス用のプリンタ名取得
-                sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0012");
+                sm = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0014");
             }
             else
             {
