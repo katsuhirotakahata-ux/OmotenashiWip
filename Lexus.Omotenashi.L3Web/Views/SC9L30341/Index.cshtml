@@ -1,5 +1,6 @@
 ﻿@{
     ViewBag.Title = "Customer Info Board";
+    ViewBag.Search = true;
 }
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30341Model
@@ -43,7 +44,8 @@
         L30341Model.Setting.ErrMsg = '@ViewBag.ErrMsg'
 
         // イベント
-        L30341Model.Setting.Action.GetClosedCustomerData = '@Url.Action("GetOutSideCustomerData")'
+        L30341Model.Setting.Action.GetVisitorData = '@Url.Action("GetOutSideCustomerData")'
+        L30341Model.Setting.Action.GetSearchVisitorData = '@Url.Action("GetSearchOutSideCustomerData")'
         L30341Model.Setting.Action.NofityNo = '@Url.Action("GetPushNofityNo")'
         L30341Model.Setting.Action.SetMoveVisitor = '@Url.Action("SetMoveVisitor")'
         L30341Model.Setting.Action.GetOutTenpo = '@Url.Action("GetOutTenpo")'
