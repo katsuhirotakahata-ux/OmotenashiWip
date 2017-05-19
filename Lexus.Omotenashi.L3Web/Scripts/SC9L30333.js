@@ -1116,7 +1116,7 @@ $(function () {
                 })
             }
             else {
-                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, null)
+                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, new Date())
             }
 
             event.stopPropagation()
