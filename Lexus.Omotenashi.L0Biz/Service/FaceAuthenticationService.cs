@@ -484,9 +484,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
             }
 
-            // 受付完了の場合
-            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
-            {
+            //// 受付完了の場合
+            //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
+            //{
                 // 新規で紐付けられた顔情報を絞り込む
                 var cstNewList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
                 var cstDelList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
@@ -502,7 +502,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 this.ServiceContext.VisitorService.SetMainChipCustomer(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt);
-            }
+            //}
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;

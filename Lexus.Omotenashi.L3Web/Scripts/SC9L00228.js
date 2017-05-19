@@ -1299,7 +1299,10 @@ SC9L00228.checkMatiGaisyutu = function (purposeClass) {
 SC9L00228.setPurposeDataSMB = function(data) {
   SC9L00228.purposeSmb = data;
 
-  $('.smb-info-title').text(data.MjMokup);
+  var titleTag = '<div class="purpose-info-title smb-info-title">' + data.MjMokup + '</div>';
+
+  $('.smb-info-box').append(titleTag);
+
   if (data.Service) {
     var table = SC9L00228.createInfoTable();
     // 担当TS
