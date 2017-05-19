@@ -48,7 +48,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdVcl = cdVcl,
                 EditMode = editMode,
                 GoyomeiMasterList = new List<GoyomeiMasterModel>(),
-                GoyomeiList = new List<GoyomeiModel>()
+                GoyomeiList = new List<GoyomeiModel>(),
+                GoyomeiViewList = new List<GoyomeiModel>()
             };
 
             List<GoyomeiMasterDTO> masterDtoList = this.DbContext.GoyomeiMaster.GetGoyomeiMasterList(cdKaisya, cdTenpo);
@@ -80,6 +81,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
                         }
                     }
+                    // 表示用
+                    modelList.GoyomeiViewList.Add(new GoyomeiModel(dto));
+                }
+            }
+
+            // 表示用に選択されていないマスタを追加
+            foreach (GoyomeiMasterModel item in modelList.GoyomeiMasterList)
+            {
+                if (item.KbSelect != 1)
+                {
+                    GoyomeiModel model = new GoyomeiModel();
+                    model.CdGoyomei = item.CdGoyomei;
+                    model.KbDelete = 1;
+                    model.KbSmb = 0;
+                    model.MjValue = item.MjValue;
+                    modelList.GoyomeiViewList.Add(model);
                 }
             }
 
