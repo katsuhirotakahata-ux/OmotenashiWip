@@ -15,17 +15,18 @@
     try {
         entry = Model.Areas.SingleOrDefault(a => a.Category != null && 
             (a.Category == L3Constant.DB.KB_TAREA.RAITEN || a.Category == L3Constant.DB.KB_TAREA.ENTRANCE)) as Area;
+        if (entry == null)
+        {
+            entry = new Area();
+            Log.Error("入店・来店エリアが設定されていません。");
+        }
     }
     catch(InvalidOperationException)
     {
+        entry = new Area();
         Log.Error("入店・来店エリアが複数設定されています。");
     }
-    if (entry == null)
-    {
-        entry = new Area();
-        Log.Error("入店・来店エリアが設定されていません。");
-    }
-    
+
     // 通常エリア
     var normal = Model.Areas.Where(a =>
     {
