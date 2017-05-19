@@ -276,6 +276,9 @@ andon */
     text-shadow: 1px 1px 1px rgba(0,0,0,0.75);
 }
 
+#andonVisitCount {
+    cursor:pointer;
+}
 .andonValUnit {
     font-size: 20px;
     padding-left: 5px;
@@ -588,18 +591,12 @@ visitNotifyList */
     float: left;
 }
 
-    .visitChip.newChip {
-        opacity: 1;
-        -webkit-animation: newChip 0.5s ease-in-out forwards 5; /* Chrome, Safari, Opera */
-        animation: newChip 0.5s ease-in-out forwards 5;
-    }
-@keyframes newChip {
-    from {opacity:0.3;}
-    to {opacity:1;}
-}
-@-webkit-keyframes newChip {
-    from {opacity:0.3;}
-    to {opacity:1;}
+.recepComp {
+    border-color: rgb(0, 0, 0);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.06);
 }
 
 .visitChipInner{
@@ -1778,7 +1775,7 @@ settingpopup */
     
 }
 
-#DeleteListArea {
+#DeleteListArea, #VisitHistoryListArea {
     position: absolute;
     border-style: solid;
     border-width: 1px;
@@ -1796,7 +1793,7 @@ settingpopup */
     height: 791px;
 }
 
-#DeleteList {
+#DeleteList, #VisitHistoryList {
     top: 55px;
     height: 741px;
     background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
@@ -2323,6 +2320,8 @@ Add */
     height: 86px;
     line-height: 86px;
     font-size: 23px;
+    -ms-touch-action: none;
+    touch-action: none;
 }
 
 .purposeName-2line {
@@ -2331,6 +2330,8 @@ Add */
     height: 86px;
     line-height: 43px;
     font-size: 23px;
+    -ms-touch-action: none;
+    touch-action: none;
 }
 
 

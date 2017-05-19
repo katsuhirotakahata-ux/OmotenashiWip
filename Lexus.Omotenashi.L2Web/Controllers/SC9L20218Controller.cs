@@ -150,6 +150,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+                    parameters["kaisyaCd"] = kaisyaCd;
+                    parameters["tenpoCd"] = tenpoCd;
+                    parameters["rttCd"] = rttId.ToString();
+                    l0Context.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "3300", parameters);
+
                     l0Context.Success();
                 }
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

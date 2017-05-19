@@ -215,5 +215,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
         L0DbAccess.DTO.TVWL011TDTO GetCarInfo(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 鍵タグラベルの印刷
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        void PrintKeyTagLabel(string kaisyaCd, string tenpoCd, decimal rttCd);
     }
 }

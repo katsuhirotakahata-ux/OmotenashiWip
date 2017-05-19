@@ -250,6 +250,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "TOKKI":
                             TOKKI = WebServiceUtil.Track(node, "value").Value;
                             break;
+                        case "MOUSIOKURI":
+                            MOUSIOKURI = WebServiceUtil.Track(node, "value").Value;
+                            break;
                         case "KONYUTEMPO":
                             KONYUTEMPO = WebServiceUtil.Track(node, "value").Value;
                             break;
@@ -508,6 +511,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outTOKKI; }
                 set { outTOKKI = value; }
+            }
+
+            /// <summary>
+            /// 申し送り(MOUSIOKURI)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOUSIOKURI", IsNullable = false)]
+            private String outMOUSIOKURI;
+
+            /// <summary>
+            /// 申し送り(MOUSIOKURI)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOUSIOKURI", IsNullable = false)]
+            public String MOUSIOKURI
+            {
+                get { return outMOUSIOKURI; }
+                set { outMOUSIOKURI = value; }
             }
 
             /// <summary>
