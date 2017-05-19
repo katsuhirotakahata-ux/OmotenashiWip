@@ -91,10 +91,12 @@
     height: 88px;
     width: 88px;
     overflow: hidden;
+    background-color: black;
+    text-align: center;
 }
 .L30337-imgUserIcon {
-    height: auto;
-    width: 88px;
+    height: 58px;
+    width: auto;
 }
 .L30337-imgCompanionIcon {
     height: auto;
