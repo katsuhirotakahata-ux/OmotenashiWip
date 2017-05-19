@@ -309,6 +309,83 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 同伴者テーブルに未登録の顧客情報を追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        public int CreateVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd, string drinkCd2)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --来店者_同伴者ステータスに未登録の顧客IDを追加(AC9L30312) ");
+            sb.AppendLine(" INSERT INTO TVWL301T ");
+            sb.AppendLine("     (CD_KAISYA,      ");
+            sb.AppendLine("      CD_TENPO,       ");
+            sb.AppendLine("      CD_CSTMR,       ");
+            sb.AppendLine("      DD_RAITEN,      ");
+            sb.AppendLine("      KB_THUYO,       ");
+            sb.AppendLine("      DT_TJISSEKI,    ");
+            sb.AppendLine("      CD_DRINK,       ");
+            sb.AppendLine("      CD_DRINK2,      ");
+            sb.AppendLine("      DT_SAKUSEI,     ");
+            sb.AppendLine("      DT_KOSIN,       ");
+            sb.AppendLine("      CD_SKSISYA,     ");
+            sb.AppendLine("      CD_KSNSYA,      ");
+            sb.AppendLine("      CD_SKSIKINO,    ");
+            sb.AppendLine("      CD_KSNKINO )    ");
+            sb.AppendLine(" VALUES               ");
+            sb.AppendLine("     (:CD_KAISYA,     ");
+            sb.AppendLine("      :CD_TENPO,      ");
+            sb.AppendLine("      :CD_CSTMR,      ");
+            sb.AppendLine("      TO_CHAR(SYSDATE, :DD_RAITEN),");
+            sb.AppendLine("      :KB_THUYO,      ");
+            sb.AppendLine("      :DT_TJISSEKI ,  ");
+            sb.AppendLine("      :CD_DRINK ,     ");
+            sb.AppendLine("      :CD_DRINK2 ,    ");
+            sb.AppendLine("      SYSTIMESTAMP,   ");
+            sb.AppendLine("      SYSTIMESTAMP,   ");
+            sb.AppendLine("      :USER_ID,       ");
+            sb.AppendLine("      :USER_ID,       ");
+            sb.AppendLine("      :PROGRAM_ID,    ");
+            sb.AppendLine("      :PROGRAM_ID )   ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_CSTMR", cstmrCd);
+                if (thuyoKb == L3Constant.DB.KB_THUYO.NECESSARY)
+                {
+                    cmd.Add(":CD_DRINK", drinkCd);
+                    cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+                    cmd.Add(":DT_TJISSEKI", DateTime.Now);
+                }
+                else
+                {
+                    cmd.Add(":CD_DRINK", DBNull.Value);
+                    cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.UN_NECESSARY);
+                    cmd.Add(":DT_TJISSEKI", DBNull.Value);
+                }
+                if (drinkCd2 != null && thuyoKb == L3Constant.DB.KB_THUYO.NECESSARY)
+                {
+                    cmd.Add(":CD_DRINK2", drinkCd2);
+                }
+                else
+                {
+                    cmd.Add(":CD_DRINK2", DBNull.Value);
+                }
+
+                cmd.Add(":DD_RAITEN", L3Constant.Format.DD_RAITEN_SQL);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
         /// 呈茶実績履歴を追加する
         /// </summary>
         /// <param name="kaisyaCd"></param>

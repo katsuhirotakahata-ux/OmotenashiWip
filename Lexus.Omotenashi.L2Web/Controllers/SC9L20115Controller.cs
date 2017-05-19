@@ -742,10 +742,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     var raitenTuti = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
 
                     // AC9L10105_予定客ステータス更新APIの呼び出し
-                    if (raitenTuti.CdYoyaku != 0)
-                    {
-                        l0SvcCon.ReservationsCustomer.Visit(raitenTuti.CdYoyaku, RaitenTutiId);
-                    }
+                    //if (raitenTuti.CdYoyaku != 0)
+                    //{
+                    //    l0SvcCon.ReservationsCustomer.Visit(raitenTuti.CdYoyaku, RaitenTutiId);
+                    //}
 
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
                     var mainCstId = l0SvcCon.ReceptionService.GetRaitenKyakuMeinKyakuId(RaitenTutiId);
