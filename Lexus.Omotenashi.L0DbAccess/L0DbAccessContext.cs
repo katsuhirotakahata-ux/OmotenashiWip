@@ -63,6 +63,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IMemoRepository _MemoRepository;
         private IFacilityReservationRepository _FacilityReservation;
         private IKeyTagLabelRepository _KeyTagLabel;
+        private IVehicleConditionRepository _VehicleCondition;
         #endregion
 
         #region コンストラクタ
@@ -282,6 +283,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             get { return _KeyTagLabel ?? (_KeyTagLabel = new KeyTagLabelRepository(this)); }
         }
 
+        public IVehicleConditionRepository VehicleConditionRepository
+        {
+            get { return _VehicleCondition ?? (_VehicleCondition = new VehicleConditionRepository(this)); }
+        }
         #endregion
     }
 }
