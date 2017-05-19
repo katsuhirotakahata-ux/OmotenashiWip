@@ -20,16 +20,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo);
 
         /// <summary>
-        /// 外出客リスト取得(検索)
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="target">検索対象</param>
-        /// <param name="word">検索条件</param>
-        /// <returns></returns>
-        SC9L30341Model GetViewInfo(string cdKaisya, string cdTenpo, int target, string word);
-
-        /// <summary>
         /// 退店登録API呼び出し
         /// </summary>
         /// <param name="ck">共通キークラス</param>
