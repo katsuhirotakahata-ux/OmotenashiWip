@@ -446,7 +446,7 @@ var app = {
         getSearchVisitorData: function (sInfo) {
             //非同期通信で対象顧客を検索
             var p = L3Common.getPartialView(L30341Model.Setting.Action.GetSearchVisitorData, {
-                searchTarget: sInfo.target,
+                target: sInfo.target,
                 word: sInfo.word
             });
             return p;
