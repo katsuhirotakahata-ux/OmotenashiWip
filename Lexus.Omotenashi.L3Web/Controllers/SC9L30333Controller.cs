@@ -958,5 +958,63 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(cp.TraceEnd());
             }
         }
+
+        #region 個室予約
+        /// <summary>
+        /// 個室予約全件取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetPrivateRoomReservAll()
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var reservList = Context.SC9L30333.GetPrivateRoomReservAll(cp);
+                return Json(reservList);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 個室予約1件取得
+        /// </summary>
+        /// <param name="RttId"></param>
+        /// <param name="YoyakuCds"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetPrivateRoomReserv(string YoyakuCds)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                //var yoyakuArr = YoyakuCds.Split(',');
+                //var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, Decimal.Parse(yoyakuArr[0]));
+                var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, YoyakuCds);
+                return Json(reserv);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+        #endregion
     }
 }

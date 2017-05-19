@@ -229,5 +229,54 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 CdTArea = areaCd;
             }
         }
+
+        #region 個室予約情報
+        /// <summary>
+        /// 個室予約情報
+        /// </summary>
+        public class PrivateRoomReservInfo
+        {
+            /// <summary>
+            /// 施設コード
+            /// </summary>
+            public decimal SisetuCd { get; set; }
+
+            /// <summary>
+            /// 予約ID
+            /// </summary>
+            public decimal YoyakuCd { get; set; }
+
+            /// <summary>
+            /// 連番
+            /// </summary>
+            public int SeqNo { get; set; }
+
+            /// <summary>
+            /// 名前
+            /// </summary>
+            public string Name { get; set; }
+
+            /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            public string TAreaCd { get; set; }
+
+            /// <summary>
+            /// テーブルNo
+            /// </summary>
+            public string TableNo { get; set; }
+
+            /// <summary>
+            /// 予約開始時間
+            /// </summary>
+            public string StartDate { get; set; }
+
+            /// <summary>
+            /// 予約終了時間
+            /// </summary>
+            public string EndDate { get; set; }
+
+        }
+        #endregion
     }
 }

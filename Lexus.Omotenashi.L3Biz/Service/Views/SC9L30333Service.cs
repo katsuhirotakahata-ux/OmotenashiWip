@@ -421,6 +421,101 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
 
+        #region 個室予約
+        /// <summary>
+        /// 個室予約取得(全件取得)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public List<PrivateRoomReservInfo> GetPrivateRoomReservAll(CommonParameter cp)
+        {
+            Log.Trace(cp.TraceStart());
+
+            var list = new List<PrivateRoomReservInfo>();
+
+            string FORMAT = "yyyy/MM/dd HH:mm";
+
+            var l0Context = new L0ServiceContext(FUNC_ID);
+            var fReserv = l0Context.FacilityReservationService.GetReservationInfo(cp.cdKaisya, cp.cdTenpo, DateTime.Now, null);
+
+            var list3 = new List<PrivateRoomReservInfo>();
+            foreach (var fr in fReserv)
+            {
+                var pr = new PrivateRoomReservInfo
+                {
+                    YoyakuCd = fr.CdYoyaku,
+                    Name = fr.KjOkyakum,
+                    TAreaCd = fr.CdTarea,
+                    TableNo = fr.MjTableno,
+                    StartDate = ((DateTime)Util.ConvDbDate(fr.DdKaisi, fr.DtKaisi)).ToString(FORMAT),
+                    EndDate = ((DateTime)Util.ConvDbDate(fr.DdSyuryo, fr.DtSyuryo)).ToString(FORMAT)
+                };
+                list3.Add(pr);
+            }
+            // 施設コード、開始時間で並び替え
+            list3 = list3.OrderBy(x => x.SisetuCd).ThenBy(x => x.StartDate).ToList();
+
+            Log.Trace(cp.TraceEnd());
+            return list3;
+        }
+
+        /// <summary>
+        /// 個室予約情報取得(予約単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="RttId"></param>
+        /// <param name="YoyakuCds"></param>
+        /// <returns></returns>
+        public List<PrivateRoomReservInfo> GetPrivateRoomReserv(CommonParameter cp, string YoyakuCds)
+        {
+            Log.Trace(cp.TraceStart());
+
+            string FORMAT = "yyyy/MM/dd HH:mm";
+
+            // 戻り値リスト
+            var list3 = new List<PrivateRoomReservInfo>();
+
+            var yoyakuArr = YoyakuCds.Split(',');
+            var yoyakuDeci = new Decimal[yoyakuArr.Length];
+            for (int i = 0; i < yoyakuArr.Length; i++)
+            {
+                yoyakuDeci[i] = Decimal.Parse(yoyakuArr[i]);
+            }
+
+            var l0Context = new L0ServiceContext(FUNC_ID);
+            var fReserv = l0Context.FacilityReservationService.GetReservationInfo(cp.cdKaisya, cp.cdTenpo, DateTime.Now, yoyakuDeci);
+
+            foreach (var fr in fReserv)
+            {
+                var pi = new PrivateRoomReservInfo
+                {
+                    YoyakuCd = fr.CdYoyaku,
+                    Name = fr.KjOkyakum,    // TODO: 姓、名、漢字は確認
+                    TAreaCd = fr.CdTarea,
+                    TableNo = fr.MjTableno,
+                    StartDate = ((DateTime)Util.ConvDbDate(fr.DdKaisi, fr.DtKaisi)).ToString(FORMAT),
+                    EndDate = ((DateTime)Util.ConvDbDate(fr.DdSyuryo, fr.DtSyuryo)).ToString(FORMAT)
+                };
+                list3.Add(pi);
+            }
+
+            // 予約が一件も取得できなかった場合
+            if (list3.Count == 0)
+            {
+                foreach (var item in yoyakuDeci)
+                {
+                    list3.Add(new PrivateRoomReservInfo { YoyakuCd = item });
+                }
+            }
+
+            // 施設コード、開始時間で並び替え
+            list3 = list3.OrderBy(x => x.SisetuCd).ThenBy(x => x.StartDate).ToList();
+
+            Log.Trace(cp.TraceEnd());
+            return list3;
+        }
+        #endregion
+
         #endregion API呼び出し
 
         #region private method

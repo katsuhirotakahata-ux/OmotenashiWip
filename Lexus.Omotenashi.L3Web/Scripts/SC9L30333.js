@@ -33,6 +33,8 @@ var L30333Const
         C_CHIP_COPY: 2,
 
         DRAG_DISTANCE: 30,  // ドラッグ開始と判定するまでの移動量
+
+        PRIVATE_ROOM_RESERV: '.L30333-private-room-frame', // 個室予約情報クラス名
     }
 
     //
@@ -703,6 +705,130 @@ var L30333Const
         /**
          * ADD: 北中　スクロール追加部分　END <=
          */
+
+
+        /**
+         * 個室予約情報取得
+         */
+        getPrivateRoomReserv: function () {
+            var p = new $.Deferred();
+
+            L3Common.post(L30333Model.Setting.Action.GET_ALL_PRIVATE_ROOM_RESERV, null,
+                function (data) {
+                    L30333.PrivateRoomReserv = data;
+                    var tableList = L30333.changePrivateRoomReserv();
+                    $(L30333Const.PRIVATE_ROOM_RESERV).remove();
+                    $.each(tableList, function (i, table) {
+                        // 個室予約HTMLを生成
+                        var element = L30333Biz.createPrivateRoomReserv(table);
+                        L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
+                    });
+                    p.resolve();
+                });
+            return p;
+        },
+
+        /**
+         * 個室予約変更分取得
+         */
+        getChangedPrivateRoomReserv: function (yoyakuCd) {
+
+            var p = new $.Deferred();
+
+            L3Common.post(L30333Model.Setting.Action.GET_PRIVATE_ROOM_RESERV,
+                { YoyakuCds: yoyakuCd },
+                function (data) {
+                    // 取得結果にある予約IDのデータを削除
+                    $.each(data, function (i, val) {
+                        L30333.PrivateRoomReserv.some(function (v, j) {
+                            if (val.YoyakuCd === v.YoyakuCd) {
+                                L30333.PrivateRoomReserv.splice(j, 1);
+                            }
+                        });
+                    });
+
+                    $.each(data, function (i, val) {
+                        var flag = true;
+                        L30333.PrivateRoomReserv.some(function (v, j) {
+                            if (L3Common.isNullOrEmpty(val.Name) === false) {
+                                var date1 = new Date(val.StartDate);    // 比較される側
+                                var date2 = new Date(v.StartDate);      // 比較する側
+                                if (date1 < date2) {
+                                    L30333.PrivateRoomReserv.splice(j, 0, val);
+                                    flag = false;
+                                }
+                            }
+                        });
+                        if (flag === true && L3Common.isNullOrEmpty(val.Name) === false) {
+                            L30333.PrivateRoomReserv.push(val);
+                        }
+                    });
+                    var tableList = L30333.changePrivateRoomReserv();
+                    $(L30333Const.PRIVATE_ROOM_RESERV).remove();
+                    $.each(tableList, function (i, table) {
+                        // 個室予約HTMLを生成
+                        var element = L30333Biz.createPrivateRoomReserv(table);
+                        L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
+                    });
+                    p.resolve();
+                });
+
+            return p;
+        },
+
+        /**
+         * 個室予約情報を座席単位に並び替え
+         */
+        changePrivateRoomReserv: function () {
+            var sortedReservList = [];
+            $.each(L30333.PrivateRoomReserv, function (i, val) {
+
+                var w = function () {
+                    var table = {
+                        TAreaCd: val.TAreaCd,
+                        TableNo: val.TableNo,
+                        PrivateRoomReservList: [reserv]
+                    };
+                    sortedReservList.push(table);
+                };
+
+                if (val != null) {
+                    // 個室予約情報
+                    var reserv = {
+                        YoyakuCd: val.YoyakuCd,
+                        SeqNo: val.SeqNo,
+                        Name: val.Name,
+                        StartDate: val.StartDate,
+                        EndDate: val.EndDate
+                    };
+                    if (sortedReservList.length == 0) {
+                        w();
+                    } else {
+                        if (sortedReservList[sortedReservList.length - 1].TAreaCd === val.TAreaCd &&
+                            sortedReservList[sortedReservList.length - 1].TableNo === val.TableNo) {
+                            sortedReservList[sortedReservList.length - 1].PrivateRoomReservList.push(reserv)
+                        } else {
+                            w();
+                        }
+                    }
+                }
+            });
+            return sortedReservList;
+        },
+
+        /**
+         *  個室予約情報表示処理
+         */
+        displayPrivateRoomReserv: function () {
+            var tableList = L30333.changePrivateRoomReserv();
+            $(L30333Const.PRIVATE_ROOM_RESERV).remove();
+            $.each(tableList, function (i, table) {
+                // 個室予約HTMLを生成
+                var element = L30333Biz.createPrivateRoomReserv(table);
+                L30333.getTableElement(table.TAreaCd, table.TableNo).append(element)
+            });
+        },
+
     }
 
 
@@ -995,7 +1121,66 @@ var L30333Const
                     cstmrId: cstmr,
                     chipType: chipType
                 })
+        },
+
+        /**
+         * 個室予約HTMLを生成
+         */
+        createPrivateRoomReserv: function (table) {
+            var disp = L30333.getTableElement(table.TAreaCd, table.TableNo).find('.L30337-divChip')[0] ? "none" : "block";
+            var reservBoard2 = '<div class="L30333-private-room-frame" style="display:' + disp + '">';
+            $.each(table.PrivateRoomReservList, function (i, reserv) {
+                if (i == 0) {
+                    reservBoard2 += '   <div class="L30333-private-room-main">';
+                    reservBoard2 += '       <div style="margin-bottom: -16px;">';
+                    reservBoard2 += '           <span class="L30333-private-room-name"><p>' + reserv.Name + '</p></span>';
+                    reservBoard2 += '           <span style="margin-left: -23px;">様</span>'
+                    reservBoard2 += '       </div>';
+                    reservBoard2 += '       <div style="margin-bottom: -13px;">' + reserv.StartDate.substr(-5) + '～' + reserv.EndDate.substr(-5) + '</div>';
+                    reservBoard2 += '   </div>';
+                } else if (i == 1) {
+                    reservBoard2 += '   <div class="L30333-private-room-sub">';
+                    reservBoard2 += '       <div>';
+                    reservBoard2 += '           <span class="L30333-private-room-name"><p>' + reserv.Name + '</p></span>';
+                    reservBoard2 += '           <span style="margin-bottom: -7px;">様</span>　<span>' + reserv.StartDate.substr(-5) + '～</span>';
+                    reservBoard2 += '       </div>';
+                    reservBoard2 += '   </div>';
+                }
+            });
+            reservBoard2 += '</div>';
+            return reservBoard2;
+        },
+
+        /**
+         *  個室予約情報の時間監視による更新
+         */
+        updatePrivateRoomReserv: function () {
+            var clearReserv = function () {
+
+                $.each(L30333.PrivateRoomReserv, function (i, val) {
+                    if (val != null) {
+                        var endDate = new Date(val.EndDate);
+                        var nowDate = new Date();
+                        if (endDate <= nowDate) {
+                            delete L30333.PrivateRoomReserv[i];
+                        }
+                    }
+                });
+                L30333.displayPrivateRoomReserv();
+
+                if (L30333.PrivateRoomReserv.length != 0) {
+                    $.each(L30333.PrivateRoomReserv, function (i, val) {
+                        if (val == null) {
+                            L30333.PrivateRoomReserv.splice(i, 1);
+                        }
+                    });
+                }
+
+                setTimeout(clearReserv, 60 * 1000);
+            };
+            clearReserv();
         }
+
     }
 })()
 
@@ -1078,6 +1263,8 @@ $(function () {
                     L30333.closePopup(elm.para.movePrevTenpoArea)
                     L30333.closePopup(elm.para.moveNextTenpoArea)
 
+                    L30333.displayPrivateRoomReserv();
+
                     L30336.load()
                     break
                 case 4040:  // 作業状況通知
@@ -1112,6 +1299,7 @@ $(function () {
                                 })
                         }
                     }
+                    L30333.displayPrivateRoomReserv();
 
                     L30336.load()
                     break
@@ -1124,11 +1312,19 @@ $(function () {
                         else {
                             L30333Biz.createChip(elm.para.rttCd, elm.para.ChipNo, elm.para.tAreaCd, elm.para.tableNo)
                         }
+                        // コピー先の個室予約を消す
+                        var r = L30333.getTableElement(elm.para.tAreaCd, elm.para.tableNo).find(L30333Const.PRIVATE_ROOM_RESERV);
+                        if (r.length > 0) {
+                            r.css('display', 'none');
+                        }
                         L30333.closePopup(elm.para.tAreaCd)
+                        
                     }
                     else if (elm.para.copyKb == '1') {
                         L30333.removeChip(elm.para.rttCd, elm.para.ChipNo)
+                        L30333.displayPrivateRoomReserv();
                     }
+
                     break
                 case 2040:  // 目的編集通知
                 case 4140:  // 顔/目的紐づけ通知
@@ -1156,6 +1352,9 @@ $(function () {
                 case 4270:  // 作業報告通知
                     L30333.setWarning(elm.para.rttCd, elm.para.ChipNo, elm.para.reportKb)
                     break
+                case 4290:  // 個室予約情報変更通知
+                    L30333.getChangedPrivateRoomReserv(elm.para.yoyakuCd)
+                    break
             }
         })
     })
@@ -1174,7 +1373,8 @@ $(function () {
         4270,   // 作業報告通知
         2040,   // 来店目的登録通知
         2330,   // 来店通知
-        4360    // メモ更新通知
+        4360,   // メモ更新通知
+        4290    // 個室予約情報変更通知
     ]
     gPushQueue.SetPushAbleId(pushIds)
     // PUSH通知キュー監視開始
@@ -1185,6 +1385,12 @@ $(function () {
     p.done(function () {
         L30333.checkAllScrollButton()
     })
+
+    // 個室予約情報取得
+    var reserv = L30333.getPrivateRoomReserv()
+    reserv.done(function () {
+        L30333Biz.updatePrivateRoomReserv();
+    });
 
     // 自動リフレッシュ有効
     L30333.toggleAutoRefresh()
