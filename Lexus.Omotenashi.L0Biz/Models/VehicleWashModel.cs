@@ -5,6 +5,36 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
 {
+    #region 共通
+    /// <summary>
+    /// コンバート後の洗車計画
+    /// </summary>
+    public class ConvertWashPlan
+    {
+        /// <summary>
+        /// 結果
+        /// </summary>
+        public int result { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        public string plan { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        public string no { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public ConvertWashPlan()
+        {
+        }
+    }
+    #endregion
+
     /// <summary>
     /// 予約登録情報
     /// </summary>

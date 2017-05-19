@@ -146,6 +146,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             NotLinked = 1,
             NotOverWrite = 2
         }
+
+        /// <summary>
+        /// コンバート洗車エラー
+        /// </summary>
+        public enum cnvWashPlanErr
+        {
+            OK = 0,
+            Err = -1,
+            NotPlan = -2,
+            Length = -3
+        }
         #endregion
 
         #region コンストラクタ
@@ -1820,6 +1831,97 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private string GetLogFileName(WashListType val)
         {
             return DbContext.ProgramId;
+        }
+
+        /// <summary>
+        /// log出力用のファイル名取得
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns></returns>
+        private bool TryParseDecimal(string str, int len)
+        {
+            bool ret = false;
+            if (str == null)
+                return ret;
+            if (str.Length != len)
+                return ret;
+            decimal dstr = 0;
+            if (decimal.TryParse(str, out dstr) == false)
+                return ret;
+
+            ret = true;
+            return ret;
+        }
+
+        /// <summary>
+        /// 洗車計画をdecimalにコンバート
+        /// </summary>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        private decimal ecodeWashPlan(string washPlan, string washNo)
+        {
+            decimal ret = 0;
+
+            // データ桁数チェック
+            if (!TryParseDecimal(washPlan, 8) || !TryParseDecimal(washNo, 4))
+            {
+                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", washPlan, washNo));
+                return 0;
+            }
+
+            // 洗車計画をdecimal化
+            ret = decimal.Parse(washPlan + washNo.PadRight(4, '0'));
+            if (ret.ToString().Length != 12) 
+            {
+                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", washPlan, washNo));
+                return 0;
+            };
+
+            return -ret;
+        }
+        /// <summary>
+        /// 洗車計画をdecimalにデコード
+        /// </summary>
+        /// <param name="washPlan"></param>
+        /// <param name="washNo"></param>
+        /// <returns></returns>
+        private ConvertWashPlan dcodeWashPlan(decimal cnvRtt)
+        {
+            ConvertWashPlan ret = new ConvertWashPlan() {
+                result = (int)cnvWashPlanErr.Err
+            };
+
+            // targetErr
+            if (cnvRtt >= 0)
+            {
+                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
+                ret.result = (int)cnvWashPlanErr.NotPlan;
+                return ret;
+            }
+            
+            string linkWashPlan = (cnvRtt * -1).ToString();
+            if (linkWashPlan.Length != 12) 
+            {
+                Log.Error(string.Format("Wash Plan Decode Length Err : rtt:{0}", cnvRtt));
+                ret.result = (int)cnvWashPlanErr.Length;
+                return ret;
+            }
+
+            ret.plan = linkWashPlan.Substring(0, 8);
+            ret.no = linkWashPlan.Substring(8, 4);
+            DateTime dt = new DateTime();
+            string date = ret.plan.Substring(0, 4) + "/" + ret.plan.Substring(4, 2) + "/" + ret.plan.Substring(6, 2) + " " +
+                ret.no.Substring(0, 2) + ":" + ret.no.Substring(2, 2);
+            if (DateTime.TryParse(date, out dt) == false)
+            {
+                Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
+                ret.result = (int)cnvWashPlanErr.NotPlan;
+                return ret;
+            }
+
+            ret.result = (int)cnvWashPlanErr.OK;
+            return ret;
         }
         #endregion
 
