@@ -176,6 +176,8 @@ tbody.scrollBody {
 
 .disptimes .kentitime, .disptimes .returntime {
     width: 120px;
+    font-size: 0.9em;
+    text-align: center;
     line-height: 1.2em;
     min-height: 30px;
     margin-top: 5px;

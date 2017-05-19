@@ -228,7 +228,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult UpdateReturnDate(decimal rttId, DateTime returnDate)
+        public ActionResult UpdateReturnDate(decimal rttId, string  returnDate, string returnTime)
         {
             Log.Trace(CommonParam.TraceStart());
 
@@ -236,10 +236,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId,
-                                                                                        returnDate.ToString("yyyyMMdd"),
-                                                                                        returnDate.ToString("HHmm"),
+                                                                                        returnDate,
+                                                                                        returnTime,
                                                                                         null, null);
-
                 if (ret == ReturnCode.SUCCESS.ToString()) 
                 {
                     // コンテキスト再生成

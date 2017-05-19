@@ -298,6 +298,7 @@ var app = {
          * @type {string, string}
          */
         ReturnDate: '',
+        ReturnTime: '',
 
         /** 更新処理中フラグ
          * @type {string, string}
@@ -678,11 +679,12 @@ var app = {
         /**
          * 外出戻時間更新
          */
-        UpdateReturnDate: function (cdRtt, returnDate) {
+        UpdateReturnDate: function (cdRtt, returnDate, returnTime) {
             var p = L3Common.post(L30341Model.Setting.Action.UpdateReturnDate,
                 {
                     rttId: cdRtt,
                     returnDate: returnDate,
+                    returnTime: returnTime,
                 })
             return p
         },
@@ -714,7 +716,8 @@ var app = {
         OnClickReturn: function (self) {
 
             // 外出戻時間
-            var p = L30341Biz.openReturnTimeInputDlg(new Date(Date.parse($(self).attr("data-dt"))));
+            var p = L30341Biz.openReturnTimeInputDlg($(self).attr("data-dd"),
+                                                     $(self).attr("data-tm"));
 
             p.done(function () {
                 if (ProcessingFlg == false) {
@@ -722,7 +725,7 @@ var app = {
                     // 戻時間更新処理
                     ProcessingFlg = true;
 
-                    var d = L30341Biz.UpdateReturnDate($(self).closest("tr").attr("rttid"), L30341Model.ReturnDate);
+                    var d = L30341Biz.UpdateReturnDate($(self).closest("tr").attr("rttid"), L30341Model.ReturnDate, L30341Model.ReturnTime);
 
                     d.done(function (ret) {
                         $.when(
@@ -985,18 +988,24 @@ var app = {
         /**
          * 外出戻り時間入力
          */
-        openReturnTimeInputDlg: function (defaltDispDateTime) {
+        openReturnTimeInputDlg: function (defaltDispDate, defaltDispTime) {
             var p = new $.Deferred()
-            var dlg = SC9L30339.openTimeDialog(
+            var dlg = SC9L30339.openUnSelectTimeDialog(
                 '戻り時間入力',
-                defaltDispDateTime,
+                defaltDispDate,
+                defaltDispTime,
                 'キャンセル',
                 '決定',
                 function () {
                     p.reject()
                 },
                 function () {
-                    L30341Model.ReturnDate = SC9L30339.getDateTimeValue();
+                    // 設定結果を取得する
+                    var ret = SC9L30339.getUnSelectDateTimeValue();
+
+                    // yyyy/MM/dd⇒yyyyMMdd HH:mm⇒HHmm　変換
+                    L30341Model.ReturnDate = ret.dt.replace(/\u002f/g, "");
+                    L30341Model.ReturnTime = ret.tm == "--:--" ? null : ret.tm.replace(/:/g, "");
                     p.resolve()
                 },
                 'drumroll',

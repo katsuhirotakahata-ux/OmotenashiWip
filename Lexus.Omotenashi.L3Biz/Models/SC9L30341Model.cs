@@ -73,15 +73,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public string DtKenti { get; set; }
 
             /// <summary>
-            /// 戻り年月日
+            /// 戻り日時
             /// </summary>
             public string DtUModori { get; set; }
 
-            
             /// <summary>
             /// 戻り年月日(画面保持用データ)
             /// </summary>
-            public string DtUModoriFull { get; set; }
+            public string DdUModori { get; set; }
+
+            /// <summary>
+            /// 戻り時分(画面保持用データ)
+            /// </summary>
+            public string TmUModori { get; set; }
 
             /// <summary>
             /// 使用者名漢字
@@ -235,11 +239,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.DtKenti      = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
                                       : visitor.DtKenti.ToString("M/dd");
 
-                    data.DtUModori    = DtUmotoriWork == null ? ""
-                                      : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) ? DTUmotori.ToString("H:mm")
-                                      : DTUmotori.ToString("M/dd");
-                    data.DtUModoriFull = DtUmotoriWork == null ? ""
-                                       : DTUmotori.ToString();
+                    data.DtUModori    = convert(visitor.DdUModori, visitor.TMUmodori);
+                    data.DdUModori    = visitor.DdUModori;
+                    data.TmUModori    = visitor.TMUmodori;
                     data.KnSiyosei    = visitor.KnSiyosei;
                     data.KnSiyomei    = visitor.KnSiyomei;
                     data.KjSiyo       = visitor.KjSiyo;
@@ -278,6 +280,40 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 taitenCustomers = tList.ToArray();
             }
         }
+
+        /// <summary>
+        /// パラメータを設定
+        /// </summary>
+        private string convert(string date, string time) 
+        {
+            string result = "";
+            string workTime = "";
+
+            if (string.IsNullOrEmpty(time))
+            {   // 時間が設定されていない場合
+                workTime = "--:--";
+            }
+            else
+            {   // 時間が設定されている場合
+                workTime = time.Substring(0, 2) + ":" + time.Substring(2, 2);
+            }
+
+            if (string.IsNullOrEmpty(date))
+            {   // 日付が空の場合
+                result = "--:--";
+            }
+            else if (date == DateTime.Now.ToString("yyyyMMdd"))
+            {   // 日付が当日の場合
+                result = workTime;
+            }
+            else
+            {   // 日付が当日以外の場合
+                result = date.Substring(4, 2) + "/" + date.Substring(6, 2) + " "+ workTime;
+            }
+
+            return result;
+        }
+
         #endregion
 
     }

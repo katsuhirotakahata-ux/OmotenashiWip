@@ -102,7 +102,6 @@ var SC9L30339;
             //引数確認
             var title = (aTitle) ? aTitle : "";                                         //タイトル
 
-            var targetDt = SC9L30339.convertDateTime(aDate, aTime);
 
             var leftBtnWord = (aLeftBtnWord) ? aLeftBtnWord : "";                       //左ボタン文言
             var rightBtnWord = (aRightBtnWord) ? aRightBtnWord : "";                    //右ボタン文言
@@ -115,15 +114,16 @@ var SC9L30339;
             var dataRange = (aDataRange) ? aDataRange : 0                               //日付範囲
             var readOnly = (aReadOnly) ? aReadOnly : 0                                  //読み取り専用フラグ
 
+            var targetDt = SC9L30339.convertDispDate(aDate, aTime, interval);           // 表示時間
+
             //ダイアログに表示する要素を作成
             SC9L30339.createDialogElm(id);
 
             //ダイアログ表示
             var dlg = SC9L30339.dispDialog(title, leftBtnWord, rightBtnWord, leftCallBack, rightCallBack);
 
-            //ドラムロール内容生成
-            //initDatetimeDrumrollWithUnspecified(id, SC9L30339.increaseNearTime(targetDt, interval), interval, dataRange, readOnly);
-            initDatetimeDrumroll(id, SC9L30339.increaseNearTime(targetDt, interval), interval, dataRange, readOnly);
+            // ドラムロール内容生成
+            initDatetimeDrumrollWithUnspecified(id, targetDt, interval, dataRange, readOnly);
         },
 
         /**
@@ -224,7 +224,6 @@ var SC9L30339;
             };
         },
 
-
         /**
          * ドラムで設定した値を取得する
          * @return {DateTime}   選択日時
@@ -259,20 +258,52 @@ var SC9L30339;
         },
 
         /**
-         * 時間を変換する
-         * @return {object}   選択日時
+         * 日付フォーマット処理
+         * @param {Date} date - 対象
+         * @param {string} format - フォーマット
          */
-        convertDateTime: function (date, time) {
+        convertDate: function (date, time) {
 
-            if (L3Common.isNullOrEmpty(time)) {    // 時間が設定されているか
+            var year = date.substr(0, 4);
+            var month = date.substr(4, 2);
+            var day = date.substr(6, 2);
+            var hour;
+            var minutes;
 
-                // 今まで通り
+            if (!L3Common.isNullOrEmpty(time) && (time != "")) {
+                hour = time.substr(0, 2);
+                minutes = time.substr(2, 2);
             }
-            else {          // 時間が設定されていない場合
-                // 指定年月日+"--:--"で表示
+            else {
+                hour = "--";
+                minutes = "--";
             }
 
-            return new Date();
+            //return new Date(year + "/" + month + "/" + day + " " + hour + ":" + minutes);
+            return (year + "/" + month + "/" + day + " " + hour + ":" + minutes);
+        },
+
+        /**
+         * 日付フォーマット処理
+         * @param {Date} date - 対象
+         * @param {string} format - フォーマット
+         */
+        convertDispDate: function (date, time, interval) {
+
+            var result;
+
+            if (!L3Common.isNullOrEmpty(time) && (time != "")) {
+
+                var date = new Date(SC9L30339.convertDate(date, time));
+                date = SC9L30339.increaseNearTime(date, interval);
+                result = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + " " + date.getHours() + ":" + date.getMinutes();
+            }
+            else
+            {
+                result = SC9L30339.convertDate(date, time);
+            }
+
+            return result;
         },
 
     }
