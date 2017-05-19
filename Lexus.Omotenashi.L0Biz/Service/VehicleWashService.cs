@@ -170,8 +170,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
-        #region メソッド
-
         #region  待ち時間取得
         /// <summary>
         /// 洗車待ち時間取得
@@ -1054,88 +1052,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
-        /// <summary>
-        /// 洗車拭上実績登録
-        /// </summary>
-        /// <returns>0</returns>
-        public int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
-        {
-            int cnt = 0;
-            string statusFlg = "";
-
-            switch (cdStatus)
-            {
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
-                    statusFlg = "1";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WASH_IN:
-                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
-                    statusFlg = "2";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
-                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
-                    statusFlg = "3";
-                    break;
-            }
-
-            string cdStatusDB = "01";
-            switch (cdStatus)
-            {
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
-                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
-                    cdStatusDB = "01";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
-                case L3Constant.DB.CD_STTSWORK.WASH_IN:
-                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
-                    cdStatusDB = "10";
-                    break;
-                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
-                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
-                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
-                    cdStatusDB = "30";
-                    break;
-            }
-
-            var dtoWashReserv = DbContext.VehicleWash.GetWashReserv(cdKaisya, cdTenpo, cdVcl, rttId);
-            var isService = dtoWashReserv.KbReserv == L3Constant.DB.KB_RESERV.RESERV; // サービス予約フラグ
-
-            // TVWL313Tを更新
-            cnt = DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
-            if (cnt == 0)
-            {
-                Log.Error("データ存在ない (IC9L30909 UpdateCarWashWipeUp " +
-                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
-                                                               " tenpoCd:" + cdTenpo +
-                                                               " cdVcl:" + cdVcl +
-                                                               " rttId:" + rttId +
-                                                               " cdStatus:" + cdStatus +
-                                                               " cdSyain:" + cdSyain +
-                                                               " statusFlg:" + statusFlg);
-            }
-
-            var dtoVehicleStatus = DbContext.VehicleWash.GetVehicleStatus(cdKaisya, cdTenpo, cdVcl, rttId);
-            if (isService && dtoVehicleStatus.cdSagyoStatus == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
-            {
-                // サービス予約の場合に、既にSMBから完了されていた時
-                // 作業ステータスが巻き戻ってしまう為、更新しない
-            }
-            else
-            {
-                // TVWL306Tを更新
-                //DbContext.VehicleWash.UpdateCarStatusWork(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus);
-            }
-
-            return cnt;
-        }
-
-        #endregion
-
         #region 洗車計画
         /// <summary>
         /// 洗車計画を立てる
@@ -1812,6 +1728,76 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
+        #region 洗車実績登録
+        /// <summary>
+        /// 洗車拭上実績登録
+        /// </summary>
+        /// <returns>0</returns>
+        public int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain)
+        {
+            int cnt = 0;
+            string statusFlg = "";
+
+            switch (cdStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
+                    statusFlg = "1";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WASH_IN:
+                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
+                    statusFlg = "2";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
+                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
+                    statusFlg = "3";
+                    break;
+            }
+
+            string cdStatusDB = "01";
+            switch (cdStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:
+                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:
+                    cdStatusDB = "01";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:
+                case L3Constant.DB.CD_STTSWORK.WASH_IN:
+                case L3Constant.DB.CD_STTSWORK.WIPE_IN:
+                    cdStatusDB = "10";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE:
+                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:
+                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:
+                    cdStatusDB = "30";
+                    break;
+            }
+
+            var dtoWashReserv = DbContext.VehicleWash.GetWashReserv(cdKaisya, cdTenpo, cdVcl, rttId);
+            var isService = dtoWashReserv.KbReserv == L3Constant.DB.KB_RESERV.RESERV; // サービス予約フラグ
+
+            // TVWL313Tを更新
+            cnt = DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
+            if (cnt == 0)
+            {
+                Log.Error("データ存在ない (IC9L30909 UpdateCarWashWipeUp " +
+                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
+                                                               " tenpoCd:" + cdTenpo +
+                                                               " cdVcl:" + cdVcl +
+                                                               " rttId:" + rttId +
+                                                               " cdStatus:" + cdStatus +
+                                                               " cdSyain:" + cdSyain +
+                                                               " statusFlg:" + statusFlg);
+            }
+            return cnt;
+        }
+
+        #endregion
+
         #region 共通処理
         /// <summary>
         /// log出力用にデータを変換する
@@ -1859,22 +1845,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="washPlan"></param>
         /// <param name="washNo"></param>
         /// <returns></returns>
-        private decimal ecodeWashPlan(string washPlan, string washNo)
+        private decimal ecodeWashPlan(ConvertWashPlan data)
         {
             decimal ret = 0;
 
             // データ桁数チェック
-            if (!TryParseDecimal(washPlan, 8) || !TryParseDecimal(washNo, 4))
+            if (!TryParseDecimal(data.plan, 8) || !TryParseDecimal(data.no, 4))
             {
-                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", washPlan, washNo));
+                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
                 return 0;
             }
 
             // 洗車計画をdecimal化
-            ret = decimal.Parse(washPlan + washNo.PadRight(4, '0'));
+            ret = decimal.Parse(data.plan + data.no.PadRight(4, '0'));
             if (ret.ToString().Length != 12) 
             {
-                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", washPlan, washNo));
+                Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
                 return 0;
             };
 
