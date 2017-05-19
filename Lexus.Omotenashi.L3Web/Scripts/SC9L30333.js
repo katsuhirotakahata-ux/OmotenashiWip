@@ -914,6 +914,7 @@ var L30333Const
 
             chip.detach().appendTo(newParent)
             L30333.sortLocalChip(areaCd, tableNo)
+            L3Common.clampString(chip.find('.L30337-tag > p'))
             
             chip.find('.L30337-divChip').data('area-code', areaCd)
             chip.find('.L30337-divChip').data('table-no', tableNo)

@@ -206,7 +206,7 @@
     {
         <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
             style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>
-            <p>@Html.Raw(Model.Memo)</p>
+            <p data-org-str="@Model.Memo">@Html.Raw(Model.Memo)</p>
         </div>
     }
 </div>
