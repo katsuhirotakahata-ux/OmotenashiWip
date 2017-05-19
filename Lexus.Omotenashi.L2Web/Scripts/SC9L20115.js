@@ -92,7 +92,10 @@ SC9L20115 = {
         RELOAD_INSTORE_AREA: "",
 
         // 来店通知チップへのドロップ処理
-        DROP_VISIT_CHIP: ""
+        DROP_VISIT_CHIP: "",
+        
+        // 来店履歴リスト取得処理
+        GET_VIS_HISTORY_LIST: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -221,6 +224,11 @@ $(function () {
             InitSelectChips();
         }
 
+        // 来店通知履歴一覧
+        if ($('#VisitHistoryListArea').is(':visible')) {
+            $('#VisitHistoryListArea').hide();
+        }
+
         isOperation = false;
 
         // オーバーレイ表示中の場合は非表示へ
@@ -264,6 +272,33 @@ $(function () {
 
         $("#SC9L20115-MainOverlay").show();
         $("#MenuListArea").show();
+    });
+
+    // アンドン来店数押下メニューボタン押下
+    $(document).on("click", "#andonVisitCount", function () {
+
+        if (isOperation) {
+            return;
+        }
+
+        isOperation = true;
+
+        // 来店履歴一覧を表示
+        ReloadVisitHistoryList(SC9L20115.CONST.LOAD_TYPE_ALL);
+    });
+
+    // 来店履歴一覧閉じるボタン押下
+    $(document).on("click", "#VisitHistoryListClosebtn", function () {
+        if ($('#VisitHistoryListArea').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#VisitHistoryListArea').hide();
+            $('#SC9L20115-MainOverlay').hide();
+
+            isOperation = false;
+
+            // エリア更新
+            ReloadAll();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -1005,7 +1040,7 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound) {
     });
 }
 
-// 来店通知チップ非同期更新
+// 来店通知チップ非同期更新(削除チップ)
 function ReloadDeleteList(loadType) {
 
     OpenLoadingIcon(loadType);
@@ -1025,6 +1060,33 @@ function ReloadDeleteList(loadType) {
         $("#DeleteListArea").show();
         $('#SC9L20115-MainOverlay').show();
 
+    }).fail(function () {
+
+    }).always(function () {
+        CloseLoadingIcon(loadType);
+    });
+}
+
+// 来店通知チップ非同期更新(来店から退店)
+function ReloadVisitHistoryList(loadType) {
+
+    OpenLoadingIcon(loadType);
+
+    var gkList = GetDispGateCameraInfo();
+
+    var param = {
+        cameraList: gkList
+    }
+
+    // 来店通知リスト取得
+    L2Common.executePost(
+        SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST,
+        param
+    ).done(function (data) {
+        $("#VisitHistoryList").html(data);
+        $("#VisitHistoryListArea").show();
+        $('#SC9L20115-MainOverlay').show();
+        VisitHistoryList
     }).fail(function () {
 
     }).always(function () {

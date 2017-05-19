@@ -12,13 +12,13 @@
 
     @if (Model.AndonData == null)
     {
-        <li><div class="andonVal"></div></li>
+        <li><div id="andonVisitCount" class="andonVal"></div></li>
         <li><div class="andonVal andonColLine"></div></li>
         <li><div class="andonVal andonColLine"></div></li>
         <li><div class="andonVal andonColLine"></div></li>
         <li><div class="andonVal andonColLine"></div></li>
     } else {
-        <li><div class="andonVal">@Model.AndonData.VisitCount<span class="andonValUnit">組</span></div></li>
+        <li><div id="andonVisitCount" class="andonVal">@Model.AndonData.VisitCount<span class="andonValUnit">組</span></div></li>
         <li><div class="andonVal andonColLine">@Model.AndonData.CarWashCount</div></li>
         <li><div class="andonVal andonColLine">@Model.AndonData.ServiceCount</div></li>
         <li><div class="andonVal andonColLine">@Model.AndonData.NewCarCount</div></li>
