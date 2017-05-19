@@ -417,7 +417,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
 
                 // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), dstTArea, "");
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(cp.cdKaisya, cp.cdTenpo, decimal.Parse(rttid), decimal.Parse(chipNo), orgTArea, "");
             }
 
             Log.Trace(cp.TraceEnd());
