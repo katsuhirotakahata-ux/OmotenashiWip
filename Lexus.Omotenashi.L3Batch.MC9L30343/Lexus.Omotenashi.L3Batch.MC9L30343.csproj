@@ -58,6 +58,7 @@
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -66,7 +67,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="TenpoOutRegistrationBatch.cs" />
+    <Compile Include="Batch\TenpoOutRegistrationBatch.cs" />
+    <Compile Include="Biz\Interface\ITenpoOutRegistrationService.cs" />
+    <Compile Include="Biz\Model\MC9L30343Model.cs" />
+    <Compile Include="Biz\Service\MC9L30343ServiceContext.cs" />
+    <Compile Include="Biz\Service\TenpoOutRegistrationService.cs" />
+    <Compile Include="DBAccess\DTO\MC9L30343_DTO.cs" />
+    <Compile Include="DBAccess\Interface\IMC9L30343BaseRepository.cs" />
+    <Compile Include="DBAccess\Interface\ITenpoOutRegistrationRepository.cs" />
+    <Compile Include="DBAccess\MC9L30343BaseRepository.cs" />
+    <Compile Include="DBAccess\MC9L30343DbAccessContext.cs" />
+    <Compile Include="DBAccess\Repository\TenpoOutRegistrationRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -97,16 +108,15 @@
       <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
       <Name>Lexus.Omotenashi.L0Biz</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Lexus.Omotenashi.L3Biz\Lexus.Omotenashi.L3Biz.csproj">
-      <Project>{286933e8-5448-4c02-8938-5ab3d3744fcf}</Project>
-      <Name>Lexus.Omotenashi.L3Biz</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
