@@ -75,7 +75,7 @@ var L30332Const;
         /* 通知受信ID       */
         pushIds: [2030, 2040, 2330,
                   3460,
-                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4200, 4220, 4240, 4270, 4360],
+                  4010, 4030, 4040, 4120, 4140, 4180, 4150, 4200, 4220, 4240, 4270, 4280, 4360],
 
         /* ドラッグモード */
         DragMode: 'Move',
@@ -608,6 +608,7 @@ var L30332Const;
                     case 2040:  // 目的編集通知
                     case 4140:  // 顔/目的紐づけ通知
                     case 4240:  // 受付詳細情報変更通知
+                    case 4280:  // 新規お客様名変更操作
                     case 4360:  // メモ更新通知
 
                         var rtt = elm.para.rttCd;
@@ -1309,7 +1310,6 @@ var L30332Const;
             L3Common.closePopup(L30332.POPUP);
             gPushQueue.StartMonitor();
         },
-
     };
 
     /**
@@ -1373,6 +1373,7 @@ var L30332Const;
                                   if ($.isFunction(callback)) {
                                       callback();
                                   }
+
                               } catch (e) { }
                           },
 
@@ -1804,6 +1805,7 @@ $(function () {
             if (ui.helper.hasClass('ScStaffChip')) {
                 return;
             }
+
             var id = L30337Model.draggingData.rttId;
             var no = L30337Model.draggingData.chipNo;
             var cstmr = L30337Model.draggingData.cstmrId;
