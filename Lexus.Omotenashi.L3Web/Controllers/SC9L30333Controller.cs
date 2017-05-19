@@ -544,7 +544,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="floorCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string toTable, string fromArea, string chipType, string btnKb, DateTime outTime)
+        [HttpPost]
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string fromArea, string fromTable, string chipType, string btnKb, DateTime outTime)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
