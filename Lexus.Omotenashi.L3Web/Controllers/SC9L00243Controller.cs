@@ -234,7 +234,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         {
                             CstmrCd = kyaku.KokyakuId,
                             DrinkId = kyaku.DrinkCdList[drinkIndex++],
-                            DrinkId2 = GetDrink(kyaku.DrinkCdList, drinkIndex++), 
+                            DrinkId2 = GetDrink(kyaku.DrinkCdList, drinkIndex++),
                             HuyoKbn = kyaku.TFuyoFlag
                         };
                         customerTeicyaInfoList.Add(customerTeicyaInfo);
@@ -280,18 +280,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Dictionary<string, string> pushParams = new Dictionary<string, string>();
                 SendNotify("2150", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 
-                if (data.ModeC == MODE_EDIT)
-                {
-                    pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
-                    pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
-                    pushParams.Add("rttCd", data.CdRtt.ToString());
-                    pushParams.Add("vclId", data.VclCd.ToString());
+                pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                pushParams.Add("rttCd", data.CdRtt.ToString());
+                pushParams.Add("vclId", data.VclCd.ToString());
 
-                    SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
+                SendNotify("4240", UserInfo.CdKaisya, UserInfo.CdSyozoTen, pushParams);
 
-                    // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
-                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt, false);
-                }
+                // AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
+                l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, data.CdRtt, false);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
