@@ -65,10 +65,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public decimal CdCstmr { get; set; }
 
             /// <summary>
-            /// 来店時間
+            /// 来店時間（ゲートカメラ検知時間）
             /// </summary>
-            //public DateTime DtUketsike { get; set; }
-            public string DtUketsike { get; set; }
+            public string DtKenti { get; set; }
+
+            /// <summary>
+            /// 来店時間(ゲートカメラ検知時間)(画面保持用データ)
+            /// </summary>
+            public string DtKentiFull { get; set; }
 
             /// <summary>
             /// お客様名同一フラグ
@@ -195,7 +199,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdRtt = visitor.CdRtt;
                     data.NoRchip = visitor.NoRchip;
                     data.CdCstmr = visitor.CdCstmr;
-                    data.DtUketsike = visitor.DtUketsike.ToString("H:mm");
+                    data.DtKenti = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
+                                      : visitor.DtKenti.ToString("M/dd");
+                    data.DtKentiFull = visitor.DtKenti.ToString();
                     data.KbOnaji = visitor.KbOnaji;
                     data.KnMeigise = visitor.KnOkyakuse;
                     data.KnMeigime = visitor.KnOkyakume;
