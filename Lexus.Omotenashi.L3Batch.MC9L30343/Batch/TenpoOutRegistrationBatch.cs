@@ -32,13 +32,14 @@ namespace Lexus.Omotenashi.L3Batch
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
             string tenpoCode = ConfigurationManager.AppSettings["TenpoCode"];
             DateTime execDateTime = System.DateTime.Now;
+            DateTime tenpoOutDateTime = DateTime.Today.AddSeconds(-1);
 
 
             //設定値をログ出力
-            Log.Info(string.Format("[KaisyaCode]:{0}, [TenpoCode]:{1}, [execDateTime]:{2}", kaisyaCode, tenpoCode, execDateTime));
+            Log.Info(string.Format("[KaisyaCode]:{0}, [TenpoCode]:{1}, [execDateTime]:{2}, [tenpoOutDateTime]:{3}", kaisyaCode, tenpoCode, execDateTime, tenpoOutDateTime));
 
             //設定値をコンソール出力
-            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}, execDateTime:{2}", kaisyaCode, tenpoCode, execDateTime);
+            Console.WriteLine("KaisyaCode:{0}, TenpoCode:{1}, execDateTime:{2}, tenpoOutDateTime:{3}", kaisyaCode, tenpoCode, execDateTime, tenpoOutDateTime);
 
             try
             {
@@ -46,7 +47,7 @@ namespace Lexus.Omotenashi.L3Batch
                 ServiceContext.Start();
 
                 // 退店登録処理を実行する
-                ServiceContext.TenpoOut.Regist(kaisyaCode, tenpoCode, execDateTime);
+                ServiceContext.TenpoOut.Regist(kaisyaCode, tenpoCode, execDateTime, tenpoOutDateTime);
 
                 // コミット
                 ServiceContext.Success();

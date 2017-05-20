@@ -56,13 +56,14 @@ namespace Lexus.Omotenashi.MC9L30343Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="execDateTime">処理日時</param>
+        /// <param name="tenpoOutDateTime">退店日時</param>
         /// <returns>終了コード</returns>
-        public void Regist(string kaisyaCd, string tenpoCd, DateTime execDateTime)
+        public void Regist(string kaisyaCd, string tenpoCd, DateTime execDateTime, DateTime tenpoOutDateTime)
         {
             Log.Trace("Regist start.");
 
             // 退店登録処理を行う
-            int cnt = DbContext.TenpoOut.UpdateDtTaiten(kaisyaCd, tenpoCd, execDateTime);
+            int cnt = DbContext.TenpoOut.UpdateDtTaiten(kaisyaCd, tenpoCd, execDateTime, tenpoOutDateTime);
             Log.Info(string.Format("update count = :{0}", cnt));
 
             Log.Trace("Regist end.");
