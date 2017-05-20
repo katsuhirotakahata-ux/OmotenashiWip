@@ -53,14 +53,14 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
         /// <param name="tenpoCd"></param>
         /// <param name="execDateTime"></param>
         /// <returns></returns>
-        public int UpdateDtTaiten(string kaisyaCd, string tenpoCd, DateTime execDateTime)
+        public int UpdateDtTaiten(string kaisyaCd, string tenpoCd, DateTime execDateTime, DateTime tenpoOutDateTime)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- 
                     UPDATE TVWL310T
-                       SET DD_TAITEN  = SYSTIMESTAMP
+                       SET DD_TAITEN  = :TENPOOUT_DATETIME
                          , DT_KOSIN   = SYSTIMESTAMP
                          , CD_KSNSYA  = :CD_KSNSYA
                          , CD_KSNKINO = :CD_KSNKINO
@@ -74,6 +74,7 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
 
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":TENPOOUT_DATETIME", tenpoOutDateTime);
                 cmd.Add(":EXEC_DATETIME", execDateTime);
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);

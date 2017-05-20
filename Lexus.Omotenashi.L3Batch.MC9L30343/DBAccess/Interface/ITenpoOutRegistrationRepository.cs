@@ -14,7 +14,8 @@ namespace Lexus.Omotenashi.MC9L30343
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="execDateTime"></param>
+        /// <param name="tenpoOutDateTime">退店日時</param>
         /// <returns></returns>
-        int UpdateDtTaiten(string kaisyaCd, string tenpoCd, DateTime execDateTime);
+        int UpdateDtTaiten(string kaisyaCd, string tenpoCd, DateTime execDateTime, DateTime tenpoOutDateTime);
     }
 }
