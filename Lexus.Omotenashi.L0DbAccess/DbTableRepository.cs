@@ -1,0 +1,678 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Text;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO.Table;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    #region 共通
+    public class DbTableRepository : BaseRepository, IDbTableRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public DbTableRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
+    #region 車両ステータス
+    public class TVWL306TRepository : BaseRepository, ITVWL306TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL306TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region SELET
+        /// <summary>
+        /// 車両ステータスを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="noActual"></param>
+        /// <returns></returns>
+        public TVWL306T_DTO Select(string cdKaisya, decimal cdVcl)
+        {
+            TVWL306T_DTO dto = new TVWL306T_DTO();
+            dto.cdKaisya = cdKaisya;
+            dto.cdVcl = cdVcl;
+            return this.Select(dto);
+        }
+
+        /// <summary>
+        /// 洗車計画から車両ステータスを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="noActual"></param>
+        /// <returns></returns>
+        public TVWL306T_DTO SelectWashPlan(string cdKaisya, string cdTenpo, string washPlan, decimal washNo)
+        {
+            TVWL306T_DTO dto = new TVWL306T_DTO();
+            dto.cdKaisya = cdKaisya;
+            dto.cdTenpo = cdTenpo;
+            dto.ddWashPlan = washPlan;
+            dto.noWash = washNo;
+            return this.Select(dto);
+        }
+
+        /// <summary>
+        /// 洗車実績取得を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        private TVWL306T_DTO Select(TVWL306T_DTO aDto)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT  CD_KAISYA       ");
+                sb.AppendLine("       , CD_VCL          ");
+                sb.AppendLine("       , CD_TENPO        ");
+                sb.AppendLine("       , CD_RTT          ");
+                sb.AppendLine("       , CD_PAREA        ");
+                sb.AppendLine("       , KB_KAISOST      ");
+                sb.AppendLine("       , CD_PANOUSYA     ");
+                sb.AppendLine("       , DT_DELIVERY     ");
+                sb.AppendLine("       , DT_KSIJI        ");
+                sb.AppendLine("       , CD_ORGPAREA     ");
+                sb.AppendLine("       , CD_DSTPAREA     ");
+                sb.AppendLine("       , CD_KASYAIN      ");
+                sb.AppendLine("       , KB_SMBLINK      ");
+                sb.AppendLine("       , NO_WORKACT      ");
+                sb.AppendLine("       , DD_WASHPLAN     ");
+                sb.AppendLine("       , NO_WASH         ");
+                sb.AppendLine("       , DT_SAKUSEI      ");
+                sb.AppendLine("       , DT_KOSIN        ");
+                sb.AppendLine("       , CD_SKSISYA      ");
+                sb.AppendLine("       , CD_KSNSYA       ");
+                sb.AppendLine("       , CD_SKSIKINO     ");
+                sb.AppendLine("       , CD_KSNKINO      ");
+                sb.AppendLine("       , KB_VEKEY        ");
+                sb.AppendLine("   FROM TVWL306T        ");
+                sb.AppendLine("   WHERE CD_KAISYA  = :CD_KAISYA  ");
+                sb.AppendLine("     AND CD_VCL     = :CD_VCL     ");
+                if (aDto.cdTenpo != null) 
+                {
+                    sb.AppendLine("     AND CD_TENPO = :CD_TENPO  ");
+                    cmd.Add(":CD_TENPO", aDto.cdTenpo);
+                }
+                if (aDto.ddWashPlan != null && aDto.noWash != null)
+                {
+                    sb.AppendLine("     AND DD_WASHPLAN = :DD_WASHPLAN ");
+                    sb.AppendLine("     AND NO_WASH     = :NO_WASH     ");
+                    cmd.Add(":DD_WASHPLAN", aDto.ddWashPlan);
+                    cmd.Add(":NO_WASH", aDto.noWash);
+                }
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", aDto.cdKaisya);
+                cmd.Add(":CD_VCL", aDto.cdVcl);
+                Fill(dt, cmd);
+
+                TVWL306T_DTO rDto = new TVWL306T_DTO();
+                rDto.rCnt = dt.Rows.Count;
+                CommonUtil.SetDTOValueFromDataTable(rDto, dt);
+
+                return rDto;
+            }
+        }
+        #endregion
+
+        #region INSERT
+        /// <summary>
+        /// 車両ステータスのレコード追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        public int Insert(TVWL306T_DTO dto)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine(" -- 車両作業実績の追加  ");
+            sb.AppendLine(" INSERT INTO TVWL306T(  ");
+            sb.AppendLine("   CD_KAISYA     ,      ");
+            sb.AppendLine("   CD_VCL        ,      ");
+            sb.AppendLine("   CD_TENPO      ,      ");
+            sb.AppendLine("   CD_RTT        ,      ");
+            sb.AppendLine("   CD_PAREA      ,      ");
+            sb.AppendLine("   KB_KAISOST    ,      ");
+            sb.AppendLine("   CD_PANOUSYA   ,      ");
+            sb.AppendLine("   DT_DELIVERY   ,      ");
+            sb.AppendLine("   DT_KSIJI      ,      ");
+            sb.AppendLine("   CD_ORGPAREA   ,      ");
+            sb.AppendLine("   CD_DSTPAREA   ,      ");
+            sb.AppendLine("   CD_KASYAIN    ,      ");
+            sb.AppendLine("   KB_SMBLINK    ,      ");
+            sb.AppendLine("   NO_WORKACT    ,      ");
+            sb.AppendLine("   DD_WASHPLAN   ,      ");
+            sb.AppendLine("   NO_WASH       ,      ");
+            sb.AppendLine("   KB_VEKEY      ,      ");
+            sb.AppendLine("   DT_SAKUSEI    ,      ");
+            sb.AppendLine("   DT_KOSIN      ,      ");
+            sb.AppendLine("   CD_SKSISYA    ,      ");
+            sb.AppendLine("   CD_KSNSYA     ,      ");
+            sb.AppendLine("   CD_SKSIKINO   ,      ");
+            sb.AppendLine("   CD_KSNKINO           ");
+            sb.AppendLine(" ) VALUES(              ");
+            sb.AppendLine("   :CD_KAISYA    ,      ");
+            sb.AppendLine("   :CD_VCL       ,      ");
+            sb.AppendLine("   :CD_TENPO     ,      ");
+            sb.AppendLine("   :CD_RTT       ,      ");
+            sb.AppendLine("   :CD_PAREA     ,      ");
+            sb.AppendLine("   :KB_KAISOST   ,      ");
+            sb.AppendLine("   :CD_PANOUSYA  ,      ");
+            sb.AppendLine("   :DT_DELIVERY  ,      ");
+            sb.AppendLine("   :DT_KSIJI     ,      ");
+            sb.AppendLine("   :CD_ORGPAREA  ,      ");
+            sb.AppendLine("   :CD_DSTPAREA  ,      ");
+            sb.AppendLine("   :CD_KASYAIN   ,      ");
+            sb.AppendLine("   :KB_SMBLINK   ,      ");
+            sb.AppendLine("   :NO_WORKACT   ,      ");
+            sb.AppendLine("   :DD_WASHPLAN  ,      ");
+            sb.AppendLine("   :NO_WASH      ,      ");
+            sb.AppendLine("   :KB_VEKEY     ,      ");
+            sb.AppendLine("    SYSTIMESTAMP ,      ");
+            sb.AppendLine("    SYSTIMESTAMP ,      ");
+            sb.AppendLine("   :CD_SKSISYA   ,      ");
+            sb.AppendLine("   :CD_KSNSYA    ,      ");
+            sb.AppendLine("   :CD_SKSIKINO  ,      ");
+            sb.AppendLine("   :CD_KSNKINO          ");
+            sb.AppendLine(" )                      ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+
+                /* 主キー */
+                cmd.Add(":CD_KAISYA", dto.cdKaisya);
+                cmd.Add(":CD_VCL", dto.cdVcl);
+
+                /* 共通パラメータ */
+                cmd.Add(":CD_TENPO", dto.cdTenpo);
+                cmd.Add(":CD_RTT", dto.rttId == null ? DBNull.Value : (object)dto.rttId);
+                cmd.Add(":NO_WORKACT", dto.noActual);
+                cmd.Add(":CD_PAREA", dto.cdPArea == null ? DBNull.Value : (object)dto.cdPArea);
+                cmd.Add(":KB_VEKEY", dto.kbVehicleKey == null ? L3Constant.DB.KB_VEKEY.NONE : (object)dto.kbVehicleKey);
+                cmd.Add(":KB_SMBLINK", dto.cdPArea == null ? L3Constant.DB.KB_SMBLINK.NONE : (object)dto.cdPArea);
+
+                /* 洗車パラメータ */
+                cmd.Add(":DD_WASHPLAN", dto.ddWashPlan == null ? DBNull.Value : (object)dto.ddWashPlan);
+                cmd.Add(":NO_WASH", dto.noWash == null ? DBNull.Value : (object)dto.noWash);
+
+                /* 回送指示 */
+                cmd.Add(":KB_KAISOST", dto.kbKaisoStatus == null ? L3Constant.DB.KB_KAISOST.NONE : (object)dto.kbKaisoStatus);
+                cmd.Add(":DT_KSIJI", dto.dtKaisoSiji == null ? DBNull.Value : (object)dto.dtKaisoSiji);
+                cmd.Add(":CD_ORGPAREA", dto.cdOrgKaisoPArea == null ? DBNull.Value : (object)dto.cdOrgKaisoPArea);
+                cmd.Add(":CD_DSTPAREA", dto.cdDstKaisoPArea == null ? DBNull.Value : (object)dto.cdDstKaisoPArea);
+                cmd.Add(":CD_KASYAIN", dto.cdKaisoSyain == null ? DBNull.Value : (object)dto.cdKaisoSyain);
+
+                /* 納車 */
+                cmd.Add(":CD_PANOUSYA", dto.cdNousyaPArea == null ? DBNull.Value : (object)dto.cdNousyaPArea);
+                cmd.Add(":DT_DELIVERY", dto.ddDelivery == null ? DBNull.Value : (object)dto.ddDelivery);
+
+                /* DB登録パラメータ */
+                cmd.Add(":CD_SKSISYA", dto.CdSksisya == null ? UserId : (object)dto.CdSksisya);
+                cmd.Add(":CD_SKSIKINO", dto.CdSksikino == null ? ProgramId : (object)dto.CdSksikino);
+                cmd.Add(":CD_KSNSYA", dto.CdKsnsya == null ? UserId : (object)dto.CdKsnsya);
+                cmd.Add(":CD_KSNKINO", dto.CdKsnkino == null ? ProgramId : (object)dto.CdKsnkino);
+
+                return ExecuteNonQuery(cmd);
+            }
+
+        }
+        #endregion
+
+        #region UPDATE
+        /// <summary>
+        /// 来店通知IDを変更する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="WashPlan"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        public int UpDateRtt(string cdKaisya, decimal cdVcl, decimal? rttId)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("-- 来店通知IDを変更する(TVWL306T) ");
+            sb.AppendLine("UPDATE                            ");
+            sb.AppendLine("  TVWL306T                        ");
+            sb.AppendLine("SET                               ");
+            sb.AppendLine("  CD_RTT       = :CD_RTT,         ");
+            sb.AppendLine("  DT_KOSIN     = SYSTIMESTAMP,    ");
+            sb.AppendLine("  CD_KSNSYA    = :CD_KSNSYA,      ");
+            sb.AppendLine("  CD_KSNKINO   = :CD_KSNKINO      ");
+            sb.AppendLine("WHERE                             ");
+            sb.AppendLine("      CD_KAISYA = :CD_KAISYA      ");
+            sb.AppendLine("  AND CD_VCL    = :CD_VCL         ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_VCL", cdVcl);
+
+                cmd.Add(":CD_RTT", rttId == null ? DBNull.Value : (object)rttId);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                return this.ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 洗車計画を変更する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="WashPlan"></param>
+        /// <param name="noWash"></param>
+        /// <returns></returns>
+        public int UpDateWashPlan(string cdKaisya, decimal cdVcl, string WashPlan, decimal? noWash, bool link)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("-- 洗車計画を変更する(TVWL306T)   ");
+            sb.AppendLine("UPDATE                            ");
+            sb.AppendLine("  TVWL306T                        ");
+            sb.AppendLine("SET                               ");
+            sb.AppendLine("  DD_WASHPLAN  = :DD_WASHPLAN,    ");
+            sb.AppendLine("  NO_WASH      = :NO_WASH,        ");
+            sb.AppendLine("  DT_KOSIN     = SYSTIMESTAMP,    ");
+            sb.AppendLine("  CD_KSNSYA    = :CD_KSNSYA,      ");
+            sb.AppendLine("  CD_KSNKINO   = :CD_KSNKINO      ");
+            sb.AppendLine("WHERE                             ");
+            sb.AppendLine("      CD_KAISYA = :CD_KAISYA      ");
+            sb.AppendLine("  AND CD_VCL    = :CD_VCL         ");
+
+            using(DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_VCL", cdVcl);
+
+                cmd.Add(":DD_WASHPLAN", link ? (object)WashPlan : DBNull.Value);
+                cmd.Add(":NO_WASH", link ? (object)noWash : DBNull.Value);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                return this.ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 作業実績番号を更新する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="noActual"></param>
+        /// <returns></returns>
+        public int UpDateNoActual(string cdKaisya, decimal cdVcl, decimal noActual)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("-- 洗車計画を変更する(TVWL306T)   ");
+            sb.AppendLine("UPDATE                            ");
+            sb.AppendLine("  TVWL306T                        ");
+            sb.AppendLine("SET                               ");
+            sb.AppendLine("  NO_WORKACT   = :NO_WORKACT,     ");
+            sb.AppendLine("  DT_KOSIN     = SYSTIMESTAMP,    ");
+            sb.AppendLine("  CD_KSNSYA    = :CD_KSNSYA,      ");
+            sb.AppendLine("  CD_KSNKINO   = :CD_KSNKINO      ");
+            sb.AppendLine("WHERE                             ");
+            sb.AppendLine("      CD_KAISYA = :CD_KAISYA      ");
+            sb.AppendLine("  AND CD_VCL    = :CD_VCL         ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_VCL", cdVcl);
+
+                cmd.Add(":NO_WORKACT", noActual);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                return this.ExecuteNonQuery(cmd);
+            }
+        }
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
+
+    #region 作業実績(TVWL313T)
+    public class TVWL313TRepository : BaseRepository, ITVWL313TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL313TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region SELET
+        /// <summary>
+        /// 作業実績Noから取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="noActual"></param>
+        /// <returns></returns>
+        public TVWL313TDTO Select(string cdKaisya, string cdTenpo, int noActual)
+        {
+            TVWL313TDTO dto = new TVWL313TDTO();
+            dto.cdKaisya = cdKaisya;
+            dto.cdTenpo = cdTenpo;
+            dto.noActual = noActual;
+            return this.Select(dto);
+        }
+
+        /// <summary>
+        /// 来店通知IDから取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public TVWL313TDTO SelectRtt(string cdKaisya, decimal cdVcl, decimal rtt)
+        {
+            TVWL313TDTO dto = new TVWL313TDTO();
+            dto.cdKaisya = cdKaisya;
+            dto.cdVcl = cdVcl;
+            dto.rttId = rtt;
+            return this.Select(dto);
+        }
+
+        /// <summary>
+        /// 来店通知IDから取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rtt"></param>
+        /// <returns></returns>
+        public TVWL313TDTO SelectYoyaku(string cdKaisya, decimal cdVcl, decimal cdYoyaku)
+        {
+            TVWL313TDTO dto = new TVWL313TDTO();
+            dto.cdKaisya = cdKaisya;
+            dto.cdVcl = cdVcl;
+            dto.cdYoyaku = cdYoyaku;
+            return this.Select(dto);
+        }
+
+        /// <summary>
+        /// 洗車実績取得を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdYoyaku"></param>
+        /// <returns></returns>
+        private TVWL313TDTO Select(TVWL313TDTO aDto)
+        {
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(" SELECT CD_KAISYA     ");
+                sb.AppendLine("       ,CD_VCL        ");
+                sb.AppendLine("       ,NO_WORKACT    ");
+                sb.AppendLine("       ,CD_TENPO      ");
+                sb.AppendLine("       ,CD_YOYAKU     ");
+                sb.AppendLine("       ,CD_RTT        ");
+                sb.AppendLine("       ,CD_RTTOLD     ");
+                sb.AppendLine("       ,CD_STTSWORK   ");
+                sb.AppendLine("       ,DT_MAINTST    ");
+                sb.AppendLine("       ,DT_MAINTED    ");
+                sb.AppendLine("       ,CD_MAINTSTAT  ");
+                sb.AppendLine("       ,DD_WASHPLAN   ");
+                sb.AppendLine("       ,NO_WASH       ");
+                sb.AppendLine("       ,DT_WASHST     ");
+                sb.AppendLine("       ,DT_WASHED     ");
+                sb.AppendLine("       ,CD_WASHSTAT   ");
+                sb.AppendLine("       ,CD_WASHSYAIN  ");
+                sb.AppendLine("       ,DT_WIPEST     ");
+                sb.AppendLine("       ,DT_WIPEED     ");
+                sb.AppendLine("       ,CD_WIPESTAT   ");
+                sb.AppendLine("       ,CD_WIPESYAIN  ");
+                sb.AppendLine("       ,DT_SAKUSEI    ");
+                sb.AppendLine("       ,DT_KOSIN      ");
+                sb.AppendLine("       ,CD_SKSISYA    ");
+                sb.AppendLine("       ,CD_KSNSYA     ");
+                sb.AppendLine("       ,CD_SKSIKINO   ");
+                sb.AppendLine("       ,CD_KSNKINO     ");
+                sb.AppendLine("   FROM TVWL313T       ");
+                sb.AppendLine("   WHERE CD_KAISYA  = :CD_KAISYA  ");
+                sb.AppendLine("     AND CD_VCL     = :CD_VCL     ");
+                if (aDto.noActual != null)
+                {
+                    sb.AppendLine(" AND NO_WORKACT = :NO_WORKACT ");
+                    cmd.Add(":NO_WORKACT", aDto.noActual);
+                }
+                if (aDto.rttId != null)
+                {
+                    sb.AppendLine(" AND CD_RTT     = :CD_RTT ");
+                    cmd.Add(":CD_RTT", aDto.rttId);
+                }
+                if (aDto.cdYoyaku != null)
+                {
+                    sb.AppendLine(" AND CD_YOYAKU    = :CD_YOYAKU ");
+                    cmd.Add(":CD_YOYAKU", aDto.cdYoyaku);
+                }
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", aDto.cdKaisya);
+                cmd.Add(":CD_VCL", aDto.cdVcl);
+                Fill(dt, cmd);
+
+                TVWL313TDTO rDto = new TVWL313TDTO();
+                rDto.rCnt = dt.Rows.Count;
+                CommonUtil.SetDTOValueFromDataTable(rDto, dt);
+
+                return rDto;
+            }
+        }
+
+        /// <summary>
+        /// 作業実績Noを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="cdVcl"></param>
+        /// <returns></returns>
+        public int GetMaxActual(string kaisyaCd, decimal cdVcl)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine(" -- 作業実績Noの最大値を取得  ");
+            sb.AppendLine(" SELECT                       ");
+            sb.AppendLine("   NVL(MAX(NO_WORKACT),0) AS ACT_MAX ");
+            sb.AppendLine(" FROM                         ");
+            sb.AppendLine("   TVWL313T                   ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL    ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", cdVcl);
+
+                var dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                if (dt.Rows.Count > 0)
+                    return int.Parse(dt.Rows[0][0].ToString()) + 1;
+                else 
+                    return 1;
+            }
+
+        }
+        #endregion
+
+        #region INSERT
+        /// <summary>
+        /// 車両作業実績のレコード追加
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        public int Insert(TVWL313TDTO dto)
+        {
+            var sb = new StringBuilder();
+
+            sb.AppendLine(" -- 車両作業実績の追加  ");
+            sb.AppendLine(" INSERT INTO TVWL313T(  ");
+            sb.AppendLine("   CD_KAISYA,           ");
+            sb.AppendLine("   CD_VCL,              ");
+            sb.AppendLine("   NO_WORKACT,          ");
+            sb.AppendLine("   CD_TENPO,            ");
+            sb.AppendLine("   CD_YOYAKU,           ");
+            sb.AppendLine("   CD_RTT,              ");
+            sb.AppendLine("   CD_RTTOLD,           ");
+            sb.AppendLine("   CD_STTSWORK,         ");
+            sb.AppendLine("   DT_MAINTST,          ");
+            sb.AppendLine("   DT_MAINTED,          ");
+            sb.AppendLine("   CD_MAINTSTAT,        ");
+            sb.AppendLine("   DD_WASHPLAN,         ");
+            sb.AppendLine("   NO_WASH,             ");
+            sb.AppendLine("   DT_WASHST,           ");
+            sb.AppendLine("   DT_WASHED,           ");
+            sb.AppendLine("   CD_WASHSTAT,         ");
+            sb.AppendLine("   CD_WASHSYAIN,        ");
+            sb.AppendLine("   DT_WIPEST,           ");
+            sb.AppendLine("   DT_WIPEED,           ");
+            sb.AppendLine("   CD_WIPESTAT,         ");
+            sb.AppendLine("   CD_WIPESYAIN,        ");
+            sb.AppendLine("   DT_SAKUSEI,          ");
+            sb.AppendLine("   DT_KOSIN,            ");
+            sb.AppendLine("   CD_SKSISYA,          ");
+            sb.AppendLine("   CD_KSNSYA,           ");
+            sb.AppendLine("   CD_SKSIKINO,         ");
+            sb.AppendLine("   CD_KSNKINO           ");
+            sb.AppendLine(" ) VALUES(              ");
+            sb.AppendLine("   :CD_KAISYA,          ");
+            sb.AppendLine("   :CD_VCL,             ");
+            sb.AppendLine("   :NO_WORKACT,         ");
+            sb.AppendLine("   :CD_TENPO,           ");
+            sb.AppendLine("   :CD_YOYAKU,          ");
+            sb.AppendLine("   :CD_RTT,             ");
+            sb.AppendLine("   :CD_RTTOLD,          ");
+            sb.AppendLine("   :CD_STTSWORK,        ");
+            sb.AppendLine("   :DT_MAINTST,         ");
+            sb.AppendLine("   :DT_MAINTED,         ");
+            sb.AppendLine("   :CD_MAINTSTAT,       ");
+            sb.AppendLine("   :DD_WASHPLAN,        ");
+            sb.AppendLine("   :NO_WASH,            ");
+            sb.AppendLine("   :DT_WASHST,          ");
+            sb.AppendLine("   :DT_WASHED,          ");
+            sb.AppendLine("   :CD_WASHSTAT,        ");
+            sb.AppendLine("   :CD_WASHSYAIN,       ");
+            sb.AppendLine("   :DT_WIPEST,          ");
+            sb.AppendLine("   :DT_WIPEED,          ");
+            sb.AppendLine("   :CD_WIPESTAT,        ");
+            sb.AppendLine("   :CD_WIPESYAIN,       ");
+            sb.AppendLine("   SYSTIMESTAMP,        ");
+            sb.AppendLine("   SYSTIMESTAMP,        ");
+            sb.AppendLine("   :CD_SKSISYA,         ");
+            sb.AppendLine("   :CD_KSNSYA,          ");
+            sb.AppendLine("   :CD_SKSIKINO,        ");
+            sb.AppendLine("   :CD_KSNKINO          ");
+            sb.AppendLine(" )                      ");
+
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+
+                /* 主キー */
+                cmd.Add(":CD_KAISYA", dto.cdKaisya);
+                cmd.Add(":CD_VCL", dto.cdVcl);
+                cmd.Add(":NO_WORKACT", dto.noActual);
+
+                /* 共通パラメータ */
+                cmd.Add(":CD_TENPO", dto.cdTenpo);
+                cmd.Add(":CD_YOYAKU", dto.cdYoyaku == null ? DBNull.Value : (object)dto.cdYoyaku);
+                cmd.Add(":CD_RTT", dto.rttId == null ? DBNull.Value : (object)dto.rttId);
+                cmd.Add(":CD_RTTOLD", dto.oldRttId == null ? DBNull.Value : (object)dto.oldRttId);
+                cmd.Add(":CD_STTSWORK", dto.cdWorkStatus == null ? "01" : (object)dto.cdWorkStatus);
+
+                /* DB登録パラメータ */
+                cmd.Add(":CD_SKSISYA", dto.CdSksisya == null ? UserId : (object)dto.CdSksisya);
+                cmd.Add(":CD_SKSIKINO", dto.CdSksikino == null ? ProgramId : (object)dto.CdSksikino);
+                cmd.Add(":CD_KSNSYA", dto.CdKsnsya == null ? UserId : (object)dto.CdKsnsya);
+                cmd.Add(":CD_KSNKINO", dto.CdKsnkino == null ? ProgramId : (object)dto.CdKsnkino);
+
+                /* 整備パラメータ */
+                cmd.Add(":DT_MAINTST", dto.dtMainteStart == null ? DBNull.Value : (object)dto.dtMainteStart);
+                cmd.Add(":DT_MAINTED", dto.dtMainteEnd == null ? DBNull.Value : (object)dto.dtMainteEnd);
+                cmd.Add(":CD_MAINTSTAT", dto.cdMainteStatus == null ? L3Constant.DB.CD_MAINTSTAT.WAIT : (object)dto.cdMainteStatus);
+
+                /* 洗車パラメータ */
+                cmd.Add(":DD_WASHPLAN", dto.ddWashPlan == null ? DBNull.Value : (object)dto.ddWashPlan);
+                cmd.Add(":NO_WASH", dto.noWash == null ? DBNull.Value : (object)dto.noWash);
+                cmd.Add(":DT_WASHST", dto.dtWashStart == null ? DBNull.Value : (object)dto.dtWashStart);
+                cmd.Add(":DT_WASHED", dto.dtWashEnd == null ? DBNull.Value : (object)dto.dtWashEnd);
+                cmd.Add(":CD_WASHSTAT", dto.cdWashStatus == null ? L3Constant.DB.CD_WASHSTAT.WAIT : (object)dto.cdWashStatus);
+                cmd.Add(":CD_WASHSYAIN", dto.cdWashSyain == null ? DBNull.Value : (object)dto.cdWashSyain);
+
+                /* 拭上パラメータ */
+                cmd.Add(":DT_WIPEST", dto.dtWipeStart == null ? DBNull.Value : (object)dto.dtWipeStart);
+                cmd.Add(":DT_WIPEED", dto.dtWipeEnd == null ? DBNull.Value : (object)dto.dtWipeEnd);
+                cmd.Add(":CD_WIPESTAT", dto.cdWipeStatus == null ? L3Constant.DB.CD_WIPESTAT.WAIT : (object)dto.cdWipeStatus);
+                cmd.Add(":CD_WIPESYAIN", dto.cdWipeSyain == null ? DBNull.Value : (object)dto.cdWipeSyain);
+
+                return ExecuteNonQuery(cmd);
+            }
+
+        }
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
+}

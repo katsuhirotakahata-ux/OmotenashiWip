@@ -11,10 +11,12 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models.Table;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO.Table;
 using Microsoft.VisualBasic;
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -152,6 +154,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public enum cnvWashPlanErr
         {
+            rtt = 1,
             OK = 0,
             Err = -1,
             NotPlan = -2,
@@ -1777,22 +1780,163 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
             }
 
-            var dtoWashReserv = DbContext.VehicleWash.GetWashReserv(cdKaisya, cdTenpo, cdVcl, rttId);
-            var isService = dtoWashReserv.KbReserv == L3Constant.DB.KB_RESERV.RESERV; // サービス予約フラグ
+            // 来店通知がない事はないので処理しない。
+            if (rttId == null)
+                return 0;
 
-            // TVWL313Tを更新
-            cnt = DbContext.VehicleWash.UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rttId, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
-            if (cnt == 0)
+            // 来店通知IDをコンバートする
+            decimal rtt = decimal.Parse(rttId.ToString());
+            TVWL315T_DTO dto315 = null;
+            string errStr = string.Format("rtt convert Err param: cdVcl:{0} rttId:{1} cdStatus:{2} cdSyain:{3} statusFlg:{4}" , cdVcl, rttId == null ? "null" : rtt.ToString(), cdStatus, cdSyain, statusFlg);
+
+            ConvertWashPlan wash = dcodeWashPlan(rtt);
+            switch (wash.result) 
             {
-                Log.Error("データ存在ない (IC9L30909 UpdateCarWashWipeUp " +
-                                                               "パラメータ:" + "kaisyaCd:" + cdKaisya +
-                                                               " tenpoCd:" + cdTenpo +
-                                                               " cdVcl:" + cdVcl +
-                                                               " rttId:" + rttId +
-                                                               " cdStatus:" + cdStatus +
-                                                               " cdSyain:" + cdSyain +
-                                                               " statusFlg:" + statusFlg);
+                case (int)cnvWashPlanErr.OK:    /* 洗車計画情報 */
+
+                    // 洗車計画情報を取得
+                    dto315 = this.DbContext.VehicleWash.GetVehicleWashPlan(cdKaisya, cdTenpo, wash.plan, wash.no);
+                    
+                    /// 洗車実績を取得
+                    decimal cdYoyaku = decimal.Parse(dto315.CdYoyaku.ToString());
+                    TVWL313TDTO dto313 = this.DbContext.TVWL313T.SelectYoyaku(cdKaisya, cdVcl, cdYoyaku);
+
+                    // 洗車計画に対して既に来店通知が紐づいている
+                    if (dto315.CdRtt != null)
+                    {
+                        if (dto313.cdWorkStatus != L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
+                        {
+                            // 洗車実績を更新
+                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo,
+                                cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                            if (cnt == 0) Log.Error(errStr);
+                        }
+                        else 
+                        {
+                            cnt = 1;
+                        }
+                    }
+                    else 
+                    {
+                        // 作業実績番号の確定をする
+                        int noActual = 0;
+                        if (dto313.rCnt == 0)
+                        {
+                            // 洗車実績番号取得
+                            TVWL313TDTO dto = new TVWL313TDTO();
+                            noActual = this.DbContext.TVWL313T.GetMaxActual(cdKaisya, cdVcl);
+                            dto.cdKaisya = cdKaisya;
+                            dto.cdVcl = cdVcl;
+                            dto.noActual = noActual;
+                            dto.cdTenpo = cdTenpo;
+                            dto.cdYoyaku = dto315.CdYoyaku;
+                            dto.rttId = dto315.CdRtt;
+                            dto.ddWashPlan = dto315.DdWashPlan;
+                            dto.noWash = dto315.NoWash;
+                            dto.cdWorkStatus = cdStatus;
+                            switch (cdStatus)
+                            {
+                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_WAIT:     /* 整備待ち */
+                                    dto.cdMainteStatus = cdStatusDB;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_IN:       /* 整備開始 */ 
+                                    dto.cdMainteStatus = cdStatusDB;
+                                    dto.dtMainteStart = DateTime.Now;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE: /* 整備完了 */
+                                    dto.cdMainteStatus = cdStatusDB;
+                                    dto.dtMainteEnd = DateTime.Now;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WASH_WAIT:            /* 洗車待ち */
+                                    dto.cdWashStatus = cdStatusDB;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WASH_IN:              /* 洗車開始 */
+                                    dto.cdWashStatus = cdStatusDB;
+                                    dto.dtWashStart = DateTime.Now;
+                                    dto.cdWashSyain = cdSyain;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WASH_COMPLETE:        /* 洗車完了 */
+                                    dto.cdWashStatus = cdStatusDB;
+                                    dto.dtWashEnd = DateTime.Now;
+                                    dto.cdWashSyain = cdSyain;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WIPE_WAIT:            /* 拭上待ち */
+                                    dto.cdWipeStatus = cdStatusDB;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WIPE_IN:　　　　　　  /* 拭上開始 */
+                                    dto.dtWipeStart = DateTime.Now;
+                                    dto.cdWipeStatus = cdStatusDB;
+                                    dto.cdWipeSyain = cdSyain;
+                                    break;
+                                case L3Constant.DB.CD_STTSWORK.WIPE_COMPLETE:　　　　/* 拭上完了 */
+                                    dto.dtWipeEnd = DateTime.Now;
+                                    dto.cdWipeStatus = cdStatusDB;
+                                    dto.cdWipeSyain = cdSyain;
+                                    break;
+                            }
+                            cnt = this.DbContext.TVWL313T.Insert(dto);
+                            if (cnt == 0) Log.Error(errStr);
+                        }
+                        else
+                        {
+                            // 洗車実績番号取得
+                            noActual = (int)dto313.noActual;
+                            // 洗車実績を更新
+                            cnt = DbContext.VehicleWash.UpdateCarWashWipeUpPlan(cdKaisya, cdTenpo, cdVcl, wash.plan, wash.no, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                            if (cnt == 0) Log.Error(errStr);
+                        }
+
+                        // 洗車の開始時のみDBの整理をする
+                        if (cdStatus == L3Constant.DB.CD_STTSWORK.WASH_IN)
+                        { 
+                            // 車両ステータスを設定
+                            TVWL306T_DTO dto306 = this.DbContext.TVWL306T.Select(cdKaisya, cdVcl);
+                            if (dto306.rCnt > 0)
+                            {
+                                // 作業実績番号を変更する
+                                cnt = this.DbContext.TVWL306T.UpDateRtt(cdKaisya, cdVcl, null);
+
+                                // 作業実績番号を変更する
+                                cnt = this.DbContext.TVWL306T.UpDateNoActual(cdKaisya, cdVcl, noActual);
+                                if (cnt == 0) Log.Error(errStr);
+                                // 洗車計画を変更する
+                                cnt = this.DbContext.TVWL306T.UpDateWashPlan(cdKaisya, cdVcl, dto315.DdWashPlan, dto315.NoWash, true);
+                                if (cnt == 0) Log.Error(errStr);
+                            }
+                            else
+                            {
+                                // 車両ステータスを新規に登録する
+                                TVWL306T_DTO dtoSet306 = new TVWL306T_DTO();
+                                dtoSet306.cdKaisya = cdKaisya;
+                                dtoSet306.cdTenpo = cdTenpo;
+                                dtoSet306.cdVcl = cdVcl;
+                                dtoSet306.noActual = noActual;
+                                dtoSet306.kbKaisoStatus = L3Constant.DB.KB_KAISOST.NONE;
+                                dtoSet306.kbSMBLink = L3Constant.DB.KB_SMBLINK.NONE;
+                                dtoSet306.ddWashPlan = dto315.DdWashPlan;
+                                dtoSet306.noWash = dto315.NoWash;
+                                dtoSet306.kbVehicleKey = L3Constant.DB.KB_VEKEY.NONE;
+                                cnt = this.DbContext.TVWL306T.Insert(dtoSet306);
+                                if (cnt == 0) Log.Error(errStr);
+                            }
+                        }
+                    }
+                    break;
+
+                case (int)cnvWashPlanErr.rtt:   /* 来店通知ID   */
+
+                    // 洗車計画情報を取得
+                    dto315 = this.DbContext.VehicleWash.GetVehicleWashPlanRtt(cdKaisya, cdTenpo, rtt);
+
+                    // 洗車実績を登録
+                    cnt = DbContext.VehicleWash.UpdateCarWashWipeUpRtt(cdKaisya, cdTenpo, cdVcl, rtt, cdStatusDB, cdSyain, statusFlg, cdStatus, dto315.KbLink == L3Constant.DB.KB_LINK.SMB);
+                    if (cnt == 0) Log.Error(errStr);
+                    break;
+                default:
+                    Log.Error(errStr);
+                    return 0;
             }
+
             return cnt;
         }
 
@@ -1850,14 +1994,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             decimal ret = 0;
 
             // データ桁数チェック
-            if (!TryParseDecimal(data.plan, 8) || !TryParseDecimal(data.no, 4))
+            if (!TryParseDecimal(data.plan, 8))
             {
                 Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
                 return 0;
             }
 
             // 洗車計画をdecimal化
-            ret = decimal.Parse(data.plan + data.no.PadRight(4, '0'));
+            ret = decimal.Parse(data.plan + data.no.ToString().PadRight(4, '0'));
             if (ret.ToString().Length != 12) 
             {
                 Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
@@ -1882,7 +2026,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (cnvRtt >= 0)
             {
                 Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
-                ret.result = (int)cnvWashPlanErr.NotPlan;
+                ret.result = (int)cnvWashPlanErr.rtt;
                 return ret;
             }
             
@@ -1895,11 +2039,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             ret.plan = linkWashPlan.Substring(0, 8);
-            ret.no = linkWashPlan.Substring(8, 4);
+            ret.no = int.Parse(linkWashPlan.Substring(8, 4));
             DateTime dt = new DateTime();
-            string date = ret.plan.Substring(0, 4) + "/" + ret.plan.Substring(4, 2) + "/" + ret.plan.Substring(6, 2) + " " +
-                ret.no.Substring(0, 2) + ":" + ret.no.Substring(2, 2);
-            if (DateTime.TryParse(date, out dt) == false)
+            if (DateTime.TryParse(ret.plan.Substring(0, 4) + "/" + ret.plan.Substring(4, 2) + "/" + ret.plan.Substring(6, 2), out dt) == false)
             {
                 Log.Error(string.Format("Wash Plan Decode Target Err : rtt:{0}", cnvRtt));
                 ret.result = (int)cnvWashPlanErr.NotPlan;

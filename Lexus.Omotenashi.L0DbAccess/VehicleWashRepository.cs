@@ -29,6 +29,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             cdYoyaku,
             rttId
         }
+
+        public const string VEHICLE_MAINTE = "1";    /*  整 備  */
+        public const string VEHICLE_WASH = "2";      /*  洗 車  */
+        public const string VEHICLE_WIPE = "3";      /*  拭 上  */
         #endregion
 
         #region 来店情報取得
@@ -1123,6 +1127,144 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     cmd.Add(":CD_SYAIN", cdSyain.PadRight(6, ' '));
                 }
+
+                int count = ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+        
+        /// <summary>
+        /// 洗車実績登録
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdVcl"></param>
+        /// <param name="rtt"></param>
+        /// <param name="cdStatusDB"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="statusFlg"></param>
+        /// <param name="cdStatus"></param>
+        /// <param name="isService"></param>
+        /// <returns></returns>
+        public int UpdateCarWashWipeUpRtt(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rtt, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService)
+        {
+            return UpdateCarWashWipeUp(cdKaisya, cdTenpo, cdVcl, rtt, null, null, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
+        }
+        public int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService) 
+        { 
+            return UpdateCarWashWipeUp( cdKaisya,  cdTenpo,  cdVcl, null, washPlan, washNo, cdStatusDB, cdSyain, statusFlg, cdStatus, isService);
+        }
+         /// <summary>
+        /// 洗車拭上実績を登録する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="cdStatusDB">ステータスコード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <param name="cdStatus">ステータスコード</param>
+        /// <returns></returns>
+        private int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rtt, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService)
+        {
+            var sb = new StringBuilder();
+            using (DbCommand cmd = this.Connection.CreateCommand())
+            {
+                sb.AppendLine(" -- 洗車拭上実績を登録する(AC9L30909) --");
+                sb.AppendLine(" UPDATE TVWL313T");
+                sb.AppendLine("   SET");
+                if (isService)
+                {
+                    sb.AppendLine("   CD_STTSWORK = CASE WHEN CD_STTSWORK = :MAINTE_COMP THEN CD_STTSWORK   ");
+                    sb.AppendLine("                 ELSE :CD_STATUS END,                                    ");
+                    cmd.Add(":MAINTE_COMP", L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE);
+                }
+                else
+                {
+                    sb.AppendLine("   CD_STTSWORK = :CD_STATUS,  ");
+                }
+
+                switch (statusFlg)
+                {
+                    case VEHICLE_MAINTE:   /* 整備の実績登録 */
+                        break;
+                    case VEHICLE_WASH:     /* 洗車の実績登録 */
+
+                        sb.AppendLine("    CD_WASHSTAT   = :CD_STATUSDB,");
+                        switch (cdStatusDB)
+                        {
+                            case L3Constant.DB.CD_WASHSTAT.WAIT:        /* 待ち */
+                                sb.AppendLine(" CD_WASHSYAIN = NULL,      ");
+                                sb.AppendLine(" DT_WASHST    = NULL,      ");
+                                break;
+                            case L3Constant.DB.CD_WASHSTAT.WORKING:     /* 開始 */
+                                sb.AppendLine(" DT_WASHST    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
+                                break;
+                            case L3Constant.DB.CD_WASHSTAT.COMPLETE:    /* 完了 */
+                                sb.AppendLine(" DT_WASHED    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WASHSYAIN = :CD_SYAIN, ");
+                                break;
+                        }
+                        break;
+                    case VEHICLE_WIPE:     /* 拭上の実績登録 */
+
+                        sb.AppendLine("    CD_WIPESTAT   = :CD_STATUSDB,");
+                        switch (cdStatusDB)
+                        {
+                            case L3Constant.DB.CD_WIPESTAT.WAIT:        /* 待ち */
+                                sb.AppendLine(" DT_WIPEST    = NULL,      ");
+                                sb.AppendLine(" CD_WIPESYAIN = NULL,      ");
+                                break;
+                            case L3Constant.DB.CD_WIPESTAT.WORKING:     /* 開始 */
+                                sb.AppendLine(" DT_WIPEST    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
+                                break;
+                            case L3Constant.DB.CD_WIPESTAT.COMPLETE:    /* 完了 */
+                                sb.AppendLine(" DT_WIPEED    =  SYSDATE,  ");
+                                sb.AppendLine(" CD_WIPESYAIN = :CD_SYAIN, ");
+                                break;
+                        }
+                        break;
+                }
+                sb.AppendLine("    DT_KOSIN       = SYSDATE,    ");
+                sb.AppendLine("    CD_KSNSYA      = :CD_SYAIN,  ");
+                sb.AppendLine("    CD_KSNKINO     = 'AC9L30909' ");
+                                                                
+                sb.AppendLine(" WHERE CD_KAISYA   = :CD_KAISYA  ");
+                sb.AppendLine("   AND CD_VCL      = :CD_VCL     ");
+                sb.AppendLine("   AND CD_TENPO    = :CD_TENPO   ");
+                if (rtt != null) 
+                {
+                    sb.AppendLine(" AND CD_RTT  = :CD_RTT       ");
+                    cmd.Add(":CD_RTT", rtt);
+                }
+                if (washPlan != null && washNo != null)
+                {
+                    sb.AppendLine(" AND NO_WASH     = :NO_WASH  ");
+                    sb.AppendLine(" AND DD_WASHPLAN = :DD_WASHPLAN ");
+                    cmd.Add(":DD_WASHPLAN", washPlan);
+                    cmd.Add(":NO_WASH", washNo);
+
+                }
+                switch (statusFlg)
+                {
+                    case VEHICLE_WASH:     /* 洗車の実績登録 */
+                        sb.AppendLine("   AND ( CD_WASHSYAIN IS NULL OR CD_WASHSYAIN = :CD_SYAIN)");
+                        break;
+                    case VEHICLE_WIPE:     /* 拭上の実績登録 */
+                        sb.AppendLine("   AND ( CD_WIPESYAIN IS NULL OR CD_WIPESYAIN = :CD_SYAIN)");
+                        break;
+                }
+
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", cdKaisya);
+                cmd.Add(":CD_TENPO", cdTenpo);
+                cmd.Add(":CD_VCL", cdVcl);
+
+                cmd.Add(":CD_STATUS", cdStatus);
+                cmd.Add(":CD_STATUSDB", cdStatusDB);
+                cmd.Add(":CD_SYAIN", cdSyain.PadRight(6, ' '));
 
                 int count = ExecuteNonQuery(cmd);
                 return count;

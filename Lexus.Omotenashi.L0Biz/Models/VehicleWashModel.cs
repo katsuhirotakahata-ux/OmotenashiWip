@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// <summary>
         /// 洗車No
         /// </summary>
-        public string no { get; set; }
+        public int no { get; set; }
 
         /// <summary>
         /// コンストラクタ
