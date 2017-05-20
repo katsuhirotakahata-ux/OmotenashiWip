@@ -801,13 +801,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ret.wait.TotalNumber = andon.WAIT_TOTAL;
             ret.wait.FreeNumber = andon.WAIT_OMOTENASHI;
             ret.wait.MaintNumber = andon.WAIT_SMB;
-            ret.wait.OtherNumber = andon.WAIT_OTHER;
+            ret.wait.OtherNumber = andon.WAIT_OMOTENASHI_MULTI + andon.WAIT_SMB_MULTI;
 
             // 完了枠
             ret.comp.TotalNumber = andon.COMP_TOTAL;
             ret.comp.FreeNumber = andon.COMP_OMOTENASHI;
             ret.comp.MaintNumber = andon.COMP_SMB;
-            ret.comp.OtherNumber = andon.COMP_OTHER;
+            ret.comp.OtherNumber = andon.COMP_OMOTENASHI_MULTI + andon.COMP_SMB_MULTI;
 
             return ret;
         }
