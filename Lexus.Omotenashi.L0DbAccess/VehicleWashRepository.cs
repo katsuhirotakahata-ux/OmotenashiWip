@@ -2620,13 +2620,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("-- 車両ステータス取得(AC9L30414) ");
                 sb.AppendLine(" SELECT CD_VCL                   ");
                 sb.AppendLine("      , CD_RTT                   ");
-                sb.AppendLine("      , CD_STTSWORK              ");
+                //sb.AppendLine("      , CD_STTSWORK              ");
                 sb.AppendLine("      , CD_KAISYA                ");
                 sb.AppendLine("      , CD_VCL                   ");
                 sb.AppendLine("      , CD_TENPO                 ");
                 sb.AppendLine("      , CD_RTT                   ");
                 sb.AppendLine("      , CD_PAREA                 ");
-                sb.AppendLine("      , CD_STTSWORK              ");
+                //sb.AppendLine("      , CD_STTSWORK              ");
                 sb.AppendLine("      , KB_KAISOST               ");
                 sb.AppendLine("      , CD_PANOUSYA              ");
                 sb.AppendLine("      , DT_DELIVERY              ");
