@@ -404,6 +404,9 @@ var app = {
                 // 外出客リストクリック時
                 $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
 
+                //検索対象外選択データ除外
+                L30341Biz.filterSelectRows();
+
                 //選択データチェック
                 L30341Biz.CheckSelectedRows();
 
@@ -558,11 +561,10 @@ var app = {
                 ).done(function () {
                     //検索状態をタブに保存
                     L30336.setSearch(word);
-                    /* 処理中パネル非表示 */
-                    L3Common.LoadComplete()
                 }).fail(function () {
                     //検索状態解除をタブに保存
                     L30336.setSearchClear();
+                }).always(function () {
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete();
                 });
@@ -573,11 +575,10 @@ var app = {
                     //データ全件表示
                     L30341Biz.GetData()
                 ).done(function () {
-                    /* 処理中パネル非表示 */
-                    L3Common.LoadComplete();
                 }).fail(function () {
                     //検索状態解除をタブに保存
                     L30336.setSearchClear();
+                }).always(function () {
                     /* 処理中パネル非表示 */
                     L3Common.LoadComplete();
                 });
@@ -600,12 +601,11 @@ var app = {
                 L30341Biz.GetData()
             ).done(function () {
                 //検索状態解除をタブに保存
-                L30336.setSearchClear(),
-                /* 処理中パネル非表示 */
-                L3Common.LoadComplete()
+                L30336.setSearchClear()
             }).fail(function () {
                 //検索状態解除をタブに保存
                 L30336.setSearchClear();
+            }).always(function () {
                 /* 処理中パネル非表示 */
                 L3Common.LoadComplete();
             });
@@ -659,13 +659,16 @@ var app = {
         // 選択済みオブジェクトから削除
         //------------------------------
         delSelectVisitor: function (rtt) {
-            var targetIndex;
+            //選択データをキャッシュ
+            var selectVisitors = L30341Model.SelectVisitors;
 
-            for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
-                if (L30341Model.SelectVisitors[i].cdRtt == rtt) { targetIndex =  i ; }    
+            for (var i = 0; i < selectVisitors.length; i++) {
+                if (selectVisitors[i].cdRtt == rtt) {
+                    selectVisitors.splice(i, 1);
+                    return;
+                }
             }
 
-            L30341Model.SelectVisitors.splice(targetIndex, 1);
         },
 
         //------------------------------
@@ -963,15 +966,10 @@ var app = {
                     ).done(function () {
                         //セレクトボックス生成処理
                         L30341Biz.CreateLocationSelect();
-
-                        // 成功・失敗時に
-                        ProcessingFlg = false;
-
                     }).fail(function () {
-
+                    }).always(function () {
                         // 成功・失敗時に
                         ProcessingFlg = false;
-
                     });
                 
                 });
@@ -1461,6 +1459,24 @@ var app = {
         },
 
         /**
+         * 検索時　リスト内に存在しない選択データ除外処理
+         */
+        filterSelectRows: function () {
+            //選択データをキャッシュ
+            var selectVisitors = L30341Model.SelectVisitors;
+            
+            var updateVisitors = [];
+
+            for (var i = 0; i < selectVisitors.length; i++) {
+                var rtt = selectVisitors[i].cdRtt;
+                if ($("[rttid='" + rtt + "']").length) updateVisitors.push(selectVisitors[i]);
+            }
+
+            L30341Model.SelectVisitors = updateVisitors;
+
+        },
+
+        /**
          * 選択顧客データ初期化
          */
         ClearSelectData: function () {
@@ -1551,7 +1567,7 @@ var app = {
                     break;
                 case "value":
                     //検索条件
-                    //TODO: 必要であればでコード処理を追加
+                    //TODO: 必要であればデコード処理を追加
                     L30341Model.SearchInfo.word = value;
                     break;
                 default:
@@ -1631,28 +1647,24 @@ $(function () {
     L30341Biz.checkQueryCoidition();
 
     $.when(
-
         //---------------------
         //ロケーション取得
         //---------------------
         L30341Biz.GetPAreaMaster(),
-
         //---------------------
         //初期データ取得
         //---------------------
         L30341Biz.GetData()
-
     ).done(function (data1, data2) {
-
         //---------------------------------
         //セレクトボックスオブジェクト生成
         //---------------------------------
         L30341Biz.CreateLocationSelect();
-
-    }).fail(
-
-
-    );
+    }).fail(function () {
+    }).always(function () {
+        /* 処理中パネル非表示 */
+        L3Common.LoadComplete();
+    });
 
     //---------------------
     //店内エリアコード、フロアコード取得
@@ -1699,7 +1711,4 @@ $(function () {
 
     //自動リフレッシュ処理
     L30341Biz.toggleAutoRefresh();
-
-    /* 処理中パネル非表示 */
-    L3Common.LoadComplete();
 });
