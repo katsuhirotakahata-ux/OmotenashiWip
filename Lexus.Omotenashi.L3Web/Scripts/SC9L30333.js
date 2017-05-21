@@ -1331,6 +1331,7 @@ $(function () {
                 case 4140:  // 顔/目的紐づけ通知
                 case 4240:  // 受付詳細情報変更通知
                 case 4360:  // メモ更新通知
+                case 4280:  // 新規お客様名変更操作
                     L30333.loadVisitorGroup(elm.para.rttCd)
                     break
                 case 4200:  // 来店通知の削除通知
@@ -1372,6 +1373,7 @@ $(function () {
         4220,   // 来店通知の非通知通知
         4240,   // 受付詳細情報変更通知
         4270,   // 作業報告通知
+        4280,   // 新規お客様名変更操作
         2040,   // 来店目的登録通知
         2330,   // 来店通知
         4360,   // メモ更新通知
@@ -1470,7 +1472,7 @@ $(function () {
                 })
             }
             else {
-                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, null)
+                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, new Date())
             }
 
             event.stopPropagation()

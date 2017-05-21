@@ -428,7 +428,7 @@
       var cdRtt = $("#RaitenTutiId", elem).val();
       if (SC9L20115.ExistsPurposeAddChips(cdRtt)) {
         var rightTarget = $(elem).find(".visitChipCompArea");
-        rightTarget.animate({ right: '0px' }, { queue: false, duration: 500 });
+        rightTarget.animate({ right: '0px' }, { queue: false, duration: 0 });
         rightTarget.addClass("active");
       }
     });

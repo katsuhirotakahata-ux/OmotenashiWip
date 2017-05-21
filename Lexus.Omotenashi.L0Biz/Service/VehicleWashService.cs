@@ -1118,17 +1118,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                " statusFlg:" + statusFlg);
             }
 
-            var dtoVehicleStatus = DbContext.VehicleWash.GetVehicleStatus(cdKaisya, cdTenpo, cdVcl, rttId);
-            if (isService && dtoVehicleStatus.cdSagyoStatus == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
-            {
-                // サービス予約の場合に、既にSMBから完了されていた時
-                // 作業ステータスが巻き戻ってしまう為、更新しない
-            }
-            else
-            {
-                // TVWL306Tを更新
-                //DbContext.VehicleWash.UpdateCarStatusWork(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus);
-            }
+            //var dtoVehicleStatus = DbContext.VehicleWash.GetVehicleStatus(cdKaisya, cdTenpo, cdVcl, rttId);
+            //if (isService && dtoVehicleStatus.cdSagyoStatus == L3Constant.DB.CD_STTSWORK.MAINTENANCE_COMPLETE)
+            //{
+            //    // サービス予約の場合に、既にSMBから完了されていた時
+            //    // 作業ステータスが巻き戻ってしまう為、更新しない
+            //}
+            //else
+            //{
+            //    // TVWL306Tを更新
+            //    //DbContext.VehicleWash.UpdateCarStatusWork(cdKaisya, cdTenpo, cdVcl, rttId, cdStatus);
+            //}
 
             return cnt;
         }

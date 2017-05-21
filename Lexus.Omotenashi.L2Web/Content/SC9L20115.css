@@ -2320,6 +2320,8 @@ Add */
     height: 86px;
     line-height: 86px;
     font-size: 23px;
+    -ms-touch-action: none;
+    touch-action: none;
 }
 
 .purposeName-2line {
@@ -2328,6 +2330,8 @@ Add */
     height: 86px;
     line-height: 43px;
     font-size: 23px;
+    -ms-touch-action: none;
+    touch-action: none;
 }
 
 

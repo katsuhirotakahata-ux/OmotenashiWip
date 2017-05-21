@@ -17,9 +17,7 @@
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00229.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00406.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00231.css?201704251600")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201705171330")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L00228.css?201703221200")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00230.css?201703221200")" />
 
   <!-- script -->
@@ -28,7 +26,6 @@
   @Scripts.Render("~/bundles/jqueryui")
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00406.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00231.js?201704251600")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00229.js?201704061700")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00228.js?201705171330")"></script>
@@ -200,57 +197,28 @@
 
             <!-- 試乗 -->
             <div class="purpose-info testdrive-panel">
-
-              <div id="testdrive-facility" class="facility-reservation-box">
-                <div class="resDr_grab"></div>
-                <div class="resDr_date">
-                  <div class="prev-date">&lt;</div>
-                  <div class="current-date"></div>
-                  <div class="next-date">&gt;</div>
-                </div>
-                <div class="resDr_time">
-                  <hr>
-                  <ul>
-                  </ul>
-                </div>
-                <div class="reseration-drumroll">
-                  <div>
-                    <dl class="resDr_list">
-                      <dd>
-                        <ul></ul>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
+              <div class="purpose-info-title">試乗</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="testdrive-memo" rows="3" cols="28"></textarea>
+                  </td>
+                </tr>
+              </table>
             </div>
 
             <!-- 納車 -->
             <div class="purpose-info deliverycar-panel">
-
-              <div id="deliverycar-facility" class="facility-reservation-box">
-                <div class="resDr_grab"></div>
-                <div class="resDr_date">
-                  <div class="prev-date">&lt;</div>
-                  <div class="current-date"></div>
-                  <div class="next-date">&gt;</div>
-                </div>
-                <div class="resDr_time">
-                  <hr>
-                  <ul>
-                  </ul>
-                </div>
-                <div class="reseration-drumroll">
-                  <div>
-                    <dl class="resDr_list">
-                      <dd>
-                        <ul></ul>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-
+              <div class="purpose-info-title">納車</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="deliverycar-memo" rows="3" cols="28"></textarea>
+                  </td>
+                </tr>
+              </table>
               <div class="mati-gaisyutu">
                 <table>
                   <tr>
@@ -310,29 +278,15 @@
 
             <!-- L利用 -->
             <div class="purpose-info luse-panel">
-
-              <div id="luse-facility" class="facility-reservation-box">
-                <div class="resDr_grab"></div>
-                <div class="resDr_date">
-                  <div class="prev-date">&lt;</div>
-                  <div class="current-date"></div>
-                  <div class="next-date">&gt;</div>
-                </div>
-                <div class="resDr_time">
-                  <hr>
-                  <ul>
-                  </ul>
-                </div>
-                <div class="reseration-drumroll">
-                  <div>
-                    <dl class="resDr_list">
-                      <dd>
-                        <ul></ul>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
+              <div class="purpose-info-title">ラウンジ利用</div>
+              <table>
+                <tr>
+                  <th>メモ</th>
+                  <td>
+                    <textarea class="purpose-memo" id="luse-memo" rows="3" cols="28"></textarea>
+                  </td>
+                </tr>
+              </table>
             </div>
 
             <!-- P利用 -->
@@ -463,66 +417,6 @@
       <div class="btn-box-right SC9L00228-commit">登録</div>
     </div>
   </div>
-
-  <!-- 施設予約の日時選択ダイアログ -->
-  <div id="pop-facility">
-    <div class="pop-facility-close pop-facility-cancel"></div>
-    <div class="pop-facility-title">予約</div>
-    <div class="pop-facility-select">選択した項目</div>
-
-    <table>
-      <tr>
-        <th>開始</th>
-        <th></th>
-        <th>終了</th>
-      </tr>
-      <tr>
-        <td class="pop-facility-time">
-            <div class="visitdatetime-box">
-              <div id="pop-facility-start-ctl" class="drumroll">
-                <ul class="day"></ul>
-                <ul class="hour"></ul>
-                <ul class="min"></ul>
-                <div class="ans">
-                  <input id="pop-facility-start-value" type="hidden">
-                </div>
-              </div>
-            </div>
-        </td>
-        <td>～</td>
-        <td class="pop-facility-time">
-            <div class="visitdatetime-box">
-              <div id="pop-facility-end-ctl" class="drumroll">
-                <ul class="day"></ul>
-                <ul class="hour"></ul>
-                <ul class="min"></ul>
-                <div class="ans">
-                  <input id="pop-facility-end-value" type="hidden">
-                </div>
-              </div>
-            </div>
-        </td>
-      </tr>
-    </table>
-
-    <div class="pop-facility-button-frame">
-      <button class="pop-facility-button pop-facility-delete">削除</button>
-      <button class="pop-facility-button pop-facility-cancel">キャンセル</button>
-      <button class="pop-facility-button pop-facility-ok">登録</button>
-    </div>
-  </div>
-
-
-
-<div id="facility-pop">
-    <div id="del-close" class="del-close"></div>
-    <div class="pop-message">予約を削除しますか？</div>
-    <div class="pop-button-frame">
-        <button id="del-cancel" class="pop-button del-close">キャンセル</button>
-        <button id="del-ok" class="pop-button">OK</button>
-    </div>
-</div>
-
 
 </body>
 </html>
