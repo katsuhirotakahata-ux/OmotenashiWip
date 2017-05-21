@@ -8,7 +8,7 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
 {
 
-    #region 車両ステータス(TVWL306T)    
+    #region 車両ステータス(TVWL306T)
     /// <summary>
     /// 車両ステータス
     /// </summary> 

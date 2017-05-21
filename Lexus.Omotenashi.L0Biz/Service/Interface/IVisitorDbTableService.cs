@@ -10,7 +10,7 @@ using Lexus.Omotenashi.L0Biz.Models.Table;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface IDbTableService
+    public interface IVisitorDbTableService
     {
     }
 

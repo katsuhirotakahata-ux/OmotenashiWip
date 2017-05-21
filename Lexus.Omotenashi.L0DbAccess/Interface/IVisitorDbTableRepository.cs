@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
-    public interface IDbTableRepository
+    public interface IVisitorDbTableRepository
     {
     }
 

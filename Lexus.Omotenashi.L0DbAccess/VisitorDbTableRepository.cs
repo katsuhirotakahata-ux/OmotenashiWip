@@ -12,13 +12,13 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 namespace Lexus.Omotenashi.L0DbAccess
 {
     #region 共通
-    public class DbTableRepository : BaseRepository, IDbTableRepository
+    public class VisitorDbTableRepository : BaseRepository, IVisitorDbTableRepository
     {
         #region コンストラクタ
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DbTableRepository(L0DbAccessContext context)
+        public VisitorDbTableRepository(L0DbAccessContext context)
             : base(context)
         {
         }
@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess
     }
     #endregion
 
-    #region 車両ステータス
+    #region 車両ステータス(TVWL306T)
     public class TVWL306TRepository : BaseRepository, ITVWL306TRepository
     {
         #region コンストラクタ
@@ -377,7 +377,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
     }
     #endregion
-
 
     #region 作業実績(TVWL313T)
     public class TVWL313TRepository : BaseRepository, ITVWL313TRepository

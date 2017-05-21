@@ -16,9 +16,9 @@ using System.Reflection;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Table
 {
-    public class DbTableService : BaseService<L0ServiceContext, L0DbAccessContext>, IDbTableService
+    public class VisitorDbTableService : BaseService<L0ServiceContext, L0DbAccessContext>, IVisitorDbTableService
     {
-        public DbTableService(L0ServiceContext serviceContext) : base(serviceContext){}
+        public VisitorDbTableService(L0ServiceContext serviceContext) : base(serviceContext) { }
     }
 
     #region 車両ステータス(TVWL306T)
