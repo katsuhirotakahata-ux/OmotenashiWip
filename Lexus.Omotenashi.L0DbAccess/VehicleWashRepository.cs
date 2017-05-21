@@ -1621,7 +1621,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     NULL AS DT_KENTI,                   -- 15.検知時間                  ");
             sb.AppendLine("     L101T.DD_SGYOED,                    -- 16.作業完了時間              ");
             sb.AppendLine("     L101T.TM_SGYOED,                    -- 17.作業完了時間              ");
-            sb.AppendLine("     NULL AS DT_WASHST,                  -- 18.作業開始実績時間          ");
+            sb.AppendLine("     L313T.DT_WASHST AS DT_WASHST,       -- 18.作業開始実績時間          ");
             sb.AppendLine("     L101T.MJ_SYAMEI AS MJ_SYASYU,       -- 19.車種                      ");
             sb.AppendLine("     L101T.KJ_COLOR AS MJ_COLOR,         -- 20.車色                      ");
             sb.AppendLine("     L101T.KJ_RIKUSIM,                   -- 21.登録ＮＯ陸支名称          ");
