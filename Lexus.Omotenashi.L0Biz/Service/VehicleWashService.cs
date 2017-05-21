@@ -922,14 +922,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 未来店レコードの来店通知IDを設定
-            result.Where(r => !r.CdRtt.HasValue).Select(r =>
+            result = result.Select(r =>
             {
-                var plan = new ConvertWashPlan();
-                plan.no = r.NoWash;
-                plan.plan = r.DdWashplan;
-                r.CdRtt = ecodeWashPlan(plan);
+                if (!r.CdRtt.HasValue)
+                {
+                    var plan = new ConvertWashPlan();
+                    plan.no = r.NoWash;
+                    plan.plan = r.DdWashplan;
+                    r.CdRtt = ecodeWashPlan(plan);
+                }
                 return r;
-            });
+            }).ToList();
+
 
             // log出力
             OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "拭上待ちリスト取得").ToString());
@@ -1014,9 +1018,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             int rowCnt = 1;
             int waitCnt = 1;
-            //var sortlist = list.OrderBy(slist => slist.odrStatus).ThenBy(slist => slist.DtWorkStart);
-            //return result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            //return list.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
             return sortlist.Select(row => new WashVehicleInfo()
             {
                 riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
@@ -1033,7 +1034,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 interiorOnly = row.CstmrInfo.FgSeiso,
                 mainteFlg = row.CstmrInfo.FgService,                         // 整備フラグ（元々はfgServiceと同じ値をセット）
                 model = row.CstmrInfo.MjSyasyu,
-                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : 1m,
+                rttId = row.CdRtt.HasValue ? row.CdRtt.Value : ecodeWashPlan(new ConvertWashPlan() { no = row.NoWash, plan = row.DdWashplan }),
                 ryui = row.CstmrInfo.FgRyuui,
                 userMei = row.CstmrInfo.KnSiyomei,
                 userSei = row.CstmrInfo.KnSiyosei,
@@ -1046,7 +1047,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Sntagyme = row.CstmrInfo.MjSntagyme,                // その他ご用命
                 CdStatus = row.CstmrInfo.CdStatus,                  // 作業ステータスコード
                 mjStatus = (row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH) ? row.CstmrInfo.CdWashStat + Strings.StrConv(waitCnt++.ToString(), VbStrConv.Wide) : row.CstmrInfo.CdWashStat,
-                IsChangeExpress = row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH &&  row.CstmrInfo.FgService != "1" ? "1" : "0", 
+                IsChangeExpress = row.CstmrInfo.CdStatus == L3Constant.API_CONST.CD_WASHLIST.WAIT_WASH && row.CstmrInfo.FgService != "1" ? "1" : "0",
                 FgExpress = row.CstmrInfo.FgExpress,
                 rowNum = rowCnt++,
                 kentiTime = row.CstmrInfo.kentiTime,

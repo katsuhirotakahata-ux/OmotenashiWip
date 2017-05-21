@@ -1621,7 +1621,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     NULL AS DT_KENTI,                   -- 15.検知時間                  ");
             sb.AppendLine("     L101T.DD_SGYOED,                    -- 16.作業完了時間              ");
             sb.AppendLine("     L101T.TM_SGYOED,                    -- 17.作業完了時間              ");
-            sb.AppendLine("     NULL AS DT_WASHST,                  -- 18.作業開始実績時間          ");
+            sb.AppendLine("     L313T.DT_WASHST AS DT_WASHST,       -- 18.作業開始実績時間          ");
             sb.AppendLine("     L101T.MJ_SYAMEI AS MJ_SYASYU,       -- 19.車種                      ");
             sb.AppendLine("     L101T.KJ_COLOR AS MJ_COLOR,         -- 20.車色                      ");
             sb.AppendLine("     L101T.KJ_RIKUSIM,                   -- 21.登録ＮＯ陸支名称          ");
@@ -1717,6 +1717,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     AND L315T.DD_WASHPLAN = :DD_WASHPLAN                                ");
             sb.AppendLine("     AND L315T.CD_RTT IS NULL                                            ");
             sb.AppendLine("     AND L315T.KB_LINK = :KB_LINK                                        ");
+            sb.AppendLine("     AND (   L313T.CD_WASHSTAT IN (:CD_WASHSTAT_WAIT, :CD_WASHSTAT_WORK) ");
+            sb.AppendLine("          OR L313T.CD_WASHSTAT IS NULL)                                  ");
 
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -1956,9 +1958,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ON  L315T.CD_VCL = L242V.CD_VCL												        ");
             sb.AppendLine("     LEFT JOIN																			");
             sb.AppendLine("         TVWL013T L013T        -- 顧客関連性                    				            ");
-            sb.AppendLine("     ON  L013T.CD_VCL =:KB_ZOKUGARA												        ");
-            sb.AppendLine("    AND  L013T.CD_CSTMR = L101T.CD_CSTMR												    ");
-            sb.AppendLine("    AND  L013T.CD_VCL = L101T.CD_VCL												        ");
+            sb.AppendLine("     ON  L013T.KB_ZOKUGARA  = :KB_ZOKUGARA												");
+            sb.AppendLine("    AND  L013T.CD_CSTMR     = L101T.CD_CSTMR												");
+            sb.AppendLine("    AND  L013T.CD_VCL       = L101T.CD_VCL												");
             sb.AppendLine("     LEFT JOIN																			");
             sb.AppendLine("         TVWL010T L010T        -- おもてなし_顧客基本                       				");
             sb.AppendLine("     ON  L010T.CD_CSTMR = L013T.CD_CSTMR												    ");
@@ -2433,10 +2435,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
 
                     var wCstmr = new WashCustomerInfo();
-                    //wCstmr.CdRtt = (decimal)work.CdRtt;
-                    decimal rttId = 0;
-                    Decimal.TryParse(work.CdRtt.ToString(), out rttId);
-                    wCstmr.CdRtt = rttId;
+                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value) {
+                        wCstmr.CdRtt = (decimal)dt.Rows[i]["CD_RTT"];
+                    }
+                    else {
+                        wCstmr.CdRtt = null;
+                    }
                     switch (dt.Rows[i]["CD_STATUS"].ToString())
                     {
                         case L3Constant.DB.CD_WASHSTAT.WAIT + L3Constant.DB.CD_WIPESTAT.WAIT:
