@@ -1768,7 +1768,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
                     var wCstmr = new WashCustomerInfo();
                     wCstmr.CdVcl = work.CcVcl;
-                    wCstmr.CdRtt = (decimal)work.CdRtt;
+                    wCstmr.CdRtt = work.CdRtt;
                     wCstmr.CdWashStat = row["CD_WASHSTAT"].ToString();
                     wCstmr.KnOkyakume = row["KN_OKYAKUME"].ToString();
                     wCstmr.KnOkyakuse = row["KN_OKYAKUSE"].ToString();
@@ -1793,7 +1793,14 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     wCstmr.FgSeiso = row["FG_SEISO"].ToString();
                     wCstmr.FgService = row["FG_SERVICE"].ToString();
-                    wCstmr.kentiTime = (DateTime)row["DT_KENTI"];
+                    if (row["DT_KENTI"] != DBNull.Value)
+                    {
+                        wCstmr.kentiTime = (DateTime)row["DT_KENTI"];
+                    }
+                    else
+                    {
+                        wCstmr.kentiTime = null;
+                    }
 
                     // 特急車対応  20170420追加
                     if (row["FG_EXPRESS"] != DBNull.Value)

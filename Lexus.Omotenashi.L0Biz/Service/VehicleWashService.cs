@@ -844,14 +844,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 未来店レコードの来店通知IDを設定
-            result.Where(r => !r.CdRtt.HasValue).Select(r =>
+            result = result.Select(r =>
             {
-                var plan = new ConvertWashPlan();
-                plan.no = r.NoWash;
-                plan.plan = r.DdWashplan;
-                r.CdRtt = ecodeWashPlan(plan);
+                if (!r.CdRtt.HasValue)
+                {
+                    var plan = new ConvertWashPlan();
+                    plan.no = r.NoWash;
+                    plan.plan = r.DdWashplan;
+                    r.CdRtt = ecodeWashPlan(plan);
+                }
                 return r;
-            });
+            }).ToList();
 
             // log出力
             OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "洗車待ちリスト取得").ToString());

@@ -400,7 +400,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
+        public decimal? CdRtt { get; set; }
 
         /// <summary>
         /// 作業ステータスコード
