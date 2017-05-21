@@ -120,6 +120,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 throw new ArgumentException("Argment Err (SC9L30341:GetViewInfo  cdTenpo)");
             }
 
+            //検索条件
+            word = (!string.IsNullOrEmpty(word)) ? "%" + word + "%" : word;
+
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
             List<SC9L30341_Visitor_DTO> customerList = this.DbContext.SC9L30341.GetAllTenpoOutCustomer(cdKaisya, cdTenpo, target, word);

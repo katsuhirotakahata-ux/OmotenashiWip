@@ -407,6 +407,9 @@ var app = {
                 //選択データチェック
                 L30341Biz.CheckSelectedRows();
 
+                //ボタン活性・非活性切り替え
+                L30341Biz.changeButtons();
+
             });
             //通信失敗時
             p.fail(function (response) {
