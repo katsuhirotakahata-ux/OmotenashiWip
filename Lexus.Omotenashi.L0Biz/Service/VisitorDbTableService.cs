@@ -267,6 +267,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
         #endregion
 
         #region UPDATE
+        /// <summary>
+        /// 来店通知IDを
+        /// </summary>
+        public int UpDateRttChange(string cdKaisya, decimal cdVcl, decimal noActual, decimal befRttId, decimal aftrRttId)
+        {
+            return this.DbContext.TVWL313T.UpDateRttChange(cdKaisya, cdVcl, noActual, befRttId, aftrRttId);
+        }
         #endregion
 
         #region DELETE

@@ -152,6 +152,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 作業実績を採番する
         /// </summary>
         int GetMaxActual(string kaisyaCd, decimal cdVcl);
+
+        /// <summary>
+        /// 来店通知IDを変更する
+        /// </summary>
+        int UpDateRttChange(string kaisyaCd, decimal vclCd, decimal workActNo, decimal? befRttId, decimal? aftrRttId);
     }
     #endregion
 

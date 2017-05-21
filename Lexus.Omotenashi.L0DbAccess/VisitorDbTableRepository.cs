@@ -787,6 +787,47 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region UPDATE
+        /// <summary>
+        /// 車両実績の来店通知IDを取り換える
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="befRttId"></param>
+        /// <param name="aftrRttId"></param>
+        /// <returns></returns>
+        public int UpDateRttChange(string kaisyaCd, decimal vclCd, decimal workActNo, decimal? befRttId, decimal? aftrRttId)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" UPDATE                           ");
+            sb.AppendLine("   TVWL313T                       ");
+            sb.AppendLine(" SET                              ");
+            sb.AppendLine("    CD_RTT       = :AFTER_CD_RTT  ");
+            sb.AppendLine("  , CD_RTTOLD    = :BEFORE_CD_RTT ");
+            sb.AppendLine("  , DT_KOSIN     = :now           ");
+            sb.AppendLine("  , CD_KSNSYA    = :USER_ID       ");
+            sb.AppendLine("  , CD_KSNKINO   = :PROGRAM_ID    ");
+            sb.AppendLine("WHERE                             ");
+            sb.AppendLine("     CD_KAISYA   = :CD_KAISYA     ");
+            sb.AppendLine(" AND CD_VCL      = :CD_VCL        ");
+            sb.AppendLine(" AND NO_WORKACT  = :NO_WORKACT    ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vclCd);
+                cmd.Add(":NO_WORKACT", workActNo);
+
+                cmd.Add(":BEFORE_CD_RTT", befRttId == null ? DBNull.Value : (object)befRttId);
+                cmd.Add(":AFTER_CD_RTT", aftrRttId == null ? DBNull.Value : (object)aftrRttId);
+
+                cmd.Add(":now", DateTime.Now);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
         #endregion
 
         #region DELETE
