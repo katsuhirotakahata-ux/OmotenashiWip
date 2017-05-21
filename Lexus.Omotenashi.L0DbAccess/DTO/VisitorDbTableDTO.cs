@@ -8,17 +8,44 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
 {
 
+    #region 来店者/同伴者ステータス(TVWL301T)
+    /// <summary>
+    /// 来店者/同伴者ステータス
+    /// </summary> 
+    public class TVWL301TDTO : BasicDTO
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL301TDTO(string user = null, string program = null)
+            : base("TVWL301T", user, program)
+        {
+        }
+    }
+    #endregion
+
+    #region 呈茶実績履歴(TVWL303T)
+    /// <summary>
+    /// 呈茶実績履歴
+    /// </summary> 
+    public class TVWL303TDTO : BasicDTO
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303TDTO(string user = null, string program = null)
+            : base("TVWL303T", user, program)
+        {
+        }
+    }
+    #endregion
+
     #region 車両ステータス(TVWL306T)
     /// <summary>
     /// 車両ステータス
     /// </summary> 
-    public class TVWL306T_DTO
+    public class TVWL306T_DTO : BasicDTO
     {
-
-        /// <summary>
-        /// 取得件数
-        /// </summary>
-        public decimal rCnt { get; set; }
 
         /// <summary>
         /// 会社コード
@@ -123,80 +150,59 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         public string kbVehicleKey { get; set; }
 
         /// <summary>
-        /// テータ新規日時
-        /// </summary>
-        [Column("DT_SAKUSEI")]
-        public DateTime DtSakusei { get; set; }
-
-        /// <summary>
-        /// テータ更新日時
-        /// </summary>
-        [Column("DT_KOSIN")]
-        public DateTime? DtKosin { get; set; }
-
-        /// <summary>
-        /// データ作成ユーザーID
-        /// </summary>
-        [Column("CD_SKSISYA")]
-        public string CdSksisya { get; set; }
-
-        /// <summary>
-        /// データ更新ユーザーID
-        /// </summary>
-        [Column("CD_KSNSYA")]
-        public string CdKsnsya { get; set; }
-
-        /// <summary>
-        /// データ作成アプリＩＤ
-        /// </summary>
-        [Column("CD_SKSIKINO")]
-        public string CdSksikino { get; set; }
-
-        /// <summary>
-        /// データ更新アプリＩＤ
-        /// </summary>
-        [Column("CD_KSNKINO")]
-        public string CdKsnkino { get; set; }
-
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public TVWL306T_DTO()
-        {
-        }
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         public TVWL306T_DTO(string user = null, string program = null)
+            : base("TVWL306T", user, program)
         {
-            this.CdKsnsya = user;
-            this.CdSksisya = user;
-
-            this.CdSksikino = program;
-            this.CdKsnkino = program;
         }
     }
+    #endregion
 
+    #region 作業報告実績(TVWL307T)
+    /// <summary>
+    /// 作業報告実績
+    /// </summary> 
+    public class TVWL307TDTO : BasicDTO
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL307TDTO(string user = null, string program = null)
+            : base("TVWL307T", user, program)
+        {
+        }
+    }
+    #endregion
+
+    #region 店内情報(TVWL310T)
+    /// <summary>
+    /// 店内情報
+    /// </summary> 
+    public class TVWL310TDTO : BasicDTO
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL310TDTO(string user = null, string program = null)
+            : base("TVWL310T", user, program)
+        {
+        }
+    }
     #endregion
 
     #region 作業実績(TVWL313T)
     /// <summary> 
     /// 作業実績
     /// </summary> 
-    public class TVWL313TDTO
+    public class TVWL313TDTO : BasicDTO
     {
-        /// <summary>
-        /// 取得件数
-        /// </summary>
-        public decimal rCnt { get; set; }
-
         /// <summary>
         /// 会社コード
         /// </summary>
         [Column("CD_KAISYA")]
         public string cdKaisya { get; set; }
-        
+
         /// <summary>
         /// 車両ID
         /// </summary>
@@ -208,7 +214,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// </summary>
         [Column("NO_WORKACT")]
         public decimal? noActual { get; set; }
-        
+
         /// <summary>
         /// 店舗コード
         /// </summary>
@@ -220,97 +226,97 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         /// </summary>
         [Column("CD_YOYAKU")]
         public decimal? cdYoyaku { get; set; }
-        
+
         /// <summary>
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
         public decimal? rttId { get; set; }
-        
+
         /// <summary>
         /// 来店通知ID (旧)
         /// </summary>
         [Column("CD_RTTOLD")]
         public decimal? oldRttId { get; set; }
-        
+
         /// <summary>
         /// 整備開始時間
         /// </summary>
         [Column("DT_MAINTST")]
         public DateTime? dtMainteStart { get; set; }
-        
+
         /// <summary>
         /// 整備終了時間
         /// </summary>
         [Column("DT_MAINTED")]
         public DateTime? dtMainteEnd { get; set; }
-        
+
         /// <summary>
         /// 整備ステータス
         /// </summary>
         [Column("CD_MAINTSTAT")]
         public string cdMainteStatus { get; set; }
-        
+
         /// <summary>
         /// 洗車計画日
         /// </summary>
         [Column("DD_WASHPLAN")]
         public string ddWashPlan { get; set; }
-        
+
         /// <summary>
         /// 洗車計画日
         /// </summary>
         [Column("NO_WASH")]
         public decimal? noWash { get; set; }
-        
+
         /// <summary>
         /// 洗車開始時間
         /// </summary>
         [Column("DT_WASHST")]
         public DateTime? dtWashStart { get; set; }
-        
+
         /// <summary>
         /// 洗車終了時間
         /// </summary>
         [Column("DT_WASHED")]
         public DateTime? dtWashEnd { get; set; }
-        
+
         /// <summary>
         /// 洗車ステータス
         /// </summary>
         [Column("CD_WASHSTAT")]
         public string cdWashStatus { get; set; }
-        
+
         /// <summary>
         /// 拭上作業者
         /// </summary>
         [Column("CD_WASHSYAIN")]
         public string cdWashSyain { get; set; }
-        
+
         /// <summary>
         /// 拭上開始時間
         /// </summary>
         [Column("DT_WIPEST")]
         public DateTime? dtWipeStart { get; set; }
-        
+
         /// <summary>
         /// 拭上終了時間
         /// </summary>
         [Column("DT_WIPEED")]
         public DateTime? dtWipeEnd { get; set; }
-        
+
         /// <summary>
         /// 拭上ステータス
         /// </summary>
         [Column("CD_WIPESTAT")]
         public string cdWipeStatus { get; set; }
-        
+
         /// <summary>
         /// 拭上作業者
         /// </summary>
         [Column("CD_WIPESYAIN")]
         public string cdWipeSyain { get; set; }
-        
+
         /// <summary>
         /// 作業ステータス
         /// </summary>
@@ -318,59 +324,161 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO.Table
         public string cdWorkStatus { get; set; }
 
         /// <summary>
-        /// テータ新規日時
+        /// コンストラクタ
         /// </summary>
-        [Column("DT_SAKUSEI")]
-        public DateTime DtSakusei { get; set; }
+        public TVWL313TDTO(string user = null, string program = null)
+            : base("TVWL313T", user, program)
+        {
+        }
+
+    }
+    #endregion
+
+    #region 洗車リスト(TVWL315T)
+    /// <summary>
+    /// 洗車リスト
+    /// </summary> 
+    public class TVWL315TDTO : BasicDTO
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315TDTO(string user = null, string program = null)
+            : base("TVWL315T", user, program)
+        {
+        }
+    }
+    #endregion
+
+    #region スタッフスケジュール(TVWL317T)
+    /// <summary>
+    /// スタッフスケジュール
+    /// </summary> 
+    public class TVWL317TDTO : BasicDTO
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL317TDTO(string user = null, string program = null)
+            : base("TVWL317T", user, program)
+        {
+        }
+    }
+    #endregion
+
+    #region SC応対リスト(TVWL318T)
+    /// <summary>
+    /// SC応対リスト
+    /// </summary> 
+    public class TVWL318TDTO : BasicDTO
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL318TDTO(string user = null, string program = null)
+            : base("TVWL318T", user, program)
+        {
+        }
+    }
+    #endregion
+
+    #region 共通項目
+    public abstract class BasicDTO
+    {
+        #region カラム名定義
+        /// <summary>カラム名：データ作成日時</summary>
+        public const string DT_SAKUSEI = "DT_SAKUSEI";
+
+        /// <summary>カラム名：テータ更新日時</summary>
+        public const string DT_KOSIN = "DT_KOSIN";
+
+        /// <summary>カラム名：データ作成ユーザーID</summary>
+        public const string CD_SKSISYA = "CD_SKSISYA";
+
+        /// <summary>カラム名：データ更新ユーザーID</summary>
+        public const string CD_KSNSYA = "CD_KSNSYA";
+
+        /// <summary>カラム名：データ作成アプリＩＤ</summary>
+        public const string CD_SKSIKINO = "CD_SKSIKINO";
+
+        /// <summary>カラム名：データ更新アプリＩＤ</summary>
+        public const string CD_KSNKINO = "CD_KSNKINO";
+        #endregion
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public BasicDTO()
+        {
+        }
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        protected BasicDTO(string tName)
+        {
+            TableName = tName;
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        protected BasicDTO(string tName, string funcId, string user)
+        {
+            TableName = tName;
+            CdSksikino = funcId;
+            CdSksisya = user;
+            CdKsnkino = funcId;
+            CdKsnsya = user;
+        }
+
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// テーブル名称
+        /// </summary>
+        public string TableName { get; set; }
+
+        #region 列プロパティ定義
+        /// <summary>
+        /// データ作成日時
+        /// </summary>
+        [Column(DT_SAKUSEI)]
+        public DateTime? DtSakusei { get; set; }
 
         /// <summary>
         /// テータ更新日時
         /// </summary>
-        [Column("DT_KOSIN")]
+        [Column(DT_KOSIN)]
         public DateTime? DtKosin { get; set; }
 
         /// <summary>
         /// データ作成ユーザーID
         /// </summary>
-        [Column("CD_SKSISYA")]
+        [Column(CD_SKSISYA)]
         public string CdSksisya { get; set; }
 
         /// <summary>
         /// データ更新ユーザーID
         /// </summary>
-        [Column("CD_KSNSYA")]
+        [Column(CD_KSNSYA)]
         public string CdKsnsya { get; set; }
 
         /// <summary>
         /// データ作成アプリＩＤ
         /// </summary>
-        [Column("CD_SKSIKINO")]
+        [Column(CD_SKSIKINO)]
         public string CdSksikino { get; set; }
 
         /// <summary>
         /// データ更新アプリＩＤ
         /// </summary>
-        [Column("CD_KSNKINO")]
+        [Column(CD_KSNKINO)]
         public string CdKsnkino { get; set; }
-
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public TVWL313TDTO()
-        {
-        }
-
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public TVWL313TDTO(string user = null, string program = null) 
-        {
-            this.CdKsnsya = user;
-            this.CdSksisya = user;
-
-            this.CdSksikino = program;
-            this.CdKsnkino = program;
-        }
+        #endregion
     }
     #endregion
+
 }

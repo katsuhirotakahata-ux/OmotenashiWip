@@ -41,6 +41,66 @@ namespace Lexus.Omotenashi.L0DbAccess
     }
     #endregion
 
+    #region 来店者/同伴者ステータス(TVWL301T)
+    public class TVWL301TRepository : BaseRepository, ITVWL301TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL301TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
+    #region 呈茶実績履歴(TVWL303T)
+    public class TVWL303TRepository : BaseRepository, ITVWL303TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
     #region 車両ステータス(TVWL306T)
     public class TVWL306TRepository : BaseRepository, ITVWL306TRepository
     {
@@ -378,6 +438,66 @@ namespace Lexus.Omotenashi.L0DbAccess
     }
     #endregion
 
+    #region 作業報告(TVWL307T)
+    public class TVWL307TRepository : BaseRepository, ITVWL307TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL307TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
+    #region 店内情報(TVWL310T)
+    public class TVWL310TRepository : BaseRepository, ITVWL310TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL310TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
     #region 作業実績(TVWL313T)
     public class TVWL313TRepository : BaseRepository, ITVWL313TRepository
     {
@@ -674,4 +794,93 @@ namespace Lexus.Omotenashi.L0DbAccess
     }
     #endregion
 
+    #region 洗車リスト(TVWL315T)
+    public class TVWL315TRepository : BaseRepository, ITVWL315TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+
+    #region スタッフスケジュール(TVWL317T)
+    public class TVWL317TRepository : BaseRepository, ITVWL317TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL317TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
+    
+    #region SC応対リスト(TVWL318T)
+    public class TVWL318TRepository : BaseRepository, ITVWL318TRepository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL318TRepository(L0DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 定数
+        #endregion
+
+        #region SELET
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+    }
+    #endregion
 }

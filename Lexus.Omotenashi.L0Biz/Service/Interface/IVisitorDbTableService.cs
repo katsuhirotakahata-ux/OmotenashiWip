@@ -8,11 +8,23 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
 
-namespace Lexus.Omotenashi.L0Biz.Service.Interface
+namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
 {
     public interface IVisitorDbTableService
     {
     }
+
+    #region 来店者/同伴者ステータス(TVWL301T)
+    public interface ITVWL301TService
+    {
+    }
+    #endregion
+
+    #region 呈茶実績履歴(TVWL303T)
+    public interface ITVWL303TService
+    {
+    }
+    #endregion
 
     #region 車両ステータス(TVWL306T)
     public interface ITVWL306TService
@@ -40,6 +52,18 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     }
     #endregion
 
+    #region 作業報告履歴(TVWL307T)
+    public interface ITVWL307TService
+    {
+    }
+    #endregion
+
+    #region 店内情報(TVWL310T)
+    public interface ITVWL310TService
+    {
+    }
+    #endregion
+
     #region 作業実績(TVWL313T)
     public interface ITVWL313TService
     {
@@ -62,4 +86,23 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
     }
     #endregion
+
+    #region 洗車リスト(TVWL315T)
+    public interface ITVWL315TService
+    {
+    }
+    #endregion
+
+    #region スタッフスケジュール(TVWL317T)
+    public interface ITVWL317TService
+    {
+    }
+    #endregion
+
+    #region SC応対リスト(TVWL318T)
+    public interface ITVWL318TService
+    {
+    }
+    #endregion
+
 }

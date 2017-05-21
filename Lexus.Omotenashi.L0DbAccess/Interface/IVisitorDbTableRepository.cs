@@ -13,17 +13,60 @@ namespace Lexus.Omotenashi.L0DbAccess
     public partial class L0DbAccessContext : BaseDbAccessContext
     {
         #region リポジトリ
+        /* 来店者/同伴者ステータス  */
+        private ITVWL301TRepository _TVWL301T;
+        public ITVWL301TRepository TVWL301T
+        {
+            get { return _TVWL301T ?? (_TVWL301T = new TVWL301TRepository(this)); }
+        }
+
+        /* 呈茶実績履歴  */
+        private ITVWL303TRepository _TVWL303T;
+        public ITVWL303TRepository TVWL303T
+        {
+            get { return _TVWL303T ?? (_TVWL303T = new TVWL303TRepository(this)); }
+        }
+
         /* 車両ステータス     */
         private ITVWL306TRepository _TVWL306T;
         public ITVWL306TRepository TVWL306T
         {
             get { return _TVWL306T ?? (_TVWL306T = new TVWL306TRepository(this)); }
         }
+
+        /* 作業報告実績  */
+        private ITVWL307TRepository _TVWL307T;
+        public ITVWL307TRepository TVWL307T
+        {
+            get { return _TVWL307T ?? (_TVWL307T = new TVWL307TRepository(this)); }
+        }
+
+        /* 店内情報  */
+        private ITVWL310TRepository _TVWL310T;
+        public ITVWL310TRepository TVWL310T
+        {
+            get { return _TVWL310T ?? (_TVWL310T = new TVWL310TRepository(this)); }
+        }
+
         /* 作業実績           */
         private ITVWL313TRepository _TVWL313T;
         public ITVWL313TRepository TVWL313T
         {
             get { return _TVWL313T ?? (_TVWL313T = new TVWL313TRepository(this)); }
+        }
+
+        /* スタッフスケジュール  */
+        private ITVWL317TRepository _TVWL317T;
+        public ITVWL317TRepository TVWL317T
+        {
+            get { return _TVWL317T ?? (_TVWL317T = new TVWL317TRepository(this)); }
+        }
+
+        /* SC応対リスト  */
+        private ITVWL318TRepository _TVWL318T;
+        public ITVWL318TRepository TVWL318T
+        {
+            get { return _TVWL318T ?? (_TVWL318T = new TVWL318TRepository(this)); }
         }
         #endregion
     }
@@ -35,10 +78,21 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     {
     }
 
+    #region 来店者/同伴者ステータス(TVWL301T)
+    public interface ITVWL301TRepository
+    {
+    }
+    #endregion
+
+    #region 呈茶実績履歴(TVWL303T)
+    public interface ITVWL303TRepository
+    {
+    }
+    #endregion
+
     #region 車両ステータス(TVWL306T)
     public interface ITVWL306TRepository
     {
-        #region TVWL306T
         /// <summary>
         /// 車両ステータスを取得
         /// </summary>
@@ -64,15 +118,24 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 作業実績番号を更新する
         /// </summary>
         int UpDateNoActual(string cdKaisya, decimal cdVcl, decimal noActual);
+    }
+    #endregion
 
-        #endregion
+    #region 作業報告(TVWL307T)
+    public interface ITVWL307TRepository
+    {
+    }
+    #endregion
+
+    #region 店内情報(TVWL310T)
+    public interface ITVWL310TRepository
+    {
     }
     #endregion
 
     #region 作業実績(TVWL313T)
     public interface ITVWL313TRepository
     {
-        #region TVWL313T
         /// <summary>
         /// 作業実績を取得
         /// </summary>
@@ -89,7 +152,24 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 作業実績を採番する
         /// </summary>
         int GetMaxActual(string kaisyaCd, decimal cdVcl);
-        #endregion
+    }
+    #endregion
+
+    #region 洗車リスト(TVWL315T)
+    public interface ITVWL315TRepository
+    {
+    }
+    #endregion
+    
+    #region スタッフスケジュール(TVWL317T)
+    public interface ITVWL317TRepository
+    {
+    }
+    #endregion
+
+    #region SC応対リスト(TVWL318T)
+    public interface ITVWL318TRepository
+    {
     }
     #endregion
 }

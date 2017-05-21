@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.Table;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Service.Interface.Table;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.DTO.Table;
@@ -20,6 +21,56 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
     {
         public VisitorDbTableService(L0ServiceContext serviceContext) : base(serviceContext) { }
     }
+
+    #region 来店者/同伴者ステータス(TVWL301T)
+    public class TVWL301TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL301TService
+    {
+        #region コンストラクタ
+        public TVWL301TService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
+    #region 呈茶実績履歴(TVWL303T)
+    public class TVWL303TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL303TService
+    {
+        #region コンストラクタ
+        public TVWL303TService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
 
     #region 車両ステータス(TVWL306T)
     public class TVWL306TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL306TService
@@ -97,6 +148,56 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
     }
     #endregion
 
+    #region 作業報告実績(TVWL307T)
+    public class TVWL307TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL307TService
+    {
+        #region コンストラクタ
+        public TVWL307TService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
+    #region 店内情報(TVWL310T)
+    public class TVWL310TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL310TService
+    {
+        #region コンストラクタ
+        public TVWL310TService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
     #region 作業実績(TVWL313T)
     public class TVWL313TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL313TService
     {
@@ -163,6 +264,81 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
         {
             return this.DbContext.TVWL313T.Insert(model.cnvDto());
         }
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
+    #region 洗車リスト(TVWL315T)
+    public class TVWL315TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL315TService
+    {
+        #region コンストラクタ
+        public TVWL315TService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
+    #region スタッフスケジュール(TVWL317T)
+    public class TVWL317TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL317TService
+    {
+        #region コンストラクタ
+        public TVWL317TService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        #endregion
+
+        #region INSERT
+        #endregion
+
+        #region UPDATE
+        #endregion
+
+        #region DELETE
+        #endregion
+
+    }
+    #endregion
+
+    #region SC応対リスト(TVWL318T)
+    public class TVWL318TService : BaseService<L0ServiceContext, L0DbAccessContext>, ITVWL318TService
+    {
+        #region コンストラクタ
+        public TVWL318TService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region SELECT
+        #endregion
+
+        #region INSERT
         #endregion
 
         #region UPDATE

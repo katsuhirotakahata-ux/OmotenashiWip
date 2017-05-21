@@ -9,6 +9,78 @@ using Lexus.Omotenashi.L0DbAccess.DTO.Table;
 namespace Lexus.Omotenashi.L0Biz.Models.Table
 {
 
+    #region 来店者/同伴者ステータス(TVWL301T)
+    /// <summary>
+    /// 来店者/同伴者ステータス
+    /// </summary> 
+    public class TVWL301TModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL301TModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL301TDTO cnvDto()
+        {
+            TVWL301TDTO dto = new TVWL301TDTO();
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL301TDTO dto)
+        {
+        }
+    }
+    #endregion
+
+    #region 呈茶実績履歴(TVWL303T)
+    /// <summary>
+    /// 呈茶実績履歴
+    /// </summary> 
+    public class TVWL303TModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303TModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL303TDTO cnvDto()
+        {
+            TVWL303TDTO dto = new TVWL303TDTO();
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL303TDTO dto)
+        {
+        }
+    }
+    #endregion
+    
     #region 車両ステータス(TVWL306T)    
     /// <summary>
     /// 車両ステータス
@@ -164,7 +236,78 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
             this.kbVehicleKey = dto.kbVehicleKey;
         }
     }
+    #endregion
 
+    #region 作業報告実績(TVWL307T)
+    /// <summary>
+    /// 作業報告実績
+    /// </summary> 
+    public class TVWL307TModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL307TModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL307TDTO cnvDto()
+        {
+            TVWL307TDTO dto = new TVWL307TDTO();
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL307TDTO dto)
+        {
+        }
+    }
+    #endregion
+
+    #region 店内情報(TVWL310T)
+    /// <summary>
+    /// 店内情報
+    /// </summary> 
+    public class TVWL310TModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL310TModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL310TDTO cnvDto()
+        {
+            TVWL310TDTO dto = new TVWL310TDTO();
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL310TDTO dto)
+        {
+        }
+    }
     #endregion
 
     #region 作業実績(TVWL313T)
@@ -348,6 +491,114 @@ namespace Lexus.Omotenashi.L0Biz.Models.Table
             this.cdWipeStatus = dto.cdWipeStatus;
             this.cdWipeSyain = dto.cdWipeSyain;
             this.cdWorkStatus = dto.cdWorkStatus;
+        }
+    }
+    #endregion
+
+    #region 洗車リスト(TVWL315T)
+    /// <summary>
+    /// 洗車リスト
+    /// </summary> 
+    public class TVWL315TModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL315TModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL315TDTO cnvDto()
+        {
+            TVWL315TDTO dto = new TVWL315TDTO();
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL315TDTO dto)
+        {
+        }
+    }
+    #endregion
+
+    #region スタッフスケジュール(TVWL317T)
+    /// <summary>
+    /// スタッフスケジュール
+    /// </summary> 
+    public class TVWL317TModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL317TModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL317TDTO cnvDto()
+        {
+            TVWL317TDTO dto = new TVWL317TDTO();
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL317TDTO dto)
+        {
+        }
+    }
+    #endregion
+
+    #region SC応対リスト(TVWL318T)
+    /// <summary>
+    /// SC応対リスト
+    /// </summary> 
+    public class TVWL318TModel
+    {
+        /// <summary>
+        /// 取得件数
+        /// </summary>
+        public decimal rCnt { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL318TModel()
+        {
+        }
+
+        /// <summary>
+        /// DTO作成
+        /// </summary>
+        public TVWL318TDTO cnvDto()
+        {
+            TVWL318TDTO dto = new TVWL318TDTO();
+            return dto;
+        }
+
+        /// <summary>
+        /// モデルにセット
+        /// </summary>
+        public void setModel(TVWL318TDTO dto)
+        {
         }
     }
     #endregion
