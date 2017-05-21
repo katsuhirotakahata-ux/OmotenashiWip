@@ -2435,10 +2435,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     }
 
                     var wCstmr = new WashCustomerInfo();
-                    //wCstmr.CdRtt = (decimal)work.CdRtt;
-                    decimal rttId = 0;
-                    Decimal.TryParse(work.CdRtt.ToString(), out rttId);
-                    wCstmr.CdRtt = rttId;
+                    if (dt.Rows[i]["CD_RTT"] != DBNull.Value) {
+                        wCstmr.CdRtt = (decimal)dt.Rows[i]["CD_RTT"];
+                    }
+                    else {
+                        wCstmr.CdRtt = null;
+                    }
                     switch (dt.Rows[i]["CD_STATUS"].ToString())
                     {
                         case L3Constant.DB.CD_WASHSTAT.WAIT + L3Constant.DB.CD_WIPESTAT.WAIT:
