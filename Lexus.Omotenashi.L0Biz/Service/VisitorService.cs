@@ -14,6 +14,7 @@ using Lexus.Omotenashi.L0Biz.Models.Visitor;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.DTO.Table;
 
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -295,7 +296,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int setCnt = 0;
 
             // 作業実績番号を取得する
-            int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, (decimal)vclId) + 1;
+            int nextNoWorkAct = this.DbContext.TVWL313T.GetMaxActual(kaisyaCd, vclId);
 
             // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
             decimal rttId306T = DbContext.VisitorRepository.IsRttCd(kaisyaCd, vclId);
@@ -336,7 +337,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 車両ステータスを初期化/紐づけをする
+        /// 車両ステータスを初期化/紐づけをする(洗車計画がある時)
         /// </summary>
         /// <returns></returns>
         private int SetLinkVehicleStatus(string kaisyaCd, string TenpoCd, decimal rttId, decimal vclId, decimal? cdYoyaku, string initWorkStatusCd, VehicleWashReservDTO plan)
@@ -345,10 +346,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int setCnt = 0;
 
             // 作業実績番号を取得する
-            int nextNoWorkAct = DbContext.VisitorRepository.CountMaxVehicleWorkJisseki(kaisyaCd, (decimal)vclId) + 1;
+            int nextNoWorkAct = this.DbContext.TVWL313T.GetMaxActual(kaisyaCd, vclId);
 
-            // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
-            decimal rttId306T = DbContext.VisitorRepository.IsRttCd(kaisyaCd, vclId);
+            // 車両ステータスを取得する
+            TVWL306T_DTO dto306t = DbContext.TVWL306T.Select(kaisyaCd, vclId);
 
             VehicleWashReservationDTO data = new VehicleWashReservationDTO();
             data.noWorkact = nextNoWorkAct;
@@ -357,13 +358,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
             data.noWash = plan.noWash;
 
             // 車両ステータスを初期化する
-            if (rttId306T == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
+            if (dto306t.rCnt == 0)
             {
-                setCnt = DbContext.VisitorRepository.CreateVehicle(kaisyaCd, TenpoCd, rttId, vclId, null, data);
+                // 新規登録する
+                TVWL306T_DTO dtoSet306t = new TVWL306T_DTO();
+                dtoSet306t.cdKaisya = kaisyaCd;
+                dtoSet306t.cdTenpo = TenpoCd;
+                dtoSet306t.cdVcl = vclId;
+                dtoSet306t.rttId = rttId;
+                dtoSet306t.noActual = nextNoWorkAct;
+                dtoSet306t.ddWashPlan = data.ddWashplan;
+                dtoSet306t.noWash = data.noWash;
+                setCnt = DbContext.TVWL306T.Insert(dtoSet306t);
             }
             else
             {
-                if (rttId306T == rttId) // 受付完了前に外出リストにて既に車両ステータスを更新済みの場合
+                if (dto306t.rttId == rttId) // 受付完了前に外出リストにて既に車両ステータスを更新済みの場合
                 {
                     setCnt = DbContext.VisitorRepository.UpdateVehicleDataPart(kaisyaCd, TenpoCd, rttId, vclId, null, data);
                 }
@@ -374,8 +384,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             if (setCnt == 0) result = 1;
 
-            // 車両実績を登録する
-            setCnt = DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, TenpoCd, rttId, vclId, initWorkStatusCd, data);
+            // 先行作業中の時には実績データを引き継ぐ
+            if (dto306t.rttId == null &&
+                dto306t.ddWashPlan != null && dto306t.ddWashPlan == plan.ddWashplan &&
+                dto306t.noWash != null && dto306t.noWash == plan.noWash)
+            {
+                setCnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclId, (decimal)dto306t.noActual, dto306t.rttId,rttId);
+            }
+            else 
+            {
+                setCnt = DbContext.VisitorRepository.InsertVehicleWorkJisseki(kaisyaCd, TenpoCd, rttId, vclId, initWorkStatusCd, data);
+            }
             if (setCnt == 0) result = 2;
 
             // 洗車リスト更新
@@ -393,36 +412,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 車両ステータスを初期化/紐づけをする
+        /// 車両ステータスを初期化/紐づけをする(預かり車両の時)
         /// </summary>
         /// <returns></returns>
         private int ChangeRttVehicle(string kaisyaCd, string tenpoCd, decimal rttId, decimal vclid)
         {
             int cnt = 0, result = 0;
 
-            // 車両ステータス
-            TVWL306TDTO dto = this.DbContext.VisitorRepository.GetVehicleStatusInfo(kaisyaCd, vclid);
+            // 車両ステータスを取得する
+            TVWL306T_DTO dto306t = this.DbContext.TVWL306T.Select(kaisyaCd, vclid);
 
-            // 車両ステータスに紐づけ対象の情報が存在しない場合
-            if (dto.rttId == null)
+            // 車両ステータスがなければ引き継ぐデータはない
+            if (dto306t.rCnt == 0){
                 return result;
+            }
 
-            // 車両IDが変わってなかったら何もしない
-            if (dto.rttId == rttId)
-                return result;
-
-            // 車両ステータスの来店通知IDの紐づけを変更する
-            cnt = this.DbContext.VisitorRepository.SetVehicleStatusRttId(kaisyaCd, vclid, (decimal)dto.rttId, rttId);
-            if (cnt == 0) result = 1;
+            // 作業実績だけある車両 または 来店通知IDが違う時は変更する
+            if (dto306t.rttId == null || dto306t.rttId != rttId)
+            {
+                cnt = this.DbContext.TVWL306T.UpDateRtt(kaisyaCd, vclid, rttId);
+                if (cnt == 0) result = 1;
+            }
 
             // 車両作業実績の来店通知IDの紐づけを変更する
-            cnt = this.DbContext.VisitorRepository.SetVehicleWorkActualRttId(kaisyaCd, vclid, dto.noWorkAct, (decimal)dto.rttId, rttId);
+            cnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclid, (decimal)dto306t.noActual, dto306t.rttId, rttId);
             if (cnt == 0) result = 2;
 
             // 洗車リストの来店通知IDの紐づけを変更する
-            if (dto.ddWashPlan != null && dto.noWash != null)
+            if (dto306t.ddWashPlan != null && dto306t.noWash != null)
             {
-                cnt = this.DbContext.VisitorRepository.SetVehicleWashPlanRttId(kaisyaCd, vclid, dto.ddWashPlan, (int)dto.noWash, rttId);
+                cnt = this.DbContext.TVWL315T.UpDateRtt(kaisyaCd, tenpoCd, dto306t.ddWashPlan, (decimal)dto306t.noWash, rttId);
                 if (cnt == 0) result = 3;
             }
 
@@ -430,8 +449,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (result != 0)
             {
                 throw new ApplicationException(
-                    string.Format("Vehicle Change rtt Error Code:{0} param={kaisya:{1},tempo:{2},befRtt:{3},aftrRtt:{4},vcl:{5},ddWashPlan:{6},noWash:{7}"
-                                                            , result, kaisyaCd, tenpoCd, (decimal)dto.rttId, rttId, vclid, GetLogString(dto.ddWashPlan), GetLogString(dto.noWash)));
+                    string.Format("Vehicle Change rtt Error Code:{0} param={befRtt:{1},aftrRtt:{2},vcl:{3},ddWashPlan:{4},noWash:{5}"
+                                 , result, GetLogString(dto306t.rttId), rttId, vclid, GetLogString(dto306t.ddWashPlan), GetLogString(dto306t.noWash)));
             }
 
             return result;

@@ -268,7 +268,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
 
         #region UPDATE
         /// <summary>
-        /// 来店通知IDを
+        /// 来店通知IDを変更する
         /// </summary>
         public int UpDateRttChange(string cdKaisya, decimal cdVcl, decimal noActual, decimal befRttId, decimal aftrRttId)
         {
@@ -299,6 +299,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Table
         #endregion
 
         #region UPDATE
+        /// <summary>
+        /// 来店通知IDを変更する
+        /// </summary>
+        public int UpDateRtt(string kaisyaCd, string cdTenpo, string washPlan, decimal noWash, decimal rttId)
+        {
+            return this.DbContext.TVWL315T.UpDateRtt(kaisyaCd, cdTenpo, washPlan, noWash, rttId);
+        }
         #endregion
 
         #region DELETE

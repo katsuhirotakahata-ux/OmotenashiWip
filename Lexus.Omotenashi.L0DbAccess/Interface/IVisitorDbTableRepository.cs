@@ -55,6 +55,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             get { return _TVWL313T ?? (_TVWL313T = new TVWL313TRepository(this)); }
         }
 
+        /* 洗車リスト         */
+        private ITVWL315TRepository _TVWL315T;
+        public ITVWL315TRepository TVWL315T
+        {
+            get { return _TVWL315T ?? (_TVWL315T = new TVWL315TRepository(this)); }
+        }
+
         /* スタッフスケジュール  */
         private ITVWL317TRepository _TVWL317T;
         public ITVWL317TRepository TVWL317T
@@ -163,6 +170,10 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     #region 洗車リスト(TVWL315T)
     public interface ITVWL315TRepository
     {
+        /// <summary>
+        /// 来店通知IDを変更
+        /// </summary>
+        int UpDateRtt(string kaisyaCd, string cdTenpo, string washPlan, decimal noWash, decimal rttId);
     }
     #endregion
     

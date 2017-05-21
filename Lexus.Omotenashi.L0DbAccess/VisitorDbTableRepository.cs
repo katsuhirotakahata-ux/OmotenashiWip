@@ -858,6 +858,47 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region UPDATE
+        /// <summary>
+        /// 来店通知IDを変更
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vclCd"></param>
+        /// <param name="befRttId"></param>
+        /// <param name="aftrRttId"></param>
+        /// <returns></returns>
+        public int UpDateRtt(string kaisyaCd, string cdTenpo, string washPlan, decimal noWash, decimal rttId)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" UPDATE                           ");
+            sb.AppendLine("   TVWL315T                       ");
+            sb.AppendLine(" SET                              ");
+            sb.AppendLine("    CD_RTT       = :CD_RTT        ");
+            sb.AppendLine("  , DT_KOSIN     = SYSTIMESTAMP   ");
+            sb.AppendLine("  , CD_KSNSYA    = :USER_ID       ");
+            sb.AppendLine("  , CD_KSNKINO   = :PROGRAM_ID    ");
+            sb.AppendLine("WHERE                             ");
+            sb.AppendLine("     CD_KAISYA   = :CD_KAISYA     ");
+            sb.AppendLine(" AND CD_TENPO    = :CD_TENPO      ");
+            sb.AppendLine(" AND DD_WASHPLAN = :DD_WASHPLAN   ");
+            sb.AppendLine(" AND NO_WASH     = :NO_WASH       ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", cdTenpo);
+
+                cmd.Add(":CD_RTT", rttId);
+                cmd.Add(":DD_WASHPLAN", washPlan);
+                cmd.Add(":NO_WASH", noWash);
+
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
         #endregion
 
         #region DELETE

@@ -90,6 +90,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface.Table
     #region 洗車リスト(TVWL315T)
     public interface ITVWL315TService
     {
+        /// <summary>
+        /// 来店通知IDを変更する
+        /// </summary>
+        int UpDateRtt(string kaisyaCd, string cdTenpo, string washPlan, decimal noWash, decimal rttId);
     }
     #endregion
 
