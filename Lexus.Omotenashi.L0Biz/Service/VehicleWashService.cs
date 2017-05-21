@@ -2013,7 +2013,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 洗車計画をdecimal化
-            ret = decimal.Parse(data.plan + data.no.ToString().PadRight(4, '0'));
+            ret = decimal.Parse(data.plan + data.no.ToString().PadLeft(4, '0'));
             if (ret.ToString().Length != 12) 
             {
                 Log.Error(string.Format("Wash Plan convert Err : washPlan:{0} washNo:{1}", data.plan, data.no));
