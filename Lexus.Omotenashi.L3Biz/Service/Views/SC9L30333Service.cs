@@ -557,7 +557,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsNew = dto.FgNew == "1";                           // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);     // 外出フラグ
             ret.IsWork = (dto.FlWork == "1" ? true : false);        // サービス/洗車フラグ
-            ret.IsCompleted = dto.KbKanryo == "2";                  // 作業完了フラグ
+            ret.IsCompleted = dto.KbKanryo != "0";                  // 作業完了フラグ
             ret.IsNameColorChanged = dto.CstmrColor == "1";         // お客様文字色
             ret.IsCheckCompleted = dto.KbKanryo != "0";             // 作業完了チェックフラグ
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
