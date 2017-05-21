@@ -546,6 +546,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("MJ_NYUSYUKKO")]
         public string mjMatigaisyutsu { get; set; }
 
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
         ///// <summary>
         ///// 作業ステータス名称
         ///// </summary>

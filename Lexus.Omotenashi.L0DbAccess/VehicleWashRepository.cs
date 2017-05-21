@@ -1572,7 +1572,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CASE WHEN L315T.DT_SETEXPR IS NOT NULL            -- 33.特急車フラグ          ");
             sb.AppendLine("        THEN L315T.DT_SETEXPR ELSE NULL END FG_EXPRESS,   --   (追加)            ");
             sb.AppendLine("   CASE WHEN L313T.CD_WASHSTAT =  '10'      -- 34.ソート条件作成                 ");
-            sb.AppendLine("        THEN 1  ELSE 2 END ODR_STATUS       -- (追加)                            ");
+            sb.AppendLine("        THEN 1  ELSE 2 END ODR_STATUS,      -- (追加)                            ");
+            sb.AppendLine("   L240V.CD_NYUSYUKKO   -- 35.入出庫区分                                         ");
             sb.AppendLine(" FROM                                                                            ");
             sb.AppendLine("   TVWL315T L315T                                                                ");
             sb.AppendLine(" LEFT JOIN  TVWL240V L240V -- 来店通知View                                       ");
@@ -1661,7 +1662,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CASE                                                                ");
             sb.AppendLine("         WHEN L313T.CD_WASHSTAT = '10' THEN 1                            ");
             sb.AppendLine("         ELSE 2                                                          ");
-            sb.AppendLine("     END ODR_STATUS                                                      ");
+            sb.AppendLine("     END ODR_STATUS,                                                     ");
+            sb.AppendLine("    L101T.CD_NYUSYUKKO   -- 35.入出庫区分                                ");
             sb.AppendLine("    FROM                                                                 ");
             sb.AppendLine("     TVWL315T L315T                                                      ");
             sb.AppendLine("    LEFT JOIN TVWL101T L101T ON                                          ");
@@ -1781,6 +1783,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     wCstmr.cdNogyotai = row["CD_NOGYOTAI"].ToString();   // 登録ＮＯ業態コード
 
                     wCstmr.mjSensya = row["MJ_SENSYA"].ToString();  // 来店目的
+                    wCstmr.CdNyusyukko = row["CD_NYUSYUKKO"].ToString(); // 入出庫区分
                     wCstmr.mjMatigaisyutsu = row["KB_UMATIGAISYUTU"].ToString(); // 入出庫区分名称
 
                     wCstmr.ddHikiYotei = row["DD_HKYOTEI"].ToString();   // 引き渡し日
