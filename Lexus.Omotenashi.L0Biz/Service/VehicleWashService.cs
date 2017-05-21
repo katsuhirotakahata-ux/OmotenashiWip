@@ -1905,9 +1905,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             TVWL306T_DTO dto306 = this.DbContext.TVWL306T.Select(cdKaisya, cdVcl);
                             if (dto306.rCnt > 0)
                             {
-                                // 作業実績番号を変更する
+                                // 来店通知IDを変更する
                                 cnt = this.DbContext.TVWL306T.UpDateRtt(cdKaisya, cdVcl, null);
-
                                 // 作業実績番号を変更する
                                 cnt = this.DbContext.TVWL306T.UpDateNoActual(cdKaisya, cdVcl, noActual);
                                 if (cnt == 0) Log.Error(errStr);
