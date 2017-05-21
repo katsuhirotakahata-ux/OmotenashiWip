@@ -1371,7 +1371,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             var sb = new StringBuilder();
             sb.AppendLine(" ");
             //sb.AppendLine("          /*【洗車総数】*/																									");
-            sb.AppendLine("   SELECT SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT THEN 1 						--洗車ステータスが「洗車待ち」	");
+            sb.AppendLine("   SELECT SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT 						        --洗車ステータスが「洗車待ち」	");
+            sb.AppendLine("                   AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN)	 THEN 1	                --受付完了 OR 退店              ");
             sb.AppendLine("   				  WHEN L313T.CD_WASHSTAT IS NULL AND L315T.KB_LINK = :KB_LINK_SMB THEN 1	--作業未実施 かつ 整備洗車予約	");
             sb.AppendLine("                   ELSE 0 END) AS WAIT_TOTAL                         														");
             //sb.AppendLine("          /*【無料洗車待ち（単数来店目的）】*/																				");
