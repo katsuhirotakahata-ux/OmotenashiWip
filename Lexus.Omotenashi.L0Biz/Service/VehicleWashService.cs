@@ -832,8 +832,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
 
             // 開始時間算出
-            //foreach (int i in Enumerable.Range(0, list.Count))
-            //    list[i] = SetWorkStartTime(data.TimeTable, list[i]);
             // 洗車計画を時間順に走査して予約を取得する
             var result = new List<WashInfoDTO>();
             foreach (var t in data.TimeTable.AsParallel().AsOrdered())
@@ -845,14 +843,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            // 未来店レコードの来店通知IDを設定
+            result.Where(r => !r.CdRtt.HasValue).Select(r =>
+            {
+                var plan = new ConvertWashPlan();
+                plan.no = r.NoWash;
+                plan.plan = r.DdWashplan;
+                r.CdRtt = ecodeWashPlan(plan);
+                return r;
+            });
+
             // log出力
             OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "洗車待ちリスト取得").ToString());
-            //OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "洗車待ちリスト取得").ToString());
 
-            //return result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
             var retList = new List<WashWaitVehicleInfo>();
             retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
-            //return list.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
             {
                 riksim = row.CstmrInfo.kjRikusim,       // 陸支コード
                 gyotai = row.CstmrInfo.cdNogyotai,      // 業態コード
