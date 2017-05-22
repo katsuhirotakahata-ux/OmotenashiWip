@@ -52,6 +52,14 @@ var app = {
          * 画面名
          */
         POPUP: 'SC9L30334',
+
+        /** 復元・詳細ボタン状態定数
+         * @type {string, number}
+         */
+        BUTTON_STATUS: {
+            ACTIVE: 1,
+            NON_ACTIVE: 0
+        },
     }
 
     /////////
@@ -307,8 +315,7 @@ var app = {
         CustomerCancel: function () {
 
             // ボタン非活性(画像切替)
-            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+            L30334Biz.updateButtonStatus(L30334Const.BUTTON_STATUS.NON_ACTIVE);
 
             /* 処理中パネル表示 */
             L3Common.Loading();
@@ -357,8 +364,13 @@ var app = {
             L30334Model.SelectVisitor.cstmerCd = $(this).attr("cstmerCd");
 
             //ボタン活性化
-            $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
-            $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+            if (L30334Biz.isPastData($(this).attr("rttid"))) {
+                //検知日が過去日である場合
+                L30334Biz.updateButtonStatus(L30334Const.BUTTON_STATUS.NON_ACTIVE);
+            } else {
+                //検知日が当日である場合
+                L30334Biz.updateButtonStatus(L30334Const.BUTTON_STATUS.ACTIVE);
+            }
         },
 
 
@@ -413,8 +425,7 @@ var app = {
             L30334Biz.GetData();
 
             // ボタン非活性(画像切替)
-            $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-            $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+            L30334Biz.updateButtonStatus(L30334Const.BUTTON_STATUS.NON_ACTIVE);
 
             // キューをクリアする
             gPushQueue.queueClear();
@@ -457,6 +468,7 @@ var app = {
                 L30334Biz.detailLoadComp,
                 L30334Biz.detailRegist,
                 L30334Biz.detailCancel);
+<<<<<<< HEAD
         },
 
 
@@ -765,6 +777,44 @@ var app = {
             //検索情報をキャッシュ
             var sInfo = L30334Model.SearchInfo;
             sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
+        },
+
+        /**
+         * 過去日データ確認
+         * @param {number}   rttId - 来店通知ID
+         * @return {boolean} 過去日: true , 本日: false
+         */
+        isPastData: function (rttId) {
+            //検知日時取得
+            var tDateStr = $("[rttid='" + rttId + "']").find(".visitingtime").data("dt");
+                //現在日付取得
+            var nDate    = new Date();
+            var year     = nDate.getFullYear();
+            var month    = nDate.getMonth();
+            var day      = nDate.getDate();
+            return (new Date(Date.parse(tDateStr)) < new Date(year, month, day)) ? true : false;
+        },
+
+        /**
+         * 復元・ボタン状態変更
+         * @param {number} bStat - 変更後ボタン状態 0: 非活性, 1: 活性 
+         */
+        updateButtonStatus: function (bStat) {
+            var STATUS = L30334Const.BUTTON_STATUS;
+
+            switch (bStat) {
+                case STATUS.ACTIVE:
+                    $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+                    $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                    break;
+                case STATUS.NON_ACTIVE:
+                    $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+                    $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    break;
+                default:
+                    break;
+
+            }
         }
 
     }
@@ -856,10 +906,7 @@ $(function () {
         });
 
         // ボタン非活性
-        $("#hukki").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
-        $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
-
-
+        L30334Biz.updateButtonStatus(L30334Const.BUTTON_STATUS.NON_ACTIVE);
     })
 
 });

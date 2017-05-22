@@ -45,6 +45,7 @@
     <Compile Include="DTO\FacilityDTO.cs" />
     <Compile Include="DTO\FacilityReservationDTO.cs" />
     <Compile Include="DTO\KeyTagDTO.cs" />
+    <Compile Include="DTO\VisitorDbTableDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
     <Compile Include="DTO\TecyaServiceDTO.cs" />
     <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
@@ -89,9 +90,11 @@
     <Compile Include="Interface\IGoyomeiMasterRepository.cs" />
     <Compile Include="Interface\ITransferOfMasterRepository.cs" />
     <Compile Include="Interface\IMemoRepository.cs" />
+    <Compile Include="Interface\IVisitorDbTableRepository.cs" />
     <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
+    <Compile Include="VisitorDbTableRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
     <Compile Include="PurposeRepository.cs" />
@@ -208,6 +211,7 @@
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

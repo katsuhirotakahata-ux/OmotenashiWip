@@ -437,17 +437,19 @@ L3Common = {
      */
     clampString: function (sel) {
         var elm = $(sel)
-        var str = ''
-        if (elm.data('org-str') != null) {
-            str = elm.data('org-str')
-        }
-        else {
-            str = elm.text()
-        }
-        elm.text(str)
-        while (elm[0].scrollHeight != elm.height()) {
-            str = str.substr(0, str.length - 1)
-            elm.text(str + '… ')
+        if (elm.length > 0) {
+            var str = ''
+            if (elm.data('org-str') != null) {
+                str = elm.data('org-str')
+            }
+            else {
+                str = elm.text()
+            }
+            elm.text(str)
+            while (elm[0].scrollHeight != elm.height()) {
+                str = str.substr(0, str.length - 1)
+                elm.text(str + '… ')
+            }
         }
     }
 };

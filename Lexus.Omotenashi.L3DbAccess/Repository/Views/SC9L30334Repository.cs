@@ -168,6 +168,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L310T.NO_RCHIP,                     -- チップNO
                     L310T.CD_CSTMR,                     -- 顧客ID
                     L240V.DT_UKETSIKE,                  -- 受付日時
+
                     L240V.KJ_SIYOM,                     -- お名前（使用者名漢字)
                     L240V.KJ_TANSCMEI,                  -- 担当SC名
                     TRIM(L240V.MJ_SYASYU) MJ_SYASYU,    -- 車種

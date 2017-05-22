@@ -89,8 +89,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          ON L240V.CD_RTT = L310T.CD_RTT      
                          AND L310T.KB_DELETE = :KB_DELETE           
                          AND L310T.NO_RCHIP =  :KB_PARENT_CHIP           
-                         AND L310T.DD_TAITEN IS NULL         
-                         AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')    
+                         AND L310T.DD_TAITEN IS NULL
                     LEFT JOIN TVWL301M L301M
                          ON L310T.CD_KAISYA = L301M.CD_KAISYA
                          AND L310T.CD_TENPO = L301M.CD_TENPO

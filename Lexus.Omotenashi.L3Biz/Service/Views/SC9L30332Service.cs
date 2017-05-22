@@ -278,7 +278,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.RetTime = Util.ConvDbDate(cstmr.ddUModori, cstmr.tmUModori);
             ret.OutTime = Util.ConvDbDate(cstmr.ddHkyotei, cstmr.tmHkyotei);
 
-            ret.IsCompleted = (cstmr.kbWorkComp == "2" ? true : false);           // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
+            ret.IsCompleted = (cstmr.kbWorkComp != "0" ? true : false);           // 作業完了フラグ（1：画面から更新→false、2：ウォッチから更新→true）
             ret.IsNameColorChanged = (cstmr.cstmrColor == "1" ? true : false);  // お客様文字色
             ret.NextTeaTime = (cstmr.fuyoTeicya == "0" ? null : cstmr.dtNextTeicya);   // 次回呈茶時間
             ret.IsCheckCompleted = (cstmr.kbWorkComp != "0" ? true : false);    // 作業完了チェックフラグ（1：画面から更新→true、2：ウォッチから更新→true）

@@ -68,14 +68,24 @@ namespace Lexus.Omotenashi.L3Biz.Models
             public decimal CdCstmr { get; set; }
 
             /// <summary>
-            /// 来店時間（ゲートカメラ検知時間）
+            /// 来店時間(ゲートカメラ検知時間)
             /// </summary>
             public string DtKenti { get; set; }
+
+            /// <summary>
+            /// 来店時間(ゲートカメラ検知時間)(画面保持用データ)
+            /// </summary>
+            public string DtKentiFull { get; set; }
 
             /// <summary>
             /// 戻り日時
             /// </summary>
             public string DtUModori { get; set; }
+
+            /// <summary>
+            /// 戻り年月日(画面保持用データ)
+            /// </summary>
+            public string DtUModoriFull { get; set; }
 
             /// <summary>
             /// 戻り年月日(画面保持用データ)
@@ -242,6 +252,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.DtUModori    = convert(visitor.DdUModori, visitor.TMUmodori);
                     data.DdUModori    = visitor.DdUModori;
                     data.TmUModori    = visitor.TMUmodori;
+                    data.DtKentiFull  = visitor.DtKenti.ToString();
+                    data.DtUModoriFull = DtUmotoriWork == null ? ""
+                                       : DTUmotori.ToString();
                     data.KnSiyosei    = visitor.KnSiyosei;
                     data.KnSiyomei    = visitor.KnSiyomei;
                     data.KjSiyo       = visitor.KjSiyo;

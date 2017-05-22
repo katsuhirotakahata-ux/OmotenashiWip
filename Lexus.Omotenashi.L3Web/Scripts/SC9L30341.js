@@ -1427,9 +1427,17 @@ var app = {
                     break;
 
                 case 1:
-                    $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
-                    $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
-                    $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                    if (L30341Biz.isPastData(L30341Model.SelectVisitors[0].cdRtt)) {
+                        //選択データが過去日のものだった場合
+                        $("#kyuukei").prop('disabled', true).removeClass('btn-box-left_active').addClass('btn-box-left');
+                        $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
+                        $("#shosai").prop('disabled', true).removeClass('btn-box-right_active').addClass('btn-box-right');
+                    } else {
+                        //選択データが当日ののものだった場合
+                        $("#kyuukei").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
+                        $("#taiten").prop('disabled', false).removeClass('btn-box-center').addClass('btn-box-center_active');
+                        $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                    }
                     break;
 
                 default:
@@ -1439,6 +1447,22 @@ var app = {
                     break;
 
             }
+        },
+
+        /**
+         * 過去日データ確認
+         * @param {number}   rttId - 来店通知ID
+         * @return {boolean} 過去日: true , 本日: false
+         */
+        isPastData: function (rttId) {
+            //検知日時取得
+            var tDateStr = $("[rttid='" + rttId + "']").find(".kentitime").data("dt");
+            //現在日付取得
+            var nDate    = new Date();
+            var year     = nDate.getFullYear();
+            var month    = nDate.getMonth();
+            var day      = nDate.getDate();
+            return (new Date(Date.parse(tDateStr)) < new Date(year, month, day)) ? true : false;
         },
 
         /**

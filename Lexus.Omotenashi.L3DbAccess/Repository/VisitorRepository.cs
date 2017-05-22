@@ -575,7 +575,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="cdFloor"></param>
-        public IEnumerable<VisitorTenpoInfoT_DTO> GetFloorVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain)
+        public IEnumerable<VisitorTenpoInfoT_DTO> GetFloorVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain, bool onlyToday)
         {
             using (DbCommand cmd = Connection.CreateCommand())
             using (var dt = new DataTable())
@@ -603,18 +603,82 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                             AND L310T.KB_DELETE = :noDel
                             AND L310T.DD_TAITEN is NULL
                             AND L301M.CD_TFLOOR = :floor
-                            AND L301T.DD_RAITEN = :today
                      ";
 
                 cmd.Add(":kaisya", cdKaisya);
                 cmd.Add(":tenpo", cdTenpo);
                 cmd.Add(":floor", floorCd);
                 cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
-                cmd.Add(":today", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
                 if (onlyMain)
                 {
                     cmd.CommandText += "AND L310T.KB_RCHIP    = :chipKb";
                     cmd.Add(":chipKb", L3Constant.DB.KB_RCHIP.PARENT);
+                }
+                if (onlyToday)
+                {
+                    cmd.CommandText += "AND L301T.DD_RAITEN = :today";
+                    cmd.Add(":today", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+                }
+
+                Fill(dt, cmd);
+                if (dt.Rows.Count > 0)
+                {
+                    var dto = new List<VisitorTenpoInfoT_DTO>();
+                    CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+                    return dto;
+                }
+                else
+                {
+                    return Enumerable.Repeat(new VisitorTenpoInfoT_DTO(), 0);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 外出人数取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdFloor"></param>
+        public IEnumerable<VisitorTenpoInfoT_DTO> GetOutVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain, bool onlyToday)
+        {
+            using (DbCommand cmd = Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"-- エリア人数取得
+                         SELECT L310T.CD_RTT
+                              , L310T.CD_TAREA
+                              , L310T.CD_CSTMR
+                           FROM TVWL240V L240V
+                     INNER JOIN TVWL310T L310T
+                             ON L240V.CD_KAISYA = L310T.CD_KAISYA
+                            AND L240V.CD_TENPO  = L310T.CD_TENPO
+                            AND L240V.CD_RTT    = L310T.CD_RTT
+                      LEFT JOIN TVWL301M L301M
+                             ON L310T.CD_KAISYA = L301M.CD_KAISYA
+                            AND L310T.CD_TENPO  = L301M.CD_TENPO
+                            AND L310T.CD_TAREA  = L301M.CD_TAREA
+                          WHERE L240V.CD_KAISYA = :kaisya
+                            AND L240V.CD_TENPO  = :tenpo
+                            AND L310T.KB_DELETE = :noDel
+                            AND L310T.DD_TAITEN is NULL
+                            AND L301M.CD_TFLOOR = :floor
+                     ";
+
+                cmd.Add(":kaisya", cdKaisya);
+                cmd.Add(":tenpo", cdTenpo);
+                cmd.Add(":floor", floorCd);
+                cmd.Add(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE);
+                if (onlyMain)
+                {
+                    cmd.CommandText += "AND L310T.KB_RCHIP    = :chipKb";
+                    cmd.Add(":chipKb", L3Constant.DB.KB_RCHIP.PARENT);
+                }
+                if (onlyToday)
+                {
+                    cmd.CommandText += "AND L301T.DD_RAITEN = :today";
+                    cmd.Add(":today", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
                 }
 
                 Fill(dt, cmd);
