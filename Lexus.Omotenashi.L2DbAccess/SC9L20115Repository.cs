@@ -151,6 +151,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                         // 削除
                         sql.AppendLine("            AND T1.CD_UKEST IN('" + L2Constant.TVWL225TConst.CD_UKEST.Delete + "') ");
                         break;
+
+                    case "20":
+                        // 来店～退店
+                        sql.AppendLine("            AND T1.CD_UKEST IN('" + L2Constant.TVWL225TConst.CD_UKEST.Leaving + "', '" + L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete + "', '" + L2Constant.TVWL225TConst.CD_UKEST.Untreated + "', '" + L2Constant.TVWL225TConst.CD_UKEST.Welcome + "', '" + L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete + "', '" + L2Constant.TVWL225TConst.CD_UKEST.Delete + "') ");
+                        break;
                 }
 
                 // 取得除外カメラコード
@@ -226,9 +231,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("             WHEN T1.CD_UMOKUTEKI = :CD_UMOKUTEKI_CW  THEN '1' ");
                 sql.AppendLine("             ELSE '2' ");
                 sql.AppendLine("        END AS KB_CTL ");
-                sql.AppendLine("      , CASE WHEN T1.CD_UKEST = '" + L2Constant.TVWL225TConst.CD_UKEST.Delete + "' THEN T1.DT_UKETSIKE ");
-                sql.AppendLine("             ELSE T1.DT_KENTI ");
-                sql.AppendLine("        END AS DT_SORT ");
                 sql.AppendLine("      , T1.MJ_WTANTO ");
                 sql.AppendLine("      , T1.CD_TFLOOR ");
                 sql.AppendLine("      , T1.CD_TAREA ");
@@ -256,8 +258,28 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     ON T1.CD_KAISYA = T5.CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = T5.CD_TENPO ");
                 sql.AppendLine("    AND T1.CD_NYUSYUKKO = T5.CD_NYUSYUKKO ");
-                sql.AppendLine("  ORDER BY DT_SORT DESC ");
-                sql.AppendLine("         , T1.CD_RTT "); 
+
+                // ソート順
+                switch (type)
+                {
+                    case "00":
+                        // 来店
+                        sql.AppendLine("  ORDER BY T1.DT_KENTI DESC ");
+                        sql.AppendLine("         , T1.CD_RTT "); 
+                        break;
+
+                    case "10":
+                        // 削除
+                        sql.AppendLine("  ORDER BY T1.DT_UKETSIKE DESC ");
+                        sql.AppendLine("         , T1.CD_RTT "); 
+                        break;
+
+                    case "20":
+                        // 来店～退店
+                        sql.AppendLine("  ORDER BY T1.DT_KENTI DESC ");
+                        sql.AppendLine("         , T1.CD_RTT ");
+                        break;
+                }
 
                 command.CommandText = sql.ToString();
 

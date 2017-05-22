@@ -179,6 +179,7 @@
     <Content Include="Content\SC9L00242.css" />
     <Content Include="Content\SC9L00248.css" />
     <Content Include="Image\arrow.png" />
+    <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_blue.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\calendarButton3.png" />
@@ -315,6 +316,10 @@
     <Content Include="Image\Common\pop_m4.png" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\header.png" />
+    <Content Include="Image\icon_step_status01.png" />
+    <Content Include="Image\icon_step_status02.png" />
+    <Content Include="Image\icon_step_status03.png" />
+    <Content Include="Image\icon_step_status04.png" />
     <Content Include="Image\infoIconBirthday_m.png" />
     <Content Include="Image\infoIconBirthday_xs.png" />
     <Content Include="Image\infoIconDaisya_m.png" />
@@ -532,7 +537,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>56992</DevelopmentServerPort>
+          <DevelopmentServerPort>63466</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

@@ -68,8 +68,9 @@
       SC9L20115.ACTIONS.GET_DELETE_LIST = '@Url.Action("GetDeleteChipList")';
       SC9L20115.ACTIONS.RELOAD_INSTORE_AREA = '@Url.Action("ReloadInStoreAndonArea")';
       SC9L20115.ACTIONS.DROP_VISIT_CHIP = '@Url.Action("DropVisitChip")';
+      SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST = '@Url.Action("GetVisitHistoryChipList")';
       
-
+      
       // 来店目的
       SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH = @L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash;
       SC9L20115.CONST.CD_MOKUTEKI_WAARK_IN = @L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService;
@@ -219,6 +220,16 @@
             </div>
         </div>
         <!-- End DeleteListPop -->
+      
+        <!-- VisitToDepartureListPop -->
+        <div id="VisitHistoryListArea" class="deleteListPopup" style="display: none;">
+            <div id="VisitHistoryListClosebtn" class="popupCloseBtn"></div>
+            <div class="popupHeaderArea">来店履歴一覧</div>
+            <div id="VisitHistoryList" class="visitScroll">
+                @Html.Partial("_VisitHistoryList", Model)
+            </div>
+        </div>
+      <!-- End VisitToDepartureListPop -->
 
         <!-- MenuListPop -->
         <div id="MenuListArea">

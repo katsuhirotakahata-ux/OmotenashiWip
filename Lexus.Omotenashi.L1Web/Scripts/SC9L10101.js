@@ -244,7 +244,7 @@ SC9L10101.setReservationList = function(data) {
       icons += '<img src="' + SC9L10101.eCareImg + '" alt="e">';
     }
     icons += '</li><li>';
-    if (item.MjDaisyame) {
+    if (item.NoDnoseiri) {
       icons += '<img src="' + SC9L10101.daisyaImg + '" alt="代車">';
     }
     icons += '</li></ul></div>';

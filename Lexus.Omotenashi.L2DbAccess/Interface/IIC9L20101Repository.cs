@@ -138,5 +138,17 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
         DataTable GetCarInfo(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 外出中車両情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>外出中車両情報</returns>
+        DataTable SearchGoOutVehicle(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
     }
 }
