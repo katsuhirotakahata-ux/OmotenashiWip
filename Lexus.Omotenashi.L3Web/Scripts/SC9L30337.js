@@ -421,6 +421,32 @@ var L30337Const;
                 }
             });
         },
+        
+        /**
+         * 検索用時のチップ表示の切替.
+         *
+         * @param  {Number} aId       ID
+         * @param  {Number} aChipNo   チップNO
+         * @param  {bool}   setSearch 検索表示切替
+         */
+        setSearch: function (aId, aChipNo, searchBool) {
+
+            // 対象チップ検索.
+            $('.L30337-divChip').each(function (aIndex, aElement) {
+                var chip = $(aElement);
+                var id = chip.data('id');
+                var chipNo = chip.data('chip-no');
+
+                if ((id == aId) && (chipNo == aChipNo)) {
+                    if (searchBool == true) {
+                        L30337.addClass(chip, 'L30337-divChip-search');
+                    }
+                    else {
+                        L30337.removeClass(chip, 'L30337-divChip-search');
+                    }
+                }
+            });
+        },
 
         /**
          * 対象チップの作業を完了.

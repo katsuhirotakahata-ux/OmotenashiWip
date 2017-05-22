@@ -18,7 +18,6 @@
     left: -2px;
 }
 
-
 /* 全体 */
 .L30337-divChip {
     position: relative;
@@ -35,6 +34,12 @@
     box-sizing: content-box;
     cursor:pointer;
 }
+
+.L30337-divChip-search {
+    background: -prefix-linear-gradient(top right, #717171, #717171);
+    background: linear-gradient(to bottom left, #717171, #717171);
+}
+
 .L30337-divChip td {
     padding: 0px;
 }
