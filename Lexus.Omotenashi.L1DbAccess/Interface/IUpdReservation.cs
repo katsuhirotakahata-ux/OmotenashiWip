@@ -23,5 +23,16 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <param name="cdMokuteki">来店目的コード</param>
         void DeleteReservationByVisitPurpose(string cdRtt, string cdMokuteki);
+
+        /// <summary>
+        /// 来店通知DBの予約IDを更新します。
+        /// </summary>
+        /// <param name="cdRtt">更新対象の来店通知を示す来店通知ID</param>
+        /// <param name="cdYoyaku">更新後の予約ID</param>
+        /// <remarks>
+        /// サービス飛込みによって、来店通知 と 来店予定 のひも付けが変わった場合等
+        /// 来店通知に対して、予約IDをひもづける際に利用します。
+        /// </remarks>
+        void UpdateVisitReservation(string cdRtt, string cdYoyaku);
     }
 }

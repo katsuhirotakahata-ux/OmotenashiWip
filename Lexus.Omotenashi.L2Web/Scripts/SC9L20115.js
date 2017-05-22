@@ -916,7 +916,7 @@ function OpenDetail(targetChip) {
             $(targetChip).find("#SyaryoId").val(),
             $(targetChip).find("#YoyakuId").val(),
             $(targetChip).find("#RaitenTutiId").val(),
-            "",
+            "1",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 $('#SC9L20115-MainOverlay').show();
@@ -941,7 +941,7 @@ function OpenDetail(targetChip) {
 
         SC9L00243.Show(
             $(targetChip).find("#RaitenTutiId").val(), // 来店通知ID
-            0,   // チップNO
+            1,   // チップNO
             "",  // 戻りURL（クエリ付き）
             "2", // 目的動作モード（1:参照、2:編集）
             "2", // 同伴者動作モード（1:参照、2:編集）
