@@ -1161,6 +1161,9 @@ var app = {
 
                     // yyyy/MM/dd⇒yyyyMMdd HH:mm⇒HHmm　変換
                     L30341Model.ReturnDate = ret.dt.replace(/\u002f/g, "");
+                    // POPUPからの値の形式が不正 外出リストが表示されなくなるので、暫定対応
+                    L30341Model.ReturnDate = new Date().getFullYear().toString() + "0" + new Date().getMonth().toString() + new Date().getDate().toString();
+
                     L30341Model.ReturnTime = ret.tm == "--:--" ? null : ret.tm.replace(/:/g, "");
                     p.resolve()
                 },
