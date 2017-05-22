@@ -327,11 +327,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 start = washCompTime.AddMinutes(-washWaitList.TimeTable[washCompTime.Hour - 1].Param.SpecTime);
             }
-            TimeSchedule t = washWaitList.TimeTable[start.Hour].Schedule.First(s => s.IsInTime(start));
+            TimeSchedule t = washWaitList.TimeTable[start.Hour].Schedule
+                .FirstOrDefault(s => s.StartTime.TimeOfDay <= start.TimeOfDay && start.TimeOfDay <= s.EndTime.TimeOfDay);
 
             int? washNo = DbContext.VehicleWash.GetWashNo(cdKaisya, cdTenpo, cdVcl, cdYoyaku, rttId);
 
-            // 結果を登録し返却 
+            // 結果を登録し返却
             if (t.Data.Count == 0)
             {
                 // 元の予約をキャンセルする
