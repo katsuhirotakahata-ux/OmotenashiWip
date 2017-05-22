@@ -891,6 +891,54 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 外出中車両情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>外出中車両情報</returns>
+        public DataTable SearchGoOutVehicle(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb,
+            string noGyotaiCd, string noSeiriNo)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T225.* ");
+                sql.AppendLine("   FROM TVWL310V V310 ");
+                sql.AppendLine("  INNER JOIN  ");
+                sql.AppendLine("        TVWL225T T225 ");
+                sql.AppendLine("     ON V310.CD_RTT = T225.CD_RTT ");
+                sql.AppendLine("  WHERE V310.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND V310.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND V310.FL_GAISYUTU = '1' ");
+                sql.AppendLine("    AND T225.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                sql.AppendLine("    AND T225.KB_NOSYASYU = :KB_NOSYASYU ");
+                sql.AppendLine("    AND T225.CD_NOGYOTAI = :CD_NOGYOTAI ");
+                sql.AppendLine("    AND T225.NO_NOSEIRI = :NO_NOSEIRI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":KJ_RIKUSIM", rikusimKj.PadRight(5, ' '));
+                command.Add(":KB_NOSYASYU", noSyasyuKb);
+                command.Add(":CD_NOGYOTAI", noGyotaiCd);
+                command.Add(":NO_NOSEIRI", noSeiriNo);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
         #endregion
     }
 }
