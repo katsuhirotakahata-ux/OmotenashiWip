@@ -1280,11 +1280,11 @@ SC9L00228.clickGaisyutu = function (purposeClass) {
  * 目的を選択しないの場合、変数を削除
 */
 SC9L00228.checkMatiGaisyutu = function (purposeClass) {
-    if (SC9L00228.mokutekiSortList.length == 0) {
-        SC9L00228.matiGaisyutu = '';
-        SC9L00228.modoriDd = '';
-        SC9L00228.modoriTm = '';
-    }
+    //if (SC9L00228.mokutekiSortList.length == 0) {
+    //    SC9L00228.matiGaisyutu = '';
+    //    SC9L00228.modoriDd = '';
+    //    SC9L00228.modoriTm = '';
+    //}
 }
 
 
