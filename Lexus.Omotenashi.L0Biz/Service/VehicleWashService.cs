@@ -1310,7 +1310,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private WashWaitInfo GetFreeWashFrame(WashListType mode, List<TimeTable> timeSchedule, VehicleWashReservInfo reserv)
         {
             var result = new WashWaitInfo();
-            result.Result = (int)ReservErr.FreeReservErr;
+            result.Result = (int)ReservErr.OK;
             DateTime targetDate = reserv.WashCompleteTime;
             TimeSchedule frame = null;
             double waitTime = 0;
@@ -1337,9 +1337,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
             }
 
+            // 空き枠が存在しなかった場合は最終枠を返す
+            if (frame == null)
+            {
+                frame = timeSchedule.Last().Schedule.Last();
+            }
+
             if (frame != null)
             {
-                result.Result = (int)ReservErr.OK;
                 result.WashDate = targetDate.ToWashPlan();
                 result.WashNo = GetNextWashNo(reserv.CdKaisya, reserv.CdTenpo, result.WashDate);
                 waitTime += Math.Ceiling(frame.HourPerAmount);
@@ -1712,6 +1717,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     var sc = new TimeSchedule();
                     sc.StartTime = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
                     sc.EndTime = sc.StartTime.AddHours(1);
+                    if (sc.EndTime.Hour == 0)
+                    {
+                        // 終了時間が0時の枠は前日内に収める
+                        sc.EndTime = sc.EndTime.AddMilliseconds(-1);
+                    }
                     // スケジュールを登録する
                     work.Schedule.Add(sc);
                 }
@@ -1732,6 +1742,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             var now = new DateTime(year, month, day, work.Param.TmWashHour, 0, 0);
                             sc.EndTime = now.AddHours(1);
+                            if (sc.EndTime.Hour == 0) {
+                                // 終了時間が0時の枠は前日内に収める
+                                sc.EndTime = sc.EndTime.AddMilliseconds(-1);
+                            }
                         }
 
                         // スケジュールを登録する
