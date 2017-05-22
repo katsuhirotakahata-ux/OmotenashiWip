@@ -1,27 +1,40 @@
-﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
-<div id="FacePopup" class="FacePopup">
-            <div class="faceChipResetImg"></div>
+﻿@model List<Lexus.Omotenashi.L0Biz.Models.FaceChipData>
 
-@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
+@if (Model != null)
 {
-    foreach (var item in Model.FaceAreaData.FaceChipList)
+  <div id="FacePopup" class="FacePopup">
+    <div class="faceChipResetImg"></div>
+    @foreach (var item in Model)
     {
-        <div class="faceChip">
-            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
-            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
-            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
-            <div class="faceChipOverlay"></div>
-            <div class="faceChipImg">
-                <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
-            </div>
+      <div class="faceChip">
+        <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti"/>
+        <input type="hidden" id="GroupCd" value="@item.GroupCd" />
+        <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
+        <div class="faceChipOverlay"></div>
+        <div class="faceChipImg">
+          <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
         </div>
+      </div>
     }
-}
-<script>
-    $(function () {
-        $("#headerArea,#mainArea").mousedown(function () {
+    <script>
+      $(function() {
+        $("#headerArea, #mainArea").mousedown(function() {
             $(".FacePopup").remove();
         });
-    });
-</script>
-</div>
+
+        // 顔グループリスト選択
+        $(".faceChip").click(function () {
+          var cdGroup = $("#GroupCd", this).val();
+          var cdKaoTuti = $("#KaoTutiId", this).val();
+          var mjSkaoimg = $("#MjSkaoimg", this).val();
+          var orgChip = $("[data-group='" + cdGroup + "']");
+
+          $("#KaoTutiId", orgChip).val(cdKaoTuti);
+          $("#MjSkaoimg", orgChip).val(mjSkaoimg);
+          $(".faceimg", orgChip).attr("src", mjSkaoimg);
+          $(".FacePopup").remove();
+        });
+      });
+    </script>
+  </div>
+}

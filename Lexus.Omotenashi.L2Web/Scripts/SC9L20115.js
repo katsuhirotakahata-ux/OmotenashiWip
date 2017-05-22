@@ -95,7 +95,10 @@ SC9L20115 = {
         DROP_VISIT_CHIP: "",
         
         // 来店履歴リスト取得処理
-        GET_VIS_HISTORY_LIST: ""
+        GET_VIS_HISTORY_LIST: "",
+
+        // 顔グループリスト取得
+        GET_FACE_GROUP_LIST: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -999,6 +1002,40 @@ function ReceptionComplete(targetChip) {
         ReloadAndonArea();
     });
 }
+
+// 顔グループリスト表示処理
+function OpenFaceGroupList(chip) {
+
+    isOperation = true;
+
+    // グループID取得
+    var cdGroup = $(chip).find("#GroupCd").val();
+
+    var postParam = {
+        cdGroup: cdGroup
+    };
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.GET_FACE_GROUP_LIST,
+        postParam
+    ).done(function (data) {
+        isOperation = false;
+        var chipClone = $(data);
+        var offset = chip.offset();
+        chipClone.css({ "position": "absolute", "margin": 0, "top": offset.top, "left": offset.left });
+        chipClone.find(".faceChipResetImg").show().click(function () {
+            //chipClone.animate({ width: "0px" }, "fast", function () {
+                $(this).closest("#FacePopup").remove();
+            //});
+        });
+        chipClone.appendTo("body");
+
+        var imgs = chipClone.find("img");
+        var innerWidth = (imgs.outerWidth(true) + 8) * imgs.length;
+        imgs.show();
+    });
+}
+
 
 /////////////////////////////////////////////////////////////////////////
 // エリア更新関連

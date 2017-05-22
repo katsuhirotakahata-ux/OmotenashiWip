@@ -614,11 +614,22 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" WITH KAOTUTI AS ( ");
-                sql.AppendLine("     SELECT T1.* ");
+                sql.AppendLine("     SELECT T1.CD_KAOTUTI ");
+                sql.AppendLine("          , T1.CD_KAOTOROKU ");
+                sql.AppendLine("          , T1.MJ_SSKAOIMG ");
+                sql.AppendLine("          , T1.MJ_SKAOIMG ");
+                sql.AppendLine("          , T1.MJ_LKAOIMG ");
+                sql.AppendLine("          , T1.KB_ZYOUTAI ");
+                sql.AppendLine("          , T1.DT_KAOTUTI ");
+                sql.AppendLine("          , T1.CD_GROUP ");
+                sql.AppendLine("          , CASE WHEN T2.NO_COUNT > 1 THEN '1' ");
+                sql.AppendLine("                 ELSE '0' ");
+                sql.AppendLine("            END AS FG_GROUPING ");
                 sql.AppendLine("       FROM TVWL226T T1 ");
                 sql.AppendLine("      INNER JOIN ( ");
                 sql.AppendLine("             SELECT CD_KAOTUTI ");
                 sql.AppendLine("                  , RANK() OVER(PARTITION BY CD_GROUP ORDER BY DT_KAOTUTI DESC, CD_KAOTUTI DESC) AS SORT_ODR ");
+                sql.AppendLine("                  , COUNT(*) OVER(PARTITION BY CD_GROUP) AS NO_COUNT ");
                 sql.AppendLine("               FROM TVWL226T ");
                 sql.AppendLine("              WHERE CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("                AND CD_TENPO = :CD_TENPO ");
@@ -637,8 +648,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.KB_ZYOUTAI ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_GROUP ");
+                sql.AppendLine("      , T1.FG_GROUPING ");
                 sql.AppendLine("   FROM KAOTUTI T1 ");
-                sql.AppendLine("  WHERE NOT EXISTS (  ");
+                sql.AppendLine("  WHERE NOT EXISTS ( ");
                 sql.AppendLine("     SELECT * ");
                 sql.AppendLine("       FROM TVWL225T T3 ");
                 sql.AppendLine("      INNER JOIN TVWL227T T4 ");
@@ -1018,7 +1030,55 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
-        #endregion
+      /// <summary>
+      /// 顔グループを取得
+      /// </summary>
+      /// <param name="kaisyaCd">会社コード</param>
+      /// <param name="tenpoCd">店舗コード</param>
+      /// <param name="cdGroup">グループID</param>
+      /// <returns>顔情報</returns>
+      public DataTable GetFaceInfoListByGroupId(string kaisyaCd, string tenpoCd, string cdGroup)
+        {
+          DataTable dt = new DataTable();
+
+          using (DbCommand command = this.Connection.CreateCommand())
+          {
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" SELECT *  ");
+            sql.AppendLine("   FROM ( ");
+            sql.AppendLine("     SELECT T1.CD_KAOTUTI ");
+            sql.AppendLine("          , T1.MJ_SKAOIMG ");
+            sql.AppendLine("          , T1.MJ_LKAOIMG ");
+            sql.AppendLine("          , T1.DT_KAOTUTI ");
+            sql.AppendLine("          , T1.CD_GROUP ");
+            sql.AppendLine("          , T1.CD_KCAMERA ");
+            sql.AppendLine("       FROM TVWL226T T1 ");
+            sql.AppendLine("      WHERE T1.CD_KAISYA = :CD_KAISYA ");
+            sql.AppendLine("        AND T1.CD_TENPO = :CD_TENPO ");
+            sql.AppendLine("        AND DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
+            sql.AppendLine("        AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
+            sql.AppendLine("        AND T1.CD_GROUP = :CD_GROUP ");
+            sql.AppendLine("      ORDER BY T1.DT_KAOTUTI DESC ");
+            sql.AppendLine("             , T1.CD_KAOTUTI ");
+            sql.AppendLine("  ) ");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+            command.Add(":DT_KAOTUTI_ST", DateTime.Today);
+            command.Add(":DT_KAOTUTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
+            command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
+            command.Add(":CD_GROUP", cdGroup);
+
+            this.Fill(dt, command);
+          }
+          return dt;
+      }
+
+      #endregion
 
         #region 非公開関数
 

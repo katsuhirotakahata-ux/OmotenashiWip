@@ -176,5 +176,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 上記以外の場合 False
         /// </returns>
         bool IsAvatarIcon(string kaisyaCd, string tenpoCd, decimal cdKaotuti);
+
+        /// <summary>
+        /// 顔グループを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns>顔情報</returns>
+        DataTable GetFaceInfoListByGroupId(string kaisyaCd, string tenpoCd, string cdGroup);
     }
 }

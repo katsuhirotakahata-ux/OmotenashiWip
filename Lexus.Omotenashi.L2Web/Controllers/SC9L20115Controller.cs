@@ -1149,6 +1149,37 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return Json(new { Result = result});
         }
 
+        /// <summary>
+        /// 顔グループ情報を取得します。
+        /// </summary>
+        public ActionResult GetFaceGroupList(string cdGroup)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            var param = string.Format("(param:cdGroup=[{0}])", cdGroup);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            List<FaceChipData> faceGroupList;
+            try
+            {
+                var l0Context = new L0ServiceContext(FuncId, this.Context);
+                faceGroupList = 
+                    l0Context.FaceAuthenticationService.GetGroupFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGroup);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return PartialView("_FacePopup", faceGroupList);
+        }
         #endregion
 
         #region 非公開メソッド
