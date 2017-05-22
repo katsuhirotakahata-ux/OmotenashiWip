@@ -916,7 +916,7 @@ function OpenDetail(targetChip) {
             $(targetChip).find("#SyaryoId").val(),
             $(targetChip).find("#YoyakuId").val(),
             $(targetChip).find("#RaitenTutiId").val(),
-            "",
+            "1",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 $('#SC9L20115-MainOverlay').show();
