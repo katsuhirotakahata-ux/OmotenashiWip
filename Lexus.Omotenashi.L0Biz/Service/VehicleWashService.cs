@@ -1539,13 +1539,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var commonProc = new Action(() =>
             {
                 // 洗車予約を確認する
-                if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
-                {
+                if (div == RESERV_SMB && DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdYoyaku, null) == 1)
+                {   // 整備の洗車予約
                     // 予約に紐づく洗車予約をキャンセルする
                     SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RECEPT, dto.CdVcl, dto.CdYoyaku, null);
                 }
-                else if (DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl,  null, dto.CdRtt) == 1)
-                {
+                else if (div == RESERV_RAITEN && DbContext.VehicleWash.GetWashVehicleIsPlan(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, null, dto.CdRtt) == 1)
+                {   // 無料洗車予約
                     // 来店に紐づく洗車予約をキャンセルする
                     SetReservWashCancel(dto.CdKaisya, dto.CdTenpo, CANCEL_RAITEN, dto.CdVcl, null, dto.CdRtt);
                 }
