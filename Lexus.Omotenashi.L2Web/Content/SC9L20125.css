@@ -198,6 +198,7 @@ select::-ms-expand {
     border-radius:  3px;
     margin-top: 18px;
     float:left; 
+    ime-mode:disabled;
 }
 
 #searchBtn{
