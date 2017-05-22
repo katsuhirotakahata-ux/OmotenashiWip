@@ -1626,7 +1626,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     L101T.KJ_COLOR AS MJ_COLOR,         -- 20.車色                      ");
             sb.AppendLine("     L101T.KJ_RIKUSIM,                   -- 21.登録ＮＯ陸支名称          ");
             sb.AppendLine("     L101T.KB_NOSYASYU,                  -- 22.登録ＮＯ車種区分          ");
-            sb.AppendLine("     L101T.CD_NOGYOTAI,                  -- 23.登録ＮＯ業態コード        ");
+            sb.AppendLine("     L101T.CD_NOGYOTAID,                 -- 23.登録ＮＯ業態コード        ");
             sb.AppendLine("     L101T.NO_NOSEIRI,                   -- 24.車番                      ");
             sb.AppendLine("     -- 25.留意事項                                                      ");
             sb.AppendLine("     (SELECT                                                             ");
@@ -1673,6 +1673,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     AND L315T.NO_WASH = L313T.NO_WASH                                   ");
             sb.AppendLine("    LEFT JOIN TVWL242V L242V ON                                          ");
             sb.AppendLine("     L242V.CD_VCL = L315T.CD_VCL                                         ");
+            sb.AppendLine("     AND L242V.DT_YOYAKU = L101T.DT_YOYAKU                               ");
+            sb.AppendLine("     AND L242V.TM_YOTEI = L101T.TM_YOTEI                                 ");
             sb.AppendLine("    LEFT JOIN TVWL013T L013T ON                                          ");
             sb.AppendLine("     L013T.KB_ZOKUGARA = :KB_ZOKUGARA                                    ");
             sb.AppendLine("     AND L013T.CD_CSTMR = L101T.CD_CSTMR                                 ");
