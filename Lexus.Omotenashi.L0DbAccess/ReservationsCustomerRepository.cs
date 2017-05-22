@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -164,13 +165,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
             sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
             sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
-            sql.AppendLine("    AND CD_STATUS = '02' ");
+            sql.AppendLine("    AND CD_STATUS <> :CD_STATUS ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_RTT", rttCd);
+            command.Add(":CD_STATUS", L1Constant.TVWL101TConst.CD_STATUS.Leaving);
 
             this.ExecuteNonQuery(command);
         }
