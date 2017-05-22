@@ -468,7 +468,6 @@ var app = {
                 L30334Biz.detailLoadComp,
                 L30334Biz.detailRegist,
                 L30334Biz.detailCancel);
-<<<<<<< HEAD
         },
 
 
