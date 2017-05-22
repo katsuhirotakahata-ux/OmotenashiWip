@@ -2270,7 +2270,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L101T.KJ_COLOR MJ_COLOR,   -- 車色");
             sb.AppendLine("  L101T.KJ_RIKUSIM,   -- 登録ＮＯ陸支名称");
             sb.AppendLine("  L101T.KB_NOSYASYU,  -- 登録ＮＯ車種区分");
-            sb.AppendLine("  L101T.CD_NOGYOTAI,  -- 登録ＮＯ業態コード");
+            sb.AppendLine("  L101T.CD_NOGYOTAID,  -- 登録ＮＯ業態コード");
             sb.AppendLine("  L101T.NO_NOSEIRI,   -- 車番");
             sb.AppendLine("  (");
             sb.AppendLine("    SELECT LISTAGG(REPLACE(L012T.MJ_RYUUI,',','&#44;'),',') WITHIN GROUP(ORDER BY L012T.CD_RYUI) MJ_RYUUI");
@@ -2328,6 +2328,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      AND L101T.CD_TENPO       = L242V.CD_TENPO");
             sb.AppendLine("      AND L101T.CD_CSTMR       = L242V.CD_CSTMR");
             sb.AppendLine("      AND L101T.CD_VCL         = L242V.CD_VCL");
+            sb.AppendLine("      AND L101T.DT_YOYAKU      = L242V.DT_YOYAKU ");
+            sb.AppendLine("      AND L101T.TM_YOTEI       = L242V.TM_YOTEI ");
             sb.AppendLine("LEFT JOIN TVWL105M L105M  -- 入出庫区分名称マスタ");
             sb.AppendLine("       ON L101T.CD_KAISYA      = L105M.CD_KAISYA");
             sb.AppendLine("      AND L101T.CD_TENPO       = L105M.CD_TENPO");
