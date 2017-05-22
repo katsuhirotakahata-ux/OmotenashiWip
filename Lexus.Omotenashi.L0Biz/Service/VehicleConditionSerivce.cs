@@ -191,7 +191,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         {
                             work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
                         }
-                        else if (workSequence.DtMaintStart != null)
+                        else if ((workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE && workSequence.DtMaintStart != null) || (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH && workSequence.DtWashStart != null))
                         {
                             work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
                         }
@@ -277,7 +277,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         work.planTime = workSequence.DtWorkComp;
                         work.resultTime = workSequence.DtWipeEnd;
-                        if (workSequence.CdWipeStatus != L3Constant.DB.CD_MNTSTAT.COMPLETE) 
+                        if (workSequence.CdWipeStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE) 
                         {
                             if (workSequence.DtTaiten != null)
                             {
