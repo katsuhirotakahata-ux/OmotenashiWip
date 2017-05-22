@@ -185,15 +185,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <summary>
         /// 洗車拭上実績を登録する
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdVcl">車両ID</param>
-        /// <param name="rttId">来店通知ID</param>
-        /// <param name="cdStatusDB">ステータスコード</param>
-        /// <param name="cdSyain">社員コード</param>
-        /// <param name="statusFlg">ステータスフラグ</param>
-        /// <param name="cdStatus">ステータスコード</param>
         int UpdateCarWashWipeUp(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
+        int UpdateCarWashWipeUpRtt(string cdKaisya, string cdTenpo, decimal cdVcl, decimal rtt, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
+        int UpdateCarWashWipeUpPlan(string cdKaisya, string cdTenpo, decimal cdVcl, string washPlan, int? washNo, string cdStatusDB, string cdSyain, string statusFlg, string cdStatus, bool isService);
 
         /// <summary>
         /// 車両ステータスを登録する
