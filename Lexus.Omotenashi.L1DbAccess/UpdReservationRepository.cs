@@ -738,7 +738,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" UPDATE TVWL225T ");
             sb.AppendLine("   SET ");
-            sb.AppendLine("       CD_YOYAKU = :CD_YOYAKU ");
+            sb.AppendLine("       FG_YOTEI = :FG_YOTEI ");
+            sb.AppendLine("     , CD_YOYAKU = :CD_YOYAKU ");
             sb.AppendLine("     , DT_KOSIN = SYSDATE ");
             sb.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
             sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
@@ -746,6 +747,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
+            command.Add(":FG_YOTEI", L2Constant.TVWL225TConst.FG_YOTEI.On);
             command.Add(":CD_YOYAKU", cdYoyaku);
             command.Add(":CD_KSNSYA", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
