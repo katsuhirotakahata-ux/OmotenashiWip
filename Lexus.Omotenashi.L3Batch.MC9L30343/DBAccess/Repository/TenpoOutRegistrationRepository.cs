@@ -59,17 +59,29 @@ namespace Lexus.Omotenashi.MC9L30343.Repository
             {
                 cmd.CommandText =
                     @"-- 
-                    UPDATE TVWL310T
-                       SET DD_TAITEN  = :TENPOOUT_DATETIME
-                         , DT_KOSIN   = SYSTIMESTAMP
-                         , CD_KSNSYA  = :CD_KSNSYA
-                         , CD_KSNKINO = :CD_KSNKINO
-                     WHERE CD_KAISYA  = :CD_KAISYA
-                       AND CD_TENPO   = :CD_TENPO
-                       AND DD_TAITEN  IS NULL
-                       AND CD_TAREA   <> :TENPO_OUT
-                       AND KB_DELETE  = :KB_DELETE
-                       AND DT_SAKUSEI < TO_DATE(TO_CHAR(:EXEC_DATETIME, 'YYYY-MM-DD'), 'YYYY-MM-DD') 
+                    UPDATE 
+                    (
+                        SELECT L310T.DD_TAITEN DD_TAITEN,
+                               L310T.DT_SAKUSEI DT_SAKUSEI,
+                               L310T.DT_KOSIN DT_KOSIN,
+                               L310T.CD_KSNSYA CD_KSNSYA,
+                               L310T.CD_KSNKINO CD_KSNKINO
+                          FROM TVWL310T L310T
+                         INNER JOIN TVWL301M L301M
+                            ON L310T.CD_KAISYA = L301M.CD_KAISYA
+                           AND L310T.CD_TENPO = L301M.CD_TENPO
+                           AND L310T.CD_TAREA = L301M.CD_TAREA
+                         WHERE L310T.CD_KAISYA  = :CD_KAISYA
+                           AND L310T.CD_TENPO   = :CD_TENPO
+                           AND L310T.DD_TAITEN  IS NULL
+                           AND L301M.KB_TAREA   <> :TENPO_OUT
+                           AND L310T.KB_DELETE  = :KB_DELETE
+                           AND L310T.DT_SAKUSEI < TO_DATE(TO_CHAR(:EXEC_DATETIME, 'YYYY-MM-DD'), 'YYYY-MM-DD') 
+                    )
+                           SET DD_TAITEN  = :TENPOOUT_DATETIME
+                             , DT_KOSIN     = SYSTIMESTAMP
+                             , CD_KSNSYA    = :CD_KSNSYA
+                             , CD_KSNKINO   = :CD_KSNKINO
                     ";
 
                 cmd.Add(":CD_KAISYA", kaisyaCd);
