@@ -1957,7 +1957,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     ON  L315T.CD_YOYAKU = L101T.CD_YOYAKU												");
             sb.AppendLine("     LEFT JOIN																			");
             sb.AppendLine("         TVWL242V L242V        -- ご用命                        				            ");
-            sb.AppendLine("     ON  L315T.CD_VCL = L242V.CD_VCL												        ");
+            sb.AppendLine("     ON  L242V.CD_KAISYA    = L101T.CD_KAISYA                                            ");
+            sb.AppendLine("    AND  L242V.CD_TENPO     = L101T.CD_TENPO                                             ");
+            sb.AppendLine("    AND  L242V.CD_CSTMR     = L101T.CD_CSTMR                                             ");
+            sb.AppendLine("    AND  L242V.CD_VCL       = L101T.CD_VCL                                               ");
+            sb.AppendLine("    AND  L242V.DT_YOYAKU    = L101T.DT_YOYAKU                                            ");
+            sb.AppendLine("    AND  L242V.TM_YOTEI     = L101T.TM_YOTEI                                             ");
             sb.AppendLine("     LEFT JOIN																			");
             sb.AppendLine("         TVWL013T L013T        -- 顧客関連性                    				            ");
             sb.AppendLine("     ON  L013T.KB_ZOKUGARA  = :KB_ZOKUGARA												");
