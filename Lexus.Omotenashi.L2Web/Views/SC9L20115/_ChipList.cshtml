@@ -257,28 +257,22 @@
                       pickUpTimeTitle = "引渡:";
                     }
                   }
-
-                  string[] jogaiMokuteki = new string[] { L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge, L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity, L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive };
-                  string[] mokuteki = cdMokutekiList.Except(jogaiMokuteki).ToArray();
-                  
-                  @:<!-- 来店目的が「ﾗｳﾝｼﾞ利用」「商談」の以外場合のみ待ち外出区分を表示 -->
-                  if (mokuteki != null && mokuteki.Length > 0)
-                  {
-                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
-                    {
-                      resvMatiGaishutu = "外出";
-                    }
-                    else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
-                    {
-                      resvMatiGaishutu = "待ち";
-                    }
-                    else
-                    {
-                      resvMatiGaishutu = "";
-                    }
-                  }
                 }
                 break;
+              }
+              
+              @:<!-- 待ち外出区分を表示 -->
+              if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
+              {
+                resvMatiGaishutu = "外出";
+              }
+              else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
+              {
+                resvMatiGaishutu = "待ち";
+              }
+              else
+              {
+                resvMatiGaishutu = "";
               }
 
             <li>

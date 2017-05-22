@@ -6,12 +6,12 @@
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
-              <Width>5cm</Width>
+              <Width>4.8cm</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>8.7cm</Height>
+              <Height>2.9cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -25,8 +25,8 @@
                                 <TextRun>
                                   <Value>=Fields!KjOkyakum.Value</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                    <FontSize>20pt</FontSize>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>12pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -36,12 +36,13 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>KjOkyakum</rd:DefaultName>
-                          <Height>1cm</Height>
-                          <Width>5cm</Width>
+                          <Height>0.71cm</Height>
+                          <Width>4.1cm</Width>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -56,8 +57,9 @@
                                 <TextRun>
                                   <Value>=Fields!MjSyasyu.Value</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                    <FontSize>20pt</FontSize>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>16pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -67,14 +69,16 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>MjSyasyu</rd:DefaultName>
-                          <Top>1cm</Top>
-                          <Height>1cm</Height>
-                          <Width>3cm</Width>
+                          <Top>0.71cm</Top>
+                          <Left>0.8cm</Left>
+                          <Height>0.7cm</Height>
+                          <Width>1.6cm</Width>
                           <ZIndex>1</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -89,147 +93,35 @@
                                 <TextRun>
                                   <Value>=Fields!NoSeiri.Value</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                    <FontSize>20pt</FontSize>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>16pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Right</TextAlign>
+                                <TextAlign>Center</TextAlign>
                                 <LineHeight>1cm</LineHeight>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>NoSeiri</rd:DefaultName>
-                          <Top>1cm</Top>
-                          <Left>3cm</Left>
-                          <Height>1cm</Height>
-                          <Width>2cm</Width>
+                          <Top>0.71cm</Top>
+                          <Left>3.2cm</Left>
+                          <Height>0.71cm</Height>
+                          <Width>1.6cm</Width>
                           <ZIndex>2</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <Textbox Name="Textbox8">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>来店：</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox8</rd:DefaultName>
-                          <Top>2.6cm</Top>
-                          <Height>0.6cm</Height>
-                          <Width>1.3cm</Width>
-                          <ZIndex>3</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="Textbox9">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>戻り：</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox9</rd:DefaultName>
-                          <Top>3.2cm</Top>
-                          <Height>0.6cm</Height>
-                          <Width>1.3cm</Width>
-                          <ZIndex>4</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Line Name="Line2">
-                          <Top>3.8cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>5</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Solid</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Textbox Name="Textbox10">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>留意事項</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ Ｐ明朝</FontFamily>
-                                    <FontSize>8pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox8</rd:DefaultName>
-                          <Top>3.8cm</Top>
-                          <Height>0.6cm</Height>
-                          <Width>1.4cm</Width>
-                          <ZIndex>6</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Line Name="Line3">
-                          <Top>4.4cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>7</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Dotted</Style>
-                            </Border>
-                          </Style>
-                        </Line>
                         <Textbox Name="MjRtmokuteki">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -238,444 +130,159 @@
                                 <TextRun>
                                   <Value>=Fields!MjRtmokuteki.Value</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>12pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>MjRtmokuteki</rd:DefaultName>
-                          <Top>2cm</Top>
-                          <Height>0.6cm</Height>
-                          <Width>3.2cm</Width>
-                          <ZIndex>8</ZIndex>
+                          <Top>2.13cm</Top>
+                          <Left>0.8cm</Left>
+                          <Height>0.7cm</Height>
+                          <Width>4cm</Width>
+                          <ZIndex>3</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <Textbox Name="MjMatiGaisyutu">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!MjMatiGaisyutu.Value</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>MjMatiGaisyutu</rd:DefaultName>
-                          <Top>2cm</Top>
-                          <Left>3.2cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>1.8cm</Width>
-                          <ZIndex>9</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="MjRaiten">
+                        <Textbox Name="MjRaitenTime">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!MjRaiten.Value</Value>
+                                  <Value>=Fields!MjRaitenTime.Value</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>14pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>MjRaiten</rd:DefaultName>
-                          <Top>2.6cm</Top>
-                          <Left>1.3cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.7cm</Width>
-                          <ZIndex>10</ZIndex>
+                          <rd:DefaultName>MjRaitenTime</rd:DefaultName>
+                          <Top>1.42cm</Top>
+                          <Left>3.1cm</Left>
+                          <Height>0.71cm</Height>
+                          <Width>1.7cm</Width>
+                          <ZIndex>4</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <Textbox Name="MjModori">
+                        <Textbox Name="Textbox3">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!MjModori.Value</Value>
+                                  <Value>様</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>12pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>MjModori</rd:DefaultName>
-                          <Top>3.2cm</Top>
-                          <Left>1.3cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.7cm</Width>
-                          <ZIndex>11</ZIndex>
+                          <rd:DefaultName>Textbox3</rd:DefaultName>
+                          <Left>4.1cm</Left>
+                          <Height>0.71cm</Height>
+                          <Width>0.7cm</Width>
+                          <ZIndex>5</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <Textbox Name="MjRyuui1">
+                        <Textbox Name="Textbox9">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!MjRyuui1.Value</Value>
+                                  <Value>車種:</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
+                                    <FontFamily>ＭＳ Ｐゴシック</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>MjRyuui1</rd:DefaultName>
-                          <Top>3.8cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>12</ZIndex>
+                          <rd:DefaultName>Textbox8</rd:DefaultName>
+                          <Top>0.71cm</Top>
+                          <Height>0.71cm</Height>
+                          <Width>0.8cm</Width>
+                          <ZIndex>6</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <Textbox Name="MjRyuui2">
+                        <Textbox Name="Textbox10">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!MjRyuui2.Value</Value>
+                                  <Value>No:</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>MjRyuui2</rd:DefaultName>
-                          <Top>4.4cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>13</ZIndex>
+                          <rd:DefaultName>Textbox8</rd:DefaultName>
+                          <Top>0.71cm</Top>
+                          <Left>2.4cm</Left>
+                          <Height>0.71cm</Height>
+                          <Width>0.8cm</Width>
+                          <ZIndex>7</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="MjRyuui3">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!MjRyuui3.Value</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>MjRyuui3</rd:DefaultName>
-                          <Top>5cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>14</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Line Name="Line4">
-                          <Top>5cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>15</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Dotted</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Line Name="Line5">
-                          <Top>5.6cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>16</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Dotted</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Line Name="Line6">
-                          <Top>6.8cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>17</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Dotted</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Line Name="Line7">
-                          <Top>6.2cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>18</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Solid</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Textbox Name="MjRyuui4">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!MjRyuui4.Value</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>MjRyuui4</rd:DefaultName>
-                          <Top>5.6cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>19</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="MjGoyomei1">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!MjGoyomei1.Value</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>MjGoyomei1</rd:DefaultName>
-                          <Top>6.2cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>20</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Line Name="Line8">
-                          <Top>7.4cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>21</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Dotted</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Line Name="Line9">
-                          <Top>8cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>22</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Dotted</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Textbox Name="MjGoyomei2">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!MjGoyomei2.Value</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>MjGoyomei2</rd:DefaultName>
-                          <Top>6.8cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>23</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="MjGoyomei3">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!MjGoyomei3.Value</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>MjGoyomei3</rd:DefaultName>
-                          <Top>7.4cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>24</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Line Name="Line10">
-                          <Top>8.6cm</Top>
-                          <Height>0cm</Height>
-                          <Width>5cm</Width>
-                          <ZIndex>25</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>Dotted</Style>
-                            </Border>
-                          </Style>
-                        </Line>
-                        <Textbox Name="MjGoyomei4">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!MjGoyomei4.Value</Value>
-                                  <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>MjGoyomei4</rd:DefaultName>
-                          <Top>8cm</Top>
-                          <Left>1.4cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>3.6cm</Width>
-                          <ZIndex>26</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
@@ -686,10 +293,10 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>ご用命</Value>
+                                  <Value>来店日時:</Value>
                                   <Style>
-                                    <FontFamily>ＭＳ 明朝</FontFamily>
-                                    <FontSize>8pt</FontSize>
+                                    <FontFamily>ＭＳ Ｐゴシック</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -697,15 +304,80 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox8</rd:DefaultName>
-                          <Top>6.2cm</Top>
-                          <Left>0.03528cm</Left>
-                          <Height>0.6cm</Height>
-                          <Width>1.4cm</Width>
-                          <ZIndex>27</ZIndex>
+                          <Top>1.42cm</Top>
+                          <Height>0.71cm</Height>
+                          <Width>1.5cm</Width>
+                          <ZIndex>8</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
                             </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <Textbox Name="Textbox12">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>予約:</Value>
+                                  <Style>
+                                    <FontFamily>ＭＳ Ｐゴシック</FontFamily>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox8</rd:DefaultName>
+                          <Top>2.13cm</Top>
+                          <Height>0.71cm</Height>
+                          <Width>0.8cm</Width>
+                          <ZIndex>9</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <Textbox Name="MjRaiten2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!MjRaitenDate.Value</Value>
+                                  <Style>
+                                    <FontFamily>ＭＳ ゴシック</FontFamily>
+                                    <FontSize>11pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>MjRaiten</rd:DefaultName>
+                          <Top>1.42cm</Top>
+                          <Left>1.5cm</Left>
+                          <Height>0.71cm</Height>
+                          <Width>1.6cm</Width>
+                          <ZIndex>10</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <VerticalAlign>Bottom</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -739,8 +411,8 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>KeyTagLabel</DataSetName>
-        <Height>8.7cm</Height>
-        <Width>5cm</Width>
+        <Height>2.9cm</Height>
+        <Width>4.8cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -748,10 +420,10 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>87mm</Height>
+    <Height>29mm</Height>
     <Style />
   </Body>
-  <Width>50mm</Width>
+  <Width>48mm</Width>
   <Page>
     <PageHeight>9cm</PageHeight>
     <PageWidth>5.3cm</PageWidth>
@@ -783,60 +455,16 @@
           <DataField>KjOkyakum</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="MjGoyomei1">
-          <DataField>MjGoyomei1</DataField>
+        <Field Name="MjRaitenDate">
+          <DataField>MjRaitenDate</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="MjGoyomei2">
-          <DataField>MjGoyomei2</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjGoyomei3">
-          <DataField>MjGoyomei3</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjGoyomei4">
-          <DataField>MjGoyomei4</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjGoyomei5">
-          <DataField>MjGoyomei5</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjMatiGaisyutu">
-          <DataField>MjMatiGaisyutu</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjModori">
-          <DataField>MjModori</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjRaiten">
-          <DataField>MjRaiten</DataField>
+        <Field Name="MjRaitenTime">
+          <DataField>MjRaitenTime</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="MjRtmokuteki">
           <DataField>MjRtmokuteki</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjRyuui1">
-          <DataField>MjRyuui1</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjRyuui2">
-          <DataField>MjRyuui2</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjRyuui3">
-          <DataField>MjRyuui3</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjRyuui4">
-          <DataField>MjRyuui4</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="MjRyuui5">
-          <DataField>MjRyuui5</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="MjSyasyu">

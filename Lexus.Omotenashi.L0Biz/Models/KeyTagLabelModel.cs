@@ -36,71 +36,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjRtmokuteki { get; set; }
 
         /// <summary>
-        /// 待ち外出
+        /// 来店日
         /// </summary>
-        public string MjMatiGaisyutu { get; set; }
-
+        public string MjRaitenDate { get; set; }
 
         /// <summary>
         /// 来店時間
         /// </summary>
-        public string MjRaiten { get; set; }
-
-        /// <summary>
-        /// 戻り時間
-        /// </summary>
-        public string MjModori { get; set; }
-
-
-        /// <summary>
-        /// 留意事項
-        /// </summary>
-        public string MjRyuui1 { get; set; }
-
-        /// <summary>
-        /// 留意事項
-        /// </summary>
-        public string MjRyuui2 { get; set; }
-
-        /// <summary>
-        /// 留意事項
-        /// </summary>
-        public string MjRyuui3 { get; set; }
-
-        /// <summary>
-        /// 留意事項
-        /// </summary>
-        public string MjRyuui4 { get; set; }
-
-        /// <summary>
-        /// 留意事項
-        /// </summary>
-        public string MjRyuui5 { get; set; }
-
-
-        /// <summary>
-        /// ご用命
-        /// </summary>
-        public string MjGoyomei1 { get; set; }
-
-        /// <summary>
-        /// ご用命
-        /// </summary>
-        public string MjGoyomei2 { get; set; }
-
-        /// <summary>
-        /// ご用命
-        /// </summary>
-        public string MjGoyomei3 { get; set; }
-
-        /// <summary>
-        /// ご用命
-        /// </summary>
-        public string MjGoyomei4 { get; set; }
-
-        /// <summary>
-        /// ご用命
-        /// </summary>
-        public string MjGoyomei5 { get; set; }
+        public string MjRaitenTime { get; set; }
     }
 }
