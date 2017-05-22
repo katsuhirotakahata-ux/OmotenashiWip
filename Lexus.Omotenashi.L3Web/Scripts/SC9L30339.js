@@ -206,7 +206,7 @@ var SC9L30339;
             //分の表示間隔で割り切れるときは現在時刻を返す
             return (aDateTime.getMinutes() % aInterval === 0)
                         ? aDateTime
-                        : aDateTime.setMinutes(aDateTime.getMinutes() + aInterval);
+                        : new Date(aDateTime.setMinutes(aDateTime.getMinutes() + aInterval));
          },
 
 
@@ -288,19 +288,19 @@ var SC9L30339;
          * @param {Date} date - 対象
          * @param {string} format - フォーマット
          */
-        convertDispDate: function (date, time, interval) {
+        convertDispDate: function (aDate, time, interval) {
 
             var result;
 
             if (!L3Common.isNullOrEmpty(time) && (time != "")) {
 
-                var date = new Date(SC9L30339.convertDate(date, time));
+                var date = new Date(SC9L30339.convertDate(aDate, time));
                 date = SC9L30339.increaseNearTime(date, interval);
-                result = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + " " + date.getHours() + ":" + date.getMinutes();
+                result = L3Common.formatDate(date, 'yyyy/MM/dd hh:mm');
             }
             else
             {
-                result = SC9L30339.convertDate(date, time);
+                result = SC9L30339.convertDate(aDate, time);
             }
 
             return result;
