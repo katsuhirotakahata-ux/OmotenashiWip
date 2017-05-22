@@ -688,6 +688,18 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00402PopUp.js">
       <Link>Scripts\SC9L00402PopUp.js</Link>
     </Content>
+    <Content Include="..\packages\Microsoft.SqlServer.Types.11.0.2\nativeBinaries\x64\msvcr100.dll">
+      <Link>SqlServerTypes\x64\msvcr100.dll</Link>
+    </Content>
+    <Content Include="..\packages\Microsoft.SqlServer.Types.11.0.2\nativeBinaries\x64\SqlServerSpatial110.dll">
+      <Link>SqlServerTypes\x64\SqlServerSpatial110.dll</Link>
+    </Content>
+    <Content Include="..\packages\Microsoft.SqlServer.Types.11.0.2\nativeBinaries\x86\msvcr100.dll">
+      <Link>SqlServerTypes\x86\msvcr100.dll</Link>
+    </Content>
+    <Content Include="..\packages\Microsoft.SqlServer.Types.11.0.2\nativeBinaries\x86\SqlServerSpatial110.dll">
+      <Link>SqlServerTypes\x86\SqlServerSpatial110.dll</Link>
+    </Content>
     <Content Include="Content\Common.css" />
     <Content Include="Content\L2Common.css" />
     <Content Include="Content\L2Common_PC.css" />
@@ -1022,10 +1034,6 @@
     <Content Include="Scripts\SC9L20218.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="SqlServerTypes\readme.htm" />
-    <Content Include="SqlServerTypes\x64\msvcr100.dll" />
-    <Content Include="SqlServerTypes\x64\SqlServerSpatial110.dll" />
-    <Content Include="SqlServerTypes\x86\msvcr100.dll" />
-    <Content Include="SqlServerTypes\x86\SqlServerSpatial110.dll" />
     <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
     <Content Include="Views\SC9L20115\_FacePopup.cshtml" />
     <Content Include="WebService\WebServices.asmx" />
