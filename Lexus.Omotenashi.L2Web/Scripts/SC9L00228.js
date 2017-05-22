@@ -451,6 +451,15 @@ SC9L00228.setData = function(data) {
   SC9L00228.initOtherButtons(data.OtherMokutekiMasterList);
   if (SC9L00228.rttCd > 0) {
     $('.mati-gaisyutu').show();
+    if (data.PurposeList.length > 0) {
+      // 外出の時のみ初期設定
+      if (data.PurposeList[0].KbMatigaisyutu == "2") {
+        SC9L00228.matiGaisyutu = data.PurposeList[0].KbMatigaisyutu;
+        
+        SC9L00228.modoriDd = data.PurposeList[0].DdModori;
+        SC9L00228.modoriTm = data.PurposeList[0].TmModori;
+      }
+    }
   }
 
   // 来店日時ドラムロール初期化
@@ -1537,7 +1546,14 @@ SC9L00228.getPurposeDataOpportunity = function() {
       syoudan.CarColor = $(this).find(".DisCsarColor").text();
       data.SyoudanList.push(syoudan);
   });
-  data.KbMatigaisyutu = '1'
+  // data.KbMatigaisyutu = '1'
+  if (SC9L00228.rttCd > 0) {
+    data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+    if (data.KbMatigaisyutu == '2') {
+      data.DdModori = SC9L00228.modoriDd;
+      data.TmModori = SC9L00228.modoriTm;
+    }
+  }
   return data;
 };
 
@@ -1603,7 +1619,14 @@ SC9L00228.getPurposeDataTestdrive = function() {
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.TESTDRIVE_CD);
   data.MjMem = $('#' + SC9L00228.TESTDRIVE_CLASS + '-memo').val();
-  data.KbMatigaisyutu = '1'
+  // data.KbMatigaisyutu = '1'
+  if (SC9L00228.rttCd > 0) {
+    data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+    if (data.KbMatigaisyutu == '2') {
+      data.DdModori = SC9L00228.modoriDd;
+      data.TmModori = SC9L00228.modoriTm;
+    }
+  }
   return data;
 };
 
@@ -1890,7 +1913,14 @@ SC9L00228.getPurposeDataLuse = function() {
   data.MjMokua = SC9L00228.getPurposeName(SC9L00228.LUSE_CD);
   data.MjMokup = SC9L00228.getPurposeName(SC9L00228.LUSE_CD);
   data.MjMem = $('#' + SC9L00228.LUSE_CLASS + '-memo').val();
-  data.KbMatigaisyutu = '1'
+  //data.KbMatigaisyutu = '1'
+  if (SC9L00228.rttCd > 0) {
+    data.KbMatigaisyutu = SC9L00228.matiGaisyutu;
+    if (data.KbMatigaisyutu == '2') {
+      data.DdModori = SC9L00228.modoriDd;
+      data.TmModori = SC9L00228.modoriTm;
+    }
+  }
   return data;
 };
 
