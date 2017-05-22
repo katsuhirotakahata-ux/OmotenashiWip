@@ -257,22 +257,22 @@
                       pickUpTimeTitle = "引渡:";
                     }
                   }
-
-                  @:<!-- 待ち外出区分を表示 -->
-                  if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
-                  {
-                      resvMatiGaishutu = "外出";
-                  }
-                  else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
-                  {
-                      resvMatiGaishutu = "待ち";
-                  }
-                  else
-                  {
-                      resvMatiGaishutu = "";
-                  }
                 }
                 break;
+              }
+              
+              @:<!-- 待ち外出区分を表示 -->
+              if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
+              {
+                resvMatiGaishutu = "外出";
+              }
+              else if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
+              {
+                resvMatiGaishutu = "待ち";
+              }
+              else
+              {
+                resvMatiGaishutu = "";
               }
 
             <li>
