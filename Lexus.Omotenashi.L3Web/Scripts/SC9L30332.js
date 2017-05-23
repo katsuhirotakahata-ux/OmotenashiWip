@@ -235,7 +235,7 @@ var L30332Const;
 
             /* 自動リフレッシュ禁止中 */
             if (L30332Model.AutoRefreshAbort == false) {
-                cnsole.log('AutoRefresh Start')
+                console.log('AutoRefresh Start')
 
                 L30332Model.AutoRefreshFlag = true;
 
