@@ -399,12 +399,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="rttId"></param>
         /// <param name="rtDate"></param>
         /// <returns></returns>
-        public int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate)
+        public int SetReturnTime(CommonParameter cp, decimal rttId, string date, string time)
         {
             Log.Trace(cp.TraceProgress("SetReturnTime"));
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm")));
+            return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", date, time));
         }
 
         /// <summary>
@@ -659,6 +659,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
+            ret.DdRetTime = dto.DdReturn;
+            ret.tmRetTime = dto.TmReturn;
             // 引き渡し予定時間
             ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
             // 呈茶チェックフラグ

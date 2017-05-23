@@ -545,7 +545,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="areaCd"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string fromArea, string fromTable, string chipType, string btnKb, DateTime outTime)
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string fromArea, string fromTable, string chipType, string btnKb, string outDate, string outTime)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -572,8 +572,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 if (btnKb == L3Constant.DB.KB_MVBTN.OUT)
                 {
+                    var retDate = new DateTime();
+                    var isValidDate = DateTime.TryParse(String.Format("{0} {1}", outDate, outTime), out retDate);
+
                     // 戻り時間登録
-                    ret = Context.SC9L30333.SetReturnTime(cp, rttId, outTime);
+                    if (isValidDate)
+                    {
+                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, outDate, outTime);
+                    }
+                    else
+                    {
+                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, outDate, null);
+                    }
 
                     if (ScClear)
                     {
@@ -581,7 +591,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
 
                         // 外出時洗車枠取り直し
-                        washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, outTime);
+                        if (isValidDate)
+                        {
+                            washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, retDate);
+                        }
                         ret = washInfo.Result;
                     }
 
@@ -882,7 +895,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="time"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult SetReturnTime(decimal rttId, DateTime time)
+        public ActionResult SetReturnTime(decimal rttId, string date, string time)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -890,7 +903,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Context.Start();
-                var ret = Context.SC9L30333.SetReturnTime(cp, rttId, time);
+                var ret = Context.SC9L30333.SetReturnTime(cp, rttId, date, time.Contains('-') ? null : time);
                 Context.Success();
                 return Json(ret);
             }

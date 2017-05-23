@@ -263,10 +263,22 @@ var SC9L30339;
          * @param {string} format - フォーマット
          */
         convertDate: function (date, time) {
+            var year
+            var month
+            var day
 
-            var year = date.substr(0, 4);
-            var month = date.substr(4, 2);
-            var day = date.substr(6, 2);
+            if (!L3Common.isNullOrEmpty(date) && (date != '')) {
+                year = date.substr(0, 4)
+                month = date.substr(4, 2)
+                day = date.substr(6, 2)
+            }
+            else {
+                var d = new Date()
+                year = d.getFullYear()
+                month = d.getMonth() + 1
+                day = d.getDate()
+            }
+
             var hour;
             var minutes;
 

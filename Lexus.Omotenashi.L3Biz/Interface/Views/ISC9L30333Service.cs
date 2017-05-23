@@ -186,7 +186,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="rttId"></param>
         /// <param name="rtDate"></param>
         /// <returns></returns>
-        int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate);
+        int SetReturnTime(CommonParameter cp, decimal rttId, string date, string time);
 
         /// <summary>
         /// 

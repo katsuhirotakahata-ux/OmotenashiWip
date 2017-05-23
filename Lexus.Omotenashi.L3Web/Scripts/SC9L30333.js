@@ -330,18 +330,21 @@ var L30333Const
          * 戻り時間入力ダイアログを表示
          * @param {Date} defaultDispDateTime - 初期表示日時
          */
-        openReturnTimeInputDlg: function (defaltDispDateTime) {
+        openReturnTimeInputDlg: function (aDate, aTime) {
             var p = new $.Deferred()
-            var dlg = SC9L30339.openTimeDialog(
+            var dlg = SC9L30339.openUnSelectTimeDialog(
                 '戻り時間入力',
-                defaltDispDateTime,
+                aDate,
+                aTime,
                 'キャンセル',
                 '決定',
                 function () {
                     p.reject()
                 },
                 function () {
-                    L30333.time = SC9L30339.getDateTimeValue();
+                    var ret = SC9L30339.getUnSelectDateTimeValue();
+                    L30333.date = ret.dt
+                    L30333.time = ret.tm
                     p.resolve()
                 },
                 'drumroll',
@@ -937,7 +940,7 @@ var L30333Const
          * @param {string} btnKb - ボタン種別
          * @param {Date} outTime - 戻り時間
          */
-        moveFloor: function (rttId, chipNo, floorCd, areaCd, fromArea, fromTable, chipType, btnKb, outTime) {
+        moveFloor: function (rttId, chipNo, floorCd, areaCd, fromArea, fromTable, chipType, btnKb, outDate, outTime) {
             var p = L3Common.post(L30333Model.Setting.Action.MOVE_FLOOR,
                 {
                     rttId: rttId,
@@ -948,6 +951,7 @@ var L30333Const
                     fromTable: fromTable,
                     chipType: chipType,
                     btnKb: btnKb,
+                    outDate: outDate,
                     outTime: outTime
                 })
             p.fail(L30333.aJaxErr)
@@ -1463,16 +1467,15 @@ $(function () {
             var btnKb = target.data('btn-kb')
 
             if (btnKb == '1 ') {
-
-                var defaltDispDateTime = L3Common.isNullOrEmpty(L30337Model.draggingData.retTime) ? new Date() : L30337Model.draggingData.retTime;
-
-                var p = L30333.openReturnTimeInputDlg(defaltDispDateTime)
+                var date = L30337Model.draggingData.dtretTime
+                var time = L30337Model.draggingData.tmretTime
+                var p = L30333.openReturnTimeInputDlg(date, time)
                 p.done(function () {
-                    L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.time)
+                    L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, L30333.date, L30333.time)
                 })
             }
             else {
-                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, new Date())
+                L30333Biz.moveFloor(id, no, floorCd, areaCd, L30337Model.draggingData.areaCode, tableNo, chipType, btnKb, '', '')
             }
 
             event.stopPropagation()
