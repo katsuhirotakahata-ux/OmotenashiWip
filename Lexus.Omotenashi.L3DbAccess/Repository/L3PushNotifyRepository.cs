@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 cmd.CommandText =
                     @"-- 通知処理(GetGateCameraCode) 
                        SELECT CD_GCAMERA
-                         FROM TVWL225T L225T
+                         FROM TVWL240V L240V
                         WHERE CD_RTT = :CD_RTT";
 
                 cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttID));
