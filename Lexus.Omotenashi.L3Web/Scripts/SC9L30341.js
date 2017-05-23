@@ -370,7 +370,7 @@ var app = {
                     L3Common.ErrDailog("外出リスト取得に失敗しました。" + response);
                     //初期化
                     L30341Biz.clearSearchInfo();        //検索情報
-                    L30341Biz.clearSelectVisitor();     //選択情報
+                    L30341Biz.ClearSelectData();     //選択情報
                     //異常終了
                     dfd.reject(response);
                 }
@@ -1542,6 +1542,7 @@ var app = {
                 word: ''
             }
         },
+
 
         /**
          * クエリ文字列を確認
