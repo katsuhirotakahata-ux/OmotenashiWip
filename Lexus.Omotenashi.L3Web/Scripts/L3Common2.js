@@ -683,7 +683,10 @@ if (!Array.prototype.findIndex) {
     };
 }
 
-// AJAXキャッシュ無効化
+// AJAX通信設定
 $.ajaxSetup({
-    cache: false
+    // AJAXキャッシュ無効化
+    cache: false,
+    // 通信タイムアウト時間設定
+    timeout: 30000,
 })
