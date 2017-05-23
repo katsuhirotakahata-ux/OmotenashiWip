@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 switch (row.KbBadge)
                 {
                     case L3Constant.DB.KB_BADGE.OUT:
-                        var count = ServiceContext.L3Visitor.GetFloorVisitors(funcId, cp, "03", true).ToArray().Count();
+                        var count = ServiceContext.L3Visitor.GetOutVisitors(funcId, cp, "03", true, false).ToArray().Count();
                         if (count > 0)
                         {
                             tab.Badge = count.ToString();
@@ -230,9 +230,18 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// フロア内顧客取得
         /// </summary>
-        public IEnumerable<dynamic> GetFloorVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain)
+        public IEnumerable<dynamic> GetFloorVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain, bool onlyToday)
         {
-            var dto = DbContext.Visitor.GetFloorVisitors(cp.cdKaisya, cp.cdTenpo, floorCd, onlyMain);
+            var dto = DbContext.Visitor.GetFloorVisitors(cp.cdKaisya, cp.cdTenpo, floorCd, onlyMain, onlyToday);
+            return dto;
+        }
+
+        /// <summary>
+        /// 外出顧客取得
+        /// </summary>
+        public IEnumerable<dynamic> GetOutVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain, bool onlyToday)
+        {
+            var dto = DbContext.Visitor.GetOutVisitors(cp.cdKaisya, cp.cdTenpo, floorCd, onlyMain, onlyToday);
             return dto;
         }
     }

@@ -56,8 +56,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                   SELECT
                     L310T.CD_RTT,                       -- 来店通知ID
                     L310T.NO_RCHIP,                     -- チップNO
-                    L310T.CD_CSTMR,                     -- 顧客ID
-                    L240V.DT_UKETSIKE,                  -- 受付日時
+                    L310T.CD_CSTMR,                     -- 顧客ID         
+                    L240V.DT_KENTI,                     -- 来店時間（検知日時）
                     L240V.KB_ONAJI,                     -- お名前（同じフラグ）
                     L240V.KN_OKYAKUSE,                  -- お名前（お客様姓)
                     L240V.KN_OKYAKUME,                  -- お名前（お客様名)

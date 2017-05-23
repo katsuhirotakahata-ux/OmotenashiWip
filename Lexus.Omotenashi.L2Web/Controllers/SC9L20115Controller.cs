@@ -1152,6 +1152,89 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return Json(new { Result = result});
         }
 
+        /// <summary>
+        /// 顔グループ情報を取得
+        /// </summary>
+        /// <param name="cdGroup">顔グループID</param>
+        /// <returns></returns>
+        public ActionResult GetFaceGroupList(string cdGroup)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            var param = string.Format("(param:cdGroup=[{0}])", cdGroup);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            List<FaceChipData> faceGroupList;
+            try
+            {
+                var l0Context = new L0ServiceContext(FuncId, this.Context);
+                faceGroupList = 
+                    l0Context.FaceAuthenticationService.GetGroupFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGroup);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return PartialView("_FacePopup", faceGroupList);
+        }
+
+        /// <summary>
+        /// 顔グループ内の優先表示設定を更新
+        /// </summary>
+        /// <param name="cdGroup">顔グループID</param>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <returns></returns>
+        public ActionResult SetFaceGroupDispPriority(decimal cdGroup, decimal cdKaotuti)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string resultCode = "0";
+            string message = string.Empty;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                string param = string.Format("(param:cdGroup=[{0}], cdKaotuti=[{1}]", cdGroup, cdKaotuti);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
+
+                // 顔表示優先設定更新
+                l0Context.FaceAuthenticationService.UpdateFacePicPriorityConfirm(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGroup, cdKaotuti);
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                resultCode = "9999";
+                message = Message[Msg.MSG20115006];
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return Json(new { ResultCode = resultCode, Message = message });
+        }
+
         #endregion
 
         #region 非公開メソッド
