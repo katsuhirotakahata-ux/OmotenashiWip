@@ -33,21 +33,17 @@ var L30342Const
         openSearchDialog: function (aTitle, listClickCallBack, closeClickCallBack) {
 
             //引数確認
-            var title = (aTitle) ? aTitle : "";                                         //タイトル
-            var targetDt = (aDatetime && typeof aDatetime === "object")
-            var listCallBack = (aLeftCallBack || typeof aLeftCallBack != "function")    //左ボタンコールバック関数
-                                ? aLeftCallBack : function () { return; };
-            var closeCallBack = (aRightCallBack || typeof aRightCallBack != "function")
-                                ? aRightCallBack : function () { return; };             //右ボタンコールバック関数
-
-            //ダイアログに表示する要素を作成
-            L30342.createDialogElm(id);
+            var title = (aTitle) ? aTitle : "";                                                 //タイトル
+            var listCallBack = (listClickCallBack || typeof listClickCallBack != "function")    //左ボタンコールバック関数
+                                ? listClickCallBack : function () { return; };
+            var closeCallBack = (closeClickCallBack || typeof closeClickCallBack != "function")
+                                ? closeClickCallBack : function () { return; };                 //右ボタンコールバック関数
 
             //ダイアログ表示
             var dlg = L30342Biz.DispDialog(title, listCallBack, closeCallBack);
 
-            //ダイアログ内DOM要素に属性追加
-            L30342.addDialogDomOptional();
+            //×ボタンからフォーカスを外す
+            $("." + L30342Const.DIALOG_CONFIG.CLASS + " .ui-dialog-titlebar-close").blur();
 
             //ダイアログ内関数を有効化
             L30342.enableDialogFunction(listCallBack, closeCallBack);
@@ -62,18 +58,18 @@ var L30342Const
         enableDialogFunction: function (listClickCallBack, closeClickCallBack) {
 
             //リスト押下時関数を設定
-            $("." + L30342Const.LIST_ROW_CLASS).on("click", function (self) {
-                L30342Biz.processListClickCallBack(self, listClickCallBack);
+            $("." + L30342Const.LIST_ROW_CLASS).on("click", function (event) {
+                L30342Biz.processListClickCallBack(this, event, listClickCallBack);
                 return;
             });
 
             //閉じるボタン押下時関数を設定
-            $("." + L30342Const.DIALOG_CONFIG.CLASS + " .ui-dialog-titlebar-close").on("click", function () {
-                L30342Biz.processCloseClickCallBack(closeClickCallBack);
+            $("." + L30342Const.DIALOG_CONFIG.CLASS + " .ui-dialog-titlebar-close").on("click", function (event) {
+                L30342Biz.processCloseClickCallBack(this, event, closeClickCallBack);
                 return;
             });
 
-        }
+        },
 
     };
 
@@ -89,17 +85,17 @@ var L30342Const
             /**
              * ダイアログの高さ
              */
-            HEIGHT: "500",
+            HEIGHT: "330",
             /**
              * ダイアログの横幅
              */
-            WIDTH: "550"
+            WIDTH: "1000"
         },
 
         /**
          * リストクラス
          */
-        LIST_CLASS: "L30342-content",
+        LIST_ID: "L30342-dialog-content",
 
         /**
          * リスト行クラス
@@ -126,14 +122,14 @@ var L30342Const
             var cfg = L30342Const.DIALOG_CONFIG;
 
             //ダイアログ表示
-            var dlg = $(".L30342-dialog-content").dialog({
+            var dlg = $("#"+ L30342Const.LIST_ID).dialog({
                 title: aTitle,                              //タイトル
-                height: cfg.DIALOG_HEIGHT,                  //高さ
-                width: cfg.DIALOG_WIDTH,                    //横幅
+                height: cfg.HEIGHT,                         //高さ
+                width: cfg.WIDTH,                           //横幅
                 resizable: false,                           //サイズ変更
                 closeOnEscape: false,                       //ESCキー押下で閉じない
                 modal: true,                                //背面モーダル
-                dialogClass: cfg.DIALOG_CLASS,              //ダイアログのclass
+                dialogClass: cfg.CLASS,                     //ダイアログのclass
             });
 
             return dlg;
@@ -145,15 +141,16 @@ var L30342Const
          * @param {object}   self        - クリック要素
          * @param {function} callBackFnc - コールバック関数
          */
-        processListClickCallBack: function (self, callBackFnc) {
-            ////DOM要素をキャッシュ
-            //var $elm = $(self).closest("tr");
-            ////各データをキャッシュ
-            //var rttid  = $elm.attr("rttid");
-            //var chipNo = $eml.attr("chipNo");
-            //var tabCd  = $elm.attr("tabCd");
-            //var tabKb  = $elm.attr("tabCd");
-            //callBackFnc(rttid, chipNo, tabCd, tabKb);
+        processListClickCallBack: function (self, event, callBackFnc) {
+            //DOM要素をキャッシュ
+            var $elm = $(self).closest("tr");
+            //各データをキャッシュ
+            var rttid  = $elm.attr("rttid");
+            var chipNo = $elm.attr("chipNo");
+            var floorCd = $elm.attr("floorCd");
+            var url  = $elm.attr("url");
+            callBackFnc(rttid, chipNo, floorCd, url);
+            L30342Biz.closeSearchDlg();
         },
 
         /**
@@ -161,15 +158,21 @@ var L30342Const
          *
          * @param {function} callBackFnc - コールバック関数
          */
-        processCloseClickCallBack: function (callBackFnc) {
-            ////×ボタン押下時関数
-            //callBackFnc();
+        processCloseClickCallBack: function (self, event, callBackFnc) {
+            //×ボタン押下時関数
+            callBackFnc();
+            L30342Biz.closeSearchDlg();
+            
+        },
+
+        /**
+         * ダイアログを閉じる
+         */
+        closeSearchDlg: function () {
+            $("#" + L30342Const.LIST_ID).dialog('close');
+            $("#" + L30342Const.LIST_ID).remove();
         }
 
     };
 
 })();
-
-// 初期化
-$(function () {
-});
