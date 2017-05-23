@@ -1199,11 +1199,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             }
     
-            StringBuilder progressFree = crtProgressLog(free, "Cal Start Time", "freeList");
-            StringBuilder progressReserv = crtProgressLog(reservAll, "Cal Start Time", "reserv");
-            StringBuilder progressExpress = crtProgressLog(express, "Cal Start Time", "express");
-            StringBuilder progressWorkwash = crtProgressLog(work, "Cal Start Time", "workwash");
-
             // 実施予定
             IEnumerable<WashInfoDTO> reserv = reservAll.Where(r => targetDate < r.DtWorkStart);
 
@@ -1291,7 +1286,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             OutputWashPlanEvidencdLog(DbContext.ProgramId,
                                       DateTime.Now,
                                       true,
-                                      start.ToString() + progressFree.ToString() + progressReserv.ToString() + end.ToString());
+                                      start.ToString() + end.ToString());
 
 #if DEBUG
             // 時間枠占有状況出力
@@ -2141,7 +2136,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 for (int j = 0; j < targetList.TimeTable[i].Schedule.Count; j++)
                 {
                     TimeSchedule tWork = targetList.TimeTable[i].Schedule[j];
-                    ret.AppendLine(string.Format("    No:" + (j + 1).ToString("00") + " st:{0}  ed:{1}", tWork.StartTime.ToString("yyyy/MM/dd HH:mm:ss"), tWork.EndTime.ToString("yyyy/MM/dd HH:mm:ss")));
+                    ret.AppendLine(string.Format("    No:" + (j + 1).ToString("00") + " st:{0}  ed:{1}", tWork.StartTime.ToString("HH:mm:ss"), tWork.EndTime.ToString("HH:mm:ss")));
 
                     for (int k = 0; k < tWork.Data.Count; k++)
                         ret.AppendLine(getWashInfoLog(tWork.Data[k]));
@@ -2194,8 +2189,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // ファイルに書き込む
                 using (LockStreamWriter evidence = new LockStreamWriter(fileName, true))
                 {
-                    evidence.WriteLine(string.Format("----{0} {1}--------------------------------------------------------------"
-                                       , "WashPlan Log Output Start", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.ffff")));
+                    evidence.WriteLine(string.Format("----{0} {1}---------"
+                                       , "WashPlan Log Output Start", DateTime.Now.ToString("HH:mm:ss")));
                     evidence.WriteLine(content);
                 }
             }
