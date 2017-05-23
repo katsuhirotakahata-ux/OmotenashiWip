@@ -736,8 +736,34 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
-                // 来店通知情報の取得(目的確定用)
+                // 来店通知情報の取得(目的確定用 兼 洗車来店対応用)
                 var raitenTutiPurpose = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
+
+                // 来店目的取得
+                List<VisitPurposeModel> visitPurposes = l0SvcCon.VisitPurposeInfo.GetVisitPurposeDataFromView(
+                                                                                    raitenTutiPurpose.CdKaisya,
+                                                                                    raitenTutiPurpose.CdTenpo,
+                                                                                    raitenTutiPurpose.CdVcl,
+                                                                                    raitenTutiPurpose.CdCstmr,
+                                                                                    raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"));
+
+                // 洗車来店
+                VisitPurposeModel carWashVisitPurpose = visitPurposes.FirstOrDefault(IsCarWashVisit);
+
+                // 洗車来店が含まれる場合
+                if (carWashVisitPurpose != null)
+                {
+                    // 洗車に置き換える
+                    l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(carWashVisitPurpose.CdYoyaku, RaitenTutiId);
+                   
+                    // 外出でない場合
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiPurpose.KbUmatigaisyutu) == false)
+                    {
+                        // 無料洗車枠を新規で取得する
+                        l0SvcCon.ReceptionService.GetCarWashReservation(raitenTutiPurpose.CdKaisya, raitenTutiPurpose.CdTenpo,
+                                RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                    }
+                }
 
                 // 来店目的の確定処理
                 l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
@@ -1362,6 +1388,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var cookie = Request.Cookies[key];
             return cookie != null ? Uri.UnescapeDataString(cookie.Value) : string.Empty;
         }
+
+        /// <summary>
+        /// 来店目的が洗車来店か判定します
+        /// </summary>
+        /// <param name="visitPurpose">来店目的情報</param>
+        /// <returns>洗車来店の場合true、そうでない場合false</returns>
+        private bool IsCarWashVisit(VisitPurposeModel visitPurpose)
+        {
+            return visitPurpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit;
+        }
+
 
         #endregion
     }

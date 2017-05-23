@@ -1061,7 +1061,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("        AND T1.CD_GROUP = :CD_GROUP ");
                 sql.AppendLine("      ORDER BY T1.DT_KAOTUTI DESC ");
                 sql.AppendLine("             , T1.CD_KAOTUTI ");
-                sql.AppendLine("  ) ");
+                sql.AppendLine("  ) WHERE ROWNUM <= 5 ");
 
                 command.CommandText = sql.ToString();
 

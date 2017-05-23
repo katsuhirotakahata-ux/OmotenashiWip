@@ -397,9 +397,9 @@ ul {
     height: 740px;
 }
 .faceChip {
-    width: 100px;
+    width: 75px;
     height: 120px;
-    min-width: 100px;
+    min-width: 75px;
     margin-left: 5px;
     margin-right: 3px;
     border: 5px solid #AAAAAA;
@@ -445,8 +445,9 @@ ul {
 }
 
 .faceImg {
-    width: 100px;
-    height: 120px;
+    width: 75px;
+    height: 90px;
+    padding: 1px;
 }
 
 .faceChipDelImg{
