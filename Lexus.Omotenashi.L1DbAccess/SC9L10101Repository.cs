@@ -329,7 +329,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (searchFlag == "1")
                     {
                         sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
@@ -390,7 +390,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                     if (searchFlag == "1")
                     {
                         sql.AppendLine(" 		   AND (TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' ");
-                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUSE LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
+                        sql.AppendLine(" 		   OR TVWL101T.KN_OKYAKUME LIKE '%'|| :KN_OKYAKUSEME ||'%' )");
                     }
                     else if (searchFlag == "2")
                     {
