@@ -12,7 +12,13 @@
     <div class="@cssName" id="btnEditPurpose">目的編集</div>
 }
 <div class="inner">
-    <div class="reservation-leftbox">
+    @{
+        string reservationBoxCss = string.Empty;
+        if(Model.IsViewWorkSequence()) {
+            reservationBoxCss = "height: 205px;";
+        }
+    }
+    <div class="reservation-leftbox" style="@reservationBoxCss">
         <div class="reservation-box01">
             <span class="span-column">予約内容：</span>
             @if (Model.IsYellowTitle())
@@ -36,7 +42,7 @@
             <span class="span-content">@Model.TmComstore</span>
         </div>
     </div>
-    <div class="reservation-rightbox">
+    <div class="reservation-rightbox" style="@reservationBoxCss">
         <table>
             @if (Model.Detail.Count > 0)
             {
@@ -202,11 +208,55 @@
             }
         </table>
     </div>
-<!--
+    @if(Model.IsViewWorkSequence()) {
     <div class="reservation-bottombox">
         <div class="reservation-progress-status">
             <span>作業状況</span>
             <div class="inner">
+                @foreach (var workSeqInfo in Model.WorkSequence.workSequenceInfoList)
+                {
+                    string step = "step";
+                    string status = "";
+                    if (workSeqInfo.status == "01")
+                    {
+                        status = "status-before";
+                    }
+                    else if (workSeqInfo.status == "10")
+                    {
+                        status = "status-working";
+                    }
+                    else if (workSeqInfo.status == "30")
+                    {
+                        status = "status-finish";
+                    }
+                <div class="@step">
+                    <span class="@status">@workSeqInfo.workSeqName</span>
+                    <div class="time">
+                        @{
+                    var sb = new System.Text.StringBuilder();
+                    if (workSeqInfo.planTime != null)
+                    {
+                        sb.Append(workSeqInfo.planTime.Value.ToString("hh:MM"));
+                        if (workSeqInfo.fromFlg)
+                        {
+                            sb.Append("～");
+                        }
+                    }
+                    string startTime = sb.ToString();
+                    string resultTime = string.Empty;
+                    if (workSeqInfo.resultTime != null)
+                    {
+                        resultTime = workSeqInfo.resultTime.Value.ToString("hh:MM");
+                    }
+                    // TODO:遅延していた場合、予定時刻を赤くする
+                        }
+                        
+                        <div class="start-time">@startTime</div>
+                        <div class="finish-time">@resultTime</div>
+                    </div>
+                </div>
+                }
+                <!--
                 <div class="step status-active">
                     <span class="status-before">ご来店</span>
                     <div class="time">
@@ -256,9 +306,10 @@
                         <div class="finish-time">12/12 13:00</div>
                     </div>
                 </div>
+                -->
             </div>
         </div>
     </div>
--->
+    }
     <br clear="all">
 </div>

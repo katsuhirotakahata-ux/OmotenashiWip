@@ -193,6 +193,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
                             }
                         }
+
+                        reservation.WorkSequence = this.ServiceContext.VehicleConditionService.GetWorkSequence(kaisyaCd, tenpoCd, rttCd, detail.CdUmokuteki);
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash)
                     {
@@ -216,6 +218,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                 detail.DtHkyotei = dtSgyoed.ToString("MM/dd HH:mm");
                             }
                         }
+
+                        reservation.WorkSequence = this.ServiceContext.VehicleConditionService.GetWorkSequence(kaisyaCd, tenpoCd, rttCd, detail.CdUmokuteki);
+
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)
                     {
@@ -245,16 +250,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         detail.FacilityReservationList = this.ServiceContext.FacilityReservationService
                             .GetFacilityReservationList(detail.CdUmokuteki, GetTableRowDataDecimal(row, "CD_YOYAKU"), rttCd);
 
-                        foreach (FacilityReservationModel model in detail.FacilityReservationList)
-                        {
-
-                        }
                     }
                     detailList.Add(detail);
                 }
                 reservation.IsWaitOutView = waitOutViewFlg;
             }
             reservation.Detail = detailList;
+
+            
 
             return reservation;
         }
