@@ -1435,7 +1435,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             //sb.AppendLine("               　/* 未来店 */                                                                                              ");
             sb.AppendLine("                   WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_SMB                                  -- SMBにて洗車予約作成                  ");
-            sb.AppendLine("                   AND YOYAKU.NO_UMOKUTEKI <= 1  THEN 1                              --単数来店目的                          ");
+            sb.AppendLine("                   AND L240V.CD_RTT IS NULL                                          -- 未来店                               ");
+            sb.AppendLine("                   AND YOYAKU.NO_UMOKUTEKI <= 1  THEN 1                              -- 単数来店目的                         ");
             sb.AppendLine("                   ELSE 0 END) AS COMP_SMB                                                                                   ");
             //sb.AppendLine("          /*【無料洗車完了（複数来店目的）】*/                                                                             ");
             sb.AppendLine("        , SUM(CASE WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
@@ -1451,6 +1452,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             //sb.AppendLine("                 /* 未来店 */                                                                                              ");
             sb.AppendLine("                   WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        --洗車ステータスが「拭上完了」          ");
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_SMB                                  --SMBにて洗車予約作成                   ");
+            sb.AppendLine("                   AND L240V.CD_RTT IS NULL                                          --未来店                                ");
             sb.AppendLine("                   AND YOYAKU.NO_UMOKUTEKI > 1  THEN 1                               --複数来店目的                          ");
             sb.AppendLine("                   ELSE 0 END) AS COMP_SMB_MULTI                                                                             ");
             sb.AppendLine("     FROM TVWL315T L315T                                                                                                     ");
