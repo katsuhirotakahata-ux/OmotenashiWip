@@ -78,10 +78,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("           AND L240V.CD_VCL     = L313T.CD_VCL      ");
                 sb.AppendLine("           AND L240V.CD_RTT     = L313T.CD_RTT      ");
                 sb.AppendLine("    LEFT JOIN TVWL315T L315T                        ");
-                sb.AppendLine("           ON L313T.CD_KAISYA   = L315T.CD_KAISYA   ");
-                sb.AppendLine("          AND L313T.CD_TENPO    = L315T.CD_TENPO    ");
-                sb.AppendLine("          AND L313T.DD_WASHPLAN = L315T.DD_WASHPLAN ");
-                sb.AppendLine("          AND L313T.NO_WASH     = L315T.NO_WASH     ");
+                sb.AppendLine("           ON L240V.CD_KAISYA   = L315T.CD_KAISYA   ");
+                sb.AppendLine("           AND L240V.CD_VCL     = L315T.CD_VCL      ");
+                sb.AppendLine("           AND L240V.CD_RTT     = L315T.CD_RTT      ");
                 sb.AppendLine("          AND L315T.KB_DELETE   = :KB_DELETE        ");
                 sb.AppendLine("    LEFT JOIN TVWL101T L101T                        ");
                 sb.AppendLine("           ON L240V.CD_YOYAKU   = L101T.CD_YOYAKU   ");
