@@ -864,9 +864,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return r;
             }).ToList();
 
-            // log出力
-            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "洗車待ちリスト取得").ToString());
-
             var retList = new List<WashWaitVehicleInfo>();
             retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
             {
@@ -942,10 +939,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return r;
             }).ToList();
 
-
-            // log出力
-            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "拭上待ちリスト取得").ToString());
-
             // 出力
             var retList = new List<WashWaitVehicleInfo>();
             retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
@@ -1020,9 +1013,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sortlist4 = list.Where(slist => slist.odrStatus == "4").OrderBy(slist => slist.DtWorkStart);
             var sortlist5 = list.Where(slist => slist.odrStatus == "5").OrderBy(slist => slist.wipeEndTime);
             var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5);
-
-            // log出力
-            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "洗車一覧リスト取得").ToString());
 
             int rowCnt = 1;
             int waitCnt = 1;
@@ -2104,21 +2094,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 
         /// </summary>
         /// <returns></returns>
-        private StringBuilder crtProgressLog(List<WashInfoDTO> targetList, string title = "", string msg = "")
-        {
-            StringBuilder ret = new StringBuilder();
-            ret.AppendLine("");
-            ret.AppendLine(string.Format("[progress {0} , {1}]", "Info:" + title, (msg != "" ? "Msg:" + msg : "")));
-            for (int i = 0; i < targetList.Count; i++)
-                ret.AppendLine(getWashInfoLog(targetList[i]));
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
         private StringBuilder crtEndLog(WashWaitList targetList)
         {
             StringBuilder ret = new StringBuilder();
@@ -2153,11 +2128,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private string getWashInfoLog(WashInfoDTO work)
         {
-            return string.Format("      rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, start:{7}, end:{8}"
+            return string.Format("      rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, link:{7}, start:{8}, end:{9}"
                                      , work.CdRtt, work.CcVcl, work.CdYoyaku
                                      , work.DdWashplan, work.NoWash
                                      , work.KbScSupport
                                      , work.KbReserv
+                                     , work.KbLink
                                      , work.DtWorkStart, work.DtWorkComp);
         }
 
