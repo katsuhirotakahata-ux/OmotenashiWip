@@ -481,7 +481,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔通知履歴を更新
             foreach (var id in KaoDelList)
             {
-                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                var groupCd = befRaitenList.FirstOrDefault(p => p.CdKaotuti == id).GroupCd;
+
+                if (aftRaitenList.Any(p => p.GroupCd == groupCd))
+                {
+                    // 紐付解除された顔画像と同一グループIDの顔画像が紐づいている場合
+                    this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed);
+                }
+                else
+                {
+                    // 紐付解除された顔画像と同一グループIDの顔画像が紐づいていない場合
+                    this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                }
             }
 
             //// 受付完了の場合
