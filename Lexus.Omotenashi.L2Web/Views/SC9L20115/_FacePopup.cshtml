@@ -6,7 +6,7 @@
     <div class="faceChipResetImg"></div>
     @foreach (var item in Model)
     {
-      <div class="faceChip">
+      <div class="faceChip faceChip-GroupList">
         <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti"/>
         <input type="hidden" id="GroupCd" value="@item.GroupCd" />
         <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
@@ -23,16 +23,8 @@
         });
 
         // 顔グループリスト選択
-        $(".faceChip").click(function () {
-          var cdGroup = $("#GroupCd", this).val();
-          var cdKaoTuti = $("#KaoTutiId", this).val();
-          var mjSkaoimg = $("#MjSkaoimg", this).val();
-          var orgChip = $("[data-group='" + cdGroup + "']");
-
-          $("#KaoTutiId", orgChip).val(cdKaoTuti);
-          $("#MjSkaoimg", orgChip).val(mjSkaoimg);
-          $(".faceimg", orgChip).attr("src", mjSkaoimg);
-          $(".FacePopup").remove();
+        $(".faceChip-GroupList").click(function () {
+          SetFaceGroupDispPriority($(this));
         });
       });
     </script>
