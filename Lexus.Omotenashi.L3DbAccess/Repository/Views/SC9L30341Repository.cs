@@ -86,16 +86,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L240V.CD_VCL    AS CD_VCL                            -- 車両ID
                       FROM TVWL240V L240V
                     INNER JOIN TVWL310T L310T
-                         ON L240V.CD_RTT     = L310T.CD_RTT      
-                         AND L310T.KB_DELETE = :KB_DELETE           
+                         ON  L310T.CD_RTT   =  L240V.CD_RTT
+                         AND L310T.CD_KAISYA = L240V.CD_KAISYA
+                         AND L310T.CD_TENPO =  L240V.CD_TENPO
                          AND L310T.KB_RCHIP  = :KB_PARENT_CHIP           
+                         AND L310T.KB_DELETE = :KB_DELETE           
                          AND L310T.DD_TAITEN IS NULL
                     LEFT JOIN TVWL301M L301M
                          ON L310T.CD_KAISYA  = L301M.CD_KAISYA
                          AND L310T.CD_TENPO  = L301M.CD_TENPO
                          AND L310T.CD_TAREA  = L301M.CD_TAREA
                     LEFT JOIN TVWL313T L313T
-                         ON L240V.CD_KAISYA  = L313T.CD_KAISYA 
+                         ON  L240V.CD_KAISYA = L313T.CD_KAISYA 
+                         AND L240V.CD_TENPO  = L313T.CD_TENPO
+                         AND L240V.CD_VCL    = L313T.CD_VCL
                          AND L240V.CD_RTT    = L313T.CD_RTT
                     LEFT JOIN TVWL306T L306T
                          ON L240V.CD_KAISYA  = L306T.CD_KAISYA 
