@@ -10,7 +10,7 @@
         <thead class="scrollHead">
             <tr class="labelRow">
                 <th class="name">お名前</th>
-                <th class="number">登録NO</th>
+                <th class="number">車番</th>
                 <th class="purpose">来店目的</th>
                 <th class="area">エリア</th>
             </tr>
@@ -20,11 +20,11 @@
             {
                 foreach (var item in @Model.searchCustomers)
                 {
-                    <tr rttid="@item.CdRtt" chipNo ="@item.NoRchip" tabCd ="@item.CdVTab" tabKb ="@item.KbVTab">
+                    <tr data-rttid="@item.CdRtt" data-chipno ="@item.NoRchip" data-floorcd ="@item.CdTFloor" data-url ="@item.Url">
                         <td class="name Ellipsis Ellipsis_name">@item.KjSiyo</td>
                         <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
                         <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
-                        <td class="area Ellipsis Ellipsis_purpose">@item.MjAName</td>
+                        <td class="listArea Ellipsis Ellipsis_purpose">@item.MjAName</td>
                     </tr>
                 }
             }

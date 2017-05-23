@@ -664,6 +664,7 @@
     </Content>
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
+    <Content Include="Image\close_button.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />
     <Content Include="Image\DownArrow2.png" />
     <Content Include="Image\Info1.png" />
@@ -706,6 +707,7 @@
     <Content Include="Image\SC9L30339\visitdate_select.png" />
     <Content Include="Image\SC9L30339\visitdate_select_check.png" />
     <Content Include="Image\SC9L30341\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30342\closebtn.png" />
     <Content Include="Image\tabHeader.png" />
     <Content Include="Image\UpArrow2.png" />
     <Content Include="Scripts\jquery.flickEndless-1.0.3.js" />
