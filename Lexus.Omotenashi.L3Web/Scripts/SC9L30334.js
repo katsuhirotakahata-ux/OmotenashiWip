@@ -424,9 +424,6 @@ var app = {
             // お客様情報取得
             L30334Biz.GetData();
 
-            // ボタン非活性(画像切替)
-            L30334Biz.updateButtonStatus(L30334Const.BUTTON_STATUS.NON_ACTIVE);
-
             // キューをクリアする
             gPushQueue.queueClear();
 
@@ -699,8 +696,9 @@ var app = {
                 //選択データを選択色へ変更
                 L30334Biz.tr_click(elm);
                 //ボタンを切り替え
-                $("#hukki").prop('disabled', false).removeClass('btn-box-left').addClass('btn-box-left_active');
-                $("#shosai").prop('disabled', false).removeClass('btn-box-right').addClass('btn-box-right_active');
+                L30334Biz.updateButtonStatus((L30334Biz.isPastData(sData.cdRtt))
+                                                ? L30334Const.BUTTON_STATUS.NON_ACTIVE
+                                                : L30334Const.BUTTON_STATUS.ACTIVE);
             } else {
                 //選択データが検索対象でない場合は選択データを初期化
                 L30334Biz.clearSelectVisitor();
