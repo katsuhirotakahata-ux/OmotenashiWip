@@ -86,38 +86,31 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L240V.CD_VCL    AS CD_VCL                            -- 車両ID
                       FROM TVWL240V L240V
                     INNER JOIN TVWL310T L310T
-                         ON L240V.CD_RTT = L310T.CD_RTT      
+                         ON L240V.CD_RTT     = L310T.CD_RTT      
                          AND L310T.KB_DELETE = :KB_DELETE           
-                         AND L310T.NO_RCHIP =  :KB_PARENT_CHIP           
+                         AND L310T.KB_RCHIP  = :KB_PARENT_CHIP           
                          AND L310T.DD_TAITEN IS NULL
                     LEFT JOIN TVWL301M L301M
-                         ON L310T.CD_KAISYA = L301M.CD_KAISYA
-                         AND L310T.CD_TENPO = L301M.CD_TENPO
-                         AND L310T.CD_TAREA = L301M.CD_TAREA
-                    LEFT JOIN TVWL224V L224V 
-                         ON L240V.CD_KAISYA = L224V.CD_KAISYA
-                         AND L240V.CD_TENPO = L224V.CD_TENPO
-                         AND L240V.CD_OUTAISC = L224V.CD_SYAIN
+                         ON L310T.CD_KAISYA  = L301M.CD_KAISYA
+                         AND L310T.CD_TENPO  = L301M.CD_TENPO
+                         AND L310T.CD_TAREA  = L301M.CD_TAREA
                     LEFT JOIN TVWL313T L313T
-                         ON L240V.CD_KAISYA = L313T.CD_KAISYA 
-                         AND L240V.CD_RTT = L313T.CD_RTT
+                         ON L240V.CD_KAISYA  = L313T.CD_KAISYA 
+                         AND L240V.CD_RTT    = L313T.CD_RTT
                     LEFT JOIN TVWL306T L306T
-                         ON L240V.CD_KAISYA = L306T.CD_KAISYA 
-                         AND L240V.CD_TENPO = L306T.CD_TENPO
-                         AND L240V.CD_RTT = L306T.CD_RTT
+                         ON L240V.CD_KAISYA  = L306T.CD_KAISYA 
+                         AND L240V.CD_TENPO  = L306T.CD_TENPO
+                         AND L240V.CD_RTT    = L306T.CD_RTT
                     LEFT JOIN TVWL319M L319M
-                         ON L306T.CD_KAISYA = L319M.CD_KAISYA 
-                         AND L306T.CD_TENPO = L319M.CD_TENPO
-                         AND L306T.CD_PAREA = L319M.CD_PAREA
-                    LEFT JOIN TVWL319M L319M
-                         ON L306T.CD_KAISYA = L319M.CD_KAISYA 
-                         AND L306T.CD_TENPO = L319M.CD_TENPO
-                         AND L306T.CD_PAREA = L319M.CD_PAREA
-                    WHERE L240V.CD_KAISYA = :CD_KAISYA
-                        AND L240V.CD_TENPO  = :CD_TENPO
-                        AND L301M.KB_TAREA = :TENPO_OUT
+                         ON L306T.CD_KAISYA  = L319M.CD_KAISYA 
+                         AND L306T.CD_TENPO  = L319M.CD_TENPO
+                         AND L306T.CD_PAREA  = L319M.CD_PAREA
+                    WHERE L240V.CD_KAISYA    = :CD_KAISYA
+                        AND L240V.CD_TENPO   = :CD_TENPO
+                        AND L301M.KB_TAREA   = :TENPO_OUT
                     ORDER BY L240V.DD_UMODORI
-                           , L240V.TM_UMODORI";
+                           , L240V.TM_UMODORI
+                           , L240V.CD_RTT";
 
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
