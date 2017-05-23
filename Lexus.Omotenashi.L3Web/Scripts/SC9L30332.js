@@ -143,6 +143,9 @@ var L30332Const;
 
                 /* 同伴者画像を取得する */
                 GetCompanionData: '',
+
+                /* お客様検索リスト */
+                GetSearchResult: '',
             },
 
             /**
@@ -1624,6 +1627,26 @@ var L30332Const;
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[9], XMLHttpRequest, textStatus, errorThrown);
                           });
         },
+        
+        /* お客様検索 */
+        GetSearchResult: function (aMode, aKeyWord) {
+
+            L3Common.post(L30332Model.Setting.Action.GetSearchResult,
+                          {
+                              mode: aMode,
+                              keyWord: aKeyWord,
+                          },
+                          function (data, textStatus, xhr) {
+                              //if (data != "0") {
+                              //    L30332Biz.aJaxErrData(L30332Model.ErrMsg[11]);
+                              // }
+                          },
+                          function (XMLHttpRequest, textStatus, errorThrown) {
+                              L30332Biz.aJaxErr(L30332Model.ErrMsg[11], XMLHttpRequest, textStatus, errorThrown);
+                          });
+        },
+
+
 
         /* aJaxエラー時の処理 */
         aJaxErrDataNoDialog: function (msg, XMLHttpRequest, textStatus, errorThrown) {

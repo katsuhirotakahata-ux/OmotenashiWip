@@ -14,6 +14,7 @@ using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Models.SC9L30332;
 using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -318,6 +319,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        #endregion
+
+        #region お客様検索リスト取得
+        /// <summary>
+        /// お客様検索リスト取得
+        /// </summary>
+        [HttpPost]
+        public ActionResult GetSearchCstmrInfo(string mode, string keyWord)
+        {
+            // 共通パラメータ
+            SetCommonParam(System.Reflection.MethodBase.GetCurrentMethod().Name);
+            Log.Trace(cp.TraceStart());
+
+            SC9L30342Model searchModel = new SC9L30342Model();
+            try
+            {
+                switch (mode)
+                {
+                    case "1":       // 顧客検索
+                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
+                        break;
+                    case "2":       // 車名検索
+                        searchModel = Context.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, keyWord);
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            return PartialView("_SC9L30342", searchModel);
+        }
         #endregion
 
         #region お客様移動処理
