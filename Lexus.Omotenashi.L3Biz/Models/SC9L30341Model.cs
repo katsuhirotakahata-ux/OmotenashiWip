@@ -253,6 +253,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.DdUModori    = visitor.DdUModori;
                     data.TmUModori    = visitor.TMUmodori;
                     data.DtKentiFull  = visitor.DtKenti.ToString();
+                    data.DtUModori    = DtUmotoriWork == null ? ""
+                                      : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) ? DTUmotori.ToString("H:mm")
+                                      : DTUmotori.ToString("M/dd");
                     data.DtUModoriFull = DtUmotoriWork == null ? ""
                                        : DTUmotori.ToString();
                     data.KnSiyosei    = visitor.KnSiyosei;
@@ -309,7 +312,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             else
             {   // 時間が設定されている場合
                 workTime = time.Substring(0, 2) + ":" + time.Substring(2, 2);
-            }
+        }
 
             if (string.IsNullOrEmpty(date))
             {   // 日付が空の場合

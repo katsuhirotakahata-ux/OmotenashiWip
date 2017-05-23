@@ -59,8 +59,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L240V.CD_CSTMR    AS CD_CSTMR                        -- 来店通知の顧客ID(名義人)  
                          , L310T.NO_RCHIP    AS NO_RCHIP                        -- チップ番号               
                          , L240V.DT_KENTI    AS DT_KENTI                        -- 来店時間（検知日時）
-                         , L240V.DD_UMODORI  AS DD_UMODORI                      -- 戻り日                   
-                         , L240V.TM_UMODORI  AS TM_UMODORI                      -- 戻り時間
+                       , NVL(L240V.DD_UMODORI,'00000000')  AS DD_UMODORI      -- 戻り日                   
+                       , NVL(L240V.TM_UMODORI,'-999')      AS TM_UMODORI      -- 戻り時間
                          , L240V.DD_HKYOTEI  AS DD_HKYOTEI                      -- 引渡予定年月日
                          , L240V.TM_HKYOTEI  AS TM_HKYOTEI                      -- 引渡予定時間
                          , L240V.KN_SIYOSEI  AS KN_SIYOSEI                      -- お名前（使用者姓)        
@@ -84,18 +84,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          , L306T.KB_VEKEY    KB_VEKEY                           -- 鍵ステータス
                          , L240V.MJ_MOUSI    AS MJ_BIKO                         -- メモ
                          , L240V.CD_VCL    AS CD_VCL                            -- 車両ID
-                      FROM TVWL240V L240V
-                    INNER JOIN TVWL310T L310T
-                         ON L240V.CD_RTT     = L310T.CD_RTT      
-                         AND L310T.KB_DELETE = :KB_DELETE           
-                         AND L310T.KB_RCHIP  = :KB_PARENT_CHIP           
-                         AND L310T.DD_TAITEN IS NULL
-                    LEFT JOIN TVWL301M L301M
+                    FROM TVWL310T L310T
+                   INNER JOIN TVWL240V L240V
+                         ON  L310T.CD_RTT   =  L240V.CD_RTT
+                         AND L310T.CD_KAISYA = L240V.CD_KAISYA
+                         AND L310T.CD_TENPO =  L240V.CD_TENPO
+                   INNER JOIN TVWL301M L301M
                          ON L310T.CD_KAISYA  = L301M.CD_KAISYA
                          AND L310T.CD_TENPO  = L301M.CD_TENPO
                          AND L310T.CD_TAREA  = L301M.CD_TAREA
+                         AND L301M.KB_TAREA  = :TENPO_OUT
                     LEFT JOIN TVWL313T L313T
-                         ON L240V.CD_KAISYA  = L313T.CD_KAISYA 
+                         ON  L240V.CD_KAISYA = L313T.CD_KAISYA 
+                         AND L240V.CD_TENPO  = L313T.CD_TENPO
+                         AND L240V.CD_VCL    = L313T.CD_VCL
                          AND L240V.CD_RTT    = L313T.CD_RTT
                     LEFT JOIN TVWL306T L306T
                          ON L240V.CD_KAISYA  = L306T.CD_KAISYA 
