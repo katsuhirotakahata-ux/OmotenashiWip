@@ -832,17 +832,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 洗車計画を作成する
             WashWaitList data = CreateWashPlan(cdKaisya, cdTenpo, DateTime.Now, WashListType.WashAppleWatch, list);
 
-            // 開始時間算出
-            // 洗車計画を時間順に走査して予約を取得する
+            // 洗車計画から表示運に予約を取得する
             var result = new List<WashInfoDTO>();
+            var temp = new List<WashInfoDTO>();
             foreach (var t in data.TimeTable.AsParallel().AsOrdered())
             {
                 foreach (var s in t.Schedule.AsParallel().AsOrdered())
                 {
                     if (s.Data.Count > 0)
-                        result.AddRange(s.Data);
+                        temp.AddRange(s.Data);
                 }
             }
+            // 作業中
+            var working = temp.Where(r => r.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING).OrderBy(r => r.DT_WASH_START).ToList();
+            // 待ち
+            var wait = temp.Where(r => r.CstmrInfo.CdWashStat != L3Constant.DB.CD_WASHSTAT.WORKING).ToList();
+            // 表示順に結果リストに追加
+            result.AddRange(working);
+            result.AddRange(wait);
 
             // 未来店レコードの来店通知IDを設定
             result = result.Select(r =>
