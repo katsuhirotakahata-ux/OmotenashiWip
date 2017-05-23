@@ -131,6 +131,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="floorCd"></param>
         /// <param name="onlyMain"></param>
         /// <returns></returns>
-        IEnumerable<VisitorTenpoInfoT_DTO> GetFloorVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain);
-    }
+        IEnumerable<VisitorTenpoInfoT_DTO> GetFloorVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain, bool onlyToday);
+
+        /// <summary>
+        /// 外出人数取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdFloor"></param>
+        IEnumerable<VisitorTenpoInfoT_DTO> GetOutVisitors(string cdKaisya, string cdTenpo, string floorCd, bool onlyMain, bool onlyToday);
+}
 }

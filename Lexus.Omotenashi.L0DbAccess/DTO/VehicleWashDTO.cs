@@ -400,7 +400,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
+        public decimal? CdRtt { get; set; }
 
         /// <summary>
         /// 作業ステータスコード
@@ -546,6 +546,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("MJ_NYUSYUKKO")]
         public string mjMatigaisyutsu { get; set; }
 
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
+
         ///// <summary>
         ///// 作業ステータス名称
         ///// </summary>
@@ -638,10 +644,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public int WAIT_SMB { get; set; }
 
         /// <summary>
-        /// 洗車待ち：その他
+        /// 洗車待ち：無料（複数来店目的）
         /// </summary>
-        [Column("WAIT_OTHER")]
-        public int WAIT_OTHER { get; set; }
+        [Column("WAIT_OMOTENASHI_MULTI")]
+        public int WAIT_OMOTENASHI_MULTI { get; set; }
+
+        /// <summary>
+        /// 洗車待ち：SMB（複数来店目的）
+        /// </summary>
+        [Column("WAIT_SMB_MULTI")]
+        public int WAIT_SMB_MULTI { get; set; }
 
         /// <summary>
         /// 洗車完了合計
@@ -662,10 +674,16 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public int COMP_SMB { get; set; }
 
         /// <summary>
-        /// 洗車完了：その他
+        /// 洗車完了：無料（複数来店目的）
         /// </summary>
-        [Column("COMP_OTHER")]
-        public int COMP_OTHER { get; set; }
+        [Column("COMP_OMOTENASHI_MULTI")]
+        public int COMP_OMOTENASHI_MULTI { get; set; }
+
+        /// <summary>
+        /// 洗車完了：SMB（複数来店目的）
+        /// </summary>
+        [Column("COMP_SMB_MULTI")]
+        public int COMP_SMB_MULTI { get; set; }
     }
 
 

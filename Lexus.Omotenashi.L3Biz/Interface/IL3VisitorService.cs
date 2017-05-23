@@ -83,6 +83,16 @@ namespace Lexus.Omotenashi.L3Biz.Interface
         /// <param name="floorCd"></param>
         /// <param name="onlyMain"></param>
         /// <returns></returns>
-        IEnumerable<dynamic> GetFloorVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain);
+        IEnumerable<dynamic> GetFloorVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain, bool onlyToday);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cp"></param>
+        /// <param name="floorCd"></param>
+        /// <param name="onlyMain"></param>
+        /// <returns></returns>
+        IEnumerable<dynamic> GetOutVisitors(string funcId, CommonParameter cp, string floorCd, bool onlyMain, bool onlyToday);
     }
 }
