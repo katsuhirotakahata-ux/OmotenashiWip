@@ -651,8 +651,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             l0Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
                                 cdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
 
-                            // 対象の来店通知の待ち・外出区分を更新する
-                            l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null);
+                            // 来店通知情報の取得
+                            var raitenTuti = l0Context.ReceptionService.GetRaitenTuti(cdRtt);
+
+                            // 待ち・外出区分が未設定の場合
+                            if (string.IsNullOrWhiteSpace(raitenTuti.KbUmatigaisyutu))
+                            {
+                                // 対象の来店通知の待ち・外出区分を更新する
+                                l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null);
+                            }
                         }
                         isSuccess = true;
                     }

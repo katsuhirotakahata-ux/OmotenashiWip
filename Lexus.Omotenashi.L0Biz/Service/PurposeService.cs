@@ -181,9 +181,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
             }
 
+            // 商談内容を取得
             foreach (var item in list)
             {
-                // 商談内容を取得
                 if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(item.CdMokuteki))
                 {
                     List<SyameiModel> syameiList = new List<SyameiModel>();
@@ -198,14 +198,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         syameiList.Add(syamei);
                     }
                     item.SyoudanList = syameiList;
-                    continue;
-                }
-                // 施設予約情報を取得
-                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(item.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(item.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(item.CdMokuteki))
-                {
-                    item.FacilityReservationList = this.ServiceContext.FacilityReservationService.GetFacilityReservationList(item.CdMokuteki, item.CdYoyaku, item.CdRtt);
+                    break;
                 }
             }
 
@@ -233,9 +226,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
+                // 商談内容を取得
                 foreach (var item in list)
                 {
-                    // 商談内容を取得
                     if (item.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)
                     {
                         List<SyameiModel> syameiList = new List<SyameiModel>();
@@ -250,14 +243,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             syameiList.Add(syamei);
                         }
                         item.SyoudanList = syameiList;
-                        continue;
-                    }
-                    // 施設予約情報を取得
-                    if (item.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive ||
-                        item.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery ||
-                        item.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge)
-                    {
-                        item.FacilityReservationList = this.ServiceContext.FacilityReservationService.GetFacilityReservationList(item.CdMokuteki, item.CdYoyaku, item.CdRtt);
+                        break;
                     }
                 }
             }
@@ -340,23 +326,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var purpose in purposeList)
             {
                 // 待ち外出処理（商談、試乗、L利用以外 かつ 削除フラグOFF で実施）
-                if (!((L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
-                    && KB_DELETE_DEL.Equals(purpose.KbDelete)))
+                // …のはずだったが、顧客管理で目的を問わず外出が設定できてしまうのでコメントアウト
+                //if (!((L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
+                //    L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
+                //    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
+                //    && KB_DELETE_DEL.Equals(purpose.KbDelete)))
+                //{
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                 {
-                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
-                    {
-                        kbMatigaisyutu = purpose.KbMatigaisyutu;
-                        ddModori = purpose.DdModori;
-                        tmModori = purpose.TmModori;
-                        // 受付完了時には、PUSH通知を飛ばす
-                        if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
-                        {
-                            dto.IsPushOutput = true;
-                        }
-                    }
+                    kbMatigaisyutu = purpose.KbMatigaisyutu;
+                    ddModori = purpose.DdModori;
+                    tmModori = purpose.TmModori;
+                    // 受付完了時には、PUSH通知を飛ばす
+                    //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
+                    //{
+                    dto.IsPushOutput = true;
+                    //}
                 }
+                //}
 
                 // サービスの場合、更新処理を行わない(SMBによる更新のみ可）
                 if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(purpose.CdMokuteki))
@@ -430,26 +417,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else
                     {
                         UpdateSyoudanNaiyou(purpose.SyoudanList, yoyakuCd);
-                    }
-                }
-
-                // 施設予約の登録処理は、ステータスに拠らないのでここで行う
-                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.Delivery.Equals(purpose.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
-                {
-                    decimal yoyakuCd = purpose.CdYoyaku;
-                    if (yoyakuCd == 0)
-                    {
-                        yoyakuCd = newYoyakuCd;
-                    }
-                    if (KB_DELETE_DEL.Equals(purpose.KbDelete))
-                    {
-                        DeleteFacilityReservation(yoyakuCd);
-                    }
-                    else
-                    {
-                        UpdateFacilityReservation(purpose.FacilityReservationList, yoyakuCd);
                     }
                 }
             }
@@ -720,16 +687,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // 待ち外出、戻り時間は来店通知から取得
                     // 洗車来店、目的未設定の場合、待ち外出区分をnullにする
-                    if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(notifyVisitDto.CdUmokuteki)
-                        || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(notifyVisitDto.CdUmokuteki)))
-                    {
+                    //if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(notifyVisitDto.CdUmokuteki)
+                    //    || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(notifyVisitDto.CdUmokuteki)))
+                    //{
                         purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
                         if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                         {
                             purpose.DdModori = notifyVisitDto.DdUmodori;
                             purpose.TmModori = notifyVisitDto.TmUmodori;
                         }
-                    }
+                    //}
 
                     list.Add(purpose);
                 }
@@ -739,6 +706,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 PurposeModel purpose = new PurposeModel();
                 purpose.DdRaiten = notifyVisitDto.DtKenti.ToString("yyyyMMdd");
                 purpose.TmRaiten = notifyVisitDto.DtKenti.ToString("HHmm");
+
+                purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                {
+                    purpose.DdModori = notifyVisitDto.DdUmodori;
+                    purpose.TmModori = notifyVisitDto.TmUmodori;
+                }
+
                 list.Add(purpose);
             }
 
@@ -1217,41 +1192,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void DeleteSyoudanNaiyou(decimal yoyakuCd)
         {
             DbContext.PurposeRepository.DeleteSyoudanNaiyou(yoyakuCd);
-        }
-
-        /// <summary>
-        /// 施設予約を更新
-        /// </summary>
-        /// <param name="list">施設予約リスト</param>
-        /// <param name="yoyakuCd">予約コード</param>
-        private void UpdateFacilityReservation(List<FacilityReservationModel> list, decimal yoyakuCd)
-        {
-            // 施設予約を削除
-            DeleteFacilityReservation(yoyakuCd);
-            // 施設予約を更新
-            if (list != null && list.Count > 0)
-            {
-                foreach (var item in list)
-                {
-                    FacilityReservationDTO dto = new FacilityReservationDTO();
-                    dto.FacilityId = item.FacilityId;
-                    dto.YoyakuId = yoyakuCd;
-                    dto.DdKaisi = item.DdKaisi;
-                    dto.TmKaisi = item.TmKaisi;
-                    dto.DdSyuryo = item.DdSyuryo;
-                    dto.TmSyuryo = item.TmSyuryo;
-                    DbContext.FacilityReservation.InsertFacilityReservation(dto);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 施設予約を削除
-        /// </summary>
-        /// <param name="yoyakuCd">予約コード</param>
-        private void DeleteFacilityReservation(decimal yoyakuCd)
-        {
-            DbContext.FacilityReservation.DeleteFacilityReservation(yoyakuCd);
         }
 
         /// <summary>

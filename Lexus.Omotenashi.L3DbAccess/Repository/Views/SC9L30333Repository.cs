@@ -125,9 +125,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                      GROUP BY CD_KAISYA , CD_TENPO ,CD_RTT  
                       )  L318T_G  
                    ON L240V.CD_RTT = L318T_G.CD_RTT
-            LEFT JOIN TVWL315T L315T
-                   ON L240V.CD_RTT    = L315T.CD_RTT
-                  AND L315T.KB_DELETE = '0'
             LEFT JOIN TVWL307T L307T
                    ON L240V.CD_KAISYA = L307T.CD_KAISYA
                   AND L240V.CD_TENPO  = L307T.CD_TENPO

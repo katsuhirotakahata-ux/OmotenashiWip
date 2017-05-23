@@ -71,6 +71,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public void Leave(decimal rttCd)
         {
+            // 来店通知情報の取得
+            var raitenTuti = ServiceContext.ReceptionService.GetRaitenTuti(rttCd);
+            
+            // 来店目的の確定処理
+            ServiceContext.VisitPurposeInfo.ReflectVistPurposeInReservation(raitenTuti.CdKaisya, raitenTuti.CdTenpo, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), rttCd);
+
             // ステータスを更新
             this.DbContext.ReservationsCustomer.UpdateLeave(rttCd);
         }
