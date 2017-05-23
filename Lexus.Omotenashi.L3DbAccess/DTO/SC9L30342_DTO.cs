@@ -30,6 +30,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30342
         public string mjUmokuteki { get; set; }
 
         /// <summary>
+        /// 使用者
+        /// </summary>
+        [Column("KJ_SIYOM")]
+        public string kjSiyousya { get; set; }
+
+        /// <summary>
         /// フロアコード
         /// </summary>
         [Column("CD_TFLOOR")]

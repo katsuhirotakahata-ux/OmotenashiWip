@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdTenpo"></param>
         /// <param name="cstmrName"></param>
         /// <returns></returns>
-        List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, string cstmrName);
+        List<SC9L30342_DTO> GetSearchCstmrInfoCstmrName(string cdKaisya, string cdTenpo, string cstmrName);
 
         /// <summary>
         /// お客様チップを検索(登録番号)
@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdTenpo"></param>
         /// <param name="noSeiri"></param>
         /// <returns></returns>
-        List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, string noSeiri);
+        List<SC9L30342_DTO> GetSearchCstmrInfoNoSeiri(string cdKaisya, string cdTenpo, string noSeiri);
 
     }
 }

@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// お客様名称で検索
         /// </summary>
         /// <returns></returns>
-        public List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, string cstmrName) 
+        public List<SC9L30342_DTO> GetSearchCstmrInfoCstmrName(string cdKaisya, string cdTenpo, string cstmrName) 
         {
             return this.GetSearchCstmrInfo(cdKaisya, cdTenpo, sMode.cstmrName, cstmrName, null);
         }
@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// 登録番号で検索
         /// </summary>
         /// <returns></returns>
-        public List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, string noSeiri)
+        public List<SC9L30342_DTO> GetSearchCstmrInfoNoSeiri(string cdKaisya, string cdTenpo, string noSeiri)
         {
             return this.GetSearchCstmrInfo(cdKaisya, cdTenpo, sMode.noSeiri, null, noSeiri);
         }
@@ -73,13 +73,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="vclCd">車両ID</param>
         /// <returns></returns>
-        public List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, sMode mode, string cstmrName, string noSeiri)
+        private List<SC9L30342_DTO> GetSearchCstmrInfo(string cdKaisya, string cdTenpo, sMode mode, string cstmrName, string noSeiri)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- お客様検索結果リスト(SC9L30342) --");
             sb.AppendLine(" SELECT                               ");
             sb.AppendLine("        L310T.CD_RTT                  ");
             sb.AppendLine("      , L310T.NO_RCHIP                ");
+            sb.AppendLine("      , L240V.KJ_SIYOM                ");
             sb.AppendLine("      , L240V.MJ_UMOKUTEKI            ");
             sb.AppendLine("      , L316M.CD_TFLOOR               ");
             sb.AppendLine("      , L310T.CD_TAREA                ");
