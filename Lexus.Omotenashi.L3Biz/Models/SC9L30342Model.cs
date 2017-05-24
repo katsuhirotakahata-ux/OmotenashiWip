@@ -21,6 +21,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public List<SearchCustomerInfo> searchCustomers { get; set; }
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30342Model()
+        {
+            searchCustomers = new List<SearchCustomerInfo>();
+        }
+
     }
     #endregion
 

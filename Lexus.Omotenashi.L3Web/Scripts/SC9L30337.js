@@ -128,6 +128,21 @@ var L30337Const;
         },
 
         /**
+         *  チップクリックイベント(検索状態解除)
+         */
+        onClickChip: function (aEvent) {
+
+            var chip = $(aEvent.currentTarget);
+
+            // カスタム属性取得.
+            var attr = L30337.getChipCustomAttributes(chip);
+
+            L30337.setSearch(chip.data('id'), attr.chipNo, false);
+
+            L30336.setSearchClear();
+        },
+
+        /**
          * チップダブルクリックイベント.
          *
          * @param {Object} aEvent イベント要素
@@ -684,6 +699,7 @@ var L30337Const;
             $('.L30337-divImgWrap').on('click', L30337.onClickCompanion);
             $('.L30337-imgClose').on('click', L30337.onClickCloseCompanion);
             $('.L30337-divWarning').on('click', L30337.onClickWarning);
+            $('.L30337-divChip').on('click', L30337.onClickChip);
             $('.L30337-divChip').on('dblclick', L30337.onDblClickChip);
             $('.L30337-imgUserIcon').on('dblclick', L30337.onDblClickImage);
             $('.L30337-divCompanionList').on('dblclick', L30337.onDblClickCompanionList);
