@@ -380,5 +380,17 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// 作業開始年月日
+        /// </summary>
+        [Column("DD_SGYOST")]
+        public string DdSgyost { get; set; }
+
+        /// <summary>
+        /// 作業開始時間
+        /// </summary>
+        [Column("TM_SGYOST")]
+        public string TmSgyost { get; set; }
     }
 }

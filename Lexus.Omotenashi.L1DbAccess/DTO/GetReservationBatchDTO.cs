@@ -36,14 +36,14 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 使用開始日
         /// </summary>
-        [Column("DT_SIYOST")]
-        public string DTSIYOST { get; set; }
+        [Column("DD_SIYOST")]
+        public string DDSIYOST { get; set; }
 
         /// <summary>
-        /// 使用終了日
+        /// 使用開始時間
         /// </summary>
-        [Column("DT_SIYOED")]
-        public string DTSIYOED { get; set; }
+        [Column("TM_SIYOST")]
+        public string TMSIYOST { get; set; }
 
         /// <summary>
         /// 活動目的コード
