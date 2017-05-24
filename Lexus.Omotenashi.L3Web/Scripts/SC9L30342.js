@@ -34,9 +34,9 @@ var L30342Const
 
             //引数確認
             var title = (aTitle) ? aTitle : "";                                                 //タイトル
-            var listCallBack = (listClickCallBack || typeof listClickCallBack != "function")    //左ボタンコールバック関数
+            var listCallBack = (listClickCallBack && typeof listClickCallBack == "function")    //左ボタンコールバック関数
                                 ? listClickCallBack : function () { return; };
-            var closeCallBack = (closeClickCallBack || typeof closeClickCallBack != "function")
+            var closeCallBack = (closeClickCallBack && typeof closeClickCallBack == "function")
                                 ? closeClickCallBack : function () { return; };                 //右ボタンコールバック関数
 
             //ダイアログ表示
