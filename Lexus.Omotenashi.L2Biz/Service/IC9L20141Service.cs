@@ -365,13 +365,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         var carWashCancelflag = true;
 
+                        // 画面側で目的登録されている可能性があるため目的情報を取得
+                        DataTable dt107v = l0DbAc.VisitPurposeInfo.GetVisitPurposeDataFromView(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr, dto.DtRaiten);
+                        var yoteiRows = dt107v.Rows.Cast<DataRow>();
+
+                        // 「洗車」を実施する目的が存在する場合
+                        if (yoteiRows.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p.Field<string>("CD_MOKUTEKI"))))
+                        {
+                            carWashCancelflag = false;
+                        }
+
                         var cdmokutekis = xmlData.Detail.CdRaitenMokuteki.Split(',');
-                        foreach (var cdmokuteki in cdmokutekis) {
+                        foreach (var cdmokuteki in cdmokutekis)
+                        {
+                            // すでに登録されている目的の場合は無視
+                            if (yoteiRows.Any(p => p.Field<string>("CD_MOKUTEKI") == cdmokuteki))
+                            {
+                                continue;
+                            }
+
                             //目的コードに「洗車」、「洗車来店」、「ｻｰﾋﾞｽ」、「ｻｰﾋﾞｽ飛込み」が含まれている場合
-                            if (cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash || 
-                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit || 
-                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service || 
-                                cdmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.WalkInService)
+                            if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(cdmokuteki))
                             {
                                 carWashCancelflag = false;
                             }
