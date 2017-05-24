@@ -142,14 +142,8 @@ var L30342Const
          * @param {function} callBackFnc - コールバック関数
          */
         processListClickCallBack: function (self, event, callBackFnc) {
-            //DOM要素をキャッシュ
-            var $elm = $(self).closest("tr");
-            //各データをキャッシュ
-            var rttid  = $elm.data("rttid");
-            var chipNo = $elm.data("chipno");
-            var floorCd = $elm.data("floorcd");
-            var url  = $elm.data("url");
-            callBackFnc(rttid, chipNo, floorCd, url);
+            var cInfo = L30342Biz.readCustomerInfo(self);
+            callBackFnc(cInfo);
             L30342Biz.closeSearchDlg();
         },
 
@@ -163,6 +157,24 @@ var L30342Const
             callBackFnc();
             L30342Biz.closeSearchDlg();
             
+        },
+
+        /**
+         * 要素から各値を取得
+         * @param  {string} elm - DOM要素文字列
+         * @return {object} elmに入ってる顧客情報カスタムデータオブジェクト
+         */
+        readCustomerInfo: function (elm) {
+            //DOM要素をキャッシュ
+            var $elm = $(elm).closest("tr");
+
+            //要素をオブジェクトとして返す
+            return  {
+                        rttid   : $elm.data("rttid"),
+                        chipNo  : $elm.data("chipno"),
+                        floorCd : $elm.data("floorcd"),
+                        url     : $elm.data("url"),
+                    }
         },
 
         /**
