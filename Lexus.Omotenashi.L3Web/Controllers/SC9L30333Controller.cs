@@ -888,37 +888,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
-        /// <summary>
-        /// 戻り時間登録
-        /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="time"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult SetReturnTime(decimal rttId, string date, string time)
-        {
-            var cp = CommonParam;
-            Log.Trace(cp.TraceStart());
-
-            try
-            {
-                Context.Start();
-                var ret = Context.SC9L30333.SetReturnTime(cp, rttId, date, time.Contains('-') ? null : time);
-                Context.Success();
-                return Json(ret);
-            }
-            catch (Exception ex)
-            {
-                Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
-            }
-            finally
-            {
-                Log.Trace(cp.TraceEnd());
-            }
-        }
-
         [HttpPost]
         public ActionResult GetFreeWash(decimal rttId)
         {
