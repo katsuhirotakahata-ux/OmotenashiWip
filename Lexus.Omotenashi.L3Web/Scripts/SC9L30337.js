@@ -137,9 +137,14 @@ var L30337Const;
             // カスタム属性取得.
             var attr = L30337.getChipCustomAttributes(chip);
 
-            L30337.setSearch(chip.data('id'), attr.chipNo, false);
+            if (L3Common.isNullOrEmpty(L30336Model.SearchCustomerInfo) === false &&
+                (L30336Model.SearchCustomerInfo.rttId == chip.data('id')&&
+                 L30336Model.SearchCustomerInfo.chipNo == attr.chipNo)) {
 
-            L30336.setSearchClear();
+                L30337.setSearch(chip.data('id'), attr.chipNo, false);
+
+                L30336.setSearchClear();
+            }
         },
 
         /**

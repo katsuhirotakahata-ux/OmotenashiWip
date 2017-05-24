@@ -883,6 +883,9 @@ var L30333Const
                     //検索状態をタブに保存
                     L30336.setSearch(word);
 
+                    // 検索結果をタブに保存
+                    L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
                 // 検索件数が2件以上の場合
                 } else if (element.children().length >= 2) {
 
@@ -910,6 +913,9 @@ var L30333Const
 
                     //検索状態をタブに保存
                     L30336.setSearch(word);
+
+                    // 検索結果をタブに保存
+                    L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
 
                 // 検索件数が0件、もしくはundefined
                 } else {

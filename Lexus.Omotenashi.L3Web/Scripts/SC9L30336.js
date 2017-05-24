@@ -12,6 +12,8 @@ var L30336Model = {
 
     SearchCallBack: null,          // 検索コールバック
     SearchClearCallBack: null,     // 検索キャンセルコールバック 
+
+    SearchCustomerInfo: {},
 }
 
 var L30336 = {
@@ -133,7 +135,19 @@ var L30336 = {
                 $('#L30336_SearchVehicle').addClass(tEnableCss);
                 break;
         }
-    }
+    },
+
+    /**
+     *  
+     */
+    setCustomerInfo: function (customerInfo) {
+        L30336Model.SearchCustomerInfo = {
+            rttId: customerInfo.rttId,
+            chipNo: customerInfo.chipNo,
+            floorCd: customerInfo.floorCd,
+            url: customerInfo.url
+        };
+    },
 }
 
 $(function () {
