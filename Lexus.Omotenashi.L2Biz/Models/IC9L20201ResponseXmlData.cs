@@ -277,6 +277,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "MOKUTEKI":
                             MOKUTEKI = WebServiceUtil.Track(node, "value").Value;
                             break;
+                        case "MOKUTEKICODE":
+                            MOKUTEKICODE = WebServiceUtil.Track(node, "value").Value;
+                            break;
                         case "KATUDO":
                             KATUDO = WebServiceUtil.Track(node, "value").Value;
                             break;
@@ -655,6 +658,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outMOKUTEKI; }
                 set { outMOKUTEKI = value; }
+            }
+
+            /// <summary>
+            /// 来店目的コード(MOKUTEKICODE)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKICODE", IsNullable = false)]
+            private String outMOKUTEKICODE;
+
+            /// <summary>
+            /// 来店目的コード(MOKUTEKICODE)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKICODE", IsNullable = false)]
+            public String MOKUTEKICODE
+            {
+                get { return outMOKUTEKICODE; }
+                set { outMOKUTEKICODE = value; }
             }
 
             /// <summary>

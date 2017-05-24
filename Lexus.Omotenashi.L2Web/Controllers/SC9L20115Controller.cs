@@ -651,8 +651,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             l0Context.ReceptionService.GetCarWashReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen,
                                 cdRtt, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
 
-                            // 対象の来店通知の待ち・外出区分を更新する
-                            l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null);
+                            // 来店通知情報の取得
+                            var raitenTuti = l0Context.ReceptionService.GetRaitenTuti(cdRtt);
+
+                            // 待ち・外出区分が未設定の場合
+                            if (string.IsNullOrWhiteSpace(raitenTuti.KbUmatigaisyutu))
+                            {
+                                // 対象の来店通知の待ち・外出区分を更新する
+                                l0Context.NotifyVisitInfomationService.UpdateMatiGaisyutu(cdRtt, L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait, null, null);
+                            }
                         }
                         isSuccess = true;
                     }
@@ -729,6 +736,38 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                // 来店通知情報の取得(目的確定用 兼 洗車来店対応用)
+                var raitenTutiPurpose = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
+
+                // 来店目的取得
+                List<VisitPurposeModel> visitPurposes = l0SvcCon.VisitPurposeInfo.GetVisitPurposeDataFromView(
+                                                                                    raitenTutiPurpose.CdKaisya,
+                                                                                    raitenTutiPurpose.CdTenpo,
+                                                                                    raitenTutiPurpose.CdVcl,
+                                                                                    raitenTutiPurpose.CdCstmr,
+                                                                                    raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"));
+
+                // 洗車来店
+                VisitPurposeModel carWashVisitPurpose = visitPurposes.FirstOrDefault(IsCarWashVisit);
+
+                // 洗車来店が含まれる場合
+                if (carWashVisitPurpose != null)
+                {
+                    // 洗車に置き換える
+                    l0SvcCon.VisitPurposeInfo.ChangePurposeCarWashVisit(carWashVisitPurpose.CdYoyaku, RaitenTutiId);
+                   
+                    // 外出でない場合
+                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(raitenTutiPurpose.KbUmatigaisyutu) == false)
+                    {
+                        // 無料洗車枠を新規で取得する
+                        l0SvcCon.ReceptionService.GetCarWashReservation(raitenTutiPurpose.CdKaisya, raitenTutiPurpose.CdTenpo,
+                                RaitenTutiId, L2Constant.TVWL225TConst.KB_WASHMOTO.ReceptionBoard);
+                    }
+                }
+
+                // 来店目的の確定処理
+                l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTutiPurpose.CdVcl, raitenTutiPurpose.CdCstmr, raitenTutiPurpose.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
+
                 // 受付完了処理
                 resultCode = 
                     l0SvcCon.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId, UserInfo.CdSyain);
@@ -742,10 +781,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     var raitenTuti = l0SvcCon.ReceptionService.GetRaitenTuti(RaitenTutiId);
 
                     // AC9L10105_予定客ステータス更新APIの呼び出し
-                    if (raitenTuti.CdYoyaku != 0)
-                    {
-                        l0SvcCon.ReservationsCustomer.Visit(raitenTuti.CdYoyaku, RaitenTutiId);
-                    }
+                    //if (raitenTuti.CdYoyaku != 0)
+                    //{
+                    //    l0SvcCon.ReservationsCustomer.Visit(raitenTuti.CdYoyaku, RaitenTutiId);
+                    //}
 
                     // 来店客リストよりメインとなる顧客の顧客IDを取得する
                     var mainCstId = l0SvcCon.ReceptionService.GetRaitenKyakuMeinKyakuId(RaitenTutiId);
@@ -792,9 +831,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         //AC9L30331_顧客情報更新通知：SendNotifyUpdateCustomerInfoメソッドを実施する
                         l0SvcCon.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, false);
                     }
-
-                    // 来店目的の確定処理
-                    l0SvcCon.VisitPurposeInfo.ReflectVistPurposeInReservation(UserInfo.CdKaisya, UserInfo.CdSyozoTen, raitenTuti.CdVcl, raitenTuti.CdCstmr, raitenTuti.DtKenti.ToString("yyyyMMdd"), RaitenTutiId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -1142,6 +1178,89 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return Json(new { Result = result});
         }
 
+        /// <summary>
+        /// 顔グループ情報を取得
+        /// </summary>
+        /// <param name="cdGroup">顔グループID</param>
+        /// <returns></returns>
+        public ActionResult GetFaceGroupList(string cdGroup)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            var param = string.Format("(param:cdGroup=[{0}])", cdGroup);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            List<FaceChipData> faceGroupList;
+            try
+            {
+                var l0Context = new L0ServiceContext(FuncId, this.Context);
+                faceGroupList = 
+                    l0Context.FaceAuthenticationService.GetGroupFaceInfoList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGroup);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return PartialView("_FacePopup", faceGroupList);
+        }
+
+        /// <summary>
+        /// 顔グループ内の優先表示設定を更新
+        /// </summary>
+        /// <param name="cdGroup">顔グループID</param>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <returns></returns>
+        public ActionResult SetFaceGroupDispPriority(decimal cdGroup, decimal cdKaotuti)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string resultCode = "0";
+            string message = string.Empty;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                string param = string.Format("(param:cdGroup=[{0}], cdKaotuti=[{1}]", cdGroup, cdKaotuti);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
+
+                // 顔表示優先設定更新
+                l0Context.FaceAuthenticationService.UpdateFacePicPriorityConfirm(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cdGroup, cdKaotuti);
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                resultCode = "9999";
+                message = Message[Msg.MSG20115006];
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return Json(new { ResultCode = resultCode, Message = message });
+        }
+
         #endregion
 
         #region 非公開メソッド
@@ -1269,6 +1388,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var cookie = Request.Cookies[key];
             return cookie != null ? Uri.UnescapeDataString(cookie.Value) : string.Empty;
         }
+
+        /// <summary>
+        /// 来店目的が洗車来店か判定します
+        /// </summary>
+        /// <param name="visitPurpose">来店目的情報</param>
+        /// <returns>洗車来店の場合true、そうでない場合false</returns>
+        private bool IsCarWashVisit(VisitPurposeModel visitPurpose)
+        {
+            return visitPurpose.CdMokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit;
+        }
+
 
         #endregion
     }

@@ -340,23 +340,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var purpose in purposeList)
             {
                 // 待ち外出処理（商談、試乗、L利用以外 かつ 削除フラグOFF で実施）
-                if (!((L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
-                    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
-                    && KB_DELETE_DEL.Equals(purpose.KbDelete)))
+                // …のはずだったが、顧客管理で目的を問わず外出が設定できてしまうのでコメントアウト
+                //if (!((L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity.Equals(purpose.CdMokuteki) ||
+                //    L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive.Equals(purpose.CdMokuteki) ||
+                //    L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge.Equals(purpose.CdMokuteki))
+                //    && KB_DELETE_DEL.Equals(purpose.KbDelete)))
+                //{
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                 {
-                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
-                    {
-                        kbMatigaisyutu = purpose.KbMatigaisyutu;
-                        ddModori = purpose.DdModori;
-                        tmModori = purpose.TmModori;
-                        // 受付完了時には、PUSH通知を飛ばす
-                        if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
-                        {
-                            dto.IsPushOutput = true;
-                        }
-                    }
+                    kbMatigaisyutu = purpose.KbMatigaisyutu;
+                    ddModori = purpose.DdModori;
+                    tmModori = purpose.TmModori;
+                    // 受付完了時には、PUSH通知を飛ばす
+                    //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
+                    //{
+                    dto.IsPushOutput = true;
+                    //}
                 }
+                //}
 
                 // サービスの場合、更新処理を行わない(SMBによる更新のみ可）
                 if (L2Constant.TVWL221MConst.CD_MOKUTEKI.Service.Equals(purpose.CdMokuteki))
@@ -720,16 +721,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // 待ち外出、戻り時間は来店通知から取得
                     // 洗車来店、目的未設定の場合、待ち外出区分をnullにする
-                    if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(notifyVisitDto.CdUmokuteki)
-                        || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(notifyVisitDto.CdUmokuteki)))
-                    {
+                    //if (!(L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit.Equals(notifyVisitDto.CdUmokuteki)
+                    //    || L2Constant.TVWL221MConst.CD_MOKUTEKI.VisitPurposeNotSet.Equals(notifyVisitDto.CdUmokuteki)))
+                    //{
                         purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
                         if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
                         {
                             purpose.DdModori = notifyVisitDto.DdUmodori;
                             purpose.TmModori = notifyVisitDto.TmUmodori;
                         }
-                    }
+                    //}
 
                     list.Add(purpose);
                 }
@@ -739,6 +740,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 PurposeModel purpose = new PurposeModel();
                 purpose.DdRaiten = notifyVisitDto.DtKenti.ToString("yyyyMMdd");
                 purpose.TmRaiten = notifyVisitDto.DtKenti.ToString("HHmm");
+
+                purpose.KbMatigaisyutu = notifyVisitDto.KbUmatigaisyutu;
+                if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(purpose.KbMatigaisyutu))
+                {
+                    purpose.DdModori = notifyVisitDto.DdUmodori;
+                    purpose.TmModori = notifyVisitDto.TmUmodori;
+                }
+
                 list.Add(purpose);
             }
 

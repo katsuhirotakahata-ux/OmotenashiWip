@@ -237,12 +237,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      MAX(T101.KB_EXTECARE) KB_EXTECARE");
             sb.AppendLine("    FROM");
             sb.AppendLine("      (");
-            sb.AppendLine("        SELECT DT_YOYAKU, TM_YOTEI");
+            sb.AppendLine("        SELECT CD_KAISYA, CD_TENPO, DT_YOYAKU, TM_YOTEI, CD_VCL, CD_CSTMR");
             sb.AppendLine("        FROM TVWL101T");
             sb.AppendLine("        WHERE CD_YOYAKU = :CD_YOYAKU");
             sb.AppendLine("      ) T101P");
             sb.AppendLine("      INNER JOIN TVWL101T T101");
-            sb.AppendLine("        ON T101P.DT_YOYAKU = T101.DT_YOYAKU AND T101P.TM_YOTEI = T101.TM_YOTEI");
+            sb.AppendLine("        ON T101P.CD_KAISYA = T101.CD_KAISYA AND T101P.CD_TENPO = T101.CD_TENPO AND T101P.DT_YOYAKU = T101.DT_YOYAKU AND T101P.TM_YOTEI = T101.TM_YOTEI");
+            sb.AppendLine("           AND T101P.CD_VCL = T101.CD_VCL AND T101P.CD_CSTMR = T101.CD_CSTMR");
             sb.AppendLine("    GROUP BY");
             sb.AppendLine("      T101.CD_KAISYA,");
             sb.AppendLine("      T101.CD_TENPO,");
@@ -252,7 +253,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      T101.CD_CSTMR,");
             sb.AppendLine("      T101.CD_RTT, ");
             sb.AppendLine("      T101.CD_STATUS ");
-            sb.AppendLine("  ) T101 /* 来店予定リスト */"); 
+            sb.AppendLine("  ) T101 /* 来店予定リスト */");
             sb.AppendLine("    INNER JOIN TVWL011T T11 /* おもてなし_車両基本 */");
             sb.AppendLine("      ON T101.CD_VCL = T11.CD_VCL AND T101.CD_CSTMR = T11.CD_CSTMR");
             sb.AppendLine("    INNER JOIN TVWL013T T13 /* 顧客関連性 */");

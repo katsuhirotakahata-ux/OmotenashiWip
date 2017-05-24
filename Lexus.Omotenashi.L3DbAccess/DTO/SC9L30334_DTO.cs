@@ -30,10 +30,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30334
         public decimal CdCstmr { get; set; }
 
         /// <summary>
-        /// 受付日時
+        /// 来店時間（ゲートカメラ検知時間）
         /// </summary>
-        [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        [Column("DT_KENTI")]
+        public DateTime DtKenti { get; set; }
 
         /// <summary>
         /// お客様名同一フラグ(0:別/1:同一)
