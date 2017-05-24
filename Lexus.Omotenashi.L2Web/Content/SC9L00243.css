@@ -200,15 +200,27 @@ html, body {
 	background: url(../Image/bar_progress_status.png) center 90px no-repeat;
 	overflow: hidden;
 }
-.detailsbox-reservation .reservation-progress-status .step {
+.detailsbox-reservation .reservation-progress-status .step5 {
+	float: left;
+	width: 20.0%;
+	text-align: center;
+}
+.detailsbox-reservation .reservation-progress-status .step5:last-of-type {
+	width: 20.0%;
+}
+.detailsbox-reservation .reservation-progress-status .step5 span {
+	font-size: 25px;
+	color: #fff;
+}
+.detailsbox-reservation .reservation-progress-status .step7 {
 	float: left;
 	width: 13.5%;
 	text-align: center;
 }
-.detailsbox-reservation .reservation-progress-status .step:last-of-type {
+.detailsbox-reservation .reservation-progress-status .step7:last-of-type {
 	width: 19%;
 }
-.detailsbox-reservation .reservation-progress-status .step span {
+.detailsbox-reservation .reservation-progress-status .step7 span {
 	font-size: 25px;
 	color: #fff;
 }
@@ -223,17 +235,17 @@ html, body {
 }
 .detailsbox-reservation .reservation-progress-status .status-working::after {
 	content: url(../Image/icon_step_status02.png);
-	display: inline-block;
+	display: block;
 	margin: 20px auto;
 }
 .detailsbox-reservation .reservation-progress-status .status-finish::after {
 	content: url(../Image/icon_step_status03.png);
-	display: inline-block;
+	display: block;
 	margin: 20px auto;
 }
 .detailsbox-reservation .reservation-progress-status .status-sample::after {
 	content: url(../Image/icon_step_status04.png);
-	display: inline-block;
+	display: block;
 	margin: 20px auto;
 }
 .detailsbox-reservation .reservation-progress-status .start-time {

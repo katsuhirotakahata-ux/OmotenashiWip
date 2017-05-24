@@ -213,45 +213,87 @@
         <div class="reservation-progress-status">
             <span>作業状況</span>
             <div class="inner">
+                @{
+        string stepCss = string.Empty;
+        string stepActiveCss = string.Empty;
+        int cnt = Model.WorkSequence.workSequenceInfoList.Count();
+        if (cnt == 5)
+        {
+            stepCss = "step5";
+        }
+        else if(cnt == 7){
+            stepCss = "step7";
+        }
+                }
                 @foreach (var workSeqInfo in Model.WorkSequence.workSequenceInfoList)
                 {
-                    string step = "step";
                     string status = "";
                     if (workSeqInfo.status == "01")
                     {
                         status = "status-before";
+                        stepActiveCss = string.Empty;
                     }
                     else if (workSeqInfo.status == "10")
                     {
                         status = "status-working";
+                        stepActiveCss = "status-active";
                     }
                     else if (workSeqInfo.status == "30")
                     {
                         status = "status-finish";
+                        stepActiveCss = string.Empty;
                     }
-                <div class="@step">
-                    <span class="@status">@workSeqInfo.workSeqName</span>
+                    else
+                    {
+                        status = string.Empty;
+                        stepActiveCss = string.Empty;
+                    }
+                <div class="@stepCss @stepActiveCss">
+                    <span class="@status"> @workSeqInfo.workSeqName </span>
                     <div class="time">
                         @{
                     var sb = new System.Text.StringBuilder();
                     if (workSeqInfo.planTime != null)
                     {
-                        sb.Append(workSeqInfo.planTime.Value.ToString("hh:MM"));
+                        sb.Append(workSeqInfo.planTime.Value.ToString("HH:MM"));
                         if (workSeqInfo.fromFlg)
                         {
                             sb.Append("～");
                         }
                     }
+                    else
+                    {
+                        sb.Append("&nbsp;");
+                    }
                     string startTime = sb.ToString();
                     string resultTime = string.Empty;
+                    string startTimeCss = string.Empty;
                     if (workSeqInfo.resultTime != null)
                     {
-                        resultTime = workSeqInfo.resultTime.Value.ToString("hh:MM");
+                        if (workSeqInfo.planTime != null)
+                        {
+                            // 実績が予定より遅かったら開始時刻を赤にする
+                            if (workSeqInfo.planTime.Value < workSeqInfo.resultTime.Value)
+                            {
+                                startTimeCss = "color: red;";
+                            }
+                        }
+                        resultTime = workSeqInfo.resultTime.Value.ToString("HH:MM");
                     }
-                    // TODO:遅延していた場合、予定時刻を赤くする
+                    else
+                    {
+                        if (workSeqInfo.planTime != null)
+                        {
+                            // 現在日時が予定を超えていたら開始時刻を赤にする
+                            if (workSeqInfo.planTime.Value < DateTime.Now)
+                            {
+                                startTimeCss = "color: red;";
+                            }
+                        }
+                    }
                         }
                         
-                        <div class="start-time">@startTime</div>
+                        <div class="start-time" style="@startTimeCss">@Html.Raw(@startTime)</div>
                         <div class="finish-time">@resultTime</div>
                     </div>
                 </div>
