@@ -953,7 +953,7 @@ var L30333Const
                 L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, true);
 
                 // チップ位置までスクロール
-                L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo).parent('.L30337-chip-wrap').prevObject[0].scrollIntoView(false);
+                $(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(false);
 
                 //スクロールボタン表示確認
                 L30333.checkAllScrollButton()
