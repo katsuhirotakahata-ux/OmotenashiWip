@@ -387,7 +387,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             //目的コードに「洗車」、「洗車来店」、「ｻｰﾋﾞｽ」、「ｻｰﾋﾞｽ飛込み」が含まれている場合
                             if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(cdmokuteki))
                             {
-                                carWashCancelflag = false;
+                                // すでに洗車予約が含まれている場合はエラー
+                                if (!carWashCancelflag)
+                                {
+                                    throw new WebServiceException("5003", "排他チェックエラー");
+                                }
+                                else
+                                {
+                                    carWashCancelflag = false;
+                                }
                             }
 
                             //予約ID採番
