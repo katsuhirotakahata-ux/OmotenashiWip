@@ -999,5 +999,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
         #endregion
+
+        #region お客様検索
+        /// <summary>
+        /// お客様検索
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="word"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSearchCstmrInfo(string target, string word)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.GetSearchCstmrInfo(cp, target, word);
+
+                //return Json(ret);
+                return PartialView("_SC9L30342", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+
+        }
+        #endregion
+
     }
 }

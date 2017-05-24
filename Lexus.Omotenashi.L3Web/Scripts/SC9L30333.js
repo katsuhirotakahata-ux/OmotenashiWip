@@ -59,6 +59,9 @@ var L30333Const
         DragMode: 'Move',
 
         _autoRefreshTimer: null,
+
+        // 検索顧客情報
+        SearchCustomerInfo: {},
     }
 
     //
@@ -832,6 +835,124 @@ var L30333Const
             });
         },
 
+        /**
+         * 検索ボタン　クリック処理
+         *
+         * @param {number} type - 検索対象　(1: 名前、2: 車番)
+         * @param {string} word - 検索条件
+         */
+        onclickSearch: function (type, word) {
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            //検索条件チェック
+            if (word != "") {
+                //テキストボックスに記述あり
+
+                //検索情報保持
+                L30333Biz.setSearchInfo(type, word);
+
+                $.when(
+                    //TODO: 検索処理
+                    L30333Biz.GetSearchVisitorData()
+                ).done(function (data) {
+
+                    //検索状態をタブに保存
+                    L30336.setSearch(word),
+                    /* 処理中パネル非表示 */
+                    L3Common.LoadComplete()
+
+                    // 検索結果に応じて処理を分岐する
+                    var element = $(data).find('.L30342-listRow');
+
+                    // 検索件数が1件の場合
+                    if (element.length == 1) {
+                        L30333Biz.SetSearchCustomerInfo(
+                            element.attr('data-rttid'),
+                            element.attr('data-chipno'),
+                            element.attr('data-floorcd'),
+                            element.attr('data-url'));
+
+                        L30333.lightChip();
+
+                    // 検索件数が2件以上の場合
+                    } else if (element.children().length >= 2) {
+
+                        $("body").append(data);
+
+                        L30342.openSearchDialog(
+                            "お客様検索エリア",
+                            function (cInfo) {
+
+                                L30333Biz.SetSearchCustomerInfo(
+                                    cInfo.rttid,
+                                    cInfo.chipNo,
+                                    cInfo.floorCd,
+                                    cInfo.url);
+
+                                L30333.lightChip();
+                            },
+                            function () {
+                                L30342Biz.closeSearchDlg();
+                                // 検索キャンセル
+                                if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                                    L30336Model.SearchClearCallBack();
+                                }
+                            });
+
+                    // 検索件数が0件、もしくはundefined
+                    } else {
+                        // 検索キャンセル
+                        if ($.isFunction(L30336Model.SearchClearCallBack)) {
+                            L30336Model.SearchClearCallBack();
+                        }
+                        L3Common.ErrDailog("対象はありません");
+                    }
+
+                }).fail(function () {
+                    //検索状態解除をタブに保存
+                    L30336.setSearchClear();
+                    /* 処理中パネル非表示 */
+                    L3Common.LoadComplete();
+                });
+
+            } else {
+                //TODO: 空白字処理確認
+                //テキストボックスに記述なし
+                L3Common.LoadComplete();
+            }
+        },
+
+        /**
+         * 検索取消ボタン　クリック処理
+         */
+        onclickSearchClear: function () {
+
+            //検索状態解除をタブに保存
+            L30336.setSearchClear()
+
+            // お客様チップの選択状態を解除
+            L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, false);
+
+            // 検索情報初期化
+            L30333Biz.clearSearchInfo();
+        },
+
+        /**
+         *  対象チップを走査し点灯する処理
+         */
+        lightChip: function () {
+            // 同じフロアの場合
+            if (L30333Model.Setting.Floor == L30333Model.SearchCustomerInfo.floorCd) {
+                L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, true);
+
+            //TODO: 別フロアの場合
+            } else {
+
+            }
+            
+        }
     }
 
 
@@ -1169,6 +1290,98 @@ var L30333Const
                 setTimeout(clearReserv, 60 * 1000);
             };
             clearReserv();
+        },
+
+        /**
+         * 検索情報保持
+         * @param {number} type - 検索対象(1: 名前,2: 車番)
+         * @param {string} word - 検索文字列
+         */
+        setSearchInfo: function (type, word) {
+
+            //検索情報
+            L30333Model.SearchInfo = {
+                //検索状況(検索文字列が空の場合はfalse)
+                status: (word) ? true : false,
+                //検索対象
+                target: type,
+                //検索文字列
+                word: word
+            }
+        },
+
+        /* 検索情報初期化 */
+        clearSearchInfo: function () {
+            //検索情報
+            L30333Model.SearchInfo = {
+                //検索状況
+                status: false,
+                //検索対象
+                target: '',
+                //検索文字列
+                word: ''
+            }
+        },
+
+        /**
+         * 検索顧客取得
+         */
+        GetSearchVisitorData: function () {
+
+            var dfd = $.Deferred();
+
+            //キャッシュ
+            var sInfo = L30333Model.SearchInfo; //検索情報
+
+            //検索結果取得
+            var p = L30333Biz.GetSearchCustomerData(sInfo);
+
+            p.done(function (response) {
+                //検索結果表示
+                if (response != "" && !L3Common.isNullOrEmpty(response)) {
+
+                    //正常終了
+                    dfd.resolve(response);
+                } else {
+                    //初期化
+                    L30333Biz.clearSearchInfo();        //検索情報
+                    //異常終了
+                    dfd.reject(response);
+                }
+            }).fail(function (response) {
+                //初期化
+                L30333Biz.clearSearchInfo();        //検索情報
+                //異常終了
+                dfd.reject(response);
+            });
+
+            return dfd.promise();
+        },
+
+        /**
+         * 検索結果取得
+         * @param {object} sInfo - 検索情報
+         */
+        GetSearchCustomerData: function (sInfo) {
+            var p = L3Common.getPartialView(L30333Model.Setting.Action.GET_SEARCH_CUSTOMER_DATA,
+                {
+                    target: sInfo.target,
+                    word: sInfo.word
+                });
+            p.fail(L30333.aJaxErr);
+            return p;
+        },
+
+        /**
+         *  検索結果格納
+         */
+        SetSearchCustomerInfo: function (rttId, chipNo, floorCd, url) {
+            L30333Model.SearchCustomerInfo = {
+                rttId: rttId, 
+                chipNo: chipNo, 
+                floorCd: floorCd, 
+                url: url
+            };
         }
 
     }
@@ -1611,5 +1824,8 @@ $(function () {
      * ADD: 北中　スクロール追加部分　END <=
      */
 
+    // 検索コールバック関数登録
+    L30336.setSearchCallBack(L30333.onclickSearch);
+    L30336.setSearchClearCallBack(L30333.onclickSearchClear);
 
 })

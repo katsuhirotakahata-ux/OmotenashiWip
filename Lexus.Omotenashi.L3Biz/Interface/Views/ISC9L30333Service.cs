@@ -223,5 +223,16 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <returns></returns>
         List<PrivateRoomReservInfo> GetPrivateRoomReserv(CommonParameter cp, string YoyakuCds);
         #endregion
+
+        #region お客様検索
+        /// <summary>
+        /// 顧客検索
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="target">検索種別</param>
+        /// <param name="word">検索入力</param>
+        /// <returns>検索結果情報</returns>
+        SC9L30342Model GetSearchCstmrInfo(CommonParameter cp, string target, string word);
+        #endregion
     }
 }

@@ -516,6 +516,32 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
         #endregion
 
+        #region お客様検索
+        /// <summary>
+        /// お客様検索
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="target">検索種別</param>
+        /// <param name="word">検索入力</param>
+        /// <returns>検索結果情報</returns>
+        public SC9L30342Model GetSearchCstmrInfo(CommonParameter cp, string target, string word)
+        {
+            var ret = new SC9L30342Model();
+            switch (target)
+            {
+                case "1":
+                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, word);
+                    break;
+                case "2":
+                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, word);
+                    break;
+                default:
+                    break;
+            }
+            return ret;
+        }
+        #endregion
+
         #endregion API呼び出し
 
         #region private method
