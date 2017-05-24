@@ -526,6 +526,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns>検索結果情報</returns>
         public SC9L30342Model GetSearchCstmrInfo(CommonParameter cp, string target, string word)
         {
+            Log.Trace(cp.TraceStart());
             var ret = new SC9L30342Model();
             switch (target)
             {
@@ -538,6 +539,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 default:
                     break;
             }
+            Log.Trace(cp.TraceProgress(string.Format("Count of CstmrInfo: {0}", ret.searchCustomers.Count)));
+            Log.Trace(cp.TraceEnd());
             return ret;
         }
         #endregion
