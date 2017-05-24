@@ -408,10 +408,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             continue;
                         }
 
-                        // 「サービス」又は「洗車来店」の予約がある場合に来店目的「洗車」が来た場合はエラーとする
-                        if ((yoteiRows.Any(p => p.Field<string>("CD_MOKUTEKI") == L2Constant.TVWL221MConst.CD_MOKUTEKI.Service) ||
-                             yoteiRows.Any(p => p.Field<string>("CD_MOKUTEKI") == L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashVisit) )&& 
-                             L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(cdmokuteki))
+                        // 「洗車」を実施する目的が存在する際に来店目的「洗車」が来た場合はエラーとする
+                        if (yoteiRows.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p.Field<string>("CD_MOKUTEKI"))) && 
+                            L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWash.Equals(cdmokuteki))
                         {
                             throw new WebServiceException("5003", "排他チェックエラー");
                         }
