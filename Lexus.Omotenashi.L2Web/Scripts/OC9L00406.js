@@ -288,9 +288,31 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         return str;
     };
 
-    // 初期日時自体が指定されてない場合は現在日時
+    var toDateString = function(date, isTimeUnspecified) {
+    
+        var year = dateTime.getFullYear();
+        var month = padLeft(dateTime.getMonth(), 2, '0');
+        var date = padLeft(dateTime.getDate(), 2, '0');
+        var hour = isTimeUnspecied ? Constants.UNSPECIFIED : padLeft(dateTime.getHours(), 2, '0');
+        var minute = isTimeUnspecied ? Constants.UNSPECIFIED : padLeft(dateTime.getMinutes(), 2, '0');
+
+        var result = [year,
+                    '/',
+                    month,
+                    '/',
+                    date,
+                    ' ',
+                    hour,
+                    ':',
+                    minute
+        ].join('');
+
+        return result;
+    };
+
+    // 初期日時自体が指定されてない場合は現在日付(時刻指定なし)
     if (!dateTime) {
-        dateTime = new Date();
+        dateTime = toDateString(new Date(), true);
     }
 
     // 分の刻み間隔が、0分～60の間にない場合は、15分刻みとする
@@ -304,16 +326,7 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
     if (Object.prototype.toString.call(dateTime) === Constants.DATE_TYPE_STRING) {
 
         // yyyy/MM/dd HH:mm 形式に変換
-        dateTime = [dateTime.getFullYear(),
-                    '/',
-                    padLeft(dateTime.getMonth(), 2, '0'),
-                    '/',
-                    padLeft(dateTime.getDate(), 2, '0'),
-                    ' ',
-                    padLeft(dateTime.getHours(), 2, '0'),
-                    ':',
-                    padLeft(dateTime.getMinutes(), 2, '0')
-        ].join('');
+        dateTime = toDateString(dateTime, false);
     }
 
     // 今日 (Date to String)
