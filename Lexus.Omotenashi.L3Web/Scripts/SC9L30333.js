@@ -1073,21 +1073,6 @@ var L30333Const
         },
 
         /**
-         * 戻り時間設定
-         * @param {number} rttId - 来店通知ID
-         * @param {Date} time - 戻り時間
-         */
-        setReturnTime: function (rttId, time) {
-            var p = L3Common.post(L30333Model.Setting.Action.SET_RETURN_TIME,
-                {
-                    rttId: rttId,
-                    time: time
-                })
-            p.fail(L30333.aJaxErr)
-            return p
-        },
-        
-        /**
          * 無料洗車情報取得
          * @param {number} id - 来店通知ID
          */

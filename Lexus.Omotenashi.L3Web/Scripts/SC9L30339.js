@@ -302,20 +302,19 @@ var SC9L30339;
          */
         convertDispDate: function (aDate, time, interval) {
 
-            var result;
-
+            var result
+            var date
             if (!L3Common.isNullOrEmpty(time) && (time != "")) {
 
-                var date = new Date(SC9L30339.convertDate(aDate, time));
-                date = SC9L30339.increaseNearTime(date, interval);
-                result = L3Common.formatDate(date, 'yyyy/MM/dd hh:mm');
+                date = new Date(SC9L30339.convertDate(aDate, time));
             }
             else
             {
-                result = SC9L30339.convertDate(aDate, time);
+                date = new Date()
             }
+            date = SC9L30339.increaseNearTime(date, interval);
 
-            return result;
+            return date;
         },
 
     }
