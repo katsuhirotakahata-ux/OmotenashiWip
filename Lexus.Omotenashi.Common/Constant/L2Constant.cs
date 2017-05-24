@@ -629,6 +629,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string Delete = "1";
             }
+
+            /// <summary>
+            /// 優先表示フラグ
+            /// </summary>
+            public static class FG_YUUSEN
+            {
+                /// <summary>
+                /// 優先しない
+                /// </summary>
+                public static readonly string NotPrioritize = "0";
+
+                /// <summary>
+                /// 優先する
+                /// </summary>
+                public static readonly string Prioritize = "1";
+            }
         }
 
         #endregion

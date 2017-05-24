@@ -84,5 +84,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("FG_ICON")]
         public string FgIcon { get; set; }
+
+        /// <summary>
+        /// グルーピングフラグ
+        /// </summary>
+        [Column("FG_GROUPING")]
+        public string FgGrouping { get; set; }
     }
 }
