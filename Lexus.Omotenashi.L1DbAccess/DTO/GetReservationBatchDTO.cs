@@ -681,6 +681,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("MJ_YOYKMEMO")]
         public string MJ_YOYKMEMO { get; set; }
 
+        /// <summary>
+        /// 実績ステータス
+        /// </summary>
+        [Column("CD_JISEKIST")]
+        public string CD_JISEKIST { get; set; }
+
+        /// <summary>
+        /// 引取実績ステータス
+        /// </summary>
+        [Column("H_CD_JISEKIST")]
+        public string H_CD_JISEKIST { get; set; }
+
+        /// <summary>
+        /// 納車実績ステータス
+        /// </summary>
+        [Column("N_CD_JISEKIST")]
+        public string N_CD_JISEKIST { get; set; }
+
         public Dictionary<string, string> GetDicKbkyayobiVal()
         {
             var dic = new Dictionary<string, string>();
