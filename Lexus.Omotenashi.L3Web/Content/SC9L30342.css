@@ -144,7 +144,7 @@
 .searchDlg #L30342-dialog-content table .name{ width: 220px; max-width: 220px;}
 .searchDlg #L30342-dialog-content table .number{ width: 310px; max-width: 310px;}
 .searchDlg #L30342-dialog-content table .purpose{ width: 200px; max-width: 200px;}
-.searchDlg #L30342-dialog-content table .listArea{ width: 250px; max-width: 250px;}
+.searchDlg #L30342-dialog-content table .listArea{ width: 250px; max-width: 250px; padding-right: 17px;}
 
 .Ellipsis {
     overflow: hidden;
