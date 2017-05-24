@@ -1,32 +1,27 @@
-﻿@model List<Lexus.Omotenashi.L0Biz.Models.FaceChipData>
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+<div id="FacePopup" class="FacePopup">
+            <div class="faceChipResetImg"></div>
 
-@if (Model != null)
+@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
 {
-  <div id="FacePopup" class="FacePopup">
-    <div class="faceChipResetImg"></div>
-    @foreach (var item in Model)
+    foreach (var item in Model.FaceAreaData.FaceChipList)
     {
-      <div class="faceChip faceChip-GroupList">
-        <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti"/>
-        <input type="hidden" id="GroupCd" value="@item.GroupCd" />
-        <input type="hidden" id="MjSkaoimg" value="@Url.Content(item.MjSkaoimg)" />
-        <div class="faceChipOverlay"></div>
-        <div class="faceChipImg">
-          <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+        <div class="faceChip">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+            <div class="faceChipOverlay"></div>
+            <div class="faceChipImg">
+                <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+            </div>
         </div>
-      </div>
     }
-    <script>
-      $(function() {
-        $("#headerArea, #mainArea").mousedown(function() {
+}
+<script>
+    $(function () {
+        $("#headerArea,#mainArea").mousedown(function () {
             $(".FacePopup").remove();
         });
-
-        // 顔グループリスト選択
-        $(".faceChip-GroupList").click(function () {
-          SetFaceGroupDispPriority($(this));
-        });
-      });
-    </script>
-  </div>
-}
+    });
+</script>
+</div>
