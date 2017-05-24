@@ -145,10 +145,10 @@ var L30342Const
             //DOM要素をキャッシュ
             var $elm = $(self).closest("tr");
             //各データをキャッシュ
-            var rttid  = $elm.attr("rttid");
-            var chipNo = $elm.attr("chipNo");
-            var floorCd = $elm.attr("floorCd");
-            var url  = $elm.attr("url");
+            var rttid  = $elm.data("rttid");
+            var chipNo = $elm.data("chipno");
+            var floorCd = $elm.data("floorcd");
+            var url  = $elm.data("url");
             callBackFnc(rttid, chipNo, floorCd, url);
             L30342Biz.closeSearchDlg();
         },

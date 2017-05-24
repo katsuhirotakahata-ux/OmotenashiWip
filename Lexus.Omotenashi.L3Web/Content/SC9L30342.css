@@ -141,10 +141,10 @@
 }
 
 .searchDlg #L30342-dialog-content table tr:nth-child(even) td{ background: #ebebeb;}
-.searchDlg #L30342-dialog-content table .name{ width: 270px; max-width: 270px;}
-.searchDlg #L30342-dialog-content table .number{ width: 360px; max-width: 360px;}
-.searchDlg #L30342-dialog-content table .purpose{ width: 250px; max-width: 250px;}
-.searchDlg #L30342-dialog-content table .listArea{ width: 300px; max-width: 300px;}
+.searchDlg #L30342-dialog-content table .name{ width: 220px; max-width: 220px;}
+.searchDlg #L30342-dialog-content table .number{ width: 310px; max-width: 310px;}
+.searchDlg #L30342-dialog-content table .purpose{ width: 200px; max-width: 200px;}
+.searchDlg #L30342-dialog-content table .listArea{ width: 250px; max-width: 250px;}
 
 .Ellipsis {
     overflow: hidden;

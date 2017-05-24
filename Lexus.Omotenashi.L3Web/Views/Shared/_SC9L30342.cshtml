@@ -1,8 +1,8 @@
 ﻿
-@model /* 検索APIのモデルを指定 */
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30342Model
 
 @{
-    ViewBag.Title = "_SC9L30341";
+    ViewBag.Title = "_SC9L30342";
 }
 
 <div id="L30342-dialog-content" class="L30342-hidden">
@@ -12,7 +12,7 @@
                 <th class="name">お名前</th>
                 <th class="number">車番</th>
                 <th class="purpose">来店目的</th>
-                <th class="area">エリア</th>
+                <th class="listArea">エリア</th>
             </tr>
         </thead>
         <tbody class="scrollBody">
@@ -20,11 +20,11 @@
             {
                 foreach (var item in @Model.searchCustomers)
                 {
-                    <tr data-rttid="@item.CdRtt" data-chipno ="@item.NoRchip" data-floorcd ="@item.CdTFloor" data-url ="@item.Url">
+                    <tr class="L30342-listRow" data-rttid="@item.CdRtt" data-chipno ="@item.NoRchip" data-floorcd ="@item.CdTFloor" data-url ="@item.Url">
                         <td class="name Ellipsis Ellipsis_name">@item.KjSiyo</td>
                         <td class="number Ellipsis Ellipsis_number">@item.MjNoToroku</td>
                         <td class="purpose Ellipsis Ellipsis_purpose">@item.MjUmokuteki</td>
-                        <td class="listArea Ellipsis Ellipsis_purpose">@item.MjAName</td>
+                        <td class="listArea Ellipsis Ellipsis_listArea">@item.MjAName</td>
                     </tr>
                 }
             }
