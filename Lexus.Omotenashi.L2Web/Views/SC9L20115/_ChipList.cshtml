@@ -227,40 +227,48 @@
               var pickUpTimeTitle = string.Empty;
               var pickUpTime = string.Empty;
               var resvMatiGaishutu = string.Empty;
+              var miraiYoyei = Model.GetFutureVisitInfo(item);
 
               switch (item.KbCtl)
               {
                 case "0":
-                @:<!-- 予約なしの場合 -->
-                resvContents = string.IsNullOrEmpty(item.MjUmokuteki) ? "予約なし" : item.MjUmokuteki;
-                resvContentsCss = "fCYellow";
-                break;
+                  @:<!-- 予約なしの場合 -->
+                  if (string.IsNullOrEmpty(miraiYoyei))
+                  {
+                    resvContents = string.IsNullOrEmpty(item.MjUmokuteki) ? "予約なし" : item.MjUmokuteki;
+                  }
+                  else
+                  {
+                    resvContents = miraiYoyei;
+                  }
+                  resvContentsCss = "fCYellow";
+                  break;
                 case "1":
-                @:<!-- 洗車来店の場合 -->
-                resvContents = item.MjUmokuteki;
-                resvContentsCss = "fCYellow";
-                break;
+                  @:<!-- 洗車来店の場合 -->
+                  resvContents = item.MjUmokuteki;
+                  resvContentsCss = "fCYellow";
+                  break;
                 default:
 
-                resvContents = item.MjUmokuteki;
-                resvState = item.MjKatudo;
+                  resvContents = item.MjUmokuteki;
+                  resvState = item.MjKatudo;
 
-                string[] cdMokutekiList = item.CdUmokutekiAll.Split(',');
-                if (cdMokutekiList != null && cdMokutekiList.Length > 0)
-                {
-                  @:<!-- 来店目的に「サービス」又は「P利用」が含まれる場合、引渡日時を表示する -->
-                  if (cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.Service) || cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking))
+                  string[] cdMokutekiList = item.CdUmokutekiAll.Split(',');
+                  if (cdMokutekiList != null && cdMokutekiList.Length > 0)
                   {
-                    pickUpTime = Model.GetHikitoriDateTime(item);
-                    if (!string.IsNullOrWhiteSpace(pickUpTime))
+                    @:<!-- 来店目的に「サービス」又は「P利用」が含まれる場合、引渡日時を表示する -->
+                    if (cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.Service) || cdMokutekiList.Contains(L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking))
                     {
-                      pickUpTimeTitle = "引渡:";
+                      pickUpTime = Model.GetHikitoriDateTime(item);
+                      if (!string.IsNullOrWhiteSpace(pickUpTime))
+                      {
+                        pickUpTimeTitle = "引渡:";
+                      }
                     }
                   }
-                }
-                break;
+                  break;
               }
-              
+
               @:<!-- 待ち外出区分を表示 -->
               if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut.Equals(item.KbUmatigaisyutu))
               {
