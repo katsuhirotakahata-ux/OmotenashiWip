@@ -206,115 +206,91 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (!string.IsNullOrEmpty(dto.KjSiyom))
             {
-                model.KjOkyakum = dto.KjSiyom;
+                model.KjOkyakum = TruncateString(dto.KjSiyom, 18, true);
             }
             else
             {
-                model.KjOkyakum = dto.KjOkyakum;
+                model.KjOkyakum = TruncateString(dto.KjOkyakum, 18, true);
             }
 
-            model.MjSyasyu = dto.MjSyasyu;
+            model.MjSyasyu = TruncateString(dto.MjSyasyu, 4);
             model.NoSeiri = dto.NoSeiri;
 
-            model.MjRtmokuteki = dto.MjRtmokuteki;
-
-            if (dto.KbUMatiGaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait)
+            if (!string.IsNullOrEmpty(dto.MjRtmokuteki))
             {
-                model.MjMatiGaisyutu = "待ち";
-            }
-            else if (dto.KbUMatiGaisyutu == L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut)
-            {
-                model.MjMatiGaisyutu = "外出";
+                model.MjRtmokuteki = TruncateString(dto.MjRtmokuteki, 16);
             }
             else
             {
-                model.MjMatiGaisyutu = "待ち・外出";
+                model.MjRtmokuteki = "予約なし";
             }
 
-            // 来店時間、戻り時間
             if (dto.DtKenti != DateTime.MinValue)
             {
-                model.MjRaiten = dto.DtKenti.ToString("HH:mm");
-            }
-            var dtModori = GetDateTime(dto.DdUmodori, dto.TmUmodori);
-            if (dtModori != DateTime.MinValue)
-            {
-                if (dto.DtKenti.Date == dtModori.Date)
-                {
-                    model.MjModori = dtModori.ToString("HH:mm");
-                }
-                else
-                {
-                    model.MjModori = dtModori.ToString("MM/dd HH:mm");
-                }
-            }
-
-            // 留意事項
-            if (!string.IsNullOrEmpty(dto.MjRyuui))
-            {
-                int cnt = 1;
-                foreach (var value in SplitCanma(dto.MjRyuui))
-                {
-                    switch (cnt)
-                    {
-                        case 1:
-                            model.MjRyuui1 = value;
-                            break;
-
-                        case 2:
-                            model.MjRyuui2 = value;
-                            break;
-
-                        case 3:
-                            model.MjRyuui3 = value;
-                            break;
-
-                        case 4:
-                            model.MjRyuui4 = value;
-                            break;
-                    }
-                    cnt++;
-                    if (cnt > 4)
-                    {
-                        break;
-                    }
-                }
-            }
-
-            // ご用命
-            if (!string.IsNullOrEmpty(dto.MjSntagyme))
-            {
-                int cnt = 1;
-                foreach (var value in SplitCanma(dto.MjSntagyme))
-                {
-                    switch (cnt)
-                    {
-                        case 1:
-                            model.MjGoyomei1 = value;
-                            break;
-
-                        case 2:
-                            model.MjGoyomei2 = value;
-                            break;
-
-                        case 3:
-                            model.MjGoyomei3 = value;
-                            break;
-
-                        case 4:
-                            model.MjGoyomei4 = value;
-                            break;
-                    }
-                    cnt++;
-                    if (cnt > 4)
-                    {
-                        break;
-                    }
-                }
+                model.MjRaitenDate = dto.DtKenti.ToString("M/d");
+                model.MjRaitenTime = dto.DtKenti.ToString("H:mm");
             }
 
             return new ReportDataSource("KeyTagLabel", list);
         }
+
+        /// <summary>
+        /// 半角判定で利用するエンコード
+        /// </summary>
+        static Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
+
+        /// <summary>
+        /// 半角か判定します。
+        /// </summary>
+        /// <param name="str">判定する文字列</param>
+        /// <returns>半角の場合はtrue</returns>
+        static private bool IsHankaku(string str)
+        {
+            int num = sjisEnc.GetByteCount(str);
+            return num == str.Length;
+        }
+
+        /// <summary>
+        /// 文字を指定した文字数で切り捨てます。
+        /// </summary>
+        /// <param name="orgString">元の文字列</param>
+        /// <param name="maxLength">半角の最大文字数</param>
+        /// <param name="ellipsis">省略記号を表示するか否か</param>
+        /// <returns></returns>
+        private string TruncateString(string orgString, int maxLength, bool ellipsis = false)
+        {
+            if (string.IsNullOrEmpty(orgString))
+            {
+                return string.Empty;
+            }
+
+            string s = string.Empty;
+            int len = 0;
+            int ellipsisSize = ellipsis ? 2 : 0;
+            for (int i = 0; i < orgString.Length; i++)
+            {
+                len += IsHankaku(orgString.Substring(i, 1)) ? 1 : 2;
+                if (len + ellipsisSize <= maxLength)
+                {
+                    // 省略記号を含めて収まる場合は文字追加
+                    s += orgString.Substring(i, 1);
+                }
+                if (len > maxLength)
+                {
+                    // 最大文字数を超えたので収まる文字列を戻す
+                    if (ellipsis)
+                    {
+                        return s + "…";
+                    }
+                    else
+                    {
+                        return s;
+                    }
+                }
+            }
+            return orgString;
+        }
+
 
         /// <summary>
         /// 年月日、時間の文字列から DateTime を取得します。
@@ -421,11 +397,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                   @"<DeviceInfo>
                         <OutputFormat>EMF</OutputFormat>
                         <PageWidth>53mm</PageWidth>
-                        <PageHeight>90mm</PageHeight>
-                        <MarginTop>1.5mm</MarginTop>
-                        <MarginLeft>1.5mm</MarginLeft>
-                        <MarginRight>1.5mm</MarginRight>
-                        <MarginBottom>1.5mm</MarginBottom>
+                        <PageHeight>29mm</PageHeight>
+                        <MarginTop>0mm</MarginTop>
+                        <MarginLeft>2.5mm</MarginLeft>
+                        <MarginRight>2.5mm</MarginRight>
+                        <MarginBottom>0mm</MarginBottom>
                     </DeviceInfo>";
 
                 Warning[] warnings;

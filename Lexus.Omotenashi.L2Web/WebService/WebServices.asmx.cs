@@ -1877,6 +1877,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {"TUTI", dto.CdRtt.ToString(CultureInfo.InvariantCulture)}
                         };
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", pushParam);
+
+                        // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                        l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), dto.CdRtt);
                     }
                 }
                 catch (WebServiceException wex)

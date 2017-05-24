@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public class L0DbAccessContext : BaseDbAccessContext
+    public partial class L0DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
         private IAtscLoginRepository _AtscLogin;

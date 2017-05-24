@@ -1175,10 +1175,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 ret.SetErrId(pushId);
 
             // 来店受付管理画面へ通知送信
-            // pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
-            // wPush = SendNotifyL2Common(pushId, funcId, cp, rtt);
-            // if (wPush.Result == PushNotify.ERR)
-            //     ret.SetErrId(pushId);
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_RAITEN;
+            wPush = SendNotifyL2Common(pushId, funcId, cp, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
 
             return ret;
         }

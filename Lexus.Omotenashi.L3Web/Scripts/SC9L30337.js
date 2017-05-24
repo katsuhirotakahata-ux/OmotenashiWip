@@ -474,12 +474,6 @@ var L30337Const;
 
                     // フラグ更新.
                     switch (aWarningType) {
-                        
-                        case L30337Const.WARNING_TYPE.C_COMPLETED:
-                            chip.data('check-completed', 'True');
-                            chip.attr('data-check-completed', 'True');
-                            break;
-
                         case L30337Const.WARNING_TYPE.C_DELAYED:
                             chip.data('check-delayed', 'True');
                             chip.attr('data-check-delayed', 'True');
@@ -491,6 +485,7 @@ var L30337Const;
                             break;
 
                         case L30337Const.WARNING_TYPE.C_COMPLETED_WATCH:
+                        case L30337Const.WARNING_TYPE.C_COMPLETED:
                             chip.data('check-completed', 'True');
                             chip.attr('data-check-completed', 'True');
                             chip.data('completed', 'True');

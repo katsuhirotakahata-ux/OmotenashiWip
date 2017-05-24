@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     reservation.KbUmatigaisyutu = string.Empty;
                 }
 
-                bool waitOutViewFlg = false;
+                bool waitOutViewFlg = true;
                 foreach (DataRow row in reservationData.Rows)
                 {
                     var detail = new SC9L00243ReservationDetail();
@@ -154,13 +154,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     detail.MjDaisyame = GetTableRowData(row, "MJ_DAISYAME");
 
                     // 待ち外出処理（商談、試乗、L利用以外実施）
-                    if (waitOutViewFlg == false &&
-                        !(detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity ||
-                        detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive ||
-                        detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge))
-                    {
-                        waitOutViewFlg = true;
-                    }
+                    //if (waitOutViewFlg == false &&
+                    //    (!(detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity ||
+                    //    detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.TestDrive ||
+                    //    detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseLounge))
+                    //{
+                    //    waitOutViewFlg = true;
+                    //}
 
                     if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.UseParking)
                     {

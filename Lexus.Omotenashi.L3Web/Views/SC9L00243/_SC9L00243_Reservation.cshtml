@@ -188,23 +188,17 @@
                 </tr>
                     }
                 }
-                if (Model.IsWaitOutView)
+                if (isMultiplePurpose)
                 {
-                    if (isMultiplePurpose)
-                    {
                 <tr>
                     <td colspan="2">＜待ち／外出＞</td>
                 </tr>
-                    }
-                @Html.Partial("_SC9L00243_ReservationOutWait", Model)
                 }
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model)
             }
             else
             {
-                <tr>
-                    <td class="column-box"></td>
-                    <td class="content-box"></td>
-                </tr>
+                @Html.Partial("_SC9L00243_ReservationOutWait", Model)
             }
         </table>
     </div>
