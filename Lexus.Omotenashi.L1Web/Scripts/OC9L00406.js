@@ -288,13 +288,13 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
         return str;
     };
 
-    var toDateString = function(date, isTimeUnspecified) {
+    var toDateString = function(dateTime, isTimeUnspecified) {
     
         var year = dateTime.getFullYear();
-        var month = padLeft(dateTime.getMonth(), 2, '0');
+        var month = padLeft(dateTime.getMonth() + 1, 2, '0');
         var date = padLeft(dateTime.getDate(), 2, '0');
-        var hour = isTimeUnspecied ? Constants.UNSPECIFIED : padLeft(dateTime.getHours(), 2, '0');
-        var minute = isTimeUnspecied ? Constants.UNSPECIFIED : padLeft(dateTime.getMinutes(), 2, '0');
+        var hour = isTimeUnspecified ? Constants.UNSPECIFIED : padLeft(dateTime.getHours(), 2, '0');
+        var minute = isTimeUnspecified ? Constants.UNSPECIFIED : padLeft(dateTime.getMinutes(), 2, '0');
 
         var result = [year,
                     '/',
@@ -381,11 +381,11 @@ var initDatetimeDrumrollWithUnspecified = function (id, dateTime, interval, date
     //日付 yyyymmdd
     var frs_day = initYMD;
     //時間 0-23
-    var frs_hour = initDate.getHours();
+    var frs_hour = initDateMatch[Constants.HOUR] == Constants.UNSPECIFIED ? Constants.UNSPECIFIED_INDEX : parseInt(initDateMatch[Constants.HOUR]);
     //分の刻み 1-60
     var srk_min = interval;
     //分の処置マス目 1-(60/srk_min)
-    var frs_min = 1 + Math.floor(initDate.getMinutes() / interval);
+    var frs_min = 1 + Math.floor((initDateMatch[Constants.MINUTE] == Constants.UNSPECIFIED ? 60 : parseInt(initDateMatch[Constants.MINUTE])) / interval);
 
     //ドラム内容設定
     var liDay = '';

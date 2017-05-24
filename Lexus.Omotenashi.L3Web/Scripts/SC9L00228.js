@@ -1184,8 +1184,9 @@ SC9L00228.getCommonPurposeData = function() {
  * @param {string} id - 対象のID
  * @param {string} date - 日付(yyyyMMdd)
  * @param {string} time - 時間(HHmm)
+ * @param {string} requiredTime - 時刻指定必須 自由:0 必須:1 
  */
-SC9L00228.setDatetimeDrumroll = function(id, date, time) {
+SC9L00228.setDatetimeDrumroll = function (id, date, time, requiredTime) {
   var datetime = '';
   if (date && date.length >= 8) {
     datetime = date.substr(0, 4) + '/' + date.substr(4, 2) + '/' + date.substr(6, 2);
@@ -1194,7 +1195,11 @@ SC9L00228.setDatetimeDrumroll = function(id, date, time) {
     }
   }
   if ($('#' + id).is(':visible')) {
-    initDatetimeDrumroll(id, datetime, SC9L00228.timeInterval);
+    if (requiredTime == '1') {
+      initDatetimeDrumroll(id, datetime, SC9L00228.timeInterval);
+    } else {
+      initDatetimeDrumrollWithUnspecified(id, datetime, SC9L00228.timeInterval);
+    }
   }
 };
 
@@ -1204,8 +1209,13 @@ SC9L00228.setDatetimeDrumroll = function(id, date, time) {
  * @param {string} date - 日付(yyyyMMdd)
  * @param {string} time - 時間(HHmm)
  */
-SC9L00228.setReturnDateTime = function(purposeClass, date, time) {
-  SC9L00228.setDatetimeDrumroll(purposeClass + '-returntime-ctrl', date, time);
+SC9L00228.setReturnDateTime = function (purposeClass, date, time) {
+  // 日付があって、時間がない場合
+  var ltime = time;
+  if (date && !ltime) {
+    ltime = '----';
+  }
+  SC9L00228.setDatetimeDrumroll(purposeClass + '-returntime-ctrl', date, ltime, '0');
 };
 
 /**
@@ -2291,7 +2301,7 @@ SC9L00228.puseDataExists = false;
  * P利用のデータを消去します。
  */
 SC9L00228.clearPurposeDataPuse = function() {
-  SC9L00228.setDatetimeDrumroll('pusereturntime-ctrl', '', '');
+  SC9L00228.setDatetimeDrumroll('pusereturntime-ctrl', '', '', '1');
   if (SC9L00228.rttCd > 0) {
       SC9L00228.setMatiGaisyutu(SC9L00228.PUSE_CLASS, SC9L00228.matiGaisyutu);
     SC9L00228.setReturnDateTime(SC9L00228.PUSE_CLASS, SC9L00228.modoriDd, SC9L00228.modoriTm);
@@ -2304,7 +2314,7 @@ SC9L00228.clearPurposeDataPuse = function() {
  * @param {Object} data - P利用データ
  */
 SC9L00228.setPurposeDataPuse = function(data) {
-  SC9L00228.setDatetimeDrumroll('pusereturntime-ctrl', data.DdPModori, data.TmPModori);
+  SC9L00228.setDatetimeDrumroll('pusereturntime-ctrl', data.DdPModori, data.TmPModori, '1');
   if (SC9L00228.rttCd > 0) {
       SC9L00228.matiGaisyutu = data.KbMatigaisyutu;
       SC9L00228.setMatiGaisyutu(SC9L00228.PUSE_CLASS, data.KbMatigaisyutu);

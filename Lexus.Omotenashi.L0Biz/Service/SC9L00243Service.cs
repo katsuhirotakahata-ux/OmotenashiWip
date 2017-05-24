@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using System.Linq;
+using Lexus.Omotenashi.L0Biz.Models.VehicleCondition;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -27,6 +28,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+        #endregion
+
+        #region 定数
+        /// <summary>
+        /// 指定時間なし表記
+        /// </summary>
+        private static readonly string NO_TIME = "--:--";
         #endregion
 
         /// <summary>
@@ -69,19 +77,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 外出の場合、戻り時間取得
                 string ddUmodori = GetTableData(notifyVisitData, "DD_UMODORI");
                 string tmUmodori = GetTableData(notifyVisitData, "TM_UMODORI");
-                if (!string.IsNullOrWhiteSpace(ddUmodori) && !string.IsNullOrWhiteSpace(tmUmodori))
+                if (!string.IsNullOrWhiteSpace(ddUmodori))
                 {
                     string dtYoyaku = GetTableData(notifyVisitData, "DT_YOYAKU");
                     if (dtYoyaku == ddUmodori)
                     {
-                        // 予約日（現在日）と引き取り予定日が同じ場合、時刻のみ表示
-                        reservation.DtUmodori = tmUmodori.Substring(0, 2) + ":" + tmUmodori.Substring(2, 2);
+                        if (!string.IsNullOrWhiteSpace(tmUmodori))
+                        {
+                            // 予約日（現在日）と引き取り予定日が同じ場合、時刻のみ表示
+                            reservation.DtUmodori = tmUmodori.Substring(0, 2) + ":" + tmUmodori.Substring(2, 2);
+                        }
+                        else
+                        {
+                            reservation.DtUmodori = NO_TIME;
+                        }
                     }
                     else
                     {
-                        // 予約日（現在日）と引き取り予定日が異なる場合、日付と時刻を表示
-                        var dtUmodori = DateTime.ParseExact(ddUmodori + tmUmodori, "yyyyMMddHHmm", null);
-                        reservation.DtUmodori = dtUmodori.ToString("MM/dd HH:mm");
+                        if (!string.IsNullOrWhiteSpace(tmUmodori))
+                        {
+                            // 予約日（現在日）と引き取り予定日が異なる場合、日付と時刻を表示
+                            var dtUmodori = DateTime.ParseExact(ddUmodori + tmUmodori, "yyyyMMddHHmm", null);
+                            reservation.DtUmodori = dtUmodori.ToString("MM/dd HH:mm");
+                        }
+                        else
+                        {
+                            reservation.DtUmodori = ddUmodori.Substring(4, 2) + "/" + ddUmodori.Substring(6, 2) + " " + NO_TIME;
+                        }
                     }
                 }
             }
@@ -220,7 +242,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         }
 
                         reservation.WorkSequence = this.ServiceContext.VehicleConditionService.GetWorkSequence(kaisyaCd, tenpoCd, rttCd, detail.CdUmokuteki);
-
                     }
                     else if (detail.CdUmokuteki == L2Constant.TVWL221MConst.CD_MOKUTEKI.Opportunity)
                     {

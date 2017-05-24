@@ -50,6 +50,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public const string MSG_ID_FAILED_WASH_PLAN_LINK = "MSG00228001";
 
+        /// <summary>
+        /// 外出時時間指定なし
+        /// </summary>
+        public const string OUT_NO_TIME = "----";
+
         #endregion
 
         #region 公開関数
@@ -349,7 +354,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         kbMatigaisyutu = purpose.KbMatigaisyutu;
                         ddModori = purpose.DdModori;
-                        tmModori = purpose.TmModori;
+                        if (!OUT_NO_TIME.Equals(purpose.TmModori))
+                        {
+                            tmModori = purpose.TmModori;
+                        }
                         // 受付完了時には、PUSH通知を飛ばす
                         if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(dto.CdUkest))
                         {
