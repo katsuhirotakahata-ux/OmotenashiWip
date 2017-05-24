@@ -341,63 +341,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
         }
-
-
-        /// <summary>
-        /// 来店目的情報をViewから取得する
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdVcl">車両ID</param>
-        /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
-        /// <returns>来店目的情報</returns>
-        public List<VisitPurposeModel> GetVisitPurposeDataFromView(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
-        {
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("{0} Begin. Param:([cdKaisya:{1}], [cdTenpo:{2}], [cdVcl:{3}], [cdCstmr:{4}], [dtRaiten:{5}])",
-                MethodBase.GetCurrentMethod().Name, cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten));
-
-            // 引数チェック
-            if (string.IsNullOrWhiteSpace(cdKaisya))
-            {
-                Log.Error(string.Format("{0} End. Invalid value of argument [cdKaisya]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                throw new ArgumentException("Invalid value of argument [cdKaisya]");
-            }
-            if (string.IsNullOrWhiteSpace(cdTenpo))
-            {
-                Log.Error(string.Format("{0} End. Invalid value of argument [cdTenpo]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                throw new ArgumentException("Invalid value of argument [cdTenpo]");
-            }
-            if (cdVcl == 0)
-            {
-                Log.Error(string.Format("{0} End. Invalid value of argument [cdVcl]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                throw new ArgumentException("Invalid value of argument [cdVcl]");
-            }
-            if (cdCstmr == 0)
-            {
-                Log.Error(string.Format("{0} End. Invalid value of argument [cdCstmr]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                throw new ArgumentException("Invalid value of argument [cdCstmr]");
-            }
-            if (string.IsNullOrWhiteSpace(dtRaiten))
-            {
-                Log.Error(string.Format("{0} End. Invalid value of argument [dtRaiten]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                throw new ArgumentException("Invalid value of argument [dtRaiten]");
-            }
-
-            DataTable dt = DbContext.VisitPurposeInfo.GetVisitPurposeDataFromView(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
-
-            List<VisitPurposeModel> model = new List<VisitPurposeModel>();
-            if (dt == null || dt.Rows.Count == 0)
-            {
-                Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-                return model;
-            }
-
-            CommonUtil.SetDTOListValueFromDataTable(model, dt);
-            Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
-            return model;
-        }
         #endregion
 
         #region 非公開関数

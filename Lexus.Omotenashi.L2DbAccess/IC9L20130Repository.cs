@@ -70,7 +70,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , MJ_SSKAOIMG");
             sql.AppendLine("  , KB_SAKUJYO");
             sql.AppendLine("  , CD_GROUP");
-            sql.AppendLine("  , FG_YUUSEN");
             sql.AppendLine(")");
             sql.AppendLine("VALUES (");
             sql.AppendLine("  :CD_KAOTUTI");
@@ -91,7 +90,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , :MJ_SSKAOIMG");
             sql.AppendLine("  , :KB_SAKUJYO");
             sql.AppendLine("  , :CD_GROUP");
-            sql.AppendLine("  , :FG_YUUSEN");
             sql.AppendLine(")");
 
             command.CommandText = sql.ToString();
@@ -113,7 +111,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_GROUP", GroupId);
-            command.Add(":FG_YUUSEN", L2Constant.TVWL226TConst.FG_YUUSEN.NotPrioritize);
 
             this.ExecuteNonQuery(command);
 

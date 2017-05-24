@@ -614,22 +614,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" WITH KAOTUTI AS ( ");
-                sql.AppendLine("     SELECT T1.CD_KAOTUTI ");
-                sql.AppendLine("          , T1.CD_KAOTOROKU ");
-                sql.AppendLine("          , T1.MJ_SSKAOIMG ");
-                sql.AppendLine("          , T1.MJ_SKAOIMG ");
-                sql.AppendLine("          , T1.MJ_LKAOIMG ");
-                sql.AppendLine("          , T1.KB_ZYOUTAI ");
-                sql.AppendLine("          , T1.DT_KAOTUTI ");
-                sql.AppendLine("          , T1.CD_GROUP ");
-                sql.AppendLine("          , CASE WHEN T2.NO_COUNT > 1 THEN '1' ");
-                sql.AppendLine("                 ELSE '0' ");
-                sql.AppendLine("            END AS FG_GROUPING ");
+                sql.AppendLine("     SELECT T1.* ");
                 sql.AppendLine("       FROM TVWL226T T1 ");
                 sql.AppendLine("      INNER JOIN ( ");
                 sql.AppendLine("             SELECT CD_KAOTUTI ");
-                sql.AppendLine("                  , RANK() OVER(PARTITION BY CD_GROUP ORDER BY CASE WHEN FG_YUUSEN = '1' THEN 1 ELSE 0 END DESC, DT_KAOTUTI DESC, CD_KAOTUTI DESC) AS SORT_ODR ");
-                sql.AppendLine("                  , COUNT(*) OVER(PARTITION BY CD_GROUP) AS NO_COUNT ");
+                sql.AppendLine("                  , RANK() OVER(PARTITION BY CD_GROUP ORDER BY DT_KAOTUTI DESC, CD_KAOTUTI DESC) AS SORT_ODR ");
                 sql.AppendLine("               FROM TVWL226T ");
                 sql.AppendLine("              WHERE CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("                AND CD_TENPO = :CD_TENPO ");
@@ -648,9 +637,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.KB_ZYOUTAI ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_GROUP ");
-                sql.AppendLine("      , T1.FG_GROUPING ");
                 sql.AppendLine("   FROM KAOTUTI T1 ");
-                sql.AppendLine("  WHERE NOT EXISTS ( ");
+                sql.AppendLine("  WHERE NOT EXISTS (  ");
                 sql.AppendLine("     SELECT * ");
                 sql.AppendLine("       FROM TVWL225T T3 ");
                 sql.AppendLine("      INNER JOIN TVWL227T T4 ");
@@ -1027,144 +1015,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
             }
 
-            return ret;
-        }
-
-        /// <summary>
-        /// 顔グループを取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="cdGroup">グループID</param>
-        /// <returns>顔情報</returns>
-        public DataTable GetFaceInfoListByGroupId(string kaisyaCd, string tenpoCd, string cdGroup)
-        {
-            DataTable dt = new DataTable();
-
-            using (DbCommand command = this.Connection.CreateCommand())
-            {
-                // SQL構築
-                StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" SELECT *  ");
-                sql.AppendLine("   FROM ( ");
-                sql.AppendLine("     SELECT T1.CD_KAOTUTI ");
-                sql.AppendLine("          , T1.MJ_SKAOIMG ");
-                sql.AppendLine("          , T1.MJ_LKAOIMG ");
-                sql.AppendLine("          , T1.DT_KAOTUTI ");
-                sql.AppendLine("          , T1.CD_GROUP ");
-                sql.AppendLine("          , T1.CD_KCAMERA ");
-                sql.AppendLine("       FROM TVWL226T T1 ");
-                sql.AppendLine("      WHERE T1.CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("        AND T1.CD_TENPO = :CD_TENPO ");
-                sql.AppendLine("        AND DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
-                sql.AppendLine("        AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
-                sql.AppendLine("        AND T1.CD_GROUP = :CD_GROUP ");
-                sql.AppendLine("      ORDER BY T1.DT_KAOTUTI DESC ");
-                sql.AppendLine("             , T1.CD_KAOTUTI ");
-                sql.AppendLine("  ) WHERE ROWNUM <= 5 ");
-
-                command.CommandText = sql.ToString();
-
-                // パラメータ構築
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                command.Add(":DT_KAOTUTI_ST", DateTime.Today);
-                command.Add(":DT_KAOTUTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
-                command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
-                command.Add(":CD_GROUP", cdGroup);
-
-                this.Fill(dt, command);
-            }
-            return dt;
-        }
-
-        /// <summary>
-        /// 対象のグループの顔画像優先表示設定を解除する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="cdGroup">グループID</param>
-        /// <returns></returns>
-        public int ClearPrioritySetting(string kaisyaCd, string tenpoCd, decimal cdGroup)
-        {
-            var ret = 0;
-            try
-            {
-                using (DbCommand command = this.Connection.CreateCommand())
-                {
-                    // SQL構築
-                    var sql = new StringBuilder();
-                    sql.AppendLine(" UPDATE TVWL226T T1 ");
-                    sql.AppendLine("    SET T1.FG_YUUSEN = :FG_YUUSEN_0 ");
-                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
-                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
-                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
-                    sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
-                    sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
-                    sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
-                    sql.AppendLine("    AND T1.CD_GROUP = :CD_GROUP ");
-                    sql.AppendLine("    AND T1.FG_YUUSEN = :FG_YUUSEN_1 ");
-
-                    command.CommandText = sql.ToString();
-
-                    // パラメータ構築
-                    command.Add(":FG_YUUSEN_0", L2Constant.TVWL226TConst.FG_YUUSEN.NotPrioritize);
-                    command.Add(":CD_KSNSYA", this.UserId);
-                    command.Add(":CD_KSNKINO", this.ProgramId);
-                    command.Add(":CD_KAISYA", kaisyaCd);
-                    command.Add(":CD_TENPO", tenpoCd);
-                    command.Add(":DT_KAOTUTI_ST", DateTime.Today);
-                    command.Add(":DT_KAOTUTI_ED", DateTime.Today.AddDays(1).AddSeconds(-1));
-                    command.Add(":CD_GROUP", cdGroup);
-                    command.Add(":FG_YUUSEN_1", L2Constant.TVWL226TConst.FG_YUUSEN.Prioritize);
-
-                    ret = this.ExecuteNonQuery(command);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException("TVWL226T Update Error", ex);
-            }
-            return ret;
-        }
-
-        /// <summary>
-        /// 顔画像優先表示設定を更新
-        /// </summary>
-        /// <param name="cdKaotuti">顔通知ID</param>
-        /// <param name="fgYuusen">優先表示フラグ</param>
-        /// <returns></returns>
-        public int SetPrioritySetting(decimal cdKaotuti, string fgYuusen)
-        {
-            var ret = 0;
-            try
-            {
-                using (DbCommand command = this.Connection.CreateCommand())
-                {
-                    // SQL構築
-                    var sql = new StringBuilder();
-                    sql.AppendLine(" UPDATE TVWL226T T1 ");
-                    sql.AppendLine("    SET T1.FG_YUUSEN = :FG_YUUSEN ");
-                    sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
-                    sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
-                    sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
-                    sql.AppendLine("  WHERE T1.CD_KAOTUTI = :CD_KAOTUTI ");
-
-                    command.CommandText = sql.ToString();
-
-                    // パラメータ構築
-                    command.Add(":FG_YUUSEN", fgYuusen);
-                    command.Add(":CD_KSNSYA", this.UserId);
-                    command.Add(":CD_KSNKINO", this.ProgramId);
-                    command.Add(":CD_KAOTUTI", cdKaotuti);
-
-                    ret = this.ExecuteNonQuery(command);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException("TVWL226T Update Error", ex);
-            }
             return ret;
         }
 

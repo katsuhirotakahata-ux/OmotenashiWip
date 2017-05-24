@@ -1518,8 +1518,7 @@ andon */
 }
 
 #FacePopup {
-  min-width: 250px;
-  z-index: 20;
+    min-width:250px;
 }
 
     #FacePopup .faceChip {
@@ -1556,14 +1555,16 @@ andon */
     padding-right: 10px;
 }
 
-.faceChipGrpImg{
+
+
+.faceChipBookImg{
     position: absolute;
     bottom: 0px;
     right: 0px;
-    width: 40px;
-    height: 40px;
-    background-image:url("../Image/Common/featuresListIcon.png");
-    background-size:40px 40px;
+    width: 50px;
+    height: 43px;
+    background-image:url("../Image/Common/Facebook.png");
+    background-size:50px 43px;
     z-index: 500;
     cursor:pointer;
 }
