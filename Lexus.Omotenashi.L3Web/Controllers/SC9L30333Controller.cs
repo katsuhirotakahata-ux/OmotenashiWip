@@ -578,11 +578,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     // 戻り時間登録
                     if (isValidDate)
                     {
-                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, outDate, outTime);
+                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, retDate.ToString("yyyyMMdd"), retDate.ToString("HHmm"));
                     }
                     else
                     {
-                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, outDate, null);
+                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, null, null);
                     }
 
                     if (ScClear)

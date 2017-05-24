@@ -238,10 +238,10 @@ var SC9L30339;
          */
         getUnSelectDateTimeValue: function () {
 
-            //var dtUModori = $(".ans input[type='hidden']").val();
+            var dtUModori = $(".ans input[type='hidden']").val();
 
-            var date = new Date();
-            var formattedDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+            var formattedDate = dtUModori.split(' ')[0]
+            var formattedTime = dtUModori.split(' ')[1]
 
             var obj = {
                 /**
@@ -251,7 +251,7 @@ var SC9L30339;
                 /**
                   * 来店通知ID
                   */
-                tm: "--:--",
+                tm: formattedTime,
             }
 
             return obj;
@@ -268,9 +268,9 @@ var SC9L30339;
             var day
 
             if (!L3Common.isNullOrEmpty(date) && (date != '')) {
-                year = date.substr(0, 4)
-                month = date.substr(4, 2)
-                day = date.substr(6, 2)
+                year = date.toString().substr(0, 4)
+                month = date.toString().substr(4, 2)
+                day = date.toString().substr(6, 2)
             }
             else {
                 var d = new Date()
@@ -283,8 +283,8 @@ var SC9L30339;
             var minutes;
 
             if (!L3Common.isNullOrEmpty(time) && (time != "")) {
-                hour = time.substr(0, 2);
-                minutes = time.substr(2, 2);
+                hour = time.toString().substr(0, 2);
+                minutes = time.toString().substr(2, 2);
             }
             else {
                 hour = "--";
