@@ -17,5 +17,21 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>詳細画面共通ヘッダ情報</returns>
         OC9L00229Model LoadDetailCommonHeaderInfo(decimal? yoyakuCd, decimal? rttCd, decimal? vclCd, decimal? cstmrCd, string tenpoCd);
+
+        /// <summary>
+        /// おもてなし_顧客基本と来店通知のお客さま名漢字を更新します
+        /// </summary>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kjOkyakum">お客さま名漢字</param>
+        /// <returns>処理結果</returns>
+        string UpdateKjOkyakum(decimal cstmrCd, decimal rttCd, string kjOkyakum);
+
+        /// <summary>
+        /// 来店状態を取得する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店状態("0":来店受付 "1":来店中 "9":その他)</returns>
+        string GetRaitenStatus(decimal cdRtt);
     }
 }

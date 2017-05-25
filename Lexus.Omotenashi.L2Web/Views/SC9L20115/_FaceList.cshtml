@@ -32,61 +32,93 @@
     });
 
     // 顔画像チップ複数選択対応
-    $("div.faceAuthentication").multisortable({
-      items: "div.faceDragChip, div.AvatarDragChip",
+    $("#DragChipArea").multisortable({
+      items: "div.faceDragChip, div.AvatarDragChip, div.purposeChip",
       selectedClass: "dragChipSelected",
       click: function(e, item) {
-        var cdKaotuti;
-        if ($(item).hasClass("addCompanion")) {
-          cdKaotuti = $(item).data("cdkaotuti");
+        var index;
+        if ($(item).hasClass("purposeChip")) {
+          // 来店目的選択の場合
+          var cdMokuteki = $(item).data("cdmokuteki");
+          if (item.hasClass("dragChipSelected")) {
+            selectVisitPurposeList.push(cdMokuteki);
+          } else {
+            index = selectVisitPurposeList.indexOf(cdMokuteki);
+            selectVisitPurposeList.splice(index, 1);
+          }
         } else {
-          cdKaotuti = $("#KaoTutiId", item).val();
-        }
+          // 顔画像選択の場合
+          var cdKaotuti;
+          if ($(item).hasClass("addCompanion")) {
+            cdKaotuti = $(item).data("cdkaotuti");
+          } else {
+            cdKaotuti = $("#KaoTutiId", item).val();
+          }
 
-        if (item.hasClass("dragChipSelected")) {
-          selectFaceChipList.push(cdKaotuti);
-        } else {
-          var index = selectFaceChipList.indexOf(cdKaotuti);
-          selectFaceChipList.splice(index, 1);
+          if (item.hasClass("dragChipSelected")) {
+            selectFaceChipList.push(cdKaotuti);
+          } else {
+            index = selectFaceChipList.indexOf(cdKaotuti);
+            selectFaceChipList.splice(index, 1);
+          }
         }
       }
     });
 
     //顧客チップdraggableイベント
-    $("div.faceDragChip, div.AvatarDragChip").draggable({
-      helper: "clone",
+    $("div.faceDragChip, div.AvatarDragChip, div.purposeChip").draggable({
       containment: "document",
       delay: 100,
       scroll: false,
       helper: function(event, ui) {
-        var selectFaceChipCount = 0;
-        var selectCompanionCount = 0;
-
+        // ﾄﾞﾗｯｸﾞ対象のチップが選択状態でない場合
         if (!$(this).hasClass("dragChipSelected")) {
           $(this).addClass("dragChipSelected");
-          var cdKaotuti;
-          if ($(this).hasClass("addCompanion")) {
-            cdKaotuti = $(this).data("cdkaotuti");
+          if ($(this).hasClass("purposeChip")) {
+            // 来店目的選択の場合
+            var cdMokuteki = $(this).data("cdmokuteki");
+            selectVisitPurposeList.push(cdMokuteki);
           } else {
-            cdKaotuti = $("#KaoTutiId", this).val();
+            // 顔画像選択の場合
+            var cdKaotuti;
+            if ($(this).hasClass("addCompanion")) {
+              cdKaotuti = $(this).data("cdkaotuti");
+            } else {
+              cdKaotuti = $("#KaoTutiId", this).val();
+            }
+            selectFaceChipList.push(cdKaotuti);
           }
-          selectFaceChipList.push(cdKaotuti);
         }
 
-        $(".dragChipSelected").each(function() {
+        // 各チップの選択数
+        var selectFaceChipCount = $(".faceChip.dragChipSelected").length;
+        var selectCompanionCount = $(".addCompanion.dragChipSelected").length;
+        var selectVisitPurposeCount = $(".purposeChip.dragChipSelected").length;
 
-          if ($(this).hasClass("faceChip")) {
-            selectFaceChipCount = selectFaceChipCount + 1;
+        // ﾄﾞﾗｯｸﾞ用のタグを生成
+        var faceWidth = (selectFaceChipCount * 130) + (selectCompanionCount * 130);
+        var parWidth = (selectVisitPurposeCount * 133);
+        var width = faceWidth;
+        if (parWidth > faceWidth) {
+          width = parWidth;
+        }
+
+        var dragChips = $('<div>').attr('id', 'dragChips');
+        if (selectFaceChipCount > 0 || selectCompanionCount > 0) {
+          var dragFaceChips = $('<div>').attr('id', 'dragFaceChips').append($(".faceChip.dragChipSelected").clone()).append($(".addCompanion.dragChipSelected").clone()).css('width', width + 'px');
+
+          if (selectFaceChipCount > 0) {
+            dragFaceChips.css('min-height', '145px');
           }
+          dragChips.append(dragFaceChips);
+        }
 
-          if ($(this).hasClass("addCompanion")) {
-            selectCompanionCount = selectCompanionCount + 1;
-          }
+        if (selectVisitPurposeCount > 0) {
+          var dragPurposeChips = $('<div>').attr('id', 'dragPurposeChips').append($(".purposeChip.dragChipSelected").clone()).css('width', width + 'px');
+          dragChips.append(dragPurposeChips);
+        }
 
-        });
-
-        var width = (selectFaceChipCount * 130) + (selectCompanionCount * 88);
-        return $('<div>').attr('id', 'dragChips').append($(".dragChipSelected").clone()).css('width', width + 'px');
+        return dragChips;
       },
       start: function(event, ui) {
         isOperation = true;

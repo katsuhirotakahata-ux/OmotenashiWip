@@ -232,6 +232,16 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("             ELSE '2' ");
                 sql.AppendLine("        END AS KB_CTL ");
                 sql.AppendLine("      , T1.MJ_WTANTO ");
+                sql.AppendLine("      , T1.CD_TFLOOR ");
+                sql.AppendLine("      , T1.CD_TAREA ");
+                sql.AppendLine("      , T1.MJ_SNTAGYME ");
+                sql.AppendLine("      , T1.KJ_DRIKUSIM ");
+                sql.AppendLine("      , T1.KB_DNOSYASYU ");
+                sql.AppendLine("      , T1.CD_DNOGYOTAI ");
+                sql.AppendLine("      , T1.CD_DNOGYOTAID ");
+                sql.AppendLine("      , T1.NO_DNOSEIRI ");
+                sql.AppendLine("      , T1.MJ_DAISYAME ");
+                sql.AppendLine("      , T1.KB_DAISYA ");
                 sql.AppendLine("   FROM RAITEN T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL201M T2 ");
                 sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
