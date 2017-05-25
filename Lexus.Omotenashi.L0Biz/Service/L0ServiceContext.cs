@@ -58,6 +58,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ITransferOfService _TransferOfService;
         private ISyameiService _SyameiService;
         private IVisitPurposeInfoService _VisitPurposeInfo;
+        private IMemoService _MemoService;
+        private IKeyTagLabelService _KeyTagLabelService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -412,6 +414,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IVisitPurposeInfoService VisitPurposeInfo
         {
             get { return _VisitPurposeInfo ?? (_VisitPurposeInfo = new VisitPurposeInfoService(this)); }
+        }
+
+        /// <summary>
+        /// メモ情報更新サービスを取得する
+        /// </summary>
+        public IMemoService MemoService
+        {
+            get { return _MemoService ?? (_MemoService = new MemoService(this)); }
+        }
+
+        /// <summary>
+        /// 鍵ラベル印刷サービスを取得する
+        /// </summary>
+        public IKeyTagLabelService KeyTagLabelService
+        {
+            get { return _KeyTagLabelService ?? (_KeyTagLabelService = new KeyTagLabelService(this)); }
         }
         #endregion
     }

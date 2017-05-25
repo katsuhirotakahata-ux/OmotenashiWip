@@ -445,7 +445,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 排他チェック
                     if (!KaoHimodukeExclusiveCheck(item.CdKaotuti))
                     {
-                        Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                        Log.Info(string.Format("{0} End. This cdKaotuti {1} is an error in exclusion check. elapsed:{2:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, item.CdKaotuti, watch.Elapsed));
                         throw new ApplicationException(ResultCode.ExclusiveError);
                     }
                 }
@@ -481,12 +481,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔通知履歴を更新
             foreach (var id in KaoDelList)
             {
-                this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                var groupCd = befRaitenList.FirstOrDefault(p => p.CdKaotuti == id).GroupCd;
+
+                if (aftRaitenList.Any(p => p.GroupCd == groupCd))
+                {
+                    // 紐付解除された顔画像と同一グループIDの顔画像が紐づいている場合
+                    this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.SameGroupProcessed);
+                }
+                else
+                {
+                    // 紐付解除された顔画像と同一グループIDの顔画像が紐づいていない場合
+                    this.DbContext.FaceAuthenticationRepository.UpdateFaceNotificationHistory(id, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                }
             }
 
-            // 受付完了の場合
-            if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
-            {
+            //// 受付完了の場合
+            //if (L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete.Equals(notifyData.CdUkest))
+            //{
                 // 新規で紐付けられた顔情報を絞り込む
                 var cstNewList = aftRaitenCastIdList.Except<decimal>(befRaitenCastIdList);
                 var cstDelList = befRaitenCastIdList.Except<decimal>(aftRaitenCastIdList);
@@ -502,7 +513,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 this.ServiceContext.VisitorService.SetMainChipCustomer(notifyData.CdKaisya, notifyData.CdTenpo, data.CdRtt);
-            }
+            //}
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return ResultCode.Success;
@@ -591,6 +602,125 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
             return faceChipList;
+        }
+
+        /// <summary>
+        /// 来店通知のダミーの顔紐付け情報を作成
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public string CreateLinkedDummyFaceInfo(decimal cdRtt)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cdRtt=[{0}])", cdRtt);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            // 引数チェック
+            if (cdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+
+            var visitCustlist = GetLinkedFaceInfoList(cdRtt);
+            if (!visitCustlist.Any())
+            {
+                // 受付完了時に来店客リストが一件も存在しない場合は、ご本人として１件追加する
+                var faceListData = new VisitNoticeLinkedFaceData
+                {
+                    CdRtt = cdRtt,
+                    FaceChipList = new List<FaceChipData>()
+                };
+
+                var faceChip = new FaceChipData
+                {
+                    CdKaotuti = 0,
+                    CdCstmr = 0,
+                    KbZokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal
+                };
+                faceListData.FaceChipList.Add(faceChip);
+                UpdateLinkedFaceInfo(faceListData);
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 顔グループ、最新5件顔画像を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns>顔グループ</returns>
+        public List<FaceChipData> GetGroupFaceInfoList(string cdKaisya, string cdTenpo, string cdGroup)
+        {
+            // 顔グループ、最新5件顔画像を取得
+            var faceChipList = new List<FaceChipData>();
+
+            DataTable dt =
+                this.DbContext.FaceAuthenticationRepository.GetFaceInfoListByGroupId(cdKaisya, cdTenpo, cdGroup);
+
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(faceChipList, dt);
+
+                // 顔画像パス構築
+                string facePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+                foreach (var item in faceChipList)
+                {
+                    item.MjSSkaoimg = facePicPath + item.MjSSkaoimg;
+                    item.MjSkaoimg = facePicPath + item.MjSkaoimg;
+                    item.MjLkaoimg = facePicPath + item.MjLkaoimg;
+                }
+            }
+            return faceChipList;
+        }
+
+        /// <summary>
+        /// 顔画像の優先表示設定処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdGroup">顔グループID</param>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns>処理結果</returns>
+        public string UpdateFacePicPriorityConfirm(string cdKaisya, string cdTenpo, decimal cdGroup, decimal cdKaoTuti)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cdKaisya=[{0}], cdTenpo=[{1}], cdGroup=[{2}], cdKaoTuti=[{3}])", cdKaisya, cdTenpo, cdGroup, cdKaoTuti);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            // 引数チェック
+            if (string.IsNullOrWhiteSpace(cdKaisya))
+            {
+                Log.Error(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdKaisya]");
+            }
+            if (string.IsNullOrWhiteSpace(cdTenpo))
+            {
+                Log.Error(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdTenpo]");
+            }
+            if (cdGroup == 0)
+            {
+                Log.Error(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdGroup]");
+            }
+            if (cdKaoTuti == 0)
+            {
+                Log.Error(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdKaoTuti]");
+            }
+
+            // 現在の優先表示設定をクリア
+            DbContext.FaceAuthenticationRepository.ClearPrioritySetting(cdKaisya, cdTenpo, cdGroup);
+
+            // 指定された顔通知IDのデータを優先表示設定
+            DbContext.FaceAuthenticationRepository.SetPrioritySetting(cdKaoTuti, L2Constant.TVWL226TConst.FG_YUUSEN.Prioritize);
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return ResultCode.Success;
         }
 
         #endregion

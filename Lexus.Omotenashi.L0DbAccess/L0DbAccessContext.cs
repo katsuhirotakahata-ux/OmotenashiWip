@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public class L0DbAccessContext : BaseDbAccessContext
+    public partial class L0DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
         private IAtscLoginRepository _AtscLogin;
@@ -60,6 +60,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGoyomeiMasterRepository _GoyomeiMaster;
         private ITransferOfMasterRepository _TransferOfMaster;
         private IVisitPurposeInfoRepository _VisitPurposeInfo;
+        private IMemoRepository _MemoRepository;
+        private IKeyTagLabelRepository _KeyTagLabel;
         #endregion
 
         #region コンストラクタ
@@ -265,6 +267,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IVisitPurposeInfoRepository VisitPurposeInfo
         {
             get { return _VisitPurposeInfo ?? (_VisitPurposeInfo = new VisitPurposeInfoRepository(this)); }
+        }
+        public IMemoRepository MemoRepository
+        {
+            get { return _MemoRepository ?? (_MemoRepository = new MemoRepository(this)); }
+        }
+        public IKeyTagLabelRepository KeyTagLabel
+        {
+            get { return _KeyTagLabel ?? (_KeyTagLabel = new KeyTagLabelRepository(this)); }
         }
 
         #endregion

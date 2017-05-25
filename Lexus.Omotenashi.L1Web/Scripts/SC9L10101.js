@@ -125,7 +125,22 @@ SC9L10101.setReservationList = function(data) {
 
     // 顧客情報
     var okyaku = '<div class="chip-okyakusama"><div class="chip-okyakusama-name">';
-    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
+    if (item.CdNyusyukko && item.NoDnoseiri && (item.CdNyusyukko.substr(0, 1) == "1" || item.CdNyusyukko.substr(0, 1) == "2")) {
+        okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
+        var daisyaType = "";
+        if (item.CdNyusyukko.substr(0, 1) == "1") {
+            daisyaType = "代車あり";
+        } else {
+            daisyaType = "代車来店";
+        }
+        okyaku += '<div class="chip-meiginin-name-side">';
+        okyaku += '<div class="chip-daisya"><img src="' + SC9L10101.daisyaImg + '" alt="代車" style="width: 50px;"><div class="chip-daisya-type">' + daisyaType + '</div></div>';
+        okyaku += '<div class="chip-daisya-info">';
+        okyaku += '<div class="chip-daisya-model">' + (item.MjDaisyame || '') + '</div>';
+        okyaku += '<div class="chip-daisya-number01">' + (item.KjDrikusim || '') + ' ' + (item.KbDnosyasyu || '') + ' ' + ($.trim(item.CdDnogyotaid) || '') + '</div>';
+        okyaku += '<div class="chip-daisya-number02">' + (item.NoDnoseiri || '') + '</div>';
+        okyaku += '</div></div>';
+    }else if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum ||
         item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
         item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
       okyaku += SC9L10101.getNameElement('chip-meiginin-name', item.MeigiKnOkyakuse, item.MeigiKnOkyakume, item.MeigiKjOkyakum);
@@ -146,6 +161,12 @@ SC9L10101.setReservationList = function(data) {
     }
     okyaku += '</div></div></div>';
     chipMain.append(okyaku);
+
+      // ご用命情報
+    if (item.MjGyme) {
+        var gyme = '<div class="chip-gyme">' + (item.MjGyme.replace(/,/g, "\/") || '') + '</div>';
+        chipMain.append(gyme);
+    }
 
     // 車両情報
     var car = '<div class="chip-carinfo"><div class="chip-carinfo-model-box">';
@@ -194,7 +215,7 @@ SC9L10101.setReservationList = function(data) {
       icons += '<img src="' + SC9L10101.eCareImg + '" alt="e">';
     }
     icons += '</li><li>';
-    if (item.MjDaisyame) {
+    if (item.NoDnoseiri) {
       icons += '<img src="' + SC9L10101.daisyaImg + '" alt="代車">';
     }
     icons += '</li></ul></div>';
@@ -942,14 +963,20 @@ SC9L10101.raiten = function(yoyakuCd) {
     data: {
       'yoyakuCd': yoyakuCd
     },
-    success: function(msg) {
-      if (!msg) {
+    success: function(data) {
+      if (data.ResultCode == "0") {
         // 画面の再読み込みを行う
         $('#divLoadingIcon').hide();
         SC9L10101.load($('#SC9L10101-datepicker').val());
-      } else {
-        console.error(msg);
-        alert('来店処理に失敗: ' + msg);
+      }
+      else if (data.ResultCode == "7000") {
+        alert(data.Message);
+        $('#divLoadingIcon').hide();
+        SC9L10101.load($('#SC9L10101-datepicker').val());
+      }
+      else {
+        console.error(data.Message);
+        alert('来店処理に失敗: ' + data.Message);
         $('#divLoadingIcon').hide();
       }
     },

@@ -36,5 +36,56 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <returns></returns>
         SC9L30341_TENPO_OUT_DTO GetReturnTAreaCd(string kaisyaCd, string tenpoCd, string returnTAreaCd);
 
+        /// <summary>
+        /// 駐車エリアマスタ取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        List<SC9L30341_PAREA_DTO> GetPAreaMaster(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 車両ステータスデータ存在確認
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <returns></returns>
+        decimal SelectVehicleData(string kaisyaCd, string tenpoCd, decimal vclCd);
+
+        /// <summary>
+        /// カギ、駐車エリアコード更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象(0: 鍵, 1: 駐車エリア)</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        int UpdateVehicleData(string kaisyaCd, string tenpoCd, decimal rttId, int updateClm, string param);
+
+        /// <summary>
+        /// 車両ステータス作成
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="setClm">設定対象区分</param>
+        /// <param name="param">設定値</param>
+        /// <returns></returns>
+        int InsertVehicleData(string kaisyaCd, string tenpoCd, decimal vclCd, decimal rttId, int setClm, string param);
+
+        /// <summary>
+        /// 車両ステータス初期化
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="updateClm">更新対象区分</param>
+        /// <param name="param">更新値</param>
+        /// <returns></returns>
+        int ReSetVehicleData(string kaisyaCd, string tenpoCd, decimal vclCd, decimal rttId, int updateClm, string param);
     }
 }

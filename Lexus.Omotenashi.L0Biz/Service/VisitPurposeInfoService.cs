@@ -33,6 +33,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 正常終了
+            /// </summary>
+            public static readonly string Success = "0";
+
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            /// <remarks>洗車を実施する目的を登録する際に、既に洗車を実施する目的が登録されている場合のエラー</remarks>
+            public static readonly string CarWashExclusiveError = "7001";
+        }
+
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -237,6 +258,146 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
+        /// <summary>
+        /// 来店目的の一括登録を実施する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdMokutekiList">登録対象の来店目的コードリスト</param>
+        /// <param name="compCdMokutekiList">登録完了した来店目的リスト</param>
+        /// <returns></returns>
+        public string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList, ref List<string> compCdMokutekiList)
+        {
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cdRtt=[{0}], cdMokutekiList=[{1}])"
+                , cdRtt
+                , cdMokutekiList == null ? "" : string.Join(",", cdMokutekiList));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            // 引数チェック
+            if (cdRtt == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdRtt]");
+            }
+            if (cdMokutekiList == null || cdMokutekiList.Length == 0)
+            {
+                Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdMokutekiList]");
+            }
+
+            // 来店通知情報を取得する
+            NotifyVisitModel rttDto = this.ServiceContext.ReceptionService.GetRaitenTuti(cdRtt);
+
+            // 来店目的情報を取得する
+            DataTable dt107V = DbContext.VisitPurposeInfo.GetVisitPurposeDataFromView(rttDto.CdKaisya, rttDto.CdTenpo, rttDto.CdVcl, rttDto.CdCstmr, rttDto.DtKenti.ToString("yyyyMMdd"));
+
+            var model = new List<VisitPurposeModel>();
+            if (dt107V != null && dt107V.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(model, dt107V);
+            }
+
+            // 来店目的を作成する
+            foreach (string cdMokuteki in cdMokutekiList)
+            {
+                //既に登録済みの場合は実施しない
+                if (model.Any(p => p.CdMokuteki == cdMokuteki))
+                {
+                    Log.Info(string.Format("{0} Visit purpose {1} has already been registered. ", MethodBase.GetCurrentMethod().Name, cdMokuteki));
+                    continue;
+                }
+
+                // 洗車を実施する来店目的か否か
+                if (L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(cdMokuteki))
+                {
+                    if (model.Any(p => L2Constant.TVWL221MConst.CD_MOKUTEKI.CarWashRange.Contains(p.CdMokuteki) && cdMokuteki != p.CdMokuteki))
+                    {
+                        // 自分以外で、洗車を実施する目的が既に登録されている場合
+                        // 登録処理を実施せずエラーを返す。
+                        Log.Info(string.Format("{0} Similar visiting purpose is registered. ", MethodBase.GetCurrentMethod().Name, cdMokuteki));
+                        return ResultCode.CarWashExclusiveError;
+                    }
+                }
+
+                var porposeDto = new TVWL106TDTO
+                {
+                    CdYoyaku = DbContext.CustomerDetails.GetYoyakuId(),
+                    CdMokuteki = cdMokuteki,
+                    CdRtt = cdRtt,
+                    CdKaisya = rttDto.CdKaisya,
+                    CdTenpo =rttDto.CdTenpo,
+                    CdVcl =rttDto.CdVcl,
+                    CdCstmr = rttDto.CdCstmr,
+                    DtRaiten = rttDto.DtKenti.ToString("yyyyMMdd")
+                };
+
+                // 来店目的ワーク登録
+                DbContext.VisitPurposeInfo.InsertVisitPurposeForEdit(porposeDto);
+
+                // 登録完了した目的を追加
+                compCdMokutekiList.Add(cdMokuteki);
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return ResultCode.Success;
+        }
+
+
+        /// <summary>
+        /// 来店目的情報をViewから取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
+        /// <returns>来店目的情報</returns>
+        public List<VisitPurposeModel> GetVisitPurposeDataFromView(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("{0} Begin. Param:([cdKaisya:{1}], [cdTenpo:{2}], [cdVcl:{3}], [cdCstmr:{4}], [dtRaiten:{5}])",
+                MethodBase.GetCurrentMethod().Name, cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten));
+
+            // 引数チェック
+            if (string.IsNullOrWhiteSpace(cdKaisya))
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdKaisya]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdKaisya]");
+            }
+            if (string.IsNullOrWhiteSpace(cdTenpo))
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdTenpo]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdTenpo]");
+            }
+            if (cdVcl == 0)
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdVcl]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdVcl]");
+            }
+            if (cdCstmr == 0)
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [cdCstmr]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [cdCstmr]");
+            }
+            if (string.IsNullOrWhiteSpace(dtRaiten))
+            {
+                Log.Error(string.Format("{0} End. Invalid value of argument [dtRaiten]. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                throw new ArgumentException("Invalid value of argument [dtRaiten]");
+            }
+
+            DataTable dt = DbContext.VisitPurposeInfo.GetVisitPurposeDataFromView(cdKaisya, cdTenpo, cdVcl, cdCstmr, dtRaiten);
+
+            List<VisitPurposeModel> model = new List<VisitPurposeModel>();
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+                return model;
+            }
+
+            CommonUtil.SetDTOListValueFromDataTable(model, dt);
+            Log.Trace(string.Format("{0} End. elapsed:{1:s\'.\'ffff}", MethodBase.GetCurrentMethod().Name, watch.Elapsed));
+            return model;
+        }
         #endregion
 
         #region 非公開関数

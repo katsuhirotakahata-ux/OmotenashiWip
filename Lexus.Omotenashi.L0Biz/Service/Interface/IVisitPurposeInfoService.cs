@@ -52,5 +52,25 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdRtt">来店通知ID</param>
         /// <returns>処理結果</returns>
         int ChangePurposeCarWashVisit(decimal CdYoyaku, decimal cdRtt);
+
+        /// <summary>
+        /// 来店目的の一括登録を実施する
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <param name="cdMokutekiList">登録対象の来店目的コードリスト</param>
+        /// <param name="compCdMokutekiList">登録完了した来店目的リスト</param>
+        /// <returns></returns>
+        string CreateVisitPurpose(decimal cdRtt, string[] cdMokutekiList, ref List<string> compCdMokutekiList);
+
+        /// <summary>
+        /// 来店目的情報をViewから取得する
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="dtRaiten">来店年月日(YYYYMMDD)形式</param>
+        /// <returns>来店目的情報</returns>
+        List<VisitPurposeModel> GetVisitPurposeDataFromView(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr, string dtRaiten);
     }
 }

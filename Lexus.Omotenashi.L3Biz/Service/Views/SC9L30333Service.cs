@@ -518,9 +518,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public static SC9L30337Model ToChipModel(this SC9L30333_DTO dto, CommonParameter cp)
         {
             var ret = new SC9L30337Model();
-            ret.Id = dto.CdRtt;                                  // 来店通知ID
-            ret.ChipType = dto.KbRaitenChip;                     // チップ区分
-            ret.ChipNo = dto.NoRaitenChip;                       // チップNo
+            ret.Id = dto.CdRtt;                                 // 来店通知ID
+            ret.ChipType = dto.KbRaitenChip;                    // チップ区分
+            ret.ChipNo = dto.NoRaitenChip;                      // チップNo
+            ret.MCustomerNo = dto.CdMCstmr;                     // 名義人顧客ID
+            ret.VehicleId = dto.CdVcl;                          // 車両ID
 
             ret.CustomerNo = dto.CdCCstmr;                        // チップの顧客ID
 
@@ -538,7 +540,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ret.ImagePath =
                         ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.MjSkaoimg;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     ret.ImagePath = "~/" + dto.MjSkaoimg;
                 }
@@ -556,7 +558,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsNew = dto.FgNew == "1";                           // 新規お客様フラグ
             ret.IsOuted = (dto.FlReturn == "1" ? true : false);     // 外出フラグ
             ret.IsWork = (dto.FlWork == "1" ? true : false);        // サービス/洗車フラグ
-            ret.IsCompleted = dto.KbKanryo == "2";                  // 作業完了フラグ
+            ret.IsCompleted = dto.KbKanryo != "0";                  // 作業完了フラグ
             ret.IsNameColorChanged = dto.CstmrColor == "1";         // お客様文字色
             ret.IsCheckCompleted = dto.KbKanryo != "0";             // 作業完了チェックフラグ
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ

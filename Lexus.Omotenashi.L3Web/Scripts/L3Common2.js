@@ -429,6 +429,21 @@ L3Common = {
             text = text.replace(pattern, arg);
         }
         return text;
+    },
+
+
+    /**
+     * 対象要素内に文字列が収まるように圧縮
+     */
+    clampString: function (sel) {
+        var elm = $(sel)
+        if (elm.length > 0) {
+            var str = elm.text()
+            while (elm[0].scrollHeight != elm.height()) {
+                str = str.substr(0, str.length - 1)
+                elm.text(str + '…')
+            }
+        }
     }
 };
 
@@ -668,7 +683,10 @@ if (!Array.prototype.findIndex) {
     };
 }
 
-// AJAXキャッシュ無効化
+// AJAX通信設定
 $.ajaxSetup({
-    cache: false
+    // AJAXキャッシュ無効化
+    cache: false,
+    // 通信タイムアウト時間設定
+    timeout: 30000,
 })

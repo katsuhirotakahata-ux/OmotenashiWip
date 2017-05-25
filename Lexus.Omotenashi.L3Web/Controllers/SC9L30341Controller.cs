@@ -109,72 +109,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 退店キャンセル
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult RegistInside(string id, string chipNo, string cstmrId)
-        {
-            Log.Trace(CommonParam.TraceStart("RegistInside"));
-
-            var outsideInfo = new RegistOutside();
-            outsideInfo.RttCd = Decimal.Parse(id);
-            outsideInfo.ExistKbn = VisitorTenpoOutService.KB_TAITEN.CANCEL;
-            outsideInfo.ChipNo = Decimal.Parse(chipNo);
-            outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
-
-            var ret = ReturnCode.SUCCESS;
-            try
-            {
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-
-                // トランザクション処理の開始
-                this.Context.Start();
-
-                // 退店取消
-                Log.Trace(CommonParam.TraceProgress("RegistOutside"));
-                ret = this.Context.SC9L30341.RegistOutside(CommonParam, outsideInfo);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
-
-                // 退店キャンセル登録
-                Log.Trace(CommonParam.TraceProgress("Leave"));
-                l0context.NotifyVisitInfomationService.Leave(decimal.Parse(id), null, PgConst.UketsukeTaitenCalcel.TAITEN_CANCEL);
-
-                // コミット
-                this.Context.Success();
-
-                // 退店通知
-                L3ServiceContext cont = new L3ServiceContext(FUNC_ID);
-                cont.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, CommonParam, Decimal.Parse(id), Decimal.Parse(chipNo), outsideInfo.ExistKbn);
-
-                // 顧客情報更新通知
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, decimal.Parse(id), true);
-            }
-            catch (ArgumentException ex)
-            {
-                ret = ReturnCode.ERR_ARG;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (ApplicationException ex)
-            {
-                ret = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (Exception ex)
-            {
-                ret = ReturnCode.ERR_SEQUENCE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-
-            Log.Trace(CommonParam.TraceEnd());
-            return Json(ret);
-        }
-
-        /// <summary>
         /// 外出戻り客　店内エリア移動
         /// </summary>
         /// <param name="rttid">来店通知ID</param>
@@ -305,6 +239,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                                                                                         returnDate.ToString("yyyyMMdd"),
                                                                                         returnDate.ToString("HHmm"),
                                                                                         null, null);
+
+                if (ret == ReturnCode.SUCCESS.ToString()) 
+                {
+                    // コンテキスト再生成
+                    var l3context = new L3ServiceContext(FUNC_ID);
+                    l3context.L3PushNotify.SendNotifyRetuenTimeUpdate(FUNC_ID, CommonParam, rttId);
+                }
+
                 return Json(ret);
             }
             catch (Exception ex)
@@ -382,18 +324,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         #region 洗車予約キャンセル
 
         /// <summary>
-        /// 洗車No取得
+        /// 洗車枠保持対象取得
         /// </summary>
-        /// <param name="rttId"></param>
+        /// <param name="tList">選択中顧客情報</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetFreeWash(decimal rttId)
+        public ActionResult GetFreeWash(List<TaitenCustomer> tList)
         {
             Log.Trace(CommonParam.TraceStart());
 
             try
             {
-                var ret = Context.SC9L30341.GetFreeWash(_cp, rttId);
+                var ret = Context.SC9L30341.GetFreeWash(_cp, tList);
                 return Json(ret);
             }
             catch (Exception ex)
@@ -410,24 +352,31 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 予約キャンセル実行
         /// </summary>
-        /// <param name="rttId"></param>
+        /// <param name="tList">選択中顧客情報</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CancelWash(decimal rttId)
+        public ActionResult CancelWash(List<TaitenCustomer> tList)
         {
-            Log.Trace(CommonParam.TraceStart());
+            Log.Trace(CommonParam.TraceStart("CancelWash"));
 
             try
             {
+                int ret = 0;
                 Context.Start();
-                var ret = Context.SC9L30332.CancelWash(_cp, rttId);
+
+                var result = Context.SC9L30341.CancelWash(_cp, tList);
+                Log.Trace(CommonParam.TraceProgress("CancelWash"));
+
                 Context.Success();
 
-                // 洗車ボードへ通知送信
-                Dictionary<string, string> param = new Dictionary<string, string>();
-                param.Add("TUTI", rttId.ToString());
-                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
-                l0Context.GeneralPurposeNotification.Notify(_cp.cdKaisya, _cp.cdTenpo, "3300", param);
+                foreach (var item in tList)
+                {
+                    // 洗車ボードへ通知送信
+                    Dictionary<string, string> param = new Dictionary<string, string>();
+                    param.Add("TUTI", item.CdRtt.ToString());
+                    L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID);
+                    l0Context.GeneralPurposeNotification.Notify(_cp.cdKaisya, _cp.cdTenpo, "3300", param);
+                }
 
                 return Json(ret);
             }
@@ -449,7 +398,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(decimal rttId, int chipNo, decimal cstmrId)
+        public ActionResult RegistOutside(List<TaitenCustomer> tList)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -458,26 +407,33 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
 
                 Context.Start();
-                var ro = new RegistOutside();
-                ro.RttCd = rttId;
-                ro.ChipNo = chipNo;
-                ro.CstmrCd = cstmrId;
-                ro.ExistKbn = "1";
 
-                var ret = Context.SC9L30341.RegistOutside(cp, ro);
+                // 退店登録処理を行う
+                Context.SC9L30341.RegistOutside(cp, tList);
+
+                // 応対SC解除処理を行う
+                Context.SC9L30341.SetScOutaiCancel(cp, tList);
 
                 Context.Success();
 
-                if (ret == ReturnCode.SUCCESS)
+                // コンテキスト再生成
+                var l3context = new L3ServiceContext(FUNC_ID);
+                var l0context = new L0ServiceContext(FUNC_ID, l3context);
+
+                // 応対SC紐づけ変更通知
+                l3context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, cp);
+
+                foreach (var item in tList)
                 {
-                    // コンテキスト再生成
-                    var l3context = new L3ServiceContext(FUNC_ID);
-                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                    var l0context = new L0ServiceContext(FUNC_ID, l3context);
-                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, rttId);
+                    // 退店通知
+                    l3context.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, cp, item.CdRtt, item.NoRchip, item.CdCstmr, "1");
+
+                    // 顧客情報更新通知（削除）
+                    l0context.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(cp.cdKaisya, cp.cdTenpo, item.CdRtt);
                 }
 
-                return Json(ret);
+                return Json(ReturnCode.SUCCESS);
+
             }
             catch (Exception ex)
             {
@@ -529,7 +485,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
 
-#if false
         /// <summary>
         /// 駐車エリアマスタ取得
         /// </summary>
@@ -567,10 +522,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Json(pAreaMaster);
 
         }
-#endif
+        
         #endregion
 
-#if false
         #region カギ、駐車エリアコード更新
         /// <summary>
         ///     カギ、駐車エリアコード更新
@@ -580,7 +534,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="param">更新値</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult UpdateVehicleData(string rttId, int updateClm, string param)
+        public ActionResult UpdateVehicleData(decimal rttId, decimal vclCd, int updateClm, string param)
         {
             Log.Trace(CommonParam.TraceStart("UpdateVehicleData"));
 
@@ -591,15 +545,48 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション処理の開始
                 this.Context.Start();
 
-                var ret = Context.SC9L30341.UpdateVehicleData(CommonParam, rttId, updateClm, param);
+                decimal rttCdL306T = Context.SC9L30341.SelectVehicleData(CommonParam, vclCd);
 
-                if (ret <= 0)
-                {
-                    throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                if (0 < Context.SC9L30341.SelectVehicleData(CommonParam, vclCd))
+                {   // 車両ステータスにデータが存在している場合（来店履歴有り）
+
+                    if (rttId == rttCdL306T)    // 受付が完了している場合
+                    {
+                        // ロケーション・カギのみを更新する
+                        var ret = Context.SC9L30341.UpdateVehicleData(CommonParam, rttId, updateClm, param);
+                        if (ret <= 0)
+                        {
+                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                        }
+                    }
+                    else    // 受付が完了していない場合
+                    {
+                        //// 車両ステータスを更新する
+                        var ret = Context.SC9L30341.ResetVehicleData(CommonParam, vclCd, rttId, updateClm, param);
+                        if (ret <= 0)
+                        {
+                            throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                        }
+                    }
+                }
+                else 
+                {   // 車両ステータスにデータが存在していない場合(初回来店時で、受付完了がされていない場合)
+                    var ret = Context.SC9L30341.InsertVehicleData(CommonParam, vclCd, rttId, updateClm, param);
+
+                    if (ret <= 0)
+                    {
+                        throw new Exception("DbUpdate Err (SC9L30341:UpdateVehicleData  UpdateFail)");
+                    }
                 }
 
                 // コミット
                 this.Context.Success();
+
+                // コンテキスト再生成
+                var l3context = new L3ServiceContext(FUNC_ID);
+                //通知送信
+                l3context.L3PushNotify.SendNotifyKeyOrLocationUpdate(FUNC_ID, CommonParam, rttId);
+
             }
             catch (ArgumentException ex)
             {

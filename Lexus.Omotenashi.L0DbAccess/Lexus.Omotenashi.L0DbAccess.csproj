@@ -22,7 +22,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
@@ -42,6 +42,8 @@
   <ItemGroup>
     <Compile Include="CautionRepository.cs" />
     <Compile Include="DTO\CustomerDisplayNameDTO.cs" />
+    <Compile Include="DTO\KeyTagDTO.cs" />
+    <Compile Include="DTO\VisitorDbTableDTO.cs" />
     <Compile Include="DTO\TenpoFloorDTO.cs" />
     <Compile Include="DTO\TecyaServiceDTO.cs" />
     <Compile Include="DTO\DetailCommonHeaderDTO.cs" />
@@ -67,6 +69,7 @@
     <Compile Include="Interface\ICautionRepository.cs" />
     <Compile Include="Interface\IGetCustomerDisplayNameRepository.cs" />
     <Compile Include="Interface\IGoyomeiRepository.cs" />
+    <Compile Include="Interface\IKeyTagLabelRepository.cs" />
     <Compile Include="Interface\INotificationHistoryRepository.cs" />
     <Compile Include="Interface\IPurposeRepository.cs" />
     <Compile Include="Interface\IReceptionRepository.cs" />
@@ -80,8 +83,12 @@
     <Compile Include="Interface\ISyameiRepository.cs" />
     <Compile Include="Interface\IGoyomeiMasterRepository.cs" />
     <Compile Include="Interface\ITransferOfMasterRepository.cs" />
+    <Compile Include="Interface\IMemoRepository.cs" />
+    <Compile Include="Interface\IVisitorDbTableRepository.cs" />
+    <Compile Include="KeyTagLabelRepository.cs" />
     <Compile Include="ReservationRepository.cs" />
     <Compile Include="Interface\IChangeUtilityRepository.cs" />
+    <Compile Include="VisitorDbTableRepository.cs" />
     <Compile Include="TransferOfRepository.cs" />
     <Compile Include="NotificationHistoryRepository.cs" />
     <Compile Include="PurposeRepository.cs" />
@@ -189,6 +196,7 @@
     <Compile Include="GoyomeiMasterRepository.cs" />
     <Compile Include="TransferOfMasterRepository.cs" />
     <Compile Include="VisitPurposeInfoRepository.cs" />
+    <Compile Include="MemoRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

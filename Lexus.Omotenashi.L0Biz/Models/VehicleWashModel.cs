@@ -5,6 +5,36 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
 {
+    #region 共通
+    /// <summary>
+    /// コンバート後の洗車計画
+    /// </summary>
+    public class ConvertWashPlan
+    {
+        /// <summary>
+        /// 結果
+        /// </summary>
+        public int result { get; set; }
+
+        /// <summary>
+        /// 洗車計画日
+        /// </summary>
+        public string plan { get; set; }
+
+        /// <summary>
+        /// 洗車No
+        /// </summary>
+        public int no { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public ConvertWashPlan()
+        {
+        }
+    }
+    #endregion
+
     /// <summary>
     /// 予約登録情報
     /// </summary>
@@ -163,6 +193,12 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// SC応援区分
         /// </summary>
         public string KbScSuport { get; set; }
+
+        /// <summary>
+        /// 特急設定時間
+        /// </summary>
+        public DateTime? dtSetExpress { get; set; }
+
     }
 
     /// <summary>
@@ -485,6 +521,11 @@ namespace Lexus.Omotenashi.L0Biz.Models.VehicleWash
         /// サービス判断フラグ
         /// </summary>
         public string fgService { get; set; }
+
+        /// <summary>
+        /// 特急変更可フラグ
+        /// </summary>
+        public string IsChangeExpress { get; set; }
 
         /// <summary>
         /// 特急フラグ

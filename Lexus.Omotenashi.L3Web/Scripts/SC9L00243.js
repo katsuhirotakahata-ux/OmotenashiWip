@@ -176,6 +176,8 @@ SC9L00243.callSC9L00228 = function () {
         function () {
             SC9L00243.showLoadingRightInfo();
             $('#overlay').hide();
+            // ヘッダー情報リロード
+            SC9L00243.reloadHeader(SC9L00243.rttId);
             // 予約情報リロード
             SC9L00243.reloadReservation(SC9L00243.rttId);
             // ご用命、申送り、留意事項リロード
@@ -183,7 +185,8 @@ SC9L00243.callSC9L00228 = function () {
         },
         function () {
             $('#overlay').hide();
-            // キャンセル時処理なし
+            // ヘッダー情報リロード
+            SC9L00243.reloadHeader(SC9L00243.rttId);
         });
 }
 
@@ -396,6 +399,29 @@ SC9L00243.reloadReservation = function (cdRtt) {
             $("#LinkedListLoading").hide();
         }
     });
+}
+
+/**
+ * ヘッダー情報リロード
+ */
+SC9L00243.reloadHeader = function (cdRtt) {
+  // ローディングアイコン
+  // $("#LinkedListLoading").show();
+
+  var postParam = {
+    cdRtt: cdRtt
+  };
+
+  $.ajax({
+    type: "POST",
+    cache: false,
+    url: SC9L00243.controllerPath + '/ReloadHeader',
+    data: postParam,
+    success: function (data) {
+      $("#reservation-information").html(data);
+      // $("#LinkedListLoading").hide();
+    }
+  });
 }
 
 /**

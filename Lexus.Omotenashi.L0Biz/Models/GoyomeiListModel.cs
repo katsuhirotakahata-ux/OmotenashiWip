@@ -63,5 +63,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ご用命リスト
         /// </summary>
         public List<GoyomeiModel> GoyomeiList { get; set; }
+
+        /// <summary>
+        /// ご用命表示リスト
+        /// </summary>
+        public List<GoyomeiModel> GoyomeiViewList { get; set; }
+
     }
 }

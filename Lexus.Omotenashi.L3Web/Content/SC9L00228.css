@@ -358,6 +358,19 @@ body {
   font-size: 34px;
 }
 
+.smb-panel {
+  overflow-x: auto;
+  height: 625px;
+  scrollbar-base-color:#000;
+  scrollbar-face-color:#4a4a4a;
+  scrollbar-track-color:#303030;
+  scrollbar-arrow-color:#c2c2c2;
+  scrollbar-highlight-color:#767676;
+  scrollbar-shadow-color:#767676;
+  scrollbar-3dlight-color:#767676;
+  scrollbar-darkshadow-color:#1c1c1c;
+}
+
 /* 待ち・外出関連 */
 
 .mati-gaisyutu {

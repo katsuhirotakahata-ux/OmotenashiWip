@@ -428,6 +428,53 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店予定ステータスが未来店のみに絞る
                         var resInfoList = resInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
+                        if (resInfoList.Count() <= 0)
+                        {
+                            // 「AC9L10102_来店予定取得（代車）」APIを実行する。
+                            resInfoListAll = l0ServiceContext.Reservation.GetReservationListDaisya(
+                                CdKaisya,
+                                CdTenpo,
+                                DateTime.Now.Date.ToString("yyyyMMdd"),
+                                NoRikush,
+                                NoSyasyu,
+                                keyNoGyotaiCd,
+                                keyNoSeiriNo);
+
+                            resInfoList = resInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
+
+                            var loanerReservation = resInfoList.Where(plan => !string.IsNullOrWhiteSpace(plan.NoDnoseiri)) // 代車ありで絞り込み
+                                                               .OrderBy(plan => plan.CdYoyaku) // 予約IDの若い順
+                                                               .FirstOrDefault();
+
+                            // ＜該当有＞
+                            if (loanerReservation != null)
+                            {
+                                var CdGeto = l2ServiceContext.IC9L20101Service.GetGetoCd(CdKaisya, CdTenpo, CdKamera);
+                                // 来店通知テーブルに登録する（履歴として代車も登録は実施する）
+                                int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                                    CdKaisya,
+                                    CdTenpo,
+                                    DdKenchi,
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    keyNoSeiriNo,
+                                    CdGeto,
+                                    KbSyasyu,
+                                    KbInOut,
+                                    CdKaisya + "\\" + CdTenpo + "\\" + DateTime.Today.ToString("yyyyMMdd") + "\\" + CdKamera + "\\" + VclPicNm,
+                                    L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,       // 1:非通知対象
+                                    L2Constant.TVWL225TConst.FG_TOHO.CarIn,                      // 0:徒歩でない
+                                    L2Constant.TVWL225TConst.CD_UKEST.VisitByLoanerCar);         // 93:代車来店
+                                
+                                // 顧客車両で通知内容を書き換え
+                                notifyEntity.KjRikusim = loanerReservation.KjRikusim;
+                                notifyEntity.KbNosyasyu = loanerReservation.KbNosyasyu;
+                                notifyEntity.CdNogyotai = loanerReservation.CdNogyotaid.Trim();
+                                notifyEntity.NoNoseiri = loanerReservation.NoNoseiri.Trim().PadLeft(4, '0');
+                            }
+                        }
+
                         #endregion
 
                         if (resInfoList.Count() > 0)
@@ -1117,6 +1164,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         break;
                 }
             }
+            else
+            {
+                // 鍵タグラベルの印刷
+                l2ServiceContext.IC9L20101Service.PrintKeyTagLabel(
+                                                    notifyEntity.CdKaisya,
+                                                    notifyEntity.CdTenpo,
+                                                    notifyEntity.CdRtt);
+            }
             Log.Info("情報登録及び各種通知 終了（結果：" + resultCode + "）");
         }
 
@@ -1751,12 +1806,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         {
                             // 受付ステータスを更新
                             l0ServiceContent.ReceptionService.UpdateUketukeStatus(item.CdRtt, L2Constant.TVWL225TConst.CD_UKEST.Leaving);
+
+                            //AppleWatchで「退店」を選択された場合にCustomerInfoBoardのチップを削除する
+                            l0ServiceContent.VisitorChipService.SetVisitorChip(dto.CdKaisya, dto.CdTenpo, VisitorChipService.OPERATION.DELETE, item.CdRtt, dto.CdCstmr);
                             delRttId.Add(item.CdRtt);
                         }
 
                         //来店目的ワークテーブルの物理削除
                         l2ServiceContext.IC9L20141Service.DeleteVisitPurpose(dto.CdKaisya, dto.CdTenpo, dto.CdVcl, dto.CdCstmr);
-
+                        
                         // トランザクション終了[コミット]
                         l2ServiceContext.Success();
 
@@ -1764,6 +1822,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         //来店表示（管理モニター）への通知
                         foreach (var id in delRttId)
                         {
+                            //AppleWatchで「退店」を選択された場合にCustomerInfoBoardへの更新Push通知を飛ばす
+                            Dictionary<string, string> SC9L30302Params = new Dictionary<string, string>();
+                            SC9L30302Params.Add("kaisyaCd", dto.CdKaisya);
+                            SC9L30302Params.Add("tenpoCd", dto.CdTenpo);
+                            SC9L30302Params.Add("rttCd", id.ToString());
+                            l0ServiceContent.GeneralPurposeNotification.Notify(dto.CdKaisya, dto.CdTenpo, "4200", SC9L30302Params);
+                            //Watchへの通知：4260を送信します
+                            l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyDeleteCustomerInfo(dto.CdKaisya, dto.CdTenpo, id);
                             pushParam = new Dictionary<string, string>
                             {
                                 {"CAMERACODE", dto.CdGcamera.Trim()},
@@ -1808,6 +1874,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {"TUTI", dto.CdRtt.ToString(CultureInfo.InvariantCulture)}
                         };
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", pushParam);
+
+                        // AC9L30331_顧客情報更新通知：SendNotifyDeleteCustomerInfoメソッドを実施する
+                        l0ServiceContent.SendNotifyUpdateCustomerInfoService.SendNotifyRestoreCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), dto.CdRtt);
                     }
                 }
                 catch (WebServiceException wex)

@@ -51,96 +51,107 @@
     var teaTime = (Model.NextTeaTime.HasValue) ? Model.NextTeaTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
     var endTime = (eTime.HasValue) ? eTime.Value.ToString("yyyy/MM/dd HH:mm:ss") : string.Empty;
 }
-    @functions{
-        string GetDispDate(DateTime? time){
-            string cnvTime = "--:--";
-            if (time.HasValue)
+@functions{
+    string GetDispDate(DateTime? time)
+    {
+        string cnvTime = "--:--";
+        if (time.HasValue)
+        {
+            // 現在日付取得.
+            var outday = time.Value;
+            if (DateTime.Today.Equals(outday.Date))
             {
-                // 現在日付取得.
-                var outday = time.Value;
-                if (DateTime.Today.Equals(outday.Date))
+                string t = outday.ToString("HH:mm");
+                if (t != "00:00")
                 {
-                    string t = outday.ToString("HH:mm");
-                    if (t != "00:00")
-                    {
-                        cnvTime = outday.ToString("HH:mm");
-                    }
-                }
-                else
-                {
-                    cnvTime = outday.ToString("MM/dd");
+                    cnvTime = outday.ToString("HH:mm");
                 }
             }
-            return cnvTime;
+            else
+            {
+                cnvTime = outday.ToString("MM/dd");
+            }
         }
+        return cnvTime;
     }
+}
 
-<div class="L30337-divChip@((Model.IsNameColorChanged) ? " L30337-detailed" : "")@((isMain) ? "" : " L30337-copy")"
-    data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-customer-no="@Model.CustomerNo" data-chip-type="@Model.ChipType"
-    data-floor-code="@Model.FloorCode" data-area-code="@Model.AreaCode" data-table-no="@Model.TableNo"
-    data-completed="@Model.IsCompleted" data-in-time="@inTime" data-ret-time="@Model.RetTime" data-out-time="@outTime" data-tea-time="@teaTime" data-sc-code="@Model.ScCode"
-    data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime" data-companion-count="@Model.Companions.Count()"
-    data-isWork="@Model.IsWork" data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" data-sc-code-tea="@Model.ScCodeTea" data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
-    data-sc-code-delayed="@Model.ScCodeDelayed" data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" data-sc-code-completed="@Model.ScCodeCompleted" data-end-time="@endTime"
-    data-elapsed-time-tea="@Model.ElapseTimeTea" data-elapsed-time-delayed="@Model.ElapseTimeDelay" data-elapsed-time-tea-completed="@Model.ElapseTimeComplete">
-    <div class="L30337-divChipSub">
-        <table class="L30337-tblChip">
-            <tr>
-                <td rowspan="4" class="L30337-tdImg">
-                    <div class="L30337-divImgWrap">
-                        <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
-                        <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
-                        <div class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
-                            <p>@Model.MjPurpose</p>
+<div class="L30337-chip-wrap">
+    <div class="L30337-divChip @(Model.IsNameColorChanged ? "L30337-detailed" : "") @(isMain ? "" : "L30337-copy")"
+         data-id="@Model.Id" data-chip-no="@Model.ChipNo" data-customer-no="@Model.CustomerNo" data-mcustomer-no="@Model.MCustomerNo" data-chip-type="@Model.ChipType"
+         data-floor-code="@Model.FloorCode" data-area-code="@Model.AreaCode" data-table-no="@Model.TableNo"
+         data-completed="@Model.IsCompleted" data-in-time="@inTime" data-ret-time="@Model.RetTime" data-out-time="@outTime" data-tea-time="@teaTime" data-sc-code="@Model.ScCode"
+         data-check-completed="@Model.IsCheckCompleted" data-check-delayed="@Model.IsCheckDelayed" data-check-tea-time="@Model.IsCheckTeaTime" data-companion-count="@Model.Companions.Count()"
+         data-isWork="@Model.IsWork" data-isCheckTeaTimeInfo="@Model.IsCheckTeaTimeInfo" data-sc-code-tea="@Model.ScCodeTea" data-isCheckDelayedInfo="@Model.IsCheckDelayedInfo" 
+         data-sc-code-delayed="@Model.ScCodeDelayed" data-isCheckCompletedInfo="@Model.IsCheckCompletedInfo" data-sc-code-completed="@Model.ScCodeCompleted" data-end-time="@endTime"
+         data-elapsed-time-tea="@Model.ElapseTimeTea" data-elapsed-time-delayed="@Model.ElapseTimeDelay" data-elapsed-time-tea-completed="@Model.ElapseTimeComplete"
+         data-vehicle-id="@Model.VehicleId">
+        <div class="L30337-divChipSub">
+            <table class="L30337-tblChip">
+                <tr>
+                    <td rowspan="4" class="L30337-tdImg">
+                        <div class="L30337-divImgWrap">
+                            <img class="L30337-imgUserIcon" src="@imagePath" draggable="false" alt="顔写真" />
+                            <img class="L30337-imgCompanionBtn@((Model.Companions.Count() <= 1) ? " L30337-hidden" : "")" src="@Url.Content("~/Image/SC9L30337/companion.png")" draggable="false"  alt="お連れ様" />
+                            <div class="L30337-divPorpaseWrap @((Model.IsWarningPurpose) ? " L30337-divPorpaseWrapUnNone" : " L30337-divPorpaseWrapNomal")">
+                                <p>@Model.MjPurpose</p>
+                            </div>
                         </div>
-                    </div>
-                </td>
-                <td colspan="3" class="L30337-tdName">
-                    <p>@Model.Name</p>
-                </td>
-                <td class="L30337-tdMrMs">
-                    @if(!Model.IsNew)
-                    {
-                        <p>様</p>
-                    }
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2" class="L30337-tdModel">
-                    <div class="L30337-divModelWrap">
-                        <p>@Model.Vehicle</p>
-                        <div id="L30337_TagName_@Model.Id" class="L30337-divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " L30337-hidden" : "")">
-                            <p id="L30337_ScName_@Model.Id">@Model.ScName</p>
+                    </td>
+                    <td colspan="3" class="L30337-tdName">
+                        <p>@Model.Name</p>
+                    </td>
+                    <td class="L30337-tdMrMs">
+                        @if (!Model.IsNew)
+                        {
+                            <p>様</p>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="L30337-tdModel">
+                        <div class="L30337-divModelWrap">
+                            <p>@Model.Vehicle</p>
+                            <div id="L30337_TagName_@Model.Id" class="L30337-divScWrap@((string.IsNullOrEmpty(Model.ScCode)) ? " L30337-hidden" : "")">
+                                <p id="L30337_ScName_@Model.Id">@Model.ScName</p>
+                            </div>
                         </div>
-                    </div>
-                </td>
-                <td colspan="2" class="L30337-tdNumber">
-                    <p>@Model.Number</p>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="4" class="L30337-tdNote">
-                    <p>@Model.Note</p>
-                </td>
-            </tr>
-            <tr>
-                <td class="L30337-tdEndTitle">
-                    <p>@((Model.IsOuted) ? "戻り" : "引渡")</p>
-                </td>
-                <td colspan="3" class="L30337-tdEndDateTime">
-                    <p>@((Model.IsOuted) ? rTime : oTime)</p>
-                </td>
-            </tr>
-        </table>
-        <div class="L30337-divCopyChip">
-            <img class="L30337-imgCopyIcon" src="@Url.Content("~/Image/SC9L30337/copy.png")" draggable="false" />
-            <span>同伴者</span>
+                    </td>
+                    <td colspan="2" class="L30337-tdNumber">
+                        <p>@Model.Number</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" class="L30337-tdNote">
+                        <p>@Model.Note</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="L30337-tdEndTitle">
+                        <p>@((Model.IsOuted) ? "戻り" : "引渡")</p>
+                    </td>
+                    <td colspan="3" class="L30337-tdEndDateTime">
+                        <p>@((Model.IsOuted) ? rTime : oTime)</p>
+                    </td>
+                </tr>
+            </table>
+            <div class="L30337-divCopyChip">
+                <img class="L30337-imgCopyIcon" src="@Url.Content("~/Image/SC9L30337/copy.png")" draggable="false" />
+                <span>同伴者</span>
+            </div>
         </div>
-    </div>
     <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
-    <div class="L30337-divWarning@((warningType == 1 && isMain) || (warningType == 2 && isMain) || (warningType == 3) ? "" : " L30337-hidden")">
+    <div class="L30337-divWarning@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3) ? "" : " L30337-hidden")">
         <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
         <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>
         <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
     </div>
+    </div>
+    @if (Model.HasMemo && Model.ChipType == Lexus.Omotenashi.Common.Constant.L3Constant.DB.KB_RCHIP.PARENT)
+    {
+        <div class="L30337-tag" data-id="@Model.Id" data-cstmr="@Model.MCustomerNo" data-vcl="@Model.VehicleId"
+            style='background-image: url("@Url.Content("~/Image/SC9L30337/tag1.png")");'>
+            <p>@Html.Raw(Model.Memo)</p>
+        </div>
+    }
 </div>

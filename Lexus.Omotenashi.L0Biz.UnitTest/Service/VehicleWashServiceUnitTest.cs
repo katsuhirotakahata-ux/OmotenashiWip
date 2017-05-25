@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Models.VehicleWash;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess;
@@ -567,11 +569,39 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service {
             try
             {
                 var ret1 = l0Context.VehicleWash.GetVehicleWashAllList(cdKaisya, cdTenpo);
-                var test = "";
             }
             catch (Exception e)
             {
+                Log.Error(e.Message);
+            }
+        }
 
+        /// <summary>
+        /// 外出時洗車枠取り直しAPI
+        /// </summary>
+        [TestMethod]
+        public void SetReservWashRetakeTest()
+        {
+            var cp = new CommonParameter("TEST00")
+            {
+                cdKaisya = "02",
+                cdTenpo = "108"
+            };
+            var rttId = 1736;
+            var time = new DateTime(2017, 5, 10, 21, 15, 0);
+
+            var l0Context = new L0ServiceContext("TEST01");
+            try
+            {
+                l0context.Start();
+                var ret = l0Context.VehicleWash.SetReservWashRetake(cp, rttId, time);
+                l0context.Success();
+            }
+            catch (Exception e)
+            {
+                l0context.Abort();
+                Log.Error(e.Message);
+                throw;
             }
         }
     }

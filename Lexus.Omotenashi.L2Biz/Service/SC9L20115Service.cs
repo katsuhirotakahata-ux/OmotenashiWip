@@ -134,9 +134,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="cameraCode">更新した来店チップのカメラコード</param>
         /// <param name="TutiIdList">通知IDリスト</param>
-        /// <param name="tFloorCode">店内フロアコード</param>
-        /// <param name="vclCd">車両ID</param>
-        public void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList, string tFloorCode = "", decimal vclCd = 0)
+        /// <param name="tFloorCode">店内フロアコード(店内管理へPush時に使用)</param>
+        /// <param name="kbDel">削除区分(店内管理へPush時に使用)</param>
+        public void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList, string tFloorCode = "", string kbDel = "")
         {
             // 通知IDの指定無しの場合
             if (!TutiIdList.Any())
@@ -158,7 +158,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             break;
                         case "StoreManagement":
                             // 店内管理への通知処理
-                            SendPushToStoreManagement(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId, vclCd, tFloorCode);
+                            SendPushToStoreManagement(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId, kbDel, tFloorCode);
                             break;
                         case "SC9L30805":
                             // AppleWatch(洗車リスト)への通知処理
@@ -351,7 +351,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="tFloorCode">店内フロアコード</param>
-        private void SendPushToStoreManagement(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId, decimal vclCd, string tFloorCode)
+        private void SendPushToStoreManagement(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId, string kbDel, string tFloorCode)
         {
             // パラメータ作成
             Dictionary<string, string> param = new Dictionary<string, string>();
@@ -365,8 +365,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 来店通知ID
             param.Add("rttCd", raitenTutiId.ToString());
 
-            // 車両ID
-            param.Add("vclCd", vclCd.ToString());
+            // 削除区分
+            param.Add("deleteKb", kbDel);
 
             // 店内フロアコード
             // TODO:コード名称提供待ち

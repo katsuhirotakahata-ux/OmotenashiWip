@@ -17,6 +17,9 @@ var isDeleteFaceChip = false;
 // 選択中の顔画像リスト
 var selectFaceChipList = [];
 
+// 選択中の来店目的リスト
+var selectVisitPurposeList = [];
+
 SC9L20115 = {
     CONST: {
         // Cookieのキー名称(表示対象ゲートカメラ)
@@ -34,7 +37,16 @@ SC9L20115 = {
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3",
 
-        FG_RUIJIYOYAKU_Have: ""
+        FG_RUIJIYOYAKU_Have: "",
+
+        // SessionStorageのキー名称(来店目的追加リスト)
+        KEY_ADD_VISIT_PURPOSE_CHIPS: "ADD_VISIT_PURPOSE_CHIPS",
+
+        // 来店目的(洗車)
+        CD_MOKUTEKI_CAR_WASH: "",
+
+        // 来店目的(サービス飛び込み)
+        CD_MOKUTEKI_WAARK_IN: ""
     },
     ACTIONS: {
         // 来店通知チップ削除取消
@@ -77,7 +89,19 @@ SC9L20115 = {
         GET_DELETE_LIST: "",
 
         // 店内エリアのリロード
-        RELOAD_INSTORE_AREA: ""
+        RELOAD_INSTORE_AREA: "",
+
+        // 来店通知チップへのドロップ処理
+        DROP_VISIT_CHIP: "",
+        
+        // 来店履歴リスト取得処理
+        GET_VIS_HISTORY_LIST: "",
+
+        // 顔グループリスト取得
+        GET_FACE_GROUP_LIST: "",
+
+        // 顔グループ優先表示設定
+        SET_FACE_DISP_PRIORITY: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
     SC9L20124ControllerPath: "/SC9L20124",
@@ -99,11 +123,11 @@ $(function () {
     
     // 初期表示処理
     function init() {   
-        // 来店エリア更新
-        ReloadChipArea("", false, false);
+        //// 来店エリア更新
+        //ReloadChipArea("", false, false);
 
-        // 顔認証更新
-        ReloadFaceArea(false);
+        //// 顔認証更新
+        //ReloadFaceArea(false);
 
         // 洗車待ち時間更新
         ReloadCarWaitTime();
@@ -123,7 +147,7 @@ $(function () {
         tutiSetting['2210'] = "0,0,1,0,0,0,1,0";
         tutiSetting['2220'] = "0,1,0,0,0,0,1,0";
         tutiSetting['2230'] = "0,0,1,1,0,0,1,0";
-        tutiSetting['2240'] = "0,0,0,1,1,0,1,0";
+        tutiSetting['2240'] = "0,0,1,1,1,0,1,0";
         tutiSetting['2250'] = "0,0,0,1,1,0,1,0";
         tutiSetting['2260'] = "0,0,1,0,0,1,1,0";
         tutiSetting['2270'] = "0,1,0,0,0,0,1,0";
@@ -203,7 +227,12 @@ $(function () {
         if ($('#POPUP_SC9L00242').is(':visible')) {
             // 表示中の場合は閉じる
             SC9L00242.Hide();
-            selectFaceChipList = [];
+            InitSelectChips();
+        }
+
+        // 来店通知履歴一覧
+        if ($('#VisitHistoryListArea').is(':visible')) {
+            $('#VisitHistoryListArea').hide();
         }
 
         isOperation = false;
@@ -249,6 +278,33 @@ $(function () {
 
         $("#SC9L20115-MainOverlay").show();
         $("#MenuListArea").show();
+    });
+
+    // アンドン来店数押下メニューボタン押下
+    $(document).on("click", "#andonVisitCount", function () {
+
+        if (isOperation) {
+            return;
+        }
+
+        isOperation = true;
+
+        // 来店履歴一覧を表示
+        ReloadVisitHistoryList(SC9L20115.CONST.LOAD_TYPE_ALL);
+    });
+
+    // 来店履歴一覧閉じるボタン押下
+    $(document).on("click", "#VisitHistoryListClosebtn", function () {
+        if ($('#VisitHistoryListArea').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#VisitHistoryListArea').hide();
+            $('#SC9L20115-MainOverlay').hide();
+
+            isOperation = false;
+
+            // エリア更新
+            ReloadAll();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -453,7 +509,7 @@ $(function () {
 
         isOperation = false;
 
-        selectFaceChipList = [];
+        InitSelectChips();
 
         // 顔認証更新
         ReloadFaceArea(false);
@@ -675,6 +731,69 @@ var audio = null;
 /////////////////////////////////////////////////////////////////////////
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
+
+// 来店通知チップへのドラッグ処理(顔写真・来店目的)
+function DragVisitChip(raitenTutiId, cameraCode) {
+
+    // 目的追加の場合
+    if (selectVisitPurposeList.length > 0) {
+        var carWash = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_CAR_WASH);
+        var warkIn = selectVisitPurposeList.indexOf(SC9L20115.CONST.CD_MOKUTEKI_WAARK_IN);
+
+        // 洗車とサービス飛び込みが共に選択されている場合はエラーメッセージを表示
+        if (carWash >= 0 && warkIn >= 0) {
+            alert($("#MSG20115013").val());
+            return;
+        }
+    }
+
+    // ロードアイコン表示
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+    isOperation = true;
+
+    var postParam = {
+        cdRtt: raitenTutiId,
+        cdKaoTutiList: selectFaceChipList,
+        cdMokutekiList: selectVisitPurposeList,
+        cdCamera: cameraCode
+    };
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.DROP_VISIT_CHIP,
+        postParam
+    ).done(function (data) {
+
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+
+        var isRefresh = false;
+        if (data.ResultCode == "0") {
+            isRefresh = true;
+            // 目的追加の場合
+            if (selectVisitPurposeList.length > 0) {
+                SC9L20115.AddPurposeAddChips(raitenTutiId);
+            }
+        } else {
+            if (data.ResultCode == "9999") {
+                isRefresh = true;
+            }
+            // 異常終了時
+            ShowMessage(data.Message);
+        }
+
+        if (isRefresh) {
+            // 顔エリア更新
+            ReloadFaceArea(false);
+
+            // 来店エリア更新
+            ReloadChipArea("", false, false);
+
+            // チップの選択状態解除
+            InitSelectChips();
+        }
+
+    });
+}
+
 // 顔写真ドラッグ処理(来店通知チップ)
 function FaceDragVisitChip(raitenTutiId, cameraCode) {
 
@@ -751,7 +870,7 @@ function FaceDragDeleteBtn(kaoTutiId) {
         // 顔エリア更新
         ReloadFaceArea(false);
 
-        selectFaceChipList = [];
+        InitSelectChips();
     }).fail(function (data) {
     }).always(function (data) {
     });
@@ -785,7 +904,7 @@ function FaceDragNonNotifySettingBtn() {
         // 顔エリア更新
         ReloadFaceArea(false);
 
-        selectFaceChipList = [];
+        InitSelectChips();
     });
 }
 
@@ -803,7 +922,7 @@ function OpenDetail(targetChip) {
             $(targetChip).find("#SyaryoId").val(),
             $(targetChip).find("#YoyakuId").val(),
             $(targetChip).find("#RaitenTutiId").val(),
-            "",
+            "1",
             function () {
                 CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
                 $('#SC9L20115-MainOverlay').show();
@@ -828,7 +947,7 @@ function OpenDetail(targetChip) {
 
         SC9L00243.Show(
             $(targetChip).find("#RaitenTutiId").val(), // 来店通知ID
-            0,   // チップNO
+            1,   // チップNO
             "",  // 戻りURL（クエリ付き）
             "2", // 目的動作モード（1:参照、2:編集）
             "2", // 同伴者動作モード（1:参照、2:編集）
@@ -887,6 +1006,71 @@ function ReceptionComplete(targetChip) {
     });
 }
 
+// 顔グループリスト表示処理
+function OpenFaceGroupList(chip) {
+
+    isOperation = true;
+
+    // グループID取得
+    var cdGroup = $(chip).find("#GroupCd").val();
+
+    var postParam = {
+        cdGroup: cdGroup
+    };
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.GET_FACE_GROUP_LIST,
+        postParam
+    ).done(function (data) {
+        isOperation = false;
+        var chipClone = $(data);
+        var offset = chip.offset();
+        chipClone.css({ "position": "absolute", "margin": 0, "top": offset.top, "left": offset.left });
+        chipClone.find(".faceChipResetImg").show().click(function () {
+            $(this).closest("#FacePopup").remove();
+        });
+        chipClone.appendTo("body");
+
+        var imgs = chipClone.find("img");
+        imgs.show();
+    });
+}
+
+// 顔グループ優先表示設定処理
+function SetFaceGroupDispPriority(chip) {
+
+    isOperation = true;
+    var cdGroup = $("#GroupCd", chip).val();
+    var cdKaoTuti = $("#KaoTutiId", chip).val();
+    var mjSkaoimg = $("#MjSkaoimg", chip).val();
+    var orgChip = $("[data-group='" + cdGroup + "']");
+    var cdKaoTutiOld = $("#KaoTutiId", orgChip).val();
+
+    var postParam = {
+        cdGroup: cdGroup,
+        cdKaotuti: cdKaoTuti
+    };
+
+    // 顔グループ優先表示設定処理
+    L2Common.executePost(
+        SC9L20115.ACTIONS.SET_FACE_DISP_PRIORITY,
+        postParam
+    ).done(function (data) {
+        isOperation = false;
+    });
+
+    var index = selectFaceChipList.indexOf(cdKaoTutiOld);
+    if (index > -1) {
+        selectFaceChipList[index] = cdKaoTuti;
+    }
+
+    $("#KaoTutiId", orgChip).val(cdKaoTuti);
+    $("#MjSkaoimg", orgChip).val(mjSkaoimg);
+    $(".faceimg", orgChip).attr("src", mjSkaoimg);
+    $(".FacePopup").remove();
+
+}
+
 /////////////////////////////////////////////////////////////////////////
 // エリア更新関連
 /////////////////////////////////////////////////////////////////////////
@@ -927,7 +1111,7 @@ function ReloadChipArea(cameraCode, isDispLoading, isSound) {
     });
 }
 
-// 来店通知チップ非同期更新
+// 来店通知チップ非同期更新(削除チップ)
 function ReloadDeleteList(loadType) {
 
     OpenLoadingIcon(loadType);
@@ -947,6 +1131,33 @@ function ReloadDeleteList(loadType) {
         $("#DeleteListArea").show();
         $('#SC9L20115-MainOverlay').show();
 
+    }).fail(function () {
+
+    }).always(function () {
+        CloseLoadingIcon(loadType);
+    });
+}
+
+// 来店通知チップ非同期更新(来店から退店)
+function ReloadVisitHistoryList(loadType) {
+
+    OpenLoadingIcon(loadType);
+
+    var gkList = GetDispGateCameraInfo();
+
+    var param = {
+        cameraList: gkList
+    }
+
+    // 来店通知リスト取得
+    L2Common.executePost(
+        SC9L20115.ACTIONS.GET_VIS_HISTORY_LIST,
+        param
+    ).done(function (data) {
+        $("#VisitHistoryList").html(data);
+        $("#VisitHistoryListArea").show();
+        $('#SC9L20115-MainOverlay').show();
+        VisitHistoryList
     }).fail(function () {
 
     }).always(function () {
@@ -1022,7 +1233,7 @@ function ReloadAll()
     ReloadInStoreArea();
 
     // 顔選択情報を解除する
-    selectFaceChipList = [];
+    InitSelectChips();
 }
 
 // cookieに保持している表示対象のゲートカメラ情報を取得する
@@ -1074,6 +1285,18 @@ function ReloadCarWaitTime() {
     ).done(function (data) {
         $('#CarWashWaitTime').html(data.WaitTimeMin);
         $('#hdnCarWashTime').val(data.WaitTime);
+    });
+}
+
+// チップの選択状態を解除する
+function InitSelectChips() {
+    selectFaceChipList = [];
+    selectVisitPurposeList = [];
+
+    $(".purposeChip").each(function (i, elem) {
+        if ($(elem).hasClass("dragChipSelected")) {
+            $(elem).removeClass("dragChipSelected");
+        }
     });
 }
 
@@ -1289,3 +1512,51 @@ SC9L20115.GetCustomerList = function() {
 SC9L20115.SetCustomerList = function (list) {
     SC9L20115.CustomerList = list;
 }
+
+/////////////////////////////////////////////////////////////////////////
+// SessionStorage操作関連
+/////////////////////////////////////////////////////////////////////////
+// セッションストレージから、目的追加済み来店通知IDを取得
+SC9L20115.GetPurposeAddChips = function () {
+
+    var addVisitPurposeChipList = sessionStorage.getItem(SC9L20115.CONST.KEY_ADD_VISIT_PURPOSE_CHIPS);
+
+    if (!addVisitPurposeChipList) {
+
+        return { data: {} };
+    }
+
+    return JSON.parse(addVisitPurposeChipList);
+};
+
+// 目的追加済かを判定する
+SC9L20115.ExistsPurposeAddChips = function (cdRtt) {
+    var purposeAddChips = SC9L20115.GetPurposeAddChips();
+
+    if (purposeAddChips.data[cdRtt]) {
+
+        return true;
+
+    } else {
+
+        return false;
+    }
+};
+
+// 目的追加した来店通知IDをセッションストレージに設定
+SC9L20115.AddPurposeAddChips = function (cdRtt) {
+
+    var purposeAddChips = SC9L20115.GetPurposeAddChips();
+
+    if (purposeAddChips.data[cdRtt]) {
+
+        return false;
+    }
+
+    purposeAddChips.data[cdRtt] = true;
+
+    sessionStorage.setItem(SC9L20115.CONST.KEY_ADD_VISIT_PURPOSE_CHIPS,
+                           JSON.stringify(purposeAddChips));
+
+    return true;
+};

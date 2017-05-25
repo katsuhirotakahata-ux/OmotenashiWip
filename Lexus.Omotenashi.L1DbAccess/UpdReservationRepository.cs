@@ -680,6 +680,38 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             this.ExecuteNonQuery(command);
         }
+
+        /// <summary>
+        /// 来店通知DBの予約IDを更新します。
+        /// </summary>
+        /// <param name="cdRtt">更新対象の来店通知を示す来店通知ID</param>
+        /// <param name="cdYoyaku">更新後の予約ID</param>
+        /// <remarks>
+        /// サービス飛込みによって、来店通知 と 来店予定 のひも付けが変わった場合等
+        /// 来店通知に対して、予約IDをひもづける際に利用します。
+        /// </remarks>
+        public void UpdateVisitReservation(string cdRtt, string cdYoyaku)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" UPDATE TVWL225T ");
+            sb.AppendLine("   SET ");
+            sb.AppendLine("       FG_YOTEI = :FG_YOTEI ");
+            sb.AppendLine("     , CD_YOYAKU = :CD_YOYAKU ");
+            sb.AppendLine("     , DT_KOSIN = SYSDATE ");
+            sb.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
+            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
+            sb.AppendLine(" WHERE CD_RTT = :CD_RTT ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":FG_YOTEI", L2Constant.TVWL225TConst.FG_YOTEI.On);
+            command.Add(":CD_YOYAKU", cdYoyaku);
+            command.Add(":CD_KSNSYA", this.ProgramId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", cdRtt);
+
+            this.ExecuteNonQuery(command);
+        }
         #endregion
     }
 }

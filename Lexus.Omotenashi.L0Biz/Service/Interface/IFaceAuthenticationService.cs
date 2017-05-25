@@ -131,5 +131,31 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
         List<FaceChipData> GetAvatarIconList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 来店通知のダミーの顔紐付け情報を作成
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        string CreateLinkedDummyFaceInfo(decimal cdRtt);
+
+        /// <summary>
+        /// 顔グループ、最新5件顔画像を取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns>顔グループ</returns>
+        List<FaceChipData> GetGroupFaceInfoList(string cdKaisya, string cdTenpo, string cdGroup);
+
+        /// <summary>
+        /// 顔画像の優先表示設定処理
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdGroup">顔グループID</param>
+        /// <param name="cdKaoTuti">顔通知ID</param>
+        /// <returns>処理結果</returns>
+        string UpdateFacePicPriorityConfirm(string cdKaisya, string cdTenpo, decimal cdGroup, decimal cdKaoTuti);
     }
 }

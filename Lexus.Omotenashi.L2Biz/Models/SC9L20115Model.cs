@@ -62,7 +62,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 削除/非通知エリアチップデータ
         /// </summary>
         public SC9L20115AreaData DeleteAreaData { get; set; }
-
+        
+        /// <summary>
+        /// 来店履歴エリアチップデータ
+        /// </summary>
+        public SC9L20115AreaData VisitHistoryAreaData { get; set; }
+        
         /// <summary>
         /// アンドンエリア情報
         /// </summary>

@@ -1,0 +1,6 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+
+@if (Model.VisitHistoryAreaData != null && Model.VisitHistoryAreaData.VisitChipList != null)
+{
+  @Html.Partial("_ChipList", Model.VisitHistoryAreaData)
+}

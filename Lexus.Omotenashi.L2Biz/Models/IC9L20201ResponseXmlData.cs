@@ -250,6 +250,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
                         case "TOKKI":
                             TOKKI = WebServiceUtil.Track(node, "value").Value;
                             break;
+                        case "MOUSIOKURI":
+                            MOUSIOKURI = WebServiceUtil.Track(node, "value").Value;
+                            break;
                         case "KONYUTEMPO":
                             KONYUTEMPO = WebServiceUtil.Track(node, "value").Value;
                             break;
@@ -273,6 +276,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
                             break;
                         case "MOKUTEKI":
                             MOKUTEKI = WebServiceUtil.Track(node, "value").Value;
+                            break;
+                        case "MOKUTEKICODE":
+                            MOKUTEKICODE = WebServiceUtil.Track(node, "value").Value;
                             break;
                         case "KATUDO":
                             KATUDO = WebServiceUtil.Track(node, "value").Value;
@@ -511,6 +517,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
+            /// 申し送り(MOUSIOKURI)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOUSIOKURI", IsNullable = false)]
+            private String outMOUSIOKURI;
+
+            /// <summary>
+            /// 申し送り(MOUSIOKURI)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOUSIOKURI", IsNullable = false)]
+            public String MOUSIOKURI
+            {
+                get { return outMOUSIOKURI; }
+                set { outMOUSIOKURI = value; }
+            }
+
+            /// <summary>
             /// 購入店舗(KONYUTEMPO)タグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "KONYUTEMPO", IsNullable = false)]
@@ -636,6 +658,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outMOKUTEKI; }
                 set { outMOKUTEKI = value; }
+            }
+
+            /// <summary>
+            /// 来店目的コード(MOKUTEKICODE)タグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKICODE", IsNullable = false)]
+            private String outMOKUTEKICODE;
+
+            /// <summary>
+            /// 来店目的コード(MOKUTEKICODE)タグのプロパティ
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MOKUTEKICODE", IsNullable = false)]
+            public String MOKUTEKICODE
+            {
+                get { return outMOKUTEKICODE; }
+                set { outMOKUTEKICODE = value; }
             }
 
             /// <summary>

@@ -399,6 +399,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string OUT = "2";
             }
+
+            /// <summary>
+            /// 洗車予約取得元区分
+            /// </summary>
+            public static class KB_WASHMOTO
+            {
+                /// <summary>
+                /// 顧客行先管理画面
+                /// </summary>
+                public static readonly string CUSTOMER_INFO_BOARD = "3";
+            }
         }
 
         public static class DB {
@@ -770,6 +781,8 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+
+
             #region 回送ステータス区分
             /// <summary>
             /// 回送ステータス区分
@@ -1007,6 +1020,26 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 02:予約区分
                 /// </summary>
                 public const string RESERV = "02";
+            }
+            #endregion
+
+            #region 整備ステータス
+            public static class CD_MNTSTAT
+            {
+                /// <summary>
+                /// 01:待ち
+                /// </summary>
+                public const string WAIT = "01";
+
+                /// <summary>
+                /// 10:作業中
+                /// </summary>
+                public const string WORKING = "10";
+
+                /// <summary>
+                /// 30:完了
+                /// </summary>
+                public const string COMPLETE = "30";
             }
             #endregion
 

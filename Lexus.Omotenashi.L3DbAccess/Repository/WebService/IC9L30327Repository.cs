@@ -61,9 +61,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
             blnlimit = (!string.IsNullOrEmpty(startindex) && !string.IsNullOrEmpty(getcount));
 
-            using (DbCommand command = this.Connection.CreateCommand())
+            using (DbCommand cmd = this.Connection.CreateCommand())
             {
-                DbCommand cmd = this.Connection.CreateCommand();
+                //DbCommand cmd = this.Connection.CreateCommand();
                 cmd.CommandText = @"--指定エリア内の顧客情報一覧の取得(IC9L30327)";
 
                 cmd.CommandText += blnlimit? @"

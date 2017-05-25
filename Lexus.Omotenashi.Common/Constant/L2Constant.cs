@@ -112,6 +112,17 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 退店
                 /// </summary>
                 public static readonly string Leaving = "XX";
+
+                /// <summary>
+                /// 洗車を実施する来店目的の範囲
+                /// </summary>
+                public static string[] CarWashRange
+                {
+                    get
+                    {
+                        return new string[] { Service, WalkInService, CarWash, CarWashVisit };
+                    }
+                }
             }
 
             /// <summary>
@@ -407,6 +418,33 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 受付完了(別チップ)
                 /// </summary>
                 public static readonly string ReceptionCompleteOtherChip = "92";
+
+                /// <summary>
+                /// 代車来店
+                /// </summary>
+                public static readonly string VisitByLoanerCar = "93";
+
+                /// <summary>
+                /// 受付完了前を表す値の範囲
+                /// </summary>
+                public static string[] BeforeCompReceptionRange
+                {
+                    get
+                    {
+                        return new string[] { Untreated, Welcome, WatchReceptioComplete };
+                    }
+                }
+
+                /// <summary>
+                /// 受付完了後を表す値の範囲
+                /// </summary>
+                public static string[] AfterCompReceptionRange
+                {
+                    get
+                    {
+                        return new string[] { ReceptionComplete, Leaving };
+                    }
+                }
             }
 
             /// <summary>
@@ -590,6 +628,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 削除済み
                 /// </summary>
                 public static readonly string Delete = "1";
+            }
+
+            /// <summary>
+            /// 優先表示フラグ
+            /// </summary>
+            public static class FG_YUUSEN
+            {
+                /// <summary>
+                /// 優先しない
+                /// </summary>
+                public static readonly string NotPrioritize = "0";
+
+                /// <summary>
+                /// 優先する
+                /// </summary>
+                public static readonly string Prioritize = "1";
             }
         }
 
