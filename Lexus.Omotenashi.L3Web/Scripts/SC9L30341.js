@@ -360,6 +360,7 @@ var app = {
 
                     updateTag.html(response);
 
+                    //表示対象0件時、メッセージを表示
                     $(".dispNoBodyRow").removeClass("dispNone");
 
                     //正常終了

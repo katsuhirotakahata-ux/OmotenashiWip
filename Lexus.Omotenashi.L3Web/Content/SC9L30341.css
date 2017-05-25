@@ -423,10 +423,8 @@ tbody.scrollBody {
 }
 
 /**
- * 表示対象がいない場合
- * 
+ * 表示対象0件メッセージ
  */
-
 #chip-customer-info-board-listbox .chip-customer-info-board-list table tr.dispNoBodyRow {
     height: 63px;
     width: 1828px;
