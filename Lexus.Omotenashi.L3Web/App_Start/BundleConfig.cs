@@ -159,6 +159,12 @@ namespace Lexus.Omotenashi.L3Web
             bundles.Add(new ScriptBundle("~/bundles/SC9L30339").Include(
                 "~/Scripts/OC9L00406.js",
                 "~/Scripts/SC9L30339.js"));
+
+            // お客様検索ダイアログ
+            bundles.Add(new StyleBundle("~/Content/SC9L30342").Include(
+                "~/Content/SC9L30342.css"));
+            bundles.Add(new ScriptBundle("~/bundles/SC9L30342").Include(
+                "~/Scripts/SC9L30342.js"));
         }
     }
 }

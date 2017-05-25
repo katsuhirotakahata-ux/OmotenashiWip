@@ -34,6 +34,7 @@ body {
 
 .move-btn > div {
     flex: 0 0 auto;
+    font-weight: bold;
     text-shadow: -1px 1px 2px #1a681b;    
 }
 
@@ -192,6 +193,7 @@ body {
     background-size: 100% 100%;
     background-repeat: no-repeat;
     margin-top: -1px;
+    font-weight: bold;
 }
 
 #out-btn > div {
@@ -220,7 +222,6 @@ body {
 /************ 1カラム *************/
 .right td[rowspan = "1"][colspan = "1"] .area-chips {
     justify-content: center;
-    align-items: center;
 }
 /* チップ */
 .right td[rowspan = "1"][colspan = "1"] .area-chips .L30337-divChip{
@@ -427,4 +428,44 @@ body {
 
 .L3-dialog-frame .ui-button .ui-icon {
     background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}
+
+/*******************************
+/*    個室予約
+/******************************/
+.L30333-private-room-frame {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,1);
+    height: 100%;
+    text-align: center;
+    width: 100%;
+    z-index: 0;
+    cursor: default;
+}
+
+.L30333-private-room-main {
+    font-weight: bold;
+    font-size: 33px;
+}
+
+.L30333-private-room-sub {
+    font-size: 25px;
+}
+
+.L30333-private-room-name {
+    display: inline-flex;
+}
+
+.L30333-private-room-main .L30333-private-room-name p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 150px;
+}
+
+.L30333-private-room-sub .L30333-private-room-name p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 77px;
 }

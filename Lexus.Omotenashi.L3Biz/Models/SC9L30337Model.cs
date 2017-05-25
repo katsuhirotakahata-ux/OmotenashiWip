@@ -116,6 +116,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public DateTime? RetTime { get; set; }
 
         /// <summary>
+        /// 戻り日付
+        /// </summary>
+        public string DdRetTime { get; set; }
+
+        /// <summary>
+        /// 戻り時間
+        /// </summary>
+        public string tmRetTime { get; set; }
+
+        /// <summary>
         /// 引渡予定
         /// </summary>
         public DateTime? OutTime { get; set; }

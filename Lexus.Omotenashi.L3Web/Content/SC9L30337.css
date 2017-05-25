@@ -18,7 +18,6 @@
     left: -2px;
 }
 
-
 /* 全体 */
 .L30337-divChip {
     position: relative;
@@ -35,6 +34,12 @@
     box-sizing: content-box;
     cursor:pointer;
 }
+
+.L30337-divChip-search {
+    background: -prefix-linear-gradient(top right, #717171, #717171);
+    background: linear-gradient(to bottom left, #717171, #717171);
+}
+
 .L30337-divChip td {
     padding: 0px;
 }
@@ -305,4 +310,41 @@
 }
 .L30337-copy .L30337-imgCheck {
     visibility: hidden;
+}
+/* 付箋 */
+.L30337-chip-wrap {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+}
+div.left div.L30337-chip-wrap,
+div.table .L30337-chip-wrap,
+td[colspan="1"] div.L30337-chip-wrap {
+    flex-direction: column;
+    margin: 6px;
+}
+.L30337-tag {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: white;
+    flex: 0 0 auto;
+    width: 292px;
+    height: 100px;
+    margin-top: 5px;
+    padding-left: 4px;
+    padding-right: 4px;
+    cursor: pointer;
+}
+div.left div.L30337-chip-wrap .L30337-tag,
+div.table .L30337-tag,
+td[colspan="1"] div.L30337-chip-wrap .L30337-tag {
+    margin-top: 0;
+    margin-left: 4px;
+    width: 260px;
+}
+.L30337-tag p {
+    overflow: auto;
+    font-size: 22px;
+    height: 100%;
+    width: 100%;
 }

@@ -399,12 +399,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="rttId"></param>
         /// <param name="rtDate"></param>
         /// <returns></returns>
-        public int SetReturnTime(CommonParameter cp, decimal rttId, DateTime rtDate)
+        public int SetReturnTime(CommonParameter cp, decimal rttId, string date, string time)
         {
             Log.Trace(cp.TraceProgress("SetReturnTime"));
 
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", rtDate.ToString("yyyyMMdd"), rtDate.ToString("HHmm")));
+            return int.Parse(l0context.NotifyVisitInfomationService.UpdateMatiGaisyutu(rttId, "2", date, time));
         }
 
         /// <summary>
@@ -420,6 +420,130 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             return l0context.VehicleWash.SetReservWashCancel(cp.cdKaisya, cp.cdTenpo, dto.CdVcl, dto.DdWashPlan, decimal.ToInt32(dto.NoWash));
         }
+
+        #region 個室予約
+        /// <summary>
+        /// 個室予約取得(全件取得)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <returns></returns>
+        public List<PrivateRoomReservInfo> GetPrivateRoomReservAll(CommonParameter cp)
+        {
+            Log.Trace(cp.TraceStart());
+
+            var list = new List<PrivateRoomReservInfo>();
+
+            string FORMAT = "yyyy/MM/dd HH:mm";
+
+            var l0Context = new L0ServiceContext(FUNC_ID);
+            var fReserv = l0Context.FacilityReservationService.GetReservationInfo(cp.cdKaisya, cp.cdTenpo, DateTime.Now, null);
+
+            var list3 = new List<PrivateRoomReservInfo>();
+            foreach (var fr in fReserv)
+            {
+                var pr = new PrivateRoomReservInfo
+                {
+                    YoyakuCd = fr.CdYoyaku,
+                    Name = fr.KjOkyakum,
+                    TAreaCd = fr.CdTarea,
+                    TableNo = fr.MjTableno,
+                    StartDate = ((DateTime)Util.ConvDbDate(fr.DdKaisi, fr.DtKaisi)).ToString(FORMAT),
+                    EndDate = ((DateTime)Util.ConvDbDate(fr.DdSyuryo, fr.DtSyuryo)).ToString(FORMAT)
+                };
+                list3.Add(pr);
+            }
+            // 施設コード、開始時間で並び替え
+            list3 = list3.OrderBy(x => x.SisetuCd).ThenBy(x => x.StartDate).ToList();
+
+            Log.Trace(cp.TraceEnd());
+            return list3;
+        }
+
+        /// <summary>
+        /// 個室予約情報取得(予約単位)
+        /// </summary>
+        /// <param name="cp"></param>
+        /// <param name="RttId"></param>
+        /// <param name="YoyakuCds"></param>
+        /// <returns></returns>
+        public List<PrivateRoomReservInfo> GetPrivateRoomReserv(CommonParameter cp, string YoyakuCds)
+        {
+            Log.Trace(cp.TraceStart());
+
+            string FORMAT = "yyyy/MM/dd HH:mm";
+
+            // 戻り値リスト
+            var list3 = new List<PrivateRoomReservInfo>();
+
+            var yoyakuArr = YoyakuCds.Split(',');
+            var yoyakuDeci = new Decimal[yoyakuArr.Length];
+            for (int i = 0; i < yoyakuArr.Length; i++)
+            {
+                yoyakuDeci[i] = Decimal.Parse(yoyakuArr[i]);
+            }
+
+            var l0Context = new L0ServiceContext(FUNC_ID);
+            var fReserv = l0Context.FacilityReservationService.GetReservationInfo(cp.cdKaisya, cp.cdTenpo, DateTime.Now, yoyakuDeci);
+
+            foreach (var fr in fReserv)
+            {
+                var pi = new PrivateRoomReservInfo
+                {
+                    YoyakuCd = fr.CdYoyaku,
+                    Name = fr.KjOkyakum,    // TODO: 姓、名、漢字は確認
+                    TAreaCd = fr.CdTarea,
+                    TableNo = fr.MjTableno,
+                    StartDate = ((DateTime)Util.ConvDbDate(fr.DdKaisi, fr.DtKaisi)).ToString(FORMAT),
+                    EndDate = ((DateTime)Util.ConvDbDate(fr.DdSyuryo, fr.DtSyuryo)).ToString(FORMAT)
+                };
+                list3.Add(pi);
+            }
+
+            // 予約が一件も取得できなかった場合
+            if (list3.Count == 0)
+            {
+                foreach (var item in yoyakuDeci)
+                {
+                    list3.Add(new PrivateRoomReservInfo { YoyakuCd = item });
+                }
+            }
+
+            // 施設コード、開始時間で並び替え
+            list3 = list3.OrderBy(x => x.SisetuCd).ThenBy(x => x.StartDate).ToList();
+
+            Log.Trace(cp.TraceEnd());
+            return list3;
+        }
+        #endregion
+
+        #region お客様検索
+        /// <summary>
+        /// お客様検索
+        /// </summary>
+        /// <param name="cp">共通キークラス</param>
+        /// <param name="target">検索種別</param>
+        /// <param name="word">検索入力</param>
+        /// <returns>検索結果情報</returns>
+        public SC9L30342Model GetSearchCstmrInfo(CommonParameter cp, string target, string word)
+        {
+            Log.Trace(cp.TraceStart());
+            var ret = new SC9L30342Model();
+            switch (target)
+            {
+                case "1":
+                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.cstmrName, word);
+                    break;
+                case "2":
+                    ret = ServiceContext.SC9L30342.GetSearchCstmrInfo(cp, SC9L30342Service.SearchMode.noSeiri, word);
+                    break;
+                default:
+                    break;
+            }
+            Log.Trace(cp.TraceProgress(string.Format("Count of CstmrInfo: {0}", ret.searchCustomers.Count)));
+            Log.Trace(cp.TraceEnd());
+            return ret;
+        }
+        #endregion
 
         #endregion API呼び出し
 
@@ -564,6 +688,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             ret.IsCheckDelayed = dto.KbYotei == "1";                // 作業遅延チェックフラグ
             // 戻り時間
             ret.RetTime = Util.ConvDbDate(dto.DdReturn, dto.TmReturn);
+            ret.DdRetTime = dto.DdReturn;
+            ret.tmRetTime = dto.TmReturn;
             // 引き渡し予定時間
             ret.OutTime = Util.ConvDbDate(dto.DdHikiwatashi, dto.TmHikiwatashi);
             // 呈茶チェックフラグ
@@ -596,6 +722,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 ret.ElapseTimeComplete = (ret.WipeEndTime.HasValue ? ret.WipeEndTime.Value.AddMinutes(dcomp) : ret.WipeEndTime);
             }
+
+            // 申し送り
+            ret.HasMemo = dto.CdTodoId == "1";  // 申し送り有無
+            ret.Memo = dto.MjMousi;             // 申し送り事項
 
             // 来店目的無フラグ
             ret.IsWarningPurpose = (dto.CdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NOTHING ||

@@ -125,6 +125,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argument Err (cdTenpo)");
 
+            if (String.IsNullOrEmpty(mokutekiCd))
+                throw new ArgumentException("Argument Err (mokutekiCd)");
+
             bool flgService = false;
             bool flgWash = false;
 
@@ -183,15 +186,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             work.planTime = null;
                         }
                         work.resultTime = workSequence.dtKenti;
-                        if (workSequence.DtMaintStart != null)
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
-                        }
-                        else if (workSequence.dtKenti == null)
+                        
+                        if (workSequence.dtKenti == null)
                         {
                             work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
                         }
-                        else
+                        else if ((workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE && workSequence.DtMaintStart != null) || (workSequence.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH && workSequence.DtWashStart != null))
+                        {
+                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                        }
+                        else 
                         {
                             work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
 
@@ -209,7 +213,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             work.planTime = null;
                         }
                         work.resultTime = workSequence.DtMaintStart;
-                        work.status = workSequence.CdMaintStatus;
+                        work.status = (workSequence.CdMaintStatus == null ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdMaintStatus);
                         work.fromFlg = false;
                     }
                     else if (flgService && i == (int)WorkNameService.整備完了)
@@ -223,49 +227,77 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             work.planTime = null;
                         }
                         work.resultTime = workSequence.DtMaintEnd;
-                        if (workSequence.DtWashStart != null)
+                        
+                        if (workSequence.CdMaintStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE)
                         {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                            if (workSequence.DtWashStart != null)
+                            {
+                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                            }
+                            else
+                            {
+                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                            }
                         }
-                        else if (workSequence.CdMaintStatus != L3Constant.DB.CD_MNTSTAT.COMPLETE)
+                        else 
                         {
                             work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
-                        }
-                        else
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
                         }
                         work.fromFlg = false;
                     }
                     else if ((flgService && i == (int)WorkNameService.洗車開始) || (flgWash && i == (int)WorkNameWash.洗車開始))
                     {
-                        work.planTime = workTime.washStartTime;
+                        if (workTime == null)
+                        {
+                            work.planTime = null;
+                        }
+                        else
+                        {
+                            work.planTime = workTime.washStartTime;
+                        }
                         work.resultTime = workSequence.DtWashStart;
-                        work.status = workSequence.CdWashStatus;
+                        work.status = (workSequence.CdWashStatus == null ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWashStatus);
                         work.fromFlg = false;
                     }
                     else if ((flgService && i == (int)WorkNameService.拭上開始) || (flgWash && i == (int)WorkNameWash.拭上開始))
                     {
-                        work.planTime = workTime.wipeStartTime;
+                        if (workTime == null)
+                        {
+                            work.planTime = null;
+                        }
+                        else
+                        {
+                            work.planTime = workTime.wipeStartTime;
+                        }
                         work.resultTime = workSequence.DtWipeStart;
-                        work.status = workSequence.CdWipeStatus;
+                        work.status = (workSequence.CdWipeStatus == null ? L3Constant.API_CONST.CD_WORKSTATUS.WAIT : workSequence.CdWipeStatus);
                         work.fromFlg = true;
                     }
                     else if ((flgService && i == (int)WorkNameService.作業完了) || (flgWash && i == (int)WorkNameWash.作業完了))
                     {
-                        work.planTime = workSequence.DtWorkComp;
-                        work.resultTime = workSequence.DtWipeEnd;
-                        if (workSequence.DtTaiten != null)
+                        if (workSequence.DtWorkComp != System.DateTime.MinValue)
                         {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
-                        }
-                        else if (workSequence.CdWipeStatus != L3Constant.DB.CD_MNTSTAT.COMPLETE)
-                        {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
+                            work.planTime = workSequence.DtWorkComp;
                         }
                         else
                         {
-                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                            work.planTime = null;
+                        }
+                        work.resultTime = workSequence.DtWipeEnd;
+                        if (workSequence.CdWipeStatus == L3Constant.DB.CD_MNTSTAT.COMPLETE) 
+                        {
+                            if (workSequence.DtTaiten != null)
+                            {
+                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.COMP;
+                            }
+                            else
+                            {
+                                work.status = L3Constant.API_CONST.CD_WORKSTATUS.IN;
+                            }
+                        }
+                        else
+                        {
+                            work.status = L3Constant.API_CONST.CD_WORKSTATUS.WAIT;
                         }
                         work.fromFlg = false;
                     }

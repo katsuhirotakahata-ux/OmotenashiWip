@@ -460,7 +460,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             VisitorInfoDTO visitorDTO = DbContext.VehicleWash.GetVisitorInfo(RttId);
 
             // 洗車の実績を取得する
-            TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cp.cdKaisya, cp.cdTenpo, visitorDTO.cdVcl,RttId);
+            TVWL313T_DTO dto313t = DbContext.VehicleWash.GetVehicleWashActual(cp.cdKaisya, cp.cdTenpo, visitorDTO.cdVcl, RttId);
 
             var washRetake = new WashWaitInfo()
             {
@@ -697,7 +697,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE && 
                 dto240v.CD_UKEST != L3Constant.DB_L2.CD_UKEST.CD_TAITEN)
             {
-                Log.Info(string.Format("VehicleWashLink AcceptComp before rtt:{0}, link:{1}", rttId , link.ToString()));
+                Log.Info(string.Format("VehicleWashLink AcceptComp before rtt:{0}, link:{1}", rttId, link.ToString()));
                 return (int)LinkErr.OK;
             }
 
@@ -873,9 +873,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return r;
             }).ToList();
 
-            // log出力
-            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "洗車待ちリスト取得").ToString());
-
             var retList = new List<WashWaitVehicleInfo>();
             retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
             {
@@ -951,10 +948,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return r;
             }).ToList();
 
-
-            // log出力
-            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(result, "拭上待ちリスト取得").ToString());
-
             // 出力
             var retList = new List<WashWaitVehicleInfo>();
             retList = result.AsParallel().AsOrdered().Select(row => new WashWaitVehicleInfo()
@@ -1029,9 +1022,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var sortlist4 = list.Where(slist => slist.odrStatus == "4").OrderBy(slist => slist.DtWorkStart);
             var sortlist5 = list.Where(slist => slist.odrStatus == "5").OrderBy(slist => slist.wipeEndTime);
             var sortlist = sortlist1.Concat(sortlist2).Concat(sortlist3).Concat(sortlist4).Concat(sortlist5);
-
-            // log出力
-            OutputWashPlanEvidencdLog(DbContext.ProgramId, DateTime.Now, true, crtProgressLog(list, "洗車一覧リスト取得").ToString());
 
             int rowCnt = 1;
             int waitCnt = 1;
@@ -1138,7 +1128,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 作業中車両取得
                 work = targetList
-                    .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING )
+                    .Where(o => o.CstmrInfo.CdWashStat == L3Constant.DB.CD_WASHSTAT.WORKING)
                     .OrderBy(o => o.DT_WASH_START)
                     .ToList();
 
@@ -1770,81 +1760,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
-        #region 作業開始予定時間取得
-        /// <summary>
-        /// 作業開始予定時間取得
-        /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="ddWashPlan">洗車計画日</param>
-        /// <param name="dtWorkComp">作業終了予定時間</param>
-        /// <returns></returns>
-        public WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp)
-        {
-
-            // 必須項目チェック
-            if (String.IsNullOrEmpty(cdKaisya))
-                throw new ArgumentException("Argument Err (cdKaisya)");
-
-            if (String.IsNullOrEmpty(cdTenpo))
-                throw new ArgumentException("Argument Err (cdTenpo)");
-
-            if (String.IsNullOrEmpty(ddWashPlan))
-                throw new ArgumentException("Argument Err (ddWashPlan)");
-
-
-            var watch = Stopwatch.StartNew();
-
-            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, ddWashPlan:{2}, dtWorkComp:{3}", cdKaisya, cdTenpo, ddWashPlan, dtWorkComp));
-
-            //タイムスケジュールを作成
-            List<TimeTable> timeSchedule = CreateTimeSchedule(cdKaisya, cdTenpo, ddWashPlan);
-
-            //洗車情報に終了予定時間を格納
-            WashInfoDTO washInfo = new WashInfoDTO()
-            {
-                DtWorkComp = dtWorkComp
-
-            };
-
-            //作業開始時間の取得
-            washInfo = SetWorkStartTime(timeSchedule, washInfo);
-
-            //戻り値
-            WorkTimeInfo ret = new WorkTimeInfo();
-
-            //戻り値に格納
-            ret.Result = (int)WorkTimeErr.OK;                                                   //取得結果
-            ret.washStartTime = washInfo.DtWorkStart;                                           //洗車開始時間
-            ret.wipeStartTime = GetWipeStartTime(washInfo.DtWorkStart, washInfo.DtWorkComp);    //拭上開始時間
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return ret;
-        }
-
-
-        /// <summary>
-        /// 拭上開始時間取得
-        /// </summary>
-        /// <param name="startTime">作業開始時間</param>
-        /// <param name="compTime">作業完了時間</param>
-        /// <returns></returns>
-        private DateTime GetWipeStartTime(DateTime startTime, DateTime compTime)
-        {
-            //戻り値
-            DateTime ret = new DateTime();
-
-            //作業開始時間と作業完了時間
-            TimeSpan ts = compTime - startTime;
-
-            //中間時間を算出
-            ret = startTime + new TimeSpan(ts.Ticks / 2);
-
-            return DateTime.Parse(ret.ToString("yyyy-MM-dd HH:mm:00"));
-        }
-        #endregion
-
         #region 洗車実績登録
         /// <summary>
         /// 洗車拭上実績登録
@@ -1901,7 +1816,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店通知IDをコンバートする
             decimal rtt = decimal.Parse(rttId.ToString());
             TVWL315T_DTO dto315 = null;
-            string errStr = string.Format("rtt convert Err param: cdVcl:{0} rttId:{1} cdStatus:{2} cdSyain:{3} statusFlg:{4}" , cdVcl, rttId == null ? "null" : rtt.ToString(), cdStatus, cdSyain, statusFlg);
+            string errStr = string.Format("rtt convert Err param: cdVcl:{0} rttId:{1} cdStatus:{2} cdSyain:{3} statusFlg:{4}", cdVcl, rttId == null ? "null" : rtt.ToString(), cdStatus, cdSyain, statusFlg);
 
             ConvertWashPlan wash = dcodeWashPlan(rtt);
             switch (wash.result) 
@@ -2053,6 +1968,77 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return cnt;
         }
 
+        /// <summary>
+        /// 作業開始予定時間取得
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="ddWashPlan">洗車計画日</param>
+        /// <param name="dtWorkComp">作業終了予定時間</param>
+        /// <returns></returns>
+        public WorkTimeInfo GetWorkTime(string cdKaisya, string cdTenpo, string ddWashPlan, DateTime dtWorkComp)
+        {
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(cdKaisya))
+                throw new ArgumentException("Argument Err (cdKaisya)");
+
+            if (String.IsNullOrEmpty(cdTenpo))
+                throw new ArgumentException("Argument Err (cdTenpo)");
+
+            if (String.IsNullOrEmpty(ddWashPlan))
+                throw new ArgumentException("Argument Err (ddWashPlan)");
+
+
+            var watch = Stopwatch.StartNew();
+
+            Log.Trace(string.Format("Begin. cdKaisya:{0}, cdTenpo:{1}, ddWashPlan:{2}, dtWorkComp:{3}", cdKaisya, cdTenpo, ddWashPlan, dtWorkComp));
+
+            //タイムスケジュールを作成
+            List<TimeTable> timeSchedule = CreateTimeSchedule(cdKaisya, cdTenpo, ddWashPlan);
+
+            //洗車情報に終了予定時間を格納
+            WashInfoDTO washInfo = new WashInfoDTO()
+                        {
+                            DtWorkComp = dtWorkComp
+
+                        };
+
+            //作業開始時間の取得
+            washInfo = SetWorkStartTime(timeSchedule, washInfo);
+
+            //戻り値
+            WorkTimeInfo ret = new WorkTimeInfo();
+
+            //戻り値に格納
+            ret.Result = (int)WorkTimeErr.OK;                                                   //取得結果
+            ret.washStartTime = washInfo.DtWorkStart;                                           //洗車開始時間
+            ret.wipeStartTime = GetWipeStartTime(washInfo.DtWorkStart, washInfo.DtWorkComp);    //拭上開始時間
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 拭上開始時間取得
+        /// </summary>
+        /// <param name="startTime">作業開始時間</param>
+        /// <param name="compTime">作業完了時間</param>
+        /// <returns></returns>
+        private DateTime GetWipeStartTime(DateTime startTime, DateTime compTime)
+        {
+            //戻り値
+            DateTime ret = new DateTime();
+
+            //作業開始時間と作業完了時間
+            TimeSpan ts = compTime - startTime;
+
+            //中間時間を算出
+            ret = startTime + new TimeSpan(ts.Ticks / 2);
+
+            return DateTime.Parse(ret.ToString("yyyy-MM-dd HH:mm:00"));
+        }
+
         #endregion
 
         #region 共通処理
@@ -2131,7 +2117,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private ConvertWashPlan dcodeWashPlan(decimal cnvRtt)
         {
-            ConvertWashPlan ret = new ConvertWashPlan() {
+            ConvertWashPlan ret = new ConvertWashPlan()
+            {
                 result = (int)cnvWashPlanErr.Err
             };
 
@@ -2188,21 +2175,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 
         /// </summary>
         /// <returns></returns>
-        private StringBuilder crtProgressLog(List<WashInfoDTO> targetList, string title = "", string msg = "")
-        {
-            StringBuilder ret = new StringBuilder();
-            ret.AppendLine("");
-            ret.AppendLine(string.Format("[progress {0} , {1}]", "Info:" + title, (msg != "" ? "Msg:" + msg : "")));
-            for (int i = 0; i < targetList.Count; i++)
-                ret.AppendLine(getWashInfoLog(targetList[i]));
-
-            return ret;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
         private StringBuilder crtEndLog(WashWaitList targetList)
         {
             StringBuilder ret = new StringBuilder();
@@ -2237,11 +2209,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         private string getWashInfoLog(WashInfoDTO work)
         {
-            return string.Format("      rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, start:{7}, end:{8}"
+            return string.Format("      rtt:{0}, vcl:{1}, yoyaku:{2}, washPlan:{3}, washNo:{4}, sc:{5}, reserv:{6}, link:{7}, start:{8}, end:{9}"
                                      , work.CdRtt, work.CcVcl, work.CdYoyaku
                                      , work.DdWashplan, work.NoWash
                                      , work.KbScSupport
                                      , work.KbReserv
+                                     , work.KbLink
                                      , work.DtWorkStart, work.DtWorkComp);
         }
 

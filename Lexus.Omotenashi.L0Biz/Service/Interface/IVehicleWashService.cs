@@ -173,7 +173,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdSyain"></param>
         /// <returns></returns>
         int SetResultWash(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId, string cdStatus, string cdSyain);
-
+        
         /// <summary>
         /// 洗車拭上実績登録
         /// </summary>

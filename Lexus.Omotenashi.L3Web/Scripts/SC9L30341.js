@@ -289,6 +289,28 @@ var app = {
             tFloorShokiCd: '',
         },
 
+        /**
+         * 検索情報
+         * @classdesc 検索情報
+         */
+        SearchInfo: {
+            /**
+             * 検索状況
+             * @type {boolean}
+             */
+            status: false,
+            /**
+             * 検索対象
+             * @type {number}
+             */
+            target: '',
+            /**
+             * 検索文字列
+             * @type {number}
+             */
+            word: ''
+        },
+
         /** ロケマスタ情報
          * 
          */
@@ -298,11 +320,14 @@ var app = {
          * @type {string, string}
          */
         ReturnDate: '',
+        ReturnTime: '',
 
         /** 更新処理中フラグ
          * @type {string, string}
          */
         ProcessingFlg: '',
+
+
     },
 
 
@@ -319,58 +344,118 @@ var app = {
 
             var dfd = $.Deferred();
 
-            //初期データ取得
-            L3Common.get(L30341Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
-                function (response) {
+            //キャッシュ
+            var sInfo = L30341Model.SearchInfo; //検索情報
 
-                    if (response != "" && !L3Common.isNullOrEmpty(response)) {
-                        var updateTag = null;
-                        updateTag = $("#chip-customer-info-board-listbox");
+            //検索状態によって引数を変更
+            var p = (sInfo.status) ? L30341Biz.getSearchVisitorData(sInfo)
+                                    : L30341Biz.getVisitorData();
 
-                        updateTag.html(response);
+            //通信完了時
+            p.done(function (response) {
+                //検索結果表示
+                if (response != "" && !L3Common.isNullOrEmpty(response)) {
+                    var updateTag = null;
+                    updateTag = $("#chip-customer-info-board-listbox");
 
-                        dfd.resolve(response);
-                    }
-                    else {
-                        Common.errorLog("GetData 失敗");
-                        dfd.reject();
-                    }
+                    updateTag.html(response);
 
-                    // 戻時間タップ時
-                    $('.disptimes .returntime').on("click", function (e) {
-                        L30341Biz.OnClickReturn(this);
-                        L30341Biz.isVisitorSelected(this);
-                        e.stopPropagation();
-                    });
+                    //正常終了
+                    dfd.resolve(response);
+                }
+                else {
+                    // リスト選択色解除
+                    L30341Biz.tr_default("#resultTblDetail");
+                    Common.errorLog("GetData 失敗");
+                    L3Common.ErrDailog("外出リスト取得に失敗しました。" + response);
+                    //初期化
+                    L30341Biz.clearSearchInfo();        //検索情報
+                    L30341Biz.ClearSelectData();     //選択情報
+                    //異常終了
+                    dfd.reject(response);
+                }
 
-                    //カギタップ時
-                    $(".keypass input[type='checkBox']").on("click", function (e) {
-                        L30341Biz.OnChangeKey(this);
-                        L30341Biz.isVisitorSelected(this);
-                        e.stopPropagation();
-                    });
+                // 戻時間タップ時
+                $('.disptimes .returntime').on("click", function (e) {
+                    L30341Biz.OnClickReturn(this);
+                    L30341Biz.isVisitorSelected(this);
+                    e.stopPropagation();
+                });
 
-                    //備考欄をクリック
-                    $(".noteText").on("click", function (e) {
-                        L30341Biz.isVisitorSelected(this);
-                        e.stopPropagation();
+                //カギタップ時
+                $(".keypass input[type='checkBox']").on("click", function (e) {
+                    L30341Biz.OnChangeKey(this);
+                    L30341Biz.isVisitorSelected(this);
+                    e.stopPropagation();
+                });
 
-                        L30341Biz.ClickNote(this);
+                //備考欄をクリック
+                $(".noteText").on("click", function (e) {
+                    L30341Biz.isVisitorSelected(this);
+                    e.stopPropagation();
 
-                    });
+                    L30341Biz.ClickNote(this);
 
-                    //備考を入力後
-                    $(".noteInput").blur(L30341Biz.InputNote);
+                });
 
-                    // 外出客リストクリック時
-                    $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
+                //備考を入力後
+                $(".noteInput").blur(L30341Biz.InputNote);
 
-                    L30341Biz.CheckSelectedRows();
+                // 外出客リストクリック時
+                $('#resultTblDetail tbody tr').on("click", L30341Biz.onclickList);
 
-                })
+                //検索対象外選択データ除外
+                L30341Biz.filterSelectRows();
+
+                //選択データチェック
+                L30341Biz.CheckSelectedRows();
+
+                //ボタン活性・非活性切り替え
+                L30341Biz.changeButtons();
+
+            });
+            //通信失敗時
+            p.fail(function (response) {
+                // リスト選択色解除
+                L30341Biz.tr_default("#resultTblDetail");
+                // エラー処理
+                Common.errorLog('退出客リスト取得失敗');
+                L3Common.ErrDailog("退店リスト取得に失敗しました。" + response);
+                //初期化
+                L30341Biz.clearSearchInfo();        //検索情報
+                L30341Biz.ClearSelectData();        //選択情報
+
+                //異常終了
+                dfd.reject(response);
+            });
 
             return dfd.promise();
 
+        },
+
+        /**
+         * 退店リスト並び替え結果取得
+         * 
+         */
+        getVisitorData: function () {
+            //非同期通信で対象顧客を検索
+            var p = L3Common.getPartialView(L30341Model.Setting.Action.GetVisitorData, {
+            });
+            return p;
+        },
+
+        /**
+         * 退店リスト並び替え結果取得(検索状態)
+         * 
+         * @param {object} sInfo   - 検索情報
+         */
+        getSearchVisitorData: function (sInfo) {
+            //非同期通信で対象顧客を検索
+            var p = L3Common.getPartialView(L30341Model.Setting.Action.GetSearchVisitorData, {
+                target: sInfo.target,
+                word: sInfo.word
+            });
+            return p;
         },
 
         //--------------------------------
@@ -452,6 +537,81 @@ var app = {
             }
         },
 
+        /**
+         * 検索ボタン　クリック処理
+         *
+         * @param {number} type - 検索対象　(1: 名前、2: 車番)
+         * @param {string} word - 検索条件
+         */
+        onclickSearch: function (type, word) {
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            //検索条件チェック
+            if (word != "") {
+                //テキストボックスに記述あり
+
+                //検索情報保持
+                L30341Biz.setSearchInfo(type, word);
+
+                $.when(
+                    //データ検索表示
+                    L30341Biz.GetData()
+                ).done(function () {
+                    //検索状態をタブに保存
+                    L30336.setSearch(word);
+                }).fail(function () {
+                    //検索状態解除をタブに保存
+                    L30336.setSearchClear();
+                }).always(function () {
+                    /* 処理中パネル非表示 */
+                    L3Common.LoadComplete();
+                });
+
+            } else {
+                //テキストボックスに記述なし
+                $.when(
+                    //データ全件表示
+                    L30341Biz.GetData()
+                ).done(function () {
+                }).fail(function () {
+                    //検索状態解除をタブに保存
+                    L30336.setSearchClear();
+                }).always(function () {
+                    /* 処理中パネル非表示 */
+                    L3Common.LoadComplete();
+                });
+            }
+        },
+
+        /**
+         * 検索取消ボタン　クリック処理
+         */
+        onclickSearchClear: function () {
+
+            /* 処理中パネル表示 */
+            L3Common.Loading();
+
+            //検索情報初期化
+            L30341Biz.clearSearchInfo();
+
+            $.when(
+                //データ全件表示
+                L30341Biz.GetData()
+            ).done(function () {
+                //検索状態解除をタブに保存
+                L30336.setSearchClear()
+            }).fail(function () {
+                //検索状態解除をタブに保存
+                L30336.setSearchClear();
+            }).always(function () {
+                /* 処理中パネル非表示 */
+                L3Common.LoadComplete();
+            });
+
+        },
+
         //------------------------------
         //外出リスト　クリック処理
         //------------------------------
@@ -481,7 +641,6 @@ var app = {
             L30341Biz.changeButtons();
         },
 
-
         //------------------------------
         // 選択済み確認処理
         //------------------------------
@@ -500,13 +659,16 @@ var app = {
         // 選択済みオブジェクトから削除
         //------------------------------
         delSelectVisitor: function (rtt) {
-            var targetIndex;
+            //選択データをキャッシュ
+            var selectVisitors = L30341Model.SelectVisitors;
 
-            for (var i = 0; i < L30341Model.SelectVisitors.length; i++) {
-                if (L30341Model.SelectVisitors[i].cdRtt == rtt) { targetIndex =  i ; }    
+            for (var i = 0; i < selectVisitors.length; i++) {
+                if (selectVisitors[i].cdRtt == rtt) {
+                    selectVisitors.splice(i, 1);
+                    return;
+                }
             }
 
-            L30341Model.SelectVisitors.splice(targetIndex, 1);
         },
 
         //------------------------------
@@ -678,11 +840,12 @@ var app = {
         /**
          * 外出戻時間更新
          */
-        UpdateReturnDate: function (cdRtt, returnDate) {
+        UpdateReturnDate: function (cdRtt, returnDate, returnTime) {
             var p = L3Common.post(L30341Model.Setting.Action.UpdateReturnDate,
                 {
                     rttId: cdRtt,
                     returnDate: returnDate,
+                    returnTime: returnTime,
                 })
             return p
         },
@@ -714,7 +877,8 @@ var app = {
         OnClickReturn: function (self) {
 
             // 外出戻時間
-            var p = L30341Biz.openReturnTimeInputDlg(new Date(Date.parse($(self).attr("data-dt"))));
+            var p = L30341Biz.openReturnTimeInputDlg($(self).attr("data-dd"),
+                                                     $(self).attr("data-tm"));
 
             p.done(function () {
                 if (ProcessingFlg == false) {
@@ -722,7 +886,7 @@ var app = {
                     // 戻時間更新処理
                     ProcessingFlg = true;
 
-                    var d = L30341Biz.UpdateReturnDate($(self).closest("tr").attr("rttid"), L30341Model.ReturnDate);
+                    var d = L30341Biz.UpdateReturnDate($(self).closest("tr").attr("rttid"), L30341Model.ReturnDate, L30341Model.ReturnTime);
 
                     d.done(function (ret) {
                         $.when(
@@ -802,15 +966,10 @@ var app = {
                     ).done(function () {
                         //セレクトボックス生成処理
                         L30341Biz.CreateLocationSelect();
-
-                        // 成功・失敗時に
-                        ProcessingFlg = false;
-
                     }).fail(function () {
-
+                    }).always(function () {
                         // 成功・失敗時に
                         ProcessingFlg = false;
-
                     });
                 
                 });
@@ -985,18 +1144,24 @@ var app = {
         /**
          * 外出戻り時間入力
          */
-        openReturnTimeInputDlg: function (defaltDispDateTime) {
+        openReturnTimeInputDlg: function (defaltDispDate, defaltDispTime) {
             var p = new $.Deferred()
-            var dlg = SC9L30339.openTimeDialog(
+            var dlg = SC9L30339.openUnSelectTimeDialog(
                 '戻り時間入力',
-                defaltDispDateTime,
+                defaltDispDate,
+                defaltDispTime,
                 'キャンセル',
                 '決定',
                 function () {
                     p.reject()
                 },
                 function () {
-                    L30341Model.ReturnDate = SC9L30339.getDateTimeValue();
+                    // 設定結果を取得する
+                    var ret = SC9L30339.getUnSelectDateTimeValue();
+
+                    // yyyy/MM/dd⇒yyyyMMdd HH:mm⇒HHmm　変換
+                    L30341Model.ReturnDate = ret.dt.replace(/\u002f/g, "");
+                    L30341Model.ReturnTime = ret.tm == "--:--" ? null : ret.tm.replace(/:/g, "");
                     p.resolve()
                 },
                 'drumroll',
@@ -1006,7 +1171,11 @@ var app = {
             return p
         },
 
-        SetDate: function (setData, mstData){
+        /**
+         * 選択データをサーバ通信用に変換
+         * 
+         */
+        SetData: function (setData, mstData){
         
             for (var i = 0; i < mstData.length; i++) {
 
@@ -1039,6 +1208,10 @@ var app = {
             }
         },
 
+        /**
+         * 来店通知IDの配列をサーバ通信用配列に変換
+         *
+         */
         Convert: function (setData, mstData) {
 
             for (var i = 0; i < mstData.length; i++) {
@@ -1067,7 +1240,7 @@ var app = {
             var selectData = [];
 
             // 画面用データからサーバー用データへ変換
-            L30341Biz.SetDate(selectData, selectVisitors);
+            L30341Biz.SetData(selectData, selectVisitors);
 
             var d = L30341Biz.getFreeWash(selectData);
             d.done(function (ret) {
@@ -1310,10 +1483,130 @@ var app = {
         },
 
         /**
+         * 検索時　リスト内に存在しない選択データ除外処理
+         */
+        filterSelectRows: function () {
+            //選択データをキャッシュ
+            var selectVisitors = L30341Model.SelectVisitors;
+            
+            var updateVisitors = [];
+
+            for (var i = 0; i < selectVisitors.length; i++) {
+                var rtt = selectVisitors[i].cdRtt;
+                if ($("[rttid='" + rtt + "']").length) updateVisitors.push(selectVisitors[i]);
+            }
+
+            L30341Model.SelectVisitors = updateVisitors;
+
+        },
+
+        /**
          * 選択顧客データ初期化
          */
         ClearSelectData: function () {
             L30341Model.SelectVisitors = [];
+        },
+
+        /**
+         * 検索情報保持
+         * @param {number} type - 検索対象(1: 名前,2: 車番)
+         * @param {string} word - 検索文字列
+         */
+        setSearchInfo: function (type, word) {
+
+            //検索情報
+            L30341Model.SearchInfo = {
+                //検索状況(検索文字列が空の場合はfalse)
+                status: (word) ? true : false,
+                //検索対象
+                target: type,
+                //検索文字列
+                word: word
+            }
+        },
+
+        /**
+         * 検索情報初期化
+         */
+        clearSearchInfo: function () {
+            //検索情報
+            L30341Model.SearchInfo = {
+                //検索状況
+                status: false,
+                //検索対象
+                target: '',
+                //検索文字列
+                word: ''
+            }
+        },
+
+
+        /**
+         * クエリ文字列を確認
+         */
+        checkQueryCoidition: function () {
+            //クエリ文字列をキャッシュ
+            var queryObj = L30341Biz.getQueryStrings();
+
+            Object.keys(queryObj).forEach(function (key, index) {
+                L30341Biz.setQueryToObject(key, queryObj[key]);
+            }, queryObj);
+
+            //検索できる状態か確認
+            L30341Biz.isSearchStatus();
+        },
+        
+        /**
+         * クエリ文字列取得
+         * @return {object} クエリ文字列オブジェクト key: value
+         */
+        getQueryStrings: function () {
+            var retAry = {};
+
+            //クエリ文字列取得
+            var url = window.location.search;
+            //最初の"?"を排除し、"&"で区切ったクエリ文字列配列を生成
+            var querys = url.slice(1).split("&");
+            //クエリ数
+            var qLength = querys.length;
+
+            for (var i = 0; i < qLength; i++) {
+                //index 0: key, 1: valueの配列
+                var setAry = querys[i].split("=");
+                retAry[setAry[0]] = setAry[1];
+            }
+            return retAry;
+        },
+
+        /**
+         * クエリ文字列の値を設定情報へ格納
+         * 
+         * @param {string} key   - 変数名
+         * @param {string} value - 値
+         */
+        setQueryToObject: function (key, value) {
+            switch (key) {
+                case "type":
+                    //検索対象
+                    L30341Model.SearchInfo.target = value;
+                    break;
+                case "value":
+                    //検索条件
+                    //TODO: 必要であればデコード処理を追加
+                    L30341Model.SearchInfo.word = value;
+                    break;
+                default:
+                    break;
+            }
+        },
+
+        /**
+         * 検索状態変更(検索対象・検索条件確認)
+         */
+        isSearchStatus: function () {
+            //検索情報をキャッシュ
+            var sInfo = L30341Model.SearchInfo;
+            sInfo.status = (sInfo.target && sInfo.word != "") ? true : false;
         },
 
         /**
@@ -1371,29 +1664,32 @@ $(function () {
 
         });
 
-    $.when(
+    // 検索コールバック関数登録
+    L30336.setSearchCallBack(L30341Biz.onclickSearch);
+    L30336.setSearchClearCallBack(L30341Biz.onclickSearchClear);
 
+    //クエリ文字列確認
+    L30341Biz.checkQueryCoidition();
+
+    $.when(
         //---------------------
         //ロケーション取得
         //---------------------
         L30341Biz.GetPAreaMaster(),
-
         //---------------------
         //初期データ取得
         //---------------------
         L30341Biz.GetData()
-
     ).done(function (data1, data2) {
-
         //---------------------------------
         //セレクトボックスオブジェクト生成
         //---------------------------------
         L30341Biz.CreateLocationSelect();
-
-    }).fail(
-
-
-    );
+    }).fail(function () {
+    }).always(function () {
+        /* 処理中パネル非表示 */
+        L3Common.LoadComplete();
+    });
 
     //---------------------
     //店内エリアコード、フロアコード取得
@@ -1440,7 +1736,4 @@ $(function () {
 
     //自動リフレッシュ処理
     L30341Biz.toggleAutoRefresh();
-
-    /* 処理中パネル非表示 */
-    L3Common.LoadComplete();
 });

@@ -83,8 +83,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 退店客リストデータ取得
         /// </summary>
         /// <returns></returns>
-        [HttpGet]
-        public ActionResult GetClosedCustomerData()
+        [HttpPost]
+        public ActionResult GetClosedCustomerData(string sortTarget, string order)
         {
             Log.Trace(CommonParam.TraceStart("GetClosedCustomerData"));
 
@@ -93,7 +93,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
-                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo);
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order);
+                return PartialView("_CustomerList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+        /// <summary>
+        /// 退店客リストデータ検索取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSearchClosedCustomerData(string sortTarget, string order, int searchTarget, string word)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
+
+            var ret = new SC9L30334Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetSearchViewInfo"));
+                ret = this.Context.SC9L30334.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, sortTarget, order, searchTarget, word);
                 return PartialView("_CustomerList", ret);
             }
             catch (Exception ex)
