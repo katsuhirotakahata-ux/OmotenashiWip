@@ -500,6 +500,9 @@ var L30333Const
                     // ドラッグイベント初期化
                     L30333.resetChipEvent($('.L30337-chip-wrap'))
 
+                    // 対象のチップを強調表示する
+                    L30333.highlightChip();
+
                     // 全チップを配置したら完了とする
                     p.resolve()
                 })
@@ -867,6 +870,10 @@ var L30333Const
                 /* 処理中パネル非表示 */
                 L3Common.LoadComplete();
 
+                if (data == -1) {
+                    L3Common.ErrDailog("対象はありません");
+                }
+
                 // 検索結果に応じて処理を分岐する
                 var element = $(data).find('.L30342-listRow');
 
@@ -878,13 +885,13 @@ var L30333Const
                         element.attr('data-floorcd'),
                         element.attr('data-url'));
 
-                    L30333.highlightChip();
-
                     //検索状態をタブに保存
                     L30336.setSearch(word);
 
                     // 検索結果をタブに保存
                     L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
+
+                    L30333.highlightChip();
 
                 // 検索件数が2件以上の場合
                 } else if (element.children().length >= 2) {
@@ -901,7 +908,14 @@ var L30333Const
                                 cInfo.floorCd,
                                 cInfo.url);
 
+                            // 対象のチップを強調表示する
                             L30333.highlightChip();
+
+                            //検索状態をタブに保存
+                            L30336.setSearch(word);
+
+                            // 検索結果をタブに保存
+                            L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
                         },
                         function () {
                             L30342Biz.closeSearchDlg();
@@ -911,11 +925,6 @@ var L30333Const
                             }
                         });
 
-                    //検索状態をタブに保存
-                    L30336.setSearch(word);
-
-                    // 検索結果をタブに保存
-                    L30336.setCustomerInfo(L30333Model.SearchCustomerInfo);
 
                 // 検索件数が0件、もしくはundefined
                 } else {
@@ -927,6 +936,8 @@ var L30333Const
                 }
 
             }).fail(function () {
+
+                L3Common.ErrDailog("対象はありません");
                 //検索状態解除をタブに保存
                 L30336.setSearchClear();
                 /* 処理中パネル非表示 */
@@ -948,6 +959,9 @@ var L30333Const
 
             // 検索情報初期化
             L30333Biz.clearSearchInfo();
+
+            // 検索結果情報初期化
+            L30333Biz.ClearSearchCustomerInfo();
         },
 
         /**
@@ -956,14 +970,20 @@ var L30333Const
         highlightChip: function () {
             // 同じフロアの場合
             if (L30333Model.Setting.Floor == L30333Model.SearchCustomerInfo.floorCd) {
-                L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, true);
 
-                // チップ位置までスクロール
-                $(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(true);
+                if (!L3Common.isNullOrEmpty(L30336Model.SearchCustomerInfo) &&
+                        L30336Model.SearchCustomerInfo.rttId === L30333Model.SearchCustomerInfo.rttId &&
+                        L30336Model.SearchCustomerInfo.chipNo === L30333Model.SearchCustomerInfo.chipNo) {
 
-                //スクロールボタン表示確認
-                L30333.checkAllScrollButton()
+                    L30337.setSearch(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo, true);
 
+                    // チップ位置までスクロール
+                    $(L30333.getChipElement(L30333Model.SearchCustomerInfo.rttId, L30333Model.SearchCustomerInfo.chipNo))[0].scrollIntoView(true);
+
+                    //スクロールボタン表示確認
+                    L30333.checkAllScrollButton()
+
+                }
             //TODO: 別フロアの場合
             } else {
                 //TODO: 検索状態を解除する
@@ -1370,6 +1390,18 @@ var L30333Const
                 chipNo: chipNo, 
                 floorCd: floorCd, 
                 url: url
+            };
+        },
+
+        /**
+         *  検索結果クリア
+         */
+        ClearSearchCustomerInfo: function () {
+            L30333Model.SearchCustomerInfo = {
+                rttId: "",
+                chipNo: "",
+                floorCd: "",
+                url: ""
             };
         },
 
