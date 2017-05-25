@@ -1260,7 +1260,7 @@ var L30333Const
         createPrivateRoomReserv: function (table) {
             var disp = L30333.getTableElement(table.TAreaCd, table.TableNo).find('.L30337-divChip')[0] ? "none" : "block";
             var reservBoard2 = '<div class="L30333-private-room-frame" style="display:' + disp + '">';
-            var marginMain = table.PrivateRoomReservList.length == 1 ? "8%" : "3% 8%";
+            var marginMain = table.PrivateRoomReservList.length == 1 ? "6%" : "3% 6%";
             var marginBottom = table.PrivateRoomReservList.length == 1 ? "5%" : "3%";
 
             $.each(table.PrivateRoomReservList, function (i, reserv) {
