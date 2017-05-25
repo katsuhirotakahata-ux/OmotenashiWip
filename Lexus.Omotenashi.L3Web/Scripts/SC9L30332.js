@@ -1052,7 +1052,7 @@ var L30332Const;
          */
         openReturnTimeInputDlg: function (dfDate, dfTime) {
             var p = new $.Deferred()
-            var dlg = SC9L30339.openTimeDialog(
+            var dlg = SC9L30339.openUnSelectTimeDialog(
                 '戻り時間入力',
                 dfDate, dfTime,
                 'キャンセル',
