@@ -268,8 +268,8 @@ SC9L00243.mergeTeicya = function () {
     for (var j in SC9L00243.jsonObj.KyakuList) {
         SC9L00243.jsonObj.KyakuList[j].DrinkNameList = [];
         for (var k in SC9L00243.copyJsonObj.KyakuList) {
-            // 顧客IDが同じ人に飲み物を設定
-            if (SC9L00243.jsonObj.KyakuList[j].KokyakuId == SC9L00243.copyJsonObj.KyakuList[k].KokyakuId) {
+            // ドリンクコードの組み合わせが同じ飲み物名称リストを設定する
+            if (SC9L00243.jsonObj.KyakuList[j].DrinkCdList.join(',') == SC9L00243.copyJsonObj.KyakuList[k].DrinkCdList.join(',')) {
                 SC9L00243.jsonObj.KyakuList[j].DrinkNameList = SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList;
                 break;
             }
@@ -388,7 +388,8 @@ SC9L00243.reloadTeicya = function () {
             var drink = "";
             var cnt = SC9L00243.jsonObj.KyakuList[j].DrinkNameList.length;
             for (var i = 0; i < cnt; i++) {
-                if (SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i] != "") {
+                if (typeof (SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i]) != "undefined"
+                    && SC9L00243.jsonObj.KyakuList[j].DrinkNameList[i] != "") {
                     if (drink != "") {
                         drink += "/";
                     }
