@@ -1071,6 +1071,71 @@ function SetFaceGroupDispPriority(chip) {
 
 }
 
+// 顔グループリスト表示処理
+function OpenFaceGroupList(chip) {
+
+    isOperation = true;
+
+    // グループID取得
+    var cdGroup = $(chip).find("#GroupCd").val();
+
+    var postParam = {
+        cdGroup: cdGroup
+    };
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.GET_FACE_GROUP_LIST,
+        postParam
+    ).done(function (data) {
+        isOperation = false;
+        var chipClone = $(data);
+        var offset = chip.offset();
+        chipClone.css({ "position": "absolute", "margin": 0, "top": offset.top, "left": offset.left });
+        chipClone.find(".faceChipResetImg").show().click(function () {
+            $(this).closest("#FacePopup").remove();
+        });
+        chipClone.appendTo("body");
+
+        var imgs = chipClone.find("img");
+        imgs.show();
+    });
+}
+
+// 顔グループ優先表示設定処理
+function SetFaceGroupDispPriority(chip) {
+
+    isOperation = true;
+    var cdGroup = $("#GroupCd", chip).val();
+    var cdKaoTuti = $("#KaoTutiId", chip).val();
+    var mjSkaoimg = $("#MjSkaoimg", chip).val();
+    var orgChip = $("[data-group='" + cdGroup + "']");
+    var cdKaoTutiOld = $("#KaoTutiId", orgChip).val();
+
+    var postParam = {
+        cdGroup: cdGroup,
+        cdKaotuti: cdKaoTuti
+    };
+
+    // 顔グループ優先表示設定処理
+    L2Common.executePost(
+        SC9L20115.ACTIONS.SET_FACE_DISP_PRIORITY,
+        postParam
+    ).done(function (data) {
+        isOperation = false;
+    });
+
+    var index = selectFaceChipList.indexOf(cdKaoTutiOld);
+    if (index > -1) {
+        selectFaceChipList[index] = cdKaoTuti;
+    }
+
+    $("#KaoTutiId", orgChip).val(cdKaoTuti);
+    $("#MjSkaoimg", orgChip).val(mjSkaoimg);
+    $(".faceimg", orgChip).attr("src", mjSkaoimg);
+    $(".FacePopup").remove();
+
+}
+
 /////////////////////////////////////////////////////////////////////////
 // エリア更新関連
 /////////////////////////////////////////////////////////////////////////

@@ -1370,13 +1370,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             var sb = new StringBuilder();
             sb.AppendLine(" ");
-            //sb.AppendLine("          /*【洗車総数】*/                                                                                                 ");
-            sb.AppendLine("   SELECT SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT                                --洗車ステータスが「洗車待ち」  ");
-            sb.AppendLine("                   AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN)   THEN 1                 --受付完了 OR 退店              ");
-            sb.AppendLine("                   WHEN L313T.CD_WASHSTAT IS NULL AND L315T.KB_LINK = :KB_LINK_SMB THEN 1    --作業未実施 かつ 整備洗車予約  ");
-            sb.AppendLine("                   ELSE 0 END) AS WAIT_TOTAL                                                                                 ");
             //sb.AppendLine("          /*【無料洗車待ち（単数来店目的）】*/                                                                             ");
-            sb.AppendLine("        , SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT            -- 洗車ステータスが「洗車待ち」                     ");
+            sb.AppendLine("   SELECT SUM(CASE WHEN L313T.CD_WASHSTAT = :CD_WASHSTAT_WAIT            -- 洗車ステータスが「洗車待ち」                     ");
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_OMOTENASHI               -- おもてなしにて洗車予約作成                       ");
             sb.AppendLine("                   AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN)      -- 受付完了 OR 退店                                 ");
             sb.AppendLine("                   AND L240V.NO_UMOKUTEKI <= 1  THEN 1                   -- 単数来店目的                                     ");
@@ -1415,12 +1410,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_SMB                      --整備洗車                                          ");
             sb.AppendLine("                   AND YOYAKU.NO_UMOKUTEKI > 1  THEN 1                   --複数来店目的                                      ");
             sb.AppendLine("                   ELSE 0 END) AS WAIT_SMB_MULTI                                     --                                      ");
-            //sb.AppendLine("          /*【完了台数】*/                                                                                                 ");
-            sb.AppendLine("        , SUM(CASE WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
-            sb.AppendLine("                   AND L240V.CD_UKEST   IN (:CD_UKEST , :CD_TAITEN)   THEN 1         -- 受付完了 or 退店                     ");
-            sb.AppendLine("                   WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
-            sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_SMB   THEN 1                         -- 整備洗車                             ");
-            sb.AppendLine("                   ELSE 0 END) AS COMP_TOTAL                                                                                 ");
             //sb.AppendLine("          /*【無料洗車完了（単数来店目的）】*/                                                                             ");
             sb.AppendLine("        , SUM(CASE WHEN L313T.CD_WIPESTAT = :CD_WIPESTAT_COMP                        -- 洗車ステータスが「拭上完了」         ");
             sb.AppendLine("                   AND L315T.KB_LINK = :KB_LINK_OMOTENASHI                           -- おもてなしにて洗車予約作成           ");

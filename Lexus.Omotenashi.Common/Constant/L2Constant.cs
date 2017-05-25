@@ -423,7 +423,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 代車来店
                 /// </summary>
                 public static readonly string VisitByLoanerCar = "93";
-                    
+
                 /// <summary>
                 /// 対象外(外出中)
                 /// </summary>
