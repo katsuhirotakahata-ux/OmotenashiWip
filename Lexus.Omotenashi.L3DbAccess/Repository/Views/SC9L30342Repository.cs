@@ -129,12 +129,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 {
                     case sMode.cstmrName:
                         sb.AppendLine("   AND L240V.KJ_SIYOM   LIKE :KJ_SIYOM   ");
-                        cmd.Add(":KJ_SIYOM", cstmrName);
+                        cmd.Add(":KJ_SIYOM", "%"+ cstmrName +"%");
                         break;  
 
                     case sMode.noSeiri:
                         sb.AppendLine("   AND L240V.NO_NOSEIRI LIKE :NO_NOSEIRI ");
-                        cmd.Add(":NO_NOSEIRI", noSeiri);
+                        cmd.Add(":NO_NOSEIRI", "%" + noSeiri + "%");
                         break;
                 }
 
