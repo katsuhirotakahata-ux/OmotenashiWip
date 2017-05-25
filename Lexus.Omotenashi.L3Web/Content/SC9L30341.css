@@ -435,4 +435,7 @@ tbody.scrollBody {
     height: 63px;
     width: 1828px;
     text-align: center;
+    color: white;
+    padding-top: 20px;
+    background: none;
 }
