@@ -1,0 +1,162 @@
+﻿body {
+}
+
+.L30342-hidden {
+    display: none;
+}
+
+.searchDlg {
+    padding: 1px;
+    background-color: silver;
+    font-size: 30px;
+}
+
+.searchDlg #L30342-dialog-content * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.popupHeader {
+}
+
+.searchDlg .ui-dialog-titlebar {
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-shadow: 0px 1px 1px rgba(35,28,26,0.004);
+    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+    height: 50px;
+    line-height: 50px;
+    max-height: 50px;
+    border-radius: 0;
+    position: relative;
+}
+
+.searchDlg .ui-dialog-title {
+    position: relative;
+    top: 0;
+    margin: -13px 0 0 0;
+    width: 100%;
+    text-align: center;
+    text-shadow: 1px 1px 2px #999;
+    font-weight: normal;
+}
+
+.searchDlg .ui-dialog-titlebar-close {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    background: url("../Image/SC9L30342/closebtn.png") no-repeat center;
+    background-size: 80%;
+    top: 10px;
+    right: 15px;
+    border-width: 0;
+    border-color: white
+}
+
+.searchDlg .ui-dialog-titlebar-close span.ui-button-icon{
+    background: none;
+}
+
+
+.searchDlg .ui-icon-closethick {
+    background: none;
+    display: inline-block;
+    height: 50px;
+    border-radius: 25px;
+    width: 50px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    top: 0px;
+    left: 0px;
+}
+
+.searchDlg .ui-dialog-content {
+    height: 440px;
+    padding: .3em 1em .7em 1em;
+    background-color: #888;
+    overflow: hidden;
+}
+
+.ui-widget-overlay {
+    background-color:rgba(0,0,0,0.7); 
+    opacity:1;
+}
+
+
+
+.searchDlg #L30342-dialog-content {
+	font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	width: 1862px;
+	height: 839px;
+	border-radius: 4px;
+	border: 3px solid #000;
+	background-image: url(../Image/SC9L30334/customerInfoBoardListboxBg.png);
+	background-repeat: no-repeat;
+	padding: 9px;
+}
+.searchDlg #L30342-dialog-content {
+	padding: 9px 9px 9px 8px;
+	border: 1px solid #010101;
+	border-radius: 4px;
+}
+
+
+.searchDlg #L30342-dialog-content .L30342-tablewrap table {
+    table-layout: fixed;
+    overflow-y: hidden;
+    padding: 0 10px 0 10px;
+}
+.searchDlg #L30342-dialog-content table tr {
+    height: 59px;
+    width: 980px;
+    display: block;
+}
+.searchDlg #L30342-dialog-content table tr.L30342-listRow {
+    cursor: pointer;
+}
+
+.searchDlg #L30342-dialog-content table tr.labelRow {
+    height: 63px;
+}
+
+.searchDlg #L30342-dialog-content table th {
+    height: 60px;
+    color: white;
+	font-size: 26px;
+	font-weight: normal;
+	background: #333333;
+	text-align: left;
+	padding: 15px 0 6px 30px;
+}
+.searchDlg #L30342-dialog-content table td {
+    height: 60px;
+	font-size: 24px;
+	font-weight: normal;
+	color: #000;
+	background: #f5f5f5;
+	padding: 0 0 0 30px;
+    vertical-align: middle;
+}
+
+.searchDlg #L30342-dialog-content table tr:nth-child(even) td{ background: #ebebeb;}
+.searchDlg #L30342-dialog-content table .name{ width: 220px; max-width: 220px;}
+.searchDlg #L30342-dialog-content table .number{ width: 310px; max-width: 310px;}
+.searchDlg #L30342-dialog-content table .purpose{ width: 200px; max-width: 200px;}
+.searchDlg #L30342-dialog-content table .listArea{ width: 250px; max-width: 250px; padding-right: 17px;}
+
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+thead.scrollHead,tbody.scrollBody {
+    display: block;
+}
+tbody.scrollBody {
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 181px;
+}

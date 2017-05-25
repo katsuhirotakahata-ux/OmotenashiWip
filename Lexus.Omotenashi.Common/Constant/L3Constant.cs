@@ -1340,6 +1340,32 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region タブ区分
+            public static class KB_VTAB 
+            {
+                /// <summary>
+                /// フロア画面
+                /// </summary>
+                public const string FLOOR_DISP = "00";
+                
+                /// <summary>
+                /// 統合画面
+                /// </summary>
+                public const string TOUGOU_DISP = "01";
+                
+                /// <summary>
+                /// 外出画面
+                /// </summary>
+                public const string OUT_DISP = "02";
+                
+                /// <summary>
+                /// 退店画面
+                /// </summary>
+                public const string TAITEN_DISP = "03";
+
+            }
+            #endregion
+
         }
 
         public static class DB_SMB

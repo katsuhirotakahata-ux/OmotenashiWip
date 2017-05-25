@@ -85,7 +85,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 外出客リストデータ取得
         /// </summary>
         /// <returns></returns>
-        [HttpGet]
+        [HttpPost]          
         public ActionResult GetOutSideCustomerData()
         {
             Log.Trace(CommonParam.TraceStart("GetClosedCustomerData"));
@@ -96,6 +96,33 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
                 ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo);
+                return PartialView("_TenpoOutList", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Trace(CommonParam.TraceEnd());
+
+            return null;
+        }
+
+        /// <summary>
+        /// 外出客リストデータ取得（検索）
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSearchOutSideCustomerData(int target, string word)
+        {
+            Log.Trace(CommonParam.TraceStart("GetSearchClosedCustomerData"));
+
+            var ret = new SC9L30341Model();
+
+            try
+            {
+                Log.Trace(CommonParam.TraceProgress("GetViewInfo"));
+                ret = this.Context.SC9L30341.GetViewInfo(CommonParam.cdKaisya, CommonParam.cdTenpo, target, word);
                 return PartialView("_TenpoOutList", ret);
             }
             catch (Exception ex)
@@ -228,7 +255,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult UpdateReturnDate(decimal rttId, DateTime returnDate)
+        public ActionResult UpdateReturnDate(decimal rttId, string  returnDate, string returnTime)
         {
             Log.Trace(CommonParam.TraceStart());
 
@@ -236,10 +263,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var ret = l0context.NotifyVisitInfomationService.UpdateWorkEndDateTime(rttId,
-                                                                                        returnDate.ToString("yyyyMMdd"),
-                                                                                        returnDate.ToString("HHmm"),
+                                                                                        returnDate,
+                                                                                        returnTime,
                                                                                         null, null);
-
                 if (ret == ReturnCode.SUCCESS.ToString()) 
                 {
                     // コンテキスト再生成

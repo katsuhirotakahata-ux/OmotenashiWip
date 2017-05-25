@@ -545,7 +545,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="areaCd"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string fromArea, string fromTable, string chipType, string btnKb, DateTime outTime)
+        public ActionResult MoveFloor(decimal rttId, int chipNo, string toFloor, string toArea, string fromArea, string fromTable, string chipType, string btnKb, string outDate, string outTime)
         {
             var cp = CommonParam;
             Log.Trace(cp.TraceStart());
@@ -572,8 +572,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 if (btnKb == L3Constant.DB.KB_MVBTN.OUT)
                 {
+                    var retDate = new DateTime();
+                    var isValidDate = DateTime.TryParse(String.Format("{0} {1}", outDate, outTime), out retDate);
+
                     // 戻り時間登録
-                    ret = Context.SC9L30333.SetReturnTime(cp, rttId, outTime);
+                    if (isValidDate)
+                    {
+                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, retDate.ToString("yyyyMMdd"), retDate.ToString("HHmm"));
+                    }
+                    else
+                    {
+                        ret = Context.SC9L30333.SetReturnTime(cp, rttId, null, null);
+                    }
 
                     if (ScClear)
                     {
@@ -581,7 +591,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         ret = Context.scStaff.SetScOutaiCancel(cp, rttId);
 
                         // 外出時洗車枠取り直し
-                        washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, outTime);
+                        if (isValidDate)
+                        {
+                            washInfo = l0context_wash.VehicleWash.SetReservWashRetake(cp, rttId, retDate);
+                        }
                         ret = washInfo.Result;
                     }
 
@@ -875,37 +888,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
-        /// <summary>
-        /// 戻り時間登録
-        /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="time"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult SetReturnTime(decimal rttId, DateTime time)
-        {
-            var cp = CommonParam;
-            Log.Trace(cp.TraceStart());
-
-            try
-            {
-                Context.Start();
-                var ret = Context.SC9L30333.SetReturnTime(cp, rttId, time);
-                Context.Success();
-                return Json(ret);
-            }
-            catch (Exception ex)
-            {
-                Context.Abort();
-                Log.Error(cp.TraceProgress(ex.ToString()));
-                return Json(-1);
-            }
-            finally
-            {
-                Log.Trace(cp.TraceEnd());
-            }
-        }
-
         [HttpPost]
         public ActionResult GetFreeWash(decimal rttId)
         {
@@ -959,5 +941,97 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(cp.TraceEnd());
             }
         }
+
+        #region 個室予約
+        /// <summary>
+        /// 個室予約全件取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetPrivateRoomReservAll()
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var reservList = Context.SC9L30333.GetPrivateRoomReservAll(cp);
+                return Json(reservList);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+
+        /// <summary>
+        /// 個室予約1件取得
+        /// </summary>
+        /// <param name="RttId"></param>
+        /// <param name="YoyakuCds"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetPrivateRoomReserv(string YoyakuCds)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                //var yoyakuArr = YoyakuCds.Split(',');
+                //var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, Decimal.Parse(yoyakuArr[0]));
+                var reserv = Context.SC9L30333.GetPrivateRoomReserv(cp, YoyakuCds);
+                return Json(reserv);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+        }
+        #endregion
+
+        #region お客様検索
+        /// <summary>
+        /// お客様検索
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="word"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetSearchCstmrInfo(string target, string word)
+        {
+            var cp = CommonParam;
+            Log.Trace(cp.TraceStart());
+
+            try
+            {
+                var ret = Context.SC9L30333.GetSearchCstmrInfo(cp, target, word);
+
+                //return Json(ret);
+                return PartialView("_SC9L30342", ret);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(cp.TraceProgress(ex.ToString()));
+                return Json(-1);
+            }
+            finally
+            {
+                Log.Trace(cp.TraceEnd());
+            }
+
+        }
+        #endregion
+
     }
 }
