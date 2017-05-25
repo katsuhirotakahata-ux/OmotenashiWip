@@ -138,7 +138,7 @@ var L30336 = {
     },
 
     /**
-     *  
+     *  検索情報の格納
      */
     setCustomerInfo: function (customerInfo) {
         L30336Model.SearchCustomerInfo = {
@@ -146,6 +146,18 @@ var L30336 = {
             chipNo: customerInfo.chipNo,
             floorCd: customerInfo.floorCd,
             url: customerInfo.url
+        };
+    },
+
+    /**
+     *  検索情報の解除
+     */
+    clearCustomerInfo: function () {
+        L30336Model.SearchCustomerInfo = {
+            rttId: "",
+            chipNo: "",
+            floorCd: "",
+            url: ""
         };
     },
 }
