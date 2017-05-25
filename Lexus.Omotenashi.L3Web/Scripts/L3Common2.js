@@ -3,6 +3,13 @@
  */
 var L3Common;
 
+// ログ出力ラッパー
+var logger = function logger() {
+}
+logger.enable = true
+if (logger.enable) logger.debug = console.debug.bind(console);
+else logger.debug = function () { };
+
 /**
  * 共通処理(L3).
  */
@@ -15,7 +22,7 @@ L3Common = {
      * @param {Function} errorCallback - 失敗時に呼び出されるコールバック関数
      */
     post: function (url, arg, successCallback, errorCallback) {
-
+        console.debug(L3Common.formatString('post({0}, {1}) start', url, arg))
         var ajaxDo = $.ajax({
             type: "POST",
             url: url,
@@ -29,24 +36,29 @@ L3Common = {
         })
         //成功時の処理
 		.done(function (data, textStatus, xhr) {
+		    console.debug('post().done() start')
 
 		    if ($.isFunction(successCallback)) {
 		        successCallback(data, textStatus, xhr);
 		    }
 
+		    console.debug('post().done() end')
 		})
         //失敗時の処理
         .fail(function (XMLHttpRequest, textStatus, errorThrown) {
+            console.debug('post().fail() start')
 
             if ($.isFunction(errorCallback)) {
                 errorCallback(XMLHttpRequest, textStatus, errorThrown);
             }
 
+            console.debug('post().fail() end')
         })
         //成功/失敗時の後処理
         .always(function (XMLHttpRequest, textStatus) {
 
         });
+        console.debug(L3Common.formatString('post({0}, {1}) start', url, arg))
         return ajaxDo;
     },
 
@@ -54,6 +66,7 @@ L3Common = {
      * 部分ビュー取得
      */
     getPartialView: function (url, arg, successCallback, errorCallback) {
+        console.debug(L3Common.formatString('getPartialView({0}, {1}) start', url, arg))
         var ajaxDo = $.ajax({
             type: 'POST',
             url: url,
@@ -65,24 +78,29 @@ L3Common = {
         })
         //成功時の処理
 		.done(function (data, textStatus, xhr) {
+		    console.debug('getPartialView().done() start')
 
 		    if ($.isFunction(successCallback)) {
 		        successCallback(data, textStatus, xhr);
 		    }
 
+		    console.debug('getPartialView().done() end')
 		})
         //失敗時の処理
         .fail(function (XMLHttpRequest, textStatus, errorThrown) {
+            console.debug('getPartialView().fail() start')
 
             if ($.isFunction(errorCallback)) {
                 errorCallback(XMLHttpRequest, textStatus, errorThrown);
             }
 
+            console.debug('getPartialView().fail() end')
         })
         //成功/失敗時の後処理
         .always(function (XMLHttpRequest, textStatus) {
 
         });
+        console.debug('getPartialView() end')
         return ajaxDo;
     },
 
@@ -93,11 +111,14 @@ L3Common = {
      * @param {Function} errorcallback - 失敗時コールバック
      */
     get: function (url, successCallback, errorCallback) {
+        console.debug('get() start')
+
         var ajaxDo = $.ajax({
             url: url,
             type: 'GET',
             async: true,
             success: function (data, textStatus, xhr) {
+                console.debug('get().success start')
                 if ($.isFunction(successCallback))
                     successCallback(data, textStatus, xhr)
             },
@@ -106,6 +127,7 @@ L3Common = {
                     errorCallback(data, textStatus, xhr)
             }
         });
+        console.debug('get() end')
         return ajaxDo;
     },
 
@@ -436,14 +458,16 @@ L3Common = {
      * 対象要素内に文字列が収まるように圧縮
      */
     clampString: function (sel) {
+        console.debug('clampString() start')
         var elm = $(sel)
         if (elm.length > 0) {
             var str = elm.text()
-            while (elm[0].scrollHeight != elm.height()) {
+            while (str.length > 0 && elm[0].scrollHeight != elm.height()) {
                 str = str.substr(0, str.length - 1)
                 elm.text(str + '…')
             }
         }
+        console.debug('clampString() end')
     }
 };
 
