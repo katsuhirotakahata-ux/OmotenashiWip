@@ -105,6 +105,7 @@ var L30336 = {
 
     setSearch: function (target) {
         $("#L30336_SearchText").val(target);
+        $("#L30336_SearchText").attr('disabled', 'disabled');
         var target = $('#L30336_Search');
         target.attr("src", "Image/SC9L30336/close1.png");
         target.data('mode', 2);
@@ -113,6 +114,7 @@ var L30336 = {
 
     setSearchClear: function () {
         $("#L30336_SearchText").val("");
+        $("#L30336_SearchText").removeAttr('disabled');
         var target = $('#L30336_Search');
         target.attr("src", "Image/SC9L30336/Search1.png");
         target.data('mode', 1);

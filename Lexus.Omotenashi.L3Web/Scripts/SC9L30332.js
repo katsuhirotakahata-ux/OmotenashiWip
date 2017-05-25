@@ -381,6 +381,9 @@ var L30332Const;
                 L30332.changeDispDom($(tFloorChipArea).siblings(".scrollArrowDown"), true);
             }
 
+            // 対象チップを点灯させる
+            L30332.setSearch(L30336Model.SearchCustomerInfo.rttId,
+                             L30336Model.SearchCustomerInfo.chipNo);
         },
 
         // チップ情報を更新する        
@@ -404,6 +407,10 @@ var L30332Const;
                     L30337.resetChipEvent()
                 }
             });
+
+            // 対象チップを点灯させる
+            L30332.setSearch(L30336Model.SearchCustomerInfo.rttId,
+                             L30336Model.SearchCustomerInfo.chipNo);
         },
 
         // フロアの調整
@@ -1315,6 +1322,13 @@ var L30332Const;
          */
         searchStart: function (type, keyword) {
 
+            if (jQuery.trim(keyword) == "") {
+                L30332.searchClear(true);
+                return;
+            }
+
+            L30332.searchClear(false);
+
             // 検索リスト取得
             L30332Biz.GetSearchResult(type, keyword);
         },
@@ -1322,16 +1336,22 @@ var L30332Const;
         /**
          * 検索クリアボタンコールバック関数
          */
-        searchClear: function () {
+        searchClear: function (searchClear) {
 
             // 検索結果クリア
-            L30337.setSearch(L30332Model.SearchResult.rtt, L30332Model.SearchResult.chipNo, false);
+            L30337.setSearch(L30336Model.SearchCustomerInfo.rttId,
+                             L30336Model.SearchCustomerInfo.chipNo, false);
 
             // 検索対象データクリア
             L30332Model.SearchResult = {
                 rtt: 0,
                 chipNo: 0,
                 tFloor: "",
+            }
+
+            // 検索キャンセル
+            if (searchClear != false) {
+                L30336.setSearchClear();
             }
         },
         
@@ -1359,11 +1379,12 @@ var L30332Const;
             });
 
             // 検索対象
-            L30332Model.SearchResult = {
-                rtt: data.rttid,
+            L30336Model.SearchCustomerInfo = {
+                rttId: data.rttid,
                 chipNo: data.chipNo,
-                tFloor: data.floorCd,
-            }
+                floorCd: data.floorCd,
+                url: data.url
+            };
 
             // 対象チップ検索.
             var cnt = 0;
@@ -1374,7 +1395,8 @@ var L30332Const;
                 var chipNo = chip.data('chip-no');
                 if (id == data.rttid && chipNo == data.chipNo) {
                     // 対象チップを点灯させる
-                    L30332.setSearch(L30332Model.SearchResult.rtt, L30332Model.SearchResult.chipNo);
+                    L30332.setSearch(L30336Model.SearchCustomerInfo.rttId,
+                                     L30336Model.SearchCustomerInfo.chipNo);
                     cnt ++;
                 }
             });
@@ -1695,7 +1717,8 @@ var L30332Const;
 
         /* お客様検索 */
         GetSearchResult: function (aMode, aKeyWord) {
-
+            L3Common.Loading();
+            L30336.setSearch(aKeyWord);
             L3Common.getPartialView(L30332Model.Setting.Action.GetSearchResult,
                           {
                               mode: aMode,
@@ -1706,24 +1729,50 @@ var L30332Const;
                               // データが0件の時
                               if (data == -1) {
                                   L3Common.ErrDailog("お客様チップの検索に失敗しました");
-                              }
-
-                              // データが0件の時
-                              if (data == 0) {
+                                  // 検索キャンセル
+                                  L30336.setSearchClear();
+                              } else if (data == 0) {
+                                  // データが0件の時
                                   L3Common.ErrDailog("お客様チップが見つかりませんでした");
-                              }
-                              
-                              // データが1件の時
-                              if (data.CdRtt != undefined) {
+                                  // 検索キャンセル
+                                  L30336.setSearchClear();
+                              } else if (data.CdRtt != undefined) {
+                                  // データが1件の時
                                   var obj = {
                                       rttid: data.CdRtt,
                                       chipNo: data.NoRchip,
                                       floorCd: data.CdTFloor,
-                                      url: data.Url,
+                                      url: data.Url
                                   };
                                   L30332.searchSelect(obj);
-                              }
+                              } else {
+                                  $("body").append(data);
 
+                                  L30342.openSearchDialog(
+                                      "お客様検索エリア",
+                                      function (data) {
+
+                                          // データが1件の時
+                                          var obj = {
+                                              rttid: data.rttid,
+                                              chipNo: data.chipNo,
+                                              floorCd: data.floorCd,
+                                              url: data.url
+                                          };
+                                          L30332.searchSelect(obj);
+
+                                          //L30333.highlightChip();
+                                      },
+                                      function () {
+                                          // 検索状態解除
+                                          L30332.searchClear();
+                                          // ダイアログを消す
+                                          L30342Biz.closeSearchDlg();
+                                          // 検索キャンセル
+                                          L30336.setSearchClear();
+                                      });
+                              }
+                              L3Common.LoadComplete();
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[11], XMLHttpRequest, textStatus, errorThrown);
@@ -1740,6 +1789,7 @@ var L30332Const;
             }
             console.error(msg + err);
             Common.errorLog(msg + err); // サーバーにエラーlog送信
+            L3Common.LoadComplete();
         },
 
         /* aJaxエラー時の処理 */
@@ -1747,6 +1797,7 @@ var L30332Const;
             console.error(msg);
             Common.errorLog(msg); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg);
+            L3Common.LoadComplete();
         },
 
         /* aJaxエラー時の処理 */
@@ -1758,6 +1809,7 @@ var L30332Const;
             console.error(XMLHttpRequest);
             Common.errorLog(msg + err); // サーバーにエラーlog送信
             L3Common.ErrDailog(msg + err);
+            L3Common.LoadComplete();
         }
     };
 
