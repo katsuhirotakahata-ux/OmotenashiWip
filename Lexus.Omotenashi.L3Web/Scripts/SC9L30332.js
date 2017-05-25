@@ -188,7 +188,7 @@ var L30332Const;
         SearchResult: {
             rtt: 0,
             chipNo: 0
-        },
+    },
     },
 
     /**
@@ -272,7 +272,7 @@ var L30332Const;
 
                     L30332Model.AutoRefreshFlag = false
                     console.debug('AutoRefresh End')
-            }
+                }
             }, Interval);
         },
 
@@ -544,9 +544,9 @@ var L30332Const;
                                 }
                             });
                             // 各フロアを更新する
-                            for (var i = 0; i < targetTFloor.length ; i++) {
+                            for (var j = 0; j < targetTFloor.length ; j++) {
                                 // フロアを更新
-                                L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
+                                L30332Biz.GetTFloorCstmrInfo(targetTFloor[j]);
                             }
                             i++;
                         }
@@ -1773,7 +1773,7 @@ var L30332Const;
                                       });
                               }
                               L3Common.LoadComplete();
-                          },
+        },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[11], XMLHttpRequest, textStatus, errorThrown);
                           });
