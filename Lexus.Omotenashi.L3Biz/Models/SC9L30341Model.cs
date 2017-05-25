@@ -248,16 +248,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdCstmr      = visitor.CdCstmr;
                     data.DtKenti      = (visitor.DtKenti.ToString("yyyyMMdd") == DateTime.Now.ToString("yyyyMMdd")) ? visitor.DtKenti.ToString("H:mm")
                                       : visitor.DtKenti.ToString("M/dd");
-
                     data.DtUModori    = convert(visitor.DdUModori, visitor.TMUmodori);
                     data.DdUModori    = visitor.DdUModori;
                     data.TmUModori    = visitor.TMUmodori;
                     data.DtKentiFull  = visitor.DtKenti.ToString();
-                    data.DtUModori    = DtUmotoriWork == null ? ""
-                                      : (visitor.DdUModori == DateTime.Now.ToString("yyyyMMdd")) ? DTUmotori.ToString("H:mm")
-                                      : DTUmotori.ToString("M/dd");
-                    data.DtUModoriFull = DtUmotoriWork == null ? ""
-                                       : DTUmotori.ToString();
                     data.KnSiyosei    = visitor.KnSiyosei;
                     data.KnSiyomei    = visitor.KnSiyomei;
                     data.KjSiyo       = visitor.KjSiyo;
