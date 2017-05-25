@@ -1260,24 +1260,28 @@ var L30333Const
         createPrivateRoomReserv: function (table) {
             var disp = L30333.getTableElement(table.TAreaCd, table.TableNo).find('.L30337-divChip')[0] ? "none" : "block";
             var reservBoard2 = '<div class="L30333-private-room-frame" style="display:' + disp + '">';
+            var marginMain = table.PrivateRoomReservList.length == 1 ? "8%" : "3% 8%";
+            var marginBottom = table.PrivateRoomReservList.length == 1 ? "5%" : "3%";
+
             $.each(table.PrivateRoomReservList, function (i, reserv) {
                 if (i == 0) {
-                    reservBoard2 += '   <div class="L30333-private-room-main">';
-                    reservBoard2 += '       <div style="margin-bottom: -16px;">';
+                    reservBoard2 += '   <div class="L30333-private-room-main" style="margin:' + marginMain + ';">';
+                    reservBoard2 += '       <div style="margin-bottom: ' + marginBottom + '">';
                     reservBoard2 += '           <span class="L30333-private-room-name"><p>' + reserv.Name + '</p></span>';
-                    reservBoard2 += '           <span style="margin-left: -23px;">様</span>'
+                    reservBoard2 += '           <span class="L30333-private-room-sama">様</span>';
                     reservBoard2 += '       </div>';
-                    reservBoard2 += '       <div style="margin-bottom: -13px;">' + reserv.StartDate.substr(-5) + '～' + reserv.EndDate.substr(-5) + '</div>';
+                    reservBoard2 += '       <div>ご予約: ' + reserv.StartDate.substr(-5) + '～' + reserv.EndDate.substr(-5) + '</div>';
                     reservBoard2 += '   </div>';
                 } else if (i == 1) {
                     reservBoard2 += '   <div class="L30333-private-room-sub">';
                     reservBoard2 += '       <div>';
                     reservBoard2 += '           <span class="L30333-private-room-name"><p>' + reserv.Name + '</p></span>';
-                    reservBoard2 += '           <span style="margin-bottom: -7px;">様</span>　<span>' + reserv.StartDate.substr(-5) + '～</span>';
+                    reservBoard2 += '           <span>様</span>　<span>' + reserv.StartDate.substr(-5) + '～</span>';
                     reservBoard2 += '       </div>';
                     reservBoard2 += '   </div>';
                 }
             });
+
             reservBoard2 += '</div>';
             return reservBoard2;
         },

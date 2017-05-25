@@ -434,33 +434,46 @@ body {
 /*    個室予約
 /******************************/
 .L30333-private-room-frame {
-    background: rgba(255,255,255,0.2);
-    border: 1px solid rgba(255,255,255,1);
-    height: 100%;
-    text-align: center;
-    width: 100%;
-    z-index: 0;
     cursor: default;
+    position: relative;
+    height: 100px;
+    width: 260px;
+    border: 2px solid #515151;
+    font-size: 15px;
+    font-family: "Meiryo UI", Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    border-radius: 5px;
+    background: -prefix-linear-gradient(top right, #444444, #252525);
+    background: linear-gradient(to bottom left, #444444, #252525);
+    box-sizing: content-box;
 }
 
 .L30333-private-room-main {
-    font-weight: bold;
-    font-size: 33px;
+    font-size: 20px;
 }
 
 .L30333-private-room-sub {
-    font-size: 25px;
+    font-size: 15px;
+    margin-top: -4px;
+    text-align: center;
 }
 
 .L30333-private-room-name {
     display: inline-flex;
 }
 
+.L30333-private-room-main .L30333-private-room-sama {
+    font-size: 15px;
+    float: right;
+    margin-top: 6px;
+}
+
 .L30333-private-room-main .L30333-private-room-name p {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 150px;
+    width: 140px;
 }
 
 .L30333-private-room-sub .L30333-private-room-name p {
