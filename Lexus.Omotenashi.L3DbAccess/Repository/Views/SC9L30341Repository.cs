@@ -59,8 +59,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            , L240V.CD_CSTMR    AS CD_CSTMR                        -- 来店通知の顧客ID(名義人)  
                            , L310T.NO_RCHIP    AS NO_RCHIP                        -- チップ番号               
                            , L240V.DT_KENTI    AS DT_KENTI                        -- 来店時間（検知日時）
-                           , NVL(L240V.DD_UMODORI,'00000000')  AS DD_UMODORI      -- 戻り日                   
-                           , NVL(L240V.TM_UMODORI,'-999')      AS TM_UMODORI      -- 戻り時間
+                           , L240V.DD_UMODORI  AS DD_UMODORI                      -- 戻り日                   
+                           , L240V.TM_UMODORI  AS TM_UMODORI                      -- 戻り時間
                            , L240V.DD_HKYOTEI  AS DD_HKYOTEI                      -- 引渡予定年月日
                            , L240V.TM_HKYOTEI  AS TM_HKYOTEI                      -- 引渡予定時間
                            , L240V.KN_SIYOSEI  AS KN_SIYOSEI                      -- お名前（使用者姓)        
@@ -112,8 +112,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                              AND L310T.KB_RCHIP   = :KB_PARENT_CHIP
                              AND L310T.KB_DELETE  = :KB_DELETE           
                              AND L310T.DD_TAITEN IS NULL
-                       ORDER BY L240V.DD_UMODORI
-                              , L240V.TM_UMODORI
+                       ORDER BY NVL(L240V.DD_UMODORI,'00000000')
+                              , NVL(L240V.TM_UMODORI,'-999')
                               , L240V.CD_RTT";
 
                 cmd.Add(":CD_KAISYA", kaisyaCd);
