@@ -135,10 +135,10 @@ OC9L00216.Show = function (customerInfo) {
         for (var j = 0; j < OC9L00216.teityaInfo.length; j++) {
             if ((customerInfo.KyakuList[i].TFuyoFlag === OC9L00216.KB_THUYO_NONE && tFuyoFlag === true) ||
                 (customerInfo.KyakuList[i].DrinkCdList[0] === OC9L00216.teityaInfo[j].cdDrink)) {
-                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" selected="selected">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
+                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" selected="selected" data-retname="' + OC9L00216.teityaInfo[j].drinkNameA + '">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
                 tFuyoFlag = false;
             } else {
-                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
+                tableList.push('            <option value="' + OC9L00216.teityaInfo[j].cdDrink + '" data-retname="' + OC9L00216.teityaInfo[j].drinkNameA + '">' + OC9L00216.teityaInfo[j].drinkName + '</option>');
             }
         }
         tableList.push('        </select>');
@@ -154,9 +154,9 @@ OC9L00216.Show = function (customerInfo) {
             // 呈茶リスト2の生成（呈茶不要は表示しない）
             if (OC9L00216.teityaInfo[k].cdDrink !== OC9L00216.DRINK_NOT_NEED) {
                 if (customerInfo.KyakuList[i].DrinkCdList[1] === OC9L00216.teityaInfo[k].cdDrink) {
-                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '" selected="selected">' + OC9L00216.teityaInfo[k].drinkName + '</option>');
+                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '" selected="selected" data-retname="' + OC9L00216.teityaInfo[k].drinkNameA + '">' + OC9L00216.teityaInfo[k].drinkName + '</option>');
                 } else {
-                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '">' + OC9L00216.teityaInfo[k].drinkName + '</option>');
+                    tableList.push('            <option value="' + OC9L00216.teityaInfo[k].cdDrink + '" data-retname="' + OC9L00216.teityaInfo[k].drinkNameA + '">' + OC9L00216.teityaInfo[k].drinkName + '</option>');
                 }
             }
         }
@@ -248,13 +248,17 @@ OC9L00216.CommitTeicyaActual = function () {
         var id = this.id.replace("OC9L00216-Tr-", "");
 
         /* 呈茶情報取得 */
-        var drinkId1 = $("#" + this.id).find('[id*=OC9L00216-Select-] option:selected').val();  // ドリンクID1
-        var drinkId2 = $("#" + this.id).find('[id*=OC9L00216-Select2-] option:selected').val(); // ドリンクID2
-        var huyoKbn = (drinkId1 == OC9L00216.DRINK_NOT_NEED ? OC9L00216.KB_THUYO_NONE : OC9L00216.KB_THUYO_DONE); // 呈茶不要区分
+        var drinkId1   = $("#" + this.id).find('[id*=OC9L00216-Select-] option:selected').val();                     // ドリンクID1
+        var drinkName1 = $("#" + this.id).find('[id*=OC9L00216-Select-] option:selected').data("retname");           // ドリンク名1
+        var drinkId2   = $("#" + this.id).find('[id*=OC9L00216-Select2-] option:selected').val();                    // ドリンクID2
+        var drinkName2 = $("#" + this.id).find('[id*=OC9L00216-Select2-] option:selected').data("retname");          // ドリンク名2
+        var huyoKbn    = (drinkId1 == OC9L00216.DRINK_NOT_NEED ? OC9L00216.KB_THUYO_NONE : OC9L00216.KB_THUYO_DONE); // 呈茶不要区分
 
-        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[0] = drinkId1;   // ドリンクID1
-        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[1] = drinkId2;   // ドリンクID2
-        OC9L00216.customerInfo.KyakuList[count].TFuyoFlag = huyoKbn;         // 呈茶不要区分
+        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[0]   = drinkId1;     // ドリンクID1
+        OC9L00216.customerInfo.KyakuList[count].DrinkNameList[0] = drinkName1;   // ドリンク名1
+        OC9L00216.customerInfo.KyakuList[count].DrinkCdList[1]   = drinkId2;     // ドリンクID2
+        OC9L00216.customerInfo.KyakuList[count].DrinkNameList[1] = drinkName2;   // ドリンク名2
+        OC9L00216.customerInfo.KyakuList[count].TFuyoFlag        = huyoKbn;           // 呈茶不要区分
 
         count += 1;
     })
