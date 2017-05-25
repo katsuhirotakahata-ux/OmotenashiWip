@@ -246,7 +246,7 @@ var L30332Const;
             }
             // 自動リフレッシュ開始
             setInterval(function () {
-                if (l30332Model.AutoRefreshAbort == false) {
+                if (L30332Model.AutoRefreshAbort == false) {
                     console.debug('AutoRefresh Start')
                     L30332Model.AutoRefreshFlag = true
 
