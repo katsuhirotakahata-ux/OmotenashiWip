@@ -286,6 +286,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\background1.png">
       <Link>Image\background1.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\bar_progress_status.png">
+      <Link>Image\bar_progress_status.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>
@@ -441,6 +444,18 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\icon_step_status01.png">
+      <Link>Image\icon_step_status01.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\icon_step_status02.png">
+      <Link>Image\icon_step_status02.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\icon_step_status03.png">
+      <Link>Image\icon_step_status03.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\icon_step_status04.png">
+      <Link>Image\icon_step_status04.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoicon.png">
       <Link>Image\infoicon.png</Link>
@@ -1154,7 +1169,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>51668</DevelopmentServerPort>
+          <DevelopmentServerPort>57117</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

@@ -727,6 +727,7 @@ body {
     background-color: #ffffff !important;
     font-weight:bolder;
 }
+
 .carColor ul li.selected div,
 .carGrade ul li.selected div {
     -moz-box-shadow: 5px 5px 5px #a5a5a5;

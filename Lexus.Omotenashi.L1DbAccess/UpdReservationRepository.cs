@@ -116,7 +116,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :DT_SAKUSEI AS DT_SAKUSEI,");
                         sb.AppendLine(" :DT_KOSIN AS DT_KOSIN,");
                         sb.AppendLine(" :CD_SKSIKINO AS CD_SKSIKINO,");
-                        sb.AppendLine(" :CD_KSNKINO AS CD_KSNKINO");
+                        sb.AppendLine(" :CD_KSNKINO AS CD_KSNKINO,");
+                        sb.AppendLine(" :DD_SGYOST AS DD_SGYOST,");
+                        sb.AppendLine(" :TM_SGYOST AS TM_SGYOST");
                         sb.AppendLine("  FROM DUAL) SMB ");
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
@@ -175,8 +177,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.KB_DNOSYASYU = SMB.KB_DNOSYASYU,");
                         sb.AppendLine("  TVWL101T.CD_DNOGYOTAI = SMB.CD_DNOGYOTAI,");
                         sb.AppendLine("  TVWL101T.CD_DNOGYOTAID = SMB.CD_DNOGYOTAID,");
-                        sb.AppendLine("  TVWL101T.NO_DNOSEIRI = SMB.NO_DNOSEIRI");
+                        sb.AppendLine("  TVWL101T.NO_DNOSEIRI = SMB.NO_DNOSEIRI,");
 
+                        sb.AppendLine("  TVWL101T.DD_SGYOST = SMB.DD_SGYOST,");
+                        sb.AppendLine("  TVWL101T.TM_SGYOST = SMB.TM_SGYOST");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
                         sb.AppendLine("  INSERT");
                         sb.AppendLine(" (CD_KAISYA,");
@@ -238,8 +242,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" KB_DNOSYASYU, ");
                         sb.AppendLine(" CD_DNOGYOTAI, ");
                         sb.AppendLine(" CD_DNOGYOTAID, ");
-                        sb.AppendLine(" NO_DNOSEIRI) ");
+                        sb.AppendLine(" NO_DNOSEIRI, ");
 
+                        sb.AppendLine(" DD_SGYOST, ");
+                        sb.AppendLine(" TM_SGYOST ) ");
                         sb.AppendLine("  VALUES");
                         sb.AppendLine(" (SMB.CD_KAISYA,");
                         sb.AppendLine(" SMB.CD_TENPO,");
@@ -299,7 +305,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.KB_DNOSYASYU, ");
                         sb.AppendLine(" SMB.CD_DNOGYOTAI, ");
                         sb.AppendLine(" SMB.CD_DNOGYOTAID, ");
-                        sb.AppendLine(" SMB.NO_DNOSEIRI) ");
+                        sb.AppendLine(" SMB.NO_DNOSEIRI, ");
+
+                        sb.AppendLine(" SMB.DD_SGYOST,");
+                        sb.AppendLine(" SMB.TM_SGYOST ) ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
@@ -362,6 +371,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_SKSIKINO", this.ProgramId);
                         command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":DD_SGYOST", dto.DdSgyost ?? string.Empty);
+                        command.Add(":TM_SGYOST", dto.TmSgyost ?? string.Empty);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);

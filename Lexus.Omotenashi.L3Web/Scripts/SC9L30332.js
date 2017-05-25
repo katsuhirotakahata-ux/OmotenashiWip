@@ -241,6 +241,8 @@ var L30332Const;
             /* 自動リフレッシュ禁止中 */
             if (L30332Model.AutoRefreshAbort == false) {
 
+                console.log('AutoRefresh Start')
+
                 L30332Model.AutoRefreshFlag = true;
 
                 // SC情報取得

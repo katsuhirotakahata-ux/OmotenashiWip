@@ -33,7 +33,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
                     DrinkData data = new DrinkData();
                     data.cdDrink = drinkDTO[i].cdDrink;
                     data.drinkName = drinkDTO[i].drinkName;
-                    data.drinkNameA = drinkDTO[i].drinkNameA;
                     dList.Add(data);
                 }
             }
@@ -55,10 +54,5 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ドリンク名称
         /// </summary>
         public string drinkName { get; set; }
-
-        /// <summary>
-        /// ドリンク名称(AppleWatch)
-        /// </summary>
-        public string drinkNameA { get; set; }
     }
 }

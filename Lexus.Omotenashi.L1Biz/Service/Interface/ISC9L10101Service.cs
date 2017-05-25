@@ -12,9 +12,9 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
 {
     public interface ISC9L10101Service
     {
-        SC9L10101Model GetReservationData(string kaisyaCd, string tenpoCd, string yoyskuDt);
+        SC9L10101Model GetReservationData(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText);
         GraphModel GetGraphData(string kaisyaCd, string tenpoCd, string yoyskuDt);
-        string GetCsv(string kaisyaCd, string tenpoCd, string yoyskuDt);
+        string GetCsv(string kaisyaCd, string tenpoCd, string yoyskuDt, string displayMode, string searchFlag, string searchText);
         void DeleteVclAndCstmr(string kaisyaCd, decimal vclCd, decimal cstmrCd);
         int DeleteReservation(string kaisyaCd, string tenpoCd, string yoyakuCd);
         string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt);

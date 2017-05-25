@@ -188,7 +188,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 areaCd = setting.SettingValue;
-
                 //お客様チップ登録APIを呼び出す
                 var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
                 SetinitStatuResult.Result = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd, areaCd);
@@ -434,6 +433,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 cnt = this.DbContext.TVWL306T.UpDateRtt(kaisyaCd, vclid, rttId);
                 if (cnt == 0) result = 1;
             }
+
 
             // 車両作業実績の来店通知IDの紐づけを変更する
             cnt = this.DbContext.TVWL313T.UpDateRttChange(kaisyaCd, vclid, (decimal)dto306t.noActual, dto306t.rttId, rttId);

@@ -176,5 +176,31 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 上記以外の場合 False
         /// </returns>
         bool IsAvatarIcon(string kaisyaCd, string tenpoCd, decimal cdKaotuti);
+
+        /// <summary>
+        /// 顔グループを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns>顔情報</returns>
+        DataTable GetFaceInfoListByGroupId(string kaisyaCd, string tenpoCd, string cdGroup);
+
+        /// <summary>
+        /// 対象のグループの顔画像優先表示設定を解除する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdGroup">グループID</param>
+        /// <returns></returns>
+        int ClearPrioritySetting(string kaisyaCd, string tenpoCd, decimal cdGroup);
+
+        /// <summary>
+        /// 顔画像優先表示設定を更新
+        /// </summary>
+        /// <param name="cdKaotuti">顔通知ID</param>
+        /// <param name="fgYuusen">優先表示フラグ</param>
+        /// <returns></returns>
+        int SetPrioritySetting(decimal cdKaotuti, string fgYuusen);
     }
 }

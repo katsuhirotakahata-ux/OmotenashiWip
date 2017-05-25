@@ -3,15 +3,21 @@
 {
   foreach (var item in Model.FaceAreaData.FaceChipList)
   {
-    <div class="faceChip faceDragChip">
+    <div class="faceChip faceDragChip" data-group="@item.GroupCd">
       <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti"/>
       <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku"/>
       <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr"/>
       <input type="hidden" id="GroupCd" value="@item.GroupCd"/>
       <div class="faceChipDelImg"></div>
+
+      @if (item.FgGrouping == "1")
+      {
+        <div class="faceChipGrpImg"></div>
+      }  
+      
       <div class="faceChipOverlay"></div>
       <div class="faceChipImg">
-        <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+        <img src='@Url.Content(item.MjSkaoimg)' class="faceimg" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
       </div>
     </div>
   }
@@ -127,6 +133,15 @@
         $(".dragChipSelected").css({ opacity: 1 });
         $(this).parent().css('z-index', '499');
       }
+    });
+
+    // 顔グループアイコン押下処理
+    $(".faceChipGrpImg").on("click", function (aEvent) {
+      // multisortableを無効化
+      aEvent.stopPropagation();
+
+      // 顔グループリスト表示処理
+      OpenFaceGroupList($(this).parent(".faceChip"));
     });
   });
 </script>

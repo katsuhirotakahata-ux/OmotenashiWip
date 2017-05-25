@@ -90,10 +90,10 @@
 }
 
 .filter-box {
-  padding-top: 49px;
+  padding-top: 30px;
   width: 490px;
   margin-left: 10px;
-  height: 150px;
+  height: 85px;
   float: left;
 }
 .filter,
@@ -271,6 +271,58 @@
   box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
+/*検索*/
+.resultSearch {
+  float: right;
+  position: relative;
+}
+#resultSearchName,
+#resultSearchNumber {
+  width: 80px;
+  height: 40px;
+  float: left;
+  margin-top: 10px;
+  margin-right: 10px;
+  border: none;
+  background: none;
+  background-image: url("../image/button_gray.png");
+  background-size: 100% 100%;
+  font-size: 25px;
+  color: #fff;
+  cursor: pointer;
+}
+  #resultSearchName:disabled,
+  #resultSearchNumber:disabled {
+    background-image: url("../image/button_blue.png");
+  }
+#resultSearchText {
+  width: 10em;
+  height: 40px;
+  margin-top: 10px;
+  padding-left: 1em;
+  border: none;
+  border-radius: 20px;
+  opacity: 0.6;
+  font-size: 25px;
+  float: left;
+  cursor: auto;
+}
+#resultSearchEnter {
+  width: 40px;
+  height: 40px;
+  float: left;
+  margin: 10px;
+  border-color: #000;
+  border-radius: 20px;
+  background: none;
+  background-color: royalBlue;
+  background-image: url("../image/search.png");
+  background-size: 80% 80%;
+  background-position: 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
 /*リスト*/
 #chip-list-border{
 	font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
@@ -299,6 +351,15 @@
 .chip-time {
 	font-size: 38px;
 	padding-top: 38px;
+	letter-spacing: 5px;
+}
+.chip-yoyaku-date {
+	font-size: 30px;
+	padding-top: 18px;
+}
+.chip-yoyaku-time {
+	font-size: 38px;
+	padding-top: 15px;
 	letter-spacing: 5px;
 }
 
@@ -395,13 +456,29 @@
   text-overflow: ellipsis;
 }
 .chip-car-number {
-	float: left;
-	width: 251px;
-	height: 43px;
-	font-size: 22px;
-	padding-top: 12px;
-	text-align: right;
-	text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    float: left;
+    height: 43px;
+    font-size: 22px;
+    padding-top: 12px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.chip-car-number1 {
+    float: left;
+    width: 125px;
+    height: 43px;
+    font-size: 22px;
+    padding-top: 12px;
+    text-align: right;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-left:9px;
 }
 .chip-daisya {
 	height: 53px;

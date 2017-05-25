@@ -16,6 +16,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CdYoyaku { get; set; }
 
         /// <summary>
+        /// 予約日付
+        /// </summary>
+        [Column("DT_YOYAKU")]
+        public string DtYoyaku { get; set; }
+
+        /// <summary>
         /// 予約時間
         /// </summary>
         [Column("TM_YOTEI")]

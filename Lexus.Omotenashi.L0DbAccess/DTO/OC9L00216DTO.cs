@@ -88,12 +88,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             /// </summary>
             [Column("MJ_DNAME")]
             public string drinkName { get; set; }
-
-            /// <summary>
-            /// ドリンク名称(AppleWatch)
-            /// </summary>
-            [Column("MJ_DNAMEA")]
-            public string drinkNameA { get; set; }
         }
 
         /// <summary>

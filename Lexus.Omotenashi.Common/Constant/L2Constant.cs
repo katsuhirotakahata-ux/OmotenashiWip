@@ -423,6 +423,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 代車来店
                 /// </summary>
                 public static readonly string VisitByLoanerCar = "93";
+                    
+                /// <summary>
+                /// 対象外(外出中)
+                /// </summary>
+                public static readonly string ExcludedOfGoOut = "94";
 
                 /// <summary>
                 /// 受付完了前を表す値の範囲
@@ -628,6 +633,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 削除済み
                 /// </summary>
                 public static readonly string Delete = "1";
+            }
+
+            /// <summary>
+            /// 優先表示フラグ
+            /// </summary>
+            public static class FG_YUUSEN
+            {
+                /// <summary>
+                /// 優先しない
+                /// </summary>
+                public static readonly string NotPrioritize = "0";
+
+                /// <summary>
+                /// 優先する
+                /// </summary>
+                public static readonly string Prioritize = "1";
             }
         }
 

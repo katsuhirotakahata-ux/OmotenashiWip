@@ -279,6 +279,7 @@ andon */
 #andonVisitCount {
     cursor:pointer;
 }
+
 .andonValUnit {
     font-size: 20px;
     padding-left: 5px;
@@ -1518,7 +1519,8 @@ andon */
 }
 
 #FacePopup {
-    min-width:250px;
+  min-width: 250px;
+  z-index: 20;
 }
 
     #FacePopup .faceChip {
@@ -1555,16 +1557,14 @@ andon */
     padding-right: 10px;
 }
 
-
-
-.faceChipBookImg{
+.faceChipGrpImg{
     position: absolute;
     bottom: 0px;
     right: 0px;
-    width: 50px;
-    height: 43px;
-    background-image:url("../Image/Common/Facebook.png");
-    background-size:50px 43px;
+    width: 40px;
+    height: 40px;
+    background-image:url("../Image/Common/featuresListIcon.png");
+    background-size:40px 40px;
     z-index: 500;
     cursor:pointer;
 }
@@ -2333,8 +2333,6 @@ Add */
     -ms-touch-action: none;
     touch-action: none;
 }
-
-
 
 .dragChipSelected
 {

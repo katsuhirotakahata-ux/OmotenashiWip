@@ -32,8 +32,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("-- 呈茶実績登録画面(OC9L00216-1)");
             sb.AppendLine("SELECT");
             sb.AppendLine("	CD_DRINK,");
-            sb.AppendLine("	MJ_DNAME,");
-            sb.AppendLine("	MJ_DNAMEA");
+            sb.AppendLine("	MJ_DNAME");
             sb.AppendLine("FROM");
             sb.AppendLine("	TVWL303M");
             sb.AppendLine("WHERE");

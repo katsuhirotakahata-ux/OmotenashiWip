@@ -662,11 +662,15 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="Image\bar_progress_status.png" />
     <Content Include="Image\button_gray.png" />
     <Content Include="Image\camera2.png" />
-    <Content Include="Image\close_button.png" />
     <Content Include="Image\customerInfoBoard_bg.png" />
     <Content Include="Image\DownArrow2.png" />
+    <Content Include="Image\icon_step_status01.png" />
+    <Content Include="Image\icon_step_status02.png" />
+    <Content Include="Image\icon_step_status03.png" />
+    <Content Include="Image\icon_step_status04.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
     <Content Include="Image\List1.jpg" />
