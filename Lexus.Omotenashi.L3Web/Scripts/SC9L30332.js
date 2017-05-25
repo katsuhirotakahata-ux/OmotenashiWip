@@ -182,8 +182,13 @@ var L30332Const;
         },
 
         /* 外出エリア有フラグ */
-        IsOutArea: ""
+        IsOutArea: "",
 
+        /* 検索結果パラメータ */
+        SearchResult: {
+            rtt: 0,
+            chipNo: 0
+        },
     },
 
     /**
@@ -215,6 +220,10 @@ var L30332Const;
 
             // SC情報取得
             L30332Biz.GetScInfo();
+
+            // 検索のコールバック設定
+            L30336.setSearchCallBack(L30332.searchStart);
+            L30336.setSearchClearCallBack(L30332.searchClear);
 
             // 自動リフレッシュ開始
             L30332.InitAutoRefresh();
@@ -251,7 +260,7 @@ var L30332Const;
             }
             // 自動リフレッシュ開始
             setInterval(function () {
-                if (l30332Model.AutoRefreshAbort == false) {
+                if (L30332Model.AutoRefreshAbort == false) {
                     console.debug('AutoRefresh Start')
                     L30332Model.AutoRefreshFlag = true
 
@@ -1294,7 +1303,76 @@ var L30332Const;
             L3Common.closePopup(L30332.POPUP);
             gPushQueue.StartMonitor();
         },
+        
+        /**
+         * 検索ボタンコールバック関数
+         */
+        searchStart: function (type, keyword) {
 
+            // 検索リスト取得
+            L30332Biz.GetSearchResult(type, keyword);
+        },
+        
+        /**
+         * 検索クリアボタンコールバック関数
+         */
+        searchClear: function () {
+
+            // 検索結果クリア
+            L30337.setSearch(L30332Model.SearchResult.rtt, L30332Model.SearchResult.chipNo, false);
+
+            // 検索対象データクリア
+            L30332Model.SearchResult = {
+                rtt: 0,
+                chipNo: 0,
+                tFloor: "",
+            }
+        },
+        
+        /**
+         * チップを点灯
+         */
+        setSearch: function (rtt, chipNo) {
+
+            // チップを点灯
+            L30337.setSearch(rtt, chipNo, true);
+        },
+
+        /**
+         * 検索結果選択
+         */
+        searchSelect: function (data) {
+            
+            // 対象フロアが表示されている
+            var IsTargetTFloor = false;
+            $('.TFloorArea').each(function (aIndex, aElement) {
+                var chip = $(aElement);
+                var tFloor = chip.data('kbtFloor');
+                if (tFloor == data.floorCd)
+                    IsTargetTFloor = true;
+            });
+
+            // 検索対象
+            L30332Model.SearchResult = {
+                rtt: data.rttid,
+                chipNo: data.chipNo,
+                tFloor: data.floorCd,
+            }
+
+            // 対象チップ検索.
+            var cnt = 0;
+            $('.L30337-divChip').each(function (aIndex, aElement) {
+                
+                var chip = $(aElement);
+                var id = chip.data('id');
+                var chipNo = chip.data('chip-no');
+                if (id == data.rttid && chipNo == data.chipNo) {
+                    // 対象チップを点灯させる
+                    L30332.setSearch(L30332Model.SearchResult.rtt, L30332Model.SearchResult.chipNo);
+                    cnt ++;
+                }
+            });
+        },
     };
 
     /**
@@ -1612,15 +1690,34 @@ var L30332Const;
         /* お客様検索 */
         GetSearchResult: function (aMode, aKeyWord) {
 
-            L3Common.post(L30332Model.Setting.Action.GetSearchResult,
+            L3Common.getPartialView(L30332Model.Setting.Action.GetSearchResult,
                           {
                               mode: aMode,
                               keyWord: aKeyWord,
                           },
                           function (data, textStatus, xhr) {
-                              //if (data != "0") {
-                              //    L30332Biz.aJaxErrData(L30332Model.ErrMsg[11]);
-                              // }
+
+                              // データが0件の時
+                              if (data == -1) {
+                                  L3Common.ErrDailog("お客様チップの検索に失敗しました");
+                              }
+
+                              // データが0件の時
+                              if (data == 0) {
+                                  L3Common.ErrDailog("お客様チップが見つかりませんでした");
+                              }
+                              
+                              // データが1件の時
+                              if (data.CdRtt != undefined) {
+                                  var obj = {
+                                      rttid: data.CdRtt,
+                                      chipNo: data.NoRchip,
+                                      floorCd: data.CdTFloor,
+                                      url: data.Url,
+                                  };
+                                  L30332.searchSelect(obj);
+                              }
+
                           },
                           function (XMLHttpRequest, textStatus, errorThrown) {
                               L30332Biz.aJaxErr(L30332Model.ErrMsg[11], XMLHttpRequest, textStatus, errorThrown);
