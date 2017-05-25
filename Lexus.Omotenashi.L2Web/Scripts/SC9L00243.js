@@ -266,11 +266,14 @@ SC9L00243.mergeTeicya = function () {
 
     // 呈茶入力の反映
     for (var j in SC9L00243.jsonObj.KyakuList) {
-        SC9L00243.jsonObj.KyakuList[j].DrinkNameList = new Array(0);
+        SC9L00243.jsonObj.KyakuList[j].DrinkNameList = [];
         for (var k in SC9L00243.copyJsonObj.KyakuList) {
+            var drinkNameList = new Array(0);
             // ドリンクコードの組み合わせが同じ飲み物名称リストを設定する
             if (SC9L00243.jsonObj.KyakuList[j].DrinkCdList.join(',') == SC9L00243.copyJsonObj.KyakuList[k].DrinkCdList.join(',')) {
-                SC9L00243.jsonObj.KyakuList[j].DrinkNameList = $.extend(true, {}, SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList);
+                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[0]);
+                drinkNameList.push(SC9L00243.copyJsonObj.KyakuList[k].DrinkNameList[1]);
+                SC9L00243.jsonObj.KyakuList[j].DrinkNameList = drinkNameList;
                 break;
             }
         }
