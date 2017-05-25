@@ -289,6 +289,21 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 退店キャンセル時行先店内エリアコード
             /// </summary>
             public const string LEAVE_CANCEL_AREA = "0019";
+
+            /// <summary>
+            /// チップ作成店内エリアコード
+            /// </summary>
+            public const string CHIP_CREATE_AREA = "0020";
+
+            /// <summary>
+            /// SC戻り時間日付開始時間
+            /// </summary>
+            public const string SC_STAFF_RETURN_TIME_END = "0021";
+
+            /// <summary>
+            /// SC戻り時間日付期間
+            /// </summary>
+            public const string SC_STAFF_RETURN_DATE = "0022";
         }
 
 
@@ -665,6 +680,44 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 行動区分
+            /// <summary>
+            /// スケジュール区分
+            /// </summary>
+            public static class KB_ACTION
+            {
+                /// <summary>
+                /// スケジュール区分 1：出勤中
+                /// </summary>
+                public const string OFFICE_IN = "01";
+
+                /// <summary>
+                /// スケジュール区分 2：外出
+                /// </summary>
+                public const string GOING_OUT = "02";
+
+                /// <summary>
+                /// スケジュール区分 3：退勤
+                /// </summary>
+                public const string OFFICE_OUT = "03";
+
+                /// <summary>
+                /// スケジュール区分 4：休暇
+                /// </summary>
+                public const string HOLIDAY = "04";
+
+                /// <summary>
+                /// スケジュール区分 5：応対中
+                /// </summary>
+                public const string SERVING = "05";
+
+                /// <summary>
+                /// スケジュール区分 6：店頭当番
+                /// </summary>
+                public const string STOREDUTY = "06";
+            }
+            #endregion
+
             #region スケジュール区分
             /// <summary>
             /// スケジュール区分
@@ -700,6 +753,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// スケジュール区分 6：店頭当番
                 /// </summary>
                 public const string STOREDUTY = "6";
+            }
+            #endregion
+
+            #region スタッフ戻り区分
+            /// <summary>
+            /// 戻り区分(0:当日,1:日跨ぎ)
+            /// </summary>
+            public static class KB_SCMODORI
+            {
+                /// <summary>
+                /// 戻り区分(0:当日)
+                /// </summary>
+                public const string TODAY = "0";
+
+                /// <summary>
+                /// 戻り区分(1:日跨ぎ)
+                /// </summary>
+                public const string OVER = "1";
             }
             #endregion
 
@@ -1149,12 +1220,12 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// エリア移動
                 /// </summary>
-                public const string MOVE = "0";
+                public const string MOVE = "0 ";
 
                 /// <summary>
                 /// 外出
                 /// </summary>
-                public const string OUT = "1";
+                public const string OUT = "1 ";
             }
             #endregion
 
@@ -1222,6 +1293,37 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string OUT = "1";
             }
             #endregion
+
+            #region カギ区分
+            public static class KB_VEKEY
+            {
+                /// <summary>
+                /// 無し
+                /// </summary>
+                public const string NONE = "00";
+
+                /// <summary>
+                /// 預り
+                /// </summary>
+                public const string KEEP = "01";
+            }
+            #endregion
+
+            #region 外出表示ﾌﾗｸﾞ
+            public static class FL_OUTAREA
+            {
+                /// <summary>
+                /// 非表示
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 表示
+                /// </summary>
+                public const string DISP = "1";
+            }
+            #endregion
+
         }
 
         public static class DB_SMB

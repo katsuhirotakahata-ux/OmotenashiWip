@@ -8,6 +8,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.ScStaff;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -774,6 +775,66 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             return View(this.Model);
         }
+
+        /// <summary>
+        /// SC紐づけ
+        /// </summary>
+        public ActionResult AC9L30339Cacel()
+        {
+
+            try
+            {
+                this.Context.Start();
+
+                CommonParameter cp = new CommonParameter("AC9L30339" , "02", null);
+
+                this.Context.scStaff.SetScOutaiCancel(cp, 1751);
+
+                // コピーチップ作成
+                //a.VisitorChipService.SetVisitorChip("01", "77 ", "0", 246, 270);
+                this.Context.Success();
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            return Json("1", JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// SC紐づけ
+        /// </summary>
+        public ActionResult AC9L30339Set()
+        {
+
+            try
+            {
+                this.Context.Start();
+
+                CommonParameter cp = new CommonParameter("AC9L30339", "02", "108");
+
+                List<SetScInfo> li = new List<SetScInfo>() 
+                {
+                   //new SetScInfo("150380"),
+                   //new SetScInfo("150771")
+                };
+
+                this.Context.scStaff.SetScOutai(cp, 1751, null);
+
+                // コピーチップ作成
+                //a.VisitorChipService.SetVisitorChip("01", "77 ", "0", 246, 270);
+                this.Context.Success();
+
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            return Json("1", JsonRequestBehavior.AllowGet);
+        }
+
 
         /// <summary>
         /// お客様チップ作成

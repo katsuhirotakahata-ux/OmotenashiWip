@@ -78,6 +78,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
                 sql.AppendLine("    ELSE NULL END TOKKIJIKO,");             // 特記事項
                 sql.AppendLine("    L240V.MJ_RYUUI,");                      // 留意事項
+                sql.AppendLine("    L240V.MJ_MOUSI,");                      // 申し送り事項
                 sql.AppendLine("    L240V.MJ_UMOKUTEKI,");                  // 来店目的
                 sql.AppendLine("    L240V.MJ_MEM,");                        // メモ
                 sql.AppendLine("    L240V.CD_CSTMR AS VCL_CUSTOMR,");       // 名義人
@@ -195,6 +196,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("         WHEN L240V.KJ_KYAYOBI1 IS NOT NULL AND L240V.KJ_KYAYOBI2 IS NOT NULL THEN TRIM (L240V.KJ_KYAYOBI1) || ',' || TRIM (L240V.KJ_KYAYOBI2)");
                 sql.AppendLine("    ELSE NULL END TOKKIJIKO,");             // 特記事項
                 sql.AppendLine("    L240V.MJ_RYUUI,");                      // 留意事項
+                sql.AppendLine("    L240V.MJ_MOUSI,");                      // 申し送り事項
                 sql.AppendLine("    L240V.MJ_UMOKUTEKI,");                  // 来店目的
                 sql.AppendLine("    L240V.MJ_MEM,");                        // メモ
                 sql.AppendLine("    L240V.CD_CSTMR AS VCL_CUSTOMR,");       // 名義人

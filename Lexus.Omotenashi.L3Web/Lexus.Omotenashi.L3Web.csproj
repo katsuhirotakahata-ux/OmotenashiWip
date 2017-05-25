@@ -151,9 +151,14 @@
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
+    <Compile Include="Controllers\OC9L00229Controller.cs">
+      <SubType>
+      </SubType>
+    </Compile>
     <Compile Include="Controllers\SC9L00228Controller.cs" />
     <Compile Include="Controllers\SC9L00242Controller.cs" />
     <Compile Include="Controllers\SC9L00243Controller.cs" />
+    <Compile Include="Controllers\SC9L00248Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L30302Controller.cs" />
     <Compile Include="Controllers\SC9L30303Controller.cs" />
@@ -234,6 +239,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00243.css">
       <Link>Content\SC9L00243.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00248.css">
+      <Link>Content\SC9L00248.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -514,9 +522,16 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00243PopUp.js">
       <Link>Scripts\SC9L00243PopUp.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00248.js">
+      <Link>Scripts\SC9L00248.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00248PopUp.js">
+      <Link>Scripts\SC9L00248PopUp.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
+    <Content Include="Content\ScStaffChip.css" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
     <Content Include="Content\SC9L30302.css" />
@@ -637,6 +652,7 @@
     <Content Include="Image\DownArrow2.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
+    <Content Include="Image\List1.jpg" />
     <Content Include="Image\Memo2.png" />
     <Content Include="Image\SC9L30302\RedCircle1.png" />
     <Content Include="Image\SC9L30302\Taiten.png" />
@@ -658,6 +674,10 @@
     <Content Include="Image\SC9L30333\title_grad.png" />
     <Content Include="Image\SC9L30333\UketsukeCounter1.png" />
     <Content Include="Image\SC9L30334\customerInfoBoardListboxBg.png" />
+    <Content Include="Image\SC9L30336\btn_yellow.png" />
+    <Content Include="Image\SC9L30336\dustbox1.png" />
+    <Content Include="Image\SC9L30336\memo1.png" />
+    <Content Include="Image\SC9L30337\tag1.png" />
     <Content Include="Image\SC9L30337\check.png" />
     <Content Include="Image\SC9L30337\close.png" />
     <Content Include="Image\SC9L30337\companion.png" />
@@ -716,6 +736,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml">
       <Link>Views\SC9L00243\_SC9L00243_ReservationOutWait.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00248\Index.cshtml">
+      <Link>Views\SC9L00248\Index.cshtml</Link>
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
@@ -806,7 +829,7 @@
     <Content Include="Views\SC9L30333\Table.cshtml" />
     <Content Include="Views\SC9L30333\Button.cshtml" />
     <Content Include="Views\SC9L30334\_CustomerList.cshtml" />
-    <Content Include="Views\SC9L30332\ScStaffChip.cshtml" />
+    <Content Include="Views\Shared\_ScStaffChip.cshtml" />
     <Content Include="Views\SC9L30332\TFloor.cshtml" />
     <Content Include="Views\Shared\_SC9L30337_PopUp.cshtml" />
     <Content Include="Views\SC9L30333\Chips.cshtml" />

@@ -324,5 +324,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         TVWL306TDTO GetVehicleStatus(string cdKaisya, string cdTenpo, decimal cdVcl, decimal? rttId);
+
+        /// <summary>
+        /// 来店通知IDから来店者の情報を取得する
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        VisitorInfoDTO GetVisitorInfo(decimal rttId);
     }
 }

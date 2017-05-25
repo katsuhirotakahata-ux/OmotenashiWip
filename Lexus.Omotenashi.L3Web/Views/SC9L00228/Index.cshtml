@@ -41,7 +41,7 @@
     $(window).load(function() {
       // 日時ドラムコントロールはスタイルシート・画像の読込が完了してから初期化しないと位置がずれるので
       // $(function() {}); ではなく $(window).load(function() {}); のタイミングで行う
-        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt', '@Model.ChipNo');
+        SC9L00228.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdCstmr', '@Model.CdVcl', '@Model.CdYoyaku', '@Model.CdRtt', '@Model.ChipNo', '@Model.FgCallResave');
     });
   </script>
 </head>
@@ -109,9 +109,6 @@
                 <button class="purpose-button smb" disabled="disabled">サービス</button></td>
               </tr>
             </table>
-
-            <div class="purpose-box"></div>
-
           </div>
         </div>
 
