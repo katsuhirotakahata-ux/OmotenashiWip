@@ -1049,8 +1049,14 @@ var L30332Const;
                     p.reject()
                 },
                 function () {
-                    L30332Model.outTime = SC9L30339.getDateTimeValue();
+                    var ret = SC9L30339.getUnSelectDateTimeValue();
+                    L30332Model.outTime.dt = ret.dt.replace(/\u002f/g, "");
+                    L30332Model.outTime.tm = ret.tm == "--:--" ? null : ret.tm.replace(/:/g, "");
+
                     console.log(L30332Model.outTime)
+                    console.log(L30332Model.outTime.dt)
+                    console.log(L30332Model.outTime.tm)
+
                     p.resolve()
                 },
                 'drumroll', 15, 0, 0)
