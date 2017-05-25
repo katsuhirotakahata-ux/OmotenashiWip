@@ -141,7 +141,7 @@
             </div>
         </div>
     <img class="L30337-imgCheck@(Model.IsCompleted ? "" : " L30337-hidden")" src="@Url.Content("~/Image/SC9L30337/check.png")" draggable="false" />
-    <div class="L30337-divWarning@((warningType == 1 && isMain) || (warningType == 2 && isMain) || (warningType == 3) ? "" : " L30337-hidden")">
+    <div class="L30337-divWarning@(((Model.IsWork && warningType == 1 && isMain) || (Model.IsWork && warningType == 2 && isMain)) || (warningType == 3) ? "" : " L30337-hidden")">
         <p class="L30337-spnCompleted@((warningType == 1) ? "" : " L30337-hidden")">作業完了</p>
         <p class="L30337-spnDelayed@((warningType == 2) ? "" : " L30337-hidden")">作業遅延</p>
         <p class="L30337-spnTeaTime@((warningType == 3) ? "" : " L30337-hidden")">再呈茶</p>
