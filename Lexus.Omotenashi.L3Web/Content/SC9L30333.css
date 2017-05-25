@@ -465,15 +465,13 @@ body {
 
 .L30333-private-room-main .L30333-private-room-sama {
     font-size: 15px;
-    float: right;
-    margin-top: 6px;
 }
 
 .L30333-private-room-main .L30333-private-room-name p {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 140px;
+    width: 120px;
 }
 
 .L30333-private-room-sub .L30333-private-room-name p {
