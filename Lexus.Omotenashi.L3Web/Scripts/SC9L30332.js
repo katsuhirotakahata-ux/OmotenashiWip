@@ -248,6 +248,9 @@ var L30332Const;
                 if (interval < (5 * minute)) {
                     interval = 10 * minute;
                 }
+                if (interval < (5 * minute)) {
+                    interval = 10 * minute;
+                }
             }
             return interval;
         },
