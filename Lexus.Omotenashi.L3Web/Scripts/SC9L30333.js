@@ -999,6 +999,12 @@ var L30333Const
                 if ($.isFunction(L30336Model.SearchClearCallBack)) {
                     L30336Model.SearchClearCallBack();
                 }
+
+                // 検索情報初期化
+                L30333Biz.clearSearchInfo();
+
+                // 検索結果情報初期化
+                L30333Biz.ClearSearchCustomerInfo();
             }
             
         }
