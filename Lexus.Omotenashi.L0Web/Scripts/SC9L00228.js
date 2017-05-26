@@ -81,6 +81,11 @@ SC9L00228.oldMokutekiCd = '';
 SC9L00228.mokutekiSortList = new Array();
 
 /**
+ * 待ち外出(初期値)
+ */
+SC9L00228.initMatiGaisyutu = '';
+
+/**
  * 待ち外出
  */
 SC9L00228.matiGaisyutu = '';
@@ -476,6 +481,7 @@ SC9L00228.setData = function(data) {
     if (data.PurposeList.length > 0) {
       // 外出の時のみ初期設定
       if (data.PurposeList[0].KbMatigaisyutu == "2") {
+        SC9L00228.initMatiGaisyutu = data.PurposeList[0].KbMatigaisyutu;
         SC9L00228.matiGaisyutu = data.PurposeList[0].KbMatigaisyutu;
         
         SC9L00228.modoriDd = data.PurposeList[0].DdModori;
@@ -1207,7 +1213,11 @@ SC9L00228.setDatetimeDrumroll = function (id, date, time, requiredTime) {
     if (requiredTime == '1') {
       initDatetimeDrumroll(id, datetime, SC9L00228.timeInterval);
     } else {
-      initDatetimeDrumrollWithUnspecified(id, datetime, SC9L00228.timeInterval);
+      var readOnlyFlg = false;
+      if (SC9L00228.initMatiGaisyutu == '2') {
+        readOnlyFlg = true;
+      }
+      initDatetimeDrumrollWithUnspecified(id, datetime, SC9L00228.timeInterval, 1, readOnlyFlg);
     }
   }
 };
@@ -1257,6 +1267,12 @@ SC9L00228.setMatiGaisyutu = function(purposeClass, kbMatigaisyutu) {
     $('#' + purposeClass + '-mati').addClass(SC9L00228.ACTIVE_CLASS);
   } else if (kbMatigaisyutu == '2') {
     $('#' + purposeClass + '-gaisyutu').addClass(SC9L00228.ACTIVE_CLASS);
+  }
+
+  // 初期の待ち外出区分が外出の場合、ボタンの操作を不可にする
+  if (SC9L00228.initMatiGaisyutu == '2') {
+    $('#' + purposeClass + '-mati').prop("disabled", true);
+    $('#' + purposeClass + '-gaisyutu').prop("disabled", true);
   }
 };
 
