@@ -253,10 +253,11 @@ SC9L40101.GetTime = function (date) {
   if (!date) {
     return '';
   }
-  // サーバーから送られて来た日付をyyyy/MM/dd HH:mm:ssに変換
+  // サーバーから送られて来た日付をyyyy/MM/dd HH:mmに変換
   if (date.toString().match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/)) {
     date = date.replace(/-/g, '/');
     date = date.replace(/T/g, ' ');
+    date = date.substr(0, 16);
   }
   var time = new Date(date.toString());
   return ('0' + time.getHours()).slice(-2) + ':' + ('0' + time.getMinutes()).slice(-2);

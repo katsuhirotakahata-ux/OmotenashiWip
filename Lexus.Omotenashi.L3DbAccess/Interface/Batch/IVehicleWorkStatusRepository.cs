@@ -13,15 +13,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
 
         #region 作業状況登録
         /// <summary>
-        /// 引渡予定日時変更取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
-        List<MC9L30501ChangedHikiwatashiDateDTO> GetChangedHikiwatashi(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt);
-
-
-        /// <summary>
         /// 作業完了予定日時変更取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -37,27 +28,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
         List<MC9L30501WorkStatusDTO> GetWorkStatusList(string kaisyaCd, string tenpoCd, DateTime? lastUpdateDt);
-
-#if false
-        /// <summary>
-        /// 作業状況更新（おもてなし）
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="updateList"></param>
-        /// <returns></returns>
-        void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, List<string> updateList);
-#endif
-
-        /// <summary>
-        /// 作業状況更新（おもてなし）
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="vclCd"></param>
-        /// <param name="workStatus"></param>
-        /// <returns></returns>
-        //void UpdeteWorkStatus(string kaisyaCd, string tenpoCd, string vclCd, string workStatus);
 
         /// <summary>
         /// 作業実績更新（おもてなし）

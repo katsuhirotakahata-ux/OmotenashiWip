@@ -215,6 +215,9 @@ var L30332Const;
 
             // SC情報取得
             L30332Biz.GetScInfo();
+
+            // 自動リフレッシュ開始
+            L30332.InitAutoRefresh();
         },
 
         // プッシュ通知受信処理
@@ -222,21 +225,16 @@ var L30332Const;
 
             // PUSH通知キュー監視開始
             gPushQueue.StartMonitor();
-
-            // 自動リフレッシュ時間を取得
-            var Interval = L30332.GetAutoRefreshInterval();
-            if (Interval == undefined || Interval == null) {
-                return;
-            }
-
-            // 自動リフレッシュ開始
-            setTimeout(function () {
-                L30332.AutoRefreshStart();
-            }, Interval);
         },
 
-        // 自動リフレッシュ開始
-        AutoRefreshStart: function () {
+        GetAutoRefreshInterval: function () {
+            var minute = (60 * 1000)
+            var interval = 10 * minute;
+            if (L30332Model.AutoRefresh != undefined && L30332Model.AutoRefresh != null) {
+                var setting = parseInt(L30332Model.AutoRefresh);
+                if (setting != 0) {
+                    interval = setting * minute;
+                }
 
             /* 自動リフレッシュ禁止中 */
             if (L30332Model.AutoRefreshAbort == false) {
@@ -251,14 +249,14 @@ var L30332Const;
                 // お客様情報取得
                 L30332Biz.GetAllCstmrInfo(L30332.AutoRefreshComp);
 
+                if (interval < (5 * minute)) {
+                    interval = 10 * minute;
+                }
             }
+            return interval;
         },
 
-        // 自動リフレッシュ終了
-        AutoRefreshComp: function () {
-
-            L30332Model.AutoRefreshFlag = false;
-            
+        InitAutoRefresh: function () {
             // 自動リフレッシュ時間を取得
             var Interval = L30332.GetAutoRefreshInterval();
             if (Interval == undefined || Interval == null) {
@@ -266,26 +264,21 @@ var L30332Const;
             }
 
             // 自動リフレッシュ開始
-            setTimeout(function () {
-                L30332.AutoRefreshStart();
+            setInterval(function () {
+                if (L30332Model.AutoRefreshAbort == false) {
+                    console.debug('AutoRefresh Start')
+                    L30332Model.AutoRefreshFlag = true
+
+                    // SC情報取得
+                    L30332Biz.GetScInfo();
+
+                    // お客様情報取得
+                    L30332Biz.GetAllCstmrInfo();
+
+                    L30332Model.AutoRefreshFlag = false
+                    console.debug('AutoRefresh End')
+                }
             }, Interval);
-
-        },
-
-        GetAutoRefreshInterval: function () {
-            var minute = (60 * 1000)
-            var interval = 10 * minute;
-            if (L30332Model.AutoRefresh != undefined && L30332Model.AutoRefresh != null) {
-                var setting = parseInt(L30332Model.AutoRefresh);
-                if (setting != 0) {
-                    interval = setting * minute;
-                }
-
-                if (interval < (5 * minute)) {
-                    interval = 10 * minute;
-                }
-            }
-            return interval;
         },
 
         GetChipElementChip: function (rttId, chipNo) {
@@ -549,9 +542,9 @@ var L30332Const;
                                 }
                             });
                             // 各フロアを更新する
-                            for (var i = 0; i < targetTFloor.length ; i++) {
+                            for (var j = 0; j < targetTFloor.length ; j++) {
                                 // フロアを更新
-                                L30332Biz.GetTFloorCstmrInfo(targetTFloor[i]);
+                                L30332Biz.GetTFloorCstmrInfo(targetTFloor[j]);
                             }
                             i++;
                         }
